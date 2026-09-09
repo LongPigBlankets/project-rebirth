@@ -151,8 +151,21 @@ func _run() -> void:
 	app.distance = 18
 	app._update_camera()
 	await physics_frame
-	# Select its visible crown; an adjacent tree occludes the trunk from this angle.
-	app._context_order(app.camera.unproject_position(Definitions.tile_center(tree.cell) + Vector3(0, 4.9, 0)))
+	# Find an exposed part of the new botanical mesh. The former solid-cone test
+	# point can now be a crown gap or an adjacent tree's foreground foliage.
+	var tree_screen: Variant = null
+	for height in [3.0,4.0,5.0,6.0,7.0]:
+		for offset in [Vector3.ZERO,Vector3.LEFT,Vector3.RIGHT,Vector3.FORWARD,Vector3.BACK]:
+			var screen: Vector2 = app.camera.unproject_position(Definitions.tile_center(tree.cell)+Vector3.UP*height+offset)
+			var ray_origin: Vector3 = app.camera.project_ray_origin(screen)
+			var ray := PhysicsRayQueryParameters3D.create(ray_origin,ray_origin+app.camera.project_ray_normal(screen)*700)
+			var hit: Dictionary = app.get_world_3d().direct_space_state.intersect_ray(ray)
+			if not hit.is_empty() and hit.collider.get_meta("category","")=="resource" and int(hit.collider.get_meta("entity_id",-1))==int(tree.id):
+				tree_screen = screen
+				break
+		if tree_screen != null: break
+	check(tree_screen != null,"The intended tree has exposed pickable geometry")
+	if tree_screen != null: app._context_order(tree_screen)
 	check(first.job == "wood" and first.preferred_resource_id == int(tree.id), "Right-click tree assigns that specific tree")
 	app.camera_target = original_target
 	app.distance = original_distance

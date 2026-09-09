@@ -23,11 +23,15 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Research progression tests failed.' }
     & $GodotPath --headless --path $PSScriptRoot --script res://tests/cooking_bridge_recipe_test.gd
     if ($LASTEXITCODE -ne 0) { throw 'Cooking, bridge and typed recipe tests failed.' }
+    & $GodotPath --headless --path $PSScriptRoot --script res://tests/landscape_test.gd
+    if ($LASTEXITCODE -ne 0) { throw 'Landscape geometry tests failed.' }
     & $GodotPath --headless --path $PSScriptRoot -- --smoke-test
     if ($LASTEXITCODE -ne 0) { throw 'Scene smoke test failed.' }
     if ($Render) {
         & $GodotPath --path $PSScriptRoot --script res://tests/render_test.gd
         if ($LASTEXITCODE -ne 0) { throw 'Rendering tests failed.' }
+        & $GodotPath --path $PSScriptRoot --script res://tests/landscape_render_test.gd
+        if ($LASTEXITCODE -ne 0) { throw 'Landscape rendering tests failed.' }
     }
 } finally {
     $env:APPDATA = $rebirthPreviousAppData

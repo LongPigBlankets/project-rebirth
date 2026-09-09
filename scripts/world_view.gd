@@ -15,6 +15,7 @@ var sunlight: DirectionalLight3D
 var environment_settings: Environment
 var daylight: float = 1.0
 const MapLayer = preload("res://scenes/map_layer.tscn")
+const TreeFactory = preload("res://scripts/tree_factory.gd")
 var map_layer: Node3D
 
 func material(color: Color, unshaded: bool = false) -> StandardMaterial3D:
@@ -80,18 +81,30 @@ func build(model: WorldState) -> void:
 	environment_settings = settings
 	settings.background_mode = Environment.BG_COLOR
 	settings.background_color = Color("8ea5a4")
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color("6f94b0")
+	sky_material.sky_horizon_color = Color("c3cfcc")
+	sky_material.ground_bottom_color = Color("394336")
+	sky_material.ground_horizon_color = Color("adb7a0")
+	var sky := Sky.new()
+	sky.sky_material = sky_material
+	settings.sky = sky
+	settings.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	settings.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	settings.ambient_light_color = Color("d5e2d8")
-	settings.ambient_light_energy = 0.3
+	settings.ambient_light_energy = 0.40
 	settings.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	environment.environment = settings
 	add_child(environment)
 	sunlight = DirectionalLight3D.new()
-	sunlight.rotation_degrees = Vector3(-52, -28, 0)
+	sunlight.rotation_degrees = Vector3(-42, -38, 0)
 	sunlight.light_color = Color("fff0ce")
-	sunlight.light_energy = 0.65
+	sunlight.light_energy = 1.1
 	sunlight.shadow_enabled = true
 	sunlight.directional_shadow_max_distance = 230
+	sunlight.shadow_bias = 0.1
+	sunlight.shadow_normal_bias = 1.0
+	sunlight.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	add_child(sunlight)
 	map_layer = MapLayer.instantiate()
 	add_child(map_layer)
@@ -232,11 +245,14 @@ func update_lighting(speed: float) -> void:
 	# At pause preserve the last lighting; fast-forward uses steady daylight.
 	if speed == 0: return
 	daylight = clampf(sin((state.hour_of_day() - 6.0) / 24.0 * TAU) * 1.5 + 0.15, 0, 1) if speed in [1.0, 2.0] else 1.0
-	sunlight.light_energy = lerpf(0.04, 0.65, daylight)
+	sunlight.light_energy = lerpf(0.18, 1.1, daylight)
 	sunlight.light_color = Color("91a9ce").lerp(Color("fff0ce"), daylight)
-	environment_settings.ambient_light_energy = lerpf(0.22, 0.3, daylight)
-	environment_settings.ambient_light_color = Color("687ca4").lerp(Color("d5e2d8"), daylight)
+	environment_settings.ambient_light_energy = lerpf(0.65, 0.40, daylight)
+	environment_settings.ambient_light_color = Color("9cb2cb").lerp(Color("d5e2d8"), daylight)
 	environment_settings.background_color = Color("263750").lerp(Color("8ea5a4"), daylight)
+	var sky_material: ProceduralSkyMaterial = environment_settings.sky.sky_material
+	sky_material.sky_energy_multiplier = lerpf(0.12,1.0,daylight)
+	sky_material.ground_energy_multiplier = lerpf(0.12,1.0,daylight)
 
 func _resource_visual(r: Dictionary) -> Node3D:
 	var node := Node3D.new()
@@ -245,9 +261,16 @@ func _resource_visual(r: Dictionary) -> Node3D:
 	map_layer.get_node("Deposits").add_child(node)
 	var color: Color = Definitions.RESOURCE_TYPES[r.good].color
 	if r.good == "wood":
-		cylinder(node, 0.22, 2, Vector3(0, 1, 0), Color("685541"))
-		cylinder(node, 1.25, 3.8, Vector3(0, 3.3, 0), color, 0.08)
-		_collider(node, Vector3(1.7, 5.2, 1.7), Vector3(0, 2.6, 0), "resource", r.id)
+		var tree := TreeFactory.create(int(r.id))
+		node.add_child(tree)
+		# Picking follows actual branches/leaves, not an invisible box hiding neighbours.
+		var body := StaticBody3D.new()
+		body.set_meta("category","resource")
+		body.set_meta("entity_id",r.id)
+		var shape := CollisionShape3D.new()
+		shape.shape = TreeFactory.collision_for(tree.mesh)
+		body.add_child(shape)
+		tree.add_child(body)
 	elif _is_food(r.good):
 		_goods_visual(node, r.good, 3, 2.2)
 		_collider(node, Vector3(2, 1.5, 2), Vector3(0, 0.75, 0), "resource", r.id)

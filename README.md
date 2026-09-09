@@ -1,8 +1,11 @@
 # Project Rebirth
 
-A Godot 4.6 strategy-game prototype: 20 settlers in a flat, resource-filled valley.
+A Godot 4.6 strategy-game prototype: 20 settlers in a wooded, resource-filled floodplain.
 No external assets, plugins, or packages are required. The project uses the
-Compatibility renderer and generates its placeholder 3D models at runtime.
+Compatibility renderer with procedural branching trees, moving reflective water,
+gravel banks, surrounding hills and readable day/night lighting. Settlers and
+buildings retain their simple prototype forms. See the [landscape review and
+reproduction guide](docs/landscape-gauntlet.md).
 
 ## Run
 
