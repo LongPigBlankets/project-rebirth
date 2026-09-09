@@ -20,14 +20,19 @@ with `-GodotPath`.
 | Orbit and tilt | Middle-mouse drag |
 | Zoom | Mouse wheel |
 | Select | Left-click a settler, building, or resource; or choose a name in the roster |
-| Focus selection | F; double-click a roster name |
+| Focus selection | F; click a name in the Settlers accordion |
+| Trackpad camera | Two-finger pan; pinch zoom; Shift + two fingers orbit/tilt |
+| Trackpad assignment | Secondary click, Command-click or Control-click |
+| Fullscreen / windowed | F11; fullscreen is the startup default |
 | Assign selected settler | Right-click on, or within 2 metres of, a building/tree/deposit |
 | Move selected settler | Right-click clear ground; Shift-right-click forces movement near workplaces |
 | Build | Open **Build** (B), choose a building in the scrollable left panel, then left-click clear land |
 | Rotate building before placement | R |
 | Cancel building placement | Escape or right-click |
 | Pause / resume | Space or the top-bar button |
-| Time speed | 1×, 4×, or 12× buttons |
+| Time speed | 1×, 2×, 5×, or 10× buttons |
+| Goods Graph | G or the bottom button; All goods returns from focused recipes to the entire web |
+| Research | T or the bottom button; milestone progress unlocks recovery automatically |
 | Save / load | F5 / F9, or the left-panel buttons |
 | Diagnostics | **Debug log** button opens the recent session events and shows the log path |
 
@@ -39,65 +44,128 @@ the entity. Position changes are debug operations, not walking or construction.
 ## Implemented rules
 
 - 100 × 100 tiles, each **2 × 2 metres**. X/Z form the map plane; Y is elevation.
-- Twenty settlers rendered as **0.55 × 1.8 × 0.45 metre cuboids**.
-  Their five repeating colours are muted yellow, blue, pink, green and off-white.
-- **0.3 m/s** with zero carried items; **0.2 m/s** with any positive amount.
-  Health, job, and load quantity do not alter these speeds. Time acceleration
-  advances the entire simulation, preserving distance per simulated second.
+- Twenty settlers with cuboid heads, torsos, arms, hands, legs and feet.
+  Walking alternates left foot/right hand and right foot/left hand. Work poses
+  bend at the waist and move the hands in front. Animation follows simulation
+  movement/work and freezes while paused. Their five repeating colours are muted
+  yellow, blue, pink, green and off-white.
+- Movement is **0.3 metres per in-game second**, whether empty or carrying.
+  The clock converts real time into game seconds, so distance per real second scales
+  with 1×/2×/5×/10×. At 1×, one displayed hour moves an uninterrupted walker
+  1,080 metres. Starvation halves movement. Health affects work speed.
 - Continuous settler positions and grid-based paths. Water, resources, and
   buildings obstruct travel; paths prevent diagonal corner cutting. Construction
   and relocation replan existing routes.
 - Tile-snapped buildings with four orientations and protected entrance tiles.
   Building world positions are derived from their anchor and rotated footprint.
-- Five placeable building types: communal tent, rudimentary kiln, rudimentary
-  workshop, hand-operated water pump, and boiler. Pump placement requires water
+- Nine placeable building types: communal tent, rudimentary kiln, rudimentary
+  workshop, hand-operated water pump, boiler, campfire, Storage, wooden bridge and Oven. Pump placement requires water
   within three tiles of its footprint.
 - Resource deposits: trees, bog coal, scrap iron, broken glass, clay, berries,
-  mushrooms, pond fishing, and placeholder wildlife/hides.
-- Gathering assignments select the nearest reachable deposit of a type.
-  Settlers collect up to three units, then physically carry them to the stockpile.
+  mushrooms, pond fishing, and Wild Game. Wild Game is distinct from hides.
+- Settlers can carry at most **3 units**, and only wood, water, or goods tagged as
+  food, plus raw Wild Game. Research enables coal and then clay carrying.
+  Scrap, glass, hides, bricks, parts and hot water cannot be carried. Unsupported gathering assignments are unavailable/rejected. Gathering
+  fills the three-unit load, then the settler physically returns to the nearest
+  functioning Storage building. Without Storage, the load becomes a persistent
+  ground pile at the nearest tent entrance. With neither Storage nor tent, it is
+  dropped at the settler's current tile so goods are not lost. Ground piles persist
+  in saves but cannot yet be picked up.
+- A full carried/dropped wood load appears as three brown logs. Food appears as a
+  pile of five red balls. Water appears in a brown open-topped cylinder with cyan
+  fill. The fixed central marker represents starting supplies; gathered deliveries
+  only enter communal stock through Storage.
   Right-clicking a particular resource makes it the preferred source across
   deliveries until exhausted; automatic gathering then continues elsewhere.
   Direct visible-object hits take priority over the nearest nearby footprint.
   Rejected assignments preserve the settler's previous job. Tents have no work slots.
 - Workplace staffing capacities: kiln 2, workshop 3, pump 1, boiler 2. Production
   requires workers to reach the entrance, suitable condition, and available inputs.
-- Kiln: 2 clay + 1 wood → 2 bricks. Workshop: 2 scrap + 1 wood → 1 part.
-  Pump: → 4 water. Boiler: 2 water + 1 coal → 2 hot water.
-- Economy and wellbeing updates every **0.5 simulated seconds**. Movement runs
+- Every building recipe requires **8 baseline worker-hours per cycle**. One settler
+  at 100% work speed completes one cycle after eight hours; two such workers take
+  four clock hours. Condition and individual work speed scale contributed
+  worker-seconds. Kiln: 2 clay + 1 wood → 2 bricks. Workshop: 2 scrap + 1 wood →
+  1 part. Pump: → 4 water. Boiler: 2 water + 1 coal → 2 hot water.
+- Economy and wellbeing updates every **0.05 simulated seconds**. Movement runs
   independently at the physics update rate, including while the camera looks away.
-- Happiness and health are clamped to **−10…+10**. Food, hot-water comfort,
-  entertainment, and recent workload determine target values; health changes more
-  slowly than happiness. Work history tracks on-duty hours (including travel and
-  waiting) over the preceding seven game days.
-- Prototype calendar: **60 simulated seconds = one game hour**, 24 hours per day.
-  Actual stock supplies food/hot-water access each hour. Allocation order rotates.
-  The overview's **Simulate wellbeing** switch freezes needs and service consumption.
+- Health has six 0–1 components: food, warmth, water, sleep, pollution and disease;
+  **1 means healthy** for each. Overall health moves toward their mean mapped to
+  −10…+10, at up to two health points per day. Water, sleep, pollution and disease
+  start neutral and are editable until their systems are implemented. Happiness
+  uses food, hot-water comfort, entertainment and recent workload. Work history
+  tracks duty hours, excluding meals and resting, over the preceding seven days.
+- Each settler performs a daily **Eat** task using one unit of any food-tagged good
+  from communal stock. The 0.25-second task pauses walking/work, then resumes the
+  existing assignment. It retries if food is missing. A missed meal sets `starving`;
+  eating clears it. Successful meals never consume more than one food per day.
+- Work speed is `clamp((health + 10) / 16, 0.25, 1.25)`, multiplied by 0.5 when
+  starving. Health 6 gives baseline work speed. Both factory production and
+  gathering use this multiplier.
+- Warmth requires **12 hours per day** working/resting indoors or within **5 m** of
+  a functioning campfire. Protected time accumulates across both sources.
+  Warmth is satisfied as soon as the threshold is reached; the completed day's
+  result carries through the next day while a new counter accumulates. The first
+  day begins without warmth credit. Idle settlers seek reachable tents/campfires;
+  **Rest** assignments can also target workplaces. Merely standing beside a tent
+  or travelling toward a building does not count as indoor time.
+- A **24-hour clock** runs at **one hour per 3 real seconds at 1×**, a 72-second
+  day. At 2× a day takes 36 seconds; at 10× it takes 7.2 seconds. Day/night
+  lighting cycles at 1× and 2×, stays in daylight at higher speeds, and freezes on
+  pause.
+- Deposit inspection shows remaining units and replenishment per in-game day:
+  fish 1, Wild Game 0.5, berries 2, mushrooms 3; all other deposits 0.
 - Local JSON save/load stores settlers, building records, resource depletion,
   inventories, working-time history, assignments, and simulation time.
+- Research counts actual extracted units: chop 20 wood to unlock Coal Mining,
+  then mine 10 coal to unlock Clay Digging. Each unlock enables gathering and
+  three-unit carrying of that material. Progress and unlocked recovery persist
+  through saving/loading; starting stock and delivery do not count as extraction.
+- The Goods Graph includes every catalog good. Its overview connects recipe inputs
+  to outputs; focused mode lists all producing recipes, grades, quantities,
+  duration, energy, emissions and consuming recipes. It supports pan, zoom and fit.
+- Dig 10 clay to unlock Oven research. Choose Cooked Mushrooms, Cooked Meat or
+  Cooked Fish in the Oven inspector: 3 corresponding raw food + 1 wood produces
+  3 cooked food per eight-hour work cycle. Cooked food counts toward daily meals
+  and the food total. Hover the stock display for separate food quantities.
+- New maps have a walkable river bridge. Place more through Build; rotate with R.
+  Bridge ends must sit on dry banks around a four-tile water span.
 
 ## Scope and simplifications
 
 This is a construction and simulation **sandbox**, not a balanced survival game.
 Construction is free, instant, and unlocked. No independence system is present.
-The tent has a displayed capacity of 20; sleeping schedules, occupancy assignment,
-and shelter effects are not yet simulated. Workers stay on duty until unassigned.
+The tent has a displayed capacity of 20; sleeping schedules and bed allocation
+are not yet simulated. Resting/working at a reached building entrance is the
+prototype's logical indoor occupancy; paths do not enter blocked building cells.
+Campfires currently need no fuel. Workers stay on duty until unassigned, with
+automatic breaks for their daily meal.
 Goods and wellbeing can be created or changed with the debug inspector.
 
 Buildings access the communal inventory directly. Physical hauling currently
 applies to gathering, not transfers between factories. Pipes, roads, cables,
-module swapping, steam pressure, cooking, chemistry, advanced metallurgy,
+module swapping, steam pressure, chemistry, advanced metallurgy,
 leather processing, combat, injuries, population growth, and group agents are
-future work. Wildlife is a static, finite hides source. Food is a simplified
-pooled service without cooking or nutritional differentiation. Deposits do not
-regrow. Settlers may share space; there is no crowd collision or avoidance.
+future work. Food has raw and cooked goods, but no nutritional differentiation.
+Fish, Wild Game, berries and mushrooms replenish at their defined daily rates.
+Settlers may share space; there is no crowd collision or avoidance.
 
 Save files use Godot's `user://settlement.json` (normally under
 `%APPDATA%\Godot\app_userdata\Project Rebirth`). A save replaces this one slot.
-Manual walking commands reset on load; workplace routes are rebuilt and gatherers
-resume their assignments. Rendering never owns authoritative simulation state.
+Manual walking commands reset on load; workplace/rest routes are rebuilt and
+gatherers resume their assignments. Meals, starvation, health components and
+daily warmth counters persist. Older saves migrate to the new clock while
+retaining their calendar day/hour, recipe completion fraction and recorded work
+hours. Save version 4 uses canonical in-game seconds and includes ground piles.
+Rendering never owns
+authoritative simulation state.
 
 ## Project structure
+
+The [object schema and placeholder conventions](docs/data-schema.md) describe the
+Good/Grade/Recipe catalogs, static building types, runtime instances, settlers,
+deposits, cells, transport classes, knowledge domains, caches and events. Null or
+unfinished data is normalized at load boundaries. `tests/schema_test.gd` is the
+repeatable check to run as fields start affecting gameplay.
 
 | File | Responsibility |
 | --- | --- |
@@ -106,12 +174,19 @@ resume their assignments. Rendering never owns authoritative simulation state.
 | `scripts/data/definitions.gd` | Tile scale, building definitions, resource definitions, conversions |
 | `scripts/world_state.gd` | Placement, pathfinding, economy, gathering, wellbeing, persistence |
 | `scripts/world_view.gd` | Placeholder geometry, lighting, selection, preview, path display |
-| `scripts/main.gd` | Camera, input, HUD, inspector, save/load controls |
+| `scripts/main.gd` | Input coordination, HUD, inspector, save/load controls |
+| `scripts/camera_controller.gd` | Camera rig, navigation and trackpad controls |
+| `scripts/data/recipe_def.gd` | Typed recipe contract, JSON loading, validation and runtime adapter |
+| `scripts/bridge_layout.gd` | Bridge bank/span validation |
+| `scripts/terrain_layer.gd` | Ground, foundation and water visuals |
 | `tests/simulation_test.gd` | Simulation regression checks |
+| `tests/daily_needs_test.gd` | Daily meals, starvation, warmth, health/work speed, clock and save migration |
 | `tests/render_test.gd` | Real scene, physics picking, inspector interaction, rendered screenshots |
+| `tests/cooking_bridge_recipe_test.gd` | Supplied recipe examples, cooking/meals, bridge navigation and save/load |
 
-The supplied supply-chain document informed the design discussion; it is not
-imported as recipes or treated as project instructions.
+The supplied recipe structure is implemented; its industrial JSON examples are
+reference/test data, not playable catalog additions. See [typed recipes](docs/recipe-def.md)
+for active behavior, compatibility and subsystem boundaries.
 
 ## Logging
 
@@ -143,9 +218,12 @@ directory is only used by tests; normal play uses Godot's standard save location
 The simulation suite checks movement distances and frame subdivision, rotated
 footprints, placement rejection, blocked routes, gathering/delivery, staffing,
 input consumption, wellbeing history, and save/load. The graphical suite loads
-the actual game, places all five buildings through its click handler, picks
+the actual game, exercises building placement and bridge navigation, picks
 settlers/buildings with physics rays, edits inspector sliders, assigns a worker,
-and captures seven screenshots, including the Build panel and diagnostic log.
+checks limb synchronization and speed-dependent lighting, and captures fifteen
+screenshots including Build, diagnostics, goods graphs, research, bridge, Oven and
+campfire views. The daily-needs suite checks clock rates, food exclusivity,
+starvation recovery, work/gathering speed, warmth thresholds and task persistence.
 
 Godot documentation used during development:
 [AStarGrid2D](https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html),

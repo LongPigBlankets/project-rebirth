@@ -15,6 +15,14 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Godot import failed.' }
     & $GodotPath --headless --path $PSScriptRoot --script res://tests/simulation_test.gd
     if ($LASTEXITCODE -ne 0) { throw 'Simulation tests failed.' }
+    & $GodotPath --headless --path $PSScriptRoot --script res://tests/schema_test.gd
+    if ($LASTEXITCODE -ne 0) { throw 'Schema and placeholder tests failed.' }
+    & $GodotPath --headless --path $PSScriptRoot --script res://tests/daily_needs_test.gd
+    if ($LASTEXITCODE -ne 0) { throw 'Daily needs and clock tests failed.' }
+    & $GodotPath --headless --path $PSScriptRoot --script res://tests/research_test.gd
+    if ($LASTEXITCODE -ne 0) { throw 'Research progression tests failed.' }
+    & $GodotPath --headless --path $PSScriptRoot --script res://tests/cooking_bridge_recipe_test.gd
+    if ($LASTEXITCODE -ne 0) { throw 'Cooking, bridge and typed recipe tests failed.' }
     & $GodotPath --headless --path $PSScriptRoot -- --smoke-test
     if ($LASTEXITCODE -ne 0) { throw 'Scene smoke test failed.' }
     if ($Render) {

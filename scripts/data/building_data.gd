@@ -8,13 +8,20 @@ extends Resource
 @export var tile: Vector2i = Vector2i.ZERO
 @export var quarter_turns: int = 0
 @export var enabled: bool = true
-@export_range(0, 100) var condition: float = 100.0
+@export_range(0, 1) var condition: float = 1.0
+@export var hp: float = 100.0
+@export var current_recipe: String = ""
+@export var mode: String = "production"
+var staff_assigned: Array = []
+var inventory_buffers: Dictionary = {}
+var stats: Dictionary = {}
 var progress: float = 0.0
 var batches: int = 0
 var status: String = "Unstaffed"
 
 func footprint() -> Vector2i:
-	var size: Vector2i = Definitions.BUILDINGS[kind].size
+	var type := DataSchema.normalize("building_type", Definitions.BUILDING_TYPES.get(kind))
+	var size := DataSchema.vector2i_value(type.footprint, Vector2i.ONE)
 	return Vector2i(size.y, size.x) if quarter_turns % 2 != 0 else size
 
 func world_position() -> Vector3:
@@ -23,6 +30,7 @@ func world_position() -> Vector3:
 
 func entrance_tile() -> Vector2i:
 	var size := footprint()
+	if kind == "bridge": return tile + (Vector2i(0, size.y / 2) if quarter_turns % 2 == 0 else Vector2i(size.x / 2, 0))
 	match quarter_turns % 4:
 		0: return tile + Vector2i(size.x / 2, size.y)
 		1: return tile + Vector2i(size.x, size.y / 2)
@@ -32,17 +40,38 @@ func entrance_tile() -> Vector2i:
 func to_dict() -> Dictionary:
 	return {"id": id, "kind": kind, "name": display_name, "tile": [tile.x, tile.y],
 		"rotation": quarter_turns, "enabled": enabled, "condition": condition,
+		"schema_version": DataSchema.VERSION, "building_type": kind, "position": [tile.x, tile.y],
+		"hp": hp, "current_recipe": current_recipe, "mode": mode,
+		"staff_assigned": staff_assigned, "inventory_buffers": inventory_buffers, "stats": stats,
 		"progress": progress, "batches": batches}
 
-static func from_dict(d: Dictionary) -> BuildingData:
+func pollution_cell() -> Vector2i:
+	return tile
+
+func accident_multiplier() -> float:
+	return 1.0 + (1.0 - clampf(condition, 0.0, 1.0))
+
+static func from_dict(source: Variant) -> BuildingData:
+	var d := DataSchema.dictionary(source)
 	var b := BuildingData.new()
-	b.id = int(d.id)
-	b.kind = str(d.kind)
-	b.display_name = str(d.name)
-	b.tile = Vector2i(int(d.tile[0]), int(d.tile[1]))
-	b.quarter_turns = posmod(int(d.rotation), 4)
-	b.enabled = bool(d.enabled)
-	b.condition = clampf(float(d.condition), 0, 100)
-	b.progress = maxf(0, float(d.get("progress", 0)))
-	b.batches = maxi(0, int(d.get("batches", 0)))
+	var record := DataSchema.normalize("building_instance", d)
+	b.id = record.id
+	b.kind = DataSchema.string_value(d.get("building_type"), DataSchema.string_value(d.get("kind"), "tent"))
+	if not Definitions.BUILDING_TYPES.has(b.kind): b.kind = "tent"
+	b.display_name = DataSchema.string_value(d.get("name"), Definitions.BUILDINGS[b.kind].name)
+	b.tile = DataSchema.vector2i_value(d.get("position", d.get("tile")))
+	b.quarter_turns = posmod(record.rotation, 4)
+	b.enabled = d.get("enabled") != false
+	var saved_condition := DataSchema.number(d.get("condition"), 1.0)
+	var default_version := 2 if d.has("building_type") else 1
+	if DataSchema.number(d.get("schema_version"), default_version) < 2 and d.get("condition") != null: saved_condition /= 100.0
+	b.condition = clampf(saved_condition, 0, 1)
+	b.hp = clampf(record.hp, 0, DataSchema.normalize("building_type", Definitions.BUILDING_TYPES[b.kind]).max_hp)
+	b.current_recipe = record.current_recipe
+	b.mode = record.mode
+	b.staff_assigned = record.staff_assigned
+	b.inventory_buffers = record.inventory_buffers
+	b.stats = record.stats
+	b.progress = maxf(0, DataSchema.number(d.get("progress")))
+	b.batches = maxi(0, int(DataSchema.number(d.get("batches"))))
 	return b

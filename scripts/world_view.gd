@@ -6,10 +6,16 @@ var state: WorldState
 var people_nodes: Dictionary = {}
 var building_nodes: Dictionary = {}
 var resource_nodes: Dictionary = {}
+var ground_good_nodes: Dictionary = {}
 var selection: Node3D
 var preview: Node3D
 var path_display: MeshInstance3D
 var buildings_root: Node3D
+var sunlight: DirectionalLight3D
+var environment_settings: Environment
+var daylight: float = 1.0
+const MapLayer = preload("res://scenes/map_layer.tscn")
+var map_layer: Node3D
 
 func material(color: Color, unshaded: bool = false) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -42,6 +48,19 @@ func cylinder(parent: Node3D, radius: float, height: float, pos: Vector3, color:
 	parent.add_child(instance)
 	return instance
 
+func sphere(parent: Node3D, radius: float, pos: Vector3, color: Color) -> MeshInstance3D:
+	var instance := MeshInstance3D.new()
+	var mesh := SphereMesh.new()
+	mesh.radius = radius
+	mesh.height = radius * 2.0
+	mesh.radial_segments = 8
+	mesh.rings = 4
+	instance.mesh = mesh
+	instance.material_override = material(color)
+	instance.position = pos
+	parent.add_child(instance)
+	return instance
+
 func _collider(parent: Node3D, size: Vector3, pos: Vector3, category: String, id: int) -> void:
 	var body := StaticBody3D.new()
 	body.set_meta("category", category)
@@ -58,6 +77,7 @@ func build(model: WorldState) -> void:
 	state = model
 	var environment := WorldEnvironment.new()
 	var settings := Environment.new()
+	environment_settings = settings
 	settings.background_mode = Environment.BG_COLOR
 	settings.background_color = Color("8ea5a4")
 	settings.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -66,51 +86,36 @@ func build(model: WorldState) -> void:
 	settings.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	environment.environment = settings
 	add_child(environment)
-	var sunlight := DirectionalLight3D.new()
+	sunlight = DirectionalLight3D.new()
 	sunlight.rotation_degrees = Vector3(-52, -28, 0)
 	sunlight.light_color = Color("fff0ce")
 	sunlight.light_energy = 0.65
 	sunlight.shadow_enabled = true
 	sunlight.directional_shadow_max_distance = 230
 	add_child(sunlight)
-	var ground := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(200, 200)
-	ground.mesh = plane
-	ground.position = Vector3(100, -0.04, 100)
-	var ground_material := ShaderMaterial.new()
-	ground_material.shader = load("res://shaders/ground.gdshader")
-	ground.material_override = ground_material
-	add_child(ground)
-	box(self, Vector3(201, 1.5, 201), Vector3(100, -0.9, 100), Color("5e624c"))
-	var water_mesh := BoxMesh.new()
-	water_mesh.size = Vector3(2, 0.1, 2)
-	var water := MultiMeshInstance3D.new()
-	water.multimesh = MultiMesh.new()
-	water.multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	water.multimesh.mesh = water_mesh
-	water.multimesh.instance_count = state.water_tiles.size()
-	water.material_override = material(Color("629a9b"))
-	var index: int = 0
-	for tile in state.water_tiles:
-		water.multimesh.set_instance_transform(index, Transform3D(Basis.IDENTITY, Definitions.tile_center(tile) + Vector3(0, 0.015, 0)))
-		index += 1
-	add_child(water)
+	map_layer = MapLayer.instantiate()
+	add_child(map_layer)
+	map_layer.get_node("Terrain").build(state)
 	for r in state.resources:
 		var node := _resource_visual(r)
 		resource_nodes[r.id] = node
+	for pile in state.ground_goods:
+		_add_ground_goods(pile)
 	for s in state.settlers:
 		var node := Node3D.new()
-		node.position = s.position
+		node.position = s.position + Vector3.UP * state.walking_surface_height(s.position)
+		node.name = "Settler_%d" % s.id
 		add_child(node)
 		var color: Color = Definitions.SETTLER_COLORS[posmod(s.id - 1, 5)]
-		box(node, Vector3(0.55, 1.8, 0.45), Vector3(0, 0.9, 0), color)
-		box(node, Vector3(0.57, 0.12, 0.47), Vector3(0, 1.6, 0), color.darkened(0.2))
-		var parcel := box(node, Vector3(0.4, 0.4, 0.4), Vector3(0, 0.7, -0.45), Color("94805b"))
-		parcel.name = "Parcel"
+		_settler_rig(node, color)
+		var carry_visual := Node3D.new()
+		carry_visual.name = "CarryVisual"
+		carry_visual.position = Vector3(0, 0.85, -0.48)
+		node.add_child(carry_visual)
 		_collider(node, Vector3(0.8, 2.0, 0.8), Vector3(0, 1, 0), "settler", s.id)
 		people_nodes[s.id] = node
 	buildings_root = Node3D.new()
+	buildings_root.name = "Buildings"
 	add_child(buildings_root)
 	refresh_buildings()
 	var stockpile := Node3D.new()
@@ -120,7 +125,7 @@ func build(model: WorldState) -> void:
 	for i in range(3):
 		box(stockpile, Vector3(0.6, 0.5 + i * 0.15, 0.7), Vector3((i - 1) * 0.5, 0.3, 0), Color("b09263"))
 	var depot_label := Label3D.new()
-	depot_label.text = "STOCKPILE"
+	depot_label.text = "STARTING SUPPLIES"
 	depot_label.font_size = 32
 	depot_label.pixel_size = 0.025
 	depot_label.position = Vector3(0, 2.5, 0)
@@ -136,17 +141,117 @@ func build(model: WorldState) -> void:
 	path_display.material_override = material(Color("eed399"), true)
 	add_child(path_display)
 
+func _is_food(good: String) -> bool:
+	return Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags"))
+
+func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: float = 1.0) -> void:
+	if good == "wood":
+		for i in range(mini(3, amount)):
+			var log := cylinder(parent, 0.09 * scale_factor, 0.62 * scale_factor, Vector3(0, i * 0.15, 0), Color("714a2d"))
+			log.rotation.z = PI * 0.5
+	elif _is_food(good):
+		for i in range(5):
+			var x := (i % 3 - 1) * 0.15 * scale_factor
+			var y := (0.12 if i < 3 else 0.3) * scale_factor
+			var z := (0.06 if i % 2 == 0 else -0.06) * scale_factor
+			sphere(parent, 0.11 * scale_factor, Vector3(x, y, z), Color("b9473f"))
+	elif good == "water":
+		cylinder(parent, 0.27 * scale_factor, 0.45 * scale_factor, Vector3(0, 0.23 * scale_factor, 0), Color("765136"))
+		cylinder(parent, 0.225 * scale_factor, 0.025 * scale_factor, Vector3(0, 0.465 * scale_factor, 0), Color("49c9d6"))
+		var rim := TorusMesh.new()
+		rim.inner_radius = 0.22 * scale_factor
+		rim.outer_radius = 0.29 * scale_factor
+		rim.rings = 8
+		rim.ring_segments = 4
+		var rim_instance := MeshInstance3D.new()
+		rim_instance.mesh = rim
+		rim_instance.material_override = material(Color("765136"))
+		rim_instance.position.y = 0.48 * scale_factor
+		parent.add_child(rim_instance)
+	elif good in ["coal", "clay"]:
+		for i in range(mini(amount, 3)):
+			sphere(parent, 0.14 * scale_factor, Vector3((i - 1) * 0.2, 0.15, 0) * scale_factor, Color("393936") if good == "coal" else Color("b99165"))
+	elif good == "wild_game":
+		box(parent, Vector3(0.55, 0.25, 0.3) * scale_factor, Vector3(0, 0.18, 0), Color("8c5140"))
+
+func _update_carried_goods(node: Node3D, s: SettlerData) -> void:
+	var visual: Node3D = node.get_node("CarryVisual")
+	var signature := "%s:%d" % [s.carried_good, s.carried_amount]
+	if visual.get_meta("signature", "") == signature: return
+	visual.set_meta("signature", signature)
+	for child in visual.get_children():
+		visual.remove_child(child)
+		child.queue_free()
+	visual.visible = s.carried_amount > 0 and s.can_carry(s.carried_good)
+	if visual.visible: _goods_visual(visual, s.carried_good, s.carried_amount, 0.8)
+
+func _add_ground_goods(pile: Dictionary) -> void:
+	var node := Node3D.new()
+	node.name = "GroundGoods%d" % pile.id
+	node.position = Definitions.tile_center(pile.cell) + Vector3(0, 0.05, 0)
+	add_child(node)
+	_goods_visual(node, pile.good, int(pile.quantity), 1.35)
+	var label := Label3D.new()
+	label.text = "%s × %d" % [str(pile.good).capitalize(), int(pile.quantity)]
+	label.position.y = 1.2
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.font_size = 24
+	label.pixel_size = 0.022
+	label.modulate = Color("fff0cc")
+	node.add_child(label)
+	ground_good_nodes[pile.id] = node
+
+func _pivot(parent: Node3D, label: String, position: Vector3) -> Node3D:
+	var pivot := Node3D.new()
+	pivot.name = label
+	pivot.position = position
+	parent.add_child(pivot)
+	return pivot
+
+func _settler_rig(node: Node3D, color: Color) -> void:
+	var skin := Color("c39978")
+	box(node, Vector3(0.48, 0.16, 0.32), Vector3(0, 0.77, 0), color.darkened(0.2))
+	var waist := _pivot(node, "Waist", Vector3(0, 0.79, 0))
+	box(waist, Vector3(0.5, 0.6, 0.34), Vector3(0, 0.3, 0), color)
+	var head := box(waist, Vector3(0.39, 0.4, 0.37), Vector3(0, 0.83, 0), skin)
+	head.name = "Head"
+	box(head, Vector3(0.41, 0.1, 0.39), Vector3(0, 0.17, 0), color.darkened(0.55))
+	for side in [-1, 1]:
+		box(head, Vector3(0.045, 0.045, 0.025), Vector3(side * 0.09, 0.025, -0.19), Color("343b34"))
+		var label := "Left" if side == -1 else "Right"
+		var arm := _pivot(waist, label + "Arm", Vector3(side * 0.36, 0.51, 0))
+		box(arm, Vector3(0.17, 0.48, 0.2), Vector3(0, -0.24, 0), color)
+		var hand := box(arm, Vector3(0.18, 0.16, 0.21), Vector3(0, -0.56, 0), skin)
+		hand.name = "Hand"
+		var leg := _pivot(node, label + "Leg", Vector3(side * 0.145, 0.76, 0))
+		box(leg, Vector3(0.2, 0.63, 0.24), Vector3(0, -0.315, 0), color.darkened(0.3))
+		var foot := box(leg, Vector3(0.23, 0.13, 0.37), Vector3(0, -0.695, -0.065), Color("424238"))
+		foot.name = "Foot"
+
+func update_lighting(speed: float) -> void:
+	# At pause preserve the last lighting; fast-forward uses steady daylight.
+	if speed == 0: return
+	daylight = clampf(sin((state.hour_of_day() - 6.0) / 24.0 * TAU) * 1.5 + 0.15, 0, 1) if speed in [1.0, 2.0] else 1.0
+	sunlight.light_energy = lerpf(0.04, 0.65, daylight)
+	sunlight.light_color = Color("91a9ce").lerp(Color("fff0ce"), daylight)
+	environment_settings.ambient_light_energy = lerpf(0.22, 0.3, daylight)
+	environment_settings.ambient_light_color = Color("687ca4").lerp(Color("d5e2d8"), daylight)
+	environment_settings.background_color = Color("263750").lerp(Color("8ea5a4"), daylight)
+
 func _resource_visual(r: Dictionary) -> Node3D:
 	var node := Node3D.new()
-	node.position = Definitions.tile_center(r.tile)
-	node.visible = int(r.amount) > 0
-	add_child(node)
-	var color: Color = Definitions.RESOURCE_TYPES[r.kind].color
-	if r.kind == "wood":
+	node.position = Definitions.tile_center(r.cell)
+	node.visible = int(r.quantity) > 0 or r.good != "wood"
+	map_layer.get_node("Deposits").add_child(node)
+	var color: Color = Definitions.RESOURCE_TYPES[r.good].color
+	if r.good == "wood":
 		cylinder(node, 0.22, 2, Vector3(0, 1, 0), Color("685541"))
 		cylinder(node, 1.25, 3.8, Vector3(0, 3.3, 0), color, 0.08)
 		_collider(node, Vector3(1.7, 5.2, 1.7), Vector3(0, 2.6, 0), "resource", r.id)
-	elif r.kind == "hides":
+	elif _is_food(r.good):
+		_goods_visual(node, r.good, 3, 2.2)
+		_collider(node, Vector3(2, 1.5, 2), Vector3(0, 0.75, 0), "resource", r.id)
+	elif r.good == "wild_game":
 		box(node, Vector3(1.2, 0.55, 0.5), Vector3(0, 0.7, 0), color)
 		box(node, Vector3(0.35, 0.55, 0.4), Vector3(0.6, 1.1, 0), color)
 		for x in [-0.4, 0.4]:
@@ -159,9 +264,9 @@ func _resource_visual(r: Dictionary) -> Node3D:
 			var pos := Vector3((i % 2 - 0.5) * 0.8, height * 0.5, (i / 2 - 0.5) * 0.8)
 			box(node, Vector3(0.7, height, 0.7), pos, color.lightened(i * 0.04))
 		_collider(node, Vector3(2, 1, 2), Vector3(0, 0.5, 0), "resource", r.id)
-	if r.kind != "wood":
+	if r.good != "wood":
 		var label := Label3D.new()
-		label.text = Definitions.RESOURCE_TYPES[r.kind].name.to_upper()
+		label.text = Definitions.RESOURCE_TYPES[r.good].name.to_upper()
 		label.position = Vector3(0, 2, 0)
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.font_size = 30
@@ -188,6 +293,36 @@ func refresh_buildings() -> void:
 		var color: Color = Definitions.BUILDINGS[b.kind].color
 		box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
 		match b.kind:
+			"bridge":
+				for i in range(24):
+					box(visual, Vector3(0.43, 0.12, depth), Vector3(-width / 2 + (i + 0.5) * width / 24, 0.2, 0), color.lightened(0.06 if i % 2 == 0 else 0))
+				for z in [-depth * 0.46, depth * 0.46]:
+					box(visual, Vector3(width, 0.12, 0.12), Vector3(0, 1.05, z), color.darkened(0.15))
+					for x in [-width * 0.46, 0, width * 0.46]:
+						box(visual, Vector3(0.15, 1.6, 0.15), Vector3(x, 0.35, z), color.darkened(0.2))
+			"oven":
+				box(visual, Vector3(2.5, 1.5, 2.3), Vector3(0, 0.85, 0), color)
+				cylinder(visual, 1.25, 0.8, Vector3(0, 1.95, 0), color, 0.75)
+				box(visual, Vector3(1.1, 0.8, 0.1), Vector3(0, 0.95, 1.18), Color("33241e"))
+				box(visual, Vector3(0.8, 0.18, 0.12), Vector3(0, 0.62, 1.2), Color("e99942"))
+				cylinder(visual, 0.25, 1.7, Vector3(-0.7, 2.8, -0.6), color.darkened(0.15))
+			"campfire":
+				for i in range(8):
+					var angle := float(i) * TAU / 8
+					box(visual, Vector3(0.3, 0.22, 0.3), Vector3(cos(angle) * 0.67, 0.2, sin(angle) * 0.67), Color("72776c"))
+				for angle in [-0.6, 0.6]:
+					var log := box(visual, Vector3(1.1, 0.22, 0.25), Vector3(0, 0.3, 0), Color("655039"))
+					log.rotation.y = angle
+				var flame := _pivot(visual, "Flame", Vector3(0, 0.42, 0))
+				box(flame, Vector3(0.5, 0.55, 0.45), Vector3(0, 0.22, 0), Color("f38b32")).material_override = material(Color("f38b32"), true)
+				box(flame, Vector3(0.26, 0.65, 0.27), Vector3(0.07, 0.45, 0), Color("ffe497")).material_override = material(Color("ffe497"), true)
+				var glow := OmniLight3D.new()
+				glow.name = "Firelight"
+				glow.position.y = 0.8
+				glow.light_color = Color("ffac55")
+				glow.light_energy = 1.3
+				glow.omni_range = Definitions.CAMPFIRE_RADIUS
+				flame.add_child(glow)
 			"tent":
 				var mesh := PrismMesh.new()
 				mesh.size = Vector3(width - 0.4, 3.3, depth - 0.4)
@@ -216,8 +351,13 @@ func refresh_buildings() -> void:
 				cylinder(visual, 1.25, 2.8, Vector3(0, 1.5, 0), color)
 				cylinder(visual, 0.27, 3.9, Vector3(-1.5, 2, -0.5), Color("505b60"))
 				box(visual, Vector3(1, 0.6, 0.4), Vector3(0, 0.5, 1.2), Color("ba7846"))
+			"storage":
+				for x in [-width * 0.42, width * 0.42]:
+					for z in [-depth * 0.42, depth * 0.42]: box(visual, Vector3(0.3, 2.8, 0.3), Vector3(x, 1.4, z), Color("55432f"))
+				box(visual, Vector3(width, 0.28, depth), Vector3(0, 2.9, 0), color.darkened(0.1))
+				for i in range(3): box(visual, Vector3(1.1, 0.75, 0.9), Vector3((i - 1) * 1.3, 0.5, 0), color.lightened(i * 0.05))
 		var footprint := b.footprint()
-		_collider(node, Vector3(footprint.x * 2, 4, footprint.y * 2), Vector3(0, 2, 0), "building", b.id)
+		_collider(node, Vector3(footprint.x * 2, 0.3 if b.kind == "bridge" else 4.0, footprint.y * 2), Vector3(0, 0.15 if b.kind == "bridge" else 2.0, 0), "building", b.id)
 		var entrance := Definitions.tile_center(b.entrance_tile()) - node.position
 		box(node, Vector3(1.4, 0.06, 1.4), entrance + Vector3(0, 0.035, 0), Color("a49b7e"))
 		building_nodes[b.id] = node
@@ -225,14 +365,55 @@ func refresh_buildings() -> void:
 func update_people() -> void:
 	for s in state.settlers:
 		var node: Node3D = people_nodes[s.id]
-		node.position = s.position
-		node.get_node("Parcel").visible = s.carried_amount > 0
-		if not s.path.is_empty():
+		node.position = s.position + Vector3.UP * state.walking_surface_height(s.position)
+		_update_carried_goods(node, s)
+		if not s.path.is_empty() and not s.eating:
 			var direction: Vector3 = s.path[0] - s.position
 			if direction.length_squared() > 0.001:
 				node.rotation.y = atan2(-direction.x, -direction.z)
+		elif s.working:
+			var target := s.position
+			var workplace := state.get_building(s.workplace_id)
+			if workplace != null: target = workplace.world_position()
+			elif s.resource_id >= 0 and s.resource_id < state.resources.size(): target = Definitions.tile_center(state.resources[s.resource_id].cell)
+			var direction := target - s.position
+			if direction.length_squared() > 0.001: node.rotation.y = atan2(-direction.x, -direction.z)
+		_animate_settler(node, s)
 	for r in state.resources:
-		resource_nodes[r.id].visible = int(r.amount) > 0
+		resource_nodes[r.id].visible = int(r.quantity) > 0 or r.good != "wood"
+	for pile in state.ground_goods:
+		if not ground_good_nodes.has(pile.id): _add_ground_goods(pile)
+	for b in state.buildings:
+		if b.kind == "campfire" and building_nodes.has(b.id):
+			var flame: Node3D = building_nodes[b.id].find_child("Flame", true, false)
+			flame.visible = state.usable_building(b)
+			flame.scale.y = 1.0 + sin(state.elapsed * 9.0 + b.id) * 0.12
+
+func _animate_settler(node: Node3D, s: SettlerData) -> void:
+	var waist: Node3D = node.get_node("Waist")
+	var left_arm: Node3D = waist.get_node("LeftArm")
+	var right_arm: Node3D = waist.get_node("RightArm")
+	var left_leg: Node3D = node.get_node("LeftLeg")
+	var right_leg: Node3D = node.get_node("RightLeg")
+	waist.rotation.x = 0
+	left_arm.rotation.x = 0
+	right_arm.rotation.x = 0
+	left_leg.rotation.x = 0
+	right_leg.rotation.x = 0
+	if s.eating:
+		left_arm.rotation.x = 1.9
+		right_arm.rotation.x = 1.9
+	elif not s.path.is_empty():
+		var swing := sin(s.animation_distance * TAU / 0.8) * 0.55
+		left_leg.rotation.x = swing
+		right_arm.rotation.x = swing
+		right_leg.rotation.x = -swing
+		left_arm.rotation.x = -swing
+	elif s.working:
+		var reach := sin(s.work_animation_time * TAU * 1.5) * 0.22
+		waist.rotation.x = -0.25
+		left_arm.rotation.x = 1.05 + reach
+		right_arm.rotation.x = 1.05 - reach
 
 func outline(root: Node3D, size: Vector2, color: Color) -> void:
 	for child in root.get_children():

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "chlor_alkali_membrane",
+    "display_name": "Chlor-alkali (membrane cell)",
+    "product_family": "caustic_soda",
+    "tags": ["chemical", "electro"],
+    "produces": [
+      {"good_id": "caustic_soda", "qty": 1.13, "grade": 2},
+      {"good_id": "chlorine",     "qty": 1.0,  "grade": 2},
+      {"good_id": "hydrogen",     "qty": 0.028,"grade": 1}
+    ],
+    "consumes": [
+      {"good_id": "halite",      "qty": 1.7, "min_grade": 1},
+      {"good_id": "fresh_water", "qty": 4.0, "min_grade": 2}
+    ],
+    "emits": [
+      {"good_id": "brine_sludge", "qty": 0.03, "field": "solid_store"},
+      {"good_id": "waste_water",  "qty": 3.0,  "field": "surface_water"}
+    ],
+    "capital": [
+      {"good_id": "electrolyzer_cell", "qty": 1, "min_grade": 2, "runs_per_unit": 5000},
+      {"good_id": "titanium_anode",    "qty": 1, "min_grade": 1, "runs_per_unit": 20000}
+    ],
+    "energy": {"electricity": 2.5},
+    "duration_ticks": 10,
+    "requires": [
+      {"capability": "vessel",    "min_level": 2, "lining": "inert"},
+      {"capability": "electrode", "min_level": 2},
+      {"capability": "exhaust",   "min_level": 1}
+    ],
+    "tooling_min_grade": 1,
+    "labour": [
+      {"role": "technician", "count": 2, "domain": "chemistry", "min_skill": 2},
+      {"role": "labourer",   "count": 3}
+    ],
+    "knowledge_cost": {"chemistry": 60, "electrical": 25},
+    "remembered": false,
+    "research_yield": {"chemistry": 0.4, "electrical": 0.1},
+    "practice_yield": {"chemistry": 0.05},
+    "adjacent_recipes": ["chlor_alkali_diaphragm", "hydrochloric_acid_burner"],
+    "sample_discount": 0.5
+  },
+  {
+    "id": "charcoal_clamp",
+    "display_name": "Charcoal clamp",
+    "product_family": "charcoal",
+    "tags": ["fuel", "survival"],
+    "produces": [
+      {"good_id": "charcoal", "qty": 0.25, "grade": 1}
+    ],
+    "consumes": [
+      {"good_id": "softwood_timber", "qty": 1.0, "min_grade": 1}
+    ],
+    "emits": [
+      {"good_id": "co2",          "qty": 0.6,  "field": "air"},
+      {"good_id": "particulates", "qty": 0.05, "field": "air"}
+    ],
+    "capital": [],
+    "energy": {},
+    "duration_ticks": 40,
+    "requires": [
+      {"capability": "heat", "min_level": 1}
+    ],
+    "tooling_min_grade": 0,
+    "labour": [
+      {"role": "labourer", "count": 1, "domain": "foraging", "min_skill": 1}
+    ],
+    "knowledge_cost": {},
+    "remembered": true,
+    "remembered_yield": 0.7,
+    "learning_runs": 30,
+    "research_yield": {"metallurgy": 0.05},
+    "practice_yield": {"metallurgy": 0.02},
+    "adjacent_recipes": ["charcoal_retort"],
+    "sample_discount": 0.5
+  },
+  {
+    "id": "pig_iron_bloomery",
+    "display_name": "Bloomery iron",
+    "product_family": "pig_iron",
+    "tags": ["metallurgy", "survival"],
+    "produces": [
+      {"good_id": "pig_iron", "qty": 0.3, "grade": 1}
+    ],
+    "consumes": [
+      {"good_id": "hematite", "qty": 1.0, "min_grade": 1},
+      {"good_id": "charcoal", "qty": 0.8, "min_grade": 1},
+      {"good_id": "limestone","qty": 0.1, "min_grade": 1, "optional": true, "optional_penalty": 0.7}
+    ],
+    "emits": [
+      {"good_id": "slag", "qty": 0.6, "field": "solid_store"},
+      {"good_id": "co2",  "qty": 1.8, "field": "air"}
+    ],
+    "capital": [
+      {"good_id": "firebrick", "qty": 20, "min_grade": 1, "runs_per_unit": 50}
+    ],
+    "energy": {},
+    "duration_ticks": 30,
+    "requires": [
+      {"capability": "heat",    "min_level": 2, "lining": "refractory"},
+      {"capability": "exhaust", "min_level": 1},
+      {"capability": "pressure","min_level": 1}
+    ],
+    "tooling_min_grade": 1,
+    "labour": [
+      {"role": "technician", "count": 1, "domain": "metallurgy", "min_skill": 2},
+      {"role": "labourer",   "count": 2}
+    ],
+    "knowledge_cost": {"metallurgy": 15},
+    "remembered": false,
+    "research_yield": {"metallurgy": 0.3},
+    "practice_yield": {"metallurgy": 0.05},
+    "adjacent_recipes": ["pig_iron_blast_furnace", "wrought_iron_finery"],
+    "sample_discount": 0.4
+  }
+]
