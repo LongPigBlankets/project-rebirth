@@ -42,10 +42,29 @@ func _run() -> void:
 	check(not app.founders_panel.is_ancestor_of(app.stock_label), "Resources are removed from the founders panel")
 	check(not tree_contains_text(app.inspector, "PROTOTYPE RULES"), "Prototype rules block is removed")
 	await capture("01-overview")
+	app.food_button.pressed.emit()
+	await process_frame
+	check(app.food_popup.visible and "cooked mushrooms" in app.food_breakdown.text.to_lower(),"Food button exposes distinct raw and cooked foods")
+	await capture("16-food-breakdown")
+	app.food_popup.hide()
 	var original_camera_target: Vector3 = app.camera_target
 	var original_zoom: float = app.distance
 	app.roster.buttons[app.state.settlers[0].id].pressed.emit()
 	check(app.selected_kind == "settler" and app.selected_id == app.state.settlers[0].id and app.view.selection.visible, "Accordion entry selects the actual world settler")
+	var needs_person: SettlerData=app.state.settlers[0]
+	needs_person.food_seconds=8640
+	needs_person.water_seconds=2160
+	needs_person.sleep_seconds=8640
+	app.state.Needs.advance(app.state,needs_person,0)
+	app._refresh_summary()
+	app._refresh_live_details()
+	check("Hungry 1" in app.metrics.text and "Thirsty 1" in app.metrics.text and "Tired 1" in app.metrics.text and "Afraid 0" in app.metrics.text,"Top counts reflect need thresholds")
+	check(is_equal_approx(app.component_sliders.food.value,0.1) and not app.component_sliders.food.editable,"Need meters reflect live timers")
+	await capture("19-settler-needs")
+	needs_person.food_seconds=86400
+	needs_person.water_seconds=21600
+	needs_person.sleep_seconds=86400
+	app.state.Needs.advance(app.state,needs_person,0)
 	app.roster.toggle.pressed.emit()
 	check(not app.roster.entries.get_parent().visible, "Settlers accordion collapses")
 	app.roster.toggle.pressed.emit()
@@ -101,16 +120,16 @@ func _run() -> void:
 						break
 				if found: break
 			check(found, "A valid pump site exists near the pond")
-		if record[0] == "storage":
+		if record[0] in ["storage","boiler"]:
 			var found: bool = false
 			for y in range(35, 65):
 				for x in range(35, 75):
-					if app.state.placement_error("storage", Vector2i(x, y), 0).is_empty():
+					if app.state.placement_error(record[0], Vector2i(x, y), 0).is_empty():
 						record[1] = Vector2i(x, y)
 						found = true
 						break
 				if found: break
-			check(found, "A valid storage site exists")
+			check(found, "A valid "+record[0]+" site exists with clear entry and worker areas")
 		app._begin_build(record[0])
 		var count: int = app.state.buildings.size()
 		app._place_at(app.camera.unproject_position(Definitions.tile_center(record[1])))
@@ -126,7 +145,7 @@ func _run() -> void:
 	first.carried_amount = 1
 	app.view.update_people()
 	app._refresh_live_details()
-	check(app.live_details.text.contains("0.30 m/game-s"), "Inspector displays in-game movement speed")
+	check(app.live_details.text.contains("0.04 m/game-s"), "Inspector displays loaded in-game movement speed")
 	await capture("02-settler-inspector")
 	var kiln: BuildingData
 	for building in app.state.buildings:
@@ -190,7 +209,7 @@ func _run() -> void:
 	await _test_graph_and_research()
 	await _test_oven_and_bridge()
 	check(DebugLog.sink.pending.is_empty() and not DebugLog.tail().contains("engine_error"), "No engine errors during rendering")
-	print("RENDER_TEST: %d failures; 15 screenshots captured" % failures)
+	print("RENDER_TEST: %d failures; 17 screenshots captured" % failures)
 	quit(1 if failures > 0 else 0)
 
 func _test_oven_and_bridge() -> void:
@@ -341,7 +360,7 @@ func _test_rig_and_lighting() -> void:
 	app.state.drop_goods("berries", 3, fire.tile + Vector2i(0, -2))
 	app.state.drop_goods("water", 3, fire.tile + Vector2i(2, 0))
 	app.view.update_people()
-	check(app.view.ground_good_nodes.size() == 3, "Wood, food and water ground piles render")
+	check(app.view.ground_good_nodes.size() == app.state.ground_goods.size(), "Wood, food, water and the NW cache render")
 	# Stage a close view showing a walking pose beside a working pose.
 	s.position = fire.world_position() + Vector3(-1.8, 0, 2.3)
 	s.carried_amount = 0

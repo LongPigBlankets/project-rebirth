@@ -3,6 +3,12 @@ extends RefCounted
 const MapGenerator = preload("res://scripts/map_generator.gd")
 const Research = preload("res://scripts/research.gd")
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
+const Priorities = preload("res://scripts/settler_priorities.gd")
+const Movement = preload("res://scripts/settler_movement.gd")
+const Needs = preload("res://scripts/settler_needs.gd")
+const Water = preload("res://scripts/water_access.gd")
+const Access = preload("res://scripts/site_access.gd")
+var river_banks: Array[Vector2i]=[]
 var research := Research.new()
 ## Pure simulation model: no camera, meshes or Control nodes.
 
@@ -42,6 +48,8 @@ func create_map() -> void:
 		settler.id = next_id
 		next_id += 1
 		settler.display_name = names[i]
+		if i==0: settler.skills.mechanical=1
+		if i==1: settler.skills.exploration=1
 		settler.position = Definitions.tile_center(Vector2i(47 + i % 5, 48 + i / 5))
 		settler.home_cell = depot
 		for recipe_id in Definitions.RECIPES:
@@ -59,6 +67,8 @@ func _add_resource(kind: String, tile: Vector2i, amount: int) -> void:
 	deposit.cell = tile
 	deposit.regen_rate = Definitions.DEPOSIT_REGEN_PER_DAY.get(kind, 0.0)
 	deposit.renewable = deposit.regen_rate > 0
+	deposit.capacity = 200.0 if kind=="fish" else 0.0
+	if kind == "fish": deposit.site_type = "pond"
 	resources.append(deposit)
 
 func get_cell(tile: Vector2i) -> Dictionary:
@@ -84,6 +94,7 @@ func knowledge_domain(id: String) -> Dictionary:
 	return domain
 
 func rebuild_navigation() -> void:
+	Water.rebuild_banks(self)
 	navigation.update()
 	# update() does not clear points unless dirty; explicitly clear occupied cells.
 	navigation.fill_solid_region(navigation.region, false)
@@ -136,6 +147,9 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 		if b.id != ignore_id:
 			if rect.intersects(Rect2i(b.tile, b.footprint())) or rect.has_point(b.entrance_tile()):
 				return "A building or its entrance occupies this space."
+			if b.kind!="bridge":
+				for access in b.entry_tiles()+b.work_tiles():
+					if rect.has_point(access): return "Keep building entry areas and worker slots clear."
 	for s in settlers:
 		if rect.has_point(Definitions.world_tile(s.position)):
 			return "A settler is standing in the footprint."
@@ -151,6 +165,15 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	for b in buildings:
 		if b.id != ignore_id and Rect2i(b.tile, b.footprint()).has_point(entrance):
 			return "A building blocks the entrance."
+	if kind!="bridge":
+		for access in candidate.entry_tiles()+candidate.work_tiles():
+			if not navigation.is_in_boundsv(access) or water_tiles.has(access): return "Entry areas and worker slots need clear land."
+			for resource in resources:
+				if resource.cell==access and (resource.quantity>0 or resource.renewable): return "Clear resources from the entry area and worker slots."
+			for existing in buildings:
+				if existing.id==ignore_id: continue
+				if Rect2i(existing.tile,existing.footprint()).has_point(access): return "A building blocks the entry area or worker slots."
+				if existing.kind!="bridge" and access in existing.entry_tiles()+existing.work_tiles(): return "Building access areas must not overlap."
 	if kind == "pump":
 		var near_water: bool = false
 		for water in water_tiles:
@@ -191,7 +214,13 @@ func relocate_building(b: BuildingData, tile: Vector2i, rotation: int) -> String
 	_replan_paths()
 	for s in settlers:
 		if s.workplace_id == b.id or s.resting_building_id == b.id:
-			command_move(s, b.entrance_tile(), false)
+			if s.inside_building==b.id: continue
+			if s.workplace_id==b.id:
+				var slot:=Access.available(self,s,b.work_tiles())
+				if slot!=Vector2i(-1,-1):
+					s.work_tile=slot
+					command_move(s,slot,false)
+			else: command_move(s,b.entrance_tile(),false)
 	DebugLog.write("INFO", "building_relocated", b.to_dict(), elapsed)
 	return ""
 
@@ -205,6 +234,7 @@ func _replan_paths() -> void:
 				DebugLog.write("WARN", "route_blocked", {"settler": s.id, "destination": str(destination)}, elapsed)
 
 func command_move(s: SettlerData, tile: Vector2i, clear_job: bool = true) -> bool:
+	if s.inside_building>=0 and not Access.exit_tent(self,s): return false
 	if not walkable(tile):
 		if clear_job: DebugLog.write("WARN", "move_rejected", {"settler": s.id, "tile": str(tile), "reason": "blocked"}, elapsed)
 		return false
@@ -216,6 +246,17 @@ func command_move(s: SettlerData, tile: Vector2i, clear_job: bool = true) -> boo
 		if clear_job: DebugLog.write("WARN", "move_rejected", {"settler": s.id, "tile": str(tile), "reason": "unreachable"}, elapsed)
 		return false
 	if clear_job:
+		s.work_tile=Vector2i(-1,-1)
+		s.resource_id=-1
+		s.hold_seconds=21600
+		s.hold_arrived=false
+		s.hold_target=tile
+		s.need_task=""
+		s.suspended_task={}
+		s.eating=false
+		s.manual_wait = false
+		s.loose_target = -1
+		s.auto_task = ""
 		s.job = "Idle"
 		s.workplace_id = -1
 		s.resting_building_id = -1
@@ -233,9 +274,18 @@ func command_move(s: SettlerData, tile: Vector2i, clear_job: bool = true) -> boo
 	return true
 
 func teleport(s: SettlerData, position: Vector3) -> bool:
-	if not walkable(Definitions.world_tile(position)):
+	if not Movement.clear_position(self,s,position):
 		return false
 	s.position = Vector3(position.x, 0, position.z)
+	s.inside_building=-1
+	s.hold_seconds=0
+	s.work_tile=Vector2i(-1,-1)
+	s.need_task=""
+	s.suspended_task={}
+	s.eating=false
+	s.manual_wait=false
+	s.loose_target=-1
+	s.auto_task=""
 	s.path.clear()
 	s.workplace_id = -1
 	s.resting_building_id = -1
@@ -248,9 +298,26 @@ func teleport(s: SettlerData, position: Vector3) -> bool:
 	return true
 
 func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
+	if s.inside_building>=0 and not Access.exit_tent(self,s): return false
 	apply_research()
 	if Definitions.RESOURCE_TYPES.has(job) and not s.can_carry(job): return false
 	var b := get_building(workplace_id)
+	if b!=null and b.kind=="storage" and s.carried_amount>0 and usable_building(b):
+		if not command_move(s,b.entrance_tile(),false): return false
+		s.job="Haul"
+		s.work_tile=Vector2i(-1,-1)
+		s.resource_id=-1
+		s.hold_seconds=0
+		s.need_task=""
+		s.suspended_task={}
+		s.eating=false
+		s.workplace_id=b.id
+		s.resting_building_id=-1
+		s.loose_target=-1
+		s.manual_wait=false
+		s.auto_task=""
+		s.working=false
+		return true
 	if job == "Rest" or (b != null and b.kind in ["tent", "campfire"]):
 		return assign_rest(s, b)
 	if workplace_id >= 0:
@@ -262,11 +329,21 @@ func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
 				count += 1
 		if count >= Definitions.worker_slots(b.kind, b.current_recipe):
 			return false
-		if not command_move(s, b.entrance_tile(), false):
+		var slot:=Access.available(self,s,b.work_tiles())
+		if slot==Vector2i(-1,-1) or not command_move(s, slot, false):
 			return false
+		s.work_tile=slot
 	else:
 		s.path.clear()
 	s.job = job
+	s.hold_seconds=0
+	if workplace_id<0: s.work_tile=Vector2i(-1,-1)
+	s.need_task=""
+	s.suspended_task={}
+	s.eating=false
+	s.manual_wait = false
+	s.loose_target = -1
+	s.auto_task = ""
 	s.workplace_id = workplace_id
 	s.resting_building_id = -1
 	s.working = false
@@ -275,6 +352,10 @@ func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
 	s.task_progress = 0
 	s.preferred_resource_id = -1
 	DebugLog.write("INFO", "job_assigned", {"settler": s.id, "job": job, "workplace": workplace_id}, elapsed)
+	if job in ["scrap","broken_glass"] and not s.basic_tool:
+		Needs.interrupt(self,s,"tool")
+	elif job not in ["Idle","Rest"] and needs_enabled and s.bottle!="bottled_water" and (stock.bottled_water>=1 or (Water.total_stored(self)>=1 and (stock.bottles>=1 or s.bottle=="bottles"))):
+		Needs.interrupt(self,s,"provision")
 	return true
 
 func assign_rest(s: SettlerData, building: BuildingData) -> bool:
@@ -282,6 +363,14 @@ func assign_rest(s: SettlerData, building: BuildingData) -> bool:
 	if not usable_building(building): return false
 	if not command_move(s, building.entrance_tile(), false): return false
 	s.job = "Rest"
+	s.hold_seconds=0
+	s.work_tile=Vector2i(-1,-1)
+	s.need_task=""
+	s.suspended_task={}
+	s.eating=false
+	s.manual_wait = false
+	s.loose_target = -1
+	s.auto_task = ""
 	s.resting_building_id = building.id
 	s.workplace_id = -1
 	s.working = false
@@ -294,10 +383,15 @@ func usable_building(building: BuildingData) -> bool:
 	return building != null and building.enabled and building.condition > 0 and building.hp > 0
 
 func at_building(s: SettlerData, building: BuildingData) -> bool:
-	return usable_building(building) and s.path.is_empty() and s.position.distance_to(Definitions.tile_center(building.entrance_tile())) < 0.2
+	if not usable_building(building): return false
+	if s.inside_building==building.id: return true
+	var tiles: Array[Vector2i]=building.work_tiles() if s.job=="Work" else building.entry_tiles()
+	for tile in tiles:
+		if s.path.is_empty() and s.position.distance_to(Definitions.tile_center(tile))<1.2: return true
+	return false
 
 func is_warm(s: SettlerData) -> bool:
-	var indoor_id := s.workplace_id if s.job == "Work" else (s.resting_building_id if s.job == "Rest" else -1)
+	var indoor_id := s.workplace_id if s.job == "Work" else (s.resting_building_id if s.job == "Rest" or s.need_task=="sleep" else -1)
 	var indoor := get_building(indoor_id)
 	if indoor != null and indoor.kind != "campfire" and at_building(s, indoor): return true
 	for building in buildings:
@@ -338,14 +432,21 @@ func food_total() -> float:
 
 func set_recipe(building: BuildingData, recipe_id: String) -> bool:
 	var recipe := Definitions.recipe_for(building.kind, recipe_id)
+	if not recipe_unlocked(recipe_id): return false
 	if recipe.placeholder or (building.kind == "oven" and not research.unlocked("oven")): return false
 	if building.current_recipe != recipe_id:
 		building.current_recipe = recipe_id
 		building.progress = 0.0
 	return true
 
+func recipe_unlocked(id: String) -> bool:
+	if id == "melt_glass": return research.unlocked("glass_melting")
+	if id == "smelt_scrap": return research.unlocked("scrap_smelting")
+	return true
+
 func _begin_tick() -> void:
 	apply_research()
+	Access.discover(self)
 	for bridge in buildings:
 		if bridge.kind == "bridge" and bridge.stats.get("navigation_open") != usable_building(bridge):
 			rebuild_navigation()
@@ -353,55 +454,102 @@ func _begin_tick() -> void:
 			break
 	var day := day_index()
 	var start := (day * 7) % maxi(1, settlers.size())
-	var foods := []
-	for good in Definitions.GOODS:
-		if "food" in DataSchema.array(DataSchema.dictionary(Definitions.GOODS[good]).get("tags")): foods.append(good)
-	foods.sort_custom(func(a: String, b: String) -> bool: return a.begins_with("cooked_") and not b.begins_with("cooked_"))
 	for i in range(settlers.size()):
 		var s := settlers[(start + i) % settlers.size()]
-		s.eating = needs_enabled and s.eating_until > elapsed + 0.0000001
+		Needs.begin(self,s)
 		if not needs_enabled: continue
 		if s.needs_day != day:
 			s.health_components.warmth = 1.0 if s.needs_day >= 0 and s.warmth_seconds >= Definitions.DAY_SECONDS * 0.5 - 0.000001 else 0.0
 			s.warmth_seconds = 0
 			s.needs_day = day
-		if s.last_eaten_day != day:
-			s.food_access = 0
-			s.health_components.food = 0.0
-			s.starving = true
-			for good in foods:
-				if DataSchema.number(stock.get(good)) >= 1:
-					stock[good] = DataSchema.number(stock.get(good)) - 1.0
-					s.last_eaten_day = day
-					s.starving = false
-					s.food_access = 1
-					s.health_components.food = 1.0
-					s.eating_until = elapsed + Definitions.EAT_DURATION
-					s.eating = true
-					DebugLog.write("INFO", "daily_meal", {"settler": s.id, "day": day + 1, "good": good}, elapsed)
-					break
-		if s.eating:
-			s.working = false
-			s.activity = "Eating"
-		elif s.job == "Idle" and s.path.is_empty():
-			_find_rest(s)
+	for s in settlers:
+		Priorities.update(self,s)
+
+func assign_pickup(s: SettlerData, id: int, manual: bool = true) -> bool:
+	apply_research()
+	if id<0 or id>=ground_goods.size(): return false
+	var pile := ground_goods[id]
+	if pile.quantity<1 or not s.can_carry(pile.good): return false
+	if s.carried_amount>0 and (s.carried_good!=pile.good or s.carried_amount>=s.carry_capacity(pile.good)): return false
+	if not command_move(s,pile.cell,false): return false
+	s.job="Pickup"
+	s.workplace_id=-1
+	s.resting_building_id=-1
+	s.working=false
+	s.task_progress=0
+	s.loose_target=id
+	s.need_task=""
+	s.suspended_task={}
+	s.eating=false
+	s.manual_wait=manual
+	s.hold_seconds=0
+	s.work_tile=Vector2i(-1,-1)
+	s.auto_task="" if manual else "haul"
+	return true
+
+func _loose_tick(s: SettlerData) -> void:
+	if not s.path.is_empty(): return
+	if s.job=="Pickup":
+		if s.loose_target>=0 and s.loose_target<ground_goods.size():
+			var pile := ground_goods[s.loose_target]
+			if s.position.distance_to(Definitions.tile_center(pile.cell))>1.2:
+				if command_move(s,pile.cell,false): return
+			else:
+				var amount := mini(int(pile.quantity),s.carry_capacity(pile.good)-s.carried_amount)
+				if amount>0:
+					s.carried_good=pile.good
+					s.carried_amount+=amount
+					pile.quantity-=amount
+					for cache in caches:
+						if DataSchema.vector2i_value(cache.location)==pile.cell:
+							for entry in cache.contents:
+								if entry.good==pile.good: entry.qty=pile.quantity
+		s.loose_target=-1
+		s.job="Idle" if s.manual_wait else "Haul"
+		s.activity="Waiting for instructions" if s.manual_wait else "Taking goods to storage"
+	if s.job=="Haul":
+		var target := _delivery_target(s)
+		var ordered_store := get_building(s.workplace_id)
+		if usable_building(ordered_store) and ordered_store.kind=="storage": target={"mode":"storage","tile":ordered_store.entrance_tile(),"building":ordered_store.id}
+		if target.get("mode")!="storage":
+			s.job="Idle"
+			s.workplace_id=-1
+			s.auto_task=""
+			return
+		if s.position.distance_to(Definitions.tile_center(target.tile))<1.2:
+			stock[s.carried_good]=DataSchema.number(stock.get(s.carried_good))+s.carried_amount
+			if s.carried_good=="water":
+				var store:=get_building(int(target.building))
+				store.inventory_buffers.water=Water.stored(store)+s.carried_amount
+			_empty_hands(s)
+			s.job="Idle"
+			s.workplace_id=-1
+			s.auto_task=""
+		elif not command_move(s,target.tile,false):
+			s.job="Idle"
+			s.workplace_id=-1
+			s.auto_task=""
 
 func assign_resource(s: SettlerData, id: int) -> bool:
 	apply_research()
 	if id < 0 or id >= resources.size() or int(resources[id].quantity) <= 0:
 		return false
 	var r: Dictionary = resources[id]
+	var count:=0
+	for person in settlers:
+		if person!=s and (person.preferred_resource_id==id or person.resource_id==id or int(person.suspended_task.get("preferred",-1))==id): count+=1
+	if count>=6: return false
 	if not s.can_carry(r.good): return false
 	# Validate before changing the old job, so rejected commands are non-destructive.
 	var reachable: bool = false
-	for offset in [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP, Vector2i.LEFT]:
-		var target: Vector2i = r.cell + offset
+	for target in Access.resource_tiles(r.cell):
 		if walkable(target) and not navigation.get_id_path(Definitions.world_tile(s.position), target).is_empty():
 			reachable = true
 			break
 	if not reachable: return false
-	assign(s, r.good)
+	if not assign(s, r.good): return false
 	s.preferred_resource_id = id
+	if not s.need_task.is_empty(): s.suspended_task.preferred=id
 	DebugLog.write("INFO", "resource_assigned", {"settler": s.id, "resource": id, "good": r.good}, elapsed)
 	return true
 
@@ -416,8 +564,11 @@ func _delivery_target(s: SettlerData) -> Dictionary:
 		return s.position.distance_squared_to(a.world_position()) < s.position.distance_squared_to(b.world_position())
 	stores.sort_custom(nearer)
 	tents.sort_custom(nearer)
-	if not stores.is_empty(): return {"mode": "storage", "tile": stores[0].entrance_tile(), "building": stores[0].id}
-	if not tents.is_empty(): return {"mode": "drop", "tile": tents[0].entrance_tile(), "building": tents[0].id}
+	var from := Definitions.world_tile(s.position)
+	for building in stores:
+		if walkable(from) and not navigation.get_id_path(from,building.entrance_tile()).is_empty(): return {"mode":"storage","tile":building.entrance_tile(),"building":building.id}
+	for building in tents:
+		if walkable(from) and not navigation.get_id_path(from,building.entrance_tile()).is_empty(): return {"mode":"drop","tile":building.entrance_tile(),"building":building.id}
 	return {}
 
 func drop_goods(good: String, amount: int, tile: Vector2i) -> void:
@@ -437,6 +588,9 @@ func _empty_hands(s: SettlerData) -> void:
 	s.resource_id = -1
 
 func nearby_work_target(point: Vector3, radius: float = 2.0) -> Dictionary:
+	for pile in ground_goods:
+		if pile.quantity>0 and point.distance_to(Definitions.tile_center(pile.cell))<1.1:
+			return {"kind":"ground_good","id":pile.id}
 	var best: Dictionary = {}
 	var best_distance: float = radius + 0.001
 	var p := Vector2(point.x, point.z)
@@ -466,9 +620,12 @@ func advance(delta: float) -> void:
 		for deposit in resources:
 			if deposit.renewable:
 				deposit.quantity += deposit.regen_rate * step / Definitions.DAY_SECONDS
+				if deposit.capacity>0: deposit.quantity=minf(deposit.quantity,deposit.capacity)
 				deposit.depletion_state = "available" if deposit.quantity >= 1.0 else "depleted"
+		Movement.advance(self,step)
 		for s in settlers:
-			s.move_for(step)
+			Needs.advance(self,s,step)
+			if s.working: s.work_animation_time+=step*s.working_speed
 			if needs_enabled and is_warm(s):
 				s.warmth_seconds += step
 				if s.warmth_seconds >= Definitions.DAY_SECONDS * 0.5 - 0.000001: s.health_components.warmth = 1.0
@@ -482,9 +639,15 @@ func advance(delta: float) -> void:
 func _tick() -> void:
 	for s in settlers:
 		s.working = false
+		if not s.need_task.is_empty():
+			Needs.service(self,s)
+			continue
 		while not s.work_history.is_empty() and float(s.work_history[0][1]) < elapsed - 7 * Definitions.DAY_SECONDS:
 			s.work_history.pop_front()
 		if s.eating: continue
+		if s.job in ["Pickup","Haul"]:
+			_loose_tick(s)
+			continue
 		if s.job not in ["Idle", "Rest"]:
 			s.record_work(elapsed - Definitions.TICK, elapsed)
 		if s.workplace_id < 0:
@@ -500,13 +663,20 @@ func _tick() -> void:
 		_needs_tick()
 
 func _gather_tick(s: SettlerData) -> void:
+	if Access.hold(self,s): return
+	if s.job in ["scrap","broken_glass"] and not s.basic_tool:
+		Needs.interrupt(self,s,"tool")
+		return
 	if not s.path.is_empty():
 		return
 	if s.job == "Idle":
-		s.activity = "Resting"
+		s.activity = "Waiting for instructions" if s.manual_wait else ("Staying by the "+s.auto_task if s.auto_task in ["fire","tent"] else "Resting")
 		return
 	if s.job == "Rest":
 		var shelter := get_building(s.resting_building_id)
+		if at_building(s,shelter) and shelter.kind=="tent":
+			Needs.interrupt(self,s,"sleep")
+			return
 		s.activity = "Resting at " + shelter.display_name if at_building(s, shelter) else "Shelter unavailable"
 		return
 	if not Definitions.RESOURCE_TYPES.has(s.job):
@@ -520,9 +690,12 @@ func _gather_tick(s: SettlerData) -> void:
 			drop_goods(s.carried_good, s.carried_amount, Definitions.world_tile(s.position))
 			DebugLog.write("INFO", "goods_dropped", {"settler": s.id, "good": s.carried_good, "amount": s.carried_amount, "reason": "no storage or tent"}, elapsed)
 			_empty_hands(s)
-		elif s.position.distance_to(Definitions.tile_center(target.tile)) < 0.1:
+		elif s.position.distance_to(Definitions.tile_center(target.tile)) < 1.2:
 			if target.mode == "storage":
 				stock[s.carried_good] = DataSchema.number(stock.get(s.carried_good)) + s.carried_amount
+				if s.carried_good=="water":
+					var store:=get_building(int(target.building))
+					store.inventory_buffers.water=Water.stored(store)+s.carried_amount
 				DebugLog.write("INFO", "delivery", {"settler": s.id, "good": s.carried_good, "amount": s.carried_amount, "storage": target.building}, elapsed)
 			else:
 				drop_goods(s.carried_good, s.carried_amount, target.tile)
@@ -535,7 +708,7 @@ func _gather_tick(s: SettlerData) -> void:
 				_empty_hands(s)
 				s.activity = "Dropped goods: destination unreachable"
 			return
-	if s.resource_id < 0 or int(resources[s.resource_id].quantity) <= 0 or s.position.distance_to(Definitions.tile_center(resources[s.resource_id].cell)) > 2.1:
+	if s.resource_id < 0 or int(resources[s.resource_id].quantity) <= 0 or s.work_tile==Vector2i(-1,-1) or s.position.distance_to(Definitions.tile_center(s.work_tile)) > 1.2:
 		var options: Array[Dictionary] = []
 		for r in resources:
 			if r.good == s.job and int(r.quantity) > 0:
@@ -549,10 +722,15 @@ func _gather_tick(s: SettlerData) -> void:
 			else:
 				s.preferred_resource_id = -1
 		for r in options:
-			for offset in [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP, Vector2i.LEFT]:
-				if command_move(s, r.cell + offset, false):
-					s.resource_id = int(r.id)
-					return
+			var count:=0
+			for person in settlers:
+				if person!=s and (person.resource_id==int(r.id) or person.preferred_resource_id==int(r.id)): count+=1
+			if count>=6: continue
+			var slot:=Access.available(self,s,Access.resource_tiles(r.cell))
+			if slot!=Vector2i(-1,-1) and command_move(s,slot,false):
+				s.work_tile=slot
+				s.resource_id=int(r.id)
+				return
 		s.activity = "No reachable resource"
 		return
 	s.activity = "Gathering " + s.job
@@ -574,6 +752,9 @@ func _gather_tick(s: SettlerData) -> void:
 
 func _production_tick(b: BuildingData) -> void:
 	var recipe := Definitions.recipe_for(b.kind, b.current_recipe)
+	if not recipe_unlocked(b.current_recipe):
+		b.status="Requires research"
+		return
 	b.staff_assigned.clear()
 	for person in settlers:
 		if person.workplace_id == b.id: b.staff_assigned.append(person.id)
@@ -643,6 +824,7 @@ func _production_tick(b: BuildingData) -> void:
 	var workforce := 0.0
 	for s in settlers:
 		if s.workplace_id == b.id and not s.eating and at_building(s, b):
+			if recipe.id == "repair_tools" and DataSchema.number(s.skills.get("mechanical",s.skills.get("Mechanical")))<1: continue
 			workers += 1
 			workforce += s.working_speed
 	if workers == 0:
@@ -654,16 +836,21 @@ func _production_tick(b: BuildingData) -> void:
 			return
 	for s in settlers:
 		if s.workplace_id == b.id and not s.eating and at_building(s, b):
+			if recipe.id == "repair_tools" and DataSchema.number(s.skills.get("mechanical",s.skills.get("Mechanical")))<1: continue
 			s.working = true
 			s.activity = "Working at " + b.display_name
 	b.progress += Definitions.TICK * workforce * clampf(b.condition, 0, 1)
+	if b.kind == "kiln": research.record("kiln_seconds",int(Definitions.TICK))
 	b.status = "Producing · %d worker%s" % [workers, "s" if workers > 1 else ""]
 	if b.progress >= recipe.duration - 0.000001:
 		b.progress -= recipe.duration
 		for good in inputs:
-			stock[good] = DataSchema.number(stock.get(good)) - inputs[good]
+			if good=="water": Water.consume_stock(self,inputs[good])
+			else: stock[good] = DataSchema.number(stock.get(good)) - inputs[good]
 		for good in outputs:
-			stock[good] = DataSchema.number(stock.get(good)) + outputs[good]
+			if b.kind=="pump" and good=="water": drop_goods("water",int(outputs[good]),b.entrance_tile())
+			else: stock[good] = DataSchema.number(stock.get(good)) + outputs[good]
+			if good == "basic_tools": research.record("tools_produced",int(outputs[good]))
 		b.batches += 1
 		run_counts[recipe.id] = completed + 1
 		b.stats.recipe_runs = run_counts
@@ -721,7 +908,7 @@ static func load_from(path: String) -> WorldState:
 	if not decoded is Dictionary:
 		return null
 	var d: Dictionary = decoded
-	if int(DataSchema.number(d.get("version"))) not in [1, 2, 3, DataSchema.VERSION]:
+	if int(DataSchema.number(d.get("version"))) not in [1, 2, 3, 4, DataSchema.VERSION]:
 		return null
 	var state := WorldState.new()
 	state.research.restore(d.get("research_extracted"))
@@ -729,6 +916,8 @@ static func load_from(path: String) -> WorldState:
 	state.settlers.clear()
 	state.buildings.clear()
 	state.resources.clear()
+	state.ground_goods.clear()
+	state.caches.clear()
 	for entry in DataSchema.array(d.get("settlers")):
 		if not entry is Dictionary: continue
 		var person := SettlerData.from_dict(entry)
@@ -750,17 +939,21 @@ static func load_from(path: String) -> WorldState:
 			source.quantity = entry.get("amount")
 		var deposit := DataSchema.normalize("deposit", source)
 		if deposit.good == "hides": deposit.good = "wild_game"
+		if int(d.version)<5 and deposit.good=="glass": deposit.good="broken_glass"
 		deposit.cell = DataSchema.vector2i_value(deposit.cell)
 		if not Definitions.RESOURCE_TYPES.has(deposit.good) or not state.navigation.region.has_point(deposit.cell): continue
 		deposit.id = state.resources.size()
 		deposit.regen_rate = Definitions.DEPOSIT_REGEN_PER_DAY.get(deposit.good, 0.0)
+		if deposit.good=="fish":
+			deposit.regen_rate=2.0 if deposit.site_type=="river" else 1.0
+			deposit.capacity=300.0 if deposit.site_type=="river" else 200.0
 		deposit.renewable = deposit.regen_rate > 0
 		state.resources.append(deposit)
 	for entry in DataSchema.array(d.get("ground_goods")):
 		if not entry is Dictionary: continue
 		var pile := DataSchema.normalize("ground_good", entry)
 		pile.cell = DataSchema.vector2i_value(pile.cell)
-		if (SettlerData.new().can_carry(pile.good) or pile.good in state.research.goods()) and pile.quantity > 0 and state.navigation.region.has_point(pile.cell):
+		if (SettlerData.new().can_carry(pile.good) or pile.good in state.research.goods()) and pile.quantity >= 0 and state.navigation.region.has_point(pile.cell):
 			pile.id = state.ground_goods.size()
 			state.ground_goods.append(pile)
 	for entry in DataSchema.array(d.get("cells")):
@@ -781,7 +974,7 @@ static func load_from(path: String) -> WorldState:
 	for person in state.settlers: state.next_id = maxi(state.next_id, person.id + 1)
 	for building in state.buildings: state.next_id = maxi(state.next_id, building.id + 1)
 	state.needs_enabled = d.get("needs_enabled") != false
-	if int(d.version) < DataSchema.VERSION:
+	if int(d.version) < 4:
 		state.tick_remainder = 0
 		for s in state.settlers:
 			s.warmth_seconds *= calendar_scale
@@ -792,14 +985,36 @@ static func load_from(path: String) -> WorldState:
 		var old_durations := {"kiln": 20.0, "workshop": 30.0, "pump": 10.0, "boiler": 20.0}
 		for building in state.buildings:
 			if old_durations.has(building.kind): building.progress = building.progress / old_durations[building.kind] * Definitions.WORK_CYCLE_SECONDS
+	if int(d.version)<5:
+		state.stock.broken_glass+=state.stock.glass
+		state.stock.glass=0
+		if not state.settlers.is_empty(): state.settlers[0].skills.mechanical=1
+		for person in state.settlers:
+			if person.job=="glass": person.job="broken_glass"
+		state.drop_goods("broken_tools",20,Vector2i(2,2))
+		state.caches.append(DataSchema.normalize("cache",{"id":"northwest_tools","location":[2,2],"discovered":true,"contents":[{"good":"broken_tools","qty":20}]}))
 	state.rebuild_navigation()
+	if int(d.version)<6 and state.settlers.size()>1: state.settlers[1].skills.exploration=1
 	for s in state.settlers:
-		s.eating = state.needs_enabled and s.eating_until > state.elapsed + 0.0000001
+		if s.inside_building>=0:
+			s.need_task="sleep"
+			s.eating=true
+			s.activity="Sleeping"
+			s.path.clear()
+			continue
+		if s.hold_seconds>0:
+			if not s.hold_arrived: state.command_move(s,s.hold_target,false)
+			continue
+		s.eating = s.need_task=="sleep" and s.activity=="Sleeping"
+		if not s.need_task.is_empty(): state.command_move(s,s.need_target,false)
 		if s.preferred_resource_id >= state.resources.size(): s.preferred_resource_id = -1
 		if s.workplace_id >= 0:
 			var b := state.get_building(s.workplace_id)
 			if b != null:
-				state.command_move(s, b.entrance_tile(), false)
+				var slot:=Access.available(state,s,b.work_tiles())
+				if slot!=Vector2i(-1,-1):
+					s.work_tile=slot
+					state.command_move(s,slot,false)
 		if s.resting_building_id >= 0:
 			var shelter := state.get_building(s.resting_building_id)
 			if shelter != null: state.command_move(s, shelter.entrance_tile(), false)

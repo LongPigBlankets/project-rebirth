@@ -19,6 +19,26 @@ func _init() -> void:
 	check(terrain.get_node("Water") is MeshInstance3D,"Water is continuous, not tiled boxes")
 	check(terrain.get_node("SurroundingHills").mesh != null,"Terrain relief surrounds the floodplain")
 	check(terrain.get_node("MeadowTufts").multimesh.instance_count > 1000,"Batched ground vegetation")
+	for id in terrain.material_textures:
+		var image: Image=terrain.material_textures[id].get_image()
+		check(image.has_mipmaps() and image.get_mipmap_count()>=9,"Baked material has all zoom levels: "+id)
+		check(image.get_width()==(1024 if id=="meadow_color" else 512),"Baked detail resolution: "+id)
+	var meadow: Image=terrain.material_textures.meadow_color.get_image()
+	var darkest:=1.0
+	var brightest:=0.0
+	for y in range(0,1024,8):
+		for x in range(0,1024,8):
+			var value:=meadow.get_pixel(x,y).get_luminance()
+			darkest=minf(darkest,value)
+			brightest=maxf(brightest,value)
+	check(brightest-darkest<0.16,"Far meadow uses restrained contrast instead of dark/light noise islands")
+	check(terrain.get_node("Ground").material_override.get_shader_parameter("meadow_color")!=null,"Terrain binds its dedicated mipmapped far texture")
+	check(terrain.surface_height(120,-40)>8,"Outer terrain has actual hill relief")
+	check(terrain.get_node("MeadowTufts").material_override is ShaderMaterial,"Geometry grass has distance-based detail fade")
+	check(terrain.get_node("HillOutcrops").multimesh.instance_count>20,"Hills have physical shadow-casting outcrops")
+	check(terrain.get_node("HillOutcrops").multimesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR][0].r==0,"Hill rock surfaces are dry, not glossy shoreline")
+	var clearing: Image=terrain.clearing_texture.get_image()
+	check(clearing.get_pixel(world.buildings[0].tile.x,world.buildings[0].tile.y).r==1,"Placed buildings suppress grass")
 	for z in range(100):
 		for x in range(100):
 			var tile := Vector2i(x,z)

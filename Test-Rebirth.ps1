@@ -19,12 +19,24 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Schema and placeholder tests failed.' }
     & $GodotPath --headless --path $PSScriptRoot --script res://tests/daily_needs_test.gd
     if ($LASTEXITCODE -ne 0) { throw 'Daily needs and clock tests failed.' }
+    & $GodotPath --headless --path $PSScriptRoot --script res://tests/sleep_schedule_test.gd
+    if ($LASTEXITCODE -ne 0) { throw 'Settler sleep schedule tests failed.' }
     & $GodotPath --headless --path $PSScriptRoot --script res://tests/research_test.gd
     if ($LASTEXITCODE -ne 0) { throw 'Research progression tests failed.' }
     & $GodotPath --headless --path $PSScriptRoot --script res://tests/cooking_bridge_recipe_test.gd
     if ($LASTEXITCODE -ne 0) { throw 'Cooking, bridge and typed recipe tests failed.' }
     & $GodotPath --headless --path $PSScriptRoot --script res://tests/landscape_test.gd
     if ($LASTEXITCODE -ne 0) { throw 'Landscape geometry tests failed.' }
+    & $GodotPath --headless --path $PSScriptRoot --script res://tests/settler_priorities_test.gd
+    if ($LASTEXITCODE -ne 0) { throw 'Settler priorities, fishing and avoidance tests failed.' }
+    & $GodotPath --headless --path $PSScriptRoot --script res://tests/tools_needs_test.gd
+    if ($LASTEXITCODE -ne 0) { throw 'Tool progression, bottles and timed needs tests failed.' }
+    & $GodotPath --headless --path $PSScriptRoot --script res://tests/river_water_test.gd
+    if ($LASTEXITCODE -ne 0) { throw 'River drinking and physical water hauling tests failed.' }
+    & $GodotPath --headless --path $PSScriptRoot --script res://tests/site_access_test.gd
+    if ($LASTEXITCODE -ne 0) { throw 'Work slots, tent interiors, move holds and exploration tests failed.' }
+    & $GodotPath --headless --path $PSScriptRoot --script res://tests/shadow_menu_test.gd
+    if ($LASTEXITCODE -ne 0) { throw 'Menu and shadow preference tests failed.' }
     & $GodotPath --headless --path $PSScriptRoot -- --smoke-test
     if ($LASTEXITCODE -ne 0) { throw 'Scene smoke test failed.' }
     if ($Render) {
@@ -32,6 +44,12 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Rendering tests failed.' }
         & $GodotPath --path $PSScriptRoot --script res://tests/landscape_render_test.gd
         if ($LASTEXITCODE -ne 0) { throw 'Landscape rendering tests failed.' }
+        & $GodotPath --path $PSScriptRoot --script res://tests/settler_features_render_test.gd
+        if ($LASTEXITCODE -ne 0) { throw 'Settler interaction rendering tests failed.' }
+        & $GodotPath --path $PSScriptRoot --script res://tests/site_access_render_test.gd
+        if ($LASTEXITCODE -ne 0) { throw 'Worker stands, tent interiors and exploration rendering tests failed.' }
+        & $GodotPath --path $PSScriptRoot --script res://tests/shadow_menu_test.gd
+        if ($LASTEXITCODE -ne 0) { throw 'Shadow menu rendering tests failed.' }
     }
 } finally {
     $env:APPDATA = $rebirthPreviousAppData

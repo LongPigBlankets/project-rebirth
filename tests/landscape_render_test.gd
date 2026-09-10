@@ -59,6 +59,11 @@ func _run() -> void:
 	await capture("05-water-b",Vector3(48,0,94),26,-0.45,0.55)
 	await capture("06-terrain",Vector3(74,0,116),125,0.7,0.40)
 	await capture("07-pond",Vector3(146,0,134),55,0.7,0.6)
+	await capture("10-grass-max-zoom",Vector3(85,0,116),14,0.3,0.58)
+	await capture("11-shore-max-zoom",Vector3(48,0,94),14,-0.45,0.55)
+	await capture("12-grass-mid-zoom",Vector3(85,0,116),55,0.3,0.58)
+	await capture("13-hill-relief",Vector3(112,4,-20),70,0.65,0.48)
+	await capture("14-valley-overview",Vector3(100,0,100),235,0.2,0.8)
 	app.state.elapsed = 0
 	app.view.update_lighting(1.0)
 	app.ui.visible = true
@@ -81,4 +86,7 @@ func _run() -> void:
 	app.view.update_people()
 	await capture("09-night-camp",campfire.world_position()+Vector3(0,0,-2),30,0.3,0.65)
 	print("LANDSCAPE_RENDER_DONE")
+	if not DebugLog.sink.pending.is_empty() or DebugLog.tail().contains("engine_error"):
+		failures+=1
+		push_error("Landscape renderer reported engine errors")
 	quit(1 if failures else 0)

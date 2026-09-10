@@ -4,6 +4,12 @@ const Accordion = preload("res://scripts/settler_accordion.gd")
 const CameraRig = preload("res://scenes/camera_rig.tscn")
 const GoodsGraph = preload("res://scripts/goods_graph.gd")
 const ResearchPanel = preload("res://scripts/research_panel.gd")
+const GameMenu=preload("res://scripts/game_menu.gd")
+const ShadowSettings=preload("res://scripts/shadow_settings.gd")
+var shadow_settings=ShadowSettings.new()
+var game_menu: GameMenu
+var menu_button: Button
+var menu_previous_speed: float=1
 
 const SAVE_PATH: String = "user://settlement.json"
 const CREAM := Color("e9e6d9")
@@ -40,6 +46,9 @@ var roster: Accordion
 var goods_graph: GoodsGraph
 var research_panel: ResearchPanel
 var stock_label: Label
+var food_button: Button
+var food_popup: PanelContainer
+var food_breakdown: Label
 var metrics: Label
 var clock_label: Label
 var notice: Label
@@ -66,10 +75,20 @@ func _ready() -> void:
 	var log_error := DebugLog.start()
 	if log_error != OK: push_warning("Could not open diagnostic log: " + error_string(log_error))
 	state.create_map()
+	shadow_settings.load_preferences()
 	_create_view()
 	add_child(camera_controller)
 	_update_camera()
 	_create_ui()
+	game_menu=GameMenu.new()
+	game_menu.preferences=shadow_settings
+	ui.add_child(game_menu)
+	game_menu.resumed.connect(func() -> void:
+		speed=menu_previous_speed
+		camera_controller.input_blocked=false)
+	game_menu.settings_applied.connect(func() -> void:
+		shadow_settings.apply_to(view,distance)
+		message("Shadow settings applied."))
 	_refresh_roster()
 	_refresh_summary()
 	_show_overview()
@@ -87,12 +106,14 @@ func _create_view() -> void:
 	view = WorldView.new()
 	add_child(view)
 	view.build(state)
+	shadow_settings.apply_to(view,distance)
 
 func _physics_process(delta: float) -> void:
 	if speed > 0:
 		state.advance_real_seconds(delta, speed)
 	view.update_people()
-	view.update_lighting(speed)
+	if not game_menu.visible: view.update_lighting(speed)
+	shadow_settings.update_distance(view,distance)
 	if selected_kind == "settler":
 		var s := _selected_settler()
 		if s != null:
@@ -120,6 +141,21 @@ func _update_camera() -> void:
 	camera_controller.update_camera()
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode==KEY_ESCAPE or event.keycode==KEY_ESCAPE):
+		if game_menu.visible: game_menu.escape()
+		else: _open_menu()
+		get_viewport().set_input_as_handled()
+		return
+	if game_menu.visible:
+		return
+	if food_popup!=null and food_popup.visible:
+		if event is InputEventMouseButton and event.pressed:
+			var point:=ui.get_global_mouse_position()
+			if not food_popup.get_global_rect().has_point(point) and not food_button.get_global_rect().has_point(point): food_popup.hide()
+		elif event is InputEventKey and event.pressed and event.physical_keycode==KEY_ESCAPE:
+			food_popup.hide()
+			get_viewport().set_input_as_handled()
+			return
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	var focus := get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit: return
@@ -140,6 +176,21 @@ func _close_overlays() -> void:
 	research_panel.hide()
 	camera_controller.input_blocked = false
 
+func _open_menu() -> void:
+	if game_menu.visible:
+		game_menu.escape()
+		return
+	_close_overlays()
+	_cancel_build()
+	_set_build_panel(false)
+	log_panel.hide()
+	food_popup.hide()
+	menu_previous_speed=speed
+	speed=0
+	camera_controller.input_blocked=true
+	ui.move_child(game_menu,-1)
+	game_menu.open_menu()
+
 func _toggle_overlay(kind: String) -> void:
 	var panel = goods_graph if kind == "goods" else research_panel
 	var opening: bool = not panel.visible
@@ -152,6 +203,7 @@ func _toggle_overlay(kind: String) -> void:
 		camera_controller.input_blocked = true
 
 func _unhandled_input(event: InputEvent) -> void:
+	if game_menu.visible: return
 	if goods_graph.visible or research_panel.visible: return
 	camera_controller.handle_input(event)
 	if event is InputEventMouseButton and event.pressed:
@@ -196,12 +248,16 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 	if not force_move and not hit.is_empty():
 		var collider: Object = hit.collider
 		var category: String = str(collider.get_meta("category", ""))
-		if category in ["building", "resource"]:
+		if category in ["building", "resource", "ground_good"]:
 			target = {"kind": category, "id": int(collider.get_meta("entity_id", -1))}
 	var point: Variant = _ground_point(screen)
 	if not force_move and target.is_empty() and point != null:
 		target = state.nearby_work_target(point)
 	if not target.is_empty():
+		if target.kind=="ground_good":
+			if s!=null:
+				message(s.display_name+" will pick up these goods and wait." if state.assign_pickup(s,int(target.id)) else "Cannot pick up: full hands, unsupported goods, or no route.")
+			return
 		if target.kind == "resource" and not state.can_recover(state.resources[int(target.id)].good):
 			message("Our settlers don't know how to recover this. They might need better tools.")
 			return
@@ -222,7 +278,7 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 		return
 	if point != null and s != null:
 		if state.command_move(s, Definitions.world_tile(point)):
-			message("%s is walking at %.1f m/s." % [s.display_name, s.walking_speed()])
+			message("%s is walking at %.2f m/game-s." % [s.display_name, s.walking_speed()])
 			_show_settler(s)
 		else: message("That destination is blocked or unreachable.")
 
@@ -260,6 +316,15 @@ func _select(kind: String, id: int) -> void:
 			var r: Dictionary = state.resources[id]
 			view.select_at(Definitions.tile_center(r.cell), Vector2(2, 2))
 			_show_resource(r)
+		"ground_good":
+			var pile: Dictionary = state.ground_goods[id]
+			view.select_at(Definitions.tile_center(pile.cell),Vector2(1.4,1.4))
+			_clear_inspector()
+			_label(inspector,"LOOSE GOODS",13,GOLD)
+			_label(inspector,str(pile.good).capitalize(),20)
+			live_details=_label(inspector,"",14,MUTED)
+			_paragraph(inspector,"Select a settler, then secondary-click this pile to pick it up and wait. Secondary-click Storage to deliver carried goods.")
+			_refresh_live_details()
 
 func _selected_settler() -> SettlerData:
 	if selected_kind != "settler": return null
@@ -316,6 +381,8 @@ func _focus_selected() -> void:
 		camera_target = state.get_building(selected_id).world_position()
 	elif selected_kind == "resource":
 		camera_target = Definitions.tile_center(state.resources[selected_id].cell)
+	elif selected_kind == "ground_good":
+		camera_target = Definitions.tile_center(state.ground_goods[selected_id].cell)
 	distance = 35
 
 func _toggle_pause() -> void:
@@ -411,18 +478,40 @@ func _create_ui() -> void:
 	top_bar.offset_right = 0.0
 	top_bar.offset_bottom = 80.0
 	var heading := _row(top)
-	metrics = _label(heading, "", 14)
+	metrics = _label(heading, "", 12)
 	metrics.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var stock := VBoxContainer.new()
 	stock.custom_minimum_size.x = 560
 	stock.add_theme_constant_override("separation", 1)
 	heading.add_child(stock)
-	_label(stock, "COMMUNAL STOCK", 11, GOLD)
 	stock_label = _label(stock, "", 12)
+	food_button = _button(stock,"Food ▾",func() -> void:
+		food_popup.position=food_button.get_global_rect().position+Vector2(0,food_button.size.y+8)
+		food_popup.visible=not food_popup.visible
+		ui.move_child(food_popup,-1))
+	food_button.name="FoodBreakdownButton"
+	food_button.custom_minimum_size.y=0
+	food_button.flat=true
+	food_button.add_theme_font_size_override("font_size",11)
+	food_button.add_theme_stylebox_override("normal",StyleBoxEmpty.new())
+	food_button.add_theme_stylebox_override("hover",StyleBoxEmpty.new())
+	food_button.add_theme_stylebox_override("pressed",StyleBoxEmpty.new())
+	food_popup=PanelContainer.new()
+	food_popup.name="FoodBreakdown"
+	food_popup.add_theme_stylebox_override("panel",_style(Color("1c2b29")))
+	ui.add_child(food_popup)
+	food_popup.hide()
+	food_breakdown=Label.new()
+	food_breakdown.custom_minimum_size=Vector2(270,210)
+	food_popup.add_child(food_breakdown)
 	clock_label = _label(heading, "", 13, GOLD)
 	_button(heading, "Pause / play", _toggle_pause)
 	for rate in [1, 2, 5, 10]:
 		_button(heading, "%d×" % rate, func() -> void: speed = rate; previous_speed = rate)
+	menu_button=_button(heading,"☰",_open_menu)
+	menu_button.name="MenuButton"
+	menu_button.tooltip_text="Menu · Esc"
+	menu_button.add_theme_font_size_override("font_size",24)
 	var left := _panel(Rect2(18, 96, 330, 812))
 	founders_panel = left.get_parent()
 	founders_panel.anchor_bottom = 1.0
@@ -621,8 +710,20 @@ func _show_settler(s: SettlerData) -> void:
 	_clear_inspector()
 	_label(inspector, "SETTLER  /  %03d" % s.id, 13, GOLD)
 	_name_field(s.display_name, func(value: String) -> void: s.display_name = value; _refresh_roster())
+	for component in ["food","water","sleep"]:
+		var meter:=_slider(component.capitalize(),s.health_components[component],0,1,func(_v: float) -> void: pass)
+		meter.editable=false
+		meter.step=0.001
+		component_sliders[component]=meter
+	var fear_slider := _slider("Fear",0,0,100,func(_v: float) -> void: pass)
+	fear_slider.editable=false
+	fear_slider.get_meta("value_label").text="0%"
 	live_details = _label(inspector, "", 13, MUTED)
 	_button(inspector, "Focus on settler · F", _focus_selected)
+	_button(inspector,"Drink water · river / storage",func() -> void:
+		s.hold_seconds=0
+		state.Needs.interrupt(state,s,"water")
+		message(s.activity))
 	_label(inspector, "ASSIGNMENT", 13, GOLD)
 	var jobs := OptionButton.new()
 	jobs.add_item("Unassigned / rest")
@@ -651,12 +752,14 @@ func _show_settler(s: SettlerData) -> void:
 	_label(inspector, "WELLBEING  /  EDITABLE", 13, GOLD)
 	happy_slider = _slider("Happiness", s.happiness, -10, 10, func(v: float) -> void: s.happiness = v)
 	health_slider = _slider("Health", s.health, -10, 10, func(v: float) -> void: s.health = v)
-	_label(inspector, "HEALTH COMPONENTS  /  0–1", 13, GOLD)
-	for component in ["food", "warmth", "water", "sleep", "pollution", "disease"]:
+	_label(inspector, "HEALTH & NEEDS  /  PERCENT", 13, GOLD)
+	for component in ["warmth", "pollution", "disease"]:
 		component_sliders[component] = _slider(component.capitalize(), s.health_components[component], 0, 1, func(v: float) -> void: s.health_components[component] = v)
+		if component in ["food","water","sleep"]: component_sliders[component].editable=false
+	_label(inspector,"Skills: "+str(s.skills)+"\nBasic Tool: "+("equipped" if s.basic_tool else "none")+" · "+s.bottle,12)
 	access_sliders["hot_water_access"] = _slider("Hot water comfort", s.hot_water_access, 0, 1, func(v: float) -> void: s.hot_water_access = v)
 	access_sliders["entertainment_access"] = _slider("Entertainment access", s.entertainment_access, 0, 1, func(v: float) -> void: s.entertainment_access = v)
-	_paragraph(inspector, "Food: one daily meal. Warmth: 12 hours indoors or within 5 m of a campfire. All components use 1 = healthy, including pollution and disease. Water, sleep, pollution and disease are neutral until their systems are added. Work speed follows health; starvation halves it again.")
+	_paragraph(inspector, "Food lasts 24h, water 6h (24h bottled), rest 24h awake. Normal sleep is 22:00–06:00 inside a tent. Below 20% rest, settlers return for 8h recovery sleep. Move orders hold for 6h after arrival unless rest falls below 20%. Rowan has Exploration: search the far northwest within 10m to reveal a hidden cache. Repairing tools requires Mechanical skill.")
 	_label(inspector, "CARRIED GOODS", 13, GOLD)
 	var carry_row := _row(inspector)
 	var goods := OptionButton.new()
@@ -705,6 +808,7 @@ func _show_building(b: BuildingData) -> void:
 		recipe_picker.name = "RecipePicker"
 		for id in allowed:
 			recipe_picker.add_item(Definitions.RECIPES[id].name)
+			recipe_picker.set_item_disabled(recipe_picker.item_count-1,not state.recipe_unlocked(id))
 			recipe_picker.set_item_metadata(recipe_picker.item_count - 1, id)
 			if b.current_recipe == id: recipe_picker.select(recipe_picker.item_count - 1)
 		recipe_picker.item_selected.connect(func(index: int) -> void:
@@ -763,7 +867,7 @@ func _show_building(b: BuildingData) -> void:
 func _show_resource(r: Dictionary) -> void:
 	_clear_inspector()
 	_label(inspector, "RESOURCE  /  %03d" % r.id, 13, GOLD)
-	_label(inspector, Definitions.RESOURCE_TYPES[r.good].name, 20)
+	_label(inspector, "River fishing" if r.get("site_type")=="river" else Definitions.RESOURCE_TYPES[r.good].name, 20)
 	live_details = _label(inspector, "", 14, MUTED)
 	_button(inspector, "Focus on resource · F", _focus_selected)
 	_button(inspector, "Assign next idle gatherer", func() -> void:
@@ -788,6 +892,7 @@ func _refresh_live_details() -> void:
 		var s := _selected_settler()
 		if s == null: return
 		live_details.text = "%s%s\nPosition  %.2f, %.2f, %.2f m\nTile  %d, %d  ·  speed %.2f m/game-s\nWork speed  %.0f%%\nCarrying  %d / %d %s\nMeal today  %s\nWarm today  %.1f / 12 h\nWorked  %.1f h / preceding week" % [s.activity, " · STARVING" if s.starving else "", s.position.x, s.position.y, s.position.z, Definitions.world_tile(s.position).x, Definitions.world_tile(s.position).y, s.walking_speed(), s.working_speed * 100, s.carried_amount, s.carry_capacity(s.carried_good), s.carried_good, "eaten" if s.last_eaten_day == state.day_index() else "pending", s.warmth_seconds / Definitions.SECONDS_PER_HOUR, s.work_hours(state.elapsed)]
+		live_details.text+="\nFood %.1fh · Water %.1fh\nSleep %.1fh · Tool %s\nBottle: %s" % [s.food_seconds/3600,s.water_seconds/3600,s.sleep_seconds/3600,"equipped" if s.basic_tool else "none",s.bottle if not s.bottle.is_empty() else "none"]
 		for pair in [[happy_slider, s.happiness], [health_slider, s.health]]:
 			var slider: HSlider = pair[0]
 			if slider != null and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -797,7 +902,7 @@ func _refresh_live_details() -> void:
 			for component in component_sliders:
 				var component_slider: HSlider = component_sliders[component]
 				component_slider.set_value_no_signal(s.health_components[component])
-				component_slider.get_meta("value_label").text = "%+.1f" % s.health_components[component]
+				component_slider.get_meta("value_label").text = "%.0f%%" % (s.health_components[component]*100)
 			for property in access_sliders:
 				var slider: HSlider = access_sliders[property]
 				slider.set_value_no_signal(s.get(property))
@@ -815,9 +920,16 @@ func _refresh_live_details() -> void:
 		for s in state.settlers:
 			if s.workplace_id == b.id: count += 1
 		live_details.text = "%s\nPosition  %.1f, %.1f, %.1f m\nFootprint  %d × %d tiles\nStaff  %d / %d  ·  batches %d" % [b.status, p.x, p.y, p.z, b.footprint().x, b.footprint().y, count, Definitions.worker_slots(b.kind, b.current_recipe), b.batches]
+		if b.kind=="storage": live_details.text+="\nWater delivered here: %d\nUsable for drinking and bottle refills" % state.Water.stored(b)
+		if b.kind=="pump": live_details.text+="\nOutput must be hauled to storage.\nIdle settlers carry up to 3 water per trip."
 	elif selected_kind == "resource":
 		var r: Dictionary = state.resources[selected_id]
-		live_details.text = "%.2f units remaining\nReplenishment  %.1f units / day\nTile  %d, %d" % [r.quantity, r.regen_rate, r.cell.x, r.cell.y]
+		live_details.text = "%.2f units remaining\nReplenishment  %.1f units / day\n" % [r.quantity,r.regen_rate]
+		if r.get("capacity",0)>0: live_details.text+="Capacity  %.0f units\n"%r.capacity
+		live_details.text+="Tile  %d, %d"%[r.cell.x,r.cell.y]
+	elif selected_kind == "ground_good":
+		var pile: Dictionary = state.ground_goods[selected_id]
+		live_details.text="%d units on the ground"%int(pile.quantity)
 
 func _refresh_roster() -> void:
 	roster.refresh(state.settlers)
@@ -828,14 +940,24 @@ func _refresh_summary() -> void:
 	for s in state.settlers:
 		happiness += s.happiness
 		health += s.health
-	metrics.text = "%d settlers  /  Happy %+.1f  /  Health %+.1f" % [state.settlers.size(), happiness / maxi(1, state.settlers.size()), health / maxi(1, state.settlers.size())]
+	var counts := [0,0,0,0,0,0]
+	for person in state.settlers:
+		if person.working: counts[0]+=1
+		if person.job in ["Idle","Rest"]: counts[1]+=1
+		if person.food_seconds/86400.0<0.2: counts[2]+=1
+		if person.water_seconds/person.water_capacity<0.2: counts[3]+=1
+		if person.sleep_seconds/86400.0<0.2: counts[4]+=1
+		if person.fear>0.8: counts[5]+=1
+	metrics.text = "%d settlers · Working %d · Idle %d\nHungry %d · Thirsty %d · Tired %d · Afraid %d" % ([state.settlers.size()]+counts)
 	var minutes := floori(state.hour_of_day() * 60.0 + 0.000001) % 1440
 	clock_label.text = "DAY %02d · %02d:%02d\n%s" % [1 + state.day_index(), minutes / 60, minutes % 60, "PAUSED" if speed == 0 else "%d× speed" % speed]
-	stock_label.text = "WOOD %d   COAL %d   SCRAP %d   GLASS %d   CLAY %d   BRICKS %d\nPARTS %d   HIDES %d   FOOD %d   WATER %d   HOT WATER %d" % [state.stock.wood, state.stock.coal, state.stock.scrap, state.stock.glass, state.stock.clay, state.stock.brick, state.stock.parts, state.stock.hides, state.food_total(), state.stock.water, state.stock.hot_water]
+	stock_label.text = "WOOD %d  COAL %d  SCRAP %d  SHARDS %d  GLASS %d  CLAY %d\nBRICKS %d  PARTS %d  IRON %d  WASTE %d  WATER STORED %d  BOTTLES %d" % [state.stock.wood,state.stock.coal,state.stock.scrap,state.stock.broken_glass,state.stock.glass,state.stock.clay,state.stock.brick,state.stock.parts,state.stock.iron,state.stock.waste_metal,state.Water.total_stored(state),state.stock.bottles]
 	var food_details := PackedStringArray()
 	for good in ["berries", "mushrooms", "wild_game", "fish", "cooked_mushrooms", "cooked_meat", "cooked_fish"]:
 		food_details.append("%s: %.1f" % [good.capitalize(), DataSchema.number(state.stock.get(good))])
 	stock_label.tooltip_text = "\n".join(food_details) + "\nWild Game must be cooked before eating."
+	food_button.text="FOOD %d ▾   TOOLS %d   BROKEN TOOLS %d   BOTTLED WATER %d" % [state.food_total(),state.stock.basic_tools,state.stock.broken_tools,state.stock.bottled_water]
+	food_breakdown.text="FOOD IN STORAGE\n\n"+stock_label.tooltip_text
 
 func message(text: String) -> void:
 	DebugLog.write("INFO", "ui_notice", {"message": text}, state.elapsed)
