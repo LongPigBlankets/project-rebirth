@@ -36,13 +36,16 @@ Mechanical power and electricity are catalogued energy goods, measured in canoni
 
 ## Assets and performance
 
-Source: `tools/blender/power_builder.py` for the first three buildings; **`tools/blender/magnetic_generator_builder.py` for the current generator**. The latter reuses the former's geometry/export helpers but replaces its generator layout. Editable collections: `art_source/power/*.blend`; runtime GLBs: `assets/buildings/power/`. Generator stator/rotor remain separate articulated groups at all three LODs. No extra lights, particles or textures were added for the redesign; distinct ferrite, machined steel, copper, cable insulation and ceramic materials make the roles readable.
+Source: `tools/blender/power_builder.py` for the Coking Furnace and Water Wheel; **`tools/blender/magnetic_generator_builder.py` for the current generator**; **`tools/blender/shaft_builder.py` for all four shaft pieces** (`./tools/asset-build shafts`). `power_builder.py` still contains the retired Piston Chamber crank-and-crosshead layout for reference only. The latter reuses the former's geometry/export helpers but replaces its generator layout. Editable collections: `art_source/power/*.blend`; runtime GLBs: `assets/buildings/power/`. Generator stator/rotor remain separate articulated groups at all three LODs. No extra lights, particles or textures were added for the redesign; distinct ferrite, machined steel, copper, cable insulation and ceramic materials make the roles readable.
 
 | Asset | Near triangles | Medium | Far | Near draw surfaces |
 | --- | ---: | ---: | ---: | ---: |
 | Coking Furnace | 5,552 | 2,640 | 1,944 | 4 |
 | Water Wheel | 3,908 | 1,924 | 1,396 | 10 |
-| Piston Chamber | 2,060 | 1,068 | 796 | 8 |
+| Shaft: Straight (existing piston_chamber ID) | 1,836 | 588 | 396 | 3 |
+| Shaft: Corner | 2,748 | 892 | 532 | 4 |
+| Shaft: Tee | 3,492 | 1,188 | 692 | 4 |
+| Shaft: Cross | 4,280 | 1,560 | 912 | 5 |
 | Magnetic Generator (existing electric_turbine ID) | 7,840 | 4,324 | 3,416 | 11 |
 
 Totals include every articulated mesh, not just the static housing. Renderer-managed ranges are 0–40m, 40–100m, 100m+. Opaque surfaces use existing shared mipmapped brick, timber, steel and refractory textures. Godot extracts portable GLB textures on import, but runtime material overrides bind the existing shared maps. No extra live lights, physics bodies or particle emitters are introduced. Wheel, gearing, crank, crosshead, connecting rod and generator animation use saved simulation phase rather than independent wall-clock timers. Moving parts remain present in all three LODs.
@@ -58,6 +61,12 @@ Existing recipe-row and steel-integration regressions also run. The focused nume
 Generator redesign: `tests/magnetic_generator_test.gd` checks the existing IDs, fixed copper coils versus moving magnets, opposing pole layout, clearances, direct-drive animation, standard dock height, Piston Chamber feed, missing-power feedback and persistence of a working chain on the real river layout. `tests/magnetic_generator_render_test.gd` captures the assembled asset alongside an exploded potting cutaway; `tests/magnetic_generator_game_render_test.gd` verifies 10kW from the piston and 8kW electricity while capturing the real riverbank chain and inspector.
 
 2026-09-14 engineering revision verification: 388 power-building, 33 focused generator and 87 recipe-row checks passed (508 total). Actual-game capture confirmed a running 10kW piston feed and 8kW generator output. Blender also checked actual magnet and winding coordinates. These are game/geometry tests, not electrical output certification. Previous files are retained in the staging pass's backups; player saves are unchanged.
+
+### Shaft pieces
+
+Each shaft piece is a 6 × 6 m brick bed shaped like its connections (bar, L, T, plus). Every arm runs exactly along X or Z with a split pedestal bearing and a bolted half-coupling whose face sits on the footprint edge at 1.05 m. Corner, tee and cross use a closed cast-iron bevel gearbox with bolted blank covers on unconnected sides; the straight piece has a half-round sheet guard. Shafts and couplings are pivot-local groups: `DriveRotor` turns about X, `BranchSouthRotor` follows it about Z and `BranchNorthRotor` reverses, as mitre gears meshing on either side of the drive gear would. The builder asserts exact edge reach on connected sides, closed sides, height under 1.8 m and rotor swept radius before export.
+
+Verification: `tests/shaft_network_test.gd` (195 checks) covers two-way port polarity, every rotation of all four pieces, corner turns both ways, tee split and merge, cross, worn-piece limits, loops, order independence, save/load and the old-name migration. `tests/power_buildings_test.gd` (609 checks) now includes the four shaft models' LOD budgets, shared materials, port anchors in all rotations, swept bounds and bevel rotation sense. `tests/shaft_render_test.gd` captures the four pieces and a real riverbank network (wheel → tee → generator, tee → corner → generator, 4 kW each) to `/private/tmp/rebirth-shafts/`. Previous Piston Chamber files are backed up under `shaft-transmission-pass/backups` in the staging workspace.
 
 ### Reinforced generator frame
 
