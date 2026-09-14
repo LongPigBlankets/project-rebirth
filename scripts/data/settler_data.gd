@@ -3,7 +3,7 @@ extends Resource
 ## Authoritative person record. Rendering nodes never own simulation state.
 
 const EMPTY_SPEED: float = 0.3
-const CARRY_SPEED: float = 0.2
+var recovery_goods: Array[String] = [] # Derived from settlement research.
 
 @export var id: int = 0
 @export var display_name: String = "Settler"
@@ -24,11 +24,49 @@ var resource_id: int = -1
 var preferred_resource_id: int = -1
 var returning: bool = false
 var work_history: Array = []
+var skills: Dictionary = {}
+var remembered_recipes: Array = []
+var loyalty: float = 0.0
+var stability: float = 0.0
+var home_cell: Vector2i = Vector2i.ZERO
+var health_components: Dictionary = {"food": 1.0, "warmth": 1.0, "water": 1.0, "sleep": 1.0, "pollution": 1.0, "disease": 1.0}
+var starving: bool = false
+var last_eaten_day: int = -1
+var needs_day: int = -1
+var warmth_seconds: float = 0.0
+var eating_until: float = 0.0
+var resting_building_id: int = -1
+# Presentation/task state is derived each simulation tick.
+var eating: bool = false
+var working: bool = false
+var animation_distance: float = 0.0
+var work_animation_time: float = 0.0
+
+var working_speed: float:
+	get:
+		# Health 6 is the existing baseline; zero health is 62.5% capacity.
+		return clampf((health + 10.0) / 16.0, 0.25, 1.25) * (0.5 if starving else 1.0)
+
+func health_target() -> float:
+	var total := 0.0
+	for component in health_components.values(): total += clampf(DataSchema.number(component, 1), 0, 1)
+	return -10.0 + 20.0 * total / 6.0
 
 func walking_speed() -> float:
-	return CARRY_SPEED if carried_amount > 0 else EMPTY_SPEED
+	return EMPTY_SPEED * (0.5 if starving else 1.0)
+
+func carry_capacity(good: String) -> int:
+	if good in recovery_goods and good in ["coal", "clay"]: return 3
+	if good in ["wood", "water", "wild_game"]: return 3
+	if Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags")): return 3
+	return 0
+
+func can_carry(good: String) -> bool:
+	return carry_capacity(good) > 0
 
 func move_for(delta: float) -> void:
+	if eating: return
+	if working: work_animation_time += delta * working_speed
 	var budget: float = walking_speed() * delta
 	while budget > 0.0 and not path.is_empty():
 		var distance: float = position.distance_to(path[0])
@@ -36,17 +74,19 @@ func move_for(delta: float) -> void:
 			position = path[0]
 			path.remove_at(0)
 			budget -= distance
+			animation_distance += distance
 		else:
 			position = position.move_toward(path[0], budget)
+			animation_distance += budget
 			budget = 0.0
 
 func work_hours(now: float) -> float:
-	var cutoff: float = now - 7.0 * 24.0 * 60.0
+	var cutoff: float = now - 7.0 * Definitions.DAY_SECONDS
 	var seconds: float = 0.0
 	for entry in work_history:
 		var start: float = maxf(float(entry[0]), cutoff)
 		seconds += maxf(0.0, float(entry[1]) - start)
-	return seconds / 60.0 # Prototype calendar: 60 simulated seconds = one game hour.
+	return seconds / Definitions.SECONDS_PER_HOUR
 
 func record_work(start: float, end: float) -> void:
 	if not work_history.is_empty() and is_equal_approx(float(work_history[-1][1]), start):
@@ -58,22 +98,46 @@ func to_dict() -> Dictionary:
 	return {"id": id, "name": display_name, "position": [position.x, position.y, position.z],
 		"happiness": happiness, "health": health, "good": carried_good, "amount": carried_amount,
 		"food": food_access, "water": hot_water_access, "entertainment": entertainment_access,
-		"workplace": workplace_id, "job": job, "preferred_resource_id": preferred_resource_id, "work_history": work_history}
+		"workplace": workplace_id, "job": job, "preferred_resource_id": preferred_resource_id, "work_history": work_history,
+		"skills": skills, "remembered_recipes": remembered_recipes, "loyalty": loyalty, "stability": stability, "home_cell": [home_cell.x, home_cell.y],
+		"health_components": health_components, "starving": starving, "last_eaten_day": last_eaten_day,
+		"needs_day": needs_day, "warmth_seconds": warmth_seconds, "eating_until": eating_until, "resting_building_id": resting_building_id}
 
-static func from_dict(d: Dictionary) -> SettlerData:
+static func from_dict(source: Variant) -> SettlerData:
+	var d := DataSchema.dictionary(source)
 	var s := SettlerData.new()
+	d = DataSchema._merge(s.to_dict(), d)
+	var position_values := DataSchema.array(d.position)
+	if position_values.size() != 3: position_values = [0, 0, 0]
+	d.position = position_values.map(func(value: Variant) -> float: return DataSchema.number(value))
 	s.id = int(d.id)
 	s.display_name = str(d.name)
 	s.position = Vector3(float(d.position[0]), float(d.position[1]), float(d.position[2]))
 	s.happiness = clampf(float(d.happiness), -10, 10)
 	s.health = clampf(float(d.health), -10, 10)
 	s.carried_good = str(d.good)
-	s.carried_amount = maxi(0, int(d.amount))
+	s.carried_amount = clampi(int(d.amount), 0, s.carry_capacity(s.carried_good))
 	s.food_access = clampf(float(d.food), 0, 1)
 	s.hot_water_access = clampf(float(d.water), 0, 1)
 	s.entertainment_access = clampf(float(d.entertainment), 0, 1)
 	s.workplace_id = int(d.workplace)
 	s.job = str(d.job)
 	s.preferred_resource_id = int(d.get("preferred_resource_id", -1))
-	s.work_history = d.get("work_history", []).duplicate(true)
+	s.work_history = []
+	for entry in DataSchema.array(d.get("work_history")):
+		if entry is Array and entry.size() == 2 and entry[0] != null and entry[1] != null:
+			s.work_history.append([DataSchema.number(entry[0]), DataSchema.number(entry[1])])
+	var record := DataSchema.normalize("settler", d)
+	s.skills = record.skills
+	s.remembered_recipes = record.remembered_recipes
+	s.loyalty = record.loyalty
+	s.stability = record.stability
+	s.home_cell = DataSchema.vector2i_value(record.home_cell)
+	s.health_components = record.health_components
+	s.starving = record.starving
+	s.last_eaten_day = record.last_eaten_day
+	s.needs_day = record.needs_day
+	s.warmth_seconds = record.warmth_seconds
+	s.eating_until = record.eating_until
+	s.resting_building_id = record.resting_building_id
 	return s

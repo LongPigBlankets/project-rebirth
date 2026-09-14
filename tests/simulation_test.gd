@@ -35,11 +35,11 @@ func _test_movement() -> void:
 	s.position = Vector3.ZERO
 	s.carried_amount = 1
 	s.move_for(10)
-	expect(is_equal_approx(s.position.x, 2.0), "One carried item walks exactly 2 metres in 10 seconds")
+	expect(is_equal_approx(s.position.x, 3.0), "Carrying keeps the 0.3 metres per game-second speed")
 	s.position = Vector3.ZERO
-	s.carried_amount = 999
+	s.carried_amount = 3
 	s.move_for(10)
-	expect(is_equal_approx(s.position.x, 2.0), "Carried quantity does not further change speed")
+	expect(is_equal_approx(s.position.x, 3.0), "A full load does not change movement speed")
 	s.position = Vector3.ZERO
 	s.carried_amount = 0
 	s.path = PackedVector3Array([Vector3(0.1, 0, 0), Vector3(0.1, 0, 0.1), Vector3(3, 0, 0.1)])
@@ -119,18 +119,18 @@ func _test_economy() -> void:
 	worker.position = Definitions.tile_center(b.entrance_tile())
 	w.settlers.append(worker)
 	expect(w.assign(worker, "Work", b.id), "Worker assigned to kiln")
-	w.advance(20)
+	w.advance(Definitions.WORK_CYCLE_SECONDS)
 	expect(int(w.stock.brick) == 2 and int(w.stock.clay) == 6 and int(w.stock.wood) == 11, "Production consumes correct inputs and yields output")
 	b.enabled = false
-	w.advance(40)
+	w.advance(Definitions.WORK_CYCLE_SECONDS * 2)
 	expect(int(w.stock.brick) == 2, "Disabled building stops producing")
 	b.enabled = true
 	b.condition = 0
-	w.advance(40)
+	w.advance(Definitions.WORK_CYCLE_SECONDS * 2)
 	expect(int(w.stock.brick) == 2, "Zero-condition building stops producing")
-	b.condition = 100
+	b.condition = 1
 	w.stock.clay = 0
-	w.advance(40)
+	w.advance(Definitions.WORK_CYCLE_SECONDS * 2)
 	expect(int(w.stock.brick) == 2 and b.status == "Needs clay", "Missing inputs halt output without negative stock")
 	var second := SettlerData.new()
 	second.position = worker.position
@@ -144,36 +144,38 @@ func _test_economy() -> void:
 func _test_gathering() -> void:
 	var w := empty_world()
 	w.depot = Vector2i(10, 10)
+	var storage := w.place_building("storage", Vector2i(5, 5), 0)
+	expect(storage != null, "Storage can be placed for gathered deliveries")
 	w._add_resource("wood", Vector2i(11, 12), 3)
 	w.rebuild_navigation()
 	var s := SettlerData.new()
 	s.position = Definitions.tile_center(w.depot)
 	w.settlers.append(s)
 	w.assign(s, "wood")
-	w.advance(100)
-	expect(int(w.stock.wood) == 15, "Gatherer physically returns exactly 3 wood to stockpile")
-	expect(int(w.resources[0].amount) == 0, "Gathering depletes deposit")
+	w.advance(Definitions.GATHER_CYCLE_SECONDS + 300)
+	expect(int(w.stock.wood) == 15, "Gatherer physically returns exactly 3 wood to Storage")
+	expect(int(w.resources[0].quantity) == 0, "Gathering depletes deposit")
 	expect(w.walkable(Vector2i(11, 12)), "Depleted deposit releases tile")
 	expect(s.carried_amount == 0, "Delivery empties carried inventory")
 
 func _test_wellbeing() -> void:
 	var s := SettlerData.new()
-	s.record_work(0, 120)
-	s.record_work(120, 180)
+	s.record_work(0, 2 * Definitions.SECONDS_PER_HOUR)
+	s.record_work(2 * Definitions.SECONDS_PER_HOUR, 3 * Definitions.SECONDS_PER_HOUR)
 	expect(s.work_history.size() == 1, "Adjacent work intervals merge")
-	expect(is_equal_approx(s.work_hours(180), 3), "Work time converts into game hours")
-	expect(is_equal_approx(s.work_hours(10140), 2), "Rolling week clips partial oldest interval")
-	expect(is_zero_approx(s.work_hours(20000)), "Work older than a week expires")
+	expect(is_equal_approx(s.work_hours(3 * Definitions.SECONDS_PER_HOUR), 3), "Work time converts into game hours")
+	expect(is_equal_approx(s.work_hours(7 * Definitions.DAY_SECONDS + Definitions.SECONDS_PER_HOUR), 2), "Rolling week clips partial oldest interval")
+	expect(is_zero_approx(s.work_hours(8 * Definitions.DAY_SECONDS)), "Work older than a week expires")
 	var w := empty_world()
 	w.needs_enabled = true
 	w.stock.berries = 1
 	w.stock.hot_water = 1
 	w.settlers.append(s)
-	w.advance(60)
-	expect(w.stock.berries == 0 and w.stock.hot_water == 0, "Hourly services consume actual stock")
-	expect(s.food_access == 1 and s.hot_water_access == 1, "Received services update individual access")
-	w.advance(60)
-	expect(s.food_access == 0 and s.hot_water_access == 0, "Empty stock removes service access")
+	w.advance(Definitions.TICK)
+	expect(w.stock.berries == 0 and w.stock.hot_water == 1, "Daily meal consumes food without consuming unrelated stock")
+	expect(s.food_access == 1 and not s.starving, "Daily meal updates food access")
+	w.advance(Definitions.DAY_SECONDS)
+	expect(s.food_access == 0 and s.starving, "Missing next day's meal causes starvation")
 	expect(s.happiness >= -10 and s.happiness <= 10 and s.health >= -10 and s.health <= 10, "Wellbeing remains within requested range")
 
 func _test_persistence() -> void:
@@ -188,10 +190,10 @@ func _test_persistence() -> void:
 	s.happiness = -4.5
 	s.health = 2.3
 	s.carried_amount = 2
-	s.carried_good = "glass"
+	s.carried_good = "water"
 	w.assign(s, "Work", b.id)
 	w.advance(1.5)
-	b.condition = 62
+	b.condition = 0.62
 	b.enabled = false
 	DirAccess.make_dir_recursive_absolute("res://test-results")
 	var path := "res://test-results/roundtrip.json"
@@ -201,11 +203,12 @@ func _test_persistence() -> void:
 	if loaded != null:
 		expect(loaded.settlers[0].display_name == "Test founder", "Name persists")
 		expect(loaded.settlers[0].position.is_equal_approx(s.position), "Continuous position persists")
-		expect(loaded.settlers[0].carried_amount == 2 and loaded.settlers[0].walking_speed() == 0.2, "Carried inventory and speed persist")
+		expect(loaded.settlers[0].carried_amount == 2 and loaded.settlers[0].walking_speed() == 0.3, "Allowed carried inventory and game-second speed persist")
 		expect(loaded.settlers[0].workplace_id == b.id, "Workplace assignment persists")
-		expect(loaded.buildings[0].quarter_turns == 1 and loaded.buildings[0].condition == 62 and not loaded.buildings[0].enabled, "Building edits persist")
+		var restored := loaded.get_building(b.id)
+		expect(restored.quarter_turns == 1 and restored.condition == 0.62 and not restored.enabled, "Building edits persist")
 		expect(loaded.stock == w.stock, "Inventory survives roundtrip")
-		expect(loaded.elapsed == w.elapsed, "Simulation time persists")
+		expect(is_equal_approx(loaded.elapsed, w.elapsed), "Simulation time persists")
 		expect(loaded.next_id == w.next_id, "ID allocator persists")
 	expect(WorldState.load_from("res://test-results/missing.json") == null, "Missing save is handled")
 
@@ -219,10 +222,10 @@ func _test_context_assignments() -> void:
 	s.position = Definitions.tile_center(w.depot)
 	w.settlers.append(s)
 	expect(w.assign_resource(s, 1), "Explicit deposit assignment succeeds")
-	w.advance(0.5)
+	w.advance(Definitions.TICK)
 	expect(s.resource_id == 1, "Explicit assignment overrides a nearer resource")
-	w.advance(180)
-	expect(int(w.resources[0].amount) == 12 and int(w.resources[1].amount) < 12, "Gatherer returns to assigned resource after delivery")
+	w.advance(Definitions.GATHER_CYCLE_SECONDS + 600)
+	expect(int(w.resources[0].quantity) == 12 and int(w.resources[1].quantity) < 12, "Gatherer returns to assigned resource after delivery")
 	var legacy := s.to_dict()
 	legacy.erase("preferred_resource_id")
 	expect(SettlerData.from_dict(legacy).preferred_resource_id == -1, "Old saves default to automatic resource choice")
@@ -235,7 +238,7 @@ func _test_context_assignments() -> void:
 	target = w.nearby_work_target(Definitions.tile_center(b.entrance_tile()))
 	expect(target.get("kind", "") == "building" and target.id == b.id, "Building entrance resolves to workplace")
 	for offset in [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP, Vector2i.LEFT]:
-		w.water_tiles[w.resources[0].tile + offset] = true
+		w.water_tiles[w.resources[0].cell + offset] = true
 	w.rebuild_navigation()
 	expect(not w.assign_resource(s, 0) and s.preferred_resource_id == 1, "Unreachable assignment preserves previous job")
 
@@ -248,7 +251,7 @@ func _test_logging() -> void:
 	s.position = Definitions.tile_center(b.entrance_tile())
 	w.settlers.append(s)
 	w.assign(s, "Work", b.id)
-	w.advance(20)
+	w.advance(Definitions.WORK_CYCLE_SECONDS)
 	DebugLog.sink._log_error("fixture", "fixture.gd", 42, "diagnostic fixture", "test capture", false, 0, [])
 	DebugLog.flush_engine_errors()
 	var text := FileAccess.get_file_as_string(log_path)

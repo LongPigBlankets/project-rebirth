@@ -12,20 +12,73 @@ func check(value: bool, description: String) -> void:
 		failures += 1
 		push_error("UI FAIL: " + description)
 
+func tree_contains_text(node: Node, needle: String) -> bool:
+	if node is Label and needle in node.text:
+		return true
+	for child in node.get_children():
+		if tree_contains_text(child, needle):
+			return true
+	return false
+
 func capture(name: String) -> void:
+	print("CAPTURE: ", name)
 	await process_frame
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw(false)
 	var error := root.get_texture().get_image().save_png("res://test-results/" + name + ".png")
 	check(error == OK, "Screenshot saved: " + name)
 
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://test-results")
+	check(ProjectSettings.get_setting("display/window/size/viewport_width") == 1920, "Default viewport width is 1920")
+	check(ProjectSettings.get_setting("display/window/size/viewport_height") == 1080, "Default viewport height is 1080")
 	app = load("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
 	app.speed = 0
 	await process_frame
 	await physics_frame
+	check(app.ui.size == Vector2(1920, 1080), "HUD uses the 1920 × 1080 design viewport in fullscreen")
+	check(app.top_bar.position == Vector2.ZERO and app.top_bar.size == Vector2(1920, 80), "Top bar spans the screen at 80 px high")
+	check(app.top_bar.is_ancestor_of(app.stock_label), "Communal resources are displayed in the top bar")
+	check(not app.founders_panel.is_ancestor_of(app.stock_label), "Resources are removed from the founders panel")
+	check(not tree_contains_text(app.inspector, "PROTOTYPE RULES"), "Prototype rules block is removed")
 	await capture("01-overview")
+	var original_camera_target: Vector3 = app.camera_target
+	var original_zoom: float = app.distance
+	app.roster.buttons[app.state.settlers[0].id].pressed.emit()
+	check(app.selected_kind == "settler" and app.selected_id == app.state.settlers[0].id and app.view.selection.visible, "Accordion entry selects the actual world settler")
+	app.roster.toggle.pressed.emit()
+	check(not app.roster.entries.get_parent().visible, "Settlers accordion collapses")
+	app.roster.toggle.pressed.emit()
+	var pan := InputEventPanGesture.new()
+	pan.delta = Vector2(2, 1)
+	var before_pan: Vector3 = app.camera_target
+	app._unhandled_input(pan)
+	check(app.camera_target != before_pan, "Two-finger gesture pans camera")
+	var magnify := InputEventMagnifyGesture.new()
+	magnify.factor = 1.2
+	var before_zoom: float = app.distance
+	app._unhandled_input(magnify)
+	check(app.distance < before_zoom, "Pinch gesture zooms camera")
+	var before_yaw: float = app.yaw
+	var before_tilt: float = app.tilt
+	pan.shift_pressed = true
+	app._unhandled_input(pan)
+	check(app.yaw != before_yaw and app.tilt != before_tilt, "Shift-pan gesture orbits and tilts")
+	app.yaw = before_yaw
+	app.tilt = before_tilt
+	app.camera_target = original_camera_target
+	app.distance = original_zoom
+	app._update_camera()
+	for deposit in app.state.resources:
+		if deposit.good == "coal":
+			app._context_order(app.camera.unproject_position(Definitions.tile_center(deposit.cell)))
+			check(app.notice.text == "Our settlers don't know how to recover this. They might need better tools.", "Unsupported deposit explains missing recovery knowledge")
+		if deposit.good == "berries":
+			app._select("resource", int(deposit.id))
+			check(app.live_details.text.contains("80.00 units remaining") and app.live_details.text.contains("2.0 units / day"), "Deposit inspection shows quantity and daily replenishment")
+			break
+	app.selected_kind = ""
+	app._show_overview()
 	app.build_toggle.pressed.emit()
 	check(app.build_panel.visible and not app.founders_panel.visible, "Build button opens left panel and hides roster")
 	await process_frame
@@ -37,7 +90,7 @@ func _run() -> void:
 	app._set_build_panel(false)
 	check(app.founders_panel.visible and not app.build_panel.visible, "Closing Build restores founders")
 	# Exercise the same world click handlers and physics picking used by input.
-	for record in [["tent", Vector2i(42, 40)], ["kiln", Vector2i(53, 42)], ["workshop", Vector2i(56, 49)], ["pump", Vector2i(61, 64)], ["boiler", Vector2i(55, 54)]]:
+	for record in [["tent", Vector2i(42, 40)], ["kiln", Vector2i(53, 42)], ["workshop", Vector2i(56, 49)], ["pump", Vector2i(61, 64)], ["boiler", Vector2i(55, 54)], ["campfire", Vector2i(51, 43)], ["storage", Vector2i(70, 50)]]:
 		if record[0] == "pump":
 			var found: bool = false
 			for y in range(60, 70):
@@ -48,6 +101,16 @@ func _run() -> void:
 						break
 				if found: break
 			check(found, "A valid pump site exists near the pond")
+		if record[0] == "storage":
+			var found: bool = false
+			for y in range(35, 65):
+				for x in range(35, 75):
+					if app.state.placement_error("storage", Vector2i(x, y), 0).is_empty():
+						record[1] = Vector2i(x, y)
+						found = true
+						break
+				if found: break
+			check(found, "A valid storage site exists")
 		app._begin_build(record[0])
 		var count: int = app.state.buildings.size()
 		app._place_at(app.camera.unproject_position(Definitions.tile_center(record[1])))
@@ -63,9 +126,11 @@ func _run() -> void:
 	first.carried_amount = 1
 	app.view.update_people()
 	app._refresh_live_details()
-	check(app.live_details.text.contains("0.2 m/s"), "Inspector displays carrying speed")
+	check(app.live_details.text.contains("0.30 m/game-s"), "Inspector displays in-game movement speed")
 	await capture("02-settler-inspector")
-	var kiln: BuildingData = app.state.buildings[1]
+	var kiln: BuildingData
+	for building in app.state.buildings:
+		if building.kind == "kiln": kiln = building
 	app._pick(app.camera.unproject_position(kiln.world_position() + Vector3(0, 1, 0)))
 	check(app.selected_kind == "building" and app.selected_id == kiln.id, "Physics click selects building")
 	for child in app.inspector.get_children():
@@ -82,12 +147,12 @@ func _run() -> void:
 	var tree: Dictionary = app.state.resources[0]
 	var original_target: Vector3 = app.camera_target
 	var original_distance: float = app.distance
-	app.camera_target = Definitions.tile_center(tree.tile)
+	app.camera_target = Definitions.tile_center(tree.cell)
 	app.distance = 18
 	app._update_camera()
 	await physics_frame
 	# Select its visible crown; an adjacent tree occludes the trunk from this angle.
-	app._context_order(app.camera.unproject_position(Definitions.tile_center(tree.tile) + Vector3(0, 4.9, 0)))
+	app._context_order(app.camera.unproject_position(Definitions.tile_center(tree.cell) + Vector3(0, 4.9, 0)))
 	check(first.job == "wood" and first.preferred_resource_id == int(tree.id), "Right-click tree assigns that specific tree")
 	app.camera_target = original_target
 	app.distance = original_distance
@@ -108,5 +173,181 @@ func _run() -> void:
 	app.view.selection.visible = false
 	app._show_overview()
 	await capture("04-valley")
-	print("RENDER_TEST: %d failures; 7 screenshots captured" % failures)
+	await _test_rig_and_lighting()
+	await _test_graph_and_research()
+	await _test_oven_and_bridge()
+	check(DebugLog.sink.pending.is_empty() and not DebugLog.tail().contains("engine_error"), "No engine errors during rendering")
+	print("RENDER_TEST: %d failures; 15 screenshots captured" % failures)
 	quit(1 if failures > 0 else 0)
+
+func _test_oven_and_bridge() -> void:
+	app._close_overlays()
+	var bridge: BuildingData
+	for building in app.state.buildings:
+		if building.kind == "bridge": bridge = building
+	check(bridge != null, "Bridge is present in the rendered starting map")
+	var person: SettlerData = app.state.settlers[0]
+	person.path.clear()
+	person.working = false
+	person.position = Definitions.tile_center(Vector2i(21, 50))
+	app.camera_target = bridge.world_position()
+	app.distance = 27
+	app.tilt = 0.9
+	app.yaw = 0.4
+	app._update_camera()
+	app.view.update_people()
+	app.view.update_lighting(10)
+	check(app.view.people_nodes[person.id].position.y > 0.2, "Settler stands on the bridge deck")
+	await capture("13-river-bridge")
+	app.state.research.record("clay", 10)
+	var oven: BuildingData
+	for y in range(38, 58):
+		for x in range(60, 75):
+			if app.state.placement_error("oven", Vector2i(x, y), 0).is_empty():
+				oven = app.state.place_building("oven", Vector2i(x, y), 0)
+				break
+		if oven != null: break
+	check(oven != null, "Unlocked Oven can be placed")
+	app.view.refresh_buildings()
+	app._select("building", oven.id)
+	var picker: OptionButton = app.inspector.get_node("RecipePicker")
+	check(picker.item_count == 3, "Oven inspector exposes all three cooking recipes")
+	picker.select(2)
+	picker.item_selected.emit(2)
+	check(oven.current_recipe == "cook_fish", "Choosing a cooking recipe changes the actual building")
+	app._focus_selected()
+	app._update_camera()
+	await capture("14-oven")
+	app._toggle_overlay("goods")
+	app.goods_graph.focus_good("cooked_meat")
+	await process_frame
+	check(app.goods_graph.nodes.has("input:wild_game") and app.goods_graph.nodes.has("recipe:cook_wild_game"), "Cooked meat graph connects wild game through the Oven recipe")
+	await capture("15-cooked-meat-graph")
+	app._close_overlays()
+
+func _test_graph_and_research() -> void:
+	check(app.camera.get_parent() == app.camera_controller, "Camera is owned by the separate controller")
+	check(app.view.map_layer.has_node("Terrain/Ground") and app.view.map_layer.has_node("Terrain/Water") and app.view.map_layer.has_node("Deposits"), "Map layer owns terrain, water and deposits")
+	app._toggle_overlay("goods")
+	await process_frame
+	check(app.goods_graph.nodes.size() == Definitions.GOODS.size(), "Overview includes every catalog good, including isolated goods")
+	check(["clay", "brick"] in app.goods_graph.edges and ["water", "hot_water"] in app.goods_graph.edges, "Overview connects recipe inputs to outputs")
+	check(app.camera_controller.input_blocked, "Graph blocks world camera input")
+	await capture("10-goods-overview")
+	app.goods_graph.focus_good("brick")
+	await process_frame
+	check(app.goods_graph.nodes.has("recipe:kiln") and app.goods_graph.nodes.has("input:wood") and app.goods_graph.nodes.has("input:clay"), "Focus includes producing recipe and all inputs")
+	await capture("11-goods-focused")
+	var alternate: Dictionary = Definitions.RECIPES.kiln.duplicate(true)
+	alternate.consumes = [{"good": "coal", "min_grade": 2, "qty": 1}]
+	Definitions.RECIPES["alternate_kiln"] = alternate
+	app.goods_graph.focus_good("brick")
+	check(app.goods_graph.nodes.has("recipe:alternate_kiln") and app.goods_graph.nodes.has("recipe:kiln"), "Focused graph enumerates alternate producing recipes")
+	Definitions.RECIPES.erase("alternate_kiln")
+	app._close_overlays()
+	var event := InputEventKey.new()
+	event.physical_keycode = KEY_T
+	event.pressed = true
+	app._input(event)
+	check(app.research_panel.visible and not app.goods_graph.visible, "T opens research")
+	app.state.research.record("wood", 17)
+	app.research_panel.refresh()
+	check(app.research_panel.labels.coal_mining.text.contains("17 / 20"), "Research panel shows milestone progress")
+	await capture("12-research")
+	app._input(event)
+	check(not app.research_panel.visible and not app.camera_controller.input_blocked, "T closes research and restores camera input")
+
+func _test_rig_and_lighting() -> void:
+	var s: SettlerData = app.state.settlers[0]
+	var rig: Node3D = app.view.people_nodes[s.id]
+	check(rig.get_node("Waist/Head").mesh is BoxMesh, "Settler has a cuboid head")
+	for path in ["Waist/LeftArm/Hand", "Waist/RightArm/Hand", "LeftLeg/Foot", "RightLeg/Foot"]:
+		check(rig.get_node(path).mesh is BoxMesh, "Cuboid limb exists: " + path)
+	s.eating = false
+	s.working = false
+	s.path = PackedVector3Array([s.position + Vector3(0, 0, 5)])
+	s.animation_distance = 0.2
+	app.view._animate_settler(rig, s)
+	var left_leg: Node3D = rig.get_node("LeftLeg")
+	var right_leg: Node3D = rig.get_node("RightLeg")
+	var left_arm: Node3D = rig.get_node("Waist/LeftArm")
+	var right_arm: Node3D = rig.get_node("Waist/RightArm")
+	check(left_leg.rotation.x > 0 and is_equal_approx(left_leg.rotation.x, right_arm.rotation.x), "Left foot advances with right hand")
+	check(right_leg.rotation.x < 0 and is_equal_approx(right_leg.rotation.x, left_arm.rotation.x), "Opposite limbs move back together")
+	s.animation_distance = 0.6
+	app.view._animate_settler(rig, s)
+	check(right_leg.rotation.x > 0 and is_equal_approx(right_leg.rotation.x, left_arm.rotation.x), "Next half-stride advances right foot and left hand")
+	s.path.clear()
+	s.working = true
+	s.work_animation_time = 0.15
+	app.view._animate_settler(rig, s)
+	check(rig.get_node("Waist").rotation.x < 0 and left_arm.rotation.x > 0.5 and right_arm.rotation.x > 0.5, "Working bends at waist and reaches forward")
+	var old_arm_angle := left_arm.rotation.x
+	s.work_animation_time += 0.2
+	app.view._animate_settler(rig, s)
+	check(not is_equal_approx(left_arm.rotation.x, old_arm_angle), "Working hands animate over time")
+	app.state.elapsed = 0
+	app.view.update_lighting(1)
+	var night: float = app.view.daylight
+	app.state.elapsed = 12 * Definitions.SECONDS_PER_HOUR
+	app.view.update_lighting(1)
+	check(app.view.daylight > night, "1x changes lighting between midnight and noon")
+	app.state.elapsed = 0
+	app.view.update_lighting(2)
+	check(is_equal_approx(app.view.daylight, night), "2x also shows night")
+	app.view.update_lighting(12)
+	check(app.view.daylight == 1, "12x uses steady daylight")
+	app.view.update_lighting(4)
+	check(app.view.daylight == 1, "4x uses steady daylight")
+	app.view.update_lighting(0)
+	check(app.view.daylight == 1, "Pause preserves lighting")
+	var fire: BuildingData
+	for building in app.state.buildings:
+		if building.kind == "campfire": fire = building
+	check(fire.kind == "campfire", "Campfire was placed through the Build UI")
+	var flame: Node3D = app.view.building_nodes[fire.id].find_child("Flame", true, false)
+	fire.enabled = false
+	app.view.update_people()
+	check(not flame.visible, "Disabled campfire extinguishes visually")
+	fire.enabled = true
+	app.view.update_people()
+	check(flame.visible, "Enabled campfire has a visible flame")
+	# Verify the three requested load silhouettes and persistent ground piles.
+	s.carried_good = "wood"
+	s.carried_amount = 3
+	app.view.update_people()
+	var carried: Node3D = app.view.people_nodes[s.id].get_node("CarryVisual")
+	check(carried.get_child_count() == 3 and carried.get_child(0).mesh is CylinderMesh, "Full wood load is three brown logs")
+	s.carried_good = "berries"
+	app.view.update_people()
+	check(carried.get_child_count() == 5 and carried.get_child(0).mesh is SphereMesh, "Food load is five red balls")
+	s.carried_good = "water"
+	app.view.update_people()
+	check(carried.get_child_count() == 3 and carried.get_child(2).mesh is TorusMesh, "Water load has a brown open rim and cyan fill")
+	app.state.drop_goods("wood", 3, fire.tile + Vector2i(-2, 0))
+	app.state.drop_goods("berries", 3, fire.tile + Vector2i(0, -2))
+	app.state.drop_goods("water", 3, fire.tile + Vector2i(2, 0))
+	app.view.update_people()
+	check(app.view.ground_good_nodes.size() == 3, "Wood, food and water ground piles render")
+	# Stage a close view showing a walking pose beside a working pose.
+	s.position = fire.world_position() + Vector3(-1.8, 0, 2.3)
+	s.carried_amount = 0
+	s.working = false
+	s.path = PackedVector3Array([s.position + Vector3(0, 0, 5)])
+	s.animation_distance = 0.2
+	var worker: SettlerData = app.state.settlers[1]
+	worker.position = fire.world_position() + Vector3(1.8, 0, 2.3)
+	worker.path.clear()
+	worker.eating = false
+	worker.working = true
+	worker.workplace_id = fire.id
+	worker.work_animation_time = 0.15
+	app.camera_target = fire.world_position() + Vector3(0, 0.8, 1.3)
+	app.distance = 11
+	app.yaw = 0.4
+	app.tilt = 0.6
+	app._update_camera()
+	app.view.update_people()
+	await capture("08-settler-limbs-and-campfire")
+	app.view.update_lighting(1)
+	await capture("09-campfire-night")

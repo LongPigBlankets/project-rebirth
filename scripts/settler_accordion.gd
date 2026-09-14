@@ -1,0 +1,42 @@
+extends VBoxContainer
+
+signal settler_selected(id: int)
+var entries := VBoxContainer.new()
+var toggle := Button.new()
+var selected_id: int = -1
+var buttons: Dictionary = {}
+
+func _ready() -> void:
+	toggle.text = "▾ Settlers"
+	toggle.pressed.connect(func() -> void:
+		entries.get_parent().visible = not entries.get_parent().visible
+		toggle.text = "▾ Settlers" if entries.get_parent().visible else "▸ Settlers")
+	add_child(toggle)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size.y = 240
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	entries.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(entries)
+
+func refresh(people: Array[SettlerData]) -> void:
+	for child in entries.get_children():
+		entries.remove_child(child)
+		child.queue_free()
+	buttons.clear()
+	for person in people:
+		var button := Button.new()
+		button.text = "%02d   %s" % [person.id, person.display_name]
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.toggle_mode = true
+		button.button_pressed = person.id == selected_id
+		button.pressed.connect(func() -> void: settler_selected.emit(person.id))
+		entries.add_child(button)
+		buttons[person.id] = button
+
+func select_id(id: int) -> void:
+	selected_id = id
+	for key in buttons: buttons[key].set_pressed_no_signal(key == id)
+
+func deselect_all() -> void:
+	select_id(-1)
