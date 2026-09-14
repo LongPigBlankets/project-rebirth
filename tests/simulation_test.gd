@@ -55,10 +55,10 @@ func _test_movement() -> void:
 	b.path = a.path.duplicate()
 	coarse.settlers.append(a)
 	fine.settlers.append(b)
-	coarse.advance(10)
-	for i in range(600): fine.advance(1.0 / 60.0)
+	coarse.advance(20)
+	for i in range(1200): fine.advance(1.0 / 60.0)
 	expect(a.position.distance_to(b.position) < 0.0001, "Movement is independent of frame subdivision")
-	expect(absf(fine.elapsed - 10.0) < 0.0001, "Simulation clock preserves elapsed time")
+	expect(absf(fine.elapsed - 20.0) < 0.0001, "Simulation clock preserves elapsed time")
 
 func _test_placement() -> void:
 	var w := empty_world()
@@ -107,7 +107,7 @@ func _test_pathfinding() -> void:
 	traveller.position = Definitions.tile_center(Vector2i(5, 5))
 	blocked.settlers.append(traveller)
 	blocked.command_move(traveller, Vector2i(15, 5))
-	for y in range(100): blocked.water_tiles[Vector2i(10, y)] = true
+	for y in range(blocked.navigation.region.position.y,blocked.navigation.region.end.y): blocked.water_tiles[Vector2i(10, y)] = true
 	blocked.rebuild_navigation()
 	blocked._replan_paths()
 	expect(traveller.path.is_empty(), "Unreachable reroute clears stale walking path")
@@ -131,7 +131,7 @@ func _test_economy() -> void:
 	b.condition = 1
 	w.stock.clay = 0
 	w.advance(Definitions.WORK_CYCLE_SECONDS * 2)
-	expect(int(w.stock.brick) == 2 and b.status == "Needs clay", "Missing inputs halt output without negative stock")
+	expect(int(w.stock.brick) == 2 and b.status == "Needs clay G1", "Missing inputs halt output without negative stock")
 	var second := SettlerData.new()
 	second.position = worker.position
 	w.settlers.append(second)

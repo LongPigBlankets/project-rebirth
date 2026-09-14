@@ -1,0 +1,46 @@
+extends RefCounted
+const Combat=preload("res://scripts/combat_system.gd")
+static func person(ui,s) -> void:
+	var text=ui._paragraph(ui.inspector,"",ui.GOLD); text.name="CombatDetails"
+	var gear:=OptionButton.new(); gear.name="CombatEquipment"
+	gear.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	gear.add_item("Unequip weapons and armour"); gear.set_item_metadata(0,{"good":"","grade":1})
+	for good in ["blunt_weapons","ranged_weapons","weapons","armour"]:
+		for grade in range(1,3):
+			var count: float=ui.state.Inventory.quantity(ui.state.stock,good,grade,grade)
+			if count<1: continue
+			gear.add_item("%s G%d · %.0f in Storage"%[Definitions.GOODS[good].name,grade,count]); gear.set_item_metadata(gear.item_count-1,{"good":good,"grade":grade})
+	ui.inspector.add_child(gear)
+	ui._button(ui.inspector,"Collect equipment at Armoury",func():
+		var request: Dictionary=gear.get_item_metadata(gear.selected).duplicate(); request.settler=s.id
+		ui.message(ui._command("equip_combat",request).message))
+	ui._paragraph(ui.inspector,"Secondary-click a spotted attacker to pursue it. Settlers defend themselves when enemies enter weapon reach. Move or reassign to cancel pursuit. All valid attacks hit; armour reduces damage.")
+	refresh(ui)
+static func building(ui,b) -> void:
+	if b.kind=="armoury": ui._paragraph(ui.inspector,"Select a settler and choose equipment in their Combat section. They collect it here from Storage. No workers required.")
+	if b.kind=="latrine":
+		var text=ui._paragraph(ui.inspector,"",ui.GOLD); text.name="ServiceDetails"
+	if b.kind=="medical_station": ui._paragraph(ui.inspector,"Injured settlers return here automatically when staff and a patient slot are available. One patient at a time. Jonah (settler 4) starts with Medical.")
+	if b.kind=="watchtower":
+		var text=ui._paragraph(ui.inspector,"",ui.GOLD); text.name="ServiceDetails"
+		ui._paragraph(ui.inspector,"Must have an operator present. Reveals all caches and attackers within 200m. Within 50m of a usable tent, attracts 3–5 refugees per three staffed days; multiple towers do not multiply arrivals.")
+	if b.kind=="trap": ui._button(ui.inspector,"Re-arm trap",func(): ui._command("rearm_trap",{"building":b.id}))
+static func refresh(ui) -> void:
+	if ui.selected_kind=="settler":
+		var s=ui.state.get_settler(ui.selected_id)
+		var label=ui.inspector.get_node_or_null("CombatDetails")
+		if s==null or label==null: return
+		var stats:=Combat.weapon(s)
+		label.text="COMBAT HP · %.1f / 100\n%s · damage %.0f · %.0f attacks/min · reach %.1fm\nArmour G%d · %.0f%% reduction\nDaily latrine visit: %s"%[s.combat.hp,"Unarmed" if s.combat.weapon.is_empty() else Definitions.GOODS[s.combat.weapon].name+" G"+str(s.combat.weapon_grade),float(stats.damage)*(2 if preload("res://scripts/skill_progression.gd").level(s,"weaponry")>=1 else 1),stats.attacks_per_minute,stats.range,s.combat.armour_grade,Combat.armour(s)*100,"done" if int(s.combat.last_latrine_day)>=ui.state.day_index() else "pending"]
+	elif ui.selected_kind=="building":
+		var b=ui.state.get_building(ui.selected_id)
+		var label=ui.inspector.get_node_or_null("ServiceDetails")
+		if b==null or label==null: return
+		if b.kind=="latrine": label.text="BIOWASTE · %.0f / 1000\n%s"%[DataSchema.number(b.inventory_buffers.get("biowaste")),b.status]
+		if b.kind=="watchtower": label.text="Next refugee group: %.1f / 72 staffed hours\n%s"%[ui.state.refuge_seconds/3600.0,ui.state.last_refugees]
+static func show_enemy(ui,id: int) -> void:
+	ui._clear_inspector()
+	ui._label(ui.inspector,"ATTACKER",18,ui.GOLD)
+	ui.live_details=ui._label(ui.inspector,"",14)
+	for s in ui.state.enemies:
+		if s.id==id: ui.live_details.text="%s\nCombat HP %.1f / 100\nUnarmed · 1 damage · 1 attack/min\nSelect a settler, then secondary-click this attacker."%[s.display_name,s.combat.hp]

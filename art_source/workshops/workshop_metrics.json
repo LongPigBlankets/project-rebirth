@@ -1,0 +1,36 @@
+{
+  "rudimentary_workshop": {
+    "near": {
+      "triangles": 10560,
+      "surfaces": 4,
+      "parts": 240
+    },
+    "medium": {
+      "triangles": 1332,
+      "surfaces": 4,
+      "parts": 103
+    },
+    "far": {
+      "triangles": 648,
+      "surfaces": 3,
+      "parts": 54
+    }
+  },
+  "workshop": {
+    "near": {
+      "triangles": 17790,
+      "surfaces": 5,
+      "parts": 685
+    },
+    "medium": {
+      "triangles": 4446,
+      "surfaces": 5,
+      "parts": 357
+    },
+    "far": {
+      "triangles": 960,
+      "surfaces": 5,
+      "parts": 80
+    }
+  }
+}

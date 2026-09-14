@@ -1,0 +1,71 @@
+{
+  "near": {
+    "triangles": 13796,
+    "surfaces": 8,
+    "parts": 252,
+    "assemblies": {
+      "CarbonGrinderCrank": {
+        "triangles": 904,
+        "surfaces": 2
+      },
+      "CarbonLoaderCrank": {
+        "triangles": 480,
+        "surfaces": 2
+      },
+      "CarbonMillPinion": {
+        "triangles": 348,
+        "surfaces": 1
+      },
+      "Steel": {
+        "triangles": 12064,
+        "surfaces": 3
+      }
+    }
+  },
+  "medium": {
+    "triangles": 4788,
+    "surfaces": 8,
+    "parts": 138,
+    "assemblies": {
+      "CarbonGrinderCrank": {
+        "triangles": 568,
+        "surfaces": 2
+      },
+      "CarbonLoaderCrank": {
+        "triangles": 304,
+        "surfaces": 2
+      },
+      "CarbonMillPinion": {
+        "triangles": 220,
+        "surfaces": 1
+      },
+      "Steel": {
+        "triangles": 3696,
+        "surfaces": 3
+      }
+    }
+  },
+  "far": {
+    "triangles": 2704,
+    "surfaces": 8,
+    "parts": 100,
+    "assemblies": {
+      "CarbonGrinderCrank": {
+        "triangles": 376,
+        "surfaces": 2
+      },
+      "CarbonLoaderCrank": {
+        "triangles": 192,
+        "surfaces": 2
+      },
+      "CarbonMillPinion": {
+        "triangles": 156,
+        "surfaces": 1
+      },
+      "Steel": {
+        "triangles": 1980,
+        "surfaces": 3
+      }
+    }
+  }
+}

@@ -80,7 +80,8 @@ static func _build(variant: int) -> ArrayMesh:
 			for k in range(45):
 				var offset := Vector3(rng.randf_range(-0.64,0.64),rng.randf_range(-0.35,0.55),rng.randf_range(-0.64,0.64))
 				if offset.length()>0.74: continue
-				var color: Color = palette[variant % 3].lightened(rng.randf_range(-0.18,0.20))
+				# Original green hues, with a darker half of the six cached variants.
+				var color: Color = palette[variant % 3].darkened(0.10 if variant>=3 else 0.0).lightened(rng.randf_range(-0.18,0.20))
 				_leaf(leaves,tip+offset,rng,color)
 	wood.generate_normals()
 	var bark := ShaderMaterial.new()

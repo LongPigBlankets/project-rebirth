@@ -15,7 +15,10 @@ func person(w: WorldState,tile: Vector2i) -> SettlerData:
 func _init() -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false
-	var b:=w.place_building("workshop",Vector2i(20,20),0)
+	# Scenario fixtures should bypass live construction costs; this test is about
+	# entry/work-slot reservation and movement, not whether the player can fund a
+	# workshop. Passing scenario=true keeps it valid as construction costs evolve.
+	var b:=w.place_building("workshop",Vector2i(20,20),0,true)
 	var slots:=[]
 	for i in range(5):
 		var s:=person(w,Vector2i(15+i,16))
@@ -39,15 +42,17 @@ func _init() -> void:
 	for s in w.settlers.slice(0,6):
 		expect(s.working and s.work_tile not in slots,"Six gatherers occupy unique active slots")
 		slots.append(s.work_tile)
-	# Twenty sleepers are removed from physical collision, then leave after 8h.
+	# Tent capacity is six; sleepers beyond the available beds remain outside.
 	w=WorldState.new()
 	w.needs_enabled=false
-	b=w.place_building("tent",Vector2i(20,20),0)
-	for i in range(20):
+	# Bypass construction costs for this fixture; the test exercises sleep
+	# occupancy and save/load rather than construction funding.
+	b=w.place_building("tent",Vector2i(20,20),0,true)
+	for i in range(6):
 		var s:=person(w,Vector2i(12+i%10,27+i/10))
 		w.Needs.interrupt(w,s,"sleep")
 	w.advance(1800)
-	for s in w.settlers: expect(s.inside_building==b.id,"All twenty sleepers enter without blocking the entrance")
+	for s in w.settlers: expect(s.inside_building==b.id,"All six sleepers enter without blocking the entrance")
 	w.save_to("/private/tmp/rebirth-sleep-site-save.json")
 	var sleeping_save:=WorldState.load_from("/private/tmp/rebirth-sleep-site-save.json")
 	expect(sleeping_save.settlers[0].inside_building==b.id and sleeping_save.settlers[0].path.is_empty(),"Sleep remains indoors across save/load")
@@ -75,19 +80,20 @@ func _init() -> void:
 	# Cache is genuinely absent until an explorer is within 10m.
 	w=WorldState.new()
 	w.create_map()
-	expect(w.ground_goods.is_empty() and not w.caches[0].discovered,"Tools cache starts hidden")
+	var tools_cache: Dictionary=w.caches.filter(func(c): return c.id=="northwest_tools")[0]
+	expect(w.ground_goods.is_empty() and not tools_cache.discovered,"Tools cache starts hidden")
 	s=w.settlers[0]
 	s.position=Definitions.tile_center(Vector2i(2,2))
 	w.Access.discover(w)
-	expect(not w.caches[0].discovered,"Non-explorer cannot reveal cache")
+	expect(not tools_cache.discovered,"Non-explorer cannot reveal cache")
 	s=w.settlers[1]
 	s.position=Definitions.tile_center(Vector2i(8,2))
 	w.Access.discover(w)
-	expect(not w.caches[0].discovered,"Explorer outside 10m cannot reveal cache")
+	expect(not tools_cache.discovered,"Explorer outside 10m cannot reveal cache")
 	s.position=Definitions.tile_center(Vector2i(7,2))
 	w.Access.discover(w)
 	w.Access.discover(w)
-	expect(w.caches[0].discovered and w.ground_goods.size()==1 and w.ground_goods[0].quantity==20,"Explorer reveals twenty tools exactly once at 10m")
+	expect(tools_cache.discovered and w.ground_goods.size()==1 and w.ground_goods[0].quantity==20,"Explorer reveals twenty tools exactly once at 10m")
 	var empty:=SettlerData.from_dict({"work_tile":null,"inside_building":null,"hold_seconds":null,"hold_target":null})
 	expect(empty.inside_building==-1 and empty.hold_seconds==0,"Optional access fields are null-safe")
 	print("SITE_ACCESS_TESTS: %d checks, %d failures"%[checks,failures])

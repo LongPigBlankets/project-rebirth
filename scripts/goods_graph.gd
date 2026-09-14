@@ -80,7 +80,7 @@ func card(id: String, title: String, body: String, position: Vector2, good: Stri
 	node.set_slot(0, true, 0, Color("dcc18a"), true, 0, Color("8bbab1"))
 	if not good.is_empty():
 		var focus := Button.new()
-		focus.text = "Focus · " + good.capitalize()
+		focus.text = "Focus · " + Definitions.GOODS.get(good,{}).get("name",good.capitalize())
 		focus.pressed.connect(func() -> void: focus_good(good))
 		node.add_child(focus)
 	graph.add_child(node)
@@ -95,11 +95,14 @@ func link(from: String, to: String) -> void:
 
 func good_body(good: String) -> String:
 	var record := DataSchema.normalize("good", Definitions.GOODS.get(good))
-	var available: float = DataSchema.number(model.stock.get(good)) if model != null else 0.0
+	var available: float = preload("res://scripts/graded_inventory.gd").quantity(model.stock,good) if model != null else 0.0
 	var status := ""
 	if good in ["coal", "clay"] and model != null:
 		status = "\nRecovery " + ("unlocked" if good in model.research.goods() else "locked by research")
-	return "Stock %.1f · %s%s" % [available, record.get("display_unit", ""), status]
+	var grades:=PackedStringArray()
+	for g in Definitions.GOOD_GRADES:
+		if g.good_id==good: grades.append("G%d %s: %.1f"%[g.level,g.name,preload("res://scripts/graded_inventory.gd").quantity(model.stock,good,g.level,g.level) if model!=null else 0.0])
+	return "Stock %.1f · %s%s\n%s" % [available, record.get("display_unit", ""), status," · ".join(grades)]
 
 func show_all(world = null) -> void:
 	model = world
@@ -137,7 +140,7 @@ func show_all(world = null) -> void:
 		else:
 			position = Vector2(isolated_x, isolated_row * 165)
 			isolated_row += 1
-		card(good, good.capitalize(), good_body(good) + ("\nNo recipe links yet" if not connected.has(good) else ""), position, good)
+		card(good, Definitions.GOODS.get(good,{}).get("name",good.capitalize()), good_body(good) + ("\nNo recipe links yet" if not connected.has(good) else ""), position, good)
 	for recipe in recipes.values():
 		for output in recipe.produces:
 			for input in recipe.consumes: link(input.good, output.good)
@@ -146,15 +149,25 @@ func show_all(world = null) -> void:
 func entries_text(entries: Array, input: bool) -> String:
 	var parts := PackedStringArray()
 	for entry in entries:
-		parts.append("%.2f %s (G%d%s)" % [DataSchema.number(entry.get("qty")), str(entry.get("good", "unknown")).capitalize(), int(entry.get("min_grade" if input else "grade", 1)), "+" if input else ""])
+		var minimum:=int(entry.get("min_grade" if input else "grade",1))
+		var maximum:=int(entry.get("max_grade",0))
+		var suffix: String=("+" if maximum<=0 else ("–G%d"%maximum if maximum!=minimum else "")) if input else ""
+		var amount:String=preload("res://scripts/recipe_row.gd").amount(DataSchema.number(entry.get("qty")))
+		parts.append("%s %s (G%d%s)" % [amount, Definitions.GOODS.get(entry.get("good"),{}).get("name",entry.get("good","unknown")), minimum, suffix])
 	return ", ".join(parts) if not parts.is_empty() else "None"
 
 func focus_good(good: String) -> void:
 	if not Definitions.GOODS.has(good): return
 	focused_good = good
 	clear_graph()
-	heading.text = "GOODS GRAPH  /  " + good.to_upper()
-	card(good, good.capitalize(), good_body(good), Vector2(840, 80), good)
+	heading.text = "GOODS GRAPH  /  " + Definitions.GOODS[good].name.to_upper()
+	var producer_count:=0
+	for r in recipes.values():
+		for e in r.produces:
+			if e.good==good: producer_count+=1; break
+	var producer_columns:=mini(3,maxi(1,ceili(float(producer_count)/4.0)))
+	var output_x:=410.0*(producer_columns+1)
+	card(good, Definitions.GOODS.get(good,{}).get("name",good.capitalize()), good_body(good), Vector2(output_x, 300), good)
 	var row := 0
 	var input_row := 0
 	for id in recipes:
@@ -164,14 +177,17 @@ func focus_good(good: String) -> void:
 			if output.good == good: produces = true
 		if not produces: continue
 		var recipe_id := "recipe:" + str(id)
-		var body := "Inputs: %s\nOutputs: %s\nBuilding: %s\nDuration: %.1f hours\nEnergy: %.2f\nEmissions: %s" % [entries_text(recipe.consumes, true), entries_text(recipe.produces, false), recipe.building_type, recipe.duration / Definitions.SECONDS_PER_HOUR, recipe.energy, entries_text(recipe.emits, false)]
-		card(recipe_id, str(id).capitalize(), body, Vector2(410, row * 300))
+		var body := "Inputs: %s\nOutputs: %s\n%s · %.1f work hours" % [entries_text(recipe.consumes, true), entries_text(recipe.produces, false), Definitions.BUILDINGS.get(recipe.building_type,{}).get("name",recipe.building_type), recipe.duration / Definitions.SECONDS_PER_HOUR]
+		if not recipe.research.is_empty(): body+="\nResearch: "+preload("res://scripts/research.gd").TOPICS.get(recipe.research,{}).get("name",recipe.research)
+		if recipe.energy>0: body+="\nEnergy: %.2f"%recipe.energy
+		if not recipe.emits.is_empty(): body+="\nEmissions: "+entries_text(recipe.emits,false)
+		card(recipe_id, recipe.name, body, Vector2(410+(row%producer_columns)*410,floori(float(row)/producer_columns)*300))
 		row += 1
 		link(recipe_id, good)
 		for input in recipe.consumes:
 			var input_id: String = "input:" + str(input.good)
 			if not nodes.has(input_id):
-				card(input_id, str(input.good).capitalize(), good_body(input.good), Vector2(0, input_row * 190), input.good)
+				card(input_id, Definitions.GOODS[input.good].name, good_body(input.good), Vector2(0, input_row * 190), input.good)
 				input_row += 1
 			link(input_id, recipe_id)
 	if row == 0:
@@ -183,7 +199,7 @@ func focus_good(good: String) -> void:
 		for input in recipe.consumes:
 			if input.good != good: continue
 			var consumer_id := "consumer:" + str(id)
-			card(consumer_id, "Used by · " + str(id).capitalize(), "Inputs: %s\nOutputs: %s" % [entries_text(recipe.consumes, true), entries_text(recipe.produces, false)], Vector2(1240, consumer_row * 230))
+			card(consumer_id, "Used by · " + recipe.name, "Inputs: %s\nOutputs: %s" % [entries_text(recipe.consumes, true), entries_text(recipe.produces, false)], Vector2(output_x+410, consumer_row * 230))
 			link(good, consumer_id)
 			consumer_row += 1
 			break

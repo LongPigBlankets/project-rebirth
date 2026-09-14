@@ -14,7 +14,7 @@ func run() -> void:
 	root.add_child(app)
 	app.speed=0
 	await process_frame
-	var w: WorldState=app.state
+	var w: WorldState=app.simulation._world
 	w.needs_enabled=false
 	var workshop:=w.place_building("workshop",Vector2i(54,42),0)
 	var tent:=w.place_building("tent",Vector2i(54,49),0)
@@ -29,7 +29,11 @@ func run() -> void:
 	sleeper.position=Definitions.tile_center(sleeper.need_target)
 	sleeper.path.clear()
 	w.Needs.service(w,sleeper)
+	app.simulation.publish()
+	app._sync_snapshot()
 	app.view.refresh_buildings()
+	app.simulation.publish()
+	app._sync_snapshot()
 	app.view.update_people()
 	expect(not app.view.people_nodes[sleeper.id].visible,"Sleeping settler disappears inside tent")
 	for child in app.view.people_nodes[sleeper.id].get_children():
@@ -45,6 +49,8 @@ func run() -> void:
 	app.distance=24
 	app._update_camera()
 	w.Access.discover(w)
+	app.simulation.publish()
+	app._sync_snapshot()
 	app.view.update_people()
 	expect(app.view.seen_caches.has("northwest_tools"),"Discovery creates the light-flash effect")
 	expect(w.ground_goods.size()>0,"Discovered tools are visible physical goods")

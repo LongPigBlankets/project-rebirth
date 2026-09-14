@@ -1,0 +1,68 @@
+shader_type spatial;
+uniform sampler2D grass_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D grass_surface : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D meadow_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D soil_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D soil_surface : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rock_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rock_surface : filter_linear_mipmap_anisotropic, repeat_enable;
+varying vec3 world;
+varying vec3 terrain_normal;
+float hash(vec2 p) { vec3 a=fract(vec3(p.xyx)*0.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
+float noise(vec2 p) {
+	vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
+	return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
+}
+void vertex() {
+	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
+	terrain_normal=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+}
+void fragment() {
+	// Real per-plot excavation geometry fills this reserved cut-out.
+	if(world.x>=138.0 && world.x<148.0 && world.z>=100.0 && world.z<110.0) { discard; }
+	float macro=noise(world.xz*0.047)*0.65+noise(world.xz*0.16)*0.35;
+	float patch=noise(world.xz*0.37+vec2(macro*3.0));
+	float meadow_lod=smoothstep(30.0,115.0,distance(CAMERA_POSITION_WORLD,world));
+	// Baked blade relief at 2.5m repeat; macro moisture prevents a tiled lawn.
+	vec2 uv=world.xz*0.4;
+	vec4 grass=texture(grass_color,uv);
+	vec4 gs=texture(grass_surface,uv);
+	vec2 rotated=vec2(-uv.y,uv.x)*0.731+vec2(0.37,0.61);
+	grass=mix(grass,texture(grass_color,rotated),0.35);
+	vec4 alternate=texture(grass_surface,rotated);
+	alternate.rg=vec2(alternate.g,1.0-alternate.r);
+	gs=mix(gs,alternate,0.35);
+	vec4 soil=texture(soil_color,uv*0.83);
+	vec4 ss=texture(soil_surface,uv*0.83);
+	float shore=COLOR.r;
+	float gravel=smoothstep(0.035,0.28,shore+0.03*(patch-0.5));
+	// Inland meadow stays continuous. Only shores expose broad gravel areas.
+	float bare=smoothstep(0.66,0.88,macro+patch*0.10)*0.12*(1.0-meadow_lod);
+	float blend=max(gravel,bare);
+	vec3 vegetation=grass.rgb*mix(vec3(0.78,0.91,0.70),vec3(0.93,0.98,0.80),macro)*(0.96+patch*0.08);
+	// A separate metre-scale meadow pattern replaces subpixel blade detail.
+	// Preserve mipmaps: sharpening distant blades would reintroduce shimmer.
+	vec3 meadow=texture(meadow_color,world.xz/32.0).rgb*vec3(0.86,0.93,0.78);
+	vegetation=mix(vegetation,meadow,meadow_lod);
+	vec3 color=mix(vegetation,soil.rgb,blend);
+	vec4 detail=mix(gs,ss,blend);
+	detail=mix(detail,vec4(0.5,0.5,0.92,0.96),meadow_lod*(1.0-blend));
+	float slope=1.0-abs(normalize(terrain_normal).y);
+	float rock=max(smoothstep(0.09,0.38,slope),smoothstep(6.0,20.0,world.y)*smoothstep(0.35,0.7,patch));
+	if(rock>0.01) {
+		vec3 weights=pow(abs(terrain_normal),vec3(4.0)); weights/=max(dot(weights,vec3(1)),0.001);
+		vec3 stone=texture(rock_color,world.zy*0.22).rgb*weights.x+texture(rock_color,world.xz*0.22).rgb*weights.y+texture(rock_color,world.xy*0.22).rgb*weights.z;
+		color=mix(color,stone*(0.66+macro*0.25),rock);
+		detail=mix(detail,texture(rock_surface,world.xz*0.22),rock);
+	}
+	float wet=smoothstep(0.28,0.58,shore);
+	ALBEDO=color*mix(1.0,0.53,wet);
+	ROUGHNESS=mix(detail.b,0.36,wet);
+	AO=detail.a;
+	SPECULAR=mix(0.25,0.55,wet);
+	// Mipmaps preserve mean colour; fade relief before subpixel sparkle.
+	float relief=1.0-smoothstep(40.0,135.0,distance(CAMERA_POSITION_WORLD,world));
+	vec2 gradient=(detail.rg*2.0-1.0)*relief*0.65;
+	vec3 n=normalize(terrain_normal+vec3(gradient.x,0,gradient.y));
+	NORMAL=normalize((VIEW_MATRIX*vec4(n,0)).xyz);
+}

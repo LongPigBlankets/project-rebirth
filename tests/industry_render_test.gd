@@ -1,0 +1,62 @@
+extends SceneTree
+var app
+var failures:=0
+func expect(ok: bool,label: String) -> void:
+	if not ok: failures+=1; push_error(label)
+func _init() -> void: run.call_deferred()
+func capture(name: String) -> void:
+	for i in range(10): await process_frame
+	RenderingServer.force_draw(false)
+	root.get_texture().get_image().save_png("/private/tmp/rebirth-industry-"+name+".png")
+func run() -> void:
+	app=load("res://scenes/main.tscn").instantiate(); root.add_child(app); app.speed=0
+	var w: WorldState=app.simulation._world
+	w.research.cheat_unlock_all=true; w.needs_enabled=false
+	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5),"cooling":Vector2i(1,8)}
+	# Stage an unobstructed industrial test area without changing shipped map content.
+	var region:=Rect2i(34,25,24,22)
+	for r in w.resources:
+		if region.has_point(r.cell): r.quantity=0; r.exhausted=true
+	for y in range(region.position.y,region.end.y):
+		for x in range(region.position.x,region.end.x): w.terrain_heights.erase(Vector2i(x,y))
+	w.rebuild_navigation()
+	var n: Dictionary={}
+	for kind in offsets:
+		var tile: Vector2i=Vector2i(40,30)+offsets[kind]
+		var error:=w.placement_error(kind,tile,0)
+		expect(error.is_empty(),"Render placement "+kind+": "+error)
+		n[kind]=w.place_building(kind,tile,0)
+	w.stock.car_engine=1; w.Industry.install_engine(w,n.rudimentary_ventilation,true)
+	w.stock["iron@2"]=12; w.stock.charcoal=6; w.stock.coal=12
+	for i in range(80): w.industry.tick(w)
+	w.stock["basic_tools@2"]=3; w.stock["basic_tools@3"]=2
+	w.stock.steel=4; w.stock["steel@2"]=2
+	w.advance(60)
+	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
+	app.camera_target=Vector3(85,0,73); app.distance=53; app.tilt=0.85; app._update_camera()
+	app._select("building",n.process_chamber.id)
+	await capture("modules")
+	expect(app.live_details.text.contains("Connected"),"Inspector shows actual module connections")
+	app._select("building",n.rudimentary_ventilation.id)
+	await capture("ventilation")
+	app._close_left_panel(); app._toggle_overlay("research")
+	await capture("research")
+	expect(app.research_panel.cards.size()==w.research.TOPICS.size()+1,"Every JSON research topic is visible")
+	for card in app.research_panel.cards.values(): expect(app.research_panel.graph.get_global_rect().encloses(card.get_global_rect()),"Fit tree includes "+str(card.name))
+	app._close_overlays(); app._toggle_overlay("goods")
+	app.goods_graph.focus_good("basic_tools")
+	await capture("tools")
+	app._close_overlays()
+	app._toggle_resources()
+	app.food_popup.search.text="Tools"
+	app.food_popup.search.text_changed.emit("Tools")
+	for row in app.food_popup.rows.values(): row.collapsed=false
+	await capture("inventory")
+	expect(app.food_popup.grade_rows.basic_tools.size()==3,"Inventory exposes all three tool grades")
+	expect(app.food_popup.rows.has("steel_parts") and app.food_popup.rows.has("broken_weapons"),"JSON goods appear in resource table")
+	app.food_popup.hide()
+	app.camera_target=Vector3(231,0,-29); app.distance=50; app.tilt=0.83; app._update_camera()
+	await capture("northeast")
+	expect(app.view.building_nodes.size()==w.buildings.size(),"Every new module has a rendered building")
+	print("INDUSTRY_RENDER_TEST: %d failures"%failures)
+	app.queue_free(); await process_frame; quit(1 if failures else 0)

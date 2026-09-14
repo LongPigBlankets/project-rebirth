@@ -2,6 +2,8 @@ extends Control
 ## Carbon and Capital layout: top tabs, Back left, Apply right; staged edits.
 signal resumed
 signal settings_applied
+signal save_requested
+signal load_requested
 const Shadows=preload("res://scripts/shadow_settings.gd")
 var preferences
 var menu_panel: PanelContainer
@@ -11,6 +13,8 @@ var pending: Dictionary={}
 var choices: Dictionary={}
 var apply_button: Button
 var status: Label
+var look_picker: OptionButton
+var pending_look: String = "baseline"
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -33,6 +37,8 @@ func _ready() -> void:
 	heading(column,"MENU",36)
 	button(column,"Return to game",close_menu)
 	button(column,"Settings",open_settings)
+	button(column,"Save game…",func(): save_requested.emit())
+	button(column,"Load game…",func(): load_requested.emit())
 	var gap:=Control.new()
 	gap.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	column.add_child(gap)
@@ -97,9 +103,18 @@ func build_settings() -> void:
 		content.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		content.add_theme_constant_override("separation",22)
 		scroll.add_child(content)
+		heading(content,"LIGHTING LOOK",24)
+		heading(content,"Reversible presets. Original restores the existing lighting and ground colours. Press Apply to compare.",16)
+		look_picker=OptionButton.new()
+		look_picker.name="LightingLook"
+		look_picker.custom_minimum_size=Vector2(320,44)
+		for look_label in Shadows.Looks.LABELS: look_picker.add_item(look_label)
+		look_picker.item_selected.connect(func(index:int): pending_look=Shadows.Looks.IDS[index])
+		content.add_child(look_picker)
 		heading(content,"SHADOWS",24)
 		heading(content,"Enable individual optimizations. Changes take effect only when you press Apply.",16)
-		for option in Shadows.OPTIONS:
+		for option in Shadows.OPTIONS + Shadows.LIGHTING_OPTIONS:
+			if option[0]=="contact_shading": heading(content,"LIGHTING",24)
 			var row:=HBoxContainer.new()
 			row.add_theme_constant_override("separation",16)
 			content.add_child(row)
@@ -144,6 +159,8 @@ func close_menu() -> void:
 
 func open_settings() -> void:
 	pending=preferences.values.duplicate()
+	pending_look=preferences.lighting_look
+	look_picker.select(Shadows.Looks.IDS.find(pending_look))
 	for key in choices:
 		choices[key][0].set_pressed_no_signal(pending[key])
 		choices[key][1].set_pressed_no_signal(not pending[key])
@@ -162,7 +179,7 @@ func escape() -> void:
 	else: close_menu()
 
 func apply_changes() -> void:
-	var error: Error=preferences.commit(pending)
+	var error: Error=preferences.commit(pending,pending_look)
 	if error!=OK:
 		status.text="Could not save settings: "+error_string(error)
 		return

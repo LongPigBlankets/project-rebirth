@@ -102,7 +102,7 @@ func _init() -> void:
 		w.set_recipe(b,id)
 		b.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
 		w._production_tick(b)
-	expect(w.stock.basic_tools==6 and w.stock.iron==0,"Iron and wood create tools")
+	expect(w.stock.basic_tools==5 and w.stock["basic_tools@2"]==1 and w.stock.iron==0,"Iron G1 and wood create Tools G2 without downgrading")
 	expect(w.stock.bottled_water==1 and w.stock.bottles==0,"Workshop produces bottle then bottled water")
 	w.needs_enabled=true
 	s.sleep_seconds=0
@@ -135,6 +135,6 @@ func _init() -> void:
 	expect(s.carried_good=="broken_tools" and s.carried_amount==3 and w.caches[0].contents[0].qty==17,"Cache pickup keeps authoritative contents synchronized")
 	w.save_to("/tmp/rebirth-cache-save.json")
 	loaded=WorldState.load_from("/tmp/rebirth-cache-save.json")
-	expect(loaded.ground_goods.size()==1 and loaded.ground_goods[0].quantity==17 and loaded.caches.size()==1,"Loading neither duplicates nor refills the cache")
+	expect(loaded.ground_goods.size()==1 and loaded.ground_goods[0].quantity==17 and loaded.caches.size()==w.caches.size(),"Loading neither duplicates nor refills the cache")
 	print("TOOLS_NEEDS_TESTS: %d checks, %d failures"%[checks,failures])
 	quit(1 if failures else 0)

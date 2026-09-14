@@ -49,7 +49,7 @@ func _run() -> void:
 	print("LANDSCAPE_PERFORMANCE: 60 frames in ",Time.get_ticks_msec()-start," ms; draw calls=",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 	await capture("01-play",Vector3(100,0,99),90,0.3,0.85)
 	app.ui.visible = false
-	var tree: Dictionary = app.state.resources[0]
+	var tree: Dictionary = app.simulation._world.resources[0]
 	await capture("02-tree",Definitions.tile_center(tree.cell)+Vector3(0,3,0),24,0.8,0.50)
 	await capture("03-bridge",Vector3(44,0,102),30,0.45,0.68)
 	var terrain = app.view.map_layer.get_node("Terrain")
@@ -64,25 +64,31 @@ func _run() -> void:
 	await capture("12-grass-mid-zoom",Vector3(85,0,116),55,0.3,0.58)
 	await capture("13-hill-relief",Vector3(112,4,-20),70,0.65,0.48)
 	await capture("14-valley-overview",Vector3(100,0,100),235,0.2,0.8)
-	app.state.elapsed = 0
+	app.simulation._world.elapsed = 0
+	app.simulation.publish()
+	app._sync_snapshot()
 	app.view.update_lighting(1.0)
 	app.ui.visible = true
 	await capture("08-night",Vector3(100,0,99),90,0.3,0.85)
-	app.state.place_building("tent",Vector2i(43,43),0)
+	app.simulation._world.place_building("tent",Vector2i(43,43),0)
 	var campfire: BuildingData
 	for z in range(56,60):
 		for x in range(48,58):
-			if app.state.placement_error("campfire",Vector2i(x,z),0).is_empty():
-				campfire = app.state.place_building("campfire",Vector2i(x,z),0)
+			if app.simulation._world.placement_error("campfire",Vector2i(x,z),0).is_empty():
+				campfire = app.simulation._world.place_building("campfire",Vector2i(x,z),0)
 				break
 		if campfire != null: break
 	if campfire == null:
 		push_error("Night review campfire could not be placed")
 		quit(1)
 		return
-	app.state.settlers[0].position = campfire.world_position()+Vector3(-2,0,0)
-	app.state.settlers[1].position = campfire.world_position()+Vector3(1.5,0,1)
+	app.simulation._world.settlers[0].position = campfire.world_position()+Vector3(-2,0,0)
+	app.simulation._world.settlers[1].position = campfire.world_position()+Vector3(1.5,0,1)
+	app.simulation.publish()
+	app._sync_snapshot()
 	app.view.refresh_buildings()
+	app.simulation.publish()
+	app._sync_snapshot()
 	app.view.update_people()
 	await capture("09-night-camp",campfire.world_position()+Vector3(0,0,-2),30,0.3,0.65)
 	print("LANDSCAPE_RENDER_DONE")

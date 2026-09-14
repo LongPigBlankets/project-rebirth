@@ -71,6 +71,8 @@ func _init() -> void:
 	expect(s.carried_amount==0 and world.ground_goods[0].quantity==3,"No storage means no automatic pickup/drop loop")
 	world.research.record("wood",20)
 	world.research.record("coal",10)
+	world.research.record("wood",20)
+	world.research.record("coal",10)
 	world.research.record("clay",10)
 	var oven:=world.place_building("oven",Vector2i(15,10),0)
 	world.stock.mushrooms=3
@@ -100,7 +102,7 @@ func _init() -> void:
 	world.advance_real_seconds(0.5,10)
 	expect(a.position.distance_to(b.position)>=0.999,"Shared destination remains separated at 10x")
 	b.position=a.position
-	world.advance(1)
+	world.advance(Definitions.SIMULATION_STEP)
 	expect(a.position.distance_to(b.position)>=0.999,"Pre-existing stacked positions are separated safely")
 	world=WorldState.new()
 	world.needs_enabled=false

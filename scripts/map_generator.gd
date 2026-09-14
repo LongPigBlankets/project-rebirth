@@ -12,6 +12,7 @@ static func populate(world) -> void:
 	for index in range(90):
 		var tile := Vector2i(rng.randi_range(31, 91), rng.randi_range(10, 89))
 		if Rect2i(38, 37, 25, 22).has_point(tile) or world.water_tiles.has(tile): continue
+		if Rect2i(66,47,11,11).has_point(tile): continue # Excavation and its work apron.
 		world._add_resource("wood", tile, rng.randi_range(12, 25))
 	world.caches.append(DataSchema.normalize("cache",{"id":"northwest_tools","location":[2,2],"discovered":false,"discovery_condition":{"skill":"exploration","radius":10},"contents":[{"good":"broken_tools","qty":20}]}))
 	for record in [["coal", 38, 29, 250], ["scrap", 65, 44, 180], ["broken_glass", 62, 35, 120], ["clay", 34, 48, 300], ["berries", 41, 61, 80], ["berries", 58, 59, 80], ["mushrooms", 58, 30, 70], ["fish", 63, 67, 200], ["wild_game", 79, 40, 30]]:
@@ -33,3 +34,5 @@ static func populate(world) -> void:
 				if site.good!="wood" and Vector2(site.cell-Vector2i(x,z)).length()<2.1: clearing=true
 			if clearing: continue
 			world._add_resource("wood",Vector2i(x,z),rng.randi_range(15,30))
+	preload("res://scripts/map_expansion.gd").populate(world)
+	world.terrain_heights=world.Elevation.generate(world)

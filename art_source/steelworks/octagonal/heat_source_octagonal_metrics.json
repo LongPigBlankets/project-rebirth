@@ -1,0 +1,17 @@
+{
+  "near": {
+    "triangles": 11056,
+    "surfaces": 5,
+    "editable_parts": 767
+  },
+  "medium": {
+    "triangles": 5032,
+    "surfaces": 5,
+    "editable_parts": 385
+  },
+  "far": {
+    "triangles": 2848,
+    "surfaces": 5,
+    "editable_parts": 219
+  }
+}

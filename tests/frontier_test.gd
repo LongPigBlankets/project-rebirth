@@ -1,0 +1,212 @@
+extends SceneTree
+var checks:=0
+var failures:=0
+func expect(ok: bool,label: String) -> void:
+	checks+=1
+	if not ok:
+		failures+=1
+		push_error(label)
+func person(w: WorldState,id: int,tile: Vector2i) -> SettlerData:
+	var s:=SettlerData.new()
+	s.id=id
+	s.position=Definitions.tile_center(tile)
+	w.settlers.append(s)
+	return s
+func worker(w: WorldState,b: BuildingData,id: int) -> SettlerData:
+	var s:=person(w,id,b.work_tiles()[0])
+	w.assign(s,"Work",b.id)
+	s.path.clear()
+	return s
+func _init() -> void:
+	var w:=WorldState.new()
+	w.needs_enabled=false
+	w.create_map()
+	expect(w.settlers[2].skills.get("survival")==1,"Third settler starts with Survival")
+	expect(w.walkable(Vector2i(-48,51)) and not w.walkable(Vector2i(-48,49)),"Western annex adds exactly a 100m square")
+	expect(not w.walkable(Vector2i(70,51)),"Excavation is not a walk-through pit")
+	var workshop:=w.place_building("workshop",Vector2i(40,40),0)
+	var s:=w.settlers[0]
+	expect(w.assign(s,"Work",workshop.id),"Worker assigned before sleep")
+	w.Needs.interrupt(w,s,"sleep")
+	expect(w.staff_counts(workshop)==Vector2i(1,0),"Sleeping worker remains assigned, not actively working")
+	# Recovery is physical and once-only; engine is not granted remotely.
+	var survivor:=w.settlers[2]
+	expect(w.frontier.recover_ruin(w,survivor),"Survival settler can route to western ruin")
+	expect(not w.frontier.ruin_recovered and w.stock.car_engine==0,"Travelling to ruin does not grant salvage")
+	survivor.position=Definitions.tile_center(w.Frontier.RUIN+Vector2i(0,2))
+	survivor.path.clear()
+	w.frontier.tick(w)
+	expect(w.frontier.ruin_recovered and w.ground_goods.size()==2,"Ruin exposes engine and fuels as haulable salvage")
+	expect(not w.frontier.recover_ruin(w,survivor),"Ruin cannot duplicate salvage")
+	expect(w.recipe_unlocked("inspect_engine"),"Ruin recovery unlocks Inspect Car Engine")
+	w.stock.car_engine=1
+	w.Needs.resume(w,s)
+	w.assign(s,"Work",workshop.id)
+	s.position=Definitions.tile_center(s.work_tile)
+	s.path.clear()
+	w.set_recipe(workshop,"inspect_engine")
+	workshop.progress=28800-60
+	w._production_tick(workshop)
+	expect(w.stock.car_engine==1 and w.research.unlocked("motorised_cart"),"Ada inspects without consuming engine, unlocking cart research")
+	w.set_recipe(workshop,"build_cart")
+	workshop.progress=28800-60
+	w._production_tick(workshop)
+	expect(w.stock.car_engine==0 and w.frontier.carts.size()==1,"Build Cart consumes exactly one engine and creates vehicle")
+	# Each plot is one metre square, excavated one metre per worker-shift.
+	w=WorldState.new()
+	w.needs_enabled=false
+	expect(not w.placement_error("digsite",Vector2i(10,10),0).is_empty(),"Digsite rejects remote placement")
+	var dig:=w.place_building("digsite",Vector2i(69,56),0)
+	expect(dig!=null,"Digsite accepted within five metres of patch")
+	s=worker(w,dig,1)
+	dig.progress=28800-60
+	w._production_tick(dig)
+	expect(w.frontier.depths[0]==1 and w.frontier.depths[1]==0,"One 8h shift digs exactly one 1m cube")
+	w.frontier.depths.fill(1)
+	dig.progress=28800-60
+	w._production_tick(dig)
+	expect(w.frontier.depths[0]==2,"Second layer exposes hematite at 2m")
+	w.set_recipe(dig,"mine_hematite")
+	w._production_tick(dig)
+	expect(s.need_task=="tool","Mining hematite requires tool pickup")
+	s.basic_tool=true
+	w.Needs.resume(w,s)
+	s.position=Definitions.tile_center(s.work_tile)
+	s.path.clear()
+	dig.progress=28800-60
+	w._production_tick(dig)
+	expect(w.ground_goods.size()==1 and w.ground_goods[0].good=="hematite" and w.ground_goods[0].quantity==1,"8h mining produces one hematite, not a three-item gather batch")
+	# Furnace costs, skills, buffers and conserved crucible flow.
+	w=WorldState.new()
+	w.needs_enabled=false
+	w.research.record("kiln_seconds",432000-1)
+	w.stock.brick=50
+	expect(not w.placement_error("furnace",Vector2i(20,20),0).is_empty(),"Furnace locked before five kiln days")
+	w.research.record("kiln_seconds",1)
+	var a:=w.place_building("furnace",Vector2i(20,20),0)
+	var b:=w.place_building("furnace",Vector2i(30,20),0)
+	expect(a!=null and b!=null and w.stock.brick==0 and w.research.unlocked("crucible"),"Two furnaces cost fifty bricks and unlock Crucible")
+	s=worker(w,a,1)
+	w.stock.hematite=20
+	w.set_recipe(a,"melt_hematite")
+	a.progress=28800-60
+	w._production_tick(a)
+	expect(w.stock.hematite==15 and w.stock.iron==1 and w.stock.waste_metal==2,"Hematite melt uses 5:1 plus two waste")
+	w.set_recipe(a,"preheat_hematite")
+	a.progress=28800-60
+	w._production_tick(a)
+	expect(a.status=="Requires Metallurgy" and w.stock.hematite==15,"Unskilled worker cannot preheat")
+	s.skills.metallurgy=1
+	w._production_tick(a)
+	expect(w.stock.hematite==12 and a.inventory_buffers.molten_hematite==3 and w.stock.molten_hematite==0,"Preheat produces local, not global, molten buffer")
+	var crucible:=w.place_building("crucible",Vector2i(26,20),0)
+	expect(w.frontier.connect_furnaces(w,crucible,a.id,b.id),"Crucible connects two selected furnaces")
+	for i in range(60): w.frontier.tick(w)
+	expect(is_equal_approx(b.inventory_buffers.molten_hematite,3) and is_zero_approx(a.inventory_buffers.molten_hematite),"One hour transfers exactly three, conserving molten material")
+	var caster:=worker(w,b,2)
+	caster.skills.metallurgy=1
+	w.set_recipe(b,"cast_hematite")
+	b.progress=28800-60
+	w._production_tick(b)
+	expect(w.stock.iron==2 and is_zero_approx(b.inventory_buffers.molten_hematite),"Cast consumes three local molten to make one iron")
+	s.skills.erase("metallurgy")
+	s.furnace_seconds=20*86400-60
+	s.skill_practice.metallurgy={"solo":480.0-1.0/60.0}
+	w.practice_jobs.clear()
+	w.set_recipe(a,"melt_hematite")
+	w._production_tick(a)
+	w.Skills.finish_tick(w)
+	expect(s.skills.get("metallurgy")==1,"Twenty cumulative working days teaches Metallurgy")
+	w.elapsed=11*86400-60
+	w.frontier.tick(w)
+	expect(not w.frontier.refugees_arrived,"No refugees before day twelve")
+	w.elapsed+=60
+	w.frontier.tick(w)
+	expect(w.settlers.size()==5 and w.frontier.refugees_arrived,"Three refugees arrive at start of day twelve")
+	w.frontier.tick(w)
+	expect(w.settlers.size()==5,"Day twelve event fires only once")
+	w.save_to("/private/tmp/rebirth-frontier-save.json")
+	var loaded:=WorldState.load_from("/private/tmp/rebirth-frontier-save.json")
+	expect(loaded!=null and loaded.frontier.refugees_arrived and loaded.settlers[0].furnace_seconds==s.furnace_seconds,"Frontier and training progress survive save/load")
+	# Simultaneous kiln operation contributes wall-clock time per building.
+	w=WorldState.new()
+	w.needs_enabled=false
+	var kiln_a:=w.place_building("kiln",Vector2i(20,20),0)
+	var kiln_b:=w.place_building("kiln",Vector2i(30,20),0)
+	worker(w,kiln_a,1)
+	worker(w,kiln_b,2)
+	w.research.record("kiln_seconds",432000-120)
+	w._production_tick(kiln_a)
+	expect(not w.research.unlocked("basic_furnace"),"One remaining kiln-minute is not rounded up")
+	w._production_tick(kiln_b)
+	expect(w.research.unlocked("basic_furnace"),"Two active kilns contribute two minutes in one shared minute")
+	_test_cart()
+	print("FRONTIER_TESTS: %d checks, %d failures"%[checks,failures])
+	quit(1 if failures else 0)
+
+func _test_cart() -> void:
+	var w:=WorldState.new()
+	w.needs_enabled=false
+	var storage:=w.place_building("storage",Vector2i(20,20),0)
+	var cart:=w.Carts.create(w,storage.entrance_tile())
+	var s:=person(w,100,storage.entrance_tile())
+	expect(w.Carts.assign_driver(w,cart,s),"Cart accepts one driver")
+	w.stock.fuels=2
+	w.Carts.tick(w)
+	expect(s.driving and is_equal_approx(s.walking_speed(),0.3),"Cart drives at five times unencumbered speed")
+	expect(not w.assign(s,"wood"),"Linked driver cannot silently abandon cart")
+	w.Carts.order(w,cart,Vector2i(30,30),true)
+	var before:=s.position
+	w.Movement.advance(w,10)
+	expect(is_equal_approx(s.animation_distance,3) and is_equal_approx(cart.fuel_metres,997) and w.stock.fuels==1,"Ten seconds driving moves three metres and consumes three metres of fuel range")
+	# Reserve 1000m per fuel unit and charge every travelled metre.
+	w.Carts.record_travel(w,s,997)
+	s.position=Definitions.tile_center(storage.entrance_tile())
+	expect(is_equal_approx(w.Carts.driving_budget(w,s,10),10) and w.stock.fuels==0,"A second fuel unit is loaded only after the first kilometre")
+	w.Carts.release(w,cart)
+	expect(s.cart_id<0 and not s.driving and w.assign(s,"wood"),"Release settler restores ordinary jobs and speed")
+	w.Carts.assign_driver(w,cart,s)
+	s.position=w.Carts.position(cart)
+	s.path.clear()
+	w.Carts.tick(w)
+	cart.mode="site"
+	cart.site=[Definitions.world_tile(s.position).x,Definitions.world_tile(s.position).y]
+	var hauler:=person(w,101,Definitions.world_tile(s.position)+Vector2i(1,0))
+	hauler.carried_good="wood"
+	hauler.carried_amount=3
+	cart.cargo.wood=49
+	var target:=w.Carts.delivery_target(w,hauler)
+	w.Carts.deposit(w,hauler,target)
+	expect(w.Carts.count(cart)==50 and hauler.carried_amount==2,"Cart capacity is exactly fifty; excess stays with hauler")
+	w.Carts.tick(w)
+	expect(cart.mode=="unload","Full cart automatically returns to Storage")
+	var total: float=w.stock.wood
+	w.advance(3600)
+	expect(w.stock.wood==total+50 and w.Carts.count(cart)==2 and hauler.carried_amount==0 and cart.mode=="site","Cart unloads fifty once, returns and receives remaining two from hauler")
+	w.save_to("/private/tmp/rebirth-cart-save.json")
+	var loaded:=WorldState.load_from("/private/tmp/rebirth-cart-save.json")
+	expect(loaded.frontier.carts.size()==1 and is_equal_approx(loaded.frontier.carts[0].fuel_metres,cart.fuel_metres),"Cart cargo, driver and fractional fuel range persist")
+	# Stop exactly when fuel runs out; physical fuel delivery can rescue a full cart.
+	s.position=Definitions.tile_center(Vector2i(40,40))
+	s.path.clear()
+	cart.position=[s.position.x,0,s.position.z]
+	cart.fuel_metres=0
+	cart.cargo={"wood":50}
+	w.Carts.order(w,cart,Vector2i(45,40),true)
+	var stopped:=s.position
+	w.Movement.advance(w,60)
+	expect(s.position==stopped,"Out-of-fuel cart cannot move")
+	hauler.position=stopped+Vector3(1,0,0)
+	hauler.carried_good="fuels"
+	hauler.carried_amount=1
+	w.Carts.assign_delivery(w,cart,hauler)
+	hauler.path.clear()
+	w.Carts.tick(w)
+	expect(cart.fuel_metres==1000 and hauler.carried_amount==0 and w.Carts.count(cart)==50,"Fuel delivery restarts even a full stranded cart without overfilling cargo")
+	w.Needs.interrupt(w,s,"water")
+	expect(not s.driving and s.cart_id==cart.id,"Needs break parks cart without releasing its driver")
+	w.Needs.resume(w,s)
+	expect(s.job=="Cart" and s.cart_id==cart.id,"Driver returns to linked cart after needs break")
+	var empty:=w.Frontier.new()
+	empty.restore({"depths":[null],"carts":[null,{"id":1,"position":null,"cargo":{"wood":90,"fuels":null},"fuel_metres":null}]})
+	expect(empty.depths[0]==0 and w.Carts.count(empty.carts[0])==50 and empty.carts[0].fuel_metres==0,"Optional frontier fields are null-safe and cargo clamps to fifty")

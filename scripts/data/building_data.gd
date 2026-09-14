@@ -8,6 +8,7 @@ extends Resource
 @export var tile: Vector2i = Vector2i.ZERO
 @export var quarter_turns: int = 0
 @export var enabled: bool = true
+var priority: int = 3 # 1 highest, 5 lowest.
 @export_range(0, 1) var condition: float = 1.0
 @export var hp: float = 100.0
 @export var current_recipe: String = ""
@@ -18,10 +19,17 @@ var stats: Dictionary = {}
 var progress: float = 0.0
 var batches: int = 0
 var status: String = "Unstaffed"
+var under_construction: bool=false # Missing in older saves means already built.
+var construction_progress: float=0.0
+var furnace_layout: int=2 # 1: saved compact 3x3; 2: new long 6x3 furnace.
+
+func worker_capacity() -> int:
+	return 2 if under_construction else Definitions.worker_slots(kind,current_recipe)
 
 func footprint() -> Vector2i:
 	var type := DataSchema.normalize("building_type", Definitions.BUILDING_TYPES.get(kind))
 	var size := DataSchema.vector2i_value(type.footprint, Vector2i.ONE)
+	if kind=="furnace" and furnace_layout==1: size=Vector2i(3,3)
 	return Vector2i(size.y, size.x) if quarter_turns % 2 != 0 else size
 
 func world_position() -> Vector3:
@@ -29,6 +37,8 @@ func world_position() -> Vector3:
 	return Vector3(center.x * Definitions.TILE_SIZE, 0, center.y * Definitions.TILE_SIZE)
 
 func entrance_tile() -> Vector2i:
+	if Definitions.BUILDING_TYPES[kind].get("module",false):
+		return work_tiles()[0]
 	var size := footprint()
 	if kind == "bridge": return tile + (Vector2i(0, size.y / 2) if quarter_turns % 2 == 0 else Vector2i(size.x / 2, 0))
 	match quarter_turns % 4:
@@ -39,18 +49,41 @@ func entrance_tile() -> Vector2i:
 
 func to_dict() -> Dictionary:
 	return {"id": id, "kind": kind, "name": display_name, "tile": [tile.x, tile.y],
-		"rotation": quarter_turns, "enabled": enabled, "condition": condition,
+		"rotation": quarter_turns, "enabled": enabled, "condition": condition,"priority":priority,"furnace_layout":furnace_layout,
 		"schema_version": DataSchema.VERSION, "building_type": kind, "position": [tile.x, tile.y],
 		"hp": hp, "current_recipe": current_recipe, "mode": mode,
 		"staff_assigned": staff_assigned, "inventory_buffers": inventory_buffers, "stats": stats,
-		"progress": progress, "batches": batches}
+		"progress": progress, "batches": batches,"under_construction":under_construction,"construction_progress":construction_progress}
 
 func entry_tiles() -> Array[Vector2i]:
+	if kind in ["trap","palisade","fortification"]: return []
+	if Definitions.BUILDING_TYPES[kind].get("module",false):
+		return [] # Operators approach any available perimeter stand directly.
 	var entry:=entrance_tile()
 	var side:=Vector2i.RIGHT if quarter_turns%2==0 else Vector2i.DOWN
+	if kind=="boiler":
+		var entries:Array[Vector2i]=[entry,entry-side,entry+side]
+		for p in preload("res://scripts/industrial_modules.gd").ports(self): entries.erase(p.cell+p.direction)
+		return entries
 	return [entry,entry-side,entry+side]
 
 func work_tiles() -> Array[Vector2i]:
+	if Definitions.BUILDING_TYPES[kind].get("module",false):
+		var stands: Array[Vector2i]=[]
+		var size:=footprint()
+		var port_access: Array[Vector2i]=[]
+		for p in preload("res://scripts/industrial_modules.gd").ports(self): port_access.append(p.cell+p.direction)
+		# Alternative stands keep existing connected compounds usable. Access
+		# reservations choose two reachable, unoccupied tiles, never an item port.
+		for x in range(size.x):
+			for y in [-1,size.y]:
+				var point:=tile+Vector2i(x,y)
+				if point not in port_access: stands.append(point)
+		for y in range(size.y):
+			for x in [-1,size.x]:
+				var point:=tile+Vector2i(x,y)
+				if point not in port_access: stands.append(point)
+		return stands
 	var result: Array[Vector2i]=[]
 	var size:=footprint()
 	# Work stands wrap around the work area; the entry apron remains clear.
@@ -62,7 +95,9 @@ func work_tiles() -> Array[Vector2i]:
 		for x in [-1,size.x]:
 			var point:=tile+Vector2i(x,y)
 			if point not in entry_tiles(): result.append(point)
-	result.resize(mini(result.size(),Definitions.worker_slots(kind,current_recipe)))
+	if kind=="boiler":
+		for p in preload("res://scripts/industrial_modules.gd").ports(self): result.erase(p.cell+p.direction)
+	result.resize(mini(result.size(),worker_capacity()))
 	return result
 
 func pollution_cell() -> Vector2i:
@@ -78,10 +113,15 @@ static func from_dict(source: Variant) -> BuildingData:
 	b.id = record.id
 	b.kind = DataSchema.string_value(d.get("building_type"), DataSchema.string_value(d.get("kind"), "tent"))
 	if not Definitions.BUILDING_TYPES.has(b.kind): b.kind = "tent"
+	b.furnace_layout=clampi(int(DataSchema.number(d.get("furnace_layout"),1)),1,2) if b.kind=="furnace" else 2
 	b.display_name = DataSchema.string_value(d.get("name"), Definitions.BUILDINGS[b.kind].name)
+	# Preserve the old type ID and custom names in existing saves.
+	if b.kind=="exhaust_tower" and b.display_name=="Exhaust Tower": b.display_name="Rudimentary Exhaust"
+	if b.kind=="piston_chamber" and b.display_name=="Piston Chamber": b.display_name="Shaft: Straight"
 	b.tile = DataSchema.vector2i_value(d.get("position", d.get("tile")))
 	b.quarter_turns = posmod(record.rotation, 4)
 	b.enabled = d.get("enabled") != false
+	b.priority=clampi(int(DataSchema.number(d.get("priority"),3)),1,5)
 	var saved_condition := DataSchema.number(d.get("condition"), 1.0)
 	var default_version := 2 if d.has("building_type") else 1
 	if DataSchema.number(d.get("schema_version"), default_version) < 2 and d.get("condition") != null: saved_condition /= 100.0
@@ -94,4 +134,6 @@ static func from_dict(source: Variant) -> BuildingData:
 	b.stats = record.stats
 	b.progress = maxf(0, DataSchema.number(d.get("progress")))
 	b.batches = maxi(0, int(DataSchema.number(d.get("batches"))))
+	b.under_construction=d.get("under_construction")==true
+	b.construction_progress=clampf(DataSchema.number(d.get("construction_progress")),0,preload("res://scripts/construction.gd").duration(b.kind))
 	return b

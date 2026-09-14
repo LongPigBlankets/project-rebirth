@@ -8,6 +8,7 @@ class IOEntry:
 	@export var good_id: StringName = &""
 	@export var qty: float = 1.0
 	@export var min_grade: int = 1
+	@export var max_grade: int = 0 # Zero means any grade at or above the minimum.
 	@export var grade: int = 1
 	@export var optional: bool = false
 	@export var optional_penalty: float = 0.5

@@ -25,6 +25,15 @@ func run() -> void:
 	app.shadow_settings.path="/private/tmp/rebirth-shadow-menu-test.cfg"
 	for key in app.shadow_settings.values: app.shadow_settings.values[key]=false
 	app.shadow_settings.apply_to(app.view,app.distance)
+	expect(not app.view.environment_settings.ssao_enabled,"Contact shading can be disabled")
+	var defaults=app.ShadowSettings.new()
+	expect(defaults.values.contact_shading,"Contact shading defaults on")
+	var legacy:=ConfigFile.new()
+	legacy.set_value("shadows","two_cascades",true)
+	legacy.save("/private/tmp/rebirth-legacy-graphics.cfg")
+	defaults.path="/private/tmp/rebirth-legacy-graphics.cfg"
+	defaults.load_preferences()
+	expect(defaults.values.two_cascades and defaults.values.contact_shading,"Old shadow preferences retain new contact default")
 	app.speed=5
 	escape()
 	expect(app.game_menu.visible and app.speed==0 and app.camera_controller.input_blocked,"Esc opens modal menu and suspends simulation and camera")
@@ -43,6 +52,7 @@ func run() -> void:
 	menu.open_settings()
 	for key in menu.choices: menu.choices[key][0].button_pressed=true
 	menu.apply_button.pressed.emit()
+	expect(app.view.environment_settings.ssao_enabled,"Apply enables contact shading")
 	app.ui.hide()
 	await capture("24-optimized-shadows")
 	app.ui.show()
@@ -50,7 +60,7 @@ func run() -> void:
 	expect(terrain.get_node("MeadowTufts").cast_shadow==0 and terrain.get_node("BankPebbles").cast_shadow==0,"Small caster switch affects both geometry groups")
 	expect(app.view.sunlight.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS,"Two-cascade switch applies")
 	var tree: MeshInstance3D
-	for resource in app.state.resources:
+	for resource in app.simulation._world.resources:
 		if resource.good=="wood":
 			tree=app.view.resource_nodes[resource.id].get_child(0)
 			break
@@ -64,18 +74,22 @@ func run() -> void:
 	saved.path=app.shadow_settings.path
 	saved.load_preferences()
 	for key in saved.values: expect(saved.values[key],"Applied preference persists: "+key)
+	app.simulation.publish()
+	app._sync_snapshot()
 	app._create_view()
+	expect(app.view.environment_settings.ssao_enabled,"Contact setting survives rebuilding view")
 	expect(app.view.sunlight.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS,"Preferences survive rebuilding view / settlement load")
 	menu.open_settings()
 	for key in menu.choices: menu.choices[key][1].button_pressed=true
 	menu.apply_changes()
+	expect(not app.view.environment_settings.ssao_enabled,"Disable and Apply remove contact shading")
 	app.ui.hide()
 	await capture("25-original-shadows")
 	app.ui.show()
 	expect(app.view.sunlight.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS and app.view.sunlight.directional_shadow_max_distance==230,"Disabling restores original cascades and range")
 	terrain=app.view.map_layer.get_node("Terrain")
 	expect(terrain.get_node("MeadowTufts").cast_shadow==1,"Grass casting restored")
-	for resource in app.state.resources:
+	for resource in app.simulation._world.resources:
 		if resource.good=="wood":
 			tree=app.view.resource_nodes[resource.id].get_child(0)
 			break

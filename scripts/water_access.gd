@@ -84,9 +84,11 @@ static func consume_at(world,b) -> bool:
 	if not world.usable_building(b) or stored(b)<1 or world.stock.water<1: return false
 	b.inventory_buffers.water=stored(b)-1
 	world.stock.water-=1
+	world.GoodsAccounting.record(world,"water",0,1)
 	return true
 
 static func consume_stock(world,amount: float) -> void:
+	world.GoodsAccounting.record(world,"water",0,minf(maxf(0,amount),world.stock.water))
 	# Factories can use initial reserves; account for physically stored water too.
 	var physically_stored:=0.0
 	for b in world.buildings:

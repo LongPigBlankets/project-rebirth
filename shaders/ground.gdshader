@@ -1,4 +1,10 @@
 shader_type spatial;
+uniform vec3 meadow_tint=vec3(0.43,0.64,0.56);
+uniform float look_saturation : hint_range(0.0,1.0) = 1.0;
+uniform float ground_detail_amount : hint_range(0.0,1.0) = 1.0;
+uniform sampler2D ground_mosaic : filter_linear_mipmap, repeat_disable;
+uniform sampler2D dirt_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D dirt_surface : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D grass_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D grass_surface : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D meadow_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -18,6 +24,8 @@ void vertex() {
 	terrain_normal=normalize(MODEL_NORMAL_MATRIX*NORMAL);
 }
 void fragment() {
+	// Real per-plot excavation geometry fills this reserved cut-out.
+	if(world.x>=138.0 && world.x<148.0 && world.z>=100.0 && world.z<110.0) { discard; }
 	float macro=noise(world.xz*0.047)*0.65+noise(world.xz*0.16)*0.35;
 	float patch=noise(world.xz*0.37+vec2(macro*3.0));
 	float meadow_lod=smoothstep(30.0,115.0,distance(CAMERA_POSITION_WORLD,world));
@@ -33,20 +41,44 @@ void fragment() {
 	vec4 soil=texture(soil_color,uv*0.83);
 	vec4 ss=texture(soil_surface,uv*0.83);
 	float shore=COLOR.r;
-	float gravel=smoothstep(0.035,0.28,shore+0.03*(patch-0.5));
-	// Inland meadow stays continuous. Only shores expose broad gravel areas.
+	float river=1.0-smoothstep(75.0,100.0,world.x);
+	// River turf reaches a narrow soil bank, instead of a broad gravel beach.
+	float gravel=smoothstep(mix(0.035,0.28,river),mix(0.28,0.49,river),shore+0.03*(patch-0.5));
 	float bare=smoothstep(0.66,0.88,macro+patch*0.10)*0.12*(1.0-meadow_lod);
 	float blend=max(gravel,bare);
 	vec3 vegetation=grass.rgb*mix(vec3(0.78,0.91,0.70),vec3(0.93,0.98,0.80),macro)*(0.96+patch*0.08);
 	// A separate metre-scale meadow pattern replaces subpixel blade detail.
 	// Preserve mipmaps: sharpening distant blades would reintroduce shimmer.
 	vec3 meadow=texture(meadow_color,world.xz/32.0).rgb*vec3(0.86,0.93,0.78);
-	vegetation=mix(vegetation,meadow,meadow_lod);
-	vec3 color=mix(vegetation,soil.rgb,blend);
+	vegetation=mix(vegetation,meadow,meadow_lod)*meadow_tint;
+	// One baked, domain-warped coverage field; no extra geometry or runtime scatter.
+	vec4 mosaic=texture(ground_mosaic,(world.xz+vec2(160.0))/520.0);
+	float green_shift=(mosaic.a-0.5)*ground_detail_amount*mix(0.36,0.16,meadow_lod);
+	vegetation*=vec3(1.0+green_shift*0.7,1.0+green_shift,1.0+green_shift*0.6);
+	float bank_soil=river*smoothstep(0.20,0.42,shore);
+	vec3 sediment=soil.rgb*mix(vec3(1.0),vec3(0.46,0.38,0.30),bank_soil);
+	// Subtle horizontal sediment layers on the steeper bank faces.
+	sediment*=1.0-bank_soil*0.10*(0.5+0.5*sin(world.y*42.0+macro*4.0));
+	vec3 color=mix(vegetation,sediment,blend);
 	vec4 detail=mix(gs,ss,blend);
 	detail=mix(detail,vec4(0.5,0.5,0.92,0.96),meadow_lod*(1.0-blend));
+	float inland=(1.0-gravel)*(1.0-bank_soil)*ground_detail_amount;
+	float ragged=(patch-0.5)*0.16*(1.0-meadow_lod);
+	// Fine detail fades with distance, while restrained material patches persist.
+	float dirt_patch=smoothstep(0.08,0.78,mosaic.r+ragged)*inland*mix(0.74,0.23,meadow_lod);
+	float gravel_patch=smoothstep(0.14,0.84,mosaic.g+ragged)*inland*mix(0.65,0.18,meadow_lod);
+	if(dirt_patch>0.001) {
+		vec4 dirt=texture(dirt_color,uv*0.91);
+		vec4 ds=texture(dirt_surface,uv*0.91);
+		color=mix(color,dirt.rgb*vec3(0.74,0.70,0.63),dirt_patch);
+		detail=mix(detail,ds,dirt_patch);
+	}
+	color=mix(color,soil.rgb*vec3(0.62,0.64,0.61),gravel_patch);
+	detail=mix(detail,ss,gravel_patch);
 	float slope=1.0-abs(normalize(terrain_normal).y);
 	float rock=max(smoothstep(0.09,0.38,slope),smoothstep(6.0,20.0,world.y)*smoothstep(0.35,0.7,patch));
+	rock=max(rock,smoothstep(0.18,0.85,mosaic.b+ragged)*inland*mix(0.52,0.12,meadow_lod));
+	rock*=1.0-bank_soil; // Cut river banks expose earth, not grey cliff rock.
 	if(rock>0.01) {
 		vec3 weights=pow(abs(terrain_normal),vec3(4.0)); weights/=max(dot(weights,vec3(1)),0.001);
 		vec3 stone=texture(rock_color,world.zy*0.22).rgb*weights.x+texture(rock_color,world.xz*0.22).rgb*weights.y+texture(rock_color,world.xy*0.22).rgb*weights.z;
@@ -55,6 +87,8 @@ void fragment() {
 	}
 	float wet=smoothstep(0.28,0.58,shore);
 	ALBEDO=color*mix(1.0,0.53,wet);
+	// Linear-luminance-preserving desaturation; shared by all ground LODs.
+	ALBEDO=mix(vec3(dot(ALBEDO,vec3(0.2126,0.7152,0.0722))),ALBEDO,look_saturation);
 	ROUGHNESS=mix(detail.b,0.36,wet);
 	AO=detail.a;
 	SPECULAR=mix(0.25,0.55,wet);

@@ -75,6 +75,8 @@ func _test_cooking() -> void:
 	var world := WorldState.new()
 	world.needs_enabled = false
 	expect(world.place_building("oven", Vector2i(10, 10), 0) == null, "Oven construction is gated by research")
+	world.research.record("wood",20)
+	world.research.record("coal",10)
 	world.research.record("clay", 9)
 	expect(not world.research.unlocked("oven"), "Nine clay does not unlock Oven")
 	world.research.record("clay", 1)

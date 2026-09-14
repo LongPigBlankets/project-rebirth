@@ -4,30 +4,30 @@ const RecipeSource = preload("res://scripts/data/recipe_def.gd")
 ## JSON-compatible records. Null/missing fields become safe defaults at the boundary.
 ## A placeholder is explicit and never grants production or research for free.
 
-const VERSION := 6
+const VERSION := 7
 const DEFAULTS := {
 	"good": {"id": "", "name": "Unknown good", "asset": "", "icon": "", "category": "", "unit": "piece", "display_unit": "", "base_value": 0.0, "density": 0.0, "perishable": false, "decay_rate": 0.0, "hazard": {"flammable": false, "toxic": false, "corrosive": false, "radioactive": false}, "stack_size": 1, "tags": [], "transport_class": "", "sink_behaviour": {"pollution_field": "", "half_life": 0.0, "spread_rate": 0.0}},
 	"good_grade": {"good_id": "", "level": 1, "name": "Standard", "value_mult": 1.0, "icon_modifier": ""},
-	"recipe": {"id": "", "name": "Unconfigured recipe", "display_name": "", "product_family": "", "produces": [], "consumes": [], "emits": [], "energy": 0.0, "energy_channels": {}, "capital": [], "duration": 0.0, "duration_ticks": 0, "building_type": "", "requires": [], "labour": [], "footprint_hint": [1, 1], "knowledge_domain": "", "knowledge_cost": {}, "remembered": false, "remembered_yield": 1.0, "learning_runs": 0, "practice_yield": {}, "adjacent_recipes": [], "sample_discount": 0.5, "tooling_min_grade": 1, "labour_profile": {}, "era": 0, "tags": [], "research_yield": {}, "efficiency_curve": []},
-	"input": {"good": "", "min_grade": 1, "qty": 0.0, "optional": false, "optional_penalty": 0.5},
+	"recipe": {"id": "", "name": "Unconfigured recipe", "display_name": "", "product_family": "", "produces": [], "consumes": [], "emits": [], "energy": 0.0, "energy_channels": {}, "capital": [], "duration": 0.0, "duration_ticks": 0, "building_type": "", "research": "", "module_process": "", "route_inputs": {}, "required_modules": [], "requires": [], "labour": [], "footprint_hint": [1, 1], "knowledge_domain": "", "knowledge_cost": {}, "remembered": false, "remembered_yield": 1.0, "learning_runs": 0, "practice_yield": {}, "adjacent_recipes": [], "sample_discount": 0.5, "tooling_min_grade": 1, "labour_profile": {}, "era": 0, "tags": [], "research_yield": {}, "efficiency_curve": []},
+	"input": {"good": "", "min_grade": 1, "max_grade": 0, "qty": 0.0, "optional": false, "optional_penalty": 0.5},
 	"output": {"good": "", "grade": 1, "qty": 0.0},
 	"capital": {"good": "", "min_grade": 1, "qty": 0.0, "depreciation_per_run": 0.0, "runs_per_unit": 1000.0},
 	"emission": {"good": "", "qty": 0.0, "field": "solid_store", "must_be_captured": false},
 	"capability": {"capability": "", "min_level": 1, "lining": ""},
 	"labour": {"role": "labourer", "count": 1, "domain": "", "min_skill": 0},
 	"efficiency_point": {"runs": 0, "multiplier": 1.0},
-	"building_type": {"id": "", "name": "Unknown building", "asset": "", "footprint": [1, 1], "allowed_recipes": [], "capabilities": {}, "ports": [], "utility_hookups": [], "max_hp": 100.0, "base_maintenance": {}, "construction_recipe": "", "storage_capacity": 0.0},
+	"building_type": {"exhaust_profile": {}, "exhaust_accepts": [], "exhaust_capacity": 0.0, "module": false, "inherits": "", "research": "", "worker_slots": 0, "engine_equivalent_workers": 6, "manual_worker_cap": 6, "id": "", "name": "Unknown building", "asset": "", "footprint": [1, 1], "allowed_recipes": [], "capabilities": {}, "ports": [], "utility_hookups": [], "max_hp": 100.0, "base_maintenance": {}, "construction_recipe": "", "construction_cost": {}, "construction_hours": 48, "sleep_capacity": 0, "storage_capacity": 0.0},
 	"port": {"id": "", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "", "storage_capacity": 0.0},
 	"utility_hookup": {"kind": "", "offset": [0, 0], "capacity": 0.0},
 	"building_instance": {"id": 0, "building_type": "", "position": [0, 0], "rotation": 0, "current_recipe": "", "mode": "production", "hp": 100.0, "condition": 1.0, "staff_assigned": [], "inventory_buffers": {}, "stats": {}},
 	"settler": {"id": 0, "name": "Settler", "skills": {}, "remembered_recipes": [], "loyalty": 0.0, "stability": 0.0, "health": 6.0, "home_cell": [0, 0], "health_components": {"food": 1.0, "warmth": 1.0, "water": 1.0, "sleep": 1.0, "pollution": 1.0, "disease": 1.0}, "starving": false, "last_eaten_day": -1, "needs_day": -1, "warmth_seconds": 0.0, "eating_until": 0.0, "resting_building_id": -1},
-	"deposit": {"id": 0, "good": "", "cell": [0, 0], "quantity": 0.0, "capacity": 0.0, "site_type": "", "renewable": false, "regen_rate": 0.0, "grade": 1, "depletion_state": "depleted"},
+	"deposit": {"id": 0, "good": "", "cell": [0, 0], "quantity": 0.0, "capacity": 0.0, "site_type": "", "renewable": false, "regen_rate": 0.0, "grade": 1, "depletion_state": "depleted", "exhausted":false},
 	"cell": {"position": [0, 0], "terrain": "land", "elevation": 0.0, "pollution_fields": {}, "wind_neighbours": [], "water_neighbours": [], "deposits": [], "buildings": [], "ground_goods": []},
 	"transport_class": {"id": "", "name": "", "vehicles": [], "roads": []},
 	"knowledge_domain": {"id": "", "name": "", "aggregate_level": 0.0},
 	"cache": {"id": "", "contents": [], "location": [0, 0], "discovery_condition": {}, "discovered": false},
 	"event": {"id": "", "contents": [], "location": [0, 0], "discovery_condition": {}, "triggered": false},
-	"ground_good": {"id": 0, "good": "", "cell": [0, 0], "quantity": 0.0}
+	"ground_good": {"grade": 1, "id": 0, "good": "", "cell": [0, 0], "quantity": 0.0, "cheat_spawned":false}
 }
 const CHILDREN := {
 	"recipe": {"consumes": "input", "produces": "output", "emits": "emission", "capital": "capital", "requires": "capability", "labour": "labour", "efficiency_curve": "efficiency_point"},
@@ -134,11 +134,11 @@ static func normalize(kind: String, source: Variant = null) -> Dictionary:
 		result.sink_behaviour.half_life = maxf(0, result.sink_behaviour.half_life)
 		result.sink_behaviour.spread_rate = maxf(0, result.sink_behaviour.spread_rate)
 	if kind == "port":
-		if result.kind not in ["in", "out", "utility"]: result.kind = "in"
+		if result.kind not in ["in", "out", "shaft", "utility"]: result.kind = "in"
 		if result.direction not in ["north", "east", "south", "west"]: result.direction = "north"
 	for field in ["tags", "allowed_recipes", "remembered_recipes", "vehicles", "roads"]:
 		if result.has(field): result[field] = result[field].filter(func(item: Variant) -> bool: return item is String and not item.is_empty())
-	for field in ["knowledge_cost", "labour_profile", "research_yield", "skills", "pollution_fields", "base_maintenance"]:
+	for field in ["knowledge_cost", "labour_profile", "research_yield", "skills", "pollution_fields", "base_maintenance", "construction_cost"]:
 		if result.has(field):
 			for key in result[field]: result[field][key] = maxf(0, number(result[field][key]))
 	if kind == "deposit": result.depletion_state = "depleted" if result.quantity <= 0 else "available"

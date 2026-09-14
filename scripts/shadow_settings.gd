@@ -7,30 +7,44 @@ const OPTIONS=[
 	["adaptive_distance","Zoom-dependent shadow distance","Enabled: shorter, smoothly fading shadow range when close; wider coverage when zoomed out."],
 	["lower_resolution","2048px shadow map","Enabled: 2048px instead of 4096px. Faster, with softer or less detailed edges."]
 ]
+const LIGHTING_OPTIONS=[
+	["contact_shading","Contact shading (SSAO)","Enabled: subtle local shade where buildings, trees and people meet the ground."]
+]
 var values: Dictionary={}
 var path: String="user://graphics.cfg"
 var proxy_mesh: ArrayMesh
+const Looks = preload("res://scripts/lighting_looks.gd")
+var lighting_look: String = "baseline"
 
 func _init() -> void:
 	for option in OPTIONS: values[option[0]]=false
+	values.contact_shading=true
 
 func load_preferences() -> void:
 	var config:=ConfigFile.new()
 	if config.load(path)!=OK: return
+	lighting_look = Looks.validated(str(config.get_value("lighting", "look", "baseline")))
 	for key in values:
-		values[key]=config.get_value("shadows",key,false)==true
+		values[key]=config.get_value("lighting" if key=="contact_shading" else "shadows",key,key=="contact_shading")==true
 
-func commit(draft: Dictionary) -> Error:
+func commit(draft: Dictionary, look: String = "") -> Error:
 	var config:=ConfigFile.new()
 	var next: Dictionary={}
+	var next_look := lighting_look if look.is_empty() else Looks.validated(look)
+	config.set_value("lighting", "look", next_look)
 	for key in values:
-		next[key]=draft.get(key)==true
-		config.set_value("shadows",key,next[key])
+		next[key]=draft.get(key,values[key])==true
+		config.set_value("lighting" if key=="contact_shading" else "shadows",key,next[key])
 	var error:=config.save(path)
-	if error==OK: values=next
+	if error==OK:
+		values=next
+		lighting_look=next_look
 	return error
 
 func apply_to(view: WorldView, zoom: float) -> void:
+	view.lighting.set_look(lighting_look)
+	Looks.terrain(view, lighting_look)
+	view.environment_settings.ssao_enabled=values.contact_shading
 	view.sunlight.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if values.two_cascades else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	RenderingServer.directional_shadow_atlas_set_size(2048 if values.lower_resolution else 4096,true)
 	var terrain:=view.map_layer.get_node("Terrain")

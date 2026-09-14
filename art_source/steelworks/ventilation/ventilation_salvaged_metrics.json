@@ -1,0 +1,83 @@
+{
+  "near": {
+    "triangles": 12844,
+    "surfaces": 9,
+    "parts": 348,
+    "assemblies": {
+      "MountedEngine": {
+        "triangles": 1780,
+        "surfaces": 2
+      },
+      "Steel": {
+        "triangles": 9092,
+        "surfaces": 3
+      },
+      "VentilationCoupling": {
+        "triangles": 528,
+        "surfaces": 1
+      },
+      "VentilationCrank": {
+        "triangles": 1052,
+        "surfaces": 2
+      },
+      "VentilationPinion": {
+        "triangles": 392,
+        "surfaces": 1
+      }
+    }
+  },
+  "medium": {
+    "triangles": 6660,
+    "surfaces": 9,
+    "parts": 158,
+    "assemblies": {
+      "MountedEngine": {
+        "triangles": 1092,
+        "surfaces": 2
+      },
+      "Steel": {
+        "triangles": 4300,
+        "surfaces": 3
+      },
+      "VentilationCoupling": {
+        "triangles": 368,
+        "surfaces": 1
+      },
+      "VentilationCrank": {
+        "triangles": 668,
+        "surfaces": 2
+      },
+      "VentilationPinion": {
+        "triangles": 232,
+        "surfaces": 1
+      }
+    }
+  },
+  "far": {
+    "triangles": 3356,
+    "surfaces": 9,
+    "parts": 120,
+    "assemblies": {
+      "MountedEngine": {
+        "triangles": 276,
+        "surfaces": 2
+      },
+      "Steel": {
+        "triangles": 2348,
+        "surfaces": 3
+      },
+      "VentilationCoupling": {
+        "triangles": 136,
+        "surfaces": 1
+      },
+      "VentilationCrank": {
+        "triangles": 444,
+        "surfaces": 2
+      },
+      "VentilationPinion": {
+        "triangles": 152,
+        "surfaces": 1
+      }
+    }
+  }
+}

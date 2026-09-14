@@ -1,10 +1,49 @@
 # Project Rebirth
 
+The current art palette uses option 3's dark pine ground and grass, with original
+light-to-dark green trees and reduced distance haze. Rivers now have narrow,
+steeper earth banks instead of broad gravel beaches. See [river banks](docs/river-banks.md)
+and the archived [future sea-shore concept](docs/concepts/sea-shores/README.md).
+
+The latest progression adds east-side excavation, western ruins, fuelled motorised
+carts, furnaces, crucible transfer and day-12 refugees. See
+[the frontier guide](docs/frontier-progression.md) for controls and recipe ratios.
+
+**Debug terminal:** press F12 or click Terminal in the bottom bar. Enter
+`unlock all` to unlock all research without granting resources or skills. The
+cheat is saved with the settlement; Esc closes the terminal and restores speed.
+`help` lists available commands. The terminal never executes shell commands.
+
+Select a Digsite or the excavation patch to choose a specific square in the
+10×10 plot selector. Dig workers stop at 2m on that square. Clear focus restores
+whole-patch digging. Recipe buildings show a progress bar; settler skills appear
+directly beneath the name in the inspector. Bottle totals distinguish Storage
+from carried bottles, so automatic filling/equipment does not look like lost output.
+
 The meadow now blends close-up grass into a separate 1024px seamless, low-contrast
 material across 30–115m camera distance. Its coherent grass lay covers a 32m repeat;
 inland noise no longer creates large grey dirt islands. Shore gravel, wetness and
 hill rock remain distinct. All terrain textures retain full mipmaps and anisotropic
 filtering. Rebuild the new material with `--headless --script tools/bake_meadow.gd`.
+
+### Meadow detail
+
+The meadow now has continuous fields of wind-blown mesh grass and textured rocks,
+including in the western annex. Grass uses 12m spatial batches; sparse rocks use
+24m batches. Culling retains a 20% viewport margin beyond every camera edge, with
+eight-triangle medium grass and four-triangle distant grass. The tilted view
+cone retains visible fields; only subpixel grass fades away, without the old
+105m cutoff. Buildings, entrances and work areas stay clear, but grass now grows
+beneath deposits and starting supplies. All ground mipmaps stay.
+Near-field blade density is about six times the initial scattered-grass pass;
+world-space wind carries coherent rolling gusts across randomly rotated tufts.
+See [terrain detail and performance measurements](docs/terrain-detail.md).
+
+River banks now include wet boulder bars, fallen branches and small driftwood
+jams. A baked local-current map redirects the animated surface around them,
+with sheltered wakes, eddies and broken foam; pond motion stays gentler. Debris
+uses shared, spatially culled meshes and respects building/access clearances.
+These are visual obstacles, not physical dams or new gathering resources.
 
 ### Menu and graphics settings
 
@@ -17,6 +56,24 @@ disable grass/pebble casting, simplified tree shadow meshes, two cascades,
 zoom-dependent range, and a 2048px map. Disabling an optimization restores that
 part of the original rendering. All start disabled to preserve existing visuals.
 Closing the menu restores the previous speed, including an already-paused game.
+
+Lighting now uses sky-based ambient fill, ACES highlight handling, warm low sun,
+cool readable nights and light distance haze. Sunrise remains 06:00 and sunset
+18:00; high simulation speeds keep noon lighting. A separate Lighting section in
+Graphics offers **Contact shading (SSAO)**, enabled by default, with the same
+staged Apply/discard behavior. It is independent of the five shadow optimizations.
+Active ovens, kilns and furnaces cast a small warm, non-shadow-casting hearth light.
+Entry/worker pads appear only for the selected building or placement preview;
+staff counts and recipe progress stay visible during ordinary play.
+
+`tests/lighting_render_test.gd` checks lighting times, pause/high-speed behavior,
+access-marker selection and hearth state, captures multiple times/zoom levels,
+and compares contact shading on/off in a paused scene. On the M5 Pro with all five
+shadow optimizations enabled, a native-window run measured approximately 9.8 ms
+mean frame interval with contact shading versus 8.3 ms without (120 samples after
+30 warm-up frames; 3600×2025 captured viewport). These are display/frame timings,
+not isolated GPU timings or a simulation-throughput benchmark. The renderer stays
+Compatibility; terrain textures and mipmaps are unchanged by this lighting pass.
 
 ### Work areas, sleeping and exploration
 
@@ -163,6 +220,8 @@ the entity. Position changes are debug operations, not walking or construction.
   pause.
 - Deposit inspection shows remaining units and replenishment per in-game day:
   pond fish 1, river fish 2, Wild Game 0.5, berries 2, mushrooms 3; all other deposits 0.
+  These rates apply only while a deposit remains active. Once exhausted, it is
+  permanently removed, releases its occupied tile, and never reappears.
 - Local JSON save/load stores settlers, building records, resource depletion,
   inventories, working-time history, assignments, and simulation time.
 - Research counts actual extracted units: chop 20 wood to unlock Coal Mining,
@@ -182,7 +241,8 @@ the entity. Position changes are debug operations, not walking or construction.
 ## Scope and simplifications
 
 This is a construction and simulation **sandbox**, not a balanced survival game.
-Construction is free, instant, and unlocked. No independence system is present.
+Construction is instant; most buildings are free, with research gates where
+specified. Basic Furnaces cost 25 bricks each. No independence system is present.
 Normal sleep runs from 22:00 to 06:00, with an eight-hour recovery break when
 rest falls below 20%; individual bed allocation
 is not yet simulated. Resting/working at a reached building entrance is the
@@ -196,7 +256,8 @@ applies to gathering and water-pump output, not other transfers between factorie
 module swapping, steam pressure, chemistry, advanced metallurgy,
 leather processing, combat, injuries, population growth, and group agents are
 future work. Food has raw and cooked goods, but no nutritional differentiation.
-Fish, Wild Game, berries and mushrooms replenish at their defined daily rates.
+Fish, Wild Game, berries and mushrooms replenish at their defined daily rates
+until exhausted; exhausted deposits never reappear, including after loading.
 Settlers use local collision avoidance and path detours around stationary crowds.
 
 Save files use Godot's `user://settlement.json` (normally under
@@ -209,6 +270,25 @@ hours. Save version 5 persists timed needs, tools, bottles and interrupted jobs;
 older glass deposits/stocks migrate to Broken Glass and receive the NW tool cache.
 Rendering never owns
 authoritative simulation state.
+
+Simulation timing uses fixed 20-game-second steps (the existing 1x/60 FPS
+cadence), with collision-safe movement substeps of at most 2 game seconds and
+production/AI decisions every game minute. Frame-sized fractional tails are
+queued, not executed; `pending_seconds` persists across saves and speed changes.
+The authoritative clock can therefore trail requested time by less than 20 game
+seconds (under 17 ms of real time at 1x). Old saves default to zero queued time
+and finish their existing partial minute before returning to the regular grid.
+`tests/simulation_timing_test.gd` compares complete camp state at 6h, 12h and 24h
+across 1x/2x/5x/10x, jittery frames with speed changes, and large time advances.
+Commands must be applied at the same simulation boundaries when comparing runs.
+This establishes deterministic stepping; it does not add threads, interpolate
+visuals, increase the speed cap, or change recipe durations.
+
+The UI now sends ID-based commands to `SimulationSession` and reads immutable,
+detached snapshots. Collision avoidance queries nearby spatial buckets using a
+speed-dependent lookahead radius. See [simulation boundary](docs/simulation-boundary.md)
+for the contract, radius formula, and regression tests. Execution remains
+single-threaded; a worker thread is a separate next step.
 
 ## Project structure
 

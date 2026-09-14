@@ -2,6 +2,8 @@ extends RefCounted
 ## Idle-only work; explicit player orders always take precedence.
 
 static func update(world, s: SettlerData) -> void:
+	if s.combat.engaged: return
+	world.support.auto_visit(world,s)
 	if s.inside_building>=0 or world.Access.hold(world,s): return
 	if s.manual_wait or s.eating or not s.need_task.is_empty(): return
 	if s.auto_task == "cook":
@@ -18,23 +20,23 @@ static func update(world, s: SettlerData) -> void:
 	if s.job != "Idle": return
 	if not s.path.is_empty() and s.auto_task.is_empty(): return
 	if s.carried_amount>0:
-		var destination: Dictionary = world._delivery_target(s)
-		if destination.get("mode")=="storage":
+		var destination: Dictionary = world._delivery_target(s,true)
+		if destination.get("mode") in ["storage","cart"]:
 			s.job = "Haul"
 			s.auto_task = "haul"
 		return
-	var store: Dictionary = world._delivery_target(s)
-	if store.get("mode")=="storage" and not world.navigation.get_id_path(Definitions.world_tile(s.position),store.tile).is_empty():
+	var store: Dictionary = world._delivery_target(s,true)
+	if store.get("mode") in ["storage","cart"] and not world.navigation.get_id_path(Definitions.world_tile(s.position),store.tile).is_empty():
 		var piles: Array = world.ground_goods.duplicate()
 		piles.sort_custom(func(a,b): return s.position.distance_squared_to(Definitions.tile_center(a.cell))<s.position.distance_squared_to(Definitions.tile_center(b.cell)))
 		for pile in piles:
-			if pile.quantity<1 or not s.can_carry(pile.good): continue
+			if pile.quantity<1 or world.pickup_capacity(s,pile)<=0: continue
 			var reserved := false
 			for person in world.settlers:
 				if person!=s and person.loose_target==int(pile.id): reserved=true
 			if not reserved and world.assign_pickup(s,pile.id,false): return
 	if cooked_total(world)<=0:
-		for building in world.buildings:
+		for building in world.prioritized_buildings():
 			if building.kind!="oven" or not world.usable_building(building) or not world.research.unlocked("oven"): continue
 			var occupied := false
 			for person in world.settlers:

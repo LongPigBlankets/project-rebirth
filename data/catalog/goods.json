@@ -1,0 +1,509 @@
+[
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "wood",
+    "name": "Wood",
+    "unit": "kg"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "coal",
+    "name": "Coal",
+    "unit": "kg",
+    "tags": []
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "scrap",
+    "name": "Scrap",
+    "unit": "kg"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "broken_glass",
+    "name": "Broken Glass",
+    "unit": "kg"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "glass",
+    "name": "Glass",
+    "unit": "kg",
+    "tags": [
+      "haulable"
+    ]
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "iron",
+    "name": "Iron",
+    "unit": "kg",
+    "tags": [
+      "haulable"
+    ]
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "waste_metal",
+    "name": "Waste Metal",
+    "unit": "kg"
+  },
+  {
+    "category": "count",
+    "display_unit": "piece",
+    "id": "broken_tools",
+    "name": "Broken Tools",
+    "tags": [
+      "haulable"
+    ]
+  },
+  {
+    "category": "count",
+    "display_unit": "piece",
+    "id": "basic_tools",
+    "name": "Tools",
+    "tags": [
+      "haulable"
+    ]
+  },
+  {
+    "category": "count",
+    "display_unit": "piece",
+    "id": "bottles",
+    "name": "Bottles"
+  },
+  {
+    "category": "count",
+    "display_unit": "piece",
+    "id": "bottled_water",
+    "name": "Bottled Water"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "clay",
+    "name": "Clay",
+    "unit": "kg"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "berries",
+    "name": "Berries",
+    "tags": [
+      "food"
+    ],
+    "unit": "kg"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "mushrooms",
+    "name": "Mushrooms",
+    "tags": [
+      "food"
+    ],
+    "unit": "kg"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "fish",
+    "name": "Fish",
+    "tags": [
+      "food"
+    ],
+    "unit": "kg"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "wild_game",
+    "name": "Wild Game",
+    "tags": [
+      "raw_food"
+    ],
+    "unit": "kg"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "cooked_mushrooms",
+    "name": "Cooked Mushrooms",
+    "tags": [
+      "food"
+    ],
+    "unit": "kg"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "cooked_meat",
+    "name": "Cooked Meat",
+    "tags": [
+      "food"
+    ],
+    "unit": "kg"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "cooked_fish",
+    "name": "Cooked Fish",
+    "tags": [
+      "food"
+    ],
+    "unit": "kg"
+  },
+  {
+    "category": "count",
+    "display_unit": "piece",
+    "id": "hides",
+    "name": "Hides",
+    "tags": [
+      "haulable"
+    ]
+  },
+  {
+    "category": "count",
+    "display_unit": "piece",
+    "id": "brick",
+    "name": "Brick",
+    "tags": [
+      "haulable"
+    ]
+  },
+  {
+    "category": "count",
+    "display_unit": "piece",
+    "id": "parts",
+    "name": "Parts"
+  },
+  {
+    "category": "volume",
+    "display_unit": "L",
+    "id": "water",
+    "name": "Water",
+    "unit": "L"
+  },
+  {
+    "category": "volume",
+    "display_unit": "L",
+    "id": "hot_water",
+    "name": "Hot Water",
+    "unit": "L"
+  },
+  {
+    "id": "steam",
+    "name": "Steam",
+    "category": "mass",
+    "unit": "kg",
+    "display_unit": "kg",
+    "base_value": 0,
+    "stack_size": 0,
+    "transport_class": "steam",
+    "tags": ["building_only", "utility", "hot", "pipe_only"]
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "hematite",
+    "name": "Hematite",
+    "unit": "kg",
+    "tags": [
+      "haulable"
+    ]
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "molten_hematite",
+    "name": "Molten Hematite",
+    "unit": "kg"
+  },
+  {
+    "category": "count",
+    "display_unit": "piece",
+    "id": "car_engine",
+    "name": "Car Engine"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "fuels",
+    "name": "Fuels",
+    "unit": "kg"
+  },
+  {
+    "category": "count",
+    "display_unit": "piece",
+    "id": "motorised_cart",
+    "name": "Motorised Cart"
+  },
+  {
+    "category": "count",
+    "display_unit": "piece",
+    "id": "engine_knowledge",
+    "name": "Engine Knowledge"
+  },
+  {
+    "category": "mass",
+    "display_unit": "kg",
+    "id": "dirt",
+    "name": "Dirt",
+    "unit": "kg"
+  },
+  {
+    "id": "steel",
+    "name": "Steel",
+    "category": "mass",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "iron_parts",
+    "name": "Iron Parts",
+    "category": "count",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "steel_parts",
+    "name": "Steel Parts",
+    "category": "count",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "broken_weapons",
+    "name": "Broken Weapons",
+    "category": "count",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "weapons",
+    "name": "Weapons",
+    "category": "count",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "charcoal",
+    "name": "Charcoal",
+    "category": "mass",
+    "tags": [
+      "haulable",
+      "carbon_source"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "molten_steel",
+    "name": "Molten Steel",
+    "category": "mass",
+    "tags": [
+      "hot",
+      "local_only"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "hot_cast_steel",
+    "name": "Hot Cast Steel",
+    "category": "mass",
+    "tags": [
+      "hot",
+      "local_only"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "heat",
+    "name": "Heat",
+    "category": "energy",
+    "unit": "MWh",
+    "display_unit": "MWh",
+    "tags": [
+      "building_only"
+    ],
+    "transport_class": "heat",
+    "allowed_transport": [
+      "building_connection"
+    ]
+  },
+  {
+    "id": "carbon",
+    "name": "Carbon",
+    "category": "mass",
+    "unit": "kg",
+    "display_unit": "kg",
+    "tags": [
+      "building_only"
+    ],
+    "transport_class": "carbon",
+    "allowed_transport": [
+      "building_connection"
+    ]
+  },
+  {
+    "id": "blunt_weapons",
+    "name": "Blunt Weapons",
+    "category": "count",
+    "unit": "piece",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "ranged_weapons",
+    "name": "Ranged Weapons",
+    "category": "count",
+    "unit": "piece",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "armour",
+    "name": "Armour",
+    "category": "count",
+    "unit": "piece",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "leather",
+    "name": "Leather",
+    "category": "mass",
+    "unit": "kg",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "plastic",
+    "name": "Plastic",
+    "category": "mass",
+    "unit": "kg",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "fabric",
+    "name": "Fabric",
+    "category": "mass",
+    "unit": "kg",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "biowaste",
+    "name": "Biowaste",
+    "category": "mass",
+    "unit": "kg",
+    "tags": [],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "concrete",
+    "name": "Concrete",
+    "category": "mass",
+    "unit": "kg",
+    "display_unit": "kg",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "medicine",
+    "name": "Medicine",
+    "category": "count",
+    "unit": "piece",
+    "display_unit": "piece",
+    "tags": [
+      "haulable"
+    ],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "pickup_truck",
+    "name": "Pickup Truck",
+    "category": "count",
+    "unit": "piece",
+    "display_unit": "piece",
+    "tags": [
+      "vehicle"
+    ],
+    "transport_class": "oversize"
+  },
+  {
+    "id": "mechanical_power",
+    "name": "Mechanical Power",
+    "category": "energy",
+    "unit": "MWh",
+    "canonical_unit": "MWh",
+    "display_unit": "MWh",
+    "base_value": 0,
+    "tags": [
+      "building_only",
+      "power",
+      "continuous"
+    ],
+    "transport_class": "mechanical",
+    "stack_size": 0
+  },
+  {
+    "id": "copper_plates",
+    "name": "Copper Plates",
+    "category": "count",
+    "unit": "piece",
+    "display_unit": "plates",
+    "stack_size": 100,
+    "tags": ["metal", "construction", "haulable"],
+    "transport_class": "palletized"
+  },
+  {
+    "id": "electricity",
+    "name": "Electricity",
+    "category": "energy",
+    "unit": "MWh",
+    "canonical_unit": "MWh",
+    "display_unit": "MWh",
+    "base_value": 0,
+    "tags": [
+      "building_only",
+      "power",
+      "continuous"
+    ],
+    "transport_class": "electricity",
+    "stack_size": 0
+  }
+]

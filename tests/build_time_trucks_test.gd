@@ -1,0 +1,86 @@
+extends SceneTree
+var checks:=0
+var failures:=0
+func expect(ok: bool,label: String) -> void:
+	checks+=1
+	if not ok: failures+=1; push_error(label)
+func world() -> WorldState:
+	var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true
+	for token in w.stock: w.stock[token]=1000
+	return w
+func person(w,tile:=Vector2i(35,35)) -> SettlerData:
+	var s:=SettlerData.new(); s.id=w.next_id; w.next_id+=1; s.position=Definitions.tile_center(tile); w.settlers.append(s); return s
+func builder(w,b) -> SettlerData:
+	var s:=person(w,Vector2i(35+w.settlers.size(),35)); expect(w.assign(s,"Work",b.id),"Builder assigned to "+b.kind)
+	s.need_task=""; s.position=Definitions.tile_center(s.work_tile); s.path.clear(); return s
+func _init() -> void:
+	for kind in Definitions.BUILDING_TYPES:
+		var expected:=2 if kind=="tent" else 6 if kind=="latrine" else 48
+		expect(preload("res://scripts/construction.gd").duration(kind)==expected*3600,"Duration: "+kind)
+	for kind in ["tent","latrine","kiln","storage","trap"]:
+		var w:=world(); var before: float=w.stock.wood
+		var b:=w.place_building(kind,Vector2i(20,20),0)
+		expect(b!=null and b.under_construction and not w.usable_building(b),"New site unavailable: "+kind)
+		expect(b.worker_capacity()==2 and b.work_tiles().size()>=2,"Site has two builder slots: "+kind)
+		var a:=builder(w,b)
+		w.Construction.tick(w,b,3600); expect(b.construction_progress==0,"One builder cannot progress: "+kind)
+		var c:=builder(w,b); var extra:=person(w)
+		expect(not w.assign(extra,"Work",b.id),"Third builder rejected")
+		c.need_task="sleep"; w.Construction.tick(w,b,3600); expect(b.construction_progress==0,"Sleeping worker pauses crew")
+		c.need_task=""; c.position+=Vector3(5,0,0); w.Construction.tick(w,b,3600); expect(b.construction_progress==0,"Assigned but absent builder doesn't count")
+		c.position=Definitions.tile_center(c.work_tile)
+		var duration: float=w.Construction.duration(kind)
+		w.Construction.tick(w,b,duration-60)
+		expect(b.under_construction and b.construction_progress==duration-60 and b.batches==0,"No early completion or production: "+kind)
+		b.enabled=false; w.Construction.tick(w,b,60); expect(b.under_construction,"Disabled site pauses")
+		b.enabled=true; w.Construction.tick(w,b,60)
+		expect(not b.under_construction and w.usable_building(b),"Completes exactly at requested crew time: "+kind)
+		expect(w.stock.wood==before-DataSchema.number(w.Construction.cost(kind).get("wood")),"Construction doesn't charge materials twice")
+		if Definitions.worker_slots(kind)==0: expect(a.workplace_id<0 and c.workplace_id<0,"Zero-staff facility releases builders")
+	# Exercise the actual simulation clock, rather than only the construction helper.
+	var w:=world(); var b:=w.place_building("tent",Vector2i(20,20),0); builder(w,b); builder(w,b)
+	w.advance(7140); expect(b.under_construction and b.construction_progress==7140,"Fixed-step simulation keeps tent unfinished before two hours")
+	w.advance(60); expect(not b.under_construction,"Fixed-step simulation completes tent at two active hours")
+	# Incomplete sites persist; absent fields in old saves retain completed buildings.
+	w=world(); b=w.place_building("storage",Vector2i(40,40),0); builder(w,b); builder(w,b); w.Construction.tick(w,b,3600)
+	w.save_to("/private/tmp/rebirth-build-time-save.json")
+	var loaded:=WorldState.load_from("/private/tmp/rebirth-build-time-save.json")
+	var restored:=loaded.get_building(b.id)
+	expect(restored.under_construction and restored.construction_progress==3600 and restored.worker_capacity()==2,"Construction state survives save/load")
+	expect(not BuildingData.from_dict({"kind":"tent"}).under_construction,"Old buildings do not restart construction")
+	# New founder vehicles and persistence; no extra fuel is granted.
+	w=WorldState.new(); w.create_map(12345); w.needs_enabled=false
+	expect(w.frontier.carts.size()==2,"Two arrival vehicles")
+	var broken: Dictionary={}; var truck: Dictionary={}
+	for cart in w.frontier.carts:
+		expect(cart.vehicle_kind=="pickup" and cart.fuel_metres==0 and cart.cargo.is_empty(),"Pickup starts empty and dry")
+		expect(w.settlers.any(func(s): return s.position.distance_to(w.Carts.position(cart))<10),"Truck beside founders")
+		if cart.broken: broken=cart
+		else: truck=cart
+	expect(not broken.is_empty() and not truck.is_empty() and w.stock.fuels==0,"Exactly one broken, one functional, no fuel")
+	var s: SettlerData=w.settlers[-1]
+	expect(not w.Carts.assign_driver(w,broken,s) and not w.Carts.assign_delivery(w,broken,s),"Wreck cannot drive or accept deliveries")
+	expect(w.Carts.assign_salvage(w,broken,s),"Wreck can be assigned for salvage")
+	w.Carts.tick(w); expect(w.frontier.carts.size()==2,"No salvage before settler reaches wreck")
+	s.position=w.Carts.position(broken); s.path.clear(); w.Carts.tick(w)
+	expect(w.frontier.carts.size()==1 and w.ground_goods.any(func(p): return p.good=="scrap" and p.quantity==30),"Arrival dismantles wreck into one thirty-Scrap pile")
+	var piles:=w.ground_goods.size(); w.Carts.tick(w); expect(w.ground_goods.size()==piles,"Salvage is not duplicated")
+	w.Carts.assign_driver(w,truck,s); s.position=w.Carts.position(truck); s.path.clear(); w.Carts.tick(w)
+	expect(s.driving and s.walking_speed()==0.3,"Pickup uses five-times walking speed")
+	w.Carts.order(w,truck,Vector2i(44,55),false)
+	var start: Vector3=s.position; w.advance(120)
+	expect(s.position.distance_to(start)<0.001 and truck.fuel_metres==0,"No fuel means no driving movement")
+	# Another settler physically delivers fuel, even to an empty tank.
+	var fueler: SettlerData=w.settlers[-2]; fueler.carried_good="fuels"; fueler.carried_amount=1
+	expect(w.Carts.assign_delivery(w,truck,fueler),"Fuel delivery order accepted")
+	fueler.position=w.Carts.position(truck)+Vector3(0,0,1.1); fueler.path.clear(); w.Carts.tick(w)
+	expect(truck.fuel_metres==1000 and fueler.carried_amount==0,"One delivered fuel gives exactly one kilometre")
+	fueler.position+=Vector3(5,0,0); w.advance(60)
+	expect(s.position.distance_to(start)>1 and truck.fuel_metres<1000,"Fuelled pickup actually drives")
+	expect(is_equal_approx(truck.distance_driven,1000-truck.fuel_metres),"Fuel consumed by metres driven")
+	truck.cargo={"wood":50}; w.Carts.tick(w); expect(truck.mode=="unload","Full pickup automatically seeks storage")
+	w.Carts.release(w,truck); expect(s.cart_id<0 and truck.driver<0,"Release settler unlinks pickup driver")
+	w.save_to("/private/tmp/rebirth-pickup-save.json"); loaded=WorldState.load_from("/private/tmp/rebirth-pickup-save.json")
+	expect(loaded.frontier.carts.size()==1 and loaded.frontier.carts[0].vehicle_kind=="pickup" and not loaded.frontier.carts[0].broken,"Truck save/load does not respawn salvaged wreck")
+	expect(loaded.frontier.carts[0].cargo.wood==50 and is_equal_approx(loaded.frontier.carts[0].fuel_metres,truck.fuel_metres),"Truck cargo and remaining fuel persist")
+	print("BUILD_TIME_TRUCKS_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

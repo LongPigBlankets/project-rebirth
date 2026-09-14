@@ -1,0 +1,101 @@
+# Combat, defence and sanitation — first playable pass
+
+## Equipment and production
+
+Select a settler, choose a weapon or armour in their Combat section, then use
+**Collect equipment at Armoury**. They physically visit a usable Armoury before
+taking that item from communal storage. Replacing equipment returns the old item;
+Unequip returns both weapon and armour. Armoury needs no workers. Equipped items
+are counted in the resources inventory, separately from available stock.
+
+| Recipe | Facility | Inputs | Output |
+| --- | --- | --- | --- |
+| Convert tools | Rudimentary Workshop or Workshop | 1 Tools, any grade | 1 Blunt Weapons G1 |
+| Improvised blunt weapon | Rudimentary Workshop or Workshop | 2 Scrap + 1 Wood | 1 Blunt Weapons G1 |
+| Steel blunt weapon | Workshop | 2 Steel Parts | 1 Blunt Weapons G2 |
+| Tan leather | Rudimentary Workshop or Workshop | 2 Hides | 1 Leather |
+| Scrap armour | Rudimentary Workshop or Workshop | 3 Scrap + 2 Leather | 1 Armour G1 |
+| Composite armour | Workshop | 2 Steel + 1 Plastic + 1 Fabric | 1 Armour G2 |
+
+New recipes use the existing 8-hour base cycle and staffing/skill modifiers. The
+upgraded recipes require the existing Workshop unlock. Hunting produces one hide
+per Wild Game gathered. Ranged Weapons, Plastic and Fabric have **no manufacturing
+recipes**: they come from two new exploration caches. Exploration within 10m or
+a staffed Watchtower within 200m reveals them. Existing saves receive these caches
+once on loading, without resetting the settlement.
+
+Recipe quantities not specified in the request are initial balancing defaults.
+Blunt G2 currently has the same damage as G1; its additional damage bonus was not
+specified. The older salvage Weapons good remains usable with blunt statistics.
+All goods, grades and recipes are authored in JSON and feed the goods table/graph.
+
+## Fighting
+
+Settlers and attackers have **100 combat HP**, independent of their needs/health.
+Select a settler and secondary-click a spotted attacker to pursue it. Settlers
+also defend themselves when an enemy enters weapon reach. An explicit move order
+allows retreat; reassigning cancels pursuit. Interrupted journeys resume when
+combat ends. Dead units disappear from the map and roster.
+
+| Weapon | Damage | Attacks / game-minute | Reach from body edge |
+| --- | ---: | ---: | ---: |
+| Unarmed | 1 | 1 | 0m |
+| Blunt G1/G2 | 3 | 1 | 0.5m |
+| Ranged G1 | 6 | 2 | 20m |
+
+All valid attacks hit. Weaponry doubles damage; Armour G1 reduces incoming damage
+by 15%, G2 by 30%: `damage × skill multiplier × (1 − armour reduction)`.
+There is no ammunition consumption or extra random modifier in this first pass.
+Building footprints block attack lines; terrain-height line-of-sight is not yet
+modelled. Enemies use the existing terrain navigation and collision avoidance,
+and attack buildings if settlers are sheltered or unreachable.
+
+Enemy sighting switches fast-forward to **0.5×** (a paused game stays paused).
+At 0.5× an in-game hour takes six real seconds. Day/night lighting works at this
+speed. Combat is resolved in fixed two-game-second steps while enemies exist;
+the cheaper normal simulation cadence remains in use otherwise.
+
+## Buildings
+
+The new **Defence** menu contains Trap, Palisade, Fortification, Watchtower and
+Armoury. Medical Station and Latrine are under **Amenities**. Buildings now use the
+[construction costs and starting supplies](construction-and-starting-supplies.md)
+system; their material costs are displayed in the build menu.
+
+- **Trap:** no workers; walkable; 10 damage once, then use Re-arm trap in its panel.
+- **Palisade / Fortification:** no workers; block passage, with 100 / 300 building HP.
+  Destroyed barriers disappear and stop blocking navigation.
+- **Watchtower:** up to two assigned workers, one physically present is sufficient.
+  Reveals all hidden caches and attackers within 200m. Within 50m of a usable tent,
+  attracts groups cycling through 3, 4 and 5 refugees every 72 staffed hours.
+  Sleeping/unmanned time does not count; extra towers do not multiply arrivals.
+  Refugees walk to camp and become ordinary settlers. The pre-existing day-12
+  refugee event remains separate. The cadence and base radius are tuning defaults.
+- **Armoury:** equipment collection, no workers.
+- **Improvised Medical Station:** two worker slots, one patient at a time.
+  Injured settlers visit automatically when a doctor is present. A healthy worker
+  heals 10 HP/hour, a Medical-skilled worker 30. The strongest worker leads and a
+  second contributes 25%, matching the existing assistant rule; condition and
+  worker wellbeing also affect throughput. Jonah (fourth founder) has Medical,
+  including migration of pre-combat saves. Working doctors earn Medical practice
+  only while the patient is present. No staff means no healing.
+- **Latrine:** no assigned workers; one visitor at a time for 30 game-minutes.
+  Each completed daily visit produces **1 Biowaste**, stored locally up to 1000.
+  Full latrines reject further visits. Waiting settlers continue their jobs rather
+  than crowding the entrance. Visits interrupt/resume work and persist across
+  saves. Biowaste cannot currently be removed or hauled; no disease penalty for
+  missing a visit has been invented.
+
+## Persistence and checks
+
+Combat HP, equipment, enemies, cooldowns, interrupted routes, visits, local waste,
+trap state, building damage, discovery and refugee timing are saved. Null/missing
+combat data defaults to healthy, unarmed settlers. New state lives in dedicated
+combat/support scripts behind the existing simulation snapshot/command boundary;
+UI and procedural visuals do not own combat outcomes.
+
+Dedicated tests: `combat_support_test.gd`, `combat_integration_test.gd`, and
+`combat_render_test.gd`. They cover production, damage/rates, deaths, retreat,
+equipment conservation, save/load interruptions, medical care, exclusive latrines,
+watchtower discovery/refugees, barriers, cheats, menu membership and rendered UI.
+See [cheats](cheats.md) for `spawn enemies 10`.

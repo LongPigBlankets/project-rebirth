@@ -1,8 +1,8 @@
 extends VBoxContainer
 
 signal settler_selected(id: int)
-var entries := VBoxContainer.new()
-var toggle := Button.new()
+var entries = VBoxContainer.new()
+var toggle = Button.new()
 var selected_id: int = -1
 var buttons: Dictionary = {}
 
@@ -12,21 +12,22 @@ func _ready() -> void:
 		entries.get_parent().visible = not entries.get_parent().visible
 		toggle.text = "▾ Settlers" if entries.get_parent().visible else "▸ Settlers")
 	add_child(toggle)
-	var scroll := ScrollContainer.new()
+	var scroll = ScrollContainer.new()
 	scroll.custom_minimum_size.y = 240
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	entries.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(entries)
 
-func refresh(people: Array[SettlerData]) -> void:
+func refresh(people: Array) -> void:
 	for child in entries.get_children():
 		entries.remove_child(child)
 		child.queue_free()
 	buttons.clear()
 	for person in people:
-		var button := Button.new()
+		var button = Button.new()
 		button.text = "%02d   %s" % [person.id, person.display_name]
+		if person.job=="Idle": button.text+=" (idle)"
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.toggle_mode = true
 		button.button_pressed = person.id == selected_id
@@ -37,6 +38,11 @@ func refresh(people: Array[SettlerData]) -> void:
 func select_id(id: int) -> void:
 	selected_id = id
 	for key in buttons: buttons[key].set_pressed_no_signal(key == id)
+
+func update_labels(people: Array) -> void:
+	if people.size()!=buttons.size() or people.any(func(person): return not buttons.has(person.id)): refresh(people)
+	for person in people:
+		buttons[person.id].text="%02d   %s%s"%[person.id,person.display_name," (idle)" if person.job=="Idle" else ""]
 
 func deselect_all() -> void:
 	select_id(-1)

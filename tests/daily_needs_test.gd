@@ -71,13 +71,13 @@ func _test_regeneration() -> void:
 	var world := WorldState.new()
 	var goods := ["fish", "wild_game", "berries", "mushrooms", "wood", "coal", "scrap", "glass", "clay"]
 	var rates := [1.0, 0.5, 2.0, 3.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-	for i in range(goods.size()): world._add_resource(goods[i], Vector2i(10 + i, 10), 0)
+	for i in range(goods.size()): world._add_resource(goods[i], Vector2i(10 + i, 10), 10)
 	world.advance(Definitions.DAY_SECONDS)
-	for i in range(goods.size()): expect(is_equal_approx(world.resources[i].quantity, rates[i]), goods[i] + " replenishes at the requested daily rate")
+	for i in range(goods.size()): expect(is_equal_approx(world.resources[i].quantity, 10+rates[i]), goods[i] + " replenishes while not exhausted at the requested daily rate")
 	world.save_to("res://test-results/regeneration.json")
 	world = WorldState.load_from("res://test-results/regeneration.json")
 	world.advance(Definitions.DAY_SECONDS)
-	expect(is_equal_approx(world.resources[1].quantity, 1.0), "Half-unit daily wildlife growth survives save/reload")
+	expect(is_equal_approx(world.resources[1].quantity, 11.0), "Half-unit daily wildlife growth survives save/reload")
 
 func _test_meals() -> void:
 	var world := WorldState.new()
@@ -120,7 +120,7 @@ func _test_meals() -> void:
 func _test_work() -> void:
 	var world := WorldState.new()
 	world.needs_enabled = false
-	var b := world.place_building("kiln", Vector2i(10, 10), 0)
+	var b := world.place_building("kiln", Vector2i(10, 10), 0, true)
 	var s := person(world, Definitions.tile_center(b.work_tiles()[0]))
 	world.assign(s, "Work", b.id)
 	s.starving = true
@@ -132,7 +132,7 @@ func _test_work() -> void:
 	expect(world.stock.brick == 2, "A starving worker takes twice as long for a batch")
 	world = WorldState.new()
 	world.needs_enabled = false
-	b = world.place_building("kiln", Vector2i(10, 10), 0)
+	b = world.place_building("kiln", Vector2i(10, 10), 0, true)
 	s = person(world, Definitions.tile_center(b.work_tiles()[0]))
 	world.assign(s, "Work", b.id)
 	world.advance_real_seconds(24, 1)
@@ -162,13 +162,13 @@ func _test_work() -> void:
 
 func _test_carrying() -> void:
 	var s := SettlerData.new()
-	expect(s.carry_capacity("wood") == 3 and s.carry_capacity("water") == 3, "Wood and water capacity is three")
-	expect(s.carry_capacity("berries") == 3 and s.carry_capacity("fish") == 3, "Every food-tagged good has capacity three")
-	expect(s.carry_capacity("coal") == 0 and s.carry_capacity("glass") == 0 and s.carry_capacity("parts") == 0, "No other goods can be carried")
-	var invalid := SettlerData.from_dict({"good": "glass", "amount": 3})
+	expect(s.carry_capacity("wood") == 5 and s.carry_capacity("water") == 5, "Wood and water capacity is five")
+	expect(s.carry_capacity("berries") == 5 and s.carry_capacity("fish") == 5, "Every food-tagged good has capacity five")
+	expect(s.carry_capacity("coal") == 0 and s.carry_capacity("heat") == 0 and s.carry_capacity("parts") == 0, "No other goods can be carried")
+	var invalid := SettlerData.from_dict({"good": "heat", "amount": 3})
 	expect(invalid.carried_amount == 0, "Unsupported carried goods are removed at the load boundary")
 	var clamped := SettlerData.from_dict({"good": "water", "amount": 99})
-	expect(clamped.carried_amount == 3, "Loaded carrying amount clamps to capacity")
+	expect(clamped.carried_amount == 5, "Loaded carrying amount clamps to capacity")
 	var world := WorldState.new()
 	world.needs_enabled = false
 	world._add_resource("coal", Vector2i(11, 10), 10)
@@ -176,7 +176,7 @@ func _test_carrying() -> void:
 	expect(not world.assign_resource(s, 0), "An unsupported deposit cannot be assigned")
 	world = WorldState.new()
 	world.needs_enabled = false
-	var tent := world.place_building("tent", Vector2i(20, 20), 0)
+	var tent := world.place_building("tent", Vector2i(20, 20), 0, true)
 	world._add_resource("wood", Vector2i(26, 22), 3)
 	world.rebuild_navigation()
 	s = person(world, Definitions.tile_center(Vector2i(26, 23)))
@@ -187,14 +187,14 @@ func _test_carrying() -> void:
 	expect(world.stock.wood == 12, "Tent-side drops do not enter communal stock")
 	world = WorldState.new()
 	world.needs_enabled = false
-	var storage := world.place_building("storage", Vector2i(20, 20), 0)
+	var storage := world.place_building("storage", Vector2i(20, 20), 0, true)
 	world._add_resource("berries", Vector2i(25, 22), 5)
 	world.rebuild_navigation()
 	s = person(world, Definitions.tile_center(Vector2i(25, 23)))
 	expect(storage != null and world.assign_resource(s, 0), "Food gathering can target a storage building")
 	world.advance(Definitions.GATHER_CYCLE_SECONDS + 600)
-	expect(world.stock.berries == 53 and world.ground_goods.is_empty(), "A full food load enters storage")
-	expect(s.carried_amount == 0 and is_equal_approx(world.resources[0].quantity, 2.0 + 2.0 * (Definitions.GATHER_CYCLE_SECONDS + 600) / Definitions.DAY_SECONDS), "Gatherer returns with three units and preserves fractional replenishment")
+	expect(world.stock.berries == 55 and world.ground_goods.is_empty(), "A full food load enters storage")
+	expect(s.carried_amount == 0 and world.resources[0].quantity==0 and world.resources[0].exhausted, "Gatherer returns with five units; exhausted deposits stop replenishing")
 	world.drop_goods("water", 3, Vector2i(10, 10))
 	expect(world.ground_goods[0].good == "water", "Water can form a ground pile")
 	world.drop_goods("parts", 3, Vector2i(10, 10))
@@ -202,7 +202,7 @@ func _test_carrying() -> void:
 
 func _test_warmth() -> void:
 	var world := WorldState.new()
-	var fire := world.place_building("campfire", Vector2i(10, 10), 0)
+	var fire := world.place_building("campfire", Vector2i(10, 10), 0, true)
 	expect(fire != null and Definitions.worker_slots("campfire") == 0, "Campfire is placeable without production worker slots")
 	var s := person(world, fire.world_position() + Vector3(5, 0, 0))
 	s.job = "Hold" # Remain stationary, without automatic rest-seeking.
@@ -228,7 +228,7 @@ func _test_warmth() -> void:
 	expect(s.health_components.warmth == 1 and s.warmth_seconds < Definitions.TICK * 2, "Completed warmth carries into the next day while its counter resets")
 	world.advance(Definitions.DAY_SECONDS)
 	expect(s.health_components.warmth == 0, "A full day without protection loses warmth")
-	var tent := world.place_building("tent", Vector2i(30, 30), 0)
+	var tent := world.place_building("tent", Vector2i(30, 30), 0, true)
 	s.position = Definitions.tile_center(tent.entrance_tile())
 	s.job = "Idle"
 	expect(not world.is_warm(s), "Standing beside a tent does not count as being indoors")
@@ -238,7 +238,7 @@ func _test_warmth() -> void:
 	s.path.append(s.position + Vector3(2, 0, 0))
 	expect(not world.is_warm(s), "Travelling to a building is not indoor time")
 	s.path.clear()
-	var kiln := world.place_building("kiln", Vector2i(40, 40), 0)
+	var kiln := world.place_building("kiln", Vector2i(40, 40), 0, true)
 	s.position = Definitions.tile_center(kiln.work_tiles()[0])
 	world.assign(s, "Work", kiln.id)
 	s.path.clear()
@@ -255,8 +255,8 @@ func _test_warmth() -> void:
 	world.advance(Definitions.TICK)
 	expect(s.job == "Idle" and s.auto_task in ["fire","tent"], "Idle settlers automatically choose warmth or tent priority")
 	world = WorldState.new()
-	fire = world.place_building("campfire", Vector2i(10, 10), 0)
-	tent = world.place_building("tent", Vector2i(30, 30), 0)
+	fire = world.place_building("campfire", Vector2i(10, 10), 0, true)
+	tent = world.place_building("tent", Vector2i(30, 30), 0, true)
 	s = person(world, fire.world_position() + Vector3(5, 0, 0))
 	s.job = "Hold"
 	s.water_seconds=1000000
