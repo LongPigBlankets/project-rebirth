@@ -28,8 +28,11 @@ From the repository root, these are dry runs (no Blender launch or file writes):
 ./tools/asset-build casting --output .asset-image/builds/casting-v1
 ./tools/asset-build generator --output .asset-image/builds/generator-v1
 ./tools/asset-build workshops --output .asset-image/builds/workshops-v1
+./tools/asset-build shafts --output .asset-image/builds/shafts-v1
 ./tools/asset-build template --output .asset-image/builds/template-v1
 ```
+
+`shafts` builds all four shaft pieces (straight `piston_chamber`, `shaft_corner`, `shaft_tee`, `shaft_cross`) from `tools/blender/shaft_builder.py`; see [early power buildings](../early-power-buildings.md#shaft-pieces). It is the closest example for families of connector pieces that share parts and differ only by which sides connect.
 
 Append `--execute` to build. Each destination must be NEW, even for a dry run; never point at `assets/` or `art_source/`. The launcher refuses those live destinations, logs Blender output, propagates Python failures, checks expected files and GLB structure, and records hashes. It never installs outputs or calls an image API. It strips `OPENAI_API_KEY` from the Blender child environment. Build logs are ordinary local logs, not private credential stores.
 
