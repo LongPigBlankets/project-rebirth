@@ -53,6 +53,9 @@
     "display_unit": "kg",
     "id": "waste_metal",
     "name": "Waste Metal",
+    "tags": [
+      "waste"
+    ],
     "unit": "kg"
   },
   {
@@ -428,7 +431,7 @@
     "name": "Biowaste",
     "category": "mass",
     "unit": "kg",
-    "tags": [],
+    "tags": ["waste"],
     "transport_class": "palletized"
   },
   {

@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Preview a staged asset build inside an isolated project copy; never installs into the live game.
+
+The copy gets the staged files, a Godot import, standard captures and the route's tests, then a
+review sheet and report are written beside it. Dry run by default; --execute does the work.
+"""
+import argparse
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+PROJECT = Path(__file__).resolve().parent.parent
+# Never copied: history, other previews and bulky outputs the game does not need.
+EXCLUDE = {".git", ".asset-image", "test-results", ".runtime", ".DS_Store"}
+PROTECTED = ("assets", "art_source", "scripts", "scenes", "data", "tools", "docs", "tests", "shaders", ".git", ".godot")
+DEFAULT_GODOT = "/Users/crisu/Desktop/Godot.app/Contents/MacOS/Godot"
+VIEWS = ["sw", "ne", "strategy"]
+
+
+def load_asset_build(project=PROJECT):
+    loader = importlib.machinery.SourceFileLoader("asset_build", str(project / "tools/asset-build"))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def plan(args, project=PROJECT, build=None):
+    build = build or load_asset_build(project)
+    if args.route not in build.EXAMPLES:
+        raise ValueError("Unknown route: " + args.route)
+    if args.route not in getattr(build, "INSTALLS", {}):
+        raise ValueError("Route has no install map; add it to INSTALLS and PREVIEW in tools/asset-build.")
+    staging = Path(args.staging).expanduser().absolute()
+    if not staging.is_dir():
+        raise ValueError("Staging directory missing: " + str(staging))
+    _, _, files = build.EXAMPLES[args.route]
+    installs = build.INSTALLS[args.route]
+    unmapped = [name for name in files if name not in installs]
+    if unmapped:
+        raise ValueError("Staged outputs without an install destination: " + ", ".join(unmapped))
+    for destination in installs.values():
+        if not destination.startswith(("assets/", "art_source/")) or ".." in Path(destination).parts:
+            raise ValueError("Install destinations must stay under assets/ or art_source/: " + destination)
+    output = Path(args.output).expanduser().absolute() if args.output else project / ".asset-image/previews" / (args.route + "-" + staging.name)
+    if output.exists() or output.is_symlink():
+        raise ValueError("Output must be a NEW directory. Existing directories are never reused.")
+    resolved = output.resolve()
+    for name in PROTECTED:
+        protected = (project / name).resolve()
+        if resolved == protected or protected in resolved.parents:
+            raise ValueError("Use .asset-image/previews/ or a temporary folder, not a live project directory.")
+    if resolved == project.resolve() or resolved in project.resolve().parents:
+        raise ValueError("Cannot use the project directory or a parent as output.")
+    godot = Path(args.godot).expanduser().absolute()
+    if not godot.is_file():
+        raise ValueError("Godot executable missing; supply --godot PATH.")
+    defaults = getattr(build, "PREVIEW", {}).get(args.route, {})
+    kinds = [k for k in (args.kinds.split(",") if args.kinds else defaults.get("kinds", [])) if k]
+    tests = [t for t in (args.tests.split(",") if args.tests else defaults.get("tests", [])) if t]
+    if not kinds:
+        raise ValueError("No building kinds to capture; pass --kinds.")
+    copy = output / "project"
+    return {
+        "route": args.route, "staging": staging, "output": output, "copy": copy, "files": files,
+        "installs": installs, "kinds": kinds, "tests": tests,
+        "commands": {
+            "import": [str(godot), "--headless", "--editor", "--path", str(copy), "--import"],
+            "capture": [str(godot), "--path", str(copy), "--script", "res://tests/asset_preview_capture.gd", "--", "--kinds", ",".join(kinds), "--out", str(output / "captures")],
+            "tests": {name: [str(godot), "--headless", "--path", str(copy), "--script", "res://tests/" + name + ".gd"] for name in tests},
+        },
+    }
+
+
+def copy_project(project, copy):
+    copy.mkdir(parents=True)
+    for entry in sorted(project.iterdir()):
+        if entry.name in EXCLUDE:
+            continue
+        target = copy / entry.name
+        if sys.platform == "darwin":
+            # APFS clone: near-instant and costs no extra disk until files change.
+            subprocess.run(["cp", "-cR", str(entry), str(target)], check=True)
+        elif entry.is_dir() and not entry.is_symlink():
+            shutil.copytree(entry, target, symlinks=True)
+        else:
+            shutil.copy2(entry, target, follow_symlinks=False)
+
+
+def run_step(command, log, timeout):
+    with log.open("w") as stream:
+        try:
+            code = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, timeout=timeout).returncode
+        except subprocess.TimeoutExpired:
+            code = "timeout"
+    text = log.read_text(errors="replace")
+    # Godot keeps running after script errors, so they must be counted separately from exit codes.
+    errors = len(re.findall(r"SCRIPT ERROR|Parse Error|Compile Error", text))
+    summary = [line.strip() for line in text.splitlines() if re.search(r"_TEST\w*:|checks, \d+ failures|ASSET_PREVIEW_CAPTURE:", line)]
+    return {"exit": code, "script_errors": errors, "summary": summary[-1] if summary else "", "log": str(log),
+            "passed": code == 0 and errors == 0}
+
+
+def compose_sheet(output, kinds):
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return None
+    width, height, label = 640, 360, 34
+    sheet = Image.new("RGB", (width * len(VIEWS) + 10 * (len(VIEWS) + 1), (height + label + 10) * len(kinds) + 10), (28, 34, 38))
+    draw = ImageDraw.Draw(sheet)
+    for row, kind in enumerate(kinds):
+        top = 10 + row * (height + label + 10)
+        for column, view in enumerate(VIEWS):
+            path = output / "captures" / (kind + "-" + view + ".png")
+            if not path.is_file():
+                continue
+            left = 10 + column * (width + 10)
+            sheet.paste(Image.open(path).convert("RGB").resize((width, height)), (left, top + label))
+            draw.text((left + 4, top + 8), kind + " · " + view, fill=(240, 236, 225))
+    target = output / "review-sheet.png"
+    sheet.save(target)
+    return target
+
+
+def execute(steps, project=PROJECT, keep_project=False):
+    output, copy = steps["output"], steps["copy"]
+    output.mkdir(parents=True)
+    report = {"route": steps["route"], "staging": str(steps["staging"]), "installs_into_game": False, "installed_in_copy": {}}
+    copy_project(project, copy)
+    for name, destination in steps["installs"].items():
+        source = steps["staging"] / name
+        if not source.is_file():
+            raise ValueError("Staged file missing: " + name)
+        target = copy / destination
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        report["installed_in_copy"][destination] = hashlib.sha256(source.read_bytes()).hexdigest()
+    report["import"] = run_step(steps["commands"]["import"], output / "import.log", 900)
+    ok = report["import"]["exit"] == 0
+    if ok:
+        (output / "captures").mkdir()
+        report["capture"] = run_step(steps["commands"]["capture"], output / "capture.log", 600)
+        report["tests"] = {name: run_step(command, output / (name + ".log"), 600) for name, command in steps["commands"]["tests"].items()}
+        sheet = compose_sheet(output, steps["kinds"])
+        report["review_sheet"] = str(sheet) if sheet else "PIL unavailable; see captures/"
+        ok = report["capture"]["passed"] and all(result["passed"] for result in report["tests"].values())
+    report["passed"] = ok
+    (output / "preview-report.json").write_text(json.dumps(report, indent=2) + "\n")
+    if not keep_project:
+        shutil.rmtree(copy, ignore_errors=True)
+    return report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("route")
+    parser.add_argument("--staging", required=True, help="Existing ./tools/asset-build output folder.")
+    parser.add_argument("--output", help="NEW folder; default .asset-image/previews/<route>-<staging name>.")
+    parser.add_argument("--kinds", help="Comma-separated building kinds to capture; default from PREVIEW.")
+    parser.add_argument("--tests", help="Comma-separated Godot tests to run in the copy; default from PREVIEW.")
+    parser.add_argument("--godot", default=DEFAULT_GODOT)
+    parser.add_argument("--keep-project", action="store_true", help="Keep the project copy for inspection.")
+    parser.add_argument("--execute", action="store_true", help="Actually copy, install, import, capture and test.")
+    args = parser.parse_args(argv)
+    try:
+        steps = plan(args)
+        printable = {key: (str(value) if isinstance(value, Path) else value) for key, value in steps.items() if key != "commands"}
+        print(json.dumps({"status": "previewing" if args.execute else "dry_run", **printable, "commands": steps["commands"], "installs_into_game": False}, indent=2), flush=True)
+        if not args.execute:
+            return 0
+        report = execute(steps, keep_project=args.keep_project)
+        print(json.dumps({"passed": report["passed"], "report": str(steps["output"] / "preview-report.json"), "review_sheet": report.get("review_sheet"),
+                          "tests": {name: result["summary"] for name, result in report.get("tests", {}).items()}}, indent=2))
+        return 0 if report["passed"] else 1
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+        print("asset-preview: " + str(exc), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -17,7 +17,7 @@ const DEFAULTS := {
 	"labour": {"role": "labourer", "count": 1, "domain": "", "min_skill": 0},
 	"efficiency_point": {"runs": 0, "multiplier": 1.0},
 	"building_type": {"exhaust_profile": {}, "exhaust_accepts": [], "exhaust_capacity": 0.0, "module": false, "inherits": "", "research": "", "worker_slots": 0, "engine_equivalent_workers": 6, "manual_worker_cap": 6, "id": "", "name": "Unknown building", "asset": "", "footprint": [1, 1], "allowed_recipes": [], "capabilities": {}, "ports": [], "utility_hookups": [], "max_hp": 100.0, "base_maintenance": {}, "construction_recipe": "", "construction_cost": {}, "construction_hours": 48, "sleep_capacity": 0, "storage_capacity": 0.0},
-	"port": {"id": "", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "", "storage_capacity": 0.0},
+	"port": {"id": "", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "", "height": -1.0, "storage_capacity": 0.0},
 	"utility_hookup": {"kind": "", "offset": [0, 0], "capacity": 0.0},
 	"building_instance": {"id": 0, "building_type": "", "position": [0, 0], "rotation": 0, "current_recipe": "", "mode": "production", "hp": 100.0, "condition": 1.0, "staff_assigned": [], "inventory_buffers": {}, "stats": {}},
 	"settler": {"id": 0, "name": "Settler", "skills": {}, "remembered_recipes": [], "loyalty": 0.0, "stability": 0.0, "health": 6.0, "home_cell": [0, 0], "health_components": {"food": 1.0, "warmth": 1.0, "water": 1.0, "sleep": 1.0, "pollution": 1.0, "disease": 1.0}, "starving": false, "last_eaten_day": -1, "needs_day": -1, "warmth_seconds": 0.0, "eating_until": 0.0, "resting_building_id": -1},
@@ -134,7 +134,9 @@ static func normalize(kind: String, source: Variant = null) -> Dictionary:
 		result.sink_behaviour.half_life = maxf(0, result.sink_behaviour.half_life)
 		result.sink_behaviour.spread_rate = maxf(0, result.sink_behaviour.spread_rate)
 	if kind == "port":
-		if result.kind not in ["in", "out", "shaft", "utility"]: result.kind = "in"
+		# Two-way ports carry a flow either way; "shaft" is the original name for the same kind.
+		if result.kind == "shaft": result.kind = "two_way"
+		if result.kind not in ["in", "out", "two_way", "utility"]: result.kind = "in"
 		if result.direction not in ["north", "east", "south", "west"]: result.direction = "north"
 	for field in ["tags", "allowed_recipes", "remembered_recipes", "vehicles", "roads"]:
 		if result.has(field): result[field] = result[field].filter(func(item: Variant) -> bool: return item is String and not item.is_empty())

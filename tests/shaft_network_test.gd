@@ -30,7 +30,7 @@ func port_layouts() -> void:
 			var b:=BuildingData.new(); b.kind=kind; b.tile=Vector2i(10,10); b.quarter_turns=turn
 			var directions:Array=[]
 			for p in Modules.ports(b):
-				expect(p.kind=="shaft" and p.transport=="mechanical","Two-way shaft port "+kind)
+				expect(p.kind=="two_way" and p.transport=="mechanical" and is_equal_approx(p.height,1.05),"Two-way shaft port at the standard height "+kind)
 				expect(p.cell==b.tile+Vector2i(1,1)+p.direction,"Port on the middle of its side %s turn %d"%[kind,turn])
 				directions.append(p.direction)
 			var rotated:Array=base[kind].map(func(d): return Modules.rotate(d,turn))
@@ -41,13 +41,19 @@ func port_layouts() -> void:
 func polarity() -> void:
 	var left:={"cell":Vector2i(0,0),"direction":Vector2i.RIGHT,"transport":"mechanical"}
 	var right:={"cell":Vector2i(1,0),"direction":Vector2i.LEFT,"transport":"mechanical"}
-	for pair in [["shaft","shaft",true],["shaft","in",true],["shaft","out",true],["out","in",true],["in","in",false],["out","out",false],["shaft","utility",false]]:
+	for pair in [["two_way","two_way",true],["two_way","in",true],["two_way","out",true],["out","in",true],["in","in",false],["out","out",false],["two_way","utility",false]]:
 		var p:=left.duplicate(); p.kind=pair[0]
 		var q:=right.duplicate(); q.kind=pair[1]
 		expect(Modules.ports_match(p,q)==pair[2] and Modules.ports_match(q,p)==pair[2],"Port polarity %s/%s"%[pair[0],pair[1]])
-	var shaft:=left.duplicate(); shaft.kind="shaft"
-	var air:=right.duplicate(); air.kind="shaft"; air.transport="air"
-	expect(not Modules.ports_match(shaft,air),"Shaft never pairs with another transport")
+	var shaft:=left.duplicate(); shaft.kind="two_way"
+	var air:=right.duplicate(); air.kind="two_way"; air.transport="air"
+	expect(not Modules.ports_match(shaft,air),"Two-way ports never pair across transports")
+	var low:=left.duplicate(); low.kind="out"; low.height=.45
+	var high:=right.duplicate(); high.kind="in"; high.height=1.05
+	expect(not Modules.ports_match(low,high),"Ports at different heights do not connect")
+	high.height=.46
+	expect(Modules.ports_match(low,high),"Heights within 2 cm connect")
+	expect(DataSchema.normalize("port",{"kind":"shaft"}).kind=="two_way","Legacy shaft kind loads as two_way")
 func corner_turns_both_ways() -> void:
 	for layout in [[0,Vector2i(33,33),1],[1,Vector2i(33,27),3]]:
 		var w:=fixture()

@@ -102,10 +102,10 @@
     ],
     "id": "boiler",
     "ports": [
-      {"id":"fuel_in","offset":[0,1],"direction":"west","kind":"in","transport_class":"bulk"},
-      {"id":"water_in","offset":[2,1],"direction":"south","kind":"in","transport_class":"liquid"},
-      {"id":"steam_out","offset":[0,0],"direction":"west","kind":"out","transport_class":"steam","storage_capacity":8},
-      {"id":"hot_water_out","offset":[1,0],"direction":"north","kind":"out","transport_class":"hot_water"}
+      {"id":"fuel_in","offset":[0,1],"direction":"west","kind":"in","transport_class":"bulk","height":1.3},
+      {"id":"water_in","offset":[2,1],"direction":"south","kind":"in","transport_class":"liquid","height":1.05},
+      {"id":"steam_out","offset":[0,0],"direction":"west","kind":"out","transport_class":"steam","height":3.08,"storage_capacity":8},
+      {"id":"hot_water_out","offset":[1,0],"direction":"north","kind":"out","transport_class":"hot_water","height":1.05}
     ],
     "name": "Boiler",
     "worker_slots": 2,
@@ -224,7 +224,8 @@
         ],
         "direction": "east",
         "kind": "in",
-        "transport_class": "air"
+        "transport_class": "air",
+        "height": 1.05
       }
     ],
     "worker_slots": 2,
@@ -311,7 +312,8 @@
         ],
         "direction": "north",
         "kind": "in",
-        "transport_class": "bulk"
+        "transport_class": "bulk",
+        "height": 0.8
       },
       {
         "id": "heat_e",
@@ -321,7 +323,8 @@
         ],
         "direction": "east",
         "kind": "out",
-        "transport_class": "heat"
+        "transport_class": "heat",
+        "height": 1.05
       },
       {
         "id": "heat_s",
@@ -331,7 +334,8 @@
         ],
         "direction": "south",
         "kind": "out",
-        "transport_class": "heat"
+        "transport_class": "heat",
+        "height": 1.05
       },
       {
         "id": "heat_w",
@@ -341,7 +345,8 @@
         ],
         "direction": "west",
         "kind": "out",
-        "transport_class": "heat"
+        "transport_class": "heat",
+        "height": 1.05
       }
     ],
     "allowed_recipes": [
@@ -377,7 +382,8 @@
         ],
         "direction": "north",
         "kind": "in",
-        "transport_class": "bulk"
+        "transport_class": "bulk",
+        "height": 0.8
       },
       {
         "id": "carbon",
@@ -387,7 +393,8 @@
         ],
         "direction": "south",
         "kind": "out",
-        "transport_class": "carbon"
+        "transport_class": "carbon",
+        "height": 1.2
       }
     ],
     "allowed_recipes": [
@@ -423,7 +430,8 @@
         ],
         "direction": "north",
         "kind": "in",
-        "transport_class": "bulk"
+        "transport_class": "bulk",
+        "height": 0.8
       },
       {
         "id": "heat",
@@ -433,7 +441,8 @@
         ],
         "direction": "west",
         "kind": "in",
-        "transport_class": "heat"
+        "transport_class": "heat",
+        "height": 1.05
       },
       {
         "id": "carbon",
@@ -443,7 +452,8 @@
         ],
         "direction": "north",
         "kind": "in",
-        "transport_class": "carbon"
+        "transport_class": "carbon",
+        "height": 1.2
       },
       {
         "id": "air",
@@ -453,7 +463,8 @@
         ],
         "direction": "east",
         "kind": "in",
-        "transport_class": "air"
+        "transport_class": "air",
+        "height": 1.05
       },
       {
         "id": "molten",
@@ -463,7 +474,8 @@
         ],
         "direction": "south",
         "kind": "out",
-        "transport_class": "molten_steel"
+        "transport_class": "molten_steel",
+        "height": 0.8
       }
     ],
     "allowed_recipes": [
@@ -499,7 +511,8 @@
         ],
         "direction": "west",
         "kind": "out",
-        "transport_class": "air"
+        "transport_class": "air",
+        "height": 1.05
       },
       {
         "id": "exhaust",
@@ -509,7 +522,8 @@
         ],
         "direction": "north",
         "kind": "out",
-        "transport_class": "exhaust"
+        "transport_class": "exhaust",
+        "height": 3.2
       }
     ],
     "allowed_recipes": [],
@@ -547,7 +561,8 @@
         ],
         "direction": "north",
         "kind": "in",
-        "transport_class": "molten_steel"
+        "transport_class": "molten_steel",
+        "height": 0.8
       },
       {
         "id": "casting",
@@ -557,7 +572,8 @@
         ],
         "direction": "south",
         "kind": "out",
-        "transport_class": "hot_cast_steel"
+        "transport_class": "hot_cast_steel",
+        "height": 0.8
       }
     ],
     "allowed_recipes": [
@@ -593,7 +609,8 @@
         ],
         "direction": "north",
         "kind": "in",
-        "transport_class": "hot_cast_steel"
+        "transport_class": "hot_cast_steel",
+        "height": 0.8
       },
       {
         "id": "steel",
@@ -603,7 +620,8 @@
         ],
         "direction": "south",
         "kind": "out",
-        "transport_class": "palletized"
+        "transport_class": "palletized",
+        "height": 0.8
       }
     ],
     "allowed_recipes": [
@@ -784,7 +802,8 @@
         ],
         "direction": "south",
         "kind": "in",
-        "transport_class": "exhaust"
+        "transport_class": "exhaust",
+        "height": 3.2
       }
     ]
   },
@@ -822,7 +841,8 @@
         ],
         "direction": "south",
         "kind": "in",
-        "transport_class": "exhaust"
+        "transport_class": "exhaust",
+        "height": 3.2
       }
     ]
   },
@@ -878,7 +898,8 @@
         ],
         "direction": "east",
         "kind": "out",
-        "transport_class": "mechanical"
+        "transport_class": "mechanical",
+        "height": 1.05
       }
     ],
     "color": "6c7363",
@@ -912,8 +933,9 @@
           1
         ],
         "direction": "west",
-        "kind": "shaft",
-        "transport_class": "mechanical"
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
       },
       {
         "id": "shaft_east",
@@ -922,8 +944,9 @@
           1
         ],
         "direction": "east",
-        "kind": "shaft",
-        "transport_class": "mechanical"
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
       }
     ],
     "color": "6c7363",
@@ -958,8 +981,9 @@
           1
         ],
         "direction": "west",
-        "kind": "shaft",
-        "transport_class": "mechanical"
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
       },
       {
         "id": "shaft_south",
@@ -968,8 +992,9 @@
           2
         ],
         "direction": "south",
-        "kind": "shaft",
-        "transport_class": "mechanical"
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
       }
     ],
     "color": "6c7363",
@@ -1004,8 +1029,9 @@
           1
         ],
         "direction": "west",
-        "kind": "shaft",
-        "transport_class": "mechanical"
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
       },
       {
         "id": "shaft_east",
@@ -1014,8 +1040,9 @@
           1
         ],
         "direction": "east",
-        "kind": "shaft",
-        "transport_class": "mechanical"
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
       },
       {
         "id": "shaft_south",
@@ -1024,8 +1051,9 @@
           2
         ],
         "direction": "south",
-        "kind": "shaft",
-        "transport_class": "mechanical"
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
       }
     ],
     "color": "6c7363",
@@ -1060,8 +1088,9 @@
           1
         ],
         "direction": "west",
-        "kind": "shaft",
-        "transport_class": "mechanical"
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
       },
       {
         "id": "shaft_east",
@@ -1070,8 +1099,9 @@
           1
         ],
         "direction": "east",
-        "kind": "shaft",
-        "transport_class": "mechanical"
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
       },
       {
         "id": "shaft_north",
@@ -1080,8 +1110,9 @@
           0
         ],
         "direction": "north",
-        "kind": "shaft",
-        "transport_class": "mechanical"
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
       },
       {
         "id": "shaft_south",
@@ -1090,8 +1121,9 @@
           2
         ],
         "direction": "south",
-        "kind": "shaft",
-        "transport_class": "mechanical"
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
       }
     ],
     "color": "6c7363",
@@ -1126,7 +1158,8 @@
         ],
         "direction": "west",
         "kind": "in",
-        "transport_class": "mechanical"
+        "transport_class": "mechanical",
+        "height": 1.05
       },
       {
         "id": "electricity_out",
@@ -1136,7 +1169,8 @@
         ],
         "direction": "east",
         "kind": "out",
-        "transport_class": "electricity"
+        "transport_class": "electricity",
+        "height": 1.05
       }
     ],
     "color": "6c7363",
@@ -1156,7 +1190,7 @@
     "research": "basic_furnace",
     "description": "Copper pyrolysis retort with a top-emerging neck and a low gas outlet connecting to the Condenser. Costs 10 Copper Plates. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
     "ports": [
-      {"id": "gas_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "gas"}
+      {"id": "gas_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45}
     ]
   },
   {
@@ -1173,8 +1207,8 @@
     "research": "basic_furnace",
     "description": "Exposed satin-steel pipe condenser. West gas inlet connects to the Retort; smaller south coolant pipes connect to a Coolant Valve. Processing is not configured yet. This building doesn't need workers. Provisional cost: 10 Iron.",
     "ports": [
-      {"id": "gas_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "gas"},
-      {"id": "coolant_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid"}
+      {"id": "gas_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "coolant_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}
     ]
   },
   {
@@ -1191,7 +1225,7 @@
     "research": "basic_furnace",
     "description": "Grey metal coolant tank with a hand-operated valve and two small pipes in a north-facing coolant dock. Connect to the Condenser's coolant inlet. The liquid is not fixed to water; coolant storage and consumption are not configured yet. This building doesn't need workers. Provisional cost: 10 Iron.",
     "ports": [
-      {"id": "coolant_out", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "liquid"}
+      {"id": "coolant_out", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "liquid", "height": 0.65}
     ]
   }
 ]

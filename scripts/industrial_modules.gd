@@ -13,9 +13,11 @@ static func ports_match(p: Dictionary,q: Dictionary) -> bool:
 	# Exhaust towers attach exclusively to ventilation, not directly to machines.
 	if p.get("owner_kind") in ["exhaust_tower","exhaust_chimneys"] and q.get("owner_kind")!="rudimentary_ventilation": return false
 	if q.get("owner_kind") in ["exhaust_tower","exhaust_chimneys"] and p.get("owner_kind")!="rudimentary_ventilation": return false
-	# Shaft ports carry power either way, so they pair with inlets, outlets and each other.
-	var polarity: bool=(p.kind=="in" and q.kind=="out") or (p.kind=="out" and q.kind=="in") or (p.kind=="shaft" and q.kind in ["in","out","shaft"]) or (q.kind=="shaft" and p.kind in ["in","out"])
-	return p.cell+p.direction==q.cell and p.direction==-q.direction and p.transport==q.transport and polarity
+	# Two-way ports (shafts now, pipes and cables later) carry a flow either way, so they pair
+	# with inlets, outlets and each other. Connections must also meet at the same height.
+	var polarity: bool=(p.kind=="in" and q.kind=="out") or (p.kind=="out" and q.kind=="in") or (p.kind=="two_way" and q.kind in ["in","out","two_way"]) or (q.kind=="two_way" and p.kind in ["in","out"])
+	var level: bool=absf(float(p.get("height",-1.0))-float(q.get("height",-1.0)))<.02
+	return p.cell+p.direction==q.cell and p.direction==-q.direction and p.transport==q.transport and polarity and level
 static func port_matches(world,b) -> Dictionary:
 	var result: Dictionary={}
 	for other in world.buildings:
@@ -73,7 +75,7 @@ static func ports(b) -> Array:
 	if compact: base_size=Vector2i(3,3)
 	for p in type.ports:
 		var offset:Vector2i=Vector2i(2,1) if compact else DataSchema.vector2i_value(p.offset)
-		result.append({"id":p.id,"cell":b.tile+rotate(offset,b.quarter_turns,base_size),"direction":rotate(DIRECTIONS[p.direction],b.quarter_turns),"kind":p.kind,"transport":p.transport_class,"owner_kind":b.kind})
+		result.append({"id":p.id,"cell":b.tile+rotate(offset,b.quarter_turns,base_size),"direction":rotate(DIRECTIONS[p.direction],b.quarter_turns),"kind":p.kind,"transport":p.transport_class,"height":float(p.height),"owner_kind":b.kind})
 	return result
 static func outlet(b, id: String) -> Vector2i:
 	for p in ports(b):

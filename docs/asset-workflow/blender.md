@@ -99,6 +99,13 @@ For each moving group, create an empty at its pivot, convert child vertices to p
 
 1. Build into a new staging folder and inspect `build.log`, metrics and `build-report.json`. Builder assertions/GLB structure checks are not Godot acceptance tests.
 2. Open the staged `.blend` for source inspection. Render multiple sides and inspect joins, clearances and all moving phases. The four examples explain relevant failure cases.
+   Then preview it in the real game without touching installed assets:
+
+   ```sh
+   ./tools/asset-preview water_wheel --staging .asset-image/builds/water-wheel-v1 --execute
+   ```
+
+   The preview clones the project (APFS copy-on-write on macOS; no `.git`, previews or `test-results`), installs the staged files into the copy only, imports them, places each building kind alone on the real map and captures it from the south-west, north-east and strategy camera (`tests/asset_preview_capture.gd`), runs the route's tests and writes `review-sheet.png` plus `preview-report.json` under `.asset-image/previews/`. It counts GDScript `SCRIPT ERROR`s as failures because Godot keeps running after them. A route needs `INSTALLS` and `PREVIEW` entries in `tools/asset-build`; without `--execute` it only prints the plan. Show the review sheet when asking for approval.
 3. Get approval for the candidate. Back up exact current runtime/source files before promotion; preserve unrelated dirty work. Copy the candidate GLB and any required new texture files to its documented runtime destination, source/metrics into its authoring folder. Keep authoring folders excluded with `.gdignore`.
 4. Import with the actual Godot binary:
 

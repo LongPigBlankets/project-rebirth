@@ -22,6 +22,32 @@ EXAMPLES = {
 }
 
 
+def _power_installs(names, extra=()):
+    result = {}
+    for name in names:
+        result[name + ".glb"] = "assets/buildings/power/" + name + ".glb"
+        result[name + ".blend"] = "art_source/power/" + name + ".blend"
+        result[name + "_metrics.json"] = "art_source/power/" + name + "_metrics.json"
+    for name in extra:
+        result[name] = "art_source/power/" + name
+    return result
+
+
+# Where each staged file belongs in a project. Used only by tools/asset-preview, which installs
+# into an isolated project copy; this launcher itself never installs anything.
+INSTALLS = {
+    "generator": _power_installs(["electric_turbine"], ["generator_exploded_review.glb", "generator_engineering.json"]),
+    "water_wheel": _power_installs(["water_wheel"]),
+    "shafts": _power_installs(["piston_chamber", "shaft_corner", "shaft_tee", "shaft_cross"]),
+}
+# Building kinds to photograph and Godot tests to run when previewing a route.
+PREVIEW = {
+    "generator": {"kinds": ["electric_turbine"], "tests": ["magnetic_generator_test", "power_buildings_test", "port_heights_test"]},
+    "water_wheel": {"kinds": ["water_wheel"], "tests": ["power_buildings_test", "port_heights_test"]},
+    "shafts": {"kinds": ["piston_chamber", "shaft_corner", "shaft_tee", "shaft_cross"], "tests": ["power_buildings_test", "shaft_network_test", "port_heights_test"]},
+}
+
+
 def command(args, project=PROJECT):
     blender = Path(args.blender).expanduser().absolute()
     kit = Path(args.kit).expanduser().absolute()

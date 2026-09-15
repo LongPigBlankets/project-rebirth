@@ -89,10 +89,16 @@ ascending order.
 Footprints are `[width, height]` in tiles. Instance position is the tile anchor;
 rotation is a number of clockwise quarter-turns. World-space position and
 `BuildingData.pollution_cell()` derive from that anchor. Ports contain
-`{id, offset: [x, y], direction, kind, transport_class, storage_capacity}` in the
-unrotated local footprint, with cardinal direction names and `in|out|utility`
-kinds. Separate utility hookups contain `{kind, offset, capacity}` with kinds such
-as power, water and heat. Port transport and capacity enforcement are future work.
+`{id, offset: [x, y], direction, kind, transport_class, height, storage_capacity}` in the
+unrotated local footprint, with cardinal direction names and `in|out|two_way|utility`
+kinds. Two ports connect when their edge tiles touch and face each other, their
+transport classes are equal, their kinds pair (`in` with `out`; `two_way` with `in`,
+`out` or `two_way`) and their `height` in metres above the building origin agrees
+within 2 cm. `two_way` ports carry a flow either way (shaft pieces today); the older
+`shaft` kind still loads as `two_way`. Every catalog port declares a height equal to
+its model's `Port_<id>` marker, which `tests/port_heights_test.gd` checks. Separate
+utility hookups contain `{kind, offset, capacity}` with kinds such as power, water
+and heat. Port capacity enforcement is future work.
 
 ## Runtime integration and persistence
 
@@ -130,6 +136,17 @@ current communal inventory/gathering still represents G1. Production pauses reci
 requiring higher grades, tooling, capital or energy rather than satisfying those
 requirements from the current pool. Research mode pauses pending that subsystem.
 Other new metadata is stored for the systems that will use it.
+
+## Content validation
+
+`tests/catalog_validation_test.gd` keeps production chains closed as goods and recipes are added:
+
+- **References:** every recipe belongs to an existing building that can select it (directly or through `inherits`), and every referenced good exists.
+- **Grades:** every grade used is defined in `grades.json`, and `min_grade`/`max_grade` windows are not empty.
+- **Reachability:** starting from what the world provides, every consumed good can be obtained and every selectable recipe can eventually run. The world's goods are deposits in `Definitions.RESOURCE_TYPES`, starting supplies, map caches, and the code-side sources listed in `WORLD_SOURCES` (hunting hides, salvage, river water).
+- **Waste:** every good tagged `waste` is consumed by some recipe or has a code-side sink in `WORLD_SINKS`.
+
+Research gating is ignored. `KNOWN_GAPS` records accepted problems with a reason and works as a ratchet: a new problem fails the test, and so does a listed gap that has since been fixed. The test also prints goods that are produced but consumed by no recipe (food, equipment, electricity and other end uses) for review.
 
 ## Repeatable placeholder check
 
