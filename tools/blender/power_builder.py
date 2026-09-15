@@ -76,39 +76,35 @@ def coking(b):
     if b.lod!='far':
         for i in range(18): b.lump('Coal_spill',(-2.8+random.random()*5.6,.30,2.0+random.random()*.55),(.09,.07,.08),dark)
     PIVOTS.clear()
+WHEEL_AXLE=1.05; WHEEL_RADIUS=2.95; RIVER_SURFACE=-.12
 def waterwheel(b):
-    # Wet strip occupies the western two metres; gearing and access stay on land.
-    for x in [-2.85,-.82]:
-        for z in [-1.35,1.35]:
-            plate(b,'Pier_foot',(x,.05,z),(.48,.38,.70),refractory)
-            b.beam('Timber_wheel_post',(x,.0,z),(x,3.28,z),.23,wood)
-        b.beam('Axle_crosshead',(x,2.77,-1.52),(x,2.77,1.52),.25,wood)
-        for z in [-1.35,1.35]: b.beam('Knee_brace',(x,1.75,z),(x,2.76,z*.4),.16,wood)
-    center=(-1.86,2.68,0)
+    # Overhung undershot wheel. Nothing stands in the western wet strip: a brick bank pier and
+    # two land bearings carry the axle, which sits at the standard 1.05 m shaft height and
+    # drives the output coupling directly. With the river surface at -0.12 m, the lowest ~30%
+    # of the wheel runs under water.
     def rotor():
-        shaft(b,'Timber_axle',(-2.95,2.68,0),(.20,2.68,0),.21,wood)
+        shaft(b,'Iron_axle',(-2.95,WHEEL_AXLE,0),(2.8,WHEEL_AXLE,0),.16,iron)
         for x in [-2.65,-1.08]:
-            ring_x(b,'Iron_tyre',x,2.68,0,2.42,.11,iron)
-            ring_x(b,'Timber_felly',x,2.68,0,2.29,.19,wood)
-            b.cyl('Axle_hub',(x,2.68,0),.34,.3,iron,axis='x')
+            ring_x(b,'Iron_tyre',x,WHEEL_AXLE,0,2.78,.11,iron)
+            ring_x(b,'Timber_felly',x,WHEEL_AXLE,0,2.64,.19,wood)
+            b.cyl('Axle_hub',(x,WHEEL_AXLE,0),.34,.3,iron,axis='x')
             for i in range(10):
                 t=i*math.tau/10
-                b.beam('Wheel_spoke',(x,2.68,0),(x,2.68+2.23*math.cos(t),2.23*math.sin(t)),.14,wood)
-        for i in range(28 if b.lod!='far' else 20):
-            n=28 if b.lod!='far' else 20; t=i*math.tau/n
-            ob=plate(b,'Paddle',(0,0,0),(1.53,.36,.12),wood)
-            ob.location=xyz((-1.86,2.68+2.27*math.cos(t),2.27*math.sin(t)))
+                b.beam('Wheel_spoke',(x,WHEEL_AXLE,0),(x,WHEEL_AXLE+2.58*math.cos(t),2.58*math.sin(t)),.14,wood)
+        n=32 if b.lod!='far' else 20
+        for i in range(n):
+            t=i*math.tau/n
+            # Floats stand proud of the tyre, so their tips set the wheel's 2.95 m radius.
+            ob=plate(b,'Paddle',(0,0,0),(1.53,.42,.12),wood)
+            ob.location=xyz((-1.86,WHEEL_AXLE+2.74*math.cos(t),2.74*math.sin(t)))
             ob.rotation_euler.x=t
-    moving(b,'WheelRotor',center,rotor)
-    for x in [-2.85,-.82]: b.cyl('Axle_bearing',(x,2.68,0),.31,.24,iron,axis='x')
-    # Covered two-stage gearing brings the high wheel axle to standard shaft height.
-    plate(b,'Gear_pedestal',(.48,.60,0),(1.25,1.0,1.1),brick)
-    for x in [-.1,.92]:
-        plate(b,'Gear_case_side',(x,1.99,0),(.13,2.14,.96),iron)
-    for y,r in [(2.68,.48),(1.91,.33),(1.05,.55)]:
-        moving(b,'GearRotor'+str(int(y*100)),(.48,y,0),lambda y=y,r=r: b.cyl('Gear_wheel',(.48,y,0),r,.57,iron,axis='x'))
-    plate(b,'Gear_case_cap',(.40,3.04,0),(1.26,.12,1.10),blue)
-    bearing(b,1.8,1.05,0); shaft(b,'Output_shaft',(.35,1.05,0),(3,1.05,0)); coupling(b,2.90)
+        coupling(b,2.90)
+    moving(b,'WheelRotor',(-1.86,WHEEL_AXLE,0),rotor)
+    plate(b,'Bank_pier',(-.62,.37,0),(.60,.90,1.10),brick)
+    plate(b,'Pier_coping',(-.62,.86,0),(.70,.08,1.20),refractory)
+    b.cyl('Axle_bearing',(-.62,WHEEL_AXLE,0),.28,.36,iron,axis='x')
+    plate(b,'Bearing_cap',(-.62,1.30,0),(.36,.10,.62),iron)
+    for x in [.9,1.95]: bearing(b,x,WHEEL_AXLE,0)
     for z in [-.9,.9]:
         b.beam('Service_rail',(.0,1.1,z),(2.3,1.1,z),.05,wood)
         for x in [0,2.3]: b.beam('Rail_upright',(x,.1,z),(x,1.1,z),.075,wood)

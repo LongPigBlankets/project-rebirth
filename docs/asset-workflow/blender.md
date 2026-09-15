@@ -29,6 +29,7 @@ From the repository root, these are dry runs (no Blender launch or file writes):
 ./tools/asset-build generator --output .asset-image/builds/generator-v1
 ./tools/asset-build workshops --output .asset-image/builds/workshops-v1
 ./tools/asset-build shafts --output .asset-image/builds/shafts-v1
+./tools/asset-build water_wheel --output .asset-image/builds/water-wheel-v1
 ./tools/asset-build template --output .asset-image/builds/template-v1
 ```
 

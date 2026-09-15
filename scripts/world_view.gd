@@ -323,6 +323,15 @@ func _resource_visual(r: Dictionary) -> Node3D:
 	node.set_meta("available",node.visible)
 	return node
 
+func _set_wheel_river(node: Node3D, visual: Node3D, b) -> void:
+	var wheel=visual.find_child("DetailedPower_water_wheel",true,false)
+	if wheel==null: return
+	var flow:=Vector2(0,1)
+	var terrain=map_layer.get_node_or_null("Terrain")
+	if terrain!=null and terrain.river_details!=null: flow=terrain.river_details.direction_at(Vector2(node.position.x,node.position.z))
+	# The river surface is a world plane at -0.12 m; the model sits at its bank's walking height.
+	wheel.set_river(-0.12-node.position.y,wheel.river_downstream(b.quarter_turns,flow))
+
 func refresh_buildings() -> void:
 	map_layer.get_node("Terrain").update_clearings(state)
 	for child in buildings_root.get_children():
@@ -349,6 +358,7 @@ func refresh_buildings() -> void:
 			if b.kind not in ["tent", "storage", "latrine", "workshop", "advanced_workshop", "oven", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED:
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
 			if Definitions.BUILDING_TYPES[b.kind].get("module",false): IndustrialView.build(self,visual,b)
+			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
 			preload("res://scripts/defence_view.gd").build(self,visual,b,width,depth)
 			match b.kind:
 				"coking_furnace":
@@ -498,7 +508,7 @@ func update_people() -> void:
 				if body is StaticBody3D: body.collision_layer=1 if b.hp>0 else 0
 		if b.kind in preload("res://scripts/power_network.gd").KINDS and building_nodes.has(b.id):
 			var powered=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
-			if powered!=null: powered.sync_power(DataSchema.number(b.stats.get("power_phase")))
+			if powered!=null: powered.sync_power(DataSchema.number(b.stats.get("power_phase")),b.stats.get("power_running")==true)
 		if b.kind=="cooling" and building_nodes.has(b.id):
 			var cooler=building_nodes[b.id].find_child("DetailedSteel_cooling",true,false)
 			if cooler!=null and cooler.has_method("sync_cooling"):

@@ -26,6 +26,8 @@ Real-world distinction: a generator converts mechanical motion to electricity th
 
 The water wheel occupies 3×3 tiles. Its western one-tile strip must be in connected river water, while the two eastern columns stay on land. Rotation rotates both these rules and the outlet. Enclosed pond water cannot drive it. Flowing-water topology is flood-filled from the map's north/south boundaries when navigation/module topology rebuilds, not each simulation tick.
 
+The wheel is an overhung undershot wheel: 2.95 m to the paddle tips, axle at the standard 1.05 m shaft height driving the east coupling directly, so roughly its lowest 30% runs below the −0.12 m river surface. Nothing stands in the water; a brick bank pier and two land bearings carry the axle. The factory adds a foam patch and crossed spray sheets (`shaders/wheel_froth.gdshader`): churn where the paddles bite and lift out, lighter bubbles under the wheel and a wake downstream. Foam and spray advance with the saved wheel phase and disappear when the wheel stops. `world_view` compares each wheel's rotation with the river direction (the river runs toward +Z), so the bottom paddles always travel with the current and the wake trails downstream; the froth sits on the river plane whatever the bank's walking height.
+
 Standard mechanical connections meet at 1.05m above the building origin, on the middle tile of a footprint side. The Water Wheel's outlet faces east and the generator's inlet faces west before rotation. Existing green port flashes confirm correct adjacency.
 
 The four shaft pieces (formerly the single Piston Chamber, whose save ID the straight piece keeps) route that power. Their ports use the `shaft` kind: a shaft end pairs with an inlet, an outlet or another shaft end, so power can travel either way and rotation alone gives every layout — two straight orientations, four corners, four tees and one cross. Old saves keep their buildings; the default "Piston Chamber" name migrates to "Shaft: Straight" while custom names stay.
@@ -41,7 +43,7 @@ Source: `tools/blender/power_builder.py` for the Coking Furnace and Water Wheel;
 | Asset | Near triangles | Medium | Far | Near draw surfaces |
 | --- | ---: | ---: | ---: | ---: |
 | Coking Furnace | 5,552 | 2,640 | 1,944 | 4 |
-| Water Wheel | 3,908 | 1,924 | 1,396 | 10 |
+| Water Wheel | 3,568 | 1,680 | 1,168 | 6 |
 | Shaft: Straight (existing piston_chamber ID) | 1,836 | 588 | 396 | 3 |
 | Shaft: Corner | 2,748 | 892 | 532 | 4 |
 | Shaft: Tee | 3,492 | 1,188 | 692 | 4 |
@@ -61,6 +63,10 @@ Existing recipe-row and steel-integration regressions also run. The focused nume
 Generator redesign: `tests/magnetic_generator_test.gd` checks the existing IDs, fixed copper coils versus moving magnets, opposing pole layout, clearances, direct-drive animation, standard dock height, Piston Chamber feed, missing-power feedback and persistence of a working chain on the real river layout. `tests/magnetic_generator_render_test.gd` captures the assembled asset alongside an exploded potting cutaway; `tests/magnetic_generator_game_render_test.gd` verifies 10kW from the piston and 8kW electricity while capturing the real riverbank chain and inspector.
 
 2026-09-14 engineering revision verification: 388 power-building, 33 focused generator and 87 recipe-row checks passed (508 total). Actual-game capture confirmed a running 10kW piston feed and 8kW generator output. Blender also checked actual magnet and winding coordinates. These are game/geometry tests, not electrical output certification. Previous files are retained in the staging pass's backups; player saves are unchanged.
+
+### Water wheel
+
+Build with `./tools/asset-build water_wheel`. `tests/power_buildings_test.gd` allows geometry below ground only for the wheel rotor inside the wet strip, and checks the froth sheets, that a stopped wheel does not froth, and that the bottom paddles move downstream for both river directions. `tests/water_wheel_render_test.gd` places a wheel and generator on the real riverbank and captures twelve froth frames, the stopped wheel and a strategy view to `/private/tmp/rebirth-water-wheel/`. The previous raised wheel with waterside posts and two-stage gear case is backed up under `waterwheel-froth-pass/backups` in the staging workspace.
 
 ### Shaft pieces
 

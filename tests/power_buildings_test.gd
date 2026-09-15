@@ -53,9 +53,12 @@ func asset_checks() -> void:
 					transform=parent.transform*transform; parent=parent.get_parent()
 				# Test transformed vertices, not an overconservative rotated AABB.
 				var inside:=true
+				var wheel:bool=kind=="water_wheel" and mesh.get_parent().name=="WheelRotor"
 				for point in mesh.mesh.get_faces():
 					var p:Vector3=transform*point
-					if absf(p.x)>half.x+.16 or absf(p.z)>half.y+.16 or p.y<-.16 or p.y>5.3: inside=false; break
+					# Only the wheel may dip below ground: its lowest third runs under the river, inside the wet strip.
+					var lowest:=-1.95 if wheel and p.x<-.95 else -.16
+					if absf(p.x)>half.x+.16 or absf(p.z)>half.y+.16 or p.y<lowest or p.y>5.3: inside=false; break
 				expect(inside,"No floating / out-of-footprint geometry "+kind+" "+mesh.name+" "+str(phase))
 		model.sync_power(.5)
 		for name in ["WheelRotor","GeneratorRotor","DriveRotor","BranchSouthRotor","BranchNorthRotor"]:
@@ -70,7 +73,26 @@ func asset_checks() -> void:
 			if branch!=null and drive!=null:
 				# Mitre gears: equal speed, south branch follows the drive, north branch reverses.
 				expect(is_equal_approx(branch.rotation.z,drive.rotation.x*(-1 if name=="BranchNorthRotor" else 1)),"Bevel branch sense "+kind+" "+name)
+		if kind=="water_wheel": wheel_checks(model)
 		model.free(); copy.free()
+func wheel_checks(model) -> void:
+	var froth=model.find_child("WheelFroth",true,false); var spray=model.find_child("WheelSpray",true,false)
+	expect(froth!=null and spray!=null and froth.material_override is ShaderMaterial and spray.material_override!=froth.material_override,"Wheel froth and spray sheets")
+	if froth==null or spray==null: return
+	model.sync_power(1.2,false)
+	expect(froth.material_override.get_shader_parameter("churn")==0.0,"Stopped wheel does not froth")
+	model.sync_power(1.2,true)
+	expect(froth.material_override.get_shader_parameter("churn")==1.0 and is_equal_approx(spray.material_override.get_shader_parameter("phase"),1.2),"Froth follows the saved wheel phase")
+	var rotor:Node3D=model.find_child("WheelRotor",true,false)
+	for downstream in [1.0,-1.0]:
+		model.set_river(-.12,downstream)
+		model.sync_power(.7); var before:Basis=rotor.transform.basis
+		model.sync_power(.72); var after:Basis=rotor.transform.basis
+		# Undershot: the paddle at the bottom must travel with the current as the phase advances.
+		var paddle:Vector3=before.inverse()*Vector3.DOWN
+		expect(signf((after*paddle).z)==downstream,"Bottom paddles move downstream "+str(downstream))
+		expect(is_equal_approx(froth.position.y,-.10) and is_equal_approx(spray.position.z,2.71*downstream),"Froth sits on the river surface at the exit side "+str(downstream))
+	expect(model.river_downstream(0,Vector2(.05,1))==1.0 and model.river_downstream(2,Vector2(.05,1))==-1.0,"Wheel rotation compared with the river direction")
 func w_ports(b) -> Array: return preload("res://scripts/industrial_modules.gd").ports(b)
 func _init() -> void:
 	asset_checks()

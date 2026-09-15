@@ -29,7 +29,7 @@ func run() -> void:
 		var ground:=MeshInstance3D.new(); var mesh:=PlaneMesh.new(); mesh.size=Vector2(200,200); ground.mesh=mesh
 		var mat:=StandardMaterial3D.new(); mat.albedo_color=Color("28312e"); mat.roughness=1; ground.material_override=mat; ground.position.y=-.17; scene.add_child(ground)
 		if ids[i]=="water_wheel":
-			var water:=MeshInstance3D.new(); var bed:=BoxMesh.new(); bed.size=Vector3(3,.10,10); water.mesh=bed; water.position=Vector3(-2.1,.13,0)
+			var water:=MeshInstance3D.new(); var bed:=BoxMesh.new(); bed.size=Vector3(3,.10,10); water.mesh=bed; water.position=Vector3(-2.1,-.17,0)
 			var wet:=StandardMaterial3D.new(); wet.albedo_color=Color("355d67"); wet.roughness=.25; wet.metallic=.15; water.material_override=wet; scene.add_child(water)
 		var camera:=Camera3D.new(); scene.add_child(camera); camera.projection=Camera3D.PROJECTION_ORTHOGONAL; camera.size=10.9 if i==0 else 9.3
 		camera.position=Vector3(-10,8,13) if i==1 else Vector3(10,8,13); camera.look_at(Vector3(0,1.6,0)); camera.current=true

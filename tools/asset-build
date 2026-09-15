@@ -16,6 +16,7 @@ EXAMPLES = {
     "casting": ("casting_builder.py", "casting_mould", ["casting_press.glb", "casting_press.blend", "casting_press_metrics.json"]),
     "generator": ("magnetic_generator_builder.py", "electric_turbine", ["electric_turbine.glb", "electric_turbine.blend", "electric_turbine_metrics.json", "generator_exploded_review.glb", "generator_engineering.json"]),
     "workshops": ("workshop_builder.py", None, ["rudimentary_workshop.glb", "workshop.glb", "workshops.blend", "workshop_metrics.json"]),
+    "water_wheel": ("power_builder.py", "water_wheel", ["water_wheel.glb", "water_wheel.blend", "water_wheel_metrics.json"]),
     "shafts": ("shaft_builder.py", "shafts", [name + suffix for name in ["piston_chamber", "shaft_corner", "shaft_tee", "shaft_cross"] for suffix in [".glb", ".blend", "_metrics.json"]]),
     "template": ("asset_template.py", "example_module", ["example_module.glb", "example_module.blend", "example_module_metrics.json"]),
 }

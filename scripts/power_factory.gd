@@ -8,7 +8,27 @@ static func create(kind:String) -> Node3D:
 	model.name="DetailedPower_"+kind
 	model.set_script(preload("res://scripts/power_model.gd"))
 	configure(model)
+	if kind=="water_wheel": add_froth(model)
 	return model
+static func add_froth(model:Node3D) -> void:
+	# Churned water where the paddles cut the river surface, plus spray where they lift out.
+	# Each wheel owns its materials because phase, churn and river direction differ per wheel.
+	var surface:=MeshInstance3D.new(); surface.name="WheelFroth"
+	var plane:=PlaneMesh.new(); plane.size=Vector2(2.05,12.0); surface.mesh=plane
+	surface.position=Vector3(-1.975,-.10,0)
+	var spray:=MeshInstance3D.new(); spray.name="WheelSpray"
+	# Two crossed 1.9 × 1.4 m sheets, so the spray reads from any camera angle.
+	var sheets:=SurfaceTool.new(); sheets.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for corners in [[Vector3(-.95,-.7,0),Vector3(.95,-.7,0),Vector3(.95,.7,0),Vector3(-.95,.7,0)],[Vector3(0,-.7,-.95),Vector3(0,-.7,.95),Vector3(0,.7,.95),Vector3(0,.7,-.95)]]:
+		for i in [0,1,2,0,2,3]: sheets.add_vertex(corners[i])
+	spray.mesh=sheets.commit()
+	spray.position=Vector3(-1.865,.58,2.71)
+	for sheet in [surface,spray]:
+		var material:=ShaderMaterial.new(); material.shader=preload("res://shaders/wheel_froth.gdshader")
+		material.set_shader_parameter("spray",sheet==spray)
+		sheet.material_override=material
+		sheet.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		model.add_child(sheet)
 static func configure(node:Node) -> void:
 	if node is MeshInstance3D:
 		for index in range(node.mesh.get_surface_count()):
