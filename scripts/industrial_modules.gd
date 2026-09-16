@@ -158,8 +158,8 @@ func tick(world) -> void:
 		b.status="Unavailable" if not world.usable_building(b) else "Waiting for connected production"
 		b.stats.workers_present=workers(world,b).size()
 		if world.usable_building(b) and not staffed(world,b): b.status="This building doesn't need workers" if b.worker_capacity()==0 else "Needs 1 worker present"
-		if b.kind=="retort":
-			if world.usable_building(b): b.status="Processing not configured · copper Retort prototype"
+		if b.kind in preload("res://scripts/retort_factory.gd").RETORTS:
+			if world.usable_building(b): b.status="Processing not configured · %s prototype"%Definitions.BUILDINGS[b.kind].name
 			continue
 		if b.kind in ["condenser", "coolant_valve"]:
 			if world.usable_building(b):

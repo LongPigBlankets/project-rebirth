@@ -1,6 +1,7 @@
 extends RefCounted
 ## Retort and cooling-module assets. Distinct material families, shared LOD policy.
-const SUPPORTED=["retort", "condenser", "coolant_valve"]
+const SUPPORTED=["retort", "brick_retort", "alloy_retort", "condenser", "coolant_valve"]
+const RETORTS=["retort", "brick_retort", "alloy_retort"]
 const MAPS={"Retort_Brick":"steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick","Retort_Stone":"steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory","Retort_Fittings":"steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron"}
 static var materials:Dictionary={}
 static func create(kind:String="retort") -> Node3D:
@@ -26,6 +27,7 @@ static func configure(node:Node) -> void:
 					material.roughness_texture=load(prefix+"_roughness.png")
 				if id=="Retort_Stone": material.albedo_color=Color(.55,.53,.5)
 				if id=="Retort_Brick": material.albedo_color=Color(.7,.66,.6)
+				preload("res://scripts/building_finish.gd").polish_metal(material)
 				materials[id]=material
 			node.set_surface_override_material(index,materials[id])
 		if node.name=="Steel_near": node.visibility_range_end=40

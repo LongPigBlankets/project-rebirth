@@ -1,6 +1,6 @@
 # Copper retort — first visual pass
 
-Large rounded copper vessel for the game's pyrolysis / coal-gasification visual family. Available in **Build → Production → Retort (Copper)** after Basic Furnace research. It costs **10 Copper Plates** and uses the normal 48-hour, two-builder construction system. Existing saves can place it without starting a new game. Its gas outlet now mates with the Condenser; see `docs/condenser-coolant-modules.md`.
+Large rounded copper vessel for the game's pyrolysis / coal-gasification visual family. Available in **Build → Production → Retort G1** after Basic Furnace research. It costs **10 Copper Plates** and uses the normal 48-hour, two-builder construction system. Existing saves can place it without starting a new game. Its gas outlet now mates with the Condenser; see `docs/condenser-coolant-modules.md`.
 
 This is a placeable prototype, not an engineering design or a new simulated process. Processing recipes, resource conversions and the steel variant are still pending. The inspector explicitly says “Processing not configured”; it does not consume fuel, generate gas or require operators. Construction workers are released normally when construction finishes. The gas connector is registered for placement/rotation/selection, but no gas-processing chain is invented in this pass.
 

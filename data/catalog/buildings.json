@@ -1178,7 +1178,7 @@
   },
   {
     "id": "retort",
-    "name": "Retort (Copper)",
+    "name": "Retort G1",
     "footprint": [4, 3],
     "asset": "res://assets/buildings/retort/copper_retort.glb",
     "color": "bd793e",
@@ -1191,6 +1191,43 @@
     "description": "Copper pyrolysis retort with a top-emerging neck and a low gas outlet connecting to the Condenser. Costs 10 Copper Plates. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
     "ports": [
       {"id": "gas_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45}
+    ]
+  },
+  {
+    "id": "brick_retort",
+    "name": "Retort G2",
+    "footprint": [4, 3],
+    "asset": "res://assets/buildings/retort/brick_retort.glb",
+    "color": "8a4a36",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"brick": 30, "iron": 10},
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "description": "Fireclay retort bench: five sealed retorts set in brickwork and heated by one producer fire, with a charging stage, hydraulic main and a low east gas outlet connecting to the Condenser. One insulated fire heats every retort, so it needs far less fuel than Retort G1. Provisional cost: 30 Brick and 10 Iron. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "gas_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45}
+    ]
+  },
+  {
+    "id": "alloy_retort",
+    "name": "Retort G3",
+    "footprint": [4, 3],
+    "asset": "res://assets/buildings/retort/alloy_retort.glb",
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"steel": 20, "copper_plates": 10, "brick": 5},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "High-temperature inert retort for hard carbon and the graphite bake (1000-1500 C). An electrically heated, water-cooled steel vessel under an inert purge: charge lock, hot zone, cooling zone and discharge lock, with no combustion and no flue. West: electricity in. North: inert purge in. South: cooling water in. East: low gas outlet to the Condenser. Provisional cost: 20 Steel, 10 Copper Plates and 5 Brick. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "gas_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45},
+      {"id": "electricity_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "electricity", "height": 1.05},
+      {"id": "inert_gas_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "coolant_in", "offset": [2, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}
     ]
   },
   {

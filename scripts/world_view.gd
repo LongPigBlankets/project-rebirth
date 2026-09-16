@@ -400,6 +400,8 @@ func refresh_buildings() -> void:
 		var hit_height: float = 0.3 if b.kind == "bridge" else 4.3 if b.kind == "tent" else 9.0 if b.kind=="furnace" and b.furnace_layout!=1 else 8.0 if b.kind in ["exhaust_tower","furnace"] else 12.0 if b.kind == "exhaust_chimneys" else 4.0
 		if b.kind in ["water_wheel","coking_furnace"]: hit_height=5.3
 		if b.kind=="retort": hit_height=5.0
+		if b.kind=="brick_retort": hit_height=6.0
+		if b.kind=="alloy_retort": hit_height=7.5
 		_collider(node, Vector3(footprint.x * 2, hit_height, footprint.y * 2), Vector3(0, hit_height * 0.5, 0), "building", b.id)
 		var markers=Node3D.new()
 		markers.name="AccessMarkers"

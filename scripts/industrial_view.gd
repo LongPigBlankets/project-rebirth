@@ -98,8 +98,8 @@ static func controls(ui,b) -> void:
 	if b.kind in ["condenser", "coolant_valve"]:
 		ui._paragraph(ui.inspector,"Rotate with R when placing; matching ports flash green. Construction needs two builders for 48 hours.")
 		return
-	if b.kind=="retort":
-		ui._paragraph(ui.inspector,"Copper Retort · processing not configured yet. The east gas outlet is 45 cm above ground; rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders.")
+	if b.kind in preload("res://scripts/retort_factory.gd").RETORTS:
+		ui._paragraph(ui.inspector,"%s · processing not configured yet. The east gas outlet is 45 cm above ground and joins a Condenser; rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
 		return
 	if b.kind in preload("res://scripts/power_network.gd").KINDS:
 		ui._paragraph(ui.inspector,"This building doesn't need workers. Gold ports carry shaft power, and shaft pieces work in either direction; yellow ports output electricity. Match opposite-facing ports; green flashes confirm alignment. Everything joined by shafts shares one pool of power: wheels add up and generators split it. Continuous recipe quantities are MWh per game-hour, not stored goods.")

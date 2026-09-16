@@ -53,4 +53,33 @@ func _init() -> void:
 	if loaded!=null:
 		loaded.industry.tick(loaded)
 		expect(loaded.get_building(b.id).status.contains("Processing not configured"),"Loaded retort status")
+	for kind in ["brick_retort","alloy_retort"]:
+		expect(kind in Menu.grouped_buildings().production,kind+" in Production menu")
+		var locked:=WorldState.new(); locked.needs_enabled=false
+		for good in Definitions.BUILDING_TYPES[kind].construction_cost: locked.stock[good]=100
+		expect(locked.placement_error(kind,Vector2i(40,30),0).contains("Research"),kind+" research gate")
+		var world:=WorldState.new(); world.needs_enabled=false; world.research.cheat_unlock_all=true
+		for rotation in range(4):
+			var r:=world.place_building(kind,Vector2i(40+rotation*8,30),rotation,true)
+			expect(r!=null,"Place rotated %s %d"%[kind,rotation]); if r==null: continue
+			var model:=Factory.create(kind); model.rotation.y=-rotation*PI*.5
+			expect(model.name==kind.to_pascal_case(),kind+" model named")
+			var port:Dictionary=world.Industry.ports(r)[0]
+			var anchor:Node3D=model.find_child("Port_gas_out",true,false)
+			var expected:Vector3=Definitions.tile_center(port.cell)-r.world_position()+Vector3(port.direction.x,.45,port.direction.y)
+			expect(anchor!=null and (model.transform*anchor.position).distance_to(expected)<.002,"%s gas port aligns at 45cm, rotation %d"%[kind,rotation])
+			model.free()
+		var rung:=world.place_building(kind,Vector2i(40,40),0,true)
+		var condenser:=world.place_building("condenser",Vector2i(44,40),0,true)
+		expect(rung!=null and condenser!=null,kind+" and condenser placed")
+		if rung==null or condenser==null: continue
+		var stock:Dictionary=world.stock.duplicate(true)
+		world.industry.tick(world)
+		expect(world.industry.connected(world,rung,"gas_out")==condenser,kind+" gas joins condenser")
+		expect(rung.status.contains("Processing not configured"),kind+" honest prototype status")
+		expect(world.stock==stock and rung.batches==0,kind+" invents no conversions")
+		var save:="/private/tmp/rebirth-%s-integration.json"%kind
+		expect(world.save_to(save)==OK,kind+" saves")
+		var reloaded:=WorldState.load_from(save)
+		expect(reloaded!=null and reloaded.get_building(rung.id).kind==kind,kind+" loads")
 	print("RETORT_INTEGRATION_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)
