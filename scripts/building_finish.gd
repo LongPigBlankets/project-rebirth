@@ -7,6 +7,14 @@ const TINTS = {
 	"Tent_Poles": Color(0.94,0.94,0.94),
 }
 static var materials: Dictionary = {}
+# Metallic building surfaces otherwise import at roughness 1.0 and read as matte grey paint.
+const METAL_ROUGHNESS := 0.32
+const METAL_SPECULAR := 0.9
+
+static func polish_metal(material: BaseMaterial3D) -> void:
+	if material == null or material.metallic < 0.5: return
+	material.roughness = minf(material.roughness, METAL_ROUGHNESS)
+	material.metallic_specular = METAL_SPECULAR
 
 static func apply(mesh: MeshInstance3D) -> void:
 	for surface in range(mesh.mesh.get_surface_count()):

@@ -330,6 +330,12 @@ rendering limits, review captures and verification.
 - `tests/tools_needs_test.gd` covers this progression, conservation, need trips,
   sleep, null defaults and save/load.
 
+Design intent lives in [docs/design](docs/design/README.md): the
+[goods & recipes catalogue](docs/design/goods-recipes-catalogue.md),
+[buildings & modules](docs/design/buildings-and-modules.md) and
+[expeditions & communications](docs/design/expeditions-and-comms.md). They are guiding,
+non-exhaustive design documents; the JSON catalogs in `data/catalog/` define what is in the game.
+
 The [object schema and placeholder conventions](docs/data-schema.md) describe the
 Good/Grade/Recipe catalogs, static building types, runtime instances, settlers,
 deposits, cells, transport classes, knowledge domains, caches and events. Null or

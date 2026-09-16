@@ -39,7 +39,7 @@ static func configure(node:Node) -> void:
 				material.vertex_color_use_as_albedo=true
 				material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 				material.normal_scale=.16
-				if id=="Power_Timber": material.albedo_color=Color(.40,.32,.23)
+				if id=="Power_Timber": material.albedo_color=Color(.68,.61,.53) # weathered timber; darker or redder tints read as rusted iron
 				if id=="Power_Stone": material.albedo_color=Color(.52,.53,.51)
 				if id=="Power_Brick": material.albedo_color=Color(.75,.70,.65)
 				if MAPS.has(id):
@@ -49,6 +49,7 @@ static func configure(node:Node) -> void:
 					material.normal_enabled=true
 					material.normal_texture=load(prefix+("_Normal.png" if timber else "_normal.png"))
 					material.roughness_texture=load(prefix+("_Roughness.png" if timber else "_roughness.png"))
+				preload("res://scripts/building_finish.gd").polish_metal(material)
 				materials[id]=material
 			node.set_surface_override_material(index,materials[id])
 		var label:String=node.name

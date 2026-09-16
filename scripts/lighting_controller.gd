@@ -34,7 +34,7 @@ func configure(settings:Environment,light:DirectionalLight3D) -> void:
 	settings.background_mode=Environment.BG_COLOR
 	settings.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
 	settings.ambient_light_source=Environment.AMBIENT_SOURCE_SKY
-	settings.ambient_light_sky_contribution=0.65
+	settings.ambient_light_sky_contribution=0.75
 	settings.tonemap_mode=Environment.TONE_MAPPER_ACES
 	settings.tonemap_exposure=1.0
 	settings.tonemap_white=6.0
@@ -70,11 +70,11 @@ func update(hour:float,speed:float) -> float:
 	moon.light_energy=0.55*night
 	moon.visible=night>0.001
 	environment.tonemap_exposure=lerpf(1.0,1.35,night)
-	environment.ambient_light_sky_contribution=lerpf(0.25,0.65,sky_day)
+	environment.ambient_light_sky_contribution=lerpf(0.3,0.75,sky_day)
 	# Grazing sunlight needs extra depth bias, particularly with the 2048px map.
 	sun.shadow_bias=lerpf(1.5,0.5,smoothstep(0.1,0.65,daylight))
 	sun.light_color=Color("fff3dd").lerp(Color("ffbc82"),golden)
-	environment.ambient_light_energy=lerpf(1.05,0.42,sky_day)
+	environment.ambient_light_energy=lerpf(1.05,0.58,sky_day)
 	environment.ambient_light_color=Color("8e9fba").lerp(Color("d2dfe5"),sky_day)
 	environment.background_color=Color("263449").lerp(Color("99adb6"),sky_day)
 	environment.fog_light_color=Color("354259").lerp(Color("a6b6bc"),sky_day)
@@ -85,7 +85,7 @@ func update(hour:float,speed:float) -> float:
 		sky_material.sky_horizon_color=sky_material.sky_horizon_color.lerp(Color("e7b58e"),golden*0.35)
 	sky_material.ground_bottom_color=Color("292f34").lerp(Color("3b403a"),sky_day)
 	sky_material.ground_horizon_color=Color("485262").lerp(Color("b3b9b4"),sky_day)
-	sky_material.sky_energy_multiplier=lerpf(0.85,1.0,sky_day)
+	sky_material.sky_energy_multiplier=lerpf(0.95,1.1,sky_day)
 	sky_material.ground_energy_multiplier=lerpf(0.85,1.0,sky_day)
 	var look: Dictionary = Looks.PRESETS[look_id]
 	environment.tonemap_mode = Environment.TONE_MAPPER_AGX if look.agx else Environment.TONE_MAPPER_ACES
