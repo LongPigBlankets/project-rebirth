@@ -31,23 +31,35 @@ def load_asset_build(project=PROJECT):
     return module
 
 
-def plan(args, project=PROJECT, build=None):
-    build = build or load_asset_build(project)
-    if args.route not in build.EXAMPLES:
-        raise ValueError("Unknown route: " + args.route)
-    if args.route not in getattr(build, "INSTALLS", {}):
+def staged_route(build, route, staging):
+    if route not in build.EXAMPLES:
+        raise ValueError("Unknown route: " + route)
+    if route not in getattr(build, "INSTALLS", {}):
         raise ValueError("Route has no install map; add it to INSTALLS and PREVIEW in tools/asset-build.")
-    staging = Path(args.staging).expanduser().absolute()
+    staging = Path(staging).expanduser().absolute()
     if not staging.is_dir():
         raise ValueError("Staging directory missing: " + str(staging))
-    _, _, files = build.EXAMPLES[args.route]
-    installs = build.INSTALLS[args.route]
+    _, _, files = build.EXAMPLES[route]
+    installs = build.INSTALLS[route]
     unmapped = [name for name in files if name not in installs]
     if unmapped:
         raise ValueError("Staged outputs without an install destination: " + ", ".join(unmapped))
     for destination in installs.values():
         if not destination.startswith(("assets/", "art_source/")) or ".." in Path(destination).parts:
             raise ValueError("Install destinations must stay under assets/ or art_source/: " + destination)
+    return {"route": route, "staging": staging, "files": files, "installs": installs,
+            "preview": getattr(build, "PREVIEW", {}).get(route, {})}
+
+
+def plan(args, project=PROJECT, build=None):
+    build = build or load_asset_build(project)
+    entries = [staged_route(build, args.route, args.staging)]
+    for extra in getattr(args, "also", None) or []:
+        route, _, staging = extra.partition("=")
+        if not staging:
+            raise ValueError("--also takes ROUTE=STAGING_DIR: " + extra)
+        entries.append(staged_route(build, route, staging))
+    staging = entries[0]["staging"]
     output = Path(args.output).expanduser().absolute() if args.output else project / ".asset-image/previews" / (args.route + "-" + staging.name)
     if output.exists() or output.is_symlink():
         raise ValueError("Output must be a NEW directory. Existing directories are never reused.")
@@ -61,19 +73,43 @@ def plan(args, project=PROJECT, build=None):
     godot = Path(args.godot).expanduser().absolute()
     if not godot.is_file():
         raise ValueError("Godot executable missing; supply --godot PATH.")
-    defaults = getattr(build, "PREVIEW", {}).get(args.route, {})
-    kinds = [k for k in (args.kinds.split(",") if args.kinds else defaults.get("kinds", [])) if k]
-    tests = [t for t in (args.tests.split(",") if args.tests else defaults.get("tests", [])) if t]
-    if not kinds:
-        raise ValueError("No building kinds to capture; pass --kinds.")
+    kinds, tests, candidates = [], [], []
+    for entry in entries:
+        kinds += [k for k in entry["preview"].get("kinds", []) if k not in kinds]
+        tests += [t for t in entry["preview"].get("tests", []) if t not in tests]
+        if entry["preview"].get("candidate"):
+            candidates.append(entry["preview"]["candidate"])
+    if args.kinds:
+        kinds = [k for k in args.kinds.split(",") if k]
+    if args.tests:
+        tests = [t for t in args.tests.split(",") if t]
+    if not kinds and not candidates:
+        raise ValueError("No building kinds or candidates to capture; pass --kinds.")
     copy = output / "project"
+    candidates_file = output / "candidates.json"
+    capture = [str(godot), "--path", str(copy), "--script", "res://tests/asset_preview_capture.gd", "--", "--out", str(output / "captures")]
+    if kinds:
+        capture += ["--kinds", ",".join(kinds)]
+    if candidates:
+        capture += ["--candidates", str(candidates_file)]
+        if getattr(args, "batch_lineup", False) and len(candidates) > 1:
+            capture += ["--batch-lineup"]
+    test_commands = {}
+    for name in tests:
+        command = [str(godot), "--headless", "--path", str(copy), "--script", "res://tests/" + name + ".gd"]
+        if name == "candidate_asset_test":
+            command += ["--", "--spec", str(candidates_file)]
+        test_commands[name] = command
+    installs = {}
+    for entry in entries:
+        installs.update({str(entry["staging"] / name): destination for name, destination in entry["installs"].items()})
     return {
-        "route": args.route, "staging": staging, "output": output, "copy": copy, "files": files,
-        "installs": installs, "kinds": kinds, "tests": tests,
+        "route": args.route, "routes": [entry["route"] for entry in entries], "staging": staging, "output": output, "copy": copy,
+        "installs": installs, "kinds": kinds, "candidates": candidates, "candidates_file": candidates_file, "tests": tests,
         "commands": {
             "import": [str(godot), "--headless", "--editor", "--path", str(copy), "--import"],
-            "capture": [str(godot), "--path", str(copy), "--script", "res://tests/asset_preview_capture.gd", "--", "--kinds", ",".join(kinds), "--out", str(output / "captures")],
-            "tests": {name: [str(godot), "--headless", "--path", str(copy), "--script", "res://tests/" + name + ".gd"] for name in tests},
+            "capture": capture,
+            "tests": test_commands,
         },
     }
 
@@ -107,23 +143,28 @@ def run_step(command, log, timeout):
             "passed": code == 0 and errors == 0}
 
 
-def compose_sheet(output, kinds):
+def compose_sheet(output, rows):
+    """rows: [(name, [views])]; missing captures leave a gap. Returns the sheet path or None."""
     try:
         from PIL import Image, ImageDraw
     except ImportError:
         return None
+    rows = [(name, views) for name, views in rows if any((output / "captures" / (name + "-" + view + ".png")).is_file() for view in views)]
+    if not rows:
+        return None
     width, height, label = 640, 360, 34
-    sheet = Image.new("RGB", (width * len(VIEWS) + 10 * (len(VIEWS) + 1), (height + label + 10) * len(kinds) + 10), (28, 34, 38))
+    columns = max(len(views) for _, views in rows)
+    sheet = Image.new("RGB", (width * columns + 10 * (columns + 1), (height + label + 10) * len(rows) + 10), (28, 34, 38))
     draw = ImageDraw.Draw(sheet)
-    for row, kind in enumerate(kinds):
+    for row, (name, views) in enumerate(rows):
         top = 10 + row * (height + label + 10)
-        for column, view in enumerate(VIEWS):
-            path = output / "captures" / (kind + "-" + view + ".png")
+        for column, view in enumerate(views):
+            path = output / "captures" / (name + "-" + view + ".png")
             if not path.is_file():
                 continue
             left = 10 + column * (width + 10)
             sheet.paste(Image.open(path).convert("RGB").resize((width, height)), (left, top + label))
-            draw.text((left + 4, top + 8), kind + " · " + view, fill=(240, 236, 225))
+            draw.text((left + 4, top + 8), name + " · " + view, fill=(240, 236, 225))
     target = output / "review-sheet.png"
     sheet.save(target)
     return target
@@ -132,23 +173,27 @@ def compose_sheet(output, kinds):
 def execute(steps, project=PROJECT, keep_project=False):
     output, copy = steps["output"], steps["copy"]
     output.mkdir(parents=True)
-    report = {"route": steps["route"], "staging": str(steps["staging"]), "installs_into_game": False, "installed_in_copy": {}}
+    report = {"routes": steps["routes"], "staging": str(steps["staging"]), "installs_into_game": False, "installed_in_copy": {}}
     copy_project(project, copy)
-    for name, destination in steps["installs"].items():
-        source = steps["staging"] / name
+    for source, destination in steps["installs"].items():
+        source = Path(source)
         if not source.is_file():
-            raise ValueError("Staged file missing: " + name)
+            raise ValueError("Staged file missing: " + str(source))
         target = copy / destination
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
         report["installed_in_copy"][destination] = hashlib.sha256(source.read_bytes()).hexdigest()
+    if steps["candidates"]:
+        steps["candidates_file"].write_text(json.dumps(steps["candidates"], indent=2) + "\n")
     report["import"] = run_step(steps["commands"]["import"], output / "import.log", 900)
     ok = report["import"]["exit"] == 0
     if ok:
         (output / "captures").mkdir()
-        report["capture"] = run_step(steps["commands"]["capture"], output / "capture.log", 600)
+        report["capture"] = run_step(steps["commands"]["capture"], output / "capture.log", 900)
         report["tests"] = {name: run_step(command, output / (name + ".log"), 600) for name, command in steps["commands"]["tests"].items()}
-        sheet = compose_sheet(output, steps["kinds"])
+        rows = [(kind, VIEWS) for kind in steps["kinds"]] + [(c["id"], VIEWS + ["lineup"]) for c in steps["candidates"]]
+        rows += [("batch", ["lineup-sw", "lineup-strategy"])]
+        sheet = compose_sheet(output, rows)
         report["review_sheet"] = str(sheet) if sheet else "PIL unavailable; see captures/"
         ok = report["capture"]["passed"] and all(result["passed"] for result in report["tests"].values())
     report["passed"] = ok
@@ -163,6 +208,8 @@ def main(argv=None):
     parser.add_argument("route")
     parser.add_argument("--staging", required=True, help="Existing ./tools/asset-build output folder.")
     parser.add_argument("--output", help="NEW folder; default .asset-image/previews/<route>-<staging name>.")
+    parser.add_argument("--also", action="append", metavar="ROUTE=STAGING", help="Preview another staged route in the same copy (repeatable).")
+    parser.add_argument("--batch-lineup", action="store_true", help="With several candidates, also photograph them side by side.")
     parser.add_argument("--kinds", help="Comma-separated building kinds to capture; default from PREVIEW.")
     parser.add_argument("--tests", help="Comma-separated Godot tests to run in the copy; default from PREVIEW.")
     parser.add_argument("--godot", default=DEFAULT_GODOT)

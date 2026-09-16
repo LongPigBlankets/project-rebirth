@@ -63,6 +63,26 @@ The template bootstraps `steel_builder.py`'s helper prefix before `BUILDERS=`. E
 
 Useful helpers: `Build.box`, `cyl`, `beam`, `volume`, `lump`, `duct`, `trough`, plus the curved `surface`/`tube` routines in `ventilation_builder.py`. For an animated machine, follow the casting or generator group/export pattern instead of joining the entire machine into one rigid object.
 
+### Candidate modules not yet in the game
+
+A building that is still a proposal gets a spec entry in `tools/candidates/<family>.json` instead of a catalogue entry: id, name, footprint, height limit, triangle/surface budget, the proposed ports (with heights), optional moving groups, and a `lineup` of existing buildings to photograph beside it. `tools/asset-build` registers one route per entry automatically, running the family builder with `--kind <id>`.
+
+Family builders exec `tools/blender/candidate_kit.py`. It bootstraps the power helper chain, loads the spec as `SPEC`, renames the helper materials for the family's factory (`power`, `retort` or `workshop`), and adds parts (pipes with filleted bends, flanges, valves with handwheels, gauges, spoked wheels, pillow blocks, belts, I-beams, columns, ladders, rails, platforms). `export_candidate(build, markers, ...)` refuses to export unless port markers match the spec, every transformed vertex stays inside the footprint and height, moving groups have pivots and the LODs meet the budget.
+
+For review:
+
+```sh
+./tools/asset-build brick_retort --output .asset-image/builds/brick_retort-v1 --execute
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 \
+  --python tools/blender/review_render.py -- --glb .asset-image/builds/brick_retort-v1/brick_retort.glb \
+  --out .asset-image/builds/brick_retort-v1/renders --show-ports
+./tools/asset-preview brick_retort --staging .asset-image/builds/brick_retort-v1 --execute
+```
+
+`review_render.py` renders three-quarter and orthographic views (several `--glb` files lay out side by side; `--show-ports` marks connections). For a candidate route, `asset-preview` places an existing building with the same footprint as a stand-in (so grass clearing, ground height and placement rules match), swaps its visual for the candidate model through the family factory, captures three views plus the lineup, and runs `tests/candidate_asset_test.gd` (ports in all four rotations, LOD budgets, opaque mipmapped materials, bounds, moving groups). `--also ROUTE=STAGING` previews several staged routes in one copy; `--batch-lineup` photographs the candidates together. Spec options: `stand_in` borrows an existing building's placement (e.g. `water_wheel` for the river bank); `preview_site: "river_crossing"` lays the model across the flowing river; lineup entries with `candidate` dress another staged candidate in place (a turbine under a dam); footprints no catalog building has get a runtime-only stand-in.
+
+Promoting a candidate into the game is a separate, approved step: add the catalogue entry and factory registration, move the spec's ports into `data/catalog/buildings.json`, install the files, and add the building to the relevant tests.
+
 ## 3. Coordinate and connection contract
 
 Most industrial builders specify metres in Godot coordinates: X east/west, Y up, Z north/south. The helper `xyz(p)` converts to Blender `(x, -z, y)`. Export uses `export_yup=True`. The workshop builder is the exception: it authors directly in Blender Z-up, with entrance at Blender −Y (Godot +Z). Never apply the conversion twice.

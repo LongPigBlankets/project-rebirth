@@ -1,0 +1,85 @@
+{
+  "family": "steam_engine",
+  "builder": "steam_engine_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/power",
+  "source_dir": "art_source/power",
+  "candidates": [
+    {
+      "id": "steam_engine",
+      "name": "Steam Engine",
+      "ladder": "Steam G1",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 4.8,
+      "budget": {
+        "near": 12000,
+        "medium": 6000,
+        "far": 3000,
+        "surfaces": 12
+      },
+      "ports": [
+        {
+          "id": "steam_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "steam",
+          "height": 3.08
+        },
+        {
+          "id": "mechanical_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "mechanical",
+          "height": 1.05
+        }
+      ],
+      "moving_groups": [
+        "DriveRotor",
+        "PistonSlider",
+        "PistonRod",
+        "EccentricRod",
+        "ValveSlider",
+        "GovernorSpindle"
+      ],
+      "lineup": [
+        {
+          "kind": "piston_chamber",
+          "offset": [
+            3,
+            0
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "electric_turbine",
+          "offset": [
+            6,
+            0
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "boiler",
+          "offset": [
+            0,
+            -3
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "Surface budget raised from 8 to 12 by the coordinator: six moving groups each need their own mesh (the existing Casting Mould uses 18, the Generator 11). Moving-group pivots and crank-angle relations for later game animation: .asset-image/batches/modules-1/steam_engine/design.md section 5 (rest pose phi=0; DriveRotor rotation.x=phi is already used by power_model.gd)."
+    }
+  ]
+}

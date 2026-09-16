@@ -48,6 +48,34 @@ PREVIEW = {
 }
 
 
+def register_candidates(folder=PROJECT / "tools/candidates"):
+    """Candidate assets not yet in the game catalog: one route per spec entry in tools/candidates/*.json.
+
+    Each route runs the family builder with --kind <id>, expects <id>.glb/.blend/_metrics.json, and
+    previews the model through its factory with tests/candidate_asset_test.gd.
+    """
+    if not folder.is_dir():
+        return
+    for path in sorted(folder.glob("*.json")):
+        family = json.loads(path.read_text())
+        for entry in family["candidates"]:
+            name = entry["id"]
+            if name in EXAMPLES:
+                raise ValueError("Candidate id %s in %s collides with an existing route" % (name, path.name))
+            EXAMPLES[name] = (family["builder"], name, [name + ".glb", name + ".blend", name + "_metrics.json"])
+            INSTALLS[name] = {
+                name + ".glb": family["install_dir"] + "/" + name + ".glb",
+                name + ".blend": family["source_dir"] + "/" + name + ".blend",
+                name + "_metrics.json": family["source_dir"] + "/" + name + "_metrics.json",
+            }
+            candidate = dict(entry, family=family["family"], factory=family["factory"], static_group=family["static_group"],
+                             glb="res://" + family["install_dir"] + "/" + name + ".glb")
+            PREVIEW[name] = {"candidate": candidate, "tests": ["candidate_asset_test"]}
+
+
+register_candidates()
+
+
 def command(args, project=PROJECT):
     blender = Path(args.blender).expanduser().absolute()
     kit = Path(args.kit).expanduser().absolute()

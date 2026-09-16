@@ -37,7 +37,7 @@ class PreviewTests(unittest.TestCase):
             self.assertEqual(sorted(files), sorted(installs))
             for destination in installs.values():
                 self.assertTrue(destination.startswith(('assets/', 'art_source/')), destination)
-            self.assertTrue(build.PREVIEW[route]['kinds'])
+            self.assertTrue(build.PREVIEW[route].get('kinds') or build.PREVIEW[route].get('candidate'))
 
     def test_commands_use_the_copy_never_the_live_project(self):
         steps = asset_preview.plan(self.args(output=self.root / 'preview'), self.project, build)
@@ -46,6 +46,31 @@ class PreviewTests(unittest.TestCase):
         for command in commands:
             self.assertEqual(command[command.index('--path') + 1], copy)
         self.assertIn('water_wheel', steps['commands']['capture'])
+
+    def test_candidate_routes_capture_and_validate_from_one_spec_file(self):
+        route = next(name for name, preview in build.PREVIEW.items() if preview.get('candidate'))
+        steps = asset_preview.plan(self.args(route=route, output=self.root / 'preview'), self.project, build)
+        spec = str(self.root / 'preview' / 'candidates.json')
+        self.assertEqual([c['id'] for c in steps['candidates']], [route])
+        self.assertEqual(steps['commands']['capture'][steps['commands']['capture'].index('--candidates') + 1], spec)
+        self.assertNotIn('--kinds', steps['commands']['capture'])
+        test = steps['commands']['tests']['candidate_asset_test']
+        self.assertEqual(test[test.index('--spec') + 1], spec)
+        for destination in steps['installs'].values():
+            self.assertTrue(destination.startswith(('assets/', 'art_source/')), destination)
+
+    def test_also_merges_routes_into_one_copy(self):
+        other = self.root / 'other-staging'
+        other.mkdir()
+        args = self.args(output=self.root / 'preview')
+        args.also = ['shafts=' + str(other)]
+        steps = asset_preview.plan(args, self.project, build)
+        self.assertEqual(steps['routes'], ['water_wheel', 'shafts'])
+        self.assertIn('piston_chamber', steps['kinds'])
+        self.assertTrue(any(source.startswith(str(other)) for source in steps['installs']))
+        args.also = ['shafts']
+        with self.assertRaisesRegex(ValueError, 'ROUTE=STAGING'):
+            asset_preview.plan(args, self.project, build)
 
     def test_default_output_is_a_new_preview_folder(self):
         steps = asset_preview.plan(self.args(), self.project, build)

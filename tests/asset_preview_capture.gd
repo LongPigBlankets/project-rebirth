@@ -1,9 +1,21 @@
 extends SceneTree
-## Standard review captures for any placeable building kind, used by tools/asset-preview inside an
-## isolated project copy. Places each kind on the real map through the game's own view code and
-## photographs it from two opposite three-quarter angles and from the strategy camera.
-## Arguments after "--": --kinds a,b,c --out /absolute/folder
+## Standard review captures, used by tools/asset-preview inside an isolated project copy. Places each
+## building on the real map through the game's own view code and photographs it from two opposite
+## three-quarter angles and from the strategy camera.
+## Arguments after "--": [--kinds a,b,c] [--candidates candidates.json] [--batch-lineup] --out /abs/dir
+## Candidates are models not yet in the catalog. Each borrows an existing building kind with the same
+## footprint as a stand-in, so grass clearing, ground height and placement rules match, then its visual
+## is replaced by the candidate model configured through the candidate's own factory ("stand_in" in the
+## spec forces the borrowed kind, e.g. water_wheel for river placement). The lineup shot
+## adds the existing buildings listed in the candidate's spec around it. Spec options: "stand_in" (borrowed kind),
+## "preview_site": "river_crossing" (placed across the flowing river), and lineup entries {"candidate": id}
+## that dress another staged candidate in place. Sizes no catalog building has get a runtime-only stand-in.
+const FACTORIES:={"power":"res://scripts/power_factory.gd","retort":"res://scripts/retort_factory.gd","workshop":"res://scripts/workshop_factory.gd"}
+# Stand-ins with plain visuals come first; any kind with a matching footprint works.
+const STAND_INS:=["retort","coking_furnace","piston_chamber","storage","process_chamber","boiler","workshop","advanced_workshop","tent","furnace","pump","oven","armoury"]
 var app
+var w:WorldState
+var by_id:={}
 func _init() -> void: run.call_deferred()
 func arg(name:String,fallback:String) -> String:
 	var args:=OS.get_cmdline_user_args()
@@ -13,20 +25,149 @@ func capture(path:String) -> void:
 	for i in range(8): await process_frame
 	RenderingServer.force_draw(false)
 	root.get_texture().get_image().save_png(path)
-func find_site(w,kind:String) -> Dictionary:
+func find_site(kind:String,turn_choices:Array=[0,1,2,3],anchors:Array=[]) -> Dictionary:
 	# Water wheels need the river bank; everything else searches the cleared meadow.
-	var anchors:Array=[Vector2i(28,35)] if kind=="water_wheel" else [Vector2i(38,34),Vector2i(42,42),Vector2i(34,44)]
+	if anchors.is_empty(): anchors=[Vector2i(28,35)] if kind=="water_wheel" else [Vector2i(38,34),Vector2i(42,42),Vector2i(34,44)]
 	for anchor in anchors:
-		for radius in range(8):
+		for radius in range(16):
 			for dy in range(-radius,radius+1):
 				for dx in range(-radius,radius+1):
 					if maxi(absi(dx),absi(dy))!=radius: continue
-					for turns in range(4):
+					for turns in turn_choices:
 						var tile:Vector2i=anchor+Vector2i(dx,dy)
 						if w.placement_error(kind,tile,turns,-1,true).is_empty(): return {"tile":tile,"turns":turns}
 	return {}
+func stand_in(footprint:Vector2i) -> Dictionary:
+	var kinds:Array=STAND_INS.duplicate()
+	for kind in Definitions.BUILDINGS:
+		if kind not in kinds: kinds.append(kind)
+	for kind in kinds:
+		if not Definitions.BUILDINGS.has(kind): continue
+		var size:Vector2i=Definitions.BUILDINGS[kind].size
+		if size==footprint: return {"kind":kind,"turns":0}
+		if Vector2i(size.y,size.x)==footprint: return {"kind":kind,"turns":1}
+	return {}
+func publish() -> void:
+	w.industry.tick(w)
+	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings(); app.view.update_lighting(1); app.view.update_people()
+func dress(proxy:BuildingData,candidate:Dictionary) -> bool:
+	# Hide the stand-in's own visuals (model, labels, lights) and mount the candidate model instead.
+	var node:Node3D=app.view.building_nodes.get(proxy.id)
+	if node==null: return false
+	for child in node.get_children():
+		if child is Node3D and not (child is StaticBody3D): child.visible=false
+	var scene:=load(str(candidate.glb)) as PackedScene
+	if scene==null: push_error("Candidate model did not load: "+str(candidate.glb)); return false
+	var model:Node3D=scene.instantiate()
+	model.name="Candidate_"+str(candidate.id)
+	load(FACTORIES[str(candidate.factory)]).configure(model)
+	model.rotation.y=-int(candidate.get("turns",0))*PI*.5
+	node.add_child(model)
+	return true
+func synthetic_kind(candidate:Dictionary) -> String:
+	# A runtime-only building type with the candidate's footprint, for sizes no catalog building has.
+	var kind:="candidate_"+str(candidate.id)
+	if Definitions.BUILDING_TYPES.has(kind): return kind
+	var size:=Vector2i(int(candidate.footprint[0]),int(candidate.footprint[1]))
+	var type:Dictionary=Definitions.BUILDING_TYPES["storage"].duplicate(true)
+	type.footprint=[size.x,size.y]; type.ports=[]; type.module=false; type.allowed_recipes=[]
+	Definitions.BUILDING_TYPES[kind]=type
+	var view:Dictionary=Definitions.BUILDINGS["storage"].duplicate(true)
+	view.size=size; view.name=str(candidate.get("name",candidate.id))
+	Definitions.BUILDINGS[kind]=view
+	return kind
+func force_place(kind:String,tile:Vector2i,turns:int) -> BuildingData:
+	# Preview-only placement that skips placement rules (water, access tiles, overlap).
+	var b:=BuildingData.new()
+	b.id=w.next_id; w.next_id+=1
+	b.kind=kind; b.under_construction=false; b.status="Unstaffed"
+	b.current_recipe=str(Definitions.recipe_for(kind).get("id",""))
+	b.hp=DataSchema.normalize("building_type",Definitions.BUILDING_TYPES[kind]).max_hp
+	b.display_name=Definitions.BUILDINGS[kind].name
+	b.tile=tile; b.quarter_turns=turns
+	w.buildings.append(b); w.rebuild_navigation()
+	return b
+func area_clear(rect:Rect2i,margin:int) -> bool:
+	var grown:=rect.grow(margin)
+	if not Definitions.map_region().encloses(grown): return false
+	for b in w.buildings:
+		if Rect2i(b.tile,b.footprint()).intersects(grown): return false
+	for y in range(grown.position.y,grown.end.y):
+		for x in range(grown.position.x,grown.end.x):
+			if w.water_tiles.has(Vector2i(x,y)): return false
+	return true
+func free_land_site(size:Vector2i,anchors:Array) -> Vector2i:
+	if anchors.is_empty(): anchors=[Vector2i(38,34),Vector2i(42,42),Vector2i(34,44)]
+	for margin in [4,0]:
+		for anchor in anchors:
+			for radius in range(16):
+				for dy in range(-radius,radius+1):
+					for dx in range(-radius,radius+1):
+						if maxi(absi(dx),absi(dy))!=radius: continue
+						var tile:Vector2i=anchor+Vector2i(dx,dy)
+						if area_clear(Rect2i(tile,size),margin): return tile
+	return Vector2i(-1,-1)
+func river_site(size:Vector2i) -> Vector2i:
+	# A crossing of the flowing river along X, banks at both ends where possible. Buildings narrower
+	# than 4 tiles (a turbine under a dam) take a 4-wide crossing and sit one tile in from the west.
+	var width:=maxi(size.x,4)
+	var flowing:Dictionary=preload("res://scripts/power_network.gd").flowing_cells(w)
+	var region:=Definitions.map_region()
+	var best:=Vector2i(-1,-1); var best_score:=-1.0
+	for y in range(region.position.y,region.end.y-size.y):
+		for x in range(region.position.x,region.end.x-width):
+			var score:=0.0; var ok:=true
+			for row in range(size.y):
+				var wet:=0
+				for i in range(1,width-1):
+					if flowing.has(Vector2i(x+i,y+row)): wet+=1
+				if wet==0: ok=false; break
+				score+=wet
+				for end in [x,x+width-1]:
+					if not w.water_tiles.has(Vector2i(end,y+row)): score+=2
+				for bay in [x+1,x+2]:
+					if flowing.has(Vector2i(bay,y+row)): score+=1
+			if not ok: continue
+			score-=Vector2(x,y).distance_to(Vector2(28,35))*.01
+			if score>best_score: best_score=score; best=Vector2i(x,y)
+	if best.x<0: return best
+	return best if size.x>=4 else best+Vector2i(1,0)
+func place_candidate(candidate:Dictionary,anchors:Array=[]) -> BuildingData:
+	var footprint:=Vector2i(int(candidate.footprint[0]),int(candidate.footprint[1]))
+	if str(candidate.get("preview_site",""))=="river_crossing":
+		var crossing:=river_site(footprint)
+		if crossing.x<0: push_error("No river crossing for candidate "+str(candidate.id)); return null
+		return force_place(synthetic_kind(candidate),crossing,0)
+	var proxy:=stand_in(footprint)
+	# A spec may name its stand-in when placement matters, e.g. water_wheel for the river bank.
+	if not str(candidate.get("stand_in","")).is_empty(): proxy={"kind":str(candidate.stand_in),"turns":0}
+	if proxy.is_empty():
+		var free:=free_land_site(footprint,anchors)
+		if free.x<0: push_error("No free land for candidate "+str(candidate.id)); return null
+		return force_place(synthetic_kind(candidate),free,0)
+	var site:=find_site(proxy.kind,[proxy.turns],anchors)
+	if site.is_empty(): push_error("No valid site for candidate "+str(candidate.id)); return null
+	return w.place_building(proxy.kind,site.tile,site.turns,true)
+func frame(buildings:Array,yaw:float,tilt:float,margin:float) -> void:
+	var lo:=Vector2(1e9,1e9); var hi:=Vector2(-1e9,-1e9)
+	for b in buildings:
+		var top_left:Vector2=Vector2(b.tile)*Definitions.TILE_SIZE
+		var bottom_right:Vector2=Vector2(b.tile+b.footprint())*Definitions.TILE_SIZE
+		lo=lo.min(top_left); hi=hi.max(bottom_right)
+	var centre:=(lo+hi)*.5; var extent:=(hi-lo).length()
+	app.camera_target=Vector3(centre.x,1.0,centre.y); app.yaw=yaw; app.tilt=tilt; app.distance=extent*.8+margin; app._update_camera()
+func views(b:BuildingData) -> Array:
+	var reach:=float(maxi(b.footprint().x,b.footprint().y))*Definitions.TILE_SIZE
+	return [["sw",-.65,.50,reach*1.1+3.5],["ne",-.65+PI,.50,reach*1.1+3.5],["strategy",-.65,.60,reach*2.2+12.0]]
 func run() -> void:
 	var kinds:=arg("kinds","").split(",",false)
+	var candidates:Array=[]
+	var candidates_path:=arg("candidates","")
+	if not candidates_path.is_empty():
+		var parsed=JSON.parse_string(FileAccess.get_file_as_string(candidates_path))
+		if parsed is Array: candidates=parsed
+		else: push_error("Candidates file is not a JSON array: "+candidates_path)
+		for c in candidates: by_id[str(c.id)]=c
 	var out:=arg("out","/private/tmp/rebirth-asset-preview/")
 	if not out.ends_with("/"): out+="/"
 	DirAccess.make_dir_recursive_absolute(out)
@@ -34,7 +175,7 @@ func run() -> void:
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_VIEWPORT
 	app=load("res://scenes/main.tscn").instantiate(); root.add_child(app)
 	app.speed=0; app.set_process(false); app.set_physics_process(false)
-	var w:WorldState=app.simulation._world; w.needs_enabled=false; w.research.cheat_unlock_all=true
+	w=app.simulation._world; w.needs_enabled=false; w.research.cheat_unlock_all=true
 	var region:=Rect2i(25,28,30,24)
 	for resource in w.resources:
 		if region.has_point(resource.cell): resource.quantity=0; resource.exhausted=true
@@ -49,15 +190,60 @@ func run() -> void:
 	# One building at a time on the same site, so every capture shows only the asset under review.
 	for kind in kinds:
 		if not Definitions.BUILDING_TYPES.has(kind): failures+=1; push_error("Unknown building kind "+kind); continue
-		var site:=find_site(w,kind)
+		var site:=find_site(kind)
 		if site.is_empty(): failures+=1; push_error("No valid site for "+kind); continue
 		var b:BuildingData=w.place_building(kind,site.tile,site.turns,true)
-		w.industry.tick(w)
-		app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings(); app.view.update_lighting(1); app.view.update_people()
-		var reach:=float(maxi(b.footprint().x,b.footprint().y))*Definitions.TILE_SIZE
-		for view in [["sw",-.65,.50,reach*1.1+3.5],["ne",-.65+PI,.50,reach*1.1+3.5],["strategy",-.65,.60,reach*2.2+12.0]]:
+		publish()
+		for view in views(b):
 			app.camera_target=b.world_position()+Vector3(0,1.0,0); app.yaw=view[1]; app.tilt=view[2]; app.distance=view[3]; app._update_camera()
 			await capture("%s%s-%s.png"%[out,kind,view[0]])
 		captured+=1
 		w.buildings.erase(b); w.rebuild_navigation()
-	print("ASSET_PREVIEW_CAPTURE: %d kinds captured, %d failures"%[captured,failures]); quit(1 if failures else 0)
+	for candidate in candidates:
+		var proxy:=place_candidate(candidate)
+		if proxy==null: failures+=1; continue
+		publish()
+		if not dress(proxy,candidate): failures+=1; w.buildings.erase(proxy); w.rebuild_navigation(); continue
+		for view in views(proxy):
+			app.camera_target=proxy.world_position()+Vector3(0,1.0,0); app.yaw=view[1]; app.tilt=view[2]; app.distance=view[3]; app._update_camera()
+			await capture("%s%s-%s.png"%[out,candidate.id,view[0]])
+		# Lineup: the existing buildings this candidate sits beside in play, placed relative to its tile.
+		var neighbours:Array=[]
+		var dressed:Array=[]
+		for entry in candidate.get("lineup",[]):
+			var tile:Vector2i=proxy.tile+Vector2i(int(entry.offset[0]),int(entry.offset[1]))
+			var turns:=int(entry.get("turns",0))
+			if entry.has("candidate"):
+				# Another staged candidate (pass it with --also), e.g. a turbine under a dam.
+				var other:Dictionary=by_id.get(str(entry.candidate),{})
+				if other.is_empty(): push_warning("Lineup candidate %s is not staged; pass it with --also"%entry.candidate); continue
+				var placed:=force_place(synthetic_kind(other),tile,turns)
+				neighbours.append(placed); dressed.append([placed,other])
+				continue
+			var kind:=str(entry.kind)
+			var error:String=w.placement_error(kind,tile,turns,-1,true)
+			if not error.is_empty(): push_warning("Lineup %s placed despite placement rules at %s: %s"%[kind,tile,error])
+			neighbours.append(w.place_building(kind,tile,turns,true) if error.is_empty() else force_place(kind,tile,turns))
+		publish()
+		dress(proxy,candidate)
+		for pair in dressed: dress(pair[0],pair[1])
+		frame([proxy]+neighbours,-.65,.55,5.0)
+		await capture("%s%s-lineup.png"%[out,candidate.id])
+		captured+=1
+		for b in neighbours+[proxy]: w.buildings.erase(b)
+		w.rebuild_navigation()
+	if "--batch-lineup" in OS.get_cmdline_user_args() and candidates.size()>1:
+		var placed:Array=[]
+		var pairs:Array=[]
+		for candidate in candidates:
+			var proxy:=place_candidate(candidate,[Vector2i(40,38),Vector2i(36,46),Vector2i(46,32)])
+			if proxy==null: failures+=1; continue
+			placed.append(proxy); pairs.append([proxy,candidate])
+			w.rebuild_navigation()
+		publish()
+		for pair in pairs: dress(pair[0],pair[1])
+		frame(placed,-.65,.50,10.0)
+		await capture(out+"batch-lineup-sw.png")
+		frame(placed,-.65,.72,24.0)
+		await capture(out+"batch-lineup-strategy.png")
+	print("ASSET_PREVIEW_CAPTURE: %d captured, %d failures"%[captured,failures]); quit(1 if failures else 0)

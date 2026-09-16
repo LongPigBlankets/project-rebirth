@@ -1,0 +1,127 @@
+{
+  "family": "hydro",
+  "builder": "hydro_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/power",
+  "source_dir": "art_source/power",
+  "candidates": [
+    {
+      "id": "hydro_turbine",
+      "name": "Hydro Turbine",
+      "ladder": "Hydro G2, after the Water Wheel",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 4.5,
+      "budget": {
+        "near": 12000,
+        "medium": 6000,
+        "far": 3000,
+        "surfaces": 8
+      },
+      "ports": [
+        {
+          "id": "mechanical_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "mechanical",
+          "height": 1.05
+        }
+      ],
+      "stand_in": "water_wheel",
+      "below_ground": [
+        [
+          "Static",
+          -0.99,
+          [
+            -3.0,
+            -1.0
+          ],
+          [
+            -3.0,
+            3.0
+          ]
+        ]
+      ],
+      "moving_groups": [
+        "DriveRotor",
+        "TurbineRotor"
+      ],
+      "lineup": [
+        {
+          "kind": "piston_chamber",
+          "offset": [
+            3,
+            0
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "electric_turbine",
+          "offset": [
+            6,
+            0
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "Owner request 2026-09-16: grade 2 of the hydro ladder (Water Wheel -> Hydro Turbine). Drop-in contract of the Water Wheel: same 3x3 footprint and river-bank placement (western tile strip in flowing river, the rest on dry bank; power_network.gd shore_error), same east mechanical_out at 1.05 m into the shaft network. Previewed on the river via the water_wheel stand-in."
+    },
+    {
+      "id": "hsw_turbine",
+      "name": "High Power Hydro Turbine",
+      "ladder": "Hydro G3 capstone: impulse (jet) turbine on a concrete platform inside a Dam's turbine chamber",
+      "footprint": [
+        2,
+        2
+      ],
+      "height_max": 3.5,
+      "budget": {
+        "near": 10000,
+        "medium": 5000,
+        "far": 2500,
+        "surfaces": 8
+      },
+      "ports": [
+        {
+          "id": "mechanical_out",
+          "offset": [
+            1,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "mechanical",
+          "height": 1.05
+        }
+      ],
+      "preview_site": "river_crossing",
+      "below_ground": [
+        [
+          "Static",
+          -0.99,
+          [
+            -2,
+            2
+          ],
+          [
+            -2,
+            2
+          ]
+        ]
+      ],
+      "moving_groups": [
+        "DriveRotor",
+        "RunnerRotor"
+      ],
+      "lineup": [],
+      "notes": "Owner 2026-09-16 (final): a new turbine type laid on a concrete platform, with the runner in a slot meeting a fast jet of water let through the dam. It sits WITHIN the dam, under the crest, and the dam is taller than the turbine. Placed at dam tile offset (1,0) in the turbine chamber at dam tiles 1-2 from the west end. The jet comes from the upstream (north) side through the dam; the tailrace leaves the downstream (south) face. Output at the 1.05 m shaft height on the downstream row."
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "family": "turbines",
+  "builder": "turbine_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/power",
+  "source_dir": "art_source/power",
+  "candidates": [
+    {
+      "id": "steam_turbine",
+      "name": "Steam Turbine",
+      "ladder": "Steam G2, after Steam Engine",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 4.5,
+      "budget": {
+        "near": 14000,
+        "medium": 7000,
+        "far": 3500,
+        "surfaces": 8
+      },
+      "ports": [
+        {
+          "id": "steam_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "steam",
+          "height": 3.08
+        },
+        {
+          "id": "mechanical_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "mechanical",
+          "height": 1.05
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            2,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65
+        },
+        {
+          "id": "condensate_out",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 1.05
+        }
+      ],
+      "moving_groups": [
+        "DriveRotor",
+        "PinionRotor",
+        "GovernorSpindle"
+      ],
+      "lineup": [
+        {
+          "kind": "coolant_valve",
+          "offset": [
+            1,
+            3
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "piston_chamber",
+          "offset": [
+            4,
+            0
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "electric_turbine",
+          "offset": [
+            7,
+            0
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "boiler",
+          "offset": [
+            0,
+            -3
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "120 kW geared condensing impulse set, 6,000 rpm, double-helical double reduction 49.96:1 to the 120 rpm shaft standard. DriveRotor rotation.x = phase (synced today); PinionRotor rotation.x = +49.96*phase and GovernorSpindle rotation.y = 4.16*phase need owner-approved power_model.gd lines (suggest a capped visual ratio). Design: .asset-image/batches/modules-1/steam_turbine/design.md"
+    },
+    {
+      "id": "supercritical_turbine",
+      "name": "Supercritical Turbine",
+      "ladder": "Steam G3, after Steam Turbine",
+      "footprint": [
+        6,
+        3
+      ],
+      "height_max": 5.5,
+      "budget": {
+        "near": 18000,
+        "medium": 9000,
+        "far": 4500,
+        "surfaces": 8
+      },
+      "ports": [
+        {
+          "id": "main_steam_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "steam",
+          "height": 3.08
+        },
+        {
+          "id": "cold_reheat_out",
+          "offset": [
+            3,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "steam",
+          "height": 3.08
+        },
+        {
+          "id": "hot_reheat_in",
+          "offset": [
+            4,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "steam",
+          "height": 3.08
+        },
+        {
+          "id": "mechanical_out",
+          "offset": [
+            5,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "mechanical",
+          "height": 2.4
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65
+        },
+        {
+          "id": "condensate_out",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 1.05
+        }
+      ],
+      "moving_groups": [
+        "DriveRotor"
+      ],
+      "lineup": [
+        {
+          "kind": "coolant_valve",
+          "offset": [
+            2,
+            3
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "electric_turbine",
+          "offset": [
+            6,
+            0
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "boiler",
+          "offset": [
+            0,
+            -3
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "Tandem-compound single-reheat unit (barrel HP, double-flow IP and LP), 25 MPa/600 C, 3,000 rpm high-speed coupling r 0.32 at 2.40 m; side condenser, liquid-ring vacuum pump air removal, IP-bleed LP heater. DriveRotor rotation.x = phase (1:1). Design: .asset-image/batches/modules-1/supercritical_turbine/design.md"
+    },
+    {
+      "id": "sco2_turbine",
+      "name": "Supercritical CO₂ Turbine",
+      "ladder": "Alternative G3 prime mover: closed supercritical CO2 Brayton cycle, compact beside the steam Supercritical Turbine",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 4.0,
+      "budget": {
+        "near": 14000,
+        "medium": 7000,
+        "far": 3500,
+        "surfaces": 8
+      },
+      "ports": [
+        {
+          "id": "heat_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "mechanical_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "mechanical",
+          "height": 2.4
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            2,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65
+        }
+      ],
+      "moving_groups": [
+        "DriveRotor"
+      ],
+      "lineup": [
+        {
+          "kind": "heat_source",
+          "offset": [
+            -3,
+            0
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "coolant_valve",
+          "offset": [
+            1,
+            3
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "electric_turbine",
+          "offset": [
+            4,
+            0
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "Owner request 2026-09-16: new asset, smaller than the steam Supercritical Turbine and a different look based on real sCO2 turbomachinery. Ports only (game mechanics later): heat_in docks with Heat Source heat_e; coolant_in docks with a Coolant Valve placed south; mechanical_out is the same 2.4 m high-speed coupling as the steam unit, for a future Turbogenerator. Built as an integrally geared compander (SwRI/Hanwha type: bull gear 3,000 rpm on the output, turbine pinion 27,000 rpm, compressor pinion 22,500 rpm) on a recompression Brayton skid with PCHE recuperators, precooler, primary heater with flue and CO2 storage. DriveRotor rotation.x = phase (1:1). Design: .asset-image/batches/modules-1/sco2_turbine/design.md"
+    },
+    {
+      "id": "supercritical_co2_turbine",
+      "name": "Supercritical CO₂ Turbine (Radial)",
+      "ladder": "Owner's draft sCO2 design (radial-flow cartridge skid), finished for comparison with sco2_turbine",
+      "footprint": [
+        4,
+        2
+      ],
+      "height_max": 3.5,
+      "budget": {
+        "near": 14000,
+        "medium": 7000,
+        "far": 3500,
+        "surfaces": 10
+      },
+      "ports": [
+        {
+          "id": "heat_in",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "mechanical_out",
+          "offset": [
+            3,
+            0
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "mechanical",
+          "height": 1.05
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65
+        }
+      ],
+      "moving_groups": [
+        "DriveRotor",
+        "OutputRotor"
+      ],
+      "lineup": [
+        {
+          "kind": "heat_source",
+          "offset": [
+            -3,
+            -1
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "coolant_valve",
+          "offset": [
+            -1,
+            2
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "piston_chamber",
+          "offset": [
+            4,
+            -1
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "Owner's draft `supercritical_co2_turbine` in turbine_builder.py (recovered 2026-09-16), finished in place: 4x2 footprint; simple recuperated closed sCO2 loop with an insulated vertical primary heater (heat_in duct, own flue stack), plate recuperator, finned cooler (coolant_in feed/return), owner's coaxial radial cartridge at 9,000 rpm -> epicyclic 7.5:1 -> parallel case 2.5x4 -> 120 rpm coupling on the 1.05 m port axis (z -1). Surfaces 10: six DurableAlloy paints plus the rotor groups. DriveRotor = owner's high-speed rotor, rotation.x = phase (owner check keeps it on the 1.10 m axis); OutputRotor = 120 rpm output coupling, rotation.x = phase, needs a power_model.gd line. Heat-exchanger connections are flanged manifolds/headers (v5); polished DurableAlloy paints brightened for the game's flat-colour reflections. Design: .asset-image/batches/modules-1/supercritical_co2_turbine/design.md"
+    }
+  ]
+}

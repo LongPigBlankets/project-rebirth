@@ -1,0 +1,172 @@
+{
+  "family": "retorts",
+  "builder": "retort_family_builder.py",
+  "factory": "retort",
+  "static_group": "Steel",
+  "install_dir": "assets/buildings/retort",
+  "source_dir": "art_source/retort",
+  "candidates": [
+    {
+      "id": "brick_retort",
+      "name": "Retort (Brick)",
+      "ladder": "Retort G2, after Retort (Copper)",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 6.0,
+      "budget": {
+        "near": 12000,
+        "medium": 6000,
+        "far": 3000,
+        "surfaces": 8
+      },
+      "ports": [
+        {
+          "id": "gas_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45
+        }
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "kind": "condenser",
+          "offset": [
+            4,
+            0
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "coolant_valve",
+          "offset": [
+            4,
+            3
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "retort",
+          "offset": [
+            0,
+            -4
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "coking_furnace",
+          "offset": [
+            -5,
+            0
+          ],
+          "turns": 0
+        }
+      ]
+    },
+    {
+      "id": "alloy_retort",
+      "name": "Retort (Alloy)",
+      "ladder": "Retort G3, after Retort (Brick)",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 7.5,
+      "budget": {
+        "near": 14000,
+        "medium": 7000,
+        "far": 3500,
+        "surfaces": 8
+      },
+      "ports": [
+        {
+          "id": "gas_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45
+        },
+        {
+          "id": "electricity_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "electricity",
+          "height": 1.05
+        },
+        {
+          "id": "inert_gas_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            2,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65
+        }
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "kind": "condenser",
+          "offset": [
+            4,
+            0
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "coolant_valve",
+          "offset": [
+            4,
+            3
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "coolant_valve",
+          "offset": [
+            1,
+            3
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "electric_turbine",
+          "offset": [
+            -3,
+            0
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "Owner 2026-09-16: remodel as Retort G3 per docs/design/goods-recipes-catalogue.md: high-temperature (1000-1500 C) inert vessel for hard carbon and the graphitisation bake. Electrically heated; inert purge from Ventilation (air-class duct, 1.05 m); cooling water for seals and electrode clamps. gas_out unchanged (offgas to Condenser)."
+    }
+  ]
+}

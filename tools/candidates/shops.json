@@ -1,0 +1,40 @@
+{
+  "family": "shops",
+  "builder": "shop_builder.py",
+  "factory": "workshop",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/metalworks",
+  "source_dir": "art_source/metalworks",
+  "candidates": [
+    {
+      "id": "machine_works",
+      "name": "Machine Works",
+      "ladder": "Metalworking building, after Workshop",
+      "footprint": [6, 4],
+      "height_max": 6.5,
+      "budget": {"near": 20000, "medium": 10000, "far": 5000, "surfaces": 8},
+      "ports": [
+        {"id": "mechanical_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "mechanical", "height": 1.05}
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {"kind": "piston_chamber", "offset": [-3, 0], "turns": 0},
+        {"kind": "advanced_workshop", "offset": [0, -5], "turns": 0}
+      ]
+    },
+    {
+      "id": "assembly_hall",
+      "name": "Assembly",
+      "ladder": "Metalworking building, after Machine Works",
+      "footprint": [6, 4],
+      "height_max": 7.0,
+      "budget": {"near": 20000, "medium": 10000, "far": 5000, "surfaces": 8},
+      "ports": [],
+      "moving_groups": [],
+      "lineup": [
+        {"kind": "advanced_workshop", "offset": [0, -5], "turns": 0},
+        {"kind": "workshop", "offset": [-5, 0], "turns": 0}
+      ]
+    }
+  ]
+}
