@@ -1,0 +1,380 @@
+{
+  "family": "burners",
+  "builder": "burner_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/power",
+  "source_dir": "art_source/power",
+  "candidates": [
+    {
+      "id": "burner_g1",
+      "name": "Burner G1",
+      "ladder": "Burner G1: firebox / grate (solids + ash)",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 6.0,
+      "budget": {
+        "near": 10000,
+        "medium": 5000,
+        "far": 2500,
+        "surfaces": 10
+      },
+      "ports": [
+        {
+          "id": "fuel_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "bulk",
+          "height": 0.8
+        },
+        {
+          "id": "ash_out",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8
+        },
+        {
+          "id": "heat_e",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "heat_s",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "heat_w",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        }
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "kind": "process_chamber",
+          "offset": [
+            3,
+            -1
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 2,
+      "category": "metallurgy",
+      "notes": "Owner request 2026-09-17. Buildings doc: Burner (merged with Heat Source; two outputs, heat + ash/slag/dross): G1 Firebox/grate -> G2 Forced-draught (gas/liquid, no ash, controllable) -> G3 Recuperative (preheats air from exhaust; doubles as heat exchanger) -> G4 Oxy-fuel (consumes Oxygen). Keeps the Heat Source's 3x3 footprint, bulk fuel inlet and heat outlets so it replaces it directly. Module ladders start with brick."
+    },
+    {
+      "id": "burner_g2",
+      "name": "Burner G2",
+      "ladder": "Burner G2: forced-draught gas burner",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 6.0,
+      "budget": {
+        "near": 12000,
+        "medium": 6000,
+        "far": 3000,
+        "surfaces": 10
+      },
+      "ports": [
+        {
+          "id": "fuel_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45
+        },
+        {
+          "id": "air_in",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05
+        },
+        {
+          "id": "heat_e",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "heat_s",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "heat_w",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        }
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "kind": "process_chamber",
+          "offset": [
+            3,
+            -1
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 3,
+      "category": "metallurgy",
+      "notes": "Owner request 2026-09-17. Gas fuel at 0.45 m (the coal-gas height from the retort and condenser line) and combustion air at 1.05 m from a Compressor or Ventilation. No ash. Liquid fuel would need another port; gas chosen."
+    },
+    {
+      "id": "burner_g3",
+      "name": "Burner G3",
+      "ladder": "Burner G3: recuperative",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 6.0,
+      "budget": {
+        "near": 14000,
+        "medium": 7000,
+        "far": 3500,
+        "surfaces": 10
+      },
+      "ports": [
+        {
+          "id": "fuel_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45
+        },
+        {
+          "id": "air_in",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05
+        },
+        {
+          "id": "exhaust_out",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "exhaust",
+          "height": 3.2
+        },
+        {
+          "id": "heat_e",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "heat_s",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "heat_w",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        }
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "kind": "process_chamber",
+          "offset": [
+            3,
+            -1
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 4,
+      "category": "metallurgy",
+      "notes": "Owner request 2026-09-17. A recuperator preheats combustion air with the flue gas, which then leaves through exhaust_out (3.2 m, to an Exhaust Tower)."
+    },
+    {
+      "id": "burner_g4",
+      "name": "Burner G4",
+      "ladder": "Burner G4: oxy-fuel",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 6.0,
+      "budget": {
+        "near": 14000,
+        "medium": 7000,
+        "far": 3500,
+        "surfaces": 10
+      },
+      "ports": [
+        {
+          "id": "fuel_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45
+        },
+        {
+          "id": "oxygen_in",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 1.05
+        },
+        {
+          "id": "exhaust_out",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "exhaust",
+          "height": 3.2
+        },
+        {
+          "id": "heat_e",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "heat_s",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "heat_w",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05
+        }
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "kind": "process_chamber",
+          "offset": [
+            3,
+            -1
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 5,
+      "category": "metallurgy",
+      "notes": "Owner request 2026-09-17. Burns fuel gas in oxygen (gated behind cryogenic air separation). Oxygen arrives as gas at 1.05 m, so it can never dock with the 0.45 m fuel gas line."
+    }
+  ]
+}

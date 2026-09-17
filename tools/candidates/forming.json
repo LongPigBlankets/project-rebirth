@@ -100,7 +100,9 @@
           ],
           "turns": 0
         }
-      ]
+      ],
+      "tech_level": 2,
+      "category": "manufacturing"
     },
     {
       "id": "drawing_extrusion",
@@ -177,7 +179,9 @@
           ],
           "turns": 3
         }
-      ]
+      ],
+      "tech_level": 2,
+      "category": "manufacturing"
     },
     {
       "id": "rolling_mill_g2",
@@ -240,7 +244,12 @@
           "height": 0.65
         }
       ],
-      "moving_groups": [],
+      "moving_groups": [
+        "Manipulator",
+        "ExitManipulator",
+        "CraneJib",
+        "ShearBlade"
+      ],
       "lineup": [
         {
           "kind": "electric_turbine",
@@ -267,7 +276,9 @@
           "turns": 0
         }
       ],
-      "notes": "Owner request 2026-09-16: Rolling Mill (G2). Drop-in upgrade of the G1 contract (same footprint and material ports); power input becomes electricity at the G1 power port position and height. Module upgrade multipliers: see docs/design/buildings-and-modules.md §1 (the catalogue §8 lists older values). Owner ladder (buildings-and-modules.md): Hand rolls -> Two-high -> Four-high with tension -> Cold mill, controlled atmosphere. G2 = two-high mill."
+      "notes": "Electric two-high reversing mill (Ward-Leonard M-G set, DC mill motor, electric screwdown, manipulators, Gjers pits, hot shear). Groups: manipulators translate Z +-0.35; CraneJib rotates about Y at (-3.55, z 1.35) within a 270 deg slew stop; ShearBlade translates Y. Design: .asset-image/batches/modules-1/rolling_mill_g2/design.md.",
+      "tech_level": 3,
+      "category": "manufacturing"
     },
     {
       "id": "rolling_mill_g3",
@@ -330,7 +341,11 @@
           "height": 0.65
         }
       ],
-      "moving_groups": [],
+      "moving_groups": [
+        "EntryReel",
+        "ExitReel",
+        "Downcoiler"
+      ],
       "lineup": [
         {
           "kind": "electric_turbine",
@@ -357,7 +372,9 @@
           "turns": 0
         }
       ],
-      "notes": "Owner request 2026-09-16: Rolling Mill (G3). Drop-in upgrade of the G1 contract (same footprint and material ports); power input becomes electricity at the G1 power port position and height. Module upgrade multipliers: see docs/design/buildings-and-modules.md §1 (the catalogue §8 lists older values). Owner ladder: G3 = four-high mill with tension; must stop short of G4's cold mill in a controlled atmosphere."
+      "notes": "Four-high reversing hot Steckel mill with coiler furnaces (electric heated), HGC cylinders, work-roll sprays, induction heater, laminar cooling and downcoiler. Reels rotate about Z at their drum axes. Design: .asset-image/batches/modules-1/rolling_mill_g3/design.md.",
+      "tech_level": 5,
+      "category": "manufacturing"
     },
     {
       "id": "drawing_extrusion_g2",
@@ -409,7 +426,10 @@
           "height": 0.8
         }
       ],
-      "moving_groups": [],
+      "moving_groups": [
+        "PressRam",
+        "Puller"
+      ],
       "lineup": [
         {
           "kind": "electric_turbine",
@@ -428,7 +448,9 @@
           "turns": 3
         }
       ],
-      "notes": "Owner request 2026-09-16: Drawing & Extrusion (G2). Drop-in upgrade of the G1 contract (same footprint and material ports); power input becomes electricity at the G1 power port position and height. Module upgrade multipliers: see docs/design/buildings-and-modules.md §1 (the catalogue §8 lists older values). One module, two capabilities (draw, extrude), never substitutable. Next credible step after the G1 bull block and accumulator press."
+      "notes": "Four-block continuous drawing machine and water-hydraulic press with air-loaded accumulator bottles, resistance billet oven, puller and hot saw. PressRam translates X 0..0.82; Puller translates X 0..3.2. Design: .asset-image/batches/modules-1/drawing_extrusion_g2/design.md.",
+      "tech_level": 4,
+      "category": "manufacturing"
     },
     {
       "id": "drawing_extrusion_g3",
@@ -480,7 +502,7 @@
           "height": 0.8
         }
       ],
-      "moving_groups": [],
+      "moving_groups": ["PressRam", "Puller", "BilletLoader"],
       "lineup": [
         {
           "kind": "electric_turbine",
@@ -499,7 +521,9 @@
           "turns": 3
         }
       ],
-      "notes": "Owner request 2026-09-16: Drawing & Extrusion (G3). Drop-in upgrade of the G1 contract (same footprint and material ports); power input becomes electricity at the G1 power port position and height. Module upgrade multipliers: see docs/design/buildings-and-modules.md §1 (the catalogue §8 lists older values). One module, two capabilities (draw, extrude). G4 (later) adds seamless tube, fine profiles, cladding and powder compaction, so G3 must stop short of those."
+      "notes": "TL5 line. Straight-line five-capstan drawing machine under glass guards, resistance annealer with contact sheaves, dynamic spooler; short-stroke front-loading aluminium extrusion press (cylinder, platens, four tie rods, container, die shuttle, oil tank with pump deck) fed by log magazine, induction heater, hot log shear and an orange billet-loader robot; orange puller, cooling table, stretcher, saw with chip cyclone. PressRam X 0..1.08; Puller X 0..4.0; BilletLoader rotates about Y at its pivot. Design: .asset-image/batches/modules-1/drawing_extrusion_g3/design.md.",
+      "tech_level": 5,
+      "category": "manufacturing"
     }
   ]
 }

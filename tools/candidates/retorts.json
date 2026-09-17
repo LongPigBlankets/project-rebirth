@@ -68,7 +68,9 @@
           ],
           "turns": 0
         }
-      ]
+      ],
+      "tech_level": 2,
+      "category": "chemistry"
     },
     {
       "id": "alloy_retort",
@@ -166,7 +168,9 @@
           "turns": 0
         }
       ],
-      "notes": "Owner 2026-09-16: remodel as Retort G3 per docs/design/goods-recipes-catalogue.md: high-temperature (1000-1500 C) inert vessel for hard carbon and the graphitisation bake. Electrically heated; inert purge from Ventilation (air-class duct, 1.05 m); cooling water for seals and electrode clamps. gas_out unchanged (offgas to Condenser)."
+      "notes": "Owner 2026-09-16: remodel as Retort G3 per docs/design/goods-recipes-catalogue.md: high-temperature (1000-1500 C) inert vessel for hard carbon and the graphitisation bake. Electrically heated; inert purge from Ventilation (air-class duct, 1.05 m); cooling water for seals and electrode clamps. gas_out unchanged (offgas to Condenser).",
+      "tech_level": 5,
+      "category": "chemistry"
     }
   ]
 }

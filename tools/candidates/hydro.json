@@ -71,7 +71,9 @@
           "turns": 0
         }
       ],
-      "notes": "Owner request 2026-09-16: grade 2 of the hydro ladder (Water Wheel -> Hydro Turbine). Drop-in contract of the Water Wheel: same 3x3 footprint and river-bank placement (western tile strip in flowing river, the rest on dry bank; power_network.gd shore_error), same east mechanical_out at 1.05 m into the shaft network. Previewed on the river via the water_wheel stand-in."
+      "notes": "Owner request 2026-09-16: grade 2 of the hydro ladder (Water Wheel -> Hydro Turbine). Drop-in contract of the Water Wheel: same 3x3 footprint and river-bank placement (western tile strip in flowing river, the rest on dry bank; power_network.gd shore_error), same east mechanical_out at 1.05 m into the shaft network. Previewed on the river via the water_wheel stand-in.",
+      "tech_level": 3,
+      "category": "power"
     },
     {
       "id": "hsw_turbine",
@@ -121,7 +123,9 @@
         "RunnerRotor"
       ],
       "lineup": [],
-      "notes": "Owner 2026-09-16 (final): a new turbine type laid on a concrete platform, with the runner in a slot meeting a fast jet of water let through the dam. It sits WITHIN the dam, under the crest, and the dam is taller than the turbine. Placed at dam tile offset (1,0) in the turbine chamber at dam tiles 1-2 from the west end. The jet comes from the upstream (north) side through the dam; the tailrace leaves the downstream (south) face. Output at the 1.05 m shaft height on the downstream row."
+      "notes": "Owner 2026-09-16 (final): a new turbine type laid on a concrete platform, with the runner in a slot meeting a fast jet of water let through the dam. It sits WITHIN the dam, under the crest, and the dam is taller than the turbine. Placed at dam tile offset (1,0) in the turbine chamber at dam tiles 1-2 from the west end. The jet comes from the upstream (north) side through the dam; the tailrace leaves the downstream (south) face. Output at the 1.05 m shaft height on the downstream row.",
+      "tech_level": 4,
+      "category": "power"
     }
   ]
 }
