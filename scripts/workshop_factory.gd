@@ -26,7 +26,7 @@ static func create(kind:String) -> Node3D:
 	configure(node)
 	return node
 
-static func configure(node:Node) -> void:
+static func configure(node:Node,_paint_industry:String="manufacturing") -> void:
 	if node is MeshInstance3D:
 		for i in range(node.mesh.get_surface_count()):
 			var material:Material=node.mesh.surface_get_material(i)

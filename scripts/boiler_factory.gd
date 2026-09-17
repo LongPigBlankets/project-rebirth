@@ -3,7 +3,7 @@ extends RefCounted
 const MODEL=preload("res://assets/buildings/boiler/coal_boiler.glb")
 static func create() -> Node3D:
 	var model:Node3D=MODEL.instantiate(); model.name="DetailedCoalBoiler"
-	preload("res://scripts/power_factory.gd").configure(model)
+	preload("res://scripts/power_factory.gd").configure(model,"power")
 	for mesh in model.find_children("*","MeshInstance3D",true,false):
 		for i in range(mesh.mesh.get_surface_count()):
 			var material:StandardMaterial3D=mesh.get_active_material(i)

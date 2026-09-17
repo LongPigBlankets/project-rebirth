@@ -60,7 +60,7 @@ func dress(proxy:BuildingData,candidate:Dictionary) -> bool:
 	if scene==null: push_error("Candidate model did not load: "+str(candidate.glb)); return false
 	var model:Node3D=scene.instantiate()
 	model.name="Candidate_"+str(candidate.id)
-	load(FACTORIES[str(candidate.factory)]).configure(model)
+	load(FACTORIES[str(candidate.factory)]).configure(model,str(candidate.get("category","metallurgy")))
 	model.rotation.y=-int(candidate.get("turns",0))*PI*.5
 	node.add_child(model)
 	return true

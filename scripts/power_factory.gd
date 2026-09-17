@@ -7,7 +7,7 @@ static func create(kind:String) -> Node3D:
 	var model:Node3D=load("res://assets/buildings/power/"+kind+".glb").instantiate()
 	model.name="DetailedPower_"+kind
 	model.set_script(preload("res://scripts/power_model.gd"))
-	configure(model)
+	configure(model,preload("res://scripts/building_finish.gd").industry(kind))
 	if kind=="water_wheel": add_froth(model)
 	return model
 static func add_froth(model:Node3D) -> void:
@@ -29,12 +29,13 @@ static func add_froth(model:Node3D) -> void:
 		sheet.material_override=material
 		sheet.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		model.add_child(sheet)
-static func configure(node:Node) -> void:
+static func configure(node:Node,paint_industry:String="power") -> void:
 	if node is MeshInstance3D:
 		for index in range(node.mesh.get_surface_count()):
 			var original:StandardMaterial3D=node.mesh.surface_get_material(index)
 			var id:String=original.resource_name
-			if not materials.has(id):
+			var key:String=id+"|"+paint_industry
+			if not materials.has(key):
 				var material:StandardMaterial3D=original.duplicate()
 				material.vertex_color_use_as_albedo=true
 				material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
@@ -50,11 +51,12 @@ static func configure(node:Node) -> void:
 					material.normal_texture=load(prefix+("_Normal.png" if timber else "_normal.png"))
 					material.roughness_texture=load(prefix+("_Roughness.png" if timber else "_roughness.png"))
 				preload("res://scripts/building_finish.gd").polish_metal(material)
-				materials[id]=material
-			node.set_surface_override_material(index,materials[id])
+				preload("res://scripts/building_finish.gd").paint_accent(material,paint_industry)
+				materials[key]=material
+			node.set_surface_override_material(index,materials[key])
 		var label:String=node.name
 		if label.ends_with("_near"): node.visibility_range_end=40
 		if label.ends_with("_medium"): node.visibility_range_begin=40; node.visibility_range_end=100
 		if label.ends_with("_far"): node.visibility_range_begin=100
 		node.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
-	for child in node.get_children(): configure(child)
+	for child in node.get_children(): configure(child,paint_industry)

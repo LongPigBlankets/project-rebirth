@@ -11,6 +11,30 @@ static var materials: Dictionary = {}
 const METAL_ROUGHNESS := 0.32
 const METAL_SPECULAR := 0.9
 
+# Painted accent colour by industry. Only the shared painted-shell materials (named *Blue*) take it;
+# silver, black iron, brick and timber keep their own materials. Tints multiply the blue-shell texture,
+# so values above 1 lift channels the texture lacks.
+const PAINT := {
+	"metallurgy": Color(0.65, 0.72, 0.84),
+	"manufacturing": Color(0.96, 0.44, 0.46),
+	"chemistry": Color(0.88, 0.61, 0.68),
+	"power": Color(1.47, 1.05, 0.42),
+}
+const INDUSTRY := {
+	"water_wheel": "power", "piston_chamber": "power", "shaft_corner": "power", "shaft_tee": "power",
+	"shaft_cross": "power", "electric_turbine": "power", "boiler": "power",
+	"retort": "chemistry", "brick_retort": "chemistry", "alloy_retort": "chemistry",
+	"condenser": "chemistry", "coolant_valve": "chemistry",
+	"workshop": "manufacturing", "advanced_workshop": "manufacturing",
+}
+
+static func industry(kind: String) -> String:
+	return INDUSTRY.get(kind, "metallurgy")
+
+static func paint_accent(material: BaseMaterial3D, industry_name: String) -> void:
+	if material == null or not material.resource_name.contains("Blue"): return
+	material.albedo_color = PAINT.get(industry_name, PAINT.metallurgy)
+
 static func polish_metal(material: BaseMaterial3D) -> void:
 	if material == null or material.metallic < 0.5: return
 	material.roughness = minf(material.roughness, METAL_ROUGHNESS)

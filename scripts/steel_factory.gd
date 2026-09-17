@@ -69,6 +69,7 @@ static func configure(node:Node) -> void:
 			if node.mesh.surface_get_material(i).resource_name=="Kiln_Brick": node.set_surface_override_material(i,brick_material())
 			var material:StandardMaterial3D=node.mesh.surface_get_material(i)
 			preload("res://scripts/building_finish.gd").polish_metal(material)
+			preload("res://scripts/building_finish.gd").paint_accent(material,"metallurgy")
 			if material.resource_name.begins_with("Chimney_"):
 				# Preserve clean PBR metal; never rebind the legacy rusty iron maps.
 				material.vertex_color_use_as_albedo=true

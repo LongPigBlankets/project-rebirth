@@ -26,7 +26,7 @@ func check_candidate(c:Dictionary) -> void:
 	expect(scene!=null,"Candidate model loads "+id)
 	if scene==null: return
 	var model:Node3D=scene.instantiate()
-	load(FACTORIES[str(c.factory)]).configure(model)
+	load(FACTORIES[str(c.factory)]).configure(model,str(c.get("category","metallurgy")))
 	var budget:Dictionary=c.budget
 	var footprint:=Vector2i(int(c.footprint[0]),int(c.footprint[1]))
 	var half:=Vector2(footprint)*Definitions.TILE_SIZE*.5
@@ -40,7 +40,9 @@ func check_candidate(c:Dictionary) -> void:
 			surfaces+=mesh.mesh.get_surface_count()
 			for i in range(mesh.mesh.get_surface_count()):
 				var material:=mesh.get_active_material(i) as StandardMaterial3D
-				expect(material!=null and material.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED,"%s opaque material on %s"%[id,mesh.name])
+				# Only the kit's glass may be transparent; everything else stays opaque for sorting and shadows.
+				var glass:=material!=null and str(material.resource_name).contains("Glass")
+				expect(material!=null and (material.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED or glass),"%s opaque material on %s"%[id,mesh.name])
 				if material!=null and material.albedo_texture!=null: expect(material.albedo_texture.get_image().has_mipmaps(),"%s mipmaps on %s"%[id,mesh.name])
 			# Transformed vertices, including moving groups at their rest pose.
 			var t:=model_transform(mesh,model)

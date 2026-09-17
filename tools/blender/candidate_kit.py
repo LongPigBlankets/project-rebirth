@@ -46,6 +46,29 @@ def paint(name,rgb,roughness=.6,metallic=.3):
     """A new family material, e.g. paint('Cladding',(.42,.45,.44)). Unbound: no shared maps."""
     return mat(_PREFIX+'_'+name,rgb,roughness,metallic)
 
+def glow(name,rgb,strength=3.0):
+    """Emissive family material for lamps, beacons and screens."""
+    m=mat(_PREFIX+'_'+name,rgb,.4,0); bs=m.node_tree.nodes.get('Principled BSDF')
+    bs.inputs['Emission Color'].default_value=(*rgb,1); bs.inputs['Emission Strength'].default_value=strength
+    return m
+
+# Grade accents (see .asset-image/batches/modules-1/GRADE-LANGUAGE.md). Each one used costs a surface.
+safety_yellow=paint('SafetyYellow',(.90,.42,.0),.5,0)       # RAL 1003 signal yellow
+signal_red=paint('SignalRed',(.55,.02,.015),.45,0)          # RAL 3020 traffic red
+cable_black=paint('CableBlack',(.02,.02,.022),.55,0)
+brass=paint('Brass',(.78,.56,.22),.3,.9)
+cabinet_grey=paint('CabinetGrey',(.68,.68,.64),.45,0)       # RAL 7035 light grey
+beacon_green=glow('BeaconGreen',(.05,.9,.2))
+beacon_amber=glow('BeaconAmber',(1.0,.45,.0))
+beacon_red=glow('BeaconRed',(1.0,.05,.03))
+led_teal=glow('LedTeal',(.0,.62,.58),1.1)                 # lower strength so it reads teal, not white
+stainless=paint('Stainless',(.72,.73,.74),.22,.9)           # TL5 polished stainless; the factory keeps it silver
+robot_orange=paint('RobotOrange',(.95,.30,.02),.45,0)       # TL5 robot arms and manipulators
+glass=paint('Glass',(.62,.74,.76),.05,0)                    # the only transparent material the candidate test accepts
+glass.node_tree.nodes.get('Principled BSDF').inputs['Alpha'].default_value=.25
+if hasattr(glass,'surface_render_method'): glass.surface_render_method='BLENDED'
+if hasattr(glass,'blend_method'): glass.blend_method='BLEND'
+
 # ---------------------------------------------------------------- geometry helpers
 AXES={'x':Vector((1,0,0)),'y':Vector((0,1,0)),'z':Vector((0,0,1))}
 
@@ -249,6 +272,44 @@ def brick_pier(b,name,x,z,y0,y1,sx,sz,m=None,coping=True):
     m=m or brick
     plate(b,name,(x,(y0+y1)/2,z),(sx,y1-y0,sz),m)
     if coping: plate(b,name+'_coping',(x,y1+.04,z),(sx+.08,.08,sz+.08),refractory)
+
+def _up_frames(path):
+    """Parallel-transported side vectors along a polyline, starting from the one pointing most upward."""
+    frames=[]; previous=None
+    for j,point in enumerate(path):
+        t=(Vector(path[min(j+1,len(path)-1)])-Vector(path[max(0,j-1)])).normalized()
+        if previous is None:
+            u=t.cross(Vector((0,1,0)))
+            if u.length<.01: u=t.cross(Vector((1,0,0)))
+            u.normalize(); v=t.cross(u).normalized()
+            n=v if v.y>=0 else -v
+        else:
+            n=previous-t*previous.dot(t); n.normalize()
+        frames.append(n); previous=n
+    return frames
+
+def striped_cable(b,name,points,r=.03,tracer=True):
+    """Black power cable with a yellow tracer line along its top (G4 accent). Drops the tracer at far LOD."""
+    path=rounded_path(points,max(r*5,.10),lod_pick(b,4,2,1))
+    lean_tube(b,name,path,r,lod_pick(b,8,6,4),cable_black)
+    if tracer and b.lod!='far':
+        frames=_up_frames(path)
+        stripe=[tuple(Vector(p)+n*r*.82) for p,n in zip(path,frames)]
+        lean_tube(b,name+'_tracer',stripe,r*.3,lod_pick(b,5,4,3),safety_yellow)
+
+def hazard_band(b,name,center,axis,r,width,count=6):
+    """Alternating yellow and black rings round a post, guard or drum (G4 accent)."""
+    c=Vector(center); a_=AXES[axis]; step=width/count
+    for i in range(count if b.lod!='far' else 2):
+        s0=-width/2+step*(i+.5) if b.lod!='far' else -width/4+width/2*i
+        b.cyl(name,tuple(c+a_*s0),r,step if b.lod!='far' else width/2,safety_yellow if i%2==0 else cable_black,axis=axis,n=lod_pick(b,12,8,6))
+
+def stack_light(b,name,base,lamps=('green','amber','red'),pole=.45):
+    """Signal tower: pole and stacked emissive lamps (G4/G5 accent)."""
+    x,y,z=base; colours={'green':beacon_green,'amber':beacon_amber,'red':beacon_red,'teal':led_teal}
+    b.cyl(name+'_pole',(x,y+pole/2,z),.018,pole,iron,n=6)
+    for i,lamp in enumerate(lamps):
+        b.cyl(name+'_lamp',(x,y+pole+.045+i*.085,z),.045,.075,colours[lamp],n=lod_pick(b,12,8,6))
 
 # ---------------------------------------------------------------- contract and export
 _DIRECTION={'north':(0,-1),'east':(1,0),'south':(0,1),'west':(-1,0)}
