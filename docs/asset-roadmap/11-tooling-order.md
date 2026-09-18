@@ -120,7 +120,9 @@ Every candidate builds. The four burners are clean; the other 37 list what their
 - Paint share 8–25 %, burners two-toned with the paint on top (above).
 - The shell colour map is neutral grey; industries carry `paint_color`; chemistry is forest green (ΔE 45 from metallurgy, 33 under deuteranopia; against power's dark red it is 18 under deuteranopia, separated by lightness instead). Capture: `benchmarks/industry-paint-2026-09-18.jpg`.
 - Textures are stored once: `tools/dedupe_textures.py`, applied by `asset-promote` on install (models 264 → 61 MB, extracted pictures 217 → 26 MB). See `docs/asset-workflow/blender.md`.
-- Research and cost rules for generated catalog entries: `docs/asset-workflow/promotion-rules.md`. The promote mode that uses them is not written yet.
+- Research and cost rules for generated catalog entries: `docs/asset-workflow/promotion-rules.md`.
+- `tools/asset-promote --new` uses them: it generates a provisional prototype entry, routes the module by data (`scripts/module_routes.gd`: factory, model path, click-box height, prototype status and inspector text, so no game script is edited per module) and writes `docs/modules/<id>.md`. Power and retort factories only; the workshop factory has no route yet. Rehearsed end to end in a throwaway checkout where Burner G2 had never been installed: import, token, schema, catalog, port-height and `tests/generated_modules_test.gd` suites pass, and a failing test rolls everything back. Quantities are flat placeholders by owner ruling.
+- The two-tone burners are promoted (G1 unchanged byte for byte; G2–G4 replaced).
 
 ### Promotion state (2026-09-18)
 

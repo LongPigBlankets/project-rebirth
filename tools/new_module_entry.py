@@ -59,7 +59,7 @@ def construction_cost(candidate, metrics, goods):
         elif token == "Accent_CableBlack":
             add("wire" if level <= 3 else "electrical_components")
         elif token in ELECTRICAL:
-            add("electrical_components")
+            add("wire" if level <= 3 else "electrical_components")   # before TL4 a cabinet is a switchboard: wire, not electronics
     if any(port.get("transport_class") in PIPED_CLASSES for port in candidate.get("ports", [])):
         add("piping")
     if candidate.get("moving_groups"):
