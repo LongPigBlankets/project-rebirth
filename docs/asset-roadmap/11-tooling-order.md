@@ -113,3 +113,14 @@ Every candidate builds. The four burners are clean; the other 37 list what their
 - The three-cue rule: G1→G2 and G2→G3 change era and accent count; G3→G4 changes only the era (hero height 3.78 → 3.51 m, four accents on both). No burner step grows the hero by 25 %; G1 is the tallest rung because of its brick stack.
 - Display names do not follow `<Ladder> G<n> · <Type name>` yet (warning).
 - Industry paints on the shell map (normal / deuteranopia ΔE, luminance gap): metallurgy–chemistry 7.3 / 4.8 / 0.01 is far under the 25 and 0.08 targets; chemistry–power 23.9 / 18.7; manufacturing–power 26.7 / 19.8. Manufacturing measures 0.40 luminance against its 0.55–0.65 band and chemistry 0.32 against 0.42–0.52. This is the measurement document 03 section 3.4 asks for before the paint trials are decided.
+
+### Promotion state (2026-09-18)
+
+Burner G1–G4 were promoted with `tools/asset-promote` from the rebuilt, strict builds (kit port fittings, end-wall and windbox-inlet fixes); their catalog entries now carry `ladder`, `grade` and `tech_level`.
+
+| Group | Candidates | State | What promotion needs |
+| --- | --- | --- | --- |
+| Installed, same geometry as the builder | `injection_lance`, `electric_injection_lance`, `process_chamber_g2`–`g4`, `brick_retort`, `alloy_retort` (7) | in the catalog, the factory and `assets/`; built before the kit fittings | migrate the builder (own port collars out, runs end at `port_back()`), clear the 1–6 reported style problems each, set the family strict, preview with `--ladder`, promote |
+| Never installed | compressors G1–G4, rolling mill G1–G3, drawing & extrusion G1–G3, generators G2–G4, hydro turbine, high-power hydro turbine, five dams, machine works, assembly G1–G4, steam engine, steam turbine, supercritical turbine, two sCO₂ turbines (30) | spec and builder only | a catalog entry (costs, recipes, research) and a factory route first, which `asset-promote` will not invent; then the same migration |
+
+Only `assembly_g1`, `assembly_g2` and `drawing_extrusion_g3` have no style problems today; all three still miss a coverage range (Assembly bakes its paint).
