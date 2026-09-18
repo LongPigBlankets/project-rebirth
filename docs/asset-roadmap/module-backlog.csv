@@ -4,6 +4,7 @@ thermal,Burner,2,Forced draught,burner_g2,3,metallurgy,candidate-built-uncommitt
 thermal,Burner,3,Recuperative,burner_g3,4,metallurgy,candidate-built-uncommitted,3x3,as G2,none,P1,Stainless + accents
 thermal,Burner,4,Oxy-fuel,burner_g4,5,metallurgy,candidate-built-uncommitted,3x3,as G2 with oxygen_in N 1.05,none,P1,
 thermal,Heat Source (legacy),1,Octagonal soot vault,heat_source,2,metallurgy,installed,3x3,three heat outlets E/S/W 1.05; fuel N 0.8,none,P1,Retire or map to Burner G1 once burners promote
+thermal,Process Heat Recovery,1,Refractory heat manifold,,2,metallurgy,not-started,3x3,heat_in N 1.05; heat_out E/S/W 1.05 (the legacy Heat Source ports with the fuel chute swapped for a heat inlet),none,P2,Owner proposal 2026-09-18: connector from a Burner / Gas Turbine / Hydrogen Turbine / Heat Battery to up to three adjacent modules; see docs/design/buildings-and-modules.md
 thermal,Furnace,1,Basic blast furnace,furnace,2,metallurgy,installed,6x3 (legacy 3x3),air dock E 1.05,none (LiftAxis markers only),P2,Add Lift/Bell/Tap groups + batch-furnace phases
 thermal,Furnace,2,Electric arc furnace,,4,metallurgy,not-started,5x5?,own heat; carbon + electricity,Tilt/RoofSwing/Electrodes,P2,First metallurgy gate after burners
 thermal,Process Chamber,1,Steel-shell refractory vessel,process_chamber,2,metallurgy,installed,5x5,iron N 0.8; heat W 1.05; carbon N 1.2; air E 1.05; molten S 0.8,ChamberLid; ChamberHot,P1,Binary pose today; give it tilting-vessel phases or keep lid-only
