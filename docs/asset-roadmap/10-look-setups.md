@@ -65,6 +65,30 @@ Captured 2026-09-18 on both renderers, zero failures; sheets in `benchmarks/look
 
 Shortlist after this pass: **Bleached as the day base** with a real vitality mask (its barren behaviour spatial rather than global, and a browning term), **Hearth as the night and winter layer** at exposure ×1.3, **Overgrown promoted to the overcast preset**, Clean kept as the control. Values to change before the next capture: hearth `night_exposure` 1.6 → 1.3; bleached terrain saturation 0.75 → 0.65 plus browning; overgrown shadow tint halved at night.
 
+## 10.5b Second pass (owner feedback, 2026-09-18)
+
+Owner's read of the first sheets: **overgrown and hearth look best by day; night should be darker and bluer, lit by moonlight, with bright fires and glows.** That overrides the shortlist above (bleached drops to "the barren end of the vitality mask" and is no longer the day base), and it changes the structure: day and night are now separate grades that blend through dusk, instead of one grade with a night exposure multiplier.
+
+What was built (`tools/make_look_luts.py`, `tests/look_setups_capture.gd` second pass; sheets `benchmarks/looks/pass2-day.jpg` and `pass2-night.jpg`):
+
+| Piece | Values |
+| --- | --- |
+| Day candidates | `overgrown` and `hearth` unchanged, plus **`reclaimed`**, their blend: cube contrast .05, lift .01, chroma ×0.92 → 1.0, shadows (−.013, −.018) between teal and blue, highlights (+.011, +.028); sun ×0.92 toward `ffe2bd`, ambient ×1.12 toward `c3d5da`, fog 0.0007 toward `9fb3a8`, SSAO 1.0 / 1.45 / 1.3 / .3, terrain saturation .94, hearths ×1.3 |
+| Night cube `moonlight` | hue-aware: pixels that are warm **and lit** (OKLab hue 25°–95°, lightness above .35–.65) keep chroma ×1.08 and get warm highlights; everything else loses chroma (×0.60, more when dark, a Purkinje-style shift) and moves blue in shadows (−.006, −.040), mids (−.004, −.020) and highlights (−.004, −.014). Unlit brick and timber go blue-grey; fire-lit brick stays warm |
+| Night environment `moonlight` | exposure ×0.78 (the controller currently raises night exposure to 1.35; this lands near 1.05), ambient ×0.45 toward `3f5f9e`, moon ×1.5 toward `9fbcff`, fog 0.0009 toward `1c2c4a`, background toward `101a2e`, glow 1.5 / 1.4 / .18 / threshold .50 with screen blending, hearth lights ×3.0 with range ×2.0, emissive materials ×2.6, terrain saturation .80 |
+| Night environment `moonlight_soft` | the same cube with exposure ×0.92, ambient ×0.62, moon ×1.4, glow 1.4 / 1.35 / .16 / .55, hearths ×2.6 with range ×1.8, emissives ×2.4, saturation .84: the readable-strategy-game version |
+| Dusk | three blended cubes (`dusk_reclaimed_25/50/75`, OKLab blends of the day and night cubes) stepped by the controller's night factor, so the grade never pops; **darkening lags the colour shift** (`smoothstep(0.3, 1.0, night)`) so dusk keeps its sky glow and the dark arrives after sunset |
+
+What the second-pass sheets show:
+
+1. **The night now does what was asked.** Both moonlight variants read as blue moonlit dark with warm pools at the oven, kiln, furnace and campfire; the first-pass night beside them looks like a green afternoon. The soft variant keeps every module identifiable at 30 m and the settlement layout readable at 90 m; the dark variant is more atmospheric and loses the smaller modules at 90 m. For a strategy game the soft variant is the safer default, with the dark one as a "deep night" hour around midnight or a graphics option.
+2. **Fires are bright but few.** At 90 m the settlement at night is four warm points (oven, furnace, heat source door, campfire). The grade is ready; the content is not: lamps at TL3+, lit windows on the workshop and storage, the glowing casting bar and stack plumes lit from below are what will make twenty modules read as a living town. This is the strongest argument yet for the emissive and lamp work in documents 08 and 09.
+3. **By day the three candidates are close.** Overgrown is the haziest and greyest, hearth the most saturated, reclaimed sits between and keeps overgrown's contact shade; the differences are clearer in the near view than at 90 m. Since the owner likes both parents, `reclaimed` is the proposed single day look, with overgrown's fog promoted to the overcast weather preset as before.
+4. **17:00 is dark in all three.** That is the baseline sun curve (energy falls with `daylight^0.7`), not the grades; if golden hour should be a showcase the controller needs a flatter late-afternoon curve and a warmer, stronger low sun, which is a lighting-controller change rather than a cube.
+5. **Compatibility clips the glow.** Hearth pools bloom softly because the framebuffer is 8-bit; the same values on Forward+ would give real HDR bloom on the embers (document 09). The look was tuned on Compatibility as recommended; the Forward+ port follows its ambient retune.
+
+Implementation notes for the game (none of this is wired in yet; the captures apply it from the test script): `scripts/lighting_controller.gd` should lower rather than raise night exposure, carry a day preset and a night preset per look, blend their multipliers with the lagged night factor, swap the colour cube in five steps across dusk and dawn, scale hearth lights and emissive materials by the night factor, and keep the existing rules (fixed noon above 2×, freeze on pause).
+
 ## 10.6 How to decide
 
 1. Look at the sheets: one per setup (day strategy, day near, golden strategy, night near) and the vitality pair, on both renderers. Judge modules first (can you tell what each machine is and whether it is running), then the valley (does empty ground read as empty or as dead), then the mood.
