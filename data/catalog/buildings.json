@@ -569,23 +569,73 @@
   {
     "id": "burner_g4",
     "industry": "metallurgy",
+    "ladder": "burner",
+    "grade": 4,
+    "tech_level": 5,
+    "footprint": [
+      3,
+      3
+    ],
+    "ports": [
+      {
+        "id": "fuel_in",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
+      },
+      {
+        "id": "oxygen_in",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 1.05
+      },
+      {
+        "id": "heat_out",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "heat",
+        "height": 1.05
+      },
+      {
+        "id": "exhaust_out",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "exhaust",
+        "height": 3.2
+      }
+    ],
     "name": "Burner G4",
-    "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g4.glb",
     "color": "8e969c",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"steel": 25, "parts": 15, "brick": 10},
+    "construction_cost": {
+      "steel": 25,
+      "parts": 15,
+      "brick": 10
+    },
     "construction_hours": 48,
     "research": "weapons_repair",
-    "description": "Oxy-fuel burner: fuel gas burnt in oxygen instead of air, fed from a glass-guarded stainless oxygen skid with double block and bleed, through a water-cooled burner served by its own closed-loop cooling skid. With no nitrogen to heat, the flame runs hotter than any air burner and the flue carries about a quarter of the volume. North: fuel gas in at 45 cm, oxygen in at 1.05 m, flue out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 25 Steel, 15 Parts and 10 Brick. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
-    "ports": [
-      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
-      {"id": "oxygen_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 1.05},
-      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
-      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
-    ]
+    "description": "Oxy-fuel burner: fuel gas burnt in oxygen instead of air, fed from a glass-guarded stainless oxygen skid with double block and bleed, through a water-cooled burner served by its own closed-loop cooling skid. With no nitrogen to heat, the flame runs hotter than any air burner and the flue carries about a quarter of the volume. North: fuel gas in at 45 cm, oxygen in at 1.05 m, flue out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 25 Steel, 15 Parts and 10 Brick. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented."
   },
   {
     "id": "carbon_feeder",
