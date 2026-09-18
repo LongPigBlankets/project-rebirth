@@ -416,7 +416,6 @@ def g2_station(b):
     handrail(b,'Station_rail',rail,y,1.0,cable_black,post_spacing=1.1)
     b.beam('Step_rail',(s_['X1']-.02,y+1.0,s_['Z1']-.02),(-1.16,1.20,s_['Z1']-.02),.04,cable_black)
     b.beam('Step_rail_post',(-1.16,0,s_['Z1']-.02),(-1.16,1.20,s_['Z1']-.02),.045,cable_black)
-    fire_point(b,'Fire_point',(-1.95,y,2.55),'z',extinguishers=1)
     g2_computer(b)
 
 CPU=dict(X0=-3.45,X1=-2.75,ZB=1.55,ZF=2.20,HF=.76,HT=1.00,ZT=1.90)
@@ -642,8 +641,6 @@ def g2_water(b):
 
 def g2_accents(b):
     g=G2
-    # Signal-red fire point on the aisle (compressor discharge-line fires), visible from the south-west.
-    # The fire point stands on the operator station (g2_station).
     # Jib crane over the cylinders with a yellow hook (valve and cover lifts).
     cx,cz=1.00,-2.45
     box(b,'Crane_base',cx-.30,cx+.30,0,.10,cz-.30,cz+.30,concrete)
@@ -712,7 +709,7 @@ def compressor_g2(b):
     # Surface budget: soot into black, concrete footings into stone (violet and two LED colours for the computer unit).
     recolor(b,('',),cable_black,only=dark); recolor(b,('',),refractory,only=concrete)
     bpy.context.view_layer.update(); check_g2(b,pin,cross,out)
-    clear(b,[('Station_deck','Motor_frame'),('Station_deck','Belt_guard_post'),('Computer_cabinet','Junction_box'),('Computer_cabinet','Station_rail_post'),('Computer_cabinet','Fire_point_post'),('Fire_point_post','Station_rail_post'),
+    clear(b,[('Station_deck','Motor_frame'),('Station_deck','Belt_guard_post'),('Computer_cabinet','Junction_box'),('Computer_cabinet','Station_rail_post'),
              ('Station_step','Supply')],.01)
     check_electrics_inboard(b,('Junction_',),('Cable','Porcelain_cleat','Trench_cover'))
     drop(b,medium=('Jacket_boss','Stop_valve_handwheel','Reducing_valve_handwheel','Supply_valve_handwheel','Unloader_pilot','Oil_feed','Line_gauge',

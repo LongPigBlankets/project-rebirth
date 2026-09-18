@@ -480,7 +480,6 @@ def g2_static(b):
     column(b,'Recorder_post',-3.86,-2.25,.08,1.20,.08,iron)
     plate(b,'Pyrometer_recorder',(-3.86,1.42,-2.25),(.42,.48,.20),cabinet_grey)
     gauge(b,'Recorder_dial',(-3.86,1.46,-2.37),'-z',.12,.04,iron,face=refractory)
-    fire_point(b,'Fire_point',(-4.35,.08,4.40),'z',1)
 
 def process_chamber_g2(b):
     moving(b,'Tilt',(0,G2_TY,0),lambda: g2_body(b))

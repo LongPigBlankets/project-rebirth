@@ -338,25 +338,8 @@ def stack_light(b,name,base,lamps=('green','amber','red'),pole=.45):
     for i,lamp in enumerate(lamps):
         b.cyl(name+'_lamp',(x,y+pole+.045+i*.085,z),.045,.075,colours[lamp],n=lod_pick(b,12,8,6))
 
-def fire_point(b,name,base,facing='z',extinguishers=1):
-    """Small, recognisable fire point (TL3+ accent): steel post, red sign plate and wall-bracket extinguishers.
-
-    base is the post foot (Godot metres); facing is the axis the sign faces ('x', '-x', 'z' or '-z')."""
-    x,y,z=base; sign=-1 if facing.startswith('-') else 1; ax=facing[-1]
-    out=Vector((sign,0,0)) if ax=='x' else Vector((0,0,sign)); side=Vector((0,0,1)) if ax=='x' else Vector((1,0,0))
-    b.box(name+'_post',(x,y+.60,z),(.06,1.20,.06),iron,bevel=.005)
-    plate_size=(.03,.24,.34) if ax=='x' else (.34,.24,.03)
-    c=Vector((x,y+1.08,z))+out*.05; b.box(name+'_sign',tuple(c),plate_size,signal_red,bevel=.004)
-    if b.lod=='near':
-        bar=(.035,.06,.20) if ax=='x' else (.20,.06,.035)
-        b.box(name+'_sign_bar',tuple(c+out*.02),bar,cabinet_grey,bevel=.002)
-    for i in range(extinguishers):
-        e=Vector((x,y,z))+out*.14+side*(i-(extinguishers-1)/2)*.22
-        b.cyl(name+'_extinguisher',(e.x,y+.52,e.z),.075,.46,signal_red,n=lod_pick(b,12,8,6))
-        b.cyl(name+'_extinguisher_shoulder',(e.x,y+.78,e.z),.055,.06,signal_red,n=lod_pick(b,10,8,6))
-        if b.lod!='far':
-            b.cyl(name+'_extinguisher_valve',(e.x,y+.84,e.z),.028,.07,cable_black,n=6)
-            b.box(name+'_extinguisher_bracket',(e.x-out.x*.08,y+.62,e.z-out.z*.08),(.16 if ax=='z' else .03,.04,.03 if ax=='z' else .16),iron,bevel=.003)
+# There is no fire point helper: fire suppression will be its own amenity module (owner, 2026-09-18), so modules
+# carry no fire signs or extinguishers. Signal red is left for real TL4 pressure vessels and receivers.
 
 # ---------------------------------------------------------------- port fittings
 # One port language for every module (docs/asset-roadmap/08-ports-and-enclosures.md section 8.3): the class

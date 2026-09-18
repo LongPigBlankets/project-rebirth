@@ -55,7 +55,7 @@ Rules:
 - Body luminance for any building, mean over its silhouette at the strategy camera, in 0.15–0.55 and at least 0.10 away from the surrounding ground mean; the boiler and the all-black machines fail this today and get a lighter riveted-iron value or visible brick piers.
 - Silver (`Shared_SatinSteel`, `Shared_Stainless`) is a TL5 material and a chimney material only; the G1 condenser and coolant tank move to painted steel with the chemistry accent band, which also fixes their mutual similarity.
 - Emissives (ember, hot bath, beacons, LEDs) are the only surfaces allowed above luminance 0.8, so "hot" and "on" remain unmistakable.
-- Red stays rare (fire points, real pressure vessels at TL4) as the grade language says; the power trial (dark red paint) must be dark enough not to read as a safety colour.
+- Red stays rare (real pressure vessels at TL4; fire points were removed on 2026-09-18) as the grade language says; the power trial (dark red paint) must be dark enough not to read as a safety colour.
 
 ## 3.5 Shape rules: one archetype and one signature per role
 

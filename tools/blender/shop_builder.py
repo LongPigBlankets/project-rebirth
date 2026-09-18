@@ -914,7 +914,7 @@ def assembly_g2(b):
     if b.lod!='far': b.box('Engine_head',(.60,1.71,1.80),(.52,.10,.48),iron,bevel=0)
     for i in range(lod_pick(b,4,2,1)):
         b.cyl('Cart_wheel',(3.78+i*.12,.47,1.15),.35,.10,iron,axis='x',n=lod_pick(b,14,10,8))
-    # Benches with jigs, marking-out table, racks, crate, fire point.
+    # Benches with jigs, marking-out table, racks, crate.
     g2_bench(b,'Fitting_bench',5.12,1.20,2.0,True,vices=2)
     g2_bench(b,'Fitting_bench',4.00,2.65,2.0,False,vices=2)
     g2_bench(b,'Jig_bench',1.30,-2.55,2.0,False,vices=1,jig=True)
@@ -928,7 +928,6 @@ def assembly_g2(b):
         if b.lod!='far':
             for i in range(lod_pick(b,3,2,0)): b.box('Parts_bin',(-4.60+i*.5,y+.12,-2.60),(.40,.22,.42),wood,tint=.8,bevel=0)
     b.box('Crate',(1.85,G2_FLOOR+.23,2.60),(.50,.46,.50),wood,tint=.9)
-    fire_point(b,'Fire_point',(-1.35,G2_FLOOR,3.45),facing='z')
     check_g2(b,hook_y)
 
 def check_g2(b,hook_y):
