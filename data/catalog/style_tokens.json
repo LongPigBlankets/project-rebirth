@@ -70,7 +70,7 @@
   "metal_polish": {"roughness_max": 0.32, "metallic_specular": 0.9},
   "ports": {
     "_comment":       "Per transport class: pad and band colour (sRGB hex, the values industrial_view.gd used), proposed respaced colour awaiting the owner (doc 08 section 8.7), fitting archetype for candidate_kit.port_fitting(), allowed docking heights in metres (first is the class tier; others are declared exceptions), and the fitting size.",
-    "heat":           {"color": "ed9753", "fitting": "square_throat", "heights": [1.05], "aperture_m": 1.1, "direction_cue": "glow_out_dark_in"},
+    "heat":           {"color": "ed9753", "fitting": "square_throat", "heights": [1.05], "aperture_m": 1.1, "direction_cue": "glow_out_dark_in", "note": "owner 2026-09-18: heat pipes are orange, including the buried pipes and branches of Process Heat Recovery; never red"},
     "hot_water":      {"color": "edaa72", "fitting": "flange", "heights": [1.05], "radius_m": 0.067, "direction_cue": "spigot_socket", "proposed_color": "e8894a"},
     "steam":          {"color": "dce9ec", "fitting": "flange_lagged", "heights": [3.08], "radius_m": 0.105, "direction_cue": "spigot_socket", "proposed_color": "eef4f6"},
     "gas":            {"color": "d8ba86", "fitting": "flange", "heights": [0.45, 1.05], "radius_m": 0.084, "direction_cue": "spigot_socket", "height_notes": {"1.05": "process gas at machine height: oxygen, supercritical CO2"}},
@@ -82,7 +82,7 @@
     "palletized":     {"color": "b3c4cb", "fitting": "roller_end", "heights": [0.8], "width_m": 0.8, "direction_cue": "painted_roller_out_stop_bar_in", "proposed_color": "9fb0b8"},
     "hot_cast_steel": {"color": "cc9368", "fitting": "roller_end", "heights": [0.8], "width_m": 0.8, "direction_cue": "painted_roller_out_stop_bar_in"},
     "molten_steel":   {"color": "ffbd6a", "fitting": "launder", "heights": [0.8], "width_m": 0.4, "direction_cue": "spout_out_basin_in"},
-    "mechanical":     {"color": "c5a367", "fitting": "half_coupling", "heights": [1.05, 2.4], "radius_m": 0.21, "direction_cue": "none_two_way", "proposed_color": "9c7a4a", "height_notes": {"2.4": "high-speed turbogenerator line"}},
+    "mechanical":     {"color": "c5a367", "fitting": "half_coupling", "heights": [1.05, 2.4], "radius_m": 0.21, "direction_cue": "none_two_way", "proposed_color": "b8322a", "proposed_color_note": "owner 2026-09-18: red is the colour of mechanical transmission (this replaces the bronze proposal of doc 08); the exact red is still to be chosen against Accent_SignalRed and the power industry paint", "height_notes": {"2.4": "high-speed turbogenerator line"}},
     "electricity":    {"color": "f1d966", "fitting": "none_inboard_box", "heights": [1.05], "direction_cue": "network_view_only"},
     "water_head":     {"color": "3f8fb0", "fitting": "penstock_thimble", "heights": [1.05], "radius_m": 0.2, "direction_cue": "spigot_socket", "status": "proposed (dam)"}
   },
