@@ -1,0 +1,222 @@
+{
+  "family": "mechanical_power",
+  "modules": [
+    {
+      "id": "ventilation_g2",
+      "name": "Ventilation G2 · Electric fan set",
+      "family": "mechanical_power",
+      "ladder": "ventilation",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "metallurgy",
+      "kind": "module",
+      "role": "Supplies draught air to the module docked on its west face (Furnace air inlet, Process Chamber air inlet, Burner air inlet) and pulls fume off the hoods of the compound it stands in, handing it north to an Exhaust Tower. It is the module that turns an open hearth shed into a workable hall: without it the Smelter compound (Furnace + Process Chamber + Ventilation + Exhaust + Casting Mould) will not run, and the Kiln, Gas Works and drying recipes list it too.",
+      "real_world": "A post-war packaged fan station of about 1955-1975: a backward-curved centrifugal supply fan with an inlet cone and adjustable inlet vanes, and a separate induced-draught fan for the fume side, both direct-coupled to squirrel-cage motors on one fabricated steel skid. References: Buffalo Forge, 'Fan Engineering' (Jorgensen), scroll and inlet-vane proportions; Davidson & Co. of Belfast 'Sirocco' industrial fan catalogues; AMCA 201 'Fans and Systems' for the inlet box and discharge duct rules.",
+      "efficiency_story": "G1 is a paddle fan on a line shaft: flat blades in a sheet box, most of the shaft power spent stirring air that leaks back past the rotor, and it will not pull against a hood at all. G2 gives the air a proper scroll and a backward-curved impeller with an inlet cone sealed to the shroud, so the same volume goes against several times the static pressure for about half the shaft power, and the second, induced-draught fan holds the hoods below atmospheric pressure so fume leaves through the duct instead of the doorway. Inlet vanes let one machine follow the furnace's demand instead of being throttled by a damper, which is where the rest of the saving comes from.",
+      "footprint": [3, 3],
+      "height_max": 6.8,
+      "ports": [
+        {"id": "air", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "air", "height": 1.05, "carries": ["air_gas"]},
+        {"id": "exhaust", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["new:flue_gas"]}
+      ],
+      "hero": "The supply fan: a fabricated scroll casing 1.9 m across the volute and 0.75 m wide on a steel skid in the south-west quarter, cut-off and discharge turned so the volute spiral faces the south-west camera, its painted upper half standing 1.2-3.1 m.",
+      "tall_element": "The fume riser: a 0.8 m lagged round duct leaving the induced-draught fan, rising on the north-east corner through a bellows joint to the north port mouth at 3.2 m and on to a rain hood at 6.8 m.",
+      "components": [
+        {"name": "Skid and plinth", "function": "carries both fan sets on one level, drains wash-down away from the drives", "form": "concrete raft 5.6 x 5.6 x 0.3 m with a 0.15 m fall to a south gully, and two rolled-channel skids 0.3 m deep on anti-vibration pads", "materials": ["concrete", "iron"], "place": "whole footprint less a 0.2 m margin, skids on the south-west and north-east diagonals"},
+        {"name": "Supply fan casing", "function": "the volute that turns impeller velocity into the static pressure the furnace tuyeres need; the painted shell of the module", "form": "welded scroll 1.9 m outer diameter, 0.75 m wide, expanding cut-off, bolted split on the horizontal centreline, discharge flange 0.6 x 0.45 m facing west", "materials": ["blue", "iron"], "place": "south-west quarter, shaft centreline at 2.1 m, casing 1.2-3.1 m", "connects_to": ["Supply fan impeller", "Air discharge duct"]},
+        {"name": "Supply fan impeller", "function": "moves the air; twelve backward-curved blades between a back plate and a spun shroud", "form": "1.25 m diameter rotor, 0.3 m blade width, on a 90 mm shaft in two plummer blocks either side of the casing", "materials": ["iron"], "place": "inside the supply casing, axis east-west at 2.1 m"},
+        {"name": "Inlet box, cone and vanes", "function": "seals the impeller eye and meters the air without throttling it", "form": "0.9 m inlet cone into a bolted inlet box with eight radial vanes on a common ring, lever and quadrant at 1.35 m with a scale plate", "materials": ["iron"], "place": "east face of the supply casing, 1.5-2.7 m", "connects_to": ["Intake filter house", "Supply fan impeller"]},
+        {"name": "Intake filter house", "function": "takes ambient air in from the open, not from a port, and keeps grit out of the impeller", "form": "sheet-steel box 1.8 x 1.0 x 2.2 m with two banks of washable panel filters behind angled weather louvres facing south, a hinged access door and a magnehelic-style dirt gauge at 1.4 m", "materials": ["iron"], "place": "south edge, centred on tile [1,2], 0.8-3.0 m, louvres facing south", "connects_to": ["Inlet box, cone and vanes"]},
+        {"name": "Supply fan motor and coupling guard", "function": "drives the supply fan; the electrical cue of the level sits here", "form": "0.5 m ribbed TEFC motor on slide rails, a pin-and-bush coupling inside a perforated guard 0.5 m long carrying a hazard band, a black cable in a galvanised tray from a yellow push-button station at 1.3 m", "materials": ["iron", "safety_yellow", "cable_black"], "place": "east of the supply casing on the same skid, motor centre 2.1 m; push-button station on the south face of the skid pedestal"},
+        {"name": "Air discharge duct", "function": "takes the supply air to the west port at the class height", "form": "0.6 m round duct with a flexible canvas connector at the fan, one 90-degree bend on turning vanes, a light-blue identification band before the flange, ending in a duct flange centred on the west edge at 1.05 m", "materials": ["iron", "AirBand"], "place": "from the supply casing west to the middle of the west edge, axis dropping from 2.1 m to 1.05 m", "connects_to": ["Supply fan casing", "air"]},
+        {"name": "Extraction canopy", "function": "collects fume from the hot module standing on the east, the source of everything the exhaust port carries", "form": "sheet canopy 2.4 x 1.4 m with a 25-degree slope and a drip lip, hung on four rods from the frame with its open mouth 3.6 m over the east edge, one balancing damper in its throat", "materials": ["iron"], "place": "east edge, mouth at 3.6 m overhanging tile [2,1]", "connects_to": ["Induced-draught fan"]},
+        {"name": "Induced-draught fan", "function": "holds the canopy below atmospheric pressure and pushes the fume up the riser", "form": "radial-bladed scroll 1.3 m across, 0.45 m wide, lagged, direct-coupled to a 0.45 m motor, both on a plinth with a drain plug at the scroll bottom", "materials": ["iron", "Lagging"], "place": "north-east quarter, shaft centreline at 1.8 m, casing 1.1-2.4 m", "connects_to": ["Extraction canopy", "Fume riser"]},
+        {"name": "Fume riser", "function": "carries fume to the north exhaust port and vents to the open above it when nothing is docked", "form": "0.8 m round lagged duct, bellows expansion joint at 2.8 m, a bolted branch flange at the north port mouth at 3.2 m, continuing to a conical rain hood at 6.8 m with three stay wires to the frame", "materials": ["iron", "Lagging"], "place": "north-east corner, rising over tile [1,0] and [2,0]", "connects_to": ["Induced-draught fan", "exhaust"]},
+        {"name": "Draught gauge board", "function": "shows canopy depression and fan static, the two numbers that say the station is working", "form": "steel board 0.7 x 0.9 m at 1.45 m with two inclined-tube gauges and copper impulse lines to the canopy throat and the supply discharge", "materials": ["iron", "copper"], "place": "south face of the north-east plinth, facing south-west"},
+        {"name": "Starter cabinet and stack light", "function": "the local control point for both drives", "form": "grey floor-standing cabinet 0.8 x 0.5 x 1.9 m with a door interlock handle, black cables leaving through a gland plate into the tray, a two-lamp stack light on a 0.6 m post on its top", "materials": ["cabinet_grey", "cable_black", "beacon_green", "beacon_amber"], "place": "south-east corner, against the skid, facing south-west"},
+        {"name": "Access platform and stair", "function": "reach to the inlet vane lever, the canopy damper and the riser bellows", "form": "open-grid platform 2.8 x 0.9 m at 2.6 m with a yellow handrail and kick plate, and a straight stair at 45 degrees from the south-east corner", "materials": ["iron", "safety_yellow"], "place": "north side of the skid, platform over tiles [1,0]-[2,0], stair down to the south-east"}
+      ],
+      "circuits": [
+        "Ambient air -> Intake filter house (south louvres, no port) -> Inlet box, cone and vanes -> Supply fan impeller -> Supply fan casing -> Air discharge duct -> air (west, 1.05 m duct flange). Docks the Basic Furnace air inlet (east, 1.05 m) or a Burner air_in, and the Process Chamber air inlet, all on the air class at 1.05 m.",
+        "Fume from the docked hot module -> Extraction canopy (east, 3.6 m, no port: the canopy reaches over the neighbour) -> Induced-draught fan -> Fume riser -> exhaust (north, 3.2 m duct flange) into an Exhaust Tower or Exhaust Chimneys exhaust_in (south, 3.2 m); above the branch the riser carries on to its own rain hood so a station with nothing docked still terminates properly."
+      ],
+      "paint": {"painted": "the upper half of the supply fan scroll and its bolted split flange, the highest large surface facing both cameras", "plain": "skid, filter house, ducts, induced-draught casing, riser lagging, platform and cabinet stay steel, galvanised and grey"},
+      "accents": [
+        "safety_yellow: the coupling guard hazard band and the push-button station by the supply motor (the drive, 2.6 m clear of the west air port), and the platform handrail and kick plate on the north side",
+        "cable_black: the tray run from the starter cabinet to both motors, on cleats down the south-east skid leg",
+        "beacon_green / beacon_amber: the two-lamp stack light on the starter cabinet"
+      ],
+      "moving_groups": [
+        {"name": "SupplyRotor", "pivot": "supply fan shaft, east-west at 2.1 m in the two plummer blocks", "motion": "spins at speed when running; the coupling and its guard slots show the blur through the perforations"},
+        {"name": "InletVaneRing", "pivot": "vane ring around the inlet cone, axis east-west at 2.1 m", "motion": "the eight vanes swing together from open to nearly shut as demand falls, the quadrant lever moving down its scale"},
+        {"name": "ExhaustRotor", "pivot": "induced-draught fan shaft, east-west at 1.8 m", "motion": "spins whenever the canopy is serving a hot neighbour"},
+        {"name": "CanopyDamper", "pivot": "damper spindle in the canopy throat", "motion": "quarter-turns shut when the exhaust path is blocked"}
+      ],
+      "state_cues": {
+        "idle": "both rotors still, inlet vanes shut, stack light green only, gauge needles at zero",
+        "running": "both rotors turning, vanes open to their setting, a faint heat shimmer at the riser hood, amber lamp lit on the stack light, gauge needles off their stops",
+        "blocked": "exhaust rotor stopped and the canopy damper shut, fume curling out from under the canopy lip, amber lamp flashing"
+      },
+      "differs_from_previous": [
+        "hero scale: the fan grows from a 0.9 m paddle rotor in a sheet box to a 1.9 m scroll casing with a 1.25 m backward-curved impeller, and the module gains a whole second fan for the fume side",
+        "material era moves from TL2 brick pier, cast iron and a leather belt drive to TL4 fabricated painted steel with two direct-coupled motors, galvanised cable tray and a grey starter cabinet",
+        "accent count goes from one brass oiler group to three accent families: safety yellow on the guard, rail and push-button station, black cable in tray, and a stack light"
+      ],
+      "capital_components": ["motor", "frame", "sheet", "piping", "moving_parts", "electrical_components"],
+      "slot_form": "",
+      "open_questions": [
+        "The extraction canopy overhangs the neighbouring tile at 3.6 m. If modules must stay strictly inside their own footprint, the canopy has to shrink to a hood on the module's own east face and the fume capture becomes a text claim rather than something the player sees.",
+        "Should Ventilation G2 be metallurgy paint, or should it follow the industry of whatever it docks with? It serves the Gas Works and the drying recipes as often as it serves a furnace."
+      ]
+    },
+    {
+      "id": "ventilation_g3",
+      "name": "Ventilation G3 · Vacuum pump set",
+      "family": "mechanical_power",
+      "ladder": "ventilation",
+      "grade": 3,
+      "tech_level": 5,
+      "industry": "metallurgy",
+      "kind": "module",
+      "role": "Does everything G2 does — supply air west, fume north — and adds the capability that nothing else in the game provides: rough and medium vacuum. It is the gate on the vacuum recipes (Sealed Vacuum Vessel process chamber, vacuum brazing in Joining G4, Kroll titanium, hydrogen reduction of molybdenum and tungsten, incandescent Lighting G3, coated Optics G2-G3, valve radios, X-ray tubes, the vacuum column and the semiconductor chain), which check for a G3 Ventilation in the compound rather than for a connection.",
+      "real_world": "A late-1990s packaged rough-vacuum skid: a two-stage liquid-ring pump with a Roots blower as booster, a seal-liquid separator and a plate cooler, all on one stainless-clad frame. References: Nash Engineering CL-series liquid-ring pump and separator arrangement drawings; Leybold 'Fundamentals of Vacuum Technology', Roots-plus-backing-pump staging and pump-down curves; Edwards / Busch packaged vacuum-system layouts for coating plant.",
+      "efficiency_story": "G2 can only move air that is already at atmospheric pressure; it will pull a hood down a few hundred pascals and no further. The liquid-ring pump seals its rotor with a ring of water thrown out by rotation, so the clearances never need to be tight, and it will take a vessel down to around 3 kPa on its own; the Roots booster sitting on top of it sweeps a large volume at low pressure and drops the set to a few tens of pascals without touching the sealing water. Because the pump is isothermal it tolerates wet, dusty and corrosive loads that would ruin a dry pump, which is why the same skid also does the shop's ordinary ventilation duty at a lower shaft power than G2's two fans.",
+      "footprint": [3, 3],
+      "height_max": 7.6,
+      "ports": [
+        {"id": "air", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "air", "height": 1.05, "carries": ["air_gas"]},
+        {"id": "exhaust", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["new:flue_gas"]}
+      ],
+      "hero": "The pump stack in the middle of the skid: a 1.1 m Roots booster sitting on a 1.6 m long liquid-ring pump body, both in machined light casing grey with a glass-panelled coupling guard between them and their drive motor, the stack 0.7-2.9 m and turned so the booster's lobed end cover faces the south-west camera.",
+      "tall_element": "The separator column: a 0.9 m diameter stainless vessel on the north-east, top dome at 4.4 m, carrying the discharge silencer and the riser that reaches the north exhaust port at 3.2 m and vents at 7.6 m.",
+      "components": [
+        {"name": "Skid and drip tray", "function": "one drained base for a wet machine, so sealing water never reaches the floor", "form": "stainless-lined drip tray 5.4 x 5.4 x 0.2 m on a concrete raft, with a 0.1 m kerb and a drain boss in the south-east corner", "materials": ["concrete", "stainless"], "place": "whole footprint less a 0.3 m margin"},
+        {"name": "Liquid-ring pump", "function": "the backing pump; the sealing water ring that does the compressing is what makes the set tolerant of dirty gas", "form": "cast body 1.6 m long, 0.8 m across, with a cone port plate at each end, sight glass on the seal-water inlet, drain valve underneath", "materials": ["CasingGrey", "stainless"], "place": "centre of the skid, axis east-west, 0.7-1.5 m", "connects_to": ["Roots booster", "Separator column", "Seal-water cooler"]},
+        {"name": "Roots booster", "function": "sweeps the large volume at low pressure that takes the set from rough to medium vacuum", "form": "two-lobe blower 1.1 m long with a machined end cover showing the timing-gear housing, mounted on a spool piece over the pump, bypass valve with a spring-loaded plate on the side", "materials": ["CasingGrey"], "place": "centred over the liquid-ring pump, axis east-west, 1.7-2.9 m", "connects_to": ["Suction manifold", "Liquid-ring pump"]},
+        {"name": "Drive motor and glass coupling guard", "function": "one motor drives the pump through a flexible coupling, a second, smaller one drives the booster", "form": "0.55 m and 0.35 m smooth-cased motors on machined pads; couplings inside a hinged guard with a toughened glass panel 0.5 x 0.35 m each; a teal status strip runs along the guard top", "materials": ["CasingGrey", "glass", "led_teal"], "place": "east end of the skid, motor shafts at 1.1 m and 2.3 m"},
+        {"name": "Suction manifold", "function": "the vacuum header the process draws through; the module's real product, taken by the recipe and not by a port", "form": "0.35 m stainless header along the west side from 1.2 m to 2.4 m, four blanked branch flanges with butterfly isolation valves, a Pirani and a capsule gauge on a bracket at 1.5 m", "materials": ["stainless"], "place": "west side of the skid, running north-south 0.9 m inside the west edge", "connects_to": ["Roots booster", "Knock-out pot"]},
+        {"name": "Knock-out pot", "function": "catches condensate and carry-over before it reaches the booster", "form": "0.45 m diameter stainless pot 0.9 m tall with a level glass and a bottom drain to the tray", "materials": ["stainless", "glass"], "place": "north-west corner, 0.3-1.2 m", "connects_to": ["Suction manifold", "Liquid-ring pump"]},
+        {"name": "Separator column", "function": "separates sealing water from the discharged gas and returns it to the pump", "form": "0.9 m diameter vessel 3.0 m tall with a dished top, tangential inlet at 1.6 m, demister pad below the top dome, level glass down the south face, water return leg to the pump", "materials": ["stainless", "glass"], "place": "north-east quarter, 1.4-4.4 m", "connects_to": ["Liquid-ring pump", "Discharge silencer", "Seal-water cooler"]},
+        {"name": "Seal-water cooler", "function": "takes the heat of compression out of the recirculating seal water", "form": "gasketed plate heat exchanger 0.7 x 0.35 x 1.1 m on a stand, with a small canned circulating pump and a dial thermometer at 1.2 m", "materials": ["stainless"], "place": "east side under the separator, 0.5-1.6 m", "connects_to": ["Separator column", "Liquid-ring pump"]},
+        {"name": "Discharge silencer and riser", "function": "takes the separated gas to the north exhaust port and vents above it", "form": "0.6 m absorptive silencer 1.4 m long on the separator top, then a 0.6 m stainless riser with a bellows joint, a branch flange at the north port mouth at 3.2 m, continuing to a bird-screened cowl at 7.6 m", "materials": ["stainless"], "place": "north-east, silencer 4.4-5.8 m, riser over tiles [1,0] and [2,0]", "connects_to": ["Separator column", "exhaust"]},
+        {"name": "Supply air blower", "function": "keeps the drop-in air duty of the ladder: a small high-efficiency mixed-flow blower for the west port", "form": "0.75 m mixed-flow blower in a light casing, direct-driven, on the south-west corner of the skid, with a short filter cassette on its intake facing south", "materials": ["CasingGrey"], "place": "south-west quarter, axis east-west at 1.3 m, 0.9-1.7 m", "connects_to": ["Air discharge duct"]},
+        {"name": "Air discharge duct", "function": "takes supply air to the west port at the class height", "form": "0.5 m stainless duct, one swept bend, identification band before the flange, duct flange centred on the west edge at 1.05 m", "materials": ["stainless", "AirBand"], "place": "from the blower west to the middle of the west edge, 1.3 m down to 1.05 m", "connects_to": ["Supply air blower", "air"]},
+        {"name": "Control cabinet", "function": "the local control point; its screen reads the two gauges and the pump-down curve", "form": "light-grey cabinet 0.9 x 0.4 x 2.0 m with a flush panel, a teal strip down its right stile, cables leaving downwards into a floor trunk", "materials": ["CasingGrey", "led_teal", "cable_black"], "place": "south-east corner, facing south-west"},
+        {"name": "Guard rail and stair", "function": "reach to the separator level glass, the bypass valve and the gauge bracket", "form": "platform 2.6 x 0.8 m at 2.2 m with a stainless post-and-glass-infill rail, and a stair from the south-east; a yellow hatched strip only on the stair nosings", "materials": ["stainless", "glass", "safety_yellow"], "place": "north side of the skid; stair down to the south-east corner"},
+        {"name": "Vacuum status beacon", "function": "tells the player from a distance whether vacuum is held", "form": "a 0.25 m teal LED ring on a 0.5 m post on the separator's access bracket", "materials": ["led_teal"], "place": "north-east, at 4.6 m on the separator"}
+      ],
+      "circuits": [
+        "Process vessels in the compound -> Suction manifold branch valves (no port: the vacuum service is a capability the recipe checks for, not a connection) -> Knock-out pot -> Roots booster -> Liquid-ring pump -> Separator column -> Discharge silencer and riser -> exhaust (north, 3.2 m duct flange) into an Exhaust Tower exhaust_in (south, 3.2 m); the riser vents at its own cowl above the branch when nothing is docked.",
+        "Ambient air -> filter cassette on the Supply air blower (south face, no port) -> Supply air blower -> Air discharge duct -> air (west, 1.05 m duct flange), docking a Furnace, Burner or Process Chamber air inlet at 1.05 m exactly as G2 does.",
+        "Sealing water: Separator column water leg -> Seal-water cooler -> canned pump -> Liquid-ring pump port plate, a closed loop inside the module with the make-up valve and level glass on the separator."
+      ],
+      "paint": {"painted": "nothing carries the industry paint", "plain": "machined casing grey, stainless vessels and ducts, glass guards", "none_reason": "the rung is a clean packaged skid whose identity is the machined casing and stainless vessel set; the only large flat surface high enough for paint is the separator dome, and a painted dome would hide the level glass and demister nozzle that make the vessel readable. The industry reads from the compound it stands in. If the owner wants the metallurgy tint present, the separator's top 0.9 m band is the place to put it."},
+      "accents": [
+        "led_teal: the status strip along the coupling guard, the strip down the control cabinet stile and the beacon ring on the separator at 4.6 m (the tall cue)",
+        "glass: the coupling guard panels, the separator and knock-out level glasses, and the rail infill",
+        "safety_yellow: hatched nosings on the stair treads only, 2.1 m clear of the west air port",
+        "cable_black: the short trunk run from the cabinet into the floor"
+      ],
+      "moving_groups": [
+        {"name": "BoosterRotors", "pivot": "two lobe shafts, east-west at 2.3 m in the booster body", "motion": "the two lobes counter-rotate, visible through the glass guard panel at the coupling end"},
+        {"name": "PumpRotor", "pivot": "liquid-ring pump shaft, east-west at 1.1 m", "motion": "turns steadily; the seal-water sight glass shows flow when it does"},
+        {"name": "BypassPlate", "pivot": "hinge on the booster bypass valve", "motion": "lifts against its spring while the set is still at high pressure, then drops shut as the vacuum deepens"},
+        {"name": "SupplyRotor", "pivot": "supply blower shaft, east-west at 1.3 m", "motion": "spins whenever the air port is serving a neighbour"}
+      ],
+      "state_cues": {
+        "idle": "all rotors still, bypass plate hanging shut, the teal strips dim, level glass full and flat",
+        "running": "lobes and rotors turning, seal-water glass showing flow, condensate drip at the knock-out drain, teal strips and beacon ring lit steady",
+        "blocked": "rotors stopped, bypass plate hanging open, the beacon ring pulsing and the level glass over-full"
+      },
+      "differs_from_previous": [
+        "hero scale: two big sheet fan scrolls (1.9 m and 1.3 m volutes) are replaced by one compact machined pump stack 1.6 m long, and a 3.0 m separator vessel appears where G2 had only ducting",
+        "material era moves from TL4 painted fabricated steel, galvanised tray and a grey starter cabinet to TL5 machined casing grey, stainless vessels, glass-panelled guards and a flush control cabinet",
+        "accent count changes from yellow-and-tray-cable to teal LED strips and glass, with yellow cut back to stair nosings only; the module also loses its blue paint entirely",
+        "the module gains a whole service that G2 does not have: a vacuum suction manifold with gauges on the west side, and the silhouette grows from a 6.8 m duct hood to a 7.6 m separator-and-silencer stack"
+      ],
+      "capital_components": ["compressor", "vessel", "motor", "moving_parts", "piping", "stainless", "electrical_components"],
+      "slot_form": "",
+      "open_questions": [
+        "Vacuum is modelled here as a capability checked in the compound, with no port. If the owner would rather it be a connection, the suction manifold becomes a gas-class port on the west edge and the air port has to move, which breaks the ladder's drop-in contract.",
+        "The rung carries no industry paint. Confirm that a TL5 packaged skid may be paint-free, or nominate the separator's top band as the painted surface.",
+        "Does G3 keep the air duty at G2's rate, or is the supply blower deliberately smaller so a compound that wants both large air and vacuum has to build two Ventilation modules?"
+      ]
+    },
+    {
+      "id": "cooling_g2",
+      "name": "Cooling G2 · Chemical cooling store",
+      "family": "mechanical_power",
+      "ladder": "cooling",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "metallurgy",
+      "kind": "module",
+      "role": "Takes hot castings from a Casting Mould on its north face and hands finished, handleable steel south on a conveyor. Where G1 simply lets the heat go, G2 controls the cooling rate: an oil or polymer quench for hardening, a still-air rack for parts that must not crack. It is what lets the Foundry compound (Burner + Casting Mould + Crusher + Cooling) make tool-grade and durable-alloy parts instead of merely solid ones.",
+      "real_world": "A post-war quench-and-temper bay of about 1950-1980: a rectangular quench tank with propeller agitators and a draft tube, a second polymer tank, a monorail hoist with a basket grab, a quenchant cooler, and a canopy hood over both tanks. References: ASM Handbook Vol. 4 'Heat Treating', quenchant selection and agitation practice; E. F. Houghton & Co. quench-oil system handbooks (tank sizing, oil-to-load ratio, cooler duty); Ipsen and Surface Combustion integral-quench line drawings.",
+      "efficiency_story": "G1 is a rack in the open: the casting loses heat where it likes, the surface scales, and anything thicker than a wrist cools too slowly to harden, so half of what the mould makes goes back as scrap or comes out soft. G2 puts the load into a stirred liquid whose heat capacity is thousands of times the air's, so the surface passes the nose of the transformation curve and the part hardens through; the agitators make the film boiling break evenly, which is what stops quench cracks; and because the quenchant is cooled and reused, the same charge of oil serves for years. The still-air rack beside the tanks keeps the slow path available for what must not be shocked, so one module covers both and nothing is scrapped for being quenched when it should not have been.",
+      "footprint": [3, 3],
+      "height_max": 5.6,
+      "ports": [
+        {"id": "casting", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "hot_cast_steel", "height": 0.8, "carries": ["hot_cast_steel"]},
+        {"id": "steel", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "steel_parts"]},
+        {"id": "coolant_in", "offset": [2, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["water"]}
+      ],
+      "hero": "The oil quench tank: a welded steel tank 2.4 x 1.6 m in plan and 1.8 m deep set in a concrete bund, its painted upper 0.6 m standing proud at 0.6-1.2 m, with the three agitator drives on a bridge across its top and the draft tube visible through the open end of the bund.",
+      "tall_element": "The canopy hood and its vent stack: a 2.6 x 2.0 m hood at 3.0 m over both tanks, gathering into a 0.5 m duct that rises on the east side to a mist-eliminator head at 5.6 m.",
+      "components": [
+        {"name": "Bund slab and kerb", "function": "holds the whole liquid charge if a tank ever fails, and drains wash-down away from the walkway", "form": "concrete slab 5.6 x 5.6 x 0.3 m with a 0.35 m kerb round the two tanks and a falls to a sump grating at the south-east", "materials": ["concrete"], "place": "whole footprint less a 0.2 m margin; kerb enclosing the western two thirds"},
+        {"name": "Oil quench tank", "function": "the fast-cooling bath; the painted body of the module", "form": "welded tank 2.4 x 1.6 x 1.8 m deep with a stiffened rim, an internal draft tube 0.9 m across, a foam-break weir along the south side and a bottom drain valve", "materials": ["blue", "iron"], "place": "west half, north-south long axis, rim at 1.2 m, base in the bund at -0.6 m", "connects_to": ["Agitator bridge", "Quenchant cooler", "Charge hoist"]},
+        {"name": "Agitator bridge", "function": "carries three propeller drives over the tank; even agitation is what stops quench cracks", "form": "steel bridge 1.8 m span at 1.5 m carrying three 0.3 m gearmotors, each with a 0.45 m propeller on a 1.2 m shaft down the draft tube, black cables on a common tray to the bridge end", "materials": ["iron", "cable_black"], "place": "across the oil tank, north-south at 1.5 m", "connects_to": ["Oil quench tank"]},
+        {"name": "Polymer quench tank", "function": "the slower water-based bath for alloys that oil would crack", "form": "stainless-lined tank 1.6 x 1.2 x 1.4 m deep with a refractometer sample cock at 1.0 m and a single side-entry agitator", "materials": ["stainless", "iron"], "place": "north-east of the oil tank, rim at 1.1 m", "connects_to": ["Charge hoist", "Quenchant cooler"]},
+        {"name": "Charge table", "function": "receives the hot casting from the north port and holds it while the grab takes it", "form": "heavy roller table 1.4 x 0.9 m at 0.8 m with water-cooled rails, a stop bar at its far end and scale trays underneath", "materials": ["iron"], "place": "north edge, centred on tile [1,0], deck at 0.8 m", "connects_to": ["casting", "Charge hoist"]},
+        {"name": "Charge hoist", "function": "lifts the load off the table, into a tank and out onto the drip rack; the module's one big motion", "form": "monorail beam 4.4 m long on two portal legs, a 1.0 t electric hoist trolley, and a basket grab 0.9 x 0.7 m on four chains, hook block travelling between 1.6 m and 3.4 m", "materials": ["iron", "safety_yellow"], "place": "beam running north-south at 3.4 m over the tank centres, legs on the west and east sides of tile [0,1] and [1,1]", "connects_to": ["Charge table", "Oil quench tank", "Polymer quench tank", "Drip and still-air rack"]},
+        {"name": "Drip and still-air rack", "function": "the slow path and the drain-off station in one: quenched loads drip here, unquenched ones simply cool", "form": "three tiers of grid shelving 1.8 x 0.8 m at 0.5 m, 1.1 m and 1.7 m over a sloped drip pan returning to the oil tank", "materials": ["iron"], "place": "east side, over tile [2,1], 0.3-1.9 m", "connects_to": ["Charge hoist", "Exit conveyor"]},
+        {"name": "Quenchant cooler", "function": "takes the heat the load gave up out of the oil, so the charge lasts and the bath stays in its temperature window", "form": "gasketed plate heat exchanger 0.9 x 0.4 x 1.2 m with two circulating pumps, dial thermometers on both sides at 1.3 m, and a light-blue banded water line to the south coolant flange", "materials": ["iron", "stainless", "AirBand"], "place": "south-east quarter, 0.4-1.6 m", "connects_to": ["coolant_in", "Oil quench tank", "Polymer quench tank"]},
+        {"name": "Canopy hood", "function": "collects the oil mist and steam the quench throws off; the reason the bay is habitable", "form": "sheet hood 2.6 x 2.0 m with a 30-degree slope and a drip gutter returning to the oil tank, hung on four rods, mouth at 3.0 m, one balancing damper in its throat", "materials": ["iron"], "place": "over both tanks, mouth at 3.0 m", "connects_to": ["Vent stack"]},
+        {"name": "Vent stack", "function": "takes the mist up and out through a mist eliminator, so nothing dangles and nothing rains back down", "form": "0.5 m duct rising on the east side from 3.4 m through a 0.7 m mesh mist-eliminator head to a cowl at 5.6 m, with a small induced-draught fan at 3.8 m and a drain leg to the gutter", "materials": ["iron"], "place": "east side of the hood, over tile [2,0], 3.4-5.6 m", "connects_to": ["Canopy hood"]},
+        {"name": "Exit conveyor", "function": "carries the cooled, drained load to the south port as palletized steel", "form": "roller conveyor 1.8 m long, 0.8 m wide, deck at 0.8 m, a painted roller at the port end, with a wire drip screen over the first 0.6 m", "materials": ["iron"], "place": "from the rack south to the middle of the south edge, deck at 0.8 m", "connects_to": ["Drip and still-air rack", "steel"]},
+        {"name": "Temperature panel and stack light", "function": "the bath temperatures and the load timer, the numbers the operator watches", "form": "steel panel 0.8 x 0.9 m at 1.5 m with three dial controllers and a chart recorder, and a three-lamp stack light on a 0.7 m post on its top", "materials": ["cabinet_grey", "cable_black", "beacon_green", "beacon_amber", "beacon_red"], "place": "south-west corner, facing south-west"},
+        {"name": "Tank guard rail and stair", "function": "keeps a walker out of a 1.8 m deep oil tank and gives access to the bridge", "form": "yellow post-and-rail with kick plate round the bund on the north and west, and a four-tread stair to a 1.2 x 0.8 m platform at 1.5 m by the agitator bridge", "materials": ["iron", "safety_yellow"], "place": "north and west of the bund; platform on the west side of the oil tank"}
+      ],
+      "circuits": [
+        "casting (north, 0.8 m roller end) -> Charge table -> Charge hoist grab -> Oil quench tank or Polymer quench tank (or straight to the rack for the slow path) -> Drip and still-air rack -> Exit conveyor -> steel (south, 0.8 m painted roller). Docks a Casting Mould casting out (south, 0.8 m hot_cast_steel) on the north and a conveyor or Dry Storage on the south.",
+        "coolant_in (south, 0.65 m liquid flange pair) -> Quenchant cooler water side -> back out through the same flange pair; the oil side is a closed loop, Oil quench tank -> circulating pump -> Quenchant cooler -> tank return spreader, with a branch to the Polymer quench tank. Docks a Coolant Valve coolant_out (north, 0.65 m) standing to the south.",
+        "Mist and steam: Oil quench tank and Polymer quench tank surface -> Canopy hood -> Vent stack fan -> mist-eliminator head -> open air at 5.6 m (no exhaust port; the condensate drains back to the hood gutter and into the oil tank)."
+      ],
+      "paint": {"painted": "the upper 0.6 m of the oil quench tank shell and its stiffened rim, plus the hood's sloping top face — the two largest surfaces the south-west and north-east cameras see above the bund", "plain": "bund, polymer tank, hoist portal, rack, cooler, ducting, conveyor and rails stay concrete, stainless and steel"},
+      "accents": [
+        "safety_yellow: the bund guard rail and kick plate on the north and west, the stair nosings, and hazard stripes on the hoist grab's chain block, all more than 1 m from the three ports",
+        "cable_black: the tray from the temperature panel along the agitator bridge to the three gearmotors and down to the circulating pumps",
+        "beacon_green / beacon_amber / beacon_red: the three-lamp stack light above the temperature panel"
+      ],
+      "moving_groups": [
+        {"name": "AgitatorProps", "pivot": "three propeller shafts, vertical, at the bridge at 1.5 m", "motion": "turn continuously while a load is in the bath; the surface above the draft tube swirls and the foam weir runs"},
+        {"name": "HoistTrolley", "pivot": "trolley wheels on the monorail beam at 3.4 m", "motion": "travels north-south between the charge table, the two tanks and the rack"},
+        {"name": "HoistBlock", "pivot": "hook block on its four chains", "motion": "lowers the grab into a tank and lifts it out streaming; the dwell is what the player reads as a quench"},
+        {"name": "ExitRollers", "pivot": "roller axles on the exit conveyor at 0.8 m", "motion": "turn when a finished load is going south"}
+      ],
+      "state_cues": {
+        "idle": "props still, tank surfaces flat and dark, hoist parked over the charge table, green lamp only",
+        "running": "props swirling, a glowing load descending into the bath, a burst of vapour up into the hood and a shimmer at the stack head, amber lamp lit, exit rollers turning",
+        "blocked": "hoist held with a glowing load hanging over the tank, tank surface flat, red lamp lit and a stalled load on the exit conveyor at the south port"
+      },
+      "differs_from_previous": [
+        "hero scale: an open 2.0 m rack of shelves becomes a 2.4 x 1.6 x 1.8 m liquid bath in a bund with a second tank beside it — the module gains real depth below grade as well as height",
+        "material era moves from TL2 brick piers and bare iron shelving to TL4 painted fabricated steel, a stainless-lined second tank, plate heat exchanger and grey instrument panel",
+        "accent count goes from none to three: safety-yellow rail, kick plate and grab stripes, black cable to the agitators, and a three-lamp stack light",
+        "the module gains a moving group that the player watches (the hoist lowering a glowing load into the bath) where G1 had nothing that moved at all"
+      ],
+      "capital_components": ["vessel", "motor", "frame", "piping", "moving_parts", "hydraulic_equipment", "electrical_components"],
+      "slot_form": "",
+      "contract_delta": {
+        "added": ["coolant_in"],
+        "reason": "A quench bath without a cooler is a one-shift machine: the oil takes the whole heat of every load and, above about 80 C, it stops quenching and starts smoking. The plate cooler needs cooling water, so the rung adds a liquid port at the class height on the south edge at [2,2], the same corner the Compressor G2/G3 rungs use. The two contract ports keep their tiles and heights exactly, so a G1 Cooling in an existing compound can be replaced by this rung without moving a neighbour; the new port is simply a third face that may be left unconnected only if the owner accepts the oil-temperature penalty."
+      },
+      "open_questions": [
+        "Should coolant_in be a hard requirement or an optional service? If the module must not gain a port, the alternative is an air-blast radiator with a fan on the west side and no coolant port, at the cost of a bigger, uglier module and a slower quench.",
+        "The mist goes out of a 5.6 m stack of its own. If the owner would rather this fume joined the compound's exhaust, the module needs an exhaust port at 3.2 m, which is a second contract change.",
+        "Is the still-air path a recipe choice (quench or slow-cool) the player picks in the inspector, or does the module cool everything the same way and the two tanks are only decoration?"
+      ]
+    }
+  ]
+}

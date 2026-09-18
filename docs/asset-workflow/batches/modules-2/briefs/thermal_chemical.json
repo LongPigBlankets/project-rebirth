@@ -1,0 +1,245 @@
+{
+  "family": "thermal_chemical",
+  "modules": [
+    {
+      "id": "process_heat_recovery",
+      "name": "Process Heat Recovery G1 · Buried-header heat connector",
+      "family": "thermal_chemical",
+      "ladder": "process_heat_recovery",
+      "grade": 1,
+      "tech_level": 2,
+      "industry": "metallurgy",
+      "kind": "module",
+      "role": "Gathers the heat that nearby Burners, Gas Turbines, Hydrogen Turbines and Heat Batteries made and that their own docked consumer did not take - up to six sources within 12 m, each through one buried pipe - and hands 90 % of it to up to three modules that touch its east, south and west faces. No fuel, no recipe, no workers: it is a connector, and it is what turns a compound's vented surplus into a second kiln, dryer or boiler feed.",
+      "real_world": "The hot-blast main and downcomer arrangement of an ironworks stove house, about 1860-1900: a refractory-lined header carried on roller saddles, flanged branch offtakes with goggle plates, a mitred expansion bend and a bleeder stack with a counterweighted cap. References: E. A. Cowper's regenerative stove (1857) and the hot-blast mains at Blaenavon and Ironbridge; Babcock & Wilcox, 'Steam: Its Generation and Use', breeching and flue chapters; Hutte, 'Des Ingenieurs Taschenbuch', hot-gas main practice.",
+      "efficiency_story": "First rung, so the comparison is with having no module at all: a Burner has one heat port, the single consumer docked on it takes what it needs, and the rest is vented and lost. This is the only path that surplus has. What the model must make believable is the 10 % loss: a refractory lining rather than bare steel, 150 mm of lagging under thin cladding on every hot surface, one mixing plenum instead of six separate ducts so the losing surface area is small for the number of sources served, and buried runs that lose to earth at a fraction of the rate of an exposed main.",
+      "footprint": [3, 3],
+      "height_max": 7.4,
+      "ports": [
+        {"id": "heat_w", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": ["heat"]},
+        {"id": "heat_s", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": ["heat"]},
+        {"id": "heat_e", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": ["heat"]}
+      ],
+      "hero": "The mixing plenum: a refractory-lined brick drum 3.4 m across and 2.6 m tall standing in the middle of the pad, crown at 4.0 m, hooped with iron bands and set so the south-west camera looks straight at the south and west throats in its flank.",
+      "tall_element": "The bleeder stack on the north-east of the plenum crown: a brick-lined chimney 0.9 m square rising to 7.4 m with a counterweighted cap - the vent for heat that no outlet is asking for, and the far-zoom cue.",
+      "components": [
+        {"name": "Foundation raft", "function": "carries the plenum and the header, and holds the trench the branches turn down into", "form": "concrete slab 5.8 x 5.8 x 0.3 m with a 0.6 m wide recessed trench along the north edge", "materials": ["concrete"], "place": "whole footprint less a 0.1 m margin, top at 0.3 m"},
+        {"name": "Inlet header", "function": "the ground-port side: one long pipe that collects every buried run and carries it to the plenum", "form": "refractory-lined pipe 0.6 m bore, 5.4 m long, axis at 1.4 m, with six raised flange pads on its underside at 0.9 m centres, a mitred expansion bend at the east end and a bolted inspection door at the west end; shell finished in heat-class orange (ed9753)", "materials": ["iron", "port_band", "Lagging"], "place": "north side, 0.7 m inside the north edge, 1.1-1.7 m", "connects_to": ["Inlet branches", "Mixing plenum"]},
+        {"name": "Inlet branches", "function": "one branch per connected source, so the player counts the sources off the model; built by a kit function, not as six fixed models", "form": "0.35 m flanged elbow off a header pad turning down through the raft into the ground, 0.8 m of visible pipe with a flange pair and a gasket ring; every unused pad keeps a bolted blanking plate so nothing dangles", "materials": ["iron", "port_band"], "place": "under the header on the north side, 0.3-1.1 m; branch n at 0.9 m centres from the west end", "connects_to": ["Inlet header"]},
+        {"name": "Header rollers and anchor", "function": "lets the header grow as it heats without tearing the plenum nozzle off", "form": "three cast roller saddles 0.35 m wide on a brick dwarf wall 0.5 m tall, and one fixed anchor bracket at the plenum end so the header expands eastwards into the mitred bend", "materials": ["iron", "brick"], "place": "under the header, north side, 0.3-1.1 m"},
+        {"name": "Mixing plenum", "function": "the hero: brings six unequal hot streams to one temperature before they are split three ways, and is the mass that makes the module hold its heat", "form": "brick drum 3.4 m outside diameter, 2.6 m tall on a domed brick crown, 350 mm refractory lining, four iron banding hoops, a nozzle on the north flank for the header and three on the east, south and west flanks", "materials": ["brick", "refractory", "iron"], "place": "centre, drum 0.3-2.9 m, crown to 4.0 m", "connects_to": ["Inlet header", "Outlet throats", "Bleeder stack"]},
+        {"name": "Plenum crown cap", "function": "the painted element: the weathering cap over the domed crown", "form": "sheet cap over the dome plus a 0.4 m band under it, about 8 % of what the cameras see and all of it above 3.0 m", "materials": ["blue", "iron"], "place": "top of the plenum, 3.0-4.0 m"},
+        {"name": "Outlet throats", "function": "the three heat ports: square refractory throats that a consumer docks against tile to tile", "form": "three refractory ducts 1.4 m long from the plenum flank to the edge tile, aperture 1.10 m square, sill at 1.05 m, each mouth ringed with an orange port pad and a dark inner lip", "materials": ["refractory", "port_band"], "place": "east, south and west centre tiles, 0.5-1.6 m", "connects_to": ["Mixing plenum", "heat_e", "heat_s", "heat_w"]},
+        {"name": "Outlet dampers", "function": "shuts an outlet that is not asking, so heat is not pushed at a module that cannot take it", "form": "three cast blade dampers 1.0 m square on horizontal shafts inside the throats, each with a quadrant and a chain wheel 0.4 m across", "materials": ["iron", "brass"], "place": "in the three throats; chain wheels on the plenum flank at 1.2 m, reachable from the ground"},
+        {"name": "Pyrometer board", "function": "the one thing an operator reads: header temperature against plenum temperature, which is the whole health of the module", "form": "cast-iron board 0.7 x 0.5 m carrying two brass-cased dials and two brass thermocouple pockets, one tapped into the header and one into the plenum crown", "materials": ["iron", "brass"], "place": "south-west of the plenum at 1.35 m, facing the south-west camera"},
+        {"name": "Bleeder stack", "function": "vents what no outlet takes; the visible sink that keeps the module honest", "form": "brick-lined chimney 0.9 m square from the plenum crown to 7.4 m, iron banding every 1.2 m, a counterweighted hinged cap at the head and a drip skirt", "materials": ["brick", "iron", "ember"], "place": "north-east of the plenum crown, 4.0-7.4 m", "connects_to": ["Mixing plenum"]},
+        {"name": "Lagging and cladding", "function": "the 10 %: everything hot is wrapped", "form": "150 mm lagging under thin iron sheeting with banding straps at 0.6 m centres, over the header, the three throats and the plenum drum below the painted band", "materials": ["Lagging", "iron"], "place": "header, throats and plenum flanks, 0.3-3.0 m"},
+        {"name": "Plenum clean-out doors", "function": "raking dust and scale off the plenum floor, which is the only maintenance the module has", "form": "two bolted cast doors 0.5 x 0.5 m with dogs and a lifting handle, in a brick surround", "materials": ["iron", "brick"], "place": "north flank of the plenum at 0.6 m"},
+        {"name": "Ground-port apron", "function": "shows where the buried runs come up and makes the connection count readable from the strategy camera", "form": "cast kerb 0.4 m wide along the north edge of the raft with six numbered cast cover plates 0.6 x 0.6 m; a plate lifts where a branch passes through and the rest stay bolted down", "materials": ["iron", "concrete"], "place": "north edge of the raft, 0.3-0.45 m"},
+        {"name": "Damper linkage", "function": "carries the chain wheels to the damper shafts without anything crossing a throat mouth", "form": "three chain runs on cast guide pulleys with a counterweight on each, and a cast index plate with an open/shut pointer beside each wheel", "materials": ["iron"], "place": "plenum flanks, 1.2-1.9 m, routed clear of the three throat mouths"}
+      ],
+      "circuits": [
+        "Ground port (the north header, not an edge port and not in port_classes): up to six buried pipes rise into the Inlet branches -> Inlet header -> mitred expansion bend -> north nozzle -> Mixing plenum. The model shows exactly as many branches as there are connected sources, 0 to 6; unused flange pads and apron cover plates stay bolted down.",
+        "Mixing plenum -> west throat and damper -> heat_w (west centre tile, 1.05 m, 1.10 m square refractory throat). This is the legacy Heat Source's west outlet position, so a compound laid out around a Heat Source docks unchanged.",
+        "Mixing plenum -> south throat and damper -> heat_s (south centre tile, 1.05 m).",
+        "Mixing plenum -> east throat and damper -> heat_e (east centre tile, 1.05 m).",
+        "What no outlet asks for: Mixing plenum -> Bleeder stack -> vented to air. Nothing is stored and nothing is hauled."
+      ],
+      "paint": {"painted": "the Plenum crown cap and the 0.4 m band beneath it - about 8 % of what the cameras see, all of it above 3.0 m, in the metallurgy muted blue", "plain": "header, branches, apron, throats, dampers, lagging cladding, clean-out doors, bleeder stack and raft stay brick, refractory, concrete and dark iron"},
+      "accents": [
+        "brass: the two dial cases and the two thermocouple pockets on the Pyrometer board at 1.35 m - the only instrument on the module and the TL2 cue",
+        "brass: the cast index plates beside the three damper chain wheels, reading open and shut"
+      ],
+      "moving_groups": [
+        {"name": "OutletDampers", "pivot": "the three horizontal damper shafts inside the throats, on the east, south and west axes at 1.05 m", "motion": "each blade swings 90 degrees from shut to open as its outlet asks for heat, and its chain wheel and index pointer turn with it"},
+        {"name": "BleederCap", "pivot": "hinge on the north lip of the stack head at 7.2 m", "motion": "the counterweighted cap lifts a few degrees while surplus is being vented and drops shut when the outlets are taking everything"}
+      ],
+      "state_cues": {
+        "idle": "every damper shut, the throat mouths dark behind their blades, the bleeder cap down, no shimmer anywhere",
+        "running": "open throats glow at the aperture, heat shimmers over the plenum crown, and the count of orange branches on the north side tells the player how many sources are feeding it",
+        "blocked": "all three dampers shut, the bleeder cap wide open with a shimmer over the stack head, and the plenum flank glowing through its clean-out door seams - the heat it gathered has nowhere to go"
+      },
+      "differs_from_previous": [],
+      "capital_components": ["brick", "frame", "sheet", "insulation", "piping"],
+      "open_questions": [
+        "The ground port has no entry in port_classes, so neither the validator nor the connection tool can reason about it. Should it become a class (say heat_ground, fitting buried_header, no height, ground-only) or stay a module-local feature with no port record?",
+        "TL2 for this module means brass instruments and no cable anywhere, and hand chain wheels on the three dampers. If Recovery is meant to unlock late rather than early, TL3 with small damper motors and cast junction boxes would read better and would let the outlets modulate themselves. Which is intended?",
+        "The proposed flue riser on the source tile is not yet ruled on. If it is confirmed, it should reuse this module's branch geometry so both ends of a buried pipe read as the same fitting; if it is not, a Burner's throat still glows at open grass."
+      ]
+    },
+    {
+      "id": "furnace_g2",
+      "name": "Furnace G2 · Electric arc furnace",
+      "family": "thermal_chemical",
+      "ladder": "furnace",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "metallurgy",
+      "kind": "module",
+      "role": "Melts scrap, sponge iron and ore with its own arc instead of a burner: three graphite electrodes strike on the charge, lime and Pure Carbon go in through the lid, and molten steel is tapped south at 0.8 m into a Casting Mould while slag is raked west into a pot. It keeps the blast furnace's ore-smelting recipes and adds every scrap and alloy melt, so it is the module that makes a steelworks out of a scrapyard - and the one that makes the settlement's power demand real.",
+      "real_world": "A 1960s-1980s ultra-high-power three-phase electric arc furnace with a top-charged swing lid, water-cooled sidewall panels and an eccentric bottom tap: the shape built by Demag, Lectromelt and Whiting from the 1960s and by Danieli and Fuchs after 1980. References: Fuchs Systemtechnik shaft and EBT furnaces (1980s); the AISE 'Making, Shaping and Treating of Steel', electric furnace steelmaking; Demag hydraulic tilting and electrode regulation practice.",
+      "efficiency_story": "The blast furnace below it burns coke to make both the heat and the reduction, and it can never be turned down: it runs or it freezes. The arc puts the energy straight into the bath at the point it is needed, so the same tonne of steel takes far less carbon, the furnace can be stopped between heats, and the charge can be cold scrap instead of ore. Visibly: no stove house, no hot-blast main, no tuyeres and no slag runner the length of a cast house - a shell one third the height of the G1 stack with a transformer vault beside it and a water-cooled off-gas elbow where the downcomer was.",
+      "footprint": [5, 5],
+      "height_max": 12.0,
+      "ports": [
+        {"id": "charge_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["scrap", "alloy_scrap", "sponge_iron", "waste_metal"]},
+        {"id": "carbon_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2, "carries": ["carbon"]},
+        {"id": "flux_in", "offset": [3, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["lime", "flux", "hematite", "limestone"]},
+        {"id": "exhaust_out", "offset": [4, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["carbon_monoxide", "carbon_dioxide"]},
+        {"id": "air", "offset": [4, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05, "carries": ["air_gas", "oxygen"]},
+        {"id": "slag_out", "offset": [0, 2], "direction": "west", "kind": "out", "transport_class": "bulk", "height": 1.3, "carries": ["slag"]},
+        {"id": "molten_out", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "molten_steel", "height": 0.8, "carries": ["molten_steel", "molten_hematite"]}
+      ],
+      "hero": "The tilting furnace shell: a barrel 4.6 m across and 3.2 m deep on a rocker cradle in the middle of the pad, refractory hearth below the slag line and water-cooled panels above it, lid ring at 6.4 m, turned so the tap spout faces south and the slag door faces west - both in the south-west camera at once.",
+      "tall_element": "The electrode mast and swing gantry: three 0.45 m graphite electrodes in water-cooled arms on a mast rising to 11.4 m, with the counterweight box and the hoist sheaves at the head. It is the far-zoom cue and the only silhouette in the compound that turns.",
+      "components": [
+        {"name": "Foundation, tap pit and slag bay", "function": "carries the cradle, holds the ladle under the tap spout and gives the slag pot a level stand", "form": "concrete raft 9.6 x 9.6 x 0.6 m with a sunken tap pit 2.4 x 2.0 x 0.8 m on the south and a slag bay 2.2 x 2.0 m on the west, both kerbed", "materials": ["concrete", "refractory"], "place": "whole footprint, top at 0.6 m; pit floor at -0.2 m"},
+        {"name": "Tilting cradle", "function": "rocks the whole shell south to tap and west to slag off; the mechanism the whole module is built around", "form": "two cast rocker segments 4.8 m radius on toothed rails, tied by a 0.5 m box beam, travel 15 degrees south and 12 degrees west", "materials": ["iron", "MachinePaint"], "place": "centre, under the shell, 0.6-2.0 m", "connects_to": ["Furnace shell", "Tilt rams"]},
+        {"name": "Tilt rams", "function": "drives the cradle; the largest moving part on the module", "form": "two hydraulic rams 0.28 m bore with 1.6 m stroke on trunnion feet, with hose loops and a small power pack cabinet 1.2 x 0.8 x 1.1 m", "materials": ["iron", "MachinePaint", "safety_yellow"], "place": "south-east and north-east of the cradle, 0.6-2.2 m; power pack against the east edge", "connects_to": ["Tilting cradle"]},
+        {"name": "Furnace shell", "function": "holds the bath: refractory where the steel and slag sit, water-cooled panels where the arc radiates", "form": "steel barrel 4.6 m outside diameter, 3.2 m deep, lower 1.3 m refractory-lined with a rammed hearth, upper 1.9 m of vertical water-cooled panels with visible header pipes and hose tails, top flange at 5.4 m", "materials": ["refractory", "iron", "Lagging"], "place": "centre, 1.4-5.4 m on the cradle", "connects_to": ["Tilting cradle", "Furnace lid", "Tap launder", "Slag door"]},
+        {"name": "Furnace lid", "function": "the vessel's own water-cooled lid - not a shed or a building roof - carrying the three electrode holes, the fourth hole for off-gas and the fifth for flux", "form": "domed lid 4.8 m across, 0.9 m rise, a refractory delta section around the three 0.6 m electrode holes and water-cooled panels outboard, lifted and swung 70 degrees clear on the mast for charging; painted on its upper surface and ring", "materials": ["blue", "refractory", "iron"], "place": "over the shell, 5.4-6.4 m closed; swings north-east when open", "connects_to": ["Furnace shell", "Electrode mast", "Off-gas elbow"]},
+        {"name": "Electrode mast, arms and clamps", "function": "holds and regulates the three electrodes, and swings the lid aside for a charge", "form": "welded box mast 0.9 m square rising to 11.4 m on a slew bearing, three water-cooled arms 3.2 m long at 5.8-7.2 m with spring-hydraulic clamps and copper current tubes, a hoist with counterweight box at the head; three graphite electrodes 0.45 m across, 4.5 m of column showing", "materials": ["iron", "MachinePaint", "copper", "ArcGlow"], "place": "north-east quarter, mast base at 0.6 m, top at 11.4 m; electrodes over the lid", "connects_to": ["Furnace lid", "Transformer vault"]},
+        {"name": "Off-gas elbow and duct", "function": "takes the fourth-hole gas away with a deliberate air gap that burns the carbon monoxide before it leaves", "form": "water-cooled elbow 1.0 m bore off the lid with a 0.25 m adjustable gap-air slip joint, then a lagged duct rising north-east to the exhaust flange at 3.2 m on the north-east corner tile; hood painted on its upper shell", "materials": ["blue", "iron", "Lagging", "port_band"], "place": "from the lid at 6.4 m, over the north-east quarter, down to the north edge at 3.2 m", "connects_to": ["Furnace lid", "exhaust_out"]},
+        {"name": "Charge conveyor and drop chute", "function": "brings scrap in and drops it into the open shell", "form": "roller conveyor 1.2 m wide ending at the north edge at 0.8 m, a tipping cradle that upends the bucket, and a fixed chute 1.4 m wide falling to the shell mouth; yellow-banded stop bar at the port mouth", "materials": ["iron", "MachinePaint"], "place": "north-west quarter, from the north edge at 0.8 m to the shell lip at 5.4 m", "connects_to": ["charge_in", "Furnace shell"]},
+        {"name": "Carbon injection lance and hopper", "function": "foams the slag and carburises the bath with Pure Carbon", "form": "0.9 m cubic hopper fed by the north chute mouth at 1.2 m, a rotary feeder, and a 0.12 m water-cooled lance on a swinging arm that enters the slag door; the lance tip glows when injecting", "materials": ["iron", "MachinePaint", "LanceHot"], "place": "north-west of the shell, hopper 1.0-2.4 m, lance arm at 2.6 m entering the west side", "connects_to": ["carbon_in", "Furnace shell"]},
+        {"name": "Flux chute and fifth-hole spout", "function": "drops lime, flux or ore through the lid without opening it", "form": "chute mouth at the north edge at 0.8 m into a 1.2 m surge box with a slide gate, then a 0.4 m pipe over the lid to the fifth hole with a swivel spout", "materials": ["iron", "refractory"], "place": "north-centre, surge box 0.8-2.6 m, pipe rising to 6.6 m", "connects_to": ["flux_in", "Furnace lid"]},
+        {"name": "Tap launder and spout", "function": "carries molten steel from the eccentric bottom tap out to the south port", "form": "eccentric tap housing under the shell's south quadrant with a slide gate, a refractory-lined launder 0.5 m wide falling from 1.4 m to a spout lip at 0.8 m on the south centre tile, with a splash shield either side", "materials": ["refractory", "iron", "ember"], "place": "south of the shell, 0.8-1.6 m", "connects_to": ["Furnace shell", "molten_out"]},
+        {"name": "Slag door, rabble and launder", "function": "the working door: slag is raked off west and the oxygen lance goes in through it", "form": "refractory-framed door 1.1 x 0.8 m in the shell's west side with a hydraulic lift, a short refractory launder falling to a chute lip at 1.3 m on the west centre tile, and a rabble rack", "materials": ["refractory", "iron", "ember"], "place": "west of the shell, door sill at 3.0 m, launder 1.3-2.8 m", "connects_to": ["Furnace shell", "slag_out"]},
+        {"name": "Oxygen lance manipulator", "function": "takes the air or oxygen supply from the east port and drives the lance through the slag door", "form": "a 0.2 m lagged header from the east flange at 1.05 m to a manifold with two globe valves and a flow plate, then a carriage on a 4.0 m rail carrying a 0.1 m water-cooled lance; pipe colour bands at the manifold", "materials": ["iron", "AirBand", "MachinePaint"], "place": "east side, header at 1.05 m, rail at 2.6 m running east to west past the shell", "connects_to": ["air", "Furnace shell"]},
+        {"name": "Transformer vault and bus tubes", "function": "the defining electric-furnace element: the power arrives inside the module's own footprint, never at an edge", "form": "a windowless steel vault 3.4 x 2.4 x 3.2 m with louvred panels, a lagged oil cooler on its flank and a painted upper casing; water-cooled copper bus tubes 0.2 m across run in a flexible loop from the vault to the electrode arms", "materials": ["blue", "iron", "copper", "cable_black"], "place": "north-east corner, 0.6-3.8 m; bus tubes rising to the arms at 5.8-7.2 m", "connects_to": ["Electrode mast, arms and clamps"]},
+        {"name": "Operating deck, stair and stack light", "function": "reach to the slag door, the lance carriage and the clamp heads, and the one lamp that reads at distance", "form": "open-grid deck 6.0 x 1.4 m at 2.6 m with a safety-yellow handrail and toe plate, a straight stair on the south-east, hazard-striped guards across the tilt rams' travel, and a three-lamp stack light on a 1.2 m post at the stair head", "materials": ["iron", "safety_yellow", "beacon_green", "beacon_amber", "beacon_red"], "place": "along the west and south flanks, deck at 2.6 m, stair from the south-east corner; all rails kept 1.6 m clear of the west and south port mouths"}
+      ],
+      "circuits": [
+        "charge_in (north, 0.8 m palletized) -> Charge conveyor -> tipping cradle -> drop chute -> Furnace shell, with the Furnace lid swung clear on the mast. Docks a Dry Storage or Crusher palletized out on the north.",
+        "carbon_in (north, 1.2 m carbon chute) -> Carbon injection lance hopper -> rotary feeder -> lance through the Slag door -> Furnace shell. Docks a Carbon Source G1 or G2 carbon out at 1.2 m directly on the north edge.",
+        "flux_in (north, 0.8 m bulk chute) -> Flux surge box -> slide gate -> fifth-hole spout -> Furnace lid -> Furnace shell.",
+        "air (east, 1.05 m) -> lagged header -> manifold and flow plate -> Oxygen lance manipulator -> Slag door -> Furnace shell. This is the one port kept from the installed Basic Furnace, in the same place on the east centre tile, so a Ventilation or Compressor already docked there still meets it.",
+        "Furnace shell -> eccentric bottom tap -> Tap launder and spout -> molten_out (south, 0.8 m launder). The tile matches the Process Chamber's molten out, so a Casting Mould docks south without re-laying the compound.",
+        "Furnace shell -> Slag door -> slag launder -> slag_out (west, 1.3 m bulk chute). The upper bulk tier is used because the door sits on a tilting shell above deck level; a 0.8 m chute would need a lift the module has no room for.",
+        "Furnace shell -> fourth hole -> Off-gas elbow with its gap-air slip joint -> lagged duct -> exhaust_out (north-east corner, 3.2 m). Docks the Exhaust Tower or Exhaust Chimneys at the standard exhaust tier."
+      ],
+      "paint": {"painted": "the Furnace lid's upper surface and ring at 5.4-6.4 m, the Off-gas elbow hood, and the upper casing of the Transformer vault - roughly 18 % of what the cameras see, all above 2.6 m, in the metallurgy muted blue", "plain": "shell, cradle, rams, launders, doors, chutes, deck and raft stay refractory, dark iron, machine grey and concrete"},
+      "accents": [
+        "safety_yellow: the operating deck handrail and toe plate, the stair stringer and the hazard-striped guards across the tilt rams' travel, all kept 1.6 m clear of the port mouths",
+        "safety_yellow: the stop bar at the charge conveyor's port mouth",
+        "cable_black: the control cable loop from the transformer vault to the electrode clamp heads, on cleats up the mast",
+        "copper: the water-cooled bus tubes from the vault to the three arms",
+        "beacon_green / beacon_amber / beacon_red: the three-lamp stack light on the deck post at the stair head"
+      ],
+      "moving_groups": [
+        {"name": "ElectrodeColumns", "pivot": "the three clamp heads on the arms at 5.8-7.2 m, sliding vertically on the mast", "motion": "each electrode rides up and down through about 0.6 m as the arc is regulated; they sink slowly as they burn away over a heat"},
+        {"name": "LidSwing", "pivot": "the slew bearing at the mast base at 0.9 m", "motion": "the mast lifts the lid 0.7 m and swings it 70 degrees to the north-east to open the shell for a charge, then returns"},
+        {"name": "FurnaceTilt", "pivot": "the rocker segments on their toothed rails, contact line at 1.0 m", "motion": "rocks 15 degrees south to tap into the launder, 12 degrees west to pour slag off the door sill"},
+        {"name": "LanceCarriage", "pivot": "the carriage on the 4.0 m rail at 2.6 m", "motion": "runs west to drive the oxygen lance through the slag door and back out when the blow ends"}
+      ],
+      "state_cues": {
+        "idle": "lid closed and level, electrodes parked high, rams retracted, no glow, the green lamp lit",
+        "running": "an arc glow strikes up through the electrode holes and the gap-air joint, the shell seams and the slag door edge glow, the electrodes creep, the lance carriage runs in and out, and heat shimmers over the off-gas elbow; the amber lamp is lit while tapping",
+        "blocked": "the shell stays tilted south with the tap spout full and still, electrodes parked, the lid shut on a dark furnace and the red lamp lit - nothing can be poured because the molten port has nowhere to go"
+      },
+      "differs_from_previous": [
+        "the hero changes from a 20 m brick blast stack with an inclined skip lift and a capped charging shaft to a 6.4 m tilting steel barrel under an electrode mast - the vessel loses two thirds of its height and gains a tilt, while the tall element moves from the stack itself to the mast at 11.4 m",
+        "material era moves from brick, refractory and dark iron with a lagged downcomer to TL4 painted and water-cooled steel with machine-grey drives, a transformer vault, safety-yellow rails and hazard bands",
+        "accent count rises from none to five: safety-yellow rails and stop bar, the black clamp cable, the copper bus tubes, the arc glow and a three-lamp stack light"
+      ],
+      "capital_components": ["vessel", "frame", "transformer", "hydraulic_equipment", "piping", "high_temperature_alloy", "moving_parts", "carbon"],
+      "contract_delta": {
+        "from": "furnace (Basic Furnace, footprint 6x3, one port: air in on the east centre tile at 1.05 m)",
+        "changes": [
+          "footprint 6x3 -> 5x5: an arc furnace is radial, not linear. The lid must swing clear on a mast, the shell must tilt two ways, and the tap pit and slag bay have to sit on opposite sides. A 12 m long strip cannot hold that; a 10 m square can, and it matches the Process Chamber's 5x5 so the two heroes of a steelworks read as a pair.",
+          "air kept, moved from tile [5,1] to tile [4,2] - the same place, the middle of the east edge, at the same class and height, so an existing Ventilation or Compressor dock still meets it.",
+          "added charge_in, carbon_in, flux_in and exhaust_out on the north edge, slag_out on the west and molten_out on the south. G1 kept its molten output inside the building and returned its exhaust to its own Ventilation dock; G2 makes those flows external because the arc furnace is a tapping furnace and its off-gas is hot enough to be worth ducting."
+        ],
+        "reason": "The ladder rule asks for a drop-in contract and this rung cannot honour it: the footprint changes and six ports are added. Everything that could be kept was kept - the air port's edge, class and height - and the new ports were placed on the tiles the neighbouring ladders already use (carbon at [2,0] as on the Process Chamber, molten at the south centre tile as on the Process Chamber, exhaust at a north corner as on the Burner) so the surrounding compound grammar is unchanged."
+      },
+      "open_questions": [
+        "Changing the footprint means a built Basic Furnace cannot be upgraded where it stands. Should the upgrade demolish and rebuild on a cleared 5x5, or should the arc furnace be a separate building the player places beside the old one while it still runs?",
+        "The rule that a grade never removes a recipe keeps the ore-smelting recipes on an arc furnace, and the air port is what makes that credible. Is it acceptable that the module shows a lance manipulator rather than tuyeres for those recipes, or should the retained ore route also keep a visible blast connection?",
+        "slag_out uses the 1.3 m bulk tier while every other slag and ash flow in the batch is at 0.8 m. Confirm the upper tier, or accept a slag pot pit and a 0.8 m launder instead.",
+        "Graphite electrodes are Pure Carbon G4 and are consumed steadily, not injected. Should electrode consumption ride on the existing carbon_in port, or does it want its own palletized consumable feed so a player can see the loop between the arc furnace and the graphitisation line?"
+      ]
+    },
+    {
+      "id": "boiler_g2",
+      "name": "Boiler G2 · Electric boiler",
+      "family": "thermal_chemical",
+      "ladder": "boiler",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "power",
+      "kind": "module",
+      "role": "Makes steam and hot water from surplus electricity instead of fuel. It keeps the installed Boiler's water feed, its raised steam main and its hot-water take-off in exactly the same places and drops the fuel chute, so a settlement with a dam or a wind of spare power can run process steam and district heating without burning anything, and can dump surplus load the instant the grid has it. A sidegrade, not a power upgrade: it consumes electricity rather than making it.",
+      "real_world": "A high-voltage electrode boiler of the Zander & Ingestrom / Parat type built from the 1930s and standard in Nordic district heating by the 1970s: a vertical pressure shell, a bushed electrode head on the upper dish, a circulating pump spraying the electrodes, and load set by a sleeve that masks them. References: Zander & Ingestrom electrode boilers (Sweden, from 1928); Parat IEH high-voltage electrode boiler; Babcock & Wilcox, 'Steam: Its Generation and Use', electric boiler section; ASME Section I for the pressure part and the escape-pipe arrangement.",
+      "efficiency_story": "The G1 internally fired shell puts a grate inside the water, so the heat has to cross a firebox wall, and everything the flue carries away is lost: a good fire-tube boiler turns about two thirds of its fuel into steam and needs a chimney tall enough to draw. An electrode boiler dissipates the current in the water itself - there is no wall between the heat and the working fluid, no flue and no excess air, and better than 99 % of what it draws ends up in the steam. What the player pays is that electricity is a worked good and coal is dug up. The model shows this by what is missing: no firebox, no ash door, no grate and no chimney, and a shell standing upright with an electrode dome where the smokebox used to be.",
+      "footprint": [3, 2],
+      "height_max": 6.6,
+      "ports": [
+        {"id": "water_in", "offset": [2, 1], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 1.05, "carries": ["water", "ultrapure_water"]},
+        {"id": "steam_out", "offset": [0, 0], "direction": "west", "kind": "out", "transport_class": "steam", "height": 3.08, "carries": ["steam"]},
+        {"id": "hot_water_out", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "hot_water", "height": 1.05, "carries": ["hot_water"]}
+      ],
+      "hero": "The pressure shell: a vertical steel cylinder 2.4 m across and 4.0 m on the tangent with hemispherical heads, standing on a three-legged skirt in the middle of the pad, lagged and plain to a waist band at 2.6 m and painted above it, top of the upper head at 5.0 m.",
+      "tall_element": "The safety-valve escape pipe: a 0.3 m pipe rising from the separator drum past the shell's north-west shoulder to an open head with a drip pan and a weather hood at 6.6 m. It stands where a fire-tube boiler's chimney would, and that swap is the whole point of the rung.",
+      "components": [
+        {"name": "Plinth and drain kerb", "function": "carries the skirt and takes blowdown away from the working side", "form": "concrete slab 5.6 x 3.6 x 0.35 m with a 0.15 m kerbed channel along the south edge falling to a gully", "materials": ["concrete"], "place": "whole footprint less a 0.2 m margin, top at 0.35 m"},
+        {"name": "Pressure shell", "function": "the hero: the vessel where the current is dissipated straight into the water", "form": "vertical steel cylinder 2.4 m outside diameter, 4.0 m tangent to tangent, hemispherical upper and lower heads, a 0.4 m support skirt with three inspection openings, and a bolted manway 0.5 m across on the south flank at 1.6 m", "materials": ["blue", "iron"], "place": "centre, skirt 0.35-1.0 m, shell 1.0-5.0 m", "connects_to": ["Electrode head and dome", "Steam separator drum", "Feed line and regulator", "Circulating pump and jet spool"]},
+        {"name": "Lagging and cladding", "function": "keeps the shell's heat in and gives the vessel its two-tone waist", "form": "120 mm mineral-wool lagging under thin sheet with banding straps at 0.5 m centres, plain below the 2.6 m waist band and painted above it, with a lagging box over the manway", "materials": ["Lagging", "iron"], "place": "over the shell, 1.0-5.0 m"},
+        {"name": "Electrode head and dome", "function": "the only high-voltage item, entirely inboard: three bushed stems drop into the shell through the upper head", "form": "cast dome 1.0 m across and 0.6 m tall on the upper head carrying three grey porcelain-look bushings 0.25 m across, each with a bolted terminal shroud and an earth strap to the skirt", "materials": ["iron", "stainless", "cabinet_grey"], "place": "on the shell crown, 5.0-5.6 m", "connects_to": ["Pressure shell", "Transformer and switch cabinet"]},
+        {"name": "Control sleeve jack", "function": "sets the load: a sleeve masks more or less of the electrodes, which is how an electrode boiler is turned down", "form": "0.25 m screw jack on a bracket beside the dome with a 0.6 m travel, a painted position scale and a pointer, and a small geared motor with a hand wheel for the dead grid case", "materials": ["iron", "MachinePaint", "cable_black"], "place": "north side of the dome at 5.2-5.9 m, reached from the deck", "connects_to": ["Electrode head and dome"]},
+        {"name": "Circulating pump and jet spool", "function": "throws water at the electrodes; it is what the player sees turning instead of a fire", "form": "0.3 m close-coupled pump and motor on a bracket, a 0.15 m suction from the shell bottom with an isolating valve, and a 0.15 m riser up the east flank into the dome, with a flanged spool and a sight-flow indicator", "materials": ["iron", "MachinePaint"], "place": "east flank, pump at 1.1 m, riser 1.1-5.0 m", "connects_to": ["Pressure shell"]},
+        {"name": "Feed line and regulator", "function": "brings treated water in from the south port and holds the level", "form": "0.1 m line from the south flange at 1.05 m through a strainer, a check valve and a float-operated feed regulator with a 0.5 m cast body, then into the shell below the waist", "materials": ["iron", "MachinePaint"], "place": "south-east, 0.9-1.3 m", "connects_to": ["water_in", "Pressure shell"]},
+        {"name": "Steam separator drum", "function": "dries the steam and gives the raised main its height", "form": "horizontal drum 0.9 m across and 2.0 m long on two saddles, with internal baffles, a riser from the shell crown and a 0.25 m lagged steam main dropping west to the flange", "materials": ["blue", "iron", "Lagging"], "place": "over the shell's west shoulder, 3.6-4.6 m", "connects_to": ["Pressure shell", "steam_out", "Calorifier"]},
+        {"name": "Steam main and stop valve", "function": "carries steam to the west port at the raised steam tier", "form": "0.25 m lagged pipe with an expansion loop, a rising-spindle stop valve with a hand wheel at 1.4 m on a reach rod, and a lagged flange at 3.08 m on the north-west tile with an orange-free plain port pad", "materials": ["iron", "Lagging", "port_band"], "place": "from the drum west and down, 3.08-4.2 m", "connects_to": ["Steam separator drum", "steam_out"]},
+        {"name": "Safety valves and escape pipe", "function": "the relief device: two spring valves and a pipe that takes their discharge clear of anybody on the deck", "form": "two 0.08 m spring-loaded valves with red bodies and easing levers on the drum, into a 0.3 m escape pipe with a loose drip pan joint, rising to an open head with a weather hood at 6.6 m", "materials": ["iron", "signal_red"], "place": "on the drum at 4.4 m, pipe rising past the north-west shoulder to 6.6 m", "connects_to": ["Steam separator drum"]},
+        {"name": "Calorifier", "function": "makes the hot-water supply without letting boiler water into the district main", "form": "horizontal shell-and-tube exchanger 0.4 m across and 1.6 m long on brackets, steam to the shell side and district water through the tubes, with a removable tube-bundle clearance marked on the plinth and a condensate trap returning to the feed line", "materials": ["iron", "Lagging"], "place": "north flank at 1.05-1.45 m", "connects_to": ["Steam separator drum", "hot_water_out", "Feed line and regulator"]},
+        {"name": "Blowdown vessel", "function": "takes the concentrated salts out of the shell, which an electrode boiler needs more of than a fired one", "form": "vertical vessel 0.5 m across and 1.2 m tall with a lever-operated blowdown valve at 1.0 m, a vent to air and a drain to the kerbed channel", "materials": ["iron"], "place": "south-east corner, 0.35-1.55 m", "connects_to": ["Pressure shell"]},
+        {"name": "Transformer and switch cabinet", "function": "the supply arrives inside the module's own footprint; nothing runs to an edge", "form": "grey steel cabinet 1.6 x 0.8 x 2.0 m with a bolted door, louvred panels and an interlock handle, and a black cable trunk on cleats rising from its top plate to the electrode dome", "materials": ["cabinet_grey", "iron", "cable_black"], "place": "against the east edge, 0.35-2.35 m", "connects_to": ["Electrode head and dome"]},
+        {"name": "Access deck, stair and gauges", "function": "reach to the dome, the sleeve jack and the safety valves, and the two readings an operator takes", "form": "open-grid deck 3.0 x 1.2 m at 3.2 m with a safety-yellow handrail and toe plate, a straight stair from the south-east corner, a water gauge column with try-cocks and a 0.25 m pressure gauge at 1.4 m on the south face, and a three-lamp stack light on a 1.0 m post at the stair head", "materials": ["iron", "safety_yellow", "stainless", "beacon_green", "beacon_amber", "beacon_red"], "place": "along the south and east flanks only, at least 1.6 m clear of the west steam flange and the north hot-water flange"}
+      ],
+      "circuits": [
+        "water_in (south, 1.05 m liquid) -> strainer -> check valve -> Feed line and regulator -> Pressure shell. Same tile, class and height as the installed Boiler, so a Water Pump or Liquid Storage already docked on the south meets it unchanged.",
+        "Pressure shell -> electrode jets in the water space -> steam space -> riser -> Steam separator drum -> Steam main and stop valve -> steam_out (west, 3.08 m lagged flange). Same tile and height as the installed Boiler: a steam main already run to a Boiler meets this one without being moved.",
+        "Steam separator drum -> Calorifier shell side; district water through the tubes -> hot_water_out (north, 1.05 m). The calorifier's condensate trap returns to the Feed line, so the loop closes inside the module.",
+        "Circulating pump and jet spool: shell bottom -> pump -> riser up the east flank -> jet spool in the dome -> back into the shell. An internal loop, not a port, and it is what turns instead of a fire.",
+        "Relief path: Steam separator drum -> two Safety valves -> escape pipe -> open head at 6.6 m, with the drip pan joint taking the reaction off the drum.",
+        "No fuel path. The installed Boiler's fuel_in chute at the south-west of the west edge is gone and that tile is left clear down to the plinth, so the west face shows a pressure vessel and a steam main and nothing else."
+      ],
+      "paint": {"painted": "the pressure shell above the 2.6 m waist band and the steam separator drum - about 20 % of what the cameras see, all of it above 2.6 m, in the power dark red", "plain": "the lagged lower shell and skirt, plinth, pump, feed line, calorifier, blowdown vessel, cabinet, stair and deck stay plain steel, grey and concrete"},
+      "accents": [
+        "safety_yellow: the access deck handrail, toe plate and stair stringer, kept along the south and east flanks and at least 1.6 m clear of the steam and hot-water flanges",
+        "cable_black: the trunk on cleats from the switch cabinet up to the electrode dome, and the small drop to the sleeve jack motor",
+        "signal_red: the two safety-valve bodies and their easing levers on the drum - a genuine red relief device, not decoration",
+        "beacon_green / beacon_amber / beacon_red: the three-lamp stack light on the post at the stair head"
+      ],
+      "moving_groups": [
+        {"name": "ControlSleeve", "pivot": "the screw jack on the dome bracket at 5.2 m", "motion": "the sleeve and its pointer ride up and down a 0.6 m scale as load changes: full up at full load, down to the stop when the grid has nothing spare"},
+        {"name": "CirculatingPump", "pivot": "the pump shaft on the east flank at 1.1 m", "motion": "the coupling spins and the sight-flow indicator shows movement whenever the boiler is making steam"},
+        {"name": "SafetyValve", "pivot": "the easing-lever hinges on the drum at 4.4 m", "motion": "a valve lifts and a plume leaves the escape pipe head when pressure runs away"}
+      ],
+      "state_cues": {
+        "idle": "sleeve at its bottom stop, pump still, sight-flow indicator dark, no plume, no lamp lit",
+        "running": "pump coupling spinning, sleeve part way up its scale, a wisp at the escape pipe drip pan, condensate dripping from the calorifier trap and the green lamp lit",
+        "blocked": "sleeve driven to the bottom stop, pump stopped, the safety valve lifting with a plume at the escape head and the red lamp lit - steam is being made that the main will not take"
+      },
+      "differs_from_previous": [
+        "the hero changes from a lagged horizontal fire-tube shell sitting over a brick firebox to a vertical electrode pressure cylinder on a skirt: the firebox, grate, ash door, fuel chute and chimney all go, and the tall element becomes a safety-valve escape pipe",
+        "material era moves from TL2 brick and riveted iron with brass fittings to TL4 painted steel with mineral-wool lagging under sheet, a grey switch cabinet and safety-yellow rails",
+        "accent count rises from one (brass) to four: safety-yellow rails, a black cable trunk, signal-red safety valves and a three-lamp stack light"
+      ],
+      "capital_components": ["vessel", "piping", "motor", "transformer", "insulation", "frame"],
+      "contract_delta": {
+        "from": "boiler (Boiler, footprint 3x2, four ports: fuel_in west bulk 1.3 m, water_in south liquid 1.05 m, steam_out west steam 3.08 m with an 8 kg buffer, hot_water_out north hot_water 1.05 m)",
+        "changes": [
+          "footprint kept at 3x2 and water_in, steam_out and hot_water_out kept on the same tiles at the same classes and heights, so the rung is a true drop-in on three of four ports.",
+          "fuel_in (west, bulk, 1.3 m) dropped. An electrode boiler has no grate, no firebox and no ash, so a fuel chute would be a dangling end on the west face. The tile is left clear down to the plinth rather than blanked, so the player reads the absence."
+        ],
+        "reason": "The ladder rule says a rung may move or add a port with a reason, and the owner's direction for this rung is that it drops the fuel port. Dropping rather than adding is the unusual direction, and it is the whole character of the sidegrade: the same three service connections, no fuel connection at all."
+      },
+      "open_questions": [
+        "Dropping fuel_in leaves any conveyor or chute that fed an installed Boiler pointing at nothing. Should upgrading auto-remove that connection, or refuse until the player clears it?",
+        "The installed Boiler's steam_out carries storage_capacity 8. An electrode boiler holds less water per unit of output and responds in seconds; keeping 8 is the safe drop-in, but a smaller buffer would be truer and would make the sidegrade feel twitchier. Which does the owner want?",
+        "Electrode boilers want treated water - hard water scales the electrodes and the conductivity drifts. Should G2's feed demand ultrapure_water (and so a Liquid Filter G4 upstream) where G1 takes raw water? It would be a real cost on the sidegrade and a reason to build the filter."
+      ]
+    }
+  ]
+}
