@@ -19,13 +19,11 @@
       "Power_Hot": "Emissive_Ember",
       "Power_Iron": "Shared_Iron",
       "Power_PortBand": "Port_Band",
-      "Power_SignalRed": "Accent_SignalRed",
       "Power_Stone": "Shared_Refractory"
     },
     "accents": [
       "cabinet_grey",
-      "cable_black",
-      "signal_red"
+      "cable_black"
     ],
     "problems": []
   },
@@ -89,11 +87,11 @@
   },
   "pivots": {},
   "near": {
-    "triangles": 6608,
+    "triangles": 6460,
     "fitting_triangles": 1472,
-    "surfaces": 8,
+    "surfaces": 7,
     "groups": {
-      "Static": 6608
+      "Static": 6460
     },
     "bounds": {
       "min": [
@@ -104,16 +102,16 @@
       "max": [
         3.0,
         3.508,
-        2.665
+        1.264
       ]
     }
   },
   "medium": {
-    "triangles": 4088,
+    "triangles": 3976,
     "fitting_triangles": 1008,
-    "surfaces": 8,
+    "surfaces": 7,
     "groups": {
-      "Static": 4088
+      "Static": 3976
     },
     "bounds": {
       "min": [
@@ -124,16 +122,16 @@
       "max": [
         3.0,
         3.492,
-        2.665
+        1.264
       ]
     }
   },
   "far": {
-    "triangles": 2208,
+    "triangles": 2144,
     "fitting_triangles": 332,
-    "surfaces": 8,
+    "surfaces": 7,
     "groups": {
-      "Static": 2208
+      "Static": 2144
     },
     "bounds": {
       "min": [
@@ -144,7 +142,7 @@
       "max": [
         3.0,
         3.466,
-        2.665
+        1.264
       ]
     }
   },
@@ -156,22 +154,20 @@
       "port_band": "008080",
       "base.masonry": "0080ff",
       "emissive": "00ff00",
-      "accent.cabinet_grey": "00ff80",
-      "accent.signal_red": "00ffff"
+      "accent.cabinet_grey": "00ff80"
     },
     "views": {
       "sw": {
-        "pixels": 125730,
+        "pixels": 122750,
         "unclassified": 0,
         "shares": {
-          "accent.cabinet_grey": 0.0185,
-          "accent.cable_black": 0.0162,
-          "accent.signal_red": 0.016,
-          "base.iron": 0.5182,
-          "base.masonry": 0.0301,
+          "accent.cabinet_grey": 0.0172,
+          "accent.cable_black": 0.016,
+          "base.iron": 0.5252,
+          "base.masonry": 0.0308,
           "emissive": 0.0006,
-          "paint": 0.3906,
-          "port_band": 0.0099
+          "paint": 0.4001,
+          "port_band": 0.0101
         }
       },
       "ne": {
@@ -188,29 +184,28 @@
         }
       },
       "strategy": {
-        "pixels": 20931,
+        "pixels": 20616,
         "unclassified": 0,
         "shares": {
-          "accent.cabinet_grey": 0.0158,
-          "accent.cable_black": 0.0164,
-          "accent.signal_red": 0.0097,
-          "base.iron": 0.5104,
-          "base.masonry": 0.0264,
+          "accent.cabinet_grey": 0.0151,
+          "accent.cable_black": 0.0163,
+          "base.iron": 0.5141,
+          "base.masonry": 0.0268,
           "emissive": 0.0004,
-          "paint": 0.409,
-          "port_band": 0.0118
+          "paint": 0.4153,
+          "port_band": 0.012
         }
       }
     },
     "summary": {
-      "paint": 0.3773,
-      "accent": 0.0374,
-      "signal_red": 0.008,
-      "port_band": 0.0259,
+      "paint": 0.3821,
+      "accent": 0.0287,
+      "signal_red": 0.0,
+      "port_band": 0.026,
       "emissive": 0.0047,
       "unknown": 0.0,
-      "strategy_paint": 0.409,
-      "strategy_accent": 0.0419,
+      "strategy_paint": 0.4153,
+      "strategy_accent": 0.0314,
       "dominant_accents": []
     },
     "problems": []
