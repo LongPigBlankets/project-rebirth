@@ -1,10 +1,20 @@
 extends RefCounted
-const SUPPORTED=["coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","electric_turbine"]
+const SUPPORTED=["coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","electric_turbine","burner_g1","burner_g2","burner_g3","burner_g4","process_chamber_g2","process_chamber_g3","process_chamber_g4","injection_lance","electric_injection_lance"]
+## Mill and shaft pieces: moving parts, one shared 10k-triangle and 5.3 m envelope.
+const POWER_KIT=["coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","electric_turbine"]
+## Metallurgy rungs built from the same kit. Placeable prototypes: no recipes yet, and each carries
+## its own triangle and height budget from tools/candidates.
+const BURNERS=["burner_g1","burner_g2","burner_g3","burner_g4"]
+const CHAMBERS=["process_chamber_g2","process_chamber_g3","process_chamber_g4"]
+const LANCES=["injection_lance","electric_injection_lance"]
+const PROTOTYPES=["burner_g1","burner_g2","burner_g3","burner_g4","process_chamber_g2","process_chamber_g3","process_chamber_g4","injection_lance","electric_injection_lance"]
 const MAPS={"Power_Iron":"steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron","Power_Brick":"steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick","Power_Stone":"steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory","Power_Blue":"steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell","Power_Timber":"storage/timber_storage_Storage_Timber"}
 static var materials:Dictionary={}
 static func create(kind:String) -> Node3D:
 	if kind not in SUPPORTED: return null
-	var model:Node3D=load("res://assets/buildings/power/"+kind+".glb").instantiate()
+	# Chambers and lances ship with the steelworks assets; everything else with the power kit.
+	var folder:String="steelworks" if kind in CHAMBERS or kind in LANCES else "power"
+	var model:Node3D=load("res://assets/buildings/"+folder+"/"+kind+".glb").instantiate()
 	model.name="DetailedPower_"+kind
 	model.set_script(preload("res://scripts/power_model.gd"))
 	configure(model,preload("res://scripts/building_finish.gd").industry(kind))

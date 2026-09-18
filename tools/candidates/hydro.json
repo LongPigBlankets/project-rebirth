@@ -126,6 +126,231 @@
       "notes": "Owner 2026-09-16 (final): a new turbine type laid on a concrete platform, with the runner in a slot meeting a fast jet of water let through the dam. It sits WITHIN the dam, under the crest, and the dam is taller than the turbine. Placed at dam tile offset (1,0) in the turbine chamber at dam tiles 1-2 from the west end. The jet comes from the upstream (north) side through the dam; the tailrace leaves the downstream (south) face. Output at the 1.05 m shaft height on the downstream row.",
       "tech_level": 4,
       "category": "power"
+    },
+    {
+      "id": "dam_4x2",
+      "name": "Dam (4×2)",
+      "ladder": "Hydro capstone structure: curved (arch-type) concrete dam; feeds the High Speed Water Turbine's jet",
+      "footprint": [
+        4,
+        2
+      ],
+      "height_max": 8.0,
+      "budget": {
+        "near": 14000,
+        "medium": 7000,
+        "far": 3500,
+        "surfaces": 8
+      },
+      "ports": [],
+      "preview_site": "river_crossing",
+      "below_ground": [
+        [
+          "Static",
+          -0.99,
+          [
+            -4,
+            4
+          ],
+          [
+            -2,
+            2
+          ]
+        ]
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "candidate": "hsw_turbine",
+          "offset": [
+            1,
+            0
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "Owner 2026-09-16 (final): a brand-new asset that curves along its length like a real dam, with a concrete crest road, railings and lighting; 4x2 variation of one parametric design. Long axis crosses the river (X); the arch bows upstream (north). A turbine chamber inside the dam body at dam tiles 1-2 from the west end, under the crest road and taller than the High Speed Water Turbine (clear height >= 4.2 m), holds the turbine at dam tile offset (1,0). A penstock from an upstream intake delivers the jet inside the chamber; the tailrace leaves through the downstream face.",
+      "category": "power"
+    },
+    {
+      "id": "dam_5x2",
+      "name": "Dam (5×2)",
+      "ladder": "Hydro capstone structure: curved (arch-type) concrete dam; feeds the High Speed Water Turbine's jet",
+      "footprint": [
+        5,
+        2
+      ],
+      "height_max": 8.0,
+      "budget": {
+        "near": 15500,
+        "medium": 7750,
+        "far": 3875,
+        "surfaces": 8
+      },
+      "ports": [],
+      "preview_site": "river_crossing",
+      "below_ground": [
+        [
+          "Static",
+          -0.99,
+          [
+            -5,
+            5
+          ],
+          [
+            -2,
+            2
+          ]
+        ]
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "candidate": "hsw_turbine",
+          "offset": [
+            1,
+            0
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "Owner 2026-09-16 (final): a brand-new asset that curves along its length like a real dam, with a concrete crest road, railings and lighting; 5x2 variation of one parametric design. Long axis crosses the river (X); the arch bows upstream (north). A turbine chamber inside the dam body at dam tiles 1-2 from the west end, under the crest road and taller than the High Speed Water Turbine (clear height >= 4.2 m), holds the turbine at dam tile offset (1,0). A penstock from an upstream intake delivers the jet inside the chamber; the tailrace leaves through the downstream face.",
+      "category": "power"
+    },
+    {
+      "id": "dam_6x2",
+      "name": "Dam (6×2)",
+      "ladder": "Hydro capstone structure: curved (arch-type) concrete dam; feeds the High Speed Water Turbine's jet",
+      "footprint": [
+        6,
+        2
+      ],
+      "height_max": 8.0,
+      "budget": {
+        "near": 17000,
+        "medium": 8500,
+        "far": 4250,
+        "surfaces": 8
+      },
+      "ports": [],
+      "preview_site": "river_crossing",
+      "below_ground": [
+        [
+          "Static",
+          -0.99,
+          [
+            -6,
+            6
+          ],
+          [
+            -2,
+            2
+          ]
+        ]
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "candidate": "hsw_turbine",
+          "offset": [
+            1,
+            0
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "Owner 2026-09-16 (final): a brand-new asset that curves along its length like a real dam, with a concrete crest road, railings and lighting; 6x2 variation of one parametric design. Long axis crosses the river (X); the arch bows upstream (north). A turbine chamber inside the dam body at dam tiles 1-2 from the west end, under the crest road and taller than the High Speed Water Turbine (clear height >= 4.2 m), holds the turbine at dam tile offset (1,0). A penstock from an upstream intake delivers the jet inside the chamber; the tailrace leaves through the downstream face.",
+      "category": "power"
+    },
+    {
+      "id": "dam_7x2",
+      "name": "Dam (7×2)",
+      "ladder": "Hydro capstone structure: curved (arch-type) concrete dam; feeds the High Speed Water Turbine's jet",
+      "footprint": [
+        7,
+        2
+      ],
+      "height_max": 8.0,
+      "budget": {
+        "near": 18500,
+        "medium": 9250,
+        "far": 4625,
+        "surfaces": 8
+      },
+      "ports": [],
+      "preview_site": "river_crossing",
+      "below_ground": [
+        [
+          "Static",
+          -0.99,
+          [
+            -7,
+            7
+          ],
+          [
+            -2,
+            2
+          ]
+        ]
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "candidate": "hsw_turbine",
+          "offset": [
+            1,
+            0
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "Owner 2026-09-16 (final): a brand-new asset that curves along its length like a real dam, with a concrete crest road, railings and lighting; 7x2 variation of one parametric design. Long axis crosses the river (X); the arch bows upstream (north). A turbine chamber inside the dam body at dam tiles 1-2 from the west end, under the crest road and taller than the High Speed Water Turbine (clear height >= 4.2 m), holds the turbine at dam tile offset (1,0). A penstock from an upstream intake delivers the jet inside the chamber; the tailrace leaves through the downstream face.",
+      "category": "power"
+    },
+    {
+      "id": "dam_8x2",
+      "name": "Dam (8×2)",
+      "ladder": "Hydro capstone structure: curved (arch-type) concrete dam; feeds the High Speed Water Turbine's jet",
+      "footprint": [
+        8,
+        2
+      ],
+      "height_max": 8.0,
+      "budget": {
+        "near": 20000,
+        "medium": 10000,
+        "far": 5000,
+        "surfaces": 8
+      },
+      "ports": [],
+      "preview_site": "river_crossing",
+      "below_ground": [
+        [
+          "Static",
+          -0.99,
+          [
+            -8,
+            8
+          ],
+          [
+            -2,
+            2
+          ]
+        ]
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "candidate": "hsw_turbine",
+          "offset": [
+            1,
+            0
+          ],
+          "turns": 0
+        }
+      ],
+      "notes": "Owner 2026-09-16 (final): a brand-new asset that curves along its length like a real dam, with a concrete crest road, railings and lighting; 8x2 variation of one parametric design. Long axis crosses the river (X); the arch bows upstream (north). A turbine chamber inside the dam body at dam tiles 1-2 from the west end, under the crest road and taller than the High Speed Water Turbine (clear height >= 4.2 m), holds the turbine at dam tile offset (1,0). A penstock from an upstream intake delivers the jet inside the chamber; the tailrace leaves through the downstream face.",
+      "category": "power"
     }
   ]
 }

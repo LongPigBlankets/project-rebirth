@@ -26,6 +26,9 @@ const INDUSTRY := {
 	"retort": "chemistry", "brick_retort": "chemistry", "alloy_retort": "chemistry",
 	"condenser": "chemistry", "coolant_valve": "chemistry",
 	"workshop": "manufacturing", "advanced_workshop": "manufacturing",
+	"burner_g1": "metallurgy", "burner_g2": "metallurgy", "burner_g3": "metallurgy", "burner_g4": "metallurgy",
+	"process_chamber_g2": "metallurgy", "process_chamber_g3": "metallurgy", "process_chamber_g4": "metallurgy",
+	"injection_lance": "metallurgy", "electric_injection_lance": "metallurgy",
 }
 
 static func industry(kind: String) -> String:

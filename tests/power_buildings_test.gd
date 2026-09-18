@@ -17,7 +17,7 @@ func placed(w,kind,tile) -> BuildingData:
 	expect(b!=null,"Place "+kind+" "+w.placement_error(kind,tile,0,-1,true))
 	return b
 func asset_checks() -> void:
-	for kind in Factory.SUPPORTED:
+	for kind in Factory.POWER_KIT:
 		var model:=Factory.create(kind); var copy:=Factory.create(kind)
 		var previous:=100000
 		for lod in ["near","medium","far"]:

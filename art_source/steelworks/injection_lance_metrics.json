@@ -1,0 +1,91 @@
+{
+  "id": "injection_lance",
+  "family": "lances",
+  "factory": "power",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 6.0,
+  "budget": {
+    "near": 10000,
+    "medium": 5000,
+    "far": 2500,
+    "surfaces": 10
+  },
+  "markers": {
+    "Port_lance_out": [
+      -3.0,
+      1.05,
+      0.0
+    ],
+    "Port_air_in": [
+      3.0,
+      1.05,
+      0.0
+    ],
+    "Port_carbon_in": [
+      0.0,
+      1.2,
+      -3.0
+    ]
+  },
+  "pivots": {},
+  "near": {
+    "triangles": 8700,
+    "surfaces": 8,
+    "groups": {
+      "Static": 8700
+    },
+    "bounds": {
+      "min": [
+        -3.014,
+        0.0,
+        -3.005
+      ],
+      "max": [
+        3.01,
+        3.241,
+        2.68
+      ]
+    }
+  },
+  "medium": {
+    "triangles": 5062,
+    "surfaces": 7,
+    "groups": {
+      "Static": 5062
+    },
+    "bounds": {
+      "min": [
+        -3.014,
+        0.0,
+        -3.005
+      ],
+      "max": [
+        2.995,
+        3.241,
+        2.68
+      ]
+    }
+  },
+  "far": {
+    "triangles": 2512,
+    "surfaces": 7,
+    "groups": {
+      "Static": 2512
+    },
+    "bounds": {
+      "min": [
+        -3.014,
+        0.0,
+        -3.005
+      ],
+      "max": [
+        2.995,
+        3.241,
+        2.68
+      ]
+    }
+  }
+}
