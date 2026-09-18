@@ -9,8 +9,8 @@ grade rows, so removing or renaming a line here removes or renames it in the gam
 before are never rewritten. Every catalogue good carries the tag "catalogue" and its section tag, and none
 carries "food" (that tag makes settlers eat the good), so the rows are inert until recipes, deposits and
 needs are designed for them. Existing goods that the catalogue also describes (coal, carbon, glass, concrete,
-fabric, leather, fish, mushrooms, armour, ranged weapons) gain the grade rows they lack, and a placeholder
-grade name ("G1", "Standard") is replaced by the catalogue's name.
+fabric, leather, fish, mushrooms, armour, ranged weapons) gain the grade rows they lack, and the grade names of
+the levels listed under EXISTING follow the catalogue (they were placeholders such as "G1" and "Standard").
 """
 import json
 from pathlib import Path
@@ -72,8 +72,8 @@ GOODS = [
     ('toiletries', 'Toiletries', 'item', 'chemical', G('Soap', 'Hard soap, tooth powder, shaving soap', 'Shampoo, toothpaste, deodorant', 'Cosmetics and personal care')),
     ('cleaning_products', 'Cleaning Products', 'item', 'chemical', G('Lye, sand scour, vinegar', 'Washing soda, bleach, scouring powder', 'Synthetic detergent', 'Enzymatic and specialised')),
     # 4-5 Plastics and rubbers
-    ('thermoset_plastic', 'Thermoset Plastic', 'solid', 'polymer', G('Phenolic', 'Urea-formaldehyde / melamine', 'Unsaturated polyester', 'Epoxy')),
-    ('thermoplastic', 'Thermoplastic', 'solid', 'polymer', G('PVC, polystyrene', 'Polyethylene, polypropylene', 'Acetal, polycarbonate, nylon, ABS', 'PTFE, polyimide')),
+    ('thermoset_plastic', 'Thermoset Plastics', 'solid', 'polymer', G('Phenolic', 'Urea-formaldehyde / melamine', 'Unsaturated polyester', 'Epoxy')),
+    ('thermoplastic', 'Thermoplastics', 'solid', 'polymer', G('PVC, polystyrene', 'Polyethylene, polypropylene', 'Acetal, polycarbonate, nylon, ABS', 'PTFE, polyimide')),
     ('salvaged_plastic', 'Salvaged Plastic', 'solid', 'polymer', None),
     ('rubber', 'Rubber', 'solid', 'polymer', G('Natural / reclaimed', 'SBR / butyl', 'Neoprene / nitrile', 'Silicone')),
     ('aramid', 'Aramid', 'solid', 'polymer', None),
@@ -190,6 +190,8 @@ GOODS = [
     ('medical_robots', 'Medical Robots', 'machine', 'robot', G('Salvaged', 'Human-operated', 'Autonomous')), ('industrial_robots', 'Industrial Robots', 'machine', 'robot', G('Salvaged', 'Human-operated', 'Autonomous')),
     ('agri_forestry_robots', 'Agri-Forestry Robots', 'machine', 'robot', G('Salvaged', 'Human-operated', 'Autonomous')),
     # 17 Weapons, defence, optics
+    # Broken Tools (already a game good) and Broken Ranged Weapons are separate goods, not G1 rungs.
+    ('broken_ranged_weapons', 'Broken Ranged Weapons', 'item', 'defence', None),
     ('melee_weapons', 'Melee Weapons', 'item', 'defence', G('Salvaged and improvised', 'Forged', 'Alloy')), ('munitions', 'Munitions', 'hazard', 'defence', G('Ball and shot', 'Cartridge', 'Jacketed and steel-core', 'Specialised')),
     ('large_munitions', 'Large Munitions', 'hazard', 'defence', G('Cannonball, mortar bomb, blasting charge', 'Artillery shell', 'Rocket', 'Precision guided')),
     ('military_vehicles', 'Military Vehicles', 'vehicle', 'defence', G('Technical', 'Armoured car', 'Tank', 'Modern AFV')), ('flying_vehicles', 'Flying Vehicles', 'vehicle', 'defence', G('Balloon and airship', 'Propeller aircraft', 'Jet')),
@@ -208,7 +210,7 @@ EXISTING = {
     'fish': G('Wild caught', 'Stocked pond', 'Managed fishery'),
     'mushrooms': G('Foraged', 'Cultivated', 'Controlled substrate'),
     'armour': G('Salvaged', 'Metal-ceramic', 'Aramid and composite'),
-    'ranged_weapons': G('Salvaged and improvised', 'Black-powder firearm', 'Cartridge firearm', 'Modern'),
+    'ranged_weapons': G('Air-pump weapons', 'Simple bolt rifles', 'Advanced modern rifles', 'Night-capable weapons'),
 }
 
 
@@ -241,7 +243,7 @@ def main():
             row = by_level.get((good_id, level))
             if row is None:
                 new_grades.append({'good_id': good_id, 'level': level, 'name': grade_name, 'value_mult': VALUE[level - 1], 'icon_modifier': ''})
-            elif row['name'] != grade_name and (row['name'] == 'Standard' or (len(row['name']) == 2 and row['name'][0] == 'G')):
+            elif row['name'] != grade_name:
                 renamed.append((good_id, level, row['name'], grade_name))
                 row['name'] = grade_name
     removed = sorted(catalogue - {row['id'] for row in new_goods})

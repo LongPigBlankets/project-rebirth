@@ -4,22 +4,24 @@ Status on 2026-09-18, against [design/goods-recipes-catalogue.md](design/goods-r
 
 ## Owner decisions applied on 2026-09-18
 
-1. **Salvage is the G1 rung** of the good itself, not a separate "Salvaged X" input: Motor, Engine, Hydraulic Equipment, Truck, Car, Electrical Components, Chips, Computers, Transformer, the three Robots, Drones, Communications Equipment, Armour, Melee and Ranged Weapons ("Salvaged and improvised"), and the fuels, where **Diesel G1 and Naphtha G1 are the stale fuel** and stale fuel recovery makes G2. `stale_diesel` and `stale_naphtha` are gone.
+1. **Salvage is the G1 rung** of the good itself, not a separate "Salvaged X" input: Motor, Engine, Hydraulic Equipment, Truck, Car, Electrical Components, Chips, Computers, Transformer, the three Robots, Drones, Communications Equipment, Armour, Melee Weapons, and the fuels, where **Diesel G1 and Naphtha G1 are the stale fuel** and stale fuel recovery makes G2. `stale_diesel` and `stale_naphtha` are gone.
 2. **Alloys are stocked goods.** The sentence saying otherwise is out of section 12.
 3. **One Piping good**: G1 clay or lead · G2 steel or Thermoplastic G2+ · G3 Copper G3+ · G4 High-Temperature Alloy G2+. `plastic_pipe`, `copper_pipe` and `steel_pipe` are gone and section 10 points to Piping.
-4. **Plastics have four grades.** The twelve thermoplastics and five thermosets are examples that guide the recipes for each grade (several recipes can make one grade). The PET carbonation rule is gone: either bottle works for every drink. Rubber reads the same way.
-5. **Only the Compressor is both a module and a good**; the Compressor module costs that good plus other construction goods. Every other module is built from construction goods. `generator`, `pump`, `conveyor` and `vacuum_pump` are gone as goods; Motor, Engine, Drill, Lighting and Hydraulic Equipment stay as component goods because they are not modules.
+4. **Plastics are two ladders of four grades each: Thermoset Plastics and Thermoplastics.** The twelve thermoplastics and five thermosets are examples that guide the recipes for each grade (several recipes can make one grade). The PET carbonation rule is gone: either bottle works for every drink. Rubber reads the same way.
+5. **Only the Compressor is both a module and a good**; the Compressor module costs that good plus other construction goods. Every other module is built from construction goods. `generator`, `pump`, `conveyor` and `vacuum_pump` are gone as goods; Motor, Engine, Drill, Lighting and Hydraulic Equipment stay as component goods because they are not modules. **A Generator is built with a Motor of its grade, not an Engine**: its shaft power comes from a prime mover outside the module.
+6. **Broken Tools and Broken Ranged Weapons are separate goods**, repaired into Tool and Ranged Weapons; those two ladders have no salvaged rung. `broken_tools` was already a game good; `broken_ranged_weapons` is new.
+7. **Ranged Weapons**: G1 air-pump weapons · G2 simple bolt rifles · G3 advanced modern rifles · G4 night-capable weapons. G1–G3 take a 75 % damage malus against a target in the dark (19:00–05:00 with no lit building within 10 m of the target); G4 takes none. This one is implemented in the combat system, not only recorded: see [combat-and-defence.md](combat-and-defence.md). The black-powder firearm rung is gone, so Munitions G1 (ball and shot) currently has no weapon that fires it.
 
 ## What was added
 
-`python3 tools/seed_design_goods.py --write` maintains 216 catalogue goods and their grade rows in `data/catalog/goods.json` and `data/catalog/grades.json` (271 goods and 614 grade rows in total). The script's table is authoritative for every good tagged `catalogue`: a rerun rebuilds those rows, so removing or renaming a line there removes or renames it in the game data, while the game's own hand-formatted rows stay byte for byte.
+`python3 tools/seed_design_goods.py --write` maintains 217 catalogue goods and their grade rows in `data/catalog/goods.json` and `data/catalog/grades.json` (272 goods and 615 grade rows in total). The script's table is authoritative for every good tagged `catalogue`: a rerun rebuilds those rows, so removing or renaming a line there removes or renames it in the game data, while the game's own hand-formatted rows stay byte for byte.
 
 - Every new good carries the tag `catalogue` plus a section tag (`fuel`, `metal`, `chemical`, `polymer`, `consumable`, `catalyst`, `petrochemical`, `construction`, `equipment`, `vehicle`, `alloy`, `part`, `electronics`, `crop`, `livestock`, `preserved_food`, `processed_food`, `fermentation`, `residue`, `textile`, `medical`, `robot`, `defence`).
 - They are **inert**: no recipe makes or uses them, no deposit holds them, no settler need reads them. None carries the `food` tag, because that tag alone makes settlers eat a good.
 - The Resources panel hides a catalogue good until the settlement holds, makes or uses some; "Show goods with none in the settlement" or the search box lists them all. `add <good> [quantity]` in the terminal works for every one of them.
 - Six are waste goods (`spoil`, `black_water`, `slag`, `sour_water`, `oil_waste`, `perished_food`) and sit in the known-gaps ratchet of `tests/catalog_validation_test.gd` until they have sink recipes.
 
-Goods the game already had keep their rows and only gained missing grades; a placeholder grade name (`G1`, `Standard`) was replaced by the catalogue's name (glass G1 is now "Bottle glass", armour G1 "Salvaged", ranged weapons G1 "Salvaged and improvised"): `coal` (G3, G4), `carbon` as Pure Carbon (G2–G4), `glass` (G2–G4), `concrete` (G2, G3), `fabric` (G2–G4), `leather` (G2, G3), `fish` (G2, G3), `mushrooms` (G2, G3), `armour` (G2, G3), `ranged_weapons` (G2–G4).
+Goods the game already had keep their rows and only gained missing grades; a placeholder grade name (`G1`, `Standard`) was replaced by the catalogue's name (glass G1 is now "Bottle glass", armour G1 "Salvaged", ranged weapons G1 "Air-pump weapons"): `coal` (G3, G4), `carbon` as Pure Carbon (G2–G4), `glass` (G2–G4), `concrete` (G2, G3), `fabric` (G2–G4), `leather` (G2, G3), `fish` (G2, G3), `mushrooms` (G2, G3), `armour` (G2, G3), `ranged_weapons` (G2–G4).
 
 ### Overlaps left for a design decision
 
@@ -71,3 +73,39 @@ For goods and grades: yes. For recipes: only for about a quarter of the goods. N
 ## Suggested next step
 
 Pick the first chain to make real rather than adding recipes across the board. The carbon and fuel chain (section 1) is the only one where goods, recipes, modules and byproducts are all written down, its modules (Retort, Condenser, Burner) already exist in the game, and it feeds the burners and process chambers that are being promoted now. It needs from the owner: quantities and durations per recipe, and a decision on `charcoal` versus Coke G1.
+
+## Are we in a position to add recipes? (review, 2026-09-18)
+
+**For single-building recipes fed from storage: yes. For the module chains the catalogue describes: not yet.** Three things are missing, in this order of cost.
+
+### 1. What the simulation executes today
+
+| Recipe field | State in the simulation |
+| --- | --- |
+| `consumes` with `min_grade` / `max_grade`, `produces` with a grade, `duration`, `labour`, `research`, `optional` inputs | work (`world_state.gd`, `graded_inventory.gd`); 60 recipes use them |
+| `emits` | works: adds to the cell's pollution field; no recipe uses it yet |
+| `capital`, `energy` | **a recipe that has either is refused** with "Requires tooling, capital or utilities" (`world_state.gd:966`). Catalysts, IPE, Tool as capital and every electric recipe depend on these |
+| `required_modules` | **never read.** The one module chain (steel) is hard-coded in `industrial_modules.gd` (`supply`, `smelt`, `cast`, `cool`): `smelt` looks up its Heat Source, Carbon Source, Ventilation and Casting Mould by name. There is no general "this recipe runs on module A with B and C connected" |
+| Gas and liquid between modules | not implemented: the boiler keeps its steam in a local buffer and the retort, condenser and all four burners have **no recipes** |
+| `runs_per_unit`, `depreciation_per_run`, `energy_channels` | schema only |
+| `perishable`, `decay_rate` | schema only, so none of the food chain's spoilage, Perished Food or freezing can run |
+| Deposits | four resource types; none of the ores, limestone, salt, sand or crude the chains start from |
+
+So today a new recipe can only be of the kiln / workshop / oven kind: one building, inputs from settlement storage, outputs to storage.
+
+### 2. What the design still has to supply
+
+- **Numbers.** No recipe in the catalogue has quantities, durations or labour. The existing 60 recipes give a house scale (1, 8 or 16 game-hours; 1–3 units in, 1–2 out) that can be proposed from, but they are the owner's to set.
+- **Modules.** About twenty modules the recipes name have no definition, and since only the Compressor is a good, each needs a construction cost in goods.
+- **Conflicts with recipes already in the game.** `coke_coal` and `coke_charcoal` turn coal or charcoal into **Coal G2**, which the catalogue now calls Lignite; `make_charcoal` makes `charcoal` on the **kiln** where the catalogue makes Coke G1 on a **Retort with a Condenser**; `heat_coal` burns Coal where the catalogue says Coal is never burned directly (Fuel Coal is).
+
+### 3. Recommended order
+
+1. **A generic module-recipe executor**: a recipe names its host module and the modules that must be connected by port class; inputs arrive from storage or from a connected module's buffer; outputs go to the host's buffer or out through a port. Re-express the steel chain in it first, so the existing tests prove it. This unblocks every chain in the catalogue and gives the retort, condenser and burners something to do.
+2. **Carbon and fuel chain as the first content** (section 1 of the catalogue): its modules exist (Retort G1–G3, Condenser, Burner G1–G4), its recipes list inputs, outputs and byproducts, and it resolves the `charcoal` / Coke G1 and Coal-grade conflicts above. Needs numbers from the owner.
+3. **`capital` and `energy`** in the simulation, before anything with a catalyst, a Tool requirement or electricity.
+4. **Decay**, before the food chain.
+5. **Deposits** for the raw inputs each new chain starts from.
+
+What can be added right now without any of that: storage-fed recipes on existing buildings, for example Flux G1 (Limestone on a crusher-like building does not exist, so not even that), Lime mortar, Sawn Lumber on the Workshop, Bandage G1 and Clothing G1 on the Workshop, Preserved Meat by drying on the Oven. They would be real but isolated, and most still lack a source for one input.
+

@@ -2,7 +2,7 @@
 
 # Goods & Recipes Catalogue
 
-Consolidates everything defined so far. Grades run G1 upward; higher satisfies lower within a ladder. **Salvage is the G1 rung of many ladders** (Salvaged Motor, Salvaged Car, Salvaged Ranged Weapons, Stale Diesel): it is found in ruins, scrap and expedition sites rather than manufactured, is derated and unreliable, and the first manufactured rung is G2. Module ladders are capability-based (generic name + grade, monotonic upgrade, never removes a recipe) except the two carved-out technology splits: sCO₂ turbine as its own building, and nuclear beside the boiler rather than above it.
+Consolidates everything defined so far. Grades run G1 upward; higher satisfies lower within a ladder. **Salvage is the G1 rung of many ladders** (Salvaged Motor, Salvaged Car, Salvaged Armour, Stale Diesel): it is found in ruins, scrap and expedition sites rather than manufactured, is derated and unreliable, and the first manufactured rung is G2. Two exceptions: **Broken Tools** and **Broken Ranged Weapons** are separate goods, found as salvage and repaired into their ladders, so Tool and Ranged Weapons have no salvaged rung. Module ladders are capability-based (generic name + grade, monotonic upgrade, never removes a recipe) except the two carved-out technology splits: sCO₂ turbine as its own building, and nuclear beside the boiler rather than above it.
 
 ---
 
@@ -251,10 +251,12 @@ G4 Enzymatic and specialised — biological detergent, degreasers, CIP chemicals
 
 ---
 
-## 4. Plastics — split by processing behaviour
+## 4. Plastics — two ladders, split by processing behaviour
 
-### Thermoset Plastic — moulded once, chars rather than melts
-One good, **four grades**. The named polymers are *examples* of what a grade stands for; they guide which recipes make that grade (several recipes can produce the same grade) and are not goods themselves.
+Two goods, each with its own four-grade ladder: **Thermoset Plastics** and **Thermoplastics**. They are not interchangeable — a recipe names one or the other.
+
+### Thermoset Plastics — moulded once, chars rather than melts
+First ladder, **four grades**. The named polymers are *examples* of what a grade stands for; they guide which recipes make that grade (several recipes can produce the same grade) and are not goods themselves.
 
 | Grade | Example polymer | Chain | Modules |
 |---|---|---|---|
@@ -266,8 +268,8 @@ One good, **four grades**. The named polymers are *examples* of what a grade sta
 
 Progression axis: **fibre reinforcement** (chopped → glass → carbon).
 
-### Thermoplastic — remeltable, extrudable
-One good, **four grades**; the twelve polymers below are examples that guide the recipes for each grade.
+### Thermoplastics — remeltable, extrudable
+Second ladder, **four grades**; the twelve polymers below are examples that guide the recipes for each grade.
 
 | Grade | Example polymer | Chain | Modules |
 |---|---|---|---|
@@ -520,9 +522,9 @@ G4 Turbocharged with ECU — Inconel turbine wheel, Chips, Electrical Components
 
 ### Generator — a module, not a good
 G1 Salvaged · G2 Dynamo (DC) · G3 Alternator (AC) · G4 Turbogenerator, hydrogen-cooled
-Construction cost mirrors Motor: Wire, Magnetic Core, Moving Parts, Insulator, all rising by grade.
+Construction cost: a **Motor** of the matching grade (the same machine run backwards) + Frame + Wire + Electrical Components, all rising by grade. **No Engine**: a Generator makes no power of its own. Its shaft power comes from outside the module — a steam engine, turbine, water wheel or equivalent prime mover on the shaft network.
 
-**Genset** is a Generator module whose construction cost adds an Engine: Engine + Wire + Magnetic Core + Frame + Electrical Components + control unit. Portable power, and what a settlement builds before it has a grid.
+**Genset** is therefore a pairing, not a Generator cost: a prime mover beside a Generator. Portable power, and what a settlement builds before it has a grid.
 
 ### Pump — a module, not a good
 Shares the Compressor ladder's shape; liquids rather than gas. Built from construction goods (Vessel, Moving Parts, Piping, Motor or Engine).
@@ -718,7 +720,7 @@ G1 Stainless steel · G2 Nichrome · G3 Inconel · G4 Single-crystal blade alloy
 
 ### Part grade ladders
 
-**Tool** — six grades, tracking *power source and control*, not cutting material. The edge material (carbide, SiC, diamond) is a separate input that rises alongside, not the thing that defines the grade.
+**Tool** — six grades, tracking *power source and control*, not cutting material. **Broken Tools** is a separate good, found as salvage and repaired into Tool G1–G2; it is not a rung of this ladder. The edge material (carbide, SiC, diamond) is a separate input that rises alongside, not the thing that defines the grade.
 
 | G | Tool | Bill of materials |
 |---|---|---|
@@ -1139,12 +1141,16 @@ G2 Forged — blade, axe, pike · *Steel G2-3, Tool G2, Burner G2*
 G3 Alloy — Durable Alloy edge, Flexible Alloy spine, modern combat knife · *Durable Alloy G2, Tool G4*
 
 ### Ranged Weapons
-G1 Salvaged and improvised — recovered firearms with scarce ammunition, bow, crossbow, sling · *found, or Wood, Flexible Alloy G1, Fibre Crops*
-G2 Black-powder firearm — musket, revolver · *Steel G3, Tool G4, Explosive G1*
-G3 Cartridge firearm — bolt rifle, automatic · *Steel G4, Tool G5, Moving Parts G3, precision bores*
-G4 Modern — **requires Optics G3** · *+ Chips G2, Electrical Components G3, Lightweight Alloy G3*
+G1 Air-pump weapons — pre-charged air rifles: quiet, no propellant chain · *Steel G2, Vessel G2 (air reservoir), Moving Parts G1; charged by hand pump or Compressor G1*
+G2 Simple bolt rifles · *Steel G3, Tool G4, Moving Parts G2; fires Munitions G2*
+G3 Advanced modern rifles · *Steel G4, Tool G5, Moving Parts G3, Lightweight Alloy G2, Thermoplastics G3*
+G4 Night-capable weapons — **requires Optics G3** · *+ Chips G2, Electrical Components G3, Lightweight Alloy G3*
 
-*G4 is the night-fighting tier: with Optics G3 the settlement can operate in darkness, which is why Optics gates it rather than metallurgy.*
+**Darkness rule.** G1–G3 take a **75 % damage malus when the target is in the dark**: after dusk and before dawn (19:00–05:00; the sun sets 18–19 and rises 05–06) with no lighting within 10 m of the target. **G4 takes no malus** and fights at full damage at night. Lighting near the target (a campfire, a lit kiln, furnace or oven, later the Lighting good) lifts the malus for everyone, so lighting the perimeter is the cheap answer and G4 the expensive one. Implemented in `scripts/combat_system.gd` from `data/catalog/combat.json` ("darkness").
+
+**Broken Ranged Weapons** is a separate good: what ruins and defeated raiders yield. It is repaired into Ranged Weapons (Tool G2+, Moving Parts, Steel) rather than being a rung of the ladder.
+
+*G4 is the night-fighting tier, which is why Optics gates it rather than metallurgy.*
 
 ### Munitions
 G1 Ball and shot — Lead + Explosive G1 · *Casting mould*
@@ -1271,5 +1277,5 @@ Folded into **Large Munitions G1** rather than a separate good: blasting charges
 - ~~Process Chamber / Sealed Chamber / retort vessel~~ **Resolved**: **Retort absorbs the Sealed Chamber capability** — it is the module that seals against air and vents outlet-only, which is what distinguishes pyrolysis from burning. **Process Chamber stays separate** as the open reaction vessel. Two modules, not three
 - ~~Conductor vs Conductive Alloy~~ **Resolved**: **Conductive Alloy** carries current (low resistivity); **Magnetic Core** carries flux (high resistivity). Two goods, opposite properties, no abstraction needed
 - ~~Parts goods multiply fast~~ **Resolved**: nine part goods (Fastener, Insulator, Frame, Sheet, Vessel, Piping, Wire, Tool, Moving Parts). The part is the good; the alloy family sets the grade
-- ~~Salvaged variants~~ **Resolved (owner, 2026-09-18)**: **salvage is the G1 rung of the good itself** — Salvaged Motor, Salvaged Engine, Salvaged Car, Salvaged Truck, Salvaged Ranged Weapons, Salvaged Armour, Stale Diesel, Stale Naphtha and so on. There is no separate "Salvaged X" input good. G1 is found rather than made, is finite, and may need a reconditioning recipe; G2 is the first rung a settlement manufactures
+- ~~Salvaged variants~~ **Resolved (owner, 2026-09-18)**: **salvage is the G1 rung of the good itself** — Salvaged Motor, Salvaged Engine, Salvaged Car, Salvaged Truck, Salvaged Armour, Stale Diesel, Stale Naphtha and so on. **Broken Tools and Broken Ranged Weapons are the exceptions: separate goods**, repaired into Tool and Ranged Weapons rather than sitting on those ladders as G1. There is no separate "Salvaged X" input good. G1 is found rather than made, is finite, and may need a reconditioning recipe; G2 is the first rung a settlement manufactures
 - Still open: whether Insulator belongs with the metal parts at all, since it is the only one of the nine made from non-metals. Arguably it is a separate "Non-Metal Parts" good
