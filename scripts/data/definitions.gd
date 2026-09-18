@@ -1,10 +1,12 @@
 class_name Definitions
 extends RefCounted
 const RecipeSource = preload("res://scripts/data/recipe_def.gd")
+const Catalog = preload("res://scripts/data/catalog.gd")
 
 const TILE_SIZE: float = 2.0
 const MAP_SIZE: int = 100
 const TICK: float = 60.0 # One simulation minute.
+const SIMULATION_STEP: float = 20.0 # 1x/60 Hz cadence; movement still uses <=2-second swept substeps.
 const SECONDS_PER_HOUR: float = 3600.0
 const DAY_SECONDS: float = 24.0 * SECONDS_PER_HOUR
 const GAME_SECONDS_PER_REAL_SECOND: float = SECONDS_PER_HOUR / 3.0
@@ -28,7 +30,7 @@ const RESOURCE_TYPES: Dictionary = {
 	"wood": {"name": "Trees", "color": Color("42664b")},
 	"coal": {"name": "Bog coal", "color": Color("4a4844")},
 	"scrap": {"name": "Scrap iron", "color": Color("9a6550")},
-	"glass": {"name": "Broken glass", "color": Color("96c1bf")},
+	"broken_glass": {"name": "Broken glass", "color": Color("96c1bf")},
 	"clay": {"name": "Clay bank", "color": Color("b99165")},
 	"berries": {"name": "Wild berries", "color": Color("a56379")},
 	"mushrooms": {"name": "Mushrooms", "color": Color("d5cbb0")},
@@ -44,69 +46,67 @@ static func world_tile(point: Vector3) -> Vector2i:
 
 static func _recipes() -> Dictionary:
 	var result := {}
-	for row in [["kiln", WORK_CYCLE_SECONDS, 2, {"clay": 2, "wood": 1}, {"brick": 2}], ["workshop", WORK_CYCLE_SECONDS, 3, {"scrap": 2, "wood": 1}, {"parts": 1}], ["pump", WORK_CYCLE_SECONDS, 1, {}, {"water": 4}], ["boiler", WORK_CYCLE_SECONDS, 2, {"water": 2, "coal": 1}, {"hot_water": 2}]]:
-		var inputs := []
-		var outputs := []
-		for good in row[3]: inputs.append({"good": good, "min_grade": 1, "qty": row[3][good]})
-		for good in row[4]: outputs.append({"good": good, "grade": 1, "qty": row[4][good]})
-		result[row[0]] = DataSchema.normalize("recipe", {"id": row[0], "name": row[0], "building_type": row[0], "duration": row[1], "labour_profile": {"general": row[2]}, "consumes": inputs, "produces": outputs, "remembered": true})
-	for pair in [["mushrooms", "cooked_mushrooms"], ["wild_game", "cooked_meat"], ["fish", "cooked_fish"]]:
-		var source := RecipeSource.from_dict({"id": "cook_" + pair[0], "display_name": pair[1].capitalize(), "product_family": pair[1], "tags": ["food", "cooking"], "consumes": [{"good_id": pair[0], "qty": 3}, {"good_id": "wood", "qty": 1}], "produces": [{"good_id": pair[1], "qty": 3}], "duration_ticks": 480, "requires": [{"capability": "heat", "min_level": 1}], "labour": [{"role": "labourer", "count": 1}], "remembered": false})
-		result[str(source.id)] = DataSchema.normalize("recipe", source.to_runtime("oven", TICK))
+	for row in Catalog.rows("recipes"): result[row.id] = DataSchema.normalize("recipe",row)
 	return result
 
 static func _recipe_defs() -> Dictionary:
 	var result := {}
-	for id in RECIPES: result[id] = RecipeSource.from_dict(RECIPES[id], TICK)
+	for id in RECIPES: result[id] = RecipeSource.from_dict(RECIPES[id],TICK)
 	return result
 
 static func _building_types() -> Dictionary:
 	var result := {}
-	for row in [["tent", "Communal tent", [6, 4]], ["kiln", "Rudimentary kiln", [3, 3]], ["workshop", "Rudimentary workshop", [4, 4]], ["pump", "Water pump", [2, 2]], ["boiler", "Boiler", [3, 2]], ["campfire", "Campfire", [1, 1]], ["storage", "Storage", [3, 3]], ["bridge", "Wooden bridge", [6, 2]], ["oven", "Oven", [2, 2]]]:
-		var allowed := [row[0]] if row[0] not in ["tent", "campfire", "storage", "bridge"] else []
-		if row[0] == "oven": allowed = ["cook_mushrooms", "cook_wild_game", "cook_fish"]
-		result[row[0]] = DataSchema.normalize("building_type", {"id": row[0], "name": row[1], "footprint": row[2], "allowed_recipes": allowed, "capabilities": {"heat": 1} if row[0] == "oven" else {}, "storage_capacity": 9999 if row[0] == "storage" else 0})
+	for row in Catalog.rows("buildings"): result[row.id] = DataSchema.normalize("building_type",row)
 	return result
 
 static func _building_views() -> Dictionary:
 	var result := {}
-	var colors := {"tent": "827d68", "kiln": "765247", "workshop": "64685d", "pump": "496b6e", "boiler": "59666e", "campfire": "cd793d", "storage": "786348", "bridge": "8c6c49", "oven": "a97b59"}
-	var descriptions := {"tent": "Shared shelter for 20. Rest here to stay warm.", "kiln": "2 clay + 1 wood → 2 bricks after 8 work-hours.", "workshop": "2 scrap + 1 wood → 1 part after 8 work-hours.", "pump": "Produces 4 water after 8 work-hours. Must stand within 3 tiles of water.", "boiler": "2 water + 1 coal → 2 hot water after 8 work-hours.", "campfire": "Warms settlers within 5 metres. Accumulate 12 warm hours each day. No fuel required yet.", "storage": "Receives carried wood, food and water. No capacity limit yet."}
-	descriptions.bridge = "Cross the river. Both ends must rest on dry banks; R rotates the bridge."
-	descriptions.oven = "3 mushrooms, wild game or fish + 1 wood → 3 cooked food after 8 work-hours. Choose its recipe in the inspector. Unlock: dig 10 clay."
-	for id in BUILDING_TYPES:
-		var type: Dictionary = BUILDING_TYPES[id]
-		result[id] = {"name": type.name, "size": DataSchema.vector2i_value(type.footprint, Vector2i.ONE), "color": Color(colors[id]), "workers": worker_slots(id), "description": descriptions[id]}
+	for row in Catalog.rows("buildings"):
+		result[row.id] = {"name":row.name,"size":DataSchema.vector2i_value(row.get("footprint"),Vector2i.ONE),"color":Color(row.get("color","786253")),"workers":int(row.get("worker_slots",0)),"description":row.get("description","")}
 	return result
 
 static func recipe_for(type_id: String, recipe_id: String = "") -> Dictionary:
-	var type := DataSchema.normalize("building_type", BUILDING_TYPES.get(type_id))
+	var type := DataSchema.normalize("building_type",BUILDING_TYPES.get(type_id))
 	var selected := recipe_id
-	if selected.is_empty() and not type.allowed_recipes.is_empty(): selected = DataSchema.string_value(type.allowed_recipes[0])
+	if selected.is_empty() and not type.allowed_recipes.is_empty(): selected = str(type.allowed_recipes[0])
 	if selected not in type.allowed_recipes: return DataSchema.placeholder("recipe")
-	var recipe := DataSchema.normalize("recipe", RECIPES.get(selected))
-	return recipe if recipe.building_type == type_id else DataSchema.placeholder("recipe")
+	var recipe := DataSchema.normalize("recipe",RECIPES.get(selected))
+	return recipe if recipe.building_type in [type_id,type.get("inherits","")] else DataSchema.placeholder("recipe")
 
-static func worker_slots(type_id: String, recipe_id: String = "") -> int:
-	var count := 0
-	for amount in recipe_for(type_id, recipe_id).labour_profile.values(): count += maxi(0, int(DataSchema.number(amount)))
-	return count
+static func worker_slots(type_id: String, _recipe_id: String = "") -> int:
+	return int(Catalog.index("buildings").get(type_id,{}).get("worker_slots",0))
+
+static func building_only(good: String) -> bool:
+	return "building_only" in DataSchema.array(GOODS.get(good,{}).get("tags"))
+
+static func grade_name(good: String, grade: int) -> String:
+	for row in GOOD_GRADES:
+		if row.good_id==good and row.level==grade: return row.name
+	return "G%d"%grade
+
+static func can_transport(good: String,method: String) -> bool:
+	if good=="steam": return method in ["building_connection","pipe"]
+	return GOODS.has(good) and (not building_only(good) or method=="building_connection")
 
 static func _goods() -> Dictionary:
 	var result := {}
-	for id in ["wood", "coal", "scrap", "glass", "clay", "berries", "mushrooms", "fish", "wild_game", "cooked_mushrooms", "cooked_meat", "cooked_fish", "hides", "brick", "parts", "water", "hot_water"]:
-		var category := "volume" if id in ["water", "hot_water"] else ("count" if id in ["brick", "parts", "hides"] else "mass")
-		var tags := ["food"] if id in ["berries", "mushrooms", "fish", "cooked_mushrooms", "cooked_meat", "cooked_fish"] else (["raw_food"] if id == "wild_game" else [])
-		result[id] = DataSchema.normalize("good", {"id": id, "name": id.capitalize(), "category": category, "tags": tags})
+	for row in Catalog.rows("goods"): result[row.id] = DataSchema.normalize("good",row)
 	return result
 
 static func _grades() -> Array:
 	var result := []
-	for id in GOODS: result.append(DataSchema.normalize("good_grade", {"good_id": id, "level": 1}))
+	for row in Catalog.rows("grades"): result.append(DataSchema.normalize("good_grade",row))
 	return result
 
 static func _transport_classes() -> Dictionary:
 	var result := {}
-	for id in ["bulk", "liquid", "gas", "palletized", "fragile", "hazardous", "oversize"]:
-		result[id] = DataSchema.normalize("transport_class", {"id": id, "name": id.capitalize()})
+	for id in ["bulk","liquid","gas","palletized","fragile","hazardous","oversize","heat","carbon","air","exhaust","mechanical","electricity","steam","hot_water"]:
+		result[id] = DataSchema.normalize("transport_class",{"id":id,"name":id.capitalize()})
 	return result
+
+static func map_region() -> Rect2i:
+	var a: Array = Catalog.document("map_features").get("bounds_tiles",[-50,-25,175,125])
+	return Rect2i(int(a[0]),int(a[1]),int(a[2]),int(a[3]))
+
+static func on_map(tile: Vector2i) -> bool:
+	return map_region().has_point(tile) and not (tile.x < 0 and tile.y < 50)

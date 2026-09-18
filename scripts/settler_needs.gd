@@ -1,0 +1,278 @@
+extends RefCounted
+## Physical return trips interrupt, then restore, the previous player/AI assignment.
+const DAY:=86400.0
+const DRINK:=21600.0
+const SLEEP_DURATION:=28800.0
+const REST_THRESHOLD:=DAY*0.20
+const Water=preload("res://scripts/water_access.gd")
+
+static func supply_tile(world, s: SettlerData) -> Vector2i:
+	var destination: Dictionary=world._delivery_target(s)
+	return destination.get("tile",world.depot)
+
+static func at_supply(world,s: SettlerData) -> bool:
+	return s.path.is_empty() and s.position.distance_to(Definitions.tile_center(supply_tile(world,s)))<1.5
+
+static func equip_water(world,s: SettlerData) -> bool:
+	if s.bottle=="bottled_water": return true
+	if DataSchema.number(world.stock.get("bottled_water"))>=1:
+		world.stock.bottled_water-=1
+		if s.bottle=="bottles": world.stock.bottles+=1
+	elif (s.bottle=="bottles" or DataSchema.number(world.stock.get("bottles"))>=1) and Water.consume_nearby(world,s):
+		if s.bottle!="bottles": world.stock.bottles-=1
+		world.GoodsAccounting.record(world,"bottles",0,1)
+		world.GoodsAccounting.record(world,"bottled_water",1,0)
+	else: return false
+	s.bottle="bottled_water"
+	s.water_capacity=DAY
+	s.water_seconds=DAY
+	s.health_components.water=1.0
+	DebugLog.write("INFO","bottle_equipped",{"settler":s.id,"remaining_empty_stock":world.stock.bottles,"remaining_filled_stock":world.stock.bottled_water},world.elapsed)
+	return true
+
+static func interrupt(world,s: SettlerData, task: String) -> void:
+	if s.need_task in world.support.TASKS and task!=s.need_task: world.support.cancel(world,s)
+	s.driving=false
+	if task!="sleep" or s.need_task!="sleep": s.scheduled_wake_at=-1.0
+	if s.need_task.is_empty():
+		s.suspended_task={"job":s.job,"workplace":s.workplace_id,"rest":s.resting_building_id,"preferred":s.preferred_resource_id,"resource":s.resource_id,"auto":s.auto_task,"manual":s.manual_wait,"loose":s.loose_target,"progress":s.task_progress}
+		if not s.path.is_empty():
+			var end: Vector3=s.path[-1]
+			s.suspended_task.destination=[end.x,end.y,end.z]
+	s.need_task=task
+	s.job="Needs"
+	s.workplace_id=-1
+	s.resting_building_id=-1
+	s.working=false
+	s.eating=false
+	s.path.clear()
+	s.need_target=supply_tile(world,s)
+	if task=="water":
+		route_water(world,s)
+		return
+	if task=="sleep":
+		for b in world.buildings:
+			if b.kind=="tent" and world.Access.bed_available(world,b,s):
+				var entry: Vector2i=world.Access.available(world,s,b.entry_tiles())
+				if entry==Vector2i(-1,-1): continue
+				s.need_target=entry
+				s.resting_building_id=b.id
+				break
+	world.command_move(s,s.need_target,false)
+	s.activity="Returning for "+task
+
+static func route_water(world,s: SettlerData) -> bool:
+	var source:=Water.choose(world,s)
+	s.path.clear()
+	if source.is_empty():
+		s.water_source={}
+		s.activity="No reachable river or stocked water storage"
+		return false
+	s.water_source={"kind":source.kind,"building":source.building}
+	s.need_target=source.tile
+	world.command_move(s,s.need_target,false)
+	s.activity="Going to river to drink" if source.kind=="river" else "Going to stored water"
+	return true
+
+static func drink(world,s: SettlerData) -> void:
+	if not Water.valid(world,s) or not Water.free_access(world,s,s.need_target):
+		if not route_water(world,s): return
+	if s.position.distance_to(Definitions.tile_center(s.need_target))>=1.5:
+		if s.path.is_empty(): world.command_move(s,s.need_target,false)
+		return
+	s.path.clear()
+	# A manual river trip must not turn a carried day's supply into six hours.
+	if s.bottle=="bottled_water" and s.water_seconds>0:
+		resume(world,s)
+		leave_access(world,s)
+		return
+	if s.water_source.kind=="storage":
+		if equip_water(world,s):
+			resume(world,s)
+			leave_access(world,s)
+			return
+		if not Water.consume_at(world,world.get_building(int(s.water_source.building))):
+			route_water(world,s)
+			return
+	s.water_capacity=DRINK
+	s.water_seconds=DRINK
+	s.health_components.water=1.0
+	resume(world,s)
+	leave_access(world,s)
+
+static func leave_access(world,s: SettlerData) -> void:
+	if s.job!="Idle" or not s.path.is_empty() or s.manual_wait: return
+	for offset in [Vector2i(2,0),Vector2i(-2,0),Vector2i(0,2),Vector2i(0,-2)]:
+		var tile: Vector2i=s.need_target+offset
+		if tile not in world.river_banks and Water.free_access(world,s,tile) and world.command_move(s,tile,false): return
+
+static func resume(world,s: SettlerData) -> void:
+	var previous:=s.suspended_task
+	s.need_task=""
+	s.suspended_task={}
+	s.eating=false
+	s.job=DataSchema.string_value(previous.get("job"),"Idle")
+	s.workplace_id=int(DataSchema.number(previous.get("workplace"),-1))
+	s.resting_building_id=int(DataSchema.number(previous.get("rest"),-1))
+	s.preferred_resource_id=int(DataSchema.number(previous.get("preferred"),-1))
+	s.resource_id=int(DataSchema.number(previous.get("resource"),-1))
+	s.auto_task=DataSchema.string_value(previous.get("auto"))
+	s.manual_wait=previous.get("manual")==true
+	s.loose_target=int(DataSchema.number(previous.get("loose"),-1))
+	s.task_progress=DataSchema.number(previous.get("progress"))
+	if s.cart_id>=0:
+		var cart: Dictionary=world.Carts.get_cart(world,s.cart_id)
+		if not cart.is_empty():
+			s.job="Cart"
+			world.command_move(s,Definitions.world_tile(world.Carts.position(cart)),false)
+			return
+	var destination: Array=DataSchema.array(previous.get("destination"))
+	if destination.size()==3: world.command_move(s,Definitions.world_tile(Vector3(DataSchema.number(destination[0]),0,DataSchema.number(destination[2]))),false)
+	elif s.workplace_id>=0:
+		var b=world.get_building(s.workplace_id)
+		if world.usable_building(b):
+			var slot: Vector2i=world.Access.available(world,s,b.work_tiles())
+			if slot!=Vector2i(-1,-1):
+				s.work_tile=slot
+				world.command_move(s,slot,false)
+	elif s.resting_building_id>=0:
+		var b=world.get_building(s.resting_building_id)
+		if world.usable_building(b): world.command_move(s,b.entrance_tile(),false)
+	s.activity="Waiting for instructions" if s.manual_wait else "Resuming "+s.job
+
+static func begin(world,s: SettlerData) -> void:
+	if s.need_task in world.support.TASKS or s.combat.engaged: return
+	s.fear=0
+	if s.inside_building>=0:
+		service(world,s)
+		return
+	# A missed night triggers recovery before ordinary move-order holds.
+	if world.needs_enabled and s.sleep_seconds<REST_THRESHOLD:
+		s.hold_seconds=0
+		if s.need_task not in ["sleep","water"]:
+			interrupt(world,s,"sleep")
+			return
+	if world.Access.hold(world,s): return
+	if world.needs_enabled and s.water_seconds<=0 and not s.need_task.is_empty() and s.need_task!="water":
+		s.eating=false
+		interrupt(world,s,"water")
+	if not s.need_task.is_empty():
+		service(world,s)
+		return
+	if not world.needs_enabled: return
+	if at_supply(world,s): equip_water(world,s)
+	if s.water_seconds<=0: interrupt(world,s,"water")
+	elif s.food_seconds<=0: interrupt(world,s,"food")
+	elif world.hour_of_day()>=22.0 or world.hour_of_day()<6.0:
+		# No tent: keep existing work instead of trapping everyone at supplies.
+		var available:=false
+		for building in world.buildings:
+			if building.kind=="tent" and world.usable_building(building): available=true
+		if not available: return
+		interrupt(world,s,"sleep")
+		if s.resting_building_id<0:
+			resume(world,s)
+			return
+		s.scheduled_wake_at=(floorf(world.elapsed/DAY)+(1.0 if world.hour_of_day()>=22.0 else 0.0))*DAY+6.0*3600.0
+
+static func service(world,s: SettlerData) -> void:
+	if s.need_task in world.support.TASKS: return
+	if s.inside_building>=0:
+		var finished: bool=world.elapsed>=s.scheduled_wake_at if s.scheduled_wake_at>=0 else s.sleep_progress>=SLEEP_DURATION
+		if not finished and world.usable_building(world.get_building(s.inside_building)): return
+		if not world.Access.exit_tent(world,s): return
+		s.sleep_seconds=minf(DAY,s.sleep_seconds+s.sleep_progress*DAY/SLEEP_DURATION)
+		s.health_components.sleep=s.sleep_seconds/DAY
+		s.sleep_progress=0
+		s.scheduled_wake_at=-1
+		if s.suspended_task.get("job")=="Rest": s.suspended_task={"job":"Idle"}
+		resume(world,s)
+		return
+	if s.need_task=="sleep" and s.scheduled_wake_at>=0 and world.elapsed>=s.scheduled_wake_at:
+		s.scheduled_wake_at=-1
+		resume(world,s)
+		return
+	if s.need_task=="water":
+		drink(world,s)
+		return
+	if not s.path.is_empty(): return
+	if s.position.distance_to(Definitions.tile_center(s.need_target))>=1.5:
+		world.command_move(s,s.need_target,false)
+		return
+	# A missing tool/water must not prevent eating available food at supplies.
+	if world.needs_enabled and at_supply(world,s) and s.need_task!="food" and s.food_seconds<=0:
+		for good in Definitions.GOODS:
+			if "food" in Definitions.GOODS[good].tags and DataSchema.number(world.stock.get(good))>=1:
+				world.stock[good]-=1
+				world.GoodsAccounting.record(world,good,0,1)
+				s.food_seconds=DAY
+				s.food_access=1.0
+				s.health_components.food=1.0
+				s.starving=false
+				s.last_eaten_day=world.day_index()
+				break
+	if world.needs_enabled and at_supply(world,s) and s.need_task!="water" and s.water_seconds<=0:
+		if not equip_water(world,s) and Water.consume_nearby(world,s):
+			s.water_seconds=DRINK
+			s.water_capacity=DRINK
+			s.health_components.water=1.0
+	match s.need_task:
+		"provision":
+			equip_water(world,s)
+			resume(world,s)
+		"tool":
+			if world.Inventory.equip(world,s):
+				if world.needs_enabled: equip_water(world,s)
+				resume(world,s)
+			else: s.activity="Waiting for a Basic Tool"
+		"food":
+			var foods:=[]
+			for good in Definitions.GOODS:
+				if "food" in Definitions.GOODS[good].tags: foods.append(good)
+			foods.sort_custom(func(a,b): return str(a).begins_with("cooked_") and not str(b).begins_with("cooked_"))
+			for good in foods:
+				if DataSchema.number(world.stock.get(good))>=1:
+					world.stock[good]-=1
+					world.GoodsAccounting.record(world,good,0,1)
+					s.food_seconds=DAY
+					s.health_components.food=1.0
+					s.food_access=1.0
+					s.last_eaten_day=world.day_index()
+					s.starving=false
+					resume(world,s)
+					return
+			s.activity="Waiting for food"
+		"sleep":
+			var shelter=world.get_building(s.resting_building_id)
+			if shelter==null or not world.Access.bed_available(world,shelter,s):
+				s.resting_building_id=-1
+				s.activity="Needs a free tent bed (6 per tent)"
+				for b in world.buildings:
+					if b.kind=="tent" and world.Access.bed_available(world,b,s):
+						interrupt(world,s,"sleep")
+						return
+				return
+			s.inside_building=s.resting_building_id
+			s.path.clear()
+			s.eating=true # Reuses the stationary animation flag; not a meal.
+			s.activity="Sleeping"
+
+static func advance(world,s: SettlerData,delta: float) -> void:
+	var drain: float=delta+0.5*clampf(s.uphill_seconds,0,delta)
+	s.uphill_seconds=0
+	s.fear=0
+	if s.hold_arrived: s.hold_seconds=maxf(0,s.hold_seconds-delta)
+	if s.inside_building>=0: s.sleep_progress+=delta
+	if not world.needs_enabled: return
+	s.food_seconds=maxf(0,s.food_seconds-drain)
+	s.water_seconds=maxf(0,s.water_seconds-drain)
+	if s.inside_building<0: s.sleep_seconds=maxf(0,s.sleep_seconds-drain)
+	if s.water_seconds<=0 and s.bottle=="bottled_water":
+		s.bottle="bottles"
+		world.GoodsAccounting.record(world,"bottled_water",0,1)
+		world.GoodsAccounting.record(world,"bottles",1,0)
+	s.health_components.food=s.food_seconds/DAY
+	s.health_components.water=s.water_seconds/s.water_capacity
+	s.health_components.sleep=s.sleep_seconds/DAY
+	s.starving=s.food_seconds<=0
+	s.food_access=s.health_components.food

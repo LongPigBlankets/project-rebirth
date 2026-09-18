@@ -1,0 +1,34 @@
+{
+  "Campfire_near": {
+    "triangles": 2332,
+    "surfaces": 3
+  },
+  "Campfire_medium": {
+    "triangles": 804,
+    "surfaces": 3
+  },
+  "Campfire_far": {
+    "triangles": 424,
+    "surfaces": 3
+  },
+  "Flame_frame_0": {
+    "triangles": 648,
+    "surfaces": 1
+  },
+  "Flame_frame_1": {
+    "triangles": 648,
+    "surfaces": 1
+  },
+  "Flame_frame_2": {
+    "triangles": 648,
+    "surfaces": 1
+  },
+  "Flame_frame_3": {
+    "triangles": 648,
+    "surfaces": 1
+  },
+  "Flame_frame_4": {
+    "triangles": 648,
+    "surfaces": 1
+  }
+}

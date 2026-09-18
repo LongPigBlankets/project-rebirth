@@ -54,7 +54,7 @@ func _test_bridge() -> void:
 	var person := world.settlers[0]
 	expect(world.command_move(person, Vector2i(17, 50)), "Settler can route from camp to the far bank")
 	expect(world.walkable(Vector2i(21, 50)), "Bridge deck makes covered water walkable")
-	world.advance(1000)
+	world.advance(2400)
 	expect(person.path.is_empty() and Definitions.world_tile(person.position) == Vector2i(17, 50), "Settler crosses bridge to the far bank")
 	bridge.enabled = false
 	world.advance(Definitions.TICK)
@@ -75,6 +75,8 @@ func _test_cooking() -> void:
 	var world := WorldState.new()
 	world.needs_enabled = false
 	expect(world.place_building("oven", Vector2i(10, 10), 0) == null, "Oven construction is gated by research")
+	world.research.record("wood",20)
+	world.research.record("coal",10)
 	world.research.record("clay", 9)
 	expect(not world.research.unlocked("oven"), "Nine clay does not unlock Oven")
 	world.research.record("clay", 1)
@@ -82,7 +84,7 @@ func _test_cooking() -> void:
 	var oven := world.place_building("oven", Vector2i(10, 10), 0)
 	var person := SettlerData.new()
 	person.health = 6
-	person.position = Definitions.tile_center(oven.entrance_tile())
+	person.position = Definitions.tile_center(oven.work_tiles()[0])
 	world.settlers.append(person)
 	world.assign(person, "Work", oven.id)
 	for pair in [["mushrooms", "cooked_mushrooms"], ["wild_game", "cooked_meat"], ["fish", "cooked_fish"]]:
@@ -96,6 +98,8 @@ func _test_cooking() -> void:
 		eater_world.stock[pair[1]] = 1.0
 		expect(eater_world.food_total() == 1, "Cooked food contributes to the food total")
 		var eater := SettlerData.new()
+		eater.food_seconds=0
+		eater.position=Definitions.tile_center(eater_world.depot)
 		eater_world.settlers.append(eater)
 		eater_world.advance(Definitions.TICK)
 		expect(eater.last_eaten_day == 0 and not eater.starving and eater_world.stock[pair[1]] == 0, "Cooked food satisfies the daily meal")

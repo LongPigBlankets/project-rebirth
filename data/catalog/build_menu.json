@@ -1,0 +1,56 @@
+[
+  {
+    "id": "housing",
+    "name": "Housing",
+    "buildings": [
+      "tent"
+    ]
+  },
+  {
+    "id": "storage",
+    "name": "Storage",
+    "buildings": [
+      "storage"
+    ]
+  },
+  {
+    "id": "amenities",
+    "name": "Amenities",
+    "buildings": [
+      "campfire",
+      "oven",
+      "medical_station",
+      "latrine"
+    ]
+  },
+  {
+    "id": "extraction",
+    "name": "Extraction",
+    "buildings": [
+      "pump",
+      "digsite"
+    ]
+  },
+  {
+    "id": "production",
+    "name": "Production",
+    "buildings": [],
+    "include_remaining": true
+  },
+  {
+    "id": "transport",
+    "name": "Transport",
+    "buildings": []
+  },
+  {
+    "id": "defence",
+    "name": "Defence",
+    "buildings": [
+      "trap",
+      "palisade",
+      "fortification",
+      "watchtower",
+      "armoury"
+    ]
+  }
+]

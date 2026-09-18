@@ -1,0 +1,165 @@
+{
+  "family": "lances",
+  "builder": "lance_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/steelworks",
+  "source_dir": "art_source/steelworks",
+  "candidates": [
+    {
+      "id": "injection_lance",
+      "name": "Injection Lance",
+      "ladder": "Injection Lance G1",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 6.0,
+      "budget": {
+        "near": 10000,
+        "medium": 5000,
+        "far": 2500,
+        "surfaces": 10
+      },
+      "ports": [
+        {
+          "id": "lance_out",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "out",
+          "transport_class": "air",
+          "height": 1.05
+        },
+        {
+          "id": "air_in",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05
+        },
+        {
+          "id": "carbon_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "carbon",
+          "height": 1.2
+        }
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "candidate": "process_chamber_g2",
+          "offset": [
+            -5,
+            -1
+          ]
+        },
+        {
+          "kind": "carbon_feeder",
+          "offset": [
+            0,
+            -3
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 3,
+      "category": "metallurgy",
+      "notes": "Owner request 2026-09-17 (overnight). Buildings doc: Injection Lance -> Electric Injection Lance. Catalogue uses: steel (puddling or crucible) with Furnace G1 + Process chamber + Injection lance; electric smelting of iron ore with Pure Carbon G1 + electricity. Blows air (and later oxygen) with entrained carbon powder into the Process Chamber melt. lance_out docks with the Process Chamber's east air inlet; carbon_in takes powder from a Carbon Source to the north; air_in takes blast from a Compressor or Ventilation."
+    },
+    {
+      "id": "electric_injection_lance",
+      "name": "Electric Injection Lance",
+      "ladder": "Injection Lance G2",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 6.0,
+      "budget": {
+        "near": 12000,
+        "medium": 6000,
+        "far": 3000,
+        "surfaces": 10
+      },
+      "ports": [
+        {
+          "id": "lance_out",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "out",
+          "transport_class": "air",
+          "height": 1.05
+        },
+        {
+          "id": "air_in",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05
+        },
+        {
+          "id": "carbon_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "carbon",
+          "height": 1.2
+        },
+        {
+          "id": "electricity_in",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "electricity",
+          "height": 1.05
+        }
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "candidate": "process_chamber_g3",
+          "offset": [
+            -5,
+            -1
+          ]
+        },
+        {
+          "kind": "carbon_feeder",
+          "offset": [
+            0,
+            -3
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 4,
+      "category": "metallurgy",
+      "notes": "Owner request 2026-09-17 (overnight). The electrically powered successor: electricity_in added (south). The designer researches what 'electric' credibly means (electric lance manipulator and hoist with automatic positioning, electrically heated or plasma-assisted injection, powder injection vessel with electric controls) and proposes it."
+    }
+  ]
+}

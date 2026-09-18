@@ -1,8 +1,102 @@
 # Project Rebirth
 
-A Godot 4.6 strategy-game prototype: 20 settlers in a flat, resource-filled valley.
+The current art palette uses option 3's dark pine ground and grass, with original
+light-to-dark green trees and reduced distance haze. Rivers now have narrow,
+steeper earth banks instead of broad gravel beaches. See [river banks](docs/river-banks.md)
+and the archived [future sea-shore concept](docs/concepts/sea-shores/README.md).
+
+The latest progression adds east-side excavation, western ruins, fuelled motorised
+carts, furnaces, crucible transfer and day-12 refugees. See
+[the frontier guide](docs/frontier-progression.md) for controls and recipe ratios.
+
+**Debug terminal:** press F12 or click Terminal in the bottom bar. Enter
+`unlock all` to unlock all research without granting resources or skills. The
+cheat is saved with the settlement; Esc closes the terminal and restores speed.
+`help` lists available commands. The terminal never executes shell commands.
+
+Select a Digsite or the excavation patch to choose a specific square in the
+10×10 plot selector. Dig workers stop at 2m on that square. Clear focus restores
+whole-patch digging. Recipe buildings show a progress bar; settler skills appear
+directly beneath the name in the inspector. Bottle totals distinguish Storage
+from carried bottles, so automatic filling/equipment does not look like lost output.
+
+The meadow now blends close-up grass into a separate 1024px seamless, low-contrast
+material across 30–115m camera distance. Its coherent grass lay covers a 32m repeat;
+inland noise no longer creates large grey dirt islands. Shore gravel, wetness and
+hill rock remain distinct. All terrain textures retain full mipmaps and anisotropic
+filtering. Rebuild the new material with `--headless --script tools/bake_meadow.gd`.
+
+### Meadow detail
+
+The meadow now has continuous fields of wind-blown mesh grass and textured rocks,
+including in the western annex. Grass uses 12m spatial batches; sparse rocks use
+24m batches. Culling retains a 20% viewport margin beyond every camera edge, with
+eight-triangle medium grass and four-triangle distant grass. The tilted view
+cone retains visible fields; only subpixel grass fades away, without the old
+105m cutoff. Buildings, entrances and work areas stay clear, but grass now grows
+beneath deposits and starting supplies. All ground mipmaps stay.
+Near-field blade density is about six times the initial scattered-grass pass;
+world-space wind carries coherent rolling gusts across randomly rotated tufts.
+See [terrain detail and performance measurements](docs/terrain-detail.md).
+
+River banks now include wet boulder bars, fallen branches and small driftwood
+jams. A baked local-current map redirects the animated surface around them,
+with sheltered wakes, eddies and broken foam; pond motion stays gentler. Debris
+uses shared, spatially culled meshes and respects building/access clearances.
+These are visual obstacles, not physical dams or new gathering resources.
+
+### Menu and graphics settings
+
+Esc or the top-right ☰ button opens a paused menu with Return to game, Settings,
+and Exit to desktop. Settings follows Carbon and Capital's near-full-screen
+layout with Gameplay, Audio, Graphics and Controls tabs; only Graphics is active.
+Back/Esc discards staged changes. Apply commits the five independent shadow
+optimizations and saves them in `user://graphics.cfg`, separately from settlements:
+disable grass/pebble casting, simplified tree shadow meshes, two cascades,
+zoom-dependent range, and a 2048px map. Disabling an optimization restores that
+part of the original rendering. All start disabled to preserve existing visuals.
+Closing the menu restores the previous speed, including an already-paused game.
+
+Lighting now uses sky-based ambient fill, ACES highlight handling, warm low sun,
+cool readable nights and light distance haze. Sunrise remains 06:00 and sunset
+18:00; high simulation speeds keep noon lighting. A separate Lighting section in
+Graphics offers **Contact shading (SSAO)**, enabled by default, with the same
+staged Apply/discard behavior. It is independent of the five shadow optimizations.
+Active ovens, kilns and furnaces cast a small warm, non-shadow-casting hearth light.
+Entry/worker pads appear only for the selected building or placement preview;
+staff counts and recipe progress stay visible during ordinary play.
+
+`tests/lighting_render_test.gd` checks lighting times, pause/high-speed behavior,
+access-marker selection and hearth state, captures multiple times/zoom levels,
+and compares contact shading on/off in a paused scene. On the M5 Pro with all five
+shadow optimizations enabled, a native-window run measured approximately 9.8 ms
+mean frame interval with contact shading versus 8.3 ms without (120 samples after
+30 warm-up frames; 3600×2025 captured viewport). These are display/frame timings,
+not isolated GPU timings or a simulation-throughput benchmark. The renderer stays
+Compatibility; terrain textures and mipmaps are unchanged by this lighting pass.
+
+### Work areas, sleeping and exploration
+
+- Buildings have three-tile entry aprons and separate worker stands. Workshops
+  support four workers; kilns, pumps, ovens and boilers support two. Deposits
+  support six gatherers at distinct surrounding stands.
+- Sleeping settlers disappear inside tents, do not block movement, and return
+  through an available entrance before resuming work or idle priorities. Normal
+  sleep runs from 22:00 to 06:00; rest below 20% triggers an eight-hour recovery
+  sleep at any time. Waking settlers leave the entry apron clear.
+- Ground move orders hold for six game-hours **after arrival**, even if an
+  individual food or water need empties. Rest below 20% breaks the hold;
+  new explicit orders replace it. The timer survives saving and loading.
+- Rowan starts with Exploration. Search the far northwest (tile 2,2): coming
+  within 10 metres reveals a hidden cache of 20 broken tools with a light flash.
+  Ada retains Mechanical for repairing those tools. Discovered caches stay found.
+
+A Godot 4.6 strategy-game prototype: 20 settlers in a wooded, resource-filled floodplain.
 No external assets, plugins, or packages are required. The project uses the
-Compatibility renderer and generates its placeholder 3D models at runtime.
+Compatibility renderer with procedural branching trees, moving reflective water,
+gravel banks, surrounding hills and readable day/night lighting. Settlers and
+buildings retain their simple prototype forms. See the [landscape review and
+reproduction guide](docs/landscape-gauntlet.md).
 
 ## Run
 
@@ -49,7 +143,20 @@ the entity. Position changes are debug operations, not walking or construction.
   bend at the waist and move the hands in front. Animation follows simulation
   movement/work and freezes while paused. Their five repeating colours are muted
   yellow, blue, pink, green and off-white.
-- Movement is **0.3 metres per in-game second**, whether empty or carrying.
+- Movement is **0.06 metres per in-game second empty-handed**, or **0.04 carrying**.
+  Starvation halves both speeds. Short swept steps and local side-stepping prevent
+  settlers overlapping, including at shared destinations and in fast-forward.
+  Settlers retain one metre of separation and reroute around stationary crowds.
+- Secondary-click a loose ground pile to pick up up to three units and wait for
+  further instructions. This manual hold survives save/load and overrides idle AI.
+- Idle priorities, in order: haul loose goods to reachable storage; cook an
+  available Oven recipe when communal cooked food is zero; stay within five metres
+  of a campfire when cold; otherwise stay by a tent. Explicit work/rest orders are
+  not overridden. No storage means no automatic pickup/drop loop.
+- River fishing holds 300 fish and recovers 2/day; pond fishing holds 200 and
+  recovers 1/day, capped at those capacities. New maps include a denser west-bank
+  forest, three additional hunting grounds, two mushroom sites and three berry
+  sites, connected to camp through the bridge and forest trails.
   The clock converts real time into game seconds, so distance per real second scales
   with 1×/2×/5×/10×. At 1×, one displayed hour moves an uninterrupted walker
   1,080 metres. Starvation halves movement. Health affects work speed.
@@ -86,18 +193,17 @@ the entity. Position changes are debug operations, not walking or construction.
   four clock hours. Condition and individual work speed scale contributed
   worker-seconds. Kiln: 2 clay + 1 wood → 2 bricks. Workshop: 2 scrap + 1 wood →
   1 part. Pump: → 4 water. Boiler: 2 water + 1 coal → 2 hot water.
-- Economy and wellbeing updates every **0.05 simulated seconds**. Movement runs
+- Economy and wellbeing update every **60 in-game seconds**. Movement runs
   independently at the physics update rate, including while the camera looks away.
 - Health has six 0–1 components: food, warmth, water, sleep, pollution and disease;
   **1 means healthy** for each. Overall health moves toward their mean mapped to
-  −10…+10, at up to two health points per day. Water, sleep, pollution and disease
-  start neutral and are editable until their systems are implemented. Happiness
+  −10…+10, at up to two health points per day. Food, water and sleep follow timed
+  needs; pollution and disease remain editable placeholders. Happiness
   uses food, hot-water comfort, entertainment and recent workload. Work history
   tracks duty hours, excluding meals and resting, over the preceding seven days.
-- Each settler performs a daily **Eat** task using one unit of any food-tagged good
-  from communal stock. The 0.25-second task pauses walking/work, then resumes the
-  existing assignment. It retries if food is missing. A missed meal sets `starving`;
-  eating clears it. Successful meals never consume more than one food per day.
+- Each settler returns to supplies for an **Eat** task when food reaches zero,
+  consumes one food-tagged good, then resumes the previous assignment. A meal
+  resets the 24-hour timer. Missing food sets `starving`; eating clears it.
 - Work speed is `clamp((health + 10) / 16, 0.25, 1.25)`, multiplied by 0.5 when
   starving. Health 6 gives baseline work speed. Both factory production and
   gathering use this multiplier.
@@ -105,7 +211,7 @@ the entity. Position changes are debug operations, not walking or construction.
   a functioning campfire. Protected time accumulates across both sources.
   Warmth is satisfied as soon as the threshold is reached; the completed day's
   result carries through the next day while a new counter accumulates. The first
-  day begins without warmth credit. Idle settlers seek reachable tents/campfires;
+  day begins without warmth credit. Idle settlers follow the priorities above;
   **Rest** assignments can also target workplaces. Merely standing beside a tent
   or travelling toward a building does not count as indoor time.
 - A **24-hour clock** runs at **one hour per 3 real seconds at 1×**, a 72-second
@@ -113,7 +219,9 @@ the entity. Position changes are debug operations, not walking or construction.
   lighting cycles at 1× and 2×, stays in daylight at higher speeds, and freezes on
   pause.
 - Deposit inspection shows remaining units and replenishment per in-game day:
-  fish 1, Wild Game 0.5, berries 2, mushrooms 3; all other deposits 0.
+  pond fish 1, river fish 2, Wild Game 0.5, berries 2, mushrooms 3; all other deposits 0.
+  These rates apply only while a deposit remains active. Once exhausted, it is
+  permanently removed, releases its occupied tile, and never reappears.
 - Local JSON save/load stores settlers, building records, resource depletion,
   inventories, working-time history, assignments, and simulation time.
 - Research counts actual extracted units: chop 20 wood to unlock Coal Mining,
@@ -126,28 +234,31 @@ the entity. Position changes are debug operations, not walking or construction.
 - Dig 10 clay to unlock Oven research. Choose Cooked Mushrooms, Cooked Meat or
   Cooked Fish in the Oven inspector: 3 corresponding raw food + 1 wood produces
   3 cooked food per eight-hour work cycle. Cooked food counts toward daily meals
-  and the food total. Hover the stock display for separate food quantities.
+  and the food total. Click Food in storage for separate food quantities.
 - New maps have a walkable river bridge. Place more through Build; rotate with R.
   Bridge ends must sit on dry banks around a four-tile water span.
 
 ## Scope and simplifications
 
 This is a construction and simulation **sandbox**, not a balanced survival game.
-Construction is free, instant, and unlocked. No independence system is present.
-The tent has a displayed capacity of 20; sleeping schedules and bed allocation
-are not yet simulated. Resting/working at a reached building entrance is the
+Construction is instant; most buildings are free, with research gates where
+specified. Basic Furnaces cost 25 bricks each. No independence system is present.
+Normal sleep runs from 22:00 to 06:00, with an eight-hour recovery break when
+rest falls below 20%; individual bed allocation
+is not yet simulated. Resting/working at a reached building entrance is the
 prototype's logical indoor occupancy; paths do not enter blocked building cells.
 Campfires currently need no fuel. Workers stay on duty until unassigned, with
-automatic breaks for their daily meal.
+automatic return trips for food, water and sleep, then resume their assignment.
 Goods and wellbeing can be created or changed with the debug inspector.
 
 Buildings access the communal inventory directly. Physical hauling currently
-applies to gathering, not transfers between factories. Pipes, roads, cables,
+applies to gathering and water-pump output, not other transfers between factories. Pipes, roads, cables,
 module swapping, steam pressure, chemistry, advanced metallurgy,
 leather processing, combat, injuries, population growth, and group agents are
 future work. Food has raw and cooked goods, but no nutritional differentiation.
-Fish, Wild Game, berries and mushrooms replenish at their defined daily rates.
-Settlers may share space; there is no crowd collision or avoidance.
+Fish, Wild Game, berries and mushrooms replenish at their defined daily rates
+until exhausted; exhausted deposits never reappear, including after loading.
+Settlers use local collision avoidance and path detours around stationary crowds.
 
 Save files use Godot's `user://settlement.json` (normally under
 `%APPDATA%\Godot\app_userdata\Project Rebirth`). A save replaces this one slot.
@@ -155,11 +266,75 @@ Manual walking commands reset on load; workplace/rest routes are rebuilt and
 gatherers resume their assignments. Meals, starvation, health components and
 daily warmth counters persist. Older saves migrate to the new clock while
 retaining their calendar day/hour, recipe completion fraction and recorded work
-hours. Save version 4 uses canonical in-game seconds and includes ground piles.
+hours. Save version 5 persists timed needs, tools, bottles and interrupted jobs;
+older glass deposits/stocks migrate to Broken Glass and receive the NW tool cache.
 Rendering never owns
 authoritative simulation state.
 
+Simulation timing uses fixed 20-game-second steps (the existing 1x/60 FPS
+cadence), with collision-safe movement substeps of at most 2 game seconds and
+production/AI decisions every game minute. Frame-sized fractional tails are
+queued, not executed; `pending_seconds` persists across saves and speed changes.
+The authoritative clock can therefore trail requested time by less than 20 game
+seconds (under 17 ms of real time at 1x). Old saves default to zero queued time
+and finish their existing partial minute before returning to the regular grid.
+`tests/simulation_timing_test.gd` compares complete camp state at 6h, 12h and 24h
+across 1x/2x/5x/10x, jittery frames with speed changes, and large time advances.
+Commands must be applied at the same simulation boundaries when comparing runs.
+This establishes deterministic stepping; it does not add threads, interpolate
+visuals, increase the speed cap, or change recipe durations.
+
+The UI now sends ID-based commands to `SimulationSession` and reads immutable,
+detached snapshots. Collision avoidance queries nearby spatial buckets using a
+speed-dependent lookahead radius. See [simulation boundary](docs/simulation-boundary.md)
+for the contract, radius formula, and regression tests. Execution remains
+single-threaded; a worker thread is a separate next step.
+
 ## Project structure
+
+Terrain now uses baked grass/soil/rock surface maps with full mip chains, fine
+folded grass that fades with distance, wet gravel shores, shallow riverbed detail,
+and ridged outer hills with physical outcrops. See
+[terrain detail and zoom filtering](docs/terrain-detail.md) for the bake command,
+rendering limits, review captures and verification.
+
+### Tools, materials and needs
+
+- The northwest cache at tile (2, 2) contains 20 Broken Tools. Haul them to storage.
+  Ada starts with Mechanical skill. Select **Repair Tools** at a Workshop and
+  assign her: 3 Broken Tools → 1 Basic Tool per eight-hour baseline work cycle.
+- Producing 5 Basic Tools unlocks Digging and Mining. Scrap and Broken Glass
+  gatherers fetch one Basic Tool from communal supplies before gathering.
+- Gathering 20 Broken Glass unlocks Kiln glass melting (3 shards → 1 Glass).
+  Three cumulative productive kiln-days unlock scrap smelting
+  (3 Scrap → 1 Iron + 1 Waste Metal). Idle or input-starved kilns do not count.
+- Workshop recipes: 1 Iron + 1 Wood → 1 Basic Tool; 3 Glass → 1 Bottle;
+  1 Bottle + 1 Water → 1 Bottled Water. Waste Metal is stored only.
+- Food and sleep drain linearly over 24 hours, ordinary hydration over 6 hours.
+  Settlers physically return when empty. Bottled Water gives 24-hour hydration,
+  then leaves an empty bottle; bottles are automatically collected/refilled
+  from supplies when available. Fear remains 0%.
+- Thirsty settlers choose a reachable dry river-bank spot or nearby storage with
+  physically delivered water. River drinking restores six hours without taking
+  inventory or filling bottles. Multiple bank/perimeter access points prevent a
+  single shared drinking queue. Empty storage automatically falls back to river.
+- Pumps leave four water units at their output each production cycle. Idle
+  settlers haul them to storage in loads of up to three; manual ground pickup and
+  delivery also work. Only delivered water is a storage drinking/refill source.
+  Initial communal water remains a recipe reserve, not magically delivered water.
+  The top bar shows WATER STORED; storage inspectors show their local quantity.
+- Settler inspectors also expose a manual Drink Water button. Interrupted jobs
+  resume after drinking. Food and sleep still require food and shelter.
+- Each settler's inspector shows need percentages. The top bar counts working,
+  idle, hungry/thirsty/tired (<20%), and afraid (>80%) settlers.
+- `tests/tools_needs_test.gd` covers this progression, conservation, need trips,
+  sleep, null defaults and save/load.
+
+Design intent lives in [docs/design](docs/design/README.md): the
+[goods & recipes catalogue](docs/design/goods-recipes-catalogue.md),
+[buildings & modules](docs/design/buildings-and-modules.md) and
+[expeditions & communications](docs/design/expeditions-and-comms.md). They are guiding,
+non-exhaustive design documents; the JSON catalogs in `data/catalog/` define what is in the game.
 
 The [object schema and placeholder conventions](docs/data-schema.md) describe the
 Good/Grade/Recipe catalogs, static building types, runtime instances, settlers,

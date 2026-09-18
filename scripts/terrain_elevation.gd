@@ -1,0 +1,75 @@
+extends RefCounted
+## Authoritative half-metre heights at centres of the existing 2m cells.
+const STEP:=0.5
+const HILLS=[
+	{"name":"Northwest knoll","center":Vector2(9,10),"radius":Vector2(7,7),"height":2.0},
+	{"name":"Northeast ridge","center":Vector2(79,18),"radius":Vector2(15,13),"height":4.0},
+	{"name":"Southeast bluff","center":Vector2(87,86),"radius":Vector2(11,10),"height":3.0},
+	{"name":"Western high hill","center":Vector2(-25,73),"radius":Vector2(20,18),"height":6.0}
+]
+static func generate(world) -> Dictionary:
+	var result: Dictionary={}
+	for hill in HILLS:
+		for z in range(floori(hill.center.y-hill.radius.y),ceili(hill.center.y+hill.radius.y)+1):
+			for x in range(floori(hill.center.x-hill.radius.x),ceili(hill.center.x+hill.radius.x)+1):
+				var tile:=Vector2i(x,z)
+				if not world.navigation.region.has_point(tile) or (x<0 and z<50): continue
+				var radius: float=((Vector2(tile)-hill.center)/hill.radius).length()
+				var h: float=floorf(clampf((1.0-radius)/0.78,0,1)*hill.height/STEP+0.00001)*STEP
+				# Exposed east face: reach the bluff by its other, ramped sides.
+				if hill.name=="Southeast bluff" and x>=92 and z>=79 and z<=92: h=0
+				if Rect2i(37,36,29,28).has_point(tile) or Rect2i(66,47,11,11).has_point(tile): h=0
+				for dz in range(-2,3):
+					for dx in range(-2,3):
+						if world.water_tiles.has(tile+Vector2i(dx,dz)): h=0
+				for building in world.buildings:
+					var pad:=Rect2(Vector2(building.tile)-Vector2.ONE*2,Vector2(building.footprint())+Vector2.ONE*4)
+					var distance:=Vector2(tile).distance_to(Vector2(tile).clamp(pad.position,pad.end))
+					h=minf(h,floorf(distance)*STEP)
+				if h>0: result[tile]=maxf(float(result.get(tile,0)),h)
+	return result
+static func level(heights: Dictionary,tile: Vector2i) -> float:
+	return float(heights.get(tile,0.0))
+static func height_at(heights: Dictionary,point: Vector3) -> float:
+	if heights.is_empty(): return 0.0
+	var grid:=Vector2(point.x,point.z)/2.0-Vector2(0.5,0.5)
+	var base:=Vector2i(floori(grid.x),floori(grid.y))
+	var f:=grid-Vector2(base)
+	return lerpf(lerpf(level(heights,base),level(heights,base+Vector2i.RIGHT),f.x),lerpf(level(heights,base+Vector2i.DOWN),level(heights,base+Vector2i.ONE),f.x),f.y)
+static func edge_allowed(heights: Dictionary,a: Vector2i,b: Vector2i) -> bool:
+	var delta:=b-a
+	if absi(delta.x)>1 or absi(delta.y)>1: return false
+	if absf(level(heights,a)-level(heights,b))>STEP+0.00001: return false
+	if delta.x!=0 and delta.y!=0:
+		for middle in [Vector2i(a.x,b.y),Vector2i(b.x,a.y)]:
+			if absf(level(heights,a)-level(heights,middle))>STEP+0.00001 or absf(level(heights,b)-level(heights,middle))>STEP+0.00001: return false
+	return true
+static func encode(heights: Dictionary) -> Array:
+	var result: Array=[]
+	for tile in heights: result.append([tile.x,tile.y,heights[tile]])
+	return result
+static func decode(value: Variant,region: Rect2i) -> Dictionary:
+	var result: Dictionary={}
+	for row in DataSchema.array(value):
+		if not row is Array or row.size()!=3: continue
+		var tile:=Vector2i(int(DataSchema.number(row[0])),int(DataSchema.number(row[1])))
+		var h:=snappedf(clampf(DataSchema.number(row[2]),0,32),STEP)
+		if region.has_point(tile) and h>0: result[tile]=h
+	return result
+static func raycast(heights: Dictionary,origin: Vector3,direction: Vector3) -> Variant:
+	var previous:=origin
+	var above:=previous.y-height_at(heights,previous)
+	for i in range(1,701):
+		var point:=origin+direction*float(i)
+		var next_above:=point.y-height_at(heights,point)
+		if above>=0 and next_above<=0:
+			var lo:=previous
+			var hi:=point
+			for _j in range(12):
+				var mid: Vector3=(lo+hi)*0.5
+				if mid.y>height_at(heights,mid): lo=mid
+				else: hi=mid
+			return (lo+hi)*0.5
+		previous=point
+		above=next_above
+	return null

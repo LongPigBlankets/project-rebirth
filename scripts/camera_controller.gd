@@ -6,6 +6,7 @@ var yaw: float = 0.3
 var tilt: float = 0.85
 var distance: float = 90.0
 var input_blocked := false
+var height_sampler: Callable
 
 func _ready() -> void:
 	camera.name = "Camera"
@@ -30,8 +31,8 @@ func _process(delta: float) -> void:
 
 func pan(amount: Vector2) -> void:
 	target += Vector3(cos(yaw), 0, -sin(yaw)) * amount.x + Vector3(sin(yaw), 0, cos(yaw)) * amount.y
-	target.x = clampf(target.x, 0, 200)
-	target.z = clampf(target.z, 0, 200)
+	target.x = clampf(target.x, -100, 250)
+	target.z = clampf(target.z, -50, 200)
 
 func handle_input(event: InputEvent) -> void:
 	if input_blocked: return
@@ -51,5 +52,7 @@ func handle_input(event: InputEvent) -> void:
 	update_camera()
 
 func update_camera() -> void:
+	if height_sampler.is_valid(): target.y=height_sampler.call(target)
 	camera.position = target + Vector3(sin(yaw) * cos(tilt), sin(tilt), cos(yaw) * cos(tilt)) * distance
+	if height_sampler.is_valid(): camera.position.y=maxf(camera.position.y,float(height_sampler.call(camera.position))+2.0)
 	if camera.is_inside_tree(): camera.look_at(target)

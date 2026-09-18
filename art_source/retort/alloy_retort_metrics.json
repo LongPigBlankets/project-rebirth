@@ -1,0 +1,126 @@
+{
+  "id": "alloy_retort",
+  "family": "retorts",
+  "factory": "retort",
+  "footprint": [
+    4,
+    3
+  ],
+  "height_max": 7.5,
+  "budget": {
+    "near": 14000,
+    "medium": 7000,
+    "far": 3500,
+    "surfaces": 8
+  },
+  "markers": {
+    "Port_gas_out": [
+      4.0,
+      0.45,
+      0.0
+    ],
+    "Port_electricity_in": [
+      -4.0,
+      1.05,
+      0.0
+    ],
+    "Port_inert_gas_in": [
+      -1.0,
+      1.05,
+      -3.0
+    ],
+    "Port_coolant_in": [
+      1.0,
+      0.65,
+      3.0
+    ],
+    "Feed_hopper": [
+      -0.4,
+      6.92,
+      0.0
+    ],
+    "Product_drum": [
+      -0.4,
+      0.98,
+      0.0
+    ],
+    "Relief_vent": [
+      -0.9936,
+      7.29,
+      0.3536
+    ],
+    "Tar_pot": [
+      3.2,
+      1.01,
+      0.0
+    ],
+    "Pyrometer_sight_port": [
+      -0.0375,
+      4.3,
+      -0.9961
+    ],
+    "Furnace_transformer": [
+      -2.5,
+      2.12,
+      0.0
+    ]
+  },
+  "pivots": {},
+  "near": {
+    "triangles": 13500,
+    "surfaces": 8,
+    "groups": {
+      "Static": 13500
+    },
+    "bounds": {
+      "min": [
+        -4.0,
+        0.0,
+        -3.0
+      ],
+      "max": [
+        4.0,
+        7.38,
+        3.0
+      ]
+    }
+  },
+  "medium": {
+    "triangles": 6688,
+    "surfaces": 8,
+    "groups": {
+      "Static": 6688
+    },
+    "bounds": {
+      "min": [
+        -4.0,
+        0.0,
+        -3.0
+      ],
+      "max": [
+        4.0,
+        7.38,
+        3.0
+      ]
+    }
+  },
+  "far": {
+    "triangles": 3168,
+    "surfaces": 8,
+    "groups": {
+      "Static": 3168
+    },
+    "bounds": {
+      "min": [
+        -4.0,
+        0.0,
+        -3.0
+      ],
+      "max": [
+        4.0,
+        7.38,
+        3.0
+      ]
+    }
+  }
+}

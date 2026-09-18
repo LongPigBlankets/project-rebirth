@@ -1,0 +1,1451 @@
+[
+  {
+    "color": "827d68",
+    "description": "Shelter for 6 sleepers. Costs 5 Plastic + 5 Leather; beds are reserved while settlers approach.",
+    "footprint": [
+      6,
+      4
+    ],
+    "id": "tent",
+    "name": "Communal tent",
+    "worker_slots": 0,
+    "construction_cost": {
+      "plastic": 5,
+      "leather": 5
+    },
+    "sleep_capacity": 6,
+    "construction_hours": 2
+  },
+  {
+    "allowed_recipes": [
+      "kiln",
+      "melt_glass",
+      "smelt_scrap",
+      "make_charcoal"
+    ],
+    "color": "765247",
+    "description": "2 clay + 1 wood \u2192 2 bricks after 8 work-hours.",
+    "footprint": [
+      3,
+      3
+    ],
+    "id": "kiln",
+    "name": "Rudimentary kiln",
+    "worker_slots": 2,
+    "construction_cost": {
+      "brick": 15
+    },
+    "construction_hours": 48
+  },
+  {
+    "allowed_recipes": [
+      "workshop",
+      "repair_tools",
+      "make_tools",
+      "make_bottles",
+      "bottle_water",
+      "inspect_engine",
+      "build_cart",
+      "scrap_tools",
+      "steel_tools",
+      "improved_tools_iron",
+      "improved_tools_steel",
+      "blunt_from_tools",
+      "blunt_from_scrap",
+      "tan_leather",
+      "armour_scrap"
+    ],
+    "color": "64685d",
+    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Scrap; use Iron/Steel G1 for Tools G2, or Iron/Steel G2+ for Tools G3. Also bottles, parts and engine inspection.",
+    "footprint": [
+      4,
+      4
+    ],
+    "id": "workshop",
+    "name": "Rudimentary Workshop",
+    "worker_slots": 4,
+    "construction_cost": {
+      "brick": 5,
+      "wood": 10
+    },
+    "construction_hours": 48
+  },
+  {
+    "allowed_recipes": [
+      "pump"
+    ],
+    "color": "496b6e",
+    "description": "Produces 4 water after 8 work-hours. Must stand within 3 tiles of water.",
+    "footprint": [
+      2,
+      2
+    ],
+    "id": "pump",
+    "name": "Water pump",
+    "worker_slots": 2,
+    "construction_cost": {
+      "wood": 10,
+      "brick": 5,
+      "scrap": 5
+    },
+    "construction_hours": 48
+  },
+  {
+    "allowed_recipes": [
+      "boiler", "boiler_wood", "boiler_steam", "boiler_steam_wood"
+    ],
+    "color": "59666e",
+    "description": "Internally fired boiler. Select hot water or Steam; coal and wood recipes are available. West entry face: fuel in and raised steam out; south: water in; north: hot water out. Inputs and hot water still use settlement storage. Steam stays in an 8 kg local buffer; steam consumers and automatic pipe transfer are not implemented yet.",
+    "footprint": [
+      3,
+      2
+    ],
+    "id": "boiler",
+    "ports": [
+      {"id":"fuel_in","offset":[0,1],"direction":"west","kind":"in","transport_class":"bulk","height":1.3},
+      {"id":"water_in","offset":[2,1],"direction":"south","kind":"in","transport_class":"liquid","height":1.05},
+      {"id":"steam_out","offset":[0,0],"direction":"west","kind":"out","transport_class":"steam","height":3.08,"storage_capacity":8},
+      {"id":"hot_water_out","offset":[1,0],"direction":"north","kind":"out","transport_class":"hot_water","height":1.05}
+    ],
+    "name": "Boiler",
+    "worker_slots": 2,
+    "construction_cost": {
+      "brick": 10,
+      "wood": 5
+    },
+    "construction_hours": 48
+  },
+  {
+    "color": "cd793d",
+    "description": "Warms settlers within 5 metres. Accumulate 12 warm hours each day. No fuel required yet.",
+    "id": "campfire",
+    "name": "Campfire",
+    "worker_slots": 0,
+    "construction_cost": {
+      "wood": 5
+    },
+    "construction_hours": 48
+  },
+  {
+    "color": "786348",
+    "description": "Receives carried wood, food and water. No capacity limit yet.",
+    "footprint": [
+      3,
+      3
+    ],
+    "id": "storage",
+    "name": "Storage",
+    "storage_capacity": 9999,
+    "worker_slots": 0,
+    "construction_cost": {
+      "wood": 10
+    },
+    "construction_hours": 48
+  },
+  {
+    "color": "8c6c49",
+    "description": "Cross the river. Both ends must rest on dry banks; R rotates the bridge.",
+    "footprint": [
+      6,
+      2
+    ],
+    "id": "bridge",
+    "name": "Wooden bridge",
+    "worker_slots": 0,
+    "construction_cost": {
+      "wood": 20
+    },
+    "construction_hours": 48
+  },
+  {
+    "allowed_recipes": [
+      "cook_mushrooms",
+      "cook_wild_game",
+      "cook_fish"
+    ],
+    "capabilities": {
+      "heat": 1
+    },
+    "color": "a97b59",
+    "description": "3 mushrooms, wild game or fish + 1 wood \u2192 3 cooked food after 8 work-hours. Choose its recipe in the inspector. Unlock: dig 10 clay.",
+    "footprint": [
+      2,
+      2
+    ],
+    "id": "oven",
+    "name": "Oven",
+    "worker_slots": 2,
+    "construction_cost": {
+      "brick": 15
+    },
+    "construction_hours": 48
+  },
+  {
+    "allowed_recipes": [
+      "dig",
+      "mine_hematite"
+    ],
+    "color": "927759",
+    "description": "Place within 5m of the east excavation patch. Each worker removes a 1m cube per 8 work-hours; hematite begins at 2m. Mining requires a Basic Tool.",
+    "footprint": [
+      2,
+      2
+    ],
+    "id": "digsite",
+    "name": "Digsite",
+    "worker_slots": 6,
+    "construction_cost": {
+      "wood": 10
+    },
+    "construction_hours": 48
+  },
+  {
+    "allowed_recipes": [
+      "melt_scrap",
+      "melt_hematite",
+      "preheat_hematite",
+      "cast_hematite",
+      "refine_iron"
+    ],
+    "color": "855447",
+    "description": "Long blast-furnace-style plant with an inclined enclosed lift, capped shaft and exhaust return to its single east Ventilation dock. Costs 15 bricks. Unlock: run kilns for 5 combined days. Melt scrap or hematite. Metallurgists can preheat and cast hematite; molten output stays inside the furnace. Airflow is reported; current recipe rates are unchanged.",
+    "footprint": [
+      6,
+      3
+    ],
+    "id": "furnace",
+    "name": "Basic Furnace",
+    "ports": [
+      {
+        "id": "air",
+        "offset": [
+          5,
+          1
+        ],
+        "direction": "east",
+        "kind": "in",
+        "transport_class": "air",
+        "height": 1.05
+      }
+    ],
+    "worker_slots": 2,
+    "construction_cost": {
+      "brick": 15
+    },
+    "construction_hours": 48
+  },
+  {
+    "color": "55483b",
+    "description": "Unlock: build two furnaces. Connect two furnaces in its inspector; transfers 3 Molten Hematite per game-hour from source to destination.",
+    "id": "crucible",
+    "name": "Crucible",
+    "worker_slots": 0,
+    "construction_cost": {
+      "brick": 5,
+      "iron": 5
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "advanced_workshop",
+    "name": "Workshop",
+    "footprint": [
+      4,
+      4
+    ],
+    "worker_slots": 4,
+    "color": "687567",
+    "description": "Unlock: produce 10 Iron G1. Inherits all Rudimentary Workshop recipes; forms metal parts and makes Tools G1/G2 from Iron or Steel Parts G1. Weapon repair unlocks after 10 Steel.",
+    "allowed_recipes": [
+      "workshop",
+      "repair_tools",
+      "make_tools",
+      "make_bottles",
+      "bottle_water",
+      "inspect_engine",
+      "build_cart",
+      "scrap_tools",
+      "steel_tools",
+      "improved_tools_iron",
+      "improved_tools_steel",
+      "iron_parts_g1",
+      "iron_parts_g2",
+      "steel_parts_g1",
+      "steel_parts_g2",
+      "parts_tools_iron_g1",
+      "parts_tools_iron_g2",
+      "parts_tools_steel_g1",
+      "parts_tools_steel_g2",
+      "repair_weapons",
+      "blunt_from_tools",
+      "blunt_from_scrap",
+      "tan_leather",
+      "armour_scrap",
+      "blunt_steel",
+      "armour_steel"
+    ],
+    "inherits": "workshop",
+    "research": "workshop_upgrade",
+    "construction_cost": {
+      "brick": 15,
+      "wood": 15
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "heat_source",
+    "name": "Heat Source",
+    "footprint": [
+      3,
+      3
+    ],
+    "worker_slots": 2,
+    "color": "786253",
+    "description": "Requires one worker; a second adds 25% speed. Convert Coal or Charcoal into Heat. Heat stays inside modules and can only pass through matching heat connections; no hauling, pipes or belts.",
+    "module": true,
+    "ports": [
+      {
+        "id": "fuel",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "bulk",
+        "height": 0.8
+      },
+      {
+        "id": "heat_e",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "heat",
+        "height": 1.05
+      },
+      {
+        "id": "heat_s",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "heat",
+        "height": 1.05
+      },
+      {
+        "id": "heat_w",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "out",
+        "transport_class": "heat",
+        "height": 1.05
+      }
+    ],
+    "allowed_recipes": [
+      "heat_coal",
+      "heat_charcoal"
+    ],
+    "research": "steelmaking",
+    "storage_capacity": 12,
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "burner_g1",
+    "name": "Burner G1",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/power/burner_g1.glb",
+    "color": "8a5a3e",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"brick": 20, "iron": 5},
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "description": "Brick-set gas burner furnace: a sprung firebrick arch on cast-iron buckstays, an atmospheric burner in a fireclay quarl with a brass air register, and a square firebrick outlet that sends hot gas east to a Process Chamber. North: fuel gas in at 45 cm. South: combustion air in. Gas firing leaves no ash and can be regulated continuously, unlike the hand-fired Heat Source. Provisional cost: 20 Brick and 5 Iron. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "air_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05}
+    ]
+  },
+  {
+    "id": "burner_g2",
+    "name": "Burner G2",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/power/burner_g2.glb",
+    "color": "6e7b8c",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"brick": 15, "iron": 15, "parts": 5},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Forced-draught gas burner: a steel-cased octagonal refractory chamber fired along its axis from a windbox and air register, with a gas train carrying a governor, a safety shut-off valve and ratio control, plus an explosion relief door. Forced draught and ratio control burn hotter and cleaner than Burner G1. North: fuel gas in at 45 cm, combustion air in at 1.05 m, flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 15 Iron and 5 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "air_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
+      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
+    ]
+  },
+  {
+    "id": "burner_g3",
+    "name": "Burner G3",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/power/burner_g3.glb",
+    "color": "67788b",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"brick": 15, "iron": 20, "parts": 10},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Recuperative burner: a shell-and-tube recuperator on the chamber roof returns flue-gas heat to the combustion air, so the same fuel reaches a higher flame temperature and the flue leaves cooler. Double block and bleed on the gas, instrumented gas and air orifices. North: fuel gas in at 45 cm, cold air in at 1.05 m, cooled flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 20 Iron and 10 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "air_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
+      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
+    ]
+  },
+  {
+    "id": "burner_g4",
+    "name": "Burner G4",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/power/burner_g4.glb",
+    "color": "8e969c",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"steel": 25, "parts": 15, "brick": 10},
+    "construction_hours": 48,
+    "research": "weapons_repair",
+    "description": "Oxy-fuel burner: fuel gas burnt in oxygen instead of air, fed from a glass-guarded stainless oxygen skid with double block and bleed, through a water-cooled burner served by its own closed-loop cooling skid. With no nitrogen to heat, the flame runs hotter than any air burner and the flue carries about a quarter of the volume. North: fuel gas in at 45 cm, oxygen in at 1.05 m, flue out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 25 Steel, 15 Parts and 10 Brick. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "oxygen_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
+      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
+    ]
+  },
+  {
+    "id": "carbon_feeder",
+    "name": "Carbon Source",
+    "footprint": [
+      3,
+      3
+    ],
+    "worker_slots": 2,
+    "color": "786253",
+    "description": "Requires one worker; a second adds 25% speed. Convert Coal or Charcoal into Carbon. Carbon stays inside modules and can only pass through matching carbon connections.",
+    "module": true,
+    "ports": [
+      {
+        "id": "supply",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "bulk",
+        "height": 0.8
+      },
+      {
+        "id": "carbon",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "carbon",
+        "height": 1.2
+      }
+    ],
+    "allowed_recipes": [
+      "carbon_coal",
+      "carbon_charcoal"
+    ],
+    "research": "steelmaking",
+    "storage_capacity": 12,
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "process_chamber",
+    "name": "Process Chamber",
+    "footprint": [
+      5,
+      5
+    ],
+    "worker_slots": 2,
+    "color": "786253",
+    "description": "Requires one worker; a second adds 25% speed. Smelts Iron G2+ with Heat and Carbon from connected modules. Both source modules can use Coal or Charcoal. Connect the molten outlet to Casting Mould and Cooling.",
+    "module": true,
+    "ports": [
+      {
+        "id": "iron",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "bulk",
+        "height": 0.8
+      },
+      {
+        "id": "heat",
+        "offset": [
+          0,
+          2
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "heat",
+        "height": 1.05
+      },
+      {
+        "id": "carbon",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "carbon",
+        "height": 1.2
+      },
+      {
+        "id": "air",
+        "offset": [
+          4,
+          2
+        ],
+        "direction": "east",
+        "kind": "in",
+        "transport_class": "air",
+        "height": 1.05
+      },
+      {
+        "id": "molten",
+        "offset": [
+          2,
+          4
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "molten_steel",
+        "height": 0.8
+      }
+    ],
+    "allowed_recipes": [
+      "steel_g1",
+      "steel_g2"
+    ],
+    "research": "steelmaking",
+    "storage_capacity": 12,
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "process_chamber_g2",
+    "name": "Process Chamber G2",
+    "footprint": [5, 5],
+    "asset": "res://assets/buildings/steelworks/process_chamber_g2.glb",
+    "color": "7a6a55",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"brick": 30, "iron": 20, "concrete": 20},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Tilting basic open-hearth furnace: a brick-arched hearth in a steel casing that rocks on rack sectors to slag off to the north and pour south into the launder. Charging boxes come in on the north deck; the west heat throat takes a square duct from a Burner. Ports match the Process Chamber exactly, so it drops into the same module line. Provisional cost: 30 Brick, 20 Iron and 20 Concrete. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "iron", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "heat", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05},
+      {"id": "carbon", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2},
+      {"id": "air", "offset": [4, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "molten", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "molten_steel", "height": 0.8}
+    ]
+  },
+  {
+    "id": "process_chamber_g3",
+    "name": "Ultra High Temperature Process Chamber G3",
+    "footprint": [5, 5],
+    "asset": "res://assets/buildings/steelworks/process_chamber_g3.glb",
+    "color": "6f7a80",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"steel": 30, "iron": 20, "brick": 15, "concrete": 20},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Top-blown oxygen converter: a pear-shaped lined vessel hung in a trunnion ring with a gear drive, a water-cooled hood and skirt over the mouth, and a sub-lance for temperature and carbon. Oxidising the bath supplies its own heat, so it works far faster than the open hearth. The east air inlet carries the oxygen to the lance and the south coolant inlet feeds the hood risers. Provisional cost: 30 Steel, 20 Iron, 15 Brick and 20 Concrete. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "iron", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "heat", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05},
+      {"id": "carbon", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2},
+      {"id": "air", "offset": [4, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "molten", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "molten_steel", "height": 0.8},
+      {"id": "coolant_in", "offset": [1, 4], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}
+    ]
+  },
+  {
+    "id": "process_chamber_g4",
+    "name": "Ultra High Temperature Process Chamber G4",
+    "footprint": [5, 5],
+    "asset": "res://assets/buildings/steelworks/process_chamber_g4.glb",
+    "color": "8c949a",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"steel": 45, "parts": 20, "brick": 15, "concrete": 20},
+    "construction_hours": 48,
+    "research": "weapons_repair",
+    "description": "Sealed refining converter: oxygen diluted with argon is blown through side tuyeres fed by a rotary union in the trunnion, and a water-cooled cover clamps down for the final vacuum decarburisation. Charges arrive through an enclosed conveyor and a lock hopper, so nothing is open to the air. The south coolant inlet feeds the cover. Provisional cost: 45 Steel, 20 Parts, 15 Brick and 20 Concrete. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "iron", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "heat", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05},
+      {"id": "carbon", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2},
+      {"id": "air", "offset": [4, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "molten", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "molten_steel", "height": 0.8},
+      {"id": "coolant_in", "offset": [3, 4], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}
+    ]
+  },
+  {
+    "id": "injection_lance",
+    "name": "Injection Lance",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/steelworks/injection_lance.glb",
+    "color": "7b8279",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"iron": 15, "brick": 5, "parts": 5},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Hand-worked injection lance: a counterweighted monorail carriage and winch push a refractory-coated consumable pipe through a ball-seal gland into the melt, while a pressurised blow tank entrains carbon powder in the blast. West: the lance outlet docks with a Process Chamber's east air inlet. East: blast air in from Ventilation or a Compressor. North: carbon powder in from a Carbon Source. Provisional cost: 15 Iron, 5 Brick and 5 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "lance_out", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "air", "height": 1.05},
+      {"id": "air_in", "offset": [2, 1], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "carbon_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2}
+    ]
+  },
+  {
+    "id": "electric_injection_lance",
+    "name": "Electric Injection Lance",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/steelworks/electric_injection_lance.glb",
+    "color": "88929b",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"steel": 15, "iron": 10, "parts": 15},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Electric injection lance: a motorised carriage on a box-girder boom with an electric hoist and position encoder sets a water-cooled, non-consumable stainless lance automatically, fed by an injection vessel on load cells and its own cooling skid. West: the lance outlet docks with a Process Chamber's east air inlet. East: blast air in. North: carbon powder in. South: electricity in. Provisional cost: 15 Steel, 10 Iron and 15 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "lance_out", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "air", "height": 1.05},
+      {"id": "air_in", "offset": [2, 1], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "carbon_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2},
+      {"id": "electricity_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "electricity", "height": 1.05}
+    ]
+  },
+  {
+    "id": "rudimentary_ventilation",
+    "name": "Rudimentary Ventilation",
+    "footprint": [
+      3,
+      3
+    ],
+    "worker_slots": 2,
+    "color": "786253",
+    "description": "Requires one crank worker (two give +25% airflow), or a stored Car Engine for six-worker power. Supplies air to a Process Chamber or connects to a Basic Furnace's east inlet. Furnace airflow does not yet change recipe rates. Includes an exhaust tube; keep two worker stands clear. Optional north exhaust outlet connects to Rudimentary Exhaust or Exhaust Chimneys. No filtration or automatic speed bonus.",
+    "module": true,
+    "ports": [
+      {
+        "id": "air",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "out",
+        "transport_class": "air",
+        "height": 1.05
+      },
+      {
+        "id": "exhaust",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "exhaust",
+        "height": 3.2
+      }
+    ],
+    "allowed_recipes": [],
+    "research": "steelmaking",
+    "storage_capacity": 12,
+    "engine_equivalent_workers": 6,
+    "manual_worker_cap": 6,
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48,
+    "exhaust_profile": {
+      "smoke": 1
+    }
+  },
+  {
+    "id": "casting_mould",
+    "name": "Casting Mould",
+    "footprint": [
+      3,
+      3
+    ],
+    "worker_slots": 2,
+    "color": "786253",
+    "description": "Requires one worker; a second adds 25% speed. One connector must touch the Process Chamber and the other Cooling. Casts the incoming steel grade in one game-hour.",
+    "module": true,
+    "ports": [
+      {
+        "id": "molten",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "molten_steel",
+        "height": 0.8
+      },
+      {
+        "id": "casting",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "hot_cast_steel",
+        "height": 0.8
+      }
+    ],
+    "allowed_recipes": [
+      "cast_steel_g1",
+      "cast_steel_g2"
+    ],
+    "research": "steelmaking",
+    "storage_capacity": 12,
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "cooling",
+    "name": "Cooling",
+    "footprint": [
+      3,
+      3
+    ],
+    "worker_slots": 2,
+    "color": "786253",
+    "description": "Must touch Casting Mould. Spray cooling requires Water from Storage for each batch; missing Water pauses production. A nominal one-hour cycle releases grade-preserving Steel at the out-port for settlers to haul to Storage.",
+    "module": true,
+    "ports": [
+      {
+        "id": "casting",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "hot_cast_steel",
+        "height": 0.8
+      },
+      {
+        "id": "steel",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      }
+    ],
+    "allowed_recipes": [
+      "cool_steel_g1",
+      "cool_steel_g2"
+    ],
+    "research": "steelmaking",
+    "storage_capacity": 12,
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "trap",
+    "name": "Trap",
+    "footprint": [
+      1,
+      1
+    ],
+    "worker_slots": 0,
+    "color": "79634b",
+    "description": "Passable by settlers. Triggers once for 10 damage when an attacker steps on it; re-arm after combat.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "wood": 5,
+      "scrap": 2
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "palisade",
+    "name": "Palisade",
+    "footprint": [
+      1,
+      1
+    ],
+    "worker_slots": 0,
+    "color": "69513b",
+    "description": "Wooden defensive barrier. Blocks passage and can be attacked. 100 HP.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "wood": 5
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "fortification",
+    "name": "Fortification",
+    "footprint": [
+      1,
+      1
+    ],
+    "worker_slots": 0,
+    "color": "737772",
+    "description": "Reinforced barrier. Blocks passage and can be attacked. 300 HP.",
+    "max_hp": 300,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "wood": 10,
+      "brick": 10
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "watchtower",
+    "name": "Watchtower",
+    "footprint": [
+      2,
+      2
+    ],
+    "worker_slots": 2,
+    "color": "806647",
+    "description": "One present worker reveals caches and spots enemies within 200m. Near camp, attracts 3\u20135 refugees every three staffed days.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "wood": 10
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "armoury",
+    "name": "Armoury",
+    "footprint": [
+      3,
+      2
+    ],
+    "worker_slots": 0,
+    "color": "65736c",
+    "description": "No workers required. Settlers collect weapons and armour from communal stock here.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "brick": 5,
+      "iron": 5,
+      "wood": 5
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "medical_station",
+    "name": "Improvised Medical Station",
+    "footprint": [
+      3,
+      2
+    ],
+    "worker_slots": 2,
+    "color": "a89c7b",
+    "description": "Treats one patient at a time. Lead worker heals 10 HP/hour, or 30 with Medical; an assistant contributes 25% of their rate.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "wood": 10,
+      "brick": 5
+    },
+    "construction_hours": 48
+  },
+  {
+    "id": "latrine",
+    "name": "Latrine",
+    "footprint": [
+      1,
+      1
+    ],
+    "worker_slots": 0,
+    "color": "796149",
+    "description": "One visitor at a time, 30 minutes per daily visit. Each visit produces 1 Biowaste stored here; capacity 1000. Full latrines cannot be used.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 1000,
+    "construction_cost": {
+      "wood": 5
+    },
+    "construction_hours": 6
+  },
+  {
+    "id": "exhaust_tower",
+    "name": "Rudimentary Exhaust",
+    "footprint": [
+      3,
+      3
+    ],
+    "module": true,
+    "worker_slots": 0,
+    "color": "656a65",
+    "research": "steelmaking",
+    "allowed_recipes": [],
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48,
+    "exhaust_capacity": 12,
+    "exhaust_accepts": [
+      "smoke",
+      "steam",
+      "other"
+    ],
+    "description": "Passive three-stack exhaust tower. One south intake connects only to Ventilation. Accepts Smoke, Steam and Other exhausts supplied by that ventilation system. Up to 12 exhaust units/hour; no workers, filtration or speed bonus.",
+    "ports": [
+      {
+        "id": "exhaust_in",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "exhaust",
+        "height": 3.2
+      }
+    ]
+  },
+  {
+    "id": "exhaust_chimneys",
+    "name": "Exhaust Chimneys",
+    "footprint": [
+      3,
+      3
+    ],
+    "module": true,
+    "worker_slots": 0,
+    "color": "b9c4c9",
+    "research": "steelmaking",
+    "allowed_recipes": [],
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48,
+    "exhaust_capacity": 12,
+    "exhaust_accepts": [
+      "smoke",
+      "steam",
+      "other"
+    ],
+    "description": "Three tall, tapered polished-steel chimneys with lightly sooted open tops. One south intake connects only to Ventilation. Passive outlet for Smoke, Steam and Other exhausts, with the same 12 units/hour capacity as Rudimentary Exhaust; no workers, filtration or speed bonus.",
+    "ports": [
+      {
+        "id": "exhaust_in",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "exhaust",
+        "height": 3.2
+      }
+    ]
+  },
+  {
+    "id": "coking_furnace",
+    "name": "Coking Furnace",
+    "footprint": [
+      4,
+      3
+    ],
+    "allowed_recipes": [
+      "coke_charcoal",
+      "coke_coal"
+    ],
+    "construction_cost": {
+      "brick": 15
+    },
+    "construction_hours": 48,
+    "description": "3 Charcoal OR 3 Coal G1 \u2192 1 Coal G2 in 8 work-hours. One operator required; second adds 25%.",
+    "research": "basic_furnace",
+    "module": false,
+    "worker_slots": 2,
+    "ports": [],
+    "color": "6c7363",
+    "asset": "res://assets/buildings/power/coking_furnace.glb"
+  },
+  {
+    "id": "water_wheel",
+    "name": "Water Wheel",
+    "footprint": [
+      3,
+      3
+    ],
+    "allowed_recipes": [
+      "waterwheel_power"
+    ],
+    "construction_cost": {
+      "wood": 20,
+      "brick": 5,
+      "iron": 5
+    },
+    "construction_hours": 48,
+    "description": "Western wet strip goes in flowing river; gearing stays on dry land. Produces 10 kW mechanical power. No operators.",
+    "research": "workshop_upgrade",
+    "module": true,
+    "worker_slots": 0,
+    "ports": [
+      {
+        "id": "mechanical_out",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "mechanical",
+        "height": 1.05
+      }
+    ],
+    "color": "6c7363",
+    "asset": "res://assets/buildings/power/water_wheel.glb"
+  },
+  {
+    "id": "piston_chamber",
+    "name": "Shaft: Straight",
+    "footprint": [
+      3,
+      3
+    ],
+    "allowed_recipes": [
+      "piston_transfer"
+    ],
+    "construction_cost": {
+      "brick": 5,
+      "wood": 5,
+      "iron": 10
+    },
+    "construction_hours": 48,
+    "description": "Straight shaft connecting west and east. Shaft ends carry power in either direction; rotate with R. Everything joined by shafts shares one pool of power: wheels add up and generators split it. Creates no energy. No operators.",
+    "research": "workshop_upgrade",
+    "module": true,
+    "worker_slots": 0,
+    "ports": [
+      {
+        "id": "shaft_west",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
+      },
+      {
+        "id": "shaft_east",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
+      }
+    ],
+    "color": "6c7363",
+    "asset": "res://assets/buildings/power/piston_chamber.glb"
+  },
+  {
+    "id": "shaft_corner",
+    "name": "Shaft: Corner",
+    "inherits": "piston_chamber",
+    "footprint": [
+      3,
+      3
+    ],
+    "allowed_recipes": [
+      "piston_transfer"
+    ],
+    "construction_cost": {
+      "brick": 5,
+      "wood": 5,
+      "iron": 12
+    },
+    "construction_hours": 48,
+    "description": "Bevel gearbox turning the shaft 90°, connecting west and south. Rotate with R for any corner. Shaft ends carry power in either direction and share the network's pooled power. Creates no energy. No operators.",
+    "research": "workshop_upgrade",
+    "module": true,
+    "worker_slots": 0,
+    "ports": [
+      {
+        "id": "shaft_west",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
+      },
+      {
+        "id": "shaft_south",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
+      }
+    ],
+    "color": "6c7363",
+    "asset": "res://assets/buildings/power/shaft_corner.glb"
+  },
+  {
+    "id": "shaft_tee",
+    "name": "Shaft: Tee",
+    "inherits": "piston_chamber",
+    "footprint": [
+      3,
+      3
+    ],
+    "allowed_recipes": [
+      "piston_transfer"
+    ],
+    "construction_cost": {
+      "brick": 5,
+      "wood": 5,
+      "iron": 14
+    },
+    "construction_hours": 48,
+    "description": "Bevel gearbox with a through shaft west–east and one branch south. Splits or merges shaft power; every piece joined by shafts shares one pool. Rotate with R. Creates no energy. No operators.",
+    "research": "workshop_upgrade",
+    "module": true,
+    "worker_slots": 0,
+    "ports": [
+      {
+        "id": "shaft_west",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
+      },
+      {
+        "id": "shaft_east",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
+      },
+      {
+        "id": "shaft_south",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
+      }
+    ],
+    "color": "6c7363",
+    "asset": "res://assets/buildings/power/shaft_tee.glb"
+  },
+  {
+    "id": "shaft_cross",
+    "name": "Shaft: Cross",
+    "inherits": "piston_chamber",
+    "footprint": [
+      3,
+      3
+    ],
+    "allowed_recipes": [
+      "piston_transfer"
+    ],
+    "construction_cost": {
+      "brick": 5,
+      "wood": 5,
+      "iron": 16
+    },
+    "construction_hours": 48,
+    "description": "Bevel gearbox connecting all four sides. Splits or merges shaft power; every piece joined by shafts shares one pool. Creates no energy. No operators.",
+    "research": "workshop_upgrade",
+    "module": true,
+    "worker_slots": 0,
+    "ports": [
+      {
+        "id": "shaft_west",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
+      },
+      {
+        "id": "shaft_east",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
+      },
+      {
+        "id": "shaft_north",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
+      },
+      {
+        "id": "shaft_south",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "two_way",
+        "transport_class": "mechanical",
+        "height": 1.05
+      }
+    ],
+    "color": "6c7363",
+    "asset": "res://assets/buildings/power/shaft_cross.glb"
+  },
+  {
+    "id": "electric_turbine",
+    "name": "Rudimentary Magnetic Generator",
+    "footprint": [
+      3,
+      3
+    ],
+    "allowed_recipes": [
+      "generate_electricity"
+    ],
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "parts": 5
+    },
+    "construction_hours": 48,
+    "description": "Shaft-driven permanent-magnet generator. Connect its west shaft input to a Water Wheel or a shaft network: it takes up to 10 kW mechanical and makes 8 kW electricity at the east electrical port (gameplay rating). Generators on one shaft network share its power. Two magnet rotors turn around one fixed, insulated three-phase coil stator. This building doesn't need workers. Electrical consumers and storage are not implemented yet.",
+    "research": "steelmaking",
+    "module": true,
+    "worker_slots": 0,
+    "ports": [
+      {
+        "id": "mechanical_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "mechanical",
+        "height": 1.05
+      },
+      {
+        "id": "electricity_out",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "electricity",
+        "height": 1.05
+      }
+    ],
+    "color": "6c7363",
+    "asset": "res://assets/buildings/power/electric_turbine.glb"
+  },
+  {
+    "id": "retort",
+    "name": "Retort G1",
+    "footprint": [4, 3],
+    "asset": "res://assets/buildings/retort/copper_retort.glb",
+    "color": "bd793e",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"copper_plates": 10},
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "description": "Copper pyrolysis retort with a top-emerging neck and a low gas outlet connecting to the Condenser. Costs 10 Copper Plates. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "gas_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45}
+    ]
+  },
+  {
+    "id": "brick_retort",
+    "name": "Retort G2",
+    "footprint": [4, 3],
+    "asset": "res://assets/buildings/retort/brick_retort.glb",
+    "color": "8a4a36",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"brick": 30, "iron": 10},
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "description": "Fireclay retort bench: five sealed retorts set in brickwork and heated by one producer fire, with a charging stage, hydraulic main and a low east gas outlet connecting to the Condenser. One insulated fire heats every retort, so it needs far less fuel than Retort G1. Provisional cost: 30 Brick and 10 Iron. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "gas_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45}
+    ]
+  },
+  {
+    "id": "alloy_retort",
+    "name": "Retort G3",
+    "footprint": [4, 3],
+    "asset": "res://assets/buildings/retort/alloy_retort.glb",
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"steel": 20, "copper_plates": 10, "brick": 5},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "High-temperature inert retort for hard carbon and the graphite bake (1000-1500 C). An electrically heated, water-cooled steel vessel under an inert purge: charge lock, hot zone, cooling zone and discharge lock, with no combustion and no flue. West: electricity in. North: inert purge in. South: cooling water in. East: low gas outlet to the Condenser. Provisional cost: 20 Steel, 10 Copper Plates and 5 Brick. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "gas_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45},
+      {"id": "electricity_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "electricity", "height": 1.05},
+      {"id": "inert_gas_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "coolant_in", "offset": [2, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}
+    ]
+  },
+  {
+    "id": "condenser",
+    "name": "Condenser",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/retort/condenser.glb",
+    "color": "959fa4",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"iron": 10},
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "description": "Exposed satin-steel pipe condenser. West gas inlet connects to the Retort; smaller south coolant pipes connect to a Coolant Valve. Processing is not configured yet. This building doesn't need workers. Provisional cost: 10 Iron.",
+    "ports": [
+      {"id": "gas_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "coolant_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}
+    ]
+  },
+  {
+    "id": "coolant_valve",
+    "name": "Coolant Valve",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/retort/coolant_valve.glb",
+    "color": "707c83",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"iron": 10},
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "description": "Grey metal coolant tank with a hand-operated valve and two small pipes in a north-facing coolant dock. Connect to the Condenser's coolant inlet. The liquid is not fixed to water; coolant storage and consumption are not configured yet. This building doesn't need workers. Provisional cost: 10 Iron.",
+    "ports": [
+      {"id": "coolant_out", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "liquid", "height": 0.65}
+    ]
+  }
+]

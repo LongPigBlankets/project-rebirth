@@ -1,0 +1,140 @@
+extends SceneTree
+const Needs=preload("res://scripts/settler_needs.gd")
+var checks:=0
+var failures:=0
+func expect(ok: bool,message: String) -> void:
+	checks+=1
+	if not ok:
+		failures+=1
+		push_error(message)
+func _init() -> void:
+	var w:=WorldState.new()
+	w.create_map()
+	expect(w.ground_goods.is_empty() and w.caches[0].contents[0].qty==20,"NW cache contains 20 hidden broken tools")
+	expect(w.settlers[0].skills.mechanical==1,"Ada has Mechanical skill")
+	w=WorldState.new()
+	var s:=SettlerData.new()
+	w.settlers.append(s)
+	s.manual_wait=true
+	Needs.advance(w,s,10800)
+	expect(is_equal_approx(s.food_seconds/86400.0,0.875),"Food decreases linearly over 24h")
+	expect(is_equal_approx(s.water_seconds/21600.0,0.5),"Water decreases linearly over 6h")
+	expect(is_equal_approx(s.sleep_seconds/86400.0,0.875) and s.fear==0,"Sleep decreases over 24h; fear stays zero")
+	w.stock.bottles=1
+	var water_store:=w.place_building("storage",Vector2i(10,10),0)
+	water_store.inventory_buffers.water=20
+	s.position=Definitions.tile_center(water_store.entrance_tile())
+	expect(Needs.equip_water(w,s),"Automatically fills bottle from water")
+	expect(w.stock.bottles==0 and w.stock.water==19 and s.water_seconds==86400,"Bottle hydration lasts 24h and consumes stock")
+	Needs.advance(w,s,86399)
+	expect(s.bottle=="bottled_water" and s.water_seconds==1,"Bottle lasts a complete day")
+	Needs.advance(w,s,1)
+	expect(s.bottle=="bottles" and s.water_seconds==0,"Bottle becomes empty at expiry")
+	expect(Needs.equip_water(w,s) and w.stock.water==18 and w.stock.bottles==0,"Empty bottle refills without duplicating bottle")
+	s.position=Definitions.tile_center(w.depot)+Vector3(20,0,0)
+	s.job="wood"
+	s.food_seconds=0
+	s.sleep_seconds=86400 # Isolate hunger from the earlier bottle-expiry clock.
+	Needs.begin(w,s)
+	expect(s.need_task=="food" and s.job=="Needs" and w.stock.berries==50,"Hunger interrupts work without remotely consuming stock")
+	s.position=Definitions.tile_center(s.need_target)
+	s.path.clear()
+	Needs.service(w,s)
+	expect(s.job=="wood" and s.need_task.is_empty() and w.stock.berries==49 and s.food_seconds==86400,"Meal consumes exactly one unit and restores assignment")
+	w.needs_enabled=false
+	w.research.record("tools_produced",5)
+	w.stock.basic_tools=1
+	w._add_resource("scrap",Vector2i(55,53),3)
+	w.rebuild_navigation()
+	expect(w.assign_resource(s,0) and s.need_task=="tool","Mining assignment first fetches a Basic Tool")
+	w.save_to("/tmp/rebirth-pending-tool.json")
+	var tool_loaded:=WorldState.load_from("/tmp/rebirth-pending-tool.json")
+	expect(tool_loaded.settlers[0].need_task=="tool" and tool_loaded.settlers[0].suspended_task.preferred==0 and not tool_loaded.settlers[0].path.is_empty(),"Pending tool trip and exact deposit target survive reload")
+	s.position=Definitions.tile_center(s.need_target)
+	s.path.clear()
+	Needs.service(w,s)
+	expect(s.basic_tool and w.stock.basic_tools==0 and s.job=="scrap" and s.preferred_resource_id==0,"Tool equipped once and exact deposit assignment restored")
+	w=WorldState.new()
+	w.needs_enabled=false
+	var b:=w.place_building("workshop",Vector2i(10,10),0)
+	s=SettlerData.new()
+	s.id=1
+	s.position=Definitions.tile_center(b.work_tiles()[0])
+	w.settlers.append(s)
+	w.stock.broken_tools=15
+	expect(w.set_recipe(b,"repair_tools"),"Workshop exposes repairs")
+	w.assign(s,"Work",b.id)
+	s.path.clear()
+	w._production_tick(b)
+	expect(b.progress==0,"Unskilled settlers cannot repair tools")
+	s.skills.mechanical=1
+	for run in range(5):
+		b.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
+		w._production_tick(b)
+	expect(w.stock.basic_tools==5 and w.stock.broken_tools==0,"Five repairs consume 15 broken tools and make 5 tools")
+	expect(w.research.unlocked("digging_mining") and w.can_recover("broken_glass"),"Producing five tools unlocks both recovery jobs")
+	var kiln:=w.place_building("kiln",Vector2i(20,20),0)
+	expect(not w.set_recipe(kiln,"melt_glass"),"Glass recipe locked before milestone")
+	w.research.record("broken_glass",20)
+	expect(w.set_recipe(kiln,"melt_glass"),"Gathering twenty shards unlocks glass")
+	w.assign(s,"Work",kiln.id)
+	s.position=Definitions.tile_center(kiln.work_tiles()[0])
+	s.path.clear()
+	w.stock.broken_glass=3
+	kiln.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
+	w._production_tick(kiln)
+	expect(w.stock.glass==1 and w.stock.broken_glass==0,"Kiln melts glass at 3:1")
+	var elapsed_kiln:=w.research.progress("kiln_seconds")
+	w._production_tick(kiln)
+	expect(w.research.progress("kiln_seconds")==elapsed_kiln,"Input-starved kiln adds no research time")
+	w.research.record("kiln_seconds",259200-elapsed_kiln)
+	expect(w.set_recipe(kiln,"smelt_scrap"),"Three operating days unlock scrap smelting")
+	w.stock.scrap=3
+	kiln.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
+	w._production_tick(kiln)
+	expect(w.stock.scrap==0 and w.stock.iron==1 and w.stock.waste_metal==1,"Scrap produces iron and stored waste at requested ratio")
+	expect(not s.can_carry("waste_metal"),"Waste is storage-only")
+	w.assign(s,"Work",b.id)
+	s.position=Definitions.tile_center(b.work_tiles()[0])
+	s.path.clear()
+	for id in ["make_tools","make_bottles","bottle_water"]:
+		w.stock.glass=3
+		w.set_recipe(b,id)
+		b.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
+		w._production_tick(b)
+	expect(w.stock.basic_tools==5 and w.stock["basic_tools@2"]==1 and w.stock.iron==0,"Iron G1 and wood create Tools G2 without downgrading")
+	expect(w.stock.bottled_water==1 and w.stock.bottles==0,"Workshop produces bottle then bottled water")
+	w.needs_enabled=true
+	s.sleep_seconds=0
+	s.water_seconds=86400
+	var tent:=w.place_building("tent",Vector2i(30,30),0)
+	Needs.begin(w,s)
+	s.position=Definitions.tile_center(tent.entrance_tile())
+	s.path.clear()
+	Needs.service(w,s)
+	expect(s.activity=="Sleeping" and w.is_warm(s),"Exhaustion returns to a warm tent")
+	Needs.advance(w,s,28800)
+	Needs.service(w,s)
+	expect(s.sleep_seconds==86400 and s.workplace_id==b.id,"Eight-hour sleep restores sleep meter and workplace")
+	var path:="/tmp/rebirth-tools-needs-save.json"
+	w.save_to(path)
+	var loaded:=WorldState.load_from(path)
+	expect(loaded!=null and loaded.stock.waste_metal==1 and loaded.research.unlocked("scrap_smelting"),"New economy survives save/load")
+	var null_person:=SettlerData.from_dict({"food_seconds":null,"water_capacity":null,"bottle":null,"skills":null,"suspended_task":null})
+	expect(null_person.food_seconds==86400 and null_person.water_capacity>0,"Null new fields remain safe")
+	w=WorldState.new()
+	w.create_map()
+	w.needs_enabled=false
+	w.settlers.resize(1)
+	s=w.settlers[0]
+	s.position=Definitions.tile_center(Vector2i(2,2))
+	s.skills.exploration=1
+	w.Access.discover(w)
+	expect(w.assign_pickup(s,0),"NW cache can be picked up")
+	w.advance(60)
+	expect(s.carried_good=="broken_tools" and s.carried_amount==3 and w.caches[0].contents[0].qty==17,"Cache pickup keeps authoritative contents synchronized")
+	w.save_to("/tmp/rebirth-cache-save.json")
+	loaded=WorldState.load_from("/tmp/rebirth-cache-save.json")
+	expect(loaded.ground_goods.size()==1 and loaded.ground_goods[0].quantity==17 and loaded.caches.size()==w.caches.size(),"Loading neither duplicates nor refills the cache")
+	print("TOOLS_NEEDS_TESTS: %d checks, %d failures"%[checks,failures])
+	quit(1 if failures else 0)

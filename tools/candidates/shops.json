@@ -1,0 +1,328 @@
+{
+  "family": "shops",
+  "builder": "shop_builder.py",
+  "factory": "workshop",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/metalworks",
+  "source_dir": "art_source/metalworks",
+  "candidates": [
+    {
+      "id": "machine_works",
+      "name": "Machine Works",
+      "ladder": "Metalworking building, after Workshop",
+      "footprint": [
+        6,
+        4
+      ],
+      "height_max": 6.5,
+      "budget": {
+        "near": 20000,
+        "medium": 10000,
+        "far": 5000,
+        "surfaces": 8
+      },
+      "ports": [
+        {
+          "id": "mechanical_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "mechanical",
+          "height": 1.05
+        }
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "kind": "piston_chamber",
+          "offset": [
+            -3,
+            0
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "advanced_workshop",
+          "offset": [
+            0,
+            -5
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 2,
+      "category": "manufacturing"
+    },
+    {
+      "id": "assembly_g1",
+      "name": "Assembly G1 (Bench)",
+      "ladder": "Assembly G1 of 3 (Bench); after Workshop and Machine Works",
+      "footprint": [
+        6,
+        4
+      ],
+      "height_max": 7.0,
+      "budget": {
+        "near": 20000,
+        "medium": 10000,
+        "far": 5000,
+        "surfaces": 8
+      },
+      "moving_groups": [],
+      "category": "manufacturing",
+      "ports": [
+        {
+          "id": "parts_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8
+        },
+        {
+          "id": "frame_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8
+        },
+        {
+          "id": "assembly_out",
+          "offset": [
+            5,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8
+        }
+      ],
+      "lineup": [
+        {
+          "kind": "advanced_workshop",
+          "offset": [
+            0,
+            -5
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "workshop",
+          "offset": [
+            -5,
+            0
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 2,
+      "notes": "Assembly ladder (docs/design/buildings-and-modules.md: G1 Bench -> G2 Fitting shop -> G3 Production line -> G4 Clean/precision). Drop-in contract shared by assembly_g1..g3: footprint [6,4], parts_in W [0,1] and assembly_out E [5,1] on one line at z -1, frame_in N [2,0] for heavy frames, castings and vessels; all palletized conveyors at 0.80 m. No chute: Fastener, Wire and small parts arrive boxed or on pallets, not as loose bulk. No electricity port (owner rule: no visible electricity). No roof or walls (owner rule 2026-09-17). G1 TL2 brick bench shop: brick-pier benches with timber tops, vices, racks, geared chain block on an iron beam carried by timber trestles, gravity roller tables in and out. Design: .asset-image/batches/modules-1/assembly_g1/design.md"
+    },
+    {
+      "id": "assembly_g2",
+      "name": "Assembly G2 (Fitting shop)",
+      "ladder": "Assembly G2 of 3 (Fitting shop: jigs, interchangeable parts)",
+      "footprint": [
+        6,
+        4
+      ],
+      "height_max": 7.0,
+      "budget": {
+        "near": 20000,
+        "medium": 10000,
+        "far": 5000,
+        "surfaces": 8
+      },
+      "moving_groups": [],
+      "category": "manufacturing",
+      "ports": [
+        {
+          "id": "parts_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8
+        },
+        {
+          "id": "frame_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8
+        },
+        {
+          "id": "assembly_out",
+          "offset": [
+            5,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8
+        }
+      ],
+      "lineup": [
+        {
+          "candidate": "assembly_g1",
+          "offset": [
+            0,
+            -5
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 3,
+      "notes": "Assembly ladder (docs/design/buildings-and-modules.md: G1 Bench -> G2 Fitting shop -> G3 Production line -> G4 Clean/precision). Drop-in contract shared by assembly_g1..g3: footprint [6,4], parts_in W [0,1] and assembly_out E [5,1] on one line at z -1, frame_in N [2,0] for heavy frames, castings and vessels; all palletized conveyors at 0.80 m. No chute: Fastener, Wire and small parts arrive boxed or on pallets, not as loose bulk. No electricity port (owner rule: no visible electricity). No roof or walls (owner rule 2026-09-17). G2 TL3 fitting shop, evolved from the retired assembly_hall design: hand travelling crane on free-standing cast-iron columns, powered live-roller line, assembly stand, jig and fitting benches. Design: .asset-image/batches/modules-1/assembly_g2/design.md"
+    },
+    {
+      "id": "assembly_g3",
+      "name": "Assembly G3 (Production line)",
+      "ladder": "Assembly G3 of 3 (Production line); G4 Clean/precision not in this batch",
+      "footprint": [
+        6,
+        4
+      ],
+      "height_max": 7.0,
+      "budget": {
+        "near": 20000,
+        "medium": 10000,
+        "far": 5000,
+        "surfaces": 8
+      },
+      "moving_groups": [],
+      "category": "manufacturing",
+      "ports": [
+        {
+          "id": "parts_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8
+        },
+        {
+          "id": "frame_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8
+        },
+        {
+          "id": "assembly_out",
+          "offset": [
+            5,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8
+        }
+      ],
+      "lineup": [
+        {
+          "candidate": "assembly_g2",
+          "offset": [
+            0,
+            -5
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 4,
+      "notes": "Assembly ladder (docs/design/buildings-and-modules.md: G1 Bench -> G2 Fitting shop -> G3 Production line -> G4 Clean/precision). Drop-in contract shared by assembly_g1..g3: footprint [6,4], parts_in W [0,1] and assembly_out E [5,1] on one line at z -1, frame_in N [2,0] for heavy frames, castings and vessels; all palletized conveyors at 0.80 m. No chute: Fastener, Wire and small parts arrive boxed or on pallets, not as loose bulk. No electricity port (owner rule: no visible electricity). No roof or walls (owner rule 2026-09-17). G3 TL4 production line: powered pallet conveyor with stations, three robot arms in a glass-panel cell with stack light, bowl part feeder, pneumatic tools on balancers, compressor with air receiver on board, small HMI. Two-storey open steel observation structure at the south-west corner (open ground floor with kitting bench, racking, stillage and trolley; catwalk deck with handrail and kick plate; small office over the line; external stair with a half-landing), top 5.37; height 7.0 m. Design: .asset-image/batches/modules-1/assembly_g3/design.md"
+    },
+    {
+      "id": "assembly_g4",
+      "name": "Assembly G4 (Clean/precision)",
+      "ladder": "Assembly G4 of 4 (Clean/precision); the pinnacle of the Assembly ladder",
+      "footprint": [
+        6,
+        4
+      ],
+      "height_max": 7.0,
+      "budget": {
+        "near": 20000,
+        "medium": 10000,
+        "far": 5000,
+        "surfaces": 8
+      },
+      "ports": [
+        {
+          "id": "parts_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8
+        },
+        {
+          "id": "frame_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8
+        },
+        {
+          "id": "assembly_out",
+          "offset": [
+            5,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8
+        }
+      ],
+      "moving_groups": [],
+      "lineup": [
+        {
+          "candidate": "assembly_g3",
+          "offset": [
+            0,
+            -5
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 5,
+      "category": "manufacturing",
+      "notes": "Assembly ladder (docs/design/buildings-and-modules.md: G1 Bench -> G2 Fitting shop -> G3 Production line -> G4 Clean/precision). Same drop-in contract as assembly_g1..g3: parts_in W [0,1], frame_in N [2,0], assembly_out E [5,1], all palletized at 0.80 on the line at z -1. G4 TL5 clean/precision: ISO-class clean cell in glass and stainless with an FFU ceiling plenum, gowning airlock at the parts entry, two SCARA robots and a six-axis robot (burgundy), overhead tray shuttle, AGV lane, CMM metrology station, ionisers, and an air-handling tower with a recirculation riser. Height 7.0 m; the AHU tower tops out at 6.72 (stack cowl). No roof over the module: the clean cell and airlock are enclosed equipment. Design: .asset-image/batches/modules-1/assembly_g4/design.md"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "dependencies": [],
+    "effect": "Workshop: convert a Car Engine into a 50-item motorised cart.",
+    "good": "engines_inspected",
+    "id": "motorised_cart",
+    "name": "Motorised Cart",
+    "required": 1,
+    "task": "Inspect Car Engine with Ada",
+    "unlocks": "build_cart"
+  },
+  {
+    "dependencies": [
+      "scrap_smelting"
+    ],
+    "effect": "Unlock Basic Furnace, Coking Furnace, Copper Retort, Condenser and Coolant Valve. The Retort costs 10 Copper Plates. Coking upgrades Charcoal or Coal G1 to Coal G2. Retort and condenser processing recipes are not configured yet.",
+    "good": "kiln_seconds",
+    "id": "basic_furnace",
+    "name": "Basic Furnace",
+    "required": 432000,
+    "task": "Run kilns for 5 combined days (seconds)",
+    "unlocks": "furnace"
+  },
+  {
+    "dependencies": [
+      "basic_furnace"
+    ],
+    "effect": "Connect furnaces to transfer 3 molten hematite per hour.",
+    "good": "furnaces_built",
+    "id": "crucible",
+    "name": "Crucible",
+    "required": 2,
+    "task": "Build 2 furnaces",
+    "unlocks": "crucible"
+  },
+  {
+    "dependencies": [],
+    "good": "wood",
+    "id": "coal_mining",
+    "name": "Coal Mining",
+    "required": 20,
+    "task": "Chop 20 wood",
+    "unlocks": "coal"
+  },
+  {
+    "dependencies": [
+      "coal_mining"
+    ],
+    "good": "coal",
+    "id": "clay_digging",
+    "name": "Clay Digging",
+    "required": 10,
+    "task": "Mine 10 coal",
+    "unlocks": "clay"
+  },
+  {
+    "dependencies": [
+      "clay_digging"
+    ],
+    "effect": "Build an Oven to cook mushrooms, wild game and fish.",
+    "good": "clay",
+    "id": "oven",
+    "name": "Oven",
+    "required": 10,
+    "task": "Dig 10 clay",
+    "unlocks": "oven"
+  },
+  {
+    "dependencies": [],
+    "effect": "Recover scrap and broken glass with an equipped Basic Tool.",
+    "good": "tools_produced",
+    "id": "digging_mining",
+    "name": "Digging and Mining",
+    "required": 5,
+    "task": "Produce 5 tools",
+    "unlocks": "scrap"
+  },
+  {
+    "dependencies": [
+      "digging_mining"
+    ],
+    "effect": "Kiln: 3 broken glass \u2192 1 Glass.",
+    "good": "broken_glass",
+    "id": "glass_melting",
+    "name": "Basic Glass melting",
+    "required": 20,
+    "task": "Gather 20 broken glass",
+    "unlocks": "melt_glass"
+  },
+  {
+    "dependencies": [],
+    "effect": "Kiln: 3 scrap \u2192 1 Iron + 1 Waste Metal.",
+    "good": "kiln_seconds",
+    "id": "scrap_smelting",
+    "name": "Basic scrap smelting",
+    "required": 259200,
+    "task": "Run kilns for 3 cumulative days (seconds)",
+    "unlocks": "smelt_scrap"
+  },
+  {
+    "id": "workshop_upgrade",
+    "name": "Workshop",
+    "good": "iron_g1_produced",
+    "required": 10,
+    "task": "Produce 10 Iron G1",
+    "unlocks": "advanced_workshop",
+    "dependencies": [],
+    "effect": "Workshop, metal parts, Tools G1/G2 from parts and refining Cast Iron (G1) into Forgeable Iron (G2). Also unlocks Water Wheel and the four Shaft pieces (straight, corner, tee, cross) for mechanical power."
+  },
+  {
+    "id": "steelmaking",
+    "name": "Modular Steelmaking",
+    "good": "iron_g1_produced",
+    "required": 10,
+    "task": "Produce 10 Iron G1",
+    "unlocks": "process_chamber",
+    "dependencies": [
+      "workshop_upgrade"
+    ],
+    "effect": "Separate heat, carbon, process chamber, ventilation, casting and cooling modules. Rudimentary Exhaust and clean-metal Exhaust Chimneys for smoke, steam and other exhausts. Also unlocks Rudimentary Magnetic Generator: Piston Chamber mechanical power becomes electricity."
+  },
+  {
+    "id": "weapons_repair",
+    "name": "Weapon Repair",
+    "good": "steel_produced",
+    "required": 10,
+    "task": "Produce 10 Steel",
+    "unlocks": "repair_weapons",
+    "dependencies": [
+      "steelmaking"
+    ],
+    "effect": "Workshop: Broken Weapon + Steel Parts G1 \u2192 Weapon G1. Controlled Steel G2 processing."
+  }
+]

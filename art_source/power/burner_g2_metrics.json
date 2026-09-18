@@ -1,0 +1,96 @@
+{
+  "id": "burner_g2",
+  "family": "burners",
+  "factory": "power",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 6.0,
+  "budget": {
+    "near": 12000,
+    "medium": 6000,
+    "far": 3000,
+    "surfaces": 10
+  },
+  "markers": {
+    "Port_fuel_in": [
+      0.0,
+      0.45,
+      -3.0
+    ],
+    "Port_air_in": [
+      -2.0,
+      1.05,
+      -3.0
+    ],
+    "Port_heat_out": [
+      3.0,
+      1.05,
+      0.0
+    ],
+    "Port_exhaust_out": [
+      2.0,
+      3.2,
+      -3.0
+    ]
+  },
+  "pivots": {},
+  "near": {
+    "triangles": 5756,
+    "surfaces": 9,
+    "groups": {
+      "Static": 5756
+    },
+    "bounds": {
+      "min": [
+        -2.88,
+        0.0,
+        -3.005
+      ],
+      "max": [
+        2.998,
+        3.51,
+        2.665
+      ]
+    }
+  },
+  "medium": {
+    "triangles": 3244,
+    "surfaces": 9,
+    "groups": {
+      "Static": 3244
+    },
+    "bounds": {
+      "min": [
+        -2.876,
+        0.0,
+        -2.997
+      ],
+      "max": [
+        2.998,
+        3.51,
+        2.665
+      ]
+    }
+  },
+  "far": {
+    "triangles": 1976,
+    "surfaces": 9,
+    "groups": {
+      "Static": 1976
+    },
+    "bounds": {
+      "min": [
+        -2.876,
+        0.0,
+        -2.997
+      ],
+      "max": [
+        2.998,
+        3.51,
+        2.665
+      ]
+    }
+  }
+}

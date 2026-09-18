@@ -1,0 +1,59 @@
+{
+  "near": {
+    "triangles": 11864,
+    "surfaces": 9,
+    "parts": 300,
+    "assemblies": {
+      "Steel": {
+        "triangles": 10636,
+        "surfaces": 5
+      },
+      "ChamberLid": {
+        "triangles": 1016,
+        "surfaces": 3
+      },
+      "ChamberHot": {
+        "triangles": 212,
+        "surfaces": 1
+      }
+    }
+  },
+  "medium": {
+    "triangles": 6496,
+    "surfaces": 9,
+    "parts": 189,
+    "assemblies": {
+      "Steel": {
+        "triangles": 5876,
+        "surfaces": 5
+      },
+      "ChamberLid": {
+        "triangles": 504,
+        "surfaces": 3
+      },
+      "ChamberHot": {
+        "triangles": 116,
+        "surfaces": 1
+      }
+    }
+  },
+  "far": {
+    "triangles": 3952,
+    "surfaces": 9,
+    "parts": 162,
+    "assemblies": {
+      "Steel": {
+        "triangles": 3604,
+        "surfaces": 5
+      },
+      "ChamberLid": {
+        "triangles": 280,
+        "surfaces": 3
+      },
+      "ChamberHot": {
+        "triangles": 68,
+        "surfaces": 1
+      }
+    }
+  }
+}

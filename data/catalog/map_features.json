@@ -1,0 +1,47 @@
+{
+  "bounds_tiles": [
+    -50,
+    -25,
+    175,
+    125
+  ],
+  "main_bounds_tiles": [
+    0,
+    -25,
+    125,
+    125
+  ],
+  "cache": {
+    "id": "northeast_weapons",
+    "location": [
+      115,
+      -15
+    ],
+    "discovery_condition": {
+      "skill": "exploration",
+      "radius": 10
+    },
+    "contents": [
+      {
+        "good": "broken_weapons",
+        "grade": 1,
+        "qty": 20
+      }
+    ]
+  },
+  "forest": {
+    "bounds": [
+      106,
+      -23,
+      17,
+      20
+    ],
+    "seed": 11092026,
+    "density": 0.28
+  },
+  "balance": {
+    "ventilation_workers": 6,
+    "engine_fuel_per_hour": 0,
+    "module_buffer_capacity": 12
+  }
+}

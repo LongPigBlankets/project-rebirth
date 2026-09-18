@@ -1,0 +1,200 @@
+{
+  "near": {
+    "triangles": 11668,
+    "surfaces": 18,
+    "assemblies": {
+      "Steel": {
+        "triangles": 8112,
+        "surfaces": 4
+      },
+      "PressCarriage": {
+        "triangles": 740,
+        "surfaces": 1
+      },
+      "PressRam": {
+        "triangles": 856,
+        "surfaces": 1
+      },
+      "CastingFill": {
+        "triangles": 192,
+        "surfaces": 1
+      },
+      "CastingStream": {
+        "triangles": 80,
+        "surfaces": 1
+      },
+      "CastingBath": {
+        "triangles": 236,
+        "surfaces": 1
+      },
+      "CastingBar": {
+        "triangles": 192,
+        "surfaces": 1
+      },
+      "OutputBar": {
+        "triangles": 192,
+        "surfaces": 1
+      },
+      "CraneYaw": {
+        "triangles": 236,
+        "surfaces": 1
+      },
+      "CraneTrolley": {
+        "triangles": 192,
+        "surfaces": 1
+      },
+      "CraneChain": {
+        "triangles": 268,
+        "surfaces": 1
+      },
+      "CraneGrab": {
+        "triangles": 108,
+        "surfaces": 1
+      },
+      "Stopper0": {
+        "triangles": 88,
+        "surfaces": 1
+      },
+      "Stopper1": {
+        "triangles": 88,
+        "surfaces": 1
+      },
+      "Stopper2": {
+        "triangles": 88,
+        "surfaces": 1
+      }
+    }
+  },
+  "medium": {
+    "triangles": 5660,
+    "surfaces": 18,
+    "assemblies": {
+      "Steel": {
+        "triangles": 3976,
+        "surfaces": 4
+      },
+      "PressCarriage": {
+        "triangles": 420,
+        "surfaces": 1
+      },
+      "PressRam": {
+        "triangles": 240,
+        "surfaces": 1
+      },
+      "CastingFill": {
+        "triangles": 128,
+        "surfaces": 1
+      },
+      "CastingStream": {
+        "triangles": 32,
+        "surfaces": 1
+      },
+      "CastingBath": {
+        "triangles": 140,
+        "surfaces": 1
+      },
+      "CastingBar": {
+        "triangles": 128,
+        "surfaces": 1
+      },
+      "OutputBar": {
+        "triangles": 128,
+        "surfaces": 1
+      },
+      "CraneYaw": {
+        "triangles": 92,
+        "surfaces": 1
+      },
+      "CraneTrolley": {
+        "triangles": 96,
+        "surfaces": 1
+      },
+      "CraneChain": {
+        "triangles": 20,
+        "surfaces": 1
+      },
+      "CraneGrab": {
+        "triangles": 92,
+        "surfaces": 1
+      },
+      "Stopper0": {
+        "triangles": 56,
+        "surfaces": 1
+      },
+      "Stopper1": {
+        "triangles": 56,
+        "surfaces": 1
+      },
+      "Stopper2": {
+        "triangles": 56,
+        "surfaces": 1
+      }
+    }
+  },
+  "far": {
+    "triangles": 3976,
+    "surfaces": 18,
+    "assemblies": {
+      "Steel": {
+        "triangles": 2756,
+        "surfaces": 4
+      },
+      "PressCarriage": {
+        "triangles": 404,
+        "surfaces": 1
+      },
+      "PressRam": {
+        "triangles": 64,
+        "surfaces": 1
+      },
+      "CastingFill": {
+        "triangles": 64,
+        "surfaces": 1
+      },
+      "CastingStream": {
+        "triangles": 32,
+        "surfaces": 1
+      },
+      "CastingBath": {
+        "triangles": 76,
+        "surfaces": 1
+      },
+      "CastingBar": {
+        "triangles": 64,
+        "surfaces": 1
+      },
+      "OutputBar": {
+        "triangles": 64,
+        "surfaces": 1
+      },
+      "CraneYaw": {
+        "triangles": 76,
+        "surfaces": 1
+      },
+      "CraneTrolley": {
+        "triangles": 96,
+        "surfaces": 1
+      },
+      "CraneChain": {
+        "triangles": 20,
+        "surfaces": 1
+      },
+      "CraneGrab": {
+        "triangles": 92,
+        "surfaces": 1
+      },
+      "Stopper0": {
+        "triangles": 56,
+        "surfaces": 1
+      },
+      "Stopper1": {
+        "triangles": 56,
+        "surfaces": 1
+      },
+      "Stopper2": {
+        "triangles": 56,
+        "surfaces": 1
+      }
+    }
+  }
+}

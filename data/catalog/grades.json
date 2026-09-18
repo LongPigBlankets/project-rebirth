@@ -1,0 +1,483 @@
+[
+  {"good_id":"steam","level":1,"name":"Process Steam","value_mult":1,"icon_modifier":""},
+  {
+    "good_id": "wood",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "scrap",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "broken_glass",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "glass",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "waste_metal",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "broken_tools",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "bottles",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "bottled_water",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "clay",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "berries",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "mushrooms",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "fish",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "wild_game",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "cooked_mushrooms",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "cooked_meat",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "cooked_fish",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "hides",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "brick",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "parts",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "water",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "hot_water",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "hematite",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "molten_hematite",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "car_engine",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "fuels",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "motorised_cart",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "engine_knowledge",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "dirt",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "basic_tools",
+    "level": 1,
+    "name": "Salvaged",
+    "value_mult": 1
+  },
+  {
+    "good_id": "basic_tools",
+    "level": 2,
+    "name": "Standard",
+    "value_mult": 1.5
+  },
+  {
+    "good_id": "basic_tools",
+    "level": 3,
+    "name": "Improved",
+    "value_mult": 2
+  },
+  {
+    "good_id": "iron",
+    "level": 1,
+    "name": "Cast Iron",
+    "value_mult": 1
+  },
+  {
+    "good_id": "iron",
+    "level": 2,
+    "name": "Forgeable Iron",
+    "value_mult": 1.5
+  },
+  {
+    "good_id": "steel",
+    "level": 1,
+    "name": "Basic Steel",
+    "value_mult": 1
+  },
+  {
+    "good_id": "steel",
+    "level": 2,
+    "name": "Standard Steel",
+    "value_mult": 1.5
+  },
+  {
+    "good_id": "coal",
+    "level": 1,
+    "name": "Bog coal",
+    "value_mult": 1
+  },
+  {
+    "good_id": "coal",
+    "level": 2,
+    "name": "Lignite",
+    "value_mult": 1.5
+  },
+  {
+    "good_id": "iron_parts",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "iron_parts",
+    "level": 2,
+    "name": "Refined",
+    "value_mult": 1.5
+  },
+  {
+    "good_id": "steel_parts",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
+    "good_id": "steel_parts",
+    "level": 2,
+    "name": "Improved",
+    "value_mult": 1.5
+  },
+  {
+    "good_id": "weapons",
+    "level": 1,
+    "name": "Repaired",
+    "value_mult": 1
+  },
+  {
+    "good_id": "broken_weapons",
+    "level": 1,
+    "name": "Broken",
+    "value_mult": 1
+  },
+  {
+    "good_id": "charcoal",
+    "level": 1,
+    "name": "Charcoal",
+    "value_mult": 1
+  },
+  {
+    "good_id": "molten_steel",
+    "level": 1,
+    "name": "Basic Steel",
+    "value_mult": 1
+  },
+  {
+    "good_id": "molten_steel",
+    "level": 2,
+    "name": "Standard Steel",
+    "value_mult": 1.5
+  },
+  {
+    "good_id": "hot_cast_steel",
+    "level": 1,
+    "name": "Basic Steel",
+    "value_mult": 1
+  },
+  {
+    "good_id": "hot_cast_steel",
+    "level": 2,
+    "name": "Standard Steel",
+    "value_mult": 1.5
+  },
+  {
+    "good_id": "heat",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "carbon",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "blunt_weapons",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "blunt_weapons",
+    "level": 2,
+    "name": "G2",
+    "value_mult": 2,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "ranged_weapons",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "armour",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "armour",
+    "level": 2,
+    "name": "G2",
+    "value_mult": 2,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "leather",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "plastic",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "fabric",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "biowaste",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "concrete",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1
+  },
+  {
+    "good_id": "medicine",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1
+  },
+  {
+    "good_id": "pickup_truck",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1
+  },
+  {
+    "good_id": "iron",
+    "level": 3,
+    "name": "Refined Iron",
+    "value_mult": 2.3
+  },
+  {
+    "good_id": "iron",
+    "level": 4,
+    "name": "High-Purity Iron",
+    "value_mult": 3.5
+  },
+  {
+    "good_id": "steel",
+    "level": 3,
+    "name": "High-Quality Steel",
+    "value_mult": 2.3
+  },
+  {
+    "good_id": "steel",
+    "level": 4,
+    "name": "Precision Steel",
+    "value_mult": 3.5
+  },
+  {
+    "good_id": "molten_steel",
+    "level": 3,
+    "name": "High-Quality Steel",
+    "value_mult": 2.3
+  },
+  {
+    "good_id": "molten_steel",
+    "level": 4,
+    "name": "Precision Steel",
+    "value_mult": 3.5
+  },
+  {
+    "good_id": "hot_cast_steel",
+    "level": 3,
+    "name": "High-Quality Steel",
+    "value_mult": 2.3
+  },
+  {
+    "good_id": "hot_cast_steel",
+    "level": 4,
+    "name": "Precision Steel",
+    "value_mult": 3.5
+  },
+  {
+    "good_id": "mechanical_power",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "copper_plates",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1,
+    "icon_modifier": ""
+  },
+  {
+    "good_id": "electricity",
+    "level": 1,
+    "name": "G1",
+    "value_mult": 1,
+    "icon_modifier": ""
+  }
+]

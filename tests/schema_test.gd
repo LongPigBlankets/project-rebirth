@@ -78,15 +78,18 @@ func _test_grades_and_units() -> void:
 	expect(DataSchema.normalize("good", {"density": null}).density == 0, "Unknown density uses the documented sentinel")
 	var recipe := {"efficiency_curve": [{"runs": 10, "multiplier": 2}, {"runs": 0, "multiplier": 1}]}
 	expect(DataSchema.efficiency(recipe, 5) == 1.5 and DataSchema.efficiency(recipe, 20) == 2, "Learning interpolates and caps at final point")
-	expect(Definitions.GOOD_GRADES.size() == Definitions.GOODS.size(), "Existing goods each have a separate G1 record")
-	expect(Definitions.TRANSPORT_CLASSES.size() == 7, "All requested transport classes exist")
+	for good in Definitions.GOODS:
+		var levels:=DataSchema.grades_at_least(Definitions.GOOD_GRADES,good,1)
+		expect(not levels.is_empty() and levels[0].level==1,"Every good has a G1 record: "+good)
+	for id in ["bulk","liquid","gas","palletized","fragile","hazardous","oversize","heat","carbon"]:
+		expect(Definitions.TRANSPORT_CLASSES.has(id), "Transport class exists: "+id)
 
 func _test_production() -> void:
 	var world := WorldState.new()
 	world.needs_enabled = false
-	var building := world.place_building("kiln", Vector2i(10, 10), 0)
+	var building := world.place_building("kiln", Vector2i(10, 10), 0, true)
 	var worker := SettlerData.new()
-	worker.position = Definitions.tile_center(building.entrance_tile())
+	worker.position = Definitions.tile_center(building.work_tiles()[0])
 	world.settlers.append(worker)
 	world.assign(worker, "Work", building.id)
 	var original: Dictionary = Definitions.RECIPES.kiln.duplicate(true)
@@ -96,7 +99,7 @@ func _test_production() -> void:
 	Definitions.RECIPES.kiln = original.duplicate(true)
 	Definitions.RECIPES.kiln.consumes[0].min_grade = 2
 	world.advance(Definitions.TICK)
-	expect(world.stock.brick == 0 and building.status == "Unsupported good or grade", "G1 communal stock cannot satisfy G2 inputs")
+	expect(world.stock.brick == 0 and building.status.begins_with("Needs "), "G1 communal stock cannot satisfy G2 inputs")
 	Definitions.RECIPES.kiln = original.duplicate(true)
 	building.hp = 0
 	world.advance(Definitions.TICK)
@@ -138,7 +141,7 @@ func _test_persistence() -> void:
 	world.resources[0].renewable = true
 	world.resources[0].regen_rate = 0.25
 	world.resources[0].grade = 3
-	var building := world.place_building("kiln", Vector2i(53, 40), 0)
+	var building := world.place_building("kiln", Vector2i(53, 40), 0, true)
 	building.hp = 42
 	building.condition = 0.6
 	building.mode = "research"
@@ -160,4 +163,4 @@ func _test_persistence() -> void:
 	expect(restored.inventory_buffers["in"][0].qty == 0.5 and restored.stats.accidents == 2, "Inventory buffers and stats persist")
 	expect(loaded.get_cell(restored.pollution_cell()).pollution_fields.soil == 2, "Pollution cell derives from position and retains fields")
 	expect(loaded.get_cell(restored.tile).buildings == [restored.id], "Cell building membership is derived")
-	expect(loaded.caches[0].contents[0].qty == 3 and loaded.events[0].location == [12, 13], "Caches and events persist")
+	expect(loaded.caches[-1].contents[0].qty == 3 and loaded.caches.size()==world.caches.size() and loaded.events[0].location == [12, 13], "Caches and events persist without duplicating the NW cache")

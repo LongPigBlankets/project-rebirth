@@ -1,0 +1,66 @@
+extends RefCounted
+## Paid sites with a two-person construction crew. Preview never mutates state.
+static func duration(kind: String) -> float:
+	return maxf(60,DataSchema.number(Definitions.BUILDING_TYPES.get(kind,{}).get("construction_hours"),48)*3600.0)
+
+static func tick(world,b,delta: float) -> bool:
+	if not b.under_construction: return false
+	if not b.enabled or b.hp<=0 or b.condition<=0:
+		b.status="Construction paused · site disabled or damaged"; return true
+	var builders: Array=world.settlers.filter(func(s): return s.workplace_id==b.id and s.job=="Work" and s.need_task.is_empty() and not s.eating and not s.combat.engaged and s.work_tile in b.work_tiles() and s.position.distance_to(Definitions.tile_center(s.work_tile))<1.2)
+	if builders.size()<2:
+		b.status="Construction needs 2 builders present · %d/2"%builders.size(); return true
+	for s in builders:
+		s.working=true; s.activity="Constructing "+b.display_name
+	# Duration is elapsed active crew time, not the sum of both workers' hours.
+	b.construction_progress=minf(duration(b.kind),b.construction_progress+delta)
+	b.status="Constructing · %.1f / %.0f h · 2/2 builders"%[b.construction_progress/3600.0,duration(b.kind)/3600.0]
+	if b.construction_progress>=duration(b.kind):
+		b.under_construction=false; b.status="Construction complete"
+		if b.kind=="furnace": world.research.record("furnaces_built",1)
+		for s in builders:
+			s.working=false
+			if b.worker_capacity()==0: world.assign(s,"Idle")
+		world.rebuild_navigation(); world._replan_paths()
+		DebugLog.write("INFO","construction_completed",{"building":b.id,"kind":b.kind},world.elapsed)
+	return true
+
+static func cost(kind: String) -> Dictionary:
+	var result: Dictionary={}
+	for good in DataSchema.dictionary(Definitions.BUILDING_TYPES.get(kind,{}).get("construction_cost")):
+		var amount:=maxi(0,int(DataSchema.number(Definitions.BUILDING_TYPES[kind].construction_cost[good])))
+		if Definitions.GOODS.has(good) and amount>0: result[good]=amount
+	return result
+static func available(world) -> Dictionary:
+	var inventory: Dictionary={}
+	for token in world.stock: inventory[token]=floorf(maxf(0,DataSchema.number(world.stock[token])))
+	for s in world.settlers:
+		if s.carried_amount>0: world.Inventory.add(inventory,s.carried_good,s.carried_amount,s.carried_grade)
+	return inventory
+static func plan(world,kind: String) -> Dictionary:
+	var entries: Array=[]
+	for good in cost(kind): entries.append({"good":good,"qty":cost(kind)[good],"min_grade":1})
+	return world.Inventory.plan(available(world),entries)
+static func description(kind: String) -> String:
+	var parts:=PackedStringArray()
+	for good in cost(kind): parts.append("%d %s"%[cost(kind)[good],Definitions.GOODS[good].name])
+	return " + ".join(parts) if not parts.is_empty() else "No materials"
+static func shortage(world,kind: String) -> String:
+	var inventory:=available(world); var missing:=PackedStringArray()
+	for good in cost(kind):
+		var amount: float=world.Inventory.quantity(inventory,good)
+		if amount<cost(kind)[good]: missing.append("%s %.0f/%d"%[Definitions.GOODS[good].name,amount,cost(kind)[good]])
+	return "Need construction materials: "+", ".join(missing)+" (Storage or carried loads)." if not missing.is_empty() else ""
+static func pay(world,kind: String) -> bool:
+	var selected:=plan(world,kind)
+	if not selected.ok: return false
+	for token in selected.items:
+		var left:=int(selected.items[token]); var stored:=mini(left,int(maxf(0,DataSchema.number(world.stock.get(token)))))
+		world.Inventory.take(world.stock,{token:stored}); left-=stored
+		for s in world.settlers:
+			if left<=0: break
+			if world.Inventory.key(s.carried_good,s.carried_grade)!=token: continue
+			var taken:=mini(left,s.carried_amount); s.carried_amount-=taken; left-=taken
+			if s.carried_amount==0: s.cheat_cargo=false
+		world.GoodsAccounting.record(world,world.Inventory.good(token),0,selected.items[token],world.Inventory.grade(token))
+	return true
