@@ -150,13 +150,19 @@ def validate_brief(brief, ctx, siblings):
 
 
 def load_briefs():
-    briefs = []
+    """Briefs plus the files that could not be read. Several writers share this directory, so one agent saving a
+    half-finished file must not stop the others validating theirs."""
+    briefs, broken = [], []
     for path in sorted((BATCH / "briefs").glob("*.json")):
-        data = json.loads(path.read_text())
-        for brief in data["modules"]:
-            brief["_file"] = path.name
-            briefs.append(brief)
-    return briefs
+        try:
+            data = json.loads(path.read_text())
+            for brief in data["modules"]:
+                brief["_file"] = path.name
+                briefs.append(brief)
+        except (json.JSONDecodeError, KeyError, TypeError) as exc:
+            broken.append((path.name, "not readable yet (%s). If this is your file, fix the JSON; if not, ignore it "
+                                      "and re-run: another writer is saving." % exc))
+    return briefs, broken
 
 
 def render(briefs):
@@ -199,12 +205,15 @@ def main(argv):
         print("wrote", BATCH / "context.json")
         return 0
     ctx = build_context()
-    briefs = load_briefs()
+    briefs, broken = load_briefs()
     if command == "render":
         render(briefs)
         print("rendered", len(briefs), "briefs")
         return 0
     ids, total = set(), 0
+    for name, problem in broken:
+        total += 1
+        print("%s  -: %s" % (name, problem))
     for brief in briefs:
         problems = validate_brief(brief, ctx, briefs)
         if brief.get("id") in ids:
@@ -215,7 +224,7 @@ def main(argv):
         for problem in problems:
             total += 1
             print("%s  %s: %s" % (brief["_file"], brief.get("id"), problem))
-    print("component briefs: %d modules, %d problems" % (len(briefs), total))
+    print("component briefs: %d modules in %d readable files, %d problems" % (len(briefs), len({b["_file"] for b in briefs}), total))
     return 1 if total else 0
 
 
