@@ -124,3 +124,21 @@ Burner G1–G4 were promoted with `tools/asset-promote` from the rebuilt, strict
 | Never installed | compressors G1–G4, rolling mill G1–G3, drawing & extrusion G1–G3, generators G2–G4, hydro turbine, high-power hydro turbine, five dams, machine works, assembly G1–G4, steam engine, steam turbine, supercritical turbine, two sCO₂ turbines (30) | spec and builder only | a catalog entry (costs, recipes, research) and a factory route first, which `asset-promote` will not invent; then the same migration |
 
 Only `assembly_g1`, `assembly_g2` and `drawing_extrusion_g3` have no style problems today; all three still miss a coverage range (Assembly bakes its paint).
+
+### Migration state (2026-09-18, later the same day)
+
+Strict by default since this date. **Migrated and strict**: burners (4), process chambers (3), compressors (4), shops (Machine Works and Assembly G1–G4). Each builds with no style or coverage problems and passes its ladder preview in Godot (candidate, legibility and ladder tests). **Still `"style_enforcement": "report"`**: forming, generators, hydro, lances, retorts, steam engine, turbines.
+
+What the migrations changed, beyond removing port collars and ending runs at `port_back()`:
+
+| Family | Art and data changes |
+| --- | --- |
+| Process chambers | Heat throat, launder and the carbon and iron hoppers are declared as the builder's own bodies (`port_fitting(own_body=True, width, band_u)`: a class strap across the top, chevrons along both sides). G2 gains TL3 switchgear on the pouring side (accents 0.2 → 3.2 %); G3 gains kick plates and a pouring-pit barrier in safety yellow (2.0 → 3.2 %); G3's yellow carbon-gate lever beside the port is plain iron |
+| Compressors | The kit fits the mechanical and air ports. G4's brass fittings are stainless and its handwheels beside the ports are no longer yellow. Owner-approved exceptions are declared in the spec: G2's computer unit (`material_waivers`), G2's black guardrails, G3's red air receiver as a declared `pressure_vessel`, G3's thin painted shell (`coverage_overrides`) |
+| Shops | The builder no longer flattens the kit materials or bakes a burgundy paint: Machine Works and Assembly use the token materials and the **power factory**, so the industry paint reaches them at runtime (manufacturing orange today). The conveyors are own-body fittings. Machine Works' bearing oil cups are brass (TL2 required accent). Assembly G2 gains the crane's conductor cables and a switchboard (accents 0.3 → 5.2 %). Assembly G3's tunnel lintel and the toggle clamps within 1 m of the ports are not yellow |
+
+Rule changes that came out of it, all in `style_tokens.json`: glass is a TL4–TL5 material (the owner approved glass guards and office windows on the TL4 production line); TL5 has no paint floor (the grade language makes TL5 stainless and grey cabinets, not paint); signal red is TL4–TL5; the TL3 accent floor is 2 %; port bands are judged against the band area the fittings present rather than a flat 1 %.
+
+Declared exceptions are visible: `python3 tools/validate_specs.py` prints every `material_waivers` and `coverage_overrides` entry with its reason.
+
+Not promoted: the installed process chambers, lances and retorts are still the models built before the kit fittings. The migrated process chambers are staged and previewed; promotion waits for the owner's approval of the changed models.

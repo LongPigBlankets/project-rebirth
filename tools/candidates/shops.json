@@ -1,9 +1,8 @@
 {
   "family": "shops",
   "builder": "shop_builder.py",
-  "factory": "workshop",
+  "factory": "power",
   "static_group": "Static",
-  "style_enforcement": "report",
   "install_dir": "assets/buildings/metalworks",
   "source_dir": "art_source/metalworks",
   "candidates": [
@@ -270,7 +269,14 @@
       ],
       "tech_level": 4,
       "notes": "Assembly ladder (docs/design/buildings-and-modules.md: G1 Bench -> G2 Fitting shop -> G3 Production line -> G4 Clean/precision). Drop-in contract shared by assembly_g1..g3: footprint [6,4], parts_in W [0,1] and assembly_out E [5,1] on one line at z -1, frame_in N [2,0] for heavy frames, castings and vessels; all palletized conveyors at 0.80 m. No chute: Fastener, Wire and small parts arrive boxed or on pallets, not as loose bulk. No electricity port (owner rule: no visible electricity). No roof or walls (owner rule 2026-09-17). G3 TL4 production line: powered pallet conveyor with stations, three robot arms in a glass-panel cell with stack light, bowl part feeder, pneumatic tools on balancers, compressor with air receiver on board, small HMI. Two-storey open steel observation structure at the south-west corner (open ground floor with kitting bench, racking, stillage and trolley; catwalk deck with handrail and kick plate; small office over the line; external stair with a half-landing), top 5.37; height 7.0 m. Design: .asset-image/batches/modules-1/assembly_g3/design.md",
-      "enclosable": true
+      "enclosable": true,
+      "coverage_overrides": {
+        "paint_share": [
+          0.0,
+          0.45
+        ],
+        "reason": "owner-directed cabinet-grey rebuild (checks/cabinet-grey-rebuild.md): the production line is grey guards and cabinets with little painted shell"
+      }
     },
     {
       "id": "assembly_g4",
