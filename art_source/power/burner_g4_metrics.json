@@ -36,28 +36,32 @@
       "class": "gas",
       "kind": "in",
       "fitting": "flange",
-      "own_body": false
+      "own_body": false,
+      "own_body_width": null
     },
     "oxygen_in": {
       "node": "PortFitting_oxygen_in_in",
       "class": "gas",
       "kind": "in",
       "fitting": "flange",
-      "own_body": false
+      "own_body": false,
+      "own_body_width": null
     },
     "heat_out": {
       "node": "PortFitting_heat_out_out",
       "class": "heat",
       "kind": "out",
       "fitting": "square_throat",
-      "own_body": true
+      "own_body": true,
+      "own_body_width": null
     },
     "exhaust_out": {
       "node": "PortFitting_exhaust_out_out",
       "class": "exhaust",
       "kind": "out",
       "fitting": "duct_flange_soot",
-      "own_body": false
+      "own_body": false,
+      "own_body_width": null
     }
   },
   "budget": {
@@ -217,7 +221,10 @@
       "strategy_accent": 0.1075,
       "dominant_accents": [
         "accent.cabinet_grey"
-      ]
+      ],
+      "overrides": {},
+      "port_band_expected": 0.0124,
+      "port_band_min": 0.0062
     },
     "problems": []
   }
