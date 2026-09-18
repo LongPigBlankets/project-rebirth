@@ -580,9 +580,9 @@ func update_people() -> void:
 		if building_nodes.has(b.id) and building_nodes[b.id].has_node("StaffLabel"):
 			var staff=state.staff_counts(b)
 			building_nodes[b.id].get_node("StaffLabel").text=("%d builders (%d working) · %.0f%%"%[staff.x,staff.y,state.recipe_progress(b)*100]) if b.under_construction else "%d assigned (%d working)"%[staff.x,staff.y]
-		if b.kind == "campfire" and building_nodes.has(b.id):
-			var campfire=building_nodes[b.id].get_meta("campfire_model",null)
-			if campfire!=null: campfire.set_burning(state.usable_building(b))
+		# A campfire still under construction has no model yet; get_meta() logs an error for a missing key even with a null default.
+		if b.kind == "campfire" and building_nodes.has(b.id) and building_nodes[b.id].has_meta("campfire_model"):
+			building_nodes[b.id].get_meta("campfire_model").set_burning(state.usable_building(b))
 
 func _animate_settler(node: Node3D, s) -> void:
 	var waist: Node3D = node.get_node("Waist")
