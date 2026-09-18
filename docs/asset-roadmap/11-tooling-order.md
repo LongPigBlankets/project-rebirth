@@ -56,3 +56,43 @@ Effort: S = under a day of agent work, M = one to three days, L = more. "Fails" 
 - **Texture consolidation**: a repository-size and import-time fix; it does not change whether a new module is correct. It becomes easy after step 3, when materials are referenced by shared name.
 - **Animation driver and phase sheets**: independent of colours, coverage, ports and TL; they need spec v2 (step 2) for the `animation` block and can start then.
 - **Surface shader, weather, looks, renderer**: all read the material library; they should start after step 3 so that they bind to token names rather than to today's per-family names.
+
+## 11.6 Status (2026-09-18)
+
+Steps 1–6 are in the tree; the burner ladder is the proof family and is strict.
+
+| Step | State | Where |
+| --- | --- | --- |
+| 1 Tokens and loaders | done | `data/catalog/style_tokens.json`, `tools/blender/tokens.py`, `scripts/style_tokens.gd`, `tests/style_tokens_test.gd`, `tools/test_style_tokens.py` |
+| 2 Spec v2, validator, ladders | done | `tools/validate_specs.py` (run by `asset-build`), `data/catalog/ladders.json` (11 ladders), 41 specs migrated, `tools/test_validate_specs.py` |
+| 3 Materials and TL | done | `candidate_kit.py` (`_apply_token`, `paint`, `glow`, `_check_style`), `style` block in the metrics |
+| 4 `port_fitting()` | done | `candidate_kit.py` (`port_fitting`, `port_back`, `fitting_depth`, `_check_fittings`), `port_fittings` block in the metrics |
+| 5 Coverage | done | `review_render.py --coverage`, run by `asset-build`; `coverage` block in the metrics |
+| 6 Game-side consumers | done except Assembly | `building_finish.gd` and `industrial_view.gd` read the tokens, 23 catalog rows carry `industry`, `candidate_asset_test.gd` repeats the style checks. Assembly still bakes its paint in `shop_builder.py` |
+| 7 Ladder and legibility checks | not started | |
+| 8 `asset-promote` | not started | |
+
+What differs from the plan above, and why:
+
+- **The rename table moved into the tokens instead of disappearing.** The installed GLBs and the three factories bind maps by `Power_*`, `Retort_*` and `Workshop_*` names. Each token lists those names under `factory_names`, the kit and the game resolve either spelling to the token, and nothing installed had to be rebuilt. Texture consolidation (document 03 section 3.7) can drop the per-factory names later.
+- **Enforcement is per family** (`style_enforcement`: `strict` or `report`), because the 37 other candidates were built before the rules existed. Report mode records the same problems without refusing the build.
+- **Coverage ranges were tuned on the burners**, as 11.4 step 4 asks. Measured paint share for G1–G4 is 0 / 45 / 38 / 30 % and accent share 0.5 / 3.8 / 9.8 / 9.2 %; the proposed 8–25 % paint range would have refused all three painted rungs, so the ranges are TL3 0–50 %, TL4 8–45 %, TL5 8–40 %, accents 3–12 % at TL4–TL5. Whether 45 % blue shell is "paint swamping" is an owner decision; the numbers are now there to make it with.
+- **Port colours are today's pad colours**, with the respaced palette of document 08 kept as `proposed_color` until the owner decides (8.7).
+- **Air and exhaust fittings are sized to the built pipes** (0.18 m and 0.21 m radius), not the 0.30 m of the template.
+- **Vertex colours.** Blender 5.2's glTF exporter writes real vertex colours for one primitive per multi-material mesh. The kit gives that slot to the port band; the `Weathering` tint, which only ever reached the first surface, is no longer exported from candidate builds.
+
+### Report-mode survey of the other families (all 41 candidates rebuilt, 2026-09-18)
+
+Every candidate builds. The four burners are clean; the other 37 list what their migration has to fix (`style.problems` and `coverage.problems` in each `_metrics.json`):
+
+| Finding | Count | Meaning |
+| --- | --- | --- |
+| Builder geometry in front of a fitting | 53 ports | the builder's own collar or pipe end covers the kit fitting: remove it and end the run at `port_back()` |
+| Port bands under 1 % | 27 models | mostly follows from the row above (covered fittings) and from electricity-only or single-port modules |
+| Accent share outside the TL range | 24 models | to be judged per family once the ranges are agreed |
+| Paint share outside the TL range | 15 models | the same; Assembly bakes its paint and reads as 0 % |
+| Safety yellow within 1 m of a port | 7 ports | move or repaint the part |
+| Required accent missing | 19 models | TL4 without safety yellow (7, five of them the dams), TL5 without LED teal (5), TL2 without brass (4), TL3 without cable black (3): add the accent or an `accent_waivers` entry |
+| Material outside its TL | 5 | glass at TL4, stack-light beacons and a computer at TL3, brass at TL5 |
+| Literal colours | 5 materials | `steam_engine_builder.py` redefines brass; `hydro_builder.py` makes `Power_Lamp` with `mat()` |
+| Over budget with fittings | 2 LODs | disappears when the old collars go |

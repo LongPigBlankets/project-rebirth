@@ -32,6 +32,9 @@ static func token_for(material_name:String) -> String:
 				if not (rows[token] is Dictionary): continue
 				names[token]=token
 				for alias in (rows[token].get("factory_names",{}) as Dictionary).values(): names[str(alias)]=token
+				# Family materials are named <Factory prefix>_<name> by the kit's paint() and glow().
+				if group=="local_materials":
+					for prefix in ["Power","Retort","Workshop"]: names[prefix+"_"+str(rows[token].name)]=token
 	# Importers append ".001" to duplicate names.
 	var base:=material_name
 	var dot:=material_name.rfind(".")

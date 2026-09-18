@@ -1,9 +1,16 @@
 extends SceneTree
 ## Validates candidate models that are not yet in the catalog against their spec (tools/candidates):
 ## port markers in all four rotations, LOD naming and budgets, opaque mipmapped materials, footprint
-## and height bounds, and declared moving groups. Run by tools/asset-preview inside a project copy.
+## and height bounds, and declared moving groups. Then the style rules a second time, on the imported
+## model, so a hand-edited GLB cannot pass: every material is a style token allowed at the spec's
+## tech_level, the required accents are there, each port has its PortFitting_<id>_<in|out|two> node and a
+## band in its class colour, and the measured colour coverage sits inside the token ranges. Style
+## failures count for families marked "style_enforcement": "strict" and are warnings for the others.
+## Run by tools/asset-preview inside a project copy.
 ## Arguments after "--": --spec candidates.json (a JSON array of candidate entries with glb and factory)
 const Modules=preload("res://scripts/industrial_modules.gd")
+const Tokens=preload("res://scripts/style_tokens.gd")
+const FITTING_SUFFIX:={"in":"in","out":"out","two_way":"two","utility":"two"}
 const FACTORIES:={"power":"res://scripts/power_factory.gd","retort":"res://scripts/retort_factory.gd","workshop":"res://scripts/workshop_factory.gd"}
 const TRIANGLE_ALLOWANCE:=1.2
 var checks:=0
@@ -11,6 +18,10 @@ var failures:=0
 func expect(ok:bool,label:String) -> void:
 	checks+=1
 	if not ok: failures+=1; push_error(label)
+## A style rule: fails a strict family, warns for the others.
+func style(ok:bool,strict:bool,label:String) -> void:
+	if strict: expect(ok,label)
+	elif not ok: push_warning("STYLE "+label)
 func arg(name:String) -> String:
 	var args:=OS.get_cmdline_user_args()
 	var index:=args.find("--"+name)
@@ -32,15 +43,22 @@ func check_candidate(c:Dictionary) -> void:
 	var footprint:=Vector2i(int(c.footprint[0]),int(c.footprint[1]))
 	var half:=Vector2(footprint)*Definitions.TILE_SIZE*.5
 	var previous:=1<<30
+	var used:={}
+	var strict:=str(c.get("style_enforcement","report"))=="strict"
+	var loaded:Variant=JSON.parse_string(FileAccess.get_file_as_string(str(c.get("metrics","")))) if FileAccess.file_exists(str(c.get("metrics",""))) else null
+	var metrics:Dictionary=loaded if loaded is Dictionary else {}
 	for lod in ["near","medium","far"]:
 		var meshes:=model.find_children("*_"+lod,"MeshInstance3D",true,false)
 		expect(not meshes.is_empty(),"%s has %s meshes"%[id,lod])
 		var triangles:=0; var surfaces:=0
 		for mesh in meshes:
 			triangles+=mesh.mesh.get_faces().size()/3
-			surfaces+=mesh.mesh.get_surface_count()
 			for i in range(mesh.mesh.get_surface_count()):
 				var material:=mesh.get_active_material(i) as StandardMaterial3D
+				var token:=Tokens.token_for(str(material.resource_name)) if material!=null else ""
+				# The kit's one shared port-band surface rides on top of the builder's surface budget.
+				if token!="Port_Band": surfaces+=1
+				if material!=null: used[str(material.resource_name)]=token
 				# Only the kit's glass may be transparent; everything else stays opaque for sorting and shadows.
 				var glass:=material!=null and str(material.resource_name).contains("Glass")
 				expect(material!=null and (material.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED or glass),"%s opaque material on %s"%[id,mesh.name])
@@ -56,7 +74,9 @@ func check_candidate(c:Dictionary) -> void:
 				if absf(p.x)>half.x+.03 or absf(p.z)>half.y+.03 or p.y<floor_y or p.y>float(c.height_max)+.03: inside=false; break
 			expect(inside,"%s geometry inside footprint and height at %s (%s)"%[id,lod,mesh.name])
 		# Triangle budgets may run up to 20 % over (textures are baked later); surface limits are strict.
-		expect(triangles<=int(float(budget[lod])*TRIANGLE_ALLOWANCE),"%s %s triangles %d within budget %d"%[id,lod,triangles,int(float(budget[lod])*TRIANGLE_ALLOWANCE)])
+		# Families that are not strict yet keep their own collars under the kit's fittings; those ride on top.
+		var fittings:=0 if strict else int(metrics.get(lod,{}).get("fitting_triangles",0))
+		expect(triangles-fittings<=int(float(budget[lod])*TRIANGLE_ALLOWANCE),"%s %s triangles %d within budget %d"%[id,lod,triangles-fittings,int(float(budget[lod])*TRIANGLE_ALLOWANCE)])
 		expect(surfaces<=int(budget.surfaces),"%s %s surfaces %d within budget %d"%[id,lod,surfaces,int(budget.surfaces)])
 		expect(triangles<previous,"%s LOD triangles decrease at %s"%[id,lod])
 		previous=triangles
@@ -79,10 +99,68 @@ func check_candidate(c:Dictionary) -> void:
 			expect(Vector2(actual.x,actual.z).distance_to(expected)<.002,"%s Port_%s on its edge tile in rotation %d"%[id,port.id,turn])
 			expect(absf(actual.y-float(port.height))<.005,"%s Port_%s at height %.2f"%[id,port.id,float(port.height)])
 	model.rotation=Vector3.ZERO
+	check_style(c,model,used)
 	for group in c.get("moving_groups",[]):
 		var node=model.find_child(str(group),true,false)
 		expect(node!=null and node.find_children("*_near","MeshInstance3D",true,false).size()>0,"%s moving group %s with near mesh"%[id,group])
 	model.free()
+func check_style(c:Dictionary,model:Node3D,used:Dictionary) -> void:
+	var id:=str(c.id); var strict:=str(c.get("style_enforcement","report"))=="strict"
+	var level:=int(c.get("tech_level",0))
+	# Materials against the technology-level row.
+	var accents:={}
+	for material_name in used:
+		var token:=str(used[material_name])
+		style(not token.is_empty(),strict,"%s material %s is a style token"%[id,material_name])
+		if token.is_empty(): continue
+		style(Tokens.allowed_at(token,level),strict,"%s %s (%s) is allowed at TL%d"%[id,material_name,token,level])
+		if not Tokens.accent_id(token).is_empty(): accents[Tokens.accent_id(token)]=true
+	var waived:=[]
+	for waiver in c.get("accent_waivers",[]): waived.append(str(waiver.accent))
+	for accent in Tokens.tech_level(level).get("required_accents",[]):
+		style(accents.has(accent) or accent in waived,strict,"%s carries the %s accent TL%d requires"%[id,accent,level])
+	# Fittings: the node says the kind, the band near it says the class.
+	for port in c.ports:
+		var fitting:="PortFitting_%s_%s"%[port.id,FITTING_SUFFIX.get(str(port.kind),"two")]
+		var node=model.find_child(fitting,true,false)
+		style(node!=null,strict,"%s has the fitting node %s"%[id,fitting])
+		for other in model.find_children("PortFitting_%s_*"%port.id,"Node3D",true,false):
+			style(str(other.name)==fitting,strict,"%s fitting %s matches the port kind %s"%[id,other.name,port.kind])
+		if node==null: continue
+		var anchor=model.find_child("Port_"+str(port.id),true,false)
+		if anchor!=null: style(model_transform(node,model).origin.distance_to(model_transform(anchor,model).origin)<.002,strict,"%s fitting %s sits on its port"%[id,fitting])
+		style(band_near(model,model_transform(node,model).origin,Tokens.port_color(str(port.transport_class)).srgb_to_linear()),strict,"%s port %s has a band in the %s class colour"%[id,port.id,port.transport_class])
+	# Colour coverage measured by review_render.py --coverage, against the token ranges.
+	var metrics:Variant=JSON.parse_string(FileAccess.get_file_as_string(str(c.get("metrics","")))) if FileAccess.file_exists(str(c.get("metrics",""))) else null
+	var summary:Dictionary=metrics.get("coverage",{}).get("summary",{}) if metrics is Dictionary else {}
+	style(not summary.is_empty(),strict,"%s metrics carry a coverage measurement"%id)
+	if summary.is_empty(): return
+	var row:=Tokens.tech_level(level); var rules:=Tokens.section("coverage")
+	for key in ["paint","accent"]:
+		var limits:Array=row.get(key+"_share",[0,1])
+		style(float(summary[key])>=float(limits[0])-1e-6 and float(summary[key])<=float(limits[1])+1e-6,strict,"%s %s share %.1f %% inside %.0f-%.0f %% for TL%d"%[id,key,float(summary[key])*100,float(limits[0])*100,float(limits[1])*100,level])
+	var red_cap:=float(rules.signal_red_max_pressure_vessel if c.get("pressure_vessel",false) else rules.signal_red_max)
+	style(float(summary.signal_red)<=red_cap,strict,"%s signal red %.1f %% under its cap"%[id,float(summary.signal_red)*100])
+	var visible:=false
+	for port in c.ports: visible=visible or str(Tokens.port(str(port.transport_class)).get("fitting",""))!="none_inboard_box"
+	if visible: style(float(summary.port_band)>=float(rules.port_band_min_selected),strict,"%s port bands %.2f %% reach the minimum"%[id,float(summary.port_band)*100])
+	style(float(summary.unknown)<=0.0,strict,"%s has no pixels outside the token materials"%id)
+## True when the near LOD has port-band vertices within a metre of `point` in `colour` (linear).
+func band_near(model:Node3D,point:Vector3,colour:Color) -> bool:
+	for mesh in model.find_children("*_near","MeshInstance3D",true,false):
+		var t:=model_transform(mesh,model)
+		for i in range(mesh.mesh.get_surface_count()):
+			var material:Material=mesh.mesh.surface_get_material(i)
+			if material==null or Tokens.token_for(str(material.resource_name))!="Port_Band": continue
+			var arrays:Array=mesh.mesh.surface_get_arrays(i)
+			var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+			if arrays[Mesh.ARRAY_COLOR]==null: continue
+			var colours:PackedColorArray=arrays[Mesh.ARRAY_COLOR]
+			for v in range(vertices.size()):
+				if (t*vertices[v]).distance_to(point)>1.0: continue
+				var found:=colours[v]
+				if absf(found.r-colour.r)<.03 and absf(found.g-colour.g)<.03 and absf(found.b-colour.b)<.03: return true
+	return false
 func _init() -> void:
 	var path:=arg("spec")
 	var parsed=JSON.parse_string(FileAccess.get_file_as_string(path)) if not path.is_empty() else null
