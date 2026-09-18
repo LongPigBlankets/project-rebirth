@@ -16,9 +16,9 @@ const METAL_SPECULAR := 0.9
 # so values above 1 lift channels the texture lacks.
 const PAINT := {
 	"metallurgy": Color(0.65, 0.72, 0.84),
-	"manufacturing": Color(0.96, 0.44, 0.46),
+	"manufacturing": Color(2.00, 0.95, 0.30),
 	"chemistry": Color(0.88, 0.61, 0.68),
-	"power": Color(1.47, 1.05, 0.42),
+	"power": Color(1.28, 0.28, 0.22),
 }
 const INDUSTRY := {
 	"water_wheel": "power", "piston_chamber": "power", "shaft_corner": "power", "shaft_tee": "power",
@@ -26,6 +26,9 @@ const INDUSTRY := {
 	"retort": "chemistry", "brick_retort": "chemistry", "alloy_retort": "chemistry",
 	"condenser": "chemistry", "coolant_valve": "chemistry",
 	"workshop": "manufacturing", "advanced_workshop": "manufacturing",
+	"burner_g1": "metallurgy", "burner_g2": "metallurgy", "burner_g3": "metallurgy", "burner_g4": "metallurgy",
+	"process_chamber_g2": "metallurgy", "process_chamber_g3": "metallurgy", "process_chamber_g4": "metallurgy",
+	"injection_lance": "metallurgy", "electric_injection_lance": "metallurgy",
 }
 
 static func industry(kind: String) -> String:

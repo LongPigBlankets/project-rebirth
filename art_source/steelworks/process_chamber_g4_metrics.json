@@ -1,0 +1,131 @@
+{
+  "id": "process_chamber_g4",
+  "family": "process_chambers",
+  "factory": "power",
+  "footprint": [
+    5,
+    5
+  ],
+  "height_max": 7.5,
+  "budget": {
+    "near": 24000,
+    "medium": 12000,
+    "far": 6500,
+    "surfaces": 20
+  },
+  "markers": {
+    "Port_iron": [
+      -4.0,
+      0.8,
+      -5.0
+    ],
+    "Port_heat": [
+      -5.0,
+      1.05,
+      0.0
+    ],
+    "Port_carbon": [
+      0.0,
+      1.2,
+      -5.0
+    ],
+    "Port_air": [
+      5.0,
+      1.05,
+      0.0
+    ],
+    "Port_molten": [
+      0.0,
+      0.8,
+      5.0
+    ],
+    "Port_coolant_in": [
+      2.0,
+      0.65,
+      5.0
+    ]
+  },
+  "pivots": {
+    "Tilt": [
+      0,
+      2.45,
+      0
+    ],
+    "PourStream": [
+      0,
+      1.0701,
+      1.58
+    ],
+    "CoverLift": [
+      0,
+      4.46,
+      0
+    ]
+  },
+  "near": {
+    "triangles": 19856,
+    "surfaces": 20,
+    "groups": {
+      "Tilt": 4072,
+      "Static": 14594,
+      "PourStream": 12,
+      "CoverLift": 1178
+    },
+    "bounds": {
+      "min": [
+        -5.0,
+        0.0,
+        -4.97
+      ],
+      "max": [
+        5.0,
+        7.42,
+        5.0
+      ]
+    }
+  },
+  "medium": {
+    "triangles": 9546,
+    "surfaces": 19,
+    "groups": {
+      "Tilt": 1936,
+      "Static": 6974,
+      "PourStream": 12,
+      "CoverLift": 624
+    },
+    "bounds": {
+      "min": [
+        -5.0,
+        0.0,
+        -4.97
+      ],
+      "max": [
+        5.0,
+        7.42,
+        5.0
+      ]
+    }
+  },
+  "far": {
+    "triangles": 5388,
+    "surfaces": 19,
+    "groups": {
+      "Tilt": 980,
+      "Static": 3980,
+      "PourStream": 12,
+      "CoverLift": 416
+    },
+    "bounds": {
+      "min": [
+        -5.0,
+        0.0,
+        -4.97
+      ],
+      "max": [
+        5.0,
+        7.42,
+        5.0
+      ]
+    }
+  }
+}

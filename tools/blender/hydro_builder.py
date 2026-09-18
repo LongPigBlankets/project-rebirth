@@ -535,6 +535,156 @@ def check_hsw(b):
         'moving_groups':{'DriveRotor':'rotation.x = phase','RunnerRotor':'rotation.x = %.2f*phase'%REDUCER}})
     print('HSW_ENGINEERING',json.dumps(ENGINEERING))
 
+# ---------------------------------------------------------------- curved Dam (arch-gravity, after Hoover Dam)
+S_ARC=.90; CREST_W=2.70; ABUT_W=.80
+def dam_n(): return int(SPEC['footprint'][0])
+def zu(x): N=dam_n(); return -2.0+S_ARC*(x/N)**2
+def stations(x0,x1,step):
+    n=max(1,math.ceil((x1-x0)/step-1e-9)); return [x0+(x1-x0)*i/n for i in range(n+1)]
+def dam_section(x,top=CREST_Y,steps=5,spill=False):
+    u=zu(x); d=u+CREST_W; toe=2.0; y_top=top-.45
+    if spill:
+        pts=[(u,BED_LIMIT+.04),(u,DAM_POND-.30),(u+.20,DAM_POND-.04),(u+.55,DAM_POND),(u+.95,DAM_POND-.12),(u+1.35,DAM_POND-.45)]
+        z0,y0=u+1.35,DAM_POND-.45
+    else:
+        pts=[(u,BED_LIMIT+.04),(u,top),(d,top),(d,y_top)]; z0,y0=d,y_top
+    span=y0-(BED_LIMIT+.04)
+    for i in range(1,steps+1):
+        t=i/steps; pts.append((z0+(toe-z0)*t**1.5,y0-span*t))
+    return pts
+def loft(b,name,x0,x1,step,secfn,m):
+    xs=stations(x0,x1,step); rings=[[(x,y,z) for z,y in secfn(x)] for x in xs]; n=len(rings[0])
+    verts=[v for r in rings for v in r]
+    faces=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(len(rings)-1) for i in range(n)]
+    faces+=[tuple(range(n-1,-1,-1)),tuple((len(rings)-1)*n+i for i in range(n))]
+    return surface(b,name,verts,faces,m)
+def strip(b,name,x0,x1,step,zf0,zf1,y0,y1,m):
+    """Rectangular-section strip following the arc: z from zu(x)+zf0 to zu(x)+zf1."""
+    return loft(b,name,x0,x1,step,lambda x:[(zu(x)+zf0,y0),(zu(x)+zf0,y1),(zu(x)+zf1,y1),(zu(x)+zf1,y0)],m)
+
+def spill_layout():
+    N=dam_n()
+    if N<5: return None
+    x0,x1=-N+7.2,N-1.6; length=x1-x0; count=max(1,round((length+.4)/1.8)); width=(length-.4*(count-1))/count
+    bays=[(x0+i*(width+.4),x0+i*(width+.4)+width) for i in range(count)]
+    return x0,x1,bays
+
+def dam(b):
+    N=dam_n(); cx=chamber_origin(N)[0]; cx0,cx1=cx-2.0,cx+2.0
+    step=lod_pick(b,.5,1.0,2.0); csteps=lod_pick(b,6,4,3)
+    sec=lambda x: dam_section(x,steps=csteps)
+    # Abutment thrust blocks with pylons.
+    for side in (-1,1):
+        xa,xb=(-N,-N+ABUT_W) if side<0 else (N-ABUT_W,N)
+        blk(b,'Abutment',xa,xb,BED_LIMIT+.04,CREST_Y,-1.60,2.0,refractory)
+        for z0,z1 in ((-1.60,-1.20),(1.60,2.0)):
+            blk(b,'Abutment_pylon',xa,xb,CREST_Y,5.55,z0,z1,refractory)
+            blk(b,'Pylon_cap',max(-N,xa-.04),min(N,xb+.04),5.55,5.65,max(-2.0,z0-.04),min(2.0,z1+.04),refractory)
+            b.cyl('Pylon_lamp',((xa+xb)/2,5.80,(z0+z1)/2),.13,.26,lamp,n=lod_pick(b,10,8,6))
+    # Arch body west of the chamber, east of it, spillway bays and piers.
+    loft(b,'Arch_body',-N+ABUT_W,cx0,step,sec,refractory)
+    spill=spill_layout()
+    east_start=cx1
+    if spill:
+        x0,x1,bays=spill
+        loft(b,'Arch_body',cx1,x0,step,sec,refractory)
+        edges=[x0]
+        for i,(a_,c_) in enumerate(bays):
+            loft(b,'Spillway_crest',a_,c_,step,lambda x: dam_section(x,steps=csteps,spill=True),refractory)
+            if i<len(bays)-1: loft(b,'Spillway_pier',c_,bays[i+1][0],.4,lambda x: dam_section(x,top=CH_SOFFIT,steps=csteps),refractory)
+        loft(b,'Road_bridge_deck',x0,x1,step,lambda x:[(zu(x),CH_SOFFIT),(zu(x),CREST_Y),(zu(x)+CREST_W,CREST_Y),(zu(x)+CREST_W,CH_SOFFIT)],refractory)
+        east_start=x1
+    loft(b,'Arch_body',east_start,N-ABUT_W,step,sec,refractory)
+    dam_chamber(b,N,cx,cx0,cx1)
+    dam_crest(b,N,step)
+    if b.lod=='near': check_dam(b,N,cx)
+
+def dam_chamber(b,N,cx,cx0,cx1):
+    px=cx+RUN_X
+    # Intake block protruding upstream (grid-aligned) with the trash-rack recess, gate slot and penstock thimble.
+    rx0,rx1,ry0,ry1,rz=px-.60,px+.60,.85,2.35,-1.75
+    blk(b,'Intake_block',cx0,rx0,BED_LIMIT+.04,CREST_Y,-2.0,CH_Z[0],refractory)
+    blk(b,'Intake_block',rx1,cx1,BED_LIMIT+.04,CREST_Y,-2.0,CH_Z[0],refractory)
+    blk(b,'Intake_block',rx0,rx1,BED_LIMIT+.04,ry0,-2.0,CH_Z[0],refractory)
+    blk(b,'Intake_block',rx0,rx1,ry1,CREST_Y,-2.0,CH_Z[0],refractory)
+    blk(b,'Intake_block',rx0,rx1,ry0,ry1,rz,CH_Z[0],refractory)
+    b.cyl('Penstock_mouth',(px,PEN_Y,rz-.005),.20,.01,dark,axis='z',n=lod_pick(b,16,10,8))
+    annulus(b,'Penstock_bellmouth',(px,PEN_Y,rz-.03),'z',.20,.30,.06,iron,n=lod_pick(b,16,10,8))
+    annulus(b,'Penstock_wall_thimble',(px,PEN_Y,CH_Z[0]-.02),'z',.17,.34,.04,iron,n=lod_pick(b,16,10,8))
+    count=lod_pick(b,13,7,4)
+    for i in range(count):
+        x=rx0+.06+(rx1-rx0-.12)*i/(count-1)
+        lbar(b,'Trash_rack_bar',(x,ry0,-1.97),(x,ry1,-1.97),.014,.06,iron,side=(1,0,0))
+    for y in (ry0+.03,ry1-.03): lbox(b,'Trash_rack_frame',(px,y,-1.97),(1.20,.06,.08),iron)
+    for gx in (rx0+.04,rx1-.04): lbox(b,'Intake_gate_guide',(gx,(ry0+CREST_Y)/2,-1.86),(.08,CREST_Y-ry0,.10),iron)
+    lbox(b,'Intake_gate_leaf_edge',(px,ry1-.06,-1.86),(1.10,.12,.08),blue)   # open gate's bottom edge in its slot
+    blk(b,'Intake_hoist',px-.40,px+.40,CREST_Y+.30,CREST_Y+.85,-1.98,-1.62,blue)
+    lbar(b,'Intake_gate_stem',(px,CREST_Y+.20,-1.86),(px,CREST_Y+1.05,-1.86),.06,m=iron)
+    b.cyl('Intake_hoist_handwheel',(px+.43,CREST_Y+.60,-1.80),.16,.03,iron,axis='x',n=lod_pick(b,12,8,6))
+    # Crest roof over the chamber, downstream portal pilasters, roof fascia; gallery door at the coupling.
+    blk(b,'Chamber_roof',cx0-.35,cx1+.35,CH_SOFFIT,CREST_Y,CH_Z[0],2.0,refractory)
+    for xa,xb in ((cx0-.35,cx0),(cx1,cx1+.35)): blk(b,'Portal_pilaster',xa,xb,BED_LIMIT+.04,CH_SOFFIT,1.60,2.0,refractory)
+    blk(b,'Portal_fascia',cx0-.35,cx1+.35,CREST_Y-.02,CREST_Y+.30,1.80,2.0,refractory)
+    lbox(b,'Gallery_door',(cx1-.006,1.05,.975),(.012,.60,.55),dark)
+    for lx in (cx-1.0,cx+1.0): lbox(b,'Chamber_light',(lx,CH_SOFFIT-.02,.40),(.60,.035,.12),lamp)
+
+def dam_crest(b,N,step):
+    x0,x1=-N+.02,N-.02
+    # Road with kerbs, parapet upstands on both sides, railings, lamps, contraction joints.
+    strip(b,'Road_surface',x0,x1,step,.60,CREST_W-.62,CREST_Y,CREST_Y+.03,concrete)
+    for zf in (.55,CREST_W-.67): strip(b,'Kerb',x0,x1,step,zf,zf+.12,CREST_Y,CREST_Y+.14,refractory)
+    for zf in (.02,CREST_W-.27): strip(b,'Parapet',x0,x1,step,zf,zf+.25,CREST_Y,CREST_Y+.32,refractory)
+    ptop=CREST_Y+.32; railstep=lod_pick(b,1.5,3.0,4.0)
+    for zf in (.145,CREST_W-.145):
+        xs=stations(x0+.1,x1-.1,railstep)
+        if b.lod!='far':
+            for x in xs: lbox(b,'Rail_post',(x,ptop+.39,zu(x)+zf),(.05,.78,.05),iron)
+        heights=[ptop+.78,ptop+.40] if b.lod=='near' else [ptop+.78]
+        fine=stations(x0+.1,x1-.1,step)
+        for h in heights:
+            for i in range(len(fine)-1):
+                lbar(b,'Rail',(fine[i],h,zu(fine[i])+zf),(fine[i+1],h,zu(fine[i+1])+zf),.04,m=iron,side=(0,1,0))
+    # Lamp standards: Art Deco-inspired square pole and globe, every 3 m downstream and every 6 m upstream, offset.
+    xs=[]; x=-N+1.5
+    while x<=N-1.5+1e-6: xs.append(x); x+=3.0
+    spots=[(x,CREST_W-.145) for x in xs]+[(x+1.5,.145) for x in xs[::2] if x+1.5<=N-1.2]
+    for xx,zf in spots:
+            z=zu(xx)+zf
+            lbox(b,'Lamp_pole',(xx,ptop+1.25,z),(.09,2.50,.09),iron)
+            if b.lod!='far': lbox(b,'Lamp_collar',(xx,ptop+2.45,z),(.16,.08,.16),iron)
+            b.cyl('Lamp_globe',(xx,ptop+2.66,z),.15,.34,lamp,n=lod_pick(b,10,8,6))
+            b.cyl('Lamp_cap',(xx,ptop+2.86,z),.10,.06,iron,n=lod_pick(b,10,8,6))
+    if b.lod=='near':
+        spill=spill_layout(); cx=chamber_origin(N)[0]
+        for k in range(1,2*N):
+            x=-N+k
+            if k%2: continue
+            if cx-2.0-.01<x<cx+2.0+.01: continue
+            if spill and spill[0]-.01<x<spill[1]+.01: continue
+            u=zu(x)
+            lbox(b,'Joint_upstream',(x,(TAILWATER+CREST_Y)/2,u-.008),(.04,CREST_Y-TAILWATER,.02),dark)
+            lbar(b,'Joint_crest',(x,CREST_Y+.035,u+.30),(x,CREST_Y+.035,u+CREST_W-.30),.04,.004,dark,side=(1,0,0))
+            pts=dam_section(x,steps=6)[3:]
+            for i in range(len(pts)-1):
+                (za,ya),(zb,yb)=pts[i],pts[i+1]
+                if yb<TAILWATER: break
+                lbar(b,'Joint_downstream',(x,ya,za+.012),(x,yb,zb+.012),.04,.02,dark,side=(1,0,0))
+
+def check_dam(b,N,cx):
+    assert zu(0)<zu(N)-.5 and zu(0)<=-1.99,'crest must bow upstream'
+    assert CH_SOFFIT-0.0>=4.2,'chamber clear height'
+    for x in stations(-N,N,.25):
+        sec=dam_section(x); toe=sec[-1][0]; assert toe<=2.0+1e-9 and toe-(zu(x)+CREST_W)>.05,('batter',x)
+    box=((cx+CH_X[0],cx+CH_X[1]),CH_Y,CH_Z)
+    bad=[(nm,p) for nm,p in all_vertices(b) if inside_box(p,box)]
+    assert not bad,('dam geometry inside the turbine chamber void',bad[:4])
+    lo,hi=extent(b,'Penstock_wall_thimble'); assert abs((lo.x+hi.x)/2-(cx+RUN_X))<.01 and abs((lo.y+hi.y)/2-PEN_Y)<.01,(lo,hi)
+    spill=spill_layout()
+    ENGINEERING.update({'N':N,'arc_sagitta_m':S_ARC,'arc_radius_m':round(((N**2)+S_ARC**2)/(2*S_ARC),2),'crest_width_m':CREST_W,
+        'chamber_void_dam_x':[round(cx+CH_X[0],3),round(cx+CH_X[1],3)],'chamber_clear_height_m':CH_SOFFIT,'pond_m':DAM_POND,
+        'penstock_centre_dam':[round(cx+RUN_X,3),PEN_Y],'spillway_bays':[[round(a_,3),round(c_,3)] for a_,c_ in spill[2]] if spill else []})
+    print('DAM_ENGINEERING',json.dumps(ENGINEERING))
+
 # ---------------------------------------------------------------- dispatch
 KIND=SPEC['id']
 if KIND=='hydro_turbine':
@@ -542,5 +692,5 @@ if KIND=='hydro_turbine':
 elif KIND=='hsw_turbine':
     export_candidate(hydro_hsw,port_markers(),below_ground=[('',BED_LIMIT,(-2.0,2.0),(-2.0,2.0))])
 else:
-    raise SystemExit('hydro_builder has no builder for '+KIND)
+    export_candidate(dam,port_markers(),below_ground=[('',BED_LIMIT,(-dam_n(),dam_n()),(-2.0,2.0))])
 Path(a.output,SPEC['id']+'_engineering.json').write_text(json.dumps(ENGINEERING,indent=2))

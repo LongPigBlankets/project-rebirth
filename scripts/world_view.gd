@@ -427,6 +427,13 @@ func refresh_buildings() -> void:
 		if b.kind=="retort": hit_height=5.0
 		if b.kind=="brick_retort": hit_height=6.0
 		if b.kind=="alloy_retort": hit_height=7.5
+		if b.kind=="burner_g1": hit_height=4.5
+		if b.kind in ["burner_g2","burner_g4"]: hit_height=3.6
+		if b.kind=="burner_g3": hit_height=3.9
+		if b.kind=="process_chamber_g2": hit_height=7.0
+		if b.kind in ["process_chamber_g3","process_chamber_g4"]: hit_height=7.5
+		if b.kind=="injection_lance": hit_height=3.4
+		if b.kind=="electric_injection_lance": hit_height=4.5
 		_collider(node, Vector3(footprint.x * 2, hit_height, footprint.y * 2), Vector3(0, hit_height * 0.5, 0), "building", b.id)
 		var markers=Node3D.new()
 		markers.name="AccessMarkers"

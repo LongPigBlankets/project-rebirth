@@ -242,6 +242,17 @@
           "kind": "in",
           "transport_class": "liquid",
           "height": 0.65
+        },
+        {
+          "id": "fuel_in",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45
         }
       ],
       "moving_groups": [

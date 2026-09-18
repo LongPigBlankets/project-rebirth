@@ -363,6 +363,85 @@
     "construction_hours": 48
   },
   {
+    "id": "burner_g1",
+    "name": "Burner G1",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/power/burner_g1.glb",
+    "color": "8a5a3e",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"brick": 20, "iron": 5},
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "description": "Brick-set gas burner furnace: a sprung firebrick arch on cast-iron buckstays, an atmospheric burner in a fireclay quarl with a brass air register, and a square firebrick outlet that sends hot gas east to a Process Chamber. North: fuel gas in at 45 cm. South: combustion air in. Gas firing leaves no ash and can be regulated continuously, unlike the hand-fired Heat Source. Provisional cost: 20 Brick and 5 Iron. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "air_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05}
+    ]
+  },
+  {
+    "id": "burner_g2",
+    "name": "Burner G2",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/power/burner_g2.glb",
+    "color": "6e7b8c",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"brick": 15, "iron": 15, "parts": 5},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Forced-draught gas burner: a steel-cased octagonal refractory chamber fired along its axis from a windbox and air register, with a gas train carrying a governor, a safety shut-off valve and ratio control, plus an explosion relief door. Forced draught and ratio control burn hotter and cleaner than Burner G1. North: fuel gas in at 45 cm, combustion air in at 1.05 m, flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 15 Iron and 5 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "air_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
+      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
+    ]
+  },
+  {
+    "id": "burner_g3",
+    "name": "Burner G3",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/power/burner_g3.glb",
+    "color": "67788b",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"brick": 15, "iron": 20, "parts": 10},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Recuperative burner: a shell-and-tube recuperator on the chamber roof returns flue-gas heat to the combustion air, so the same fuel reaches a higher flame temperature and the flue leaves cooler. Double block and bleed on the gas, instrumented gas and air orifices. North: fuel gas in at 45 cm, cold air in at 1.05 m, cooled flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 20 Iron and 10 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "air_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
+      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
+    ]
+  },
+  {
+    "id": "burner_g4",
+    "name": "Burner G4",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/power/burner_g4.glb",
+    "color": "8e969c",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"steel": 25, "parts": 15, "brick": 10},
+    "construction_hours": 48,
+    "research": "weapons_repair",
+    "description": "Oxy-fuel burner: fuel gas burnt in oxygen instead of air, fed from a glass-guarded stainless oxygen skid with double block and bleed, through a water-cooled burner served by its own closed-loop cooling skid. With no nitrogen to heat, the flame runs hotter than any air burner and the flue carries about a quarter of the volume. North: fuel gas in at 45 cm, oxygen in at 1.05 m, flue out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 25 Steel, 15 Parts and 10 Brick. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "oxygen_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
+      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
+    ]
+  },
+  {
     "id": "carbon_feeder",
     "name": "Carbon Source",
     "footprint": [
@@ -490,6 +569,110 @@
       "concrete": 10
     },
     "construction_hours": 48
+  },
+  {
+    "id": "process_chamber_g2",
+    "name": "Process Chamber G2",
+    "footprint": [5, 5],
+    "asset": "res://assets/buildings/steelworks/process_chamber_g2.glb",
+    "color": "7a6a55",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"brick": 30, "iron": 20, "concrete": 20},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Tilting basic open-hearth furnace: a brick-arched hearth in a steel casing that rocks on rack sectors to slag off to the north and pour south into the launder. Charging boxes come in on the north deck; the west heat throat takes a square duct from a Burner. Ports match the Process Chamber exactly, so it drops into the same module line. Provisional cost: 30 Brick, 20 Iron and 20 Concrete. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "iron", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "heat", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05},
+      {"id": "carbon", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2},
+      {"id": "air", "offset": [4, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "molten", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "molten_steel", "height": 0.8}
+    ]
+  },
+  {
+    "id": "process_chamber_g3",
+    "name": "Ultra High Temperature Process Chamber G3",
+    "footprint": [5, 5],
+    "asset": "res://assets/buildings/steelworks/process_chamber_g3.glb",
+    "color": "6f7a80",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"steel": 30, "iron": 20, "brick": 15, "concrete": 20},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Top-blown oxygen converter: a pear-shaped lined vessel hung in a trunnion ring with a gear drive, a water-cooled hood and skirt over the mouth, and a sub-lance for temperature and carbon. Oxidising the bath supplies its own heat, so it works far faster than the open hearth. The east air inlet carries the oxygen to the lance and the south coolant inlet feeds the hood risers. Provisional cost: 30 Steel, 20 Iron, 15 Brick and 20 Concrete. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "iron", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "heat", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05},
+      {"id": "carbon", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2},
+      {"id": "air", "offset": [4, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "molten", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "molten_steel", "height": 0.8},
+      {"id": "coolant_in", "offset": [1, 4], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}
+    ]
+  },
+  {
+    "id": "process_chamber_g4",
+    "name": "Ultra High Temperature Process Chamber G4",
+    "footprint": [5, 5],
+    "asset": "res://assets/buildings/steelworks/process_chamber_g4.glb",
+    "color": "8c949a",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"steel": 45, "parts": 20, "brick": 15, "concrete": 20},
+    "construction_hours": 48,
+    "research": "weapons_repair",
+    "description": "Sealed refining converter: oxygen diluted with argon is blown through side tuyeres fed by a rotary union in the trunnion, and a water-cooled cover clamps down for the final vacuum decarburisation. Charges arrive through an enclosed conveyor and a lock hopper, so nothing is open to the air. The south coolant inlet feeds the cover. Provisional cost: 45 Steel, 20 Parts, 15 Brick and 20 Concrete. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "iron", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "heat", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05},
+      {"id": "carbon", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2},
+      {"id": "air", "offset": [4, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "molten", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "molten_steel", "height": 0.8},
+      {"id": "coolant_in", "offset": [3, 4], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}
+    ]
+  },
+  {
+    "id": "injection_lance",
+    "name": "Injection Lance",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/steelworks/injection_lance.glb",
+    "color": "7b8279",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"iron": 15, "brick": 5, "parts": 5},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Hand-worked injection lance: a counterweighted monorail carriage and winch push a refractory-coated consumable pipe through a ball-seal gland into the melt, while a pressurised blow tank entrains carbon powder in the blast. West: the lance outlet docks with a Process Chamber's east air inlet. East: blast air in from Ventilation or a Compressor. North: carbon powder in from a Carbon Source. Provisional cost: 15 Iron, 5 Brick and 5 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "lance_out", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "air", "height": 1.05},
+      {"id": "air_in", "offset": [2, 1], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "carbon_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2}
+    ]
+  },
+  {
+    "id": "electric_injection_lance",
+    "name": "Electric Injection Lance",
+    "footprint": [3, 3],
+    "asset": "res://assets/buildings/steelworks/electric_injection_lance.glb",
+    "color": "88929b",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {"steel": 15, "iron": 10, "parts": 15},
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "description": "Electric injection lance: a motorised carriage on a box-girder boom with an electric hoist and position encoder sets a water-cooled, non-consumable stainless lance automatically, fed by an injection vessel on load cells and its own cooling skid. West: the lance outlet docks with a Process Chamber's east air inlet. East: blast air in. North: carbon powder in. South: electricity in. Provisional cost: 15 Steel, 10 Iron and 15 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "lance_out", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "air", "height": 1.05},
+      {"id": "air_in", "offset": [2, 1], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "carbon_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2},
+      {"id": "electricity_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "electricity", "height": 1.05}
+    ]
   },
   {
     "id": "rudimentary_ventilation",

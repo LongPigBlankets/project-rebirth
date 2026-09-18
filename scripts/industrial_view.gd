@@ -101,6 +101,15 @@ static func controls(ui,b) -> void:
 	if b.kind in preload("res://scripts/retort_factory.gd").RETORTS:
 		ui._paragraph(ui.inspector,"%s · processing not configured yet. The east gas outlet is 45 cm above ground and joins a Condenser; rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
 		return
+	if b.kind in preload("res://scripts/power_factory.gd").BURNERS:
+		ui._paragraph(ui.inspector,"%s · processing not configured yet. Fuel gas enters on the north edge at 45 cm and combustion air or oxygen beside it at 1.05 m; the square east heat outlet sits at 1.05 m and joins a Process Chamber. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
+		return
+	if b.kind in preload("res://scripts/power_factory.gd").CHAMBERS:
+		ui._paragraph(ui.inspector,"%s · processing not configured yet. Iron, heat, carbon and air meet the same edges as the Process Chamber, so a rung drops into an existing line, and the south molten outlet stays at 80 cm. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
+		return
+	if b.kind in preload("res://scripts/power_factory.gd").LANCES:
+		ui._paragraph(ui.inspector,"%s · processing not configured yet. The west lance outlet sits at 1.05 m and docks with a Process Chamber's east air inlet; blast air arrives from the east and carbon powder from the north at 1.2 m. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
+		return
 	if b.kind in preload("res://scripts/power_network.gd").KINDS:
 		ui._paragraph(ui.inspector,"This building doesn't need workers. Gold ports carry shaft power, and shaft pieces work in either direction; yellow ports output electricity. Match opposite-facing ports; green flashes confirm alignment. Everything joined by shafts shares one pool of power: wheels add up and generators split it. Continuous recipe quantities are MWh per game-hour, not stored goods.")
 		return

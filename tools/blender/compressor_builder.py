@@ -1,12 +1,13 @@
 """Compressor ladder candidate builder (see .asset-image/batches/modules-1/BRIEF.md). One asset per run.
 
-G1 (TL1): paired great leather bellows on an overhead rocking beam, crank from a lantern-and-cog gear,
-          leather clack valves into a weighted equalizing box.
+G1 (TL2): shaft-driven double-acting cast-iron blowing cylinder under a beam on a brick bob wall, spur
+          reduction gear, iron valve boxes, cast-iron receiver and blast main.
 G2 (TL3): belt-driven straight-line two-stage water-jacketed air compressor with intercooler, aftercooler,
           separator and receiver.
 G3 (TL4): three-stage integrally geared centrifugal package with intercoolers, filter house, blow-off
-          silencer, lube console and red receiver.
-Designs: .asset-image/batches/modules-1/compressor_g1|g2|g3/design.md. Godot metres (X east, Y up, Z south).
+          silencer, lube console and red receiver (black iron and stainless; mustard on base frame and end covers).
+G4 (TL5): large four-stage integrally geared centrifugal (bull-gear case, horizontal intercoolers, blow-off silencer, HMI).
+Designs: .asset-image/batches/modules-1/compressor_g1|g2|g3|g4/design.md. Godot metres (X east, Y up, Z south).
 All three are static models; the mechanism relations are asserted analytically in check_*().
 """
 from pathlib import Path
@@ -15,7 +16,6 @@ project=sys.argv[sys.argv.index('--project')+1]
 exec(compile(Path(project,'tools/blender/candidate_kit.py').read_text(),'candidate_kit','exec'))
 
 H=1.05
-leather=paint('Leather',(.15,.08,.038),.72,0)
 machine_paint=paint('MachinePaint',(.055,.068,.066),.55,.25)
 air_band=paint('AirBand',(.42,.66,.86),.5,0)
 
@@ -100,13 +100,6 @@ def lean_valve(b,name,center,pipe_axis,r,stem,stem_length,wheel_r,m=None):
     handwheel(b,name+'_handwheel',tuple(c+s_*(r*1.9+stem_length)),stem,wheel_r,m)
 def band(b,name,centre,axis,r,width=.03,m=None):
     return b.cyl(name,centre,r,width,m or iron,axis=axis,n=lod_pick(b,16,10,8))
-def timber_normal(b):
-    """Timber keeps its natural tone in game: no vertex darkening."""
-    for ob in b.col.objects:
-        if ob.type!='MESH' or not ob.data.materials or ob.data.materials[0]!=wood: continue
-        attr=ob.data.color_attributes.get('Weathering')
-        if attr:
-            for d in attr.data: d.color=(1,1,1,1)
 def godot(v): return (v.x,v.z,-v.y)
 def members(b,prefix): return [ob for ob in b.col.objects if ob.type=='MESH' and ob.name.split('.')[0]==prefix]
 def obb(ob):
@@ -135,277 +128,250 @@ def report_tris(b,top=18):
     for ob in b.col.objects:
         if ob.type!='MESH' or ob.name.startswith('Internal_'): continue
         ob.data.calc_loop_triangles(); k=ob.name.split('.')[0]; cost[k]=cost.get(k,0)+len(ob.data.loop_triangles)
-    print('TRIS',b.lod,sum(cost.values()),sorted(cost.items(),key=lambda kv:-kv[1])[:top])
+    mats=sorted({m.name for ob in b.col.objects if ob.type=='MESH' and not ob.name.startswith('Internal_') for m in ob.data.materials})
+    print('TRIS',b.lod,sum(cost.values()),len(mats),mats,sorted(cost.items(),key=lambda kv:-kv[1])[:top])
+
+def recolor(b,prefixes,m,only=None):
+    """Reassign the material of parts by name prefix (optionally only those currently using `only`)."""
+    for ob in b.col.objects:
+        if ob.type!='MESH' or not ob.name.split('.')[0].startswith(tuple(prefixes)): continue
+        for i,mm in enumerate(ob.data.materials):
+            if only is None or mm==only: ob.data.materials[i]=m
+
+def pipe_outlet(b,name,r,m=None,bolts=8):
+    """Round flanged compressed-air outlet on the east edge at the air port: flange face on x = HALF_X."""
+    m=m or iron; t=.05
+    b.cyl(name+'_flange',(HALF_X-t/2,H,0),r*1.9,t,m,axis='x',n=lod_pick(b,20,14,10))
+    b.cyl(name+'_mating_flange',(HALF_X-t-.03,H,0),r*1.9,.06,m,axis='x',n=lod_pick(b,20,14,10))
+    b.cyl(name+'_bore',(HALF_X-.004,H,0),r*.80,.008,dark,axis='x',n=lod_pick(b,16,10,8))
+    if near(b): bolt_circle(b,name+'_bolt',(HALF_X-t-.02,H,0),'x',r*1.55,bolts,max(.014,r*.14),.13,m)
 
 def edge_collar(b,name,m=None,inner=.40):
     """Standard air-class duct collar (0.90 x 0.70) on the east edge, as the furnace and chamber inlets."""
     b.duct(name,(HALF_X,0),(1,0),inner,height=H,width=.90,depth=.70,m=m or iron)
 
-# ================================================================ G1: bellows blowing house (TL1)
-G1=dict(XG=-2.45,RL=.14,NL=6,NW=30,XC=-1.72,RHO=.16,YP=2.90,AH=1.20,ZB=1.20,XH=1.00,YH=.88,LB=2.40,LUG=.10,
-        W_BOT=.62,XBOX0=2.40,XBOX1=3.60,YBOX0=.25,YBOX1=1.45,FLOAT=1.10,YFLOAT=1.85,PHI0=math.pi/2)
-G1['PITCH']=math.tau*G1['RL']/G1['NL']; G1['RW']=G1['NW']*G1['PITCH']/math.tau; G1['CD']=G1['RL']+G1['RW']
+# Connection rule (owner 2026-09-17): electricity is never a visible connection. Supply boxes and cabinets stand
+# inboard, fed from below; any cable trench cover stops short of the footprint edge.
+EDGE_BOX=.60; EDGE_CABLE=.25
+def trench_cover(b,name,x0,x1,z0,z1,y=0.0,m=None):
+    """Flush chequer-plate cover over a floor cable trench (the supply arrives underground)."""
+    assert min(x0+HALF_X,HALF_X-x1,z0+HALF_Z,HALF_Z-z1)>=EDGE_CABLE,('trench cover reaches the edge',name)
+    return box(b,name,x0,x1,y,y+.02,z0,z1,m or iron)
+def check_electrics_inboard(b,boxes,cables):
+    """Assert no electrical box within EDGE_BOX of the west (electricity_in) edge, and no electrical box, cable, tray or
+    trench within EDGE_CABLE of any footprint edge."""
+    for prefixes,west in ((boxes,EDGE_BOX),(cables,EDGE_CABLE)):
+        for ob in b.col.objects:
+            if ob.type!='MESH' or not ob.name.split('.')[0].startswith(tuple(prefixes)): continue
+            (a0,a1)=obb(ob); d=min(HALF_X-a1[0],a0[2]+HALF_Z,HALF_Z-a1[2])
+            assert a0[0]+HALF_X>=west-.001,('electrical part too near the west edge',ob.name,round(a0[0]+HALF_X,3),west)
+            assert d>=EDGE_CABLE-.001,('electrical part too near an edge',ob.name,round(d,3))
+
+# ================================================================ G1: shaft-driven cast-iron blowing engine (TL2)
+G1=dict(XG=-2.40,NP=10,NW=50,RP=.19,XC=-.90,RHO=.4275,YP=4.00,AC=1.20,BORE=.45,STROKE=.90,LINK=1.45,
+        YBASE=.35,XR0=.75,XR1=2.95,YR=1.05,RR=.55,PHI0=.35)
+G1['RWH']=G1['RP']*G1['NW']/G1['NP']; G1['CD']=G1['RP']+G1['RWH']; G1['ZK']=-G1['CD']; G1['AR']=G1['CD']
 G1['LR']=math.hypot(G1['YP']-H,G1['RHO'])
-# Lug radius chosen so the lug sits under the beam tip at mid-swing (theta 0.119 rad): hanger tilt stays small.
-G1['LL']=(G1['XH']-G1['XC']+G1['LUG']*math.sin(.119))/math.cos(.119)
-OUTLINE=[(0,-.21),(1.85,-.50),(2.24,-.50),(2.40,-.34),(2.40,.34),(2.24,.50),(1.85,.50),(0,.21)]
+G1['BMAX']=math.asin(G1['RHO']/G1['AR'])   # beam half-swing; cylinder stroke = 2 AC sin(BMAX)
+G1['ZCYL']=G1['AC']*(1+math.cos(G1['BMAX']))/2
+enamel=paint('BlackEnamel',(.018,.02,.022),.30,.25)
 
 def g1_beta(phi):
-    g=G1; qy=H+g['RHO']*math.sin(phi); qz=-g['CD']+g['RHO']*math.cos(phi)
-    f=lambda bt: math.hypot(g['YP']+g['CD']*math.sin(bt)-qy,-g['CD']*math.cos(bt)-qz)-g['LR']
-    lo,hi=-.6,.6; assert f(lo)*f(hi)<0,('beam unsolvable',phi)
+    g=G1; qy=H+g['RHO']*math.sin(phi); qz=g['ZK']+g['RHO']*math.cos(phi)
+    f=lambda bt: math.hypot(g['YP']+g['AR']*math.sin(bt)-qy,-g['AR']*math.cos(bt)-qz)-g['LR']
+    lo,hi=-.8,.8; assert f(lo)*f(hi)<0,('beam unsolvable',phi)
     for _ in range(60):
         mid=(lo+hi)/2
         if f(lo)*f(mid)<=0: hi=mid
         else: lo=mid
     return (lo+hi)/2
-def g1_tip(beta,side):
-    """Hanger eye at the beam tip; side -1 north, +1 south."""
-    g=G1; return Vector((g['XC'],g['YP']-side*g['AH']*math.sin(beta),side*g['AH']*math.cos(beta)))
-def g1_frame(theta,side):
-    g=G1; hinge=Vector((g['XH'],g['YH'],side*g['ZB'])); d=Vector((-math.cos(theta),math.sin(theta),0)); n=Vector((math.sin(theta),math.cos(theta),0))
-    return hinge,d,n
-def g1_lug(theta,side):
-    hinge,d,n=g1_frame(theta,side); return hinge+d*G1['LL']+n*G1['LUG']
-def g1_theta(tip,side,length):
-    f=lambda th: (tip-g1_lug(th,side)).length-length
-    lo,hi=-.05,.40; assert f(lo)*f(hi)<0,('board unsolvable',tip)
-    for _ in range(60):
-        mid=(lo+hi)/2
-        if f(lo)*f(mid)<=0: hi=mid
-        else: lo=mid
-    return (lo+hi)/2
-def g1_hanger_length():
-    betas=[g1_beta(i*math.tau/72) for i in range(72)]
-    low=min(g1_tip(bt,-1).y for bt in betas)
-    tip=next(g1_tip(bt,-1) for bt in betas if abs(g1_tip(bt,-1).y-low)<1e-9)
-    return (tip-g1_lug(math.asin(.035),-1)).length
-G1['LH']=g1_hanger_length()
-
-def g1_foundations(b):
+def g1_ends(beta):
     g=G1
-    # Stone pads under every post and trestle leg; box plinth.
-    pads=[(-3.40,0),(-2.80,0),(-2.80,-.84),(-2.20,-.84),(g['XC']-.25,0),(g['XC']+.25,0)]
-    for side in (-1,1):
-        pads+=[(g['XC']-.25,side*1.0),(g['XC']+.25,side*1.0)]
-        for x in (1.20,.10,-1.00): pads+=[(x,side*(g['ZB']-.38)),(x,side*(g['ZB']+.38))]
-    for x,z in pads: box(b,'Stone_pad',x-.15,x+.15,0,.12,z-.15,z+.15,refractory,bevel=.01 if near(b) else 0)
-    box(b,'Box_plinth',g['XBOX0']-.12,g['XBOX1']+.10,0,g['YBOX0'],-.72,.72,refractory,bevel=.015 if near(b) else 0)
+    north=Vector((g['XC'],g['YP']+g['AR']*math.sin(beta),-g['AR']*math.cos(beta)))
+    south=Vector((g['XC'],g['YP']-g['AC']*math.sin(beta),g['AC']*math.cos(beta)))
+    return north,south
+def g1_crosshead(beta):
+    g=G1; _,end=g1_ends(beta); dz=end.z-g['ZCYL']
+    return end.y-math.sqrt(g['LINK']**2-dz*dz),math.degrees(math.asin(abs(dz)/g['LINK']))
+_CROSS=[g1_crosshead(g1_beta(i*math.tau/72))[0] for i in range(72)]
+G1['XHEAD_MID']=(max(_CROSS)+min(_CROSS))/2
+G1['TIE']=max(_CROSS)+.10+.03                                              # guide ties just above the crosshead's top dead centre
+G1['BARREL']=(G1['YBASE']+.20,G1['YBASE']+.20+G1['STROKE']+.25)          # bore length = stroke + piston + clearances
+G1['ROD']=G1['XHEAD_MID']-(G1['BARREL'][0]+G1['BARREL'][1])/2               # crosshead pin to piston centre
+
+def g1_base(b):
+    g=G1; yb=g['YBASE']
+    # Brick engine bed with a gear pit for the spur wheel; stone coping.
+    for x0,x1,z0,z1 in ((-3.70,-2.55,-2.35,.40),(-2.25,.25,-2.35,.40),(-2.55,-2.25,-.12,.40),(-3.70,.25,.40,2.05)):
+        box(b,'Engine_bed',x0,x1,0,yb,z0,z1,brick,bevel=.012 if near(b) else 0)
+    if not far(b):
+        for x0,x1,z0,z1 in ((-3.72,.27,2.03,2.07),(.23,.27,-2.37,2.07),(-3.72,.27,-2.37,-2.33)):
+            box(b,'Bed_coping',x0,x1,yb-.02,yb+.03,z0,z1,refractory)
+    # Bob wall carrying the beam pedestal.
+    box(b,'Bob_wall',-1.55,-.25,yb,3.40,-.34,.34,brick,bevel=.015 if near(b) else 0)
+    box(b,'Wall_coping',-1.60,-.20,3.40,3.50,-.39,.39,refractory)
+    box(b,'Beam_pedestal',g['XC']-.30,g['XC']+.30,3.50,3.60,-.26,.26,enamel)
+    for dx in (-.16,.16):
+        box(b,'Pedestal_cheek',g['XC']+dx-.05,g['XC']+dx+.05,3.60,g['YP']+.10,-.14,.14,enamel)
+        if not far(b): b.cyl('Pedestal_oil_cup',(g['XC']+dx,g['YP']+.16,0),.03,.07,brass,n=8)
+    if not far(b): box(b,'Nameplate',-1.20,-.60,2.55,2.85,.34,.355,brass)
+    # Bearing piers for the input shaft and countershaft.
+    for x,z0,z1 in ((-3.40,-.25,.25),(-2.80,-1.45,.25),(-1.35,-1.45,-.95)):
+        box(b,'Bearing_pier',x-.20,x+.20,yb,H-.16,z0,z1,brick,bevel=.012 if near(b) else 0)
+        box(b,'Pier_coping',x-.22,x+.22,H-.20,H-.14,z0-.02,z1+.02,refractory)
+    for x,z in ((-3.40,0),(-2.80,0),(-2.80,g['ZK']),(-1.35,g['ZK'])):
+        box(b,'Plummer_block',x-.10,x+.10,H-.14,H+.02,z-.20,z+.20,iron)
+        box(b,'Plummer_cap',x-.09,x+.09,H+.02,H+.14,z-.16,z+.16,iron)
+        if not far(b): b.cyl('Bearing_oil_cup',(x,H+.19,z),.03,.08,brass,n=8)
 
 def g1_drive(b):
-    g=G1; tl=b.lod
-    # Network half-coupling and gudgeon (iron), then the octagonal timber shaft.
+    g=G1
     b.cyl('Half_coupling',(-3.90,H,0),.21,.20,iron,axis='x',n=lod_pick(b,20,12,8))
     b.cyl('Coupling_hub',(-3.73,H,0),.13,.14,iron,axis='x',n=lod_pick(b,16,10,8))
     if near(b):
         for i in range(6):
             t=i*math.tau/6; b.cyl('Coupling_bolt',(-3.78,H+.16*math.sin(t),.16*math.cos(t)),.024,.06,iron,axis='x',n=6)
-    b.cyl('Input_shaft',((-3.66-2.57)/2,H,0),.11,3.66-2.57,wood,axis='x',n=8)
-    for x in (-3.60,-3.18,-2.62): band(b,'Shaft_hoop',(x,H,0),'x',.118,.035)
-    # Timber trestles with split plummer blocks (input shaft at z 0, countershaft at z -CD).
-    for x,z in ((-3.40,0),(-2.80,0),(-2.80,-g['CD']),(-2.20,-g['CD'])):
-        box(b,'Trestle_post',x-.08,x+.08,.12,H-.17,z-.08,z+.08,wood)
-        box(b,'Plummer_block',x-.09,x+.09,H-.17,H+.02,z-.19,z+.19,wood)
-        box(b,'Plummer_cap',x-.09,x+.09,H+.02,H+.15,z-.19,z+.19,wood)
-        if not far(b):
-            for dz in (-.14,.14): box(b,'Cap_strap',x-.095,x+.095,H-.10,H+.16,z+dz-.02,z+dz+.02,iron)
-    box(b,'Trestle_tie',-2.88,-2.72,.30,.42,-g['CD']-.08,.08,wood)
-    box(b,'Trestle_tie',-3.32,-2.88,.30,.42,-.06,.06,wood)
-    # Lantern pinion: two discs, six staves, iron spindle.
-    for x in (g['XG']-.12,g['XG']+.12): b.cyl('Lantern_disc',(x,H,0),.20,.045,wood,axis='x',n=lod_pick(b,16,12,8))
-    b.cyl('Lantern_spindle',(g['XG'],H,0),.045,.30,iron,axis='x',n=lod_pick(b,10,8,6))
-    for i in range(g['NL']):
-        t=(i+.5)*math.tau/g['NL']
-        b.cyl('Lantern_stave',(g['XG'],H+g['RL']*math.sin(t),g['RL']*math.cos(t)),.028,.21,wood,axis='x',n=lod_pick(b,8,6,4))
-    if not far(b):
-        for x in (g['XG']-.12,g['XG']+.12): band(b,'Lantern_hoop',(x,H,0),'x',.205,.02)
-    # Cog wheel: toothed rim, four arms, hub on the timber countershaft.
-    cz=-g['CD']; rw=g['RW']
-    toothed_ring(b,'Cog_wheel_rim',(g['XG'],H,cz),'x',rw-.055,rw+.055,rw-.17,.14,g['NW'],wood)
-    for t in (0,math.pi/2):
-        obox(b,'Cog_wheel_arm',(g['XG'],H,cz),(0,math.cos(t),math.sin(t)),(1,0,0),(2*(rw-.15),.09,.07),wood)
-    b.cyl('Cog_wheel_hub',(g['XG'],H,cz),.16,.20,wood,axis='x',n=lod_pick(b,12,8,6))
-    if not far(b):
-        for dx in (-.09,.09): band(b,'Hub_hoop',(g['XG']+dx,H,cz),'x',.165,.025)
-    b.cyl('Countershaft',((-2.90-1.66)/2,H,cz),.09,2.90-1.66,wood,axis='x',n=8)
-    # Overhung timber crank arm with an iron strap and pin.
-    phi=g['PHI0']; pin=(g['XC'],H+g['RHO']*math.sin(phi),cz+g['RHO']*math.cos(phi))
-    arm_dir=Vector((0,math.sin(phi),math.cos(phi)))
-    obox(b,'Crank_arm',(-1.63,H+arm_dir.y*g['RHO']/2,cz+arm_dir.z*g['RHO']/2),(0,arm_dir.y,arm_dir.z),(1,0,0),(g['RHO']+.20,.13,.06),wood)
-    if not far(b): obox(b,'Crank_strap',(-1.594,H+arm_dir.y*g['RHO']/2,cz+arm_dir.z*g['RHO']/2),(0,arm_dir.y,arm_dir.z),(1,0,0),(g['RHO']+.16,.06,.012),iron)
-    b.cyl('Crank_pin',(-1.69,pin[1],pin[2]),.03,.16,iron,axis='x',n=lod_pick(b,8,6,4))
-    return Vector(pin)
+    b.cyl('Input_shaft',((-3.66-2.28)/2,H,0),.075,3.66-2.28,iron,axis='x',n=lod_pick(b,12,8,6))
+    add=.035
+    toothed_ring(b,'Pinion',(g['XG'],H,0),'x',g['RP']-add,g['RP']+add,.07,.20,g['NP'],iron)
+    toothed_ring(b,'Spur_wheel_rim',(g['XG'],H,g['ZK']),'x',g['RWH']-add,g['RWH']+add,g['RWH']-.13,.20,g['NW'],iron)
+    for i in range(6):
+        t=i*math.tau/6+.26
+        obox(b,'Spur_wheel_arm',(g['XG'],H+(g['RWH']-.13)/2*math.sin(t),g['ZK']+(g['RWH']-.13)/2*math.cos(t)),(0,math.sin(t),math.cos(t)),(1,0,0),(g['RWH']-.20,.08,.12),iron)
+    b.cyl('Spur_wheel_hub',(g['XG'],H,g['ZK']),.17,.26,iron,axis='x',n=lod_pick(b,16,10,8))
+    b.cyl('Countershaft',((-2.95-.75)/2,H,g['ZK']),.09,2.95-.75,iron,axis='x',n=lod_pick(b,12,8,6))
+    # Overhung crank disc with balance weight and pin (black enamel, gold lining).
+    phi=g['PHI0']; pin=Vector((g['XC'],H+g['RHO']*math.sin(phi),g['ZK']+g['RHO']*math.cos(phi)))
+    b.cyl('Crank_disc',(g['XC']+.13,H,g['ZK']),.58,.08,enamel,axis='x',n=lod_pick(b,24,16,10))
+    if not far(b): annulus(b,'Crank_lining',(g['XC']+.085,H,g['ZK']),'x',.49,.51,.01,brass,n=lod_pick(b,24,16,10))
+    b.cyl('Crank_pin',(g['XC']+.03,pin.y,pin.z),.06,.20,iron,axis='x',n=lod_pick(b,12,8,6))
+    return pin
 
 def g1_beam(b,pin):
-    g=G1; beta=g1_beta(g['PHI0']); xc=g['XC']
-    # Gallows: two posts either side of the beam, cap, knee braces and raking struts.
-    for x in (xc-.25,xc+.25):
-        box(b,'Gallows_post',x-.10,x+.10,.12,3.30,-.10,.10,wood)
+    g=G1; beta=g1_beta(g['PHI0']); north,south=g1_ends(beta); xc=g['XC']
+    dirs=Vector((0,-math.sin(beta),math.cos(beta))); up=Vector((0,math.cos(beta),math.sin(beta)))
+    piv=Vector((xc,g['YP'],0)); stations=[-1.36+2.72*i/8 for i in range(9)]
+    depth=lambda s_: .11+.13*(1-(s_/1.36)**2)
+    outline=[piv+dirs*s_+up*depth(s_) for s_ in stations]+[piv+dirs*s_-up*depth(s_) for s_ in reversed(stations)]
+    prism(b,'Beam',[tuple(p_-Vector((.05,0,0))) for p_ in outline],(.10,0,0),enamel)
+    if not far(b):
         for side in (-1,1):
-            obox(b,'Raking_strut',(x,(2.25+.12)/2,side*.50),(0,2.25-.12,-side*1.0),(1,0,0),(math.hypot(2.13,1.0),.12,.12),wood)
-    box(b,'Gallows_cap',xc-.40,xc+.40,3.30,3.45,-.12,.12,wood)
-    if not far(b):
-        for x,s in ((xc-.25,-1),(xc+.25,1)):
-            obox(b,'Knee_brace',(x+s*.14,3.12,0),(s*.28,.36,0),(0,0,1),(.40,.08,.08),wood)
-    b.cyl('Beam_gudgeon',(xc,g['YP'],0),.035,.62,iron,axis='x',n=8)
-    # Rocking beam through the pivot, iron-strapped tips.
-    ends=[g['YP']-math.sin(beta)*1.32*s for s in (-1,1)]
-    p=(xc,g['YP']+math.sin(beta)*1.32,-math.cos(beta)*1.32); q=(xc,g['YP']-math.sin(beta)*1.32,math.cos(beta)*1.32)
-    obox(b,'Rocking_beam',(xc,g['YP'],0),(0,-math.sin(beta),math.cos(beta)),(1,0,0),(2.64,.24,.20),wood)
-    for s in (-1,0,1):
-        c=(xc,g['YP']-s*math.sin(beta)*(1.12 if s else 0),s*math.cos(beta)*(1.12 if s else 0))
-        if not far(b) or s==0: obox(b,'Beam_strap',c,(0,-math.sin(beta),math.cos(beta)),(1,0,0),(.08,.25,.21),iron)
-    # Pitman from crank pin to the beam at CD from the pivot.
-    attach=Vector((xc,g['YP']+g['CD']*math.sin(beta),-g['CD']*math.cos(beta)))
-    b.beam('Pitman_rod',tuple(pin),tuple(attach),.09,wood)
-    for c in (pin,attach): b.cyl('Pitman_eye',tuple(c),.055,.11,iron,axis='x',n=lod_pick(b,10,8,6))
-    return beta,attach
+            for sg in (-1,1):
+                line=[piv+dirs*s_+up*sg*(depth(s_)-.05)+Vector((side*.052,0,0)) for s_ in stations[1:-1]]
+                lean_tube(b,'Beam_lining',[tuple(p_) for p_ in line],.008,4,brass,caps=False)
+    for c in (piv,north,south): b.cyl('Beam_gudgeon',tuple(c),.06,.22,iron,axis='x',n=lod_pick(b,10,8,6))
+    # Connecting rod from the crank pin to the north end.
+    b.beam('Connecting_rod',tuple(pin),tuple(north),.10,enamel)
+    for c in (pin,north): box(b,'Rod_strap',c.x-.07,c.x+.07,c.y-.11,c.y+.11,c.z-.11,c.z+.11,iron)
+    # Crosshead in slide bars on an iron guide frame; link to the south end.
+    ycross,_=g1_crosshead(beta); zc=g['ZCYL']; top=g['BARREL'][1]+.10
+    for dx in (-.30,.30):
+        box(b,'Guide_column',xc+dx-.06,xc+dx+.06,top,g['TIE']+.06,zc-.06,zc+.06,enamel)
+        if not far(b): box(b,'Column_lining',xc+dx-.062,xc+dx+.062,top+.15,g['TIE']-.10,zc+.061,zc+.066,brass)
+    for dz in (-.15,.15): box(b,'Guide_tie',xc-.36,xc+.36,g['TIE'],g['TIE']+.06,zc+dz-.04,zc+dz+.04,enamel)
+    for dx in (-.14,.14): box(b,'Slide_bar',xc+dx-.025,xc+dx+.025,top+.10,g['TIE'],zc-.05,zc+.05,iron)
+    box(b,'Guide_foot',xc-.38,xc+.38,top-.02,top+.08,zc-.12,zc+.12,enamel)
+    cross=Vector((xc,ycross,zc))
+    box(b,'Crosshead',xc-.115,xc+.115,ycross-.10,ycross+.10,zc-.09,zc+.09,iron)
+    b.beam('Link',tuple(cross),tuple(south),.08,iron)
+    b.cyl('Piston_rod',(xc,(ycross+top-.10)/2,zc),.05,ycross-(top-.10),iron,n=lod_pick(b,10,8,6))
+    return beta,north,south,cross
 
-def g1_bellows(b,beta):
-    g=G1; tips={}
-    for side in (-1,1):
-        tip=g1_tip(beta,side); theta=g1_theta(tip,side,g['LH']); tips[side]=(tip,theta)
-        hinge,d,n=g1_frame(theta,side); zc=side*g['ZB']
-        def top(u,v,t=0.0): return hinge+d*u+Vector((0,0,v))+n*t
-        # Bottom board and head block, on three trestles.
-        bot=[(g['XH']-u,g['W_BOT'],zc+v) for u,v in [(-.42,-.23)]+OUTLINE[1:-1]+[(-.42,.23)]]
-        prism(b,'Bottom_board',bot,(0,-.06,0),wood)
-        for x in (1.20,.10,-1.00):
-            box(b,'Trestle_beam',x-.07,x+.07,g['W_BOT']-.18,g['W_BOT']-.06,zc-.50,zc+.50,wood)
-            for dz in (-.40,.40): box(b,'Trestle_leg',x-.06,x+.06,.12,g['W_BOT']-.18,zc+dz-.06,zc+dz+.06,wood)
-        box(b,'Head_block',g['XH'],g['XH']+.42,g['W_BOT'],1.08,zc-.26,zc+.26,wood)
-        if not far(b):
-            for x in (g['XH']+.10,g['XH']+.32): box(b,'Head_band',x-.02,x+.02,g['W_BOT']-.005,1.085,zc-.265,zc+.265,iron)
-            b.cyl('Hinge_pin',(g['XH']+.01,g['YH'],zc),.025,.58,iron,axis='z',n=6)
-        # Top board with tail bar, straps and stone weights.
-        tb=[tuple(top(u,v)) for u,v in OUTLINE]
-        prism(b,'Top_board',tb,tuple(n*.05),wood)
-        obox(b,'Tail_bar',tuple(top((g['LB']-.55+g['LL']+.05)/2,0,.09)),tuple(d),(0,0,1),(g['LL']+.05-(g['LB']-.55),.08,.08),wood)
-        if not far(b):
-            for u in (.6,1.5,2.2): obox(b,'Board_strap',tuple(top(u,0,.052)),(0,0,1),tuple(d),(.9 if u>1 else .5,.05,.008),iron)
-        for v in (-.27,.27): obox(b,'Stone_weight',tuple(top(2.0,v,.05+.125)),tuple(d),(0,0,1),(.50,.40,.25),refractory)
-        # Leather wedge: bottom outline, bulging folds, top-board outline.
-        ring_b=[Vector((g['XH']-u,g['W_BOT'],zc+v)) for u,v in OUTLINE]
-        ring_t=[top(u,v) for u,v in OUTLINE]
-        def fold(t,out):
-            return [p.lerp(q,t)+Vector((-(u-1.2)*out,0,v*out*2.2)) for (u,v),p,q in zip(OUTLINE,ring_b,ring_t)]
-        folds=[(.25,.075),(.5,-.01),(.75,.075)] if not far(b) else [(.5,.06)]
-        loft(b,'Leather_wedge',[ring_b]+[fold(t,o) for t,o in folds]+[ring_t],leather,False,False)
-        if not far(b):
-            for t,o in folds[::2]:
-                ring=fold(t,o+.012); lean_tube(b,'Leather_rib',[tuple(p) for p in ring+[ring[0]]],.02,lod_pick(b,6,4,4),wood,caps=False)
-        # Intake clack in the bottom board: leather flap hanging open.
-        if not far(b):
-            box(b,'Intake_frame',-.05,.35,g['W_BOT']-.075,g['W_BOT']-.055,zc-.18,zc+.18,wood)
-            obox(b,'Intake_flap',(.30,g['W_BOT']-.20,zc),(-.10,-.28,0),(0,0,1),(.30,.34,.02),leather)
-        # Hanger rod from the beam tip to the tail-bar lug.
-        lug=g1_lug(theta,side)
-        b.beam('Hanger_rod',tuple(tip),tuple(lug),.07,wood)
-        for c in (tip,lug): b.cyl('Hanger_eye',tuple(c),.045,.10,iron,axis='x',n=lod_pick(b,8,6,6))
-        # Nozzle: iron-shod timber cone bending to its clack box on the equalizing box.
-        start=Vector((g['XH']+.42,.80,zc)); end=Vector((g['XBOX0']-.34,.78,side*.40))
-        path=rounded_path([tuple(start),(g['XH']+.70,.80,zc),tuple(end)],.30,lod_pick(b,4,2,1))
-        k=len(path); vtube(b,'Nozzle',path,[.15-.06*i/(k-1) for i in range(k)],lod_pick(b,10,8,6),wood)
-        band(b,'Nozzle_ferrule',(g['XH']+.47,.80,zc),'x',.155,.06)
-        box(b,'Clack_box',g['XBOX0']-.34,g['XBOX0'],.56,1.00,side*.40-.19,side*.40+.19,wood)
-        if not far(b):
-            box(b,'Clack_lid',g['XBOX0']-.33,g['XBOX0']-.01,1.00,1.04,side*.40-.17,side*.40+.17,wood)
-            box(b,'Clack_lid_strap',g['XBOX0']-.32,g['XBOX0']-.02,1.04,1.05,side*.40-.03,side*.40+.03,iron)
-        tips[side]=(tip,theta,lug,end)
-    return tips
-
-def g1_equalizer(b):
-    g=G1; x0,x1=g['XBOX0'],g['XBOX1']; y0,y1=g['YBOX0'],g['YBOX1']
-    box(b,'Equalizing_box',x0,x1,y0,y1,-.60,.60,wood)
+def g1_cylinder(b):
+    g=G1; xc=g['XC']; zc=g['ZCYL']; y0,y1=g['BARREL']; r=g['BORE']+.06
+    box(b,'Cylinder_plinth',xc-.62,xc+.62,g['YBASE'],g['YBASE']+.08,zc-.62,zc+.62,refractory)
+    b.cyl('Blowing_cylinder',(xc,(y0+y1)/2,zc),r,y1-y0,enamel,n=lod_pick(b,28,18,12))
+    for yy in (y0-.06,y1+.05): b.cyl('Cylinder_cover',(xc,yy,zc),r+.07,.10,enamel,n=lod_pick(b,28,18,12))
     if not far(b):
-        for y in (.55,1.20): box(b,'Box_band',x0-.012,x1+.012,y-.03,y+.03,-.612,.612,iron)
-        if near(b):
-            for x in (x0+.30,x0+.60,x0+.90): box(b,'Plank_joint',x-.004,x+.004,y0+.02,y1-.02,-.605,.605,wood)
-    # Leather gusset to the floating board, guide posts, stops and stones.
-    half=g['FLOAT']/2; yf=g['YFLOAT']; cx=(x0+x1)/2
-    def ring(hx,hz,y): return [Vector((cx+sx*hx,y,sz*hz)) for sx,sz in ((-1,-1),(1,-1),(1,1),(-1,1))]
-    loft(b,'Regulator_gusset',[ring(.60,.60,y1),ring(.68,.68,y1+(yf-y1)*.3),ring(.57,.57,y1+(yf-y1)*.55),ring(.66,.66,y1+(yf-y1)*.8),ring(half,half,yf)],leather,False,False)
-    box(b,'Float_board',cx-half,cx+half,yf,yf+.08,-half,half,wood)
-    if not far(b):
-        for dz in (-.30,.30): box(b,'Float_strap',cx-half-.01,cx+half+.01,yf+.08,yf+.095,dz-.03,dz+.03,iron)
-    for sx in (-1,1):
-        for sz in (-1,1):
-            box(b,'Guide_post',cx+sx*.66-.06,cx+sx*.66+.06,y0,2.55,sz*.66-.06,sz*.66+.06,wood)
-            if not far(b):
-                a_,c=sorted((cx+sx*half,cx+sx*.59)); box(b,'Float_guide_lug',a_,c,yf+.01,yf+.07,sz*(half-.10)-.04,sz*(half-.10)+.04,iron)
-    for sz in (-1,1): box(b,'Stop_rail',cx-.72,cx+.72,2.45,2.55,sz*.66-.06,sz*.66+.06,wood)
-    for sx in (-1,1): box(b,'Stop_rail',cx+sx*.66-.06,cx+sx*.66+.06,2.45,2.55,-.60,.60,wood)
-    STONES=[(-.30,-.25),(.30,-.25),(0,.28)]
-    for dx,dz in STONES: box(b,'Float_stone',cx+dx-.20,cx+dx+.20,yf+.08,yf+.28,dz-.15,dz+.15,refractory,bevel=.02 if near(b) else 0)
-    edge_collar(b,'Blast_collar',wood,inner=HALF_X-x1)
-    # Blast gate: a board sliding in guides across the outlet, raised by a hand lever (handle 1.25 m, south).
-    for dz in (-.52,.52): box(b,'Gate_guide',x1+.02,x1+.12,.62,1.95,dz-.05,dz+.05,wood)
-    box(b,'Gate_head',x1+.02,x1+.12,1.95,2.05,-.57,.57,wood)
-    box(b,'Blast_gate',x1+.045,x1+.095,1.20,1.70,-.47,.47,wood)
-    b.beam('Gate_link',(x1+.07,1.70,0),(x1+.07,2.20,.10),.04,iron)
-    b.beam('Gate_lever',(x1+.07,2.28,-.45),(x1+.07,1.25,1.05),.06,wood)
-    b.cyl('Gate_lever_pivot',(x1+.07,2.28,-.45),.03,.16,iron,axis='x',n=6)
-    box(b,'Lever_post',x1+.01,x1+.13,.12,2.30,-.66,-.54,wood)
-    return len(STONES)
+        for yy in (y0+.10,y1-.10): annulus(b,'Cylinder_lining',(xc,yy,zc),'y',r,r+.01,.02,brass,n=lod_pick(b,28,18,12))
+    if near(b):
+        for yy in (y0-.12,y1+.11): bolt_circle(b,'Cover_bolt',(xc,yy,zc),'y',r+.03,12,.02,.03)
+    b.cyl('Stuffing_box',(xc,y1+.16,zc),.12,.12,iron,n=lod_pick(b,12,10,8))
+    b.cyl('Internal_Piston',(xc,(y0+y1)/2,zc),g['BORE'],.20,iron,n=16)
+    # Valve boxes (iron) on the east side: intake flap gratings on the south faces, discharge to the air main.
+    boxes={}
+    for tag,yy in (('Top',y1-.18),('Bottom',y0+.18)):
+        box(b,tag+'_valve_box',xc+r-.05,xc+r+.32,yy-.20,yy+.20,zc-.34,zc+.34,iron,bevel=.012 if near(b) else 0)
+        box(b,tag+'_valve_cover',xc+r+.32,xc+r+.36,yy-.17,yy+.17,zc-.30,zc+.30,iron)
+        box(b,tag+'_intake_grating',xc+r+.02,xc+r+.28,yy-.14,yy+.14,zc+.34,zc+.36,enamel)
+        if not far(b):
+            for i in range(4): box(b,tag+'_grating_bar',xc+r+.02,xc+r+.28,yy-.105+i*.07-.012,yy-.105+i*.07+.012,zc+.36,zc+.38,iron)
+        boxes[tag]=Vector((xc+r+.36,yy,zc))
+    return boxes
 
-def check_g1(b,pin,beta,attach,tips,stones):
+def g1_receiver(b,boxes):
+    g=G1; zc=g['ZCYL']; yr=g['YR']; rr=g['RR']; xm=.10
+    rpipe(b,'Air_main',[(xm,boxes['Bottom'].y,zc),(xm,boxes['Top'].y,zc)],.14)
+    for yy in (boxes['Bottom'].y-.02,boxes['Top'].y+.02): b.cyl('Main_blind_flange',(xm,yy,zc),.19,.05,iron,n=lod_pick(b,14,10,8))
+    for tag in ('Top','Bottom'): rpipe(b,tag+'_discharge',[tuple(boxes[tag]),(xm-.10,boxes[tag].y,zc)],.12)
+    rpipe(b,'Receiver_feed',[(xm,yr,zc),(g['XR0']-rr/2-.02,yr,zc)],.14)
+    vessel(b,'Receiver',(g['XR0'],yr,zc),'x',rr,g['XR1']-g['XR0'],enamel,lod_pick(b,24,16,10))
+    if not far(b):
+        for x in (1.20,1.85,2.50): riveted_band(b,'Receiver_seam',(x,yr,zc),'x',rr+.005,.06,20 if near(b) else 0,iron)
+    for x in (1.10,2.60): box(b,'Receiver_saddle',x-.18,x+.18,0,yr-rr+.10,zc-.42,zc+.42,brick,bevel=.012 if near(b) else 0)
+    b.cyl('Safety_valve',(2.30,yr+rr+.10,zc),.05,.20,brass,n=lod_pick(b,10,8,6))
+    if not far(b):
+        b.beam('Safety_lever',(2.30,yr+rr+.21,zc),(2.62,yr+rr+.17,zc),.025,brass)
+        b.cyl('Safety_weight',(2.62,yr+rr+.10,zc),.05,.10,iron,n=8)
+    gauge(b,'Blast_gauge',(1.60,yr+.25,zc+rr+.13),'z',.11,.12,m=brass)
+    b.cyl('Manhole',(2.00,yr,zc+rr+.03),.20,.07,iron,axis='z',n=lod_pick(b,16,10,8))
+    b.cyl('Drain_cock',(1.60,yr-rr-.08,zc),.035,.10,brass,n=8)
+    if not far(b):
+        small(b,'Receiver_drain',[(1.60,yr-rr-.13,zc),(1.60,.08,zc),(1.60,.08,zc+.70)],.02)
+        box(b,'Drain_gully',1.48,1.72,0,.10,zc+.66,zc+.84,refractory)
+    # Cast-iron blast main (250 mm bore): flanged receiver nozzle, blast valve with handwheel, a flanged joint on a
+    # brick pier, and the round flanged outlet on the east edge (connection rule: compressed air leaves by pipe).
+    RB=.125
+    b.cyl('Receiver_outlet_nozzle',(2.70,yr,zc-rr-.04),RB+.02,.10,iron,axis='z',n=lod_pick(b,14,10,8))
+    flange(b,'Receiver_outlet_flange',(2.70,yr,zc-rr-.10),'z',RB*1.7,.05,8 if near(b) else 0)
+    rpipe(b,'Blast_main',[(2.70,yr,zc-rr+.02),(2.70,yr,0),(HALF_X-.08,yr,0)],RB)
+    lean_valve(b,'Blast_valve',(3.15,yr,0),'x',.10,'y',.30,.20)
+    flange(b,'Main_joint',(3.40,yr,0),'x',RB*1.7,.06,8 if near(b) else 0)
+    pipe_outlet(b,'Air_outlet',RB,iron)
+    brick_pier(b,'Main_pier',2.70,.25,0,yr-RB-.08,.34,.34)
+    brick_pier(b,'Outlet_pier',3.64,0,0,yr-RB-.08,.30,.30)
+
+def check_g1(b,pin,beta,north,south,cross,boxes):
     g=G1
-    # Gear: pitch geometry, ratio and clearances.
-    assert abs(g['CD']-(g['RL']+g['RW']))<1e-9 and g['NW']%g['NL']==0
-    ratio=g['NW']/g['NL']; rpm=120/ratio; plv=g['RL']*120*math.tau/60
-    assert abs(ratio-5)<1e-9 and plv<2.5
-    assert g['CD']-(g['RW']+.055)>=.045+.03,('cog tips reach the spindle',g['CD']-(g['RW']+.055))
-    assert H-(g['RW']+.055)>=.25,('cog wheel to ground',H-g['RW']-.055)
-    # Closure of the pitman, beam and hangers at 72 crank angles on the authored rest geometry.
-    assert abs((attach-pin).length-g['LR'])<.001,('pitman length',(attach-pin).length,g['LR'])
-    thetas={-1:[],1:[]}; betas=[]
+    assert abs(g['CD']-(g['RP']+g['RWH']))<1e-9 and abs(g['RWH']/g['RP']-g['NW']/g['NP'])<1e-9
+    ratio=g['NW']/g['NP']; rpm=120/ratio
+    assert abs(math.tau*g['RP']/g['NP']-math.tau*g['RWH']/g['NW'])<1e-9,'tooth pitch'
+    assert H-g['RWH']-.035>=.03,('spur wheel to pit floor',H-g['RWH']-.035)
+    plv=g['RWH']*rpm*math.tau/60
+    assert abs((north-pin).length-g['LR'])<.001,('connecting rod length',(north-pin).length)
+    assert abs((south-cross).length-g['LINK'])<.001,('link length',(south-cross).length)
+    y0,y1=g['BARREL']; top=y1+.10; worst_link=0; betas=[]
     for i in range(72):
         phi=i*math.tau/72; bt=g1_beta(phi); betas.append(bt)
-        q=Vector((g['XC'],H+g['RHO']*math.sin(phi),-g['CD']+g['RHO']*math.cos(phi)))
-        a_=Vector((g['XC'],g['YP']+g['CD']*math.sin(bt),-g['CD']*math.cos(bt)))
-        assert abs((a_-q).length-g['LR'])<1e-6
-        for side in (-1,1):
-            tip=g1_tip(bt,side); th=g1_theta(tip,side,g['LH']); lug=g1_lug(th,side)
-            assert abs((tip-lug).length-g['LH'])<1e-6
-            assert .02<=math.sin(th)<=.26,('board angle',side,i,math.sin(th))
-            assert abs(lug.x-g['XC'])<.06 and math.degrees(math.asin(abs(lug.x-tip.x)/g['LH']))<3,('hanger tilt',i)
-            thetas[side].append(th)
-    mn=sum(thetas[-1])/72; ms=sum(thetas[1])/72
-    corr=sum((a_-mn)*(c-ms) for a_,c in zip(thetas[-1],thetas[1]))/math.sqrt(sum((a_-mn)**2 for a_ in thetas[-1])*sum((c-ms)**2 for c in thetas[1]))
-    assert corr<-.95,('bellows must alternate',corr)
-    for side in (-1,1):
-        tip,th,lug,end=tips[side]; meets(tip,g1_tip(beta,side),.001,'beam tip'); assert abs((tip-lug).length-g['LH'])<.001
-    assert max(betas)<.30 and min(betas)>-.30
-    assert g['YP']+.12+.13*math.sin(max(abs(x) for x in betas))<3.30-.05,('beam under the cap')
-    # Crank circle clears the tail bars and the leather body.
-    assert g['CD']-g['RHO']-.03>0 and (g['ZB']-.05)-(g['CD']+g['RHO']+.03)>=.08,('crank pin to tail bar')
-    assert (g['XH']-g['LB'])-(-1.60)>=.15,('crank arm to bellows back')
-    # Swept volume, pressure from the modelled loads, and rating.
-    area=0.0; first=0.0
-    for (u0,v0),(u1,v1) in zip(OUTLINE,OUTLINE[1:]+OUTLINE[:1]):
-        cr=u0*v1-u1*v0; area+=cr/2; first+=(u0+u1)*cr/6
-    area=abs(area); first=abs(first)
-    sw={s:max(thetas[s])-min(thetas[s]) for s in (-1,1)}
-    swept=first*(sw[-1]+sw[1])/2
-    stone=.50*.40*.25*2600*2; board=area*.05*600; tail=.08*.08*(g['LL']+.60)*600
-    moment=9.81*(stone*2.0+board*1.25+tail*(g['LL']+g['LB']-.55)/2)
-    p_bellows=moment/first
-    float_area=g['FLOAT']**2; load=stones*.40*.30*.20*2600+float_area*.08*600
-    p_reg=load*9.81/float_area
-    assert 1900<=p_reg<=2100,('regulator pressure',p_reg)
-    assert p_bellows>=1.05*p_reg,('bellows load must lift the regulator',p_bellows,p_reg)
-    eta_v=.67; fad=2*swept*eta_v*rpm
-    shaft=(p_bellows*swept*2*rpm/60)/.80
-    print('COMPRESSOR_G1 gear %d:%d -> %.0f rpm, pitch-line %.2f m/s; beam %.3f..%.3f rad; board swing %.3f/%.3f rad; swept %.3f m3/stroke; FAD %.1f m3/min at %.0f Pa (bellows load %.0f Pa); shaft %.2f kW; air power %.2f kW'%(
-        g['NW'],g['NL'],rpm,plv,min(betas),max(betas),sw[-1],sw[1],swept,fad,p_reg,p_bellows,shaft/1000,fad/60*p_reg/1000))
-    # Static clearances.
-    clear(b,[('Cog_wheel_rim','Trestle_post'),('Crank_arm','Gallows_post'),('Cog_wheel_rim','Raking_strut'),('Clack_box','Leather_wedge')],.01)
+        q=Vector((g['XC'],H+g['RHO']*math.sin(phi),g['ZK']+g['RHO']*math.cos(phi)))
+        n_,s_=g1_ends(bt); assert abs((n_-q).length-g['LR'])<1e-6
+        yc,ang=g1_crosshead(bt); worst_link=max(worst_link,ang)
+        assert top+.10+.10<=yc and yc+.10<=g['TIE']-.02,('crosshead leaves the slide bars',i,yc)
+        piston=yc-g['ROD']; assert y0+.02<=piston-.10 and piston+.10<=y1-.02,('piston leaves the bore',i,piston)
+        assert s_.y-.17>=g['TIE']+.06+.02 or abs(s_.z-g['ZCYL'])>.30,('beam end hits the guide ties',i,s_.y)
+        assert n_.y-.25>=H+.20,('beam north end',i)
+    assert worst_link<5,('link angle',worst_link)
+    stroke=max(g1_crosshead(bt)[0] for bt in betas)-min(g1_crosshead(bt)[0] for bt in betas)
+    assert abs(stroke-g['STROKE'])<.02,('stroke',stroke)
+    # Beam clears the wall coping over its swing (belly depth .24 at the pivot, 1.36 half-length).
+    depth=lambda s_: .11+.13*(1-(s_/1.36)**2)
+    low=min(g['YP']-depth(s_)*math.cos(bt)-abs(s_*math.sin(bt)) for bt in betas for s_ in [k*.03 for k in range(-10,11)])
+    assert low>=3.62,('beam belly to pedestal',low)
+    area=math.pi*g['BORE']**2; swept=2*area*stroke*rpm; fad=swept*.80; p=20.0
+    air=fad/60*p; iso=fad/60*101.3*math.log((101.3+p)/101.3); shaft=air/.60
+    print('COMPRESSOR_G1 gear %d:%d -> %.0f rpm (spur pitch-line %.2f m/s); beam %.3f..%.3f rad; stroke %.3f m, link max %.1f deg; bore %.2f m double-acting; swept %.1f m3/min, FAD %.1f m3/min at %.0f kPa; air power %.1f kW, shaft %.1f kW; isothermal efficiency %.0f%%'%(
+        g['NW'],g['NP'],rpm,plv,min(betas),max(betas),stroke,worst_link,2*g['BORE'],swept,fad,p,air,shaft,100*iso/shaft))
+    clear(b,[('Spur_wheel_rim','Bearing_pier'),('Crank_disc','Bob_wall'),('Crank_disc','Bearing_pier'),('Blowing_cylinder','Bob_wall'),('Receiver','Top_valve_box'),
+             ('Connecting_rod','Bob_wall'),('Blowing_cylinder','Receiver'),('Spur_wheel_rim','Engine_bed')],.02)
 
 def compressor_g1(b):
     PIPES.clear()
-    g1_foundations(b); pin=g1_drive(b); beta,attach=g1_beam(b,pin); tips=g1_bellows(b,beta); stones=g1_equalizer(b)
-    timber_normal(b); bpy.context.view_layer.update()
-    check_g1(b,pin,beta,attach,tips,stones); report_tris(b)
+    g1_base(b); pin=g1_drive(b); beta,north,south,cross=g1_beam(b,pin); boxes=g1_cylinder(b); g1_receiver(b,boxes)
+    bpy.context.view_layer.update(); check_g1(b,pin,beta,north,south,cross,boxes)
+    clear(b,[('Receiver_outlet_flange','Main_pier_coping'),('Main_joint','Outlet_pier_coping'),('Air_outlet_mating_flange','Outlet_pier_coping'),]+[('Blast_valve_flange','Main_joint')]*(not far(b)),.01)
+    drop(b,medium=('Bearing_oil_cup','Pedestal_oil_cup','Nameplate','Coupling_bolt','Safety_weight','Receiver_drain'),
+         far_=('Rod_strap','Plummer_cap','Pier_coping','Slide_bar','Guide_foot','Drain_cock','Manhole','Blast_gauge','Top_valve_cover','Bottom_valve_cover','Cylinder_plinth'))
+    report_tris(b)
 
 # ================================================================ G2: straight-line two-stage piston compressor (TL3)
 G2=dict(ZL=-1.20,YC=1.00,XK=-1.45,R=.1525,L=.7625,PHI0=math.pi/2,
@@ -417,26 +383,89 @@ def g2_crosshead(phi):
 
 def g2_electrics(b):
     g=G2
-    # Incoming cable tails into a grey cast junction box on the port edge; porcelain-cleated cables.
-    box(b,'Junction_box',-3.96,-3.70,.80,1.30,-.30,.30,cabinet_grey,bevel=.015 if near(b) else 0)
-    if not far(b):
-        box(b,'Junction_lid',-3.70,-3.66,.84,1.26,-.26,.26,cabinet_grey)
-        for z in (-.20,0,.20): b.cyl('Cable_gland',(-3.975,H,z),.045,.05,iron,axis='x',n=8)
-    for z in (-.20,0,.20): b.cyl('Cable_tail',(-3.99,H,z),.03,.02,cable_black,axis='x',n=6)
-    box(b,'Junction_post',-3.87,-3.79,0,.80,-.04,.04,iron)
-    # Drum starter on its own pedestal, handle toward the operator aisle.
-    box(b,'Starter_pedestal',-3.74,-3.64,0,1.00,.80,.90,iron)
-    box(b,'Starter',-3.86,-3.52,1.00,1.62,.66,1.04,cabinet_grey,bevel=.015 if near(b) else 0)
-    b.beam('Starter_handle',(-3.69,1.40,1.06),(-3.55,1.62,1.16),.035,iron)
-    if not far(b): b.cyl('Ammeter',(-3.69,1.50,1.045),.06,.02,refractory,axis='z',n=lod_pick(b,12,8,6))
-    runs=[[(-3.83,.80,.10),(-3.83,.08,.10),(-3.83,.08,.72),(-3.80,.08,.85),(-3.80,1.00,.85)],
-          [(-3.62,1.00,.72),(-3.62,.08,.72),(-3.62,.08,-.40),(-3.62,.08,-1.00),(-3.62,.50,-1.00)]]
+    # Grey cast junction box on a post 0.6 m inboard of the west edge, fed from a floor trench below (nothing visible
+    # reaches the edge); porcelain-cleated cables run on to the computer unit and the motor terminal box.
+    box(b,'Junction_box',-3.40,-3.14,.55,1.05,.30,.90,cabinet_grey,bevel=.015 if near(b) else 0)
+    if not far(b): box(b,'Junction_lid',-3.14,-3.10,.59,1.01,.34,.86,cabinet_grey)
+    box(b,'Junction_post',-3.40,-3.32,0,.55,.56,.64,iron)
+    trench_cover(b,'Trench_cover',-3.52,-3.29,.45,.80)
+    # Cable on porcelain cleats: junction box -> computer unit (back) -> motor terminal box.
+    runs=[[(-3.20,.55,.40),(-3.20,.08,.40),(-3.20,.08,1.40),(-3.20,1.10,1.40),(-3.20,1.10,1.53)],
+          [(-2.90,.95,1.53),(-2.90,.95,1.40),(-2.90,.08,1.40),(-2.90,.08,1.30),(-3.62,.08,1.30),(-3.62,.08,-1.00),(-3.62,.50,-1.00)]]
     for pts in runs:
         lean_tube(b,'Cable',rounded_path(pts,.10,lod_pick(b,2,1,1)),.025,lod_pick(b,6,4,4),cable_black)
         if near(b):
             for p_,q_ in zip(pts,pts[1:]):
                 if abs(p_[1]-.08)<.01 and abs(q_[1]-.08)<.01:
                     for t in (.3,.7): c=Vector(p_).lerp(Vector(q_),t); box(b,'Porcelain_cleat',c.x-.05,c.x+.05,0,.12,c.z-.05,c.z+.05,refractory)
+    g2_station(b)
+
+SW=dict(X0=-3.80,X1=-1.60,Z0=1.45,Z1=2.80,Y=.60)
+def g2_station(b):
+    s_=SW; y=s_['Y']
+    # Raised steel operator station: chequer-plate deck on painted legs, two steps on the east, black guardrails.
+    box(b,'Station_deck',s_['X0'],s_['X1'],y-.06,y,s_['Z0'],s_['Z1'],iron)
+    box(b,'Station_skirt',s_['X0'],s_['X1'],y-.20,y-.06,s_['Z1']-.03,s_['Z1'],machine_paint)
+    for x in (s_['X0']+.05,-2.70,s_['X1']-.05):
+        for z in (s_['Z0']+.05,s_['Z1']-.05): box(b,'Station_leg',x-.04,x+.04,0,y-.06,z-.04,z+.04,machine_paint)
+    for i,(xa,xb,yt) in enumerate(((s_['X1'],-1.38,.40),(-1.38,-1.16,.20))):
+        box(b,'Station_step',xa,xb,yt-.04,yt,2.20,2.76,iron)
+    for z in (2.18,2.78): b.beam('Step_stringer',(s_['X1'],y-.05,z),(-1.14,0,z),.05,machine_paint)
+    rail=[(s_['X1']-.02,2.15),(s_['X1']-.02,s_['Z0']+.05)]
+    handrail(b,'Station_rail',[(s_['X0']+.02,s_['Z0']+.05),(s_['X0']+.02,s_['Z1']-.02),(s_['X1']-.02,s_['Z1']-.02)],y,1.0,cable_black,post_spacing=1.1)
+    handrail(b,'Station_rail',rail,y,1.0,cable_black,post_spacing=1.1)
+    b.beam('Step_rail',(s_['X1']-.02,y+1.0,s_['Z1']-.02),(-1.16,1.20,s_['Z1']-.02),.04,cable_black)
+    b.beam('Step_rail_post',(-1.16,0,s_['Z1']-.02),(-1.16,1.20,s_['Z1']-.02),.045,cable_black)
+    fire_point(b,'Fire_point',(-1.95,y,2.55),'z',extinguishers=1)
+    g2_computer(b)
+
+CPU=dict(X0=-3.45,X1=-2.75,ZB=1.55,ZF=2.20,HF=.76,HT=1.00,ZT=1.90)
+_violet=[]
+def g2_computer(b):
+    """Waist-high 1990s deskside supercomputer (after SGI Onyx / Challenge deskside and Cray J90 cabinets),
+    an owner-requested anachronism: charcoal cabinet with a rounded, sloped console front, violet accent
+    band and stripe, green/amber status LED grid and keypad on the slope, vent grille low on the front."""
+    if not _violet: _violet.append(paint('ComputerViolet',(.30,.09,.55),.4,.15))
+    violet=_violet[0]; c=CPU; y0=SW['Y']; x0,x1,zb,zf=c['X0'],c['X1'],c['ZB'],c['ZF']; yb=y0+.06
+    # Side profile (z, y): plinth line, rounded front edge, console slope, rounded top edge, flat top.
+    F=Vector((zf,y0+c['HF'])); T=Vector((c['ZT'],y0+c['HT'])); r=.07; steps=lod_pick(b,4,2,1)
+    def arc(p_,a_,q_):
+        d0=(a_-p_).normalized(); d1=(q_-p_).normalized(); s0=p_+d0*r; s1=p_+d1*r
+        return [(1-t)**2*s0+2*(1-t)*t*p_+t*t*s1 for t in [k/steps for k in range(steps+1)]]
+    prof=[Vector((zb,yb)),Vector((zf,yb))]+arc(F,Vector((zf,yb)),T)+arc(T,F,Vector((zb,y0+c['HT'])))+[Vector((zb,y0+c['HT']))]
+    n=len(prof); pts=[(x,q.y,q.x) for x in (x0,x1) for q in prof]
+    faces=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
+    b.volume('Computer_cabinet',pts,faces,cable_black)
+    box(b,'Computer_plinth',x0+.04,x1-.04,y0,yb,zb+.04,zf-.06,iron)
+    # Violet wrap band (front and both sides) and a vertical stripe on the front left.
+    box(b,'Computer_band',x0-.008,x1+.008,y0+.44,y0+.50,zb+.04,zf+.008,violet)
+    box(b,'Computer_stripe',x0+.05,x0+.15,y0+.10,y0+.70,zf,zf+.01,violet)
+    # Vent grille: iron slats over the lower front.
+    for i in range(lod_pick(b,5,3,2)):
+        yy=y0+.12+i*(.26/max(1,lod_pick(b,5,3,2)-1))
+        box(b,'Computer_vent_slat',x0+.22,x1-.06,yy,yy+.02,zf,zf+.014,iron)
+    if near(b):
+        for x in (x0+.20,x1-.04): box(b,'Computer_vent_frame',x-.01,x+.01,y0+.10,y0+.40,zf,zf+.016,iron)
+    # Console slope: LED grid (left) and keypad (right) on the plane between the two rounded edges.
+    u=Vector((1,0,0)); d=Vector((0,T.y-F.y,T.x-F.x)).normalized(); w=u.cross(d).normalized()
+    mid=Vector((0,(F.y+T.y)/2,(F.x+T.x)/2))
+    if far(b):
+        for k,lamp in enumerate((beacon_green,beacon_amber)):
+            obox(b,'Computer_led_strip',tuple(Vector((x0+.20,0,0))+mid+d*(.05-.07*k)+w*.006),u,d,(.22,.03,.012),lamp)
+    else:
+        for row in range(3):
+            for col in range(5):
+                lamp=beacon_amber if (row*5+col)%4==3 else beacon_green
+                p_=Vector((x0+.10+col*.055,0,0))+mid+d*(.045-row*.045)+w*.006
+                obox(b,'Computer_led',tuple(p_),u,d,(.034,.024,.012),lamp)
+    obox(b,'Computer_keypad',tuple(Vector((x1-.16,0,0))+mid+w*.006),u,d,(.20,.14,.012),cabinet_grey)
+    if near(b):
+        for row in range(3):
+            for col in range(4):
+                p_=Vector((x1-.235+col*.05,0,0))+mid+d*(.04-row*.04)+w*.016
+                obox(b,'Computer_key',tuple(p_),u,d,(.034,.028,.012),cable_black)
+    # Cable glands on the back where the supply and motor cables enter and leave.
+    for x,yy in ((-3.20,1.10),(-2.90,.95)): b.cyl('Computer_gland',(x,yy,zb-.02),.04,.04,iron,axis='z',n=8)
 
 def g2_motor_and_belt(b):
     g=G2; xm,ym,zb=g['XM'],g['YM'],g['ZBELT']
@@ -500,8 +529,12 @@ def g2_frame_and_cylinders(b):
     # Force-feed lubricator on the girder, feeding both cylinders.
     box(b,'Lubricator',-.72,-.48,.82,1.02,zl+.12,zl+.28,machine_paint)
     if not far(b):
-        small(b,'Oil_feed',[(-.50,.98,zl+.20),(g['LP'][0]+.05,.98,zl+.20),(g['LP'][0]+.05,yc+.27,zl+.20)],.012)
-        small(b,'Oil_feed',[(-.50,.94,zl+.24),(g['HP'][0]+.02,.94,zl+.24),(g['HP'][0]+.02,yc+.16,zl+.24)],.012)
+        # Feed lines from the lubricator to quills on each cylinder barrel.
+        for x_,rj_,y_,zr_,dz_ in ((g['LP'][0]+.05,g['LP'][3],.98,.20,.20),(g['HP'][0]+.02,g['HP'][3],.94,.24,.12)):
+            ys_=yc+math.sqrt(rj_**2-dz_**2); pts=[(-.50,y_,zl+zr_),(x_,y_,zl+zr_)]
+            if abs(zr_-dz_)>1e-6: pts.append((x_,y_,zl+dz_))
+            small(b,'Oil_feed',pts+[(x_,ys_+.04,zl+dz_)],.012)
+            b.cyl('Oil_quill',(x_,ys_+.01,zl+dz_),.03,.06,iron,n=8)
     return pin,cross
 
 def g2_air(b):
@@ -554,21 +587,19 @@ def g2_air(b):
     gauge(b,'Receiver_gauge',(g['XR']-g['RR']-.13,1.55,g['ZR']),'-x',.10,.12)
     small(b,'Receiver_drain',[(g['XR'],g['YR0']-g['RR']/2-.02,g['ZR']),(g['XR'],.05,g['ZR']),(g['XR'],.05,.80)],.022)
     b.cyl('Drain_cock',(g['XR'],.22,g['ZR']),.04,.06,iron,n=8)
-    # Discharge: top outlet, stop valve, reducing valve, cone into the air collar.
-    out=[(g['XR'],top_y-.01,g['ZR']),(g['XR'],3.30,g['ZR']),(3.40,3.30,g['ZR']),(3.40,H,g['ZR']),(3.40,H,.14),(3.52,H,0.0)]
-    rpipe(b,'Discharge',out[:5],.06)
-    rpipe(b,'Discharge_elbow',[(3.40,H,.30),(3.40,H,0.0),(3.52,H,0.0)],.06)
-    lean_valve(b,'Stop_valve',(3.40,1.42,g['ZR']),'y',.05,'x',.22,.14)
-    lean_valve(b,'Reducing_valve',(3.40,H,.80),'z',.05,'y',.25,.10)
-    b.cyl('Reducing_spring_case',(3.40,H+.34,.80),.07,.20,iron,n=lod_pick(b,10,8,6))
+    # Discharge: 150 mm main from the receiver top, stop valve, non-return valve, flanged outlet on the east edge.
+    R150=.084
+    out=[(g['XR'],top_y-.01,g['ZR']),(g['XR'],3.30,g['ZR']),(3.40,3.30,g['ZR']),(3.40,H,g['ZR']),(3.40,H,0.0),(HALF_X-.08,H,0.0)]
+    rpipe(b,'Discharge',out,R150)
+    lean_valve(b,'Stop_valve',(3.40,1.50,g['ZR']),'y',.07,'x',.22,.16)
+    b.cyl('Check_valve_body',(3.72,H,0),.14,.26,iron,axis='x',n=lod_pick(b,14,10,8))
+    box(b,'Check_valve_cover',3.62,3.82,H+.12,H+.20,-.09,.09,iron)
+    if not far(b):
+        for x_ in (3.585,3.855): b.cyl('Check_valve_flange',(x_,H,0),.165,.04,iron,axis='x',n=lod_pick(b,14,10,8))
+    pipe_outlet(b,'Air_outlet',R150,iron)
     gauge(b,'Line_gauge',(3.40,1.45,.45),'-x',.08,.10)
-    small(b,'Line_gauge_tap',[(3.40,H+.06,.45),(3.40,1.35,.45)],.012)
-    ring_c=[(3.52,H+.065*math.sin(i*math.tau/16),.065*math.cos(i*math.tau/16)) for i in range(16)]
-    def rect_pt(i,hx,hy):
-        t=i*math.tau/16; c,s_=math.cos(t),math.sin(t); k=1/max(abs(c)/hx,abs(s_)/hy); return (3.605,H+s_*k,c*k)
-    loft(b,'Transition_cone',[ring_c,[rect_pt(i,.40,.30) for i in range(16)]],iron,True,False)
-    edge_collar(b,'Air_collar',iron,inner=.40)
-    column(b,'Discharge_post',3.40,1.20,0,.99,size=.08,m=iron)
+    small(b,'Line_gauge_tap',[(3.40,H+R150,.45),(3.40,1.30,.45),(3.50,1.30,.45),(3.50,1.45,.45)],.012)
+    column(b,'Discharge_post',3.40,.55,0,H-R150,size=.08,m=iron)
     # Pilot line from the receiver to the inlet unloader.
     if not far(b):
         pilot=[(g['XR']-g['RR']-.01,.95,g['ZR']),(2.25,.95,g['ZR']),(2.25,.10,g['ZR']),(2.25,.10,-1.85),(xr,.10,-1.85),(xr,1.59,-1.85),(xr,1.59,zl-.30)]
@@ -612,11 +643,7 @@ def g2_water(b):
 def g2_accents(b):
     g=G2
     # Signal-red fire point on the aisle (compressor discharge-line fires), visible from the south-west.
-    fx,fz=-2.40,2.62
-    for dx in (-.55,.55): box(b,'Fire_post',fx+dx-.04,fx+dx+.04,0,1.70,fz-.04,fz+.04,iron)
-    box(b,'Fire_board',fx-.60,fx+.60,.95,1.65,fz-.02,fz+.02,signal_red)
-    for dx in ((-.35,0,.35) if not far(b) else ()): revolve(b,'Fire_bucket',(fx+dx,1.02,fz-.18),'y',[(0,.05),(.06,.11),(.28,.14),(.30,.14)],signal_red,lod_pick(b,12,8,6))
-    b.cyl('Extinguisher',(fx+.75,1.05,fz-.10),.08,.55,signal_red,n=lod_pick(b,12,8,6))
+    # The fire point stands on the operator station (g2_station).
     # Jib crane over the cylinders with a yellow hook (valve and cover lifts).
     cx,cz=1.00,-2.45
     box(b,'Crane_base',cx-.30,cx+.30,0,.10,cz-.30,cz+.30,concrete)
@@ -682,15 +709,22 @@ def check_g2(b,pin,cross,out):
 def compressor_g2(b):
     PIPES.clear()
     g2_electrics(b); g2_motor_and_belt(b); pin,cross=g2_frame_and_cylinders(b); out=g2_air(b); g2_water(b); g2_accents(b)
+    # Surface budget: soot into black, concrete footings into stone (violet and two LED colours for the computer unit).
+    recolor(b,('',),cable_black,only=dark); recolor(b,('',),refractory,only=concrete)
     bpy.context.view_layer.update(); check_g2(b,pin,cross,out)
+    clear(b,[('Station_deck','Motor_frame'),('Station_deck','Belt_guard_post'),('Computer_cabinet','Junction_box'),('Computer_cabinet','Station_rail_post'),('Computer_cabinet','Fire_point_post'),('Fire_point_post','Station_rail_post'),
+             ('Station_step','Supply')],.01)
+    check_electrics_inboard(b,('Junction_',),('Cable','Porcelain_cleat','Trench_cover'))
     drop(b,medium=('Jacket_boss','Stop_valve_handwheel','Reducing_valve_handwheel','Supply_valve_handwheel','Unloader_pilot','Oil_feed','Line_gauge',
-                   'Receiver_gauge_needle','Manhole_yoke','Drain_cock','IC_relief_lever','Safety_valve_lever','Intercooler_leg','Separator_leg','Header_stand',
-                   'Dock_mouth','Bearing_oil_cup','Guide_window','Tension_screw','Frame_rib','Junction_lid','Cable_gland','Ammeter'),
-         far_=('Cable_tail','Jacket_','IC_water','AC_water','IC_drain','Separator_drain','Receiver_drain','Unloader','Belt_guard','Hoist_chain','Chain_block',
-               'Trolley','Jib_tie','Filter_post','Discharge_post','Lubricator','Starter_handle','Motor_foot','Slide_rail','Rod_big_end','Terminal_box',
+                   'Receiver_gauge_needle','Manhole_yoke','Drain_cock','Air_outlet_bore','IC_relief_lever','Safety_valve_lever','Intercooler_leg','Separator_leg','Header_stand',
+                   'Dock_mouth','Bearing_oil_cup','Guide_window','Tension_screw','Frame_rib','Junction_lid',
+                   'Step_stringer','Station_skirt',
+                   'Porcelain_cleat','Pilot_clip','Separator_leg','Receiver_leg','Jacket_boss','Computer_gland'),
+         far_=('Jacket_','IC_water','AC_water','IC_drain','Separator_drain','Receiver_drain','Unloader','Belt_guard','Hoist_chain','Chain_block',
+               'Trolley','Jib_tie','Filter_post','Discharge_post','Lubricator','Step_rail','Station_leg','Motor_foot','Slide_rail','Rod_big_end','Terminal_box',
                'Receiver_nozzle_in','AC_nozzle','IC_air_in','IC_air_out','Safety_valve','Reducing_spring_case','Receiver_gauge','Crank_web','Crank_pin',
                'Stop_valve_bonnet','Reducing_valve_bonnet','Supply_valve','Manhole','Intercooler_base','Aftercooler_saddle','End_bell','IC_relief',
-               'Transition_cone','Line_gauge_tap','Tandem_lantern','Extinguisher','Fire_post','Porcelain'))
+               'Line_gauge_tap','Tandem_lantern','Check_valve_cover','Porcelain','Computer_gland','Computer_plinth'))
     report_tris(b)
 
 # ================================================================ G3: integrally geared three-stage centrifugal (TL4)
@@ -701,6 +735,8 @@ G3=dict(YA=1.05,MOTOR_RPM=1485,BULL_PD=1.43,
                'S3':dict(x=-.47,p='B',R0=.15,R1=.21,r0=.035,r1=.075,D=.145,face=1)},
         COOLERS={'IC1':.20,'IC2':.95,'AC':1.70},ZC=1.90,RC=.26,XRV=3.05,ZRV=-1.75,RRV=.50)
 
+def eye(tag):
+    st=G3['STAGE'][tag]; return st['x']+st['face']*(st['r1']*.9+.12)
 def volute(b,name,c,R0,R1,r0,r1,leg):
     """Spiral volute in the plane x = c.x; discharge leg rises tangentially from the north side."""
     c=Vector(c); steps=lod_pick(b,16,10,6); t1=1.5*math.pi; t0=t1-math.tau*.92; path=[]; radii=[]
@@ -715,21 +751,21 @@ def volute(b,name,c,R0,R1,r0,r1,leg):
 
 def g3_skid_motor(b):
     g=G3; y=g['YA']
-    box(b,'Plinth',-3.65,.95,0,.15,-1.30,1.30,concrete,bevel=.02 if near(b) else 0)
+    box(b,'Plinth',-3.65,.95,0,.15,-1.30,1.30,refractory,bevel=.02 if near(b) else 0)
     for z in (-.90,.90): box(b,'Skid_rail',-3.60,-.40,.15,.35,z-.10,z+.10,blue)
     for x in (-3.50,-2.10,-1.00): box(b,'Skid_cross',x-.08,x+.08,.15,.33,-.80,.80,blue)
     # 330 kW 4-pole motor: ribbed frame, fan cowl, feet, terminal box.
-    revolve(b,'Motor_frame',(-3.40,y,0),'x',[(0,.40),(.06,.50),(1.34,.50),(1.40,.40)],blue,lod_pick(b,24,16,10))
+    revolve(b,'Motor_frame',(-3.40,y,0),'x',[(0,.40),(.06,.50),(1.14,.50),(1.20,.40)],blue,lod_pick(b,24,16,10))
     revolve(b,'Fan_cowl',(-3.64,y,0),'x',[(0,.34),(.04,.44),(.24,.46)],blue,lod_pick(b,20,14,10))
     if not far(b):
         b.cyl('Cowl_grille',(-3.645,y,0),.30,.01,iron,axis='x',n=lod_pick(b,16,10,8))
         for i in range(lod_pick(b,9,5,0)):
             t=math.pi*(.12+.76*i/max(1,lod_pick(b,8,4,1)))
-            b.box('Cooling_rib',(-2.70,y+.515*math.sin(t),.515*math.cos(t)),(1.24,.04,.04),blue,bevel=0)
-    for x in (-3.20,-2.20):
+            b.box('Cooling_rib',(-2.80,y+.515*math.sin(t),.515*math.cos(t)),(1.04,.04,.04),blue,bevel=0)
+    for x in (-3.15,-2.40):
         for z in (-.40,.40): box(b,'Motor_foot',x-.12,x+.12,.35,.62,z-.10,z+.10,blue)
     box(b,'Motor_terminal_box',-2.90,-2.55,.90,1.30,.50,.74,blue)
-    b.cyl('Motor_shaft',(-1.98,y,0),.07,.12,iron,axis='x',n=10)
+    b.cyl('Motor_shaft',(-2.09,y,0),.07,.22,iron,axis='x',n=10)
     # Coupling guard: safety yellow with hazard stripes.
     b.cyl('Coupling_guard',(-1.87,y,0),.26,.22,safety_yellow,axis='x',n=lod_pick(b,16,12,8))
     hazard_band(b,'Guard_stripes',(-1.87,y,0),'x',.265,.14,4)
@@ -758,7 +794,7 @@ def g3_gearbox_stages(b):
     b.cyl('IGV_housing',(-1.80,py,pz),.19,.10,blue,axis='x',n=lod_pick(b,16,12,8))
     box(b,'IGV_actuator',-1.86,-1.74,py+.19,py+.36,pz-.10,pz+.10,blue)
     if not far(b): b.beam('IGV_linkage',(-1.80,py+.36,pz+.06),(-1.80,py+.10,pz+.20),.02,iron)
-    rpipe(b,'Inlet_duct',[(-1.85,py,pz),(-1.97,py,pz),(-1.97,2.60,pz)],.17,blue)
+    rpipe(b,'Inlet_duct',[(-1.85,py,pz),(-2.00,py,pz),(-2.00,py,-1.35)],.17,blue)
     # Lube-oil console on the aisle side: tank, pump set, duplex filters, water-cooled oil cooler.
     box(b,'Lube_console',-1.55,-.45,.15,.85,1.25,2.15,blue,bevel=.015 if near(b) else 0)
     b.cyl('Oil_pump_motor',(-1.25,.98,1.50),.10,.26,blue,axis='x',n=lod_pick(b,12,8,6))
@@ -771,19 +807,20 @@ def g3_gearbox_stages(b):
 
 def g3_filter_house(b):
     g=G3
-    box(b,'Filter_house',-3.35,-1.75,2.60,3.60,-1.05,.70,blue,bevel=.02 if near(b) else 0)
-    box(b,'Filter_hopper',-2.15,-1.79,2.45,2.60,-.75,-.35,blue)
-    # Weather hood with louvres on the north face.
-    obox(b,'Weather_hood',(-2.55,3.40,-1.22),(1,0,0),(0,-.45,-1.0),(1.60,.42,.04),blue)
-    for dx in (-.78,.78): box(b,'Hood_cheek',-2.55+dx-.02,-2.55+dx+.02,2.95,3.62,-1.30,-1.05,blue)
+    # Inlet filter house north of the motor on its own legs: hooded louvres face north, doors west.
+    # Sized for ~1 m3/s at about 1 m/s through ~1.3 m2 of filter panels.
+    y0,y1,z0,z1,xa,xb=.95,2.10,-2.35,-1.35,-3.00,-1.75; xm=(xa+xb)/2; w=xb-xa
+    box(b,'Filter_house',xa,xb,y0,y1,z0,z1,blue,bevel=.02 if near(b) else 0)
+    box(b,'Filter_duct_flange',-2.22,-1.78,1.33,1.77,z1,z1+.05,blue)
+    obox(b,'Weather_hood',(xm,1.97,z0-.16),(1,0,0),(0,-.45,-1.0),(w,.38,.04),blue)
+    for dx in (-w/2+.02,w/2-.02): box(b,'Hood_cheek',xm+dx-.02,xm+dx+.02,1.45,2.12,z0-.24,z0,blue)
     if not far(b):
-        for i in range(lod_pick(b,5,3,0)):
-            yy=2.72+i*.14; obox(b,'Louvre',(-2.55,yy,-1.10),(1,0,0),(0,-.5,-1),(1.50,.10,.012),iron)
-        for dz in (-.40,.30): box(b,'Filter_door',-3.37,-3.35,2.70,3.50,dz-.30,dz+.30,iron)
-    for x in (-3.30,-1.85):
-        for z in (-.95,.62): column(b,'Filter_leg',x,z,.35 if abs(z)<.95 else .15,2.60,size=.12,m=blue,base=False)
-    # Differential-pressure gauge for the filter elements.
-    gauge(b,'Filter_dp_gauge',(-3.42,2.95,.40),'-x',.08,.06)
+        for i in range(lod_pick(b,4,3,0)):
+            yy=1.25+i*.16; obox(b,'Louvre',(xm,yy,z0-.06),(1,0,0),(0,-.5,-1),(w-.10,.11,.012),iron)
+        for dx in (-.30,.30): box(b,'Filter_door',xm+dx-.26,xm+dx+.26,1.05,2.00,z1,z1+.02,iron)
+    for x in (xa+.07,-1.82):
+        for z in (z0+.07,z1-.07): column(b,'Filter_leg',x,z,0,y0,size=.12,m=blue)
+    gauge(b,'Filter_dp_gauge',(xa-.07,1.60,-1.85),'-x',.08,.06)
 
 def g3_air(b,ends):
     g=G3; zc=g['ZC']; rc=g['RC']; xs=g['COOLERS']
@@ -796,18 +833,19 @@ def g3_air(b,ends):
         if not far(b):
             b.cyl(tag+'_flange_ring',(x,.60,zc),rc+.03,.05,iron,n=lod_pick(b,16,10,8))
             small(b,tag+'_drain',[(x,.40,zc),(x,.14,zc),(x,.14,zc-.45)],.018)
-    box(b,'Cooler_pad',-.15,2.05,0,.10,1.55,2.25,concrete)
+    box(b,'Cooler_pad',-.15,2.05,0,.10,1.55,2.25,refractory)
+    box(b,'Drain_trough',-.10,2.00,0,.10,1.38,1.52,refractory)
     s1,s2,s3=ends['S1'],ends['S2'],ends['S3']
     runs={'S1_to_IC1':([tuple(s1),(s1.x,2.45,s1.z),(s1.x,2.45,zc),(xs['IC1'],2.45,zc),(xs['IC1'],2.30,zc)],.11),
           'S2_to_IC2':([tuple(s2),(s2.x,2.75,s2.z),(s2.x,2.75,1.70),(xs['IC2'],2.75,1.70),(xs['IC2'],2.75,zc),(xs['IC2'],2.30,zc)],.09),
           'S3_to_AC':([tuple(s3),(s3.x,2.45,s3.z),(xs['AC'],2.45,s3.z),(xs['AC'],2.45,zc),(xs['AC'],2.30,zc)],.075),
-          'IC1_to_S2':([(xs['IC1'],.80,zc-rc-.06),(xs['IC1'],.80,-.551),(xs['IC1'],1.55,-.551),(-.30,1.55,-.551)],.12),
-          'IC2_to_S3':([(xs['IC2'],.80,zc-rc-.06),(xs['IC2'],.80,.541),(xs['IC2'],1.55,.541),(-.32,1.55,.541)],.10)}
-    for name,(pts,r) in runs.items(): rpipe(b,name,pts,r,blue)
+          'IC1_to_S2':([(xs['IC1'],.80,zc-rc-.06),(xs['IC1'],.80,-.551),(xs['IC1'],1.55,-.551),(eye('S2'),1.55,-.551)],.12),
+          'IC2_to_S3':([(xs['IC2'],.80,zc-rc-.06),(xs['IC2'],.80,.541),(xs['IC2'],1.55,.541),(eye('S3'),1.55,.541)],.10)}
+    for name,(pts,r) in runs.items(): rpipe(b,name,pts,r,iron)
     # Aftercooler outlet: blow-off tee, check valve, red receiver, isolating and reducing valves, collar.
     xrv,zrv,rrv=g['XRV'],g['ZRV'],g['RRV']
-    rpipe(b,'AC_outlet',[(xs['AC'],.80,zc-rc-.06),(xs['AC'],.80,1.30),(2.30,.80,1.30),(2.30,.80,zrv),(xrv-rrv-.06,.80,zrv)],.075,blue)
-    rpipe(b,'Blowoff_branch',[(2.30,.80,.60),(2.30,2.00,.60),(2.64,2.00,.60)],.06,blue)
+    rpipe(b,'AC_outlet',[(xs['AC'],.80,zc-rc-.06),(xs['AC'],.80,1.30),(2.30,.80,1.30),(2.30,.80,zrv),(xrv-rrv-.06,.80,zrv)],.075,iron)
+    rpipe(b,'Blowoff_branch',[(2.30,.80,.60),(2.30,2.00,.60),(2.64,2.00,.60)],.06,iron)
     b.cyl('Blowoff_tee',(2.30,.80,.60),.10,.24,blue,n=lod_pick(b,12,8,6))
     b.cyl('Blowoff_valve',(2.30,1.40,.60),.11,.22,blue,n=lod_pick(b,12,8,6))
     box(b,'Blowoff_actuator',2.18,2.42,1.55,1.80,.48,.72,blue)
@@ -823,18 +861,15 @@ def g3_air(b,ends):
     b.cyl('Receiver_safety_valve',(xrv+.18,3.58,zrv),.05,.24,iron,n=lod_pick(b,10,8,6))
     gauge(b,'Receiver_gauge',(xrv-rrv-.13,1.55,zrv),'-x',.10,.12)
     b.cyl('Receiver_auto_drain',(xrv,.25,zrv),.08,.12,iron,n=lod_pick(b,10,8,6))
-    rpipe(b,'Receiver_outlet',[(xrv,1.05,zrv+rrv),(xrv,1.05,0),(3.52,1.05,0)],.075,blue)
-    lean_valve(b,'Isolating_valve',(xrv,1.05,-.80),'z',.06,'y',.24,.13)
-    lean_valve(b,'Reducing_valve',(xrv,1.05,-.35),'z',.06,'y',.30,.10)
-    ring_c=[(3.52,H+.075*math.sin(i*math.tau/16),.075*math.cos(i*math.tau/16)) for i in range(16)]
-    def rect_pt(i,hx,hy):
-        t=i*math.tau/16; c_,s_=math.cos(t),math.sin(t); k=1/max(abs(c_)/hx,abs(s_)/hy); return (3.605,H+s_*k,c_*k)
-    loft(b,'Transition_cone',[ring_c,[rect_pt(i,.40,.30) for i in range(16)]],blue,True,False)
-    edge_collar(b,'Air_collar',iron,inner=.40)
-    column(b,'Outlet_post',3.30,.0,0,.97,size=.08,m=iron,base=False)
+    # 200 mm plant-air main: receiver side outlet, isolating valve, flanged outlet on the east edge.
+    R200=.11
+    rpipe(b,'Receiver_outlet',[(xrv,1.05,zrv+rrv),(xrv,1.05,0),(HALF_X-.08,1.05,0)],R200,iron)
+    lean_valve(b,'Isolating_valve',(3.60,1.05,0),'x',.09,'y',.30,.18)
+    pipe_outlet(b,'Air_outlet',R200,iron,bolts=12)
+    column(b,'Outlet_post',3.20,.0,0,H-R200,size=.08,m=iron,base=False)
     # Air identification bands (ISO 14726 light blue) on the visible runs.
     if not far(b):
-        for c_,axis_,r in [((-1.55,2.45,.60),'z',.11),((.60,2.75,1.70),'x',.09),((.80,2.45,.541),'x',.075),((2.30,.80,-.10),'z',.075),((xrv,1.05,-.60+.35),'z',.075),((.20,.80,.40),'z',.12),((.95,.80,1.10),'z',.10)]:
+        for c_,axis_,r in [((-1.55,2.45,.60),'z',.11),((.60,2.75,1.70),'x',.09),((.80,2.45,.541),'x',.075),((2.30,.80,-.10),'z',.075),((xrv,1.05,-.60),'z',.11),((.20,.80,.40),'z',.12),((.95,.80,1.10),'z',.10)]:
             b.cyl('Air_band',c_,r+.012,.12,air_band,axis=axis_,n=lod_pick(b,12,8,6))
     return runs
 
@@ -842,10 +877,10 @@ def g3_water(b):
     g=G3; zc=g['ZC']; rc=g['RC']
     for x in (.84,1.16):
         b.cyl('Coolant_dock',(x,.65,2.91),.105,.18,iron,axis='z',n=lod_pick(b,16,10,6))
-        if not far(b): b.cyl('Dock_mouth',(x,.65,2.995),.07,.012,dark,axis='z',n=lod_pick(b,12,8,6))
-    box(b,'Dock_support',.64,1.36,0,.50,2.74,2.90,concrete)
+    box(b,'Dock_support',.64,1.36,0,.50,2.74,2.90,refractory)
     small(b,'Supply_header',[(-1.30,.25,2.40),(1.85,.25,2.40)],.05)
     small(b,'Return_header',[(-1.30,.45,2.55),(1.85,.45,2.55)],.05)
+    for x_,y_,z_ in ((-1.32,.25,2.40),(1.87,.25,2.40),(-1.32,.45,2.55),(1.87,.45,2.55)): b.cyl('Header_end_cap',(x_,y_,z_),.075,.04,iron,axis='x',n=lod_pick(b,12,8,6))
     small(b,'Supply',[(.84,.65,2.82),(.84,.65,2.68),(.84,.25,2.68),(.84,.25,2.40)],.05)
     small(b,'Return',[(1.16,.45,2.55),(1.16,.65,2.55),(1.16,.65,2.82)],.05)
     lean_valve(b,'Supply_valve',(.84,.65,2.76),'z',.05,'y',.30,.11)
@@ -857,26 +892,25 @@ def g3_water(b):
     for x in (-1.10,.55,1.50): box(b,'Header_stand',x-.04,x+.04,0,.20,2.36,2.60,iron)
 
 def g3_electrics(b):
-    # Yellow incoming isolator on the port edge, cable tray with black/yellow-tracer cable, control panel, stack light.
-    box(b,'Isolator',-3.98,-3.70,.75,1.45,-.35,.35,safety_yellow,bevel=.015 if near(b) else 0)
-    box(b,'Isolator_post',-3.88,-3.80,0,.75,-.04,.04,iron)
-    b.beam('Isolator_handle',(-3.66,1.20,.20),(-3.60,1.36,.20),.04,iron)
-    for z in (-.20,0,.20): b.cyl('Cable_tail',(-3.99,H,z),.03,.02,cable_black,axis='x',n=6)
-    tray=[(-3.84,.35,.40),(-3.84,.35,1.25),(-2.72,.35,1.25)]
-    tray2=[(-3.84,.35,1.25),(-3.84,.35,2.30),(-3.35,.35,2.30)]
-    for pts in (tray,tray2):
-        for p_,q_ in zip(pts,pts[1:]):
-            x0,x1=sorted((p_[0],q_[0])); z0,z1=sorted((p_[2],q_[2]))
-            box(b,'Cable_tray',x0-.11,x1+.11,.31,.33,z0-.11,z1+.11,iron)
-            if not far(b):
-                for sgn in (-1,1):
-                    if x1-x0>.01: box(b,'Tray_side',x0-.11,x1+.11,.33,.39,(z0+z1)/2+sgn*.10-.01,(z0+z1)/2+sgn*.10+.01,iron)
-                    else: box(b,'Tray_side',(x0+x1)/2+sgn*.10-.01,(x0+x1)/2+sgn*.10+.01,.33,.39,z0-.11,z1+.11,iron)
-        for p_ in pts[1:]: column(b,'Tray_stand',p_[0],p_[2],0,.31,size=.06,m=iron,base=False)
-    striped_cable(b,'Motor_cable',[(-3.84,.75,.10),(-3.84,.40,.40),(-3.84,.40,1.25),(-2.72,.40,1.25),(-2.72,.40,.90),(-2.72,.90,.62)],.035)
-    striped_cable(b,'Panel_cable',[(-3.78,.40,1.35),(-3.78,.40,2.30),(-3.35,.40,2.30),(-3.10,.40,2.35),(-3.10,.60,2.35)],.025)
+    # Yellow incoming isolator beside the control panel (well inboard; the supply rises from a floor trench under it,
+    # nothing visible reaches the edge); cable tray with black/yellow-tracer cable to the motor; stack light.
+    box(b,'Isolator',-2.45,-2.15,.75,1.45,2.28,2.56,safety_yellow,bevel=.015 if near(b) else 0)
+    box(b,'Isolator_post',-2.34,-2.26,0,.75,2.44,2.52,iron)
+    b.beam('Isolator_handle',(-2.22,1.20,2.56),(-2.22,1.36,2.62),.04,iron)
+    trench_cover(b,'Trench_cover',-2.50,-2.10,2.30,2.66)
+    tray=[(-2.36,.35,2.14),(-2.36,.35,1.30),(-2.72,.35,1.30)]
+    for p_,q_ in zip(tray,tray[1:]):
+        x0,x1=sorted((p_[0],q_[0])); z0,z1=sorted((p_[2],q_[2]))
+        box(b,'Cable_tray',x0-.11,x1+.11,.31,.33,z0-.11,z1+.11,iron)
+        if not far(b):
+            for sgn in (-1,1):
+                if x1-x0>.01: box(b,'Tray_side',x0-.11,x1+.11,.33,.39,(z0+z1)/2+sgn*.10-.01,(z0+z1)/2+sgn*.10+.01,iron)
+                else: box(b,'Tray_side',(x0+x1)/2+sgn*.10-.01,(x0+x1)/2+sgn*.10+.01,.33,.39,z0-.11,z1+.11,iron)
+    for p_ in tray: column(b,'Tray_stand',p_[0],p_[2],0,.31,size=.06,m=iron,base=False)
+    striped_cable(b,'Motor_cable',[(-2.36,.75,2.36),(-2.36,.40,2.12),(-2.36,.40,1.30),(-2.72,.40,1.30),(-2.72,.40,.90),(-2.72,.90,.62)],.035)
+    striped_cable(b,'Panel_cable',[(-2.43,1.00,2.42),(-2.57,1.00,2.42)],.025)
     box(b,'Control_panel',-3.35,-2.55,.15,1.95,2.25,2.60,blue,bevel=.015 if near(b) else 0)
-    box(b,'Panel_plinth',-3.40,-2.50,0,.15,2.20,2.65,concrete)
+    box(b,'Panel_plinth',-3.40,-2.50,0,.15,2.20,2.65,refractory)
     box(b,'Pushbutton_station',-3.10,-2.80,1.10,1.50,2.60,2.68,safety_yellow)
     if not far(b):
         for i,dx in enumerate((-.08,0,.08)): b.cyl('Pushbutton',(-2.95+dx,1.30,2.69),.025,.02,(beacon_green,signal_red,beacon_amber)[i],axis='z',n=8)
@@ -909,7 +943,7 @@ def check_g3(b,ends,runs):
         meets(runs[run][0][-1],(g['COOLERS'][cooler],2.30,g['ZC']),.001,run)
     for run,tag in (('IC1_to_S2','S2'),('IC2_to_S3','S3')):
         st=g['STAGE'][tag]; eye_end=st['x']+st['face']*(st['r1']*.9+.12)
-        assert abs(runs[run][0][-1][0]-eye_end)<.03,('inlet run to eye',run,runs[run][0][-1][0],eye_end)
+        assert abs(runs[run][0][-1][0]-eye_end)<.005,('inlet run to eye',run,runs[run][0][-1][0],eye_end)
     # Air and water runs keep apart.
     def samples(pts,step=.05):
         res=[]
@@ -935,24 +969,266 @@ def check_g3(b,ends,runs):
             d=min((p_-q_).length for p_ in samples(pa) for q_ in samples(pc))-ra-rcc
             assert d>=.02 or (a_,c_)==('AC_outlet','Receiver_outlet'),('air runs touch',a_,c_,round(d,3))
     clear(b,[('Coupling_guard','S1_volute'),('Coupling_guard','Inlet_duct'),('Motor_frame','Inlet_duct'),('Filter_leg','Motor_frame'),('Filter_leg','Coupling_guard'),
-             ('S2_volute','S3_volute'),('S1_to_IC1','Filter_house'),('Receiver','Silencer'),('Lube_console','IC1'),('Control_panel','Lube_console'),
+             ('S2_volute','S3_volute'),('S1_to_IC1','Filter_house'),('Inlet_duct','Filter_leg'),('Receiver','Silencer'),('Lube_console','IC1'),('Control_panel','Lube_console'),
              ('Filter_leg','S1_volute'),('Motor_terminal_box','Filter_leg'),('Silencer','AC'),('Receiver','Check_valve')],.02)
+    clear(b,[('Isolator','Control_panel'),('Isolator','Lube_console'),('Cable_tray','Panel_plinth'),('Isolator_post','Motor_cable'),('Cable_tray','Lube_console')],.02)
+    check_electrics_inboard(b,('Isolator','Control_panel','Panel_plinth','Pushbutton_station'),('Motor_cable','Panel_cable','Cable_tray','Tray_','Trench_cover'))
     print('COMPRESSOR_G3 bull %.0f rpm PD %.2f m (pitch-line %.0f m/s); pinions A %.0f rpm, B %.0f rpm; stage ratio %.3f x3 = 8.5; stages %s; shaft %.0f kW, electrical %.0f kW, FAD %.0f m3/min at 7.5 bar g, %.2f kW per m3/min; isothermal efficiency %.0f%%; air/water min gap %.3f m'%(
         g['MOTOR_RPM'],g['BULL_PD'],plv,speeds['A'],speeds['B'],ratio,temps,shaft,elec,fad,elec/fad,100*iso/elec,worst))
 
+G3_MUSTARD=('Skid_rail','Skid_cross','Bull_bearing_cover','Split_flange','S1_volute_casing','S2_volute_casing','S3_volute_casing')
 def compressor_g3(b):
     PIPES.clear()
     g3_skid_motor(b); ends=g3_gearbox_stages(b); g3_filter_house(b); runs=g3_air(b,ends); g3_water(b); g3_electrics(b)
+    # Owner: polished stainless motor frame, fins and end shields; terminal box stays painted.
+    recolor(b,('Motor_frame','Fan_cowl','Cooling_rib'),stainless)
+    # Owner CP3-A: generator paint treatment. Package body, enclosure, filter house and consoles black iron; the
+    # three coolers stainless; power mustard only on the base frame and the end covers. The red receiver stays red.
+    recolor(b,('',),iron,only=blue)
+    for ob in b.col.objects:
+        if ob.type=='MESH' and ob.name.split('.')[0] in ('IC1','IC2','AC'): ob.data.materials[0]=stainless
+    recolor(b,G3_MUSTARD,blue,only=iron)
+    recolor(b,('',),cable_black,only=dark)
     bpy.context.view_layer.update(); check_g3(b,ends,runs)
-    drop(b,medium=('Supply_valve_handwheel','Isolating_valve_handwheel','Reducing_valve_handwheel','Receiver_gauge_needle','Filter_dp_gauge','Tray_side',
+    drop(b,medium=('Supply_valve_handwheel','Isolating_valve_handwheel','Air_outlet_bore','Receiver_gauge_needle','Filter_dp_gauge','Tray_side',
                    'Dock_mouth','Breather','Check_valve_arm','Silencer_cap_stay','Isolator_handle','IGV_linkage','Pushbutton','Discharge_gauge'),
-         far_=('Oil_','IC1_water','IC2_water','AC_water','Oil_cooler_water','Header_stand','Tray_stand','Cable_tail','Receiver_gauge','Receiver_auto_drain',
-               'Blowoff_actuator','Motor_foot','Cowl_grille','Split_flange','Guard_foot','IGV_actuator','Filter_hopper','Hood_cheek','Filter_door',
-               'Silencer_leg','Receiver_leg','Outlet_post','Pushbutton_station','Isolating_valve','Reducing_valve','Supply_valve','Panel_plinth','Skid_cross'))
+         far_=('Oil_','IC1_water','IC2_water','AC_water','Oil_cooler_water','Header_stand','Tray_stand','Receiver_gauge','Receiver_auto_drain',
+               'Blowoff_actuator','Motor_foot','Cowl_grille','Split_flange','Guard_foot','IGV_actuator','Filter_duct_flange','Hood_cheek','Filter_door',
+               'Silencer_leg','Receiver_leg','Outlet_post','Pushbutton_station','Isolating_valve_handwheel','Isolating_valve_stem','Supply_valve','Panel_plinth','Skid_cross','Air_outlet_bolt'))
     report_tris(b)
 
-BUILD={'compressor_g1':compressor_g1,'compressor_g2':compressor_g2,'compressor_g3':compressor_g3}
-MARKERS={'compressor_g1':{'Beam_pivot':(G1['XC'],G1['YP'],0),'Equalizing_float':((G1['XBOX0']+G1['XBOX1'])/2,G1['YFLOAT'],0)},
-         'compressor_g2':{'Stop_valve_wheel':(3.62,1.42,G2['ZR']),'Starter_handle':(-3.55,1.62,1.16),'Supply_valve_wheel':(.84,.98,2.60)},
-         'compressor_g3':{'Stack_light':(-2.75,2.20,2.42),'Isolator_handle':(-3.60,1.36,.20),'Blowoff_silencer_top':(2.90,4.17,.60)}}
+# ================================================================ G4: four-stage integrally geared centrifugal (TL5)
+# Owner CP4-B (2026-09-17): a large plant-air machine, about 180 m3/min FAD at 10 bar g. Central bull-gear case with two
+# pinions, four overhung stages in volutes, a 1.25 MW motor, a filter house, horizontal shell-and-tube intercoolers and
+# aftercooler, blow-off valve with silencer, lube-oil console and a control cabinet with a small HMI.
+G4=dict(YA=1.30,MOTOR_RPM=1490,BULL_PD=1.60,FAD=180.0,
+        PINION={'A':(35.0,-1,.164),'B':(35.0,1,.111)},             # angle above the split (deg), side (-1 north), pitch diameter
+        CASE=(-1.40,-.40),
+        STAGE={'S1':dict(p='A',face=-1,R0=.34,R1=.48,r0=.07,r1=.17,D=.44,leg=.40,eye=.70),
+               'S2':dict(p='A',face=1,R0=.28,R1=.40,r0=.06,r1=.14,D=.44,leg=.35,eye=.62),
+               'S3':dict(p='B',face=1,R0=.22,R1=.32,r0=.05,r1=.11,D=.31,leg=.35,eye=.62),
+               'S4':dict(p='B',face=-1,R0=.20,R1=.28,r0=.04,r1=.09,D=.31,leg=.35,eye=.62)},
+        CY=.70,CR=.28,CX=(.50,2.50),CZ={'IC1':-2.30,'IC2':-1.45,'IC3':1.45,'AC':2.30},
+        NOZ={'IC1':(2.20,.80),'IC2':(2.20,1.30),'IC3':(2.20,.80),'AC':(.80,2.20)})   # air in x, air out x
+G4['YN']=G4['CY']+G4['CR']+.10
+
+def g4_pinion(key):
+    g=G4; ang,side,pd=g['PINION'][key]; cd=(g['BULL_PD']+pd)/2; a=math.radians(ang)
+    return g['YA']+cd*math.sin(a),side*cd*math.cos(a)
+def g4_stage(tag):
+    """Volute plane x, pinion y and z, eye end x."""
+    g=G4; st=g['STAGE'][tag]; y,z=g4_pinion(st['p']); f=st['face']
+    xs=(g['CASE'][0] if f<0 else g['CASE'][1])+f*(st['r1']+.03)
+    return xs,y,z,xs+f*(st['r1']*.9+.12)
+
+def g4_base_drive(b):
+    g=G4; y=g['YA']
+    box(b,'Slab',-3.90,3.90,0,.15,-2.80,2.70,refractory,bevel=.02 if near(b) else 0)
+    for z in (-.45,.45): box(b,'Skid_rail',-3.70,-.30,.15,.35,z-.08,z+.08,blue)
+    for x in (-3.55,-2.20,-.90): box(b,'Skid_cross',x-.07,x+.07,.15,.33,-.45,.45,blue)
+    # 1.25 MW 4-pole motor (stainless frame), fan cowl, feet; terminal box on its south side fed from a floor trench.
+    revolve(b,'Motor_frame',(-3.75,y,0),'x',[(0,.46),(.08,.58),(1.47,.58),(1.55,.46)],stainless,lod_pick(b,28,18,12))
+    revolve(b,'Fan_cowl',(-3.95,y,0),'x',[(0,.40),(.04,.50),(.20,.52)],stainless,lod_pick(b,24,16,10))
+    if not far(b):
+        b.cyl('Cowl_grille',(-3.955,y,0),.36,.01,iron,axis='x',n=lod_pick(b,20,12,8))
+        for x in (-3.40,-3.00,-2.60): annulus(b,'Frame_band',(x,y,0),'x',.56,.60,.05,stainless,n=lod_pick(b,28,18,12))
+    for x in (-3.45,-2.50):
+        for z in (-.45,.45): box(b,'Motor_foot',x-.10,x+.10,.35,.80,z-.10,z+.10,iron)
+    box(b,'Terminal_box',-3.10,-2.66,.80,1.15,.52,.80,cabinet_grey)
+    box(b,'Terminal_pedestal',-3.00,-2.80,.17,.80,.60,.74,cabinet_grey)
+    trench_cover(b,'Trench_cover',-3.05,-2.75,.56,1.79,y=.15)
+    b.cyl('Motor_shaft',(-2.15,y,0),.09,.12,stainless,axis='x',n=10)
+    b.cyl('Coupling_guard',(-1.95,y,0),.30,.30,safety_yellow,axis='x',n=lod_pick(b,20,14,10))
+    hazard_band(b,'Guard_stripes',(-1.95,y,0),'x',.305,.18,4)
+    box(b,'Guard_foot',-2.03,-1.87,.35,y-.30,-.20,.20,safety_yellow)
+    b.cyl('Bull_shaft',(-1.60,y,0),.12,.40,stainless,axis='x',n=lod_pick(b,12,10,8))
+
+def g4_gear_case_stages(b):
+    g=G4; y=g['YA']; x0,x1=g['CASE']; ends={}
+    box(b,'Gear_case_lower',x0,x1,.35,y,-1.05,1.05,iron,bevel=.02 if near(b) else 0)
+    hat=[(y,-1.05),(y,1.05),(2.05,1.05),(2.40,.55),(2.40,-.55),(2.05,-1.05)]
+    prism(b,'Gear_case_cover',[(x0,yy,zz) for yy,zz in hat],(x1-x0,0,0),iron)
+    box(b,'Split_flange',x0-.04,x1+.04,y-.03,y+.03,-1.09,1.09,iron)
+    for xx in (x0-.02,x1+.02): b.cyl('Bull_end_cover',(xx,y,0),.30,.04,blue,axis='x',n=lod_pick(b,20,12,8))
+    if not far(b):
+        box(b,'Inspection_cover',x0+.20,x1-.20,2.40,2.44,-.35,.35,iron)
+        b.cyl('Breather',(x0+.25,2.50,.25),.04,.12,stainless,n=8)
+        box(b,'Nameplate',x0+.20,x1-.20,.70,.95,-1.065,-1.05,brass)
+    for tag,st in g['STAGE'].items():
+        xs,py,pz,xe=g4_stage(tag); f=st['face']; face_x=x0 if f<0 else x1
+        b.cyl(tag+'_bearing_housing',((face_x+xs)/2,py,pz),st['R0']*.55,abs(face_x-xs),iron,axis='x',n=lod_pick(b,16,10,8))
+        ends[tag]=volute(b,tag+'_volute',(xs,py,pz),st['R0'],st['R1'],st['r0'],st['r1'],st['leg'])
+        b.cyl(tag+'_eye',(xs+f*(st['r1']*.9+.06),py,pz),st['R0']*st['eye'],.12,iron,axis='x',n=lod_pick(b,16,12,8))
+    # Stage 1 inlet: guide-vane housing and actuator, 500 mm duct from the filter house.
+    xs,py,pz,xe=g4_stage('S1')
+    b.cyl('IGV_housing',(xe-.06,py,pz),.28,.12,iron,axis='x',n=lod_pick(b,20,14,10))
+    box(b,'IGV_actuator',xe-.12,xe,py+.28,py+.46,pz-.10,pz+.10,cabinet_grey)
+    rpipe(b,'Inlet_duct',[(-2.70,py,-1.62),(-2.70,py,pz),(xe-.12,py,pz)],.24,stainless)
+    return ends
+
+def g4_filter_house(b):
+    xa,xb,y0,y1,z0,z1=-3.75,-2.25,1.30,3.10,-2.58,-1.60; xm=(xa+xb)/2; w=xb-xa
+    box(b,'Filter_house',xa,xb,y0,y1,z0,z1,iron,bevel=.02 if near(b) else 0)
+    b.cyl('Filter_outlet_flange',(-2.70,G4['YA']+.506,z1+.025),.32,.05,iron,axis='z',n=lod_pick(b,20,14,10))
+    obox(b,'Weather_hood',(xm,2.95,z0-.17),(1,0,0),(0,-.45,-1.0),(w,.42,.04),iron)
+    for dx in (-w/2+.02,w/2-.02): box(b,'Hood_cheek',xm+dx-.02,xm+dx+.02,2.20,3.12,z0-.26,z0,iron)
+    if not far(b):
+        for i in range(lod_pick(b,5,3,0)):
+            yy=2.22+i*.16; obox(b,'Louvre',(xm,yy,z0-.06),(1,0,0),(0,-.5,-1),(w-.10,.11,.012),stainless)
+        for dz in (-.28,.28): box(b,'Filter_door',xa-.02,xa,1.45,2.90,(z0+z1)/2+dz-.26,(z0+z1)/2+dz+.26,stainless)
+    for x in (xa+.07,xb-.07):
+        for z in (z0+.07,z1-.07): column(b,'Filter_leg',x,z,.15,y0,size=.12,m=iron)
+
+def g4_coolers(b):
+    g=G4; y=g['CY']; r=g['CR']; xc0,xc1=g['CX']; noz={}
+    for tag,zc in g['CZ'].items():
+        b.cyl(tag,((xc0+xc1)/2,y,zc),r,xc1-xc0,iron,axis='x',n=lod_pick(b,24,16,10))
+        for xx in (xc0-.06,xc1+.06):
+            b.cyl(tag+'_channel_head',(xx,y,zc),r+.04,.12,blue,axis='x',n=lod_pick(b,24,16,10))
+            if near(b): bolt_circle(b,tag+'_head_bolt',(xx,y,zc),'x',r+.01,12,.016,.14)
+        for xx in (.90,2.10): box(b,tag+'_saddle',xx-.10,xx+.10,.15,y-r+.08,zc-.20,zc+.20,iron)
+        xin,xout=g['NOZ'][tag]; rr={'IC1':.15,'IC2':.13,'IC3':.11,'AC':.09}[tag]
+        for xx in (xin,xout):
+            b.cyl(tag+'_air_nozzle',(xx,y+r+.06,zc),rr+.03,.12,stainless,n=lod_pick(b,14,10,8))
+            if not far(b): b.cyl(tag+'_nozzle_flange',(xx,y+r+.115,zc),rr+.07,.03,stainless,n=lod_pick(b,14,10,8))
+        noz[tag]=((xin,g['YN'],zc),(xout,g['YN'],zc))
+        for yy,dz in ((.60,-.12),(.85,.12)): b.cyl(tag+'_water_nozzle',(xc0-.14,yy,zc+dz),.05,.06,stainless,axis='x',n=8)
+        if not far(b):
+            s=-1 if tag in ('IC1','IC3') else 1
+            b.cyl(tag+'_drain_cock',(1.50,y-r-.04,zc),.035,.08,brass,n=8)
+            small(b,tag+'_drain',[(1.50,y-r-.08,zc),(1.50,.23,zc),(1.50,.23,zc+s*.34)],.02,stainless)
+            box(b,tag+'_floor_drain',1.42,1.58,.15,.20,zc+s*.34-.06,zc+s*.34+.06,iron)
+    return noz
+
+def g4_air(b,ends,noz):
+    g=G4; runs={}
+    xs1,y1,z1,_=g4_stage('S1'); xs2,_,_,xe2=g4_stage('S2'); xs3,y3,z3,xe3=g4_stage('S3'); xs4,_,_,xe4=g4_stage('S4')
+    e1,e2,e3,e4=(tuple(ends[t]) for t in ('S1','S2','S3','S4'))
+    runs['S1_to_IC1']=([e1,(xs1,3.00,e1[2]),(xs1,3.00,g['CZ']['IC1']),noz['IC1'][0][:1]+(3.00,g['CZ']['IC1']),noz['IC1'][0]],.15)
+    runs['IC1_to_S2']=([noz['IC1'][1],(.80,2.40,g['CZ']['IC1']),(.80,2.40,z1),(.80,y1,z1),(xe2,y1,z1)],.15)
+    runs['S2_to_IC2']=([e2,(xs2,2.75,e2[2]),(xs2,2.75,g['CZ']['IC2']),(noz['IC2'][0][0],2.75,g['CZ']['IC2']),noz['IC2'][0]],.13)
+    runs['IC2_to_S3']=([noz['IC2'][1],(1.30,2.10,g['CZ']['IC2']),(1.30,2.10,z3),(1.30,y3,z3),(xe3,y3,z3)],.12)
+    runs['S3_to_IC3']=([e3,(xs3,2.60,e3[2]),(noz['IC3'][0][0],2.60,e3[2]),(noz['IC3'][0][0],2.60,g['CZ']['IC3']),noz['IC3'][0]],.11)
+    runs['IC3_to_S4']=([noz['IC3'][1],(.80,y3,g['CZ']['IC3']),(-2.00,y3,g['CZ']['IC3']),(-2.00,y3,z3),(xe4,y3,z3)],.10)
+    runs['S4_to_AC']=([e4,(xs4,3.20,e4[2]),(xs4,3.20,g['CZ']['AC']),(noz['AC'][0][0],3.20,g['CZ']['AC']),noz['AC'][0]],.09)
+    runs['AC_outlet']=([noz['AC'][1],(2.20,1.50,g['CZ']['AC']),(3.00,1.50,g['CZ']['AC']),(3.00,1.50,0),(3.00,H,0),(HALF_X-.08,H,0)],.10)
+    for name,(pts,r) in runs.items(): rpipe(b,name,pts,r,stainless)
+    for tag,run,r in (('S2','IC1_to_S2',.15),('S3','IC2_to_S3',.12),('S4','IC3_to_S4',.10)):
+        p_=runs[run][0][-1]; b.cyl(tag+'_eye_flange',(p_[0],p_[1],p_[2]),r+.05,.04,stainless,axis='x',n=lod_pick(b,16,12,8))
+    # Discharge: relief valve, check valve, blow-off (anti-surge) branch to the silencer, isolating valve, flanged outlet.
+    b.cyl('Relief_valve',(2.60,1.71,g['CZ']['AC']),.05,.22,brass,n=lod_pick(b,10,8,6))
+    b.cyl('Check_valve',(3.00,1.50,.70),.15,.26,stainless,axis='z',n=lod_pick(b,14,10,8))
+    box(b,'Check_valve_cover',2.90,3.10,1.62,1.70,.60,.80,stainless)
+    rpipe(b,'Blowoff_branch',[(3.00,1.50,1.30),(3.00,2.40,1.30),(3.36,2.40,1.30)],.08,stainless)
+    b.cyl('Blowoff_tee',(3.00,1.50,1.30),.14,.30,stainless,axis='z',n=lod_pick(b,12,10,8))
+    b.cyl('Blowoff_valve',(3.00,1.95,1.30),.13,.26,stainless,n=lod_pick(b,12,10,8))
+    box(b,'Blowoff_actuator',2.62,2.86,1.85,2.10,1.18,1.42,cabinet_grey)
+    revolve(b,'Silencer',(3.60,1.60,1.30),'y',[(0,.08),(.10,.26),(2.60,.26),(2.75,.12),(2.85,.12)],stainless,lod_pick(b,20,14,10))
+    b.cyl('Silencer_inlet',(3.32,2.40,1.30),.11,.08,stainless,axis='x',n=lod_pick(b,12,10,8))
+    if not far(b): small(b,'Silencer_drain',[(3.60,1.62,1.30),(3.60,.60,1.30),(3.36,.60,1.30),(3.36,.19,1.30)],.02,stainless)
+    for dx,dz in ((-.18,-.18),(.18,-.18),(-.18,.18),(.18,.18)): box(b,'Silencer_leg',3.60+dx-.03,3.60+dx+.03,.15,1.75,1.30+dz-.03,1.30+dz+.03,iron)
+    lean_valve(b,'Isolating_valve',(3.55,H,0),'x',.075,'y',.30,.15,stainless)
+    pipe_outlet(b,'Air_outlet',.10,stainless,bolts=12)
+    column(b,'Outlet_post',3.30,0,.15,H-.10,size=.08,m=iron,base=False)
+    column(b,'Discharge_post',3.00,.35,.15,1.40,size=.08,m=iron,base=False)
+    box(b,'Pressure_transmitter',2.95,3.05,1.60,1.72,.30,.40,cabinet_grey)
+    return runs
+
+def g4_water_services(b):
+    g=G4
+    for x in (.84,1.16):
+        b.cyl('Coolant_dock',(x,.65,2.91),.105,.18,stainless,axis='z',n=lod_pick(b,16,10,6))
+        column(b,'Dock_post',x,2.91,0,.545,size=.08,m=iron,base=False)
+    small(b,'Supply_header',[(.84,.65,2.82),(.84,.65,2.72),(.84,.25,2.72),(.05,.25,2.72),(.05,.25,-2.42)],.05,stainless)
+    small(b,'Return_header',[(.20,.45,-2.18),(.20,.45,2.58),(1.16,.45,2.58),(1.16,.65,2.58),(1.16,.65,2.82)],.05,stainless)
+    lean_valve(b,'Supply_valve',(.45,.25,2.72),'x',.05,'y',.25,.10,stainless)
+    for tag,zc in g['CZ'].items():
+        small(b,tag+'_water_in',[(.05,.25,zc-.12),(.05,.60,zc-.12),(.35,.60,zc-.12)],.035,stainless)
+        small(b,tag+'_water_out',[(.35,.85,zc+.12),(.20,.85,zc+.12),(.20,.45,zc+.12)],.035,stainless)
+    for z in (-1.90,-.30,.90,2.00):
+        box(b,'Header_stand',-.01,.26,.15,.20,z-.04,z+.04,iron); box(b,'Header_post',.17,.23,.20,.40,z-.03,z+.03,iron)
+    # Lube-oil console: tank, pump set, duplex filters, water-cooled oil cooler; supply and drain to the gear case.
+    box(b,'Lube_console',-1.70,-.60,.15,.85,1.75,2.55,cabinet_grey,bevel=.015 if near(b) else 0)
+    b.cyl('Oil_pump_motor',(-1.40,1.00,2.30),.10,.30,stainless,axis='x',n=lod_pick(b,12,8,6))
+    for dz in (0,.16): b.cyl('Oil_filter',(-.85,1.07,2.30+dz),.07,.40,stainless,n=lod_pick(b,10,8,6))
+    b.cyl('Oil_cooler',(-.925,1.00,1.95),.10,.55,stainless,axis='x',n=lod_pick(b,12,8,6))
+    small(b,'Oil_supply',[(-.90,.70,1.77),(-.90,.70,1.03)],.03,stainless)
+    small(b,'Oil_drain',[(-1.25,.45,1.03),(-1.25,.45,1.77)],.04,stainless)
+    small(b,'Oil_cooler_water_in',[(.05,.25,1.95),(-.45,.25,1.95),(-.45,1.00,1.95),(-.66,1.00,1.95)],.03,stainless)
+    small(b,'Oil_cooler_water_out',[(-.80,1.08,1.95),(-.80,1.25,1.95),(-.80,1.25,1.80),(.20,1.25,1.80),(.20,.45,1.80)],.03,stainless)
+    # Control cabinet with a small HMI, fed from the floor trench (nothing reaches the edge).
+    box(b,'Control_cabinet',-3.40,-2.40,.15,2.20,1.77,2.17,cabinet_grey,bevel=.015 if near(b) else 0)
+    box(b,'HMI_screen',-3.10,-2.70,1.30,1.60,2.17,2.18,led_teal)
+    box(b,'Cabinet_status_strip',-3.38,-2.42,2.08,2.12,2.17,2.18,led_teal)
+    if not far(b):
+        box(b,'Cabinet_seam',-2.905,-2.895,.25,2.15,2.17,2.18,iron)
+        for x in (-3.30,-2.50): box(b,'Cabinet_handle',x-.01,x+.01,1.00,1.20,2.17,2.20,stainless)
+    recolor(b,('Isolating_valve_bonnet','Supply_valve_bonnet'),brass)
+    recolor(b,('Isolating_valve_handwheel','Supply_valve_handwheel'),safety_yellow)
+
+def g4_samples(pts,step=.05):
+    res=[]
+    for p_,q_ in zip(pts,pts[1:]):
+        n=max(1,int((Vector(q_)-Vector(p_)).length/step)); res+=[Vector(p_).lerp(Vector(q_),t/n) for t in range(n+1)]
+    return res
+
+def check_g4(b,ends,noz,runs):
+    g=G4; y=g['YA']
+    for part in ('Motor_frame','Coupling_guard','Bull_shaft'):
+        (a0,a1)=obb(members(b,part)[0]); assert abs((a0[1]+a1[1])/2-y)<.01 and abs((a0[2]+a1[2])/2)<.01,('drive axis',part)
+    speeds={}
+    for key in g['PINION']:
+        py,pz=g4_pinion(key); pd=g['PINION'][key][2]
+        assert abs(math.hypot(py-y,pz)-(g['BULL_PD']+pd)/2)<.002,('pinion mesh',key)
+        speeds[key]=g['MOTOR_RPM']*g['BULL_PD']/pd
+    plv=g['BULL_PD']/2*g['MOTOR_RPM']*math.tau/60; assert plv<=150,('bull gear pitch-line speed',plv)
+    p_out=11.013; ratio=(p_out/1.013)**.25; k=1.4; eta=.82; mdot=g['FAD']/60*1.20; cp=1005.0; work=0; stages=[]
+    for i,(tag,st) in enumerate(g['STAGE'].items()):
+        assert st['D']/2<st['R0']-.02,('impeller inside volute',tag)
+        t_in=293.0 if i==0 else 308.0; dh=cp*t_in*(ratio**((k-1)/k)-1)/eta
+        u=math.pi*st['D']*speeds[st['p']]/60; mu=dh/u**2
+        assert u<=420 and .50<=mu<=.70,('stage',tag,round(u),round(mu,3))
+        work+=mdot*dh; stages.append((tag,round(u),round(mu,2),round(t_in+dh/cp-273.15)))
+    shaft=work*1.03/1000; elec=shaft/.96; iso=g['FAD']/60*101.3*math.log(p_out/1.013)
+    # Air path continuity: volute outlets, cooler nozzles, eyes.
+    for tag,run in (('S1','S1_to_IC1'),('S2','S2_to_IC2'),('S3','S3_to_IC3'),('S4','S4_to_AC')): meets(runs[run][0][0],ends[tag],.001,run)
+    for run,cool,k_ in (('S1_to_IC1','IC1',0),('S2_to_IC2','IC2',0),('S3_to_IC3','IC3',0),('S4_to_AC','AC',0),('IC1_to_S2','IC1',1),('IC2_to_S3','IC2',1),('IC3_to_S4','IC3',1),('AC_outlet','AC',1)):
+        meets(runs[run][0][-1 if k_==0 else 0],noz[cool][k_],.001,run)
+    for run,tag in (('IC1_to_S2','S2'),('IC2_to_S3','S3'),('IC3_to_S4','S4')): meets(runs[run][0][-1],(g4_stage(tag)[3],)+tuple(runs[run][0][-1][1:]),.001,run+' eye')
+    assert abs(runs['AC_outlet'][0][-1][1]-H)<1e-6 and abs(runs['AC_outlet'][0][-1][2])<1e-6
+    # Pipes keep apart: air runs from each other, air from water and oil.
+    air=list(runs)+['Blowoff_branch','Inlet_duct']; worst=9
+    wet=[k for k in PIPES if k not in air]
+    for i,a_ in enumerate(air):
+        pa,ra=PIPES[a_][0]; sa=g4_samples(pa)
+        for c_ in air[i+1:]+wet:
+            if {a_,c_}=={'AC_outlet','Blowoff_branch'}: continue
+            pc,rc_=PIPES[c_][0]; d=min((p_-q_).length for p_ in sa for q_ in g4_samples(pc))-ra-rc_; worst=min(worst,d)
+            assert d>=.02,('pipes touch',a_,c_,round(d,3))
+    py,pz=g4_pinion('A'); assert math.hypot(py-y,pz)-.58-.24>=.03,('inlet duct to motor frame',math.hypot(py-y,pz))
+    clear(b,[('Coupling_guard','S1_volute_casing'),('Coupling_guard','S4_volute_casing'),('Filter_leg','Motor_frame'),('Filter_house','S1_volute'),
+             ('Gear_case_lower','S3_volute'),('Gear_case_lower','S2_volute'),('Lube_console','Gear_case_lower'),('Control_cabinet','Lube_console'),('Silencer','AC_channel_head'),
+             ('Terminal_box','Motor_foot'),('IC1','IC2'),('IC3','AC'),('IC2','S2_volute'),('IC3','S3_volute'),('Silencer','Check_valve'),('Control_cabinet','Terminal_box')],.02)
+    check_electrics_inboard(b,('Control_cabinet','HMI_screen','Cabinet_','Terminal_'),('Trench_cover',))
+    print('COMPRESSOR_G4 bull %.0f rpm PD %.2f m (pitch-line %.0f m/s); pinions A %.0f rpm, B %.0f rpm; stage ratio %.3f x4 = %.1f; stages (tip m/s, head coeff, out C) %s; shaft %.0f kW, electrical %.0f kW, FAD %.0f m3/min at 10 bar g, %.2f kW per m3/min; isothermal efficiency %.0f%%; pipe min gap %.3f m'%(
+        g['MOTOR_RPM'],g['BULL_PD'],plv,speeds['A'],speeds['B'],ratio,ratio**4,stages,shaft,elec,g['FAD'],elec/g['FAD'],100*iso/elec,worst))
+
+def compressor_g4(b):
+    PIPES.clear()
+    g4_base_drive(b); ends=g4_gear_case_stages(b); g4_filter_house(b); noz=g4_coolers(b); runs=g4_air(b,ends,noz); g4_water_services(b)
+    recolor(b,[t+'_volute' for t in G4['STAGE']],stainless,only=blue)
+    recolor(b,('',),cable_black,only=dark)
+    bpy.context.view_layer.update(); check_g4(b,ends,noz,runs)
+    drop(b,medium=('Cowl_grille','Frame_band','Breather','Cabinet_handle','Cabinet_seam','Supply_valve_handwheel','Isolating_valve_handwheel','Air_outlet_bore',
+                   'Header_post','Pressure_transmitter','Check_valve_cover','Silencer_inlet','Dock_post','IC1_drain','IC2_drain','IC3_drain','AC_drain'),
+         far_=('Motor_foot','Guard_foot','Skid_cross','Hood_cheek','Filter_leg','IC1_saddle','IC2_saddle','IC3_saddle','AC_saddle','Header_stand','Oil_','Silencer_leg',
+               'Outlet_post','Discharge_post','Blowoff_actuator','IGV_actuator','Terminal_pedestal','Relief_valve','Supply_valve','Cabinet_status_strip','IC1_water','IC2_water','IC3_water','AC_water',
+               'S1_bearing_housing','S2_bearing_housing','S3_bearing_housing','S4_bearing_housing','Split_flange','Bull_end_cover','Filter_outlet_flange'))
+    report_tris(b)
+
+BUILD={'compressor_g1':compressor_g1,'compressor_g2':compressor_g2,'compressor_g3':compressor_g3,'compressor_g4':compressor_g4}
+MARKERS={'compressor_g1':{'Beam_pivot':(G1['XC'],G1['YP'],0),'Blast_valve_wheel':(3.15,1.60,0)},
+         'compressor_g2':{'Stop_valve_wheel':(3.62,1.42,G2['ZR']),'Computer_console':(-2.91,1.48,2.05),'Supply_valve_wheel':(.84,.98,2.60)},
+         'compressor_g3':{'Stack_light':(-2.75,2.20,2.42),'Isolator_handle':(-2.22,1.36,2.62),'Blowoff_silencer_top':(2.90,4.17,.60)},
+         'compressor_g4':{'HMI':(-2.90,1.45,2.19),'Bull_gear_case':(-.90,2.40,0),'Blowoff_silencer_top':(3.60,4.47,1.30)}}
 export_candidate(BUILD[SPEC['id']],{**port_markers(),**MARKERS[SPEC['id']]})

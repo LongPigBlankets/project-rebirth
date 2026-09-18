@@ -1,0 +1,327 @@
+{
+  "family": "process_chambers",
+  "builder": "process_chamber_family_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/steelworks",
+  "source_dir": "art_source/steelworks",
+  "candidates": [
+    {
+      "id": "process_chamber_g2",
+      "name": "Process Chamber G2",
+      "ladder": "G2: the next credible open reaction vessel after the installed G1 steel-shell chamber.",
+      "footprint": [
+        5,
+        5
+      ],
+      "height_max": 7.0,
+      "budget": {
+        "near": 18000,
+        "medium": 9000,
+        "far": 5000,
+        "surfaces": 16
+      },
+      "ports": [
+        {
+          "id": "iron",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "bulk",
+          "height": 0.8
+        },
+        {
+          "id": "heat",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "carbon",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "carbon",
+          "height": 1.2
+        },
+        {
+          "id": "air",
+          "offset": [
+            4,
+            2
+          ],
+          "direction": "east",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05
+        },
+        {
+          "id": "molten",
+          "offset": [
+            2,
+            4
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "molten_steel",
+          "height": 0.8
+        }
+      ],
+      "moving_groups": [
+        "Tilt",
+        "PourStream"
+      ],
+      "lineup": [
+        {
+          "kind": "carbon_feeder",
+          "offset": [
+            1,
+            -3
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "casting_mould",
+          "offset": [
+            1,
+            5
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 3,
+      "category": "metallurgy",
+      "notes": "Owner request 2026-09-17 (overnight). Drop-in rung: same 5x5 footprint and ports as the installed process_chamber (iron N bulk 0.8, heat W 1.05, carbon N 1.2, air E 1.05, molten S 0.8). The Burner G2-G4 redesign delivers heat through a large square outlet (about 1.0-1.2 m), so the heat inlet should accept a square duct from G2 up. Built 2026-09-17 as a tilting basic open-hearth furnace (TL3): see .asset-image/batches/modules-1/process_chamber_g2/design.md. Static export; future tilt animation: every mesh named Tilt_* in the .blend turns about the x axis through (0, 2.40, 0), range -10 deg (north, slagging) to +20 deg (south, pouring); builder asserts clearance at those angles. The heat inlet is a 1.10 m square refractory throat with a bolted frame on the west edge. r1 (v12): tilt drive moved to the south face (two body-mounted rack sectors, pitch radius 2.0 m, meshing fixed pinions at 60 deg south of bottom dead centre, x +-1.65); the heat throat is a steel-cased projecting collar with a dark bolted face frame, same 1.10 m opening and port. Owner 2026-09-17 composition pass: hearth body enlarged (6.0 x 4.4 m, roof 4.17 m), tap spout lip pours into a launder head directly below it (builder asserts), carbon port is a riveted iron hopper and chute into a carbon charging box (no pneumatic line); tilt range -10..+20 deg. Owner 2026-09-17 animation-ready: rest pose upright; moving groups Tilt (pivot 0, 2.40, 0; service range -10..+20 deg) and PourStream (glowing tap stream at the pouring angle, hidden at rest)."
+    },
+    {
+      "id": "process_chamber_g3",
+      "name": "Ultra High Temperature Process Chamber G3",
+      "ladder": "G3: first Ultra High Temperature rung (owner ladder: Process Chamber -> Ultra High Temperature Process Chamber).",
+      "footprint": [
+        5,
+        5
+      ],
+      "height_max": 7.5,
+      "budget": {
+        "near": 22000,
+        "medium": 11000,
+        "far": 5500,
+        "surfaces": 16
+      },
+      "ports": [
+        {
+          "id": "iron",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "bulk",
+          "height": 0.8
+        },
+        {
+          "id": "heat",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "carbon",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "carbon",
+          "height": 1.2
+        },
+        {
+          "id": "air",
+          "offset": [
+            4,
+            2
+          ],
+          "direction": "east",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05
+        },
+        {
+          "id": "molten",
+          "offset": [
+            2,
+            4
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "molten_steel",
+          "height": 0.8
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            1,
+            4
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65
+        }
+      ],
+      "moving_groups": [
+        "Tilt",
+        "PourStream"
+      ],
+      "lineup": [
+        {
+          "kind": "carbon_feeder",
+          "offset": [
+            1,
+            -3
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "casting_mould",
+          "offset": [
+            1,
+            5
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 4,
+      "category": "metallurgy",
+      "notes": "Owner request 2026-09-17 (overnight). Drop-in rung: same 5x5 footprint and ports as the installed process_chamber (iron N bulk 0.8, heat W 1.05, carbon N 1.2, air E 1.05, molten S 0.8). The Burner G2-G4 redesign delivers heat through a large square outlet (about 1.0-1.2 m), so the heat inlet should accept a square duct from G2 up. Built 2026-09-17 as a top-blown oxygen converter (LD/BOF type, TL4): see process_chamber_g3/design.md. The air port is used as the oxygen supply to the lance. Static export; future tilt animation: Tilt_* meshes turn about the x axis through (0, 2.75, 0). Owner 2026-09-17: coolant_in S[1,4] liquid 0.65 feeds the hood cooling risers. Owner 2026-09-17 composition pass: converter scaled 1.25x, upright at rest; taphole lip pours into the launder head (builder asserts); tilt clearance asserted over -110..+110 deg; carbon port is a steel hopper with slide gate and screw into the elevator boot (no pneumatic line). Owner 2026-09-17 animation-ready: rest pose upright; moving groups Tilt (pivot 0, 2.75, 0; service range -110..+110 deg, tapping angle in build.log G3_TAPPING_POSE) and PourStream (tap stream at the tapping angle)."
+    },
+    {
+      "id": "process_chamber_g4",
+      "name": "Ultra High Temperature Process Chamber G4",
+      "ladder": "G4: top Ultra High Temperature rung.",
+      "footprint": [
+        5,
+        5
+      ],
+      "height_max": 7.5,
+      "budget": {
+        "near": 24000,
+        "medium": 12000,
+        "far": 6500,
+        "surfaces": 20
+      },
+      "ports": [
+        {
+          "id": "iron",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "bulk",
+          "height": 0.8
+        },
+        {
+          "id": "heat",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05
+        },
+        {
+          "id": "carbon",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "carbon",
+          "height": 1.2
+        },
+        {
+          "id": "air",
+          "offset": [
+            4,
+            2
+          ],
+          "direction": "east",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05
+        },
+        {
+          "id": "molten",
+          "offset": [
+            2,
+            4
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "molten_steel",
+          "height": 0.8
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            3,
+            4
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65
+        }
+      ],
+      "moving_groups": [
+        "Tilt",
+        "CoverLift",
+        "PourStream"
+      ],
+      "lineup": [
+        {
+          "kind": "carbon_feeder",
+          "offset": [
+            1,
+            -3
+          ],
+          "turns": 0
+        },
+        {
+          "kind": "casting_mould",
+          "offset": [
+            1,
+            5
+          ],
+          "turns": 0
+        }
+      ],
+      "tech_level": 5,
+      "category": "metallurgy",
+      "notes": "Owner request 2026-09-17 (overnight). Drop-in rung: same 5x5 footprint and ports as the installed process_chamber (iron N bulk 0.8, heat W 1.05, carbon N 1.2, air E 1.05, molten S 0.8). The Burner G2-G4 redesign delivers heat through a large square outlet (about 1.0-1.2 m), so the heat inlet should accept a square duct from G2 up. Built 2026-09-17 as a sealed AOD-VCR refining converter (TL5): see process_chamber_g4/design.md. The air port carries the process gas (O2 with Ar/N2 dilution) to the rotary union and side tuyeres. Static export; future tilt animation: Tilt_* meshes turn about the x axis through (0, 2.45, 0), +-180 deg clearance asserted from the tapping pose; the sealed cover is shown lifted clear while the vessel stands in its tapping pose. Owner 2026-09-17: coolant_in S[3,4] liquid 0.65 feeds the water-cooled cover. Open: a separate inert_gas_in (argon). r1 (v5): smaller darker filter module with blue ribs and stainless doors. Owner 2026-09-17 composition pass: upright at rest with the cover seated; taphole lip pours into the covered launder (builder asserts); carbon port is an enclosed stainless hopper with rotary valve and screw into the charge hopper (no pneumatic line). Tilt pivot for animation: x axis through (0, 2.45, 0), rest pose = tapping angle in build.log G4_TAPPING_POSE. Owner 2026-09-17 animation-ready: rest pose upright with the cover seated; moving groups Tilt (pivot 0, 2.45, 0; +-180 deg), CoverLift (cover, clamp ring, lift rods and lugs, cover nozzles and instruments; lifts 0.30 m before any tilt, asserted) and PourStream (tap stream at the tapping angle in build.log G4_TAPPING_POSE). Sliding sleeves cover the fume, heat and additions nozzles."
+    }
+  ]
+}
