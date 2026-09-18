@@ -89,11 +89,11 @@
   },
   "pivots": {},
   "near": {
-    "triangles": 6608,
+    "triangles": 6644,
     "fitting_triangles": 1472,
     "surfaces": 8,
     "groups": {
-      "Static": 6608
+      "Static": 6644
     },
     "bounds": {
       "min": [
@@ -109,11 +109,11 @@
     }
   },
   "medium": {
-    "triangles": 4088,
+    "triangles": 4124,
     "fitting_triangles": 1008,
     "surfaces": 8,
     "groups": {
-      "Static": 4088
+      "Static": 4124
     },
     "bounds": {
       "min": [
@@ -129,11 +129,11 @@
     }
   },
   "far": {
-    "triangles": 2208,
+    "triangles": 2244,
     "fitting_triangles": 332,
     "surfaces": 8,
     "groups": {
-      "Static": 2208
+      "Static": 2244
     },
     "bounds": {
       "min": [
@@ -167,10 +167,10 @@
           "accent.cabinet_grey": 0.0185,
           "accent.cable_black": 0.0162,
           "accent.signal_red": 0.016,
-          "base.iron": 0.5182,
+          "base.iron": 0.6311,
           "base.masonry": 0.0301,
           "emissive": 0.0006,
-          "paint": 0.3906,
+          "paint": 0.2778,
           "port_band": 0.0099
         }
       },
@@ -180,10 +180,10 @@
         "shares": {
           "accent.cabinet_grey": 0.0092,
           "accent.cable_black": 0.015,
-          "base.iron": 0.5273,
+          "base.iron": 0.7074,
           "base.masonry": 0.0337,
           "emissive": 0.0088,
-          "paint": 0.3641,
+          "paint": 0.1839,
           "port_band": 0.0419
         }
       },
@@ -194,22 +194,22 @@
           "accent.cabinet_grey": 0.0158,
           "accent.cable_black": 0.0164,
           "accent.signal_red": 0.0097,
-          "base.iron": 0.5104,
+          "base.iron": 0.6224,
           "base.masonry": 0.0264,
           "emissive": 0.0004,
-          "paint": 0.409,
+          "paint": 0.297,
           "port_band": 0.0118
         }
       }
     },
     "summary": {
-      "paint": 0.3773,
+      "paint": 0.2308,
       "accent": 0.0374,
       "signal_red": 0.008,
       "port_band": 0.0259,
       "emissive": 0.0047,
       "unknown": 0.0,
-      "strategy_paint": 0.409,
+      "strategy_paint": 0.297,
       "strategy_accent": 0.0419,
       "dominant_accents": []
     },
