@@ -102,8 +102,16 @@ def validate_brief(brief, ctx, siblings):
         problems += port_problems(brief, ctx)
     allowed = {name for name, row in ctx["materials"].items() if row["tech_levels"][0] <= level <= row["tech_levels"][1]}
     used = set()
-    if len(brief["components"]) < 5:
-        problems.append("fewer than five components: a builder cannot work from that")
+    count = len(brief["components"])
+    # Owner, 2026-09-19: 2-10 components is the working range; 10-15 only by exception, and only where a higher
+    # technology level or grade genuinely earns the extra parts. A long list is a sign of a module doing too much.
+    if count < 2:
+        problems.append("fewer than two components: a builder cannot work from that")
+    elif count > 15:
+        problems.append("%d components: over the hard limit of 15; split the module or merge parts into assemblies" % count)
+    elif count > 10 and int(brief["tech_level"]) < 4 and int(brief["grade"] or 1) < 3:
+        problems.append("%d components at TL%d G%s: over 10 is an exception for higher technology levels or grades only"
+                        % (count, level, brief["grade"]))
     for component in brief["components"]:
         for key in ("name", "function", "form", "materials", "place"):
             if not component.get(key):

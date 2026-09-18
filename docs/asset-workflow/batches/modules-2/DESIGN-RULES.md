@@ -62,6 +62,10 @@ contracts to dock with, the ladder registry, goods), `example-brief.json` (the s
   far-zoom cue and, later, the roof cut-out of an enclosure.
 - **Moving parts** are named groups with a pivot, even though nothing animates yet: what turns, slides or tilts, and
   how idle, running and blocked differ (a glow, a flow, a lamp, a stopped wheel).
+- **Component count: 2–10.** A brief names the parts a builder places, not every bolt. Ten is the working ceiling;
+  **10–15 is an exception** that a higher technology level or grade has to earn (a TL5 cell with a robot loader,
+  gowning lobby and filter wall), never a TL2 or TL3 rung. Group small fittings into the assembly they belong to: a
+  valve train, a gauge board, a pipe run with its supports are each **one** component, described in its `form`.
 - Budgets: about 8–16 thousand triangles near for a 3×3 to 4×3 module, up to 24 thousand for 5×5; ten surfaces
   (materials) at most, sixteen for a module with several moving groups.
 
@@ -105,7 +109,7 @@ See `example-brief.json`. Every field is required; use `[]` or `""` where there 
 | `efficiency_story` | Why this rung makes more from less than the rung below, in physical terms the model can show |
 | `footprint`, `height_max`, `ports` | The contract. Each port: `id`, `offset`, `direction`, `kind` (`in`, `out`, `two_way`), `transport_class`, `height`, `carries` (goods by catalogue id from `context.json` → `goods`; write `new:<id>` for a good the catalogue lacks) |
 | `hero`, `tall_element` | One sentence each: what, how big, where |
-| `components` | 8–16 entries. `name`; `function`; `form` (shape and rough size in metres); `materials` (kit names from `context.json`); `place` (compass position and height, e.g. "centre, base at 0.4 m, top 4.2 m"); optional `connects_to` |
+| `components` | **2–10 entries** (see below).  `name`; `function`; `form` (shape and rough size in metres); `materials` (kit names from `context.json`); `place` (compass position and height, e.g. "centre, base at 0.4 m, top 4.2 m"); optional `connects_to` |
 | `circuits` | One line per path, port to port through named components. Every port appears |
 | `paint` | `painted`: which components carry `blue`; `plain`: what stays unpainted; `none_reason` if nothing is painted |
 | `accents` | Each accent and the part it sits on |

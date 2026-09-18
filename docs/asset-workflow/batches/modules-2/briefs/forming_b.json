@@ -1,0 +1,133 @@
+{
+  "family": "forming_b",
+  "modules": [
+    {
+      "id": "additive_works_g1",
+      "name": "Additive Works G1 · Press and sinter",
+      "family": "forming_b",
+      "ladder": "additive_works",
+      "grade": 1,
+      "tech_level": 4,
+      "industry": "manufacturing",
+      "kind": "module",
+      "role": "Makes near-net-shape parts straight from metal powder instead of cutting them out of stock: kegs of powder come in on the west conveyor, pressed and sintered parts leave on the east conveyor. It is the parallel route to the Press and Machine Tool line, not an upgrade of it, and it is what lets a settlement make small complex shapes (gear blanks, bushes, filter bodies, pole pieces) without a die-forging chain.",
+      "real_world": "A post-war powder-metallurgy shop of about 1950-1975: a mechanical compacting press feeding a continuous mesh-belt sintering furnace with an endothermic-gas atmosphere and a water-jacketed cooling zone, with a sizing press on the outfeed. References: ASM Handbook Volume 7, Powder Metal Technologies and Applications, press-and-sinter practice; Hoeganaes iron-powder design handbook (compaction pressure, green strength, sizing allowance); Abbott Furnace continuous mesh-belt sintering lines and the Gasbarre / Cincinnati mechanical compacting presses of the same period.",
+      "efficiency_story": "This is the bottom rung, so its story is against cutting metal rather than against a rung below: a machined bush throws away more than half its bar as swarf, while a pressed and sintered bush turns about 95 % of the powder that enters into the part and needs only a sizing squeeze afterwards. The model shows why it is cheap and why it is limited: one die, one stroke, one shape at a time, and a furnace that must be held hot whether it is full or not, which is the energy cost the ladder never escapes.",
+      "footprint": [4, 3],
+      "height_max": 5.6,
+      "ports": [
+        {"id": "feedstock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["new:metal_powder"]},
+        {"id": "parts_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "moving_parts"]}
+      ],
+      "hero": "The continuous mesh-belt sintering furnace: an insulated muffle 5.6 m long, 1.2 m wide and 1.4 m deep lying east-west across the middle of the pad with its belt line at 1.0 m, top casing at 2.4 m, its burn-off entry hood and three element boxes turned to the south-west camera.",
+      "tall_element": "The burn-off vent stack over the furnace entry hood: a 0.4 m riser with a flared cowl climbing the north face of the furnace to 5.6 m, the only thing on this rung that breaks 4 m.",
+      "components": [
+        {"name": "Machine plinth", "function": "carries the press and the furnace on separate grouted pads so press shock does not reach the furnace", "form": "concrete slab 7.6 x 5.6 x 0.3 m with two raised pads, a 0.15 m kerb and a drained gutter on the south side", "materials": ["concrete"], "place": "whole footprint less a 0.2 m margin, top at 0.3 m"},
+        {"name": "Powder intake and blender", "function": "takes powder kegs off the west conveyor, doses lubricant and feeds the press hopper by gravity", "form": "keg tipping cradle at 0.8 m, twin conical blender 1.2 m diameter x 1.6 m on three load cells, a 0.25 m drop pipe to the press hopper, a 0.4 m lubricant pot with a screw doser", "materials": ["stainless", "iron"], "place": "north-west corner, blender 1.4-3.4 m", "connects_to": ["feedstock_in", "Compacting press"]},
+        {"name": "Compacting press", "function": "squeezes powder into a green compact, one stroke per part; the loudest thing on the module", "form": "250 tonne mechanical press, C-frame 2.4 m wide x 1.6 m deep x 3.6 m tall, 1.6 m flywheel on the north side, ram stroke 0.15 m, die table at 1.0 m, painted crown 2.4 x 1.6 x 0.9 m", "materials": ["iron", "blue"], "place": "west third, centred on tile [1,1], 0.3-3.6 m", "connects_to": ["Powder intake and blender", "Die set and part picker"]},
+        {"name": "Die set and part picker", "function": "forms the compact and lifts it off the lower punch without breaking it", "form": "die bolster 0.6 x 0.6 m with a 0.35 m die, lower punch on a cam-driven table, a two-axis picker on a 1.4 m linear rail with a vacuum cup head", "materials": ["iron", "stainless"], "place": "in the press throat at 1.0 m; picker rail runs east from the press to the transfer belt", "connects_to": ["Compacting press", "Green-part transfer belt"]},
+        {"name": "Green-part transfer belt", "function": "carries fragile green compacts from the press to the furnace mouth without tipping them", "form": "flat mesh belt 0.5 m wide x 2.2 m long at 1.0 m, with side guides and a spacing gate", "materials": ["iron"], "place": "between the press and the furnace entry, on the centre line", "connects_to": ["Die set and part picker", "Sintering furnace"]},
+        {"name": "Sintering furnace", "function": "the hero: burns off the lubricant, then holds the compacts at about 1120 C under a reducing atmosphere until the powder particles bond", "form": "insulated muffle 5.6 x 1.2 x 1.4 m with a ceramic inner muffle, three zone boxes with element covers on top, a curtained entry hood 1.0 x 1.0 m, casing top at 2.4 m", "materials": ["refractory", "Lagging", "iron", "blue"], "place": "centre and east, long axis east-west on the centre line, 0.3-2.4 m", "connects_to": ["Green-part transfer belt", "Atmosphere generator", "Water-jacketed cooling zone"]},
+        {"name": "Atmosphere generator", "function": "cracks fuel gas over a catalyst to make the reducing endothermic gas the furnace runs on, so the module needs no gas port", "form": "retort generator 1.0 m diameter x 1.6 m with a lagged catalyst tube, a finned gas cooler 0.8 m, a dew-point pot and a small flow board with three rotameters at 1.4 m", "materials": ["iron", "Lagging"], "place": "north side against the furnace, 0.3-2.6 m", "connects_to": ["Sintering furnace", "Burn-off vent stack"]},
+        {"name": "Burn-off vent stack", "function": "the tall element: burns the lubricant vapour and surplus atmosphere gas at the entry hood and takes the products away above head height", "form": "0.4 m riser from the entry hood with two guy brackets and a flared cowl at 5.6 m, a ring pilot and a low flame curtain across the 1.0 m belt mouth", "materials": ["iron", "ember"], "place": "north face of the furnace at the entry end, 2.4-5.6 m", "connects_to": ["Sintering furnace"]},
+        {"name": "Water-jacketed cooling zone", "function": "brings the sintered parts back under 100 C still under atmosphere so they do not oxidise on the way out", "form": "jacketed section 2.2 m long x 1.0 m square on the furnace exit, a 0.6 m header tank on top, a sight-flow glass and a thermometer pocket at 1.3 m", "materials": ["iron", "Water"], "place": "east end of the furnace, 0.8-2.0 m", "connects_to": ["Sintering furnace", "Sizing press"]},
+        {"name": "Sizing press", "function": "a light second squeeze that puts the sintered part back on size after it shrank in the furnace", "form": "40 tonne open-front press 1.4 x 1.2 x 2.2 m with a hand-loaded nest at 1.0 m and a chute to the outfeed", "materials": ["iron"], "place": "south-east, beside the furnace exit, 0.3-2.5 m", "connects_to": ["Water-jacketed cooling zone", "Outfeed roller conveyor"]},
+        {"name": "Outfeed roller conveyor", "function": "takes finished parts in totes to the east port", "form": "gravity roller bed 0.6 m wide x 2.4 m at 0.8 m with a stop bar and a full-tote backstop", "materials": ["iron", "port_band"], "place": "east third on the centre line, ending at the middle of the east edge", "connects_to": ["Sizing press", "parts_out"]},
+        {"name": "Control cabinet and guarding", "function": "the one place an operator stands; carries the level cue and guards the flywheel and the press throat", "form": "grey cabinet 0.9 x 0.6 x 2.0 m with a three-tier stack light at 3.0 m, a black cable on a 0.15 m tray to the press motor and the furnace element boxes, a yellow mesh guard 2.2 x 2.0 m over the flywheel and two yellow light-curtain posts 1.4 m at the die opening", "materials": ["cabinet_grey", "cable_black", "safety_yellow", "beacon_amber"], "place": "south-west, facing the south-west camera; cable tray runs east along the north edge at 2.8 m", "connects_to": ["Compacting press", "Sintering furnace"]}
+      ],
+      "circuits": [
+        "feedstock_in (west, 0.8 m palletized) -> keg tipping cradle -> Powder intake and blender -> drop pipe -> Compacting press hopper -> Die set and part picker -> Green-part transfer belt -> Sintering furnace -> Water-jacketed cooling zone -> Sizing press -> Outfeed roller conveyor -> parts_out (east, 0.8 m palletized). One straight west-to-east line, so a Conveyor docks on each side without a turn.",
+        "Fuel gas tapped inboard (no port) -> Atmosphere generator catalyst tube -> gas cooler -> flow board -> Sintering furnace muffle; surplus and lubricant vapour leave at the entry hood -> flame curtain -> Burn-off vent stack. Nothing crosses the module edge, which is why this rung has no gas port."
+      ],
+      "paint": {"painted": "the press crown and the furnace top casing with its three element-box covers, both above 2.0 m and both in the south-west view; about 14 % of what the cameras see", "plain": "plinth, press frame, blender, atmosphere generator, cooling zone, sizing press, conveyors and stack stay concrete, stainless and plain iron"},
+      "accents": [
+        "safety_yellow: the mesh guard over the press flywheel and the two light-curtain posts at the die opening (TL4 cue, on the only fast-moving machine, and more than 1 m clear of both ports)",
+        "cable_black: the cable tray from the control cabinet to the press motor and the furnace element boxes",
+        "beacon_amber: the three-tier stack light on the control cabinet",
+        "ember: the pilot ring and flame curtain at the furnace entry hood"
+      ],
+      "moving_groups": [
+        {"name": "Flywheel", "pivot": "flywheel shaft on the north face of the press at 2.6 m", "motion": "turns continuously while the press is running"},
+        {"name": "Ram", "pivot": "crown slideway, vertical axis over the die", "motion": "strokes 0.15 m down and back about once a second, in phase with the flywheel"},
+        {"name": "Picker", "pivot": "carriage on the 1.4 m linear rail east of the die", "motion": "shuttles east with a compact each stroke and returns"},
+        {"name": "FurnaceBelt", "pivot": "drive drum at the furnace exit", "motion": "mesh belt creeps east at walking pace, visible through the entry hood and the exit curtain"}
+      ],
+      "state_cues": {"idle": "flywheel and ram stopped at top of stroke, belt still, pilot ring alight but no flame curtain, stack light steady amber, no dust in the blender sight glass", "running": "flywheel turning, ram stroking, picker shuttling, belt creeping east, a bright flame curtain across the entry hood and a heat shimmer over the furnace casing, stack light green", "blocked": "outfeed rollers full of totes against the stop bar, picker parked over the die, belt stopped with parts standing in the cooling zone, stack light red"},
+      "differs_from_previous": [],
+      "capital_components": ["frame", "motor", "moving_parts", "piping", "tool", "vessel", "insulation", "lighting"],
+      "open_questions": [
+        "Is metal powder one good, or graded the way the catalogue's feedstock gate implies (G1 coarse milled, G2 and up spherical gas-atomised)? The brief assumes one good named new:metal_powder and lets the recipe carry the grade.",
+        "Unfused and spilled powder is real loss in this ladder. Should it leave as a recovered good on a second port, or just be a yield number? This rung assumes a yield number and shows no waste port.",
+        "Press-and-sinter is the honest bottom of an additive ladder but it is not printing. If the owner wants the ladder to read as printing from the first rung, swap G1 to lost-wax pattern printing (a wax printer plus an investment shell line) and the hero becomes a shell autoclave instead of a sintering furnace."
+      ]
+    },
+    {
+      "id": "additive_works_g2",
+      "name": "Additive Works G2 · Wire-arc deposition",
+      "family": "forming_b",
+      "ladder": "additive_works",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "manufacturing",
+      "kind": "module",
+      "role": "Builds large parts up bead by bead from welding wire instead of pressing them from powder: wire drums and a substrate plate come in on the west conveyor, a deposited near-net shape leaves on the east conveyor for a Machine Tool to finish. This is the rung that makes one-piece heavy shapes a Press cannot reach - valve bodies, pressure-vessel nozzles, propeller and impeller blanks - at a size no powder bed will ever hold.",
+      "real_world": "The shape-welding practice used for heavy pressure-vessel parts about 1975-1990: a column-and-boom manipulator carrying a tandem gas-metal-arc head over a driven turning-roller bed, depositing a component in continuous layers with interpass temperature control. References: Babcock and Thyssen shape welding of pressure-vessel components (Ruhrort, 1970s-80s); the ESAB column-and-boom manipulator and turning-roll catalogue of the same period; Cranfield University's wire-arc additive manufacture work, which is this process re-named.",
+      "efficiency_story": "G1 is limited by its die: one shape, one press tonnage, parts you can hold in a hand. Wire-arc has no die and no chamber, so the part size is set only by how far the boom reaches, and it deposits several kilograms an hour where a powder press makes grams per stroke. It pays for that with distortion and a rough surface, so the model shows the two things that buy the accuracy back: a turning bed that keeps every bead in the flat position, and interpass temperature control so the part does not walk as it grows.",
+      "footprint": [4, 3],
+      "height_max": 7.0,
+      "ports": [
+        {"id": "feedstock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["wire", "sheet"]},
+        {"id": "parts_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "moving_parts"]},
+        {"id": "shield_gas_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 1.05, "carries": ["air_gas", "carbon_dioxide"]}
+      ],
+      "hero": "The column-and-boom manipulator: a 4.4 m box column on a 3.0 m rail carriage carrying a 3.2 m cantilever boom with the tandem welding head on its nose, standing on the north-west quarter and reaching south-east over the turning bed so both cameras see the boom across the module.",
+      "tall_element": "The column top with its cable festoon mast and the extraction arm's parked elbow, topping out at 7.0 m - 1.4 m above G1's stack and read as a vertical instead of a horizontal.",
+      "components": [
+        {"name": "Plinth and machine rails", "function": "carries the column carriage and holds the turning bed rigid against the arc forces", "form": "concrete slab 7.6 x 5.6 x 0.35 m with two 3.0 m ground rails set 1.2 m apart and four grouted anchor blocks under the roller bed", "materials": ["concrete", "iron"], "place": "whole footprint less a 0.2 m margin; rails run east-west along the north third"},
+        {"name": "Column and traverse carriage", "function": "the hero's vertical: carries the boom up and down and rolls the whole machine east-west along the part", "form": "box column 0.7 x 0.7 m section x 4.4 m on a four-wheel carriage 1.6 x 1.4 m, rack-and-pinion lift with a counterweight in the column, painted upper section above 2.6 m", "materials": ["iron", "blue"], "place": "north-west quarter, base at 0.35 m, top at 4.8 m", "connects_to": ["Plinth and machine rails", "Boom and welding head"]},
+        {"name": "Boom and welding head", "function": "reaches the torch over the part and holds it to the bead line", "form": "3.2 m cantilever boom 0.45 m square with a telescoping nose, a tandem gas-metal-arc torch head 0.5 m with twin contact tips, a mechanical seam follower on a spring arm and a fixed pyrometer beside it", "materials": ["iron", "ArcGlow"], "place": "from the column at 3.4 m, pointing south-east over the turning bed", "connects_to": ["Column and traverse carriage", "Wire feed and drum stand", "Shielding-gas board"]},
+        {"name": "Turning roller bed", "function": "rotates the part so every bead is laid in the flat position, which is the whole reason the surface is usable", "form": "two driven roller pairs 0.5 m diameter on a 2.4 m bed at 0.9 m, a geared drive box with a worm reducer on the east roller, a sliding tailstock with a face plate 0.8 m", "materials": ["iron", "blue"], "place": "centre-south, long axis east-west, 0.35-1.4 m", "connects_to": ["Boom and welding head", "Substrate table and infeed"]},
+        {"name": "Wire feed and drum stand", "function": "holds two 300 kg wire drums and pushes wire up the conduit to the torch", "form": "twin drum stand 1.4 x 0.8 m with drums 0.6 m diameter x 0.9 m, two four-roll feeders on a bracket at 2.2 m, a 0.05 m conduit festooned along the boom", "materials": ["iron", "copper"], "place": "west side against the column base, 0.35-3.0 m", "connects_to": ["feedstock_in", "Boom and welding head"]},
+        {"name": "Shielding-gas board", "function": "takes shield gas from the north port and meters it to the two torch tips", "form": "0.08 m header from the port with two regulators, two rotameters and a solenoid, on a 0.9 x 0.7 m board at 1.3 m, then a 0.02 m hose pair up the column and along the boom, banded where it crosses the column", "materials": ["iron", "AirBand"], "place": "north edge inboard of the port, board facing north", "connects_to": ["shield_gas_in", "Boom and welding head"]},
+        {"name": "Welding screen bay", "function": "keeps the arc flash off the rest of the site; open at the top, so it is a screen and not a shed", "form": "three folding screen walls 2.6 m tall of 0.05 m framed tinted panels, 4.0 m on the south, 2.6 m on the east and west, on castors with floor clips", "materials": ["iron", "dark"], "place": "around the turning bed on the south, east and west, top edge at 2.6 m, open above"},
+        {"name": "Fume extraction arm and cartridge unit", "function": "pulls welding fume off the arc and returns filtered air to the bay, so the module needs no exhaust port", "form": "0.3 m articulated arm 3.5 m long with a hood, into a cartridge filter cabinet 1.2 x 0.8 x 2.4 m with four cartridges, a reverse-pulse air receiver 0.4 m and a dust drawer at 0.3 m", "materials": ["iron", "cabinet_grey"], "place": "north-east, cabinet against the north edge; arm elbow parks at 5.6 m on the column", "connects_to": ["Boom and welding head"]},
+        {"name": "Substrate table and infeed", "function": "takes substrate plates and wire drums off the west conveyor and puts a plate on the bed face plate", "form": "roller bed 0.6 m wide x 2.0 m at 0.8 m with a stop bar, a 1.2 m plate turntable and a manual jib 2.0 m with a chain block", "materials": ["iron", "port_band"], "place": "from the middle of the west edge east to the turning bed", "connects_to": ["feedstock_in", "Turning roller bed"]},
+        {"name": "Outfeed roller conveyor and part cart", "function": "takes the deposited blank east once it has cooled enough to handle", "form": "roller bed 0.6 m wide x 2.2 m at 0.8 m with a stop bar, and a low cart nest 1.2 x 0.8 m beside it", "materials": ["iron", "port_band"], "place": "east third on the centre line, ending at the middle of the east edge", "connects_to": ["Turning roller bed", "parts_out"]},
+        {"name": "Power source rack", "function": "three inverter welding sources, one per torch tip plus a spare, and the drive controls", "form": "open rack 1.4 x 0.8 x 1.8 m holding three 0.6 x 0.4 x 0.5 m sources, with heavy black welding cables on a festoon up the column and a water cooler 0.5 m below", "materials": ["cabinet_grey", "cable_black"], "place": "south-west corner, facing south-west", "connects_to": ["Boom and welding head", "Column and traverse carriage"]},
+        {"name": "Operator pulpit and guarding", "function": "where the welder watches the bead and stops the machine; carries the level cue at the carriage line", "form": "raised step platform 1.4 x 1.0 m at 0.6 m with a plain rail, a pendant on a coiled lead, yellow buffer blocks at both rail ends and a yellow 0.15 m bumper rail 3.4 m along the carriage path, a two-tier stack light at 2.4 m", "materials": ["iron", "safety_yellow", "beacon_amber"], "place": "south-west of the column, facing the turning bed; bumper rail on the south side of the track", "connects_to": ["Column and traverse carriage"]}
+      ],
+      "circuits": [
+        "feedstock_in (west, 0.8 m palletized) -> Substrate table and infeed -> plate turntable -> jib -> Turning roller bed face plate; wire drums off the same conveyor go to the Wire feed and drum stand -> conduit -> Boom and welding head. Docks the same Conveyor line as G1 with no change.",
+        "shield_gas_in (north, 1.05 m gas) -> Shielding-gas board regulators and rotameters -> hose pair up the Column and along the Boom -> tandem torch tips. Meets a Gas Storage or Separator gas_out at 1.05 m on the north.",
+        "Turning roller bed (deposited blank) -> manual jib -> Outfeed roller conveyor and part cart -> parts_out (east, 0.8 m palletized). Welding fume leaves the arc through the Fume extraction arm and cartridge unit and returns to the bay as filtered air, so no exhaust crosses the edge."
+      ],
+      "paint": {"painted": "the upper section of the column above 2.6 m and the two drive-end covers of the turning roller bed; the column reads orange from every camera and is the module's far-zoom identity; about 12 % of the visible area", "plain": "carriage, boom, screen bay, drum stand, gas board, filter cabinet, conveyors and pulpit stay plain iron and grey"},
+      "accents": [
+        "safety_yellow: the two carriage buffer blocks and the 3.4 m bumper rail along the carriage track (TL4 cue, on the one thing that moves across the floor; both ports are more than 1 m clear)",
+        "cable_black: the welding cable festoon from the power source rack up the column to the head",
+        "AirBand: the colour band on the shield-gas hose pair where it crosses the column",
+        "ArcGlow: the arc at the torch tips",
+        "beacon_amber: the two-tier stack light on the pulpit"
+      ],
+      "moving_groups": [
+        {"name": "ColumnCarriage", "pivot": "four-wheel carriage on the ground rails, travelling east-west", "motion": "creeps along the rails at a few millimetres a second while a layer is laid, then steps back for the next pass"},
+        {"name": "BoomLift", "pivot": "rack-and-pinion on the column face", "motion": "raises the boom one bead height after each full layer"},
+        {"name": "Positioner", "pivot": "east roller axis on the turning bed", "motion": "rolls the part slowly under the torch, one turn per layer"},
+        {"name": "WireDrums", "pivot": "two drum spindles on the stand", "motion": "unwind slowly while welding"},
+        {"name": "ExtractArm", "pivot": "elbow at 5.6 m on the column", "motion": "hood swings to follow the arc while running and folds back against the column when idle"}
+      ],
+      "state_cues": {"idle": "boom parked high on the column, extraction hood folded back, rollers still, no arc, stack light amber, screens folded open on the south", "running": "arc lit at the torch with a hard blue-white glow and a spatter trail, part turning under it, carriage creeping, wire drums unwinding, extraction hood over the arc, screens closed, stack light green", "blocked": "arc out with the part left part-built on the bed, outfeed rollers full against the stop bar, carriage stopped mid-track, stack light red"},
+      "differs_from_previous": [
+        "hero changes from a 5.6 m horizontal sintering muffle to a 4.4 m vertical column with a 3.2 m cantilever boom: the silhouette turns from a long low box into an L, and height_max rises 5.6 m to 7.0 m",
+        "accent count rises from four to five and changes character: the flame curtain and furnace pilot go, the arc glow, the welding festoon and the gas colour band arrive",
+        "the whole heat source moves from a held-hot furnace to a travelling arc, so the painted element moves from a horizontal casing top to a vertical column - the two rungs are never confused at far zoom even though both are TL4"
+      ],
+      "capital_components": ["frame", "motor", "moving_parts", "piping", "wire", "electrical_components", "filter_media"],
+      "contract_delta": {"added": ["shield_gas_in"], "reason": "From G2 up every rung melts metal in the open or in a chamber and must run under a protective atmosphere, so the ladder gains a gas port at 1.05 m on the north edge. G1 does not have it because a press-and-sinter line makes its own endothermic gas on the skid, which is how those lines were actually built. G3 and G4 inherit this contract unchanged."},
+      "open_questions": [
+        "Shield gas is argon or an argon-CO2 mix. The brief carries air_gas and carbon_dioxide on one port; if the owner wants the mix to be a distinct good (welding gas), the port should carry that instead and the Separator ladder needs a recipe for it.",
+        "A wire-arc blank always needs machining afterwards. Should the module output be the finished good, or a new:near_net_blank that only a Machine Tool can turn into parts? The second is more honest and gives the Machine Tool ladder something to do."
+      ]
+    }
+  ]
+}

@@ -33,7 +33,9 @@ Output file: `docs/asset-workflow/batches/modules-2/briefs/<group>.json`
 
 Requirements, all enforced by the validator or by the later build:
 
-- Every field in the rules table. 8–16 components per brief, each with real dimensions in metres and a compass place.
+- Every field in the rules table. **2–10 components** per brief, each with real dimensions in metres and a compass
+  place; 10–15 only where a higher technology level or grade earns it, never at TL2 or TL3. Group small fittings into
+  the assembly they belong to (a valve train, a gauge board, a pipe run with its supports are each one component).
 - Every port traced in a `circuits` line. Where a brief has no ports, write one circuit line saying how goods or
   people reach it.
 - Materials only from `context.json` → `materials`, and only those allowed at that brief's technology level.
