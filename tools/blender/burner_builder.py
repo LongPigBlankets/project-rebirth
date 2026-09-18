@@ -312,9 +312,19 @@ def oct_ring(x,grow=0.0):
     hw,hh,c=CHW+grow,CHH+grow,CCH+grow*.414
     return [(x,CYC+y,z) for z,y in ((-hw+c,-hh),(hw-c,-hh),(hw,-hh+c),(hw,hh-c),(hw-c,hh),(-hw+c,hh),(-hw,hh-c),(-hw,-hh+c))]
 
-def chamber(b,x0,casing,trim,hoops):
-    """Refractory-lined steel casing as an octagonal prism on two skids; the east sole plate slides."""
-    loft(b,'Combustion_chamber_casing',[oct_ring(x0),oct_ring(CX1)],casing)
+def oct_half(x,upper):
+    """The octagonal section split at the waist (owner, 2026-09-18: two-tone casing)."""
+    hw,hh,c=CHW,CHH,CCH
+    pts=((hw,0),(hw,hh-c),(hw-c,hh),(-hw+c,hh),(-hw,hh-c),(-hw,0)) if upper else ((-hw+c,-hh),(hw-c,-hh),(hw,-hh+c),(hw,0),(-hw,0),(-hw,-hh+c))
+    return [(x,CYC+y,z) for z,y in pts]
+
+def chamber(b,x0,casing,trim,hoops,upper=None):
+    """Refractory-lined steel casing as an octagonal prism on two skids; the east sole plate slides.
+    Two-tone: the industry paint below the waist, a plain dark or grey plate above it, so the paint marks
+    the module without covering it (paint share 8-25 %)."""
+    loft(b,'Combustion_chamber_casing',[oct_half(x0,False),oct_half(CX1,False)],casing)
+    loft(b,'Combustion_chamber_upper_casing',[oct_half(x0,True),oct_half(CX1,True)],upper or trim)
+    for z in (-1,1): box(b,'Chamber_waist_rail',x0,CX1,CYC-.035,CYC+.035,z*CHW-(.0 if z>0 else .03),z*CHW+(.03 if z>0 else .0),trim)
     # The end frames close the casing as plates standing 12 mm proud of it. Flush with the casing's own end caps
     # they z-fought, and the paint and the trim showed through each other on the outlet end.
     loft(b,'Chamber_end_frame',[oct_ring(x0-.012,.05),oct_ring(x0+.08,.05)],trim)
@@ -607,7 +617,7 @@ def burner_g4(b):
     # Fuel gas skid on the x 0 run, stainless small bore.
     rx=-2.30
     gas_main(b,.045,stainless,rx,-1.90)
-    box(b,'Fuel_skid_base',-.28,.28,0,.08,-2.88,-1.80,cabinet_grey)
+    box(b,'Fuel_skid_base',-.28,.28,0,.08,-2.88,-1.80,blue)
     skid_valve(b,'Fuel_ball_valve',(0,.45,-2.72),'z',.045)
     b.cyl('Fuel_filter',(0,.24,-2.48),.08,.30,stainless,n=lod_pick(b,12,8,6))
     revolve(b,'Fuel_regulator_dome',(0,.52,-2.26),'y',[(0,.14),(.05,.14),(.12,.06),(.15,.02)],stainless,n=lod_pick(b,12,8,6))
@@ -625,7 +635,7 @@ def burner_g4(b):
     # Oxygen: stainless small bore through the glass-guarded skid, then flow skid on the x -1.30 run.
     ox=-1.30
     rpipe(b,'Oxygen_line',[port_back('oxygen_in'),(-2,HY,-2.35),(ox,HY,-2.35),(ox,HY,-.26)],.04,stainless,bend=.16)
-    box(b,'Oxygen_skid_base',-2.60,-1.45,0,.12,-2.75,-1.95,cabinet_grey)
+    box(b,'Oxygen_skid_base',-2.60,-1.45,0,.12,-2.75,-1.95,blue)
     skid_valve(b,'O2_ball_valve',(-2,HY,-2.72),'z',.04)
     b.cyl('O2_filter',(-2,.80,-2.52),.08,.34,stainless,n=lod_pick(b,12,8,6))
     revolve(b,'O2_regulator_dome',(-1.72,HY+.03,-2.35),'y',[(0,.13),(.05,.13),(.11,.06),(.14,.02)],stainless,n=lod_pick(b,12,8,6))
@@ -651,7 +661,7 @@ def burner_g4(b):
     box(b,'Skid_glass_west',gx0-.006,gx0+.006,.20,gy-.08,gz0+.03,gz1-.03,glass)
     box(b,'Skid_LED_strip',gx0+.05,gx1-.05,gy-.12,gy-.09,gz1+.01,gz1+.025,led_teal)
     # Closed-loop burner cooling skid at the south-west: dry cooler, pump, expansion tank; hoses to the jacket.
-    box(b,'Cooling_skid_base',-2.75,-1.20,0,.12,1.35,2.55,cabinet_grey)
+    box(b,'Cooling_skid_base',-2.75,-1.20,0,.12,1.35,2.55,blue)
     box(b,'Dry_cooler',-2.70,-1.95,.12,1.05,1.40,2.50,cabinet_grey,bevel=.01)
     annulus(b,'Fan_shroud',(-2.32,1.08,1.95),'y',.30,.35,.06,stainless,n=lod_pick(b,20,14,8))
     b.cyl('Fan_guard',(-2.32,1.06,1.95),.30,.02,cabinet_grey,n=lod_pick(b,16,10,8))
