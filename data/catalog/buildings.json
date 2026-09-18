@@ -427,23 +427,73 @@
   {
     "id": "burner_g2",
     "industry": "metallurgy",
+    "ladder": "burner",
+    "grade": 2,
+    "tech_level": 3,
+    "footprint": [
+      3,
+      3
+    ],
+    "ports": [
+      {
+        "id": "fuel_in",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
+      },
+      {
+        "id": "air_in",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "air",
+        "height": 1.05
+      },
+      {
+        "id": "heat_out",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "heat",
+        "height": 1.05
+      },
+      {
+        "id": "exhaust_out",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "exhaust",
+        "height": 3.2
+      }
+    ],
     "name": "Burner G2",
-    "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g2.glb",
     "color": "6e7b8c",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"brick": 15, "iron": 15, "parts": 5},
+    "construction_cost": {
+      "brick": 15,
+      "iron": 15,
+      "parts": 5
+    },
     "construction_hours": 48,
     "research": "steelmaking",
-    "description": "Forced-draught gas burner: a steel-cased octagonal refractory chamber fired along its axis from a windbox and air register, with a gas train carrying a governor, a safety shut-off valve and ratio control, plus an explosion relief door. Forced draught and ratio control burn hotter and cleaner than Burner G1. North: fuel gas in at 45 cm, combustion air in at 1.05 m, flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 15 Iron and 5 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
-    "ports": [
-      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
-      {"id": "air_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
-      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
-      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
-    ]
+    "description": "Forced-draught gas burner: a steel-cased octagonal refractory chamber fired along its axis from a windbox and air register, with a gas train carrying a governor, a safety shut-off valve and ratio control, plus an explosion relief door. Forced draught and ratio control burn hotter and cleaner than Burner G1. North: fuel gas in at 45 cm, combustion air in at 1.05 m, flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 15 Iron and 5 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented."
   },
   {
     "id": "burner_g3",
