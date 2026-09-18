@@ -368,22 +368,61 @@
   {
     "id": "burner_g1",
     "industry": "metallurgy",
+    "ladder": "burner",
+    "grade": 1,
+    "tech_level": 2,
+    "footprint": [
+      3,
+      3
+    ],
+    "ports": [
+      {
+        "id": "fuel_in",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
+      },
+      {
+        "id": "air_in",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "air",
+        "height": 1.05
+      },
+      {
+        "id": "heat_out",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "heat",
+        "height": 1.05
+      }
+    ],
     "name": "Burner G1",
-    "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g1.glb",
     "color": "8a5a3e",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"brick": 20, "iron": 5},
+    "construction_cost": {
+      "brick": 20,
+      "iron": 5
+    },
     "construction_hours": 48,
     "research": "basic_furnace",
-    "description": "Brick-set gas burner furnace: a sprung firebrick arch on cast-iron buckstays, an atmospheric burner in a fireclay quarl with a brass air register, and a square firebrick outlet that sends hot gas east to a Process Chamber. North: fuel gas in at 45 cm. South: combustion air in. Gas firing leaves no ash and can be regulated continuously, unlike the hand-fired Heat Source. Provisional cost: 20 Brick and 5 Iron. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
-    "ports": [
-      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
-      {"id": "air_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "air", "height": 1.05},
-      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05}
-    ]
+    "description": "Brick-set gas burner furnace: a sprung firebrick arch on cast-iron buckstays, an atmospheric burner in a fireclay quarl with a brass air register, and a square firebrick outlet that sends hot gas east to a Process Chamber. North: fuel gas in at 45 cm. South: combustion air in. Gas firing leaves no ash and can be regulated continuously, unlike the hand-fired Heat Source. Provisional cost: 20 Brick and 5 Iron. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented."
   },
   {
     "id": "burner_g2",
