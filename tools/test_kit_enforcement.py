@@ -56,7 +56,7 @@ class KitEnforcementTests(unittest.TestCase):
         self.assertEqual(metrics['style']['problems'], [])
         self.assertEqual(metrics['style']['materials']['Power_Iron'], 'Shared_Iron')
         self.assertIn('cable_black', metrics['style']['accents'])
-        self.assertEqual(metrics['port_fittings']['exhaust_out'], {'node': 'PortFitting_exhaust_out_out', 'class': 'exhaust', 'kind': 'out', 'fitting': 'duct_flange_soot', 'own_body': False})
+        self.assertEqual(metrics['port_fittings']['exhaust_out'], {'node': 'PortFitting_exhaust_out_out', 'class': 'exhaust', 'kind': 'out', 'fitting': 'duct_flange_soot', 'own_body': False, 'own_body_width': None})
         self.assertTrue(metrics['port_fittings']['heat_out']['own_body'])
         self.assertLessEqual(metrics['near']['surfaces'], metrics['budget']['surfaces'])
 

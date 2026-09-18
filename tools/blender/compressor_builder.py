@@ -140,11 +140,7 @@ def recolor(b,prefixes,m,only=None):
 
 def pipe_outlet(b,name,r,m=None,bolts=8):
     """Round flanged compressed-air outlet on the east edge at the air port: flange face on x = HALF_X."""
-    m=m or iron; t=.05
-    b.cyl(name+'_flange',(HALF_X-t/2,H,0),r*1.9,t,m,axis='x',n=lod_pick(b,20,14,10))
-    b.cyl(name+'_mating_flange',(HALF_X-t-.03,H,0),r*1.9,.06,m,axis='x',n=lod_pick(b,20,14,10))
-    b.cyl(name+'_bore',(HALF_X-.004,H,0),r*.80,.008,dark,axis='x',n=lod_pick(b,16,10,8))
-    if near(b): bolt_circle(b,name+'_bolt',(HALF_X-t-.02,H,0),'x',r*1.55,bolts,max(.014,r*.14),.13,m)
+    return   # the kit fits the port: spigot, flange, class band and chevrons; the run ends at port_back('air_out')
 
 def edge_collar(b,name,m=None,inner=.40):
     """Standard air-class duct collar (0.90 x 0.70) on the east edge, as the furnace and chamber inlets."""
@@ -226,7 +222,7 @@ def g1_base(b):
 
 def g1_drive(b):
     g=G1
-    b.cyl('Half_coupling',(-3.90,H,0),.21,.20,iron,axis='x',n=lod_pick(b,20,12,8))
+    # The kit fits the mechanical port with the class half coupling; the shaft simply reaches it.
     b.cyl('Coupling_hub',(-3.73,H,0),.13,.14,iron,axis='x',n=lod_pick(b,16,10,8))
     if near(b):
         for i in range(6):
@@ -324,7 +320,7 @@ def g1_receiver(b,boxes):
     RB=.125
     b.cyl('Receiver_outlet_nozzle',(2.70,yr,zc-rr-.04),RB+.02,.10,iron,axis='z',n=lod_pick(b,14,10,8))
     flange(b,'Receiver_outlet_flange',(2.70,yr,zc-rr-.10),'z',RB*1.7,.05,8 if near(b) else 0)
-    rpipe(b,'Blast_main',[(2.70,yr,zc-rr+.02),(2.70,yr,0),(HALF_X-.08,yr,0)],RB)
+    rpipe(b,'Blast_main',[(2.70,yr,zc-rr+.02),(2.70,yr,0),(port_back('air_out')[0],yr,0)],RB)
     lean_valve(b,'Blast_valve',(3.15,yr,0),'x',.10,'y',.30,.20)
     flange(b,'Main_joint',(3.40,yr,0),'x',RB*1.7,.06,8 if near(b) else 0)
     pipe_outlet(b,'Air_outlet',RB,iron)
@@ -368,7 +364,7 @@ def compressor_g1(b):
     PIPES.clear()
     g1_base(b); pin=g1_drive(b); beta,north,south,cross=g1_beam(b,pin); boxes=g1_cylinder(b); g1_receiver(b,boxes)
     bpy.context.view_layer.update(); check_g1(b,pin,beta,north,south,cross,boxes)
-    clear(b,[('Receiver_outlet_flange','Main_pier_coping'),('Main_joint','Outlet_pier_coping'),('Air_outlet_mating_flange','Outlet_pier_coping'),]+[('Blast_valve_flange','Main_joint')]*(not far(b)),.01)
+    clear(b,[('Receiver_outlet_flange','Main_pier_coping'),('Main_joint','Outlet_pier_coping'),]+[('Blast_valve_flange','Main_joint')]*(not far(b)),.01)
     drop(b,medium=('Bearing_oil_cup','Pedestal_oil_cup','Nameplate','Coupling_bolt','Safety_weight','Receiver_drain'),
          far_=('Rod_strap','Plummer_cap','Pier_coping','Slide_bar','Guide_foot','Drain_cock','Manhole','Blast_gauge','Top_valve_cover','Bottom_valve_cover','Cylinder_plinth'))
     report_tris(b)
@@ -588,7 +584,7 @@ def g2_air(b):
     b.cyl('Drain_cock',(g['XR'],.22,g['ZR']),.04,.06,iron,n=8)
     # Discharge: 150 mm main from the receiver top, stop valve, non-return valve, flanged outlet on the east edge.
     R150=.084
-    out=[(g['XR'],top_y-.01,g['ZR']),(g['XR'],3.30,g['ZR']),(3.40,3.30,g['ZR']),(3.40,H,g['ZR']),(3.40,H,0.0),(HALF_X-.08,H,0.0)]
+    out=[(g['XR'],top_y-.01,g['ZR']),(g['XR'],3.30,g['ZR']),(3.40,3.30,g['ZR']),(3.40,H,g['ZR']),(3.40,H,0.0),(port_back('air_out')[0],H,0.0)]
     rpipe(b,'Discharge',out,R150)
     lean_valve(b,'Stop_valve',(3.40,1.50,g['ZR']),'y',.07,'x',.22,.16)
     b.cyl('Check_valve_body',(3.72,H,0),.14,.26,iron,axis='x',n=lod_pick(b,14,10,8))
@@ -860,7 +856,7 @@ def g3_air(b,ends):
     b.cyl('Receiver_auto_drain',(xrv,.25,zrv),.08,.12,iron,n=lod_pick(b,10,8,6))
     # 200 mm plant-air main: receiver side outlet, isolating valve, flanged outlet on the east edge.
     R200=.11
-    rpipe(b,'Receiver_outlet',[(xrv,1.05,zrv+rrv),(xrv,1.05,0),(HALF_X-.08,1.05,0)],R200,iron)
+    rpipe(b,'Receiver_outlet',[(xrv,1.05,zrv+rrv),(xrv,1.05,0),(port_back('air_out')[0],1.05,0)],R200,iron)
     lean_valve(b,'Isolating_valve',(3.60,1.05,0),'x',.09,'y',.30,.18)
     pipe_outlet(b,'Air_outlet',R200,iron,bolts=12)
     column(b,'Outlet_post',3.20,.0,0,H-R200,size=.08,m=iron,base=False)
@@ -1050,7 +1046,7 @@ def g4_gear_case_stages(b):
     if not far(b):
         box(b,'Inspection_cover',x0+.20,x1-.20,2.40,2.44,-.35,.35,iron)
         b.cyl('Breather',(x0+.25,2.50,.25),.04,.12,stainless,n=8)
-        box(b,'Nameplate',x0+.20,x1-.20,.70,.95,-1.065,-1.05,brass)
+        box(b,'Nameplate',x0+.20,x1-.20,.70,.95,-1.065,-1.05,stainless)
     for tag,st in g['STAGE'].items():
         xs,py,pz,xe=g4_stage(tag); f=st['face']; face_x=x0 if f<0 else x1
         b.cyl(tag+'_bearing_housing',((face_x+xs)/2,py,pz),st['R0']*.55,abs(face_x-xs),iron,axis='x',n=lod_pick(b,16,10,8))
@@ -1092,7 +1088,7 @@ def g4_coolers(b):
         for yy,dz in ((.60,-.12),(.85,.12)): b.cyl(tag+'_water_nozzle',(xc0-.14,yy,zc+dz),.05,.06,stainless,axis='x',n=8)
         if not far(b):
             s=-1 if tag in ('IC1','IC3') else 1
-            b.cyl(tag+'_drain_cock',(1.50,y-r-.04,zc),.035,.08,brass,n=8)
+            b.cyl(tag+'_drain_cock',(1.50,y-r-.04,zc),.035,.08,stainless,n=8)
             small(b,tag+'_drain',[(1.50,y-r-.08,zc),(1.50,.23,zc),(1.50,.23,zc+s*.34)],.02,stainless)
             box(b,tag+'_floor_drain',1.42,1.58,.15,.20,zc+s*.34-.06,zc+s*.34+.06,iron)
     return noz
@@ -1108,12 +1104,12 @@ def g4_air(b,ends,noz):
     runs['S3_to_IC3']=([e3,(xs3,2.60,e3[2]),(noz['IC3'][0][0],2.60,e3[2]),(noz['IC3'][0][0],2.60,g['CZ']['IC3']),noz['IC3'][0]],.11)
     runs['IC3_to_S4']=([noz['IC3'][1],(.80,y3,g['CZ']['IC3']),(-2.00,y3,g['CZ']['IC3']),(-2.00,y3,z3),(xe4,y3,z3)],.10)
     runs['S4_to_AC']=([e4,(xs4,3.20,e4[2]),(xs4,3.20,g['CZ']['AC']),(noz['AC'][0][0],3.20,g['CZ']['AC']),noz['AC'][0]],.09)
-    runs['AC_outlet']=([noz['AC'][1],(2.20,1.50,g['CZ']['AC']),(3.00,1.50,g['CZ']['AC']),(3.00,1.50,0),(3.00,H,0),(HALF_X-.08,H,0)],.10)
+    runs['AC_outlet']=([noz['AC'][1],(2.20,1.50,g['CZ']['AC']),(3.00,1.50,g['CZ']['AC']),(3.00,1.50,0),(3.00,H,0),(port_back('air_out')[0],H,0)],.10)
     for name,(pts,r) in runs.items(): rpipe(b,name,pts,r,stainless)
     for tag,run,r in (('S2','IC1_to_S2',.15),('S3','IC2_to_S3',.12),('S4','IC3_to_S4',.10)):
         p_=runs[run][0][-1]; b.cyl(tag+'_eye_flange',(p_[0],p_[1],p_[2]),r+.05,.04,stainless,axis='x',n=lod_pick(b,16,12,8))
     # Discharge: relief valve, check valve, blow-off (anti-surge) branch to the silencer, isolating valve, flanged outlet.
-    b.cyl('Relief_valve',(2.60,1.71,g['CZ']['AC']),.05,.22,brass,n=lod_pick(b,10,8,6))
+    b.cyl('Relief_valve',(2.60,1.71,g['CZ']['AC']),.05,.22,stainless,n=lod_pick(b,10,8,6))
     b.cyl('Check_valve',(3.00,1.50,.70),.15,.26,stainless,axis='z',n=lod_pick(b,14,10,8))
     box(b,'Check_valve_cover',2.90,3.10,1.62,1.70,.60,.80,stainless)
     rpipe(b,'Blowoff_branch',[(3.00,1.50,1.30),(3.00,2.40,1.30),(3.36,2.40,1.30)],.08,stainless)
@@ -1160,8 +1156,7 @@ def g4_water_services(b):
     if not far(b):
         box(b,'Cabinet_seam',-2.905,-2.895,.25,2.15,2.17,2.18,iron)
         for x in (-3.30,-2.50): box(b,'Cabinet_handle',x-.01,x+.01,1.00,1.20,2.17,2.20,stainless)
-    recolor(b,('Isolating_valve_bonnet','Supply_valve_bonnet'),brass)
-    recolor(b,('Isolating_valve_handwheel','Supply_valve_handwheel'),safety_yellow)
+    # Both valves stand beside their ports, where safety yellow is not allowed; brass is a TL2-TL3 accent, not TL5.
 
 def g4_samples(pts,step=.05):
     res=[]

@@ -113,11 +113,13 @@ func check_style(c:Dictionary,model:Node3D,used:Dictionary) -> void:
 	var level:=int(c.get("tech_level",0))
 	# Materials against the technology-level row.
 	var accents:={}
+	var waived_materials:=[]
+	for waiver in c.get("material_waivers",[]): waived_materials.append(str(waiver.material))
 	for material_name in used:
 		var token:=str(used[material_name])
 		style(not token.is_empty(),strict,"%s material %s is a style token"%[id,material_name])
 		if token.is_empty(): continue
-		style(Tokens.allowed_at(token,level),strict,"%s %s (%s) is allowed at TL%d"%[id,material_name,token,level])
+		style(Tokens.allowed_at(token,level) or token in waived_materials,strict,"%s %s (%s) is allowed at TL%d"%[id,material_name,token,level])
 		if not Tokens.accent_id(token).is_empty(): accents[Tokens.accent_id(token)]=true
 	var waived:=[]
 	for waiver in c.get("accent_waivers",[]): waived.append(str(waiver.accent))
@@ -140,10 +142,11 @@ func check_style(c:Dictionary,model:Node3D,used:Dictionary) -> void:
 	style(not summary.is_empty(),strict,"%s metrics carry a coverage measurement"%id)
 	if summary.is_empty(): return
 	var row:=Tokens.tech_level(level); var rules:=Tokens.section("coverage")
+	var overrides:Dictionary=c.get("coverage_overrides",{})
 	for key in ["paint","accent"]:
-		var limits:Array=row.get(key+"_share",[0,1])
+		var limits:Array=overrides.get(key+"_share",row.get(key+"_share",[0,1]))
 		style(float(summary[key])>=float(limits[0])-1e-6 and float(summary[key])<=float(limits[1])+1e-6,strict,"%s %s share %.1f %% inside %.0f-%.0f %% for TL%d"%[id,key,float(summary[key])*100,float(limits[0])*100,float(limits[1])*100,level])
-	var red_cap:=float(rules.signal_red_max_pressure_vessel if c.get("pressure_vessel",false) else rules.signal_red_max)
+	var red_cap:=float(overrides.get("signal_red_max",rules.signal_red_max_pressure_vessel if c.get("pressure_vessel",false) else rules.signal_red_max))
 	style(float(summary.signal_red)<=red_cap,strict,"%s signal red %.1f %% under its cap"%[id,float(summary.signal_red)*100])
 	var visible:=false
 	for port in c.ports: visible=visible or str(Tokens.port(str(port.transport_class)).get("fitting",""))!="none_inboard_box"

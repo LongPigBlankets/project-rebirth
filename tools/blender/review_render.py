@@ -308,7 +308,9 @@ def coverage():
             near_shares[k] = near_shares.get(k, 0) + v / 2
     # An accent that dominates the model (the copper retort) is its base material, not an accent.
     dominant = {k for k, v in near_shares.items() if k.startswith('accent.') and v > rules['accent_dominant_share']}
-    is_accent = lambda k: k.startswith('accent.') and k not in dominant
+    # A declared red pressure vessel is judged by its own cap, not as an accent.
+    vessel_red = {'accent.signal_red'} if spec and spec.get('pressure_vessel') else set()
+    is_accent = lambda k: k.startswith('accent.') and k not in dominant and k not in vessel_red
     summary = {'paint': mean(lambda k: k == 'paint'), 'accent': mean(is_accent), 'signal_red': mean(lambda k: k == 'accent.signal_red'),
                'port_band': mean(lambda k: k == 'port_band'), 'emissive': mean(lambda k: k == 'emissive'), 'unknown': mean(lambda k: k == 'unknown'),
                'strategy_paint': mean(lambda k: k == 'paint', ('strategy',)), 'strategy_accent': mean(is_accent, ('strategy',)),
@@ -319,19 +321,26 @@ def coverage():
         problems.append('No candidate spec for %s, so no ranges were checked' % candidate)
     else:
         level = TOKENS.tech_levels[str(spec['tech_level'])]
-        for key, low_high in (('paint', level['paint_share']), ('accent', level['accent_share'])):
+        # coverage_overrides in the spec replace a range or a cap for one candidate, with a reason (an owner-approved exception).
+        overrides = spec.get('coverage_overrides', {})
+        summary['overrides'] = {k: v for k, v in overrides.items() if k != 'reason'}
+        for key, low_high in (('paint', overrides.get('paint_share', level['paint_share'])), ('accent', overrides.get('accent_share', level['accent_share']))):
             if not low_high[0] - 1e-9 <= summary[key] <= low_high[1] + 1e-9:
                 problems.append('%s share %.1f %% is outside %.0f-%.0f %% for TL%s' % (key, summary[key] * 100, low_high[0] * 100, low_high[1] * 100, spec['tech_level']))
-        red_cap = rules['signal_red_max_pressure_vessel'] if spec.get('pressure_vessel') else rules['signal_red_max']
+        red_cap = overrides.get('signal_red_max', rules['signal_red_max_pressure_vessel'] if spec.get('pressure_vessel') else rules['signal_red_max'])
         if summary['signal_red'] > red_cap:
             problems.append('signal red covers %.1f %%, above the %.0f %% cap' % (summary['signal_red'] * 100, red_cap * 100))
         visible_ports = [port for port in spec['ports'] if TOKENS.ports[port['transport_class']]['fitting'] != 'none_inboard_box']
-        reference = rules.get('port_band_reference', {'ports': 3, 'tiles': 9})
-        tiles = spec['footprint'][0] * spec['footprint'][1]
-        band_min = rules['port_band_min_selected'] * min(1.0, (len(visible_ports) / reference['ports']) * (reference['tiles'] / tiles))
+        # Expected band share from the fittings themselves; a model fails when less than half of it shows.
+        metrics_file = Path(args.metrics) if args.metrics else first.with_name(candidate + '_metrics.json')
+        fitted = json.loads(metrics_file.read_text()).get('port_fittings', {}) if metrics_file.is_file() else {}
+        area = sum(TOKENS.band_area(port, fitted.get(port['id'], {}).get('own_body_width')) for port in visible_ports)
+        expected = rules['port_band_view_factor'] * area / (spec['footprint'][0] * spec['footprint'][1] * 4.0)
+        band_min = expected * rules['port_band_visible_fraction']
+        summary['port_band_expected'] = round(expected, 4)
         summary['port_band_min'] = round(band_min, 4)
         if visible_ports and summary['port_band'] < band_min:
-            problems.append('port bands cover %.2f %%, under the %.2f %% minimum for %d ports on %d tiles' % (summary['port_band'] * 100, band_min * 100, len(visible_ports), tiles))
+            problems.append('port bands cover %.2f %%: less than half of the %.2f %% their fittings should present, so some are hidden' % (summary['port_band'] * 100, expected * 100))
         if summary['unknown'] > 0:
             problems.append('%.1f %% of the model uses materials that are not in style_tokens.json' % (summary['unknown'] * 100))
     problems += ['%s carries a colour that is not its token colour' % name for name in MISCOLOURED]

@@ -351,6 +351,7 @@ _FITTING_SUFFIX={'in':'in','out':'out','two_way':'two','utility':'two'}
 _ROUND_FITTINGS=('flange','flange_lagged','flange_pair','duct_flange','duct_flange_soot','penstock_thimble','half_coupling')
 PORT_FITTINGS={}   # lod -> {port id: fitting node name}
 OWN_BODY_PORTS=set()   # ports whose builder models the fitting body itself
+OWN_BODY_WIDTHS={}     # and, for launders, hoppers and roller tables, the width of that body
 
 def port_position(port):
     """Godot position of a spec port's marker: middle of its edge tile, on the footprint edge."""
@@ -523,7 +524,7 @@ def port_fitting(b,port,own_body=False,width=None,band_u=0.0):
     else:
         raise AssertionError('No port_fitting() archetype for fitting %r (class %s)'%(style,port['transport_class']))
     done[port['id']]=f.name
-    if own_body: OWN_BODY_PORTS.add(port['id'])
+    if own_body: OWN_BODY_PORTS.add(port['id']); OWN_BODY_WIDTHS[port['id']]=width
     return f.name
 
 # ---------------------------------------------------------------- contract and export
@@ -590,7 +591,7 @@ def _check_style(materials):
                 problems.append('Material %s (%s) has %s %s, the token says %s'%(name,token,key,[round(v,3) for v in values],wanted))
     waived=[w['accent'] for w in SPEC.get('accent_waivers',[])]
     if TECH_LEVEL is None: problems.append('The spec has no tech_level, so its materials cannot be checked')
-    else: problems+=TOKENS.material_problems(tokens_used,TECH_LEVEL,waived,FAMILY['family'])
+    else: problems+=TOKENS.material_problems(tokens_used,TECH_LEVEL,waived,FAMILY['family'],[w['material'] for w in SPEC.get('material_waivers',[])])
     return tokens_used,problems
 
 def _check_fittings(b,objects):
@@ -713,7 +714,7 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
              'style':{'tech_level':TECH_LEVEL,'industry':INDUSTRY,'enforcement':'strict' if STRICT else 'report',
                       'materials':{n:(m.get('token') or TOKENS.token_for_name(n) or '') for n,m in sorted(used.items())},
                       'accents':sorted({TOKENS.accent_id(t) for t in tokens_used if TOKENS.accent_id(t)}),'problems':style_problems},
-             'port_fittings':{p['id']:{'node':fitting_name(p),'class':p['transport_class'],'kind':p['kind'],'fitting':TOKENS.ports[p['transport_class']]['fitting'],'own_body':p['id'] in OWN_BODY_PORTS} for p in SPEC['ports']},
+             'port_fittings':{p['id']:{'node':fitting_name(p),'class':p['transport_class'],'kind':p['kind'],'fitting':TOKENS.ports[p['transport_class']]['fitting'],'own_body':p['id'] in OWN_BODY_PORTS,'own_body_width':OWN_BODY_WIDTHS.get(p['id'])} for p in SPEC['ports']},
              'budget':budget,'markers':{k:[round(c,4) for c in v] for k,v in markers.items()},'pivots':{k:[round(c,4) for c in v] for k,v in pivots.items() if k in roots},**report}
     Path(a.output,name+'_metrics.json').write_text(json.dumps(metrics,indent=2))
     print('CANDIDATE_ASSET_COMPLETE',name,json.dumps({lod:{'triangles':report[lod]['triangles'],'surfaces':report[lod]['surfaces']} for lod in ['near','medium','far']}))

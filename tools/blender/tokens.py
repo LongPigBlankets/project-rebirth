@@ -10,6 +10,7 @@ scripts/style_tokens.gd.
     T.material_problems(['Accent_Brass'], 4)   # -> ['Accent_Brass is not allowed at TL4 (TL2-TL3)']
 """
 import json
+import math
 from pathlib import Path
 
 TOKEN_PATH = 'data/catalog/style_tokens.json'
@@ -81,8 +82,10 @@ class Tokens:
         low, high = self.material(token).get('tech_levels', [1, 5])
         return low <= int(tech_level) <= high
 
-    def material_problems(self, used_tokens, tech_level, waived_accents=(), family=None):
-        """Rule breaks for a set of material tokens at a technology level, as readable strings."""
+    def material_problems(self, used_tokens, tech_level, waived_accents=(), family=None, waived_materials=()):
+        """Rule breaks for a set of material tokens at a technology level, as readable strings.
+
+        waived_materials: tokens the spec may use outside their technology levels (material_waivers, with a reason)."""
         problems = []
         if str(tech_level) not in self.tech_levels:
             return ['Unknown tech_level %r' % (tech_level,)]
@@ -92,7 +95,7 @@ class Tokens:
             scope = entry.get('families')
             if scope and family and family not in scope:
                 problems.append('%s belongs to %s, not to the %s family' % (token, ' and '.join(scope), family))
-            if not self.allowed_at(token, tech_level):
+            if not self.allowed_at(token, tech_level) and token not in waived_materials:
                 low, high = entry.get('tech_levels', [1, 5])
                 problems.append('%s is not allowed at TL%s (TL%d-TL%d)' % (token, tech_level, low, high))
             if self.accent_id(token):
@@ -112,6 +115,29 @@ class Tokens:
         if not any(abs(float(port.get('height', -1)) - h) < 1e-6 for h in heights):
             return ['port %s: height %s is not a %s tier %s' % (port.get('id'), port.get('height'), cls, heights)]
         return []
+
+    def band_area(self, port, own_body_width=None):
+        """Square metres of class band a port's fitting presents, mirroring candidate_kit.port_fitting()."""
+        cls = self.ports[port['transport_class']]
+        style = cls['fitting']
+        band_w = self.port_fitting['band_width_m']
+        if style == 'none_inboard_box':
+            return 0.0
+        if own_body_width and style in ('chute_mouth', 'roller_end', 'launder'):
+            return own_body_width * band_w
+        if 'radius_m' in cls:
+            r = cls['radius_m']
+            band_r = r + max(.04, r * .25) + .045
+            return math.pi * (band_r ** 2 - (r * .6) ** 2)
+        if style == 'square_throat':
+            a = cls['aperture_m']
+            return (a + 2 * band_w) ** 2 - a ** 2
+        if style == 'chute_mouth':
+            a = cls['aperture_m']
+            return (a + .03) * (band_w if port['kind'] == 'out' else max(.30, a))
+        if style == 'roller_end':
+            return cls['width_m'] * (.314 if port['kind'] == 'out' else .05)
+        return (cls.get('width_m', .4) + .12) * band_w   # launder
 
     def port_color_linear(self, cls):
         return hex_to_linear(self.ports[cls]['color'])
