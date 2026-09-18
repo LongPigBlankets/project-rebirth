@@ -326,8 +326,12 @@ def coverage():
         if summary['signal_red'] > red_cap:
             problems.append('signal red covers %.1f %%, above the %.0f %% cap' % (summary['signal_red'] * 100, red_cap * 100))
         visible_ports = [port for port in spec['ports'] if TOKENS.ports[port['transport_class']]['fitting'] != 'none_inboard_box']
-        if visible_ports and summary['port_band'] < rules['port_band_min_selected']:
-            problems.append('port bands cover %.2f %%, under the %.1f %% minimum' % (summary['port_band'] * 100, rules['port_band_min_selected'] * 100))
+        reference = rules.get('port_band_reference', {'ports': 3, 'tiles': 9})
+        tiles = spec['footprint'][0] * spec['footprint'][1]
+        band_min = rules['port_band_min_selected'] * min(1.0, (len(visible_ports) / reference['ports']) * (reference['tiles'] / tiles))
+        summary['port_band_min'] = round(band_min, 4)
+        if visible_ports and summary['port_band'] < band_min:
+            problems.append('port bands cover %.2f %%, under the %.2f %% minimum for %d ports on %d tiles' % (summary['port_band'] * 100, band_min * 100, len(visible_ports), tiles))
         if summary['unknown'] > 0:
             problems.append('%.1f %% of the model uses materials that are not in style_tokens.json' % (summary['unknown'] * 100))
     problems += ['%s carries a colour that is not its token colour' % name for name in MISCOLOURED]

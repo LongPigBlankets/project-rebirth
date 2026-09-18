@@ -388,15 +388,25 @@ class _PortFrame:
         faces=[tuple(range(k)),tuple(range(2*k-1,k-1,-1))]+[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)]
         return self.keep(surface(self.b,self.name+'_'+part,pts,faces,m),part,band)
 
-def _chevron(f,below,width):
-    """Three class-coloured arrowheads lying flat under the fitting, pointing along the flow; a diamond for two-way."""
-    size=TOKENS.port_fitting['chevron_m']; u0=-below-.03; u1=-below; half=width/2; kind=f.port['kind']
+def _chevron(f,below,width,start=.02,centre=0.0):
+    """Three class-coloured arrowheads lying flat under the fitting, pointing along the flow; a diamond for two-way.
+
+    below: how far under the port height the plate lies (negative: above it). centre: offset along the edge."""
+    size=TOKENS.port_fitting['chevron_m']; u0=-below-.03; u1=-below; half=width/2; kind=f.port['kind']; c=centre
     if kind not in ('in','out'):
-        f.prism('chevron',[(.02,0),(.02+size,half),(.02+2*size,0),(.02+size,-half)],u0,u1,port_band,True); return
+        f.prism('chevron',[(start,c),(start+size,c+half),(start+2*size,c),(start+size,c-half)],u0,u1,port_band,True); return
     for i in range(3 if f.b.lod!='far' else 1):
-        near_edge=.02+i*size*1.15; far_edge=near_edge+size
+        near_edge=start+i*size*1.15; far_edge=near_edge+size
         tip,base=(near_edge,far_edge) if kind=='out' else (far_edge,near_edge)   # out points at the edge, in points inboard
-        f.prism('chevron',[(tip,0),(base,half),(base,-half)],u0,u1,port_band,True)
+        f.prism('chevron',[(tip,c),(base,c+half),(base,c-half)],u0,u1,port_band,True)
+
+def _own_body_marks(f,width,band_u):
+    """Band and chevrons for a fitting whose body the builder models (a launder, a hopper, a roller table): a
+    class-coloured strap across the body's top at the edge, and a row of arrowheads along each side of that top,
+    where both game cameras see them. width: the body's width along the edge; band_u: its top above the port height."""
+    band_w=TOKENS.port_fitting['band_width_m']
+    f.box('band',0,band_w,-width/2,width/2,band_u,band_u+.03,port_band,True)
+    for side in (-1,1): _chevron(f,-(band_u+.03),.10,band_w+.03,side*(width/2-.05))
 
 def _round_sizes(cls):
     r=cls['radius_m']; flange_r=r+max(.04,r*.25)
@@ -417,11 +427,13 @@ def port_back(port,extra=0.0):
     dx,dz=_DIRECTION[port['direction']]; x,y,z=port_position(port); depth=fitting_depth(port)+extra
     return (x-dx*depth,y,z-dz*depth)
 
-def port_fitting(b,port,own_body=False):
+def port_fitting(b,port,own_body=False,width=None,band_u=0.0):
     """Emit the class fitting for one spec port (a dict from SPEC['ports'] or its id). export_candidate() calls
     this for every port a builder has not already fitted, so call it yourself only to say own_body=True:
     the builder models the body (a hero heat throat, a conveyor that is the machine) and the kit adds the
-    class band and the chevron only."""
+    class band and the chevrons only. For a launder, hopper or roller table of the builder's own, also give
+    width (the body's width along the edge) and band_u (its top above the port height): the band then straps
+    that top and the chevrons run along its two sides."""
     if isinstance(port,str): port=next(p for p in SPEC['ports'] if p['id']==port)
     done=PORT_FITTINGS.setdefault(b.lod,{})
     if port['id'] in done: return done[port['id']]
@@ -467,6 +479,8 @@ def port_fitting(b,port,own_body=False):
             f.box('throat',.10,.12,-a_,a_,-a_,a_,ember if kind=='out' else dark)
             if kind=='in': f.box('lintel',0,.16,-inner-bar,inner+bar,inner+bar,inner+bar+.10,refractory)
         _chevron(f,-(inner+bar+(.10 if kind=='in' else 0)+.04),cls['aperture_m']*.5)     # on top of the frame: the throat reaches near the ground
+    elif own_body and width is not None and style in ('chute_mouth','roller_end','launder'):
+        _own_body_marks(f,width,band_u)
     elif style=='chute_mouth':
         a_=cls['aperture_m']/2; depth=fitting_depth(port)
         if kind=='out':       # lip pointing outward and down, open
@@ -474,11 +488,11 @@ def port_fitting(b,port,own_body=False):
                 f.prism('lip',[(0,-a_),(depth,-a_),(depth,a_),(0,a_)],-.03,0,iron)
                 for side in (-1,1): f.box('cheek',0,depth,side*a_-.015,side*a_+.015,0,.14,iron)
             f.box('band',0,band_w,-a_-.015,a_+.015,.14,.17,port_band,True)
-        else:                 # hopper mouth, open upward
+        else:                 # hopper mouth, open upward; its rim is the port height
             if not own_body:
-                for side in (-1,1): f.box('hopper',0,depth,side*a_-.015,side*a_+.015,-.10,.22,iron)
-                f.box('hopper',0,.03,-a_,a_,-.10,.22,iron); f.box('hopper',depth-.03,depth,-a_,a_,-.10,.22,iron)
-            f.box('band',0,depth,-a_-.015,a_+.015,.22,.25,port_band,True)
+                for side in (-1,1): f.box('hopper',0,depth,side*a_-.015,side*a_+.015,-.32,0,iron)
+                f.box('hopper',0,.03,-a_,a_,-.32,0,iron); f.box('hopper',depth-.03,depth,-a_,a_,-.32,0,iron)
+            f.box('band',0,depth,-a_-.015,a_+.015,0,.03,port_band,True)
         _chevron(f,.16,max(cls['aperture_m']*1.4,.30))
     elif style=='roller_end':
         w=cls['width_m']/2; roller_r=.05

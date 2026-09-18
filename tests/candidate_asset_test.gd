@@ -147,7 +147,9 @@ func check_style(c:Dictionary,model:Node3D,used:Dictionary) -> void:
 	style(float(summary.signal_red)<=red_cap,strict,"%s signal red %.1f %% under its cap"%[id,float(summary.signal_red)*100])
 	var visible:=false
 	for port in c.ports: visible=visible or str(Tokens.port(str(port.transport_class)).get("fitting",""))!="none_inboard_box"
-	if visible: style(float(summary.port_band)>=float(rules.port_band_min_selected),strict,"%s port bands %.2f %% reach the minimum"%[id,float(summary.port_band)*100])
+	# The minimum is for a 3x3 module with three visible ports and scales with both; review_render.py records the result.
+	var band_min:=float(summary.get("port_band_min",rules.port_band_min_selected))
+	if visible: style(float(summary.port_band)>=band_min,strict,"%s port bands %.2f %% reach the minimum %.2f %%"%[id,float(summary.port_band)*100,band_min*100])
 	style(float(summary.unknown)<=0.0,strict,"%s has no pixels outside the token materials"%id)
 ## The imported material itself against its token, so a GLB edited by hand under a token's name cannot pass.
 ## Textured materials import white with their maps; their colour lives in the shared texture set.

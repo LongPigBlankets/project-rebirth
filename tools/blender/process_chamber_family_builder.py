@@ -50,7 +50,8 @@ def heat_throat(b,lining,casing,frame,recess,clear=1.10,wall=.22,depth=.80):
     """Square refractory-lined heat inlet on the west edge (x=-5), centred at the 1.05 m heat port.
 
     A Burner G2-G4 square outlet (1.0-1.2 m) meets the bolted frame face to face."""
-    y=1.05; h=clear/2; x0=-5.0; x1=x0+depth; cx=(x0+x1)/2; outer=clear+2*wall
+    port_fitting(b,'heat',own_body=True)   # the throat is this builder's; the kit adds the class band and chevrons
+    y=1.05; h=clear/2; x0=-4.996; x1=x0+depth; cx=(x0+x1)/2; outer=clear+2*wall
     for s in (-1,1):
         plate(b,'Heat_throat_lining',(cx,y+s*(h+wall/2),0),(depth,wall,outer),lining)
         plate(b,'Heat_throat_lining',(cx,y,s*(h+wall/2)),(depth,clear,wall),lining)
@@ -176,6 +177,7 @@ def molten_launder(b,lip,head_y,cheek_m,piers=(),cover_m=None,edge_z=4.965):
 
     lip: underside point of the spout or taphole lip (Godot). The launder head lies directly under it and a
     glowing stream bridges the gap; asserts the upstream end meets the spout."""
+    port_fitting(b,'molten',own_body=True,width=.82,band_u=.29)
     lip=Vector(lip); head_z=lip.z-.04
     gap=lip.y-head_y
     assert abs(lip.x)<=.05 and .0<gap<=.40,'launder head must sit just under the pouring lip: lip %s head_y %.3f'%(tuple(round(v,3) for v in lip),head_y)
@@ -372,8 +374,7 @@ def g2_static(b):
     for z in (-1.33,1.33):
         for x in (3.46,4.60): b.box('Port_block_binding',(x,1.65,z),(.10,3.2,.06),iron)
     b.box('Recuperator_door',(4.15,1.1,1.33),(.6,.9,.05),iron)
-    pipe(b,'Air_inlet',[(5.0,1.05,0),(4.64,1.05,0)],.20,iron)
-    flange(b,'Air_port_flange',(4.97,1.05,0),'x',.30,.06,8)
+    pipe(b,'Air_inlet',[port_back('air'),(4.64,1.05,0)],.20,iron)   # the kit fits the port
     flange(b,'Air_block_flange',(4.69,1.05,0),'x',.28,.06,8)
     b.cyl('Air_butterfly_body',(4.83,1.05,0),.23,.10,iron,axis='x',n=lod_pick(b,14,10,6))
     b.beam('Air_butterfly_lever',(4.83,1.30,0),(4.83,1.30,.42),.03,iron)
@@ -456,7 +457,8 @@ def g2_static(b):
     # Carbon (Pure Carbon, loose): riveted iron receiving hopper at the north edge (rim 1.20 m), short chute into a
     # carbon charging box on skids; the floor charger takes it to a door like the iron boxes.
     frustum(b,'Carbon_hopper',0,-4.74,.92,1.20,(.26,.18),(1.0,.46),iron)
-    b.box('Carbon_hopper_rim',(0,1.18,-4.74),(1.06,.05,.52),iron)
+    b.box('Carbon_hopper_rim',(0,1.175,-4.74),(1.06,.05,.52),iron)
+    port_fitting(b,'carbon',own_body=True,width=1.06)
     if near(b):
         for dx in (-.42,-.14,.14,.42): b.cyl('Carbon_hopper_rivet',(dx,1.12,-4.505),.02,.03,iron,axis='z',n=6)
     for s in (-1,1): column(b,'Carbon_hopper_leg',s*.40,-4.74,.08,1.16,.08,iron,base=False)
@@ -474,6 +476,21 @@ def g2_static(b):
     pipe(b,'Motor_cable_west',[(3.50,1.12,1.44),(3.30,.12,1.80),(-3.40,.12,1.80),(-3.62,.12,pzz-.30),(-3.62,tby,pzz-.30),(-3.62,tby,pzz-.08)],.025,cable_black,bend=.12)
     if not far(b):
         for p in [(3.62,.80,1.45)]: b.box('Cable_cleat',p,(.06,.05,.05),iron,bevel=0)
+    # Tilting-drive switchgear on the pouring side, where both cameras see it: a cast-grey control cubicle and a
+    # driver's desk on a plinth, fed by black cables on a ladder tray from the junction box. TL3 is first
+    # electrification, and on a 5x5 brick furnace one junction box does not read at all (accents were 0.2 %).
+    plate(b,'Drive_switchgear_plinth',(3.35,.06,4.12),(2.30,.12,.74),refractory)
+    plate(b,'Drive_control_cubicle',(2.85,1.02,4.12),(1.24,1.80,.52),cabinet_grey)
+    plate(b,'Drive_control_desk',(4.02,.58,4.12),(.84,.92,.56),cabinet_grey)
+    if not far(b):
+        for dx in (-.31,.31): b.box('Cubicle_door_handle',(2.85+dx,1.05,4.39),(.03,.22,.03),cable_black,bevel=0)
+        b.box('Cubicle_door_gap',(2.85,1.02,4.383),(.015,1.64,.006),cable_black,bevel=0)
+        for i,dx in enumerate((-.24,0,.24)): b.cyl('Desk_controller_handle',(4.02+dx,1.10,4.12),.035,.12,cable_black,n=6)
+    for z in (3.55,2.60,1.75): column(b,'Cable_ladder_post',4.74,z,.0,2.30,.08,iron,base=False)
+    b.box('Cable_ladder',(4.74,2.33,2.66),(.36,.04,2.10),iron,bevel=.004)
+    for dx in (-.11,0,.11): pipe(b,'Ladder_cable',[(4.74+dx,2.385,3.70),(4.74+dx,2.385,1.62)],.04,cable_black)
+    pipe(b,'Cubicle_riser_cable',[(3.30,1.92,4.12),(3.30,2.385,4.12),(4.74,2.385,4.12),(4.74,2.385,3.70)],.05,cable_black,bend=.18)
+    pipe(b,'Ladder_drop_cable',[(4.74,2.385,1.62),(4.74,1.60,1.50),(3.80,1.40,1.44)],.04,cable_black,bend=.15)
     # Port-temperature pyrometer: thermocouple in the west uptake, lead to a recorder on a post.
     b.cyl('Thermocouple_head',(-3.86,2.80,-1.36),.05,.10,cabinet_grey,axis='z',n=8)
     pipe(b,'Thermocouple_lead',[(-3.86,2.80,-1.40),(-3.86,2.20,-1.75),(-3.86,1.62,-2.15)],.016,cable_black,bend=.15)
@@ -558,8 +575,7 @@ def g3_static(b,pose,lip):
     plate(b,'Torque_arm_anchor',(gx,.14,0),(.60,.08,.60),iron)
     # Oxygen (air port): flanged main, isolating valve, flow orifice, riser, hose to the lance.
     oz=-1.30
-    flange(b,'Oxygen_port_flange',(4.96,1.05,0),'x',.17,.05,8)
-    o2=[(5.0,1.05,0),(4.55,1.05,0),(4.55,1.05,oz),(4.55,7.20,oz),(1.30,7.20,oz)]
+    o2=[port_back('air'),(4.55,1.05,0),(4.55,1.05,oz),(4.55,7.20,oz),(1.30,7.20,oz)]
     pipe(b,'Oxygen_main',o2,.09,iron,bend=.30)
     valve(b,'Oxygen_isolating_valve',(4.55,1.05,-.70),'z',.09,'y',.26,.16,iron)
     for y in (2.1,2.5): flange(b,'Oxygen_orifice_flange',(4.55,y,oz),'y',.16,.05,8)
@@ -616,7 +632,8 @@ def g3_static(b,pose,lip):
     for z in (-.63,.63): column(b,'Heat_riser_support',-4.0,z,.10,4.80,.12,blue,base=False)
     # Iron charge: boot hopper at the iron port, bucket elevator, two bins (iron/flux and carbon), chute to the hood.
     ex,ez=-4.0,-4.25
-    plate(b,'Elevator_boot_hopper',(ex,.72,-4.82),(.62,.32,.34),iron)
+    plate(b,'Elevator_boot_hopper',(ex,.64,-4.82),(.62,.32,.34),iron)   # top at the 0.8 m iron port
+    port_fitting(b,'iron',own_body=True,width=.62)
     plate(b,'Bucket_elevator_casing',(ex,3.78,ez),(.52,7.34,.86),blue)
     plate(b,'Elevator_head',(ex,7.22,ez),(.66,.42,1.0),blue)
     b.cyl('Elevator_head_motor',(ex+.48,7.22,ez+.20),.14,.34,iron,axis='x',n=lod_pick(b,12,8,6))
@@ -637,9 +654,10 @@ def g3_static(b,pose,lip):
     # Carbon (Pure Carbon, loose): steel receiving hopper with a slide gate at the north edge (rim 1.20 m),
     # short screw conveyor into the bucket elevator boot, then the diverter chute to the carbon bin.
     frustum(b,'Carbon_hopper',0,-4.74,.94,1.20,(.30,.22),(1.0,.46),iron)
-    b.box('Carbon_hopper_rim',(0,1.18,-4.74),(1.06,.05,.52),iron)
+    b.box('Carbon_hopper_rim',(0,1.175,-4.74),(1.06,.05,.52),iron)
+    port_fitting(b,'carbon',own_body=True,width=1.06)
     plate(b,'Carbon_slide_gate',(0,.90,-4.74),(.42,.06,.34),iron)
-    b.beam('Carbon_gate_lever',(.21,.90,-4.74),(.60,1.10,-4.74),.035,safety_yellow)
+    b.beam('Carbon_gate_lever',(.21,.90,-4.74),(.60,1.10,-4.74),.035,iron)   # no safety yellow within 1 m of a port
     for s in (-1,1): column(b,'Carbon_hopper_leg',s*.44,-4.74,.10,1.16,.08,iron,base=False)
     b.cyl('Carbon_screw_trough',(-1.92,.74,-4.55),.13,3.96,iron,axis='x',n=lod_pick(b,12,8,6))
     b.cyl('Carbon_screw_drive',(.30,.74,-4.55),.14,.36,iron,axis='x',n=lod_pick(b,12,8,6))
@@ -656,8 +674,7 @@ def g3_static(b,pose,lip):
     # Hood cooling water from coolant_in S[1,4] (0.65 m): flanged inlet, isolating valve, header under the
     # launder, two risers to the lower hood header.
     cz=3.00
-    flange(b,'Coolant_port_flange',(-2.0,.65,4.96),'z',.13,.05,8)
-    pipe(b,'Coolant_inlet_main',[(-2.0,.65,5.0),(-2.0,.65,cz),(.80,.65,cz)],.065,iron,bend=.25)
+    pipe(b,'Coolant_inlet_main',[port_back('coolant_in'),(-2.0,.65,cz),(.80,.65,cz)],.065,iron,bend=.25)
     valve(b,'Coolant_isolating_valve',(-2.0,.65,4.10),'z',.065,'y',.22,.13,iron)
     b.box('Coolant_pipe_shoe',(-2.0,.30,4.40),(.18,.52,.16),refractory)
     for x in (-.80,.80):
@@ -672,6 +689,13 @@ def g3_static(b,pose,lip):
     ladder(b,'Platform_ladder',2.60,2.55,.10,py,'x',.42,safety_yellow)
     if near(b):
         for y in (3.0,3.7,4.4,5.1,5.8): annulus(b,'Ladder_cage_hoop',(2.83,y,2.55),'y',.34,.37,.04,safety_yellow,n=10)
+    # Safety-yellow kick plates under every platform rail, and a yellow barrier that keeps people out of the pouring
+    # pit on both sides of the launder: TL4 guards. On a 5x5 converter the rails alone read as 2 % of the model.
+    for x0,x1,z0,z1 in ((.55,.57,.95,2.80),(.55,2.00,2.78,2.80),(2.43,2.45,.95,2.30)):
+        b.box('Platform_kick_plate',((x0+x1)/2,py+.09,(z0+z1)/2),(x1-x0,.18,z1-z0),safety_yellow,bevel=0)
+    handrail(b,'Pouring_pit_barrier',[(-3.5,3.35),(-.9,3.35)],.10,1.05,safety_yellow)
+    handrail(b,'Pouring_pit_barrier',[(.9,3.35),(2.2,3.35)],.10,1.05,safety_yellow)
+    for x0,x1 in ((-3.5,-.9),(.9,2.2)): b.box('Pit_barrier_kick_plate',((x0+x1)/2,.19,3.35),(x1-x0,.18,.02),safety_yellow,bevel=0)
     plate(b,'Probe_magazine',(1.55,py+.30,1.35),(.50,.60,.30),iron)
     stack_light(b,'Stack_light',(2.30,py,2.20))
     # TL4 electrics inside the module: yellow isolator on a post, striped cable to both tilt motors.
@@ -747,8 +771,7 @@ def g4_static(b,lip):
     b.cyl('Drive_vibration_damper',(-3.00,.38,0),.12,.36,stainless,n=lod_pick(b,12,8,6))
     plate(b,'Torque_arm_anchor',(-3.00,.14,0),(.56,.10,.56),iron)
     # Process gas: air port -> glass-fronted valve cabinet -> rotary union on the east trunnion.
-    flange(b,'Gas_port_flange',(4.96,1.05,0),'x',.14,.05,8)
-    pipe(b,'Process_gas_inlet',[(5.0,1.05,0),(4.40,1.05,0),(4.40,1.05,-1.70),(4.40,1.30,-1.82)],.07,stainless,bend=.22)
+    pipe(b,'Process_gas_inlet',[port_back('air'),(4.40,1.05,0),(4.40,1.05,-1.70),(4.40,1.30,-1.82)],.07,stainless,bend=.22)
     cab=(4.15,1.05,-2.12)
     plate(b,'Gas_valve_cabinet',cab,(.90,1.90,.56),cabinet_grey)
     b.box('Cabinet_glass_door',(cab[0]+.46,1.20,cab[2]),(.02,1.30,.44),glass,bevel=0)
@@ -881,8 +904,7 @@ def g4_static(b,lip):
     molten_launder(b,lip,lip.y-.26,stainless,piers=(3.55,4.45),cover_m=stainless)
     # Cooling water from coolant_in S[3,4] (0.65 m): flanged inlet, valve, riser beside the lift frame, hose to the
     # water-cooled cover jacket nozzle.
-    flange(b,'Coolant_port_flange',(2.0,.65,4.96),'z',.12,.05,8)
-    pipe(b,'Coolant_inlet_main',[(2.0,.65,5.0),(2.0,.65,2.30),(1.62,.65,2.30),(1.62,5.25,2.30),(.97,5.25,2.30)],.06,stainless,bend=.22)
+    pipe(b,'Coolant_inlet_main',[port_back('coolant_in'),(2.0,.65,2.30),(1.62,.65,2.30),(1.62,5.25,2.30),(.97,5.25,2.30)],.06,stainless,bend=.22)
     valve(b,'Coolant_isolating_valve',(2.0,.65,3.80),'z',.06,'y',.22,.12,iron)
     b.box('Coolant_pipe_shoe',(2.0,.30,4.40),(.16,.52,.14),refractory)
     b.box('Coolant_riser_clamp',(1.49,3.0,2.30),(.20,.08,.08),iron)
