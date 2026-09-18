@@ -58,8 +58,9 @@ part of the original rendering. All start disabled to preserve existing visuals.
 Closing the menu restores the previous speed, including an already-paused game.
 
 Lighting now uses sky-based ambient fill, ACES highlight handling, warm low sun,
-cool readable nights and light distance haze. Sunrise remains 06:00 and sunset
-18:00; high simulation speeds keep noon lighting. A separate Lighting section in
+cool readable nights and light distance haze. The sun rises across 05:00–06:00 and
+sets across 18:00–19:00: each transition starts on the hour and is complete an hour
+later, with a little red at dawn and more at dusk. High simulation speeds keep noon lighting. A separate Lighting section in
 Graphics offers **Contact shading (SSAO)**, enabled by default, with the same
 staged Apply/discard behavior. It is independent of the five shadow optimizations.
 Active ovens, kilns and furnaces cast a small warm, non-shadow-casting hearth light.

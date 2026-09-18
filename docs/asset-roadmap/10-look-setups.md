@@ -89,6 +89,20 @@ What the second-pass sheets show:
 
 Implementation notes for the game (none of this is wired in yet; the captures apply it from the test script): `scripts/lighting_controller.gd` should lower rather than raise night exposure, carry a day preset and a night preset per look, blend their multipliers with the lagged night factor, swap the colour cube in five steps across dusk and dawn, scale hearth lights and emissive materials by the night factor, and keep the existing rules (fixed noon above 2×, freeze on pause).
 
+## 10.5c Decision and wiring (owner, 2026-09-18)
+
+**Chosen: overgrown by day, moonlight soft by night**, with the sun rising across 05:00–06:00 and setting across 18:00–19:00, a little red at dawn and more at dusk. `reclaimed` and the dark `moonlight` environment stay in the capture script as alternatives; they are not wired into the game.
+
+What changed in the game (not only in the capture script):
+
+- `scripts/lighting_controller.gd`: `day_weight()` makes each transition start on the hour and finish an hour later; the sun's arc crosses the horizon at 05:00 and 19:00 with a flatter energy curve (`0.55 → 1.0` of noon by elevation) so early morning and late afternoon stay readable; `DAWN_RED` 0.45 and `DUSK_RED` 1.0 tint the sun, sky horizon and top, ambient fill, fog and background; defaults a look can change (glow, colour cube, contact-shade values, fog density, boosts) are recomputed every update so switching looks stays exactly reversible.
+- `scripts/lighting_looks.gd`: a fifth look, **Overgrown day, moonlit night**, carrying a `day` and a `night` block. Colour shifts follow the night weight, darkening lags it, the cube steps `overgrown → dusk_overgrown_25/50/75 → moonlight`, and the dawn and dusk red shows through the look's own tints. The default look remains Original; select the new one in Settings → Graphics → Lighting Look.
+- `scripts/world_view.gd`: hearth lights scale by the controller's `hearth_boost` and `hearth_range`; emissive building materials scale by `emissive_boost` (authored strength recorded once per shared material); terrain saturation follows `terrain_saturation` each update.
+- Tests: the sunlit interval is asserted as 05:00–19:00 in the lighting, looks and frontier render tests; the lighting test also asserts that dawn completes at 06:00 and dusk at 19:00, that both are gradual, that dawn sunlight is redder than noon and dusk redder than dawn, and that the dusk horizon is redder than the dawn horizon; the looks test covers the new look's cubes, boosts and exact return to baseline. Results: lighting render 0 failures, looks 79 checks 0 failures, graphics menu 48 checks 0 failures. The frontier render test's schedule assertions pass; it then stops at a fixture that predates this change (unfunded non-scenario placements), which was left alone. The lighting render test had the same stale fixture and now places its four buildings as completed scenario fixtures.
+- Sheet from the shipped controller, no capture-script multipliers: `benchmarks/looks/cycle-overgrown-moonlight.jpg` (04:30, the dawn hour in quarter steps, 09:00, 12:00, 17:30, the dusk hour in quarter steps, 22:00, plus near views at 05:30, 12:00, 18:30 and 22:00).
+
+One thing to know when judging it in play: at 1× a game hour is three real seconds, so each transition lasts three seconds on screen (1.5 s at 2×), and above 2× the sun is fixed at noon as before.
+
 ## 10.6 How to decide
 
 1. Look at the sheets: one per setup (day strategy, day near, golden strategy, night near) and the vitality pair, on both renderers. Judge modules first (can you tell what each machine is and whether it is running), then the valley (does empty ground read as empty or as dead), then the mood.

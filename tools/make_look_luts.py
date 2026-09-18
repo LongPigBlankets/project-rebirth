@@ -105,7 +105,7 @@ NIGHT = {
     # Second pass: darker, bluer moonlight; fires and lit warm surfaces stay warm and saturated.
     'moonlight': dict(contrast=0.06, cool_chroma=0.60, warm_chroma=1.08, cool_shadow=(-0.006, -0.040), cool_mid=(-0.004, -0.020), cool_high=(-0.004, -0.014), warm_high=(0.012, 0.030)),
 }
-DUSK = [('reclaimed', 'moonlight', t) for t in (0.25, 0.50, 0.75)]
+DUSK = [(day, 'moonlight', t) for day in ('overgrown', 'reclaimed') for t in (0.25, 0.50, 0.75)]
 
 def cube(fn):
     img = Image.new('RGB', (N * N, N)); px = img.load()
