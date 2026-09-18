@@ -16,12 +16,17 @@ static func default_industry() -> String:
 	return str(document().get("default_industry","metallurgy"))
 static func has_industry(id:String) -> bool:
 	return section("industries").has(id)
-## Linear multiplier over the paintable shell texture; values above 1 lift channels the texture lacks.
-static func paint(industry:String) -> Color:
+## The colour an industry's paint shows under neutral light (tokens: industries.<id>.paint_color).
+static func paint_color(industry:String) -> Color:
 	var industries:=section("industries")
 	var row:Dictionary=industries.get(industry,industries.get(default_industry(),{}))
-	var rgb:Array=row.get("paint_multiplier",[1,1,1])
-	return Color(float(rgb[0]),float(rgb[1]),float(rgb[2]))
+	return Color.html(str(row.get("paint_color","#808080")))
+## Albedo tint for the paintable shell. The shell colour map is neutral grey with a known linear mean, so
+## tint = paint colour / mean (in linear light) shows exactly the paint colour; components may exceed 1.
+static func paint(industry:String) -> Color:
+	var mean:=float(material("Shared_BlueShell").get("shell_mean_linear",0.5))
+	var target:=paint_color(industry).srgb_to_linear()
+	return Color(target.r/mean,target.g/mean,target.b/mean).linear_to_srgb()
 
 ## Token for a token name or any factory material name ("Power_Iron" -> "Shared_Iron"); "" if unknown.
 static func token_for(material_name:String) -> String:

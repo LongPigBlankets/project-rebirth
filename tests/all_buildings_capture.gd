@@ -26,6 +26,9 @@ func run() -> void:
 		for x in range(region.position.x,region.end.x): w.terrain_heights.erase(Vector2i(x,y))
 	w.rebuild_navigation()
 	var kinds:Array=Definitions.BUILDINGS.keys(); kinds.sort()
+	# REBIRTH_CAPTURE_KINDS=a,b,c places only those kinds and adds one close shot of each.
+	var only:=OS.get_environment("REBIRTH_CAPTURE_KINDS")
+	if not only.is_empty(): kinds=Array(only.split(","))
 	var placed:Array=[]; var skipped:Array=[]
 	var free:Array=[]
 	for i in range(72): free.append(i)
@@ -42,6 +45,9 @@ func run() -> void:
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings(); app.view.update_lighting(1)
 	app.ui.hide(); app.camera_controller.input_blocked=true; app.view.selection.hide()
 	app.view.map_layer.get_node("Terrain/MeadowTufts").material_override.set_shader_parameter("motion_time",5.)
+	if not only.is_empty():
+		for b in w.buildings:
+			if b.kind in kinds: await shot("close_"+b.kind,Definitions.tile_center(b.tile)+Vector3(b.footprint().x,0,b.footprint().y),26)
 	var rows:int=(slot+8)/9
 	for row in range(rows):
 		for half in range(2):

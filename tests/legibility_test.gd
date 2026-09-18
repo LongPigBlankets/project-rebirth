@@ -74,7 +74,7 @@ func industry_table() -> void:
 	var swatches:={}
 	for industry in Tokens.section("industries"):
 		if Tokens.section("industries")[industry].has("status"): continue
-		var paint:=Tokens.paint(industry)
+		var paint:=Tokens.paint(industry).srgb_to_linear()   # albedo tints are sRGB-encoded; the shader decodes them
 		swatches[industry]=Color(clampf(mean.x*paint.r,0,1),clampf(mean.y*paint.g,0,1),clampf(mean.z*paint.b,0,1)).linear_to_srgb()
 	var rules:=Tokens.section("legibility"); var names:=swatches.keys()
 	for i in range(names.size()):

@@ -17,8 +17,8 @@ static func industry(kind: String) -> String:
 	return value if Tokens.has_industry(value) else Tokens.default_industry()
 
 ## Painted accent colour by industry, from data/catalog/style_tokens.json. Only the paintable shell
-## material takes it; silver, black iron, brick and timber keep their own materials. The tint multiplies
-## the shell texture, so values above 1 lift channels the texture lacks.
+## material takes it; silver, black iron, brick and timber keep their own materials. The shell's colour map
+## is neutral grey, so the tint from the tokens shows the industry's paint_color as written.
 static func paint_accent(material: BaseMaterial3D, industry_name: String) -> void:
 	if material == null: return
 	# Older per-asset shells are not in the tokens; they keep the naming rule they were built under.

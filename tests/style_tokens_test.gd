@@ -19,7 +19,10 @@ func _init() -> void:
 		expect(Finish.industry(pair[0])==pair[1],"%s is painted as %s"%pair)
 	var shell:=StandardMaterial3D.new(); shell.resource_name="Power_Blue"
 	Finish.paint_accent(shell,"power")
-	expect(shell.albedo_color.is_equal_approx(Color(1.28,0.28,0.22)),"the shell takes the power paint from the tokens")
+	expect(shell.albedo_color.is_equal_approx(Tokens.paint("power")),"the shell takes the power paint from the tokens")
+	var shown:=shell.albedo_color.srgb_to_linear()*float(Tokens.material("Shared_BlueShell").shell_mean_linear)
+	expect(Color(shown.r,shown.g,shown.b).linear_to_srgb().is_equal_approx(Tokens.paint_color("power")),"tint times the neutral shell's mean is the paint colour as written")
+	expect(Tokens.paint_color("chemistry").h>100.0/360.0 and Tokens.paint_color("chemistry").h<165.0/360.0,"chemistry is green")
 	var legacy:=StandardMaterial3D.new(); legacy.resource_name="Chamber_BlueShell_Legacy"
 	Finish.paint_accent(legacy,"chemistry")
 	expect(legacy.albedo_color.is_equal_approx(Tokens.paint("chemistry")),"older Blue-named shells still take the paint")

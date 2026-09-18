@@ -18,7 +18,7 @@ class TokenTests(unittest.TestCase):
         self.assertEqual(sorted(self.t.tech_levels), ['1', '2', '3', '4', '5'])
         for industry in ['metallurgy', 'manufacturing', 'chemistry', 'power', 'agriculture', 'civic']:
             row = self.t.industries[industry]
-            self.assertEqual(len(row['paint_multiplier']), 3)
+            self.assertRegex(row['paint_color'], r'^#[0-9a-f]{6}$')
             self.assertLess(row['luminance_band'][0], row['luminance_band'][1])
         self.assertIn(self.t.data['default_industry'], self.t.industries)
         for row in self.t.tech_levels.values():
