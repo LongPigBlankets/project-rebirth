@@ -94,6 +94,8 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Worker stands, tent interiors and exploration rendering tests failed.' }
         & $GodotPath --path $PSScriptRoot --script res://tests/shadow_menu_test.gd
         if ($LASTEXITCODE -ne 0) { throw 'Shadow menu rendering tests failed.' }
+        & $GodotPath --path $PSScriptRoot --script res://tests/game_speed_test.gd
+        if ($LASTEXITCODE -ne 0) { throw 'Game speed level, cap and day/night tests failed.' }
     }
 } finally {
     $env:APPDATA = $rebirthPreviousAppData

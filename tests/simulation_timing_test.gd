@@ -13,7 +13,7 @@ func fixture() -> WorldState:
 	w.create_map()
 	w.place_building("tent",Vector2i(50,50),0)
 	w.place_building("storage",Vector2i(43,54),0)
-	var kiln:=w.place_building("kiln",Vector2i(55,43),0)
+	var kiln:=w.place_building("kiln",Vector2i(55,43),0,true) # scenario placement: the bare fixture holds no brick for the build cost
 	expect(kiln!=null,"Timing fixture has a working kiln")
 	for good in ["clay","wood","berries","water"]: w.stock[good]=10000.0
 	for i in range(2): expect(w.assign(w.settlers[i],"Work",kiln.id),"Kiln worker assigned")
@@ -28,7 +28,7 @@ func snapshot(w: WorldState) -> Dictionary:
 	return {"people":people,"buildings":structures,"stock":w.stock,"resources":w.resources,"ground_goods":w.ground_goods,"research":w.research.extracted,"frontier":w.frontier.to_dict(),"elapsed":w.elapsed,"tick":w.tick_remainder}.duplicate(true)
 func run() -> void:
 	var baseline:Array[Dictionary]=[]
-	for mode in ["1x","2x","5x","10x","jitter","large"]:
+	for mode in ["1x","2x","5x","jitter","large"]:
 		var w:=fixture()
 		var submitted:=0.0
 		var frame:=0
@@ -38,11 +38,12 @@ func run() -> void:
 				var speed:=float(mode.trim_suffix("x")) if mode.ends_with("x") else 1.0
 				var real_delta:=1.0/60.0
 				if mode=="jitter":
-					speed=[1.0,10.0,2.0,5.0][frame%4]
+					speed=[1.0,5.0,2.0,5.0][frame%4]
 					real_delta=[1.0/144.0,1.0/30.0,0.12,1.0/75.0,0.001][frame%5]
-				var seconds:=minf(checkpoint-submitted,real_delta*1200*speed if mode!="large" else 7001.25)
+				var rate:float=Definitions.GAME_SECONDS_PER_REAL_SECOND
+				var seconds:=minf(checkpoint-submitted,real_delta*rate*speed if mode!="large" else 7001.25)
 				if mode=="large": w.advance(seconds)
-				else: w.advance_real_seconds(seconds/(1200*speed),speed)
+				else: w.advance_real_seconds(seconds/(rate*speed),speed)
 				submitted+=seconds
 				frame+=1
 			var current:=snapshot(w)

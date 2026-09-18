@@ -101,7 +101,7 @@ What changed in the game (not only in the capture script):
 - Tests: the sunlit interval is asserted as 05:00–19:00 in the lighting, looks and frontier render tests; the lighting test also asserts that dawn completes at 06:00 and dusk at 19:00, that both are gradual, that dawn sunlight is redder than noon and dusk redder than dawn, and that the dusk horizon is redder than the dawn horizon; the looks test covers the new look's cubes, boosts and exact return to baseline. Results: lighting render 0 failures, looks 79 checks 0 failures, graphics menu 48 checks 0 failures. The frontier render test's schedule assertions pass; it then stops at a fixture that predates this change (unfunded non-scenario placements), which was left alone. The lighting render test had the same stale fixture and now places its four buildings as completed scenario fixtures.
 - Sheet from the shipped controller, no capture-script multipliers: `benchmarks/looks/cycle-overgrown-moonlight.jpg` (04:30, the dawn hour in quarter steps, 09:00, 12:00, 17:30, the dusk hour in quarter steps, 22:00, plus near views at 05:30, 12:00, 18:30 and 22:00).
 
-One thing to know when judging it in play: at 1× a game hour is three real seconds, so each transition lasts three seconds on screen (1.5 s at 2×), and above 2× the sun is fixed at noon as before.
+One thing to know when judging it in play: since the speed change of 2026-09-18 a game hour is six real seconds at 1×, so each transition lasts six seconds on screen (three at 2×); at 5×, the maximum, the sun is fixed at noon as before.
 
 ## 10.6 How to decide
 

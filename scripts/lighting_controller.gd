@@ -77,7 +77,7 @@ static func bump(hour:float,start:float,peak:float,end:float) -> float:
 
 func update(hour:float,speed:float) -> float:
 	if speed==0: return daylight
-	if speed not in [0.5,1.0,2.0]: hour=12.0
+	if speed not in Definitions.DAY_NIGHT_SPEEDS: hour=12.0 # fast-forward holds steady noon light
 	if hour==last_hour: return daylight
 	last_hour=hour
 	var day:=day_weight(hour)

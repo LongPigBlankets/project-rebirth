@@ -6,11 +6,17 @@ const Catalog = preload("res://scripts/data/catalog.gd")
 const TILE_SIZE: float = 2.0
 const MAP_SIZE: int = 100
 const TICK: float = 60.0 # One simulation minute.
-const SIMULATION_STEP: float = 20.0 # 1x/60 Hz cadence; movement still uses <=2-second swept substeps.
+const SIMULATION_STEP: float = 20.0 # One step per frame at 2x/60 Hz (every other frame at 1x); movement still uses <=2-second swept substeps.
 const SECONDS_PER_HOUR: float = 3600.0
 const DAY_SECONDS: float = 24.0 * SECONDS_PER_HOUR
-const GAME_SECONDS_PER_REAL_SECOND: float = SECONDS_PER_HOUR / 3.0
-const MAX_SPEED: float = 10.0
+# One game hour per six real seconds at 1x: a 144-second day. This is the rate that used to be called 0.5x,
+# so 2x is the old 1x and the 5x cap is two and a half times the old 1x.
+const GAME_SECONDS_PER_REAL_SECOND: float = SECONDS_PER_HOUR / 6.0
+const SPEED_LEVELS: Array = [1.0, 2.0, 5.0]
+const DEFAULT_SPEED: float = 1.0
+const MAX_SPEED: float = 5.0
+# Speeds at which the day/night cycle is drawn; faster speeds hold steady noon light.
+const DAY_NIGHT_SPEEDS: Array = [1.0, 2.0]
 const DEPOSIT_REGEN_PER_DAY: Dictionary = {"fish": 1.0, "wild_game": 0.5, "berries": 2.0, "mushrooms": 3.0}
 const WORK_CYCLE_SECONDS: float = 8.0 * SECONDS_PER_HOUR
 const GATHER_CYCLE_SECONDS: float = 1.0 * SECONDS_PER_HOUR

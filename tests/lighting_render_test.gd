@@ -73,7 +73,7 @@ func run() -> void:
 	light(5.6); var dawn_sky:Color=app.view.lighting.sky_material.sky_horizon_color
 	expect(dusk_sky.b/dusk_sky.r<dawn_sky.b/dawn_sky.r,"The dusk horizon is redder than the dawn horizon")
 	light(19); expect(app.view.lighting.moon.visible and app.view.lighting.night_weight==1.0,"Night is complete at 19:00")
-	app.view.update_lighting(10)
+	app.view.update_lighting(5)
 	expect(is_equal_approx(app.view.daylight,1.0),"High speeds keep stable noon")
 	light(17)
 	var frozen:Vector3=app.view.sunlight.rotation_degrees

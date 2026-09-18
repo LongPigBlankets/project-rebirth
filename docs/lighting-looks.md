@@ -30,8 +30,9 @@ Each transition starts on the first hour and is complete one hour later
 afternoons stay readable. Dawn carries a little red (`DAWN_RED` 0.45, peaking about
 05:36 and lingering to 06:40); dusk carries more (`DUSK_RED` 1.0, building from 17:12
 through golden hour to a peak about 18:27). The red tints the sun, the sky horizon and
-top, the ambient fill, the fog and the background. At 1× a game hour is three real
-seconds, so each transition lasts three seconds on screen.
+top, the ambient fill, the fog and the background. At 1× a game hour is six real
+seconds, so each transition lasts six seconds on screen (three at 2×); at 5× the sun
+holds steady noon light as before.
 
 ## Overgrown day, moonlit night
 

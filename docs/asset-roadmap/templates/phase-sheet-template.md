@@ -45,4 +45,4 @@ Checks before the sheet is accepted:
 - Bounds and clearances hold at every phase (kit `sweep_group`).
 - The mechanism is visible from the sw camera at strategy distance for at least one phase (the "tall element" or hero moves or glows).
 - Blocked holds the pose; load restores the pose from saved `progress` and `batches`.
-- Fast-forward above 5× shows the busy loop, not a strobe of poses.
+- At 5× (the maximum speed) a recipe of four work-hours or less shows the busy loop, not a strobe of poses.

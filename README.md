@@ -125,7 +125,7 @@ with `-GodotPath`.
 | Rotate building before placement | R |
 | Cancel building placement | Escape or right-click |
 | Pause / resume | Space or the top-bar button |
-| Time speed | 1×, 2×, 5×, or 10× buttons |
+| Time speed | 1×, 2× or 5× buttons; 1× is the default and 5× the maximum |
 | Goods Graph | G or the bottom button; All goods returns from focused recipes to the entire web |
 | Research | T or the bottom button; milestone progress unlocks recovery automatically |
 | Save / load | F5 / F9, or the left-panel buttons |
@@ -159,8 +159,9 @@ the entity. Position changes are debug operations, not walking or construction.
   forest, three additional hunting grounds, two mushroom sites and three berry
   sites, connected to camp through the bridge and forest trails.
   The clock converts real time into game seconds, so distance per real second scales
-  with 1×/2×/5×/10×. At 1×, one displayed hour moves an uninterrupted walker
-  1,080 metres. Starvation halves movement. Health affects work speed.
+  with 1×/2×/5×. At 0.06 m per game second an uninterrupted, unladen walker covers
+  216 metres per displayed hour, which is 36 metres per real second at 1×.
+  Starvation halves movement. Health affects work speed.
 - Continuous settler positions and grid-based paths. Water, resources, and
   buildings obstruct travel; paths prevent diagonal corner cutting. Construction
   and relocation replan existing routes.
@@ -215,10 +216,11 @@ the entity. Position changes are debug operations, not walking or construction.
   day begins without warmth credit. Idle settlers follow the priorities above;
   **Rest** assignments can also target workplaces. Merely standing beside a tent
   or travelling toward a building does not count as indoor time.
-- A **24-hour clock** runs at **one hour per 3 real seconds at 1×**, a 72-second
-  day. At 2× a day takes 36 seconds; at 10× it takes 7.2 seconds. Day/night
-  lighting cycles at 1× and 2×, stays in daylight at higher speeds, and freezes on
-  pause.
+- A **24-hour clock** runs at **one hour per 6 real seconds at 1×**, a 144-second
+  day. At 2× a day takes 72 seconds; at the 5× maximum it takes 28.8 seconds. (1× is
+  the rate that used to be called 0.5× and 2× is the old 1×; 5× is two and a half
+  times the old 1×, and the old 2×, 5× and 10× rates are gone.) Day/night lighting
+  cycles at 1× and 2×, stays in daylight at 5×, and freezes on pause.
 - Deposit inspection shows remaining units and replenishment per in-game day:
   pond fish 1, river fish 2, Wild Game 0.5, berries 2, mushrooms 3; all other deposits 0.
   These rates apply only while a deposit remains active. Once exhausted, it is
@@ -272,15 +274,15 @@ older glass deposits/stocks migrate to Broken Glass and receive the NW tool cach
 Rendering never owns
 authoritative simulation state.
 
-Simulation timing uses fixed 20-game-second steps (the existing 1x/60 FPS
-cadence), with collision-safe movement substeps of at most 2 game seconds and
-production/AI decisions every game minute. Frame-sized fractional tails are
+Simulation timing uses fixed 20-game-second steps (one per frame at 2x and 60 FPS,
+one every other frame at 1x), with collision-safe movement substeps of at most 2
+game seconds and production/AI decisions every game minute. Frame-sized fractional tails are
 queued, not executed; `pending_seconds` persists across saves and speed changes.
 The authoritative clock can therefore trail requested time by less than 20 game
-seconds (under 17 ms of real time at 1x). Old saves default to zero queued time
+seconds (under 34 ms of real time at 1x). Old saves default to zero queued time
 and finish their existing partial minute before returning to the regular grid.
 `tests/simulation_timing_test.gd` compares complete camp state at 6h, 12h and 24h
-across 1x/2x/5x/10x, jittery frames with speed changes, and large time advances.
+across 1x/2x/5x, jittery frames with speed changes, and large time advances.
 Commands must be applied at the same simulation boundaries when comparing runs.
 This establishes deterministic stepping; it does not add threads, interpolate
 visuals, increase the speed cap, or change recipe durations.
@@ -357,6 +359,7 @@ repeatable check to run as fields start affecting gameplay.
 | `scripts/terrain_layer.gd` | Ground, foundation and water visuals |
 | `tests/simulation_test.gd` | Simulation regression checks |
 | `tests/daily_needs_test.gd` | Daily meals, starvation, warmth, health/work speed, clock and save migration |
+| `tests/game_speed_test.gd` | 1×/2×/5× speed levels, six-second game hour, 5× cap, speed buttons and clock label, day/night by speed, enemy-sighting slowdown (needs a window) |
 | `tests/render_test.gd` | Real scene, physics picking, inspector interaction, rendered screenshots |
 | `tests/cooking_bridge_recipe_test.gd` | Supplied recipe examples, cooking/meals, bridge navigation and save/load |
 

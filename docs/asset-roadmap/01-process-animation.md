@@ -23,7 +23,7 @@ Facts that shape the design:
 - The view learns progress at physics rate through `WorldSnapshot.recipe_progress(b)` (`scripts/world_snapshot.gd:66` → `scripts/world_state.gd:170-181`) and reads production state by matching English status strings (`scripts/world_view.gd:520,529,534,539,550`). There is no phase, stage or `active` field on `BuildingData` (`scripts/data/building_data.gd:5-24`).
 - The `sync_*` calls are hard-wired per kind in `scripts/world_view.gd:506-558`; each model script looks up literal node names (`casting_model.gd:59`, `cooling_model.gd:13`, `carbon_model.gd:9-11`). Six kinds receive progress; the other 34 building kinds receive nothing beyond the progress bar.
 - Candidate moving groups are exported and validated (`tests/candidate_asset_test.gd:80-82`) but never posed: the preview harness calls `configure()` only, never `create()`, so every candidate is photographed in its rest pose (finding from the tooling scan).
-- Timing budget: recipes are 8 baseline work-hours (28,800 game seconds) or 1 hour (casting, cooling). At 1× a game hour is 3 real seconds, so an 8-hour cycle is 24 s, a 1-hour cycle is 3 s. With 16 phases: 1.5 s per phase at 1×, 0.15 s at 10× for the 8-hour recipes; 0.19 s at 1× and 0.019 s at 10× for the 1-hour recipes. Sixteen phases read well for 8-hour recipes at every speed; 1-hour recipes need fewer phases and a busy-loop fallback above 2×.
+- Timing budget: recipes are 8 baseline work-hours (28,800 game seconds) or 1 hour (casting, cooling). Since the speed change of 2026-09-18 a game hour is 6 real seconds at 1× and 1.2 s at the 5× maximum (before it was 3 s at 1× and 0.3 s at 10×), so an 8-hour cycle is 48 s at 1× and a 1-hour cycle is 6 s. With 16 phases: 3.0 s per phase at 1× and 0.6 s at 5× for the 8-hour recipes; 0.375 s at 1× and 0.075 s (four to five frames) at 5× for the 1-hour recipes. Sixteen phases read well for 8-hour recipes at every speed, with four times the old worst-case margin; 1-hour recipes still need fewer phases and a busy-loop fallback at 5×.
 
 ## 1.2 Terminology: sprite sheet → phase sheet
 
@@ -50,8 +50,8 @@ Phase count guidance:
 
 | Recipe duration | Phases | Why |
 | --- | --- | --- |
-| ≥ 8 work-hours (most modules) | 16 | 1.5 s per phase at 1×; still ≥ 0.15 s at 10× |
-| 1–4 hours (casting, cooling, transfers) | 10–12 | keeps each phase above 0.25 s at 1× |
+| ≥ 8 work-hours (most modules) | 16 | 3.0 s per phase at 1×; still 0.6 s at the 5× maximum |
+| 1–4 hours (casting, cooling, transfers) | 10–12 | keeps each phase at 0.5 s or more at 1× and 0.1 s or more at 5× |
 | Continuous (wheel, shafts, generator, turbines, compressors, conveyors) | loops only, plus 4 states | phase is a saved accumulator, as `power_phase` today |
 | Construction | continuous reveal (1.7) | one shader parameter, no authored phases |
 
@@ -103,7 +103,7 @@ Semantics:
 
 **Phase state on the snapshot.** Add `b.stats.phase_state` (`idle | active | blocked | disabled | construction`) set by `scripts/world_state.gd` where the status strings are authored (`world_state.gd:961-1021`), so views stop parsing English. Keep `status` for the inspector.
 
-**Fast-forward smoothing.** Presentation may lag the authoritative progress by at most one phase and catch up at a capped rate, so 10× still shows each phase for a minimum of one physics frame; it never advances production and resets on batch change or load. This addresses `docs/asset-workflow/examples/casting.md:48` ("high simulation speed can skip intermediate phases") without breaking the no-local-clock rule.
+**Fast-forward smoothing.** Presentation may lag the authoritative progress by at most one phase and catch up at a capped rate, so 5× (the maximum) still shows each phase for a minimum of one physics frame; it never advances production and resets on batch change or load. This addresses `docs/asset-workflow/examples/casting.md:48` ("high simulation speed can skip intermediate phases") without breaking the no-local-clock rule.
 
 **Effects channel.** Standardise three effect kinds, all already present in some form:
 
