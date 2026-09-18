@@ -659,9 +659,9 @@ def de_water(b):
     run('Delivery_main',[(-2.76,.92,-1.35),(-2.76,.92,-1.75),(-2.76,.92,-2.20),(-3.60,.45,-2.20),(-4.30,.45,ACC_Z-.35)],.04,press)
     run('Unloading_branch',[(-3.15,.92,-2.20),(-3.15,.92,TANK_Z+.30),(TANK_X+.35,.86,TANK_Z+.30)],.035,ret)
     run('Pressure_main',[(ACC_X,.40,ACC_Z+.35),(ACC_X,.40,-1.40),(-5.78,.25,-1.40),(-5.78,.25,2.80),(VALVE_X,.25,2.80)],.045,press)
-    run('Pull_back_branch',[(-1.40,.25,2.80),(.75,.25,2.80),(.75,1.80,2.80),(.75,1.80,PRESS_Z),(.62,1.55,PRESS_Z)],.035,press)
+    run('Pull_back_branch',[(VALVE_X,.25,2.80),(.75,.25,2.80),(.75,1.80,2.80),(.75,1.80,PRESS_Z),(.62,1.55,PRESS_Z)],.035,press)
     run('Cylinder_line',[(VALVE_X,.40,2.62),(-4.65,.40,2.62),(-4.65,.40,PRESS_Z),(-4.46,PRESS_Y,PRESS_Z)],.045,press)
-    run('Return_main',[(VALVE_X-.10,.20,2.90),(-5.92,.20,2.90),(-5.92,.20,-2.95),(-3.55,.20,-2.95),(-3.55,.20,TANK_Z),(TANK_X-.62,.45,TANK_Z)],.05,ret)
+    run('Return_main',[(VALVE_X-.10,.20,2.70),(VALVE_X-.10,.20,2.90),(-5.92,.20,2.90),(-5.92,.20,-2.95),(-3.55,.20,-2.95),(-3.55,.20,TANK_Z),(TANK_X-.62,.45,TANK_Z)],.05,ret)
     for x,z in ((-4.90,2.80),(-5.78,1.20),(-5.78,-.60),(-3.20,2.80),(-5.80,-1.60),(-4.60,-2.82),(1.10,2.80)):
         box(b,'Pipe_sleeper',x-.14,x+.14,0,.16,z-.10,z+.10,brick,bevelled=False)
     # Valves: non-return and unloading on the delivery, relief on the accumulator, three-way at the press.
@@ -689,9 +689,12 @@ def de_handling(b):
             for z in (z0+.12,z1-.12):
                 b.beam(name+'_leg',(x,.12,z),(x,.62,z),.08,blue)
                 box(b,name+'_foot',x-.12,x+.12,0,.12,z-.12,z+.12,brick,bevelled=False)
-        for k in range(lod_pick(b,4,3,2)):
-            z=z0+.22+(z1-z0-.44)*k/max(1,lod_pick(b,4,3,2)-1)
-            box(b,name+'_bearer',x0+.10,x1-.10,.74,.80,z-.05,z+.05,iron,tint=.95)
+        # Roller conveyor for palletised stock: rollers across the side frames, crowns at the 0.80 port height,
+        # the end roller at the footprint edge so the conveyor meets the neighbour's conveyor.
+        count=lod_pick(b,8,6,4); edge=x0+.07 if x0<0 else x1-.07; inner=x1-.10 if x0<0 else x0+.10
+        for k in range(count):
+            x=edge+(inner-edge)*k/(count-1)
+            tint_object(b.cyl(name+'_roller',(x,.74,(z0+z1)/2),.06,z1-z0-.12,iron,axis='z',n=lod_pick(b,8,6,5)),1.15)
     tint_object(annulus(b,'Stock_rod_coil',(-5.35,.98,0),'y',.30,.48,.36,iron,n=lod_pick(b,16,10,8)),.9)
     for k in range(lod_pick(b,3,2,1)):
         b.cyl('Stock_billet',(-4.95+k*.0,.86,-.30+k*.30),.043,.25,iron,axis='x',n=lod_pick(b,10,8,6))
@@ -720,6 +723,7 @@ def de_handling(b):
 
 def drawing_extrusion(b):
     de_drive(b); de_block(b); de_swift(b); de_press(b); de_accumulator(b); de_water(b); de_handling(b)
+    repaint(b,accent=('Back_platen','Die_platen'))
     check_drawing_extrusion(b)
 
 def check_drawing_extrusion(b):
@@ -776,9 +780,9 @@ def check_drawing_extrusion(b):
     fittings={'tank':(TANK_X,.30,TANK_Z+.35),'tank_top':(TANK_X+.35,.86,TANK_Z+.30),'tank_side':(TANK_X-.62,.45,TANK_Z),
               'chest_north':(-2.76,.30,-1.75),'chest_south':(-2.76,.30,-1.35),'chest_top_north':(-2.76,.92,-1.75),
               'chest_top_south':(-2.76,.92,-1.35),'acc_in':(-4.30,.45,ACC_Z-.35),'acc_out':(ACC_X,.40,ACC_Z+.35),
-              'valve_p':(VALVE_X,.25,2.80),'valve_a':(VALVE_X,.40,2.62),'valve_t':(VALVE_X-.10,.20,2.90),
+              'valve_p':(VALVE_X,.25,2.80),'valve_a':(VALVE_X,.40,2.62),'valve_t':(VALVE_X-.10,.20,2.70),
               'cylinder_rear':(-4.46,PRESS_Y,PRESS_Z),'pull_back_cover':(.62,1.55,PRESS_Z),'unloading':(-3.15,.92,-2.20),
-              'branch':(-1.40,.25,2.80)}
+              'branch':(VALVE_X,.25,2.80)}
     runs={'Suction_main':('tank','chest_south'),'Delivery_main':('chest_top_south','acc_in'),
           'Unloading_branch':('unloading','tank_top'),'Pressure_main':('acc_out','valve_p'),
           'Pull_back_branch':('branch','pull_back_cover'),'Cylinder_line':('valve_a','cylinder_rear'),
@@ -788,6 +792,11 @@ def check_drawing_extrusion(b):
         assert vs,name
         for end in (fittings[a_],fittings[c_]):
             assert min(math.dist(p,end) for p in vs)<.08,('pipe run does not reach its fitting',name,end)
+    # Stock and product conveyors: roller crowns at the 0.80 port height, end roller at the footprint edge.
+    for prefix,sign in (('Inlet_cradle_roller',-1),('Outlet_cradle_roller',1)):
+        check_crowns(b,prefix)
+        reach=max(sign*p[0] for ob in tagged(b,prefix=prefix) for p in world_vertices(ob))
+        assert abs(reach-HALF_X)<.02,(prefix,reach)
     # Human reach: every control handle between 0.95 m and 1.45 m.
     for prefix in ('Control_valve_grip','Block_clutch_grip','Swift_brake_lever','Unloading_valve_wheel','Non_return_valve_wheel'):
         vs=[p for ob in tagged(b,prefix=prefix) for p in world_vertices(ob)]
@@ -836,18 +845,19 @@ def ac_motor(b,name,c,axis,r,length,fins=True):
     box(b,name+'_terminal_box',cv.x-.12,cv.x+.12,cv.y+r-.02,cv.y+r+.16,cv.z-.10,cv.z+.10,blue)
     tint_object(b.cyl(name+'_shaft',tuple(cv+a_*(length/2+.08)),r*.18,.16,iron,axis=axis,n=8),1.2)
 
-def cable_tray(b,name,pts,width=.30):
-    """Ladder tray on hangers with a copper cable bundle; pts are (x, y, z) corners."""
+def cable_tray(b,name,pts,width=.30,cables=None,cable_tint=1.0):
+    """Ladder tray with a dark cable bundle (never copper, so it cannot read as a pipe); pts are (x, y, z) corners."""
+    cables=cables or cable_black
     for i in range(len(pts)-1):
         p0,p1=Vector(pts[i]),Vector(pts[i+1]); d=p1-p0
         if abs(d.x)>=abs(d.z) and abs(d.y)<.01:
             box(b,name+'_tray',min(p0.x,p1.x),max(p0.x,p1.x),p0.y-.05,p0.y,p0.z-width/2,p0.z+width/2,iron,bevelled=False,tint=.9)
-            box(b,name+'_cables',min(p0.x,p1.x),max(p0.x,p1.x),p0.y,p0.y+.04,p0.z-width/3,p0.z+width/3,copper,bevelled=False,tint=.45)
+            box(b,name+'_cables',min(p0.x,p1.x),max(p0.x,p1.x),p0.y,p0.y+.04,p0.z-width/3,p0.z+width/3,cables,bevelled=False,tint=cable_tint)
         elif abs(d.y)<.01:
             box(b,name+'_tray',p0.x-width/2,p0.x+width/2,p0.y-.05,p0.y,min(p0.z,p1.z),max(p0.z,p1.z),iron,bevelled=False,tint=.9)
-            box(b,name+'_cables',p0.x-width/3,p0.x+width/3,p0.y,p0.y+.04,min(p0.z,p1.z),max(p0.z,p1.z),copper,bevelled=False,tint=.45)
+            box(b,name+'_cables',p0.x-width/3,p0.x+width/3,p0.y,p0.y+.04,min(p0.z,p1.z),max(p0.z,p1.z),cables,bevelled=False,tint=cable_tint)
         else:
-            box(b,name+'_drop',p0.x-.05,p0.x+.05,min(p0.y,p1.y),max(p0.y,p1.y),p0.z-.05,p0.z+.05,copper,bevelled=False,tint=.45)
+            box(b,name+'_drop',p0.x-.05,p0.x+.05,min(p0.y,p1.y),max(p0.y,p1.y),p0.z-.05,p0.z+.05,cables,bevelled=False,tint=cable_tint)
 
 def cable_trench(b,name,pts,width=.22):
     """Covered floor cable trench: chequer-plate covers flush with the floor, along an XZ polyline."""
@@ -950,6 +960,62 @@ def check_port_face(b,prefix,x,y,z_face,tol=.012):
     cx=(min(p[0] for p in vs)+max(p[0] for p in vs))/2; cy=(min(p[1] for p in vs)+max(p[1] for p in vs))/2
     assert abs(cx-x)<.05 and abs(cy-y)<.05,(prefix,cx,cy)
 
+def check_inboard(b,prefixes,margin=.60):
+    """Electricity is never a visible connection: electrical gear stays at least `margin` inside every edge."""
+    for ob in b.col.objects:
+        if ob.type!='MESH' or not ob.name.startswith(prefixes): continue
+        for p in world_vertices(ob):
+            assert abs(p[0])<=HALF_X-margin+.001 and abs(p[2])<=HALF_Z-margin+.001,('electrical part near the edge',ob.name,p)
+
+def repaint(b,accent=(),cabinets=(),bright=(),swap=None,accent_force=(),share=(.02,.09)):
+    """Industry paint is trim: only `accent` parts keep the painted `blue` shell (or take it, `accent_force`).
+    Other painted parts become cabinet grey (`cabinets`) or unpainted iron; `bright` iron parts become stainless.
+    Asserts the painted share of the visible surface area."""
+    painted=total=0.0
+    for ob in b.col.objects:
+        if ob.type!='MESH' or not ob.data.materials: continue
+        n=ob.name
+        for i,m in enumerate(ob.data.materials):
+            if swap and m in swap: m=swap[m]
+            if n.startswith(accent_force) if accent_force else False: m=blue
+            elif m==blue and not (accent and n.startswith(accent)):
+                if cabinets and n.startswith(cabinets):
+                    m=cabinet_grey
+                else: m=iron
+            elif bright and m==iron and n.startswith(bright): m=stainless
+            ob.data.materials[i]=m
+        if n.startswith('Internal_'): continue
+        mw=ob.matrix_world
+        for poly in ob.data.polygons:
+            vs=[mw@ob.data.vertices[k].co for k in poly.vertices]
+            a=sum(((vs[k]-vs[0]).cross(vs[k+1]-vs[0])).length/2 for k in range(1,len(vs)-1))
+            total+=a
+            if ob.data.materials[poly.material_index]==blue: painted+=a
+    frac=painted/max(total,1e-9)
+    print('PAINT_SHARE',SPEC['id'],b.lod,round(frac*100,1))
+    if b.lod=='near': assert share[0]<=frac<=share[1],('painted share',frac)
+    return frac
+
+def roller_conveyor(b,name,x0,x1,z0,z1,along='x',pitch=.18,r=.06,legs=None,foot_m=None):
+    """Plain roller conveyor for solid stock: side frames, rollers crowned at the 0.80 port height, legs and feet."""
+    L=(x1-x0) if along=='x' else (z1-z0)
+    count=max(2,int((L-.14)/pitch)+1); step=(L-.14)/(count-1)
+    idx=range(count) if b.lod!='far' else range(0,count,2)
+    if along=='x':
+        for z in (z0+.06,z1-.06): box(b,name+'_frame',x0,x1,.62,.74,z-.06,z+.06,iron,tint=.7)
+        for k in idx: tint_object(b.cyl(name+'_roller',(x0+.07+k*step,.80-r,(z0+z1)/2),r,z1-z0-.12,iron,axis='z',n=lod_pick(b,8,6,5)),1.15)
+        for x in (legs or (x0+.15,x1-.15)):
+            for z in (z0+.06,z1-.06):
+                b.beam(name+'_leg',(x,.10,z),(x,.62,z),.07,iron)
+                box(b,name+'_foot',x-.10,x+.10,0,.10,z-.10,z+.10,foot_m or refractory,bevelled=False)
+    else:
+        for x in (x0+.06,x1-.06): box(b,name+'_frame',x-.06,x+.06,.62,.74,z0,z1,iron,tint=.7)
+        for k in idx: tint_object(b.cyl(name+'_roller',((x0+x1)/2,.80-r,z0+.07+k*step),r,x1-x0-.12,iron,axis='x',n=8),1.15)
+        for z in (legs or (z0+.15,z1-.15)):
+            for x in (x0+.06,x1-.06):
+                b.beam(name+'_leg',(x,.10,z),(x,.62,z),.07,iron)
+                box(b,name+'_foot',x-.10,x+.10,0,.10,z-.10,z+.10,foot_m or refractory,bevelled=False)
+
 def check_crowns(b,prefix,y=None):
     y=PASS_LOWER if y is None else y
     for ob in tagged(b,prefix=prefix):
@@ -957,6 +1023,7 @@ def check_crowns(b,prefix,y=None):
 
 # ================================================================ ROLLING MILL G2: electric two-high reversing mill
 M2X=-.40; M2_BOT,M2_TOP,M2_R=.48,1.22,.32; M2_HZ=.78; M2_TOPY=2.10
+MGZ=-1.80                                  # M-G set axis, at least 0.6 m inside the north edge
 
 def m2_stand_and_drive(b):
     hw=roll_pair_stand(b,'Stand',M2X,[(M2_BOT,M2_R),(M2_TOP,M2_R)],.60,M2_HZ,M2_TOPY)
@@ -976,29 +1043,32 @@ def m2_stand_and_drive(b):
     for sx in (-1,1): box(b,'Mill_motor_foot',M2X+sx*.55-.14,M2X+sx*.55+.14,.30,M2_TOP-.30,-2.80,-2.30,blue)
     com=dc_motor(b,'Mill_motor',(M2X,M2_TOP,-2.52),'z',.70,.56,commutator_end=-1)
     box(b,'Mill_motor_terminal_box',M2X+.52,M2X+.80,M2_TOP+.20,M2_TOP+.55,-2.60,-2.36,blue)
-    # Terminal box and switchgear at electricity_in; M-G set (AC motor, flywheel, DC generator) along X.
-    cabinet(b,'Terminal_box',.72,1.28,.30,1.70,-2.96,-2.64,blue,face='z+')
-    tint_object(b.cyl('Cable_gland',(1.0,IN_Y,-2.98),.08,.05,iron,axis='z',n=lod_pick(b,10,8,6)),1.2)
-    cabinet(b,'Switchgear',1.36,2.40,0,1.95,-2.96,-2.46,blue,face='z+',doors=2)
+    # Terminal box, switchgear and M-G set (AC motor, flywheel, DC generator) stand inboard, clear of the north edge:
+    # electricity is never a visible connection, the supply arrives under the floor.
+    cabinet(b,'Terminal_box',.72,1.28,.30,1.70,-2.40,-2.08,blue,face='z+')
+    cabinet(b,'Switchgear',1.36,2.40,0,1.95,-2.40,-1.95,blue,face='z+',doors=2)
     if b.lod!='far':
         for x in (1.62,2.14):
-            b.beam('Knife_switch_handle',(x,1.45,-2.44),(x,1.62,-2.34),.04,iron)
-            tint_object(b.cyl('Switchgear_meter',(x,1.78,-2.45),.08,.03,iron,axis='z',n=10),1.4)
-    box(b,'MG_bed',-5.25,-2.25,0,.22,-2.95,-1.55,refractory)
+            b.beam('Knife_switch_handle',(x,1.45,-1.93),(x,1.62,-1.83),.04,iron)
+            tint_object(b.cyl('Switchgear_meter',(x,1.78,-1.94),.08,.03,iron,axis='z',n=10),1.4)
+    box(b,'MG_bed',-5.25,-2.25,0,.22,-2.35,-1.00,refractory)
     for x,L,nm in ((-4.55,.80,'MG_AC_motor'),(-2.95,.70,'MG_DC_generator')):
-        b.cyl(nm+'_yoke',(x,1.10,-2.25),.50,L,blue,axis='x',n=lod_pick(b,18,12,8))
-        for sx in (-1,1): box(b,nm+'_foot',x+sx*.28-.12,x+sx*.28+.12,.22,.66,-2.60,-1.90,blue)
-    b.cyl('MG_DC_generator_commutator',(-2.45,1.10,-2.25),.30,.14,copper,axis='x',n=lod_pick(b,14,10,6))
-    tint_object(b.cyl('MG_shaft',(-3.70,1.10,-2.25),.09,2.70,iron,axis='x',n=lod_pick(b,10,8,6)),1.2)
-    spoked_wheel(b,'MG_flywheel',(-3.75,1.10,-2.25),'x',.68,.20,.28,spokes=6,hub_r=.18,spoke_w=.10)
-    for x in (-4.05,-3.45): pillow_block(b,'MG_bearing_'+str(x),(x,1.10,-2.25),'x',.09,foot_to=.22)
+        b.cyl(nm+'_yoke',(x,1.10,MGZ),.50,L,blue,axis='x',n=lod_pick(b,18,12,8))
+        for sx in (-1,1): box(b,nm+'_foot',x+sx*.28-.12,x+sx*.28+.12,.22,.66,MGZ-.30,MGZ+.30,blue)
+    b.cyl('MG_DC_generator_commutator',(-2.45,1.10,MGZ),.30,.14,copper,axis='x',n=lod_pick(b,14,10,6))
+    tint_object(b.cyl('MG_shaft',(-3.70,1.10,MGZ),.09,2.70,iron,axis='x',n=lod_pick(b,10,8,6)),1.2)
+    spoked_wheel(b,'MG_flywheel',(-3.75,1.10,MGZ),'x',.60,.20,.28,spokes=6,hub_r=.18,spoke_w=.10)
+    for x in (-4.05,-3.45): pillow_block(b,'MG_bearing_'+str(x),(x,1.10,MGZ),'x',.09,foot_to=.22)
     if b.lod!='far':
-        for x in (-4.30,-3.20): b.beam('Flywheel_guard_rail',(x,.22,-1.45),(x,1.20,-1.45),.05,iron)
-        b.beam('Flywheel_guard_rail',(-4.30,1.20,-1.45),(-3.20,1.20,-1.45),.05,iron)
-    cable_tray(b,'Cable_tray',[(1.40,2.35,-2.25),(-2.45,2.35,-2.25),(-4.55,2.35,-2.25)])
-    cable_tray(b,'Cable_drop',[(M2X+.66,2.35,-2.48),(M2X+.66,M2_TOP+.55,-2.48)])
-    cable_tray(b,'Cable_drop_mg',[(-2.45,2.35,-2.25),(-2.45,1.40,-2.25)])
-    cable_tray(b,'Cable_drop_ac',[(-4.55,2.35,-2.25),(-4.55,1.60,-2.25)])
+        for x in (-4.20,-3.30): b.beam('Flywheel_guard_rail',(x,.22,-1.08),(x,1.20,-1.08),.05,iron)
+        b.beam('Flywheel_guard_rail',(-4.20,1.20,-1.08),(-3.30,1.20,-1.08),.05,iron)
+    # Surface budget is full (10/10), so the cable bundle is darkened iron rather than a new cable material.
+    cable_tray(b,'Cable_tray',[(1.88,2.35,-2.25),(-2.00,2.35,-2.25),(-2.00,2.35,MGZ),(-4.55,2.35,MGZ)],cables=iron,cable_tint=.22)
+    b.beam('Cable_tray_post',(-2.00,0,-2.25),(-2.00,2.30,-2.25),.08,iron)
+    cable_tray(b,'Cable_drop_switchgear',[(1.88,1.95,-2.25),(1.88,2.35,-2.25)],cables=iron,cable_tint=.22)
+    cable_tray(b,'Cable_drop',[(M2X+.66,2.35,-2.35),(M2X+.66,M2_TOP+.55,-2.35)],cables=iron,cable_tint=.22)
+    cable_tray(b,'Cable_drop_mg',[(-2.45,2.35,MGZ),(-2.45,1.40,MGZ)],cables=iron,cable_tint=.22)
+    cable_tray(b,'Cable_drop_ac',[(-4.55,2.35,MGZ),(-4.55,1.60,MGZ)],cables=iron,cable_tint=.22)
     # The hot plate in the bite (static ember).
     box(b,'Hot_plate',-2.60,1.50,PASS_LOWER,PASS_LOWER+.10,-.36,.36,ember,bevelled=False)
 
@@ -1021,14 +1091,43 @@ def m2_tables(b):
             ac_motor(b,name+'_manipulator_motor',(x1+.12 if name=='Entry' else x0-.12,.40,-1.20),'x',.13,.30,fins=False)
             box(b,name+'_manipulator_motor_bed',(x1 if name=='Entry' else x0-.30),(x1+.30 if name=='Entry' else x0),0,.26,-1.38,-1.02,refractory,bevelled=False)
 
+PITS_X=(-5.20,-4.40); PIT_Z0,PIT_Z1=1.30,2.50; FUEL_Z=2.0
+
 def m2_pits_crane(b):
-    box(b,'Soaking_pit_block',-5.90,-4.10,0,1.15,1.15,2.90,brick)
-    for x in (-5.45,-4.55):
-        box(b,'Pit_cover',x-.38,x+.38,1.15,1.25,1.35,2.70,iron,tint=.85)
-        box(b,'Pit_mouth_glow',x-.40,x+.40,1.13,1.16,1.33,1.37,ember,bevelled=False)
+    """Gas-fired soaking pits: burner on each pit's north end wall, flue off-takes on the south wall into a brick
+    flue duct, a recuperator preheating the combustion air, and a brick stack (visual, no exhaust port)."""
+    box(b,'Soaking_pit_block',-5.60,-4.00,0,1.15,PIT_Z0,PIT_Z1,brick)
+    for x in PITS_X:
+        box(b,'Pit_cover',x-.38,x+.38,1.15,1.25,PIT_Z0+.15,PIT_Z1-.15,iron,tint=.85)
+        box(b,'Pit_mouth_glow',x-.40,x+.40,1.13,1.16,PIT_Z0+.13,PIT_Z0+.17,ember,bevelled=False)
         if b.lod!='far':
-            for z in (1.70,2.35): b.beam('Pit_cover_lug',(x,1.25,z),(x,1.42,z),.06,iron)
-            tint_object(b.cyl('Pit_pyrometer',(x+.30,1.40,2.62),.03,.40,iron,n=6),1.3)
+            for z in (1.70,2.10): b.beam('Pit_cover_lug',(x,1.25,z),(x,1.42,z),.06,iron)
+            tint_object(b.cyl('Pit_pyrometer',(x+.30,1.40,2.30),.03,.40,iron,n=6),1.3)
+        # Burner: refractory quarl on the end wall, burner body with gas and hot-air connections on top.
+        box(b,'Pit_burner_quarl',x-.20,x+.20,.52,1.02,PIT_Z0-.04,PIT_Z0,refractory,bevelled=False)
+        box(b,'Pit_burner_body',x-.14,x+.14,.62,.92,.92,PIT_Z0-.04,iron,tint=1.05)
+        if b.lod!='far': b.cyl('Pit_burner_backplate',(x,.77,.90),.10,.04,iron,axis='z',n=lod_pick(b,10,8,6))
+        box(b,'Pit_flue_offtake',x-.22,x+.22,.20,.60,PIT_Z1,PIT_Z1+.04,refractory,bevelled=False)
+    box(b,'Pit_flue_duct',-5.60,-4.00,0,.70,PIT_Z1+.04,2.86,brick)
+    box(b,'Pit_recuperator',-5.05,-4.30,.70,1.40,2.54,2.84,iron,tint=.9)
+    if b.lod!='far':
+        for x in (-4.90,-4.65,-4.40): box(b,'Pit_recuperator_rib',x-.02,x+.02,.72,1.38,2.52,2.86,iron,bevelled=False,tint=1.1)
+        box(b,'Pit_recuperator_air_louvre',-4.30,-4.26,.85,1.25,2.58,2.80,iron,bevelled=False,tint=.6)
+    box(b,'Pit_stack',-5.55,-5.15,.70,3.70,2.50,2.86,brick)
+    box(b,'Pit_stack_cap',-5.59,-5.11,3.60,3.72,2.46,2.90,iron,tint=.8)
+    # Fuel gas: flanged inlet on the west edge (fuel_in), riser with the isolating valve at operator height,
+    # header along the pits' north side, a drop to each burner.
+    flange(b,'Fuel_inlet_flange',(-5.97,.45,FUEL_Z),'x',.13,.06,lod_pick(b,6,0,0))
+    pipe_run(b,'Pit_fuel_gas_main_riser',[(-5.94,.45,FUEL_Z),(-5.80,.45,FUEL_Z),(-5.80,1.30,FUEL_Z)],.045,1.0,m=iron)
+    pipe_run(b,'Pit_fuel_gas_main_header',[(-5.80,1.30,FUEL_Z),(-5.80,1.30,1.10),(PITS_X[1]+.07,1.30,1.10)],.045,1.0,m=iron)
+    pipe_run(b,'Pit_fuel_gas_main_drop',[(PITS_X[1]+.07,1.30,1.10),(PITS_X[1]+.07,.92,1.10)],.045,1.0,m=iron)
+    pipe_run(b,'Pit_fuel_gas_drop',[(PITS_X[0]+.07,1.30,1.10),(PITS_X[0]+.07,.92,1.10)],.04,1.0,m=iron)
+    if b.lod=='far': b.cyl('Pit_fuel_valve_body',(-5.80,1.00,FUEL_Z),.07,.14,iron,n=6)
+    else: valve(b,'Pit_fuel_valve',(-5.80,1.00,FUEL_Z),'y',.045,stem='z',stem_length=.22,wheel_r=.12)
+    box(b,'Pit_fuel_pipe_stand',-5.86,-5.74,0,.40,FUEL_Z-.06,FUEL_Z+.06,iron,bevelled=False,tint=.8)
+    # Hot combustion air from the recuperator to both burners.
+    pipe_run(b,'Pit_hot_air_main',[(-4.80,1.40,2.69),(-4.80,1.75,2.69),(-4.80,1.75,.96)],.06,.9,m=iron)
+    pipe_run(b,'Pit_hot_air_header',[(PITS_X[0]-.07,.92,.96),(PITS_X[0]-.07,1.75,.96),(PITS_X[1]-.07,1.75,.96),(PITS_X[1]-.07,.92,.96)],.06,.9,m=iron)
     box(b,'Crane_base',-3.90,-3.20,0,.25,1.00,1.70,refractory)
     b.cyl('Crane_column',(-3.55,2.20,1.35),.16,3.90,blue,n=lod_pick(b,16,10,8))
     box(b,'Crane_slew_ring',-3.78,-3.32,3.95,4.10,1.12,1.58,iron,tint=1.1)
@@ -1100,13 +1199,23 @@ def m2_pulpit_liquid(b):
 
 def rolling_mill_g2(b):
     m2_stand_and_drive(b); m2_tables(b); m2_pits_crane(b); m2_shear_bed(b); m2_pulpit_liquid(b)
+    repaint(b,accent=('Stand_housing_post','Stand_housing_cap'))
     check_rolling_mill_g2(b)
 
 def check_rolling_mill_g2(b):
     bpy.context.view_layer.update()
     groups={ob.get('assembly','Static') for ob in b.col.objects if ob.type=='MESH' and not ob.name.startswith('Internal_')}
     assert groups=={'Static','Manipulator','ExitManipulator','CraneJib','ShearBlade'},groups
-    check_port_face(b,'Cable_gland',1.0,IN_Y,-3.0)
+    check_inboard(b,('Terminal_box','Switchgear','Knife_switch','MG_','Cable'))
+    # Fuel inlet flange face on the west edge at the fuel_in port; drops land on the burner bodies.
+    fl=[p for ob in tagged(b,prefix='Fuel_inlet_flange') if '_bolt' not in ob.name for p in world_vertices(ob)]
+    assert abs(min(p[0] for p in fl)+HALF_X)<.012 and abs((min(p[1] for p in fl)+max(p[1] for p in fl))/2-.45)<.01 and abs((min(p[2] for p in fl)+max(p[2] for p in fl))/2-FUEL_Z)<.01
+    burners=[aabb(world_vertices(ob)) for ob in tagged(b,prefix='Pit_burner_body')]
+    for name in ('Pit_fuel_gas_main','Pit_fuel_gas_drop','Pit_hot_air_header'):
+        vs=[p for ob in tagged(b,prefix=name) for p in world_vertices(ob)]
+        assert any(inside(p,(bx[0]-.01,bx[1]+.01,bx[2]-.05,bx[3]+.01,bx[4]-.01,bx[5]+.01)) for p in vs for bx in burners),name
+    valve_h=[p[1] for ob in tagged(b,prefix='Pit_fuel_valve_handwheel') for p in world_vertices(ob)]
+    if valve_h: assert .85<=sum(valve_h)/len(valve_h)<=1.5
     check_crowns(b,'Entry_table_live_roller'); check_crowns(b,'Exit_table_live_roller'); check_crowns(b,'Delivery_table_live_roller')
     assert abs(M2_BOT+M2_R-PASS_LOWER)<1e-9 and M2_TOP-M2_BOT-2*M2_R>0
     low=[p for ob in tagged(b,prefix='Stand_roll') for p in world_vertices(ob) if p[1]<M2_BOT+M2_R+.01]
@@ -1114,107 +1223,125 @@ def check_rolling_mill_g2(b):
     blockers=('Stand_housing','Stand_chock','Entry_table_girder','Exit_table_girder','Pinion','Mill_motor','Soaking','Pit_','Liquid','Descale','Pulpit','Drum_controller','Shear_')
     for grp,cx in (('Manipulator',-3.4),('ExitManipulator',1.9)):
         sweep_group(b,grp,[lambda p,d=d:(p[0],p[1],p[2]+d) for d in (-.35,0,.35)],blockers)
-    sweep_group(b,'CraneJib',[lambda p,a=a: (lambda c,s:(-3.55+(p[0]+3.55)*c+(p[2]-1.35)*s,p[1],1.35-(p[0]+3.55)*s+(p[2]-1.35)*c))(math.cos(a),math.sin(a)) for a in [math.radians(-45+k*270/12) for k in range(13)]],('Stand_','Screwdown','Switchgear','Terminal','MG_','Cable','Shear_','Pulpit','Mill_motor'))
+    sweep_group(b,'CraneJib',[lambda p,a=a: (lambda c,s:(-3.55+(p[0]+3.55)*c+(p[2]-1.35)*s,p[1],1.35-(p[0]+3.55)*s+(p[2]-1.35)*c))(math.cos(a),math.sin(a)) for a in [math.radians(-45+k*270/12) for k in range(13)]],('Stand_','Screwdown','Switchgear','Terminal','MG_','Cable','Shear_','Pulpit','Mill_motor','Pit_stack','Pit_hot_air','Pit_recuperator'))
     sweep_group(b,'ShearBlade',[lambda p,d=d:(p[0],p[1]-d,p[2]) for d in (0,.10,.20)],('Shear_bottom','Shear_housing','Shear_crosshead','Delivery'))
     for ob in tagged(b,prefix='Controller_lever'):
         top=max(p[1] for p in world_vertices(ob))-.60; assert .95<=top<=1.5,(ob.name,top)
     print('ROLLING_MILL_G2_CHECKS',b.lod,'ok')
 
-# ================================================================ ROLLING MILL G3: four-high reversing hot Steckel mill
-M3X=-1.40; M3_WB,M3_WT,M3_WR=.68,.94,.12; M3_BB,M3_BT,M3_BR=.32,1.30,.24; M3_HZ=.78; M3_TOPY=2.45
-REELS={'EntryReel':-3.00,'ExitReel':.20}; COIL_Y=.95
+# ================================================================ ROLLING MILL G3: four-high reversing hot Steckel mill (owner layout RM3-A)
+# The four-high stand is the hero: tall housings with the roll stack, hydraulic gap cylinders and spindles on show.
+# Coiler furnaces are low drum housings pulled back from it; the control house is a compact cabinet south of the
+# run-out; nothing electrical within 0.6 m of any edge.
+M3X=-1.10; M3_WB,M3_WT,M3_WR=.68,.94,.12; M3_BB,M3_BT,M3_BR=.32,1.30,.24; M3_HZ=.85; M3_TOPY=3.10
+M3_HW=.26                                       # half window between the housing posts
+REELS={'EntryReel':-3.20,'ExitReel':.99}; COIL_Y=.85; COILER_R=.52; COILER_HL=.72
 
 def m3_stand_drive(b):
-    xs=M3X; hw=M3_BR+.02
-    box(b,'Stand_plinth',xs-.95,xs+.95,0,.10,-1.10,1.10,refractory)
+    xs=M3X; hw=M3_HW
     for z in (-M3_HZ,M3_HZ):
-        for sx in (-1,1): box(b,'Stand_housing_post',xs+sx*(hw+.15)-.15,xs+sx*(hw+.15)+.15,.10,M3_TOPY,z-.15,z+.15,blue)
-        box(b,'Stand_housing_cap',xs-hw,xs+hw,M3_TOPY-.20,M3_TOPY,z-.15,z+.15,blue)
-        box(b,'Stand_base_plate',xs-hw,xs+hw,.10,.12,z-.15,z+.15,iron,bevelled=False)
-        for y,h in ((M3_BB,.40),(M3_BT,.40)): box(b,'Backup_chock',xs-hw+.01,xs+hw-.01,y-h/2,y+h/2,z-.26,z+.26,iron,tint=1.3)
+        box(b,'Stand_pad',xs-.75,xs+.75,0,.10,z-.18,z+.18,refractory)
+        box(b,'Stand_housing_foot',xs-.70,xs+.70,.10,.22,z-.20,z+.20,blue)
+        for sx in (-1,1): box(b,'Stand_housing_post',xs+sx*(hw+.17)-.17,xs+sx*(hw+.17)+.17,.22,M3_TOPY-.35,z-.15,z+.15,blue)
+        box(b,'Stand_housing_cap',xs-hw-.34,xs+hw+.34,M3_TOPY-.35,M3_TOPY,z-.17,z+.17,blue)
+        if b.lod=='near':
+            for sx in (-1,1): b.cyl('Housing_cap_nut',(xs+sx*(hw+.17),M3_TOPY+.04,z),.07,.08,iron,n=8)
+        for y,h in ((M3_BB,.40),(M3_BT,.40)): box(b,'Backup_chock',xs-hw+.01,xs+hw-.01,y-h/2,y+h/2,z-.24,z+.24,iron,tint=1.3)
         for y,h in ((M3_WB,.20),(M3_WT,.20)): box(b,'Work_chock',xs-hw+.04,xs+hw-.04,y-h/2,y+h/2,z-.20,z+.20,iron,tint=1.15)
-        # Hydraulic gap-control cylinder in the open window between the top backup chock and the cap.
-        tint_object(b.cyl('HGC_cylinder',(xs,M3_BT+.20+.26,z),.15,.52,iron,n=lod_pick(b,14,10,6)),1.35)
-        tint_object(b.cyl('HGC_rod',(xs,M3_BT+.20+.60,z),.07,.18,iron,n=lod_pick(b,10,8,6)),1.4)
-        if b.lod!='far': pipe_run(b,'HGC_hose',[(xs+.15,M3_BT+.60,z),(xs+.45,M3_BT+.60,z),(xs+.45,2.25,z)],.025,1.0)
+        # Hydraulic gap-control cylinder between the top backup chock and the cap, with its servo valve block
+        # on the outside face of the housing.
+        tint_object(b.cyl('HGC_cylinder',(xs,M3_BT+.20+.30,z),.17,.60,iron,n=lod_pick(b,16,10,6)),1.35)
+        tint_object(b.cyl('HGC_rod',(xs,(M3_BT+.80+M3_TOPY-.35)/2,z),.08,M3_TOPY-.35-(M3_BT+.80),iron,n=lod_pick(b,10,8,6)),1.45)
+        s=1 if z>0 else -1
+        box(b,'HGC_valve_block',xs-.14,xs+.14,1.60,2.50,z+s*.17,z+s*.31,iron,tint=1.05)
     for y,r,nk in ((M3_BB,M3_BR,.15),(M3_BT,M3_BR,.15)):
-        tint_object(lathe(b,'Backup_roll',(xs,y,0),'z',[(nk,-1.02),(nk,-.60),(r,-.60),(r,.60),(nk,.60),(nk,1.02)],iron,n=lod_pick(b,16,10,6)),1.2)
+        tint_object(lathe(b,'Backup_roll',(xs,y,0),'z',[(nk,-1.02),(nk,-.62),(r,-.62),(r,.62),(nk,.62),(nk,1.02)],iron,n=lod_pick(b,16,10,6)),1.2)
     for y in (M3_WB,M3_WT):
-        tint_object(lathe(b,'Work_roll',(xs,y,0),'z',[(.07,-1.18),(.07,-.62),(M3_WR,-.62),(M3_WR,.62),(.07,.62),(.07,.95)],iron,n=lod_pick(b,12,8,6)),1.4)
-        tint_object(b.cyl('Work_spindle_joint',(xs,y,-1.20),.10,.10,iron,axis='z',n=lod_pick(b,10,8,6)),1.1)
-        tint_object(b.cyl('Work_spindle',(xs,y,-1.33),.06,.20,iron,axis='z',n=lod_pick(b,8,6,6)),1.25)
-    for x,dx in ((xs-.42,.14),(xs+.42,-.14)):
-        spray_bar(b,'Work_roll_spray_top',x,M3_WT+.16,-.62,.62,dx,-.06,4,r=.05)
-        spray_bar(b,'Work_roll_spray_bottom',x,M3_WB-.18,-.62,.62,dx,.06,4,r=.05)
-    box(b,'Pinion_case',xs-.34,xs+.34,.10,1.30,-1.80,-1.44,blue)
-    box(b,'Pinion_case_flange',xs-.40,xs+.40,.78,.84,-1.84,-1.40,blue)
-    tint_object(b.cyl('Mill_motor_coupling',(xs,M3_WT,-1.86),.22,.10,iron,axis='z',n=lod_pick(b,14,10,8)),1.15)
-    box(b,'Mill_motor_bed',xs-.55,xs+.55,0,.45,-2.95,-1.95,refractory)
-    ac_motor(b,'Mill_motor',(xs,M3_WT,-2.38),'z',.45,.76)
+        tint_object(lathe(b,'Work_roll',(xs,y,0),'z',[(.07,-1.18),(.07,-.66),(M3_WR,-.66),(M3_WR,.66),(.07,.66),(.07,.95)],iron,n=lod_pick(b,12,8,6)),1.4)
+        for zc in (-1.22,-1.66): tint_object(b.cyl('Spindle_coupling_box',(xs,y,zc),.10,.08,iron,axis='z',n=lod_pick(b,10,8,6)),1.1)
+        tint_object(b.cyl('Work_spindle',(xs,y,-1.44),.055,.40,iron,axis='z',n=lod_pick(b,8,6,6)),1.3)
+    # Crossover feeding the north valve block over the housing caps.
+    pipe_run(b,'HGC_crossover',[(xs,2.48,M3_HZ+.24),(xs,M3_TOPY+.15,M3_HZ+.24),(xs,M3_TOPY+.15,-M3_HZ-.24),(xs,2.48,-M3_HZ-.24)],.035,1.2)
+    # Pinion case north of the stand; the mill motor lies along X beside it (inboard of the north edge).
+    box(b,'Pinion_case',xs-.40,xs+.40,.10,1.35,-2.20,-1.70,blue)
+    box(b,'Pinion_case_flange',xs-.46,xs+.46,.80,.87,-2.24,-1.66,blue)
+    for y in (M3_WB,M3_WT): box(b,'Pinion_bearing_cap',xs-.18,xs+.18,y-.10,y+.10,-1.71,-1.64,iron,tint=1.1)
+    tint_object(b.cyl('Mill_motor_coupling',(xs-.50,M3_WT,-1.95),.18,.10,iron,axis='x',n=lod_pick(b,14,10,8)),1.15)
+    box(b,'Mill_motor_bed',-2.55,-1.55,0,.52,-2.30,-1.60,refractory)
+    ac_motor(b,'Mill_motor',(-2.15,M3_WT,-1.95),'x',.36,.60)
+    # Hot strip threaded from the entry coiler slot through the bite to the exit coiler slot.
+    for x0,x1 in ((REELS['EntryReel']+COILER_R+.08,xs-hw),(xs+hw,REELS['ExitReel']-COILER_R-.08)):
+        box(b,'Hot_strip',x0,x1,PASS_LOWER,PASS_LOWER+.02,-.50,.50,ember,bevelled=False)
 
 def m3_coiler_furnaces(b):
+    """Electrically heated Steckel coiler furnaces: low drum housings on refractory saddles, a strip slot on
+    each side at the pass line, heater terminals on the crown, reel drive through the north end cover."""
     for group,xc in REELS.items():
-        x0,x1=xc-.70,xc+.70
-        box(b,'Coiler_furnace_base',x0-.05,x1+.05,0,.14,-.95,.95,refractory)
-        # Kept low (1.60) so the four-high stand reads above the coiler furnaces on either side.
-        box(b,'Coiler_furnace_shell_top',x0,x1,1.52,1.60,-.85,.85,blue)
-        for z in (-.85,.85): box(b,'Coiler_furnace_side_wall',x0,x1,.14,1.52,z-.08,z+.08,blue)
-        for xe,sgn in ((x0,-1),(x1,1)):
-            box(b,'Coiler_furnace_end_wall_low',xe-.06,xe+.06,.14,PASS_LOWER-.12,-.77,.77,blue)
-            box(b,'Coiler_furnace_end_wall_high',xe-.06,xe+.06,PASS_LOWER+.12,1.52,-.77,.77,blue)
-            box(b,'Coiler_refractory_slot',xe-.07,xe+.07,PASS_LOWER-.12,PASS_LOWER-.08,-.70,.70,refractory,bevelled=False)
-            box(b,'Coiler_refractory_slot',xe-.07,xe+.07,PASS_LOWER+.08,PASS_LOWER+.12,-.70,.70,refractory,bevelled=False)
-        box(b,'Coiler_furnace_lining',x0+.06,x1-.06,1.44,1.52,-.77,.77,refractory,bevelled=False)
-        tint_object(annulus(b,'Hot_strip_coil',(xc,COIL_Y,0),'z',.30,.46,1.00,ember,n=lod_pick(b,20,12,8)),1.0)
-        box(b,'Hot_strip_to_stand',min(xc,M3X)+(.46 if xc<M3X else .0),max(xc,M3X)-(.0 if xc<M3X else .46),PASS_LOWER,PASS_LOWER+.02,-.55,.55,ember,bevelled=False)
-        for k in range(lod_pick(b,3,2,1)):
-            box(b,'Coiler_heater_terminal',xc-.55+k*.40,xc-.30+k*.40,1.60,1.80,-.18,.18,iron,tint=.9)
-            if b.lod!='far': box(b,'Coiler_heater_cable',xc-.45+k*.40,xc-.40+k*.40,1.80,2.00,-.03,.03,copper,bevelled=False,tint=.5)
+        box(b,'Coiler_saddle',xc-.50,xc+.50,0,.40,-.60,.60,refractory)
+        b.cyl('Coiler_drum_housing',(xc,COIL_Y,0),COILER_R,2*COILER_HL,blue,axis='z',n=lod_pick(b,20,14,8))
+        for zc in (-COILER_HL+.04,COILER_HL-.04): b.cyl('Coiler_end_ring',(xc,COIL_Y,zc),COILER_R+.03,.08,blue,axis='z',n=lod_pick(b,20,14,8))
+        tint_object(b.cyl('Coiler_shell_band',(xc,COIL_Y,0),COILER_R+.03,.07,iron,axis='z',n=lod_pick(b,20,14,8)),1.0)
+        for s in (-1,1): tint_object(b.cyl('Coiler_end_cover',(xc,COIL_Y,s*(COILER_HL+.02)),COILER_R-.06,.04,iron,axis='z',n=lod_pick(b,16,10,8)),.75)
+        for side in (-1,1):
+            xf=xc+side*(COILER_R-.02)
+            x0,x1=(xf,xf+.10) if side>0 else (xf-.10,xf)
+            box(b,'Coiler_slot_lip',x0,x1,PASS_LOWER+.04,PASS_LOWER+.12,-.58,.58,iron,tint=1.1)
+            box(b,'Coiler_slot_lip',x0,x1,PASS_LOWER-.10,PASS_LOWER-.02,-.58,.58,iron,tint=1.1)
+            box(b,'Coiler_slot_glow',x0+.01,x1-.01,PASS_LOWER-.02,PASS_LOWER+.04,-.52,.52,ember,bevelled=False)
+            if b.lod!='far':
+                for y in (PASS_LOWER-.14,PASS_LOWER+.16):
+                    tint_object(b.cyl('Coiler_pinch_roll',(xf+side*.18,y,0),.05,1.16,iron,axis='z',n=lod_pick(b,10,8,6)),1.25)
+                for z in (-.62,.62): box(b,'Coiler_pinch_frame',xf+side*.18-.08,xf+side*.18+.08,.40,PASS_LOWER+.24,z-.04,z+.04,blue,bevelled=False)
+        for k,z in enumerate(lod_pick(b,(-.45,0,.45),(-.40,.40),(0,))):
+            box(b,'Coiler_heater_terminal',xc-.14,xc+.14,COIL_Y+COILER_R-.03,COIL_Y+COILER_R+.13,z-.10,z+.10,iron,tint=.9)
+            if b.lod=='near':
+                for dx in (-.06,.06): b.cyl('Coiler_heater_stud',(xc+dx,COIL_Y+COILER_R+.17,z),.025,.08,copper,n=6)
         def reel(xc=xc):
-            tint_object(b.cyl('Reel_drum',(xc,COIL_Y,0),.29,.96,iron,axis='z',n=lod_pick(b,16,10,8)),1.1)
+            tint_object(b.cyl('Reel_drum',(xc,COIL_Y,0),.26,1.30,iron,axis='z',n=lod_pick(b,16,10,8)),1.1)
             for k in range(4):
                 t=k*math.tau/4
-                box(b,'Reel_segment',xc+.24*math.cos(t)-.04,xc+.24*math.cos(t)+.04,COIL_Y+.24*math.sin(t)-.04,COIL_Y+.24*math.sin(t)+.04,-.52,.52,iron,bevelled=False,tint=1.3)
-            tint_object(b.cyl('Reel_shaft',(xc,COIL_Y,-.95),.10,.40,iron,axis='z',n=lod_pick(b,10,8,6)),1.25)
+                box(b,'Reel_segment',xc+.21*math.cos(t)-.04,xc+.21*math.cos(t)+.04,COIL_Y+.21*math.sin(t)-.04,COIL_Y+.21*math.sin(t)+.04,-.60,.60,iron,bevelled=False,tint=1.3)
+            tint_object(b.cyl('Reel_shaft',(xc,COIL_Y,-.98),.09,.56,iron,axis='z',n=lod_pick(b,10,8,6)),1.25)
         moving(b,group,(xc,COIL_Y,0),reel)
-        box(b,'Reel_gearbox',xc-.32,xc+.32,.45,1.35,-1.45,-1.12,blue)
-        box(b,'Reel_motor_bed',xc-.40,xc+.40,0,.55,-2.45,-1.45,refractory)
-        ac_motor(b,'Reel_motor',(xc,COIL_Y,-1.95),'z',.30,.60)
-        if b.lod=='near': box(b,'Coiler_inspection_door',xc-.35,xc+.35,.35,1.15,.92,.95,iron,bevelled=False,tint=.9)
+        box(b,'Reel_gearbox',xc-.30,xc+.30,.40,1.20,-1.25,-.90,blue)
+        box(b,'Reel_motor_bed',xc-.30,xc+.30,0,.59,-2.05,-1.35,refractory)
+        ac_motor(b,'Reel_motor',(xc,COIL_Y,-1.65),'z',.24,.40)
 
 def m3_heater_descaler(b):
-    for x in (-5.95,-5.65):
-        for y in (PASS_LOWER-.08,PASS_LOWER+.08): tint_object(b.cyl('Entry_pinch_roll',(x+.12,y,0),.07,1.10,iron,axis='z',n=lod_pick(b,10,8,6)),1.2)
-    for z in (-.62,.62): box(b,'Entry_pinch_frame',-5.98,-5.62,.10,1.10,z-.06,z+.06,blue)
-    for x in (-5.40,-4.60): box(b,'Heater_plinth',x-.15,x+.15,0,.30,-.62,.62,refractory)
-    cabinet(b,'Induction_coil_box',-5.55,-4.45,.30,1.50,-.62,.62,blue,face='z+',doors=2)
-    for xe in (-5.56,-4.44): box(b,'Induction_bore_glow',xe-.02,xe+.02,PASS_LOWER-.14,PASS_LOWER+.14,-.40,.40,ember,bevelled=False)
+    for x in (-5.86,-5.72):
+        for y in (PASS_LOWER-.08,PASS_LOWER+.08): tint_object(b.cyl('Entry_pinch_roll',(x,y,0),.07,1.24,iron,axis='z',n=lod_pick(b,10,8,6)),1.2)
+    for z in (-.62,.62): box(b,'Entry_pinch_frame',-5.98,-5.60,.10,1.10,z-.06,z+.06,blue)
+    for x in (-5.25,-4.60): box(b,'Heater_plinth',x-.15,x+.15,0,.30,-.62,.62,refractory)
+    cabinet(b,'Induction_coil_box',-5.35,-4.45,.30,1.50,-.62,.62,blue,face='z+',doors=2)
+    for xe in (-5.36,-4.44): box(b,'Induction_bore_glow',xe-.02,xe+.02,PASS_LOWER-.14,PASS_LOWER+.14,-.40,.40,ember,bevelled=False)
     for dz in (-.25,0,.25): box(b,'Induction_busbar',-5.10+dz,-5.00+dz,1.50,1.90,-.40,-.30,copper,bevelled=False,tint=.8)
-    box(b,'Induction_busbar_run',-5.40,-4.70,1.86,1.94,-1.60,-.30,copper,bevelled=False,tint=.8)
-    cabinet(b,'Induction_inverter',-5.85,-4.45,0,2.10,-2.05,-1.60,blue,face='z+',doors=2)
-    box(b,'Coolant_skid',-5.90,-4.30,0,.12,-2.95,-2.12,refractory)
-    b.cyl('Coolant_tank',(-5.50,.67,-2.55),.30,1.10,blue,n=lod_pick(b,14,10,6))
-    box(b,'Coolant_plate_exchanger',-4.95,-4.55,.12,1.20,-2.85,-2.25,iron,tint=1.1)
-    ac_motor(b,'Coolant_pump',(-5.10,.40,-2.25),'x',.14,.30,fins=False)
-    pipe_run(b,'Coil_coolant_flow',[(-4.75,1.20,-2.30),(-4.75,1.20,-1.50),(-4.60,1.20,-1.20),(-4.60,1.20,-.62)],.045)
-    pipe_run(b,'Coil_coolant_return',[(-5.40,1.30,-.62),(-5.40,1.30,-1.30),(-5.50,1.30,-2.45),(-5.50,1.20,-2.45)],.045,.8)
-    cabinet(b,'Descaler_hood',-4.30,-3.90,.30,1.50,-.58,.58,blue,face='z+')
-    for y in (PASS_LOWER+.30,PASS_LOWER-.30): pipe_run(b,'Descaler_HP_header',[(-4.10,y,-.62),(-4.10,y,.62)],.05,1.35)
+    box(b,'Induction_busbar_run',-5.35,-4.75,1.86,1.94,-1.70,-.30,copper,bevelled=False,tint=.8)
+    box(b,'Induction_busbar_drop',-5.35,-4.75,1.60,1.94,-1.70,-1.62,copper,bevelled=False,tint=.8)
+    # Inverter with its built-in water-to-water cooler; the coil's closed cooling loop runs to its south face.
+    box(b,'Induction_inverter',-5.30,-4.45,0,1.60,-2.05,-1.60,blue)
+    if b.lod!='far': box(b,'Induction_inverter_door',-5.25,-4.50,.10,1.50,-2.08,-2.04,blue,bevelled=False,tint=.9)
+    pipe_run(b,'Coil_coolant_flow',[(-4.70,1.10,-.62),(-4.70,1.10,-1.60)],.045)
+    pipe_run(b,'Coil_coolant_return',[(-4.95,1.28,-.62),(-4.95,1.28,-1.60)],.045,.8)
+    cabinet(b,'Descaler_hood',-4.28,-3.88,.30,1.50,-.58,.58,blue,face='z+')
+    for y in (PASS_LOWER+.30,PASS_LOWER-.30):
+        pipe_run(b,'Descaler_HP_header',[(-4.12,y,-.66),(-4.12,y,.62)],.05,1.35)
+        blank_end(b,'Descaler_blank_flange',(-4.12,y,.64),'z',.05)
+    pipe_run(b,'Descaler_header_tee',[(-4.12,PASS_LOWER-.30,-.66),(-4.12,PASS_LOWER+.30,-.66)],.05,1.35)
     box(b,'HP_pump_skid',-4.40,-3.50,0,.14,-1.60,-.90,refractory)
     box(b,'HP_plunger_pump',-4.30,-3.95,.14,.60,-1.45,-1.05,iron,tint=1.1)
     ac_motor(b,'HP_pump_motor',(-3.72,.40,-1.25),'x',.16,.34,fins=False)
-    pipe_run(b,'HP_descale_line',[(-4.12,.60,-1.10),(-4.12,1.25,-1.10),(-4.10,1.25,-.62),(-4.10,1.10,-.62)],.05,1.35)
-    for x in (-4.40,-3.90): box(b,'Run_in_girder',x-.02,x+.02,.58,.78,-.70,.70,blue,bevelled=False) if False else None
+    pipe_run(b,'HP_descale_line',[(-4.12,.58,-1.10),(-4.12,.80,-.90),(-4.12,.80,-.66)],.05,1.35)
     live_table(b,'Heater_table',-4.45,-4.30,pitch=.20,r=.08,half=.55)
 
 def m3_runout_coiler(b):
-    live_table(b,'Run_out_table',1.00,4.30,pitch=.40,r=.08)
-    for x in (1.10,4.20):
+    live_table(b,'Run_out_table',1.70,4.30,pitch=.40,r=.08)
+    for x in (1.80,4.20):
         for z in (-.95,.95): box(b,'Laminar_portal_leg',x-.06,x+.06,0,1.95,z-.06,z+.06,blue)
         box(b,'Laminar_portal_beam',x-.07,x+.07,1.90,2.05,-.95,.95,blue)
-    pipe_run(b,'Laminar_manifold',[(1.10,1.95,-.80),(4.20,1.95,-.80)],.07,1.35)
-    for x in (1.60,2.25,2.90,3.55):
-        pipe_run(b,'Laminar_header',[(x,1.95,-.80),(x,1.60,-.80),(x,1.60,.70)],.05,1.35)
+    pipe_run(b,'Laminar_manifold',[(1.60,2.14,-.80),(4.20,2.14,-.80)],.07,1.35)
+    blank_end(b,'Laminar_blank_flange',(4.22,2.14,-.80),'x',.07)
+    for x in (2.20,2.80,3.40,4.00):
+        pipe_run(b,'Laminar_header',[(x,2.14,-.80),(x,1.60,-.80),(x,1.60,.70)],.05,1.35)
         blank_end(b,'Laminar_blank_flange',(x,1.60,.72),'z',.05)
         if b.lod!='far':
             for z in (-.40,0,.40): b.cyl('Laminar_nozzle',(x,1.50,z),.025,.16,iron,n=6)
@@ -1234,58 +1361,51 @@ def m3_runout_coiler(b):
     for z in (-.55,.55): box(b,'Coil_cradle_block',5.40,5.90,.46,.62,z-.08,z+.08,iron,tint=.9)
 
 def m3_services(b):
-    box(b,'E_house',1.30,4.10,0,2.50,-3.00,-1.80,blue)
+    # Compact control house (drive cabinets) south of the run-out; cables run under floor covers.
+    box(b,'Control_house_plinth',2.35,3.95,0,.10,1.55,2.38,refractory,bevelled=False)
+    cabinet(b,'Control_house',2.40,3.90,.10,2.10,1.60,2.35,blue,face='z-',doors=3)
     if b.lod!='far':
-        for k in range(3): box(b,'E_house_door',1.55+k*.9,2.25+k*.9,.10,2.20,-1.81,-1.78,blue,bevelled=False,tint=.85)
-    for x in (1.80,3.10): box(b,'E_house_roof_cooler',x,x+.80,2.50,2.90,-2.80,-2.10,iron,tint=1.1)
-    cabinet(b,'Cable_entry_box',.72,1.30,.40,1.70,-2.98,-2.60,blue,face='z+')
-    tint_object(b.cyl('Cable_gland',(1.0,IN_Y,-2.98),.08,.05,iron,axis='z',n=lod_pick(b,10,8,6)),1.2)
-    cable_tray(b,'Cable_tray',[(1.30,2.70,-1.60),(-5.20,2.70,-1.60)])
-    for x,yt in ((M3X,M3_WT+.46),(REELS['EntryReel'],COIL_Y+.32),(REELS['ExitReel'],COIL_Y+.32),(-5.15,2.10)):
-        cable_tray(b,'Cable_drop',[(x+.30,2.70,-1.60),(x+.30,yt,-1.60)])
-    cable_tray(b,'Cable_tray_downcoiler',[(4.10,2.20,-1.60),(4.95,2.20,-1.60),(4.95,.90,-1.60)])
-    # Operator pulpit on legs, facing the stand.
-    for x,z in ((2.25,1.45),(3.75,1.45),(2.25,2.75),(3.75,2.75)): b.beam('Pulpit_leg',(x,0,z),(x,1.80,z),.10,blue)
-    platform(b,'Pulpit_deck',2.20,3.80,1.40,2.80,1.86)
-    box(b,'Pulpit_wall_south',2.20,3.80,1.86,3.70,2.72,2.80,blue)
-    box(b,'Pulpit_wall_east',3.72,3.80,1.86,3.70,1.40,2.80,blue)
-    box(b,'Pulpit_window_band',2.20,3.72,2.60,3.30,1.40,1.46,iron,bevelled=False,tint=.35)
-    box(b,'Pulpit_wall_north_low',2.20,3.72,1.86,2.60,1.40,1.48,blue,bevelled=False)
-    box(b,'Pulpit_roof',2.15,3.85,3.70,3.84,1.35,2.85,blue)
-    box(b,'Pulpit_console',2.40,3.50,1.86,2.86,1.55,1.85,blue)
-    if b.lod!='far':
-        ladder(b,'Pulpit_stair',2.25,2.10,0,1.86,facing='x')
-        box(b,'Pulpit_ac_unit',2.50,3.00,3.84,4.10,1.80,2.30,iron,tint=1.1)
-    # Hydraulic power unit for the gap-control cylinders.
+        cable_trench(b,'Cable_trench',[(2.70,1.60),(2.70,-2.22),(-4.90,-2.22)])
+        cable_trench(b,'Cable_trench',[(2.70,-1.65),(4.60,-1.65)])
+        cable_trench(b,'Cable_trench',[(2.70,1.90),(2.15,1.90)])
+    # Hydraulic power unit for the gap-control cylinders; pressure and return lines to the south valve block.
     box(b,'HPU_tank',.95,2.10,0,.80,1.45,2.35,blue)
     for x in (1.25,1.80): ac_motor(b,'HPU_motor_pump',(x,.96,1.90),'z',.15,.34,fins=False)
     for x in (1.05,2.00): tint_object(b.cyl('HPU_accumulator',(x,1.30,2.25),.10,1.00,iron,n=lod_pick(b,10,8,6)),1.15)
-    for y,t in ((2.25,1.3),(2.35,.8)):
-        pipe_run(b,'HGC_rack_line',[(1.50,.80,1.52),(1.50,y,1.52),(M3X+.45,y,1.52),(M3X+.45,y,-M3_HZ),(M3X+.45,2.25,-M3_HZ)],.04,t)
-    # Liquid: inlet, treatment skid, supply main to roll sprays and laminar, flume and sump.
+    for x,y,z,t in ((1.10,2.30,1.60,1.3),(1.35,2.10,1.72,.8)):
+        pipe_run(b,'HGC_rack_line',[(x,.80,z),(x,y,z),(M3X+(.05 if y>2.2 else -.05),y,z),(M3X+(.05 if y>2.2 else -.05),y,M3_HZ+.31)],.04,t)
+    # Liquid: inlet, treatment skid, supply main to roll sprays, descaler and laminar; flume and sump.
     liquid_inlet(b,-3.0,.65,[(-3.0,.65,2.30),(-3.70,.65,2.30)],r=.07)
     box(b,'Treatment_skid',-4.80,-3.62,0,.12,1.55,2.90,refractory)
     b.cyl('Treatment_filter',(-4.40,.77,2.40),.26,1.30,iron,n=lod_pick(b,12,8,6))
     box(b,'Treatment_exchanger',-4.05,-3.70,.12,1.10,1.70,2.60,iron,tint=1.1)
-    pipe_run(b,'Supply_main',[(-3.85,.35,1.70),(-3.85,.35,1.20),(1.00,.35,1.20)],.07)
-    pipe_run(b,'Spray_feed_entry',[(-1.82,.35,1.20),(-1.82,.35,.90),(-1.82,M3_WT+.16,.90),(-1.82,M3_WT+.16,.62)],.05)
-    pipe_run(b,'Spray_feed_exit',[(-.98,.35,1.20),(-.98,.35,.90),(-.98,M3_WT+.16,.90),(-.98,M3_WT+.16,.62)],.05)
-    pipe_run(b,'Laminar_feed',[(1.00,.35,1.20),(1.00,1.95,1.20),(1.10,1.95,1.00),(1.10,1.95,-.80)],.07)
-    pipe_run(b,'Make_up_line',[(-4.05,.35,1.90),(-5.00,.35,1.90),(-5.00,.20,1.00),(-5.00,.20,-1.00),(-4.75,.35,-2.25)],.045,.9)
-    for x in (-2.60,-.20): box(b,'Supply_main_pier',x-.12,x+.12,0,.28,1.10,1.30,brick if False else refractory,bevelled=False)
-    box(b,'Flume',-1.60,-1.20,0,.12,.62,2.30,refractory)
-    box(b,'Sump',-1.75,-.85,0,.34,2.30,2.95,refractory)
-    box(b,'Sump_cover',-1.71,-.89,.34,.38,2.34,2.91,iron,bevelled=False,tint=1.2)
+    pipe_run(b,'Supply_main',[(-3.85,.35,1.70),(-3.85,.35,1.20),(1.60,.35,1.20)],.07)
+    for x,sx in ((M3X-.65,-1),(M3X+.65,1)):
+        y=M3_WT+.16; yb=M3_WB-.18; xb=M3X+sx*.36
+        pipe_run(b,'Spray_feed',[(x,.35,1.20),(x,y,1.20),(x,y,.58),(xb,y,.58)],.05)
+        pipe_run(b,'Work_roll_spray_link',[(xb,y,.58),(xb,yb,.58)],.04)
+        for yy,dy in ((y,-.06),(yb,.06)):
+            spray_bar(b,'Work_roll_spray',xb,yy,.58,-.55,-sx*.12,dy,4,r=.045)
+            blank_end(b,'Spray_blank_flange',(xb,yy,-.57),'z',.045)
+    pipe_run(b,'Laminar_feed',[(1.60,.35,1.20),(1.60,2.14,1.20),(1.60,2.14,-.80)],.07)
+    pipe_run(b,'Make_up_line',[(-4.05,.35,1.90),(-5.00,.35,1.90),(-5.00,.20,1.00),(-5.00,.20,-1.45),(-5.00,.35,-1.60)],.045,.9)
+    for x in (-2.40,.20): box(b,'Supply_main_pier',x-.12,x+.12,0,.28,1.10,1.30,refractory,bevelled=False)
+    box(b,'Flume',M3X-.20,M3X+.20,0,.12,1.10,2.30,refractory)
+    box(b,'Sump',M3X-.45,M3X+.45,0,.34,2.30,2.95,refractory)
+    box(b,'Sump_cover',M3X-.41,M3X+.41,.34,.38,2.34,2.91,iron,bevelled=False,tint=1.2)
 
 def rolling_mill_g3(b):
     m3_stand_drive(b); m3_coiler_furnaces(b); m3_heater_descaler(b); m3_runout_coiler(b); m3_services(b)
+    repaint(b,accent=('Stand_housing_post','Coiler_end_ring'),
+            cabinets=('Control_house','Induction_inverter','Induction_coil_box','Descaler_hood','HPU_tank'),
+            bright=('Backup_chock','Work_chock','Backup_roll','Work_roll'),swap={brick:refractory})
     check_rolling_mill_g3(b)
 
 def check_rolling_mill_g3(b):
     bpy.context.view_layer.update()
     groups={ob.get('assembly','Static') for ob in b.col.objects if ob.type=='MESH' and not ob.name.startswith('Internal_')}
     assert groups=={'Static','EntryReel','ExitReel','Downcoiler'},groups
-    check_port_face(b,'Cable_gland',1.0,IN_Y,-3.0)
+    check_inboard(b,('Control_house','Cable_trench','Mill_motor','Reel_motor','Downcoiler_motor','Induction','HPU_motor','HP_pump_motor','Coiler_heater'))
     # Four-high stack: backup rolls touch the work rolls, work-roll gap is the strip thickness, pass line 0.80.
     assert abs((M3_WB-M3_BB)-(M3_WR+M3_BR))<1e-9 and abs((M3_BT-M3_WT)-(M3_WR+M3_BR))<1e-9
     assert abs(M3_WB+M3_WR-PASS_LOWER)<1e-9 and abs((M3_WT-M3_WR)-(PASS_LOWER+.02))<1e-9 and M3_BB-M3_BR>=.07
@@ -1294,7 +1414,19 @@ def check_rolling_mill_g3(b):
         r=max(math.hypot(p[0]-xc,p[1]-COIL_Y) for ob in tagged(b,group) if not ob.name.startswith('Reel_shaft') for p in world_vertices(ob))
         assert r<.46 and COIL_Y+r<1.44 and COIL_Y-r>.14,(group,r)
     r=max(math.hypot(p[0]-4.95,p[1]-.55) for ob in tagged(b,'Downcoiler') for p in world_vertices(ob)); assert r<.23 and .55-r>=0,('mandrel',r)
-    con=[p for ob in tagged(b,prefix='Pulpit_console') for p in world_vertices(ob)]; assert .9<=max(p[1] for p in con)-1.86<=1.1
+    # Stand is the tallest machine; coiler furnaces stay low and clear of the housings.
+    top=max(p[1] for ob in tagged(b,prefix='Stand_housing_cap') for p in world_vertices(ob))
+    coil=max(p[1] for ob in b.col.objects if ob.type=='MESH' and ob.name.startswith('Coiler') for p in world_vertices(ob))
+    assert top>=3.0 and coil<1.60,(top,coil)
+    posts=[p[0] for ob in tagged(b,prefix='Stand_housing_post') for p in world_vertices(ob)]
+    for xc in REELS.values():
+        shell=[p[0] for ob in tagged(b,prefix='Coiler_drum_housing') for p in world_vertices(ob) if abs(p[0]-xc)<.8]
+        assert min(abs(x-y) for x in shell for y in (min(posts),max(posts)))>.7,('coiler too close to stand',xc)
+    # HGC lines end on the valve blocks.
+    blocks=[aabb(world_vertices(ob)) for ob in tagged(b,prefix='HGC_valve_block')]
+    for ob in tagged(b,prefix='HGC_rack_line')+tagged(b,prefix='HGC_crossover'):
+        vs=world_vertices(ob)
+        assert any(inside(p,(bx[0]-.06,bx[1]+.06,bx[2]-.06,bx[3]+.06,bx[4]-.06,bx[5]+.06)) for p in vs for bx in blocks),ob.name
     print('ROLLING_MILL_G3_CHECKS',b.lod,'ok')
 
 # ================================================================ DRAWING & EXTRUSION G2 / G3 shared parts
@@ -1361,10 +1493,10 @@ def swift_and_coil(b,name,x,z,r=.50):
 D2_WIRE_Z=-.67; D2_WIRE_Y=1.00; D2_PRESS_Z,D2_PRESS_Y=1.85,.95
 
 def d2_hydraulics(b):
-    cabinet(b,'Switchboard',-1.45,-.55,0,1.90,-2.96,-2.50,blue,face='z+',doors=2)
-    tint_object(b.cyl('Cable_gland',(IN2_X,IN_Y,-2.98),.08,.05,iron,axis='z',n=lod_pick(b,10,8,6)),1.2)
+    # Switchboard inboard of the north edge; its supply arrives under the floor, never as a visible connection.
+    cabinet(b,'Switchboard',-1.45,-.55,0,1.90,-2.40,-1.94,blue,face='z+',doors=2)
     if b.lod!='far':
-        for x in (-1.22,-.78): b.beam('Switch_handle',(x,1.40,-2.48),(x,1.60,-2.38),.04,iron)
+        for x in (-1.22,-.78): b.beam('Switch_handle',(x,1.40,-1.92),(x,1.60,-1.82),.04,iron)
     box(b,'Pump_bed',-4.55,-2.15,0,.20,-2.90,-2.05,refractory)
     ac_motor(b,'Pump_motor',(-2.62,.60,-2.45),'x',.30,.62)
     tint_object(b.cyl('Pump_coupling',(-3.02,.60,-2.45),.16,.10,iron,axis='x',n=lod_pick(b,12,8,6)),1.15)
@@ -1416,10 +1548,17 @@ def d2_drawing(b):
     box(b,'Coiler_motor_bed',2.30,2.80,0,.26,-1.88,-1.30,refractory,bevelled=False)
 
 def d2_extrusion(b):
-    cabinet(b,'Billet_oven',-5.85,-4.60,.22,1.55,D2_PRESS_Z-.65,D2_PRESS_Z+.65,blue,face='x+')
-    box(b,'Billet_oven_plinth',-5.90,-4.55,0,.22,D2_PRESS_Z-.70,D2_PRESS_Z+.70,refractory)
+    # Cold palletised billets arrive on the stock_in roller conveyor at the west edge, turn onto a cross
+    # conveyor and enter the electric billet oven through its north charge door; they are heated inside.
+    roller_conveyor(b,'Stock_in_conveyor',-6.00,-4.66,-.38,.38,legs=(-5.70,-4.85))
+    roller_conveyor(b,'Oven_charge_conveyor',-5.22,-4.72,.38,1.24,along='z',legs=(.55,1.05))
+    for x in (-5.55,-5.05): tint_object(b.cyl('Cold_billet',(x,.88,0),.08,.30,iron,axis='x',n=lod_pick(b,10,8,6)),1.1)
+    tint_object(b.cyl('Cold_billet',(-4.97,.88,.80),.08,.30,iron,axis='x',n=lod_pick(b,10,8,6)),1.1)
+    cabinet(b,'Billet_oven',-5.30,-4.60,.22,1.55,D2_PRESS_Z-.55,D2_PRESS_Z+.55,blue,face='x+')
+    box(b,'Billet_oven_plinth',-5.35,-4.55,0,.22,D2_PRESS_Z-.60,D2_PRESS_Z+.55,refractory)
+    box(b,'Billet_oven_charge_door',-5.20,-4.74,.66,1.02,D2_PRESS_Z-.58,D2_PRESS_Z-.54,iron,bevelled=False,tint=.6)
     box(b,'Billet_oven_mouth_glow',-4.61,-4.57,.62,.82,D2_PRESS_Z-.25,D2_PRESS_Z+.25,ember,bevelled=False)
-    for dz in (-.30,0,.30): box(b,'Billet_oven_lead',-5.35,-5.25,1.55,2.05,D2_PRESS_Z+dz-.04,D2_PRESS_Z+dz+.04,copper,bevelled=False,tint=.8)
+    for dz in (-.30,0,.30): box(b,'Billet_oven_lead',-4.72,-4.62,1.55,2.05,D2_PRESS_Z+dz-.04,D2_PRESS_Z+dz+.04,copper,bevelled=False,tint=.8)
     box(b,'Billet_chute',-4.55,-4.35,.66,.72,D2_PRESS_Z-.12,D2_PRESS_Z+.12,iron,bevelled=False,tint=1.1)
     b.cyl('Hot_billet',(-4.45,.78,D2_PRESS_Z),.08,.26,ember,axis='x',n=lod_pick(b,10,8,6))
     for z in (D2_PRESS_Z-.55,D2_PRESS_Z+.55): box(b,'Press_bed_girder',-4.40,.95,.24,.44,z-.10,z+.10,blue)
@@ -1447,25 +1586,33 @@ def d2_extrusion(b):
     box(b,'Monorail_trolley',3.80,4.10,2.92,3.02,-.64,-.46,iron,tint=1.1)
     b.cyl('Monorail_hook_chain',(3.95,2.60,-.55),.02,.60,iron,n=6)
     # Cables leave the switchboard in covered floor trenches (walkable) and rise on conduits to each load.
-    cable_trench(b,'Cable_trench',[(-.90,-2.45),(-2.62,-2.45)])
-    cable_trench(b,'Cable_trench',[(-.90,-2.45),(-.90,-1.80),(1.35,-1.80),(1.35,-1.25)])
-    cable_trench(b,'Cable_trench',[(-.35,-1.80),(-.35,.10),(-.35,D2_PRESS_Z+1.00),(-5.30,D2_PRESS_Z+1.00)])
-    cable_trench(b,'Cable_trench',[(-.35,D2_PRESS_Z+1.00),(5.20,D2_PRESS_Z+1.00)])
+    cable_trench(b,'Cable_trench',[(-.90,-2.20),(-2.62,-2.20)])
+    cable_trench(b,'Cable_trench',[(-.90,-2.20),(-.90,-1.80),(1.35,-1.80),(1.35,-1.25)])
+    # Press and saw are fed from the inboard (north) side: every trench stays 0.6 m inside the footprint edges.
+    cable_trench(b,'Cable_trench',[(-.35,-1.80),(-.35,1.00),(-4.62,1.00)])
+    cable_trench(b,'Cable_trench',[(-.35,1.00),(4.96,1.00),(4.96,2.14)])
+    cable_trench(b,'Cable_trench',[(1.35,-1.80),(2.55,-1.80),(2.55,-1.55)])
     cable_riser(b,'Cable_riser',-2.62,-2.20,.35)
     cable_riser(b,'Cable_riser',1.35,-1.25,.30)
-    cable_riser(b,'Cable_riser',-5.30,D2_PRESS_Z+.70,1.55)
-    cable_riser(b,'Cable_riser',5.20,D2_PRESS_Z+.66,1.72)
+    cable_riser(b,'Cable_riser',-4.62,D2_PRESS_Z-.77,2.05)
+    box(b,'Cable_riser_oven_bus',-4.67,-4.57,1.97,2.05,D2_PRESS_Z-.77,D2_PRESS_Z+.34,iron,bevelled=False,tint=.7)
+    cable_riser(b,'Cable_riser',4.96,D2_PRESS_Z+.40,1.72)
+    box(b,'Cable_riser_saw_motor',4.91,5.12,1.64,1.72,D2_PRESS_Z+.35,D2_PRESS_Z+.45,iron,bevelled=False,tint=.7)
     cable_riser(b,'Cable_riser',2.55,-1.55,.30)
 
 def drawing_extrusion_g2(b):
     d2_hydraulics(b); d2_drawing(b); d2_extrusion(b)
+    repaint(b,accent=('Press_front_platen','Press_back_platen','Drawing_gear_head'),
+            cabinets=('Switchboard','Billet_oven'),bright=('Die_box','Die_holder'))
     check_de_g2(b)
 
 def check_de_g2(b):
     bpy.context.view_layer.update()
     groups={ob.get('assembly','Static') for ob in b.col.objects if ob.type=='MESH' and not ob.name.startswith('Internal_')}
     assert groups=={'Static','PressRam','Puller'},groups
-    check_port_face(b,'Cable_gland',IN2_X,IN_Y,-3.0)
+    check_inboard(b,('Switchboard','Switch_handle','Cable_trench','Cable_riser','Billet_oven','Hot_billet'))
+    if b.lod!='far': check_crowns(b,'Stock_in_conveyor_roller'); check_crowns(b,'Oven_charge_conveyor_roller')
+    assert abs(min(p[0] for ob in tagged(b,prefix='Stock_in_conveyor_roller') for p in world_vertices(ob))+HALF_X)<.02
     for ob in tagged(b,prefix='Die_holder'):
         vs=world_vertices(ob); assert min(p[1] for p in vs)<D2_WIRE_Y<max(p[1] for p in vs) and min(p[2] for p in vs)<D2_WIRE_Z<max(p[2] for p in vs),ob.name
     # The stem is meant to enter the container; the crosshead and ram must not, and the stem stops short of the die.
@@ -1553,17 +1700,16 @@ def spool_x(b,name,x,y,z,r_flange,r_barrel,width,wire_outer=None):
     elif wire_outer: tint_object(b.cyl(name+'_wire',(x,y,z),wire_outer,width-.05,copper,axis='x',n=lod_pick(b,18,12,8)),1.1)
 
 def d3_services(b):
-    x0,x1=-1.75,.75
-    box(b,'Drive_cabinet_plinth',x0,x1,0,.10,-2.97,-2.38,iron,bevelled=False,tint=.55)
-    cabinet(b,'Drive_cabinet',x0,x1,.10,1.85,-2.95,-2.40,cabinet_grey,face='z+',doors=4)
-    box(b,'Incoming_supply_box',IN2_X-.24,IN2_X+.24,IN_Y-.28,IN_Y+.22,-2.99,-2.95,cabinet_grey,bevelled=False,tint=.8)
-    tint_object(b.cyl('Cable_gland',(IN2_X,IN_Y,-2.985),.08,.03,iron,axis='z',n=lod_pick(b,10,8,6)),1.3)
-    for z in (-2.39,-2.965): box(b,'Drive_status_led',x0+.10,x1-.10,1.70,1.75,z-.015,z+.015,led_teal,bevelled=False)
-    box(b,'Drive_HMI_bezel',IN2_X-.26,IN2_X+.26,1.12,1.52,-2.40,-2.385,cabinet_grey,bevelled=False,tint=.45)
-    box(b,'Drive_HMI',IN2_X-.22,IN2_X+.22,1.16,1.48,-2.385,-2.375,led_teal,bevelled=False)
-    for xa in (-1.50,.05):
-        box(b,'Cabinet_cooler',xa,xa+.55,1.85,2.07,-2.85,-2.50,stainless)
-        if b.lod=='near': annulus(b,'Cabinet_cooler_fan',(xa+.275,2.075,-2.675),'y',.09,.13,.02,iron,n=12)
+    # Drive cabinet 0.6 m inside the north edge, narrowed to clear the last capstan motor's fan cowl (x -1.06).
+    x0,x1=-.95,.75; zc0,zc1=-2.38,-2.05; hx=(x0+x1)/2
+    box(b,'Drive_cabinet_plinth',x0,x1,0,.10,zc0-.01,zc1+.01,iron,bevelled=False,tint=.55)
+    cabinet(b,'Drive_cabinet',x0,x1,.10,1.85,zc0,zc1,cabinet_grey,face='z+',doors=3)
+    for z in (zc1+.01,zc0-.005): box(b,'Drive_status_led',x0+.10,x1-.10,1.70,1.75,z-.015,z+.015,led_teal,bevelled=False)
+    box(b,'Drive_HMI_bezel',hx-.26,hx+.26,1.12,1.52,zc1,zc1+.015,cabinet_grey,bevelled=False,tint=.45)
+    box(b,'Drive_HMI',hx-.22,hx+.22,1.16,1.48,zc1+.015,zc1+.025,led_teal,bevelled=False)
+    for xa in (-.85,.10):
+        box(b,'Cabinet_cooler',xa,xa+.55,1.85,2.07,zc0+.05,zc1-.05,stainless)
+        if b.lod=='near': annulus(b,'Cabinet_cooler_fan',(xa+.275,2.075,(zc0+zc1)/2),'y',.09,.13,.02,iron,n=12)
     # cables stay under floor covers: service trench along the cabinets, branches to both lines
     if b.lod!='far':
         cable_trench(b,'Cable_trench',[(-4.40,-2.28),(2.20,-2.28)])
@@ -1654,43 +1800,54 @@ def d3_drawing(b):
 def d3_extrusion(b):
     PZ,PY=D3_PZ,D3_PY
     # log magazine at the stock_in edge, induction heater, hot log shear, billet cradle
+    # Cold logs arrive on the stock_in roller conveyor at the west edge and are kicked onto the inclined
+    # magazine; they are heated by the induction heater further on, never at the edge.
+    roller_conveyor(b,'Stock_in_conveyor',-6.00,-4.95,-.30,.26,legs=(-5.70,-5.15),foot_m=iron)
+    tint_object(b.cyl('Cold_log',(-5.45,.90,-.02),.10,.90,stainless,axis='x',n=lod_pick(b,12,8,6)),.78)
+    if b.lod!='far':
+        tint_object(b.cyl('Log_kicker_cylinder',(-5.45,.70,-.48),.05,.30,stainless,axis='z',n=8),1.2)
+        box(b,'Log_kicker_bracket',-5.52,-5.38,.10,.66,-.66,-.58,iron,bevelled=False,tint=.8)
+    ry=lambda z: .86-.14*(z-.30)/2.10
     for x in (-5.85,-5.10):
-        b.beam('Log_magazine_rail',(x,.95,.30),(x,.72,2.40),.08,iron)
-        for z,y in (((.40,.94),(1.35,.84),(2.30,.73)) if b.lod!='far' else ((.40,.94),(2.30,.73))): b.beam('Log_magazine_leg',(x,0,z),(x,y-.04,z),.07,iron)
+        b.beam('Log_magazine_rail',(x,ry(.30),.30),(x,ry(2.10),2.10),.08,iron)
+        for z in ((.40,1.20,1.95) if b.lod!='far' else (.40,1.95)): b.beam('Log_magazine_leg',(x,0,z),(x,ry(z)-.04,z),.07,iron)
     for z in (.62,.86,1.10):
-        y=.95-.23*(z-.30)/2.10+.14
+        y=ry(z)+.14
         tint_object(b.cyl('Aluminium_log',(-5.47,y,z),.10,.95,stainless,axis='x',n=lod_pick(b,12,8,6)),.78)
-    box(b,'Heater_infeed_trough',-5.95,-4.96,.52,.64,2.46,2.74,iron,tint=.8)
-    for x in (-5.80,-5.10): b.beam('Heater_infeed_leg',(x,0,2.60),(x,.52,2.60),.07,iron)
-    tint_object(b.cyl('Aluminium_log',(-5.20,.74,2.60),.10,1.40,stainless,axis='x',n=lod_pick(b,12,8,6)),.78)
-    for z in (2.34,2.86): box(b,'Heater_rail',-4.96,-3.90,.40,.50,z-.04,z+.04,iron,tint=.85)
-    for x in (-4.90,-3.96):
-        for z in (2.34,2.86): b.beam('Heater_leg',(x,0,z),(x,.40,z),.07,iron)
-    for x in (-4.88,-4.62,-4.37,-4.12,-3.90): box(b,'Heater_coil_plate',x-.02,x+.02,.46,1.06,2.30,2.90,stainless,bevelled=False,tint=.95)
+    # Log line at z 2.24 so the induction heater (coils, plates, busbar) stays 0.6 m inside the south edge;
+    # the log shear frames straddle the press side-cylinder rods (z <= 2.065) without touching them.
+    LZ=2.24
+    box(b,'Heater_infeed_trough',-5.95,-4.96,.52,.64,LZ-.14,LZ+.14,iron,tint=.8)
+    for x in (-5.80,-5.10): b.beam('Heater_infeed_leg',(x,0,LZ),(x,.52,LZ),.07,iron)
+    tint_object(b.cyl('Aluminium_log',(-5.20,.74,LZ),.10,1.40,stainless,axis='x',n=lod_pick(b,12,8,6)),.78)
+    for z in (LZ-.10,LZ+.12): box(b,'Heater_rail',-4.96,-3.90,.40,.50,z-.04,z+.04,iron,tint=.85)
+    for x in (-4.75,-3.96):
+        for z in (LZ-.10,LZ+.12): b.beam('Heater_leg',(x,0,z),(x,.40,z),.07,iron)
+    for x in (-4.88,-4.62,-4.37,-4.12,-3.90): box(b,'Heater_coil_plate',x-.02,x+.02,.46,1.06,LZ-.12,LZ+.12,stainless,bevelled=False,tint=.95)
     for x in (-4.75,-4.50,-4.25,-4.01):
-        if b.lod=='far': tint_object(b.cyl('Induction_coil',(x,.76,2.60),.24,.20,copper,axis='x',n=8),1.1)
-        else: tint_object(annulus(b,'Induction_coil',(x,.76,2.60),'x',.15,.24,.20,copper,n=lod_pick(b,16,10,8)),1.1)
-    box(b,'Heater_busbar',-4.84,-3.94,1.06,1.11,2.55,2.65,copper,bevelled=False,tint=.85)
-    for x in (-3.82,-3.50):
-        for z in (2.30,2.90): box(b,'Log_shear_frame',x-.04,x+.04,0,1.55,z-.05,z+.05,blue)
-    box(b,'Log_shear_head',-3.86,-3.46,1.40,1.60,2.24,2.96,blue)
-    tint_object(b.cyl('Log_shear_cylinder',(-3.66,1.80,2.60),.10,.40,stainless,n=lod_pick(b,12,8,6)),1.25)
-    box(b,'Log_shear_blade',-3.70,-3.62,.90,1.40,2.45,2.75,stainless,tint=1.45)
-    box(b,'Log_shear_bed',-3.86,-3.46,.46,.64,2.36,2.84,iron,tint=.8)
-    box(b,'Billet_cradle',-3.40,-2.95,.46,.62,2.47,2.73,iron,tint=.9)
-    b.beam('Billet_cradle_leg',(-3.18,0,2.60),(-3.18,.46,2.60),.10,iron)
-    tint_object(b.cyl('Cradle_billet',(-3.175,.72,2.60),.10,.35,stainless,axis='x',n=lod_pick(b,12,8,6)),.78)
+        if b.lod=='far': tint_object(b.cyl('Induction_coil',(x,.74,LZ),.14,.20,copper,axis='x',n=8),1.1)
+        else: tint_object(annulus(b,'Induction_coil',(x,.74,LZ),'x',.11,.14,.20,copper,n=lod_pick(b,16,10,8)),1.1)
+    box(b,'Heater_busbar',-4.84,-3.94,1.06,1.11,LZ-.05,LZ+.05,copper,bevelled=False,tint=.85)
+    for x in (-3.70,-3.38):
+        for z in (2.12,2.56): box(b,'Log_shear_frame',x-.04,x+.04,0,1.55,z-.05,z+.05,blue)
+    box(b,'Log_shear_head',-3.74,-3.34,1.40,1.60,2.07,2.62,blue)
+    tint_object(b.cyl('Log_shear_cylinder',(-3.54,1.80,2.34),.10,.40,stainless,n=lod_pick(b,12,8,6)),1.25)
+    box(b,'Log_shear_blade',-3.58,-3.50,.90,1.40,LZ-.12,LZ+.18,stainless,tint=1.45)
+    box(b,'Log_shear_bed',-3.74,-3.34,.46,.64,2.10,2.50,iron,tint=.8)
+    box(b,'Billet_cradle',-3.28,-2.90,.46,.62,LZ-.13,LZ+.13,iron,tint=.9)
+    b.beam('Billet_cradle_leg',(-3.09,0,LZ),(-3.09,.46,LZ),.10,iron)
+    tint_object(b.cyl('Cradle_billet',(-3.09,.72,LZ),.10,.35,stainless,axis='x',n=lod_pick(b,12,8,6)),.78)
     # billet loader robot (orange): picks the sheared billet and sets it between stem and container
     box(b,'Loader_pedestal',-2.77,-2.33,0,.08,2.08,2.52,iron,bevelled=False,tint=.6)
     lx,ly,lz=D3_LOADER
     def loader():
         b.cyl('Loader_turret',(lx,.24,lz),.20,.32,robot_orange,n=lod_pick(b,16,10,8))
         b.cyl('Loader_shoulder',(lx,.55,lz),.12,.30,robot_orange,axis='z',n=lod_pick(b,12,8,6))
-        b.beam('Loader_upper_arm',(lx,.55,lz),(-2.85,1.45,2.45),.17,robot_orange)
-        b.cyl('Loader_elbow',(-2.85,1.45,2.45),.12,.26,robot_orange,axis='z',n=lod_pick(b,12,8,6))
-        b.beam('Loader_forearm',(-2.85,1.45,2.45),(-3.17,1.10,2.60),.13,robot_orange)
-        box(b,'Loader_gripper_head',-3.30,-3.04,.98,1.12,2.46,2.74,robot_orange)
-        for z in (2.46,2.70): box(b,'Loader_finger',-3.24,-3.11,.70,.98,z,z+.04,robot_orange,bevelled=False)
+        b.beam('Loader_upper_arm',(lx,.55,lz),(-2.80,1.45,2.30),.17,robot_orange)
+        b.cyl('Loader_elbow',(-2.80,1.45,2.30),.12,.26,robot_orange,axis='z',n=lod_pick(b,12,8,6))
+        b.beam('Loader_forearm',(-2.80,1.45,2.30),(-3.09,1.10,2.25),.13,robot_orange)
+        box(b,'Loader_gripper_head',-3.22,-2.96,.98,1.12,2.12,2.38,robot_orange)
+        for z in (2.12,2.34): box(b,'Loader_finger',-3.16,-3.03,.70,.98,z,z+.04,robot_orange,bevelled=False)
         if b.lod=='near': box(b,'Loader_axis_motor',lx-.08,lx+.08,.62,.76,lz-.24,lz-.15,robot_orange)
     moving(b,'BilletLoader',D3_LOADER,loader)
     # short-stroke front-loading press: cylinder, platens, four tie rods, crosshead and stem, container, die shuttle
@@ -1801,17 +1958,27 @@ def d3_extrusion(b):
 def drawing_extrusion_g3(b):
     d3_materials()
     d3_services(b); d3_drawing(b); d3_extrusion(b)
+    repaint(b,accent=('Press_cylinder_platen','Press_front_platen','Drawing_frame_rail'),cabinets=('Press_oil_tank',))
+    check_de_g3_paint(b)
     for ob in b.col.objects:
         if ob.type!='MESH' or not ob.data.materials or ob.data.materials[0]!=cabinet_grey: continue
         if ob.name.startswith(('Drive_HMI_bezel','Pulpit_screen_frame','Status_column_off')) or '_glint' in ob.name: continue
         tint_object(ob,.72 if '_door' in ob.name else .80)
     check_de_g3(b)
 
+def check_de_g3_paint(b):
+    check_inboard(b,('Heater_coil_plate','Induction_coil','Heater_busbar','Heater_rail'))
+    check_crowns(b,'Stock_in_conveyor_roller')
+    assert abs(min(p[0] for ob in tagged(b,prefix='Stock_in_conveyor_roller') for p in world_vertices(ob))+HALF_X)<.02
+    for ob in b.col.objects:
+        if ob.type=='MESH' and ob.data.materials and ob.data.materials[0]==ember:
+            assert min(p[0] for p in world_vertices(ob))>-HALF_X+.6,('hot part near the stock edge',ob.name)
+
 def check_de_g3(b):
     bpy.context.view_layer.update()
     groups={ob.get('assembly','Static') for ob in b.col.objects if ob.type=='MESH' and not ob.name.startswith('Internal_')}
     assert groups=={'Static','PressRam','Puller','BilletLoader'},groups
-    check_port_face(b,'Cable_gland',IN2_X,IN_Y,-3.0)
+    check_inboard(b,('Cable_trench','Incoming_supply','Cable_gland','Drive_','Cabinet_cooler'))
     # drawing line: the wire runs tangent to every capstan's turns, through every die box, under every contact sheave
     for c in D3_CAPS:
         vs=[p for ob in tagged(b,prefix='Capstan_wire_turns') for p in world_vertices(ob) if abs(p[0]-c)<.4]

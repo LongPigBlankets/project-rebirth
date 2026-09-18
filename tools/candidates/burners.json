@@ -9,7 +9,7 @@
     {
       "id": "burner_g1",
       "name": "Burner G1",
-      "ladder": "Burner G1: firebox / grate (solids + ash)",
+      "ladder": "Burner G1: brick-set gas burner furnace",
       "footprint": [
         3,
         3
@@ -30,49 +30,27 @@
           ],
           "direction": "north",
           "kind": "in",
-          "transport_class": "bulk",
-          "height": 0.8
+          "transport_class": "gas",
+          "height": 0.45
         },
         {
-          "id": "ash_out",
-          "offset": [
-            2,
-            0
-          ],
-          "direction": "north",
-          "kind": "out",
-          "transport_class": "bulk",
-          "height": 0.8
-        },
-        {
-          "id": "heat_e",
-          "offset": [
-            2,
-            1
-          ],
-          "direction": "east",
-          "kind": "out",
-          "transport_class": "heat",
-          "height": 1.05
-        },
-        {
-          "id": "heat_s",
+          "id": "air_in",
           "offset": [
             1,
             2
           ],
           "direction": "south",
-          "kind": "out",
-          "transport_class": "heat",
+          "kind": "in",
+          "transport_class": "air",
           "height": 1.05
         },
         {
-          "id": "heat_w",
+          "id": "heat_out",
           "offset": [
-            0,
+            2,
             1
           ],
-          "direction": "west",
+          "direction": "east",
           "kind": "out",
           "transport_class": "heat",
           "height": 1.05
@@ -91,7 +69,7 @@
       ],
       "tech_level": 2,
       "category": "metallurgy",
-      "notes": "Owner request 2026-09-17. Buildings doc: Burner (merged with Heat Source; two outputs, heat + ash/slag/dross): G1 Firebox/grate -> G2 Forced-draught (gas/liquid, no ash, controllable) -> G3 Recuperative (preheats air from exhaust; doubles as heat exchanger) -> G4 Oxy-fuel (consumes Oxygen). Keeps the Heat Source's 3x3 footprint, bulk fuel inlet and heat outlets so it replaces it directly. Module ladders start with brick."
+      "notes": "Owner request 2026-09-17. Buildings doc: Burner (merged with Heat Source; two outputs, heat + ash/slag/dross): G1 Firebox/grate -> G2 Forced-draught (gas/liquid, no ash, controllable) -> G3 Recuperative (preheats air from exhaust; doubles as heat exchanger) -> G4 Oxy-fuel (consumes Oxygen). Keeps the Heat Source's 3x3 footprint, bulk fuel inlet and heat outlets so it replaces it directly. Module ladders start with brick. Owner 2026-09-17 (redesign): one square heat outlet at the back (east), two pipes one each side: fuel gas N [1,0] at 0.45 m and combustion air S [1,2] at 1.05 m. Bulk fuel and ash chutes removed; short stack is visual only (no exhaust port on G1)."
     },
     {
       "id": "burner_g2",
@@ -132,7 +110,7 @@
           "height": 1.05
         },
         {
-          "id": "heat_e",
+          "id": "heat_out",
           "offset": [
             2,
             1
@@ -143,42 +121,31 @@
           "height": 1.05
         },
         {
-          "id": "heat_s",
+          "id": "exhaust_out",
           "offset": [
-            1,
-            2
+            2,
+            0
           ],
-          "direction": "south",
+          "direction": "north",
           "kind": "out",
-          "transport_class": "heat",
-          "height": 1.05
-        },
-        {
-          "id": "heat_w",
-          "offset": [
-            0,
-            1
-          ],
-          "direction": "west",
-          "kind": "out",
-          "transport_class": "heat",
-          "height": 1.05
+          "transport_class": "exhaust",
+          "height": 3.2
         }
       ],
       "moving_groups": [],
       "lineup": [
         {
-          "kind": "process_chamber",
           "offset": [
             3,
             -1
           ],
-          "turns": 0
+          "turns": 0,
+          "candidate": "process_chamber_g2"
         }
       ],
       "tech_level": 3,
       "category": "metallurgy",
-      "notes": "Owner request 2026-09-17. Gas fuel at 0.45 m (the coal-gas height from the retort and condenser line) and combustion air at 1.05 m from a Compressor or Ventilation. No ash. Liquid fuel would need another port; gas chosen."
+      "notes": "Owner request 2026-09-17. Gas fuel at 0.45 m (the coal-gas height from the retort and condenser line) and combustion air at 1.05 m from a Compressor or Ventilation. No ash. Liquid fuel would need another port; gas chosen. Owner 2026-09-17: a central chamfered-cuboid or octagonal combustion chamber, two pipe inlets (fuel, and air or oxygen), one large square heat outlet (east, the Process Chamber side) and one pipe outlet for flue gas. The three Heat Source outlets are reduced to one."
     },
     {
       "id": "burner_g3",
@@ -219,18 +186,7 @@
           "height": 1.05
         },
         {
-          "id": "exhaust_out",
-          "offset": [
-            2,
-            0
-          ],
-          "direction": "north",
-          "kind": "out",
-          "transport_class": "exhaust",
-          "height": 3.2
-        },
-        {
-          "id": "heat_e",
+          "id": "heat_out",
           "offset": [
             2,
             1
@@ -241,42 +197,31 @@
           "height": 1.05
         },
         {
-          "id": "heat_s",
+          "id": "exhaust_out",
           "offset": [
-            1,
-            2
+            2,
+            0
           ],
-          "direction": "south",
+          "direction": "north",
           "kind": "out",
-          "transport_class": "heat",
-          "height": 1.05
-        },
-        {
-          "id": "heat_w",
-          "offset": [
-            0,
-            1
-          ],
-          "direction": "west",
-          "kind": "out",
-          "transport_class": "heat",
-          "height": 1.05
+          "transport_class": "exhaust",
+          "height": 3.2
         }
       ],
       "moving_groups": [],
       "lineup": [
         {
-          "kind": "process_chamber",
           "offset": [
             3,
             -1
           ],
-          "turns": 0
+          "turns": 0,
+          "candidate": "process_chamber_g3"
         }
       ],
       "tech_level": 4,
       "category": "metallurgy",
-      "notes": "Owner request 2026-09-17. A recuperator preheats combustion air with the flue gas, which then leaves through exhaust_out (3.2 m, to an Exhaust Tower)."
+      "notes": "Owner request 2026-09-17. A recuperator preheats combustion air with the flue gas, which then leaves through exhaust_out (3.2 m, to an Exhaust Tower). Owner 2026-09-17: a central chamfered-cuboid or octagonal combustion chamber, two pipe inlets (fuel, and air or oxygen), one large square heat outlet (east, the Process Chamber side) and one pipe outlet for flue gas. The three Heat Source outlets are reduced to one."
     },
     {
       "id": "burner_g4",
@@ -317,18 +262,7 @@
           "height": 1.05
         },
         {
-          "id": "exhaust_out",
-          "offset": [
-            2,
-            0
-          ],
-          "direction": "north",
-          "kind": "out",
-          "transport_class": "exhaust",
-          "height": 3.2
-        },
-        {
-          "id": "heat_e",
+          "id": "heat_out",
           "offset": [
             2,
             1
@@ -339,42 +273,31 @@
           "height": 1.05
         },
         {
-          "id": "heat_s",
+          "id": "exhaust_out",
           "offset": [
-            1,
-            2
+            2,
+            0
           ],
-          "direction": "south",
+          "direction": "north",
           "kind": "out",
-          "transport_class": "heat",
-          "height": 1.05
-        },
-        {
-          "id": "heat_w",
-          "offset": [
-            0,
-            1
-          ],
-          "direction": "west",
-          "kind": "out",
-          "transport_class": "heat",
-          "height": 1.05
+          "transport_class": "exhaust",
+          "height": 3.2
         }
       ],
       "moving_groups": [],
       "lineup": [
         {
-          "kind": "process_chamber",
           "offset": [
             3,
             -1
           ],
-          "turns": 0
+          "turns": 0,
+          "candidate": "process_chamber_g4"
         }
       ],
       "tech_level": 5,
       "category": "metallurgy",
-      "notes": "Owner request 2026-09-17. Burns fuel gas in oxygen (gated behind cryogenic air separation). Oxygen arrives as gas at 1.05 m, so it can never dock with the 0.45 m fuel gas line."
+      "notes": "Owner request 2026-09-17. Burns fuel gas in oxygen (gated behind cryogenic air separation). Oxygen arrives as gas at 1.05 m, so it can never dock with the 0.45 m fuel gas line. Owner 2026-09-17: a central chamfered-cuboid or octagonal combustion chamber, two pipe inlets (fuel, and air or oxygen), one large square heat outlet (east, the Process Chamber side) and one pipe outlet for flue gas. The three Heat Source outlets are reduced to one."
     }
   ]
 }

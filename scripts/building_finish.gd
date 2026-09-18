@@ -16,9 +16,9 @@ const METAL_SPECULAR := 0.9
 # so values above 1 lift channels the texture lacks.
 const PAINT := {
 	"metallurgy": Color(0.65, 0.72, 0.84),
-	"manufacturing": Color(0.96, 0.44, 0.46),
+	"manufacturing": Color(2.00, 0.95, 0.30),
 	"chemistry": Color(0.88, 0.61, 0.68),
-	"power": Color(1.47, 1.05, 0.42),
+	"power": Color(1.28, 0.28, 0.22),
 }
 const INDUSTRY := {
 	"water_wheel": "power", "piston_chamber": "power", "shaft_corner": "power", "shaft_tee": "power",

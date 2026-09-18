@@ -583,6 +583,61 @@ def rad_bands(b,name,centre,axis,r,offsets,m,width=.05):
     c=Vector(centre)
     for o in offsets: b.cyl(name,tuple(c+AXES[axis]*o),r,width,m,axis=axis,n=lod_pick(b,16,12,8))
 
+def sco2_inlet_valve(b,name,x,y,z,top,control,body_m,flange_m,dark_m,foot_y):
+    """Forged high-pressure valve on an x-running line: bolted body flanges, bonnet, yoke and actuator up to `top`.
+    Stop valve: hydraulic cylinder under a spring trip can.  Control valve: diaphragm actuator with a positioner."""
+    r=.20 if control else .22
+    b.cyl(name+'_body',(x,y,z),r,.56,body_m,n=lod_pick(b,14,10,8))
+    for s in (-1,1): flange(b,name+'_flange',(x+s*.27,y,z),'x',.24,.06,8,flange_m)
+    b.cyl(name+'_bonnet',(x,y+.33,z),r-.05,.10,flange_m,n=lod_pick(b,12,10,8))
+    if b.lod=='near':
+        for p in circle_points((x,y+.36,z),'y',r-.08,6): b.cyl(name+'_bonnet_stud',p,.018,.10,dark_m,n=6)
+    if b.lod!='far':
+        for dz in (-.08,.08): b.beam(name+'_yoke',(x,y+.38,z+dz),(x,y+.72,z+dz),.04,dark_m)
+    b.cyl(name+'_stem',(x,y+.54,z),.03,.32,flange_m,n=lod_pick(b,8,6,6))
+    if control:
+        b.cyl(name+'_actuator_stem',(x,(y+.70+top-.17)/2,z),.035,top-.17-(y+.70),flange_m,n=lod_pick(b,8,6,6))
+        b.cyl(name+'_diaphragm_case',(x,top-.10,z),.22,.14,dark_m,n=lod_pick(b,16,12,8))
+        b.cyl(name+'_diaphragm_cover',(x,top-.015,z),.14,.03,flange_m,n=lod_pick(b,12,10,8))
+        if b.lod!='far': b.box(name+'_positioner',(x,y+.60,z+.13),(.12,.16,.08),flange_m,bevel=.01)
+    else:
+        b.cyl(name+'_hydraulic_cylinder',(x,(y+.70+top-.26)/2,z),.11,top-.26-(y+.70),dark_m,n=lod_pick(b,12,10,8))
+        b.cyl(name+'_spring_can',(x,top-.13,z),.17,.26,flange_m,n=lod_pick(b,14,10,8))
+    b.box(name+'_stool',(x,(foot_y+y-.28)/2,z),(.30,y-.28-foot_y,.30),dark_m,bevel=.01)
+
+def co2_wheel(b,name,center,axis,r,m):
+    """wheel() in a given material: handwheel at near, thin disc at medium, nothing at far."""
+    if b.lod=='near': handwheel(b,name,center,axis,r,m)
+    elif b.lod=='medium': b.cyl(name+'_disc',center,r,.03,m,axis=axis,n=8)
+
+def co2_iso_valve(b,name,centre,axis,wheel_dir,body_m,flange_m,dark_m,r=.14):
+    """Flanged isolation valve on a line along `axis`; bonnet and handwheel stem point along `wheel_dir`."""
+    c=Vector(centre); a=AXES[axis]; w=Vector(wheel_dir); wax='xyz'[max(range(3),key=lambda i:abs(w[i]))]
+    b.cyl(name+'_body',tuple(c),r,.34,body_m,axis=axis,n=lod_pick(b,12,10,8))
+    for s_ in (-1,1): flange(b,name+'_flange',tuple(c+a*s_*.19),axis,r+.05,.05,6,flange_m)
+    b.cyl(name+'_bonnet',tuple(c+w*(r+.06)),.07,.14,flange_m,axis=wax,n=lod_pick(b,10,8,6))
+    if b.lod!='far':
+        b.cyl(name+'_stem',tuple(c+w*(r+.20)),.022,.16,dark_m,axis=wax,n=6)
+        co2_wheel(b,name+'_handwheel',tuple(c+w*(r+.28)),wax,.12,dark_m)
+
+def co2_vent_branch(b,name,centre,pipe_r,top,stem_dir,body_m,dark_m):
+    """Vent tee on top of a horizontal line: boss, vent valve with handwheel, vent pipe, silencer and rain cap to `top`."""
+    x,y,z=centre; sd=Vector(stem_dir); sax='xyz'[max(range(3),key=lambda i:abs(sd[i]))]
+    y0=y+pipe_r-.02
+    b.cyl(name+'_tee_boss',(x,y0+.06,z),.065,.12,body_m,n=lod_pick(b,10,8,6))
+    flange(b,name+'_valve_flange',(x,y0+.14,z),'y',.11,.04,4,body_m)
+    b.cyl(name+'_valve_body',(x,y0+.27,z),.08,.22,body_m,n=lod_pick(b,10,8,6))
+    if b.lod!='far':
+        c=Vector((x,y0+.27,z))
+        b.cyl(name+'_valve_bonnet',tuple(c+sd*.12),.04,.10,dark_m,axis=sax,n=6)
+        co2_wheel(b,name+'_valve_handwheel',tuple(c+sd*.20),sax,.08,dark_m)
+    b.cyl(name+'_pipe',(x,(y0+.38+top-.50)/2,z),.045,top-.50-(y0+.38),body_m,n=lod_pick(b,8,6,6))
+    b.cyl(name+'_silencer',(x,top-.30,z),.11,.40,body_m,n=lod_pick(b,12,10,8))
+    if b.lod!='far':
+        for dy in (-.17,.17): b.cyl(name+'_silencer_band',(x,top-.30+dy,z),.12,.03,dark_m,n=lod_pick(b,12,10,8))
+    b.cyl(name+'_outlet',(x,top-.07,z),.045,.06,body_m,n=lod_pick(b,8,6,6))
+    b.cyl(name+'_rain_cap',(x,top-.025,z),.14,.03,dark_m,n=lod_pick(b,12,10,8))
+
 def supercritical_co2_turbine(b):
     """Compact closed-loop sCO2 turbomachine skid.
 
@@ -592,8 +647,8 @@ def supercritical_co2_turbine(b):
     are exposed to the building network.
 
     Finished layout (design: .asset-image/batches/modules-1/supercritical_co2_turbine/design.md):
-    heat_in hot gas -> primary heater (NW) -> flue stack; heater -> lagged hot riser -> turbine volute;
-    turbine exhaust -> recuperator hot side -> cooler -> main compressor -> recuperator cold side -> heater.
+    sco2_in (hot sCO2 from an external heater) -> edge flange -> stop valve -> control valve -> lagged hot riser -> turbine volute;
+    turbine exhaust -> recuperator hot side -> cooler -> main compressor -> recuperator cold side -> return to the external heater.
     Rotor -> high-speed coupling -> epicyclic 7.5:1 -> parallel case 10:1 -> 120 rpm coupling at the east port.
     """
     # Owner 2026-09-16: polished alloys brighter and more reflective (real metal albedo, lower roughness);
@@ -638,35 +693,34 @@ def supercritical_co2_turbine(b):
     rad_bands(b,'Casing_blanket_band',(-.46,1.10,0),'x',.87,(0,),alloy_dark,.06)
 
     # Radial volute/inlet on the hot side.  The inlet is short and thick, not a
-    # steam-style header or reheat train.  Now fed by the lagged riser from the primary heater.
+    # steam-style header or reheat train.  Fed by the lagged riser from the sco2_in valve train.
     b.cyl('Hot_inlet_volute',(-.42,1.88,0),.34,.66,alloy_hot,n=lod_pick(b,16,12,8))
     b.cyl('Hot_volute_insulation',(-.42,2.055,0),.38,.39,insulation,n=lod_pick(b,16,12,8))
-    line(b,'Hot_inlet_riser',[(-2.225,1.25,-1.0),(-2.00,1.25,-1.0),(-2.00,2.62,-1.0),(-.72,2.62,-1.0),(-.72,2.62,-.45),(-.42,2.30,0),(-.42,1.88,0)],.19,insulation,bend=.25)
+    line(b,'Hot_inlet_riser',[(-2.53,1.05,-1.0),(-2.00,1.05,-1.0),(-2.00,2.62,-1.0),(-.72,2.62,-1.0),(-.72,2.62,-.45),(-.42,2.30,0),(-.42,1.88,0)],.19,insulation,bend=.25)
     if b.lod=='near':
         for p,ax in (((-2.00,1.80,-1.0),'y'),((-1.65,2.62,-1.0),'x'),((-.95,2.62,-1.0),'x')): b.cyl('Riser_jacket_band',p,.205,.06,alloy_dark,axis=ax,n=12)
-    b.cyl('Hot_inlet_bolted_neck',(-2.36,1.25,-1.0),.12,.20,alloy_hot,axis='x',n=lod_pick(b,14,10,8))
-    flange(b,'Hot_inlet_flange',(-2.25,1.25,-1.0),'x',.21,.05,8,alloy_pressure)
-    # The hot line slides on a shoe: the riser grows about 8 mm/m between heater and volute.
+    # sco2_in: hot supercritical CO2 arrives already heated by an external heater (e.g. a burner).  Thick-walled forged
+    # line: large bolted weld-neck flange on the west edge, heavily lagged spools, a stop valve (hydraulic, spring trip),
+    # a control valve (diaphragm actuator), then a pressure/temperature instrument tee on the riser foot.
+    b.cyl('SCO2_inlet_edge_flange',(-3.965,1.05,-1.0),.32,.07,alloy_pressure,axis='x',n=lod_pick(b,20,14,10))
+    bolt_circle(b,'SCO2_inlet_edge_flange_bolt',(-3.95,1.05,-1.0),'x',.26,12,.022,.08,alloy_dark)
+    b.cyl('SCO2_inlet_weld_neck',(-3.855,1.05,-1.0),.16,.15,alloy_hot,axis='x',n=lod_pick(b,16,12,8))
+    line(b,'SCO2_inlet_spool',[(-3.78,1.05,-1.0),(-3.67,1.05,-1.0)],.20,insulation)
+    sco2_inlet_valve(b,'SCO2_stop_valve',-3.40,1.05,-1.0,2.45,False,alloy_hot,alloy_pressure,alloy_dark,.16)
+    line(b,'SCO2_valve_spool',[(-3.13,1.05,-1.0),(-3.07,1.05,-1.0)],.20,insulation)
+    sco2_inlet_valve(b,'SCO2_control_valve',-2.80,1.05,-1.0,2.40,True,alloy_hot,alloy_pressure,alloy_dark,.16)
+    b.cyl('SCO2_instrument_tee_branch',(-2.36,1.34,-1.0),.06,.20,alloy_hot,n=lod_pick(b,10,8,6))
+    flange(b,'SCO2_instrument_tee_flange',(-2.36,1.46,-1.0),'y',.11,.04,4,alloy_pressure)
+    if b.lod!='far':
+        b.cyl('SCO2_gauge_stem',(-2.36,1.56,-1.0),.025,.16,alloy_pressure,n=lod_pick(b,8,6,6))
+        b.cyl('SCO2_thermowell_boss',(-2.36,1.05,-.77),.05,.10,alloy_pressure,axis='z',n=lod_pick(b,8,8,6))
+    rad_dial(b,'SCO2_inlet_pressure_gauge',(-2.36,1.62,-.94),'z',.08,.06,alloy_dark,alloy_pressure)
+    rad_dial(b,'SCO2_inlet_thermometer',(-2.36,1.05,-.65),'z',.075,.06,alloy_dark,alloy_pressure)
+    # The hot line slides on a shoe: the riser grows about 8 mm/m between the valve train and volute.
     b.box('Riser_support_column',(-1.40,1.295,-1.0),(.12,2.27,.12),alloy_dark,bevel=.01)
     b.box('Riser_pipe_shoe',(-1.40,2.405,-1.0),(.24,.05,.30),alloy_pressure,bevel=.005)
     rad_relief(b,'Relief_valve',(-1.10,2.81,-1.0),3.45,alloy_pressure,alloy_dark)
     rad_dial(b,'Heater_outlet_thermometer',(-2.00,1.70,-.75),'z',.075,.12,alloy_dark,alloy_pressure)
-
-    # Primary heater: an insulated vertical gas-to-CO2 heater.  Hot gas from the Heat Source enters low
-    # through the west duct, rises over the CO2 coil and leaves by the flue stack; CO2 enters near the top
-    # (from the recuperator) and leaves hottest at the bottom (to the riser): counterflow.
-    b.cyl('Primary_heater_shell',(-3.10,1.30,-1.0),.72,2.0,insulation,n=lod_pick(b,20,14,10))
-    dished_head(b,'Primary_heater_head',(-3.10,2.30,-1.0),'y',.72,.28,insulation,1)
-    b.cyl('Primary_heater_skirt',(-3.10,.23,-1.0),.66,.14,alloy_dark,n=lod_pick(b,20,14,10))
-    rad_bands(b,'Heater_jacket_band',(-3.10,1.30,-1.0),'y',.735,(-.55,.10,.75),alloy_dark,.07)
-    mouth(b,'Heater_gas_inlet_duct',(-4.0,1.05,-1.0),(-1,0,0),.28,.26,.05,alloy_dark)
-    annulus(b,'Heat_duct_flange',(-3.97,1.05,-1.0),'x',.24,.38,.06,alloy_pressure,n=lod_pick(b,16,12,8))
-    if b.lod!='far': b.box('Heater_access_door',(-3.10,1.00,-.27),(.40,.55,.05),alloy_dark,bevel=.01)
-    b.cyl('Heater_flue_stack',(-3.10,2.985,-1.0),.20,.93,alloy_dark,n=lod_pick(b,14,10,8))
-    if b.lod!='far': b.cyl('Flue_stack_band',(-3.10,3.38,-1.0),.22,.05,alloy_dark,n=lod_pick(b,14,10,8))
-    rad_dial(b,'Flue_gas_thermometer',(-3.10,2.95,-.74),'z',.075,.10,alloy_dark,alloy_pressure)
-    b.cyl('Heater_CO2_inlet_nozzle',(-2.47,2.10,-.67),.09,.16,insulation,axis='z',n=lod_pick(b,12,8,6))
-    flange(b,'Heater_CO2_inlet_flange',(-2.47,2.10,-.57),'z',.16,.04,6,alloy_pressure)
 
     # Compact stacked-plate recuperator and cooler, visibly separate from the
     # radial cartridge but still within the 4x2 tile footprint.
@@ -694,7 +748,18 @@ def supercritical_co2_turbine(b):
     b.cyl('Turbine_exhaust_nozzle',(-.97,1.775,0),.14,.35,insulation,n=lod_pick(b,12,10,6))
     flange(b,'Turbine_exhaust_flange',(-.97,1.97,0),'y',.21,.04,8,alloy_pressure)
     line(b,'Recuperator_hot_loop',[(-.97,1.99,0),(-.97,2.14,0),(-.97,2.14,.38),(-1.48,2.14,.38),(-1.48,1.94,.38)],.16,insulation,bend=.18)
-    line(b,'Heater_feed',[(-2.47,1.94,.38),(-2.47,2.10,.38),(-2.47,2.10,-.55)],.11,insulation,bend=.15)
+    # Recuperator cold-side outlet -> co2_return_out (north edge, x +1): over the valve train, down to 1.05 m along the
+    # north flank on pipe stands, isolation valve, vent branch (vent valve, silencer, rain cap), flanged edge nozzle.
+    # Connected, the CO2 returns to the external heater (closed loop); left unconnected, the player vents it.
+    line(b,'Heater_feed',[(-2.47,1.94,.38),(-2.47,2.75,.38),(-2.47,2.75,-1.60),(-2.47,1.05,-1.60),(1.00,1.05,-1.60),(1.00,1.05,-1.78)],.11,insulation,bend=.15)
+    for x in (-1.70,-.60):
+        b.box('Return_pipe_stand',(x,.515,-1.60),(.12,.71,.20),alloy_dark,bevel=.01)
+        if b.lod!='far': b.box('Return_pipe_shoe',(x,.92,-1.60),(.24,.03,.22),alloy_pressure,bevel=.004)
+    co2_iso_valve(b,'CO2_return_isolation_valve',(.10,1.05,-1.60),'x',(0,1,0),alloy_pressure,alloy_pressure,alloy_dark)
+    co2_vent_branch(b,'CO2_vent',(.60,1.05,-1.60),.11,2.40,(0,0,1),alloy_pressure,alloy_dark)
+    b.cyl('CO2_return_weld_neck',(1.00,1.05,-1.855),.09,.15,alloy_hot,axis='z',n=lod_pick(b,12,10,8))
+    b.cyl('CO2_return_edge_flange',(1.00,1.05,-1.965),.20,.07,alloy_pressure,axis='z',n=lod_pick(b,16,12,8))
+    bolt_circle(b,'CO2_return_edge_flange_bolt',(1.00,1.05,-1.95),'z',.16,8,.018,.08,alloy_dark)
 
     # Cooler (SW corner, beside the coolant port): stacked fins, CO2 in at the top header, out low on the north face.
     b.box('Cooler_shell',(-3.30,.80,.98),(1.10,1.28,1.45),alloy_cold,bevel=.06)
@@ -820,7 +885,9 @@ def check_supercritical_co2(b):
     assert hi[0]-lo[0] < 2.2 and hi[1]-lo[1] < 1.8 and hi[2]-lo[2] < 1.8,(lo,hi)
     assert rotor_radius(b,'DriveRotor',1.10,0)<=.52
     # Mating faces on the footprint edge.
-    lo,hi=extent(b,'Heater_gas_inlet_duct'); assert abs(lo[0]+4.0)<.001,('heat duct face',lo)
+    lo,hi=extent(b,'SCO2_inlet_edge_flange'); assert abs(lo[0]+4.0)<.001 and abs((lo[1]+hi[1])/2-1.05)<.002 and abs((lo[2]+hi[2])/2+1.0)<.002,('sco2 inlet flange face',lo,hi)
+    lo,hi=extent(b,'CO2_return_edge_flange'); assert abs(lo[2]+2.0)<.001 and abs((lo[0]+hi[0])/2-1.0)<.002 and abs((lo[1]+hi[1])/2-1.05)<.002,('co2 return flange face',lo,hi)
+    lo,hi=extent(b,'CO2_return_isolation_valve_body'); assert .9<=(lo[1]+hi[1])/2<=1.2,('isolation valve at operator height',lo,hi)
     lo,hi=extent(b,'Mechanical_output_flange'); assert abs(hi[0]-4.0)<.001 and abs((lo[1]+hi[1])/2-1.05)<.002 and abs((lo[2]+hi[2])/2+1.0)<.002,('output face',lo,hi)
     lo,hi=extent(b,'Coolant_dock'); assert abs(hi[2]-2.0)<.001 and abs((lo[0]+hi[0])/2+3.0)<.002,('coolant docks',lo,hi)
     assert rotor_radius(b,'OutputRotor',RAD_OUT[0],RAD_OUT[1])<=.31
@@ -838,7 +905,9 @@ def check_supercritical_co2(b):
     assert v_tip<=460 and v_sun<=60 and v_1<=25 and v_2<=10,(v_tip,v_sun,v_1,v_2)
     # Clearances: pipes stay clear of each other and do not pass through equipment.
     for nm,kind,dims in (('Casing_mid','cylx',(-.64,.64,1.10,0,.86)),('Casing_ends','cylx',(-1.17,1.19,1.10,0,.58)),
-            ('Volute_insulation','cyly',(1.86,2.25,-.42,0,.38)),('Heater','cyly',(.16,2.58,-3.10,-1.0,.72)),('Flue_stack','cyly',(2.52,3.45,-3.10,-1.0,.20)),
+            ('Volute_insulation','cyly',(1.86,2.25,-.42,0,.38)),
+            ('Stop_valve_actuator','cyly',(1.33,2.45,-3.40,-1.0,.17)),('Control_valve_actuator','cyly',(1.33,2.40,-2.80,-1.0,.22)),
+            ('Return_pipe_stands','box',((-1.76,.16,-1.70),(-.54,.87,-1.50))),
             ('Recuperator','box',((-2.61,.16,.29),(-1.34,1.67,1.75))),('Cooler','box',((-3.85,.16,.255),(-2.75,1.48,1.705))),
             ('Epicyclic','cylx',(1.50,1.98,1.10,0,.43)),('Gear_case','box',((2.02,.16,-1.53),(2.62,1.63,.20))),('Output_bearing','box',((3.10,.16,-1.22),(3.40,1.25,-.78))),
             ('Lube_tank','box',((2.65,.16,.60),(3.65,.78,1.50))),('Control_panel','box',((2.95,.16,1.68),(3.85,1.74,1.88))),
@@ -854,7 +923,7 @@ def check_supercritical_co2(b):
         for p in (pts[0],pts[-1]):
             for body,(lo,hi) in bodies.items():
                 assert not all(lo[i]+.005<p[i]<hi[i]-.005 for i in range(3)),('line ends inside a block body',nm,body,p)
-    for nm in ('Relief_valve_vent','Heater_flue_stack'):
+    for nm in ('Relief_valve_vent','SCO2_stop_valve_spring_can'):
         lo,hi=extent(b,nm); assert hi[1]<=3.5,(nm,hi)
     ENGINEERING.update({'reference':'Owner radial sCO2 cartridge skid: simple recuperated closed Brayton loop; turbine and main compressor wheels back to back on one between-bearing rotor',
         'rotor_rpm':RAD_N,'turbine_wheel_tip_m_s':round(v_tip,1),'epicyclic':{'sun':zs,'planets':zp,'ring':zr,'module_m':me,'ratio':r_e,'carrier_rpm':n_c,'sun_pitch_line_m_s':round(v_sun,1)},
@@ -1144,33 +1213,27 @@ def stem_valve(b,name,center,body_axis,stem_dir,r=.045,wheel_r=.08,stem=.16):
 def sco2_turbine(b):
     # ---------------------------------------------------------------- pad, skids, sliding plates
     plate(b,'Foundation_pad',(0,.05,0),(7.90,.10,5.90),refractory)
-    for nm,c,s in (('Heater_skid',(-3.125,.25,0),(1.65,.20,2.30)),('Recuperator_skid',(-.80,.25,-1.60),(2.50,.20,2.50)),
+    for nm,c,s in (('Recuperator_skid',(-.80,.25,-1.60),(2.50,.20,2.50)),
                    ('Precooler_skid',(.40,.25,1.90),(2.30,.20,1.00)),('Storage_skid',(-2.90,.25,2.25),(1.90,.20,1.20)),
                    ('Compander_skid',(2.30,.25,0),(2.70,.20,2.80)),('Lube_skid',(3.05,.25,-2.35),(1.40,.20,1.00))):
         plate(b,nm,c,s,iron)
-    for x in (-3.80,-2.45):
-        for z in (-1.00,1.00): sole_plate(b,'Heater_sole_plate',x,z,.125,.28,.30)
 
-    # ---------------------------------------------------------------- primary heater (hot gas from the Heat Source) and flue
-    plate(b,'Heater_casing',(-3.10,1.45,0),(1.50,2.20,2.00),refractory)
+    # ---------------------------------------------------------------- sco2_in: hot sCO2 already heated by an external heater (e.g. a burner)
+    # Thick-walled forged line: large bolted weld-neck flange on the west edge, a lagged low run with a relief valve and a
+    # pressure/temperature instrument tee, then the riser to the stop and control valves at the HP expander inlet.
+    b.cyl('SCO2_inlet_edge_flange',(-3.965,1.05,0),.32,.07,iron,axis='x',n=lod_pick(b,20,14,10))
+    bolt_circle(b,'SCO2_inlet_edge_flange_bolt',(-3.95,1.05,0),'x',.26,12,.022,.08,iron)
+    b.cyl('SCO2_inlet_weld_neck',(-3.855,1.05,0),.15,.15,iron,axis='x',n=lod_pick(b,16,12,8))
+    safety_valve(b,'Inlet_relief',(-3.55,1.21,0),2.60)
+    b.cyl('SCO2_instrument_tee_branch',(-3.05,1.33,0),.06,.24,iron,n=lod_pick(b,10,8,6))
+    flange(b,'SCO2_instrument_tee_flange',(-3.05,1.47,0),'y',.11,.04,4,iron)
     if b.lod!='far':
-        for x in (-3.60,-3.10,-2.60): b.box('Heater_stiffener',(x,1.45,0),(.07,2.22,2.06),iron)
-        plate(b,'Heater_access_door',(-3.35,1.05,1.03),(.34,.62,.04),iron)
-        if b.lod=='near':
-            for y in (.84,1.26): b.box('Door_hinge',(-3.53,y,1.06),(.04,.08,.04),iron)
-    mouth(b,'Heat_inlet_duct',(-4.0,1.05,0),(-1,0,0),.30,.16,.05,refractory)
-    if b.lod!='far': annulus(b,'Heat_duct_flange',(-3.97,1.05,0),'x',.25,.38,.06,iron,n=lod_pick(b,16,12,8))
-    for nm,x in (('Heater_inlet_header',-3.55),('Heater_outlet_header',-2.65)):
-        b.cyl(nm,(x,2.75,-.40),.14,1.30,refractory,axis='z',n=lod_pick(b,12,10,8))
-        for zc in (-1.07,.27): b.cyl(nm+'_end_cap',(x,2.75,zc),.15,.04,iron,axis='z',n=lod_pick(b,12,10,8))
-        if b.lod!='far':
-            for z in (-.80,-.35,.10): b.cyl(nm+'_coil_stub',(x,2.60,z),.05,.12,iron,n=8)
-    if b.lod!='far': b.cyl('Flue_transition',(-3.10,2.62,.68),.34,.14,iron,n=lod_pick(b,16,12,8))
-    b.cyl('Flue_stack',(-3.10,3.225,.68),.26,1.35,iron,n=lod_pick(b,16,12,8))
-    if b.lod!='far': b.cyl('Flue_stack_band',(-3.10,3.80,.68),.28,.05,iron,n=lod_pick(b,16,12,8))
-    sdial(b,'Flue_gas_thermometer',(-3.10,3.00,1.02),'z',.075,.10)
-    sdial(b,'Heater_outlet_thermometer',(-2.65,2.75,.45),'z',.075,.10)
-    safety_valve(b,'Heater_outlet_relief',(-2.65,2.89,0),3.55)
+        b.cyl('SCO2_gauge_stem',(-3.05,1.57,0),.025,.16,iron,n=lod_pick(b,8,6,6))
+        b.cyl('SCO2_thermowell_boss',(-3.05,1.05,.20),.05,.10,iron,axis='z',n=lod_pick(b,8,8,6))
+    sdial(b,'SCO2_inlet_pressure_gauge',(-3.05,1.63,.06),'z',.08,.06)
+    sdial(b,'SCO2_inlet_thermometer',(-3.05,1.05,.32),'z',.075,.06)
+    plate(b,'SCO2_inlet_pipe_stand',(-3.30,.49,0),(.14,.78,.34),iron)
+    if b.lod!='far': b.box('SCO2_inlet_pipe_shoe',(-3.30,.885,0),(.30,.03,.30),iron)
 
     # ---------------------------------------------------------------- PCHE recuperators (hot, lagged) and precooler (cold)
     pche_block(b,'HTR_recuperator',-1.90,.20,-2.75,-1.95,.55,1.55,refractory,[(-1.78,-2.55),(.08,-2.55),(-1.40,-2.15),(-.30,-2.15)])
@@ -1221,7 +1284,7 @@ def sco2_turbine(b):
     for s in ((-1,1) if b.lod!='far' else ()): b.box('Coupling_guard_stand',(3.60,1.375,s*.265),(.05,2.05,.05),iron)
 
     # ---------------------------------------------------------------- CO2 loop piping (hot lines lagged, cold lines bare)
-    pline(b,'Turbine_inlet_line',[(-2.65,2.89,-.42),(-2.65,HOT,-.42),(1.42,HOT,-.42),(1.42,2.77,-.42)],.15,refractory,bend=.25)
+    pline(b,'Turbine_inlet_line',[(-3.78,1.05,0),(-2.65,1.05,0),(-2.65,HOT,0),(-2.65,HOT,-.42),(1.42,HOT,-.42),(1.42,2.77,-.42)],.16,refractory,bend=.25)
     for nm,x in (('Turbine_stop_valve',.10),('Turbine_control_valve',.75)):
         b.cyl(nm+'_body',(x,3.41,-.42),.21,.42,refractory,n=lod_pick(b,14,10,8))
         b.cyl(nm+'_bonnet',(x,3.68,-.42),.12,.12,iron,n=lod_pick(b,12,10,8))
@@ -1240,7 +1303,16 @@ def sco2_turbine(b):
     safety_valve(b,'HP_cold_relief',(1.00,1.12,1.05),1.95)
     pline(b,'Recompressor_discharge',[(1.42,2.77,.59),(1.42,2.95,.59),(-1.10,2.95,.59),(-1.10,2.95,-1.75),(-1.30,2.95,-1.75)],.11,refractory,bend=.10)
     pline(b,'LTR_to_HTR_cold',[(-1.40,1.72,-.75),(-1.40,2.95,-.75),(-1.40,2.95,-2.15),(-1.40,1.72,-2.15)],.12,refractory,bend=.16)
-    pline(b,'HTR_to_heater',[(-.30,1.72,-2.15),(-.30,HOT,-2.15),(-3.55,HOT,-2.15),(-3.55,HOT,-.85),(-3.55,2.89,-.85)],.14,refractory,bend=.20)
+    # HTR cold-side outlet -> co2_return_out (north edge, x +1): across at 2.05 m, down through the isolation valve
+    # (handwheel at 1.55 m), vent branch (vent valve, silencer, rain cap), flanged edge nozzle.
+    # Connected, the CO2 returns to the external heater (closed loop); left unconnected, the player vents it.
+    pline(b,'HTR_to_heater',[(-.30,1.72,-2.15),(-.30,2.05,-2.15),(1.00,2.05,-2.15),(1.00,1.05,-2.15),(1.00,1.05,-2.78)],.14,refractory,bend=.20)
+    co2_iso_valve(b,'CO2_return_isolation_valve',(1.00,1.55,-2.15),'y',(1,0,0),iron,iron,iron,r=.16)
+    co2_vent_branch(b,'CO2_vent',(1.00,1.05,-2.52),.14,2.40,(-1,0,0),iron,iron)
+    b.cyl('CO2_return_weld_neck',(1.00,1.05,-2.855),.10,.15,iron,axis='z',n=lod_pick(b,12,10,8))
+    b.cyl('CO2_return_edge_flange',(1.00,1.05,-2.965),.18,.07,iron,axis='z',n=lod_pick(b,16,12,8))
+    bolt_circle(b,'CO2_return_edge_flange_bolt',(1.00,1.05,-2.95),'z',.14,8,.018,.08,iron)
+    if b.lod!='far': b.box('CO2_return_pipe_stand',(1.00,.52,-2.72),(.20,.84,.12),iron)
     sdial(b,'Turbine_inlet_gauge',(1.42,3.05,-.20),'z',.075,.10)
     # Pipe frames carry the 3.40 m hot lines; the lines slide on the beams.
     for x,z0,z1 in ((-2.20,-2.93,-.15),(-.75,-2.93,-.15),(.70,-2.93,-1.55),(2.10,-2.93,-1.55)):
@@ -1289,9 +1361,9 @@ def sco2_turbine(b):
     b.cyl('Lube_oil_cooler',(3.05,1.07,-2.66),.11,1.00,blue,axis='x',n=lod_pick(b,12,8,6))
     pline(b,'Oil_supply',[(2.50,1.00,-1.95),(2.30,1.00,-1.95),(2.30,1.00,-.90)],.035,iron,bend=.08,lods=('near','medium'))
     pline(b,'Oil_return',[(1.90,.60,-.90),(1.90,.60,-2.25),(2.40,.60,-2.25)],.045,iron,bend=.10,lods=('near','medium'))
-    plate(b,'Dry_gas_seal_panel',(1.40,.975,-2.70),(.70,1.75,.30),blue)
-    for x in (1.20,1.40,1.60): sdial(b,'Seal_gas_gauge',(x,1.50,-2.47),'z',.07,.08)
-    pline(b,'Seal_gas_supply',[(1.40,1.85,-2.62),(1.40,2.10,-2.62),(1.40,2.10,-.72),(1.62,2.10,-.72),(1.62,2.26,-.62)],.02,iron,bend=.06,lods=('near',))
+    plate(b,'Dry_gas_seal_panel',(1.60,.975,-2.70),(.70,1.75,.30),blue)
+    for x in (1.40,1.60,1.80): sdial(b,'Seal_gas_gauge',(x,1.50,-2.47),'z',.07,.08)
+    pline(b,'Seal_gas_supply',[(1.60,1.85,-2.62),(1.60,2.10,-2.62),(1.60,2.10,-.72),(1.62,2.10,-.72),(1.62,2.26,-.62)],.02,iron,bend=.06,lods=('near',))
     plate(b,'Local_control_panel',(3.00,1.05,2.67),(1.20,1.90,.34),blue)
     if b.lod!='far': b.box('Control_panel_screen',(3.00,1.15,2.855),(.60,.40,.03),refractory)
     for x in (2.65,3.00,3.35): sdial(b,'Control_panel_gauge',(x,1.62,2.92),'z',.08,.10)
@@ -1299,22 +1371,24 @@ def sco2_turbine(b):
     if b.lod=='near': check_sco2(b)
 
 def check_sco2(b):
-    solids=[('Heater','box',((-3.85,.35,-1.0),(-2.35,2.55,1.0))),('HTR','box',((-1.90,.55,-2.75),(.20,1.55,-1.95))),
+    solids=[('HTR','box',((-1.90,.55,-2.75),(.20,1.55,-1.95))),
         ('LTR','box',((-1.90,.55,-1.35),(.20,1.55,-.55))),('Precooler','box',((-.60,.45,1.55),(1.40,1.15,2.25))),
         ('Gear_pedestal','box',((1.62,.35,-.90),(2.38,1.62,.90))),('Gear_case','box',((1.75,1.62,-.78),(2.25,2.98,.78))),
         ('HP_expander','cylx',(1.24,1.60,RS,ZT,.26)),('LP_expander','cylx',(2.40,2.78,RS,ZT,.32)),
         ('Recompressor','cylx',(1.24,1.60,RS,ZC,.26)),('Main_compressor','cylx',(2.40,2.78,RS,ZC,.20)),
         ('Turbine_pinion','cylx',(1.55,2.45,RS,ZT,.17)),('Compressor_pinion','cylx',(1.55,2.45,RS,ZC,.17)),
         ('CO2_tank','cylx',(-3.90,-1.90,.95,2.25,.42)),('Lube_reservoir','box',((2.40,.35,-2.80),(3.70,.95,-1.90))),
-        ('Seal_panel','box',((1.05,.10,-2.85),(1.75,1.85,-2.55))),('Control_panel','box',((2.40,.10,2.50),(3.60,2.00,2.84))),
-        ('Flue_stack','cyly',(2.55,3.90,-3.10,.68,.26)),('Coupling_guard','cylx',(2.80,3.72,RS,0,.28)),
+        ('Seal_panel','box',((1.25,.10,-2.85),(1.95,1.85,-2.55))),('Control_panel','box',((2.40,.10,2.50),(3.60,2.00,2.84))),
+        ('Coupling_guard','cylx',(2.80,3.72,RS,0,.28)),
         ('Refrigeration_unit','box',((-3.83,.15,1.25),(-3.28,.85,1.65)))]
     for x,z0,z1 in ((-2.20,-2.93,-.15),(-.75,-2.93,-.15),(.70,-2.93,-1.55),(2.10,-2.93,-1.55)):
         for z in (z0,z1): solids.append(('Frame_column_%.2f_%.2f'%(x,z),'box',((x-.06,.10,z-.06),(x+.06,3.14,z+.06))))
     for nm,kind,dims in solids: solid(nm,kind,*dims)
     check_clashes({('Precooler_feed','LTR_to_recompressor'),('Recompressor_discharge','LTR_to_HTR_cold'),('Inventory_line','Precooler_to_compressor')})
     lo,hi=extent(b,'High_speed_coupling'); assert abs(hi[0]-4.0)<.001,hi
-    lo,hi=extent(b,'Heat_inlet_duct'); assert abs(lo[0]+4.0)<.001,lo
+    lo,hi=extent(b,'SCO2_inlet_edge_flange'); assert abs(lo[0]+4.0)<.001 and abs((lo[1]+hi[1])/2-1.05)<.002 and abs((lo[2]+hi[2])/2)<.002,('sco2 inlet flange face',lo,hi)
+    lo,hi=extent(b,'CO2_return_edge_flange'); assert abs(lo[2]+3.0)<.001 and abs((lo[0]+hi[0])/2-1.0)<.002 and abs((lo[1]+hi[1])/2-1.05)<.002,('co2 return flange face',lo,hi)
+    lo,hi=extent(b,'CO2_return_isolation_valve_handwheel'); assert 1.0<=(lo[1]+hi[1])/2<=1.6,('return isolation handwheel height',lo,hi)
     lo,hi=extent(b,'Coolant_dock'); assert abs(hi[2]-3.0)<.001,hi
     lo,hi=extent(b,'CO2_fill_blind_flange'); assert abs(hi[2]-3.0)<.001,('fill connection face on the south edge',hi)
     lo,hi=extent(b,'CO2_fill_valve_handwheel'); assert 1.0<=(lo[1]+hi[1])/2<=1.5,('fill handwheel height',lo,hi)
@@ -1340,7 +1414,7 @@ def check_sco2(b):
 BUILD={'steam_turbine':steam_turbine,'supercritical_turbine':supercritical_turbine,'sco2_turbine':sco2_turbine,'supercritical_co2_turbine':supercritical_co2_turbine}
 MARKERS={'steam_turbine':{'Governor':(-2.15,2.66,0),'Trip_reset_handwheel':(-1.30,1.32,-1.50),'Vacuum_gauge':(-.40,1.50,1.89)},
          'supercritical_turbine':{'Hand_trip':(-5.66,2.20,0),'Turning_gear_lever':(5.62,2.50,.30),'Vacuum_gauge':(.67,1.60,2.20),'Air_suction_valve':(0,1.52,2.14)},
-         'sco2_turbine':{'Turbine_stop_valve':(.10,3.70,-.42),'Heater_outlet_relief':(-2.65,3.30,0),'Seal_gas_panel':(1.40,1.50,-2.50)},
-         'supercritical_co2_turbine':{'Relief_valve':(-1.10,3.29,-1.0),'Heater_flue_stack':(-3.10,3.45,-1.0),'Gear_inspection_cover':(2.32,1.64,-.44),'Local_control_panel':(3.40,1.55,1.91)}}
+         'sco2_turbine':{'Turbine_stop_valve':(.10,3.70,-.42),'Inlet_relief':(-3.55,1.70,0),'Seal_gas_panel':(1.60,1.50,-2.50)},
+         'supercritical_co2_turbine':{'Relief_valve':(-1.10,3.29,-1.0),'SCO2_stop_valve':(-3.40,2.45,-1.0),'Gear_inspection_cover':(2.32,1.64,-.44),'Local_control_panel':(3.40,1.55,1.91)}}
 export_candidate(BUILD[SPEC['id']],{**port_markers(),**MARKERS[SPEC['id']]})
 Path(a.output,SPEC['id']+'_engineering.json').write_text(json.dumps(ENGINEERING,indent=2))

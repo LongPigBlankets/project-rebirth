@@ -400,7 +400,7 @@ Pipe: Casting mould → **Extrusion** over a mandrel (soft copper), or Rolling m
 **Additive Works G1–G4** — parallel module, not a forming upgrade. ~1/10 the throughput, high energy per kilo, unfused powder loss. Justified only where geometry is otherwise impossible (internal cooling channels, lattices, one-piece assemblies). Feedstock gate sits on the recipe: G1 coarse milled powder, G2+ spherical gas-atomised.
 
 ### Module upgrade multipliers (apply to every recipe, not just new ones)
-Throughput ~1.0 / 1.4 / 1.9 / 2.5 · Yield ~0.85 / 0.92 / 0.96 / 0.98 · Energy per run falling · Labour per run falling · Tooling `runs_per_unit` rising
+The doubling ladder in [Buildings & Modules](buildings-and-modules.md) is authoritative: throughput 1x / 2x / 4x / 8x / 16x, energy per run 1x / 1.5x / 2.25x / 3.375x / 5.06x (energy per unit output falls ~25% per grade), labour per run 1x / 2x / 1.5x / 1x / 0.5x → 0x. Alongside it: yield ~0.85 / 0.92 / 0.96 / 0.98, tooling `runs_per_unit` rising.
 
 ---
 
