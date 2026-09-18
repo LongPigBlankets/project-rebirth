@@ -127,8 +127,10 @@ class ValidateSpecsTests(unittest.TestCase):
 
     def test_strict_is_the_default_and_report_is_a_visible_opt_out(self):
         warnings = [(scope, message) for scope, message in validate_specs.validate(PROJECT).warnings if 'style_enforcement is "report"' in message]
-        self.assertEqual(len(warnings), 10)
-        self.assertNotIn('burners.json', [scope for scope, _ in warnings])
+        flagged = sorted(path.name for path in (PROJECT / 'tools/candidates').glob('*.json') if json.loads(path.read_text()).get('style_enforcement') == 'report')
+        self.assertEqual(sorted(scope for scope, _ in warnings), flagged)
+        for migrated in ['burners.json', 'process_chambers.json', 'compressors.json']:
+            self.assertNotIn(migrated, flagged)
         self.edit('tools/candidates/burners.json', lambda data: data.update(style_enforcement='lenient'))
         self.assertError('style_enforcement must be one of strict, report')
 

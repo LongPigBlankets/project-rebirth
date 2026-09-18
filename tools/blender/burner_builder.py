@@ -483,7 +483,6 @@ def burner_g2(b):
     cable(b,'Burner_cable',[(-1.05,1.66,-2.40),(-1.05,1.90,-2.40),(-2.15,1.90,-2.40),(-2.15,1.90,-.15),(-2.15,1.60,-.15)])
     cable(b,'SSOV_cable',[(-1.10,1.30,-2.40),(-1.10,.06,-2.40),(-2.86,.06,-2.40),(-2.86,.06,.20),(-2.86,.70,.20),(rx-.10,.70,.20)])
     cable(b,'Supply_cable',[(-.93,1.20,-2.30),(-.93,.02,-2.30),(-.93,.02,-2.05)],cleats=False)
-    fire_point(b,'Fire_point',(-2.50,0,2.45),'z')
     drop_far(b,('Drip_tee','Drain','Sliding','Skid_sole','Duct_stool_sole','Gas_stand_sole','Air_stand_sole','Pilot_cock','Flame_eye'))
 
 # ---------------------------------------------------------------- G3 (TL4): recuperative

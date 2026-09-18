@@ -338,25 +338,8 @@ def stack_light(b,name,base,lamps=('green','amber','red'),pole=.45):
     for i,lamp in enumerate(lamps):
         b.cyl(name+'_lamp',(x,y+pole+.045+i*.085,z),.045,.075,colours[lamp],n=lod_pick(b,12,8,6))
 
-def fire_point(b,name,base,facing='z',extinguishers=1):
-    """Small, recognisable fire point (TL3+ accent): steel post, red sign plate and wall-bracket extinguishers.
-
-    base is the post foot (Godot metres); facing is the axis the sign faces ('x', '-x', 'z' or '-z')."""
-    x,y,z=base; sign=-1 if facing.startswith('-') else 1; ax=facing[-1]
-    out=Vector((sign,0,0)) if ax=='x' else Vector((0,0,sign)); side=Vector((0,0,1)) if ax=='x' else Vector((1,0,0))
-    b.box(name+'_post',(x,y+.60,z),(.06,1.20,.06),iron,bevel=.005)
-    plate_size=(.03,.24,.34) if ax=='x' else (.34,.24,.03)
-    c=Vector((x,y+1.08,z))+out*.05; b.box(name+'_sign',tuple(c),plate_size,signal_red,bevel=.004)
-    if b.lod=='near':
-        bar=(.035,.06,.20) if ax=='x' else (.20,.06,.035)
-        b.box(name+'_sign_bar',tuple(c+out*.02),bar,cabinet_grey,bevel=.002)
-    for i in range(extinguishers):
-        e=Vector((x,y,z))+out*.14+side*(i-(extinguishers-1)/2)*.22
-        b.cyl(name+'_extinguisher',(e.x,y+.52,e.z),.075,.46,signal_red,n=lod_pick(b,12,8,6))
-        b.cyl(name+'_extinguisher_shoulder',(e.x,y+.78,e.z),.055,.06,signal_red,n=lod_pick(b,10,8,6))
-        if b.lod!='far':
-            b.cyl(name+'_extinguisher_valve',(e.x,y+.84,e.z),.028,.07,cable_black,n=6)
-            b.box(name+'_extinguisher_bracket',(e.x-out.x*.08,y+.62,e.z-out.z*.08),(.16 if ax=='z' else .03,.04,.03 if ax=='z' else .16),iron,bevel=.003)
+# There is no fire point helper: fire suppression will be its own amenity module (owner, 2026-09-18), so modules
+# carry no fire signs or extinguishers. Signal red is left for real TL4 pressure vessels and receivers.
 
 # ---------------------------------------------------------------- port fittings
 # One port language for every module (docs/asset-roadmap/08-ports-and-enclosures.md section 8.3): the class
@@ -368,6 +351,7 @@ _FITTING_SUFFIX={'in':'in','out':'out','two_way':'two','utility':'two'}
 _ROUND_FITTINGS=('flange','flange_lagged','flange_pair','duct_flange','duct_flange_soot','penstock_thimble','half_coupling')
 PORT_FITTINGS={}   # lod -> {port id: fitting node name}
 OWN_BODY_PORTS=set()   # ports whose builder models the fitting body itself
+OWN_BODY_WIDTHS={}     # and, for launders, hoppers and roller tables, the width of that body
 
 def port_position(port):
     """Godot position of a spec port's marker: middle of its edge tile, on the footprint edge."""
@@ -405,15 +389,25 @@ class _PortFrame:
         faces=[tuple(range(k)),tuple(range(2*k-1,k-1,-1))]+[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)]
         return self.keep(surface(self.b,self.name+'_'+part,pts,faces,m),part,band)
 
-def _chevron(f,below,width):
-    """Three class-coloured arrowheads lying flat under the fitting, pointing along the flow; a diamond for two-way."""
-    size=TOKENS.port_fitting['chevron_m']; u0=-below-.03; u1=-below; half=width/2; kind=f.port['kind']
+def _chevron(f,below,width,start=.02,centre=0.0):
+    """Three class-coloured arrowheads lying flat under the fitting, pointing along the flow; a diamond for two-way.
+
+    below: how far under the port height the plate lies (negative: above it). centre: offset along the edge."""
+    size=TOKENS.port_fitting['chevron_m']; u0=-below-.03; u1=-below; half=width/2; kind=f.port['kind']; c=centre
     if kind not in ('in','out'):
-        f.prism('chevron',[(.02,0),(.02+size,half),(.02+2*size,0),(.02+size,-half)],u0,u1,port_band,True); return
+        f.prism('chevron',[(start,c),(start+size,c+half),(start+2*size,c),(start+size,c-half)],u0,u1,port_band,True); return
     for i in range(3 if f.b.lod!='far' else 1):
-        near_edge=.02+i*size*1.15; far_edge=near_edge+size
+        near_edge=start+i*size*1.15; far_edge=near_edge+size
         tip,base=(near_edge,far_edge) if kind=='out' else (far_edge,near_edge)   # out points at the edge, in points inboard
-        f.prism('chevron',[(tip,0),(base,half),(base,-half)],u0,u1,port_band,True)
+        f.prism('chevron',[(tip,c),(base,c+half),(base,c-half)],u0,u1,port_band,True)
+
+def _own_body_marks(f,width,band_u):
+    """Band and chevrons for a fitting whose body the builder models (a launder, a hopper, a roller table): a
+    class-coloured strap across the body's top at the edge, and a row of arrowheads along each side of that top,
+    where both game cameras see them. width: the body's width along the edge; band_u: its top above the port height."""
+    band_w=TOKENS.port_fitting['band_width_m']
+    f.box('band',0,band_w,-width/2,width/2,band_u,band_u+.03,port_band,True)
+    for side in (-1,1): _chevron(f,-(band_u+.03),.10,band_w+.03,side*(width/2-.05))
 
 def _round_sizes(cls):
     r=cls['radius_m']; flange_r=r+max(.04,r*.25)
@@ -434,11 +428,13 @@ def port_back(port,extra=0.0):
     dx,dz=_DIRECTION[port['direction']]; x,y,z=port_position(port); depth=fitting_depth(port)+extra
     return (x-dx*depth,y,z-dz*depth)
 
-def port_fitting(b,port,own_body=False):
+def port_fitting(b,port,own_body=False,width=None,band_u=0.0):
     """Emit the class fitting for one spec port (a dict from SPEC['ports'] or its id). export_candidate() calls
     this for every port a builder has not already fitted, so call it yourself only to say own_body=True:
     the builder models the body (a hero heat throat, a conveyor that is the machine) and the kit adds the
-    class band and the chevron only."""
+    class band and the chevrons only. For a launder, hopper or roller table of the builder's own, also give
+    width (the body's width along the edge) and band_u (its top above the port height): the band then straps
+    that top and the chevrons run along its two sides."""
     if isinstance(port,str): port=next(p for p in SPEC['ports'] if p['id']==port)
     done=PORT_FITTINGS.setdefault(b.lod,{})
     if port['id'] in done: return done[port['id']]
@@ -484,6 +480,8 @@ def port_fitting(b,port,own_body=False):
             f.box('throat',.10,.12,-a_,a_,-a_,a_,ember if kind=='out' else dark)
             if kind=='in': f.box('lintel',0,.16,-inner-bar,inner+bar,inner+bar,inner+bar+.10,refractory)
         _chevron(f,-(inner+bar+(.10 if kind=='in' else 0)+.04),cls['aperture_m']*.5)     # on top of the frame: the throat reaches near the ground
+    elif own_body and width is not None and style in ('chute_mouth','roller_end','launder'):
+        _own_body_marks(f,width,band_u)
     elif style=='chute_mouth':
         a_=cls['aperture_m']/2; depth=fitting_depth(port)
         if kind=='out':       # lip pointing outward and down, open
@@ -491,11 +489,11 @@ def port_fitting(b,port,own_body=False):
                 f.prism('lip',[(0,-a_),(depth,-a_),(depth,a_),(0,a_)],-.03,0,iron)
                 for side in (-1,1): f.box('cheek',0,depth,side*a_-.015,side*a_+.015,0,.14,iron)
             f.box('band',0,band_w,-a_-.015,a_+.015,.14,.17,port_band,True)
-        else:                 # hopper mouth, open upward
+        else:                 # hopper mouth, open upward; its rim is the port height
             if not own_body:
-                for side in (-1,1): f.box('hopper',0,depth,side*a_-.015,side*a_+.015,-.10,.22,iron)
-                f.box('hopper',0,.03,-a_,a_,-.10,.22,iron); f.box('hopper',depth-.03,depth,-a_,a_,-.10,.22,iron)
-            f.box('band',0,depth,-a_-.015,a_+.015,.22,.25,port_band,True)
+                for side in (-1,1): f.box('hopper',0,depth,side*a_-.015,side*a_+.015,-.32,0,iron)
+                f.box('hopper',0,.03,-a_,a_,-.32,0,iron); f.box('hopper',depth-.03,depth,-a_,a_,-.32,0,iron)
+            f.box('band',0,depth,-a_-.015,a_+.015,0,.03,port_band,True)
         _chevron(f,.16,max(cls['aperture_m']*1.4,.30))
     elif style=='roller_end':
         w=cls['width_m']/2; roller_r=.05
@@ -526,7 +524,7 @@ def port_fitting(b,port,own_body=False):
     else:
         raise AssertionError('No port_fitting() archetype for fitting %r (class %s)'%(style,port['transport_class']))
     done[port['id']]=f.name
-    if own_body: OWN_BODY_PORTS.add(port['id'])
+    if own_body: OWN_BODY_PORTS.add(port['id']); OWN_BODY_WIDTHS[port['id']]=width
     return f.name
 
 # ---------------------------------------------------------------- contract and export
@@ -593,7 +591,7 @@ def _check_style(materials):
                 problems.append('Material %s (%s) has %s %s, the token says %s'%(name,token,key,[round(v,3) for v in values],wanted))
     waived=[w['accent'] for w in SPEC.get('accent_waivers',[])]
     if TECH_LEVEL is None: problems.append('The spec has no tech_level, so its materials cannot be checked')
-    else: problems+=TOKENS.material_problems(tokens_used,TECH_LEVEL,waived,FAMILY['family'])
+    else: problems+=TOKENS.material_problems(tokens_used,TECH_LEVEL,waived,FAMILY['family'],[w['material'] for w in SPEC.get('material_waivers',[])])
     return tokens_used,problems
 
 def _check_fittings(b,objects):
@@ -716,7 +714,7 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
              'style':{'tech_level':TECH_LEVEL,'industry':INDUSTRY,'enforcement':'strict' if STRICT else 'report',
                       'materials':{n:(m.get('token') or TOKENS.token_for_name(n) or '') for n,m in sorted(used.items())},
                       'accents':sorted({TOKENS.accent_id(t) for t in tokens_used if TOKENS.accent_id(t)}),'problems':style_problems},
-             'port_fittings':{p['id']:{'node':fitting_name(p),'class':p['transport_class'],'kind':p['kind'],'fitting':TOKENS.ports[p['transport_class']]['fitting'],'own_body':p['id'] in OWN_BODY_PORTS} for p in SPEC['ports']},
+             'port_fittings':{p['id']:{'node':fitting_name(p),'class':p['transport_class'],'kind':p['kind'],'fitting':TOKENS.ports[p['transport_class']]['fitting'],'own_body':p['id'] in OWN_BODY_PORTS,'own_body_width':OWN_BODY_WIDTHS.get(p['id'])} for p in SPEC['ports']},
              'budget':budget,'markers':{k:[round(c,4) for c in v] for k,v in markers.items()},'pivots':{k:[round(c,4) for c in v] for k,v in pivots.items() if k in roots},**report}
     Path(a.output,name+'_metrics.json').write_text(json.dumps(metrics,indent=2))
     print('CANDIDATE_ASSET_COMPLETE',name,json.dumps({lod:{'triangles':report[lod]['triangles'],'surfaces':report[lod]['surfaces']} for lod in ['near','medium','far']}))

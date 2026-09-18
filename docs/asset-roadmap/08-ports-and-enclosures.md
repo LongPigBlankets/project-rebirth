@@ -84,7 +84,7 @@ Owner rule (2026-09-17): only the Workshop, housing and storage have roofs; ever
 ## 8.7 Decisions for the owner
 
 1. Direction cue: male/female fittings plus chevrons, or chevrons alone (cheaper, less physical)?
-2. Whether mechanical ports move from gold to bronze now, before the yellow accents and the orange paint trial settle.
+2. ~~Whether mechanical ports move from gold to bronze now~~ **Owner, 2026-09-18: mechanical transmission is red, and heat pipes are orange** (so heat can never be red). The exact red is still to be chosen: it has to stay apart from the deep signal-red accent, which is capped at 1 % of a model, and from the dark-red power paint that most shaft-driven machines wear. The live pad colour stays gold until that red is picked (`proposed_color` in `style_tokens.json`).
 3. Roof cutaway policy: fade on selection only, hide above a tilt threshold, or a persistent toggle.
 4. Whether enclosed heat and pollution are simulated per enclosure at the same time as the visuals or later.
 5. Height classes: two (≤ 4.5 m, ≤ 8 m) or three, which decides whether the 7.5 m converter chambers can ever be enclosed.

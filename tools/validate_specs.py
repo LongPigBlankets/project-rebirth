@@ -149,6 +149,18 @@ def check_candidate(report, entry, family, tokens, ladder_ids, registered=None, 
             report.error(scope, 'tall element %s lies outside the footprint' % element['name'])
         if element['height'] > float(entry['height_max']) + 1e-6:
             report.error(scope, 'tall element %s is higher than height_max' % element['name'])
+    for waiver in entry.get('material_waivers', []):
+        if not waiver.get('reason') or waiver.get('material') not in tokens.all_materials():
+            report.error(scope, 'material_waivers entries need a reason and a material token from style_tokens.json')
+        else:
+            report.warn(scope, 'material waiver: %s outside its technology levels (%s)' % (waiver['material'], waiver['reason']))
+    overrides = entry.get('coverage_overrides')
+    if overrides is not None:
+        unknown = [key for key in overrides if key not in ('reason', 'paint_share', 'accent_share', 'signal_red_max')]
+        if unknown or not overrides.get('reason'):
+            report.error(scope, 'coverage_overrides takes paint_share, accent_share, signal_red_max and a reason')
+        else:
+            report.warn(scope, 'coverage override: %s (%s)' % (', '.join('%s %s' % (k, v) for k, v in overrides.items() if k != 'reason'), overrides['reason']))
     required = tokens.tech_levels.get(str(entry['tech_level']), {}).get('required_accents', [])
     for waiver in entry.get('accent_waivers', []):
         if not waiver.get('reason') or waiver.get('accent') not in required:

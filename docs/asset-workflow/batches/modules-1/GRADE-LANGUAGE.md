@@ -11,7 +11,7 @@ Goal: a player can read how advanced a module is from the strategy camera, witho
 |---|---|---|---|---|
 | TL1 | Craft, before about 1800 | Timber, rope and leather, stone or brick footings; iron only as straps and nails | None. Undyed natural materials, hand levers | Craft works, water mills |
 | TL2 | Early industrial, about 1800–1880 | Brick + dark cast or wrought iron, riveted plate | **Brass and copper fittings**: gauges, oilers, valve bodies, nameplates. Leather belts. Black enamel with a **thin red or gold lining stripe** on machine frames | Victorian machinery, lining-out |
-| TL3 | Electrified industrial, about 1880–1940 | Dark painted steel, early welding | **First electrification**: black cables on cleats, grey cast junction boxes, porcelain insulators. **A small fire point** (kit `fire_point`: post, red sign, one extinguisher; deep muted red). **Yellow crane hooks** | Early electric drives; fire-service red |
+| TL3 | Electrified industrial, about 1880–1940 | Dark painted steel, early welding | **First electrification**: black cables on cleats, grey cast junction boxes, porcelain insulators. **Yellow crane hooks** | Early electric drives; fire-service red |
 | TL4 | Post-war industrial, about 1940–1990 | **Painted steel in the industry colour** (see below) | **Safety-colour era**: **safety-yellow** handrails, guards, kick plates and stair nosings (RAL 1003). **Yellow/black hazard stripes** on moving-part guards. **Yellow electrical boxes** and push-button stations. **Black cables with a yellow tracer line** in galvanised trays. **Red pressure vessels and receivers.** **Pipe colour bands** (water green, steam silver, air light blue, gas ochre, acid orange). **Stack lights** | ISO 3864 safety colours; BS 1710 / ISO 14726 pipe identification |
 | TL5 | Modern automated, about 1990 on | Shiny grey or stainless; light-grey cabinets (RAL 7035) | **Clean automation**: glass guard panels, **LED status strips** (teal or cool white emissive), **orange robot arms or manipulators**, emissive HMI screens. Cables hidden in trays; few loose pipes | Modern automated lines |
 
@@ -25,7 +25,7 @@ The painted accent colour identifies the building's industry. Model it with the 
 Silver and stainless parts, black iron, brick and timber are never recoloured. Safety yellow (TL4 accents) is brighter and more saturated than the mustard power paint, so the two stay distinct. Blender renders still show `blue`; judge the colour in the game preview.
 
 ## Rules for builders
-- **Red is rare and deep:** fire points via the kit helper only, plus real red pressure vessels at TL4. Never large red boards, bucket racks or unexplained red tanks.
+- **Red is rare and deep:** real red pressure vessels and receivers at TL4 only. **No fire points** (owner, 2026-09-18): fire suppression will be its own amenity module, so modules carry no fire signs, extinguishers or bucket racks. Never large red boards, bucket racks or unexplained red tanks.
 - **Module ladders start with brick** (owner): a module's lowest rung is TL2 at the earliest, brick and dark iron. TL1 timber belongs to primitive buildings such as tents and rudimentary workshops, not modules.
 - **Follow the rung's `tech_level`, not its grade.** If the spec has none, propose one from the design's era.
 - **Accent materials** come from the kit: `safety_yellow`, `signal_red`, `cable_black`, `brass`, `cabinet_grey`, `beacon_green`, `beacon_amber`, `beacon_red`, `led_teal`. Each costs one surface, so use at most 2–3 per asset, on parts facing the sw/ne game cameras.
