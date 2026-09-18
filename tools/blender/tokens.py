@@ -14,6 +14,7 @@ from pathlib import Path
 
 TOKEN_PATH = 'data/catalog/style_tokens.json'
 FACTORIES = ('power', 'retort', 'workshop')
+PREFIXES = {'power': 'Power', 'retort': 'Retort', 'workshop': 'Workshop'}
 
 
 def srgb_to_linear(c):
@@ -37,6 +38,9 @@ class Tokens:
         self.tech_levels = data['tech_levels']
         self.materials = data['materials']
         self.local_materials = {k: v for k, v in data.get('local_materials', {}).items() if not k.startswith('_')}
+        for entry in self.local_materials.values():
+            # Family materials are named <Factory prefix>_<name> by the kit's paint() and glow().
+            entry.setdefault('factory_names', {factory: prefix + '_' + entry['name'] for factory, prefix in PREFIXES.items()})
         self.ports = {k: v for k, v in data['ports'].items() if not k.startswith('_')}
         self.coverage = data['coverage']
         self.port_fitting = data['port_fitting']
@@ -63,8 +67,7 @@ class Tokens:
 
     def factory_name(self, token, factory):
         entry = self.material(token)
-        names = entry.get('factory_names', {})
-        return names.get(factory) or names.get('*', token).replace('{prefix}', factory.capitalize())
+        return entry.get('factory_names', {}).get(factory, token)
 
     def accent_id(self, token):
         """'brass' for Accent_Brass, 'led_teal' for Emissive_LedTeal, None for base materials."""
@@ -86,9 +89,9 @@ class Tokens:
         accents = set()
         for token in sorted(set(used_tokens)):
             entry = self.material(token)
-            scope = entry.get('family')
-            if scope and family and scope != family:
-                problems.append('%s belongs to the %s family, not %s' % (token, scope, family))
+            scope = entry.get('families')
+            if scope and family and family not in scope:
+                problems.append('%s belongs to %s, not to the %s family' % (token, ' and '.join(scope), family))
             if not self.allowed_at(token, tech_level):
                 low, high = entry.get('tech_levels', [1, 5])
                 problems.append('%s is not allowed at TL%s (TL%d-TL%d)' % (token, tech_level, low, high))

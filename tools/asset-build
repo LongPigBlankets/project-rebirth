@@ -72,11 +72,17 @@ def register_candidates(folder=PROJECT / "tools/candidates"):
                 name + "_metrics.json": family["source_dir"] + "/" + name + "_metrics.json",
             }
             candidate = dict(entry, family=family["family"], factory=family["factory"], static_group=family["static_group"],
-                             glb="res://" + family["install_dir"] + "/" + name + ".glb")
+                             style_enforcement=family.get("style_enforcement", "report"),
+                             glb="res://" + family["install_dir"] + "/" + name + ".glb",
+                             metrics="res://" + family["source_dir"] + "/" + name + "_metrics.json")
             PREVIEW[name] = {"candidate": candidate, "tests": ["candidate_asset_test"]}
 
 
 register_candidates()
+
+
+def project_path(relative, project=PROJECT):
+    return Path(project) / relative
 
 
 def check_spec(example, project=PROJECT):
@@ -168,6 +174,21 @@ def main(argv=None):
             print("Blender failed. Inspect " + str(output / "build.log") + "; no installation occurred.", file=sys.stderr)
             return 1
         report = validate_outputs(output, files)
+        if "candidate" in PREVIEW.get(args.example, {}):
+            # Colour coverage: a flat-colour ID pass from the game cameras, counted into <id>_metrics.json.
+            review = str(project_path("tools/blender/review_render.py"))
+            coverage = [cmd[0], "--background", "--factory-startup", "--python-exit-code", "1", "--python", review, "--",
+                        "--glb", str(output / (args.example + ".glb")), "--out", str(output / "coverage"), "--views", "none", "--coverage"]
+            with (output / "coverage.log").open("w") as log:
+                measured = subprocess.run(coverage, stdout=log, stderr=subprocess.STDOUT, env=env, timeout=900)
+            problems = [line for line in (output / "coverage.log").read_text().splitlines() if line.startswith("COVERAGE_PROBLEM")]
+            for line in problems:
+                print(line, file=sys.stderr)
+            if measured.returncode:
+                print("Colour coverage is outside the style-token ranges (or the pass failed). Inspect " + str(output / "coverage.log") + "; no installation occurred.", file=sys.stderr)
+                return 1
+            report = validate_outputs(output, files)   # the pass wrote the coverage block into the metrics file
+            report["coverage_problems"] = problems
         report["scope"] = "Builder assertions and file structure only. Godot tests must separately validate the installed candidate."
         (output / "build-report.json").write_text(json.dumps(report, indent=2) + "\n")
         print("Built and checked output structure in " + str(output) + ". Not installed.")

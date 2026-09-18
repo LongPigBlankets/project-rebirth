@@ -8,9 +8,12 @@ Exec this file from a family builder, then call export_candidate():
     exec(compile(Path(project,'tools/blender/candidate_kit.py').read_text(),'candidate_kit','exec'))
 
 It runs the power helper chain (arguments, Build class, curved geometry, shared texture maps),
-finds this --kind in tools/candidates/*.json (SPEC, FAMILY), renames the helper materials for the
-family's game factory, and adds parts. export_candidate() checks port markers, bounds, moving-group
-pivots and budgets before writing <id>.glb, <id>.blend and <id>_metrics.json.
+finds this --kind in tools/candidates/*.json (SPEC, FAMILY), takes every material from
+data/catalog/style_tokens.json (named for the family's game factory), and adds parts.
+export_candidate() emits the class fitting at every port, then checks port markers and fittings,
+bounds, moving-group pivots, budgets, and the materials against the spec's tech_level before writing
+<id>.glb, <id>.blend and <id>_metrics.json. A family whose spec file says
+"style_enforcement": "strict" fails on a style problem; the others record it in the metrics.
 Coordinates are Godot metres everywhere: X east, Y up, Z south; xyz() converts to Blender.
 """
 from pathlib import Path
@@ -32,42 +35,65 @@ FACTORY=FAMILY['factory']
 HALF_X=SPEC['footprint'][0]*TILE/2
 HALF_Z=SPEC['footprint'][1]*TILE/2
 
-# The game's factories bind shared maps by material name, so each family keeps its own names.
-_SCHEMES={
-    'power':{'iron':'Power_Iron','brick':'Power_Brick','refractory':'Power_Stone','blue':'Power_Blue','dark':'Power_Soot','wood':'Power_Timber','copper':'Power_Copper','concrete':'Power_Concrete','ember':'Power_Hot','brown':'Power_Brown'},
-    'retort':{'iron':'Retort_Fittings','brick':'Retort_Brick','refractory':'Retort_Stone','blue':'Retort_Blue','dark':'Retort_Soot','wood':'Retort_Timber','copper':'Retort_Copper','concrete':'Retort_Concrete','ember':'Retort_Ember','brown':'Retort_Brown'},
-    'workshop':{'iron':'Workshop_Iron','brick':'Workshop_Brick','refractory':'Workshop_Stone','blue':'Workshop_Paint','dark':'Workshop_Soot','wood':'Workshop_Timber','copper':'Workshop_Copper','concrete':'Workshop_Concrete','ember':'Workshop_Hot_Grate','brown':'Workshop_Brown'},
-}
-_PREFIX={'power':'Power','retort':'Retort','workshop':'Workshop'}[FACTORY]
-for _var,_name in _SCHEMES[FACTORY].items(): globals()[_var].name=_name
-roof=mat('Workshop_Reclaimed_Roof' if FACTORY=='workshop' else _PREFIX+'_Roof',(0.16,0.19,0.175),0.91,0.15)
+# ---------------------------------------------------------------- materials from the style tokens
+# Every material comes from data/catalog/style_tokens.json. The game's factories bind shared maps by
+# material name, so the token table also carries each material's name per factory (factory_names).
+sys.path.insert(0,str(Path(project,'tools/blender')))
+import tokens as _token_module
+TOKENS=_token_module.load(project)
+TECH_LEVEL=SPEC.get('tech_level'); INDUSTRY=SPEC.get('industry')
+STRICT=FAMILY.get('style_enforcement','report')=='strict'
+STYLE_PROBLEMS=[]   # rule breaks noticed while building; export_candidate() adds its own and fails on them when STRICT
+_PREFIX=_token_module.PREFIXES[FACTORY]
 
-def paint(name,rgb,roughness=.6,metallic=.3):
-    """A new family material, e.g. paint('Cladding',(.42,.45,.44)). Unbound: no shared maps."""
-    return mat(_PREFIX+'_'+name,rgb,roughness,metallic)
-
-def glow(name,rgb,strength=3.0):
-    """Emissive family material for lamps, beacons and screens."""
-    m=mat(_PREFIX+'_'+name,rgb,.4,0); bs=m.node_tree.nodes.get('Principled BSDF')
-    bs.inputs['Emission Color'].default_value=(*rgb,1); bs.inputs['Emission Strength'].default_value=strength
+def _apply_token(m,token):
+    """Name, tag and colour a Blender material from its token. Texture nodes the helper chain wired stay."""
+    entry=TOKENS.material(token); bs=m.node_tree.nodes.get('Principled BSDF')
+    m.name=TOKENS.factory_name(token,FACTORY); m['token']=token
+    bs.inputs['Base Color'].default_value=(*entry['albedo'],1)
+    bs.inputs['Roughness'].default_value=entry['roughness']; bs.inputs['Metallic'].default_value=entry['metallic']
+    if 'emission' in entry:
+        bs.inputs['Emission Color'].default_value=(*entry['emission'],1); bs.inputs['Emission Strength'].default_value=entry['emission_strength']
+    if 'alpha' in entry:
+        bs.inputs['Alpha'].default_value=entry['alpha']
+        if hasattr(m,'surface_render_method'): m.surface_render_method='BLENDED'
+        if hasattr(m,'blend_method'): m.blend_method='BLEND'
     return m
 
-# Grade accents (see .asset-image/batches/modules-1/GRADE-LANGUAGE.md). Each one used costs a surface.
-safety_yellow=paint('SafetyYellow',(.90,.42,.0),.5,0)       # RAL 1003 signal yellow
-signal_red=paint('SignalRed',(.26,.013,.010),.5,0)         # deep fire red (about sRGB .55/.12/.10), muted on purpose
-cable_black=paint('CableBlack',(.02,.02,.022),.55,0)
-brass=paint('Brass',(.78,.56,.22),.3,.9)
-cabinet_grey=paint('CabinetGrey',(.15,.16,.16),.5,0)        # darker grey: lighter values render near-white in game light
-beacon_green=glow('BeaconGreen',(.05,.9,.2))
-beacon_amber=glow('BeaconAmber',(1.0,.45,.0))
-beacon_red=glow('BeaconRed',(1.0,.05,.03))
-led_teal=glow('LedTeal',(.0,.62,.58),1.1)                 # lower strength so it reads teal, not white
-stainless=paint('Stainless',(.72,.73,.74),.22,.9)           # TL5 polished stainless; the factory keeps it silver
-robot_orange=paint('RobotOrange',(.95,.30,.02),.45,0)       # TL5 robot arms and manipulators
-glass=paint('Glass',(.62,.74,.76),.05,0)                    # the only transparent material the candidate test accepts
-glass.node_tree.nodes.get('Principled BSDF').inputs['Alpha'].default_value=.25
-if hasattr(glass,'surface_render_method'): glass.surface_render_method='BLENDED'
-if hasattr(glass,'blend_method'): glass.blend_method='BLEND'
+# Shared library: adopt the helper chain's textured materials (iron, brick, ...) and create the rest,
+# each under the kit variable the token names (safety_yellow, brass, led_teal, port_band, ...).
+for _token,_entry in TOKENS.materials.items():
+    _existing=globals().get(_entry['var'])
+    globals()[_entry['var']]=_apply_token(_existing if isinstance(_existing,bpy.types.Material) else mat(_token,_entry['albedo'],_entry['roughness'],_entry['metallic']),_token)
+# The band shows its class colour from the vertex colours in Blender too (the game multiplies them in).
+_band_nodes=port_band.node_tree; _band_colour=_band_nodes.nodes.new('ShaderNodeVertexColor'); _band_colour.layer_name='Weathering'
+_band_nodes.links.new(_band_colour.outputs['Color'],_band_nodes.nodes.get('Principled BSDF').inputs['Base Color'])
+
+def _family_material(kind,name,values):
+    """paint()/glow() resolve a family material from local_materials; a literal is built but reported."""
+    token='Local_'+name; entry=TOKENS.local_materials.get(token)
+    if entry is not None and FAMILY['family'] in entry.get('families',[FAMILY['family']]):
+        listed=(tuple(entry['emission']),entry['emission_strength']) if kind=='glow' else (tuple(entry['albedo']),entry['roughness'],entry['metallic'])
+        if values[0] is not None and any(abs(x-y)>.002 for x,y in zip([*values[0],*values[1:]],[*listed[0],*listed[1:]])):
+            STYLE_PROBLEMS.append("%s('%s') passes values that differ from %s in style_tokens.json; drop the literal"%(kind,name,token))
+        existing=bpy.data.materials.get(TOKENS.factory_name(token,FACTORY))
+        return existing if existing is not None and existing.get('token')==token else _apply_token(mat(token,entry['albedo'],entry['roughness'],entry['metallic']),token)
+    STYLE_PROBLEMS.append("%s('%s') is a literal colour: use a shared material or add %s to local_materials in style_tokens.json"%(kind,name,token))
+    return None
+
+def paint(name,rgb=None,roughness=.6,metallic=.3):
+    """A family material from style_tokens.json local_materials, e.g. paint('Lagging'). Unbound: no shared maps."""
+    m=_family_material('paint',name,(rgb,roughness,metallic))
+    if m is None: m=bpy.data.materials.get(_PREFIX+'_'+name) or mat(_PREFIX+'_'+name,rgb,roughness,metallic); m['token']=''
+    return m
+
+def glow(name,rgb=None,strength=3.0):
+    """Emissive family material for lamps, flares and screens, from local_materials."""
+    m=_family_material('glow',name,(rgb,strength))
+    if m is None:
+        m=bpy.data.materials.get(_PREFIX+'_'+name) or mat(_PREFIX+'_'+name,rgb,.4,0); m['token']=''; bs=m.node_tree.nodes.get('Principled BSDF')
+        bs.inputs['Emission Color'].default_value=(*rgb,1); bs.inputs['Emission Strength'].default_value=strength
+    return m
 
 # ---------------------------------------------------------------- geometry helpers
 AXES={'x':Vector((1,0,0)),'y':Vector((0,1,0)),'z':Vector((0,0,1))}
@@ -331,14 +357,178 @@ def fire_point(b,name,base,facing='z',extinguishers=1):
             b.cyl(name+'_extinguisher_valve',(e.x,y+.84,e.z),.028,.07,cable_black,n=6)
             b.box(name+'_extinguisher_bracket',(e.x-out.x*.08,y+.62,e.z-out.z*.08),(.16 if ax=='z' else .03,.04,.03 if ax=='z' else .16),iron,bevel=.003)
 
-# ---------------------------------------------------------------- contract and export
+# ---------------------------------------------------------------- port fittings
+# One port language for every module (docs/asset-roadmap/08-ports-and-enclosures.md section 8.3): the class
+# decides the fitting archetype and the band colour, the kind decides its shape (out: male, in: female,
+# two-way: plain), and a chevron plate points along the flow. Sizes and colours come from the tokens, so
+# mating fittings line up. Everything stays inside the footprint; the outer face sits on the edge.
 _DIRECTION={'north':(0,-1),'east':(1,0),'south':(0,1),'west':(-1,0)}
+_FITTING_SUFFIX={'in':'in','out':'out','two_way':'two','utility':'two'}
+_ROUND_FITTINGS=('flange','flange_lagged','flange_pair','duct_flange','duct_flange_soot','penstock_thimble','half_coupling')
+PORT_FITTINGS={}   # lod -> {port id: fitting node name}
+OWN_BODY_PORTS=set()   # ports whose builder models the fitting body itself
 
 def port_position(port):
     """Godot position of a spec port's marker: middle of its edge tile, on the footprint edge."""
     w,h=SPEC['footprint']; i,j=port['offset']; dx,dz=_DIRECTION[port['direction']]
     return ((i+.5)*TILE-w+dx,float(port['height']),(j+.5)*TILE-h+dz)
 
+def fitting_name(port):
+    return 'PortFitting_%s_%s'%(port['id'],_FITTING_SUFFIX[port['kind']])
+
+class _PortFrame:
+    """Local frame at a port: t metres inboard from the edge, l along the edge, u up."""
+    def __init__(self,b,port):
+        self.b=b; self.port=port; self.origin=Vector(port_position(port)); dx,dz=_DIRECTION[port['direction']]
+        self.out=Vector((dx,0,dz)); self.side=Vector((-dz,0,dx)); self.up=Vector((0,1,0))
+        self.axis='x' if dx else 'z'; self.colour=TOKENS.port_color_linear(port['transport_class'])
+        self.name=fitting_name(port); self.objects=[]
+    def at(self,t,l=0.0,u=0.0): return tuple(self.origin-self.out*t+self.side*l+self.up*u)
+    def keep(self,ob,part,band=False):
+        for item in (ob if isinstance(ob,(list,tuple)) else [ob]):
+            if item is None: continue
+            item['port_fitting']=self.port['id']; item['port_part']=part; self.objects.append(item)
+            if band:
+                for corner in item.data.color_attributes['Weathering'].data: corner.color=(*self.colour,1)
+        return ob
+    def box(self,part,t0,t1,l0,l1,u0,u1,m,band=False):
+        pts=[self.at(t,l,u) for t in (t0,t1) for l in (l0,l1) for u in (u0,u1)]
+        return self.keep(surface(self.b,self.name+'_'+part,pts,[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)],m),part,band)
+    def disc(self,part,t0,t1,r,m,band=False,u=0.0,n=None):
+        return self.keep(self.b.cyl(self.name+'_'+part,self.at((t0+t1)/2,0,u),r,abs(t1-t0),m,axis=self.axis,n=n or lod_pick(self.b,12,10,6)),part,band)
+    def ring(self,part,t0,t1,inner,outer,m,band=False,u=0.0):
+        return self.keep(annulus(self.b,self.name+'_'+part,self.at((t0+t1)/2,0,u),self.axis,inner,outer,abs(t1-t0),m,n=lod_pick(self.b,12,10,6)),part,band)
+    def prism(self,part,outline,u0,u1,m,band=False):
+        """Flat plate from a (t, l) outline, between heights u0 and u1 relative to the port."""
+        k=len(outline); pts=[self.at(t,l,u0) for t,l in outline]+[self.at(t,l,u1) for t,l in outline]
+        faces=[tuple(range(k)),tuple(range(2*k-1,k-1,-1))]+[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)]
+        return self.keep(surface(self.b,self.name+'_'+part,pts,faces,m),part,band)
+
+def _chevron(f,below,width):
+    """Three class-coloured arrowheads lying flat under the fitting, pointing along the flow; a diamond for two-way."""
+    size=TOKENS.port_fitting['chevron_m']; u0=-below-.03; u1=-below; half=width/2; kind=f.port['kind']
+    if kind not in ('in','out'):
+        f.prism('chevron',[(.02,0),(.02+size,half),(.02+2*size,0),(.02+size,-half)],u0,u1,port_band,True); return
+    for i in range(3 if f.b.lod!='far' else 1):
+        near_edge=.02+i*size*1.15; far_edge=near_edge+size
+        tip,base=(near_edge,far_edge) if kind=='out' else (far_edge,near_edge)   # out points at the edge, in points inboard
+        f.prism('chevron',[(tip,0),(base,half),(base,-half)],u0,u1,port_band,True)
+
+def _round_sizes(cls):
+    r=cls['radius_m']; flange_r=r+max(.04,r*.25)
+    return r,flange_r,flange_r+.045
+
+def fitting_depth(port):
+    """How far inboard of the edge the fitting reaches; a builder's pipe, duct or shaft run stops there."""
+    if isinstance(port,str): port=next(p for p in SPEC['ports'] if p['id']==port)
+    cls=TOKENS.ports[port['transport_class']]; style=cls['fitting']; sizes=TOKENS.port_fitting
+    if style in _ROUND_FITTINGS:
+        body=.10 if style=='half_coupling' else sizes['spigot_m']+.04 if port['kind']=='out' else sizes['socket_depth_m'] if port['kind']=='in' else .04
+        return body+sizes['band_width_m']+(.10 if style in ('flange_lagged','duct_flange_soot') else 0)
+    return {'square_throat':.12,'chute_mouth':max(.30,cls.get('aperture_m',0)),'roller_end':.50,'launder':.50,'none_inboard_box':.26}[style]
+
+def port_back(port,extra=0.0):
+    """Godot point on the port axis at the back of its fitting: start the run to the port here, not on the edge."""
+    if isinstance(port,str): port=next(p for p in SPEC['ports'] if p['id']==port)
+    dx,dz=_DIRECTION[port['direction']]; x,y,z=port_position(port); depth=fitting_depth(port)+extra
+    return (x-dx*depth,y,z-dz*depth)
+
+def port_fitting(b,port,own_body=False):
+    """Emit the class fitting for one spec port (a dict from SPEC['ports'] or its id). export_candidate() calls
+    this for every port a builder has not already fitted, so call it yourself only to say own_body=True:
+    the builder models the body (a hero heat throat, a conveyor that is the machine) and the kit adds the
+    class band and the chevron only."""
+    if isinstance(port,str): port=next(p for p in SPEC['ports'] if p['id']==port)
+    done=PORT_FITTINGS.setdefault(b.lod,{})
+    if port['id'] in done: return done[port['id']]
+    f=_PortFrame(b,port); cls=TOKENS.ports[port['transport_class']]; kind=port['kind']; style=cls['fitting']
+    # Fittings must not cost the builder a surface: soot, ember and refractory only where the model has them already.
+    in_use={}
+    for ob in b.col.objects:
+        if ob.type=='MESH' and 'port_fitting' not in ob:
+            for slot in ob.material_slots: in_use[slot.material]=in_use.get(slot.material,0)+1
+    # The body is black iron where the model has it, else whatever the model is mostly made of (a stainless skid).
+    iron=globals()['iron'] if globals()['iron'] in in_use or not in_use else max(in_use,key=in_use.get)
+    dark,ember,refractory,cabinet_grey=[m if m in in_use else iron for m in (globals()['dark'],globals()['ember'],globals()['refractory'],globals()['cabinet_grey'])]
+    band_w=TOKENS.port_fitting['band_width_m']; spigot=TOKENS.port_fitting['spigot_m']; socket=TOKENS.port_fitting['socket_depth_m']
+    if style in _ROUND_FITTINGS:
+        r,flange_r,band_r=_round_sizes(cls); back=fitting_depth(port)-(.10 if style in ('flange_lagged','duct_flange_soot') else 0)
+        f.ring('band',back-band_w,back,r*.6,band_r,port_band,True)
+        if not own_body:
+            if b.lod=='far':      # one disc reads the same from 100 m
+                f.disc('body',0,back-band_w,flange_r if style!='half_coupling' else r,iron)
+            elif style=='half_coupling':
+                f.disc('coupling',0,.10,r,iron)
+            elif kind=='out':     # male: a spigot stands proud of the flange face
+                f.ring('spigot',0,spigot,r*.72,r,iron); f.disc('bore',spigot-.01,spigot,r*.72,dark); f.disc('flange',spigot,spigot+.04,flange_r,iron)
+            elif kind=='in':      # female: a lipped socket with a dark recess
+                f.ring('lip',0,.04,r,flange_r,iron); f.ring('socket',.04,socket,r,r*1.25,iron); f.disc('bore',socket-.01,socket,r,dark)
+            else:
+                f.disc('flange',0,.04,flange_r,iron)
+            if style in ('flange_lagged','duct_flange_soot'):
+                f.ring('collar',back,back+.10,r*.6,r*1.3,refractory if style=='flange_lagged' else dark)
+            if b.lod=='near' and style!='half_coupling':
+                for p in circle_points(f.at(spigot if kind=='out' else 0,0,0),f.axis,(r+flange_r)/2,6,math.pi/6):
+                    f.keep(b.cyl(f.name+'_bolt',tuple(Vector(p)-f.out*.02),max(.012,r*.09),.05,iron,axis=f.axis,n=5),'bolt')
+        _chevron(f,band_r+.05,min(.50,max(band_r*2.2,.30)))
+    elif style=='square_throat':
+        a_=cls['aperture_m']/2; bar=.09; inner=a_+band_w
+        # The class band frames the throat on the outer face, where both game cameras see it.
+        for l0,l1,u0,u1 in [(-inner,inner,a_,inner),(-inner,inner,-inner,-a_),(-inner,-a_,-a_,a_),(a_,inner,-a_,a_)]:
+            f.box('band',0,.03,l0,l1,u0,u1,port_band,True)
+        if not own_body:
+            for l0,l1,u0,u1 in [(-inner-bar,inner+bar,inner,inner+bar),(-inner-bar,inner+bar,-inner-bar,-inner),(-inner-bar,-inner,-inner,inner),(inner,inner+bar,-inner,inner)]:
+                f.box('frame',0,.12,l0,l1,u0,u1,iron)
+            # Out glows; in is a dark throat under a heavy lintel.
+            f.box('throat',.10,.12,-a_,a_,-a_,a_,ember if kind=='out' else dark)
+            if kind=='in': f.box('lintel',0,.16,-inner-bar,inner+bar,inner+bar,inner+bar+.10,refractory)
+        _chevron(f,-(inner+bar+(.10 if kind=='in' else 0)+.04),cls['aperture_m']*.5)     # on top of the frame: the throat reaches near the ground
+    elif style=='chute_mouth':
+        a_=cls['aperture_m']/2; depth=fitting_depth(port)
+        if kind=='out':       # lip pointing outward and down, open
+            if not own_body:
+                f.prism('lip',[(0,-a_),(depth,-a_),(depth,a_),(0,a_)],-.03,0,iron)
+                for side in (-1,1): f.box('cheek',0,depth,side*a_-.015,side*a_+.015,0,.14,iron)
+            f.box('band',0,band_w,-a_-.015,a_+.015,.14,.17,port_band,True)
+        else:                 # hopper mouth, open upward
+            if not own_body:
+                for side in (-1,1): f.box('hopper',0,depth,side*a_-.015,side*a_+.015,-.10,.22,iron)
+                f.box('hopper',0,.03,-a_,a_,-.10,.22,iron); f.box('hopper',depth-.03,depth,-a_,a_,-.10,.22,iron)
+            f.box('band',0,depth,-a_-.015,a_+.015,.22,.25,port_band,True)
+        _chevron(f,.16,max(cls['aperture_m']*1.4,.30))
+    elif style=='roller_end':
+        w=cls['width_m']/2; roller_r=.05
+        if not own_body:
+            for side in (-1,1): f.box('rail',0,.50,side*w,side*(w+.05),-.10,.02,iron)
+        for i,t in enumerate([.08,.24,.40]):
+            painted=kind=='out' and i==0     # the last roller before the edge is painted
+            if painted or not own_body:
+                f.keep(b.cyl(f.name+'_roller',f.at(t,0,-.03),roller_r,w*2,port_band if painted else iron,axis='z' if f.axis=='x' else 'x',n=lod_pick(b,10,8,6)),'band' if painted else 'roller',painted)
+        if kind=='in': f.box('band',0,.05,-w,w,.02,.09,port_band,True)   # stop bar
+        elif kind!='out': f.box('band',0,.05,-w-.05,w+.05,-.13,-.10,port_band,True)
+        _chevron(f,.18,w*1.2)
+    elif style=='launder':
+        w=cls['width_m']/2
+        if not own_body:
+            f.box('bed',0,.50,-w,w,-.12,-.06,refractory)
+            for side in (-1,1): f.box('cheek',0,.50,side*w,side*(w+.06),-.12,.10,iron)
+            if kind=='out': f.prism('spout',[(0,-w*.5),(.14,-w),(.14,w),(0,w*.5)],-.06,-.03,ember)
+            else: f.box('basin',0,.30,-w-.10,w+.10,-.16,-.12,refractory)
+        f.box('band',0,band_w,-w-.06,w+.06,.10,.13,port_band,True)
+        _chevron(f,.20,max(w*2.2,.30))
+    elif style=='none_inboard_box':
+        # Electricity never shows on the edge (owner rule): an inboard junction box carries a small class plate.
+        if not own_body:
+            f.box('box',.10,.26,-.16,.16,-.20,.20,cabinet_grey)
+            if b.lod!='far': f.box('post',.15,.21,-.03,.03,-float(port['height']),-.20,iron)
+        f.box('band',.085,.10,-.07,.07,.02,.12,port_band,True)
+    else:
+        raise AssertionError('No port_fitting() archetype for fitting %r (class %s)'%(style,port['transport_class']))
+    done[port['id']]=f.name
+    if own_body: OWN_BODY_PORTS.add(port['id'])
+    return f.name
+
+# ---------------------------------------------------------------- contract and export
 def port_markers():
     return {'Port_'+p['id']:port_position(p) for p in SPEC['ports']}
 
@@ -367,6 +557,63 @@ def _check_bounds(objects,below_ground,tolerance):
 
 TRIANGLE_ALLOWANCE=1.2
 
+def _world_points(ob):
+    matrix=ob.matrix_world
+    for vertex in ob.data.vertices:
+        p=matrix@vertex.co; yield Vector((p.x,p.z,-p.y))
+
+def _used_materials(objects):
+    """Materials that polygons of these objects really use (slots left empty by a join do not count)."""
+    used={}
+    for ob in objects:
+        for index in {poly.material_index for poly in ob.data.polygons}:
+            m=ob.data.materials[index] if index<len(ob.data.materials) else None
+            if m is not None: used[m.name]=m
+    return used
+
+def _check_style(materials):
+    """Technology-level and token rules for the materials the runtime model uses."""
+    problems=[]; tokens_used=[]
+    for name,m in sorted(materials.items()):
+        token=m.get('token') or TOKENS.token_for_name(name)
+        if not token: problems.append('Material %s is not from style_tokens.json (a literal colour)'%name)
+        else: tokens_used.append(token)
+    waived=[w['accent'] for w in SPEC.get('accent_waivers',[])]
+    if TECH_LEVEL is None: problems.append('The spec has no tech_level, so its materials cannot be checked')
+    else: problems+=TOKENS.material_problems(tokens_used,TECH_LEVEL,waived,FAMILY['family'])
+    return tokens_used,problems
+
+def _check_fittings(b,objects):
+    """Every port has its fitting, nothing stands in front of its mouth, and no safety yellow crowds it."""
+    from mathutils.bvhtree import BVHTree
+    problems=[]; depsgraph=bpy.context.evaluated_depsgraph_get()
+    fitted=PORT_FITTINGS.get(b.lod,{})
+    trees=[(ob,BVHTree.FromObject(ob,depsgraph)) for ob in objects]
+    clearance=TOKENS.coverage['yellow_clearance_m']
+    yellow=[ob for ob in objects if any(m is safety_yellow for m in _used_materials([ob]).values()) and 'port_fitting' not in ob]
+    for port in SPEC['ports']:
+        pid=port['id']
+        if pid not in fitted: problems.append('Port %s has no fitting'%pid); continue
+        expected=fitting_name(port)
+        if fitted[pid]!=expected: problems.append('Port %s fitting is %s, the spec needs %s'%(pid,fitted[pid],expected))
+        frame=_PortFrame(b,port); cls=TOKENS.ports[port['transport_class']]
+        reach=(cls.get('radius_m') or cls.get('aperture_m',cls.get('width_m',.3))/2)*.6
+        if cls['fitting']!='none_inboard_box' and pid not in OWN_BODY_PORTS:
+            for l,u in [(0,0),(reach,0),(-reach,0),(0,reach),(0,-reach)]:
+                origin=Vector(frame.at(-1.0,l,u)); best=None
+                for ob,tree in trees:
+                    inverse=ob.matrix_world.inverted()
+                    start=inverse@Vector(xyz(origin)); aim=(inverse.to_3x3()@Vector(xyz(-frame.out))).normalized()
+                    hit=tree.ray_cast(start,aim,1.0+TOKENS.port_fitting['clearance_depth_m'])
+                    if hit[0] is not None and (best is None or hit[3]<best[0]-.004): best=(hit[3],ob)
+                if best is not None and best[1].get('port_fitting')!=pid:
+                    problems.append('Port %s: %s stands in front of the fitting (%.2f m inside the edge)'%(pid,best[1].name,best[0]-1.0)); break
+        anchor=Vector(port_position(port))
+        for ob in yellow:
+            if min((point-anchor).length for point in _world_points(ob))<clearance:
+                problems.append('Port %s: safety yellow (%s) within %.1f m of the port'%(pid,ob.name,clearance)); break
+    return problems
+
 def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit_prefixes=('Internal_',),edge_tolerance=.02,review_views=None):
     """Build three LODs, check them, and write <id>.glb/.blend/_metrics.json into --output.
 
@@ -381,12 +628,18 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
     # moving() records pivots while each LOD is built, so read them after building.
     pivots=PIVOTS if pivots is None else pivots; parents=parents or {}
     _check_markers(markers)
-    runtime=[]; editable=[]; report={}; roots={}
+    runtime=[]; editable=[]; report={}; roots={}; used={}; style_problems=[]
     for lod in ['near','medium','far']:
         random.seed(1509); b=Build(lod); editable.append(b.col); build(b)
+        for port in SPEC['ports']: port_fitting(b,port)     # any port the builder did not fit itself
         bpy.context.view_layer.update()
         objects=[ob for ob in b.col.objects if ob.type=='MESH' and not ob.name.startswith(tuple(omit_prefixes))]
         bounds=_check_bounds(objects,below_ground,edge_tolerance)
+        used.update(_used_materials(objects))
+        fitting_triangles=0
+        for ob in objects:
+            if 'port_fitting' in ob: ob.data.calc_loop_triangles(); fitting_triangles+=len(ob.data.loop_triangles)
+        if lod=='near': style_problems.extend(_check_fittings(b,objects))
         groups={}
         for ob in objects: groups.setdefault(ob.get('assembly','Static'),[]).append(ob)
         moving_groups=[g for g in groups if g!='Static']
@@ -402,7 +655,8 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
             bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
             assert not ob.data.validate(),'Invalid mesh %s %s'%(group,lod)
             ob.data.calc_loop_triangles(); tris=len(ob.data.loop_triangles)
-            triangles+=tris; surfaces+=len(ob.data.materials); group_report[group]=tris
+            # The kit's one shared port-band surface rides on top of the builder's surface budget.
+            triangles+=tris; surfaces+=len([m for m in ob.data.materials if m is not port_band]); group_report[group]=tris
             if group!='Static':
                 if group not in roots:
                     root=bpy.data.objects.new(group,None); scene.collection.objects.link(root)
@@ -411,26 +665,45 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
                 for vertex in ob.data.vertices: vertex.co-=pivot
                 ob.parent=roots[group]
             runtime.append(ob)
-        report[lod]={'triangles':triangles,'surfaces':surfaces,'groups':group_report,'bounds':bounds}
+        report[lod]={'triangles':triangles,'fitting_triangles':fitting_triangles,'surfaces':surfaces,'groups':group_report,'bounds':bounds}
     for child,parent in parents.items():
         assert child in roots and parent in roots,'Nested group missing: %s -> %s'%(child,parent)
         roots[child].parent=roots[parent]
         roots[child].location=Vector(xyz(pivots[child]))-Vector(xyz(pivots[parent]))
     for lod in ['near','medium','far']:
         # Triangle budgets may run up to 20 % over: textures are baked later. Surface limits are strict.
-        assert report[lod]['triangles']<=int(budget[lod]*TRIANGLE_ALLOWANCE),'%s LOD over budget: %d > %d'%(lod,report[lod]['triangles'],int(budget[lod]*TRIANGLE_ALLOWANCE))
+        # A family that is not strict yet still carries its own port collars under the kit's fittings: there the
+        # fittings ride on top of the budget and the overshoot is reported, so the old builders keep building.
+        cap=int(budget[lod]*TRIANGLE_ALLOWANCE); counted=report[lod]['triangles']-(0 if STRICT else report[lod]['fitting_triangles'])
+        assert counted<=cap,'%s LOD over budget: %d > %d'%(lod,counted,cap)
+        if report[lod]['triangles']>cap: style_problems.append('%s LOD is over budget with the port fittings (%d > %d): remove the builder\'s own port collars'%(lod,report[lod]['triangles'],cap))
         assert report[lod]['surfaces']<=budget['surfaces'],'%s LOD has %d surfaces > %d'%(lod,report[lod]['surfaces'],budget['surfaces'])
     assert report['near']['triangles']>report['medium']['triangles']>report['far']['triangles'],'LOD triangles must strictly decrease: %s'%report
+    tokens_used,material_problems=_check_style(used)
+    style_problems=list(dict.fromkeys(STYLE_PROBLEMS+style_problems+material_problems))   # builders call paint() inside build(), once per LOD
+    for problem in style_problems: print('STYLE_PROBLEM',name,problem)
+    assert not (STRICT and style_problems),'Style rules (style_tokens.json, TL%s): '%TECH_LEVEL+'; '.join(style_problems)
     for marker,point in markers.items():
         ob=bpy.data.objects.new(marker,None); scene.collection.objects.link(ob); ob.location=xyz(point); runtime.append(ob)
+    # One empty per fitting, at its port: the game test reads the kind from the name and the class from the band.
+    for port in SPEC['ports']:
+        ob=bpy.data.objects.new(fitting_name(port),None); scene.collection.objects.link(ob); ob.location=xyz(port_position(port)); runtime.append(ob)
     bpy.ops.object.select_all(action='DESELECT')
     for ob in runtime: ob.select_set(True)
     bpy.context.view_layer.objects.active=runtime[0]
-    bpy.ops.export_scene.gltf(filepath=str(Path(a.output,name+'.glb')),export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_animations=False,export_cameras=False,export_lights=False,export_vertex_color='NAME',export_vertex_color_name='Weathering')
+    # Blender 5.2's glTF exporter writes real vertex colours for one primitive of a multi-material mesh and
+    # white for the rest (checked with a two-cube scene). MATERIAL mode gives that one slot to the port band,
+    # the only material that wires the Weathering attribute, so class colours reach the game. The per-object
+    # weathering tint, which only ever reached the first surface, is no longer exported.
+    bpy.ops.export_scene.gltf(filepath=str(Path(a.output,name+'.glb')),export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_animations=False,export_cameras=False,export_lights=False,export_vertex_color='MATERIAL')
     for ob in runtime: bpy.data.objects.remove(ob,do_unlink=True)
     for col in editable: col.hide_render=col!=editable[0]; col.hide_viewport=col!=editable[0]
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.output,name+'.blend')))
     metrics={'id':name,'family':FAMILY['family'],'factory':FACTORY,'footprint':SPEC['footprint'],'height_max':SPEC['height_max'],
+             'style':{'tech_level':TECH_LEVEL,'industry':INDUSTRY,'enforcement':'strict' if STRICT else 'report',
+                      'materials':{n:(m.get('token') or TOKENS.token_for_name(n) or '') for n,m in sorted(used.items())},
+                      'accents':sorted({TOKENS.accent_id(t) for t in tokens_used if TOKENS.accent_id(t)}),'problems':style_problems},
+             'port_fittings':{p['id']:{'node':fitting_name(p),'class':p['transport_class'],'kind':p['kind'],'fitting':TOKENS.ports[p['transport_class']]['fitting'],'own_body':p['id'] in OWN_BODY_PORTS} for p in SPEC['ports']},
              'budget':budget,'markers':{k:[round(c,4) for c in v] for k,v in markers.items()},'pivots':{k:[round(c,4) for c in v] for k,v in pivots.items() if k in roots},**report}
     Path(a.output,name+'_metrics.json').write_text(json.dumps(metrics,indent=2))
     print('CANDIDATE_ASSET_COMPLETE',name,json.dumps({lod:{'triangles':report[lod]['triangles'],'surfaces':report[lod]['surfaces']} for lod in ['near','medium','far']}))

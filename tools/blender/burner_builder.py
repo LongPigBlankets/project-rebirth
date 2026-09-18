@@ -138,6 +138,7 @@ def g1_buckstays(b):
 
 def g1_heat_outlet(b):
     """Square firebrick-lined hot-gas outlet at the back: brick casing, cast-iron face frame, glowing throat."""
+    port_fitting(b,'heat_out',own_body=True)
     y=H; half,lin,brk,fr=.55,.65,.85,.93; x0,xf,xe=SX1-.02,2.93,2.998
     for s in (-1,1):
         box(b,'Heat_outlet_brick',x0,xf,y+s*lin,y+s*brk,-brk,brk,brick,bevel=.01)
@@ -206,9 +207,8 @@ def g1_gas(b):
     """Fuel gas: flanged cast-iron main from the north edge, plug cock at the port, riser to burner height,
     a handwheel gate valve at operator height on the run south, U-tube gauge, nozzle into the burner rear."""
     r=.065; rx=-2.62; zr=-2.20
-    route=[(0,.45,-2.97),(0,.45,zr),(rx,.45,zr),(rx,H,zr),(rx,H,0),(G1_BX-.43,H,0)]
+    route=[port_back('fuel_in'),(0,.45,zr),(rx,.45,zr),(rx,H,zr),(rx,H,0),(G1_BX-.43,H,0)]   # the kit fits the port itself
     rpipe(b,'Gas_main',route,r,iron,bend=.22)
-    flange(b,'Gas_inlet_flange',(0,.45,-2.965),'z',.15,.05,4,iron)
     lever_valve(b,'Gas_plug_cock',(0,.45,-2.62),'z',.08,(.30,.03,0),iron)
     for x in (-.70,-1.85): brick_pier(b,'Gas_pipe_pier',x,zr,0,.45-r-.10,.26,.26)
     brick_pier(b,'Gas_pipe_pier',rx,-1.55,0,H-r-.10,.26,.26)
@@ -222,9 +222,8 @@ def g1_air(b):
     """Combustion air: flanged cast-iron main from the south edge, along the south side, into the register
     drum from the south, with a handwheel butterfly valve at operator height."""
     r=.15; zr=2.20
-    route=[(0,H,2.97),(0,H,zr),(G1_BX,H,zr),(G1_BX,H,.20)]
+    route=[port_back('air_in'),(0,H,zr),(G1_BX,H,zr),(G1_BX,H,.20)]
     rpipe(b,'Air_main',route,r,iron,bend=.35)
-    flange(b,'Air_inlet_flange',(0,H,2.965),'z',.25,.05,8,iron)
     b.cyl('Air_register_inlet_flange',(G1_BX,H,.30),.22,.05,iron,axis='z',n=lod_pick(b,14,10,6))
     # Butterfly valve on the run to the burner: disc housing, spindle and a handwheel at 1.45 m.
     vz=1.20
@@ -327,6 +326,7 @@ def chamber(b,x0,casing,trim,hoops):
 def heat_outlet(b,skin,lining,frame,glow_m,half,wall):
     """Large square hot-gas outlet: steel-skinned, refractory-lined duct stub with a bolted square flange,
     an expansion joint and a stool, glowing inside."""
+    port_fitting(b,'heat_out',own_body=True)
     xa,xf,xe=CX1-.02,2.92,2.998; y=HY; t=.045; ho=half+wall; hi=ho-t; hf=ho+.10
     for s in (-1,1):
         box(b,'Heat_duct_skin',xa,xf,y+s*hi,y+s*ho,-ho,ho,skin)
@@ -352,11 +352,8 @@ def heat_outlet(b,skin,lining,frame,glow_m,half,wall):
 
 def exhaust(b,r,pipe_m,frame,lining,bore_m,y0=None,z0=-.30,post_z=-2.55,post_top=None):
     """Round flue to exhaust_out (2.0, 3.2, -3): optional riser from y0, then north at 3.2 m on a post."""
-    pts=([(2.0,y0,z0),(2.0,3.2,z0)] if y0 is not None else [(2.0,3.2,z0)])+[(2.0,3.2,-2.97)]
+    pts=([(2.0,y0,z0),(2.0,3.2,z0)] if y0 is not None else [(2.0,3.2,z0)])+[port_back('exhaust_out')]
     rpipe(b,'Flue_pipe',pts,r,pipe_m,bend=max(.35,r*2.5))
-    flange(b,'Exhaust_flange',(2.0,3.2,-2.965),'z',r+.10,.05,8,frame)
-    annulus(b,'Exhaust_flange_lining',(2.0,3.2,-2.991),'z',r*.62,r-.004,.012,lining,n=lod_pick(b,16,12,8))
-    b.cyl('Exhaust_bore',(2.0,3.2,-2.99),r*.62,.006,bore_m,axis='z',n=lod_pick(b,12,10,6))
     if y0 is not None: b.cyl('Flue_offtake_nozzle',(2.0,y0+.07,z0),r+.06,.14,frame,n=lod_pick(b,16,12,8))
     top=3.2-r-.02
     column(b,'Flue_support_post',2.0,post_z,0,top-.05,.14,frame)
@@ -385,7 +382,7 @@ def relief_door(b,x,z,m,arm=True):
         b.cyl('Relief_weight',(x+.38,ROOF+.24,z),.06,.12,m,axis='z',n=8)
 
 def gas_main(b,r,m,rx,rear_x):
-    route=[(0,.45,-2.97),(0,.45,GZ),(rx,.45,GZ),(rx,.45,0),(rx,HY,0),(rear_x,HY,0)]
+    route=[port_back('fuel_in'),(0,.45,GZ),(rx,.45,GZ),(rx,.45,0),(rx,HY,0),(rear_x,HY,0)]
     rpipe(b,'Gas_main',route,r,m,bend=.18)
 
 # ---------------------------------------------------------------- G2 (TL3): forced-draught nozzle-mix burner
@@ -411,7 +408,6 @@ def burner_g2(b):
     # Fuel gas: cock, drip pot, governor with gauges, orifice flow element, pilot tee, SSOV and ratio cock.
     rx=-2.62
     gas_main(b,.065,iron,rx,-2.35)
-    flange(b,'Gas_inlet_flange',(0,.45,-2.965),'z',.14,.05,4,iron)
     lever_valve(b,'Gas_isolating_cock',(0,.45,-2.70),'z',.075,(.30,.03,0),iron)
     b.cyl('Drip_tee',(0,.36,-2.40),.05,.10,iron,n=8)
     b.cyl('Drip_pot',(0,.20,-2.40),.12,.24,iron,n=lod_pick(b,12,8,6))
@@ -439,8 +435,7 @@ def burner_g2(b):
     # Combustion air: round flanged main straight down x -2 into the windbox, isolating butterfly,
     # orifice flow element with draught gauge, ratio butterfly linked to the gas ratio cock.
     ar=.18
-    rpipe(b,'Air_main',[(-2,HY,-2.97),(-2,HY,-.26)],ar,iron)
-    flange(b,'Air_inlet_flange',(-2,HY,-2.965),'z',.28,.05,8,iron)
+    rpipe(b,'Air_main',[port_back('air_in'),(-2,HY,-.26)],ar,iron)
     b.cyl('Air_isolating_butterfly',(-2,HY,-2.62),ar+.05,.10,iron,axis='z',n=lod_pick(b,16,12,8))
     if not far(b): b.beam('Air_isolating_lever',(-2,HY+ar+.05,-2.62),(-1.72,HY+ar+.10,-2.62),.03,iron)
     fe=orifice_run(b,'Air_flow_orifice',-2,HY,-2.15,ar,'z')
@@ -494,8 +489,7 @@ def burner_g3(b):
     # actuated control valve (double block and bleed).
     rx=-2.62
     gas_main(b,.075,iron,rx,-2.35)
-    flange(b,'Gas_inlet_flange',(0,.45,-2.965),'z',.15,.05,4,iron)
-    lever_valve(b,'Gas_ball_valve',(0,.45,-2.74),'z',.08,(.30,.03,0),iron,safety_yellow)
+    lever_valve(b,'Gas_ball_valve',(0,.45,-2.74),'z',.08,(.30,.03,0),iron)   # plain lever: no safety yellow within 1 m of a port
     b.cyl('Gas_filter',(0,.22,-2.42),.13,.30,iron,n=lod_pick(b,12,8,6))
     b.cyl('Governor_body',(0,.45,-2.08),.13,.26,iron,axis='z',n=lod_pick(b,10,8,6))
     revolve(b,'Governor_dome',(0,.55,-2.08),'y',[(0,.26),(.06,.26),(.14,.16),(.19,.02)],iron,n=lod_pick(b,14,10,6))
@@ -520,15 +514,15 @@ def burner_g3(b):
     box(b,'Control_valve_actuator',rx+.10,rx+.30,.86,1.04,-.10,.10,safety_yellow,bevel=.006)
     # Cold air: port -> butterfly -> orifice + DP transmitter -> actuated damper -> riser to the recuperator.
     ar=.17
-    rpipe(b,'Cold_air_main',[(-2,HY,-2.97),(-2,HY,-2.55),(1.40,HY,-2.55),(1.40,RY,-2.55),(1.40,RY,-RR+.02)],ar,iron,bend=.36)
-    flange(b,'Air_inlet_flange',(-2,HY,-2.965),'z',.26,.05,8,iron)
+    rpipe(b,'Cold_air_main',[port_back('air_in'),(-2,HY,-2.55),(1.40,HY,-2.55),(1.40,RY,-2.55),(1.40,RY,-RR+.02)],ar,iron,bend=.36)
     b.cyl('Air_isolating_butterfly',(-1.45,HY,-2.55),ar+.05,.10,iron,axis='x',n=lod_pick(b,16,12,8))
-    if not far(b): b.beam('Air_isolating_lever',(-1.45,HY+ar+.05,-2.55),(-1.45,HY+ar+.10,-2.28),.035,safety_yellow)
+    if not far(b): b.beam('Air_isolating_lever',(-1.45,HY+ar+.05,-2.55),(-1.45,HY+ar+.10,-2.28),.035,iron)
     fe=orifice_run(b,'Air_flow_orifice',-.80,HY,-2.55,ar,'x')
     if not far(b): transmitter(b,'Air_DP_transmitter',tuple(fe),safety_yellow,iron)
-    b.cyl('Air_control_damper',(.50,HY,-2.55),ar+.05,.10,iron,axis='x',n=lod_pick(b,16,12,8))
-    box(b,'Air_damper_actuator',.38,.62,HY+ar+.05,HY+ar+.25,-2.65,-2.45,safety_yellow,bevel=.006)
-    band_rings(b,'Air_band',[(-1.15,HY,-2.55),(.95,HY,-2.55)],'x',ar+.015,air_band)
+    # Damper and its yellow actuator sit 0.2 m east of the old spot: no safety yellow within 1 m of fuel_in.
+    b.cyl('Air_control_damper',(.70,HY,-2.55),ar+.05,.10,iron,axis='x',n=lod_pick(b,16,12,8))
+    box(b,'Air_damper_actuator',.58,.82,HY+ar+.05,HY+ar+.25,-2.65,-2.45,safety_yellow,bevel=.006)
+    band_rings(b,'Air_band',[(-1.15,HY,-2.55),(1.05,HY,-2.55)],'x',ar+.015,air_band)
     band_rings(b,'Air_band',[(1.40,2.30,-2.55)],'y',ar+.015,air_band)
     pipe_stand(b,'Air_stand',-.35,-2.55,HY-ar,.22,iron)
     pipe_stand(b,'Air_stand',.95,-2.55,HY-ar,.22,iron)
@@ -601,7 +595,6 @@ def burner_g4(b):
     # Fuel gas skid on the x 0 run, stainless small bore.
     rx=-2.30
     gas_main(b,.045,stainless,rx,-1.90)
-    flange(b,'Fuel_inlet_flange',(0,.45,-2.965),'z',.11,.04,6,stainless)
     box(b,'Fuel_skid_base',-.28,.28,0,.08,-2.88,-1.80,cabinet_grey)
     skid_valve(b,'Fuel_ball_valve',(0,.45,-2.72),'z',.045)
     b.cyl('Fuel_filter',(0,.24,-2.48),.08,.30,stainless,n=lod_pick(b,12,8,6))
@@ -619,8 +612,7 @@ def burner_g4(b):
     pipe_stand(b,'Fuel_stand',rx,-.75,.45-.045,.07,stainless,along='z')
     # Oxygen: stainless small bore through the glass-guarded skid, then flow skid on the x -1.30 run.
     ox=-1.30
-    rpipe(b,'Oxygen_line',[(-2,HY,-2.97),(-2,HY,-2.35),(ox,HY,-2.35),(ox,HY,-.26)],.04,stainless,bend=.16)
-    flange(b,'Oxygen_inlet_flange',(-2,HY,-2.965),'z',.11,.04,6,stainless)
+    rpipe(b,'Oxygen_line',[port_back('oxygen_in'),(-2,HY,-2.35),(ox,HY,-2.35),(ox,HY,-.26)],.04,stainless,bend=.16)
     box(b,'Oxygen_skid_base',-2.60,-1.45,0,.12,-2.75,-1.95,cabinet_grey)
     skid_valve(b,'O2_ball_valve',(-2,HY,-2.72),'z',.04)
     b.cyl('O2_filter',(-2,.80,-2.52),.08,.34,stainless,n=lod_pick(b,12,8,6))
