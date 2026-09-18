@@ -90,11 +90,11 @@
   },
   "pivots": {},
   "near": {
-    "triangles": 8712,
+    "triangles": 8748,
     "fitting_triangles": 1472,
     "surfaces": 8,
     "groups": {
-      "Static": 8712
+      "Static": 8748
     },
     "bounds": {
       "min": [
@@ -110,11 +110,11 @@
     }
   },
   "medium": {
-    "triangles": 5500,
+    "triangles": 5536,
     "fitting_triangles": 1008,
     "surfaces": 8,
     "groups": {
-      "Static": 5500
+      "Static": 5536
     },
     "bounds": {
       "min": [
@@ -130,11 +130,11 @@
     }
   },
   "far": {
-    "triangles": 3056,
+    "triangles": 3092,
     "fitting_triangles": 332,
     "surfaces": 8,
     "groups": {
-      "Static": 3056
+      "Static": 3092
     },
     "bounds": {
       "min": [
@@ -171,8 +171,8 @@
           "accent.glass": 0.0903,
           "accent.led_teal": 0.0126,
           "base.masonry": 0.006,
-          "base.stainless": 0.3916,
-          "paint": 0.2086,
+          "base.stainless": 0.4401,
+          "paint": 0.1602,
           "port_band": 0.0034
         }
       },
@@ -185,9 +185,9 @@
           "accent.glass": 0.0733,
           "accent.led_teal": 0.0032,
           "base.masonry": 0.0207,
-          "base.stainless": 0.4344,
+          "base.stainless": 0.5722,
           "emissive": 0.0055,
-          "paint": 0.3012,
+          "paint": 0.1635,
           "port_band": 0.0399
         }
       },
@@ -200,20 +200,20 @@
           "accent.glass": 0.0917,
           "accent.led_teal": 0.0124,
           "base.masonry": 0.0065,
-          "base.stainless": 0.387,
-          "paint": 0.2472,
+          "base.stainless": 0.4355,
+          "paint": 0.1987,
           "port_band": 0.0071
         }
       }
     },
     "summary": {
-      "paint": 0.2549,
+      "paint": 0.1618,
       "accent": 0.0916,
       "signal_red": 0.0,
       "port_band": 0.0216,
       "emissive": 0.0027,
       "unknown": 0.0,
-      "strategy_paint": 0.2472,
+      "strategy_paint": 0.1987,
       "strategy_accent": 0.1075,
       "dominant_accents": [
         "accent.cabinet_grey"
