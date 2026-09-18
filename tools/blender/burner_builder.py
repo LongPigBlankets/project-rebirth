@@ -315,7 +315,10 @@ def oct_ring(x,grow=0.0):
 def chamber(b,x0,casing,trim,hoops):
     """Refractory-lined steel casing as an octagonal prism on two skids; the east sole plate slides."""
     loft(b,'Combustion_chamber_casing',[oct_ring(x0),oct_ring(CX1)],casing)
-    for x in (x0+.04,CX1-.04): loft(b,'Chamber_end_frame',[oct_ring(x-.04,.05),oct_ring(x+.04,.05)],trim)
+    # The end frames close the casing as plates standing 12 mm proud of it. Flush with the casing's own end caps
+    # they z-fought, and the paint and the trim showed through each other on the outlet end.
+    loft(b,'Chamber_end_frame',[oct_ring(x0-.012,.05),oct_ring(x0+.08,.05)],trim)
+    loft(b,'Chamber_end_frame',[oct_ring(CX1-.08,.05),oct_ring(CX1+.012,.05)],trim)
     for x in hoops: loft(b,'Chamber_stiffener_hoop',[oct_ring(x-.035,.04),oct_ring(x+.035,.04)],trim)
     for z in (-.52,.52): box(b,'Chamber_skid',x0-.10,CX1-.10,0,CYC-CHH,z-.08,z+.08,trim)
     for i,x in enumerate((x0+.40,CX1-.50)):
@@ -328,6 +331,9 @@ def heat_outlet(b,skin,lining,frame,glow_m,half,wall):
     an expansion joint and a stool, glowing inside."""
     port_fitting(b,'heat_out',own_body=True)
     xa,xf,xe=CX1-.02,2.92,2.998; y=HY; t=.045; ho=half+wall; hi=ho-t; hf=ho+.10
+    # Square mounting plate on the octagonal end: the duct's lower corners and expansion joints reach past the
+    # chamfered corners of the casing, and without a plate behind them they hung in the air.
+    box(b,'Heat_duct_mounting_plate',CX1+.012,CX1+.04,y-ho-.07,y+ho+.07,-ho-.07,ho+.07,frame)
     for s in (-1,1):
         box(b,'Heat_duct_skin',xa,xf,y+s*hi,y+s*ho,-ho,ho,skin)
         box(b,'Heat_duct_skin',xa,xf,y-hi,y+hi,s*hi,s*ho,skin)
