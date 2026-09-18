@@ -498,23 +498,73 @@
   {
     "id": "burner_g3",
     "industry": "metallurgy",
+    "ladder": "burner",
+    "grade": 3,
+    "tech_level": 4,
+    "footprint": [
+      3,
+      3
+    ],
+    "ports": [
+      {
+        "id": "fuel_in",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
+      },
+      {
+        "id": "air_in",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "air",
+        "height": 1.05
+      },
+      {
+        "id": "heat_out",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "heat",
+        "height": 1.05
+      },
+      {
+        "id": "exhaust_out",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "exhaust",
+        "height": 3.2
+      }
+    ],
     "name": "Burner G3",
-    "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g3.glb",
     "color": "67788b",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"brick": 15, "iron": 20, "parts": 10},
+    "construction_cost": {
+      "brick": 15,
+      "iron": 20,
+      "parts": 10
+    },
     "construction_hours": 48,
     "research": "steelmaking",
-    "description": "Recuperative burner: a shell-and-tube recuperator on the chamber roof returns flue-gas heat to the combustion air, so the same fuel reaches a higher flame temperature and the flue leaves cooler. Double block and bleed on the gas, instrumented gas and air orifices. North: fuel gas in at 45 cm, cold air in at 1.05 m, cooled flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 20 Iron and 10 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
-    "ports": [
-      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
-      {"id": "air_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
-      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
-      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
-    ]
+    "description": "Recuperative burner: a shell-and-tube recuperator on the chamber roof returns flue-gas heat to the combustion air, so the same fuel reaches a higher flame temperature and the flue leaves cooler. Double block and bleed on the gas, instrumented gas and air orifices. North: fuel gas in at 45 cm, cold air in at 1.05 m, cooled flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 20 Iron and 10 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented."
   },
   {
     "id": "burner_g4",
