@@ -13,5 +13,23 @@ static func populate(world) -> void:
 		var tile := Vector2i(rng.randi_range(31, 91), rng.randi_range(10, 89))
 		if Rect2i(38, 37, 25, 22).has_point(tile) or world.water_tiles.has(tile): continue
 		world._add_resource("wood", tile, rng.randi_range(12, 25))
-	for record in [["coal", 38, 29, 250], ["scrap", 65, 44, 180], ["glass", 62, 35, 120], ["clay", 34, 48, 300], ["berries", 41, 61, 80], ["berries", 58, 59, 80], ["mushrooms", 58, 30, 70], ["fish", 63, 67, 200], ["wild_game", 79, 40, 30]]:
+	world.caches.append(DataSchema.normalize("cache",{"id":"northwest_tools","location":[2,2],"discovered":false,"discovery_condition":{"skill":"exploration","radius":10},"contents":[{"good":"broken_tools","qty":20}]}))
+	for record in [["coal", 38, 29, 250], ["scrap", 65, 44, 180], ["broken_glass", 62, 35, 120], ["clay", 34, 48, 300], ["berries", 41, 61, 80], ["berries", 58, 59, 80], ["mushrooms", 58, 30, 70], ["fish", 63, 67, 200], ["wild_game", 79, 40, 30]]:
 		world._add_resource(str(record[0]), Vector2i(record[1], record[2]), int(record[3]))
+	# Place named sites first so woodland cannot overwrite them. The west bank is
+	# across the starting bridge; leave its approach and a connected trail lattice.
+	for record in [["wild_game",8,28,30],["wild_game",12,62,30],["wild_game",7,78,30],["mushrooms",12,37,70],["mushrooms",8,69,70],["berries",10,21,80],["berries",14,56,80],["berries",11,83,80]]:
+		world._add_resource(record[0],Vector2i(record[1],record[2]),record[3])
+	world._add_resource("fish",Vector2i(20,48),300)
+	var fishing: Dictionary = world.resources[-1]
+	fishing.site_type = "river"
+	fishing.regen_rate = 2.0
+	fishing.capacity = 300.0
+	for z in range(14,89):
+		for x in range(4,18):
+			if x%3==0 or z%4==0 or rng.randf()>0.38: continue
+			var clearing := false
+			for site in world.resources:
+				if site.good!="wood" and Vector2(site.cell-Vector2i(x,z)).length()<2.1: clearing=true
+			if clearing: continue
+			world._add_resource("wood",Vector2i(x,z),rng.randi_range(15,30))

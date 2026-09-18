@@ -4,7 +4,7 @@ const RecipeSource = preload("res://scripts/data/recipe_def.gd")
 ## JSON-compatible records. Null/missing fields become safe defaults at the boundary.
 ## A placeholder is explicit and never grants production or research for free.
 
-const VERSION := 4
+const VERSION := 6
 const DEFAULTS := {
 	"good": {"id": "", "name": "Unknown good", "asset": "", "icon": "", "category": "", "unit": "piece", "display_unit": "", "base_value": 0.0, "density": 0.0, "perishable": false, "decay_rate": 0.0, "hazard": {"flammable": false, "toxic": false, "corrosive": false, "radioactive": false}, "stack_size": 1, "tags": [], "transport_class": "", "sink_behaviour": {"pollution_field": "", "half_life": 0.0, "spread_rate": 0.0}},
 	"good_grade": {"good_id": "", "level": 1, "name": "Standard", "value_mult": 1.0, "icon_modifier": ""},
@@ -21,7 +21,7 @@ const DEFAULTS := {
 	"utility_hookup": {"kind": "", "offset": [0, 0], "capacity": 0.0},
 	"building_instance": {"id": 0, "building_type": "", "position": [0, 0], "rotation": 0, "current_recipe": "", "mode": "production", "hp": 100.0, "condition": 1.0, "staff_assigned": [], "inventory_buffers": {}, "stats": {}},
 	"settler": {"id": 0, "name": "Settler", "skills": {}, "remembered_recipes": [], "loyalty": 0.0, "stability": 0.0, "health": 6.0, "home_cell": [0, 0], "health_components": {"food": 1.0, "warmth": 1.0, "water": 1.0, "sleep": 1.0, "pollution": 1.0, "disease": 1.0}, "starving": false, "last_eaten_day": -1, "needs_day": -1, "warmth_seconds": 0.0, "eating_until": 0.0, "resting_building_id": -1},
-	"deposit": {"id": 0, "good": "", "cell": [0, 0], "quantity": 0.0, "renewable": false, "regen_rate": 0.0, "grade": 1, "depletion_state": "depleted"},
+	"deposit": {"id": 0, "good": "", "cell": [0, 0], "quantity": 0.0, "capacity": 0.0, "site_type": "", "renewable": false, "regen_rate": 0.0, "grade": 1, "depletion_state": "depleted"},
 	"cell": {"position": [0, 0], "terrain": "land", "elevation": 0.0, "pollution_fields": {}, "wind_neighbours": [], "water_neighbours": [], "deposits": [], "buildings": [], "ground_goods": []},
 	"transport_class": {"id": "", "name": "", "vehicles": [], "roads": []},
 	"knowledge_domain": {"id": "", "name": "", "aggregate_level": 0.0},
@@ -117,7 +117,7 @@ static func normalize(kind: String, source: Variant = null) -> Dictionary:
 			var point := vector2i_value(dictionary(source).get(field, result[field]), Vector2i.ONE if field == "footprint" else Vector2i.ZERO)
 			if field == "footprint": point = point.max(Vector2i.ONE)
 			result[field] = [point.x, point.y]
-	for field in ["qty", "quantity", "duration", "density", "decay_rate", "energy", "regen_rate", "storage_capacity", "depreciation_per_run", "value_mult", "multiplier", "runs", "max_hp", "hp"]:
+	for field in ["qty", "quantity", "capacity", "duration", "density", "decay_rate", "energy", "regen_rate", "storage_capacity", "depreciation_per_run", "value_mult", "multiplier", "runs", "max_hp", "hp"]:
 		if result.has(field): result[field] = maxf(0.0, result[field])
 	for field in ["grade", "min_grade", "level", "stack_size"]:
 		if result.has(field): result[field] = maxi(1, int(result[field]))

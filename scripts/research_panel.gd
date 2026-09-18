@@ -6,8 +6,12 @@ var labels: Dictionary = {}
 
 func _ready() -> void:
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 24)
-	add_child(column)
+	column.add_theme_constant_override("separation", 16)
+	var scroll:=ScrollContainer.new()
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	scroll.add_child(column)
+	column.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	var heading := HBoxContainer.new()
 	column.add_child(heading)
 	var title := Label.new()

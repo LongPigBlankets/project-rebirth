@@ -45,6 +45,26 @@ func to_dict() -> Dictionary:
 		"staff_assigned": staff_assigned, "inventory_buffers": inventory_buffers, "stats": stats,
 		"progress": progress, "batches": batches}
 
+func entry_tiles() -> Array[Vector2i]:
+	var entry:=entrance_tile()
+	var side:=Vector2i.RIGHT if quarter_turns%2==0 else Vector2i.DOWN
+	return [entry,entry-side,entry+side]
+
+func work_tiles() -> Array[Vector2i]:
+	var result: Array[Vector2i]=[]
+	var size:=footprint()
+	# Work stands wrap around the work area; the entry apron remains clear.
+	for x in range(size.x):
+		for y in [-1,size.y]:
+			var point:=tile+Vector2i(x,y)
+			if point not in entry_tiles(): result.append(point)
+	for y in range(size.y):
+		for x in [-1,size.x]:
+			var point:=tile+Vector2i(x,y)
+			if point not in entry_tiles(): result.append(point)
+	result.resize(mini(result.size(),Definitions.worker_slots(kind,current_recipe)))
+	return result
+
 func pollution_cell() -> Vector2i:
 	return tile
 

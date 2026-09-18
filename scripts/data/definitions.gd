@@ -28,7 +28,7 @@ const RESOURCE_TYPES: Dictionary = {
 	"wood": {"name": "Trees", "color": Color("42664b")},
 	"coal": {"name": "Bog coal", "color": Color("4a4844")},
 	"scrap": {"name": "Scrap iron", "color": Color("9a6550")},
-	"glass": {"name": "Broken glass", "color": Color("96c1bf")},
+	"broken_glass": {"name": "Broken glass", "color": Color("96c1bf")},
 	"clay": {"name": "Clay bank", "color": Color("b99165")},
 	"berries": {"name": "Wild berries", "color": Color("a56379")},
 	"mushrooms": {"name": "Mushrooms", "color": Color("d5cbb0")},
@@ -53,6 +53,12 @@ static func _recipes() -> Dictionary:
 	for pair in [["mushrooms", "cooked_mushrooms"], ["wild_game", "cooked_meat"], ["fish", "cooked_fish"]]:
 		var source := RecipeSource.from_dict({"id": "cook_" + pair[0], "display_name": pair[1].capitalize(), "product_family": pair[1], "tags": ["food", "cooking"], "consumes": [{"good_id": pair[0], "qty": 3}, {"good_id": "wood", "qty": 1}], "produces": [{"good_id": pair[1], "qty": 3}], "duration_ticks": 480, "requires": [{"capability": "heat", "min_level": 1}], "labour": [{"role": "labourer", "count": 1}], "remembered": false})
 		result[str(source.id)] = DataSchema.normalize("recipe", source.to_runtime("oven", TICK))
+	for row in [["repair_tools","workshop",{"broken_tools":3},{"basic_tools":1}], ["melt_glass","kiln",{"broken_glass":3},{"glass":1}], ["smelt_scrap","kiln",{"scrap":3},{"iron":1,"waste_metal":1}], ["make_tools","workshop",{"iron":1,"wood":1},{"basic_tools":1}], ["make_bottles","workshop",{"glass":3},{"bottles":1}], ["bottle_water","workshop",{"bottles":1,"water":1},{"bottled_water":1}]]:
+		var inputs:=[]
+		var outputs:=[]
+		for good in row[2]: inputs.append({"good":good,"qty":row[2][good]})
+		for good in row[3]: outputs.append({"good":good,"qty":row[3][good]})
+		result[row[0]]=DataSchema.normalize("recipe",{"id":row[0],"name":str(row[0]).capitalize(),"building_type":row[1],"duration":WORK_CYCLE_SECONDS,"labour_profile":{"general":1},"consumes":inputs,"produces":outputs})
 	return result
 
 static func _recipe_defs() -> Dictionary:
@@ -65,6 +71,8 @@ static func _building_types() -> Dictionary:
 	for row in [["tent", "Communal tent", [6, 4]], ["kiln", "Rudimentary kiln", [3, 3]], ["workshop", "Rudimentary workshop", [4, 4]], ["pump", "Water pump", [2, 2]], ["boiler", "Boiler", [3, 2]], ["campfire", "Campfire", [1, 1]], ["storage", "Storage", [3, 3]], ["bridge", "Wooden bridge", [6, 2]], ["oven", "Oven", [2, 2]]]:
 		var allowed := [row[0]] if row[0] not in ["tent", "campfire", "storage", "bridge"] else []
 		if row[0] == "oven": allowed = ["cook_mushrooms", "cook_wild_game", "cook_fish"]
+		if row[0]=="workshop": allowed=["workshop","repair_tools","make_tools","make_bottles","bottle_water"]
+		if row[0]=="kiln": allowed=["kiln","melt_glass","smelt_scrap"]
 		result[row[0]] = DataSchema.normalize("building_type", {"id": row[0], "name": row[1], "footprint": row[2], "allowed_recipes": allowed, "capabilities": {"heat": 1} if row[0] == "oven" else {}, "storage_capacity": 9999 if row[0] == "storage" else 0})
 	return result
 
@@ -88,14 +96,16 @@ static func recipe_for(type_id: String, recipe_id: String = "") -> Dictionary:
 	return recipe if recipe.building_type == type_id else DataSchema.placeholder("recipe")
 
 static func worker_slots(type_id: String, recipe_id: String = "") -> int:
+	if type_id=="workshop": return 4
+	if type_id in ["kiln","pump","oven","boiler"]: return 2
 	var count := 0
 	for amount in recipe_for(type_id, recipe_id).labour_profile.values(): count += maxi(0, int(DataSchema.number(amount)))
 	return count
 
 static func _goods() -> Dictionary:
 	var result := {}
-	for id in ["wood", "coal", "scrap", "glass", "clay", "berries", "mushrooms", "fish", "wild_game", "cooked_mushrooms", "cooked_meat", "cooked_fish", "hides", "brick", "parts", "water", "hot_water"]:
-		var category := "volume" if id in ["water", "hot_water"] else ("count" if id in ["brick", "parts", "hides"] else "mass")
+	for id in ["wood", "coal", "scrap", "broken_glass", "glass", "iron", "waste_metal", "broken_tools", "basic_tools", "bottles", "bottled_water", "clay", "berries", "mushrooms", "fish", "wild_game", "cooked_mushrooms", "cooked_meat", "cooked_fish", "hides", "brick", "parts", "water", "hot_water"]:
+		var category := "volume" if id in ["water", "hot_water"] else ("count" if id in ["brick", "parts", "hides", "broken_tools", "basic_tools", "bottles", "bottled_water"] else "mass")
 		var tags := ["food"] if id in ["berries", "mushrooms", "fish", "cooked_mushrooms", "cooked_meat", "cooked_fish"] else (["raw_food"] if id == "wild_game" else [])
 		result[id] = DataSchema.normalize("good", {"id": id, "name": id.capitalize(), "category": category, "tags": tags})
 	return result

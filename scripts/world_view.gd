@@ -15,7 +15,9 @@ var sunlight: DirectionalLight3D
 var environment_settings: Environment
 var daylight: float = 1.0
 const MapLayer = preload("res://scenes/map_layer.tscn")
+const TreeFactory = preload("res://scripts/tree_factory.gd")
 var map_layer: Node3D
+var seen_caches: Dictionary={}
 
 func material(color: Color, unshaded: bool = false) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -75,23 +77,37 @@ func _collider(parent: Node3D, size: Vector3, pos: Vector3, category: String, id
 
 func build(model: WorldState) -> void:
 	state = model
+	for cache in state.caches:
+		if cache.discovered: seen_caches[cache.id]=true
 	var environment := WorldEnvironment.new()
 	var settings := Environment.new()
 	environment_settings = settings
 	settings.background_mode = Environment.BG_COLOR
 	settings.background_color = Color("8ea5a4")
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color("6f94b0")
+	sky_material.sky_horizon_color = Color("c3cfcc")
+	sky_material.ground_bottom_color = Color("394336")
+	sky_material.ground_horizon_color = Color("adb7a0")
+	var sky := Sky.new()
+	sky.sky_material = sky_material
+	settings.sky = sky
+	settings.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	settings.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	settings.ambient_light_color = Color("d5e2d8")
-	settings.ambient_light_energy = 0.3
+	settings.ambient_light_energy = 0.40
 	settings.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	environment.environment = settings
 	add_child(environment)
 	sunlight = DirectionalLight3D.new()
-	sunlight.rotation_degrees = Vector3(-52, -28, 0)
+	sunlight.rotation_degrees = Vector3(-42, -38, 0)
 	sunlight.light_color = Color("fff0ce")
-	sunlight.light_energy = 0.65
+	sunlight.light_energy = 1.1
 	sunlight.shadow_enabled = true
 	sunlight.directional_shadow_max_distance = 230
+	sunlight.shadow_bias = 0.1
+	sunlight.shadow_normal_bias = 1.0
+	sunlight.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	add_child(sunlight)
 	map_layer = MapLayer.instantiate()
 	add_child(map_layer)
@@ -173,6 +189,18 @@ func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: floa
 			sphere(parent, 0.14 * scale_factor, Vector3((i - 1) * 0.2, 0.15, 0) * scale_factor, Color("393936") if good == "coal" else Color("b99165"))
 	elif good == "wild_game":
 		box(parent, Vector3(0.55, 0.25, 0.3) * scale_factor, Vector3(0, 0.18, 0), Color("8c5140"))
+	elif good in ["broken_tools","basic_tools"]:
+		if amount>3:
+			box(parent,Vector3(0.9,0.4,0.7)*scale_factor,Vector3(0,0.2,0),Color("755035"))
+		for i in range(mini(amount,3)):
+			var anchor:=Vector3((i-1)*0.25,0.45 if amount>3 else 0.12,0)*scale_factor
+			box(parent,Vector3(0.07,0.07,0.5)*scale_factor,anchor,Color("765136"))
+			box(parent,Vector3(0.24,0.12,0.12)*scale_factor,anchor+Vector3(0,0,0.2)*scale_factor,Color("87654e") if good=="broken_tools" else Color("9ca5a8"))
+	elif good in ["bottles","bottled_water"]:
+		cylinder(parent,0.16*scale_factor,0.4*scale_factor,Vector3(0,0.22,0)*scale_factor,Color("49a8b2") if good=="bottled_water" else Color("a1c0b6"))
+		cylinder(parent,0.07*scale_factor,0.15*scale_factor,Vector3(0,0.49,0)*scale_factor,Color("a1c0b6"))
+	else:
+		box(parent,Vector3(0.4,0.2,0.3)*scale_factor,Vector3(0,0.1,0),Color("899d97"))
 
 func _update_carried_goods(node: Node3D, s: SettlerData) -> void:
 	var visual: Node3D = node.get_node("CarryVisual")
@@ -188,9 +216,11 @@ func _update_carried_goods(node: Node3D, s: SettlerData) -> void:
 func _add_ground_goods(pile: Dictionary) -> void:
 	var node := Node3D.new()
 	node.name = "GroundGoods%d" % pile.id
+	node.set_meta("quantity",int(pile.quantity))
 	node.position = Definitions.tile_center(pile.cell) + Vector3(0, 0.05, 0)
 	add_child(node)
 	_goods_visual(node, pile.good, int(pile.quantity), 1.35)
+	_collider(node,Vector3(1.4,0.9,1.4),Vector3(0,0.45,0),"ground_good",pile.id)
 	var label := Label3D.new()
 	label.text = "%s × %d" % [str(pile.good).capitalize(), int(pile.quantity)]
 	label.position.y = 1.2
@@ -232,11 +262,14 @@ func update_lighting(speed: float) -> void:
 	# At pause preserve the last lighting; fast-forward uses steady daylight.
 	if speed == 0: return
 	daylight = clampf(sin((state.hour_of_day() - 6.0) / 24.0 * TAU) * 1.5 + 0.15, 0, 1) if speed in [1.0, 2.0] else 1.0
-	sunlight.light_energy = lerpf(0.04, 0.65, daylight)
+	sunlight.light_energy = lerpf(0.18, 1.1, daylight)
 	sunlight.light_color = Color("91a9ce").lerp(Color("fff0ce"), daylight)
-	environment_settings.ambient_light_energy = lerpf(0.22, 0.3, daylight)
-	environment_settings.ambient_light_color = Color("687ca4").lerp(Color("d5e2d8"), daylight)
+	environment_settings.ambient_light_energy = lerpf(0.65, 0.40, daylight)
+	environment_settings.ambient_light_color = Color("9cb2cb").lerp(Color("d5e2d8"), daylight)
 	environment_settings.background_color = Color("263750").lerp(Color("8ea5a4"), daylight)
+	var sky_material: ProceduralSkyMaterial = environment_settings.sky.sky_material
+	sky_material.sky_energy_multiplier = lerpf(0.12,1.0,daylight)
+	sky_material.ground_energy_multiplier = lerpf(0.12,1.0,daylight)
 
 func _resource_visual(r: Dictionary) -> Node3D:
 	var node := Node3D.new()
@@ -245,9 +278,16 @@ func _resource_visual(r: Dictionary) -> Node3D:
 	map_layer.get_node("Deposits").add_child(node)
 	var color: Color = Definitions.RESOURCE_TYPES[r.good].color
 	if r.good == "wood":
-		cylinder(node, 0.22, 2, Vector3(0, 1, 0), Color("685541"))
-		cylinder(node, 1.25, 3.8, Vector3(0, 3.3, 0), color, 0.08)
-		_collider(node, Vector3(1.7, 5.2, 1.7), Vector3(0, 2.6, 0), "resource", r.id)
+		var tree := TreeFactory.create(int(r.id))
+		node.add_child(tree)
+		# Picking follows actual branches/leaves, not an invisible box hiding neighbours.
+		var body := StaticBody3D.new()
+		body.set_meta("category","resource")
+		body.set_meta("entity_id",r.id)
+		var shape := CollisionShape3D.new()
+		shape.shape = TreeFactory.collision_for(tree.mesh)
+		body.add_child(shape)
+		tree.add_child(body)
 	elif _is_food(r.good):
 		_goods_visual(node, r.good, 3, 2.2)
 		_collider(node, Vector3(2, 1.5, 2), Vector3(0, 0.75, 0), "resource", r.id)
@@ -266,7 +306,7 @@ func _resource_visual(r: Dictionary) -> Node3D:
 		_collider(node, Vector3(2, 1, 2), Vector3(0, 0.5, 0), "resource", r.id)
 	if r.good != "wood":
 		var label := Label3D.new()
-		label.text = Definitions.RESOURCE_TYPES[r.good].name.to_upper()
+		label.text = "RIVER FISHING" if r.get("site_type")=="river" else Definitions.RESOURCE_TYPES[r.good].name.to_upper()
 		label.position = Vector3(0, 2, 0)
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.font_size = 30
@@ -276,6 +316,7 @@ func _resource_visual(r: Dictionary) -> Node3D:
 	return node
 
 func refresh_buildings() -> void:
+	map_layer.get_node("Terrain").update_clearings(state)
 	for child in buildings_root.get_children():
 		buildings_root.remove_child(child)
 		child.queue_free()
@@ -358,13 +399,35 @@ func refresh_buildings() -> void:
 				for i in range(3): box(visual, Vector3(1.1, 0.75, 0.9), Vector3((i - 1) * 1.3, 0.5, 0), color.lightened(i * 0.05))
 		var footprint := b.footprint()
 		_collider(node, Vector3(footprint.x * 2, 0.3 if b.kind == "bridge" else 4.0, footprint.y * 2), Vector3(0, 0.15 if b.kind == "bridge" else 2.0, 0), "building", b.id)
-		var entrance := Definitions.tile_center(b.entrance_tile()) - node.position
-		box(node, Vector3(1.4, 0.06, 1.4), entrance + Vector3(0, 0.035, 0), Color("a49b7e"))
+		for tile in b.entry_tiles():
+			box(node,Vector3(1.8,0.06,1.8),Definitions.tile_center(tile)-node.position+Vector3(0,0.035,0),Color("a49b7e"))
+		for tile in b.work_tiles():
+			box(node,Vector3(1.1,0.08,1.1),Definitions.tile_center(tile)-node.position+Vector3(0,0.045,0),Color("698c85"))
 		building_nodes[b.id] = node
 
 func update_people() -> void:
+	for cache in state.caches:
+		if not cache.discovered or seen_caches.has(cache.id): continue
+		seen_caches[cache.id]=true
+		var flash:=OmniLight3D.new()
+		flash.position=Definitions.tile_center(DataSchema.vector2i_value(cache.location))+Vector3.UP*3
+		flash.light_color=Color("fff2af")
+		flash.omni_range=18
+		flash.light_energy=12
+		add_child(flash)
+		var beam:=cylinder(flash,0.45,12,Vector3.UP*3,Color("fff2af"))
+		beam.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		beam.material_override=material(Color("fff2af"),true)
+		var tween:=create_tween().set_parallel(true)
+		tween.tween_property(flash,"light_energy",0.0,2.5)
+		tween.tween_property(beam,"scale",Vector3(0.01,1,0.01),2.5)
+		tween.chain().tween_callback(flash.queue_free)
 	for s in state.settlers:
 		var node: Node3D = people_nodes[s.id]
+		node.visible=s.inside_building<0
+		for child in node.get_children():
+			if child is StaticBody3D: child.collision_layer=1 if node.visible else 0
+		if not node.visible: continue
 		node.position = s.position + Vector3.UP * state.walking_surface_height(s.position)
 		_update_carried_goods(node, s)
 		if not s.path.is_empty() and not s.eating:
@@ -382,7 +445,15 @@ func update_people() -> void:
 	for r in state.resources:
 		resource_nodes[r.id].visible = int(r.quantity) > 0 or r.good != "wood"
 	for pile in state.ground_goods:
+		if ground_good_nodes.has(pile.id) and ground_good_nodes[pile.id].get_meta("quantity",-1)!=int(pile.quantity):
+			var old: Node3D = ground_good_nodes[pile.id]
+			remove_child(old)
+			old.queue_free()
+			ground_good_nodes.erase(pile.id)
 		if not ground_good_nodes.has(pile.id): _add_ground_goods(pile)
+		ground_good_nodes[pile.id].visible=pile.quantity>0
+		for child in ground_good_nodes[pile.id].get_children():
+			if child is StaticBody3D: child.collision_layer=1 if pile.quantity>0 else 0
 	for b in state.buildings:
 		if b.kind == "campfire" and building_nodes.has(b.id):
 			var flame: Node3D = building_nodes[b.id].find_child("Flame", true, false)

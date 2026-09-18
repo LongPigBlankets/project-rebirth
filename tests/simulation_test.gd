@@ -31,19 +31,19 @@ func _test_movement() -> void:
 	var s := SettlerData.new()
 	s.path = PackedVector3Array([Vector3(10, 0, 0)])
 	s.move_for(10)
-	expect(is_equal_approx(s.position.x, 3.0), "Unencumbered walks exactly 3 metres in 10 seconds")
+	expect(is_equal_approx(s.position.x, 0.6), "Unencumbered walks 0.6 metres in 10 seconds")
 	s.position = Vector3.ZERO
 	s.carried_amount = 1
 	s.move_for(10)
-	expect(is_equal_approx(s.position.x, 3.0), "Carrying keeps the 0.3 metres per game-second speed")
+	expect(is_equal_approx(s.position.x, 0.4), "Carrying walks 0.4 metres in 10 seconds")
 	s.position = Vector3.ZERO
 	s.carried_amount = 3
 	s.move_for(10)
-	expect(is_equal_approx(s.position.x, 3.0), "A full load does not change movement speed")
+	expect(is_equal_approx(s.position.x, 0.4), "Every non-empty load uses carrying speed")
 	s.position = Vector3.ZERO
 	s.carried_amount = 0
 	s.path = PackedVector3Array([Vector3(0.1, 0, 0), Vector3(0.1, 0, 0.1), Vector3(3, 0, 0.1)])
-	s.move_for(1)
+	s.move_for(5)
 	expect(s.position.is_equal_approx(Vector3(0.2, 0, 0.1)), "Movement preserves distance budget through multiple waypoints")
 	s.move_for(1000)
 	expect(s.position.is_equal_approx(Vector3(3, 0, 0.1)) and s.path.is_empty(), "Movement stops at destination without overshoot")
@@ -95,7 +95,7 @@ func _test_pathfinding() -> void:
 	expect(b != null, "Building can interrupt an existing route")
 	for point in s.path:
 		expect(not Rect2i(b.tile, b.footprint()).has_point(Definitions.world_tile(point)), "Replanned route avoids new footprint")
-	w.advance(150)
+	w.advance(900)
 	expect(s.position.distance_to(Definitions.tile_center(Vector2i(18, 8))) < 0.001, "Settler reaches target around obstruction")
 	expect(not w.command_move(s, b.tile), "Move into building rejected")
 	expect(not w.teleport(s, Vector3(-1, 0, 0)), "Debug teleport outside map rejected")
@@ -116,7 +116,7 @@ func _test_economy() -> void:
 	var w := empty_world()
 	var b := w.place_building("kiln", Vector2i(10, 10), 0)
 	var worker := SettlerData.new()
-	worker.position = Definitions.tile_center(b.entrance_tile())
+	worker.position = Definitions.tile_center(b.work_tiles()[0])
 	w.settlers.append(worker)
 	expect(w.assign(worker, "Work", b.id), "Worker assigned to kiln")
 	w.advance(Definitions.WORK_CYCLE_SECONDS)
@@ -152,7 +152,7 @@ func _test_gathering() -> void:
 	s.position = Definitions.tile_center(w.depot)
 	w.settlers.append(s)
 	w.assign(s, "wood")
-	w.advance(Definitions.GATHER_CYCLE_SECONDS + 300)
+	w.advance(Definitions.GATHER_CYCLE_SECONDS + 1500)
 	expect(int(w.stock.wood) == 15, "Gatherer physically returns exactly 3 wood to Storage")
 	expect(int(w.resources[0].quantity) == 0, "Gathering depletes deposit")
 	expect(w.walkable(Vector2i(11, 12)), "Depleted deposit releases tile")
@@ -172,8 +172,11 @@ func _test_wellbeing() -> void:
 	w.stock.hot_water = 1
 	w.settlers.append(s)
 	w.advance(Definitions.TICK)
-	expect(w.stock.berries == 0 and w.stock.hot_water == 1, "Daily meal consumes food without consuming unrelated stock")
-	expect(s.food_access == 1 and not s.starving, "Daily meal updates food access")
+	s.position=Definitions.tile_center(w.depot)
+	s.food_seconds=0
+	w.advance(Definitions.TICK)
+	expect(w.stock.berries == 0 and w.stock.hot_water == 1, "A depleted meter consumes food without consuming unrelated stock")
+	expect(s.food_access == 1 and not s.starving, "A meal updates food access")
 	w.advance(Definitions.DAY_SECONDS)
 	expect(s.food_access == 0 and s.starving, "Missing next day's meal causes starvation")
 	expect(s.happiness >= -10 and s.happiness <= 10 and s.health >= -10 and s.health <= 10, "Wellbeing remains within requested range")
@@ -203,7 +206,7 @@ func _test_persistence() -> void:
 	if loaded != null:
 		expect(loaded.settlers[0].display_name == "Test founder", "Name persists")
 		expect(loaded.settlers[0].position.is_equal_approx(s.position), "Continuous position persists")
-		expect(loaded.settlers[0].carried_amount == 2 and loaded.settlers[0].walking_speed() == 0.3, "Allowed carried inventory and game-second speed persist")
+		expect(loaded.settlers[0].carried_amount == 2 and loaded.settlers[0].walking_speed() == 0.04, "Allowed carried inventory and game-second speed persist")
 		expect(loaded.settlers[0].workplace_id == b.id, "Workplace assignment persists")
 		var restored := loaded.get_building(b.id)
 		expect(restored.quarter_turns == 1 and restored.condition == 0.62 and not restored.enabled, "Building edits persist")
@@ -235,10 +238,10 @@ func _test_context_assignments() -> void:
 	expect(target.get("kind", "") == "resource", "Near-resource ground click finds a work target")
 	expect(w.nearby_work_target(Vector3(190, 0, 190)).is_empty(), "Empty ground leaves move command available")
 	var b := w.place_building("kiln", Vector2i(20, 20), 0)
-	target = w.nearby_work_target(Definitions.tile_center(b.entrance_tile()))
+	target = w.nearby_work_target(Definitions.tile_center(b.work_tiles()[0]))
 	expect(target.get("kind", "") == "building" and target.id == b.id, "Building entrance resolves to workplace")
-	for offset in [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP, Vector2i.LEFT]:
-		w.water_tiles[w.resources[0].cell + offset] = true
+	for tile in w.Access.resource_tiles(w.resources[0].cell):
+		w.water_tiles[tile] = true
 	w.rebuild_navigation()
 	expect(not w.assign_resource(s, 0) and s.preferred_resource_id == 1, "Unreachable assignment preserves previous job")
 
@@ -248,7 +251,7 @@ func _test_logging() -> void:
 	var w := empty_world()
 	var b := w.place_building("kiln", Vector2i(10, 10), 0)
 	var s := SettlerData.new()
-	s.position = Definitions.tile_center(b.entrance_tile())
+	s.position = Definitions.tile_center(b.work_tiles()[0])
 	w.settlers.append(s)
 	w.assign(s, "Work", b.id)
 	w.advance(Definitions.WORK_CYCLE_SECONDS)

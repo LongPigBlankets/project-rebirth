@@ -86,7 +86,7 @@ func _test_production() -> void:
 	world.needs_enabled = false
 	var building := world.place_building("kiln", Vector2i(10, 10), 0)
 	var worker := SettlerData.new()
-	worker.position = Definitions.tile_center(building.entrance_tile())
+	worker.position = Definitions.tile_center(building.work_tiles()[0])
 	world.settlers.append(worker)
 	world.assign(worker, "Work", building.id)
 	var original: Dictionary = Definitions.RECIPES.kiln.duplicate(true)
@@ -160,4 +160,4 @@ func _test_persistence() -> void:
 	expect(restored.inventory_buffers["in"][0].qty == 0.5 and restored.stats.accidents == 2, "Inventory buffers and stats persist")
 	expect(loaded.get_cell(restored.pollution_cell()).pollution_fields.soil == 2, "Pollution cell derives from position and retains fields")
 	expect(loaded.get_cell(restored.tile).buildings == [restored.id], "Cell building membership is derived")
-	expect(loaded.caches[0].contents[0].qty == 3 and loaded.events[0].location == [12, 13], "Caches and events persist")
+	expect(loaded.caches[-1].contents[0].qty == 3 and loaded.caches.size()==world.caches.size() and loaded.events[0].location == [12, 13], "Caches and events persist without duplicating the NW cache")

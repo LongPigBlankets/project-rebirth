@@ -1,0 +1,91 @@
+extends SceneTree
+var failures:=0
+var checks:=0
+var app
+func _init() -> void: run.call_deferred()
+func expect(ok: bool,label: String) -> void:
+	checks+=1
+	if not ok:
+		failures+=1
+		push_error(label)
+func escape() -> void:
+	var key:=InputEventKey.new()
+	key.physical_keycode=KEY_ESCAPE
+	key.pressed=true
+	app._input(key)
+func capture(label: String) -> void:
+	if DisplayServer.get_name()=="headless": return
+	await process_frame
+	RenderingServer.force_draw(false)
+	expect(root.get_texture().get_image().save_png("res://test-results/"+label+".png")==OK,"Saved "+label)
+func run() -> void:
+	app=load("res://scenes/main.tscn").instantiate()
+	root.add_child(app)
+	await process_frame
+	app.shadow_settings.path="/private/tmp/rebirth-shadow-menu-test.cfg"
+	for key in app.shadow_settings.values: app.shadow_settings.values[key]=false
+	app.shadow_settings.apply_to(app.view,app.distance)
+	app.speed=5
+	escape()
+	expect(app.game_menu.visible and app.speed==0 and app.camera_controller.input_blocked,"Esc opens modal menu and suspends simulation and camera")
+	await capture("22-escape-menu")
+	app.game_menu.open_settings()
+	var menu=app.game_menu
+	expect(menu.tabs.current_tab==2,"Settings defaults to Graphics")
+	for i in range(4): expect(menu.tabs.get_tab_title(i)==["Gameplay","Audio","Graphics","Controls"][i],"Reference tab name and order")
+	for key in menu.choices:
+		menu.choices[key][0].button_pressed=true
+		expect(menu.pending[key] and not app.shadow_settings.values[key],"Edits are staged for "+key)
+	await capture("23-shadow-settings")
+	escape()
+	expect(not menu.settings_panel.visible and menu.menu_panel.visible,"Esc discards settings back to menu")
+	for key in app.shadow_settings.values: expect(not app.shadow_settings.values[key],"Discard preserves "+key)
+	menu.open_settings()
+	for key in menu.choices: menu.choices[key][0].button_pressed=true
+	menu.apply_button.pressed.emit()
+	app.ui.hide()
+	await capture("24-optimized-shadows")
+	app.ui.show()
+	var terrain=app.view.map_layer.get_node("Terrain")
+	expect(terrain.get_node("MeadowTufts").cast_shadow==0 and terrain.get_node("BankPebbles").cast_shadow==0,"Small caster switch affects both geometry groups")
+	expect(app.view.sunlight.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS,"Two-cascade switch applies")
+	var tree: MeshInstance3D
+	for resource in app.state.resources:
+		if resource.good=="wood":
+			tree=app.view.resource_nodes[resource.id].get_child(0)
+			break
+	expect(tree.cast_shadow==0 and tree.get_node("ShadowProxy").visible and tree.get_node("ShadowProxy").cast_shadow==3,"Detailed tree replaced only in shadow rendering")
+	expect(tree.visible,"Detailed visible tree remains")
+	app.shadow_settings.update_distance(app.view,14)
+	expect(app.view.sunlight.directional_shadow_max_distance==65,"Adaptive range shortens close views")
+	app.shadow_settings.update_distance(app.view,270)
+	expect(app.view.sunlight.directional_shadow_max_distance>270,"Adaptive range covers distant camera target")
+	var saved=app.ShadowSettings.new()
+	saved.path=app.shadow_settings.path
+	saved.load_preferences()
+	for key in saved.values: expect(saved.values[key],"Applied preference persists: "+key)
+	app._create_view()
+	expect(app.view.sunlight.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS,"Preferences survive rebuilding view / settlement load")
+	menu.open_settings()
+	for key in menu.choices: menu.choices[key][1].button_pressed=true
+	menu.apply_changes()
+	app.ui.hide()
+	await capture("25-original-shadows")
+	app.ui.show()
+	expect(app.view.sunlight.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS and app.view.sunlight.directional_shadow_max_distance==230,"Disabling restores original cascades and range")
+	terrain=app.view.map_layer.get_node("Terrain")
+	expect(terrain.get_node("MeadowTufts").cast_shadow==1,"Grass casting restored")
+	for resource in app.state.resources:
+		if resource.good=="wood":
+			tree=app.view.resource_nodes[resource.id].get_child(0)
+			break
+	expect(tree.cast_shadow==1 and not tree.get_node("ShadowProxy").visible,"Detailed tree casting restored without double shadows")
+	escape()
+	expect(not menu.visible and app.speed==5 and not app.camera_controller.input_blocked,"Closing restores previous simulation speed")
+	app.speed=0
+	app.menu_button.pressed.emit()
+	expect(menu.visible,"Hamburger opens same menu")
+	escape()
+	expect(app.speed==0,"Already-paused game remains paused")
+	print("SHADOW_MENU_TESTS: %d checks, %d failures"%[checks,failures])
+	quit(1 if failures else 0)

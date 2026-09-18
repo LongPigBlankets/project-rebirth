@@ -58,14 +58,14 @@ func _test_clock() -> void:
 	world = WorldState.new()
 	world.needs_enabled = false
 	world.settlers.append(walker)
-	world.advance_real_seconds(3, 1)
-	expect(is_equal_approx(walker.position.x, 1080), "0.3 metres per game-second covers 1,080 m in one displayed game hour")
+	world.advance_real_seconds(0.3, 1)
+	expect(is_equal_approx(walker.position.x, 21.6), "0.06 metres per game-second covers 21.6 m in six game minutes")
 	walker.position = Vector3.ZERO
 	walker.animation_distance = 0
 	world.elapsed = 0
 	world.tick_remainder = 0
-	world.advance_real_seconds(3, 2)
-	expect(is_equal_approx(walker.position.x, 2160), "Movement distance scales with the selected game speed")
+	world.advance_real_seconds(0.3, 2)
+	expect(is_equal_approx(walker.position.x, 43.2), "Movement distance scales with the selected game speed")
 
 func _test_regeneration() -> void:
 	var world := WorldState.new()
@@ -81,48 +81,47 @@ func _test_regeneration() -> void:
 
 func _test_meals() -> void:
 	var world := WorldState.new()
-	world.stock.berries = 2.0
-	var s := person(world)
-	s.path = PackedVector3Array([s.position + Vector3(2000, 0, 0)])
-	var start := s.position
+	world.stock.berries = 2
+	var s := person(world,Definitions.tile_center(world.depot))
+	s.manual_wait=true
 	world.advance(Definitions.TICK)
-	expect(s.eating and s.activity == "Eating" and s.last_eaten_day == 0, "A settler starts a daily Eat task")
-	expect(world.stock.berries == 1 and s.position == start, "Eating consumes one food and temporarily pauses walking")
-	world.advance(Definitions.EAT_DURATION + Definitions.TICK)
-	expect(not s.eating and s.position.x > start.x and not s.path.is_empty(), "The interrupted movement resumes after eating")
-	world.advance(Definitions.DAY_SECONDS - Definitions.EAT_DURATION - 2 * Definitions.TICK)
-	expect(world.stock.berries == 1 and s.health_components.food == 1, "Only one food is consumed during the day")
-	world.advance(3 * Definitions.TICK)
-	expect(world.stock.berries == 0 and s.last_eaten_day == 1, "Midnight schedules the next daily meal")
-	world.advance(Definitions.DAY_SECONDS)
-	expect(s.starving and s.health_components.food == 0, "No food sets starving and clears the food health component")
-	expect(is_equal_approx(s.walking_speed(), 0.15), "Starving halves empty-handed walking speed")
-	s.carried_amount = 1
-	expect(is_equal_approx(s.walking_speed(), 0.15), "Starving halves loaded walking speed")
-	world.stock.fish = 1.0
+	expect(world.stock.berries==2,"A full food meter does not consume a meal at midnight")
+	s.food_seconds=0
 	world.advance(Definitions.TICK)
-	expect(not s.starving and world.stock.fish == 0 and s.health_components.food == 1, "Food appearing later retries the meal and clears starvation")
-	var tags: Array = Definitions.GOODS.parts.tags
-	Definitions.GOODS.parts.tags = ["food"]
-	world = WorldState.new()
-	world.stock.berries = 0.0
-	world.stock.parts = 1.0
-	s = person(world)
+	expect(world.stock.berries==1 and not s.starving,"Depleted food triggers one physical meal at supplies")
+	expect(s.food_seconds==86400,"Meal resets the 24-hour timer")
+	world.advance(3600)
+	expect(world.stock.berries==1 and s.food_seconds==82800,"Food drains linearly without consuming a second meal")
+	s.food_seconds=0
 	world.advance(Definitions.TICK)
-	expect(not s.starving and world.stock.parts == 0, "Any food-tagged good can satisfy the meal")
-	Definitions.GOODS.parts.tags = tags
-	world = WorldState.new()
-	world.stock.berries = 1.0
-	var first := person(world)
-	var second := person(world)
+	expect(world.stock.berries==0,"Next depleted meter consumes one meal")
+	s.food_seconds=0
 	world.advance(Definitions.TICK)
-	expect(first.starving != second.starving and world.stock.berries == 0, "Two settlers cannot consume the same final food unit")
-
+	expect(s.starving and s.health_components.food==0,"Missing meal causes starvation")
+	expect(is_equal_approx(s.walking_speed(),0.03),"Starvation halves empty movement")
+	s.carried_amount=1
+	expect(is_equal_approx(s.walking_speed(),0.02),"Starvation halves loaded movement")
+	world.stock.fish=1
+	world.advance(Definitions.TICK)
+	expect(not s.starving and world.stock.fish==0,"New food clears starvation")
+	var tags: Array=Definitions.GOODS.parts.tags
+	Definitions.GOODS.parts.tags=["food"]
+	world.stock.parts=1
+	s.food_seconds=0
+	world.advance(Definitions.TICK)
+	expect(world.stock.parts==0,"Any food-tagged good satisfies a meal")
+	Definitions.GOODS.parts.tags=tags
+	var second:=person(world,s.position+Vector3(1.1,0,0))
+	second.food_seconds=0
+	s.food_seconds=0
+	world.stock.berries=1
+	world.advance(Definitions.TICK*2)
+	expect(world.stock.berries==0 and s.starving!=second.starving,"Two settlers cannot consume the same final food")
 func _test_work() -> void:
 	var world := WorldState.new()
 	world.needs_enabled = false
 	var b := world.place_building("kiln", Vector2i(10, 10), 0)
-	var s := person(world, Definitions.tile_center(b.entrance_tile()))
+	var s := person(world, Definitions.tile_center(b.work_tiles()[0]))
 	world.assign(s, "Work", b.id)
 	s.starving = true
 	expect(s.working_speed == 0.5, "Starvation halves baseline work speed")
@@ -134,7 +133,7 @@ func _test_work() -> void:
 	world = WorldState.new()
 	world.needs_enabled = false
 	b = world.place_building("kiln", Vector2i(10, 10), 0)
-	s = person(world, Definitions.tile_center(b.entrance_tile()))
+	s = person(world, Definitions.tile_center(b.work_tiles()[0]))
 	world.assign(s, "Work", b.id)
 	world.advance_real_seconds(24, 1)
 	expect(world.stock.brick == 2 and b.batches == 1, "Eight game-hours of baseline work completes exactly one recipe cycle")
@@ -148,6 +147,8 @@ func _test_work() -> void:
 	s = person(world)
 	s.job = "wood"
 	s.resource_id = 0
+	s.work_tile=world.Access.resource_tiles(Vector2i(11,10))[0]
+	s.position=Definitions.tile_center(s.work_tile)
 	s.starving = true
 	world.advance(Definitions.GATHER_CYCLE_SECONDS)
 	expect(s.carried_amount == 0 and is_equal_approx(s.task_progress, Definitions.GATHER_CYCLE_SECONDS * 0.5), "Gathering also respects half work speed")
@@ -205,6 +206,9 @@ func _test_warmth() -> void:
 	expect(fire != null and Definitions.worker_slots("campfire") == 0, "Campfire is placeable without production worker slots")
 	var s := person(world, fire.world_position() + Vector3(5, 0, 0))
 	s.job = "Hold" # Remain stationary, without automatic rest-seeking.
+	s.food_seconds=1000000
+	s.water_seconds=1000000
+	s.sleep_seconds=1000000
 	expect(world.is_warm(s), "Campfire includes exactly five metres")
 	s.position.x += 0.01
 	expect(not world.is_warm(s), "Campfire excludes positions beyond five metres")
@@ -235,7 +239,7 @@ func _test_warmth() -> void:
 	expect(not world.is_warm(s), "Travelling to a building is not indoor time")
 	s.path.clear()
 	var kiln := world.place_building("kiln", Vector2i(40, 40), 0)
-	s.position = Definitions.tile_center(kiln.entrance_tile())
+	s.position = Definitions.tile_center(kiln.work_tiles()[0])
 	world.assign(s, "Work", kiln.id)
 	s.path.clear()
 	expect(world.is_warm(s), "Reached workplace counts as working or resting indoors")
@@ -247,13 +251,16 @@ func _test_warmth() -> void:
 	s.position = Definitions.tile_center(tent.entrance_tile())
 	s.last_eaten_day = world.day_index()
 	s.eating_until = 0
+	world.elapsed = floorf(world.elapsed / 86400.0) * 86400.0 + 12 * Definitions.SECONDS_PER_HOUR
 	world.advance(Definitions.TICK)
-	expect(s.job == "Rest" and s.resting_building_id == tent.id, "Idle settlers automatically choose a reachable shelter")
+	expect(s.job == "Idle" and s.auto_task in ["fire","tent"], "Idle settlers automatically choose warmth or tent priority")
 	world = WorldState.new()
 	fire = world.place_building("campfire", Vector2i(10, 10), 0)
 	tent = world.place_building("tent", Vector2i(30, 30), 0)
 	s = person(world, fire.world_position() + Vector3(5, 0, 0))
 	s.job = "Hold"
+	s.water_seconds=1000000
+	world.elapsed = 6 * Definitions.SECONDS_PER_HOUR
 	world.advance(6 * Definitions.SECONDS_PER_HOUR)
 	s.position = Definitions.tile_center(tent.entrance_tile())
 	world.assign_rest(s, tent)
@@ -273,7 +280,7 @@ func _test_persistence() -> void:
 	expect(restored != null, "Daily state loads")
 	if restored == null: return
 	var saved := restored.settlers[0]
-	expect(saved.eating and saved.last_eaten_day == 0 and saved.warmth_seconds == 3.5 * Definitions.SECONDS_PER_HOUR, "Meal interruption and warmth accumulation survive reload")
+	expect(saved.food_seconds==s.food_seconds and saved.warmth_seconds == 3.5 * Definitions.SECONDS_PER_HOUR, "Food timer and warmth accumulation survive reload")
 	expect(saved.health_components.disease == 0.4, "All health components persist")
 	expect(restored.ground_goods.size() == 1 and restored.ground_goods[0].good == "water" and restored.ground_goods[0].cell == Vector2i(12, 13), "Ground goods persist")
 	expect(restored.get_cell(Vector2i(12, 13)).ground_goods == [0], "Cell lookup derives its ground piles")

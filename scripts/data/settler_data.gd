@@ -2,7 +2,30 @@ class_name SettlerData
 extends Resource
 ## Authoritative person record. Rendering nodes never own simulation state.
 
-const EMPTY_SPEED: float = 0.3
+const EMPTY_SPEED: float = 0.06
+const CARRY_SPEED: float = 0.04
+var manual_wait: bool = false
+var work_tile:=Vector2i(-1,-1)
+var inside_building: int=-1
+var hold_seconds: float=0
+var hold_arrived: bool=false
+var hold_target:=Vector2i.ZERO
+var loose_target: int = -1
+var auto_task: String = ""
+var avoidance_retry: float = 0.0 # Transient local path-planning cooldown.
+var food_seconds: float = 86400.0
+var sleep_seconds: float = 86400.0
+var water_seconds: float = 21600.0
+var water_capacity: float = 21600.0
+var fear: float = 0.0
+var basic_tool: bool = false
+var bottle: String = "" # Empty, bottles, or bottled_water; independent of cargo.
+var need_task: String = ""
+var water_source: Dictionary = {}
+var need_target: Vector2i = Vector2i.ZERO
+var sleep_progress: float = 0.0
+var scheduled_wake_at: float = -1.0
+var suspended_task: Dictionary = {}
 var recovery_goods: Array[String] = [] # Derived from settlement research.
 
 @export var id: int = 0
@@ -53,10 +76,11 @@ func health_target() -> float:
 	return -10.0 + 20.0 * total / 6.0
 
 func walking_speed() -> float:
-	return EMPTY_SPEED * (0.5 if starving else 1.0)
+	return (CARRY_SPEED if carried_amount > 0 else EMPTY_SPEED) * (0.5 if starving else 1.0)
 
 func carry_capacity(good: String) -> int:
-	if good in recovery_goods and good in ["coal", "clay"]: return 3
+	if good in recovery_goods and good in ["coal", "clay", "scrap", "broken_glass"]: return 3
+	if good in ["broken_tools","basic_tools","bottles","bottled_water"]: return 3
 	if good in ["wood", "water", "wild_game"]: return 3
 	if Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags")): return 3
 	return 0
@@ -96,7 +120,12 @@ func record_work(start: float, end: float) -> void:
 
 func to_dict() -> Dictionary:
 	return {"id": id, "name": display_name, "position": [position.x, position.y, position.z],
+		"water_source":water_source,
+		"scheduled_wake_at":scheduled_wake_at,
+		"work_tile":[work_tile.x,work_tile.y],"inside_building":inside_building,"hold_seconds":hold_seconds,"hold_arrived":hold_arrived,"hold_target":[hold_target.x,hold_target.y],
+		"food_seconds":food_seconds,"sleep_seconds":sleep_seconds,"water_seconds":water_seconds,"water_capacity":water_capacity,"fear":0.0,"basic_tool":basic_tool,"bottle":bottle,"need_task":need_task,"need_target":[need_target.x,need_target.y],"sleep_progress":sleep_progress,"suspended_task":suspended_task,
 		"happiness": happiness, "health": health, "good": carried_good, "amount": carried_amount,
+		"manual_wait": manual_wait, "loose_target": loose_target, "auto_task": auto_task,
 		"food": food_access, "water": hot_water_access, "entertainment": entertainment_access,
 		"workplace": workplace_id, "job": job, "preferred_resource_id": preferred_resource_id, "work_history": work_history,
 		"skills": skills, "remembered_recipes": remembered_recipes, "loyalty": loyalty, "stability": stability, "home_cell": [home_cell.x, home_cell.y],
@@ -122,6 +151,28 @@ static func from_dict(source: Variant) -> SettlerData:
 	s.entertainment_access = clampf(float(d.entertainment), 0, 1)
 	s.workplace_id = int(d.workplace)
 	s.job = str(d.job)
+	s.manual_wait = d.get("manual_wait") == true
+	s.work_tile=DataSchema.vector2i_value(d.get("work_tile"),Vector2i(-1,-1))
+	s.inside_building=int(DataSchema.number(d.get("inside_building"),-1))
+	s.hold_seconds=clampf(DataSchema.number(d.get("hold_seconds")),0,21600)
+	s.hold_arrived=d.get("hold_arrived")==true
+	s.hold_target=DataSchema.vector2i_value(d.get("hold_target"))
+	s.loose_target = int(DataSchema.number(d.get("loose_target"), -1))
+	s.auto_task = DataSchema.string_value(d.get("auto_task"))
+	s.food_seconds=clampf(DataSchema.number(d.get("food_seconds"),86400),0,86400)
+	s.sleep_seconds=clampf(DataSchema.number(d.get("sleep_seconds"),86400),0,86400)
+	s.water_capacity=86400.0 if DataSchema.number(d.get("water_capacity"),21600)>21600 else 21600.0
+	s.water_seconds=clampf(DataSchema.number(d.get("water_seconds"),s.water_capacity),0,s.water_capacity)
+	s.basic_tool=d.get("basic_tool")==true
+	s.bottle=DataSchema.string_value(d.get("bottle"))
+	if s.bottle not in ["bottles","bottled_water"]: s.bottle=""
+	s.need_task=DataSchema.string_value(d.get("need_task"))
+	s.water_source=DataSchema.dictionary(d.get("water_source"))
+	if s.need_task not in ["food","water","sleep","tool","provision"]: s.need_task=""
+	s.need_target=DataSchema.vector2i_value(d.get("need_target"))
+	s.sleep_progress=maxf(0,DataSchema.number(d.get("sleep_progress")))
+	s.scheduled_wake_at=DataSchema.number(d.get("scheduled_wake_at"),-1.0)
+	s.suspended_task=DataSchema.dictionary(d.get("suspended_task"))
 	s.preferred_resource_id = int(d.get("preferred_resource_id", -1))
 	s.work_history = []
 	for entry in DataSchema.array(d.get("work_history")):
