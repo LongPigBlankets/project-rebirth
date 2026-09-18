@@ -2,12 +2,12 @@
   "_comment": "Single source for colours, materials, technology-level rules, port classes and legibility thresholds. Read by tools/blender/tokens.py (candidate kit, review renders), tools/validate_specs.py and scripts/style_tokens.gd. Material colours are linear RGB; port colours are sRGB hex. Seeded 2026-09-18 from the values then in code, so loading it changes nothing visually. See docs/asset-roadmap/11-tooling-order.md.",
   "version": 1,
   "industries": {
-    "metallurgy":    {"name": "Metallurgy", "paint_multiplier": [0.65, 0.72, 0.84], "luminance_band": [0.3, 0.4], "hue": "muted blue"},
-    "manufacturing": {"name": "Manufacturing", "paint_multiplier": [2.0, 0.95, 0.3], "previous_multiplier": [0.96, 0.44, 0.46], "luminance_band": [0.55, 0.65], "hue": "orange (trial; burgundy before)"},
-    "chemistry":     {"name": "Chemistry", "paint_multiplier": [0.88, 0.61, 0.68], "luminance_band": [0.42, 0.52], "hue": "plum"},
-    "power":         {"name": "Power", "paint_multiplier": [1.28, 0.28, 0.22], "previous_multiplier": [1.47, 1.05, 0.42], "luminance_band": [0.2, 0.28], "hue": "dark red (trial; mustard before)"},
-    "agriculture":   {"name": "Agriculture", "paint_multiplier": [0.7, 0.86, 0.55], "luminance_band": [0.45, 0.55], "hue": "leaf green", "status": "proposed"},
-    "civic":         {"name": "Civic / housing", "paint_multiplier": [0.92, 0.9, 0.82], "luminance_band": [0.5, 0.6], "hue": "limewash", "status": "proposed"}
+    "metallurgy":    {"name": "Metallurgy", "paint_multiplier": [0.65, 0.72, 0.84], "luminance_band": [0.3, 0.4], "hue_window_deg": [195, 255], "hue": "muted blue"},
+    "manufacturing": {"name": "Manufacturing", "paint_multiplier": [2.0, 0.95, 0.3], "previous_multiplier": [0.96, 0.44, 0.46], "luminance_band": [0.55, 0.65], "hue_window_deg": [10, 50], "hue": "orange (trial; burgundy before)"},
+    "chemistry":     {"name": "Chemistry", "paint_multiplier": [0.88, 0.61, 0.68], "luminance_band": [0.42, 0.52], "hue_window_deg": [300, 350], "hue": "plum"},
+    "power":         {"name": "Power", "paint_multiplier": [1.28, 0.28, 0.22], "previous_multiplier": [1.47, 1.05, 0.42], "luminance_band": [0.2, 0.28], "hue_window_deg": [340, 20], "hue": "dark red (trial; mustard before)"},
+    "agriculture":   {"name": "Agriculture", "paint_multiplier": [0.7, 0.86, 0.55], "luminance_band": [0.45, 0.55], "hue_window_deg": [70, 140], "hue": "leaf green", "status": "proposed"},
+    "civic":         {"name": "Civic / housing", "paint_multiplier": [0.92, 0.9, 0.82], "luminance_band": [0.5, 0.6], "hue_window_deg": [35, 70], "hue": "limewash", "status": "proposed"}
   },
   "default_industry": "metallurgy",
   "tech_levels": {
@@ -88,5 +88,5 @@
   },
   "port_fitting": {"band_width_m": 0.06, "spigot_m": 0.12, "socket_depth_m": 0.08, "chevron_m": 0.16, "clearance_depth_m": 0.5},
   "height_classes": {"low": 4.5, "high": 8.0},
-  "legibility": {"body_luminance_band_srgb": [0.15, 0.55], "ground_contrast_min": 0.1, "industry_pairwise_delta_e_min": 25, "industry_pairwise_luminance_min": 0.08, "lineup_pairwise_delta_e_min": 12, "safety_yellow_vs_manufacturing_luminance_min": 0.15, "accent_pixels_strategy_min": {"3": 0.02, "4": 0.03, "5": 0.03}, "industry_hue_pixels_strategy_min": 0.04, "silhouette_xor_min_adjacent_rungs": 0.2, "emissive_only_above_luminance": 0.8, "cvd_simulations": ["deuteranopia"]}
+  "legibility": {"body_luminance_band_srgb": [0.15, 0.55], "ground_contrast_min": 0.1, "industry_pairwise_delta_e_min": 25, "industry_pairwise_luminance_min": 0.08, "lineup_pairwise_delta_e_min": 12, "safety_yellow_vs_manufacturing_luminance_min": 0.15, "accent_pixels_strategy_min": {"3": 0.02, "4": 0.03, "5": 0.03}, "industry_hue_pixels_strategy_min": 0.04, "silhouette_xor_min_adjacent_rungs": 0.2, "hero_growth_min": 0.25, "hue_min_saturation": 0.2, "hue_min_value": 0.12, "emissive_only_above_luminance": 0.8, "cvd_simulations": ["deuteranopia"]}
 }

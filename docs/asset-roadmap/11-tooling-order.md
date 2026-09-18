@@ -59,7 +59,7 @@ Effort: S = under a day of agent work, M = one to three days, L = more. "Fails" 
 
 ## 11.6 Status (2026-09-18)
 
-Steps 1–6 are in the tree; the burner ladder is the proof family and is strict.
+Steps 1–7 are in the tree; the burner ladder is the proof family and is strict.
 
 | Step | State | Where |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ Steps 1–6 are in the tree; the burner ladder is the proof family and is strict
 | 4 `port_fitting()` | done | `candidate_kit.py` (`port_fitting`, `port_back`, `fitting_depth`, `_check_fittings`), `port_fittings` block in the metrics |
 | 5 Coverage | done | `review_render.py --coverage`, run by `asset-build`; `coverage` block in the metrics |
 | 6 Game-side consumers | done except Assembly | `building_finish.gd` and `industrial_view.gd` read the tokens, 23 catalog rows carry `industry`, `candidate_asset_test.gd` repeats the style checks. Assembly still bakes its paint in `shop_builder.py` |
-| 7 Ladder and legibility checks | not started | |
+| 7 Ladder and legibility checks | done | `tests/ladder_test.gd`, `tests/legibility_test.gd`, building masks in `tests/asset_preview_capture.gd`, `tools/asset-preview --ladder` |
 | 8 `asset-promote` | not started | |
 
 What differs from the plan above, and why:
@@ -96,3 +96,20 @@ Every candidate builds. The four burners are clean; the other 37 list what their
 | Material outside its TL | 5 | glass at TL4, stack-light beacons and a computer at TL3, brass at TL5 |
 | Literal colours | 5 materials | `steam_engine_builder.py` redefines brass; `hydro_builder.py` makes `Power_Lamp` with `mat()` |
 | Over budget with fittings | 2 LODs | disappears when the old collars go |
+
+### First ladder and legibility readings (burner ladder, game captures, balanced look, 09:00)
+
+`tools/asset-preview burner_g1 --ladder --staging … --also burner_g2=… --also burner_g3=… --also burner_g4=…` passes: candidate test 570 checks, legibility 9, ladder 24.
+
+| Rung | Body luminance (strategy) | Ground | Gap (min 0.10) | Metallurgy-hue pixels | Silhouette change from the rung below |
+| --- | --- | --- | --- | --- | --- |
+| G1 | 0.23 | 0.30 | 0.07 | 0 % (brick, no paint) | — |
+| G2 | 0.26 | 0.30 | 0.04 | 47 % | 47 % |
+| G3 | 0.29 | 0.29 | 0.01 | 38 % | 43 % |
+| G4 | 0.41 | 0.30 | 0.11 | 25 % | 44 % |
+
+- G1–G3 sit within 0.10 of the meadow's luminance, which is the "dark cluster on green" of document 03 in numbers. Legibility thresholds are proposals, so they warn unless a family file sets `"legibility_enforcement": "strict"`; burners do not.
+- Mean-colour difference inside the ladder is below the ΔE 12 target for G1/G3 (9.8) and G2/G3 (9.4).
+- The three-cue rule: G1→G2 and G2→G3 change era and accent count; G3→G4 changes only the era (hero height 3.78 → 3.51 m, four accents on both). No burner step grows the hero by 25 %; G1 is the tallest rung because of its brick stack.
+- Display names do not follow `<Ladder> G<n> · <Type name>` yet (warning).
+- Industry paints on the shell map (normal / deuteranopia ΔE, luminance gap): metallurgy–chemistry 7.3 / 4.8 / 0.01 is far under the 25 and 0.08 targets; chemistry–power 23.9 / 18.7; manufacturing–power 26.7 / 19.8. Manufacturing measures 0.40 luminance against its 0.55–0.65 band and chemistry 0.32 against 0.42–0.52. This is the measurement document 03 section 3.4 asks for before the paint trials are decided.

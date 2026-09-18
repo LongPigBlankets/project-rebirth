@@ -25,6 +25,25 @@ func capture(path:String) -> void:
 	for i in range(8): await process_frame
 	RenderingServer.force_draw(false)
 	root.get_texture().get_image().save_png(path)
+## Building-only mask for the legibility and ladder tests: the same camera with every surface of the building
+## swapped for unshaded magenta, which nothing else on the map comes near. Comparing a shown and a hidden frame
+## does not work here, because the swaying grass differs between any two frames. White on black, beside the capture.
+func capture_mask(path:String,visual:Node3D) -> void:
+	var flat:=StandardMaterial3D.new()
+	flat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; flat.albedo_color=Color(1,0,1); flat.disable_fog=true
+	var meshes:=visual.find_children("*","GeometryInstance3D",true,false)
+	var overrides:=[]
+	for mesh in meshes: overrides.append(mesh.material_override); mesh.material_override=flat
+	for i in range(4): await process_frame
+	RenderingServer.force_draw(false)
+	var shown:=root.get_texture().get_image()
+	for i in range(meshes.size()): meshes[i].material_override=overrides[i]
+	var mask:=Image.create(shown.get_width(),shown.get_height(),false,Image.FORMAT_L8)
+	for y in range(shown.get_height()):
+		for x in range(shown.get_width()):
+			var c:=shown.get_pixel(x,y)
+			if c.r>.55 and c.b>.55 and c.g<minf(c.r,c.b)*.6: mask.set_pixel(x,y,Color.WHITE)
+	mask.save_png(path)
 func find_site(kind:String,turn_choices:Array=[0,1,2,3],anchors:Array=[]) -> Dictionary:
 	# Water wheels need the river bank; everything else searches the cleared meadow.
 	if anchors.is_empty(): anchors=[Vector2i(28,35)] if kind=="water_wheel" else [Vector2i(38,34),Vector2i(42,42),Vector2i(34,44)]
@@ -207,6 +226,7 @@ func run() -> void:
 		for view in views(proxy):
 			app.camera_target=proxy.world_position()+Vector3(0,1.0,0); app.yaw=view[1]; app.tilt=view[2]; app.distance=view[3]; app._update_camera()
 			await capture("%s%s-%s.png"%[out,candidate.id,view[0]])
+			if view[0]!="ne": await capture_mask("%s%s-%s-mask.png"%[out,candidate.id,view[0]],app.view.building_nodes[proxy.id].get_node("Candidate_"+str(candidate.id)))
 		# Lineup: the existing buildings this candidate sits beside in play, placed relative to its tile.
 		var neighbours:Array=[]
 		var dressed:Array=[]

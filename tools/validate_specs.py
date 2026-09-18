@@ -157,8 +157,9 @@ def check_family(report, path, family, tokens, project, ladder_ids, only=None):
         report.error(scope, 'unknown factory %r' % family['factory'])
     if not Path(project, 'tools/blender', family['builder']).is_file():
         report.error(scope, 'builder tools/blender/%s does not exist' % family['builder'])
-    if family.get('style_enforcement', 'report') not in STYLE_ENFORCEMENT:
-        report.error(scope, 'style_enforcement must be one of ' + ', '.join(STYLE_ENFORCEMENT))
+    for flag in ('style_enforcement', 'legibility_enforcement'):
+        if family.get(flag, 'report') not in STYLE_ENFORCEMENT:
+            report.error(scope, flag + ' must be one of ' + ', '.join(STYLE_ENFORCEMENT))
     for entry in family['candidates']:
         if only is None or entry.get('id') in only:
             check_candidate(report, entry, family, tokens, ladder_ids)
