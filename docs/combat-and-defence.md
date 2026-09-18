@@ -50,8 +50,8 @@ Building footprints block attack lines; terrain-height line-of-sight is not yet
 modelled. Enemies use the existing terrain navigation and collision avoidance,
 and attack buildings if settlers are sheltered or unreachable.
 
-Enemy sighting switches fast-forward to **0.5×** (a paused game stays paused).
-At 0.5× an in-game hour takes six real seconds. Day/night lighting works at this
+Enemy sighting switches fast-forward to **1×**, the slowest level (a paused game stays
+paused). At 1× an in-game hour takes six real seconds. Day/night lighting works at this
 speed. Combat is resolved in fixed two-game-second steps while enemies exist;
 the cheaper normal simulation cadence remains in use otherwise.
 

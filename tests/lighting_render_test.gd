@@ -35,10 +35,11 @@ func run() -> void:
 	app.speed=0
 	var w:WorldState=app.simulation._world
 	w.needs_enabled=false
-	var shop:=w.place_building("workshop",Vector2i(54,42),0)
-	var tent:=w.place_building("tent",Vector2i(54,49),0)
-	var kiln:=w.place_building("kiln",Vector2i(61,53),0)
-	var fire:=w.place_building("campfire",Vector2i(48,54),0)
+	var shop:=w.place_building("workshop",Vector2i(54,42),0,true)
+	var tent:=w.place_building("tent",Vector2i(54,49),0,true)
+	var kiln:=w.place_building("kiln",Vector2i(61,53),0,true)
+	var fire:=w.place_building("campfire",Vector2i(48,54),0,true)
+	# Completed scenario fixtures: this test is about lighting, not construction payments.
 	expect(tent!=null and shop!=null and kiln!=null and fire!=null,"Lighting fixture buildings placed")
 	if tent==null or shop==null or kiln==null or fire==null:
 		quit(1)
@@ -55,10 +56,24 @@ func run() -> void:
 	app.tilt=0.85
 	app._update_camera()
 	app.ui.hide()
-	for hour in [0,5.99,6,6.01,12,17.99,18,23.99]:
+	for hour in [0,4.99,5,5.01,6,12,18,18.99,19,23.99]:
 		light(hour)
-		expect((app.view.sunlight.light_energy>0)==(hour>6 and hour<18),"Sunlit interval remains 06:00 to 18:00")
-	app.view.update_lighting(10)
+		expect((app.view.sunlight.light_energy>0)==(hour>5 and hour<19),"Sunlit interval is 05:00 to 19:00")
+	# Dawn runs 05:00-06:00 and dusk 18:00-19:00: each starts on the hour and is complete an hour later.
+	var Controller=app.view.lighting.get_script()
+	expect(Controller.day_weight(5.0)==0.0 and Controller.day_weight(6.0)==1.0,"Dawn starts at 05:00 and is complete at 06:00")
+	expect(Controller.day_weight(18.0)==1.0 and Controller.day_weight(19.0)==0.0,"Dusk starts at 18:00 and is complete at 19:00")
+	expect(Controller.day_weight(5.5)>0.0 and Controller.day_weight(5.5)<1.0 and Controller.day_weight(18.5)>0.0 and Controller.day_weight(18.5)<1.0,"Both transitions are gradual")
+	light(12); var noon:Color=app.view.sunlight.light_color
+	light(5.6); var dawn:Color=app.view.sunlight.light_color
+	light(18.45); var dusk:Color=app.view.sunlight.light_color
+	expect(dawn.g/dawn.r<noon.g/noon.r and dawn.b/dawn.r<noon.b/noon.r,"Dawn sunlight is a little redder than noon")
+	expect(dusk.g/dusk.r<dawn.g/dawn.r and dusk.b/dusk.r<dawn.b/dawn.r,"Dusk sunlight is redder than dawn")
+	light(18.45); var dusk_sky:Color=app.view.lighting.sky_material.sky_horizon_color
+	light(5.6); var dawn_sky:Color=app.view.lighting.sky_material.sky_horizon_color
+	expect(dusk_sky.b/dusk_sky.r<dawn_sky.b/dawn_sky.r,"The dusk horizon is redder than the dawn horizon")
+	light(19); expect(app.view.lighting.moon.visible and app.view.lighting.night_weight==1.0,"Night is complete at 19:00")
+	app.view.update_lighting(5)
 	expect(is_equal_approx(app.view.daylight,1.0),"High speeds keep stable noon")
 	light(17)
 	var frozen:Vector3=app.view.sunlight.rotation_degrees

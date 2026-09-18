@@ -1,5 +1,5 @@
 extends RefCounted
-## Small, swept steps and deterministic side-stepping prevent tunnelling at 10x.
+## Small, swept steps and deterministic side-stepping prevent tunnelling at the top speed.
 const SEPARATION := 1.0 # Covers the cuboid settlers' shoulders and hands.
 const LOOKAHEAD_SECONDS:=2.0 # Same horizon as the largest swept movement step.
 const SAFETY_MARGIN:=0.25

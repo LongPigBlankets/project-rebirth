@@ -47,7 +47,7 @@ func run() -> void:
 	var panel:=ColorRect.new(); panel.color=Color(0.025,0.035,0.03,0.91); panel.size=Vector2(1920,82); overlay.add_child(panel)
 	var caption:=Label.new(); caption.position=Vector2(28,12); caption.add_theme_font_size_override("font_size",24); panel.add_child(caption)
 	var detail:=Label.new(); detail.position=Vector2(28,45); detail.add_theme_font_size_override("font_size",17); panel.add_child(detail)
-	var details:PackedStringArray=["Existing ACES lighting · existing greens", "AgX colour response only · unchanged sun, sky and greens", "AgX · sun −14% · sky fill +12% · greens 18% less saturated", "AgX · sun −28% · sky fill +22% · greens 32% less saturated"]
+	var details:PackedStringArray=["Existing ACES lighting · existing greens", "AgX colour response only · unchanged sun, sky and greens", "AgX · sun −14% · sky fill +12% · greens 18% less saturated", "AgX · sun −28% · sky fill +22% · greens 32% less saturated", "AgX · overgrown grade by day · moonlit grade by night · stepped dusk cubes"]
 	for index in range(Looks.IDS.size()):
 		var id:String=Looks.IDS[index]
 		select_look(id)
@@ -96,16 +96,35 @@ func run() -> void:
 		var baseline:=sample()
 		for id in Looks.IDS:
 			app.view.lighting.set_look(id)
-			expect((app.view.sunlight.light_energy>0)==(hour>6 and hour<18),"Sun schedule unchanged")
+			expect((app.view.sunlight.light_energy>0)==(hour>5 and hour<19),"Sun schedule is the same under every look")
 		app.view.lighting.set_look("baseline")
 		expect(sample()==baseline,"Baseline restores at every time of day")
 	expect(Looks.validated("unknown")=="baseline","Unknown preferences fall back safely")
+	# The day-and-night look: overgrown cube by day, moonlight cube by night, stepped cubes across dusk, boosted fires at night.
+	app.view.lighting.set_look("overgrown")
+	var env:Environment=app.view.environment_settings
+	app.view.lighting.last_hour=-1; app.view.lighting.update(12.0,1)
+	var day_cube=env.adjustment_color_correction
+	expect(env.adjustment_enabled and day_cube is Texture3D and env.glow_enabled,"Day grade applies a 3D colour cube and glow")
+	expect(is_equal_approx(app.view.lighting.hearth_boost,1.2) and is_equal_approx(app.view.lighting.emissive_boost,1.0),"Day keeps fires near their authored strength")
+	var day_exposure:float=env.tonemap_exposure
+	app.view.lighting.last_hour=-1; app.view.lighting.update(18.5,1)
+	expect(env.adjustment_color_correction!=day_cube,"Dusk steps through an intermediate cube")
+	var dusk_cube=env.adjustment_color_correction
+	app.view.lighting.last_hour=-1; app.view.lighting.update(23.0,1)
+	expect(env.adjustment_color_correction is Texture3D and env.adjustment_color_correction!=day_cube and env.adjustment_color_correction!=dusk_cube,"Night uses its own cube")
+	expect(is_equal_approx(app.view.lighting.hearth_boost,2.6) and is_equal_approx(app.view.lighting.hearth_range,1.8) and is_equal_approx(app.view.lighting.emissive_boost,2.4),"Night boosts hearths and emissives")
+	expect(is_equal_approx(app.view.lighting.terrain_saturation,0.84),"Night desaturates the terrain")
+	app.view.lighting.set_look("baseline")
+	app.view.lighting.last_hour=-1; app.view.lighting.update(23.0,1)
+	expect(not env.adjustment_enabled and env.adjustment_color_correction==null and not env.glow_enabled and is_equal_approx(app.view.lighting.hearth_boost,1.0),"Returning to baseline removes the cube, glow and boosts")
+	expect(day_exposure>0,"Exposure sampled")
 	# Inspect the actual menu at normal resolution as well.
 	app.ui.show(); overlay.hide(); app.game_menu.show(); app.game_menu.open_settings()
 	for i in range(4): await process_frame
 	RenderingServer.force_draw(false)
 	if DisplayServer.get_name()!="headless": root.get_texture().get_image().save_png(output+"/settings.png")
-	if captures.size()==4:
+	if captures.size()>=4:
 		var sheet:=Image.create(1920,1080,false,Image.FORMAT_RGBA8)
 		for i in range(4):
 			var tile:=captures[i].duplicate() as Image; tile.convert(Image.FORMAT_RGBA8); tile.resize(960,540,Image.INTERPOLATE_LANCZOS)

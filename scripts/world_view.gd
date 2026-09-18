@@ -14,6 +14,8 @@ var buildings_root: Node3D
 var sunlight: DirectionalLight3D
 var environment_settings: Environment
 var daylight: float = 1.0
+var emissive_materials: Dictionary = {} # material instance id -> [material, authored emission strength]
+var applied_emissive_boost: float = -1.0
 var lighting=preload("res://scripts/lighting_controller.gd").new()
 var selected_access_building:int=-1
 const MapLayer = preload("res://scenes/map_layer.tscn")
@@ -275,6 +277,29 @@ func _settler_rig(node: Node3D, color: Color) -> void:
 
 func update_lighting(speed: float) -> void:
 	daylight=lighting.update(state.hour_of_day(),speed)
+	_apply_look_response()
+
+## The lighting look's responses that live on scene nodes rather than in the environment:
+## terrain saturation and the night boost of emissive materials (hearths are scaled in update_people).
+func _apply_look_response() -> void:
+	var terrain=map_layer.get_node_or_null("Terrain") if map_layer!=null else null
+	if terrain!=null:
+		for label in ["Ground","MeadowTufts"]:
+			var layer=terrain.get_node_or_null(label)
+			if layer!=null and layer.material_override!=null: layer.material_override.set_shader_parameter("look_saturation",lighting.terrain_saturation)
+	if is_equal_approx(applied_emissive_boost,lighting.emissive_boost): return
+	applied_emissive_boost=lighting.emissive_boost
+	for key in emissive_materials: emissive_materials[key][0].emission_energy_multiplier=emissive_materials[key][1]*applied_emissive_boost
+
+func _collect_emissives(node:Node) -> void:
+	if node is MeshInstance3D and node.mesh!=null:
+		for i in range(node.mesh.get_surface_count()):
+			var material=node.get_active_material(i)
+			if material is BaseMaterial3D and material.emission_enabled and not emissive_materials.has(material.get_instance_id()):
+				# Factory materials are shared and cached, so the authored strength is recorded once.
+				emissive_materials[material.get_instance_id()]=[material,material.emission_energy_multiplier]
+				applied_emissive_boost=-1.0
+	for child in node.get_children(): _collect_emissives(child)
 
 func _resource_visual(r: Dictionary) -> Node3D:
 	var node = Node3D.new()
@@ -445,6 +470,7 @@ func refresh_buildings() -> void:
 			meter.name="RecipeProgressBar"
 			meter.position.y=4.1
 			node.add_child(meter)
+	_collect_emissives(buildings_root)
 
 func update_people() -> void:
 	for b in state.buildings:
@@ -554,15 +580,16 @@ func update_people() -> void:
 				ventilation.sync_drive(crank.rotation.x)
 		if building_nodes.has(b.id) and building_nodes[b.id].has_meta("hearth"):
 			var hearth:OmniLight3D=building_nodes[b.id].get_meta("hearth")
-			hearth.light_energy=0.85 if state.usable_building(b) and b.status.begins_with("Producing") else 0.0
+			hearth.light_energy=0.85*lighting.hearth_boost if state.usable_building(b) and b.status.begins_with("Producing") else 0.0
+			hearth.omni_range=3.5*lighting.hearth_range
 		if building_nodes.has(b.id) and building_nodes[b.id].has_node("RecipeProgressBar"):
 			building_nodes[b.id].get_node("RecipeProgressBar").update_progress(state.recipe_progress(b),get_viewport().get_camera_3d())
 		if building_nodes.has(b.id) and building_nodes[b.id].has_node("StaffLabel"):
 			var staff=state.staff_counts(b)
 			building_nodes[b.id].get_node("StaffLabel").text=("%d builders (%d working) · %.0f%%"%[staff.x,staff.y,state.recipe_progress(b)*100]) if b.under_construction else "%d assigned (%d working)"%[staff.x,staff.y]
-		if b.kind == "campfire" and building_nodes.has(b.id):
-			var campfire=building_nodes[b.id].get_meta("campfire_model",null)
-			if campfire!=null: campfire.set_burning(state.usable_building(b))
+		# A campfire still under construction has no model yet; get_meta() logs an error for a missing key even with a null default.
+		if b.kind == "campfire" and building_nodes.has(b.id) and building_nodes[b.id].has_meta("campfire_model"):
+			building_nodes[b.id].get_meta("campfire_model").set_burning(state.usable_building(b))
 
 func _animate_settler(node: Node3D, s) -> void:
 	var waist: Node3D = node.get_node("Waist")

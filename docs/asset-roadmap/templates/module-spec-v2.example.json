@@ -1,0 +1,115 @@
+{
+  "_comment": "Proposed candidate spec v2 for tools/candidates/<family>.json. New fields versus the current schema: ladder, grade, industry (renamed from category), tall_element, animation, variants (linear classes), vehicle (vehicles). Existing fields keep their meaning. On promotion the same block (minus budget/lineup/stand_in) is copied into data/catalog/buildings.json.",
+  "family": "process_chambers",
+  "builder": "process_chamber_family_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/steelworks",
+  "source_dir": "art_source/steelworks",
+  "candidates": [
+    {
+      "id": "process_chamber_g2",
+      "name": "Process Chamber G2 · Tilting open hearth",
+      "ladder": "process_chamber",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "metallurgy",
+      "footprint": [5, 5],
+      "height_max": 7.0,
+      "tall_element": "stack",
+      "budget": {"near": 18000, "medium": 9000, "far": 5000, "surfaces": 16},
+      "ports": [
+        {"id": "iron", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8},
+        {"id": "heat", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05},
+        {"id": "carbon", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2},
+        {"id": "air", "offset": [4, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+        {"id": "molten", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "molten_steel", "height": 0.8}
+      ],
+      "moving_groups": ["Tilt", "PourStream", "ChargeGate"],
+      "animation": {
+        "driver": "recipe_progress",
+        "phases": 16,
+        "rest_pose": "P00",
+        "keys": [
+          {"phase": 0, "name": "upright, charge gate open", "groups": {"Tilt": {"rot_deg": [0, 0, 0]}, "ChargeGate": {"pos": [0, 0.9, 0]}}},
+          {"phase": 2, "name": "charge lowered", "groups": {"ChargeGate": {"pos": [0, 0, 0]}}},
+          {"phase": 3, "name": "melting", "groups": {}, "effects": ["HotBath"]},
+          {"phase": 8, "name": "sample", "groups": {"Tilt": {"rot_deg": [0, 0, -6]}}},
+          {"phase": 9, "name": "back upright", "groups": {"Tilt": {"rot_deg": [0, 0, 0]}}},
+          {"phase": 11, "name": "tilt to tap", "groups": {"Tilt": {"rot_deg": [0, 0, 20]}}},
+          {"phase": 12, "name": "pour", "groups": {"Tilt": {"rot_deg": [0, 0, 20]}}, "effects": ["PourStream"]},
+          {"phase": 14, "name": "return", "groups": {"Tilt": {"rot_deg": [0, 0, 0]}}},
+          {"phase": 15, "name": "gate opens for next charge", "groups": {"ChargeGate": {"pos": [0, 0.9, 0]}}}
+        ],
+        "loops": [],
+        "effects": [
+          {"node": "PourStream", "kind": "visible"},
+          {"node": "HotBath", "kind": "emissive", "from_phase": 3, "to_phase": 13, "energy": 0.8}
+        ],
+        "states": {"idle": "P00", "blocked": "hold", "disabled": "P00", "construction": "reveal"},
+        "fast_forward": {"above_speed": 5, "mode": "busy_loop"}
+      },
+      "lineup": [
+        {"candidate": "burner_g2", "offset": [-3, 1], "turns": 0},
+        {"kind": "casting_mould", "offset": [1, 5], "turns": 0}
+      ],
+      "notes": "Drop-in rung of the installed process_chamber. Square heat inlet from G2 up."
+    }
+  ],
+  "_linear_example": {
+    "family": "linear",
+    "builder": "linear_builder.py",
+    "factory": "line",
+    "candidates": [
+      {
+        "id": "pipe",
+        "name": "Pipe G1",
+        "ladder": "pipe",
+        "grade": 1,
+        "tech_level": 2,
+        "industry": "power",
+        "class": "pipe",
+        "footprint": [1, 1],
+        "line": true,
+        "profile": {"radius": 0.084, "wall": 0.006, "material": "Shared_Iron", "supports": "brick_pier", "support_spacing": 2.0},
+        "heights": [0.45, 1.05, 3.08],
+        "variants": ["straight", "corner", "tee", "cross", "end", "riser", "crossing", "adapter"],
+        "capacity_per_hour": 12,
+        "loss_per_piece": {"hot_water": 0.01, "steam": 0.02},
+        "budget": {"near": 1200, "medium": 600, "far": 200, "surfaces": 3},
+        "animation": {"driver": "none"}
+      }
+    ]
+  },
+  "_vehicle_example": {
+    "family": "vehicles",
+    "builder": "vehicle_builder.py",
+    "factory": "vehicle",
+    "candidates": [
+      {
+        "id": "motorised_cart",
+        "name": "Motorised Cart G1",
+        "ladder": "cart",
+        "grade": 1,
+        "tech_level": 2,
+        "industry": "civic",
+        "vehicle": {
+          "envelope_m": [2.4, 1.6, 1.4],
+          "wheel_radius": 0.32,
+          "wheelbase": 1.6,
+          "forward_axis": "+z",
+          "lod_ranges": [30, 75]
+        },
+        "moving_groups": ["Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR", "Body"],
+        "variants": ["Cargo_empty", "Cargo_partial", "Cargo_full", "Wreck"],
+        "powertrain_props": {"ICE": ["Exhaust_stub"], "electric": ["Battery_box"]},
+        "budget": {"near": 4000, "medium": 1800, "far": 600, "surfaces": 6},
+        "animation": {
+          "driver": "distance",
+          "loops": [{"group": "Wheel_FL", "axis": "x", "per_metre": true}, {"group": "Wheel_FR", "axis": "x", "per_metre": true}, {"group": "Wheel_RL", "axis": "x", "per_metre": true}, {"group": "Wheel_RR", "axis": "x", "per_metre": true}],
+          "states": {"idle": "Cargo_*", "wreck": "Wreck"}
+        }
+      }
+    ]
+  }
+}

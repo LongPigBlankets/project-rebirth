@@ -22,12 +22,12 @@ func run() -> void:
 	await process_frame
 	var w: WorldState=app.simulation._world
 	w.needs_enabled=false
-	for hour in [0,5.99,6,6.01,12,17.99,18,18.01,23.99]:
+	for hour in [0,4.99,5,5.01,6,12,18,18.99,19,19.01,23.99]:
 		w.elapsed=hour*3600
 		app.simulation.publish()
 		app._sync_snapshot()
 		app.view.update_lighting(1)
-		expect((app.view.daylight>0)==(hour>6 and hour<18),"Sun above horizon only between 06:00 and 18:00")
+		expect((app.view.daylight>0)==(hour>5 and hour<19),"Sun above horizon only between 05:00 and 19:00")
 	w.elapsed=12*3600
 	app.simulation.publish()
 	app._sync_snapshot()

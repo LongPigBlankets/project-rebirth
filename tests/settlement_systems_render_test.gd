@@ -52,7 +52,7 @@ func run() -> void:
 	w.elapsed=0; app.simulation.publish(); app._sync_snapshot(); app.view.update_lighting(1)
 	expect(app.view.lighting.moon.light_energy>0.4 and not app.view.lighting.moon.shadow_enabled,"Night moonlight is bright without a shadow pass")
 	await capture("night")
-	app.view.update_lighting(10)
+	app.view.update_lighting(5)
 	expect(not app.view.lighting.moon.visible,"Fast simulation keeps stable daylight")
 	print("SETTLEMENT_SYSTEMS_RENDER_TEST: %d failures"%failures)
 	app.queue_free(); await process_frame; quit(1 if failures else 0)

@@ -7,7 +7,8 @@ The prior build is captured in PR #3. This next feature set lives on
   movement/building. Renewable deposits replenish only until exhausted.
 - Buildings display assigned staff (including workers away for needs) and the
   active worker count in brackets. Building coordinate editors are removed.
-- Sunlight crosses the horizon at 06:00 and 18:00. At speeds above 2× the existing
+- Sunlight crosses the horizon at 05:00 and 19:00; dawn is complete by 06:00 and dusk
+  starts at 18:00. At speeds above 2× the existing
   steady-daylight rule remains. The roster marks idle settlers live.
 
 ## Excavation
