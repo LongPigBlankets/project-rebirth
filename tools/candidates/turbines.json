@@ -9,7 +9,9 @@
     {
       "id": "steam_turbine",
       "name": "Steam Turbine",
-      "ladder": "Steam G2, after Steam Engine",
+      "ladder": "steam",
+      "grade": 2,
+      "ladder_note": "Steam G2, after Steam Engine",
       "footprint": [
         4,
         3
@@ -108,12 +110,15 @@
       ],
       "notes": "120 kW geared condensing impulse set, 6,000 rpm, double-helical double reduction 49.96:1 to the 120 rpm shaft standard. DriveRotor rotation.x = phase (synced today); PinionRotor rotation.x = +49.96*phase and GovernorSpindle rotation.y = 4.16*phase need owner-approved power_model.gd lines (suggest a capped visual ratio). Design: .asset-image/batches/modules-1/steam_turbine/design.md",
       "tech_level": 3,
-      "category": "power"
+      "industry": "power",
+      "enclosable": true
     },
     {
       "id": "supercritical_turbine",
       "name": "Supercritical Turbine",
-      "ladder": "Steam G3, after Steam Turbine",
+      "ladder": "steam",
+      "grade": 3,
+      "ladder_note": "Steam G3, after Steam Turbine",
       "footprint": [
         6,
         3
@@ -224,12 +229,15 @@
       ],
       "notes": "Tandem-compound single-reheat unit (barrel HP, double-flow IP and LP), 25 MPa/600 C, 3,000 rpm high-speed coupling r 0.32 at 2.40 m; side condenser, liquid-ring vacuum pump air removal, IP-bleed LP heater. DriveRotor rotation.x = phase (1:1). Design: .asset-image/batches/modules-1/supercritical_turbine/design.md",
       "tech_level": 5,
-      "category": "power"
+      "industry": "power",
+      "enclosable": true
     },
     {
       "id": "sco2_turbine",
       "name": "Supercritical CO₂ Turbine",
-      "ladder": "Alternative G3 prime mover: closed supercritical CO2 Brayton cycle, compact beside the steam Supercritical Turbine",
+      "ladder": "steam",
+      "grade": 3,
+      "ladder_note": "Alternative G3 prime mover: closed supercritical CO2 Brayton cycle, compact beside the steam Supercritical Turbine",
       "footprint": [
         4,
         3
@@ -318,12 +326,15 @@
       ],
       "notes": "Owner request 2026-09-16: new asset, smaller than the steam Supercritical Turbine and a different look based on real sCO2 turbomachinery. Ports only (game mechanics later): sco2_in (gas pipe, 1.05 m) takes hot supercritical CO₂ that arrives already heated by an external heater, e.g. a burner (owner 2026-09-17; replaces heat_in): large bolted edge flange, lagged thick-walled line with relief valve and P/T instrument tee, riser to the stop and control valves at the HP expander inlet; co2_return_out (gas pipe, north edge tile [2,0], 1.05 m): CO₂ leaves after the recuperators (HTR cold-side outlet) through an isolation valve and a vent branch (vent valve, silencer, rain cap) to a flanged edge nozzle; connected, it returns to the heater (closed loop); left unconnected, the player vents it (owner 2026-09-17); coolant_in docks with a Coolant Valve placed south; mechanical_out is the same 2.4 m high-speed coupling as the steam unit, for a future Turbogenerator. Built as an integrally geared compander (SwRI/Hanwha type: bull gear 3,000 rpm on the output, turbine pinion 27,000 rpm, compressor pinion 22,500 rpm) on a recompression Brayton skid with PCHE recuperators, precooler and CO2 storage (the primary heater and flue were removed with heat_in). DriveRotor rotation.x = phase (1:1). Design: .asset-image/batches/modules-1/sco2_turbine/design.md",
       "tech_level": 5,
-      "category": "power"
+      "industry": "power",
+      "enclosable": true
     },
     {
       "id": "supercritical_co2_turbine",
       "name": "Supercritical CO₂ Turbine (Radial)",
-      "ladder": "Owner's draft sCO2 design (radial-flow cartridge skid), finished for comparison with sco2_turbine",
+      "ladder": "steam",
+      "grade": 3,
+      "ladder_note": "Owner's draft sCO2 design (radial-flow cartridge skid), finished for comparison with sco2_turbine",
       "footprint": [
         4,
         2
@@ -413,7 +424,8 @@
       ],
       "notes": "Owner's draft `supercritical_co2_turbine` in turbine_builder.py (recovered 2026-09-16), finished in place: 4x2 footprint; simple recuperated sCO2 loop; sco2_in (gas pipe, 1.05 m) takes hot supercritical CO₂ that arrives already heated by an external heater, e.g. a burner (owner 2026-09-17; replaces heat_in and the draft's primary heater and flue): large bolted edge flange, lagged thick-walled spools, hydraulic stop valve, diaphragm control valve, P/T instrument tee, lagged riser to the turbine volute; co2_return_out (gas pipe, north edge tile [2,0], 1.05 m): CO₂ leaves after the recuperator (cold-side outlet) through an isolation valve and a vent branch (vent valve, silencer, rain cap) to a flanged edge nozzle; connected, it returns to the heater (closed loop); left unconnected, the player vents it (owner 2026-09-17); plate recuperator, finned cooler (coolant_in feed/return), owner's coaxial radial cartridge at 9,000 rpm -> epicyclic 7.5:1 -> parallel case 2.5x4 -> 120 rpm coupling on the 1.05 m port axis (z -1). Surfaces 10: six DurableAlloy paints plus the rotor groups. DriveRotor = owner's high-speed rotor, rotation.x = phase (owner check keeps it on the 1.10 m axis); OutputRotor = 120 rpm output coupling, rotation.x = phase, needs a power_model.gd line. Heat-exchanger connections are flanged manifolds/headers (v5); polished DurableAlloy paints brightened for the game's flat-colour reflections. Design: .asset-image/batches/modules-1/supercritical_co2_turbine/design.md",
       "tech_level": 5,
-      "category": "power"
+      "industry": "power",
+      "enclosable": true
     }
   ]
 }

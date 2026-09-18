@@ -87,6 +87,22 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid GLB'):
             asset_build.validate_outputs(self.root, ['test.glb'])
 
+    def test_candidate_routes_are_validated_before_blender(self):
+        asset_build.check_spec('burner_g2')  # the committed spec and ladder pass
+        asset_build.check_spec('retort')     # documented examples have no spec to check
+        broken = self.root / 'broken'
+        for folder in ['tools/candidates', 'data/catalog', 'tools/blender']:
+            (broken / folder).mkdir(parents=True)
+        real = Path(__file__).resolve().parent.parent
+        for name in ['style_tokens.json', 'ladders.json', 'buildings.json']:
+            (broken / 'data/catalog' / name).write_text((real / 'data/catalog' / name).read_text())
+        (broken / 'tools/blender/burner_builder.py').write_text('# stand-in\n')
+        family = json.loads((real / 'tools/candidates/burners.json').read_text())
+        family['candidates'][1]['ports'][0]['height'] = 0.5
+        (broken / 'tools/candidates/burners.json').write_text(json.dumps(family))
+        with self.assertRaisesRegex(ValueError, 'height 0.5 is not a gas tier'):
+            asset_build.check_spec('burner_g2', broken)
+
 
 if __name__ == '__main__':
     unittest.main()

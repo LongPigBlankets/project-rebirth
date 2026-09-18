@@ -27,7 +27,7 @@ func check_candidate(c:Dictionary) -> void:
 	expect(scene!=null,"Candidate model loads "+id)
 	if scene==null: return
 	var model:Node3D=scene.instantiate()
-	load(FACTORIES[str(c.factory)]).configure(model,str(c.get("category","metallurgy")))
+	load(FACTORIES[str(c.factory)]).configure(model,str(c.get("industry",c.get("category","metallurgy"))))
 	var budget:Dictionary=c.budget
 	var footprint:=Vector2i(int(c.footprint[0]),int(c.footprint[1]))
 	var half:=Vector2(footprint)*Definitions.TILE_SIZE*.5

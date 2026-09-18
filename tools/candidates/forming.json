@@ -9,7 +9,9 @@
     {
       "id": "rolling_mill",
       "name": "Rolling Mill",
-      "ladder": "Metal forming, after Casting Mould / Cooling",
+      "ladder": "rolling_mill",
+      "grade": 1,
+      "ladder_note": "Metal forming, after Casting Mould / Cooling",
       "footprint": [
         6,
         3
@@ -102,12 +104,15 @@
         }
       ],
       "tech_level": 2,
-      "category": "manufacturing"
+      "industry": "manufacturing",
+      "enclosable": true
     },
     {
       "id": "drawing_extrusion",
       "name": "Drawing & Extrusion",
-      "ladder": "Metal forming, after Rolling Mill",
+      "ladder": "drawing_extrusion",
+      "grade": 1,
+      "ladder_note": "Metal forming, after Rolling Mill",
       "footprint": [
         6,
         3
@@ -181,12 +186,15 @@
         }
       ],
       "tech_level": 2,
-      "category": "manufacturing"
+      "industry": "manufacturing",
+      "enclosable": true
     },
     {
       "id": "rolling_mill_g2",
       "name": "Rolling Mill (G2)",
-      "ladder": "Rolling Mill G2, after the G1 hand-worked three-high bar mill",
+      "ladder": "rolling_mill",
+      "grade": 2,
+      "ladder_note": "Rolling Mill G2, after the G1 hand-worked three-high bar mill",
       "footprint": [
         6,
         3
@@ -289,12 +297,15 @@
       ],
       "notes": "Electric two-high reversing mill (Ward-Leonard M-G set, DC mill motor, electric screwdown, manipulators, Gjers pits, hot shear). Groups: manipulators translate Z +-0.35; CraneJib rotates about Y at (-3.55, z 1.35) within a 270 deg slew stop; ShearBlade translates Y. Design: .asset-image/batches/modules-1/rolling_mill_g2/design.md.",
       "tech_level": 3,
-      "category": "manufacturing"
+      "industry": "manufacturing",
+      "enclosable": true
     },
     {
       "id": "rolling_mill_g3",
       "name": "Rolling Mill (G3)",
-      "ladder": "Rolling Mill G3, capstone",
+      "ladder": "rolling_mill",
+      "grade": 3,
+      "ladder_note": "Rolling Mill G3, capstone",
       "footprint": [
         6,
         3
@@ -385,12 +396,15 @@
       ],
       "notes": "Four-high reversing hot Steckel mill with coiler furnaces (electric heated), HGC cylinders, work-roll sprays, induction heater, laminar cooling and downcoiler. Reels rotate about Z at their drum axes. Design: .asset-image/batches/modules-1/rolling_mill_g3/design.md.",
       "tech_level": 5,
-      "category": "manufacturing"
+      "industry": "manufacturing",
+      "enclosable": true
     },
     {
       "id": "drawing_extrusion_g2",
       "name": "Drawing & Extrusion (G2)",
-      "ladder": "Drawing & Extrusion Works G2",
+      "ladder": "drawing_extrusion",
+      "grade": 2,
+      "ladder_note": "Drawing & Extrusion Works G2",
       "footprint": [
         6,
         3
@@ -461,12 +475,15 @@
       ],
       "notes": "Four-block continuous drawing machine and water-hydraulic press with air-loaded accumulator bottles, resistance billet oven, puller and hot saw. PressRam translates X 0..0.82; Puller translates X 0..3.2. Design: .asset-image/batches/modules-1/drawing_extrusion_g2/design.md.",
       "tech_level": 4,
-      "category": "manufacturing"
+      "industry": "manufacturing",
+      "enclosable": true
     },
     {
       "id": "drawing_extrusion_g3",
       "name": "Drawing & Extrusion (G3)",
-      "ladder": "Drawing & Extrusion Works G3",
+      "ladder": "drawing_extrusion",
+      "grade": 3,
+      "ladder_note": "Drawing & Extrusion Works G3",
       "footprint": [
         6,
         3
@@ -513,7 +530,11 @@
           "height": 0.8
         }
       ],
-      "moving_groups": ["PressRam", "Puller", "BilletLoader"],
+      "moving_groups": [
+        "PressRam",
+        "Puller",
+        "BilletLoader"
+      ],
       "lineup": [
         {
           "kind": "electric_turbine",
@@ -534,7 +555,8 @@
       ],
       "notes": "TL5 line. Straight-line five-capstan drawing machine under glass guards, resistance annealer with contact sheaves, dynamic spooler; short-stroke front-loading aluminium extrusion press (cylinder, platens, four tie rods, container, die shuttle, oil tank with pump deck) fed by log magazine, induction heater, hot log shear and an orange billet-loader robot; orange puller, cooling table, stretcher, saw with chip cyclone. PressRam X 0..1.08; Puller X 0..4.0; BilletLoader rotates about Y at its pivot. Design: .asset-image/batches/modules-1/drawing_extrusion_g3/design.md.",
       "tech_level": 5,
-      "category": "manufacturing"
+      "industry": "manufacturing",
+      "enclosable": true
     }
   ]
 }

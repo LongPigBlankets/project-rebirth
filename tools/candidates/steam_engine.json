@@ -9,7 +9,9 @@
     {
       "id": "steam_engine",
       "name": "Steam Engine",
-      "ladder": "Steam G1",
+      "ladder": "steam",
+      "grade": 1,
+      "ladder_note": "Steam G1",
       "footprint": [
         3,
         3
@@ -81,7 +83,8 @@
       ],
       "notes": "Surface budget raised from 8 to 12 by the coordinator: six moving groups each need their own mesh (the existing Casting Mould uses 18, the Generator 11). Moving-group pivots and crank-angle relations for later game animation: .asset-image/batches/modules-1/steam_engine/design.md section 5 (rest pose phi=0; DriveRotor rotation.x=phi is already used by power_model.gd).",
       "tech_level": 2,
-      "category": "power"
+      "industry": "power",
+      "enclosable": true
     }
   ]
 }

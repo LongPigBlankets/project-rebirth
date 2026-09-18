@@ -11,6 +11,9 @@ import subprocess
 import sys
 
 PROJECT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import validate_specs  # noqa: E402
+
 EXAMPLES = {
     "retort": ("retort_builder.py", "retort", ["copper_retort.glb", "copper_retort.blend", "copper_retort_metrics.json"]),
     "casting": ("casting_builder.py", "casting_mould", ["casting_press.glb", "casting_press.blend", "casting_press_metrics.json"]),
@@ -76,6 +79,15 @@ def register_candidates(folder=PROJECT / "tools/candidates"):
 register_candidates()
 
 
+def check_spec(example, project=PROJECT):
+    """Candidate routes must pass tools/validate_specs.py (spec, family and ladder) before Blender starts."""
+    if "candidate" not in PREVIEW.get(example, {}):
+        return
+    report = validate_specs.validate(project, {example})
+    if report.errors:
+        raise ValueError("Spec validation failed; nothing was built.\n" + "\n".join("  %s: %s" % error for error in report.errors))
+
+
 def command(args, project=PROJECT):
     blender = Path(args.blender).expanduser().absolute()
     kit = Path(args.kit).expanduser().absolute()
@@ -137,6 +149,7 @@ def main(argv=None):
     parser.add_argument("--execute", action="store_true", help="Actually run Blender. Default only prints the checked command.")
     args = parser.parse_args(argv)
     try:
+        check_spec(args.example)
         cmd, output, files = command(args)
         print(json.dumps({"status": "building" if args.execute else "dry_run", "command": cmd, "expected_outputs": files, "installs_into_game": False}, indent=2), flush=True)
         if not args.execute:
