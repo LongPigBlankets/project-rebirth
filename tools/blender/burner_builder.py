@@ -442,6 +442,9 @@ def burner_g2(b):
     # orifice flow element with draught gauge, ratio butterfly linked to the gas ratio cock.
     ar=.18
     rpipe(b,'Air_main',[port_back('air_in'),(-2,HY,-.26)],ar,iron)
+    # Flanged inlet branch on the windbox, so the main lands on a nozzle instead of sinking into the drum.
+    b.cyl('Windbox_air_inlet',(-2,HY,-.41),ar+.04,.12,iron,axis='z',n=lod_pick(b,16,12,8))
+    b.cyl('Windbox_air_inlet_flange',(-2,HY,-.49),ar+.09,.04,iron,axis='z',n=lod_pick(b,16,12,8))
     b.cyl('Air_isolating_butterfly',(-2,HY,-2.62),ar+.05,.10,iron,axis='z',n=lod_pick(b,16,12,8))
     if not far(b): b.beam('Air_isolating_lever',(-2,HY+ar+.05,-2.62),(-1.72,HY+ar+.10,-2.62),.03,iron)
     fe=orifice_run(b,'Air_flow_orifice',-2,HY,-2.15,ar,'z')
@@ -555,6 +558,9 @@ def burner_g3(b):
     hr=.19
     rpipe(b,'Hot_air_main',[(-.45,RY,-RR+.05),(-.45,RY,-.78),(-2,RY,-.78),(-2,HY,-.78),(-2,HY,-.24)],hr,refractory,bend=.36)
     b.cyl('Hot_air_nozzle',(-.45,RY,-RR-.05),hr+.04,.08,iron,axis='z',n=lod_pick(b,14,10,6))
+    # The same at the windbox end: the lagged main used to sink straight into the painted drum.
+    b.cyl('Windbox_air_inlet',(-2,HY,-.41),hr+.04,.12,iron,axis='z',n=lod_pick(b,16,12,8))
+    b.cyl('Windbox_air_inlet_flange',(-2,HY,-.49),hr+.09,.04,iron,axis='z',n=lod_pick(b,16,12,8))
     band_rings(b,'Air_band',[(-2,2.20,-.78)],'y',hr+.015,air_band)
     small(b,'Hot_air_bleed',[(-1.20,RY+hr-.02,-.78),(-1.20,RY+.42,-.78)],.05,iron)
     box(b,'Hot_air_bleed_actuator',-1.30,-1.10,RY+.42,RY+.58,-.88,-.68,safety_yellow,bevel=.006)
