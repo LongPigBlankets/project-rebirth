@@ -278,6 +278,10 @@ def execute(steps, args):
                 shutil.copy2(backup / relative, project / relative)
             elif (project / relative).exists():
                 (project / relative).unlink()
+            # Godot wrote an import file beside anything new; without its source it would be a stray.
+            sidecar = project / (relative + ".import")
+            if not was_there and sidecar.exists():
+                sidecar.unlink()
 
     results = {}
     try:
