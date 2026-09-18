@@ -115,6 +115,13 @@ Every candidate builds. The four burners are clean; the other 37 list what their
 - Display names do not follow `<Ladder> G<n> · <Type name>` yet (warning).
 - Industry paints on the shell map (normal / deuteranopia ΔE, luminance gap): metallurgy–chemistry 7.3 / 4.8 / 0.01 is far under the 25 and 0.08 targets; chemistry–power 23.9 / 18.7; manufacturing–power 26.7 / 19.8. Manufacturing measures 0.40 luminance against its 0.55–0.65 band and chemistry 0.32 against 0.42–0.52. This is the measurement document 03 section 3.4 asks for before the paint trials are decided.
 
+### Evening of 2026-09-18: owner rulings applied
+
+- Paint share 8–25 %, burners two-toned with the paint on top (above).
+- The shell colour map is neutral grey; industries carry `paint_color`; chemistry is forest green (ΔE 45 from metallurgy, 33 under deuteranopia; against power's dark red it is 18 under deuteranopia, separated by lightness instead). Capture: `benchmarks/industry-paint-2026-09-18.jpg`.
+- Textures are stored once: `tools/dedupe_textures.py`, applied by `asset-promote` on install (models 264 → 61 MB, extracted pictures 217 → 26 MB). See `docs/asset-workflow/blender.md`.
+- Research and cost rules for generated catalog entries: `docs/asset-workflow/promotion-rules.md`. The promote mode that uses them is not written yet.
+
 ### Promotion state (2026-09-18)
 
 Burner G1–G4 were promoted with `tools/asset-promote` from the rebuilt, strict builds (kit port fittings, end-wall and windbox-inlet fixes); their catalog entries now carry `ladder`, `grade` and `tech_level`.
