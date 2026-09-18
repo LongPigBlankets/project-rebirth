@@ -41,6 +41,7 @@ class PromoteTests(unittest.TestCase):
                 for field in ['ladder', 'grade', 'tech_level']:
                     row.pop(field, None)
         catalog.write_text(json.dumps(rows, indent=2) + '\n')
+        (self.project / 'art_source/power').mkdir(parents=True, exist_ok=True)
         for name in ['power_factory.gd', 'retort_factory.gd', 'workshop_factory.gd']:
             shutil.copy(REAL / 'scripts' / name, self.project / 'scripts' / name)
         (self.project / 'assets/buildings/power/burner_g2.glb').write_bytes(b'installed model')
@@ -82,10 +83,12 @@ class PromoteTests(unittest.TestCase):
 
     def test_plan_lists_files_catalog_fields_and_tests(self):
         steps = asset_promote.plan(self.args(), self.project)
-        self.assertEqual(sorted(steps['installs'].values()), ['art_source/power/burner_g2.blend', 'art_source/power/burner_g2_metrics.json', 'assets/buildings/power/burner_g2.glb'])
-        self.assertEqual(steps['catalog_changes']['ladder'], {'from': None, 'to': 'burner'})
-        self.assertEqual(steps['catalog_changes']['tech_level'], {'from': None, 'to': 3})
-        self.assertNotIn('ports', steps['catalog_changes'])   # the catalog already agrees with the spec
+        # No .blend is installed: none is committed (owner's install file policy).
+        self.assertEqual(sorted(steps['installs'].values()), ['art_source/power/burner_g2_metrics.json', 'assets/buildings/power/burner_g2.glb'])
+        self.assertEqual(steps['catalog_changes']['ladder'], {'from': None, 'to': 'burner', 'was_present': False})
+        self.assertEqual(steps['catalog_changes']['tech_level'], {'from': None, 'to': 3, 'was_present': False})
+        # Fields the catalog already holds with the spec's value are not changes.
+        self.assertEqual(sorted(steps['catalog_changes']), ['grade', 'ladder', 'tech_level'])
         self.assertIn('port_heights_test', steps['tests'])
 
     def test_promotion_installs_files_and_rewrites_only_its_catalog_entry(self):
@@ -101,6 +104,26 @@ class PromoteTests(unittest.TestCase):
         self.assertEqual(after[:start], before[:start])
         self.assertEqual(after[len(after) - (len(before) - end):], before[end:])
         self.assertEqual(json.loads((folder / 'promotion.json').read_text())['approved'], 'owner, test')
+        self.assertFalse((self.project / 'art_source/power/burner_g2.blend').exists())
+        # Inside the entry only three lines are new; footprint, ports and the rest keep their text.
+        new_start, new_end = asset_promote.catalog_entry_span(after, 'burner_g2')
+        old_lines = before[start:end].splitlines()
+        new_lines = after[new_start:new_end].splitlines()
+        self.assertEqual([line.strip() for line in new_lines if line not in old_lines], ['"ladder": "burner",', '"grade": 2,', '"tech_level": 3,'])
+        self.assertEqual([line for line in old_lines if line not in new_lines], [])
+
+    def test_an_existing_field_is_replaced_in_place_and_an_equal_one_is_not_reported(self):
+        text = (self.project / 'data/catalog/buildings.json').read_text()
+        spec = dict(next(row for row in json.loads(text) if row['id'] == 'burner_g2'))
+        same, none = asset_promote.updated_catalog(text, spec)
+        self.assertEqual((same, none), (text, {}))
+        spec['industry'] = 'power'
+        changed, changes = asset_promote.updated_catalog(text, spec)
+        self.assertEqual(changes, {'industry': {'from': 'metallurgy', 'to': 'power', 'was_present': True}})
+        start, end = asset_promote.catalog_entry_span(changed, 'burner_g2')
+        restored = changed[:start] + changed[start:end].replace('"industry": "power"', '"industry": "metallurgy"', 1) + changed[end:]
+        self.assertEqual(restored, text)   # nothing else moved
+        self.assertEqual(next(row for row in json.loads(changed) if row['id'] == 'burner_g2')['industry'], 'power')
 
     def test_failing_test_restores_everything(self):
         steps = asset_promote.plan(self.args(), self.project)
@@ -110,7 +133,7 @@ class PromoteTests(unittest.TestCase):
         self.assertFalse(record['passed'])
         self.assertTrue(record['restored'])
         self.assertEqual((self.project / 'assets/buildings/power/burner_g2.glb').read_bytes(), b'installed model')
-        self.assertFalse((self.project / 'art_source/power/burner_g2.blend').exists())
+        self.assertFalse((self.project / 'art_source/power/burner_g2_metrics.json').exists())
         self.assertEqual((self.project / 'data/catalog/buildings.json').read_text(), before)
 
     def test_refusals(self):

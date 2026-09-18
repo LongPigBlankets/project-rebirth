@@ -3,6 +3,7 @@
   "builder": "lance_builder.py",
   "factory": "power",
   "static_group": "Static",
+  "style_enforcement": "report",
   "install_dir": "assets/buildings/steelworks",
   "source_dir": "art_source/steelworks",
   "candidates": [

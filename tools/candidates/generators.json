@@ -3,6 +3,7 @@
   "builder": "generator_family_builder.py",
   "factory": "power",
   "static_group": "Static",
+  "style_enforcement": "report",
   "install_dir": "assets/buildings/power",
   "source_dir": "art_source/power",
   "candidates": [

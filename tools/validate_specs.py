@@ -5,7 +5,8 @@
     python3 tools/validate_specs.py burner_g2  # one candidate, its family and its ladder
     python3 tools/validate_specs.py --fix      # mechanical migration to spec v2, then validate
 
-Errors: unknown industry or tech_level; a port class that is not in style_tokens.json, a port height
+Errors: unknown industry or tech_level; a candidate that names a ladder without being one of its registered
+rungs, or that has no "ladder" field at all; a port class that is not in style_tokens.json, a port height
 off its class tiers, or a port not on the footprint edge it faces; a rung whose footprint or ports
 differ from its ladder contract without a declared contract_delta; grade or tech_level decreasing
 along a ladder; a budget shrinking along a ladder (unless the footprint shrinks too); a missing builder
@@ -28,7 +29,7 @@ BUDGET_KEYS = ('near', 'medium', 'far', 'surfaces')
 PORT_KEYS = ('id', 'offset', 'direction', 'kind', 'transport_class', 'height')
 DIRECTIONS = {'north': (0, -1), 'east': (1, 0), 'south': (0, 1), 'west': (-1, 0)}
 KINDS = ('in', 'out', 'two_way', 'utility')
-STYLE_ENFORCEMENT = ('report', 'strict')
+STYLE_ENFORCEMENT = ('strict', 'report')   # style_enforcement defaults to strict, legibility_enforcement to report
 CONTRACT_FIELDS = ('offset', 'direction', 'kind', 'transport_class', 'height')
 DELTA_KEYS = ('reason', 'footprint', 'add_ports', 'remove_ports', 'rename_ports', 'change_ports', 'site')
 
@@ -87,7 +88,8 @@ def check_port(report, scope, port, footprint, tokens):
         report.error(scope, 'port %s: tile %s is not on the %s edge it faces' % (pid, port['offset'], port['direction']))
 
 
-def check_candidate(report, entry, family, tokens, ladder_ids):
+def check_candidate(report, entry, family, tokens, ladder_ids, registered=None, family_has_rungs=False):
+    registered = registered or {}
     scope = str(entry.get('id', '?'))
     if 'category' in entry:
         report.error(scope, '"category" was renamed to "industry" in spec v2 (run tools/validate_specs.py --fix)')
@@ -115,13 +117,19 @@ def check_candidate(report, entry, family, tokens, ladder_ids):
         seen.add(port.get('id'))
         check_port(report, scope, port, footprint, tokens)
     ladder = entry.get('ladder')
-    if ladder is None:
+    if 'ladder' not in entry:
+        report.error(scope, 'no "ladder" field: name the ladder id, or write null for a building that is on no ladder')
+    elif ladder is None:
         if 'grade' in entry and entry['grade'] is not None:
             report.error(scope, 'grade without a ladder')
+        if family_has_rungs:
+            report.warn(scope, 'on no ladder, although other candidates of this family are rungs: a new rung must name its ladder')
     elif ladder not in ladder_ids:
         report.error(scope, 'ladder %r is not in data/catalog/ladders.json' % (ladder,))
     elif not isinstance(entry.get('grade'), int):
         report.error(scope, 'a ladder rung needs an integer grade')
+    elif scope not in registered.get(ladder, {}):
+        report.error(scope, 'says it is G%d of the %s ladder, but data/catalog/ladders.json lists no such rung; register it there so its contract, grade and tech_level order are checked' % (entry['grade'], ladder))
     high = tokens.data.get('height_classes', {}).get('high')
     enclosable = entry.get('enclosable')
     if enclosable is None:
@@ -147,7 +155,7 @@ def check_candidate(report, entry, family, tokens, ladder_ids):
             report.error(scope, 'accent_waivers entries need a reason and an accent this TL requires (%s)' % ', '.join(required))
 
 
-def check_family(report, path, family, tokens, project, ladder_ids, only=None):
+def check_family(report, path, family, tokens, project, ladder_ids, only=None, registered=None):
     scope = path.name
     missing = [key for key in FAMILY_KEYS if key not in family]
     if missing:
@@ -158,11 +166,14 @@ def check_family(report, path, family, tokens, project, ladder_ids, only=None):
     if not Path(project, 'tools/blender', family['builder']).is_file():
         report.error(scope, 'builder tools/blender/%s does not exist' % family['builder'])
     for flag in ('style_enforcement', 'legibility_enforcement'):
-        if family.get(flag, 'report') not in STYLE_ENFORCEMENT:
+        if family.get(flag, 'strict') not in STYLE_ENFORCEMENT:
             report.error(scope, flag + ' must be one of ' + ', '.join(STYLE_ENFORCEMENT))
+    if family.get('style_enforcement') == 'report':
+        report.warn(scope, 'style_enforcement is "report": this family builds and previews with style problems; remove the flag once it is migrated')
+    has_rungs = any(entry.get('ladder') for entry in family['candidates'])
     for entry in family['candidates']:
         if only is None or entry.get('id') in only:
-            check_candidate(report, entry, family, tokens, ladder_ids)
+            check_candidate(report, entry, family, tokens, ladder_ids, registered, has_rungs)
 
 
 # -------------------------------------------------------------------- ladders
@@ -349,9 +360,10 @@ def validate(project=PROJECT, only=None):
         if unknown:
             report.error('arguments', 'no candidate spec for ' + ', '.join(unknown))
     ladder_ids = {ladder.get('id') for ladder in ladders}
+    registered = {ladder.get('id'): {rung.get('building'): rung for rung in ladder.get('rungs', [])} for ladder in ladders}
     for path, family in families:
         if only is None or any(entry.get('id') in only for entry in family.get('candidates', [])):
-            check_family(report, path, family, tokens, project, ladder_ids, only)
+            check_family(report, path, family, tokens, project, ladder_ids, only, registered)
     check_ladders(report, ladders, specs, catalog, tokens, only)
     check_catalog_matches_specs(report, specs, catalog, only)
     return report

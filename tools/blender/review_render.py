@@ -14,7 +14,8 @@ style-token class (industry paint, each accent, the base families, emissive, por
 rendered without lights or anti-aliasing from the game's sw, ne and strategy cameras, and the pixels are
 counted. Shares of the module's visible pixels go to <label>-coverage.json, into the build's
 <id>_metrics.json under "coverage", and are checked against the ranges in data/catalog/style_tokens.json
-for the spec's tech_level. Exit code 1 when the spec's family is strict and a range is broken.
+for the spec's tech_level. A material whose colour differs from its token counts as unknown. Exit code 1
+when a range is broken, unless the spec's family opted out with "style_enforcement": "report".
 """
 import argparse
 import json
@@ -181,11 +182,40 @@ def find_spec(candidate_id):
     return None, None
 
 
+MISCOLOURED = []
+
+
+def glb_colours(path):
+    """{material name: linear base colour} for the untextured materials of a GLB, straight from its JSON chunk."""
+    import struct
+    data = Path(path).read_bytes()
+    size = struct.unpack_from('<I', data, 12)[0]
+    document = json.loads(data[20:20 + size])
+    colours = {}
+    for material in document.get('materials', []):
+        pbr = material.get('pbrMetallicRoughness', {})
+        if 'baseColorTexture' not in pbr:
+            colours[material.get('name', '')] = list(pbr.get('baseColorFactor', [1, 1, 1, 1])[:3])
+    return colours
+
+
+GLB_COLOURS = glb_colours(args.glb[0])
+
+
 def coverage_class(material_name):
     token = TOKENS.token_for_name(material_name)
     if token is None:
         return 'unknown'
     entry = TOKENS.material(token)
+    # The name is only a claim: an untextured material has to carry its token's colour in the GLB itself
+    # (read from the file: the importer's node graph is not a reliable place to look).
+    found = GLB_COLOURS.get(material_name)
+    if found is not None and token != 'Port_Band':
+        if any(abs(a - b) > 0.01 for a, b in zip(found, entry['albedo'])):
+            if material_name not in MISCOLOURED:
+                MISCOLOURED.append(material_name)
+                print('COVERAGE_PROBLEM', Path(args.glb[0]).stem, '%s is named after %s but its colour is %s, not %s' % (material_name, token, [round(v, 3) for v in found], entry['albedo']))
+            return 'unknown'
     return 'accent.' + entry['accent'] if entry.get('accent') else entry.get('coverage', 'unknown')
 
 
@@ -300,6 +330,7 @@ def coverage():
             problems.append('port bands cover %.2f %%, under the %.1f %% minimum' % (summary['port_band'] * 100, rules['port_band_min_selected'] * 100))
         if summary['unknown'] > 0:
             problems.append('%.1f %% of the model uses materials that are not in style_tokens.json' % (summary['unknown'] * 100))
+    problems += ['%s carries a colour that is not its token colour' % name for name in MISCOLOURED]
     result['problems'] = problems
     (out / f'{label}-coverage.json').write_text(json.dumps(result, indent=2) + '\n')
     metrics_path = Path(args.metrics) if args.metrics else first.with_name(candidate + '_metrics.json')
@@ -310,7 +341,7 @@ def coverage():
     for problem in problems:
         print('COVERAGE_PROBLEM', candidate, problem)
     print('COVERAGE', candidate, json.dumps(summary))
-    strict = family is not None and family.get('style_enforcement', 'report') == 'strict'
+    strict = family is not None and family.get('style_enforcement', 'strict') == 'strict'
     if strict and problems:
         raise SystemExit(1)
 

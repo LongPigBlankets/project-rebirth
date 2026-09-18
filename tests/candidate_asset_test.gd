@@ -5,7 +5,8 @@ extends SceneTree
 ## model, so a hand-edited GLB cannot pass: every material is a style token allowed at the spec's
 ## tech_level, the required accents are there, each port has its PortFitting_<id>_<in|out|two> node and a
 ## band in its class colour, and the measured colour coverage sits inside the token ranges. Style
-## failures count for families marked "style_enforcement": "strict" and are warnings for the others.
+## failures count unless the family opted out with "style_enforcement": "report"; then they are warnings.
+## A token name is not enough: an untextured material must carry its token's colour, roughness and metallic.
 ## Run by tools/asset-preview inside a project copy.
 ## Arguments after "--": --spec candidates.json (a JSON array of candidate entries with glb and factory)
 const Modules=preload("res://scripts/industrial_modules.gd")
@@ -44,7 +45,8 @@ func check_candidate(c:Dictionary) -> void:
 	var half:=Vector2(footprint)*Definitions.TILE_SIZE*.5
 	var previous:=1<<30
 	var used:={}
-	var strict:=str(c.get("style_enforcement","report"))=="strict"
+	var colours:={}
+	var strict:=str(c.get("style_enforcement","strict"))=="strict"
 	var loaded:Variant=JSON.parse_string(FileAccess.get_file_as_string(str(c.get("metrics","")))) if FileAccess.file_exists(str(c.get("metrics",""))) else null
 	var metrics:Dictionary=loaded if loaded is Dictionary else {}
 	for lod in ["near","medium","far"]:
@@ -59,6 +61,7 @@ func check_candidate(c:Dictionary) -> void:
 				# The kit's one shared port-band surface rides on top of the builder's surface budget.
 				if token!="Port_Band": surfaces+=1
 				if material!=null: used[str(material.resource_name)]=token
+				if material!=null and not token.is_empty(): colours[str(material.resource_name)]=mesh.mesh.surface_get_material(i)
 				# Only the kit's glass may be transparent; everything else stays opaque for sorting and shadows.
 				var glass:=material!=null and str(material.resource_name).contains("Glass")
 				expect(material!=null and (material.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED or glass),"%s opaque material on %s"%[id,mesh.name])
@@ -100,12 +103,13 @@ func check_candidate(c:Dictionary) -> void:
 			expect(absf(actual.y-float(port.height))<.005,"%s Port_%s at height %.2f"%[id,port.id,float(port.height)])
 	model.rotation=Vector3.ZERO
 	check_style(c,model,used)
+	check_colours(c,colours)
 	for group in c.get("moving_groups",[]):
 		var node=model.find_child(str(group),true,false)
 		expect(node!=null and node.find_children("*_near","MeshInstance3D",true,false).size()>0,"%s moving group %s with near mesh"%[id,group])
 	model.free()
 func check_style(c:Dictionary,model:Node3D,used:Dictionary) -> void:
-	var id:=str(c.id); var strict:=str(c.get("style_enforcement","report"))=="strict"
+	var id:=str(c.id); var strict:=str(c.get("style_enforcement","strict"))=="strict"
 	var level:=int(c.get("tech_level",0))
 	# Materials against the technology-level row.
 	var accents:={}
@@ -145,6 +149,18 @@ func check_style(c:Dictionary,model:Node3D,used:Dictionary) -> void:
 	for port in c.ports: visible=visible or str(Tokens.port(str(port.transport_class)).get("fitting",""))!="none_inboard_box"
 	if visible: style(float(summary.port_band)>=float(rules.port_band_min_selected),strict,"%s port bands %.2f %% reach the minimum"%[id,float(summary.port_band)*100])
 	style(float(summary.unknown)<=0.0,strict,"%s has no pixels outside the token materials"%id)
+## The imported material itself against its token, so a GLB edited by hand under a token's name cannot pass.
+## Textured materials import white with their maps; their colour lives in the shared texture set.
+func check_colours(c:Dictionary,colours:Dictionary) -> void:
+	var strict:=str(c.get("style_enforcement","strict"))=="strict"
+	for material_name in colours:
+		var material:=colours[material_name] as StandardMaterial3D
+		var token:=Tokens.token_for(material_name); var row:=Tokens.material(token)
+		if material==null or material.albedo_texture!=null or token=="Port_Band": continue
+		var found:=material.albedo_color.srgb_to_linear(); var wanted:Array=row.get("albedo",[1,1,1])
+		var same:=absf(found.r-float(wanted[0]))<.01 and absf(found.g-float(wanted[1]))<.01 and absf(found.b-float(wanted[2]))<.01
+		style(same,strict,"%s material %s carries the colour of %s (found %.3f %.3f %.3f)"%[c.id,material_name,token,found.r,found.g,found.b])
+		style(absf(material.metallic-float(row.get("metallic",0)))<.01 and absf(material.roughness-float(row.get("roughness",1)))<.01,strict,"%s material %s has the roughness and metallic of %s"%[c.id,material_name,token])
 ## True when the near LOD has port-band vertices within a metre of `point` in `colour` (linear).
 func band_near(model:Node3D,point:Vector3,colour:Color) -> bool:
 	for mesh in model.find_children("*_near","MeshInstance3D",true,false):

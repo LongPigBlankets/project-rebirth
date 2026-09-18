@@ -72,7 +72,7 @@ def register_candidates(folder=PROJECT / "tools/candidates"):
                 name + "_metrics.json": family["source_dir"] + "/" + name + "_metrics.json",
             }
             candidate = dict(entry, family=family["family"], factory=family["factory"], static_group=family["static_group"],
-                             style_enforcement=family.get("style_enforcement", "report"),
+                             style_enforcement=family.get("style_enforcement", "strict"),
                              legibility_enforcement=family.get("legibility_enforcement", "report"),
                              glb="res://" + family["install_dir"] + "/" + name + ".glb",
                              metrics="res://" + family["source_dir"] + "/" + name + "_metrics.json")

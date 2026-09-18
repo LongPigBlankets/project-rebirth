@@ -109,6 +109,29 @@ class ValidateSpecsTests(unittest.TestCase):
         self.assertError('tall element Exciter lies outside the footprint')
         self.assertError('exceeds the high roof class')
 
+    def test_a_rung_the_registry_does_not_list_is_refused(self):
+        def add_rung(data):
+            rung = copy.deepcopy(data['candidates'][3])
+            rung.update(id='burner_g5', name='Burner G5', grade=5)
+            data['candidates'].append(rung)
+        self.edit('tools/candidates/burners.json', add_rung)
+        self.assertError('burner ladder, but data/catalog/ladders.json lists no such rung')
+        self.assertError('lists no such rung', {'burner_g5'})
+
+    def test_ladder_field_is_required_and_null_is_explicit(self):
+        self.candidate('compressors.json', 0, lambda c: c.pop('ladder'))
+        self.assertError('no "ladder" field')
+        self.candidate('compressors.json', 0, lambda c: c.update(ladder=None, grade=None))
+        warnings = [message for _, message in validate_specs.validate(self.project).warnings]
+        self.assertTrue(any('on no ladder, although other candidates of this family are rungs' in message for message in warnings))
+
+    def test_strict_is_the_default_and_report_is_a_visible_opt_out(self):
+        warnings = [(scope, message) for scope, message in validate_specs.validate(PROJECT).warnings if 'style_enforcement is "report"' in message]
+        self.assertEqual(len(warnings), 10)
+        self.assertNotIn('burners.json', [scope for scope, _ in warnings])
+        self.edit('tools/candidates/burners.json', lambda data: data.update(style_enforcement='lenient'))
+        self.assertError('style_enforcement must be one of strict, report')
+
     def test_single_candidate_scope(self):
         self.candidate('shops.json', 0, lambda c: c.update(industry='alchemy'))
         self.assertEqual(self.errors({'burner_g2'}), [])

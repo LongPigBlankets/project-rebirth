@@ -3,6 +3,7 @@
   "builder": "retort_family_builder.py",
   "factory": "retort",
   "static_group": "Steel",
+  "style_enforcement": "report",
   "install_dir": "assets/buildings/retort",
   "source_dir": "art_source/retort",
   "candidates": [

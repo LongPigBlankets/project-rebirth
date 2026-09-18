@@ -367,275 +367,98 @@
   },
   {
     "id": "burner_g1",
-    "industry": "metallurgy",
     "ladder": "burner",
     "grade": 1,
     "tech_level": 2,
-    "footprint": [
-      3,
-      3
-    ],
-    "ports": [
-      {
-        "id": "fuel_in",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45
-      },
-      {
-        "id": "air_in",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "in",
-        "transport_class": "air",
-        "height": 1.05
-      },
-      {
-        "id": "heat_out",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "heat",
-        "height": 1.05
-      }
-    ],
+    "industry": "metallurgy",
     "name": "Burner G1",
+    "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g1.glb",
     "color": "8a5a3e",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {
-      "brick": 20,
-      "iron": 5
-    },
+    "construction_cost": {"brick": 20, "iron": 5},
     "construction_hours": 48,
     "research": "basic_furnace",
-    "description": "Brick-set gas burner furnace: a sprung firebrick arch on cast-iron buckstays, an atmospheric burner in a fireclay quarl with a brass air register, and a square firebrick outlet that sends hot gas east to a Process Chamber. North: fuel gas in at 45 cm. South: combustion air in. Gas firing leaves no ash and can be regulated continuously, unlike the hand-fired Heat Source. Provisional cost: 20 Brick and 5 Iron. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented."
+    "description": "Brick-set gas burner furnace: a sprung firebrick arch on cast-iron buckstays, an atmospheric burner in a fireclay quarl with a brass air register, and a square firebrick outlet that sends hot gas east to a Process Chamber. North: fuel gas in at 45 cm. South: combustion air in. Gas firing leaves no ash and can be regulated continuously, unlike the hand-fired Heat Source. Provisional cost: 20 Brick and 5 Iron. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "air_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05}
+    ]
   },
   {
     "id": "burner_g2",
-    "industry": "metallurgy",
     "ladder": "burner",
     "grade": 2,
     "tech_level": 3,
-    "footprint": [
-      3,
-      3
-    ],
-    "ports": [
-      {
-        "id": "fuel_in",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45
-      },
-      {
-        "id": "air_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "air",
-        "height": 1.05
-      },
-      {
-        "id": "heat_out",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "heat",
-        "height": 1.05
-      },
-      {
-        "id": "exhaust_out",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2
-      }
-    ],
+    "industry": "metallurgy",
     "name": "Burner G2",
+    "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g2.glb",
     "color": "6e7b8c",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {
-      "brick": 15,
-      "iron": 15,
-      "parts": 5
-    },
+    "construction_cost": {"brick": 15, "iron": 15, "parts": 5},
     "construction_hours": 48,
     "research": "steelmaking",
-    "description": "Forced-draught gas burner: a steel-cased octagonal refractory chamber fired along its axis from a windbox and air register, with a gas train carrying a governor, a safety shut-off valve and ratio control, plus an explosion relief door. Forced draught and ratio control burn hotter and cleaner than Burner G1. North: fuel gas in at 45 cm, combustion air in at 1.05 m, flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 15 Iron and 5 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented."
+    "description": "Forced-draught gas burner: a steel-cased octagonal refractory chamber fired along its axis from a windbox and air register, with a gas train carrying a governor, a safety shut-off valve and ratio control, plus an explosion relief door. Forced draught and ratio control burn hotter and cleaner than Burner G1. North: fuel gas in at 45 cm, combustion air in at 1.05 m, flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 15 Iron and 5 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "air_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
+      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
+    ]
   },
   {
     "id": "burner_g3",
-    "industry": "metallurgy",
     "ladder": "burner",
     "grade": 3,
     "tech_level": 4,
-    "footprint": [
-      3,
-      3
-    ],
-    "ports": [
-      {
-        "id": "fuel_in",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45
-      },
-      {
-        "id": "air_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "air",
-        "height": 1.05
-      },
-      {
-        "id": "heat_out",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "heat",
-        "height": 1.05
-      },
-      {
-        "id": "exhaust_out",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2
-      }
-    ],
+    "industry": "metallurgy",
     "name": "Burner G3",
+    "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g3.glb",
     "color": "67788b",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {
-      "brick": 15,
-      "iron": 20,
-      "parts": 10
-    },
+    "construction_cost": {"brick": 15, "iron": 20, "parts": 10},
     "construction_hours": 48,
     "research": "steelmaking",
-    "description": "Recuperative burner: a shell-and-tube recuperator on the chamber roof returns flue-gas heat to the combustion air, so the same fuel reaches a higher flame temperature and the flue leaves cooler. Double block and bleed on the gas, instrumented gas and air orifices. North: fuel gas in at 45 cm, cold air in at 1.05 m, cooled flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 20 Iron and 10 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented."
+    "description": "Recuperative burner: a shell-and-tube recuperator on the chamber roof returns flue-gas heat to the combustion air, so the same fuel reaches a higher flame temperature and the flue leaves cooler. Double block and bleed on the gas, instrumented gas and air orifices. North: fuel gas in at 45 cm, cold air in at 1.05 m, cooled flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 20 Iron and 10 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "air_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
+      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
+    ]
   },
   {
     "id": "burner_g4",
-    "industry": "metallurgy",
     "ladder": "burner",
     "grade": 4,
     "tech_level": 5,
-    "footprint": [
-      3,
-      3
-    ],
-    "ports": [
-      {
-        "id": "fuel_in",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45
-      },
-      {
-        "id": "oxygen_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 1.05
-      },
-      {
-        "id": "heat_out",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "heat",
-        "height": 1.05
-      },
-      {
-        "id": "exhaust_out",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2
-      }
-    ],
+    "industry": "metallurgy",
     "name": "Burner G4",
+    "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g4.glb",
     "color": "8e969c",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {
-      "steel": 25,
-      "parts": 15,
-      "brick": 10
-    },
+    "construction_cost": {"steel": 25, "parts": 15, "brick": 10},
     "construction_hours": 48,
     "research": "weapons_repair",
-    "description": "Oxy-fuel burner: fuel gas burnt in oxygen instead of air, fed from a glass-guarded stainless oxygen skid with double block and bleed, through a water-cooled burner served by its own closed-loop cooling skid. With no nitrogen to heat, the flame runs hotter than any air burner and the flue carries about a quarter of the volume. North: fuel gas in at 45 cm, oxygen in at 1.05 m, flue out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 25 Steel, 15 Parts and 10 Brick. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented."
+    "description": "Oxy-fuel burner: fuel gas burnt in oxygen instead of air, fed from a glass-guarded stainless oxygen skid with double block and bleed, through a water-cooled burner served by its own closed-loop cooling skid. With no nitrogen to heat, the flame runs hotter than any air burner and the flue carries about a quarter of the volume. North: fuel gas in at 45 cm, oxygen in at 1.05 m, flue out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 25 Steel, 15 Parts and 10 Brick. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "ports": [
+      {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+      {"id": "oxygen_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 1.05},
+      {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05},
+      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
+    ]
   },
   {
     "id": "carbon_feeder",

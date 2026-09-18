@@ -12,8 +12,9 @@ finds this --kind in tools/candidates/*.json (SPEC, FAMILY), takes every materia
 data/catalog/style_tokens.json (named for the family's game factory), and adds parts.
 export_candidate() emits the class fitting at every port, then checks port markers and fittings,
 bounds, moving-group pivots, budgets, and the materials against the spec's tech_level before writing
-<id>.glb, <id>.blend and <id>_metrics.json. A family whose spec file says
-"style_enforcement": "strict" fails on a style problem; the others record it in the metrics.
+<id>.glb, <id>.blend and <id>_metrics.json. A style problem fails the export. A family that was built
+before the rules existed opts out with "style_enforcement": "report" in its spec file; its problems are
+then recorded in the metrics instead.
 Coordinates are Godot metres everywhere: X east, Y up, Z south; xyz() converts to Blender.
 """
 from pathlib import Path
@@ -42,7 +43,7 @@ sys.path.insert(0,str(Path(project,'tools/blender')))
 import tokens as _token_module
 TOKENS=_token_module.load(project)
 TECH_LEVEL=SPEC.get('tech_level'); INDUSTRY=SPEC.get('industry')
-STRICT=FAMILY.get('style_enforcement','report')=='strict'
+STRICT=FAMILY.get('style_enforcement','strict')=='strict'   # strict unless the family file opts out with "report"
 STYLE_PROBLEMS=[]   # rule breaks noticed while building; export_candidate() adds its own and fails on them when STRICT
 _PREFIX=_token_module.PREFIXES[FACTORY]
 
@@ -575,9 +576,21 @@ def _check_style(materials):
     """Technology-level and token rules for the materials the runtime model uses."""
     problems=[]; tokens_used=[]
     for name,m in sorted(materials.items()):
-        token=m.get('token') or TOKENS.token_for_name(name)
-        if not token: problems.append('Material %s is not from style_tokens.json (a literal colour)'%name)
-        else: tokens_used.append(token)
+        token=m.get('token')
+        if not token:
+            borrowed=TOKENS.token_for_name(name)
+            problems.append('Material %s is not from style_tokens.json (a literal colour%s)'%(name,' under the name of '+borrowed if borrowed else ''))
+            continue
+        tokens_used.append(token)
+        # A token name proves nothing: the values on the material have to be the token's values.
+        entry=TOKENS.material(token); bs=m.node_tree.nodes.get('Principled BSDF')
+        found={'albedo':list(bs.inputs['Base Color'].default_value[:3]),'roughness':[bs.inputs['Roughness'].default_value],'metallic':[bs.inputs['Metallic'].default_value]}
+        if 'emission' in entry: found['emission']=list(bs.inputs['Emission Color'].default_value[:3]); found['emission_strength']=[bs.inputs['Emission Strength'].default_value]
+        if 'alpha' in entry: found['alpha']=[bs.inputs['Alpha'].default_value]
+        for key,values in found.items():
+            wanted=entry[key] if isinstance(entry[key],list) else [entry[key]]
+            if any(abs(a-b)>.004 for a,b in zip(values,wanted)):
+                problems.append('Material %s (%s) has %s %s, the token says %s'%(name,token,key,[round(v,3) for v in values],wanted))
     waived=[w['accent'] for w in SPEC.get('accent_waivers',[])]
     if TECH_LEVEL is None: problems.append('The spec has no tech_level, so its materials cannot be checked')
     else: problems+=TOKENS.material_problems(tokens_used,TECH_LEVEL,waived,FAMILY['family'])

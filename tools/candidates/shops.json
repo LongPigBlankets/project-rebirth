@@ -3,6 +3,7 @@
   "builder": "shop_builder.py",
   "factory": "workshop",
   "static_group": "Static",
+  "style_enforcement": "report",
   "install_dir": "assets/buildings/metalworks",
   "source_dir": "art_source/metalworks",
   "candidates": [
