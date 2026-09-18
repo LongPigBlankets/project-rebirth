@@ -68,7 +68,7 @@ Two kinds of slot, and mixing them is the point:
 ### Thermal
 | Module | Ladder |
 |---|---|
-| **Burner** (merged with Heat Source; two outputs — heat + ash/slag/dross) | G1 Firebox/grate (solids + ash) → G2 Forced-draught (gas/liquid, no ash, controllable) → G3 Recuperative (preheats air from exhaust; doubles as heat exchanger) → G4 Oxy-fuel (consumes Oxygen; gated behind the cryogenic condenser) |
+| **Burner** (merged with Heat Source; two outputs — heat + ash/slag/dross) | G1 Firebox/grate (solids + ash) → G2 Forced-draught (stoker-fed or pulverised solids, fan-blown, controllable) → G3 Recuperative (preheats air from exhaust; doubles as heat exchanger) → G4 Oxy-fuel (consumes Oxygen; gated behind the cryogenic condenser) |
 | **Furnace** | Blast Furnace → Electric Arc Furnace (generates its own heat; no separate burner) |
 | **Process Chamber** | Process Chamber → Ultra High Temperature Process Chamber. *The open reaction vessel* |
 | **Retort** | G1 Copper → G2 Brick → G3 Alloy. **Absorbs the Sealed Chamber capability** — seals against air, vents outlet-only. Grades are **temperature ranges**: G1 to ~250°C (distilling liquids), G2 to ~1100°C (coking, zinc), G3 above (controlled atmosphere, reactive metals). **Carries its own heat source; no Burner module is needed**: G1 a firebox cradle, G2 a producer-fired setting, G3 electric heating |
@@ -112,7 +112,8 @@ Two kinds of slot, and mixing them is the point:
 | **Mechanical transmission** | Piston Chamber → Shaft Drive → Direct Drive |
 | **Steam** | Steam Engine → Steam Turbine → Supercritical Turbine |
 | **sCO₂ Turbine** | *Own building, not a rung.* Different working fluid (CO₂ as a good), near-critical compressor, printed-circuit heat exchangers. Suits nuclear, concentrated solar and waste heat rather than a coal boiler |
-| **Gas turbine** | Open Cycle → Combined Cycle |
+| **Gas turbine** | Open Cycle → Combined Cycle. **The only module that burns liquids and gases.** Burners, boilers and kilns burn solids only |
+| **Hydrogen turbine** | *Not in the game yet.* The only module that burns Hydrogen |
 | **Generator** | Electric Magnetic → Dynamo → AC → Turbogenerator → Permanent Magnet → Magnetless |
 | **Cable** | Cable → High Voltage → Ultra High Voltage |
 | **Pipe** | **Pipe** carries steam, water, hot water, CO₂, CO and waste water only → **Reinforced Pipe** carries every other liquid or gas |
@@ -207,7 +208,7 @@ An equipment good installed per building. Heat pumps are the reason this ladder 
 | G | What it is | Provides | Needs |
 |---|---|---|---|
 | G1 | Stove / fireplace | Heat only, local combustion | Solid Biofuel or Fuel Coal. No distribution required |
-| G2 | Radiator / gas burner | Heat only, point-of-use | A district supply: hot water, gas, or electricity |
+| G2 | Radiator | Heat only, point-of-use | A district supply: hot water or electricity (gas burns only in the Gas Turbine) |
 | G3 | Air conditioner | **Cooling**, plus resistive heat as a poor fallback | Compressor G3, Refrigerant, Electricity |
 | G4 | Heat pump | Heating **and** cooling, COP 3-4 | Compressor G3, Refrigerant, Electricity, Electrical Components G3 |
 | G5 | Ground-source heat pump | Same, higher COP, holds up in deep cold | **Drill G3** for the ground loop |
@@ -312,5 +313,5 @@ Every building can be set to **production**, **research**, or split. Research mo
 ## 6. Open questions
 - ~~Does the attachment-slot pattern generalise?~~ **Resolved**: Workshop, Farm and Process Column all use it. It is a general chassis concept
 - ~~Cleanroom as a building-wide condition~~ **Resolved**: it is an ordinary graded module acting as a chassis, with lithography as its attachments
-- ~~Public Heating as a district utility~~ **Resolved**: removed. Burners and Boilers run district heating recipes; housing accepts hot water, electricity or piped gas
+- ~~Public Heating as a district utility~~ **Resolved**: removed. Burners and Boilers run district heating recipes; housing accepts hot water or electricity
 - Should a module's grade be visible in the building's silhouette at far zoom, or only on inspection?

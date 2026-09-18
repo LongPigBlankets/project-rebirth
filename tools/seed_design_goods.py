@@ -210,7 +210,7 @@ EXISTING = {
     'fish': G('Wild caught', 'Stocked pond', 'Managed fishery'),
     'mushrooms': G('Foraged', 'Cultivated', 'Controlled substrate'),
     'armour': G('Salvaged', 'Metal-ceramic', 'Aramid and composite'),
-    'ranged_weapons': G('Air-pump weapons', 'Simple bolt rifles', 'Advanced modern rifles', 'Night-capable weapons'),
+    'ranged_weapons': G('Air-pump weapons', 'Black-powder firearms', 'Simple bolt rifles', 'Advanced modern rifles', 'Night-capable weapons'),
 }
 
 

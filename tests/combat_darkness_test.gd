@@ -1,6 +1,6 @@
 extends SceneTree
-## Ranged weapons G1-G3 lose 75 % of their damage against a target in the dark: between 19:00 and 05:00
-## with no lit building (campfire, kiln, furnace, oven) within 10 m of the target. G4 fights at full
+## Ranged weapons G1-G4 lose 75 % of their damage against a target in the dark: between 19:00 and 05:00
+## with no lit building (campfire, kiln, furnace, oven) within 10 m of the target. G5 fights at full
 ## damage, melee is unaffected, and the rule reads data/catalog/combat.json "darkness".
 var failures:=0
 var checks:=0
@@ -28,18 +28,18 @@ func _init() -> void:
 	for hour in [19.0,23.5,0.0,4.9]:
 		at_hour(w,hour)
 		expect(w.combat.in_the_dark(w,e),"Target is in the dark at %.1f h"%hour)
-		for grade in [1,2,3]:
+		for grade in [1,2,3,4]:
 			s.combat.weapon_grade=grade
 			expect(is_equal_approx(w.combat.darkness_factor(w,s,e),0.25),"Ranged G%d keeps a quarter of its damage at %.1f h"%[grade,hour])
-		s.combat.weapon_grade=4
-		expect(is_equal_approx(w.combat.darkness_factor(w,s,e),1.0),"Ranged G4 has no malus at %.1f h"%hour)
+		s.combat.weapon_grade=5
+		expect(is_equal_approx(w.combat.darkness_factor(w,s,e),1.0),"Ranged G5 has no malus at %.1f h"%hour)
 	# The malus reaches the hit itself.
 	at_hour(w,23.0); s.combat.weapon_grade=2; s.combat.engaged=true; s.combat.target=e.id; e.combat.hp=100
 	w.combat.step(w,0.1)
 	expect(is_equal_approx(float(e.combat.hp),100.0-full*0.25),"A night hit from Ranged G2 deals a quarter damage (hp %.2f)"%float(e.combat.hp))
-	s.combat.cooldown=0; s.combat.weapon_grade=4; e.combat.hp=100
+	s.combat.cooldown=0; s.combat.weapon_grade=5; e.combat.hp=100
 	w.combat.step(w,0.1)
-	expect(is_equal_approx(float(e.combat.hp),100.0-full),"A night hit from Ranged G4 deals full damage")
+	expect(is_equal_approx(float(e.combat.hp),100.0-full),"A night hit from Ranged G5 deals full damage")
 	# Melee does not care.
 	s.combat.weapon="blunt_weapons"; s.combat.weapon_grade=1
 	expect(is_equal_approx(w.combat.darkness_factor(w,s,e),1.0),"Melee has no darkness malus")

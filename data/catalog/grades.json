@@ -500,9 +500,9 @@
   {"good_id": "mushrooms", "level": 2, "name": "Cultivated", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "mushrooms", "level": 3, "name": "Controlled substrate", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "armour", "level": 3, "name": "Aramid and composite", "value_mult": 2.3, "icon_modifier": ""},
-  {"good_id": "ranged_weapons", "level": 2, "name": "Simple bolt rifles", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "ranged_weapons", "level": 3, "name": "Advanced modern rifles", "value_mult": 2.3, "icon_modifier": ""},
-  {"good_id": "ranged_weapons", "level": 4, "name": "Night-capable weapons", "value_mult": 3.5, "icon_modifier": ""},
+  {"good_id": "ranged_weapons", "level": 2, "name": "Black-powder firearms", "value_mult": 1.5, "icon_modifier": ""},
+  {"good_id": "ranged_weapons", "level": 3, "name": "Simple bolt rifles", "value_mult": 2.3, "icon_modifier": ""},
+  {"good_id": "ranged_weapons", "level": 4, "name": "Advanced modern rifles", "value_mult": 3.5, "icon_modifier": ""},
   {"good_id": "fuel_coal", "level": 1, "name": "Lignite", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "fuel_coal", "level": 2, "name": "Bituminous", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "fuel_coal", "level": 3, "name": "Anthracite", "value_mult": 2.3, "icon_modifier": ""},
@@ -1020,5 +1020,6 @@
   {"good_id": "rations", "level": 3, "name": "Flexible / Surplus", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "field_supplies", "level": 1, "name": "Basic", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "field_supplies", "level": 2, "name": "Comprehensive", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "field_supplies", "level": 3, "name": "Flexible / Surplus", "value_mult": 2.3, "icon_modifier": ""}
+  {"good_id": "field_supplies", "level": 3, "name": "Flexible / Surplus", "value_mult": 2.3, "icon_modifier": ""},
+  {"good_id": "ranged_weapons", "level": 5, "name": "Night-capable weapons", "value_mult": 5, "icon_modifier": ""}
 ]

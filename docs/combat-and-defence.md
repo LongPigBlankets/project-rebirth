@@ -41,19 +41,19 @@ combat ends. Dead units disappear from the map and roster.
 | --- | ---: | ---: | ---: |
 | Unarmed | 1 | 1 | 0m |
 | Blunt G1/G2 | 3 | 1 | 0.5m |
-| Ranged G1–G4 | 6 | 2 | 20m |
+| Ranged G1–G5 | 6 | 2 | 20m |
 
 All valid attacks hit. Weaponry doubles damage; Armour G1 reduces incoming damage
 by 15%, G2 by 30%: `damage × skill multiplier × (1 − armour reduction)`.
 There is no ammunition consumption or extra random modifier in this first pass.
 
-**Darkness.** Ranged Weapons G1–G3 (air-pump weapons, simple bolt rifles, advanced modern
-rifles) lose **75 %** of their damage against a target in the dark: between 19:00 and 05:00 with
+**Darkness.** Ranged Weapons G1–G4 (air-pump weapons, black-powder firearms, simple bolt rifles, advanced
+modern rifles) lose **75 %** of their damage against a target in the dark: between 19:00 and 05:00 with
 no lit building within 10 m of the target. A finished campfire, kiln, furnace or oven counts as
-lighting. **Ranged G4 (night-capable weapons) takes no malus.** Melee weapons are unaffected, and
+lighting. **Ranged G5 (night-capable weapons) takes no malus.** Melee weapons are unaffected, and
 the rule applies to raiders' ranged weapons as well. The numbers live in
 `data/catalog/combat.json` under `darkness`; `tests/combat_darkness_test.gd` covers them. All
-four grades share the base ranged statistics above for now; only the darkness rule tells them apart.
+five grades share the base ranged statistics above for now; only the darkness rule tells them apart.
 A new game starts at 00:00, so a fight in the first five game-hours is a night fight unless it happens by a fire.
 Building footprints block attack lines; terrain-height line-of-sight is not yet
 modelled. Enemies use the existing terrain navigation and collision avoidance,

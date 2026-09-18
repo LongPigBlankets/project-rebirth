@@ -8,6 +8,12 @@ Consolidates everything defined so far. Grades run G1 upward; higher satisfies l
 
 ## 1. Carbon & Fuel
 
+### What burns where (owner, 2026-09-18)
+- **Burners burn solids, never liquids or gases**: Fuel Coal, Solid Biofuel and Coke. The same holds for boilers, kilns, stoves and every other fired module.
+- **Liquids and gases burn only in the Gas Turbine** (Coal Gas, Fuel Gas, Methane, Kerosene, Diesel, Heavy oil, Methanol, Ethanol, Oil waste).
+- **Hydrogen burns only in the Hydrogen Turbine**, which is not in the game yet.
+- Vehicles and the Engine good are outside this rule: a powertrain draws its own fuel (see Vehicles). Lamps and cooking are settler consumption, not module fuel.
+
 ### Coal — input only, never consumed directly
 | Grade | Good | Routes out |
 |---|---|---|
@@ -45,7 +51,7 @@ G3 Needle coke — electrodes, crucible steel; feeds Pure Carbon
 - Needle coke: Vacuum residue → Coke G3 + Coker naphtha · *Burner G3, Retort G2, Column*
 
 ### Tar — merged coal tar and petroleum bitumen
-G1 Crude tar — waterproofing, timber dipping, burns badly
+G1 Crude tar — waterproofing, timber dipping; too dirty to be a fuel
 G2 Road tar — roads, roofing, sleepers, poles, pipe coating
 G3 Pitch — electrode and briquette binder, high-temp roofing
 
@@ -63,7 +69,7 @@ G3 Graphite — crucibles, lubricant, moulds, brushes
 G4 Synthetic graphite — arc electrodes, purity work
 
 **Recipes**
-- Carbon black: Fuel oil or methane + partial combustion → Pure Carbon G1 · *Burner G2, Particulate filter*
+- Carbon black: Heavy oil or Methane + partial combustion → Pure Carbon G1 · *Process chamber, Particulate filter.* A reaction in a vessel, not burner fuel: burners take solids only
 - Activated carbon: Coke G1 + Steam → Filter Media G2 · *Retort G2* (adjacent good, see §6)
 - **Hard carbon**: Biofuel G2/G3 or pitch + pyrolysis 1000–1500 °C under inert gas → Pure Carbon G2 · *Retort G3, Ventilation (inert purge).* Non-graphitising by design — disordered structure is the point. Feedstock decides yield: sugar/lignin/phenolic resin all work
 - **Graphitisation**: Coke G3 + Tar G3 (pitch binder) → baked → Pure Carbon G4 · *Press (extrusion), Retort G3 (bake ~1000 °C), Furnace G3 (Acheson, 2800–3000 °C, weeks).* Enormous electricity. Produces the arc electrodes that the arc furnace itself needs — a genuine loop
@@ -74,7 +80,7 @@ G1 Raw foul gas — burnable on site, corrosive
 G2 Scrubbed town gas — pipeable, indoor burning
 G3 Purified gas — chemical feedstock, engines
 
-Uses: lighting, cooking, process heat, self-heating the retort, gas engines, hydrogen, syngas, carbon black.
+Uses: Gas Turbine fuel, lighting and cooking (settler consumption), hydrogen, syngas, carbon black feedstock. *Never burner fuel.*
 *Hard to store — behaves like electricity. Needs a gasholder.*
 
 ### Ammonia liquor — ungraded byproduct
@@ -342,13 +348,13 @@ Nineteen goods covering the whole gas, liquid and chemical-feedstock layer. Two 
 
 | Good | Grades | Made by | Consumed by |
 |---|---|---|---|
-| **Coal gas** | G1 raw foul · G2 scrubbed town gas · G3 purified | Retort + condenser + contactor train | Lighting, cooking, process heat, gas engines, retort self-heating |
-| **Fuel Gas** | G1 LPG (propane, butane) · G2 Syngas (CO + H2) · G3 purified / hydrogen-rich | G1 from cracker and refinery tops; G2 from gasification or reforming; G3 scrubbed | Burning accepts G1+; **synthesis demands G2+** (methanol, Fischer-Tropsch, ammonia) |
-| **Methane** | — | Natural gas, anaerobic digestion, coal gas fraction | Reforming to syngas, carbon black, PTFE chain, fuel |
+| **Coal gas** | G1 raw foul · G2 scrubbed town gas · G3 purified | Retort + condenser + contactor train | Gas Turbine fuel, lighting, cooking, chemical feedstock |
+| **Fuel Gas** | G1 LPG (propane, butane) · G2 Syngas (CO + H2) · G3 purified / hydrogen-rich | G1 from cracker and refinery tops; G2 from gasification or reforming; G3 scrubbed | The Gas Turbine burns G1+; **synthesis demands G2+** (methanol, Fischer-Tropsch, ammonia) |
+| **Methane** | — | Natural gas, anaerobic digestion, coal gas fraction | Reforming to syngas, carbon black, PTFE chain, Gas Turbine fuel |
 | **Ethane** | — | Natural gas, cracker | Steam cracking to Olefins |
-| **Olefins** | G1 mixed (unseparated) · G2 polymer-grade light (ethylene-rich) · G3 polymer-grade heavy (propylene, butadiene) | Cracking, ethanol dehydration, MTO | G1 burn or crude polymer; G2 polyethylene, PVC via EDC, glycol; G3 polypropylene, acrylonitrile, SBR, nitrile |
+| **Olefins** | G1 mixed (unseparated) · G2 polymer-grade light (ethylene-rich) · G3 polymer-grade heavy (propylene, butadiene) | Cracking, ethanol dehydration, MTO | G1 Gas Turbine fuel or crude polymer; G2 polyethylene, PVC via EDC, glycol; G3 polypropylene, acrylonitrile, SBR, nitrile |
 | **Acetylene** | — | Calcium carbide + water | VCM, neoprene, welding, interwar chemistry backbone |
-| **Hydrogen** | — | Electrolysis, reforming, chlor-alkali byproduct | Hydrotreating, ammonia, DRI steel, fuel cells, hydrogenation |
+| **Hydrogen** | — | Electrolysis, reforming, chlor-alkali byproduct | Hydrotreating, ammonia, DRI steel, fuel cells, hydrogenation; burned only in the **Hydrogen Turbine** (not in the game yet) |
 | **Carbon monoxide** | — | Carbide furnace offgas, gasification, coke oven | Phosgene (polycarbonate), acetic acid, Mond nickel refining. *Otherwise vented* |
 | **Carbon dioxide** | — | Combustion, calcination, fermentation, amine capture | Carbonated drinks, urea, sCO2 working fluid, carbonates, EOR |
 | **Ammonia** | — | Haber-Bosch; early routes from urine, bone retort, coke liquor | Fertiliser, nitric acid, nitriding, refrigerant, acrylonitrile |
@@ -360,11 +366,11 @@ Nineteen goods covering the whole gas, liquid and chemical-feedstock layer. Two 
 | Good | Grades | Made by | Consumed by |
 |---|---|---|---|
 | **Naphtha** | G1 stale (salvaged, light ends lost) · G2 fresh | G2: crude column, plastic pyrolysis, delayed coking, Fischer-Tropsch; G1 → G2 by stale fuel recovery | Cracker feed, solvent, motor spirit blending |
-| **Kerosene** | — | Crude column middle cut | Lamps, jet fuel, heating, solvent |
-| **Diesel** | G1 stale (salvaged: water, microbes, gums) · G2 fresh | G2: crude column, FT; G1 → G2 by stale fuel recovery | Engines, generators, trucks, locomotives |
-| **Heavy oil fraction** | — | Crude column bottoms | Boiler fuel, vacuum column feed, coker feed, bitumen |
-| **Methanol** | — | Wood distillation; syngas + Cu-Zn catalyst | Formaldehyde, acetic acid, MTO, fuel |
-| **Ethanol** | — | Grain/sugar fermentation; wood acid hydrolysis | Dehydration to Olefins, solvent, antiseptic, fuel |
+| **Kerosene** | — | Crude column middle cut | Lamps, jet fuel, Gas Turbine fuel, solvent |
+| **Diesel** | G1 stale (salvaged: water, microbes, gums) · G2 fresh | G2: crude column, FT; G1 → G2 by stale fuel recovery | Vehicle and equipment engines, Gas Turbine fuel |
+| **Heavy oil fraction** | — | Crude column bottoms | Gas Turbine fuel (heavy), vacuum column feed, coker feed, bitumen |
+| **Methanol** | — | Wood distillation; syngas + Cu-Zn catalyst | Formaldehyde, acetic acid, MTO, Gas Turbine fuel |
+| **Ethanol** | — | Grain/sugar fermentation; wood acid hydrolysis | Dehydration to Olefins, solvent, antiseptic, Gas Turbine fuel |
 | **Lubricant** | G1 mineral oil + wax · G2 synthetic · G3 fire-resistant phosphate ester | Vacuum column; synthesis | Bearings, hydraulics, engines, greases. **Wax fraction**: candles, waterproofing, investment casting patterns, polish, MDF moisture barrier |
 | **Sour water** | — | Refinery and coke oven condensate | Stripped to recover Ammonia + H2S; H2S to Claus to Sulfur |
 
@@ -391,7 +397,7 @@ Decades-old stored fuel fails two different ways: **diesel** grows water, microb
 - Diesel G1 (stale) → Separator (outside) → Column, 2 slots: Contactor above, **Burner below** → Diesel G2 + Oil waste
 - Naphtha G1 (stale) → same shape at higher tray grade → Naphtha G2 + Oil waste
 - As **cracker feed** naphtha is finished at that point; as **motor spirit** it needs butane blended back in
-- **Oil waste** absorbs water bottoms, bio sludge, filter cake, spent media and gum residue. Sinks: burn dirty, landfill, or coke it later
+- **Oil waste** absorbs water bottoms, bio sludge, filter cake, spent media and gum residue. Sinks: burn dirty in the Gas Turbine, landfill, or coke it later
 - Antioxidant (phenol, via Aromatics) is an **optional input** raising shelf life or output grade
 - Gum residue is effectively Tar G1 — so salvage feeds the tar line before any coal chemistry exists
 
@@ -1141,16 +1147,18 @@ G2 Forged — blade, axe, pike · *Steel G2-3, Tool G2, Burner G2*
 G3 Alloy — Durable Alloy edge, Flexible Alloy spine, modern combat knife · *Durable Alloy G2, Tool G4*
 
 ### Ranged Weapons
+Five rungs.
 G1 Air-pump weapons — pre-charged air rifles: quiet, no propellant chain · *Steel G2, Vessel G2 (air reservoir), Moving Parts G1; charged by hand pump or Compressor G1*
-G2 Simple bolt rifles · *Steel G3, Tool G4, Moving Parts G2; fires Munitions G2*
-G3 Advanced modern rifles · *Steel G4, Tool G5, Moving Parts G3, Lightweight Alloy G2, Thermoplastics G3*
-G4 Night-capable weapons — **requires Optics G3** · *+ Chips G2, Electrical Components G3, Lightweight Alloy G3*
+G2 Black-powder firearms — musket, revolver · *Steel G3, Tool G4; fires Munitions G1 (Explosive G1)*
+G3 Simple bolt rifles · *Steel G3, Tool G4, Moving Parts G2; fires Munitions G2*
+G4 Advanced modern rifles · *Steel G4, Tool G5, Moving Parts G3, Lightweight Alloy G2, Thermoplastics G3; fires Munitions G3*
+G5 Night-capable weapons — **requires Optics G3** · *+ Chips G2, Electrical Components G3, Lightweight Alloy G3*
 
-**Darkness rule.** G1–G3 take a **75 % damage malus when the target is in the dark**: after dusk and before dawn (19:00–05:00; the sun sets 18–19 and rises 05–06) with no lighting within 10 m of the target. **G4 takes no malus** and fights at full damage at night. Lighting near the target (a campfire, a lit kiln, furnace or oven, later the Lighting good) lifts the malus for everyone, so lighting the perimeter is the cheap answer and G4 the expensive one. Implemented in `scripts/combat_system.gd` from `data/catalog/combat.json` ("darkness").
+**Darkness rule.** G1–G4 take a **75 % damage malus when the target is in the dark**: after dusk and before dawn (19:00–05:00; the sun sets 18–19 and rises 05–06) with no lighting within 10 m of the target. **G5 takes no malus** and fights at full damage at night. Lighting near the target (a campfire, a lit kiln, furnace or oven, later the Lighting good) lifts the malus for everyone, so lighting the perimeter is the cheap answer and G5 the expensive one. Implemented in `scripts/combat_system.gd` from `data/catalog/combat.json` ("darkness").
 
 **Broken Ranged Weapons** is a separate good: what ruins and defeated raiders yield. It is repaired into Ranged Weapons (Tool G2+, Moving Parts, Steel) rather than being a rung of the ladder.
 
-*G4 is the night-fighting tier, which is why Optics gates it rather than metallurgy.*
+*G5 is the night-fighting tier, which is why Optics gates it rather than metallurgy.*
 
 ### Munitions
 G1 Ball and shot — Lead + Explosive G1 · *Casting mould*
