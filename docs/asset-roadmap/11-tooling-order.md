@@ -59,7 +59,7 @@ Effort: S = under a day of agent work, M = one to three days, L = more. "Fails" 
 
 ## 11.6 Status (2026-09-18)
 
-Steps 1–7 are in the tree; the burner ladder is the proof family and is strict.
+Steps 1–8 are in the tree (8 as a first version); the burner ladder is the proof family and is strict.
 
 | Step | State | Where |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ Steps 1–7 are in the tree; the burner ladder is the proof family and is strict
 | 5 Coverage | done | `review_render.py --coverage`, run by `asset-build`; `coverage` block in the metrics |
 | 6 Game-side consumers | done except Assembly | `building_finish.gd` and `industrial_view.gd` read the tokens, 23 catalog rows carry `industry`, `candidate_asset_test.gd` repeats the style checks. Assembly still bakes its paint in `shop_builder.py` |
 | 7 Ladder and legibility checks | done | `tests/ladder_test.gd`, `tests/legibility_test.gd`, building masks in `tests/asset_preview_capture.gd`, `tools/asset-preview --ladder` |
-| 8 `asset-promote` | not started | |
+| 8 `asset-promote` | first version | `tools/asset-promote`, `tools/test_asset_promote.py`. Installs a previewed, clean build and writes the spec's identity fields into an existing catalog entry; needs `--approved`; restores on a failing import or test. It does not create catalog entries, add factory routes or write the per-asset document: those stay manual |
 
 What differs from the plan above, and why:
 

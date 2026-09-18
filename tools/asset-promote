@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Promote a previewed candidate into the live game: files, catalog fields and tests in one command.
+
+    tools/asset-promote burner_g2 --staging .asset-image/builds/burner_g2-v3 --preview .asset-image/previews/burners-ladder   # dry run
+    tools/asset-promote burner_g2 --staging … --preview … --approved "owner, 2026-09-20, review r3" --execute
+
+It refuses unless all of this holds:
+  - the spec, its family and its ladder pass tools/validate_specs.py;
+  - the preview report passed and covered this candidate, with the candidate, legibility and (for a
+    ladder rung) ladder tests, and the staged files are still the ones that were previewed;
+  - the building already has a catalog entry and a route in its game factory (costs, recipes and
+    factory code are design work, not something to generate);
+  - the git working tree is clean outside the paths this promotion writes;
+  - --approved says who approved the replacement (existing assets stay until a replacement is approved).
+Then it backs up what it overwrites, installs the GLB, .blend and metrics, writes industry, ladder,
+grade, tech_level, footprint and ports from the spec into the catalog entry, imports the project and
+runs the promotion tests. A failing import or test restores the backup. The record of each promotion
+is written to .asset-image/promotions/<id>-<time>/promotion.json.
+"""
+import argparse
+import datetime
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+PROJECT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import validate_specs  # noqa: E402
+
+DEFAULT_GODOT = "/Users/crisu/Desktop/Godot.app/Contents/MacOS/Godot"
+CATALOG = "data/catalog/buildings.json"
+CATALOG_FIELDS = ("industry", "ladder", "grade", "tech_level", "footprint", "ports")
+REQUIRED_PREVIEW_TESTS = ("candidate_asset_test", "legibility_test")
+FACTORY_SCRIPTS = {"power": "scripts/power_factory.gd", "retort": "scripts/retort_factory.gd", "workshop": "scripts/workshop_factory.gd"}
+TESTS = ["style_tokens_test", "schema_test", "catalog_validation_test", "port_heights_test"]
+
+
+def load_asset_build(project):
+    loader = importlib.machinery.SourceFileLoader("asset_build", str(Path(project) / "tools/asset-build"))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def catalog_entry_span(text, building_id):
+    """(start, end) of one top-level entry in the hand-formatted catalog, so only that entry is rewritten."""
+    depth = 0
+    start = None
+    in_string = False
+    escape = False
+    for index, char in enumerate(text):
+        if in_string:
+            escape = (char == "\\") and not escape
+            if char == '"' and not escape:
+                in_string = False
+            if char != "\\":
+                escape = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char in "{[":
+            depth += 1
+            if depth == 2 and char == "{":
+                start = index
+        elif char in "}]":
+            if depth == 2 and char == "}" and start is not None:
+                if json.loads(text[start:index + 1]).get("id") == building_id:
+                    return start, index + 1
+                start = None
+            depth -= 1
+    return None
+
+
+def updated_catalog(text, spec):
+    span = catalog_entry_span(text, spec["id"])
+    if span is None:
+        return None, {}
+    entry = json.loads(text[span[0]:span[1]])
+    changes = {}
+    rebuilt = {}
+    for key, value in entry.items():
+        rebuilt[key] = value
+        if key == "id":
+            for field in CATALOG_FIELDS:   # identity block straight after the id
+                if field in spec and spec[field] is not None:
+                    rebuilt[field] = spec[field]
+    for field in CATALOG_FIELDS:
+        if field in spec and spec[field] is not None and entry.get(field) != spec[field]:
+            changes[field] = {"from": entry.get(field), "to": spec[field]}
+    if not changes:
+        return text, {}
+    body = json.dumps(rebuilt, indent=2).replace("\n", "\n  ")
+    return text[:span[0]] + body + text[span[1]:], changes
+
+
+def plan(args, project=PROJECT):
+    project = Path(project)
+    build = load_asset_build(project)
+    route = args.candidate
+    if "candidate" not in getattr(build, "PREVIEW", {}).get(route, {}):
+        raise ValueError(route + " is not a candidate in tools/candidates.")
+    candidate = build.PREVIEW[route]["candidate"]
+    report = validate_specs.validate(project, {route})
+    if report.errors:
+        raise ValueError("Spec validation failed:\n" + "\n".join("  %s: %s" % error for error in report.errors))
+    preview = Path(args.preview).expanduser().absolute()
+    preview_report = preview / "preview-report.json"
+    if not preview_report.is_file():
+        raise ValueError("No preview-report.json in " + str(preview) + "; run tools/asset-preview --execute first.")
+    previewed = json.loads(preview_report.read_text())
+    if not previewed.get("passed"):
+        raise ValueError("The preview did not pass; promote only what passed its preview.")
+    if route not in previewed.get("routes", []):
+        raise ValueError("The preview covered %s, not %s." % (", ".join(previewed.get("routes", [])), route))
+    needed = list(REQUIRED_PREVIEW_TESTS) + (["ladder_test"] if candidate.get("ladder") else [])
+    missing = [name for name in needed if not previewed.get("tests", {}).get(name, {}).get("passed")]
+    if missing:
+        hint = " (preview the whole ladder with --ladder)" if "ladder_test" in missing else ""
+        raise ValueError("The preview has no passing " + ", ".join(missing) + hint + ".")
+    installs = build.INSTALLS[route]
+    staging = Path(args.staging).expanduser().absolute()
+    staged = {}
+    for name, destination in installs.items():
+        source = staging / name
+        if not source.is_file():
+            raise ValueError("Staged file missing: " + str(source))
+        # The preview report records the hash of every file it installed into its project copy.
+        if sha256(source) != previewed.get("installed_in_copy", {}).get(destination):
+            raise ValueError("%s is not the file that was previewed (hash differs from the preview report)." % source)
+        staged[source] = destination
+    metrics = json.loads((staging / (route + "_metrics.json")).read_text())
+    if metrics.get("style", {}).get("problems") or metrics.get("coverage", {}).get("problems"):
+        raise ValueError("The build still reports style or coverage problems; promote a clean build:\n  " +
+                         "\n  ".join(metrics.get("style", {}).get("problems", []) + metrics.get("coverage", {}).get("problems", [])))
+    catalog_text = (project / CATALOG).read_text()
+    new_catalog, changes = updated_catalog(catalog_text, candidate)
+    if new_catalog is None:
+        raise ValueError("%s has no entry in %s. Add it first: costs, recipes and research are design decisions." % (route, CATALOG))
+    factory_script = project / FACTORY_SCRIPTS[candidate["factory"]]
+    if '"%s"' % route not in factory_script.read_text():
+        raise ValueError("%s does not serve \"%s\" yet; add the kind to it first." % (factory_script.relative_to(project), route))
+    written = sorted(set(staged.values()) | ({CATALOG} if changes else set()))
+    dirty = []
+    status = subprocess.run(["git", "-C", str(project), "status", "--porcelain"], stdout=subprocess.PIPE, text=True, check=True).stdout
+    for line in status.splitlines():
+        path = line[3:].strip().strip('"').split(" -> ")[-1]
+        if path not in written and not path.endswith(".import"):
+            dirty.append(path)
+    if dirty:
+        raise ValueError("Working tree has other changes; commit or set them aside first: " + ", ".join(dirty[:8]))
+    tests = list(TESTS) + [name for name in getattr(args, "tests", None) or [] if name not in TESTS]
+    return {"candidate": route, "project": project, "staging": staging, "preview": preview, "installs": {str(k): v for k, v in staged.items()},
+            "catalog_changes": changes, "catalog_text": new_catalog, "tests": tests, "written": written}
+
+
+def run(command, log, timeout):
+    with Path(log).open("w") as stream:
+        try:
+            return subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, timeout=timeout).returncode
+        except subprocess.TimeoutExpired:
+            return 124
+
+
+def execute(steps, args):
+    project = steps["project"]
+    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    record_dir = project / ".asset-image/promotions" / (steps["candidate"] + "-" + stamp)
+    backup = record_dir / "backup"
+    backup.mkdir(parents=True)
+    existed = {}
+    for relative in steps["written"]:
+        target = project / relative
+        existed[relative] = target.is_file()
+        if target.is_file():
+            (backup / relative).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(target, backup / relative)
+
+    def restore():
+        for relative, was_there in existed.items():
+            if was_there:
+                shutil.copy2(backup / relative, project / relative)
+            elif (project / relative).exists():
+                (project / relative).unlink()
+
+    results = {}
+    try:
+        for source, destination in steps["installs"].items():
+            (project / destination).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, project / destination)
+        if steps["catalog_changes"]:
+            (project / CATALOG).write_text(steps["catalog_text"])
+        godot = str(Path(args.godot).expanduser())
+        results["import"] = run([godot, "--headless", "--editor", "--path", str(project), "--import"], record_dir / "import.log", 2400)
+        for name in steps["tests"]:
+            results[name] = run([godot, "--headless", "--path", str(project), "--script", "res://tests/" + name + ".gd"], record_dir / (name + ".log"), 1200)
+            if "SCRIPT ERROR" in (record_dir / (name + ".log")).read_text(errors="replace"):
+                results[name] = results[name] or 1
+    except BaseException:
+        restore()
+        raise
+    passed = all(code == 0 for code in results.values())
+    if not passed:
+        restore()
+    record = {"candidate": steps["candidate"], "approved": args.approved, "time": stamp, "passed": passed, "restored": not passed,
+              "installs": steps["installs"], "catalog_changes": steps["catalog_changes"], "results": results,
+              "sha256": {destination: sha256(source) for source, destination in steps["installs"].items()}}
+    (record_dir / "promotion.json").write_text(json.dumps(record, indent=2) + "\n")
+    return record, record_dir
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("candidate")
+    parser.add_argument("--staging", required=True, help="The tools/asset-build output folder that was previewed.")
+    parser.add_argument("--preview", required=True, help="tools/asset-preview output folder whose report passed.")
+    parser.add_argument("--approved", help="Who approved replacing the installed asset, and when. Required with --execute.")
+    parser.add_argument("--tests", action="append", help="Extra Godot test to run after installing (repeatable), e.g. metallurgy_ladder_test.")
+    parser.add_argument("--godot", default=DEFAULT_GODOT)
+    parser.add_argument("--execute", action="store_true", help="Actually install. Default only prints the checked plan.")
+    args = parser.parse_args(argv)
+    try:
+        steps = plan(args)
+        printable = {key: (str(value) if isinstance(value, Path) else value) for key, value in steps.items() if key != "catalog_text"}
+        print(json.dumps({"status": "promoting" if args.execute else "dry_run", **printable}, indent=2), flush=True)
+        if not args.execute:
+            return 0
+        if not args.approved:
+            raise ValueError("--execute needs --approved \"who, when\": existing assets stay until a replacement is approved.")
+        record, record_dir = execute(steps, args)
+        print(json.dumps({"passed": record["passed"], "restored": record["restored"], "record": str(record_dir / "promotion.json")}, indent=2))
+        return 0 if record["passed"] else 1
+    except (ValueError, OSError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
+        print("asset-promote: " + str(exc), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,143 @@
+"""asset-promote guards and installation, in a throwaway git project with a stand-in for Godot."""
+import argparse
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+REAL = Path(__file__).resolve().parent.parent
+loader = importlib.machinery.SourceFileLoader('asset_promote', str(Path(__file__).with_name('asset-promote')))
+spec = importlib.util.spec_from_loader(loader.name, loader)
+asset_promote = importlib.util.module_from_spec(spec)
+loader.exec_module(asset_promote)
+
+
+class PromoteTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.project = self.root / 'project'
+        for folder in ['tools/blender', 'data/catalog', 'scripts', 'assets/buildings/power', 'art_source/power']:
+            (self.project / folder).mkdir(parents=True)
+        for name in ['asset-build', 'validate_specs.py']:
+            shutil.copy(REAL / 'tools' / name, self.project / 'tools' / name)
+        shutil.copy(REAL / 'tools/blender/tokens.py', self.project / 'tools/blender/tokens.py')
+        shutil.copytree(REAL / 'tools/candidates', self.project / 'tools/candidates')
+        for path in (REAL / 'tools/blender').glob('*_builder.py'):
+            (self.project / 'tools/blender' / path.name).write_text('# stand-in\n')
+        for name in ['style_tokens.json', 'ladders.json', 'buildings.json']:
+            shutil.copy(REAL / 'data/catalog' / name, self.project / 'data/catalog' / name)
+        for name in ['power_factory.gd', 'retort_factory.gd', 'workshop_factory.gd']:
+            shutil.copy(REAL / 'scripts' / name, self.project / 'scripts' / name)
+        (self.project / 'assets/buildings/power/burner_g2.glb').write_bytes(b'installed model')
+        (self.project / '.gitignore').write_text('.asset-image/\n')
+        self.git('init', '-q')
+        self.git('add', '-A')
+        self.git('-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-q', '-m', 'base')
+        self.staging = self.project / '.asset-image/builds/burner_g2-v1'
+        self.staging.mkdir(parents=True)
+        (self.staging / 'burner_g2.glb').write_bytes(b'new model')
+        (self.staging / 'burner_g2.blend').write_bytes(b'new source')
+        (self.staging / 'burner_g2_metrics.json').write_text(json.dumps({'style': {'problems': []}, 'coverage': {'problems': []}}))
+        self.preview = self.project / '.asset-image/previews/burners'
+        self.preview.mkdir(parents=True)
+        self.write_preview()
+        self.godot = self.root / 'godot'
+        self.set_godot(0)
+
+    def git(self, *args):
+        subprocess.run(['git', '-C', str(self.project), *args], check=True, stdout=subprocess.DEVNULL)
+
+    def set_godot(self, code):
+        self.godot.write_text('#!/bin/sh\nexit %d\n' % code)
+        self.godot.chmod(0o700)
+
+    def write_preview(self, **changes):
+        digest = lambda name: hashlib.sha256((self.staging / name).read_bytes()).hexdigest()
+        report = {'passed': True, 'routes': ['burner_g1', 'burner_g2'],
+                  'tests': {name: {'passed': True} for name in ['candidate_asset_test', 'legibility_test', 'ladder_test']},
+                  'installed_in_copy': {'assets/buildings/power/burner_g2.glb': digest('burner_g2.glb'), 'art_source/power/burner_g2.blend': digest('burner_g2.blend'),
+                                        'art_source/power/burner_g2_metrics.json': digest('burner_g2_metrics.json')}}
+        report.update(changes)
+        (self.preview / 'preview-report.json').write_text(json.dumps(report))
+
+    def args(self, **changes):
+        values = dict(candidate='burner_g2', staging=str(self.staging), preview=str(self.preview), approved='owner, test', tests=None, godot=str(self.godot), execute=True)
+        values.update(changes)
+        return argparse.Namespace(**values)
+
+    def test_plan_lists_files_catalog_fields_and_tests(self):
+        steps = asset_promote.plan(self.args(), self.project)
+        self.assertEqual(sorted(steps['installs'].values()), ['art_source/power/burner_g2.blend', 'art_source/power/burner_g2_metrics.json', 'assets/buildings/power/burner_g2.glb'])
+        self.assertEqual(steps['catalog_changes']['ladder'], {'from': None, 'to': 'burner'})
+        self.assertEqual(steps['catalog_changes']['tech_level'], {'from': None, 'to': 3})
+        self.assertNotIn('ports', steps['catalog_changes'])   # the catalog already agrees with the spec
+        self.assertIn('port_heights_test', steps['tests'])
+
+    def test_promotion_installs_files_and_rewrites_only_its_catalog_entry(self):
+        before = (self.project / 'data/catalog/buildings.json').read_text()
+        record, folder = asset_promote.execute(asset_promote.plan(self.args(), self.project), self.args())
+        self.assertTrue(record['passed'])
+        self.assertEqual((self.project / 'assets/buildings/power/burner_g2.glb').read_bytes(), b'new model')
+        self.assertEqual((folder / 'backup/assets/buildings/power/burner_g2.glb').read_bytes(), b'installed model')
+        after = (self.project / 'data/catalog/buildings.json').read_text()
+        entry = next(row for row in json.loads(after) if row['id'] == 'burner_g2')
+        self.assertEqual((entry['ladder'], entry['grade'], entry['tech_level'], entry['industry']), ('burner', 2, 3, 'metallurgy'))
+        start, end = asset_promote.catalog_entry_span(before, 'burner_g2')
+        self.assertEqual(after[:start], before[:start])
+        self.assertEqual(after[len(after) - (len(before) - end):], before[end:])
+        self.assertEqual(json.loads((folder / 'promotion.json').read_text())['approved'], 'owner, test')
+
+    def test_failing_test_restores_everything(self):
+        steps = asset_promote.plan(self.args(), self.project)
+        before = (self.project / 'data/catalog/buildings.json').read_text()
+        self.set_godot(1)
+        record, _ = asset_promote.execute(steps, self.args())
+        self.assertFalse(record['passed'])
+        self.assertTrue(record['restored'])
+        self.assertEqual((self.project / 'assets/buildings/power/burner_g2.glb').read_bytes(), b'installed model')
+        self.assertFalse((self.project / 'art_source/power/burner_g2.blend').exists())
+        self.assertEqual((self.project / 'data/catalog/buildings.json').read_text(), before)
+
+    def test_refusals(self):
+        self.write_preview(passed=False)
+        with self.assertRaisesRegex(ValueError, 'did not pass'):
+            asset_promote.plan(self.args(), self.project)
+        self.write_preview(tests={'candidate_asset_test': {'passed': True}, 'legibility_test': {'passed': True}})
+        with self.assertRaisesRegex(ValueError, 'no passing ladder_test.*--ladder'):
+            asset_promote.plan(self.args(), self.project)
+        self.write_preview()
+        (self.staging / 'burner_g2.glb').write_bytes(b'edited after the preview')
+        with self.assertRaisesRegex(ValueError, 'not the file that was previewed'):
+            asset_promote.plan(self.args(), self.project)
+        (self.staging / 'burner_g2.glb').write_bytes(b'new model')
+        (self.staging / 'burner_g2_metrics.json').write_text(json.dumps({'style': {'problems': ['Port x has no fitting']}}))
+        self.write_preview()
+        with self.assertRaisesRegex(ValueError, 'Port x has no fitting'):
+            asset_promote.plan(self.args(), self.project)
+
+    def test_dirty_tree_missing_catalog_entry_and_missing_approval(self):
+        (self.project / 'scripts/unrelated.gd').write_text('extends Node\n')
+        with self.assertRaisesRegex(ValueError, 'scripts/unrelated.gd'):
+            asset_promote.plan(self.args(), self.project)
+        (self.project / 'scripts/unrelated.gd').unlink()
+        with self.assertRaisesRegex(ValueError, 'not a candidate'):
+            asset_promote.plan(self.args(candidate='kiln'), self.project)
+        # main() without --approved must stop before installing; point it at the throwaway project, never the real one.
+        original = asset_promote.plan.__defaults__
+        asset_promote.plan.__defaults__ = (self.project,)
+        try:
+            self.assertEqual(asset_promote.main(['burner_g2', '--staging', str(self.staging), '--preview', str(self.preview), '--godot', str(self.godot), '--execute']), 1)
+        finally:
+            asset_promote.plan.__defaults__ = original
+        self.assertEqual((self.project / 'assets/buildings/power/burner_g2.glb').read_bytes(), b'installed model')
+
+
+if __name__ == '__main__':
+    unittest.main()
