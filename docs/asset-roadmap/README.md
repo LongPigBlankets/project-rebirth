@@ -39,7 +39,7 @@ The game is 3D (Godot 4.6, Blender-built GLB models with baked PBR textures, thr
 ## Cross-cutting fixes (do these first, they unblock every document)
 
 1. **Commit the main checkout's work.** The committed branch has four dead candidate routes (burners, generators, lances, process chambers) because their builders and specs are uncommitted; the dam entries in `hydro.json` and the colour trials are also only there.
-2. **Bring the record into git.** Move `BRIEF.md`, `BUILD.md`, `REVIEWER.md`, `GRADE-LANGUAGE.md`, `OWNER-FEEDBACK.md`, the decisions log and every `design.md` / `self-review.md` / `review-r*.md` from `.asset-image/batches/modules-1/` to `docs/asset-workflow/candidates/`. Renders stay ignored.
+2. **Bring the record into git.** Done in part on 2026-09-18: `BRIEF.md`, `BUILD.md`, `REVIEWER.md`, `GRADE-LANGUAGE.md`, `OWNER-FEEDBACK.md`, the coordination log, the owner's design summary and the coordinator checks now live in [`docs/asset-workflow/batches/modules-1/`](../asset-workflow/batches/modules-1/README.md). Still to move: every per-asset `design.md` / `self-review.md` / `review-r*.md` from `.asset-image/batches/modules-1/<asset_id>/`. Renders stay ignored.
 3. **Package the builder library** (`tools/blender/rebirth_kit/`) instead of the eight-sentinel `exec` chain, before adding phases, tokens or variants.
 4. **One vocabulary for industry**: rename spec `category` to `industry`, derive `building_finish.INDUSTRY` from the catalog, and put every colour and material value in `data/catalog/style_tokens.json`.
 5. **Texture consolidation**: 46 shared maps in `assets/shared/materials/`, GLBs exported without embedded images; rebuild the installed assets from their builders (all are reproducible).
