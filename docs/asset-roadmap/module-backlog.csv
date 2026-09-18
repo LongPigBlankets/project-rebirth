@@ -1,0 +1,214 @@
+family,ladder,grade,rung,building_id,tech_level,industry,status,footprint,contract_anchor,moving_groups,priority,notes
+thermal,Burner,1,Firebox / grate,burner_g1,2,metallurgy,candidate-built-uncommitted,3x3,square heat_out E 1.05; fuel_in N 0.45; air_in S 1.05,none,P1,Builder only in main checkout; replaces Heat Source; decide air_in side (G1 south vs G2-G4 north)
+thermal,Burner,2,Forced draught,burner_g2,3,metallurgy,candidate-built-uncommitted,3x3,square heat_out E 1.05; fuel_in N 0.45; air_in N 1.05; exhaust_out N 3.2,none,P1,Octagonal chamber
+thermal,Burner,3,Recuperative,burner_g3,4,metallurgy,candidate-built-uncommitted,3x3,as G2,none,P1,Stainless + accents
+thermal,Burner,4,Oxy-fuel,burner_g4,5,metallurgy,candidate-built-uncommitted,3x3,as G2 with oxygen_in N 1.05,none,P1,
+thermal,Heat Source (legacy),1,Octagonal soot vault,heat_source,2,metallurgy,installed,3x3,three heat outlets E/S/W 1.05; fuel N 0.8,none,P1,Retire or map to Burner G1 once burners promote
+thermal,Furnace,1,Basic blast furnace,furnace,2,metallurgy,installed,6x3 (legacy 3x3),air dock E 1.05,none (LiftAxis markers only),P2,Add Lift/Bell/Tap groups + batch-furnace phases
+thermal,Furnace,2,Electric arc furnace,,4,metallurgy,not-started,5x5?,own heat; carbon + electricity,Tilt/RoofSwing/Electrodes,P2,First metallurgy gate after burners
+thermal,Process Chamber,1,Steel-shell refractory vessel,process_chamber,2,metallurgy,installed,5x5,iron N 0.8; heat W 1.05; carbon N 1.2; air E 1.05; molten S 0.8,ChamberLid; ChamberHot,P1,Binary pose today; give it tilting-vessel phases or keep lid-only
+thermal,Process Chamber,2,Tilting open hearth,process_chamber_g2,3,metallurgy,candidate-built-uncommitted,5x5,as G1 (square heat inlet),Tilt; PourStream,P1,Animation-ready groups exported; phases not authored
+thermal,Process Chamber,3,Top-blown converter,process_chamber_g3,4,metallurgy,candidate-built-uncommitted,5x5,as G1 + coolant_in S 0.65,Tilt; PourStream,P1,
+thermal,Process Chamber,4,Sealed AOD converter,process_chamber_g4,5,metallurgy,candidate-built-uncommitted,5x5,as G3,Tilt; CoverLift; PourStream,P1,Surfaces 20
+thermal,Retort,1,Copper alembic,retort,2,chemistry,installed,4x3,gas_out E 0.45,none,P2,No recipes yet; add Hatch group + vessel phases
+thermal,Retort,2,Brick bench,brick_retort,2,chemistry,installed,4x3,gas_out E 0.45,none,P2,Add Lid groups
+thermal,Retort,3,Electric inert vessel,alloy_retort,5,chemistry,installed,4x3,gas_out E 0.45 + electricity W 1.05 + inert N 1.05 + coolant S 0.65,none,P2,contract_delta (3 extra inputs)
+thermal,Boiler,1,Internally fired shell,boiler,2,power,installed,3x2,fuel W 1.3; water S 1.05; steam W 3.08; hot water N 1.05,none,P2,Near-black value fails legibility; add FireDoor + gauge needles
+thermal,Boiler,2,Electric boiler (sidegrade),,4,power,not-started,3x2,as G1 minus fuel + electricity,none,P3,
+thermal,Heat Battery,1,Sand / crushed rock,,3,power,not-started,,,,P4,
+thermal,Heat Battery,2,Ceramic / firebrick,,4,power,not-started,,,,P4,
+thermal,Heat Battery,3,Molten salt,,4,power,not-started,,,,P4,
+thermal,Heat Battery,4,Molten silicon / graphite,,5,power,not-started,,,,P4,Needs inert gas or vacuum
+thermal,Kiln,1,Rudimentary updraft kiln,kiln,2,civic,installed,3x3,,none,P2,Add Door + Plug groups + batch-furnace phases
+thermal,Oven,1,Brick barrel vault,oven,2,civic,installed,2x2,,none,P2,Add Door + Peel groups
+thermal,Coking Furnace,1,Brick coking ovens,coking_furnace,2,power,installed,4x3,,none,P2,Add Lids group
+thermal,Campfire,1,Stone ring,campfire,1,civic,installed,2x2,,Flame_frame_0..4 (flipbook),P3,Reference flipbook implementation
+separation,Column chassis,1,Two slots,,3,chemistry,not-started,,,,P3,Chassis-with-slots pattern needs design
+separation,Column chassis,2,Three slots,,4,chemistry,not-started,,,,P3,
+separation,Column chassis,3,Four slots,,5,chemistry,not-started,,,,P3,
+separation,Fractionating Tray,1,Bubble cap,,3,chemistry,not-started,slot,,,P3,
+separation,Fractionating Tray,2,Sieve tray,,4,chemistry,not-started,slot,,,P3,
+separation,Fractionating Tray,3,Valve tray,,4,chemistry,not-started,slot,,,P3,
+separation,Fractionating Tray,4,Structured packing,,5,chemistry,not-started,slot,,,P3,
+separation,Contactor,1,Basic scrubber,,2,chemistry,not-started,,,,P3,Media slot decides product
+separation,Contactor,2,Contactor,,3,chemistry,not-started,,,,P3,
+separation,Contactor,3,Tray tower with regeneration,,4,chemistry,not-started,,,,P3,
+separation,Contactor,4,Catalytic reactor,,5,chemistry,not-started,,,,P3,
+separation,Condenser,1,Pipe-rack condenser,condenser,2,chemistry,installed,3x3,gas_in W 0.45; coolant_in S 0.65,none,P2,Silver reads TL5; repaint to painted steel + chemistry band
+separation,Condenser,2,Electric condenser,,4,chemistry,not-started,3x3,as G1 + electricity,none,P3,
+separation,Coolant Valve,1,Grey tank + hand valve,coolant_valve,2,chemistry,installed,3x3,coolant_out N 0.65,none,P2,Repaint; Handwheel group
+separation,Separator,1,Hand jig,,2,metallurgy,not-started,,,,P3,
+separation,Separator,2,Pulsating jig,,3,metallurgy,not-started,,,,P3,
+separation,Separator,3,Dense medium,,4,metallurgy,not-started,,,,P3,
+separation,Separator,4,Froth flotation,,5,metallurgy,not-started,,,,P3,
+separation,Liquid Filter,1,Sand / cloth,,2,chemistry,not-started,,,,P3,
+separation,Liquid Filter,2,Plate-and-frame press,,3,chemistry,not-started,,,,P3,
+separation,Liquid Filter,3,Rotary vacuum drum,,4,chemistry,not-started,,,,P3,
+separation,Liquid Filter,4,Membrane,,5,chemistry,not-started,,,,P3,
+separation,Particulate Filter,1,Baffle,,2,power,not-started,,,,P3,
+separation,Particulate Filter,2,Cyclone,,3,power,not-started,,,,P3,
+separation,Particulate Filter,3,Bag house,,4,power,not-started,,,,P3,
+separation,Particulate Filter,4,Electrostatic,,5,power,not-started,,,,P3,
+separation,Reactor,1,Fixed bed,,3,chemistry,not-started,,,,P4,
+separation,Reactor,2,Fluidised regenerating bed,,4,chemistry,not-started,,,,P4,
+separation,Reactor,3,High-pressure,,4,chemistry,not-started,,,,P4,
+separation,Reactor,4,Hydroprocessing with recycle,,5,chemistry,not-started,,,,P4,
+chemical,Electrolyser,1,Rudimentary cell,,3,chemistry,not-started,,,,P3,
+chemical,Electrolyser,2,Membrane,,4,chemistry,not-started,,,,P3,
+chemical,Electrolyser,3,High-current smelting cell,,5,chemistry,not-started,,,,P3,
+chemical,Carbon Source,1,Grinder + screw feeder,carbon_feeder,2,metallurgy,installed,3x3,supply N 0.8; carbon S 1.2,CarbonLoaderCrank; CarbonGrinderCrank; CarbonMillPinion,P1,Port existing crank logic to phase keys
+chemical,Carbon Source,2,Pure carbon source,,4,metallurgy,not-started,3x3,as G1,,P3,
+chemical,Injection Lance,1,Injection lance,injection_lance,3,metallurgy,candidate-built-uncommitted,3x3,lance_out W 1.05; air_in E 1.05; carbon_in N 1.2,none,P1,Add LanceRam group + flare flipbook
+chemical,Injection Lance,2,Electric injection lance,electric_injection_lance,4,metallurgy,candidate-built-uncommitted,3x3,as G1 + electricity S 1.05,none,P1,Arc flipbook
+mechanical,Compressor,1,Brick blowing engine,compressor_g1,2,power,candidate-built,4x3,mechanical_in W 1.05; air_out E 1.05,none,P1,Static; add Flywheel/Crosshead loops
+mechanical,Compressor,2,Electric piston,compressor_g2,3,power,candidate-built,4x3,electricity_in W 1.05; air_out E 1.05; coolant_in S 0.65,none,P1,contract_delta vs G1 (shaft to electricity)
+mechanical,Compressor,3,Multistage centrifugal,compressor_g3,4,power,candidate-built,4x3,as G2,none,P1,
+mechanical,Compressor,4,Hyper / hermetic,compressor_g4,5,power,candidate-built,4x3,as G2,none,P1,
+mechanical,Ventilation,1,Salvaged blower,rudimentary_ventilation,2,metallurgy,installed,3x3,air W 1.05; exhaust N 3.2,VentilationCrank; VentilationPinion; VentilationCoupling; MountedEngine,P2,Move crank off wall-clock onto airflow phase accumulator
+mechanical,Ventilation,2,Electric,,4,metallurgy,not-started,3x3,as G1 + electricity,,P3,
+mechanical,Ventilation,3,Vacuum pump,,5,metallurgy,not-started,3x3,,,P3,
+mechanical,Exhaust,1,Smoke tower (brick + brown stacks),exhaust_tower,2,metallurgy,installed,3x3,exhaust_in S 3.2,none,P3,Plume flipbook decision
+mechanical,Exhaust,2,Exhaust tower (steel chimneys),exhaust_chimneys,4,metallurgy,installed,3x3,exhaust_in S 3.2,none,P3,Formalise as G2 in ladders.json
+mechanical,Cooling,1,Spray cooling conveyor,cooling,2,metallurgy,installed,3x3,casting N 0.8; steel S 0.8,CoolingBar; CoolingCrank; PumpCrank; PumpPiston; PumpLink; CoolingSpray; IncomingBar,P1,Continuous lerp today; express as keys
+mechanical,Cooling,2,Chemical cooling store,,4,metallurgy,not-started,3x3,as G1,,P3,
+mechanical,Casting Mould,1,Three moulds + press + crane,casting_mould,2,metallurgy,installed,3x3,molten N 0.8; casting S 0.8,14 groups (PressCarriage; PressRam; CraneYaw; CraneTrolley; CraneChain; CraneGrab; Stopper0-2; CastingFill; CastingStream; CastingBath; CastingBar; OutputBar),P1,Reference 12-pose sequence; port to data
+mechanical,Casting Mould,2,Precision casting mould,,4,metallurgy,not-started,3x3,as G1,,P3,
+mechanical,Crusher,1,Crusher,,2,metallurgy,not-started,,,,P3,
+mechanical,Crusher,2,Fine grinder,,3,metallurgy,not-started,,,,P3,
+mechanical,Water Pump,1,Wooden hand pump,pump,1,civic,installed,2x2,within 3 tiles of water,none,P2,Add Lever group + hand-worked phases
+mechanical,Water Pump,2,Groundwater pump,,3,civic,not-started,2x2,,,P3,
+mechanical,Water Pump,3,Air-water collector,,5,civic,not-started,,,,P4,
+mechanical,Hydro,1,Undershot water wheel,water_wheel,2,power,installed,3x3,west strip in flowing water; mechanical_out E 1.05,WheelRotor; DriveRotor (+ froth shader),P1,Reference loop + effect
+mechanical,Hydro,2,Francis flume turbine,hydro_turbine,3,power,candidate-built,3x3,as G1,DriveRotor; TurbineRotor,P1,Timber forebay contradicts TL3 / ladders-start-with-brick
+mechanical,Hydro,3,Pelton in dam chamber,hsw_turbine,4,power,candidate-built,2x2,mechanical_out E 1.05; penstock from dam,DriveRotor; RunnerRotor,P2,Head model decision (doc 06)
+water,Dam,1,Arch dam 4x2..8x2,dam_4x2 dam_5x2 dam_6x2 dam_7x2 dam_8x2,4,power,candidate-built-uncommitted,Nx2,river crossing; turbine chamber at (1;0),none (IntakeGate proposed),P2,Stage 0 in doc 06; 6x2 fits current channel
+water,Weir / sluice / spillway gate,1,,,3,power,not-started,,,,P3,Stage 2 in doc 06
+mechanical,Mechanical transmission,1,Line shaft pieces (straight; corner; tee; cross),piston_chamber shaft_corner shaft_tee shaft_cross,2,power,installed,3x3,two_way mechanical mid-side 1.05,DriveRotor; BranchSouthRotor; BranchNorthRotor,P3,Reference connector family
+mechanical,Mechanical transmission,2,Shaft drive,,3,power,not-started,,,,P3,Unspecified beyond name
+mechanical,Mechanical transmission,3,Direct drive,,4,power,not-started,,,,P3,
+mechanical,Steam,1,Steam engine,steam_engine,2,power,candidate-built,3x3,steam_in N 3.08; mechanical_out E 1.05,DriveRotor; PistonSlider; PistonRod; EccentricRod; ValveSlider; GovernorSpindle,P1,Crank relations documented; needs power_model lines
+mechanical,Steam,2,Geared condensing turbine,steam_turbine,3,power,candidate-built,4x3,steam N 3.08; mech E 1.05; coolant S 0.65; condensate W 1.05,DriveRotor; PinionRotor; GovernorSpindle,P1,
+mechanical,Steam,3,Supercritical turbine,supercritical_turbine,5,power,candidate-built,6x3,three steam N 3.08; mech E 2.4; coolant; condensate,DriveRotor,P2,2.4 m coupling = turbogenerator contract
+mechanical,sCO2 turbine (own building),1,Integrally geared compander,sco2_turbine,5,power,candidate-built,4x3,sco2_in W 1.05; mech E 2.4; coolant S; co2_return N,DriveRotor,P2,Owner to choose between the two sCO2 designs
+mechanical,sCO2 turbine (own building),1,Radial cartridge skid (owner draft),supercritical_co2_turbine,5,power,candidate-built,4x2,sco2_in W; mech E 1.05; coolant S; co2_return N,DriveRotor; OutputRotor,P2,
+mechanical,Gas turbine,1,Open cycle,,4,power,not-started,,,,P4,
+mechanical,Gas turbine,2,Combined cycle,,5,power,not-started,,,,P4,
+mechanical,Generator,1,Rudimentary magnetic generator,electric_turbine,3,power,installed,3x3,mechanical_in W 1.05; electricity_out E 1.05,GeneratorRotor,P3,
+mechanical,Generator,2,Dynamo (DC),generator_g2,3,power,candidate-built-uncommitted,3x3,as G1,DriveRotor; DriveRotorNorth; InputShaft,P1,
+mechanical,Generator,3,Alternator (AC),generator_g3,4,power,candidate-built-uncommitted,3x3,as G1,DriveRotor; InputShaft,P1,
+mechanical,Generator,4,Hydrogen-cooled turbogenerator,generator_g4,5,power,candidate-built-uncommitted,4x3,mechanical_in W 2.4; electricity_out E 1.05; coolant_in S 0.65,DriveRotor,P1,contract_delta (2.4 m input)
+mechanical,Generator,5,Permanent magnet,,5,power,not-started,,,,P4,
+mechanical,Generator,6,Magnetless,,5,power,not-started,,,,P4,
+linear,Cable,1,Cable,,3,power,not-started,invisible,electricity 1.05 (no geometry; owner rule),none,P3,Network only until poles are designed
+linear,Cable,2,High voltage,,4,power,not-started,invisible,,,P4,
+linear,Cable,3,Ultra high voltage,,5,power,not-started,invisible,,,P4,
+linear,Pipe,1,Pipe (steam; water; hot water; CO2; CO; waste water),,2,power,not-started,1x1,two_way at 0.45 / 1.05 / 3.08; pieces straight corner tee cross end riser crossing adapter,none,P2,Linear kit (doc 05)
+linear,Pipe,2,Reinforced pipe (all other fluids),,4,chemistry,not-started,1x1,as G1 + 0.65,none,P2,
+linear,Duct,1,Air / exhaust duct,,2,metallurgy,not-started,1x1,air 1.05; exhaust 3.2,none,P2,First linear class: replaces one-hop exhaust lookup
+linear,Chute,1,Bulk / carbon chute,,2,metallurgy,not-started,1x1,bulk 0.8; carbon 1.2 (directed),none,P2,
+linear,Conveyor,1,Canvas belt (1x),,2,manufacturing,not-started,1x1,palletized 0.8 (directed),Belt (shader phase),P2,
+linear,Conveyor,2,Rubber belt + motor (3x),,3,manufacturing,not-started,1x1,,Belt,P3,
+linear,Conveyor,3,6x,,4,manufacturing,not-started,1x1,,Belt,P3,
+linear,Conveyor,4,12x,,5,manufacturing,not-started,1x1,,Belt,P3,
+linear,Rail,1,Rail,,2,civic,not-started,1x1,ground; straight curve switch crossing buffer,none,P3,With Locomotive G1
+linear,Road,1,Gravel road,,2,civic,not-started,1x1,ground,none,P3,Movement bonus via transport_class.roads
+linear,Road,2,Tar road,,3,civic,not-started,1x1,,none,P4,
+forming,Press / Forming,1,Hand hammer,,2,manufacturing,not-started,,,,P3,
+forming,Press / Forming,2,Drop hammer,,3,manufacturing,not-started,,,,P3,
+forming,Press / Forming,3,Hydraulic press,,4,manufacturing,not-started,,,,P3,
+forming,Press / Forming,4,Isostatic press,,5,manufacturing,not-started,,,,P4,
+forming,Rolling Mill,1,Three-high bar mill,rolling_mill,2,manufacturing,candidate-built,6x3,mechanical_in N 1.05; stock_in W 0.8; product_out E 0.8; liquid_in S 0.65,InputRotor; BullGear; WestTable; EastTable; HotStock,P1,
+forming,Rolling Mill,2,Two-high reversing,rolling_mill_g2,3,manufacturing,candidate-built,6x3,electricity_in N; stock W; product E; liquid S; fuel_in W 0.45,Manipulator; ExitManipulator; CraneJib; ShearBlade,P1,
+forming,Rolling Mill,3,Four-high Steckel,rolling_mill_g3,5,manufacturing,candidate-built,6x3,as G2,EntryReel; ExitReel; Downcoiler,P1,
+forming,Machine Tool,1,Lathe / drill,,2,manufacturing,not-started,,,,P3,Machine Works building carries G1 today
+forming,Machine Tool,2,Milling machine,,3,manufacturing,not-started,,,,P3,
+forming,Machine Tool,3,Precision grinder,,4,manufacturing,not-started,,,,P3,
+forming,Machine Tool,4,CNC / EDM,,5,manufacturing,not-started,,,,P4,
+forming,Machine Works (building),1,Roofless timber machine shop,machine_works,2,manufacturing,candidate-built-uncommitted,6x4,mechanical_in W 1.05,none,P2,
+forming,Drawing & Extrusion,1,Multi-block drawing + press,drawing_extrusion,2,manufacturing,candidate-built,6x3,mechanical_in N; stock W 0.8; product E 0.8,InputRotor; BlockRotor; SwiftRotor; PressRam; AccumulatorLoad,P1,
+forming,Drawing & Extrusion,2,Continuous drawing + hydraulic press,drawing_extrusion_g2,4,manufacturing,candidate-built,6x3,electricity_in N; stock W; product E,PressRam; Puller,P1,
+forming,Drawing & Extrusion,3,Modern line with robot loader,drawing_extrusion_g3,5,manufacturing,candidate-built,6x3,as G2,PressRam; Puller; BilletLoader,P1,
+forming,Additive Works,1,G1,,4,manufacturing,not-started,,,,P4,Parallel module
+forming,Additive Works,2,G2,,4,manufacturing,not-started,,,,P4,
+forming,Additive Works,3,G3,,5,manufacturing,not-started,,,,P4,
+forming,Additive Works,4,G4,,5,manufacturing,not-started,,,,P4,
+forming,Joining,1,Rivet,,2,manufacturing,not-started,,,,P4,
+forming,Joining,2,Forge weld,,2,manufacturing,not-started,,,,P4,
+forming,Joining,3,Arc weld,,3,manufacturing,not-started,,,,P4,
+forming,Joining,4,Vacuum brazing,,5,manufacturing,not-started,,,,P4,
+forming,Surface Treatment,1,Pickling,,2,chemistry,not-started,,,,P4,
+forming,Surface Treatment,2,Plating,,3,chemistry,not-started,,,,P4,
+forming,Surface Treatment,3,Anodising,,4,chemistry,not-started,,,,P4,
+forming,Surface Treatment,4,Coating,,5,chemistry,not-started,,,,P4,
+forming,Assembly,1,Brick bench shop,assembly_g1,2,manufacturing,candidate-built-uncommitted,6x4,parts_in W 0.8; frame_in N 0.8; assembly_out E 0.8,none,P1,Baked burgundy ignores runtime paint
+forming,Assembly,2,Fitting shop with electric crane,assembly_g2,3,manufacturing,candidate-built-uncommitted,6x4,as G1,none (crane proposed),P1,
+forming,Assembly,3,Production line with robots + office deck,assembly_g3,4,manufacturing,candidate-built-uncommitted,6x4,as G1,none (robots proposed),P1,
+forming,Assembly,4,Clean / precision cell,assembly_g4,5,manufacturing,candidate-built-uncommitted,6x4,as G1,none,P1,
+forming,Workshop,1,Rudimentary workshop,workshop,1,manufacturing,installed,4x4,,none,P2,Add Grinder group; rename to ladder pattern
+forming,Workshop,2,Workshop,advanced_workshop,2,manufacturing,installed,4x4,,none (static hot grate),P2,
+forming,Workshop,3,Advanced workshop,,4,manufacturing,not-started,4x4,,,P3,Plus 7 attachment rooms (Forge; Chemical; Tools; Electrical; Computer; HPC; Mechanical)
+forming,Cleanroom,1,Filtered room,,4,civic,not-started,,,,P4,Plus 7 attachments (sterile ward; fermenter; biologics; contact printing; projection; DUV; EUV)
+forming,Cleanroom,2,HEPA + positive pressure,,5,civic,not-started,,,,P4,
+forming,Cleanroom,3,ULPA + airlocks,,5,civic,not-started,,,,P4,
+forming,Cleanroom,4,ISO class 1,,5,civic,not-started,,,,P4,
+buildings,Housing,1,Communal tent,tent,1,civic,installed,6x4,,none,P3,
+buildings,Housing,2,Improvised housing,,1,civic,not-started,,,,P3,
+buildings,Housing,3,Simple house (wood or brick),,2,civic,not-started,,,,P3,Requires electricity
+buildings,Housing,4,Modern house,,4,civic,not-started,,,,P4,
+buildings,Dense Housing,1,Communal apartments,,2,civic,not-started,,,,P4,
+buildings,Dense Housing,2,Medium apartment building,,3,civic,not-started,,,,P4,
+buildings,Dense Housing,3,Large apartment building (lifts),,4,civic,not-started,,,,P4,
+buildings,Dry Storage,1,Timber storehouse,storage,1,civic,installed,3x3,,none,P3,
+buildings,Dry Storage,2,Large dry storage,,2,civic,not-started,,,,P3,
+buildings,Dry Storage,3,Industrial dry storage,,4,civic,not-started,,,,P4,
+buildings,Liquid Storage,1,Liquid storage,,2,chemistry,not-started,,,,P3,
+buildings,Liquid Storage,2,Large,,3,chemistry,not-started,,,,P4,
+buildings,Liquid Storage,3,Industrial,,4,chemistry,not-started,,,,P4,
+buildings,Gas Storage,1,Gasholder,,2,chemistry,not-started,,,,P3,Needed by gas works
+buildings,Gas Storage,2,Large,,3,chemistry,not-started,,,,P4,
+buildings,Gas Storage,3,Industrial,,4,chemistry,not-started,,,,P4,
+buildings,Frozen Storage,1,Frozen storage,,4,civic,not-started,,,,P4,
+buildings,Waste Sink,1,Latrine,latrine,1,civic,installed-placeholder,1x1,,none,P3,
+buildings,Waste Sink,2,Public toilets,,3,civic,not-started,,,,P4,
+buildings,Medical,1,Improvised medical station,medical_station,1,civic,installed-placeholder,3x2,,none,P3,
+buildings,Armoury,1,Armoury,armoury,2,civic,installed-placeholder,3x2,,none,P4,
+buildings,Armoury,2,Arsenal,,3,civic,not-started,,,,P4,
+buildings,Surveillance,1,Wooden watchtower,watchtower,1,civic,installed-placeholder,2x2,,none,P3,
+buildings,Surveillance,2,Metal outpost,,3,civic,not-started,,,,P4,
+buildings,Surveillance,3,Reinforced tower,,4,civic,not-started,,,,P4,
+buildings,Surveillance,4,Automated surveillance tower,,5,civic,not-started,,,,P4,
+buildings,Fortification,1,Palisade,palisade,1,civic,installed-placeholder,1x1,,none,P4,Also trap (placeholder) and fortification (placeholder)
+buildings,Fortification,2,Barbed wire,,3,civic,not-started,1x1,,,P4,
+buildings,Fortification,3,Two-layer defensive line,,4,civic,not-started,1x1,,,P4,
+buildings,Manned Defences,1,Raised earthworks,,1,civic,not-started,,,,P4,
+buildings,Manned Defences,2,Wooden wall,,1,civic,not-started,,,,P4,
+buildings,Manned Defences,3,Concrete wall,,4,civic,not-started,,,,P4,
+buildings,Manned Defences,4,Bunkers / pillboxes,,4,civic,not-started,,,,P4,
+buildings,Training Grounds,1,Training grounds,,1,civic,not-started,,,,P4,
+buildings,Training Grounds,2,Barracks,,3,civic,not-started,,,,P4,
+buildings,Training Grounds,3,Military base,,4,civic,not-started,,,,P4,
+buildings,Crucible,1,Crucible transfer link,crucible,2,metallurgy,installed-placeholder,,two furnaces by id; trough box,none,P3,Replace with a pipe/launder class or a real asset
+buildings,Bridge,1,Wooden bridge,bridge,1,civic,installed-placeholder,6x2,1 dry + 4 water + 1 dry,none,P3,Procedural deck; generalise span for dams
+buildings,Digsite,1,Timber excavation station,digsite,1,civic,installed,2x2,,none,P2,Add Windlass group + hand-worked phases
+buildings,Farm,1,Fish farm,,1,agriculture,not-started,,,,P4,
+buildings,Farm,2,Farm + animal husbandry,,1,agriculture,not-started,,,,P4,
+buildings,Farm,3,Farm + grains / vegetables / legumes,,2,agriculture,not-started,,,,P4,
+buildings,Farm,4,Farm + fruit / sugar,,2,agriculture,not-started,,,,P4,
+buildings,Farm,5,Farm + specialist crops,,3,agriculture,not-started,,,,P4,Plus breeding lab; seed store; irrigation; greenhouse attachments
+buildings,Digester,1,Digester,,2,agriculture,not-started,,,,P4,
+buildings,Brewery / Distillery,1,Brewery,,2,agriculture,not-started,,,,P4,
+buildings,Smithy,1,Crude smithy / anvil,,1,manufacturing,not-started,,,,P4,Becomes Forge attachment on Workshop
+vehicles,Cart,1,Motorised cart (recovered),,2,civic,installed-placeholder,2.4x1.4 m,driver-snapped; 50 items; 1 fuel per km,Wheel_FL/FR/RL/RR; Cargo_*,P2,Boxes + cylinders today (frontier_view.gd)
+vehicles,Truck,2,Pickup truck (+ wreck variant),,3,civic,installed-placeholder,4.8x1.9 m,arrival vehicles,Wheel_*; Cargo_*; Wreck,P2,pickup_view.gd placeholder
+vehicles,Truck,1,Recovered truck,,2,civic,not-started,,,,P4,
+vehicles,Truck,3,Large van,,4,civic,not-started,,,,P4,
+vehicles,Truck,4,Lorry,,4,civic,not-started,,,,P4,
+vehicles,Truck,5,Articulated / driverless lorry,,5,civic,not-started,,,,P4,
+vehicles,Car,1,Recovered car,,2,civic,not-started,,,,P4,G2 steam; G3 diesel; G4 modern; G5 driverless
+vehicles,Locomotive,1,Motorised cart on rails,,2,civic,not-started,,rail class,,P3,With Rail
+vehicles,Locomotive,2,Steam locomotive,,2,civic,not-started,,,,P4,G3 diesel; G4 electric (catenary); G5 high-power electric
+vehicles,Ship,1,Small,,2,civic,not-started,,needs shore,,P4,G2 medium; G3 large; sea shores concept archived
+vehicles,Agricultural Equipment,1,Hand tools,,1,agriculture,not-started,,,,P4,G2 animal-drawn; G3 tractor; G4 combine
+vehicles,Construction Equipment,1,Hand tools / winch / scaffold,,2,civic,not-started,,cost good; visual optional,,P4,G2 excavator etc.; gates tall housing and dams
+vehicles,Military / Flying / Drones,1,,,4,civic,not-started,,,,P4,
+characters,Settler,1,Cuboid rig,,,civic,installed-placeholder,,procedural limb swing,Waist; LeftArm; RightArm; LeftLeg; RightLeg,P3,Out of module scope; noted for completeness
