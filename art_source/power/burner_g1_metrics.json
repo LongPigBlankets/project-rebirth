@@ -32,21 +32,24 @@
       "class": "gas",
       "kind": "in",
       "fitting": "flange",
-      "own_body": false
+      "own_body": false,
+      "own_body_width": null
     },
     "air_in": {
       "node": "PortFitting_air_in_in",
       "class": "air",
       "kind": "in",
       "fitting": "duct_flange",
-      "own_body": false
+      "own_body": false,
+      "own_body_width": null
     },
     "heat_out": {
       "node": "PortFitting_heat_out_out",
       "class": "heat",
       "kind": "out",
       "fitting": "square_throat",
-      "own_body": true
+      "own_body": true,
+      "own_body_width": null
     }
   },
   "budget": {
@@ -193,7 +196,10 @@
       "unknown": 0.0,
       "strategy_paint": 0.0,
       "strategy_accent": 0.0088,
-      "dominant_accents": []
+      "dominant_accents": [],
+      "overrides": {},
+      "port_band_expected": 0.01,
+      "port_band_min": 0.005
     },
     "problems": []
   }
