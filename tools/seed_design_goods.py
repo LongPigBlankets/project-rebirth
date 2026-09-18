@@ -4,11 +4,13 @@
     python3 tools/seed_design_goods.py            # report what would be added
     python3 tools/seed_design_goods.py --write    # append to goods.json and grades.json
 
-Idempotent: a good or grade row that already exists is left exactly as it is. Every new good carries the
-tag "catalogue" and its section tag, and none carries "food" (that tag makes settlers eat the good), so the
-new rows are inert until recipes, deposits and needs are designed for them. Existing goods that the
-catalogue also describes (coal, carbon, glass, concrete, fabric, leather, fish, mushrooms, armour,
-ranged weapons) only gain the grade rows they lack.
+The table below is authoritative for every good tagged "catalogue": a rerun rebuilds those goods and their
+grade rows, so removing or renaming a line here removes or renames it in the game data. Goods the game had
+before are never rewritten. Every catalogue good carries the tag "catalogue" and its section tag, and none
+carries "food" (that tag makes settlers eat the good), so the rows are inert until recipes, deposits and
+needs are designed for them. Existing goods that the catalogue also describes (coal, carbon, glass, concrete,
+fabric, leather, fish, mushrooms, armour, ranged weapons) gain the grade rows they lack, and a placeholder
+grade name ("G1", "Standard") is replaced by the catalogue's name.
 """
 import json
 from pathlib import Path
@@ -71,7 +73,7 @@ GOODS = [
     ('cleaning_products', 'Cleaning Products', 'item', 'chemical', G('Lye, sand scour, vinegar', 'Washing soda, bleach, scouring powder', 'Synthetic detergent', 'Enzymatic and specialised')),
     # 4-5 Plastics and rubbers
     ('thermoset_plastic', 'Thermoset Plastic', 'solid', 'polymer', G('Phenolic', 'Urea-formaldehyde / melamine', 'Unsaturated polyester', 'Epoxy')),
-    ('thermoplastic', 'Thermoplastic', 'solid', 'polymer', G('PVC / polystyrene', 'Polyethylene / polypropylene / PET', 'Acetal / polycarbonate / nylon / ABS', 'PTFE / polyimide')),
+    ('thermoplastic', 'Thermoplastic', 'solid', 'polymer', G('PVC, polystyrene', 'Polyethylene, polypropylene', 'Acetal, polycarbonate, nylon, ABS', 'PTFE, polyimide')),
     ('salvaged_plastic', 'Salvaged Plastic', 'solid', 'polymer', None),
     ('rubber', 'Rubber', 'solid', 'polymer', G('Natural / reclaimed', 'SBR / butyl', 'Neoprene / nitrile', 'Silicone')),
     ('aramid', 'Aramid', 'solid', 'polymer', None),
@@ -90,14 +92,15 @@ GOODS = [
     ('acetylene', 'Acetylene', 'gas', 'petrochemical', None), ('hydrogen', 'Hydrogen', 'gas', 'petrochemical', None), ('carbon_monoxide', 'Carbon Monoxide', 'gas', 'petrochemical', None),
     ('carbon_dioxide', 'Carbon Dioxide', 'gas', 'petrochemical', None), ('ammonia', 'Ammonia', 'gas', 'petrochemical', None),
     ('phosgene', 'Phosgene', 'gas', 'petrochemical', None), ('formaldehyde', 'Formaldehyde', 'liquid', 'petrochemical', None),
-    ('naphtha', 'Naphtha', 'liquid', 'petrochemical', None), ('kerosene', 'Kerosene', 'liquid', 'petrochemical', None), ('diesel', 'Diesel', 'liquid', 'petrochemical', None),
+    # Salvage is the G1 rung: stale fuel is Diesel G1 and Naphtha G1, recovered to G2.
+    ('naphtha', 'Naphtha', 'liquid', 'petrochemical', G('Stale naphtha', 'Naphtha')), ('kerosene', 'Kerosene', 'liquid', 'petrochemical', None), ('diesel', 'Diesel', 'liquid', 'petrochemical', G('Stale diesel', 'Diesel')),
     ('motor_spirit', 'Motor Spirit', 'liquid', 'petrochemical', None),
     ('heavy_oil_fraction', 'Heavy Oil Fraction', 'liquid', 'petrochemical', None), ('vacuum_residue', 'Vacuum Residue', 'liquid', 'petrochemical', None),
     ('methanol', 'Methanol', 'liquid', 'petrochemical', None), ('ethanol', 'Ethanol', 'liquid', 'petrochemical', None),
     ('lubricant', 'Lubricant', 'liquid', 'petrochemical', G('Mineral oil and wax', 'Synthetic', 'Fire-resistant phosphate ester')),
     ('sour_water', 'Sour Water', 'wasteliquid', 'petrochemical', None), ('aromatics', 'Aromatics', 'liquid', 'petrochemical', None), ('sulfur', 'Sulfur', 'bulk', 'petrochemical', None),
     ('crude_oil', 'Crude Oil', 'liquid', 'petrochemical', G('Sour heavy', 'Sour medium', 'Medium sweet', 'Light sweet')),
-    ('stale_diesel', 'Stale Diesel', 'liquid', 'petrochemical', None), ('stale_naphtha', 'Stale Naphtha', 'liquid', 'petrochemical', None), ('oil_waste', 'Oil Waste', 'wasteliquid', 'petrochemical', None),
+    ('oil_waste', 'Oil Waste', 'wasteliquid', 'petrochemical', None),
     # 10 Minerals, glass, construction
     ('sand', 'Sand', 'bulk', 'construction', G('Pit / river sand', 'Washed or manufactured sand', 'Silica sand, low iron', 'High-purity quartz')),
     ('cement', 'Cement', 'bulk', 'construction', G('Lime mortar', 'Pozzolanic', 'Portland', 'Blended low-carbon')),
@@ -108,25 +111,20 @@ GOODS = [
     ('window_frame', 'Window Frame', 'item', 'construction', G('Timber or PVC', 'Aluminium with thermal break', 'Composite with PU break')),
     ('window_glazing', 'Window Glazing', 'fragile', 'construction', G('Single float', 'Double, low-E and argon', 'Triple / laminated and krypton')),
     ('window_hardware', 'Window Hardware', 'item', 'construction', G('Zamak', 'Brass and tool steel', 'Stainless and control unit')),
-    ('plastic_pipe', 'Plastic Pipe', 'solid', 'construction', G('PVC', 'HDPE / PP', 'PEX')),
-    ('copper_pipe', 'Copper Pipe', 'solid', 'construction', G('Salvaged, re-annealed', 'Drawn tube', 'Thin-wall seamless')),
-    ('steel_pipe', 'Steel Pipe', 'solid', 'construction', G('Welded', 'Seamless', 'Alloy / stainless', 'Inconel')),
     ('sawn_lumber', 'Sawn Lumber', 'solid', 'construction', None), ('gypsum', 'Gypsum', 'bulk', 'construction', None),
-    # 11 Equipment
+    # 11 Equipment. The Compressor is the only module that is also a good; Generator, Pump, Conveyor and Vacuum Pump
+    # are modules built from construction goods. Motor, Engine, Drill, Lighting and Hydraulic Equipment are components.
     ('compressor', 'Compressor', 'machine', 'equipment', G('Bellows, water-powered blower', 'Piston / reciprocating', 'Multistage centrifugal', 'Hyper / hermetic')),
     ('motor', 'Motor', 'machine', 'equipment', G('Salvaged', 'DC brushed', 'AC induction', 'PM servo', 'SynRM / wound-rotor')),
     ('engine', 'Engine', 'machine', 'equipment', G('Salvaged and reconditioned', 'Stationary single-cylinder', 'Multi-cylinder diesel', 'Turbocharged with ECU')),
-    ('generator', 'Generator', 'machine', 'equipment', G('Salvaged', 'Dynamo (DC)', 'Alternator (AC)', 'Turbogenerator, hydrogen-cooled')),
-    ('pump', 'Pump', 'machine', 'equipment', G('Hand / salvaged', 'Piston and gear', 'Centrifugal, multistage', 'Hermetic and high-pressure')),
     ('drill', 'Drill', 'machine', 'equipment', G('Hand auger and pick', 'Pneumatic rock drill', 'Rotary rig', 'Deep and directional')),
     ('lighting', 'Lighting', 'item', 'equipment', G('Oil lamp', 'Gas mantle or carbon arc', 'Incandescent', 'LED')),
-    ('hydraulic_equipment', 'Hydraulic Equipment', 'machine', 'equipment', G('Recovered', 'Low pressure', 'High pressure', 'Servo')),
-    ('conveyor', 'Conveyor', 'machine', 'equipment', G('Canvas or leather belt', 'Rubber belt, DC motor', 'Rubber belt, AC motor', 'High-throughput, controlled')),
-    ('vacuum_pump', 'Vacuum Pump', 'machine', 'equipment', None), ('battery', 'Battery', 'item', 'equipment', None),
+    ('hydraulic_equipment', 'Hydraulic Equipment', 'machine', 'equipment', G('Salvaged', 'Low pressure', 'High pressure', 'Servo')),
+    ('battery', 'Battery', 'item', 'equipment', None),
     # Vehicles
     ('agricultural_equipment', 'Agricultural Equipment', 'vehicle', 'vehicle', G('Hand tools', 'Animal-drawn', 'Tractor and implements', 'Combine and precision')),
-    ('truck', 'Truck', 'vehicle', 'vehicle', G('Recovered truck', 'Pickup truck', 'Large van', 'Lorry', 'Articulated or driverless lorry')),
-    ('car', 'Car', 'vehicle', 'vehicle', G('Recovered car', 'Steam car', 'Diesel car', 'Modern car', 'Driverless car')),
+    ('truck', 'Truck', 'vehicle', 'vehicle', G('Salvaged truck', 'Pickup truck', 'Large van', 'Lorry', 'Articulated or driverless lorry')),
+    ('car', 'Car', 'vehicle', 'vehicle', G('Salvaged car', 'Steam car', 'Diesel car', 'Modern car', 'Driverless car')),
     ('locomotive', 'Locomotive', 'vehicle', 'vehicle', G('Motorised cart on rails', 'Steam locomotive', 'Diesel', 'Electric', 'High-power electric')),
     ('ship', 'Ship', 'vehicle', 'vehicle', G('Small', 'Medium', 'Large')),
     ('construction_equipment', 'Construction Equipment', 'vehicle', 'vehicle', G('Hand tools, winch, scaffold, jackhammer', 'Excavator, loader, mixer, dump truck', 'Tower crane, hoist, concrete pump', 'Heavy lift, automated plant')),
@@ -142,7 +140,7 @@ GOODS = [
     ('frame', 'Frame', 'item', 'part', G('Timber and wrought iron', 'Rolled steel section', 'Alloy steel and aluminium extrusion', 'Titanium and composite')),
     ('sheet', 'Sheet', 'item', 'part', G('Hand-beaten plate', 'Hot-rolled', 'Cold-rolled, galvanised, coated', 'Foil, clad, precision-gauge')),
     ('vessel', 'Vessel', 'item', 'part', G('Clay or iron', 'Steel', 'Hard plastic and aluminium', 'Hardened and lined', 'Stainless, Monel, Inconel')),
-    ('piping', 'Piping', 'item', 'part', G('Lead or clay', 'Copper', 'Cast aluminium and PVC', 'Seamless alloy, PTFE-lined')),
+    ('piping', 'Piping', 'item', 'part', G('Clay or lead', 'Steel or Thermoplastic G2+', 'Copper G3+', 'High-Temperature Alloy G2+')),
     ('wire', 'Wire', 'item', 'part', G('Iron', 'Copper', 'Insulated stranded cable', 'High voltage, fine filament')),
     ('tool', 'Tool', 'item', 'part', G('Hand tool', 'Steel hand tool', 'Powered hand tool', 'Bench tool', 'Machine tool', 'Precision / CNC')),
     ('moving_parts', 'Moving Parts', 'item', 'part', G('Cast iron and babbitt', 'Alloy steel, ball bearings', 'Hardened, ground, ceramic hybrid', 'Superalloy, single-crystal, magnetic bearings')),
@@ -189,14 +187,14 @@ GOODS = [
     ('iv_fluid', 'IV Fluid', 'item', 'medical', None), ('vaccines', 'Vaccines', 'fragile', 'medical', G('Variolation and cowpox', 'Cultured', 'Modern', 'mRNA and engineered')),
     ('medical_equipment', 'Medical Equipment', 'item', 'medical', G('Hand instruments', 'Sterilisable and mechanical', 'Diagnostic and powered', 'Surgical suite')),
     ('medical_imaging_equipment', 'Medical Imaging Equipment', 'machine', 'medical', G('X-ray', 'Ultrasound, fluoroscopy', 'CT', 'MRI')),
-    ('medical_robots', 'Medical Robots', 'machine', 'robot', G('Recovered', 'Human-operated', 'Autonomous')), ('industrial_robots', 'Industrial Robots', 'machine', 'robot', G('Recovered', 'Human-operated', 'Autonomous')),
-    ('agri_forestry_robots', 'Agri-Forestry Robots', 'machine', 'robot', G('Recovered', 'Human-operated', 'Autonomous')),
+    ('medical_robots', 'Medical Robots', 'machine', 'robot', G('Salvaged', 'Human-operated', 'Autonomous')), ('industrial_robots', 'Industrial Robots', 'machine', 'robot', G('Salvaged', 'Human-operated', 'Autonomous')),
+    ('agri_forestry_robots', 'Agri-Forestry Robots', 'machine', 'robot', G('Salvaged', 'Human-operated', 'Autonomous')),
     # 17 Weapons, defence, optics
-    ('melee_weapons', 'Melee Weapons', 'item', 'defence', G('Improvised', 'Forged', 'Alloy')), ('munitions', 'Munitions', 'hazard', 'defence', G('Ball and shot', 'Cartridge', 'Jacketed and steel-core', 'Specialised')),
+    ('melee_weapons', 'Melee Weapons', 'item', 'defence', G('Salvaged and improvised', 'Forged', 'Alloy')), ('munitions', 'Munitions', 'hazard', 'defence', G('Ball and shot', 'Cartridge', 'Jacketed and steel-core', 'Specialised')),
     ('large_munitions', 'Large Munitions', 'hazard', 'defence', G('Cannonball, mortar bomb, blasting charge', 'Artillery shell', 'Rocket', 'Precision guided')),
     ('military_vehicles', 'Military Vehicles', 'vehicle', 'defence', G('Technical', 'Armoured car', 'Tank', 'Modern AFV')), ('flying_vehicles', 'Flying Vehicles', 'vehicle', 'defence', G('Balloon and airship', 'Propeller aircraft', 'Jet')),
-    ('drones', 'Drones', 'fragile', 'defence', G('Recovered', 'Reconnaissance', 'Armed and autonomous')), ('optics', 'Optics', 'fragile', 'defence', G('Ground glass', 'Coated optics', 'Precision', 'Lithographic')),
-    ('communications_equipment', 'Communications Equipment', 'fragile', 'defence', G('Recovered', 'Valve radio', 'Solid-state radio', 'Encrypted and networked')),
+    ('drones', 'Drones', 'fragile', 'defence', G('Salvaged', 'Reconnaissance', 'Armed and autonomous')), ('optics', 'Optics', 'fragile', 'defence', G('Ground glass', 'Coated optics', 'Precision', 'Lithographic')),
+    ('communications_equipment', 'Communications Equipment', 'fragile', 'defence', G('Salvaged', 'Valve radio', 'Solid-state radio', 'Encrypted and networked')),
     ('rations', 'Rations', 'item', 'defence', G('Basic', 'Comprehensive', 'Flexible / Surplus')), ('field_supplies', 'Field Supplies', 'item', 'defence', G('Basic', 'Comprehensive', 'Flexible / Surplus')),
 ]
 # Goods already in the game that the catalogue also describes: only the missing grade rows are added.
@@ -209,8 +207,8 @@ EXISTING = {
     'leather': G('Rawhide and bark-tanned', 'Chrome-tanned', 'Finished and dyed'),
     'fish': G('Wild caught', 'Stocked pond', 'Managed fishery'),
     'mushrooms': G('Foraged', 'Cultivated', 'Controlled substrate'),
-    'armour': G('Recovered', 'Metal-ceramic', 'Aramid and composite'),
-    'ranged_weapons': G('Bow, crossbow, sling', 'Black-powder firearm', 'Cartridge firearm', 'Modern'),
+    'armour': G('Salvaged', 'Metal-ceramic', 'Aramid and composite'),
+    'ranged_weapons': G('Salvaged and improvised', 'Black-powder firearm', 'Cartridge firearm', 'Modern'),
 }
 
 
@@ -220,39 +218,88 @@ def main():
     grades_path = PROJECT / 'data/catalog/grades.json'
     goods = json.loads(goods_path.read_text())
     grades = json.loads(grades_path.read_text())
-    ids = {row['id'] for row in goods}
-    names = {row['name'].lower() for row in goods}
-    levels = {(row['good_id'], int(row['level'])) for row in grades}
-    new_goods, new_grades = [], []
-    seen = set()
+    catalogue = {row['id'] for row in goods if 'catalogue' in row.get('tags', [])}
+    kept_goods = [row for row in goods if row['id'] not in catalogue]
+    kept_grades = [row for row in grades if row['good_id'] not in catalogue]
+    names = {row['name'].lower() for row in kept_goods}
+    ids = {row['id'] for row in kept_goods}
+    new_goods, new_grades, renamed = [], [], []
     for good_id, name, kind, section, ladder in GOODS:
-        assert good_id not in seen, good_id
-        seen.add(good_id)
-        if good_id not in ids:
-            assert name.lower() not in names, 'name collides with an existing good: ' + name
-            names.add(name.lower())
-            category, unit, display, transport, tags = KINDS[kind]
-            new_goods.append({'id': good_id, 'name': name, 'category': category, 'unit': unit, 'display_unit': display,
-                              'transport_class': transport, 'tags': tags + ['catalogue', section]})
+        assert good_id not in ids, 'id collides with a game good: ' + good_id
+        assert name.lower() not in names, 'name collides: ' + name
+        ids.add(good_id)
+        names.add(name.lower())
+        category, unit, display, transport, tags = KINDS[kind]
+        new_goods.append({'id': good_id, 'name': name, 'category': category, 'unit': unit, 'display_unit': display,
+                          'transport_class': transport, 'tags': tags + ['catalogue', section]})
         for level, grade_name in enumerate(ladder or ['Standard'], 1):
-            if (good_id, level) not in levels:
-                new_grades.append({'good_id': good_id, 'level': level, 'name': grade_name, 'value_mult': VALUE[level - 1], 'icon_modifier': ''})
+            new_grades.append({'good_id': good_id, 'level': level, 'name': grade_name, 'value_mult': VALUE[level - 1], 'icon_modifier': ''})
+    by_level = {(row['good_id'], int(row['level'])): row for row in kept_grades}
     for good_id, ladder in EXISTING.items():
         assert good_id in ids, good_id
         for level, grade_name in enumerate(ladder, 1):
-            if (good_id, level) not in levels:
+            row = by_level.get((good_id, level))
+            if row is None:
                 new_grades.append({'good_id': good_id, 'level': level, 'name': grade_name, 'value_mult': VALUE[level - 1], 'icon_modifier': ''})
-    print('%d goods in the game, %d to add; %d grade rows, %d to add' % (len(goods), len(new_goods), len(grades), len(new_grades)))
-    if write and (new_goods or new_grades):
-        def append(path, rows):
-            text = path.read_text().rstrip()
-            assert text.endswith(']')
-            body = ',\n'.join('  ' + json.dumps(row, ensure_ascii=False) for row in rows)
-            path.write_text(text[:-1].rstrip() + (',\n' if rows else '\n') + body + '\n]\n')
-            json.loads(path.read_text())
-        append(goods_path, new_goods)
-        append(grades_path, new_grades)
+            elif row['name'] != grade_name and (row['name'] == 'Standard' or (len(row['name']) == 2 and row['name'][0] == 'G')):
+                renamed.append((good_id, level, row['name'], grade_name))
+                row['name'] = grade_name
+    removed = sorted(catalogue - {row['id'] for row in new_goods})
+    before = (json.dumps(goods, sort_keys=True), json.dumps(grades, sort_keys=True))
+    after_goods = kept_goods + new_goods
+    # Grade rows added for game goods on an earlier run are among the kept rows already; do not add them twice.
+    extra_grades = [row for row in new_grades if (row['good_id'], row['level']) not in by_level]
+    changed = before != (json.dumps(after_goods, sort_keys=True), json.dumps(kept_grades + extra_grades, sort_keys=True))
+    print('%d goods (%d from the catalogue), %d grade rows; %s' % (len(after_goods), len(new_goods), len(kept_grades) + len(extra_grades), 'changes pending' if changed else 'up to date'))
+    for good_id, level, old, new in renamed:
+        print('renamed %s G%d: %s -> %s' % (good_id, level, old, new))
+    if removed:
+        print('removed: ' + ', '.join(removed))
+    if write and changed:
+        goods_path.write_text(rewrite(goods_path.read_text(), lambda row: row['id'] in catalogue, new_goods, []))
+        grades_path.write_text(rewrite(grades_path.read_text(), lambda row: row['good_id'] in catalogue, extra_grades, renamed))
+        assert json.dumps(json.loads(goods_path.read_text()), sort_keys=True) == json.dumps(after_goods, sort_keys=True)
+        assert sorted(json.dumps(r, sort_keys=True) for r in json.loads(grades_path.read_text())) == sorted(json.dumps(r, sort_keys=True) for r in kept_grades + extra_grades)
         print('written')
+
+
+def rewrite(text, is_catalogue, new_rows, renamed):
+    """Keep the game's hand-formatted rows byte for byte. Rows this script wrote sit one per line at the end of the
+    file; those are replaced. A renamed placeholder grade is edited inside its own row only."""
+    lines = text.rstrip().split('\n')
+    assert lines[-1] == ']'
+    is_row = lambda line: line.startswith('  {"') and line.rstrip(',').endswith('}') and '": ' in line
+    first = next((i for i, line in enumerate(lines) if is_row(line)), len(lines) - 1)
+    assert all(is_row(line) for line in lines[first:-1]), 'expected only one-line rows after the first one'
+    tail = [json.loads(line.rstrip(',')) for line in lines[first:-1]]
+    for good_id, level, old, new in renamed:
+        for row in tail:
+            if row.get('good_id') == good_id and int(row.get('level', 0)) == level:
+                row['name'] = new
+    head = '\n'.join(lines[:first]).rstrip().rstrip(',')
+    for good_id, level, old, new in renamed:
+        head = rename_in_head(head, good_id, level, old, new)
+    rows = [row for row in tail if not is_catalogue(row)] + new_rows
+    body = ',\n'.join('  ' + json.dumps(row, ensure_ascii=False) for row in rows)
+    return head + (',\n' + body if rows else '') + '\n]\n'
+
+
+def rename_in_head(head, good_id, level, old, new):
+    depth, start = 0, None
+    for index, char in enumerate(head):   # grade rows hold no braces or brackets inside strings
+        if char in '{[':
+            depth += 1
+            if depth == 2 and char == '{':
+                start = index
+        elif char in '}]':
+            if depth == 2 and char == '}':
+                row = json.loads(head[start:index + 1])
+                if row.get('good_id') == good_id and int(row.get('level', 0)) == level and row.get('name') == old:
+                    span = head[start:index + 1]
+                    fixed = span.replace(json.dumps(old), json.dumps(new, ensure_ascii=False), 1)
+                    return head[:start] + fixed + head[index + 1:]
+            depth -= 1
+    return head
 
 
 if __name__ == '__main__':

@@ -33,6 +33,14 @@ class PromoteTests(unittest.TestCase):
             (self.project / 'tools/blender' / path.name).write_text('# stand-in\n')
         for name in ['style_tokens.json', 'ladders.json', 'buildings.json']:
             shutil.copy(REAL / 'data/catalog' / name, self.project / 'data/catalog' / name)
+        # The fixture is a burner that has not been promoted yet, whatever the real catalog says today.
+        catalog = self.project / 'data/catalog/buildings.json'
+        rows = json.loads(catalog.read_text())
+        for row in rows:
+            if row['id'] == 'burner_g2':
+                for field in ['ladder', 'grade', 'tech_level']:
+                    row.pop(field, None)
+        catalog.write_text(json.dumps(rows, indent=2) + '\n')
         for name in ['power_factory.gd', 'retort_factory.gd', 'workshop_factory.gd']:
             shutil.copy(REAL / 'scripts' / name, self.project / 'scripts' / name)
         (self.project / 'assets/buildings/power/burner_g2.glb').write_bytes(b'installed model')
