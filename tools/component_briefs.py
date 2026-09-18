@@ -184,7 +184,10 @@ def render(briefs):
 def main(argv):
     command = argv[1] if len(argv) > 1 else "validate"
     if command == "context":
-        (BATCH / "context.json").write_text(json.dumps(build_context(), indent=1) + "\n")
+        # One line per top-level key, values compact: every brief-writing agent reads this file, so size is cost.
+        ctx = build_context()
+        body = ",\n".join(' %s: %s' % (json.dumps(k), json.dumps(v, separators=(",", ":"))) for k, v in ctx.items())
+        (BATCH / "context.json").write_text("{\n" + body + "\n}\n")
         print("wrote", BATCH / "context.json")
         return 0
     ctx = build_context()

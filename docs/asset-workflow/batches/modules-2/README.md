@@ -33,7 +33,9 @@ unlock through their industry's room. Not covered, on purpose:
 
 ## How a build flow uses a brief
 
-One agent per group file, in its own worktree; the coordinator alone edits shared files.
+One agent per group file, in its own worktree; the coordinator alone edits shared files. **A writing agent saves its
+file after the first two or three modules and extends it as it goes**: nine agents were lost to a session limit on
+2026-09-18 having read everything and written nothing.
 
 1. **Contract.** From `footprint`, `height_max`, `ports`, `ladder`, `grade`, `tech_level`, `industry` write the rung
    into `tools/candidates/<family>.json` and register it in `data/catalog/ladders.json`; `capital_components` goes into
