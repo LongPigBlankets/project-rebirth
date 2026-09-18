@@ -720,6 +720,294 @@
         "G2 and G3 both sit on the piston_chamber contract, so the corner, tee and cross shapes have no G3 form. A direct drive that cannot turn a corner may be the right answer — the player lays G3 only on the straight runs that matter — but it should be a ruling, not an omission.",
         "Signal red on the cover flanges and the power paint on the cover shell are two different reds side by side. If that reads as muddle rather than as a class cue, drop the signal red and let the power paint carry the whole cover."
       ]
+    },
+    {
+      "id": "gas_turbine_g1",
+      "name": "Gas Turbine G1 · Open cycle",
+      "family": "mechanical_power",
+      "ladder": "gas_turbine",
+      "grade": 1,
+      "tech_level": 4,
+      "industry": "power",
+      "kind": "module",
+      "role": "Burns gas straight into shaft power. Fuel gas in on the south, shaft power out on the east into the mechanical network, hot exhaust out on the north. It is the specialist: it will not touch coal or solid biofuel, but for a settlement that has a gas works, a refinery or a reformer it replaces the whole Burner + Boiler + Steam chain with one machine, and its exhaust is hot enough to be worth catching in a Process Heat Recovery module.",
+      "real_world": "A heavy-duty single-shaft industrial gas turbine package of about 1960-1985 with cold-end drive: a seventeen-stage axial compressor, a ring of can combustors, a three-stage turbine and a load gearbox, with a filter house, an exhaust diffuser and a stack. References: General Electric MS5001 (Frame 5) package arrangement drawings; Ruston TA and Hurricane industrial gas-turbine packages; Cohen, Rogers and Saravanamuttoo, 'Gas Turbine Theory', for pressure ratio, firing temperature and the exhaust conditions the next rung lives on.",
+      "efficiency_story": "This is the first rung, so the comparison is with the chain it replaces. Burner into Boiler into Steam wants a firebox, a pressure vessel, feedwater, a condenser and half an hour to warm through, and after all of it about a fifth of the fuel reaches the shaft. A gas turbine burns at pressure and expands straight through the wheel that drives the compressor and the load: no water, no boiler, no warming period worth the name, and roughly a third of the fuel on the shaft in a machine a quarter the size. What it gives up is fuel: it eats only gas and light liquids, so it is worthless until the chemistry chain exists, and it throws away exhaust at 500 C, which is exactly what G2 is for.",
+      "footprint": [4, 3],
+      "height_max": 9.0,
+      "ports": [
+        {"id": "exhaust_out", "offset": [0, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["new:flue_gas"]},
+        {"id": "fuel_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["fuel_gas", "coal_gas", "methane"]},
+        {"id": "mechanical_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
+      ],
+      "hero": "The machine casing: a 1.4 m diameter horizontally split turbine casing lying east-west along the middle of the skid at 1.9 m, the compressor half bare machined steel and bolted flange after bolted flange, the hot half lagged and strapped, with the ring of six combustor cans standing out round its middle like a crown — turned so the cans face the south-west camera.",
+      "tall_element": "The exhaust stack: a 1.4 m lagged stack rising off the diffuser elbow at the north-west, past the north port branch at 3.2 m, to a flared cowl at 9.0 m with two stay bands.",
+      "components": [
+        {"name": "Skid and grouted plinth", "function": "one machined datum under a machine whose casing halves must stay in line while they go from cold to red heat", "form": "concrete plinth 7.4 x 3.6 x 0.5 m with grouted soleplates, a fabricated steel skid 6.8 x 1.6 m on it with machined pads and jacking screws, and a bunded oil-catch gutter down the south edge", "materials": ["concrete", "iron"], "place": "whole footprint less a 0.3 m margin, skid on the centre line", "connects_to": ["Compressor and turbine casing", "Load gearbox and output coupling"]},
+        {"name": "Air filter house and inlet plenum", "function": "takes all the machine's air from the open — there is no air port — and keeps the grit out of a compressor that would not survive it", "form": "a sheet box 2.6 x 1.8 x 3.0 m on four legs with three banks of pulse-cleaned cartridge filters behind south-facing weather hoods, a differential gauge at 1.5 m, and a 1.2 m down-duct with a bellows joint into the compressor bellmouth; painted upper casing", "materials": ["blue", "iron"], "place": "east end over tiles [3,0]-[3,2], box 4.0-7.0 m, duct falling to the bellmouth at 1.9 m", "connects_to": ["Compressor and turbine casing"]},
+        {"name": "Compressor and turbine casing", "function": "the hero: the axial compressor, the rotor and the three turbine stages in one horizontally split casing", "form": "a 1.4 m diameter casing 4.6 m long with a horizontal split flange and thirty bolts a side, a bellmouth and variable inlet guide vane ring at the east end, the compressor half bare machined steel, the turbine half in strapped insulation with a hot-gas casing 1.6 m across, and inspection borescope plugs along the top", "materials": ["iron", "stainless", "Lagging"], "place": "centre line of the skid, axis east-west at 1.9 m, casing 1.2-2.7 m", "connects_to": ["Air filter house and inlet plenum", "Combustor cans and fuel valve train", "Exhaust diffuser and stack", "Load gearbox and output coupling"]},
+        {"name": "Combustor cans and fuel valve train", "function": "where the fuel meets the compressed air; the fuel port serves nothing else", "form": "six can combustors 0.45 m across and 1.1 m long on the casing's middle flange at 45 degrees, each with a lagged transition piece, a flame sight port and a cap that unbolts; a fuel skid below with a filter, a double block-and-bleed valve pair, a control valve with a positioner, a strainer and a gauge board, piped from a flange centred on the south edge at 0.45 m", "materials": ["iron", "Lagging", "ember"], "place": "cans round the casing at 2.2-3.3 m; fuel skid on the south side over tile [1,2], 0.3-1.4 m", "connects_to": ["fuel_in", "Compressor and turbine casing"]},
+        {"name": "Exhaust diffuser and stack", "function": "slows the exhaust, turns it up and takes it to the north port, venting above it when nothing is docked", "form": "a lagged conical diffuser 1.6 m to 2.2 m over 2.0 m at the west end, a mitred elbow turning north, a bellows expansion joint, a branch flange at the north port mouth at 3.2 m, and a 1.4 m stack continuing to a flared cowl at 9.0 m on two stay bands", "materials": ["iron", "Lagging"], "place": "west end and the north-west corner over tile [0,0], diffuser 1.2-3.0 m, stack to 9.0 m", "connects_to": ["Compressor and turbine casing", "exhaust_out"]},
+        {"name": "Load gearbox and output coupling", "function": "takes the turbine's speed down to the network's and puts the half coupling on the east edge at the class height", "form": "a cast double-helical reduction gearbox 1.3 x 1.0 x 1.1 m on the skid's east end with an oil sight glass and a breather, a flexible gear coupling in a perforated guard with a hazard band, and a bolted half coupling whose machined face sits on the east edge at 1.05 m", "materials": ["iron", "safety_yellow"], "place": "east end of the skid, gearbox 0.6-1.7 m, coupling at 1.05 m", "connects_to": ["Compressor and turbine casing", "mechanical_out"]},
+        {"name": "Lube oil console and coolers", "function": "the bearing oil the machine cannot run a minute without; the biggest auxiliary on the skid", "form": "a 1.6 x 0.9 x 1.2 m oil tank with a level glass and a vent, two pumps with a changeover valve, a duplex filter with a transfer lever, and a finned air-blast cooler 1.2 x 0.9 m with a shrouded fan on the north side; stainless pipework in a rack to the bearing housings", "materials": ["iron", "stainless"], "place": "north side of the skid over tile [1,0], 0.3-1.7 m", "connects_to": ["Compressor and turbine casing", "Load gearbox and output coupling"]},
+        {"name": "Starting motor and turning gear", "function": "spins the machine up to light-off speed and turns it slowly while it cools so the rotor does not bow", "form": "a 0.7 m motor with a torque converter and an overrunning clutch on the gearbox's outboard end, a small worm turning-gear that swings into mesh with a hand lever at 1.1 m, and black cable in a galvanised tray from the control panel", "materials": ["iron", "cable_black"], "place": "east end beyond the gearbox, 0.4-1.5 m"},
+        {"name": "Control panel and stack light", "function": "light-off, speed, exhaust temperature and vibration; the four numbers that decide whether this machine is about to be scrap", "form": "a grey panel 1.4 x 0.5 x 2.0 m with dial and strip indicators, a hand/auto selector, a flame-detector lamp row and a gland plate, black cable in tray to the fuel valve train, the starting motor and the bearing pockets, and a three-lamp stack light on a 0.7 m post on its top", "materials": ["cabinet_grey", "cable_black", "beacon_green", "beacon_amber", "beacon_red"], "place": "south-east corner over tile [3,2], facing south-west"},
+        {"name": "Access platform, stair and guard rail", "function": "reach to the combustor caps, the borescope plugs, the filter house door and the diffuser bellows", "form": "an open-grid platform 5.6 x 1.0 m at 2.8 m along the north side with a yellow handrail and kick plate, a straight stair at 45 degrees from the south-west corner, and a caged ladder from the platform to the filter house door at 4.4 m", "materials": ["iron", "safety_yellow"], "place": "north side of the skid and up the east end; stair down to the south-west corner"}
+      ],
+      "circuits": [
+        "fuel_in (south, 0.45 m flange) -> Combustor cans and fuel valve train, through the filter, block-and-bleed pair and control valve -> the six cans on the Compressor and turbine casing. Docks a Gas Storage or Contactor gas out at 0.45 m standing to the south.",
+        "Ambient air -> Air filter house and inlet plenum (south-facing weather hoods on the east end, no port) -> bellmouth and inlet guide vanes -> axial compressor -> the cans -> turbine stages -> Exhaust diffuser and stack -> exhaust_out (north, 3.2 m duct flange) into an Exhaust Tower exhaust_in (south, 3.2 m) or, better, within 12 m of a Process Heat Recovery module; the stack carries on to its own cowl at 9.0 m so an undocked machine still terminates.",
+        "Compressor and turbine casing rotor -> Load gearbox and output coupling -> mechanical_out (east, 1.05 m half coupling) into a Generator mechanical_in (west, 1.05 m), a Shaft piece or a Transmission rung. The Starting motor and turning gear drives the same gearbox from its outboard end until the machine is self-sustaining."
+      ],
+      "paint": {"painted": "the upper casing of the air filter house at 5.5-7.0 m and its weather hoods — the machine's highest large flat surface, square to both cameras, and the piece that reads as a gas turbine from the strategy view", "plain": "plinth, skid, machine casing, combustor cans, diffuser and stack lagging, gearbox, oil console, panel and platform stay concrete, machined steel and insulation"},
+      "accents": [
+        "safety_yellow: the hazard band on the output coupling guard at the drive end, and the platform handrail and kick plate along the north side, all kept more than 1 m from the three port faces",
+        "cable_black: the galvanised tray from the control panel to the fuel valve train, the starting motor and the bearing pockets",
+        "beacon_green / beacon_amber / beacon_red: the three-lamp stack light on the control panel",
+        "ember: the flame seen through the six combustor sight ports when the machine is lit"
+      ],
+      "moving_groups": [
+        {"name": "Rotor", "pivot": "machine axis, east-west at 1.9 m", "motion": "the visible shaft stub and the coupling at the gearbox spin fast; the inlet guide vane ring at the bellmouth is the only rotating part of the compressor you can see from outside"},
+        {"name": "GuideVaneRing", "pivot": "vane ring at the bellmouth at 1.9 m", "motion": "the vanes swing together as the machine loads and unloads"},
+        {"name": "TurningGear", "pivot": "swing bracket on the gearbox outboard end", "motion": "meshes and turns the rotor slowly for a long while after shutdown, then swings clear"},
+        {"name": "OilCoolerFan", "pivot": "fan hub on the north cooler at 1.3 m", "motion": "spins while the machine runs and for as long as the oil stays hot"}
+      ],
+      "state_cues": {
+        "idle": "rotor still, no flame in the sight ports, guide vanes shut, oil cooler fan off, green lamp only",
+        "running": "coupling blurred, six sight ports lit, a strong shimmer over the stack cowl at 9.0 m, guide vanes open, cooler fan spinning and the amber lamp on",
+        "blocked": "rotor on turning gear only, sight ports dark, red lamp lit and the fuel control valve visibly shut at the skid"
+      },
+      "differs_from_previous": [],
+      "capital_components": ["engine", "moving_parts", "frame", "piping", "high_temperature_alloy", "motor", "electrical_components"],
+      "slot_form": "",
+      "open_questions": [
+        "mechanical_out is at the 1.05 m network tier via a reduction gearbox, not the 2.4 m high-speed tier that Generator G4 uses with the Supercritical Turbine. That is deliberate — it lets the turbine drive Generator G5/G6, a Compressor or a Shaft piece like any other prime mover — but it means the module carries a gearbox that a 2.4 m contract would not need. Confirm the tier.",
+        "The machine is a specialist on fuel. Should the port's carries list also cover the light liquid fuels a real industrial turbine burns (kerosene, diesel, naphtha)? Those are liquids and would need a second port at the 0.65 m tier, which is a contract change for both rungs.",
+        "The exhaust leaves at 500 C and is listed as a Process Heat Recovery source. Does a Gas Turbine also need its own heat port at 1.05 m for a consumer docked directly on it, the way a Burner has one?"
+      ]
+    },
+    {
+      "id": "gas_turbine_g2",
+      "name": "Gas Turbine G2 · Combined cycle",
+      "family": "mechanical_power",
+      "ladder": "gas_turbine",
+      "grade": 2,
+      "tech_level": 5,
+      "industry": "power",
+      "kind": "module",
+      "role": "The same three connections as G1 — fuel south, shaft east, exhaust north — with the stack replaced by a heat-recovery steam generator, so the module also takes feedwater on the west and gives high-pressure steam on the south. One fuel input now drives two machines: this turbine's own shaft, and a Steam rung docked to the south. It is the top of the fuel-to-power chain and the reason a settlement with a gas field stops building boilers.",
+      "real_world": "A small single-pressure combined-cycle package of about 1995-2015: an industrial or aeroderivative gas turbine with dry low-emission combustors, a vertical natural-circulation heat-recovery steam generator with a steam drum on top, an economiser and a stack with a diverter damper. References: GE LM2500 and Siemens SGT-400 cogeneration package arrangements; V. Ganapathy, 'Industrial Boilers and Heat Recovery Steam Generators', for tube banks, pinch point and drum sizing; ASME PTC 4.4 on HRSG performance.",
+      "efficiency_story": "G1 throws its exhaust away at about 500 C, which is more energy than it put on the shaft. The heat-recovery steam generator standing where G1 had a plain stack catches that heat in an evaporator and an economiser and raises steam at the Steam ladder's own pressure, so a turbine docked to the south makes power from fuel that has already been burned once. Nothing is added to the fuel bill; the same gas does two jobs, and the chain goes from roughly a third of the fuel on a shaft to about half. On top of that the rung's own machine is better: single-crystal blades with a thermal barrier coating let it fire hotter, and the dry low-emission combustor ring burns lean instead of quenching the flame with water.",
+      "footprint": [4, 3],
+      "height_max": 12.0,
+      "ports": [
+        {"id": "exhaust_out", "offset": [0, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["new:flue_gas"]},
+        {"id": "fuel_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["fuel_gas", "coal_gas", "methane", "hydrogen"]},
+        {"id": "mechanical_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+        {"id": "water_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["water"]},
+        {"id": "steam_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "steam", "height": 3.08, "carries": ["steam"]}
+      ],
+      "hero": "The heat-recovery steam generator: a 2.6 x 2.2 m finned-tube casing standing 3.0-9.5 m over the west third, its painted upper casing and the 1.1 m steam drum lying across its top at 10.2 m, with the riser and downcomer pipes running down its south face where both cameras see them.",
+      "tall_element": "The stack and its diverter damper: a 1.4 m stack leaving the HRSG top at 10.6 m and rising to a banded cowl at 12.0 m, with the damper's external counterweight arm standing out on the north side.",
+      "components": [
+        {"name": "Skid and grouted plinth", "function": "one machined datum for the machine and a separate ring beam for the HRSG, which is far heavier and moves differently", "form": "concrete plinth 7.4 x 3.6 x 0.5 m with grouted soleplates and a stainless bund gutter, a machine skid 5.0 x 1.6 m with jacking screws on its east two thirds, and a reinforced ring beam 2.8 x 2.4 m at the west end under the HRSG", "materials": ["concrete", "stainless"], "place": "whole footprint less a 0.3 m margin", "connects_to": ["Gas generator and power turbine", "Heat-recovery steam generator"]},
+        {"name": "Filter house, silencer and inlet plenum", "function": "takes all the machine's air from the open — still no air port — and keeps the intake quiet as well as clean", "form": "a light-cased box 2.6 x 1.8 x 3.2 m with pulse-cleaned cartridge banks behind south-facing hoods, a splitter silencer section, a differential gauge at 1.5 m and a 1.2 m down-duct with a bellows into the bellmouth; painted upper casing", "materials": ["CasingGrey", "blue"], "place": "east end over tiles [3,0]-[3,2], box 4.2-7.4 m, duct falling to 1.9 m", "connects_to": ["Gas generator and power turbine"]},
+        {"name": "Gas generator and power turbine", "function": "the machine: axial compressor, hot section and a free power turbine, in one light casing on the skid", "form": "a 1.2 m diameter machined casing 3.8 m long with a variable inlet guide vane ring, a bolted hot-section casing in strapped high-temperature insulation, borescope plugs along the top and a lifting-frame boss at each end; the rotor stub and the power-turbine flange at the east end", "materials": ["DurableAlloy_Hot", "CasingGrey", "DurableAlloy_Insulation"], "place": "centre line of the skid, axis east-west at 1.9 m, casing 1.3-2.5 m", "connects_to": ["Filter house, silencer and inlet plenum", "Combustor ring and fuel gas skid", "Exhaust diffuser and transition duct", "Load gearbox and output coupling"]},
+        {"name": "Combustor ring and fuel gas skid", "function": "burns the fuel lean in an annular ring instead of in cans; the fuel port serves nothing else", "form": "an annular combustor section 1.3 m across with eighteen premix nozzles on a bolted ring, each with a sight port, and a staging manifold in stainless; below it a fuel skid with a coalescing filter, a double block-and-bleed pair, two staged control valves with positioners, a metering run and a teal-lit local indicator, piped from a flange centred on the south edge at 0.45 m", "materials": ["stainless", "DurableAlloy_Hot", "led_teal", "ember"], "place": "ring on the casing at 1.3-2.5 m; fuel skid on the south side over tile [1,2], 0.3-1.5 m", "connects_to": ["fuel_in", "Gas generator and power turbine"]},
+        {"name": "Exhaust diffuser and transition duct", "function": "slows the exhaust and turns it up into the bottom of the HRSG instead of straight to a stack", "form": "a stainless conical diffuser 1.4 m to 2.0 m over 1.8 m, a mitred transition elbow 2.2 x 1.8 m turning north-west and up, a bellows expansion joint, an insulation blanket in quilted sections and an access door with a hinged latch", "materials": ["stainless", "DurableAlloy_Insulation"], "place": "west of the machine, from 1.9 m up into the HRSG inlet at 3.0 m", "connects_to": ["Gas generator and power turbine", "Heat-recovery steam generator"]},
+        {"name": "Heat-recovery steam generator", "function": "the hero: evaporator and economiser tube banks and a steam drum that turn the exhaust into the module's second product", "form": "a 2.6 x 2.2 m finned-tube casing 6.5 m tall with two bolted tube-bank access panels, a 1.1 m diameter steam drum 2.8 m long lying east-west across its top with two level glasses, a safety valve pair with vent pipes and a blowdown leg; riser and downcomer pipes 0.2 m down the south face, a feedwater economiser coil in the casing's lower third and a lagged feed line with a regulating valve and a check valve running to a flange pair on the west edge at 0.65 m; painted upper casing above 7.5 m", "materials": ["stainless", "blue", "DurableAlloy_Insulation"], "place": "west third over tiles [0,0]-[0,2], casing 3.0-9.5 m, drum to 10.8 m", "connects_to": ["Exhaust diffuser and transition duct", "water_in", "Main steam line and valve group", "Stack and diverter damper"]},
+        {"name": "Main steam line and valve group", "function": "takes the drum's steam to the south port at the steam class height", "form": "a 0.25 m lagged line off the drum with a stop valve, a non-return valve, a warm-up bypass with a drain trap and a silvered identification band, dropping on two spring hangers to a lagged flange centred on the south edge tile [2,2] at 3.08 m", "materials": ["stainless", "DurableAlloy_Insulation"], "place": "from the drum at 10.4 m south and down to 3.08 m at tile [2,2]", "connects_to": ["Heat-recovery steam generator", "steam_out"]},
+        {"name": "Stack and diverter damper", "function": "sends the cooled exhaust to the north port, and lets the machine run open-cycle when the HRSG is off", "form": "a 1.4 m stainless stack from the HRSG top at 10.6 m to a banded cowl at 12.0 m, a diverter damper blade in the transition with an external counterweight arm and an actuator on the north side at 3.6 m, and a branch duct falling to the north port flange at 3.2 m with a bellows joint", "materials": ["stainless", "CasingGrey", "blue"], "place": "north-west, branch over tile [0,0] at 3.2 m, stack rising to 12.0 m", "connects_to": ["Heat-recovery steam generator", "exhaust_out"]},
+        {"name": "Load gearbox and output coupling", "function": "takes the power turbine's speed down to the network's and puts the half coupling on the east edge", "form": "a machined double-helical reduction gearbox 1.2 x 1.0 x 1.0 m with an oil sight glass and a breather, a flexible gear coupling inside a guard with a toughened glass panel and a hazard band, and a bolted half coupling whose face sits on the east edge at 1.05 m", "materials": ["CasingGrey", "stainless", "glass", "safety_yellow"], "place": "east end of the skid, gearbox 0.6-1.6 m, coupling at 1.05 m", "connects_to": ["Gas generator and power turbine", "mechanical_out"]},
+        {"name": "Control cabinet, instrument rack and access", "function": "the local control point, the lube-oil and feedwater auxiliaries, and the way up to the drum", "form": "a light-grey cabinet 1.4 x 0.5 x 2.1 m with a flush panel and a teal strip down its stile, beside it a rack carrying the oil tank with a level glass, duplex filter, two feed pumps and an air-blast cooler; and an open-grid stair tower 1.2 m wide climbing the south face of the HRSG to a drum platform 2.8 x 1.0 m at 9.8 m with a stainless rail and yellow nosings", "materials": ["CasingGrey", "led_teal", "cable_black", "stainless", "safety_yellow"], "place": "cabinet and rack on the south-east over tile [2,2] to [3,2]; stair tower on the south face of the HRSG, platform at 9.8 m"}
+      ],
+      "circuits": [
+        "fuel_in (south, 0.45 m flange) -> Combustor ring and fuel gas skid -> the premix nozzle ring on the Gas generator and power turbine. Docks a Gas Storage or Contactor gas out at 0.45 m to the south.",
+        "Ambient air -> Filter house, silencer and inlet plenum (east end, no port) -> bellmouth and guide vanes -> compressor -> combustor ring -> turbine stages -> Exhaust diffuser and transition duct -> Heat-recovery steam generator tube banks -> Stack and diverter damper -> exhaust_out (north, 3.2 m duct flange) into an Exhaust Tower or a Process Heat Recovery module; the stack vents at its own cowl at 12.0 m above the branch.",
+        "Gas generator and power turbine rotor -> Load gearbox and output coupling -> mechanical_out (east, 1.05 m half coupling) into a Generator mechanical_in (west, 1.05 m), a Shaft piece or a Transmission rung.",
+        "water_in (west, 0.65 m flange pair) -> feed pumps on the instrument rack -> regulating and check valves -> the economiser coil in the Heat-recovery steam generator -> the steam drum; docks a Water Pump water_out or a Pipe run standing to the west.",
+        "Heat-recovery steam generator drum -> Main steam line and valve group -> steam_out (south, 3.08 m lagged flange) into a Steam rung's steam_in (north, 3.08 m) standing directly to the south, which is what makes the cycle combined."
+      ],
+      "paint": {"painted": "the upper casing of the HRSG above 7.5 m, the band round the stack cowl at 11.4-12.0 m and the filter house's upper casing — three high surfaces that between them read from every camera and make the module's silhouette its own", "plain": "plinth, skid, machine casing, insulation blankets, diffuser, drum, steam and feed lines, gearbox, cabinet and stair stay concrete, machined grey, stainless and quilted insulation"},
+      "accents": [
+        "led_teal: the strip down the control cabinet stile and the local indicator on the fuel gas skid — the two places an operator looks before lighting the machine",
+        "safety_yellow: the hazard band on the output coupling guard and the nosings on the HRSG stair and drum platform, all more than 1 m from any port face",
+        "glass: the coupling guard panel, the two drum level glasses and the oil tank level glass",
+        "cable_black: the trunk from the control cabinet to the fuel valves, the damper actuator and the bearing pockets",
+        "ember: the flame seen through the combustor sight ports when the machine is lit"
+      ],
+      "moving_groups": [
+        {"name": "Rotor", "pivot": "machine axis, east-west at 1.9 m", "motion": "the coupling and the visible shaft stub spin fast when the machine runs"},
+        {"name": "GuideVaneRing", "pivot": "vane ring at the bellmouth at 1.9 m", "motion": "the vanes swing together as the machine loads"},
+        {"name": "DiverterBlade", "pivot": "damper shaft in the transition at 3.6 m", "motion": "swings between the HRSG path and the bypass, the external counterweight arm rising and falling with it"},
+        {"name": "FeedPumps", "pivot": "two pump shafts on the instrument rack at 0.9 m", "motion": "run in turn while the drum level is being held"},
+        {"name": "SafetyValves", "pivot": "the valve spindles on the drum at 11.0 m", "motion": "lift and reseat with a plume at the vent pipes when the drum goes over pressure"}
+      ],
+      "state_cues": {
+        "idle": "rotor still, sight ports dark, diverter blade on bypass, drum glasses at low level, teal strips dim",
+        "running": "coupling blurred, sight ports lit, diverter blade across to the HRSG, drum glasses at working level with a visible boil, a steam wisp at the warm-up drain and a shimmer over the 12.0 m cowl, teal strips lit steady",
+        "blocked": "rotor stopped, diverter blade stuck between positions, safety valves lifting with a plume at the vents and the drum glasses over level"
+      },
+      "differs_from_previous": [
+        "hero scale: a 1.4 m machine casing with a plain stack behind it becomes a 2.6 x 2.2 m boiler block 6.5 m tall with a 1.1 m drum across its top; the module's mass roughly doubles and the tall element goes from 9.0 m to 12.0 m",
+        "material era moves from TL4 painted fabricated steel, strapped lagging, cast gearbox and a grey dial panel to TL5 machined light casing, high-temperature alloy hot section, stainless tube casing and quilted insulation with a flush control cabinet",
+        "accent count changes from yellow, tray cable and a three-lamp stack light to teal strips, glass level and guard panels, and yellow cut back to the coupling guard and stair nosings",
+        "the module gains two ports and a whole second product: feedwater in on the west and high-pressure steam out on the south, where G1 had only fuel, shaft and exhaust"
+      ],
+      "capital_components": ["engine", "vessel", "moving_parts", "frame", "piping", "high_temperature_alloy", "durable_alloy", "electrical_components"],
+      "slot_form": "",
+      "contract_delta": {
+        "added": ["water_in", "steam_out"],
+        "reason": "Combined cycle means the exhaust is used, and a heat-recovery steam generator cannot exist without feedwater in and steam out. The three G1 ports keep their tiles, directions and heights exactly, so a G1 in an existing compound can be replaced in place; the two new ports take free edge tiles — water_in on the west at [0,2] beside the HRSG it feeds, steam_out on the south at [2,2] so a Steam rung's steam_in (north, 3.08 m) docks directly beneath it. A player who does not want the steam simply leaves both unconnected and swings the diverter damper to bypass, which is exactly what the damper is for."
+      },
+      "open_questions": [
+        "fuel_in now also lists hydrogen, which the design doc reserves for a later Hydrogen Turbine. Should G2 burn hydrogen at all, or does listing it here make the Hydrogen Turbine redundant before it is designed?",
+        "The diverter damper lets the module run open-cycle with both new ports unconnected. Should that be a real inspector choice with a lower output, or should the steam side be mandatory once G2 is built?",
+        "The HRSG's steam is at the Steam ladder's 3.08 m class height, which assumes one pressure level. A real single-pressure HRSG throws away a good deal at the low end; if the owner ever wants a two-pressure version, that is a third port and a different module, not a rung."
+      ]
+    },
+    {
+      "id": "generator_g5",
+      "name": "Generator G5 · Permanent magnet",
+      "family": "mechanical_power",
+      "ladder": "generator",
+      "grade": 5,
+      "tech_level": 5,
+      "industry": "power",
+      "kind": "module",
+      "role": "Turns shaft power into electricity, on the generator ladder's own contract: one mechanical inlet on the west at 1.05 m and nothing else, because electricity is never a visible connection. It is the rung that comes back to the 3x3 footprint and the network coupling height after the hydrogen-cooled turbogenerator's outsized frame, so a settlement can put a modern machine on an ordinary shaft run.",
+      "real_world": "A direct-drive permanent-magnet synchronous generator of the 2000s: surface-mounted neodymium-iron-boron magnets on a retained rotor, a water-jacketed stator frame and a full-power converter cubicle, of the kind built for direct-drive wind turbines and marine gensets. References: ABB and The Switch permanent-magnet generator product drawings and their loss breakdowns; Enercon and Siemens direct-drive nacelle machine layouts; standard synchronous-machine design texts on surface-mounted rotor retention sleeves and back-EMF.",
+      "efficiency_story": "Every wound-field machine below this rung spends part of its own output magnetising itself: an exciter, a field winding and, in the older rungs, brushes and slip rings that wear. A permanent-magnet rotor carries its field for nothing. The one or two per cent that went into excitation comes back, there is no rotor copper to keep cool, so the hydrogen coolers and the coolant port of G4 disappear along with them, and the machine holds its efficiency far down the load curve — which matters on a shaft network whose wheels and turbines rarely run at rating. The price is rare earths: the rotor cannot be built without them, and that is the whole reason G6 exists.",
+      "footprint": [3, 3],
+      "height_max": 3.4,
+      "ports": [
+        {"id": "mechanical_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
+      ],
+      "hero": "The stator frame: a 1.5 m diameter water-jacketed machine body 1.6 m long lying east-west in the middle of the pad, axis at 1.05 m, its painted upper casing and the spiral jacket ribs turned to the south-west camera, standing 0.3-1.8 m.",
+      "tall_element": "The converter cubicle: a light-grey column 0.8 x 0.6 m on the north-east of the pad with a teal strip down its full height and the status beacon on top at 3.4 m.",
+      "components": [
+        {"name": "Plinth and soleplate", "function": "a machined datum that keeps the machine in line with whatever drives it", "form": "a concrete plinth 4.4 x 2.4 x 0.35 m with a grouted stainless soleplate, four jacking screws and two horizontal push-pull jacks, and a shallow drip gutter on the south edge", "materials": ["concrete", "stainless"], "place": "centre and west of the pad, 0.0-0.35 m", "connects_to": ["Stator frame and water jacket"]},
+        {"name": "Stator frame and water jacket", "function": "the hero: the windings that make the current, and the jacket that is the only cooling this machine needs", "form": "a 1.5 m diameter light-cased body 1.6 m long with a cast spiral water jacket showing as raised ribs, two bolted end shields, four lifting eyes, a resistance-thermometer terminal box on the top and a painted upper casing above the horizontal centreline", "materials": ["CasingGrey", "blue", "stainless"], "place": "centre of the pad, axis east-west at 1.05 m, body 0.3-1.8 m", "connects_to": ["Plinth and soleplate", "Rotor and retaining sleeve", "Jacket cooling set", "Terminal and converter cubicle"]},
+        {"name": "Rotor and retaining sleeve", "function": "carries the magnets that do for free what every rung below had to pay for", "form": "a 0.9 m diameter rotor on a 0.14 m shaft with surface-mounted magnet blocks under a wound composite retaining sleeve, balance weights in two planes, and a 0.3 x 0.2 m glazed inspection window in the non-drive end shield that looks straight at the sleeve and the air gap", "materials": ["stainless", "CasingGrey", "glass"], "place": "inside the stator, axis east-west at 1.05 m", "connects_to": ["Stator frame and water jacket", "Drive-end bearing and coupling"]},
+        {"name": "Drive-end bearing and coupling", "function": "takes the drive from the west port and carries the rotor", "form": "a sealed insulated ball bearing in the drive-end shield with a grease relief, a 0.14 m shaft extension, a flexible disc coupling 0.3 m across inside a guard with a toughened glass panel, and a bolted half coupling whose machined face sits exactly on the west edge at 1.05 m", "materials": ["stainless", "CasingGrey", "glass"], "place": "west of the stator, from the body to the west edge at 1.05 m", "connects_to": ["mechanical_in", "Rotor and retaining sleeve"]},
+        {"name": "Non-drive end cover and encoder", "function": "closes the machine and reads the rotor angle the converter needs", "form": "a bolted end cover 1.5 m across with a machined register, a 0.15 m encoder housing on the shaft centre with its cable gland, a lifting boss and a nameplate quoting rating and pole count", "materials": ["CasingGrey"], "place": "east end of the stator at 1.05 m", "connects_to": ["Stator frame and water jacket"]},
+        {"name": "Jacket cooling set", "function": "takes the stator's heat away in a closed loop, so the machine needs no coolant port", "form": "a 0.9 x 0.6 m air-to-water cooler with a shrouded fan on a stand, a small canned circulating pump, an expansion vessel 0.4 m across with a level glass, and stainless flow and return lines with a dial thermometer at 1.2 m", "materials": ["stainless"], "place": "south side of the plinth, 0.3-1.6 m", "connects_to": ["Stator frame and water jacket"]},
+        {"name": "Terminal and converter cubicle", "function": "where the machine's output goes; it is a cubicle, not a connection, because electricity leaves the module invisibly", "form": "a light-grey cubicle 0.8 x 0.6 x 2.8 m with a bolted terminal chamber at its base, a neutral link, a flush indicating panel behind a glazed door, a teal strip down its full height, and a short bus trunking run to the stator terminal box; nothing leaves the cubicle towards any footprint edge", "materials": ["CasingGrey", "led_teal", "cable_black", "glass"], "place": "north-east of the pad, 0.0-2.8 m, facing south-west", "connects_to": ["Stator frame and water jacket"]},
+        {"name": "Status beacon and rating board", "function": "tells the player from the strategy camera whether the machine is making power", "form": "a 0.25 m teal LED ring on a 0.6 m stem on the cubicle top at 3.4 m, and an enamelled rating board 0.5 x 0.3 m at 1.4 m on the cubicle's south face", "materials": ["led_teal", "CasingGrey"], "place": "on the cubicle, beacon at 3.4 m"},
+        {"name": "Kerb, rail and stair", "function": "keeps a walker off the plinth and clear of the coupling", "form": "a 0.15 m kerb round the plinth, a stainless post-and-rail 1.1 m high on the north and south with yellow hatched nosings on a two-tread stair at the east end, and a hinged access gate on the north", "materials": ["stainless", "safety_yellow", "concrete"], "place": "north and south of the plinth; rail stopping 1.2 m short of the west port face"}
+      ],
+      "circuits": [
+        "mechanical_in (west, 1.05 m half coupling) -> Drive-end bearing and coupling -> Rotor and retaining sleeve inside the Stator frame and water jacket. Docks a Shaft piece or a Transmission rung two-way end (east, 1.05 m), a Hydro Turbine or Water Wheel mechanical_out, or a Gas Turbine mechanical_out standing to the west.",
+        "Electricity leaves through the Terminal and converter cubicle and the module's own inboard bus trunking. There is no electricity port and no cable reaches a footprint edge: the machine simply has its output, as the owner rule requires.",
+        "Cooling, closed inside the module: the Stator frame and water jacket -> Jacket cooling set pump and air-to-water cooler -> expansion vessel -> back to the jacket. No coolant port, unlike Generator G4."
+      ],
+      "paint": {"painted": "the upper casing of the stator frame above its horizontal centreline, including the spiral jacket ribs, and the top 0.4 m of the converter cubicle — the machine's own shoulder and the head of its tall element", "plain": "plinth, soleplate, end shields, coupling guard, cooling set, kerb and rail stay concrete, machined grey and stainless"},
+      "accents": [
+        "led_teal: the strip down the full height of the converter cubicle and the beacon ring on its top at 3.4 m, the module's far-zoom cue",
+        "glass: the rotor inspection window in the non-drive end shield, the coupling guard panel and the cubicle's indicating door",
+        "cable_black: the short bus trunking from the cubicle to the stator terminal box, inboard and going nowhere near an edge",
+        "safety_yellow: hatched nosings on the two-tread stair, 2.0 m clear of the west port face"
+      ],
+      "moving_groups": [
+        {"name": "Rotor", "pivot": "machine axis, east-west at 1.05 m", "motion": "turns with the drive; the retaining sleeve and the magnet block joints sweep past the inspection window"},
+        {"name": "Coupling", "pivot": "coupling hub at 1.05 m, west of the drive-end shield", "motion": "spins behind the glass guard panel whenever the network is turning"},
+        {"name": "CoolerFan", "pivot": "fan hub on the south cooler at 1.2 m", "motion": "spins while the jacket is warm, and runs on for a while after the drive stops"}
+      ],
+      "state_cues": {
+        "idle": "rotor still with a magnet joint stopped in the inspection window, cooler fan off, teal strip and beacon dim",
+        "running": "rotor sweeping past the window, coupling blurred behind its glass panel, cooler fan spinning, teal strip lit and the beacon steady",
+        "blocked": "rotor still while the cooler fan runs on and the beacon pulses — the machine is hot and not turning, which is what a lost drive looks like"
+      },
+      "differs_from_previous": [
+        "hero scale: G4's 4x3 hydrogen-cooled turbogenerator becomes a 1.5 x 1.6 m machine body back on the ladder's 3x3 footprint, and the coupling comes down from the 2.4 m high-speed tier to the network's 1.05 m",
+        "material era stays TL5 but changes character: hydrogen seals, gas coolers and a coolant port are replaced by a cast water jacket and a closed loop, so the module loses a port and gains a visible cooling set",
+        "accent count changes: the exciter and slip-ring gear disappear entirely and the electrical cue moves to a single full-height teal strip and beacon on the converter cubicle, with a glazed rotor inspection window that no earlier rung has",
+        "silhouette changes from a long low turbogenerator with cooler banks along its flank to a short compact body beside a single 3.4 m cubicle column"
+      ],
+      "capital_components": ["magnetic_core", "conductive_alloy", "rare_earths", "frame", "moving_parts", "insulator", "electrical_components"],
+      "slot_form": "",
+      "contract_delta": {
+        "removed": ["electricity_out"],
+        "reason": "The generator ladder's stored contract still carries an electricity_out port on the east at 1.05 m, inherited from the installed Rudimentary Magnetic Generator. The owner rule is that electricity is never a visible connection: no electricity ports, no cables to the edge. G5 therefore keeps the ladder's 3x3 footprint and its mechanical_in on the west at 1.05 m exactly, and drops the electricity port; the output lives in the inboard terminal and converter cubicle instead. Every earlier rung in the catalogue will need the same removal when it is next touched."
+      },
+      "open_questions": [
+        "G4's contract is a 4x3 footprint with a 2.4 m high-speed coupling, to mate with the Supercritical Turbine. G5 returns to the ladder's 3x3 and 1.05 m. That is the right machine, but it means a player replacing a G4 has to relay the drive. Should G5 instead offer both coupling heights, or should G4 be treated as the odd rung out?",
+        "The rare-earth dependency is the whole point of the pair. Confirm that G5's construction cost takes Rare Earths and G6's does not, because otherwise there is no reason ever to build G6.",
+        "Every generator rung in the catalogue still carries an electricity_out port. This brief drops it under the owner rule; someone has to decide whether the installed rungs are edited to match or whether the rule applies only to new work."
+      ]
+    },
+    {
+      "id": "generator_g6",
+      "name": "Generator G6 · Magnetless wound rotor",
+      "family": "mechanical_power",
+      "ladder": "generator",
+      "grade": 6,
+      "tech_level": 5,
+      "industry": "power",
+      "kind": "module",
+      "role": "The last rung, and the one that needs nothing a settlement cannot make for itself. Same contract as G5: one mechanical inlet on the west at 1.05 m and no electricity port. It puts a wound field back on the rotor and excites it through a brushless exciter, so the machine contains copper, steel and insulation and not one gram of neodymium or dysprosium. It is the answer for the settlement whose rare-earth supply is a ruin on someone else's map.",
+      "real_world": "A brushless wound-rotor synchronous machine of the modern kind: salient poles with damper bars, a rotating exciter and a rotating rectifier on the non-drive end, and a static field regulator, together with the recent magnet-free traction machines built for the same reason. References: brushless alternator practice from Stamford and Leroy-Somer, rotating-rectifier arrangements; Renault and ZF externally excited wound-rotor synchronous traction machines as the modern magnet-free case; IEEE Std 115 for synchronous machine testing and field-loss accounting.",
+      "efficiency_story": "G6 is not more efficient than G5 and is not meant to be: excitation costs one or two per cent of output, the rotor now has copper to cool and the frame is a size larger for the same rating. What it buys is independence and control. The field can be varied, so the machine holds voltage against a network whose wheels and turbines wander, and it can be run down to nothing when the drive stalls, which a permanent magnet cannot do. Its materials are copper, electrical steel and insulation, all of which the settlement already makes. Against G5 it is a deliberate trade: a few per cent of output and a larger machine, in exchange for never needing a mineral it cannot mine.",
+      "footprint": [3, 3],
+      "height_max": 4.2,
+      "ports": [
+        {"id": "mechanical_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
+      ],
+      "hero": "The stator frame: a 1.9 m diameter machine body 2.2 m long lying east-west across the middle of the pad, axis at 1.05 m, noticeably larger than G5's, with its painted upper casing, four ribbed feet and a bolted terminal chamber on its south flank facing the camera; body 0.2-2.1 m.",
+      "tall_element": "The field regulator cubicle and lifting beam: a grey cubicle 0.9 x 0.6 m on the north-east with a teal strip, and a 3.0 m lifting beam on two posts over the machine with its trolley, the beam top at 4.2 m.",
+      "components": [
+        {"name": "Plinth and soleplate", "function": "a heavier bed than G5 needs, because this frame is a size larger and the rotor is wound", "form": "a concrete plinth 4.8 x 2.8 x 0.45 m with a grouted stainless soleplate, six jacking screws, two horizontal push-pull jacks and a drip gutter on the south edge", "materials": ["concrete", "stainless"], "place": "centre and west of the pad, 0.0-0.45 m", "connects_to": ["Stator frame and terminal chamber"]},
+        {"name": "Stator frame and terminal chamber", "function": "the hero: the main windings and the bolted chamber where their ends are made off", "form": "a 1.9 m diameter light-cased body 2.2 m long on four ribbed feet, with ventilation louvre bands top and bottom, two bolted end shields, four lifting eyes, a 0.7 x 0.5 x 0.6 m terminal chamber with a removable cover and a neutral link on the south flank, and a painted upper casing above the horizontal centreline", "materials": ["CasingGrey", "blue", "stainless"], "place": "centre of the pad, axis east-west at 1.05 m, body 0.2-2.1 m", "connects_to": ["Plinth and soleplate", "Salient-pole wound rotor", "Cooler bank and circulating set", "Field regulator cubicle"]},
+        {"name": "Salient-pole wound rotor", "function": "the field, made of copper instead of magnets: this is the whole argument of the rung", "form": "a 1.2 m diameter rotor on a 0.17 m shaft with six salient poles, edge-wound field coils under glass-banded retaining wedges, damper bars shorted by end rings, and a 0.4 x 0.25 m glazed inspection window in the non-drive end shield looking at the pole faces and the air gap", "materials": ["stainless", "CasingGrey", "glass"], "place": "inside the stator, axis east-west at 1.05 m", "connects_to": ["Stator frame and terminal chamber", "Brushless exciter and rectifier stack", "Drive-end bearing and coupling"]},
+        {"name": "Brushless exciter and rectifier stack", "function": "puts current into a turning field without a brush or a slip ring to dress; the part G5 does not have at all", "form": "a 0.8 m diameter exciter armature overhung on the non-drive end inside a louvred housing 0.9 m long, a six-diode rotating rectifier ring on the shaft with a surge suppressor, the stationary exciter field on a bolted ring, and a hinged inspection cover with a mesh panel and a warning plate", "materials": ["CasingGrey", "stainless"], "place": "east of the stator, axis east-west at 1.05 m, housing 0.5-1.6 m", "connects_to": ["Salient-pole wound rotor", "Field regulator cubicle"]},
+        {"name": "Drive-end bearing and coupling", "function": "takes the drive from the west port and carries a heavier rotor than G5's", "form": "a sealed insulated roller bearing in the drive-end shield with a grease relief and a temperature pocket, a 0.17 m shaft extension, a flexible disc coupling 0.36 m across inside a guard with a toughened glass panel and a hazard band, and a bolted half coupling whose face sits exactly on the west edge at 1.05 m", "materials": ["stainless", "CasingGrey", "glass", "safety_yellow"], "place": "west of the stator, from the body to the west edge at 1.05 m", "connects_to": ["mechanical_in", "Salient-pole wound rotor"]},
+        {"name": "Cooler bank and circulating set", "function": "a wound rotor makes heat a magnet does not, so this machine needs real cooling where G5 had a jacket", "form": "a bank of three finned air-to-water cooler sections 1.8 x 0.7 m in a light casing along the north flank with a shrouded fan at each end, a circulating pump, an expansion vessel 0.5 m across with a level glass, and stainless flow and return lines with two dial thermometers at 1.3 m", "materials": ["CasingGrey", "stainless"], "place": "north flank of the stator, 0.4-2.0 m", "connects_to": ["Stator frame and terminal chamber"]},
+        {"name": "Field regulator cubicle", "function": "sets the field current, which is what makes this machine controllable in a way a magnet machine is not", "form": "a light-grey cubicle 0.9 x 0.6 x 3.0 m with a flush indicating panel behind a glazed door, a field circuit breaker with a lever, a de-excitation resistor bank behind a louvred lower door, a teal strip down its full height, and inboard trunking to the stationary exciter field and the terminal chamber; nothing leaves towards a footprint edge", "materials": ["CasingGrey", "led_teal", "cable_black", "glass"], "place": "north-east of the pad, 0.0-3.0 m, facing south-west", "connects_to": ["Brushless exciter and rectifier stack", "Stator frame and terminal chamber"]},
+        {"name": "Lifting beam and status beacon", "function": "a wound rotor is drawn out for rewinding, which G5's never is; the beam says so from a distance", "form": "a 3.0 m lifting beam on two braced posts spanning the machine north to south with a hand-geared trolley and a 2 t chain block, beam top at 4.2 m, and a 0.25 m teal LED ring on a stem at the beam's south post at 3.6 m", "materials": ["stainless", "led_teal", "safety_yellow"], "place": "over the stator, posts on the north and south of the plinth, beam at 3.8-4.2 m"},
+        {"name": "Kerb, rail and stair", "function": "keeps a walker off the plinth and clear of the coupling and the exciter cover", "form": "a 0.15 m kerb round the plinth, a stainless post-and-rail 1.1 m high on the north and south with a hinged gate, yellow hatched nosings on a three-tread stair at the east end, and a plated walkway 0.8 m wide along the south flank", "materials": ["stainless", "safety_yellow", "concrete"], "place": "north and south of the plinth; rail stopping 1.2 m short of the west port face"}
+      ],
+      "circuits": [
+        "mechanical_in (west, 1.05 m half coupling) -> Drive-end bearing and coupling -> Salient-pole wound rotor inside the Stator frame and terminal chamber. Docks a Shaft piece or a Transmission rung two-way end (east, 1.05 m), a Hydro Turbine, Steam rung or Gas Turbine mechanical_out standing to the west.",
+        "Excitation, closed inside the module: Field regulator cubicle -> stationary exciter field -> Brushless exciter and rectifier stack armature -> rotating diodes -> the rotor field coils. No brush, no slip ring and no connection crosses a footprint edge.",
+        "Electricity leaves through the terminal chamber on the stator's south flank and the module's own inboard trunking. There is no electricity port and no cable reaches an edge, as the owner rule requires.",
+        "Cooling, closed inside the module: Stator frame and terminal chamber -> Cooler bank and circulating set -> expansion vessel -> back to the frame; the two shrouded fans draw through the louvre bands."
+      ],
+      "paint": {"painted": "the upper casing of the stator frame above its horizontal centreline between the two louvre bands, and the top 0.4 m of the field regulator cubicle — a larger painted area than G5's, in proportion to a larger machine", "plain": "plinth, soleplate, end shields, exciter housing, coupling guard, cooler bank, lifting beam, kerb and rail stay concrete, machined grey and stainless"},
+      "accents": [
+        "led_teal: the strip down the full height of the field regulator cubicle and the beacon ring on the lifting beam's south post at 3.6 m",
+        "glass: the rotor inspection window, the coupling guard panel, the cubicle's indicating door and the expansion vessel level glass",
+        "safety_yellow: the hazard band on the coupling guard, the hatched stair nosings and the lifting beam's trolley end stops, all more than 1 m from the west port face",
+        "cable_black: the inboard trunking from the cubicle to the exciter field and the terminal chamber"
+      ],
+      "moving_groups": [
+        {"name": "Rotor", "pivot": "machine axis, east-west at 1.05 m", "motion": "turns with the drive; the six pole faces and the damper end ring sweep past the inspection window"},
+        {"name": "ExciterArmature", "pivot": "shaft overhang at the non-drive end at 1.05 m", "motion": "turns with the rotor; the rectifier ring is visible through the mesh panel in the inspection cover"},
+        {"name": "Coupling", "pivot": "coupling hub at 1.05 m, west of the drive-end shield", "motion": "spins behind the glass guard panel whenever the network is turning"},
+        {"name": "CoolerFans", "pivot": "two fan hubs at the ends of the north cooler bank at 1.2 m", "motion": "both spin while the machine is loaded and run on after it stops"},
+        {"name": "LiftingTrolley", "pivot": "trolley wheels on the beam at 4.0 m", "motion": "travels north-south over the machine when the rotor is being drawn"}
+      ],
+      "state_cues": {
+        "idle": "rotor still with a pole face stopped in the window, field breaker lever down, cooler fans off, teal strip and beacon dim",
+        "running": "pole faces sweeping the window, rectifier ring turning behind its mesh, coupling blurred, both cooler fans spinning, teal strip lit and the beacon steady",
+        "blocked": "rotor still with the field breaker tripped, cooler fans running on, the beacon pulsing and the de-excitation resistor door showing its louvres hot"
+      },
+      "differs_from_previous": [
+        "hero scale: the machine body grows from 1.5 x 1.6 m to 1.9 x 2.2 m for the same rating — the visible cost of putting the field back in copper — and the module gains a 0.9 m exciter housing on the non-drive end that G5 does not have at all",
+        "material era stays TL5 but the cooling changes from a cast water jacket to a three-section cooler bank with two shrouded fans along the north flank, and a full-height field regulator cubicle with a de-excitation resistor bank replaces the converter cubicle",
+        "accent count rises from four to five and moves: safety yellow appears on the coupling guard and the lifting trolley stops, and the teal beacon moves off the cubicle top onto a lifting beam post",
+        "silhouette changes from a compact body beside one 3.4 m column to a larger body under a 4.2 m lifting beam that spans the pad — the rung that says a rotor here is meant to be pulled and rewound"
+      ],
+      "capital_components": ["magnetic_core", "conductive_alloy", "wire", "frame", "moving_parts", "insulator", "electrical_components"],
+      "slot_form": "",
+      "contract_delta": {
+        "removed": ["electricity_out"],
+        "reason": "Same as G5: the generator ladder's stored contract still carries an electricity_out port on the east at 1.05 m, and the owner rule is that electricity is never a visible connection. G6 keeps the ladder's 3x3 footprint and its mechanical_in on the west at 1.05 m exactly and drops that port; the output is made off in the terminal chamber on the stator's south flank, inboard."
+      },
+      "open_questions": [
+        "G5 and G6 are both TL5 and both grade-final. Is G6 a strict upgrade the player researches after G5, or an alternative branch chosen by what the map gives them? The design doc's wording — the settlement that cannot get dysprosium — reads as a branch, but the ladder is numbered as a sequence.",
+        "The machine is deliberately larger and slightly less efficient than G5. Confirm the simulation will express that, because if both rungs produce the same number the visual story is a lie.",
+        "The lifting beam implies a rewinding job: a maintenance action, taking Wire and labour, that no other module has. Worth building, or should the beam be read as pure decoration?"
+      ]
     }
   ]
 }

@@ -2091,6 +2091,1011 @@
         "Twelve-metre zeroing lanes on an 8x6 plot are half the length a real range needs, and the trap sits inside the footprint only because the lanes run along the north edge. Should the range be a separate placeable building so a settlement can put it where the ground allows?",
         "The base needs water: is the tower filled by the settlement's own Water Pump through a buried service (like the Process Heat Recovery ground ports), or should this building carry a real liquid port at 0.65 m and break the ladder's port-free contract?"
       ]
+    },
+    {
+      "id": "farm_g1",
+      "name": "Farm G1 · Fish Farm",
+      "family": "defence_farm",
+      "ladder": "farm",
+      "grade": 1,
+      "tech_level": 1,
+      "industry": "agriculture",
+      "kind": "building",
+      "role": "The first cultivated food in the valley, and the first rung of the Farm chassis. The yard in the north-west corner is the chassis - gate, track, water point and tool store, identical on every rung - and the working ground south and east of it is the attachment, here three stocked stew ponds with their sluices, net racks and a smoke rack. Turns wild-caught Fish G1 into stocked-pond Fish G2 and smokes part of the catch into Preserved Fish.",
+      "real_world": "The monastic stew-pond system: a chain of clay-puddled ponds fed by a leat, each drained through a timber monk sluice so it can be fished out and re-stocked, with bank racks for drying seines and an open smoke rack for the catch. References: the stew ponds of Fountains Abbey and other Cistercian houses (12th-15th century); the Bohemian Trebon pond system and Dubisch's stocking method (16th-18th century); FAO Small-scale freshwater fish farming for monk-sluice and pond-depth proportions.",
+      "efficiency_story": "First rung, so the comparison is with fishing a wild river: the catch is whatever swims past, it falls with the season, and it does not improve. A stocked pond changes all three. Fish are held at a density the water will carry and fed, so the take per hour of labour is several times a line or a net in open water; the monk lets a pond be drawn down and fished out completely rather than worked over and over; and because the ponds are stepped, the water passes through all three before it leaves, so one leat supports three growing stages instead of one.",
+      "footprint": [
+        8,
+        6
+      ],
+      "height_max": 4.6,
+      "ports": [],
+      "hero": "The upper stew pond: 8.0 x 5.0 m of open water 1.4 m deep with turfed banks and a clay-puddled bed, its timber monk standing at the south-west corner, filling the middle of the plot where both cameras see the water surface.",
+      "tall_element": "The net-drying racks: two larch A-frames with a ridge pole at 4.6 m carrying a hanging seine net, standing on the bank between the upper and middle ponds - the only thing on the plot above head height and the cue that this is a worked fishery rather than a pond.",
+      "components": [
+        {
+          "name": "Farm yard (chassis)",
+          "function": "the part of the farm that does not change with the rung: the way in, the standing for a cart, water, and somewhere to keep tools",
+          "form": "8.0 x 4.0 m of hard-cored yard bounded by a cleft-paling fence 1.2 m tall, a 2.4 m five-bar field gate on the west, a rutted track to it, a stone-kerbed water point with a dipping step, and an open-fronted tool store 3.0 x 2.0 m with a thatched mono-pitch roof at 2.6 m holding nets, baskets, spades and a barrow",
+          "materials": [
+            "wood",
+            "brown",
+            "refractory",
+            "iron",
+            "roof"
+          ],
+          "place": "north-west corner, tiles [0,0] to [3,1], 0-2.6 m"
+        },
+        {
+          "name": "Stew ponds",
+          "function": "the attachment: three stepped ponds that hold, grow and fatten stock in separate stages",
+          "form": "upper pond 8.0 x 5.0 m and 1.4 m deep, middle 8.0 x 4.0 m and 1.2 m, lower fry pond 6.0 x 4.0 m and 0.9 m, all clay-puddled with 1:2 turfed banks, each 0.4 m lower than the one above, with a reed margin on the east side of the lower pond",
+          "materials": [
+            "Water",
+            "brown",
+            "wood"
+          ],
+          "place": "centre and south of the plot, tiles [0,2] to [7,5] and [4,0] to [7,1], water surfaces at -0.2, -0.6 and -1.0 m"
+        },
+        {
+          "name": "Monk sluices and leat",
+          "function": "how a pond is filled, levelled and drawn right down so it can be fished out",
+          "form": "three timber monks, each a 0.8 x 0.8 m upright box of oak with twin grooves holding eight drop boards, a plank footbridge and a lifting hook, discharging into a boarded channel; an inlet leat 0.6 m wide from the stream corner with a slotted screen basket and a diversion board",
+          "materials": [
+            "wood",
+            "iron",
+            "Water"
+          ],
+          "place": "monks at the south-west corner of each pond, -1.2 to 0.6 m; leat along the north-east, tiles [6,0] to [7,2]",
+          "connects_to": [
+            "Stew ponds"
+          ]
+        },
+        {
+          "name": "Net and drying racks",
+          "function": "seines and keep-nets dry and mended here, which is most of what a fishery's labour actually is",
+          "form": "two larch A-frames 4.2 m tall with a ridge pole at 4.6 m carrying a hanging seine 6.0 m long, plus a row of six 1.8 m pegs with drying keep-nets and a mending bench 2.0 x 0.6 m",
+          "materials": [
+            "wood",
+            "Leather",
+            "iron"
+          ],
+          "place": "bank between the upper and middle ponds, tiles [2,2] to [4,2], 0-4.6 m"
+        },
+        {
+          "name": "Smoke rack",
+          "function": "turns part of the catch into Preserved Fish on the spot, before it can spoil",
+          "form": "an A-frame hurdle rack 2.4 x 1.6 m with three tiers of split hazel rods hung with fish, over a shallow stone-kerbed fire pit 1.2 m across burning damp alder, and a loose hurdle lid with a turf weight to hold the smoke",
+          "materials": [
+            "wood",
+            "refractory",
+            "ember",
+            "brown"
+          ],
+          "place": "east of the yard at tile [4,1], 0-2.4 m"
+        },
+        {
+          "name": "Landing stage and gutting bench",
+          "function": "where a draw-down is landed, sorted and dealt with",
+          "form": "plank jetty 4.0 x 1.2 m on driven piles standing 0.3 m above the water, a gutting bench 2.4 x 0.8 m with a scrubbed top and a waste tub, two salting barrels, and a wicker keep basket tethered in the shallows",
+          "materials": [
+            "wood",
+            "iron",
+            "Water"
+          ],
+          "place": "north bank of the upper pond, tiles [2,2] to [3,2], -0.4 to 1.0 m",
+          "connects_to": [
+            "Stew ponds"
+          ]
+        },
+        {
+          "name": "Predator fence and heron wires",
+          "function": "the difference between stocking a pond and feeding the local herons and otters",
+          "form": "a 0.9 m hurdle and wattle fence round the fry pond with a hinged wicket, and six lines of cord stretched across it at 0.5 m on 1.2 m forked stakes with rag tell-tales",
+          "materials": [
+            "wood",
+            "iron"
+          ],
+          "place": "round the lower fry pond, tiles [0,4] to [3,5], 0-1.2 m"
+        }
+      ],
+      "circuits": [
+        "No ports. Water is the only thing that flows: the leat comes in at the north-east through the screen basket, falls through the upper, middle and lower ponds in turn past their monks, and leaves at the south-west corner of the plot. Everything else moves by hand - a draw-down is landed at the jetty, gutted at the bench, and carried as baskets of Fish or smoked Preserved Fish through the yard and out of the five-bar gate on the west; feed, lime and stock fry come in the same way."
+      ],
+      "paint": {
+        "painted": "",
+        "plain": "oak monks, larch racks, hazel hurdles, turf banks and clay beds throughout, with iron only at the hooks, screen and gate furniture",
+        "none_reason": "TL1 has no paint in the kit, and a fishery's timber is meant to read wet and weathered; the agriculture straw paint arrives on this ladder when the farm gets its first painted boarding at G3"
+      },
+      "accents": [],
+      "moving_groups": [
+        {
+          "name": "MonkBoards",
+          "pivot": "the twin grooves of each monk box",
+          "motion": "drop boards lift out one at a time on the hook, dropping the pond's level a hand's width at a time until it is fished out"
+        },
+        {
+          "name": "SeineNet",
+          "pivot": "ridge pole of the drying racks at 4.6 m",
+          "motion": "the hanging net bellies and sways in wind, and is drawn off the rack when a pond is worked"
+        },
+        {
+          "name": "SmokeHurdleLid",
+          "pivot": "hinge along the rack's north edge at 2.2 m",
+          "motion": "lifts to load and drops back on its turf weight while the rack is smoking"
+        }
+      ],
+      "state_cues": {
+        "idle": "all three ponds full and still with their boards in, nets hung and dry, smoke pit cold and covered",
+        "running": "the upper pond drawn down with its bank showing a wet tide line, the seine off the rack and in the water, fish in the keep basket, and smoke standing off the rack with the pit glowing",
+        "blocked": "nowhere to put the catch: the keep basket crowded and the gutting bench stacked, the smoke rack full and lidded, and the middle pond left down with its boards out"
+      },
+      "differs_from_previous": [],
+      "capital_components": [
+        "sawn_lumber",
+        "wood",
+        "frame",
+        "fastener",
+        "agricultural_equipment"
+      ],
+      "slot_form": "",
+      "accent_waivers": [],
+      "contract_delta": {},
+      "open_questions": [
+        "Is the Farm one asset per rung, as these five briefs assume (chassis yard plus the rung's working ground, all in one model), or a chassis model with the attachment as a separate placeable piece? One asset per rung is simpler to build and reads better; a real chassis would let a settlement run ponds and animals side by side.",
+        "The ponds need a water source. Should the Fish Farm be site-restricted to a stream or river bank like the Hydro ladder, or should it be placeable anywhere and simply fill more slowly?"
+      ]
+    },
+    {
+      "id": "farm_g2",
+      "name": "Farm G2 · Farm + Animal Husbandry",
+      "family": "defence_farm",
+      "ladder": "farm",
+      "grade": 2,
+      "tech_level": 1,
+      "industry": "agriculture",
+      "kind": "building",
+      "role": "The same yard chassis with livestock as its attachment: a byre, fold yard and pens across the plot, a hay rick to carry the herd through winter and a midden that turns what the animals produce into Fertiliser. Makes Meat, Milk, Eggs, Hides and Tallow, and is the first rung whose waste stream feeds another industry.",
+      "real_world": "The pre-improvement mixed steading of northern Europe, about 1700-1800: a timber-framed byre on a rubble plinth with a thatched roof, an open fold yard the cattle are wintered in, a thatched round rick on a staddle platform, low stone sties and a walled midden with a liquor pit. References: J. C. Loudon, An Encyclopaedia of Agriculture (1825), farmery plans and the midden and liquor-tank arrangement; Cotswold and Pennine field-barn byres; staddle-mounted rick platforms of the English west country.",
+      "efficiency_story": "A fishery feeds a settlement but only from water it cannot extend. Animals turn ground the settlement cannot eat from - rough grazing, hay, kitchen waste - into meat, milk and eggs, and they do it while standing still. The byre is what makes it pay in winter: cattle housed and fed off the rick eat a third less than cattle out in weather and keep milking, and their dung is collected in one walled heap instead of being spread over a hillside, which is the first Fertiliser the settlement makes rather than finds.",
+      "footprint": [
+        8,
+        6
+      ],
+      "height_max": 5.6,
+      "ports": [],
+      "hero": "The byre: a timber-framed cattle house 10.0 x 5.0 m on a rubble plinth, eaves at 3.0 m and a thatched roof to a 5.0 m ridge, standing along the south of the plot with its plank doors and pitching hole facing the fold yard and the south-west camera.",
+      "tall_element": "The hay rick: a thatched round rick 4.4 m across on a staddle platform, its pointed thatch and twisted straw finial at 5.6 m, the tallest thing on the plot and the cue that the farm can winter its stock.",
+      "components": [
+        {
+          "name": "Farm yard (chassis)",
+          "function": "the unchanging part: the way in, the cart standing, water and the tool store",
+          "form": "8.0 x 4.0 m of hard-cored yard bounded by a cleft-paling fence 1.2 m tall, a 2.4 m five-bar field gate on the west, a rutted track, a stone-kerbed water point with a dipping step, and an open-fronted tool store 3.0 x 2.0 m with a thatched mono-pitch roof at 2.6 m, now holding pails, a churn stand, forks and a barrow",
+          "materials": [
+            "wood",
+            "brown",
+            "refractory",
+            "iron",
+            "roof"
+          ],
+          "place": "north-west corner, tiles [0,0] to [3,1], 0-2.6 m"
+        },
+        {
+          "name": "Byre",
+          "function": "houses the cattle through winter, which is what makes them worth keeping",
+          "form": "timber-framed house 10.0 x 5.0 m on a 0.5 m rubble plinth, oak posts at 2.4 m centres with wattle-and-daub infill, eaves 3.0 m, thatched roof to a 5.0 m ridge, two plank doors, a pitching hole in the gable at 3.4 m, a stall range for eight beasts with a feed passage and a dung channel draining north",
+          "materials": [
+            "wood",
+            "refractory",
+            "roof",
+            "brown",
+            "iron"
+          ],
+          "place": "south of the plot, tiles [1,4] to [6,5], 0-5.0 m",
+          "connects_to": [
+            "Fold yard and pens",
+            "Midden and liquor pit"
+          ]
+        },
+        {
+          "name": "Fold yard and pens",
+          "function": "where stock stands, is sorted and is handled",
+          "form": "a strawed fold yard 10.0 x 6.0 m enclosed by post-and-rail 1.3 m tall with four hurdle gates, a handling crush 2.4 x 0.8 m of doubled rails, two stone troughs and a hay crib 3.0 m long on legs",
+          "materials": [
+            "wood",
+            "refractory",
+            "brown",
+            "iron"
+          ],
+          "place": "centre of the plot, tiles [2,2] to [6,3], 0-1.6 m",
+          "connects_to": [
+            "Byre"
+          ]
+        },
+        {
+          "name": "Hay rick and staddle platform",
+          "function": "the winter feed, kept off the ground where rats and damp cannot reach it",
+          "form": "round rick 4.4 m across and 3.2 m to the eaves with a pitched thatch and a twisted straw finial at 5.6 m, on a timber platform 4.8 m across carried on nine mushroom staddle stones 0.7 m tall, with a leaning ladder and a cut face showing the trussed hay",
+          "materials": [
+            "wood",
+            "roof",
+            "refractory",
+            "brown"
+          ],
+          "place": "north-east, tiles [5,0] to [6,1], 0-5.6 m"
+        },
+        {
+          "name": "Midden and liquor pit",
+          "function": "collects dung and its drainage in one place, which is where the settlement's Fertiliser comes from",
+          "form": "a walled heap 4.0 x 3.0 m with 1.0 m rubble walls on three sides, a boarded ramp on the fourth, the heap steaming and cut square at the working face, and a sunken liquor pit 1.2 x 1.0 x 0.8 m with a plank lid and a long-handled dipping ladle",
+          "materials": [
+            "refractory",
+            "brown",
+            "wood",
+            "iron"
+          ],
+          "place": "east of the byre, tile [7,4], -0.8 to 1.6 m",
+          "connects_to": [
+            "Byre"
+          ]
+        },
+        {
+          "name": "Sties and poultry ark",
+          "function": "pigs on the dairy's whey and waste, poultry on the stubble: the two stock that cost nothing to keep",
+          "form": "a pair of stone sties 2.0 x 1.6 m with 1.1 m walls, plank lids on half their area and railed runs in front, and a movable timber poultry ark 2.0 x 1.2 x 1.2 m on skids with a nest box and a pop-hole ramp",
+          "materials": [
+            "refractory",
+            "wood",
+            "roof",
+            "iron"
+          ],
+          "place": "south-west, tiles [0,3] to [1,4], 0-1.6 m"
+        },
+        {
+          "name": "Trough launder and water point",
+          "function": "gets water to the stock without a settler carrying every pail of it",
+          "form": "a hollowed timber launder 8.0 m long on forked posts falling from the yard water point to a stone trough 2.0 x 0.7 x 0.5 m in the fold yard, with a plug and a splash stone",
+          "materials": [
+            "wood",
+            "refractory",
+            "Water",
+            "iron"
+          ],
+          "place": "from tile [3,1] south-east to tile [4,2], 0.4-1.1 m",
+          "connects_to": [
+            "Farm yard (chassis)",
+            "Fold yard and pens"
+          ]
+        },
+        {
+          "name": "Grazing strip and hay crib",
+          "function": "the grass the herd is actually fed off in summer, and the boundary that keeps it there",
+          "form": "a fenced ley 16.0 x 4.0 m of cropped grass with a trodden gateway, a hedge bank on the outer side and a second hay crib 3.0 m long with a slatted rack and a spilled hay skirt",
+          "materials": [
+            "brown",
+            "wood"
+          ],
+          "place": "north and east margins, tiles [4,0] to [7,3] where not otherwise built on, 0-1.4 m"
+        }
+      ],
+      "circuits": [
+        "No ports. Stock walks the loop: byre to fold yard to grazing strip through the hurdle gates, and back to the byre for winter. Water runs by the timber launder from the yard water point to the fold-yard trough. Everything the farm makes leaves by hand and cart through the five-bar gate on the west - pails of Milk, baskets of Eggs, carcasses, Hides and Tallow after a slaughter - and the dung goes the other way, from the byre's channel to the midden, where a cart collects it for the fields."
+      ],
+      "paint": {
+        "painted": "",
+        "plain": "oak frame, wattle and daub, thatch, rubble stone and cleft paling throughout, with iron only at hinges, crush pins and the ladle",
+        "none_reason": "TL1 has no paint in the kit; this farm's colour is thatch, daub and mud, and the straw paint of the agriculture industry only arrives with the painted granary boarding at G3"
+      },
+      "accents": [],
+      "moving_groups": [
+        {
+          "name": "HurdleGates",
+          "pivot": "hanging posts of the four fold-yard gates",
+          "motion": "swing open and hook back when stock is moved between byre, yard and grazing"
+        },
+        {
+          "name": "PoultryArk",
+          "pivot": "skids under the ark",
+          "motion": "the whole ark is dragged two or three metres onto fresh ground; its pop-hole ramp drops at dawn and lifts at dusk"
+        },
+        {
+          "name": "PitchingDoor",
+          "pivot": "hinge at the head of the byre's gable pitching hole at 3.4 m",
+          "motion": "swings out on a prop while hay is forked in from a cart below"
+        }
+      ],
+      "state_cues": {
+        "idle": "fold yard raked and empty with its gates shut, byre doors closed, rick uncut and fully thatched, midden low and cold",
+        "running": "stock in the fold yard and the grazing strip, byre doors open with a dung barrow at the channel, the rick cut back to a clean face with hay trodden at its foot, midden steaming at a square working face",
+        "blocked": "feed or hands short: the rick cut down to its staddles, the cribs empty and licked bare, the midden overtopping its walls and the liquor pit brimming at its lid"
+      },
+      "differs_from_previous": [
+        "hero scale changes kind and doubles: an open 8.0 x 5.0 m pond becomes a roofed 10.0 x 5.0 m byre with a 5.0 m ridge, so the plot reads as built rather than dug",
+        "the silhouette rises from flat water and 4.6 m net racks to a thatched ridge and a 5.6 m rick, the first time the farm has a roofline",
+        "the working surface changes completely: clay-puddled water, monks and nets give way to a strawed fold yard, post-and-rail pens, stone troughs and a walled midden"
+      ],
+      "capital_components": [
+        "sawn_lumber",
+        "wood",
+        "frame",
+        "brick",
+        "fastener",
+        "agricultural_equipment"
+      ],
+      "slot_form": "",
+      "accent_waivers": [],
+      "contract_delta": {},
+      "open_questions": [
+        "Livestock want more ground than 8x6 tiles: this plot grazes a token strip and assumes the herd is abstracted. Should the Farm footprint grow with grade (8x6 at G1-G2, larger later), or should grazing be a separate land-use the player paints on the map outside the building?"
+      ]
+    },
+    {
+      "id": "farm_g3",
+      "name": "Farm G3 · Farm + Grains, Vegetables and Legumes",
+      "family": "defence_farm",
+      "ladder": "farm",
+      "grade": 3,
+      "tech_level": 2,
+      "industry": "agriculture",
+      "kind": "building",
+      "role": "The staple rung. The yard chassis is unchanged; the attachment is arable - ploughed strips across the plot, a threshing barn with a horse-driven threshing machine, and a granary on staddle stones that stores the grain and discharges it through the farm's first port. Produces Grains, Vegetables and Legumes, and the legume course is what raises the soil grade for the crop after it.",
+      "real_world": "The improved English arable steading of about 1800-1840: a brick and timber threshing barn with opposed doors and a midstrey floor, an octagonal gin gang on its north side housing the horse wheel that drives a threshing machine through the barn wall, and a boarded granary raised on mushroom staddle stones. References: J. C. Loudon, An Encyclopaedia of Agriculture (1825), barn, gin gang and granary plans; Andrew Meikle's threshing machine (1786) and its horse-wheel drive; Great Coxwell tithe barn for the opposed-door threshing floor.",
+      "efficiency_story": "Animals convert grass a settlement cannot eat; grain feeds it directly, and this rung is where the labour of getting grain out of straw is mechanised. Hand flailing is the whole winter for two people; a horse wheel turning a drum through a bevel gear threshes in a day what flails take a week over, and it does it on a floor between opposed doors where the draught winnows the chaff for free. The granary on staddles is the other half: grain kept dry and off the ground keeps for a year instead of a season, so the settlement eats its own surplus rather than losing it.",
+      "footprint": [
+        8,
+        6
+      ],
+      "height_max": 7.0,
+      "ports": [
+        {
+          "id": "crop_out",
+          "offset": [
+            3,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "grains"
+          ]
+        }
+      ],
+      "hero": "The threshing barn: brick and timber, 12.0 x 6.0 m on plan with eaves at 4.4 m and a tiled roof to a 6.6 m ridge, its opposed cart doors and midstrey standing across the south of the plot and its gable to the south-west camera.",
+      "tall_element": "The barn's north gable and owl hole: the gable wall carried up past the ridge with a louvred owl hole and a cut-brick finial at 7.0 m, the mark of a grain barn at far zoom.",
+      "components": [
+        {
+          "name": "Farm yard (chassis)",
+          "function": "the unchanging part: the way in, the cart standing, water and the tool store",
+          "form": "8.0 x 4.0 m of hard-cored yard bounded by a cleft-paling fence 1.2 m tall, a 2.4 m five-bar field gate on the west now hung on brick piers, a rutted track, a stone-kerbed water point with a dipping step, and an open-fronted tool store 3.0 x 2.0 m with a tiled mono-pitch roof at 2.6 m",
+          "materials": [
+            "wood",
+            "brown",
+            "brick",
+            "iron",
+            "roof"
+          ],
+          "place": "north-west corner, tiles [0,0] to [3,1], 0-2.6 m"
+        },
+        {
+          "name": "Threshing barn",
+          "function": "holds the harvest and gives it a floor to be threshed and winnowed on",
+          "form": "brick walls to 2.2 m with a timber frame and weatherboarding above, 12.0 x 6.0 m, eaves 4.4 m, tiled roof to a 6.6 m ridge, opposed cart doors 3.0 x 4.0 m on the north and south with a boarded threshing floor between them, ventilation slits in the brickwork, and a north gable carried up to a louvred owl hole and finial at 7.0 m",
+          "materials": [
+            "brick",
+            "wood",
+            "roof",
+            "iron"
+          ],
+          "place": "south of the plot, tiles [1,4] to [6,5], 0-7.0 m",
+          "connects_to": [
+            "Gin gang",
+            "Threshing machine"
+          ]
+        },
+        {
+          "name": "Gin gang",
+          "function": "houses the horse wheel: the farm's first machine drive, and the reason the barn has a machine in it at all",
+          "form": "octagonal lean-to 5.0 m across and 3.2 m to its tiled conical roof, open between brick piers, containing a horse-walk 4.0 m across with a crown wheel 2.6 m in diameter on an upright shaft, a swingletree pole and a bevel pinion taking the drive through the barn wall at 1.1 m",
+          "materials": [
+            "brick",
+            "wood",
+            "roof",
+            "iron"
+          ],
+          "place": "against the barn's north wall at tiles [2,3] to [3,3], 0-3.2 m",
+          "connects_to": [
+            "Threshing barn",
+            "Threshing machine"
+          ]
+        },
+        {
+          "name": "Threshing machine",
+          "function": "separates grain from straw, the job this rung exists to mechanise",
+          "form": "a timber-framed machine 2.4 x 1.6 x 2.0 m inside the barn with a beaten drum 0.9 m across in a concave, a feeding board at 1.2 m, a straw walker and a riddle below, driven by a belt from the bevel pinion; the drum shaft runs in two brass-capped bearings with brass oiler cups and a brass-collared belt fork",
+          "materials": [
+            "wood",
+            "iron",
+            "brass"
+          ],
+          "place": "inside the barn on the east side of the threshing floor, 0-2.0 m",
+          "connects_to": [
+            "Gin gang",
+            "Granary"
+          ]
+        },
+        {
+          "name": "Granary",
+          "function": "keeps threshed grain dry, cool and out of reach of vermin for a full year",
+          "form": "boarded granary 5.0 x 4.0 m with a shingled hipped roof, eaves 2.9 m, ridge 4.2 m, standing on nine mushroom staddle stones 0.7 m tall, reached by a detached plank stair, with louvred vents in both gables, a plank floor over joists and bins along three walls; the upper boarding above the sill band is painted straw",
+          "materials": [
+            "wood",
+            "blue",
+            "refractory",
+            "roof",
+            "iron"
+          ],
+          "place": "north-east of the yard, tiles [4,0] to [5,1], 0.7-4.2 m",
+          "connects_to": [
+            "Grain chute",
+            "Threshing machine"
+          ]
+        },
+        {
+          "name": "Grain chute",
+          "function": "gets grain out of the granary and into a cart or a conveyor without a settler carrying every sack",
+          "form": "a boarded chute 0.45 m square falling from a hopper in the granary floor at 1.1 m to a mouth at 0.8 m on the north edge, with a rack-and-pinion sliding shutter, a sack hook and a spill board",
+          "materials": [
+            "wood",
+            "iron"
+          ],
+          "place": "from the granary's north-west corner to the middle of the north edge at tile [3,0], 0.8-1.4 m",
+          "connects_to": [
+            "Granary",
+            "crop_out"
+          ]
+        },
+        {
+          "name": "Ploughed strips",
+          "function": "the attachment that makes this rung arable: the ground the grain and legumes actually grow on",
+          "form": "six ridge-and-furrow strips 2.0 m wide and up to 16.0 m long with 0.25 m ridges, a trodden headland 3.0 m wide at each end for turning, a boundary marker stone and a stubble-and-straw texture on the harvested half",
+          "materials": [
+            "brown",
+            "refractory"
+          ],
+          "place": "east and centre of the plot, tiles [4,2] to [7,5], -0.1 to 0.25 m"
+        },
+        {
+          "name": "Kitchen beds and bean rows",
+          "function": "vegetables and legumes: the nitrogen course and the settlers' greens, worked by hand rather than by plough",
+          "form": "a paled enclosure 8.0 x 4.0 m with eight raised beds 1.2 m wide, a bean row on 2.2 m hazel poles tied in pairs, a seed frame with a hinged light, and a water butt on a stone stand",
+          "materials": [
+            "wood",
+            "brown",
+            "refractory",
+            "iron"
+          ],
+          "place": "west of the strips, tiles [0,2] to [3,3], 0-2.2 m"
+        },
+        {
+          "name": "Cart standing and implements",
+          "function": "shows what the farm is worked with, and where it lives between jobs",
+          "form": "a hard standing 4.0 x 3.0 m carrying a four-wheeled harvest wagon with a ladder rack, a swing plough, a chain harrow rolled against the fence and a seed drill with brass-capped hopper spindles",
+          "materials": [
+            "wood",
+            "iron",
+            "brass",
+            "brown"
+          ],
+          "place": "yard's south-east corner, tile [3,1], 0-2.2 m"
+        }
+      ],
+      "circuits": [
+        "crop_out (north, tile [3,0], 0.8 m bulk chute) is fed from the granary: threshed grain goes up from the threshing machine's riddle by sack hoist into the granary bins, then falls through the floor hopper into the grain chute and out of the shutter at 0.8 m, where a cart or a bulk conveyor takes it to Dry Storage or a mill.",
+        "The crop path into the building has no port: sheaves come in from the ploughed strips by wagon through the barn's south cart door onto the threshing floor, are threshed by the machine driven from the gin gang, and the straw is stacked in the barn's west bay while the chaff blows out of the opposite door.",
+        "Vegetables and legumes bypass all of it: they are cut in the kitchen beds and carried in baskets through the yard and out of the five-bar gate on the west, as at every rung below."
+      ],
+      "paint": {
+        "painted": "the granary's upper boarding above its sill band, straw, about 8 per cent of what the cameras see - the one building on the plot that is painted, because a granary is boarded rather than brick and the paint is what keeps the boards",
+        "plain": "barn brickwork and weatherboarding, gin gang, tiled roofs, staddle stones, fences and implements stay unpainted"
+      },
+      "accents": [
+        "brass: the threshing drum's bearing caps, oiler cups and belt-fork collar, and the seed drill's hopper spindles (TL2 cue, on the farm's only running machinery)"
+      ],
+      "moving_groups": [
+        {
+          "name": "HorseWheel",
+          "pivot": "upright shaft at the centre of the gin gang",
+          "motion": "the crown wheel and its swingletree pole turn slowly through the horse-walk while threshing is going on"
+        },
+        {
+          "name": "ThreshingDrum",
+          "pivot": "drum shaft in its brass-capped bearings at 1.4 m",
+          "motion": "spins fast in the concave with the straw walker rocking below it"
+        },
+        {
+          "name": "ChuteShutter",
+          "pivot": "rack-and-pinion slide at the chute mouth",
+          "motion": "lifts 0.3 m to let grain run and drops shut between carts"
+        }
+      ],
+      "state_cues": {
+        "idle": "cart doors shut, horse-walk empty and the crown wheel still, chute shutter down, granary bins full and the strips standing in crop",
+        "running": "both cart doors open with the draught blowing chaff through, the horse wheel turning, the drum spinning, grain running at the chute mouth and the strips half cut with stooks on the headland",
+        "blocked": "nowhere for the grain to go: the chute shutter down with a heap showing at its mouth, granary bins brimming and sacks stacked on the threshing floor, the drum stopped and the horse-walk empty"
+      },
+      "differs_from_previous": [
+        "hero scale grows by about a third and changes material: a 10.0 x 5.0 m thatched timber byre at a 5.0 m ridge becomes a 12.0 x 6.0 m brick and weatherboard barn at a 6.6 m ridge with a 7.0 m gable",
+        "material era moves from TL1 thatch, daub and rubble to TL2 brick, tile, weatherboarding and the farm's first machine with brass-capped bearings",
+        "accent and paint count goes from none to two: the brass bearing caps, oilers and drill spindles, and the first straw-painted boarding on the granary"
+      ],
+      "capital_components": [
+        "brick",
+        "frame",
+        "sawn_lumber",
+        "roof_tiles",
+        "moving_parts",
+        "agricultural_equipment",
+        "fastener"
+      ],
+      "slot_form": "",
+      "accent_waivers": [],
+      "contract_delta": {
+        "change": "the ladder gains one port at this rung: crop_out, a bulk chute at 0.8 m on the north edge at tile [3,0]. G1 and G2 have no ports; G4 and G5 keep this one in the same place with different goods",
+        "reason": "G1 and G2 make things that leave in a basket or on a hook - fish, milk, eggs, a carcass - and a port for those would be a chute for a pail. Grain is the first farm product that is genuinely loose bulk, arrives by the tonne and is already being lifted into a raised granary, so a gravity chute at the standard 0.8 m bulk height costs nothing and saves the haul. Putting it on the north edge beside the yard keeps the south and west faces, which the cameras favour, free of machinery."
+      },
+      "open_questions": [
+        "Is the crop_out chute wanted at all? It is the one place these five briefs break the farm's 'everything leaves by cart' rule, and it means G1 and G2 have no ports while G3-G5 have one. The alternative is a port-free ladder and a cart haul for grain as well.",
+        "The gin gang is a horse wheel, so the farm has a mechanical drive but no mechanical port. Should a later rung accept a `mechanical` half-coupling at 1.05 m from the Transmission ladder instead of the horse, or does the farm stay animal-powered until Agricultural Equipment G3?"
+      ]
+    },
+    {
+      "id": "farm_g4",
+      "name": "Farm G4 · Farm + Fruit, Sugar Beet and Sugarcane",
+      "family": "defence_farm",
+      "ladder": "farm",
+      "grade": 4,
+      "tech_level": 2,
+      "industry": "agriculture",
+      "kind": "building",
+      "role": "The sugar and fermentables rung. The yard chassis is unchanged; the attachment is orchard rows and a root break, with a press house that mills and presses fruit on the spot and a clamp that stores beet and cane through the winter. Produces Fruit, Sugar Beets and Sugarcane, and its juice is the front end of the Sugar, Wine and Vinegar chains.",
+      "real_world": "The west-country cider and perry farm of about 1800-1850: standard orchard trees in grid rows, a brick press house holding a stone edge-runner mill turned by a horse pole and a twin-screw timber press, with a straw-and-earth root clamp in the field alongside. References: Herefordshire and Somerset cider houses (chase mill and screw press arrangement); Loudon, An Encyclopaedia of Agriculture (1825), on root clamps and their ventilation; sugar-beet clamp practice from 19th-century continental beet districts.",
+      "efficiency_story": "Grain keeps itself; fruit and roots do not, and that is the problem this rung solves. Pressing on the farm turns a crop that rots in a week into juice that ferments and keeps, and it does it before the bulk has been carted anywhere - a tonne of fruit becomes half a tonne of juice and a pomace that goes straight to the stock. The clamp does the same job for beet and cane with nothing but straw and earth: a ventilated heap holds roots at a few degrees above freezing until the settlement needs them, so the harvest is a store rather than a glut.",
+      "footprint": [
+        8,
+        6
+      ],
+      "height_max": 6.4,
+      "ports": [
+        {
+          "id": "crop_out",
+          "offset": [
+            3,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "sugar_beets",
+            "sugarcane"
+          ]
+        }
+      ],
+      "hero": "The press house: a brick building 6.0 x 5.0 m with eaves at 3.4 m and a tiled roof to a 5.2 m ridge, its wide press door and the horse-walk of the edge-runner mill open to the yard and the south-west camera.",
+      "tall_element": "The lucam: a projecting hoist gable 1.6 m wide on the press house's south face with a cat-head beam, pulley and fall, its ridge at 6.4 m - the one raised element on a plot that is otherwise trees and heaps.",
+      "components": [
+        {
+          "name": "Farm yard (chassis)",
+          "function": "the unchanging part: the way in, the cart standing, water and the tool store",
+          "form": "8.0 x 4.0 m of hard-cored yard bounded by a cleft-paling fence 1.2 m tall, a 2.4 m five-bar field gate on the west hung on brick piers, a rutted track, a stone-kerbed water point with a dipping step, and an open-fronted tool store 3.0 x 2.0 m with a tiled mono-pitch roof at 2.6 m",
+          "materials": [
+            "wood",
+            "brown",
+            "brick",
+            "iron",
+            "roof"
+          ],
+          "place": "north-west corner, tiles [0,0] to [3,1], 0-2.6 m"
+        },
+        {
+          "name": "Press house",
+          "function": "the building the crop is processed in before it can spoil",
+          "form": "brick building 6.0 x 5.0 m, eaves 3.4 m, tiled roof to a 5.2 m ridge, a 2.4 m wide press door on the north, two small barred lights, a stone-flagged floor falling to a channel, and a projecting lucam gable on the south with a cat-head beam, pulley and fall at 6.4 m; the lucam's weatherboarded gable and the boarding under the eaves are painted straw",
+          "materials": [
+            "brick",
+            "wood",
+            "blue",
+            "roof",
+            "iron"
+          ],
+          "place": "south-west, tiles [1,4] to [3,5], 0-6.4 m",
+          "connects_to": [
+            "Edge-runner mill",
+            "Twin-screw press"
+          ]
+        },
+        {
+          "name": "Edge-runner mill",
+          "function": "crushes fruit and chops roots to a pulp the press can work on",
+          "form": "a circular granite chase 3.0 m across and 0.35 m deep with a dressed granite runner wheel 1.2 m in diameter and 0.3 m thick on a horizontal axle, an upright centre post and a horse pole with a swingletree, and a scraper board following the wheel",
+          "materials": [
+            "refractory",
+            "wood",
+            "iron"
+          ],
+          "place": "in and beside the press house, centred at tile [2,4], 0-2.0 m",
+          "connects_to": [
+            "Twin-screw press"
+          ]
+        },
+        {
+          "name": "Twin-screw press",
+          "function": "gets the juice out, which is the whole point of pressing on the farm",
+          "form": "an oak press frame 2.4 x 1.6 x 2.6 m with two iron screws 0.09 m across and brass-collared nuts, a capstan bar through each head, a slatted bed 1.4 m square built up with hair-cloth cheeses, and a stone juice trough with a brass tap over two standing barrels",
+          "materials": [
+            "wood",
+            "iron",
+            "brass",
+            "refractory"
+          ],
+          "place": "inside the press house against its east wall, 0-2.6 m",
+          "connects_to": [
+            "Edge-runner mill"
+          ]
+        },
+        {
+          "name": "Orchard rows",
+          "function": "the attachment that makes this rung fruit: standard trees on a grid, with the sward grazed under them",
+          "form": "twelve standard trees 4.5 m tall on a 3.5 m grid, each with a cleft-paling guard 1.2 m and a mulched ring, over a cropped grass sward with windfalls under two of the rows and a leaning picking ladder",
+          "materials": [
+            "wood",
+            "brown"
+          ],
+          "place": "east half of the plot, tiles [4,2] to [7,5], 0-4.5 m"
+        },
+        {
+          "name": "Root clamp",
+          "function": "stores beet and cane through winter with nothing but straw and earth",
+          "form": "a long triangular heap 8.0 x 2.4 m and 1.4 m tall on a drained bed, thatched with 0.3 m of straw and earthed over 0.15 m, with a ventilating straw ridge along the top, a cut working face boarded back at the east end and a drainage grip round the foot",
+          "materials": [
+            "brown",
+            "wood"
+          ],
+          "place": "north-east, tiles [4,0] to [6,1], 0-1.4 m",
+          "connects_to": [
+            "Crop chute"
+          ]
+        },
+        {
+          "name": "Beet strip and cane brake",
+          "function": "the ground the roots and cane are grown on, and what makes this rung visibly different from the grain rung below",
+          "form": "four ridged root rows 2.0 m wide with the crowns showing, and a cane brake of 2.6 m stems on 1.2 m spacing at the warm south-east corner, with a cut band and stacked bundles at its edge",
+          "materials": [
+            "brown",
+            "wood"
+          ],
+          "place": "centre and south-east, tiles [3,2] to [7,3] and tile [7,5], 0-2.6 m"
+        },
+        {
+          "name": "Wash trough and tipping ramp",
+          "function": "roots come out of the ground with half a field on them; the trough is what keeps the mill from being ruined by grit",
+          "form": "a stone wash trough 2.4 x 1.0 x 0.6 m with a hand pump, a slatted draining rack and a boarded tipping ramp 3.0 m long rising 0.8 m so a cart can shoot its load into the trough or onto the clamp",
+          "materials": [
+            "refractory",
+            "wood",
+            "iron"
+          ],
+          "place": "between the yard and the clamp at tile [3,1], 0-1.4 m"
+        },
+        {
+          "name": "Crop chute",
+          "function": "gets clamped roots and cane out to a cart or a conveyor without hand-barrowing every load",
+          "form": "a boarded chute 0.45 m square from a boarded opening in the clamp's west face at 1.1 m to a mouth at 0.8 m on the north edge, with a sliding shutter, a spill board and a straw curtain that keeps the clamp's face covered between draws",
+          "materials": [
+            "wood",
+            "iron",
+            "brown"
+          ],
+          "place": "from the clamp west to the middle of the north edge at tile [3,0], 0.8-1.4 m",
+          "connects_to": [
+            "Root clamp",
+            "crop_out"
+          ]
+        }
+      ],
+      "circuits": [
+        "crop_out (north, tile [3,0], 0.8 m bulk chute) is fed from the root clamp: a boarded opening is cut in the clamp's west face, roots run down the chute behind its straw curtain and out of the shutter at 0.8 m to a cart or a bulk conveyor bound for a Crusher or Dry Storage.",
+        "Fruit does not use the port: it is picked in the orchard rows, tipped at the wash trough, crushed in the edge-runner mill and pressed in the twin-screw press, and the juice leaves in barrels through the yard gate on the west, as does the pomace, which usually goes no further than the stock.",
+        "Cane cut at the south-east corner is carried by hand up the tipping ramp and either shot onto the clamp or taken straight into the mill; the clamp is the buffer between the two."
+      ],
+      "paint": {
+        "painted": "the weatherboarded gable of the lucam and the boarding under the press house's eaves, straw, about 7 per cent of what the cameras see and all of it above 3.4 m",
+        "plain": "brickwork, tiled roof, granite chase and runner, the press frame, the clamp and the orchard guards stay unpainted"
+      },
+      "accents": [
+        "brass: the two press-screw nut collars and the capstan-bar ferrules, and the tap on the juice trough (TL2 cue, on the one machine and the one place a liquid is drawn)"
+      ],
+      "moving_groups": [
+        {
+          "name": "RunnerWheel",
+          "pivot": "horizontal axle on the upright centre post of the chase",
+          "motion": "the granite wheel rolls round the chase on its horse pole, crushing what is thrown in front of it"
+        },
+        {
+          "name": "PressScrews",
+          "pivot": "the two screw nuts in the press head at 2.4 m",
+          "motion": "wind down about 0.4 m over a pressing as the cheeses compress, with the capstan bars swinging round"
+        },
+        {
+          "name": "LucamHoist",
+          "pivot": "cat-head pulley at 6.2 m on the lucam gable",
+          "motion": "the fall lifts sacks and boxes to the loft door and lowers empties"
+        },
+        {
+          "name": "ChuteShutter",
+          "pivot": "slide at the chute mouth",
+          "motion": "lifts to let roots run and drops shut, with the straw curtain falling back over the clamp face"
+        }
+      ],
+      "state_cues": {
+        "idle": "press door shut, runner wheel parked at the chase's north point, screws wound up, clamp intact and fully strawed, chute shutter down",
+        "running": "press door open with juice running from the trough tap into a barrel, the runner wheel turning, the lucam fall swinging a box, the clamp's east face cut open and roots running at the chute mouth",
+        "blocked": "no barrels and nowhere to tip: the juice trough brimming at its tap, pomace heaped in the press-house doorway, the clamp face boarded shut and windfalls lying uncollected under the orchard rows"
+      },
+      "differs_from_previous": [
+        "hero scale drops by more than half and changes job: a 12.0 x 6.0 m threshing barn becomes a 6.0 x 5.0 m press house, so the plot's mass moves out of one building and into the orchard and the clamp",
+        "the silhouette changes from a single long roofline to a grid of 4.5 m standard trees across the east half with a low earthed clamp and a 6.4 m lucam gable - the first rung whose far-zoom read is the crop rather than the building",
+        "accent count rises from one brass group to two - the press screw collars and capstan ferrules, and the juice-trough tap - and the paint moves from the granary boarding to the lucam and eaves boarding"
+      ],
+      "capital_components": [
+        "brick",
+        "frame",
+        "moving_parts",
+        "vessel",
+        "roof_tiles",
+        "agricultural_equipment",
+        "fastener"
+      ],
+      "slot_form": "",
+      "accent_waivers": [],
+      "contract_delta": {
+        "change": "keeps the crop_out chute added at G3, in the same tile and at the same height, but it is now fed from the root clamp rather than the granary and carries Sugar Beets and Sugarcane",
+        "reason": "the ladder's drop-in contract holds: same footprint, same port, same place, same class and height, so anything docked on a G3 farm still docks on a G4 farm. Only the good changes, which is what changing the attachment means."
+      },
+      "open_questions": [
+        "Wine is listed as a G5 specialist crop (grapes skip straight to wine) while the press that would make it is built at G4. Should the press house be able to run a wine recipe as soon as the settlement has grapes, or does wine wait for the G5 attachment and its own vessels?"
+      ]
+    },
+    {
+      "id": "farm_g5",
+      "name": "Farm G5 · Farm + Specialist Crops",
+      "family": "defence_farm",
+      "ladder": "farm",
+      "grade": 5,
+      "tech_level": 3,
+      "industry": "agriculture",
+      "kind": "building",
+      "role": "The top rung: crops that need structures rather than ground. The yard chassis is unchanged; the attachment is a hop garden on poles and wirework, an oast with a kiln and cooling floor that dries the hops, and a heated glasshouse raising tea and coffee seedlings and out-of-season starts. Produces Hops, Oilseed, Tea & Coffee and cultivated Mushrooms, and the oast's drying kiln is what makes any of them keep.",
+      "real_world": "The Kentish hop farm of about 1870-1900: a brick oast roundel with a conical tiled roof and a turning cowl, a two-storey stowage and cooling floor beside it, a hop garden on chestnut poles and wirework, and a Victorian lean-to glasshouse heated by hot-water pipes off a small boiler. References: Kent oast roundels of the 1870s (roundel diameter, cowl and vane, hair-cloth drying floor); hop-garden wirework and coir stringing from Hops and Hop Picking (1890s); Messenger & Co. and Foster & Pearson lean-to glasshouse catalogues with rack-and-pinion ventilator gear.",
+      "efficiency_story": "Every rung below dries and stores in the open air, which limits what the farm can grow to what will survive being rained on. Controlled heat removes that limit. A kiln holds hops at 55 degrees on a hair-cloth floor and takes them from a crop that spoils in two days to one that keeps a year, and the cowl turning to leeward is what keeps the draught even without a fan. The glasshouse does the same trick at the other end: hot-water pipes hold a seed bench above ambient through the cold months, so a settlement can raise tea, coffee and early starts in a climate that would otherwise never carry them.",
+      "footprint": [
+        8,
+        6
+      ],
+      "height_max": 8.8,
+      "ports": [
+        {
+          "id": "crop_out",
+          "offset": [
+            3,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "hops",
+            "oilseed"
+          ]
+        }
+      ],
+      "hero": "The oast roundel: a circular brick kiln 4.6 m across with its wall to 5.0 m and a conical tiled roof drawing in to the cowl throat at 7.6 m, standing at the south of the plot with its fire door and fuel bay open to the yard.",
+      "tall_element": "The cowl: a boarded timber cowl 2.4 m tall with a long vane, turning on a roller ring at the roundel's throat, its tip at 8.8 m - the tallest thing on any farm rung and visible over the whole valley floor.",
+      "components": [
+        {
+          "name": "Farm yard (chassis)",
+          "function": "the unchanging part: the way in, the cart standing, water and the tool store, now with a lamp on the gate pier",
+          "form": "8.0 x 4.0 m of hard-cored yard bounded by a cleft-paling fence 1.2 m tall, a 2.4 m five-bar field gate on brick piers, a rutted track, a stone-kerbed water point with a dipping step, an open-fronted tool store 3.0 x 2.0 m with a tiled mono-pitch roof at 2.6 m, and a bulkhead lamp on the north gate pier at 2.2 m",
+          "materials": [
+            "wood",
+            "brown",
+            "brick",
+            "iron",
+            "roof"
+          ],
+          "place": "north-west corner, tiles [0,0] to [3,1], 0-2.6 m"
+        },
+        {
+          "name": "Oast roundel",
+          "function": "the drying kiln: the machine that turns a two-day crop into a year's stock",
+          "form": "circular brick kiln 4.6 m external and 5.0 m to the eaves, 0.35 m walls, conical tiled roof drawing in to a 1.0 m throat at 7.6 m; inside, a hair-cloth drying floor at 3.0 m on joists over an open kiln chamber with a brick-arched fire door 0.8 x 1.0 m, an ash pit and a charcoal fuel bay beside it",
+          "materials": [
+            "brick",
+            "roof",
+            "wood",
+            "iron",
+            "ember"
+          ],
+          "place": "south-centre, tiles [3,4] to [4,5], 0-7.6 m",
+          "connects_to": [
+            "Cowl",
+            "Stowage and cooling floor"
+          ]
+        },
+        {
+          "name": "Cowl",
+          "function": "keeps the draught through the kiln even by always standing to leeward; the part that makes an oast an oast",
+          "form": "boarded timber cowl 2.4 m tall and 1.4 m across with a curved hood and a 2.0 m vane, turning on a cast roller ring and a centre pin at the roundel throat; boards and vane painted straw",
+          "materials": [
+            "wood",
+            "blue",
+            "iron"
+          ],
+          "place": "on the roundel throat, 7.6-8.8 m",
+          "connects_to": [
+            "Oast roundel"
+          ]
+        },
+        {
+          "name": "Stowage and cooling floor",
+          "function": "where dried hops cool, are pressed into pockets and wait for the cart",
+          "form": "two-storey brick lean-to 8.0 x 5.0 m against the roundel's north, eaves 5.2 m, tiled roof to 6.6 m, a boarded cooling floor at 3.0 m level with the kiln floor, a hop press 1.0 x 1.0 x 2.4 m through a hole in that floor, a loading door at 3.2 m with a hoist beam, and straw-painted weatherboarding to the upper gable",
+          "materials": [
+            "brick",
+            "wood",
+            "blue",
+            "roof",
+            "iron"
+          ],
+          "place": "north of the roundel, tiles [2,2] to [5,3], 0-6.6 m",
+          "connects_to": [
+            "Oast roundel",
+            "Crop chute"
+          ]
+        },
+        {
+          "name": "Hop garden",
+          "function": "the attachment's field: a crop grown in the air, which is why this rung looks unlike every one below it",
+          "form": "five rows of 5.5 m chestnut poles at 2.0 m spacing carrying a galvanised wirework at 5.2 m on raking anchor posts with screw anchors, coir strings run from ground pegs to the wires, and bines climbing them; a cut row at the east end with a picking bin and a stripped pole leaning",
+          "materials": [
+            "wood",
+            "iron",
+            "brown"
+          ],
+          "place": "east half of the plot, tiles [5,0] to [7,5], 0-5.5 m"
+        },
+        {
+          "name": "Glasshouse",
+          "function": "raises tea and coffee seedlings and early starts in a climate that would not carry them outdoors",
+          "form": "lean-to span 8.0 x 3.0 m against a 1.0 m brick dwarf wall, iron glazing bars in a 0.6 m grid with dark panes, eaves 2.2 m and ridge 3.4 m, six top ventilator lights on a rack-and-pinion shaft with a brass handwheel, a staged seed bench, and two 0.1 m hot-water pipes on the inside wall lagged where they leave to a sunken boiler pit with a plank lid",
+          "materials": [
+            "iron",
+            "brick",
+            "dark",
+            "Lagging",
+            "brass",
+            "wood"
+          ],
+          "place": "west side facing south-east, tiles [0,2] to [1,4], 0-3.4 m"
+        },
+        {
+          "name": "Oilseed strip and mushroom shed",
+          "function": "the rest of the specialist list: a pressed-oil crop outdoors and a substrate crop in the dark",
+          "form": "a 6.0 x 4.0 m strip of oilseed in 0.6 m rows with a cut band and stooked stems, and a low timber shed 3.0 x 2.4 m with a turfed mono-pitch roof at 2.0 m, a louvred door and stacked trays of spent substrate showing inside",
+          "materials": [
+            "brown",
+            "wood",
+            "roof",
+            "iron"
+          ],
+          "place": "south-west, tiles [0,5] to [2,5], 0-2.0 m"
+        },
+        {
+          "name": "Crop chute",
+          "function": "gets dried hops and seed out to a cart or a conveyor from the cooling floor without carrying every pocket down a stair",
+          "form": "a boarded chute 0.45 m square from a hopper in the stowage's cooling floor at 1.2 m to a mouth at 0.8 m on the north edge, with a rack-and-pinion shutter, a spill board and a sack hook beside it",
+          "materials": [
+            "wood",
+            "iron"
+          ],
+          "place": "from the stowage's north-west corner to the middle of the north edge at tile [3,0], 0.8-1.4 m",
+          "connects_to": [
+            "Stowage and cooling floor",
+            "crop_out"
+          ]
+        },
+        {
+          "name": "Lamps and cable",
+          "function": "a kiln is watched overnight, which is the one job on this farm that cannot wait for daylight",
+          "form": "a cast junction box 0.3 x 0.4 m at 1.5 m on the stowage's west corner with black cable on porcelain cleats to a bulkhead lamp over the oast fire door, one at the stowage loading door and one on the yard gate pier, plus a brass-cased kiln thermometer on a board beside the fire door",
+          "materials": [
+            "cable_black",
+            "iron",
+            "brass"
+          ],
+          "place": "stowage west corner to the roundel and the yard, 1.5-3.4 m"
+        }
+      ],
+      "circuits": [
+        "crop_out (north, tile [3,0], 0.8 m bulk chute) is fed from the cooling floor: dried hops and pressed seed fall from the stowage's floor hopper down the chute and out of the shutter at 0.8 m into a cart or a bulk conveyor bound for the Brewery or a Press.",
+        "The drying path runs the other way and has no port: green bines are picked in the hop garden, carried to the roundel's fire-door side, loaded onto the hair-cloth floor at 3.0 m, dried over the charcoal kiln with the cowl turning to leeward, then raked across to the stowage's cooling floor at the same level and pressed into pockets.",
+        "Pockets themselves leave by cart: they are lowered from the stowage loading door at 3.2 m on the hoist beam and taken out of the yard gate on the west, as do seedlings from the glasshouse and trays from the mushroom shed - the chute takes only what is loose."
+      ],
+      "paint": {
+        "painted": "the cowl's boards and vane and the stowage's upper weatherboarded gable, straw, about 12 per cent of what the cameras see and all of it above 5.2 m, with the cowl the highest painted thing on any farm rung",
+        "plain": "roundel brickwork, both tiled roofs, the glasshouse frame, the hop poles and wirework and the mushroom shed stay unpainted"
+      },
+      "accents": [
+        "cable_black: the cast junction box at 1.5 m and the cleated cable to the three bulkhead lamps at the fire door, the loading door and the gate pier (TL3 cue, on the only powered items and at the one job worked after dark)",
+        "brass: the glasshouse ventilator handwheel and the cased kiln thermometer beside the fire door"
+      ],
+      "moving_groups": [
+        {
+          "name": "Cowl",
+          "pivot": "roller ring and centre pin at the roundel throat at 7.6 m",
+          "motion": "turns continuously so the hood stands to leeward; the vane swings and settles with the wind"
+        },
+        {
+          "name": "VentilatorLights",
+          "pivot": "rack-and-pinion shaft along the glasshouse ridge at 3.4 m",
+          "motion": "the six top lights lift together about 0.3 m when the handwheel is wound"
+        },
+        {
+          "name": "HopPress",
+          "pivot": "press screw over the cooling floor hole at 4.4 m",
+          "motion": "winds down through the floor to press a pocket, then winds back for the next"
+        },
+        {
+          "name": "ChuteShutter",
+          "pivot": "rack-and-pinion slide at the chute mouth",
+          "motion": "lifts 0.3 m to let hops or seed run and drops shut between carts"
+        }
+      ],
+      "state_cues": {
+        "idle": "fire door shut and the kiln cold, cowl standing still, ventilator lights closed, chute shutter down, hop garden in full bine",
+        "running": "the fire door glowing with charcoal, a heat shimmer and a faint plume at the cowl throat, the cowl turning, lamps lit at the fire and loading doors, ventilator lights open, hops running at the chute mouth and a cut row in the garden",
+        "blocked": "the cooling floor full and nowhere to send it: pockets stacked at the loading door, the chute shutter down with a heap at its mouth, the kiln damped down to a dull fire door and picking stopped with bins standing full in the garden"
+      },
+      "differs_from_previous": [
+        "hero scale changes kind and rises by two thirds: a 6.0 x 5.0 m press house with a 5.2 m ridge becomes a 4.6 m circular brick kiln drawing to a 7.6 m throat with a turning cowl at 8.8 m, the tallest farm silhouette in the group",
+        "material era moves from TL2 brick, timber and brass-collared screws to TL3 iron-framed glazing, a lagged hot-water heating run and the farm's first electric lamps on cleated cable",
+        "accent and paint count both rise: brass alone becomes brass plus the cleated black cable and three lamps, and the paint moves from a 6.4 m lucam gable to the cowl and the stowage gable at 8.8 m and 6.6 m"
+      ],
+      "capital_components": [
+        "brick",
+        "frame",
+        "roof_tiles",
+        "wire",
+        "window_frame",
+        "window_glazing",
+        "piping",
+        "lighting",
+        "agricultural_equipment"
+      ],
+      "slot_form": "",
+      "accent_waivers": [],
+      "contract_delta": {
+        "change": "keeps the crop_out chute added at G3, in the same tile, class and height; it is now fed from the oast's cooling floor and carries Hops and Oilseed",
+        "reason": "the drop-in contract holds across all three arable rungs - a conveyor docked on a G3 farm still docks here - and only the attachment behind the chute changes. Pressed hop pockets are sacks rather than bulk, so they leave by cart and are traced in the circuits instead."
+      },
+      "open_questions": [
+        "Tea, coffee and wine grapes are climate-restricted in the design, but the glasshouse here raises seedlings rather than a crop. Does the glasshouse let a settlement actually grow Tea & Coffee at a yield penalty, or only start plants that still need a warm map cell to finish?",
+        "This rung has three working buildings (roundel, stowage, glasshouse) on the same 8x6 plot as G1's ponds. If the Farm stays one asset per rung, G5 is the densest model in the group; if the chassis-plus-attachment route is taken instead, the oast and the glasshouse are the obvious first two separate attachments."
+      ]
     }
   ]
 }
