@@ -17,6 +17,13 @@ asset_promote = importlib.util.module_from_spec(spec)
 loader.exec_module(asset_promote)
 
 
+def minimal_glb():
+    """A valid glTF 2 binary with no images: asset-promote parses what it installs."""
+    import struct
+    text=b'{"asset":{"version":"2.0"}}'; text+=b' '*(-len(text)%4)
+    return struct.pack('<4sII',b'glTF',2,20+len(text))+struct.pack('<I4s',len(text),b'JSON')+text
+NEW_MODEL=minimal_glb()
+
 class PromoteTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -51,7 +58,7 @@ class PromoteTests(unittest.TestCase):
         self.git('-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-q', '-m', 'base')
         self.staging = self.project / '.asset-image/builds/burner_g2-v1'
         self.staging.mkdir(parents=True)
-        (self.staging / 'burner_g2.glb').write_bytes(b'new model')
+        (self.staging / 'burner_g2.glb').write_bytes(NEW_MODEL)
         (self.staging / 'burner_g2.blend').write_bytes(b'new source')
         (self.staging / 'burner_g2_metrics.json').write_text(json.dumps({'style': {'problems': []}, 'coverage': {'problems': []}}))
         self.preview = self.project / '.asset-image/previews/burners'
@@ -95,7 +102,7 @@ class PromoteTests(unittest.TestCase):
         before = (self.project / 'data/catalog/buildings.json').read_text()
         record, folder = asset_promote.execute(asset_promote.plan(self.args(), self.project), self.args())
         self.assertTrue(record['passed'])
-        self.assertEqual((self.project / 'assets/buildings/power/burner_g2.glb').read_bytes(), b'new model')
+        self.assertEqual((self.project / 'assets/buildings/power/burner_g2.glb').read_bytes(), NEW_MODEL)
         self.assertEqual((folder / 'backup/assets/buildings/power/burner_g2.glb').read_bytes(), b'installed model')
         after = (self.project / 'data/catalog/buildings.json').read_text()
         entry = next(row for row in json.loads(after) if row['id'] == 'burner_g2')
@@ -147,7 +154,7 @@ class PromoteTests(unittest.TestCase):
         (self.staging / 'burner_g2.glb').write_bytes(b'edited after the preview')
         with self.assertRaisesRegex(ValueError, 'not the file that was previewed'):
             asset_promote.plan(self.args(), self.project)
-        (self.staging / 'burner_g2.glb').write_bytes(b'new model')
+        (self.staging / 'burner_g2.glb').write_bytes(NEW_MODEL)
         (self.staging / 'burner_g2_metrics.json').write_text(json.dumps({'style': {'problems': ['Port x has no fitting']}}))
         self.write_preview()
         with self.assertRaisesRegex(ValueError, 'Port x has no fitting'):

@@ -49,6 +49,16 @@ def load_asset_build(project):
     return module
 
 
+def externalise_textures(project, destination):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("dedupe_textures", str(Path(__file__).resolve().parent / "dedupe_textures.py"))
+    dedupe = importlib.util.module_from_spec(spec); spec.loader.exec_module(dedupe)
+    _groups, canonical, _keep, _glbs = dedupe.survey(Path(project))
+    folder = str(Path(destination).parent)
+    _before, _after, created = dedupe.rewrite(Path(project), Path(destination), canonical, folder, execute=True, write_new_into=folder)
+    return [path.as_posix() for path in created]
+
+
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -249,6 +259,12 @@ def execute(steps, args):
         for source, destination in steps["installs"].items():
             (project / destination).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, project / destination)
+            if destination.endswith(".glb"):
+                # Store each texture once: the installed GLB refers to the project's copy of every picture it
+                # embeds (tools/dedupe_textures.py); a picture the project lacks is written beside the GLB.
+                created = externalise_textures(project, destination)
+                for extra in created:
+                    existed.setdefault(extra, False)
         if steps["catalog_changes"]:
             (project / CATALOG).write_text(steps["catalog_text"])
         godot = str(Path(args.godot).expanduser())
