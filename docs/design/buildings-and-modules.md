@@ -203,11 +203,33 @@ Attachment submodules: Forge · Chemical Room · Tools Room · Electrical Room �
 | What it carries | The source's heat, shared between the outlets that are connected and asking; an outlet with no taker costs nothing | One Burner G3 can run a Process Chamber and a Retort instead of needing two burners |
 | Source | Burner: full temperature. Turbine exhaust: **recovered** heat, a free byproduct of power but low temperature. Heat Battery: whatever its grade stores | This is what makes it *recovery*: a Gas Turbine with one of these beside it is combined heat and power, and Gas Turbine G2 (Combined Cycle) is the same idea turned back into steam |
 | Loss | A small loss per module (about 5-10 %) | Keeps a direct burner-to-consumer dock the better layout where it fits |
-| Chaining | **No second hop**: a recovery module does not feed another recovery module | Otherwise heat ducts become a free distribution network and steam and hot water lose their job |
+| Chaining | **No second hop**: a recovery module does not feed another recovery module (under option B below: nor may one source feed several) | Otherwise heat ducts become a free distribution network and steam and hot water lose their job |
 | Temperature | Passes on the source's temperature tier and never raises it | Turbine exhaust cannot smelt steel; a Burner G3 through a recovery module still can |
 | Construction | Refractory-lined duct: Brick or Refractory, Frame, Sheet, Insulation; a damper per outlet from G2 up | No fuel, no workers, no recipe: a connector |
 
-Open points: whether a mirrored **collector** (three heat inlets, one outlet) is wanted so several small burners can feed one large consumer; whether a consumer may have more than one heat port instead; and the exhaust heat port each turbine needs for this to dock.
+The owner agrees with these rules (2026-09-18). What is still open is **how the source reaches the Recovery module**:
+
+**Option A — strict adjacency.** The source's heat port docks on the Recovery module's inlet, tile to tile, as every other port does. Costs: every turbine and the Heat Battery need a heat outlet placed where a 3x3 module can dock, and a compound has to pack source, connector and three consumers edge to edge.
+
+**Option B — near adjacency (owner, 2026-09-18).** The source only has to stand **within 12 tiles** of the Recovery module; the game routes a buried flue between them automatically. It models short-distance heat transfer without redesigning any source. *(To confirm: whether 12 is the radius, 24 m from footprint to footprint, or the side of a 12x12 box, about 12 m.)* Underground brick flues to a distant stack or kiln were ordinary in nineteenth-century works, so the fiction holds. Under this option the owner's caveats apply, and they replace the "no second hop" rule above with something stricter:
+
+- a source feeds **one** Recovery module, never several;
+- a Recovery module is **never linked to another** Recovery module, by flue or by port.
+
+Proposed additions for option B, to keep it from becoming a free heat network and to keep it readable:
+
+| Rule | Why |
+|---|---|
+| A source gives its heat **either** through its docked heat port **or** through its buried flue, never both | One heat stream, no splitting logic at the source |
+| The three outlets of the Recovery module still dock **by strict adjacency** | Only the source side is relaxed; consumers keep the port language |
+| Loss grows with the flue's length (a few per cent per tile on top of the connector's own loss) | A close source stays better than a far one, and steam or hot water stay the answer beyond 12 tiles |
+| The flue does not cross water or a cliff edge | It is a trench, not a teleport |
+| Both ends show it: a one-tile **flue riser** is placed automatically on the tile in front of the source's heat port and of the Recovery inlet, and the route is drawn as a line of inspection covers when either module is selected or the Ports view is on | Owner rule "no dangling ends": a burner throat glowing at open grass would read as broken. The riser needs that tile free, which is the only placement constraint |
+| The link is chosen by the player when the Recovery module is placed (it lists the sources in range) rather than guessed | Two burners in range would otherwise make the pairing ambiguous |
+
+Recommendation: **option B**. It needs one new model (the Recovery module) and one small kit piece (the flue riser) instead of new heat ports on every turbine and battery, it frees compound layouts from five-module jigsaw packing, and the two owner caveats plus the rules above keep heat a short-range good.
+
+Still open under either option: whether one Recovery module may take **several sources** (up to three, mirroring its outlets), which is what would give a single large consumer more process heat than one burner can make. If so, the heat it hands on should carry the **lowest** temperature tier among its sources. The alternative is a second heat port on large consumers.
 
 ### Heat distribution
 There is **no Public Heating building**. Any Burner or Boiler can run a district heating recipe, and housing declares a heating requirement that three different supplies can satisfy.
