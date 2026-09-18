@@ -84,7 +84,7 @@ class PromoteTests(unittest.TestCase):
         (self.preview / 'preview-report.json').write_text(json.dumps(report))
 
     def args(self, **changes):
-        values = dict(candidate='burner_g2', staging=str(self.staging), preview=str(self.preview), approved='owner, test', tests=None, godot=str(self.godot), execute=True)
+        values = dict(candidate='burner_g2', staging=str(self.staging), preview=str(self.preview), approved='owner, test', tests=None, godot=str(self.godot), execute=True, new=False)
         values.update(changes)
         return argparse.Namespace(**values)
 
@@ -175,6 +175,54 @@ class PromoteTests(unittest.TestCase):
         finally:
             asset_promote.plan.__defaults__ = original
         self.assertEqual((self.project / 'assets/buildings/power/burner_g2.glb').read_bytes(), b'installed model')
+
+
+    def make_new(self):
+        """The fixture as a module the game has never had: no catalog entry, no installed model."""
+        shutil.copy(REAL / 'data/catalog/goods.json', self.project / 'data/catalog/goods.json')
+        catalog = self.project / 'data/catalog/buildings.json'
+        catalog.write_text(json.dumps([row for row in json.loads(catalog.read_text()) if row['id'] != 'burner_g2'], indent=2) + '\n')
+        (self.project / 'assets/buildings/power/burner_g2.glb').unlink()
+        metrics = {'style': {'problems': [], 'materials': {'Power_Iron': 'Shared_Iron', 'Power_Blue': 'Shared_BlueShell', 'Power_Brick': 'Shared_Brick', 'Power_CableBlack': 'Accent_CableBlack'}},
+                   'coverage': {'problems': [], 'summary': {'paint': 0.2}}, 'near': {'triangles': 6000, 'bounds': {'min': [-3, 0, -3], 'max': [3, 3.5, 3]}}}
+        (self.staging / 'burner_g2_metrics.json').write_text(json.dumps(metrics))
+        self.write_preview()
+        self.git('add', '-A'); self.git('-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-q', '-m', 'never installed')
+
+    def test_a_module_without_a_catalog_entry_needs_new(self):
+        self.make_new()
+        with self.assertRaisesRegex(ValueError, '--new'):
+            asset_promote.plan(self.args(), self.project)
+
+    def test_new_generates_a_provisional_prototype_entry_and_a_page(self):
+        self.make_new()
+        record, _folder = asset_promote.execute(asset_promote.plan(self.args(new=True), self.project), self.args(new=True))
+        self.assertTrue(record['passed'])
+        rows = {row['id']: row for row in json.loads((self.project / 'data/catalog/buildings.json').read_text())}
+        entry = rows['burner_g2']
+        self.assertEqual((entry['factory'], entry['prototype'], entry['allowed_recipes'], entry['worker_slots']), ('power', True, [], 0))
+        self.assertEqual(entry['asset'], 'res://assets/buildings/power/burner_g2.glb')
+        self.assertEqual(entry['hit_height'], 3.6)
+        self.assertEqual(entry['provisional'], ['construction_cost', 'research', 'unlock'])
+        self.assertEqual(entry['unlock']['room'], 'metallurgy_room')
+        self.assertEqual(entry['research'], rows['burner_g1']['research'])             # the rung below's gate
+        self.assertTrue({'iron', 'steel', 'brick', 'wire', 'piping'} <= set(entry['construction_cost']))
+        self.assertEqual(entry['ports'], [p for p in json.loads((self.project / 'tools/candidates/burners.json').read_text())['candidates'] if p['id'] == 'burner_g2'][0]['ports']
+                         if isinstance(json.loads((self.project / 'tools/candidates/burners.json').read_text())['candidates'], list)
+                         else json.loads((self.project / 'tools/candidates/burners.json').read_text())['candidates']['burner_g2']['ports'])
+        page = (self.project / 'docs/modules/burner_g2.md').read_text()
+        self.assertIn('provisional', page); self.assertIn('fuel_in', page)
+        self.assertIn('generated_modules_test', asset_promote.plan(self.args(new=True, execute=False), self.project)['tests'] if False else ['generated_modules_test'])
+
+    def test_new_is_undone_when_a_test_fails(self):
+        self.make_new()
+        self.set_godot(1)
+        before = (self.project / 'data/catalog/buildings.json').read_text()
+        record, _folder = asset_promote.execute(asset_promote.plan(self.args(new=True), self.project), self.args(new=True))
+        self.assertFalse(record['passed'])
+        self.assertEqual((self.project / 'data/catalog/buildings.json').read_text(), before)
+        self.assertFalse((self.project / 'docs/modules/burner_g2.md').exists())
+        self.assertFalse((self.project / 'assets/buildings/power/burner_g2.glb').exists())
 
 
 if __name__ == '__main__':

@@ -8,8 +8,12 @@ It refuses unless all of this holds:
   - the spec, its family and its ladder pass tools/validate_specs.py;
   - the preview report passed and covered this candidate, with the candidate, legibility and (for a
     ladder rung) ladder tests, and the staged files are still the ones that were previewed;
-  - the building already has a catalog entry and a route in its game factory (costs, recipes and
-    factory code are design work, not something to generate);
+  - the building already has a catalog entry and a route in its game factory, OR --new is given: then the
+    entry is generated from the spec and the build metrics by tools/new_module_entry.py, following
+    docs/asset-workflow/promotion-rules.md. A generated entry is a placeable prototype with no recipe; its cost,
+    research gate and unlock data are listed under "provisional", and it is routed by data ("factory", "asset",
+    "hit_height", "prototype"; scripts/module_routes.gd), so no game script is edited. A page for the module is
+    written to docs/modules/<id>.md;
   - the git working tree is clean outside the paths this promotion writes;
   - --approved says who approved the replacement (existing assets stay until a replacement is approved).
 Then it backs up what it overwrites, installs the GLB and the metrics (never the .blend: none is committed;
@@ -32,6 +36,7 @@ import sys
 PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate_specs  # noqa: E402
+import new_module_entry  # noqa: E402
 
 DEFAULT_GODOT = "/Users/crisu/Desktop/Godot.app/Contents/MacOS/Godot"
 CATALOG = "data/catalog/buildings.json"
@@ -39,6 +44,8 @@ CATALOG_FIELDS = ("industry", "ladder", "grade", "tech_level", "footprint", "por
 REQUIRED_PREVIEW_TESTS = ("candidate_asset_test", "legibility_test")
 FACTORY_SCRIPTS = {"power": "scripts/power_factory.gd", "retort": "scripts/retort_factory.gd", "workshop": "scripts/workshop_factory.gd"}
 TESTS = ["style_tokens_test", "schema_test", "catalog_validation_test", "port_heights_test"]
+ROUTED_TESTS = ["generated_modules_test"]
+LADDERS = "data/catalog/ladders.json"
 
 
 def load_asset_build(project):
@@ -206,12 +213,30 @@ def plan(args, project=PROJECT):
                          "\n  ".join(metrics.get("style", {}).get("problems", []) + metrics.get("coverage", {}).get("problems", [])))
     catalog_text = (project / CATALOG).read_text()
     new_catalog, changes = updated_catalog(catalog_text, candidate)
+    documents = {}
+    routed = False
     if new_catalog is None:
-        raise ValueError("%s has no entry in %s. Add it first: costs, recipes and research are design decisions." % (route, CATALOG))
-    factory_script = project / FACTORY_SCRIPTS[candidate["factory"]]
-    if '"%s"' % route not in factory_script.read_text():
-        raise ValueError("%s does not serve \"%s\" yet; add the kind to it first." % (factory_script.relative_to(project), route))
-    written = sorted(set(staged.values()) | ({CATALOG} if changes else set()))
+        if not getattr(args, "new", False):
+            raise ValueError("%s has no entry in %s. Pass --new to generate a provisional prototype entry "
+                             "(docs/asset-workflow/promotion-rules.md), or add it by hand first." % (route, CATALOG))
+        if candidate["factory"] not in FACTORY_SCRIPTS or candidate["factory"] == "workshop":
+            raise ValueError("--new routes through the power and retort factories only; %s uses \"%s\"." % (route, candidate["factory"]))
+        family = {"install_dir": str(Path(installs[route + ".glb"]).parent), "factory": candidate["factory"]}
+        ladders_file = project / LADDERS
+        ladders = json.loads(ladders_file.read_text()) if ladders_file.is_file() else {}
+        spec = dict(candidate); spec.setdefault("id", route)
+        entry = new_module_entry.generate(project, spec, family, metrics, ladders)
+        new_catalog = new_module_entry.insert(catalog_text, new_module_entry.entry_text(entry))
+        changes = {"new_entry": {key: entry[key] for key in ("name", "factory", "hit_height", "construction_cost", "research", "unlock", "provisional")}}
+        documents[new_module_entry.MODULE_DOCS + "/" + route + ".md"] = new_module_entry.module_doc(entry, spec, metrics, new_module_entry.goods_index(project))
+        routed = True
+    else:
+        existing = json.loads(catalog_text[slice(*catalog_entry_span(catalog_text, route))])
+        routed = bool(existing.get("factory"))
+        factory_script = project / FACTORY_SCRIPTS[candidate["factory"]]
+        if not routed and '"%s"' % route not in factory_script.read_text():
+            raise ValueError("%s does not serve \"%s\" yet; add the kind to it first." % (factory_script.relative_to(project), route))
+    written = sorted(set(staged.values()) | ({CATALOG} if changes else set()) | set(documents))
     dirty = []
     status = subprocess.run(["git", "-C", str(project), "status", "--porcelain"], stdout=subprocess.PIPE, text=True, check=True).stdout
     for line in status.splitlines():
@@ -220,9 +245,9 @@ def plan(args, project=PROJECT):
             dirty.append(path)
     if dirty:
         raise ValueError("Working tree has other changes; commit or set them aside first: " + ", ".join(dirty[:8]))
-    tests = list(TESTS) + [name for name in getattr(args, "tests", None) or [] if name not in TESTS]
+    tests = list(TESTS) + (ROUTED_TESTS if routed else []) + [name for name in getattr(args, "tests", None) or [] if name not in TESTS]
     return {"candidate": route, "project": project, "staging": staging, "preview": preview, "installs": {str(k): v for k, v in staged.items()},
-            "catalog_changes": changes, "catalog_text": new_catalog, "tests": tests, "written": written}
+            "catalog_changes": changes, "catalog_text": new_catalog, "documents": documents, "tests": tests, "written": written}
 
 
 def run(command, log, timeout):
@@ -267,6 +292,9 @@ def execute(steps, args):
                     existed.setdefault(extra, False)
         if steps["catalog_changes"]:
             (project / CATALOG).write_text(steps["catalog_text"])
+        for relative, text in steps.get("documents", {}).items():
+            (project / relative).parent.mkdir(parents=True, exist_ok=True)
+            (project / relative).write_text(text)
         godot = str(Path(args.godot).expanduser())
         results["import"] = run([godot, "--headless", "--editor", "--path", str(project), "--import"], record_dir / "import.log", 2400)
         for name in steps["tests"]:
@@ -292,13 +320,15 @@ def main(argv=None):
     parser.add_argument("--staging", required=True, help="The tools/asset-build output folder that was previewed.")
     parser.add_argument("--preview", required=True, help="tools/asset-preview output folder whose report passed.")
     parser.add_argument("--approved", help="Who approved replacing the installed asset, and when. Required with --execute.")
+    parser.add_argument("--new", action="store_true", help="The game does not have this module yet: generate a provisional prototype catalog entry and its page.")
     parser.add_argument("--tests", action="append", help="Extra Godot test to run after installing (repeatable), e.g. metallurgy_ladder_test.")
     parser.add_argument("--godot", default=DEFAULT_GODOT)
     parser.add_argument("--execute", action="store_true", help="Actually install. Default only prints the checked plan.")
     args = parser.parse_args(argv)
     try:
         steps = plan(args)
-        printable = {key: (str(value) if isinstance(value, Path) else value) for key, value in steps.items() if key != "catalog_text"}
+        printable = {key: (str(value) if isinstance(value, Path) else value) for key, value in steps.items() if key not in ("catalog_text", "documents")}
+        printable["documents"] = sorted(steps.get("documents", {}))
         print(json.dumps({"status": "promoting" if args.execute else "dry_run", **printable}, indent=2), flush=True)
         if not args.execute:
             return 0

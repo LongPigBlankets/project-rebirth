@@ -5,9 +5,12 @@ const RETORTS=["retort", "brick_retort", "alloy_retort"]
 const MAPS={"Retort_Brick":"steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick","Retort_Stone":"steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory","Retort_Fittings":"steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron"}
 static var materials:Dictionary={}
 static func create(kind:String="retort") -> Node3D:
-	if kind not in SUPPORTED: return null
+	var routed:bool=kind not in SUPPORTED and preload("res://scripts/module_routes.gd").factory(kind)=="retort"
+	if kind not in SUPPORTED and not routed: return null
 	var asset:String="copper_retort" if kind=="retort" else kind
-	var model:Node3D=load("res://assets/buildings/retort/"+asset+".glb").instantiate()
+	var path:String=preload("res://scripts/module_routes.gd").asset(kind) if routed else "res://assets/buildings/retort/"+asset+".glb"
+	if not ResourceLoader.exists(path): return null
+	var model:Node3D=load(path).instantiate()
 	model.name="CopperRetort" if kind=="retort" else kind.to_pascal_case()
 	configure(model,preload("res://scripts/building_finish.gd").industry(kind))
 	return model

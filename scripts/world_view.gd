@@ -380,7 +380,7 @@ func refresh_buildings() -> void:
 		if b.under_construction:
 			preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		else:
-			if b.kind not in ["tent", "storage", "latrine", "workshop", "advanced_workshop", "oven", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED:
+			if b.kind not in ["tent", "storage", "latrine", "workshop", "advanced_workshop", "oven", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty():
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
 			if Definitions.BUILDING_TYPES[b.kind].get("module",false): IndustrialView.build(self,visual,b)
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
@@ -434,6 +434,8 @@ func refresh_buildings() -> void:
 		if b.kind in ["process_chamber_g3","process_chamber_g4"]: hit_height=7.5
 		if b.kind=="injection_lance": hit_height=3.4
 		if b.kind=="electric_injection_lance": hit_height=4.5
+		var routed_height:float=preload("res://scripts/module_routes.gd").hit_height(b.kind)
+		if routed_height>0.0: hit_height=routed_height
 		_collider(node, Vector3(footprint.x * 2, hit_height, footprint.y * 2), Vector3(0, hit_height * 0.5, 0), "building", b.id)
 		var markers=Node3D.new()
 		markers.name="AccessMarkers"

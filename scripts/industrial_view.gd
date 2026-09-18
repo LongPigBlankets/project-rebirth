@@ -4,7 +4,7 @@ const Modules=preload("res://scripts/industrial_modules.gd")
 const PortPulse=preload("res://shaders/port_match.gdshader")
 const Tokens=preload("res://scripts/style_tokens.gd")
 static func build(view,visual,b) -> void:
-	if b.kind in preload("res://scripts/retort_factory.gd").SUPPORTED:
+	if b.kind in preload("res://scripts/retort_factory.gd").SUPPORTED or preload("res://scripts/module_routes.gd").factory(b.kind)=="retort":
 		visual.add_child(preload("res://scripts/retort_factory.gd").create(b.kind))
 		return
 	var power=preload("res://scripts/power_factory.gd").create(b.kind)
@@ -100,6 +100,9 @@ static func controls(ui,b) -> void:
 		return
 	if b.kind in preload("res://scripts/retort_factory.gd").RETORTS:
 		ui._paragraph(ui.inspector,"%s · processing not configured yet. The east gas outlet is 45 cm above ground and joins a Condenser; rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
+		return
+	if preload("res://scripts/module_routes.gd").prototype(b.kind):
+		ui._paragraph(ui.inspector,"%s · processing not configured yet. Ports: %s. Rotate with R when placing; matching ports flash green. It does not produce or consume goods until a recipe is defined. This building doesn't need workers. Construction needs two builders for 48 hours; cost and research are provisional."%[Definitions.BUILDINGS[b.kind].name,preload("res://scripts/module_routes.gd").port_summary(b.kind)])
 		return
 	if b.kind in preload("res://scripts/power_factory.gd").BURNERS:
 		ui._paragraph(ui.inspector,"%s · processing not configured yet. Fuel gas enters on the north edge at 45 cm and combustion air or oxygen beside it at 1.05 m; the square east heat outlet sits at 1.05 m and joins a Process Chamber. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
