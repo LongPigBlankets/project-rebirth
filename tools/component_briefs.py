@@ -149,6 +149,30 @@ def validate_brief(brief, ctx, siblings):
     return problems
 
 
+def orphan_ports(briefs, ctx):
+    """Batch-level check: a class-and-height that nothing emits, or that nothing consumes, cannot ever be plugged in.
+    Per-brief validation cannot see this, because each side looks correct on its own."""
+    emit, take = {}, {}
+    for source, ports in [(m["id"], m.get("ports", [])) for m in briefs] + \
+                         [(k + " (installed)", r["ports"]) for k, r in ctx["installed_contracts"].items()]:
+        for port in ports:
+            if not isinstance(port, dict) or "transport_class" not in port:
+                continue
+            key = (port["transport_class"], port.get("height"))
+            side = emit if port.get("kind") == "out" else take
+            side.setdefault(key, set()).add(source)
+            if port.get("kind") == "two_way":
+                emit.setdefault(key, set()).add(source)
+    problems = []
+    for key in sorted(set(emit) | set(take), key=str):
+        name = "%s at %s m" % key
+        if key not in emit:
+            problems.append("nothing in the game emits %s, but it is consumed by %s" % (name, ", ".join(sorted(take[key])[:4])))
+        elif key not in take:
+            problems.append("nothing in the game consumes %s, but it is emitted by %s" % (name, ", ".join(sorted(emit[key])[:4])))
+    return problems
+
+
 def load_briefs():
     """Briefs plus the files that could not be read. Several writers share this directory, so one agent saving a
     half-finished file must not stop the others validating theirs."""
@@ -214,6 +238,9 @@ def main(argv):
     for name, problem in broken:
         total += 1
         print("%s  -: %s" % (name, problem))
+    for problem in orphan_ports(briefs, ctx):
+        total += 1
+        print("batch  ports: %s" % problem)
     for brief in briefs:
         problems = validate_brief(brief, ctx, briefs)
         if brief.get("id") in ids:
