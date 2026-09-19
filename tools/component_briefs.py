@@ -243,18 +243,32 @@ def orphan_ports(briefs, ctx):
     """Batch-level check: a class-and-height that nothing emits, or that nothing consumes, cannot ever be plugged in.
     Per-brief validation cannot see this, because each side looks correct on its own."""
     emit, take = {}, {}
+
+    def record(source, transport_class, height, kind):
+        key = (transport_class, height)
+        (emit if kind == "out" else take).setdefault(key, set()).add(source)
+        if kind == "two_way":
+            emit.setdefault(key, set()).add(source)
+
     for source, ports in [(m["id"], m.get("ports", [])) for m in briefs] + \
                          [(k + " (installed)", r["ports"]) for k, r in ctx["installed_contracts"].items()]:
         for port in ports:
-            if not isinstance(port, dict) or "transport_class" not in port:
-                continue
-            key = (port["transport_class"], port.get("height"))
-            side = emit if port.get("kind") == "out" else take
-            side.setdefault(key, set()).add(source)
-            if port.get("kind") == "two_way":
-                emit.setdefault(key, set()).add(source)
+            if isinstance(port, dict) and "transport_class" in port:
+                record(source, port["transport_class"], port.get("height"), port.get("kind"))
+    # A connection inside an area is a real source or consumer too: its height is the area's stub row, not a tier,
+    # so it answers the class alone. Without this the check invents orphans as groups convert to areas.
+    for brief in briefs:
+        for area in brief.get("port_areas", []):
+            for c in area.get("connections", []):
+                if isinstance(c, dict) and "transport_class" in c:
+                    record(brief["id"], c["transport_class"], None, area.get("kind"))
     problems = []
+    banked = {cls for cls, height in list(emit) + list(take) if height is None}
     for key in sorted(set(emit) | set(take), key=str):
+        if key[1] is None:
+            continue                                  # an area's connections are reported through their class below
+        if key[0] in banked:
+            continue                                  # something banks this class, so a tier port is not an orphan
         name = "%s at %s m" % key
         if key not in emit:
             problems.append("nothing in the game emits %s, but it is consumed by %s" % (name, ", ".join(sorted(take[key])[:4])))
