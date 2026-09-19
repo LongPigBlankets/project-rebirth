@@ -149,6 +149,32 @@ def validate_brief(brief, ctx, siblings):
     return problems
 
 
+# "5.8 x 5.8 x 0.3 m", "2.4 m", "1.1 m diameter": capture the whole chain of numbers that the trailing m governs.
+SIZE = re.compile(r"((?:\d+(?:\.\d+)?\s*(?:x|×)\s*)*\d+(?:\.\d+)?)\s*m\b")
+
+
+def oversize(brief):
+    """Heuristic: a length written in a component's form or place that cannot fit the footprint or the height.
+    Every group's review found briefs scheduling more ground than they own, and nothing was checking it. Free text,
+    so this is a hint, not proof: it reports the component and the number for a human to judge."""
+    width, depth = (n * 2.0 for n in brief["footprint"])          # a tile is 2 m
+    # The most generous single-axis bound: the longer side, or the height limit for something standing up.
+    ceiling = max(width, depth, float(brief.get("height_max") or 0))
+    problems = []
+    for component in brief["components"]:
+        for field in ("form", "place"):
+            numbers = [float(n) for chain in SIZE.findall(str(component.get(field, ""))) for n in re.split(r"\s*(?:x|×)\s*", chain)]
+            for text in numbers:
+                if text > ceiling + 0.01:
+                    problems.append("component %s: %s says %.1f m, which exceeds the %.1f x %.1f m footprint and the %s m height"
+                                    % (component.get("name"), field, text, width, depth, brief.get("height_max")))
+                    break
+            else:
+                continue
+            break
+    return problems
+
+
 def orphan_ports(briefs, ctx):
     """Batch-level check: a class-and-height that nothing emits, or that nothing consumes, cannot ever be plugged in.
     Per-brief validation cannot see this, because each side looks correct on its own."""
@@ -248,6 +274,7 @@ def main(argv):
         ids.add(brief.get("id"))
         if brief.get("id") in ctx["installed_contracts"] or brief.get("id") in ctx["installed_without_ports"]:
             problems.append("id already exists in the game catalog")
+        problems += oversize(brief) if "components" in brief and "footprint" in brief else []
         for problem in problems:
             total += 1
             print("%s  %s: %s" % (brief["_file"], brief.get("id"), problem))
