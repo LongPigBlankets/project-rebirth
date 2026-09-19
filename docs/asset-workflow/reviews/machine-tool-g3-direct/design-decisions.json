@@ -14,7 +14,8 @@
     "furniture": "Wheel store north-west; inspection cabinet/bench south of the grinder; washer moved to (2.78,0.65) X/Z to preserve outfeed and sludge-route separation.",
     "paint": "Upper grinder casings/splash panel, filtration cabinet top band and stack shroud use shared manufacturing orange. Machine bodies remain grey/iron/stainless.",
     "frozen": "Approved G1 g1-08 and G2 g2-13 are used unchanged; G4 not edited.",
-    "acceptance": "Strict budgets and thresholds unchanged. All-LOD sampled collision audit, in-game preview and runtime measurements; working animation remains unimplemented."
+    "acceptance": "Strict budgets and thresholds unchanged. All-LOD sampled collision audit, in-game preview and runtime measurements; working animation remains unimplemented.",
+    "duct_support_revision": "User requested thicker pillars and shaped supports: post diameter 0.08 -> 0.13 m; feet 0.30 -> 0.38 m square; 0.26 m wide lower 120-degree saddle, inner radius 0.205 m and outer radius 0.265 m around the 0.20 m-radius duct. Five-millimetre nominal radial clearance avoids shell interpenetration."
   },
   "engineering_references": [
     "https://atulmachine.com/products/mechanical-cylindrical-grinding-machine-manufacturers/",

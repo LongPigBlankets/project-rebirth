@@ -1053,9 +1053,10 @@ def f_filter(b):
     # Common overhead duct, with separately supported flexible wheelhead pickups.
     e_pipe(b,'Mist_main',[(-1.09,2.94,-1.98),(3.50,2.94,-1.98),(4.04,3.08,-2.16)],.20,stainless,sides=lod_pick(b,12,8,6))
     for xx in (-.30,2.45):
-        e_box(b,'Mist_support_foot',(xx,.39,-1.98),(.30,.08,.30),iron,0)
-        shaft(b,'Mist_support_post',(xx,.43,-1.98),(xx,2.68,-1.98),.040,iron)
-        e_box(b,'Mist_support_saddle',(xx,2.715,-1.98),(.18,.07,.30),iron,0)
+        e_box(b,'Mist_support_foot',(xx,.39,-1.98),(.38,.08,.38),iron,0)
+        shaft(b,'Mist_support_post',(xx,.43,-1.98),(xx,2.695,-1.98),.065,iron)
+        # Curved cradle follows the 0.40 m duct; small clearance avoids shell overlap.
+        e_arc(b,'Mist_support_saddle',(xx,2.94,-1.98),'x',.205,.265,.26,2*math.pi/3,4*math.pi/3,iron)
     for label,pts in [('Cyl',[(-.31,1.82,.01),(-.31,2.22,.01),(-.31,2.64,-1.32),(-.31,2.94,-1.98)]),('Surface',[(1.35,1.88,-1.29),(1.35,2.27,-1.29),(1.35,2.94,-1.98)])]:
         e_pipe(b,'Mist_'+label+'_hose',pts,.11,cable_black,sides=lod_pick(b,10,8,6))
         annulus(b,'Mist_'+label+'_collar',pts[0],'y',.105,.145,.08,stainless,n=lod_pick(b,20,12,8))

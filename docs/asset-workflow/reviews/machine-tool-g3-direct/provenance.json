@@ -1,11 +1,11 @@
 {
   "asset": "machine_tool_g3",
-  "candidate": "direct-g3-05",
+  "candidate": "direct-g3-06",
   "status": "ready for visual review; not approved or promoted",
   "builder": "primary assistant",
   "reviewer": "primary assistant; self-review only",
   "subagents": 0,
-  "build_attempts": 5,
+  "build_attempts": 6,
   "failed_build_attempts": 3,
   "repairs": [
     "material consolidation to meet 24 surfaces",
@@ -13,7 +13,8 @@
     "hydraulic unit moved clear of surface table",
     "flood pipes and inspection cable rerouted clear of machines",
     "wheelhead drive placed east of wheel for visible west face",
-    "supported corner drive added to solids transfer"
+    "supported corner drive added to solids transfer",
+    "user revision: thicker duct posts and curved saddles"
   ],
   "token_usage": null,
   "token_usage_status": "not exposed for primary-agent turns; no efficiency claim",
@@ -59,29 +60,29 @@
     "build_g4"
   ],
   "hashes": {
-    "worktree/tools/blender/machine_tool_builder.py": "13a805187c2ebf1376c98d43bb04c26e038b0b0f4fb6f1bb332af3f3c67d8214",
+    "worktree/tools/blender/machine_tool_builder.py": "edd4042752ba890e7a4816226448be3295fd05e0822019a5256028e49107c55d",
     "worktree/tools/candidates/machine_tool.json": "a3ea2c098c08fbefded4e65a7d0fe37c37ab794b3f84d87b4a40124e7c9cfcdc",
     "worktree/data/catalog/style_tokens.json": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a",
     "concepts/brief.json": "12be074ebfed7539fb914f8e138e02dda1a607028c692d2a142fa0097585ec2c",
     "concepts/reference.png": "8ae4af283166945e159de4d842cf0c77ae18e610cc3141d7bfe8bf7c1c012ca1",
-    "review/design-decisions.json": "3b705e0133e6eef1cf35976c56218f45bd788f0e0217cb82ba9e17c22ea93587",
+    "review/design-decisions.json": "85a1f81ccc16a789fc93b71364fa232a6ca118a3964bcdbcdd3bd47fd3cbda5d",
     "review/self_audit.py": "661f4c7678c1aec8b93c6fd54db3378da67c952c0ee91c040ad2a765bef7435c",
-    "review/audit-g3-05.json": "59e4fb02debe5d46040f81803bd1002fe157b7ad575c4cd5d43b3d5fc455d069",
+    "review/audit-g3-06.json": "59e4fb02debe5d46040f81803bd1002fe157b7ad575c4cd5d43b3d5fc455d069",
     "review/pair_check.gd": "08a340a96bb40b99c94c553090d2b016d9ccb8c73e19de6285bf6ea9876b68f0",
-    "review/ladder-pair.json": "685ad04b3db946102131b4bcb9d3aa08c302d8b7ec9d3c78e8fc61116293dc48",
-    "worktree/.asset-image/direct/previews/g1-g3-05/preview-report.json": "3f140351d1c3e71e8a08898f87617a64a547d6cc8798e7e0f87c09dd7ae802bd",
-    "worktree/.asset-image/direct/previews/g1-g3-05/captures/runtime.json": "3500f8443c449fe92501b26a426d56b754e16b44b7563d57bc9f3211b415bf8d",
-    "worktree/.asset-image/direct/usage.jsonl": "961a138db5f106b932d0163e4cd95d660d9eeddb22b4ae7718c64847bbc08e53",
+    "review/ladder-pair.json": "7d0fc762c12be91054c3ebed0249850c25c7084469efe415f7df15a1e97d99f6",
+    "worktree/.asset-image/direct/previews/g1-g3-06/preview-report.json": "002331564b97dbfe45cd009cb520d3092ae1a2f96427ee23bcc82e0170279471",
+    "worktree/.asset-image/direct/previews/g1-g3-06/captures/runtime.json": "55d5bd6ff1c6d62fd21c98223a61c77c05a57457a03dc676c0f7286990d4e5fc",
+    "worktree/.asset-image/direct/usage.jsonl": "71ca69ed153a96c5775cb970833d79e283d27b5ed7df0bf02a0fe4e1af811ab4",
     "g1-approval.json": "0c6db77b9c3f462cef4be73bbcce3dea721e78feda69189d9eb678a92e316431",
     "g2-approval.json": "8671ce712492607d1f0f698f437dc84c2e170c132e586e697c6aa9360406c876",
-    "artifacts/source-manifest.json": "22f05985a1d7de191ba9195b2de3e687688a6226d824b45311691da666886a01",
-    "artifacts/machine_tool_g3_metrics.json": "aad245f580da3b443119bf9daf0a6516446c6b6e47b4ab831dcebaad4ff4f58c",
+    "artifacts/source-manifest.json": "d0cfb0f4ec62f10ba00927d2b05cd466b4e3330f2604cd6a88805aa7d4146465",
+    "artifacts/machine_tool_g3_metrics.json": "e3881e7e1aa1313b6c5daac081a834c4699f8698c81b8bb2bc070c005173cd12",
     "artifacts/source-check.json": "2e32986269cc99ff9676be3e0acbc2fbd17a2b8a90aadcfa115fb1f040e2edf6",
-    "artifacts/machine_tool_g3.glb": "d966b83e13cd3845a79fd77d4d36327e957e32cb86773055167ad33b13d1230d",
-    "artifacts/machine_tool_g3.blend": "0b2a5b2315ac58c8717fb70ec139977a748ee3ea9261ea42dc2d4175506cfd31",
-    "artifacts/build-report.json": "12fea6bd030025ba9e9c3a42d224bf6df2b4ef061152593e5dd212e0cd43b4c3",
-    "review/render-05/g3-ne.png": "18136d582c16fcf7a5fa36319ea9b2c5e1e2315a04b7e8f1e1b799ec05231572",
-    "review/render-05/g3-iso.png": "e81bf6d08254052c2ce8ccf19797caf86376221cccb83989c26ba8204ac49674",
-    "review/render-05/g3-top.png": "ba07efb0c878dbb94863a22d8e4f6129a217add26952b349b3fc81dde98da744"
+    "artifacts/machine_tool_g3.glb": "4f3361e3b75f698bb92ee9865b0b5defebb1f70dee001541ef2cc15f4efd5a18",
+    "artifacts/machine_tool_g3.blend": "8a29d104427d5d972e9950a6f4e092266e7053b5348986ea8a8b390a655a0f5f",
+    "artifacts/build-report.json": "d95452e0814c07f485632ff8e16a843168e8d710cdfbcaf75851731b2e7296ae",
+    "review/render-06/g3-ne.png": "534973d34bbc6e92bc885c01da736a9842b5806297a19dd1396eeb6ba12642dc",
+    "review/render-06/g3-iso.png": "618ffa4bea411d6f757f222823c55243cd0f52c86004e6e62724bc3aae9ad84c",
+    "review/render-06/g3-top.png": "aea60e391cacdc5c303c69d25104905412ba996d1fa1ba3076f339428ff9ff15"
   }
 }
