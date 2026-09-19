@@ -2558,7 +2558,7 @@
       "tech_level": 2,
       "industry": "agriculture",
       "kind": "building",
-      "role": "The staple rung. The yard chassis is unchanged; the attachment is arable - ploughed strips across the plot, a threshing barn with a horse-driven threshing machine, and a granary on staddle stones that stores the grain and discharges it through the farm's first port. Produces Grains, Vegetables and Legumes, and the legume course is what raises the soil grade for the crop after it.",
+      "role": "The staple rung. The yard chassis is unchanged; the attachment is arable - ploughed strips, kitchen beds, a threshing barn with a horse-driven threshing machine, and a granary over a cart shed that stores the grain and runs it out down the chute. Produces Grains, Vegetables and Legumes, and the legume course is what raises the soil grade for the crop after it. Carries the ladder's four ports: water and fertiliser in on the north edge, waste and the grain chute out on the south.",
       "real_world": "The improved English arable steading of about 1800-1840: a brick and timber threshing barn with opposed doors and a midstrey floor, an octagonal gin gang on its north side housing the horse wheel that drives a threshing machine through the barn wall, and a boarded granary raised on mushroom staddle stones. References: J. C. Loudon, An Encyclopaedia of Agriculture (1825), barn, gin gang and granary plans; Andrew Meikle's threshing machine (1786) and its horse-wheel drive; Great Coxwell tithe barn for the opposed-door threshing floor.",
       "efficiency_story": "Animals convert grass a settlement cannot eat; grain feeds it directly, and this rung is where the labour of getting grain out of straw is mechanised. Hand flailing is the whole winter for two people; a horse wheel turning a drum through a bevel gear threshes in a day what flails take a week over, and it does it on a floor between opposed doors where the draught winnows the chaff for free. The granary on staddles is the other half: grain kept dry and off the ground keeps for a year instead of a season, so the settlement eats its own surplus rather than losing it.",
       "footprint": [
@@ -2568,12 +2568,56 @@
       "height_max": 7.0,
       "ports": [
         {
-          "id": "crop_out",
+          "id": "water_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water"
+          ]
+        },
+        {
+          "id": "fertiliser_in",
           "offset": [
             3,
             0
           ],
           "direction": "north",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "fertiliser",
+            "lime"
+          ]
+        },
+        {
+          "id": "waste_out",
+          "offset": [
+            2,
+            5
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "black_water",
+            "agricultural_waste"
+          ]
+        },
+        {
+          "id": "produce_out",
+          "offset": [
+            1,
+            5
+          ],
+          "direction": "south",
           "kind": "out",
           "transport_class": "bulk",
           "height": 0.8,
@@ -2582,33 +2626,33 @@
           ]
         }
       ],
-      "hero": "The threshing barn: brick and timber, 12.0 x 6.0 m on plan with eaves at 4.4 m and a tiled roof to a 6.6 m ridge, its opposed cart doors and midstrey standing across the south of the plot and its gable to the south-west camera.",
+      "hero": "The threshing barn: brick and timber, 10.0 x 5.0 m on plan with eaves at 4.4 m and a tiled roof to a 6.6 m ridge, its opposed cart doors and midstrey standing across the south-east of the plot and its west gable to the south-west camera.",
       "tall_element": "The barn's north gable and owl hole: the gable wall carried up past the ridge with a louvred owl hole and a cut-brick finial at 7.0 m, the mark of a grain barn at far zoom.",
       "components": [
         {
           "name": "Farm yard (chassis)",
-          "function": "the unchanging part: the way in, the cart standing, water and the tool store",
-          "form": "8.0 x 4.0 m of hard-cored yard bounded by a cleft-paling fence 1.2 m tall, a 2.4 m five-bar field gate on the west now hung on brick piers, a rutted track, a stone-kerbed water point with a dipping step, and an open-fronted tool store 3.0 x 2.0 m with a tiled mono-pitch roof at 2.6 m",
+          "function": "the unchanging part: the way in, the cart standing, the water point the water_in stub feeds, the fertiliser stand, the tool store and the yard gully that serves waste_out",
+          "form": "8.0 x 4.0 m of hard-cored yard bounded by a cleft-paling fence 1.2 m tall, a 2.4 m five-bar field gate on the west now hung on brick piers, a rutted track, a stone-kerbed water point with a dipping step fed by a 0.05 m pipe from the water_in stub, a boarded fertiliser stand at the conveyor end, an open-fronted tool store 3.0 x 2.0 m with a tiled mono-pitch roof at 2.6 m, and a kerbed gully falling from the yard and the horse-walk down the west side to a sunken sump 1.0 x 0.8 x 0.7 m with a plank lid and a draw pipe to the waste_out stub",
           "materials": [
             "wood",
-            "brown",
+            "soil_compact",
             "brick",
             "iron",
             "roof"
           ],
-          "place": "north-west corner, tiles [0,0] to [3,1], 0-2.6 m"
+          "place": "north-west corner, x 0.2-8.2 m and y 0.2-4.2 m, tiles [0,0] to [3,1], 0-2.6 m"
         },
         {
           "name": "Threshing barn",
           "function": "holds the harvest and gives it a floor to be threshed and winnowed on",
-          "form": "brick walls to 2.2 m with a timber frame and weatherboarding above, 12.0 x 6.0 m, eaves 4.4 m, tiled roof to a 6.6 m ridge, opposed cart doors 3.0 x 4.0 m on the north and south with a boarded threshing floor between them, ventilation slits in the brickwork, and a north gable carried up to a louvred owl hole and finial at 7.0 m",
+          "form": "brick walls to 2.2 m with a timber frame and weatherboarding above, 10.0 x 5.0 m, eaves 4.4 m, tiled roof to a 6.6 m ridge, opposed cart doors 3.0 x 4.0 m in the north and south walls at the barn's east end with a boarded threshing floor between them, a straw bay at the west end, ventilation slits in the brickwork, and a west gable carried up to a louvred owl hole and finial at 7.0 m",
           "materials": [
             "brick",
             "wood",
             "roof",
             "iron"
           ],
-          "place": "south of the plot, tiles [1,4] to [6,5], 0-7.0 m",
+          "place": "south-east of the plot, x 6.0-16.0 m and y 6.4-11.4 m, tiles [3,3] to [7,5], 0-7.0 m",
           "connects_to": [
             "Gin gang",
             "Threshing machine"
@@ -2617,14 +2661,14 @@
         {
           "name": "Gin gang",
           "function": "houses the horse wheel: the farm's first machine drive, and the reason the barn has a machine in it at all",
-          "form": "octagonal lean-to 5.0 m across and 3.2 m to its tiled conical roof, open between brick piers, containing a horse-walk 4.0 m across with a crown wheel 2.6 m in diameter on an upright shaft, a swingletree pole and a bevel pinion taking the drive through the barn wall at 1.1 m",
+          "form": "octagonal lean-to 4.4 m across and 3.2 m to its tiled conical roof, open between brick piers, containing a horse-walk 3.6 m across with a crown wheel 2.6 m in diameter on an upright shaft and a swingletree pole, the bevel pinion 0.22 m on the layshaft that takes the drive through the barn's north wall at 1.1 m",
           "materials": [
             "brick",
             "wood",
             "roof",
             "iron"
           ],
-          "place": "against the barn's north wall at tiles [2,3] to [3,3], 0-3.2 m",
+          "place": "against the barn's north wall, x 8.4-12.8 m and y 2.0-6.4 m, tiles [4,1] to [6,3], 0-3.2 m",
           "connects_to": [
             "Threshing barn",
             "Threshing machine"
@@ -2632,31 +2676,33 @@
         },
         {
           "name": "Threshing machine",
-          "function": "separates grain from straw, the job this rung exists to mechanise",
-          "form": "a timber-framed machine 2.4 x 1.6 x 2.0 m inside the barn with a beaten drum 0.9 m across in a concave, a feeding board at 1.2 m, a straw walker and a riddle below, driven by a belt from the bevel pinion; the drum shaft runs in two brass-capped bearings with brass oiler cups and a brass-collared belt fork",
+          "function": "separates grain from straw, the job this rung exists to mechanise, and carries the gearing that gets a horse's five turns a minute up to threshing speed",
+          "form": "a timber-framed machine 2.4 x 1.6 x 2.0 m inside the barn with a beaten drum 0.9 m across in a concave, a feeding board at 1.2 m, a straw walker and a riddle below. The drive train is named end to end, because a horse walk and a drum are two orders of magnitude apart: the 2.6 m crown wheel turns at about 5 rpm, drives the 0.22 m bevel pinion at about 59 rpm, and the pinion's layshaft carries a 1.2 m band pulley whose belt runs to a 0.2 m pulley on the drum shaft - about 71 to 1 overall, so the drum turns at roughly 350 rpm, inside the 300-450 rpm a drum needs. The belt runs on the layshaft pulley, never on the bevel pinion. Drum shaft in two brass-capped bearings with brass oiler cups and a brass-collared belt fork",
           "materials": [
             "wood",
             "iron",
             "brass"
           ],
-          "place": "inside the barn on the east side of the threshing floor, 0-2.0 m",
+          "place": "inside the barn at the east end of the threshing floor, layshaft along the north wall at 1.1 m, machine 0-2.0 m",
           "connects_to": [
             "Gin gang",
             "Granary"
           ]
         },
         {
-          "name": "Granary",
-          "function": "keeps threshed grain dry, cool and out of reach of vermin for a full year",
-          "form": "boarded granary 5.0 x 4.0 m with a shingled hipped roof, eaves 2.9 m, ridge 4.2 m, standing on nine mushroom staddle stones 0.7 m tall, reached by a detached plank stair, with louvred vents in both gables, a plank floor over joists and bins along three walls; the upper boarding above the sill band is painted straw",
+          "name": "Granary over cart shed",
+          "function": "keeps threshed grain dry, cool and out of reach of vermin for a full year, gives the chute the head it needs to run, and houses the farm's implements in the open bays under it",
+          "form": "boarded granary 5.0 x 4.0 m with a shingled hipped roof, eaves 4.8 m and ridge 6.0 m, standing on nine brick piers capped with mushroom staddle stones so its floor is at 2.6 m and the bays beneath it are an open cart shed holding a four-wheeled harvest wagon with a ladder rack, a swing plough, a chain harrow and a seed drill with brass-capped hopper spindles; louvred vents in both gables, hopper-bottomed bins along three walls discharging through the floor at 2.4 m, a loading door at 2.9 m in the east gable with a projecting sack-hoist beam, pulley, rope and iron hook over the gap to the barn, and a detached plank stair; the upper boarding above the sill band is painted straw",
           "materials": [
             "wood",
             "blue",
             "refractory",
             "roof",
-            "iron"
+            "iron",
+            "brick",
+            "brass"
           ],
-          "place": "north-east of the yard, tiles [4,0] to [5,1], 0.7-4.2 m",
+          "place": "south-west, x 0.6-5.6 m and y 7.4-11.4 m, tiles [0,3] to [2,5], cart shed 0-2.6 m, granary 2.6-6.0 m; its east gable 0.4 m from the barn's west gable",
           "connects_to": [
             "Grain chute",
             "Threshing machine"
@@ -2664,13 +2710,13 @@
         },
         {
           "name": "Grain chute",
-          "function": "gets grain out of the granary and into a cart or a conveyor without a settler carrying every sack",
-          "form": "a boarded chute 0.45 m square falling from a hopper in the granary floor at 1.1 m to a mouth at 0.8 m on the north edge, with a rack-and-pinion sliding shutter, a sack hook and a spill board",
+          "function": "gets grain out of the granary bins and into a cart or a conveyor with enough fall to run, which the first version of this brief did not have",
+          "form": "a boarded chute 0.45 m square falling from the bin outlets in the granary floor at 2.4 m to the mouth at 0.8 m on the south edge over a 1.6 m run - about 45 degrees, where loose grain needs 40 or more to flow; a rack-and-pinion sliding shutter at the mouth, a sack hook and a spill board",
           "materials": [
             "wood",
             "iron"
           ],
-          "place": "from the granary's north-west corner to the middle of the north edge at tile [3,0], 0.8-1.4 m",
+          "place": "from the granary's south face to the south edge at tile [1,5], 0.8-2.4 m",
           "connects_to": [
             "Granary",
             "crop_out"
@@ -2678,42 +2724,32 @@
         },
         {
           "name": "Ploughed strips",
-          "function": "the attachment that makes this rung arable: the ground the grain and legumes actually grow on",
-          "form": "six ridge-and-furrow strips 2.0 m wide and up to 16.0 m long with 0.25 m ridges, a trodden headland 3.0 m wide at each end for turning, a boundary marker stone and a stubble-and-straw texture on the harvested half",
+          "function": "the attachment that makes this rung arable: the ground the grain and legumes grow on, standing for the open field the settlement ploughs beyond the plot",
+          "form": "two ridge-and-furrow strips 1.4 m wide and 6.0 m long with 0.25 m ridges, laid by the kit as furrowed rows with each row flipped against its neighbour so the ridges do not repeat and the field reads organic rather than stamped, a trodden headland 0.8 m wide at each end for turning, a boundary marker stone and a stubble-and-straw texture on the harvested strip; the open field itself is abstracted off the plot, as the G2 grazing is",
           "materials": [
-            "brown",
+            "soil_furrow",
             "refractory"
           ],
-          "place": "east and centre of the plot, tiles [4,2] to [7,5], -0.1 to 0.25 m"
+          "place": "east margin, x 12.9-15.8 m and y 0.2-6.4 m, tiles [6,0] to [7,3], -0.1 to 0.25 m"
         },
         {
           "name": "Kitchen beds and bean rows",
           "function": "vegetables and legumes: the nitrogen course and the settlers' greens, worked by hand rather than by plough",
-          "form": "a paled enclosure 8.0 x 4.0 m with eight raised beds 1.2 m wide, a bean row on 2.2 m hazel poles tied in pairs, a seed frame with a hinged light, and a water butt on a stone stand",
+          "form": "a paled enclosure 7.6 x 2.4 m with six raised beds 1.0 m wide in furrowed rows, each row flipped against its neighbour, a bean row on 2.2 m hazel poles tied in pairs, a seed frame with a hinged light, and a water butt on a stone stand under the yard's launder",
           "materials": [
             "wood",
-            "brown",
+            "soil_furrow",
             "refractory",
             "iron"
           ],
-          "place": "west of the strips, tiles [0,2] to [3,3], 0-2.2 m"
-        },
-        {
-          "name": "Cart standing and implements",
-          "function": "shows what the farm is worked with, and where it lives between jobs",
-          "form": "a hard standing 4.0 x 3.0 m carrying a four-wheeled harvest wagon with a ladder rack, a swing plough, a chain harrow rolled against the fence and a seed drill with brass-capped hopper spindles",
-          "materials": [
-            "wood",
-            "iron",
-            "brass",
-            "brown"
-          ],
-          "place": "yard's south-east corner, tile [3,1], 0-2.2 m"
+          "place": "between the yard and the granary, x 0.4-8.0 m and y 4.4-7.0 m, tiles [0,2] to [3,3], 0-2.2 m"
         }
       ],
       "circuits": [
-        "crop_out (north, tile [3,0], 0.8 m bulk chute) is fed from the granary: threshed grain goes up from the threshing machine's riddle by sack hoist into the granary bins, then falls through the floor hopper into the grain chute and out of the shutter at 0.8 m, where a cart or a bulk conveyor takes it to Dry Storage or a mill.",
-        "The crop path into the building has no port: sheaves come in from the ploughed strips by wagon through the barn's south cart door onto the threshing floor, are threshed by the machine driven from the gin gang, and the straw is stacked in the barn's west bay while the chaff blows out of the opposite door.",
+        "water_in (liquid, 0.65 m, north edge at tile [2,0]) feeds the chassis yard's water point and, by a hollowed launder, the water butt at the kitchen beds.",
+        "fertiliser_in (palletized, 0.8 m, north edge at tile [3,0]) lands bagged fertiliser and lime on the yard's boarded stand, which is barrowed onto the strips and the beds.",
+        "produce_out (bulk, 0.8 m, south edge at tile [1,5]): sheaves come in from the strips by wagon through the barn's north cart door onto the threshing floor and are threshed by the machine, the layshaft belt driving the drum while the draught between the opposed doors winnows the chaff; sacks are carried the 0.4 m from the barn's west gable to the granary's sack hoist, lifted through the loading door at 2.9 m and tipped into the bins; the bins discharge through the floor at 2.4 m into the chute and out of the shutter at 0.8 m.",
+        "waste_out (liquid, 0.65 m, south edge at tile [2,5]) takes the yard gully, the horse-walk washings and the cart-shed floor through the sump's draw pipe.",
         "Vegetables and legumes bypass all of it: they are cut in the kitchen beds and carried in baskets through the yard and out of the five-bar gate on the west, as at every rung below."
       ],
       "paint": {
@@ -2742,13 +2778,13 @@
       ],
       "state_cues": {
         "idle": "cart doors shut, horse-walk empty and the crown wheel still, chute shutter down, granary bins full and the strips standing in crop",
-        "running": "both cart doors open with the draught blowing chaff through, the horse wheel turning, the drum spinning, grain running at the chute mouth and the strips half cut with stooks on the headland",
+        "running": "both cart doors open with the draught blowing chaff through, the horse wheel turning, the layshaft belt running and the drum spinning, sacks going up the granary hoist, grain running at the chute mouth and the strips half cut with stooks on the headland",
         "blocked": "nowhere for the grain to go: the chute shutter down with a heap showing at its mouth, granary bins brimming and sacks stacked on the threshing floor, the drum stopped and the horse-walk empty"
       },
       "differs_from_previous": [
-        "hero scale grows by about a third and changes material: a 10.0 x 5.0 m thatched timber byre at a 5.0 m ridge becomes a 12.0 x 6.0 m brick and weatherboard barn at a 6.6 m ridge with a 7.0 m gable",
+        "hero scale grows by about a third and changes material: a 9.0 x 4.0 m thatched timber byre at a 5.0 m ridge becomes a 10.0 x 5.0 m brick and weatherboard barn at a 6.6 m ridge with a 7.0 m gable",
         "material era moves from TL1 thatch, daub and rubble to TL2 brick, tile, weatherboarding and the farm's first machine with brass-capped bearings",
-        "accent and paint count goes from none to two: the brass bearing caps, oilers and drill spindles, and the first straw-painted boarding on the granary"
+        "accent and paint count goes from one to two: the copper of the dairy bay gives way to brass on the bearing caps, oilers and drill spindles, and the granary carries the ladder's first straw-painted boarding"
       ],
       "capital_components": [
         "brick",
@@ -2766,9 +2802,11 @@
         "reason": "G1 and G2 make things that leave in a basket or on a hook - fish, milk, eggs, a carcass - and a port for those would be a chute for a pail. Grain is the first farm product that is genuinely loose bulk, arrives by the tonne and is already being lifted into a raised granary, so a gravity chute at the standard 0.8 m bulk height costs nothing and saves the haul. Putting it on the north edge beside the yard keeps the south and west faces, which the cameras favour, free of machinery."
       },
       "open_questions": [
-        "Is the crop_out chute wanted at all? It is the one place these five briefs break the farm's 'everything leaves by cart' rule, and it means G1 and G2 have no ports while G3-G5 have one. The alternative is a port-free ladder and a cart haul for grain as well.",
-        "The gin gang is a horse wheel, so the farm has a mechanical drive but no mechanical port. Should a later rung accept a `mechanical` half-coupling at 1.05 m from the Transmission ladder instead of the horse, or does the farm stay animal-powered until Agricultural Equipment G3?"
-      ]
+        "The gin gang is a horse wheel, so the farm has a mechanical drive but no mechanical port. Should a later rung accept a mechanical half-coupling at 1.05 m from the Transmission ladder instead of the horse, or does the farm stay animal-powered until Agricultural Equipment G3?",
+        "The ploughed strips on the plot are two 1.4 x 6.0 m tokens, not the six 2.0 x 16.0 m strips first written, which came to 192 m2 - the whole footprint - on a plot that also holds a barn, a gin gang, a granary and the yard. The open field is therefore abstracted off the plot. If the owner wants visible arable, the arable rung needs either a bigger footprint or the chassis-and-attachment split of farm_g1's first open question.",
+        "The Farm is written as one asset per rung rather than as the chassis-plus-attachments DESIGN-RULES §4 describes; see farm_g1's first open question, which is the same decision for all five rungs."
+      ],
+      "port_areas": []
     },
     {
       "id": "farm_g4",

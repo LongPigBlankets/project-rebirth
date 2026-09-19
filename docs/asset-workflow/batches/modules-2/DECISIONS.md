@@ -131,8 +131,17 @@ of one class.
   class-coloured band, so the player reads what is connected from the bands rather than from the tile.
 - **Adjacency classes keep a single port and their height tier**: `heat`, `mechanical`, `molten_steel`,
   `hot_cast_steel`, `exhaust`. These connect by touching or are always one per module, so an area would be wrong.
+- **Each connection in an area is routed on its own.** An area is a bank of stubs that the linear kit's pipes, belts
+  and chutes plug into, and every stub takes its own run to wherever that good comes from or goes. An area is *not*
+  an adjacency dock: one neighbour does not take all of it, and two connections in one area may serve two different
+  buildings. The classes that dock by touching are the ones in `adjacency_classes`, which is exactly why they keep
+  single ports.
 - The player assigns which run carries which good the same way they draw a Process Heat Recovery run and choose a
   slotted section's recipe: on the module, not by picking a tile.
+- **Open for the owner: whether some gases may not share an area.** The electrolyser banks hydrogen and chlorine as
+  two outputs of one class, which puts their stubs about 1.2 m apart on one face. Real plant separates them, and they
+  make an explosive mixture. Either `pipe` areas gain a rule that named pairs never bank together, or hydrogen
+  becomes its own class. Until ruled, briefs may bank them and must say so in `open_questions`.
 
 Column G3 goes from nine ports on eight tiles to four: a liquid-in area, a liquid-out area, the vapour gas port and
 the heat port.
