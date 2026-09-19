@@ -14,6 +14,7 @@ func model_for(kind:String) -> Node3D:
 	match Routes.factory(kind):
 		"power": return preload("res://scripts/power_factory.gd").create(kind)
 		"retort": return preload("res://scripts/retort_factory.gd").create(kind)
+		"workshop": return preload("res://scripts/workshop_factory.gd").create(kind)
 	return null
 func run() -> void:
 	# The routed branch itself, exercised with an installed model so it is covered before the first --new promotion.
@@ -36,13 +37,14 @@ func run() -> void:
 		var model:=model_for(kind)
 		expect(model!=null,kind+": its factory builds the model")
 		if model==null: continue
-		for port in row.get("ports",[]):
+		for port in preload("res://scripts/asset_contract.gd").ports(row):
 			expect(model.find_child("Port_"+str(port.id),true,false)!=null,kind+": model has marker Port_"+str(port.id))
 		var lods:=0
 		for mesh in model.find_children("*","MeshInstance3D",true,false):
 			if str(mesh.name).ends_with("_near"): lods+=1
 		expect(lods>0,kind+": model has near LOD meshes")
 		model.free()
+		if not row.get("placeable",true): continue
 		var w:=WorldState.new(); w.create_map(); w.research.cheat_unlock_all=true
 		var placed:BuildingData=null
 		for y in range(20,60,6):

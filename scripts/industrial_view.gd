@@ -4,6 +4,8 @@ const Modules=preload("res://scripts/industrial_modules.gd")
 const PortPulse=preload("res://shaders/port_match.gdshader")
 const Tokens=preload("res://scripts/style_tokens.gd")
 static func build(view,visual,b) -> void:
+	if preload("res://scripts/module_routes.gd").factory(b.kind)=="workshop":
+		visual.add_child(preload("res://scripts/workshop_factory.gd").create(b.kind)); return
 	if b.kind in preload("res://scripts/retort_factory.gd").SUPPORTED or preload("res://scripts/module_routes.gd").factory(b.kind)=="retort":
 		visual.add_child(preload("res://scripts/retort_factory.gd").create(b.kind))
 		return
@@ -66,8 +68,9 @@ static func port_markers(view,parent,b,origin: Vector3,valid: bool=true) -> void
 	for p in Modules.ports(b):
 		var point:=Definitions.tile_center(p.cell)-origin+Vector3(p.direction.x,0,p.direction.y)*0.95
 		point.y=0.3
+		if p.get("connection_mode")=="routed": point=p.position-origin
 		var color: Color=Tokens.port_color(p.transport) # data/catalog/style_tokens.json ports
-		var marker=view.box(parent,Vector3(0.85,0.06,0.85),point,color)
+		var marker=view.box(parent,(Vector3(.18,.18,.18) if p.get("connection_mode")=="routed" else Vector3(0.85,0.06,0.85)),point,color)
 		marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		marker.material_override=view.material(color,true)
 		if matches.has(p.id):
@@ -119,9 +122,10 @@ static func controls(ui,b) -> void:
 	if b.kind=="furnace":
 		ui._paragraph(ui.inspector,"One east air intake connects only to Ventilation. Green flashing ports confirm alignment. The charging hopper, fuel hearth and tap runner are integrated parts, not extra module sockets. Existing recipes and Crucible links are unchanged. Ventilation airflow is reported; this asset pass does not change recipe speed or require a blower.")
 		return
-	if not Modules.is_module(b): return
+	if not Modules.is_connectable(b): return
 	ui._paragraph(ui.inspector,"This building doesn't need workers" if b.worker_capacity()==0 else "Requires 1 worker present. A second adds 25% throughput, adjusted for health and skills. Green flashing ports confirm a matching input/output connection.")
-	ui._paragraph(ui.inspector,"Ports connect automatically when matching edge squares touch and face one another. Orange: heat · tan: carbon · blue: air. Rotate with R while placing.")
+	if not Definitions.BUILDING_TYPES[b.kind].get("port_areas",[]).is_empty(): ui._paragraph(ui.inspector,"Each connector-bank stub is a separate connection for a routed pipe, belt or chute. Rotate with R while placing.")
+	else: ui._paragraph(ui.inspector,"Ports connect automatically when matching edge squares touch and face one another. Orange: heat · tan: carbon · blue: air. Rotate with R while placing.")
 	if b.kind=="rudimentary_ventilation":
 		ui._paragraph(ui.inspector,"North exhaust outlet → Rudimentary Exhaust or Exhaust Chimneys. Optional: without a connected, available tower it vents locally, preserving existing compounds. The tower does not filter pollution or grant a speed bonus.")
 		var installed: bool=DataSchema.number(b.inventory_buffers.get("car_engine"))>=1

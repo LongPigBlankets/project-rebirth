@@ -16,6 +16,9 @@ const STAND_INS:=["retort","coking_furnace","piston_chamber","storage","process_
 var app
 var w:WorldState
 var by_id:={}
+var runtime_metrics:={}
+const Pose=preload("res://scripts/module_pose_model.gd")
+const Assembly=preload("res://scripts/module_assembly.gd")
 func _init() -> void: run.call_deferred()
 func arg(name:String,fallback:String) -> String:
 	var args:=OS.get_cmdline_user_args()
@@ -80,9 +83,41 @@ func dress(proxy:BuildingData,candidate:Dictionary) -> bool:
 	var model:Node3D=scene.instantiate()
 	model.name="Candidate_"+str(candidate.id)
 	load(FACTORIES[str(candidate.factory)]).configure(model,str(candidate.get("industry",candidate.get("category","metallurgy"))))
-	model.rotation.y=-int(candidate.get("turns",0))*PI*.5
-	node.add_child(model)
+	Pose.bind(model,candidate)
+	if candidate.get("kind","") in ["attachment","slot_section"]:
+		var mounting:Dictionary=candidate.preview_mount
+		var host_spec:Dictionary=by_id[str(mounting.host)]
+		var host:Node3D=load(str(host_spec.glb)).instantiate()
+		load(FACTORIES[str(host_spec.factory)]).configure(host,str(host_spec.get("industry","metallurgy")))
+		var errors:=Assembly.mount(host,host_spec,model,candidate,str(mounting.socket))
+		if not errors.is_empty(): push_error(str(errors)); model.free(); host.free(); return false
+		host.name="Candidate_"+str(candidate.id); node.add_child(host)
+	else:
+		model.rotation.y=-int(candidate.get("turns",0))*PI*.5
+		node.add_child(model)
 	return true
+func measure_runtime(candidate:Dictionary,model:Node3D) -> bool:
+	var samples:Array[float]=[]; var draws:Array[float]=[]; var primitives:Array[float]=[]
+	for i in range(10): await process_frame
+	var before:=Time.get_ticks_usec()
+	for i in range(60):
+		await process_frame
+		var now:=Time.get_ticks_usec(); samples.append(float(now-before)/1000.0); before=now
+		draws.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+		primitives.append(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+	samples.sort(); draws.sort(); primitives.sort()
+	var scene_draws:=draws[-1]; model.visible=false
+	for i in range(8): await process_frame
+	var hidden_draws:=Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME); model.visible=true
+	var values:={"frame_p50_ms":samples[30],"frame_p95_ms":samples[56],"scene_draw_calls_max":scene_draws,"visible_draw_call_delta":scene_draws-hidden_draws,
+		"scene_primitives_max":primitives[-1],"texture_memory_bytes":Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),
+		"samples":60,"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),"viewport":[1600,900],
+		"scope":"single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time"}
+	var passed:=true
+	for key in candidate.get("runtime_budget",{}):
+		if not values.has(key) or float(values[key])>float(candidate.runtime_budget[key]): passed=false; push_error("Runtime budget exceeded: "+str(candidate.id)+" "+str(key))
+	values["budget"]=candidate.get("runtime_budget",{}); values["budget_status"]="measured_only" if values.budget.is_empty() else ("passed" if passed else "failed"); values["passed"]=passed; runtime_metrics[str(candidate.id)]=values
+	return passed
 func synthetic_kind(candidate:Dictionary) -> String:
 	# A runtime-only building type with the candidate's footprint, for sizes no catalog building has.
 	var kind:="candidate_"+str(candidate.id)
@@ -152,6 +187,7 @@ func river_site(size:Vector2i) -> Vector2i:
 	if best.x<0: return best
 	return best if size.x>=4 else best+Vector2i(1,0)
 func place_candidate(candidate:Dictionary,anchors:Array=[]) -> BuildingData:
+	if candidate.get("kind","") in ["attachment","slot_section"]: return place_candidate(by_id[str(candidate.preview_mount.host)],anchors)
 	var footprint:=Vector2i(int(candidate.footprint[0]),int(candidate.footprint[1]))
 	if str(candidate.get("preview_site",""))=="river_crossing":
 		var crossing:=river_site(footprint)
@@ -216,6 +252,7 @@ func run() -> void:
 		for view in views(b):
 			app.camera_target=b.world_position()+Vector3(0,1.0,0); app.yaw=view[1]; app.tilt=view[2]; app.distance=view[3]; app._update_camera()
 			await capture("%s%s-%s.png"%[out,kind,view[0]])
+			if view[0]=="strategy": await capture_mask("%s%s-strategy-mask.png"%[out,kind],app.view.building_nodes[b.id])
 		captured+=1
 		w.buildings.erase(b); w.rebuild_navigation()
 	for candidate in candidates:
@@ -226,7 +263,21 @@ func run() -> void:
 		for view in views(proxy):
 			app.camera_target=proxy.world_position()+Vector3(0,1.0,0); app.yaw=view[1]; app.tilt=view[2]; app.distance=view[3]; app._update_camera()
 			await capture("%s%s-%s.png"%[out,candidate.id,view[0]])
-			if view[0]!="ne": await capture_mask("%s%s-%s-mask.png"%[out,candidate.id,view[0]],app.view.building_nodes[proxy.id].get_node("Candidate_"+str(candidate.id)))
+			if view[0]!="ne":
+				var subject:Node3D=app.view.building_nodes[proxy.id].get_node("Candidate_"+str(candidate.id))
+				if candidate.get("kind","") in ["attachment","slot_section"]: subject=subject.find_child("Candidate_"+str(candidate.id),true,false)
+				await capture_mask("%s%s-%s-mask.png"%[out,candidate.id,view[0]],subject)
+		var visual:Node3D=app.view.building_nodes[proxy.id].get_node("Candidate_"+str(candidate.id))
+		if not await measure_runtime(candidate,visual): failures+=1
+		if candidate.get("motion","")=="animated":
+			var driver:Node=visual.find_child("ModulePose",true,false)
+			if driver==null: failures+=1; push_error("No pose driver for "+str(candidate.id))
+			else:
+				for state in ["active","idle","blocked","disabled","construction"]:
+					for i in range(5):
+						driver.sync(float(i)/4.0,state)
+						await capture("%s%s-phase-%s-%d.png"%[out,candidate.id,state,i])
+				driver.sync(0,"idle")
 		# Lineup: the existing buildings this candidate sits beside in play, placed relative to its tile.
 		var neighbours:Array=[]
 		var dressed:Array=[]
@@ -266,4 +317,6 @@ func run() -> void:
 		await capture(out+"batch-lineup-sw.png")
 		frame(placed,-.65,.72,24.0)
 		await capture(out+"batch-lineup-strategy.png")
+	var metric_file:=FileAccess.open(out+"runtime.json",FileAccess.WRITE)
+	metric_file.store_string(JSON.stringify(runtime_metrics,"\t")); metric_file.close()
 	print("ASSET_PREVIEW_CAPTURE: %d captured, %d failures"%[captured,failures]); quit(1 if failures else 0)

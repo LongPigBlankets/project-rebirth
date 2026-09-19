@@ -12,7 +12,7 @@ func model_for(kind:String) -> Node3D:
 		if kind in script.SUPPORTED: return script.create(kind)
 	# Modules installed by asset-promote --new are routed by their catalog entry (scripts/module_routes.gd).
 	var routed:String=preload("res://scripts/module_routes.gd").factory(kind)
-	if routed in ["power","retort"]: return load("res://scripts/"+routed+"_factory.gd").create(kind)
+	if routed in ["power","retort","workshop"]: return load("res://scripts/"+routed+"_factory.gd").create(kind)
 	if kind=="boiler": return load("res://scripts/boiler_factory.gd").create()
 	return null
 func marker_height(anchor:Node3D,root:Node3D) -> float:
@@ -23,7 +23,7 @@ func marker_height(anchor:Node3D,root:Node3D) -> float:
 	return t.origin.y
 func _init() -> void:
 	for kind in Definitions.BUILDING_TYPES:
-		var ports:Array=Definitions.BUILDING_TYPES[kind].ports
+		var ports:Array=preload("res://scripts/asset_contract.gd").ports(Definitions.BUILDING_TYPES[kind])
 		if ports.is_empty(): continue
 		var model:=model_for(kind)
 		expect(model!=null,"Connectable building has a detailed model "+kind)

@@ -472,6 +472,13 @@ joining · G1 · TL2 · manufacturing · module · footprint 4×3, up to 4.5 m
 | `assembly_out` | [3, 1] | east | out | palletized | 0.8 m | ['vessel', 'frame', 'piping', 'parts', 'steel_parts'] |
 | `scrap_out` | [3, 2] | south | out | bulk | 0.8 m | ['waste_metal', 'scrap'] |
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `parts_area.parts_in` | [0, 1] | west | in | palletized | row 0, column 0 | 0.8 m | ['sheet', 'frame', 'piping', 'steel_parts', 'iron_parts'] |
+| `parts_area.filler_in` | [0, 1] | west | in | palletized | row 0, column 1 | 0.8 m | ['fastener', 'wire', 'flux'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Pad, riveting trestle and turning rollers | carries the work at a height a gang can reach and lets a shell be rolled round so every seam comes to the riveter | concrete raft 7.6 x 5.6 x 0.30 m with a riveting trestle of four cast standards 1.1 m tall carrying two pairs of 0.35 m turning rollers 2.4 m apart, and two adjustable screw jacks for girder work | concrete, iron | whole footprint less a 0.20 m margin; trestle on the work line from x -1.6 m to x +1.6 m, roller tops at 1.10 m |
@@ -530,6 +537,13 @@ joining · G2 · TL2 · manufacturing · module · footprint 4×3, up to 5.5 m
 | `assembly_out` | [3, 1] | east | out | palletized | 0.8 m | ['vessel', 'frame', 'piping', 'parts', 'steel_parts'] |
 | `scrap_out` | [3, 2] | south | out | bulk | 0.8 m | ['waste_metal', 'scrap'] |
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `parts_area.parts_in` | [0, 1] | west | in | palletized | row 0, column 0 | 0.8 m | ['sheet', 'frame', 'piping', 'steel_parts', 'iron_parts'] |
+| `parts_area.filler_in` | [0, 1] | west | in | palletized | row 0, column 1 | 0.8 m | ['fastener', 'wire', 'flux'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Pad, hearth foundation and anvil bases | carries the hearth mass and puts the two anvils on separate blocks so the hammer's shock stays out of the brickwork | concrete raft 7.6 x 5.6 x 0.30 m with a 3.0 x 2.2 m thickened footing under the hearth block and two oak-grillage anvil pits 0.9 m square, a sand-strewn working floor between them | concrete, iron, wood | whole footprint less a 0.20 m margin; hearth footing at the north-west, x -3.0 to -0.4 m and z -2.4 to -0.6 m, anvil pits at x +0.2 m and x +2.2 m on the work line at z +0.4 m |
@@ -586,6 +600,13 @@ joining · G3 · TL3 · manufacturing · module · footprint 4×3, up to 6.0 m
 | `exhaust_out` | [3, 0] | north | out | exhaust | 3.2 m | ['new:flue_gas'] |
 | `assembly_out` | [3, 1] | east | out | palletized | 0.8 m | ['vessel', 'frame', 'piping', 'parts', 'steel_parts'] |
 | `scrap_out` | [3, 2] | south | out | bulk | 0.8 m | ['waste_metal', 'scrap'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `parts_area.parts_in` | [0, 1] | west | in | palletized | row 0, column 0 | 0.8 m | ['sheet', 'frame', 'piping', 'steel_parts', 'iron_parts'] |
+| `parts_area.filler_in` | [0, 1] | west | in | palletized | row 0, column 1 | 0.8 m | ['fastener', 'wire', 'flux'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -644,6 +665,13 @@ joining · G4 · TL5 · manufacturing · module · footprint 4×3, up to 6.5 m
 | `exhaust_out` | [3, 0] | north | out | exhaust | 3.2 m | ['new:flue_gas'] |
 | `assembly_out` | [3, 1] | east | out | palletized | 0.8 m | ['vessel', 'frame', 'piping', 'parts', 'steel_parts'] |
 | `scrap_out` | [3, 2] | south | out | bulk | 0.8 m | ['waste_metal', 'scrap'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `parts_area.parts_in` | [0, 1] | west | in | palletized | row 0, column 0 | 0.8 m | ['sheet', 'frame', 'piping', 'steel_parts', 'iron_parts'] |
+| `parts_area.filler_in` | [0, 1] | west | in | palletized | row 0, column 1 | 0.8 m | ['fastener', 'wire', 'flux'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|

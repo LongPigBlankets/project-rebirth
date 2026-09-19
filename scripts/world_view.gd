@@ -382,7 +382,7 @@ func refresh_buildings() -> void:
 		else:
 			if b.kind not in ["tent", "storage", "latrine", "workshop", "advanced_workshop", "oven", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty():
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
-			if Definitions.BUILDING_TYPES[b.kind].get("module",false): IndustrialView.build(self,visual,b)
+			if Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty(): IndustrialView.build(self,visual,b)
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
 			preload("res://scripts/defence_view.gd").build(self,visual,b,width,depth)
 			match b.kind:
@@ -543,6 +543,14 @@ func update_people() -> void:
 			building_nodes[b.id].visible=b.hp>0
 			for body in building_nodes[b.id].get_children():
 				if body is StaticBody3D: body.collision_layer=1 if b.hp>0 else 0
+		if building_nodes.has(b.id):
+			var pose=building_nodes[b.id].find_child("ModulePose",true,false)
+			if pose!=null:
+				var phase_state:=str(b.stats.get("phase_state","idle"))
+				if b.under_construction: phase_state="construction"
+				elif b.mode!="production" or not state.usable_building(b): phase_state="disabled"
+				var cycles:=DataSchema.number(b.stats.get("power_phase"))/TAU if str(pose.spec.animation.driver)=="power_phase" else float(b.batches)+state.recipe_progress(b)
+				pose.sync(fposmod(cycles,1.0),phase_state,cycles)
 		if b.kind in preload("res://scripts/power_network.gd").KINDS and building_nodes.has(b.id):
 			var powered=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
 			if powered!=null: powered.sync_power(DataSchema.number(b.stats.get("power_phase")),b.stats.get("power_running")==true)

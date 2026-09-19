@@ -588,6 +588,13 @@ gas_turbine · G1 · TL4 · power · module · footprint 4×3, up to 9.0 m
 | `exhaust_out` | [0, 0] | north | out | exhaust | 3.2 m | ['new:flue_gas'] |
 | `mechanical_out` | [3, 1] | east | out | mechanical | 1.05 m | ['mechanical_power'] |
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `fuel_area.fuel_gas_in` | [0, 2] | west | in | gas | row 0, column 0 | 0.65 m | ['fuel_gas', 'coal_gas', 'methane'] |
+| `fuel_area.fuel_liquid_in` | [0, 2] | west | in | liquid | row 0, column 1 | 0.65 m | ['kerosene', 'diesel', 'naphtha'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Skid and grouted plinth | one machined datum under a machine whose casing halves must stay in line while they go from cold to red heat | concrete plinth 7.4 x 5.4 x 0.5 m with grouted soleplates, a fabricated steel skid 6.8 x 1.6 m on it with machined pads and jacking screws, and a bunded oil-catch gutter down the south edge | concrete, iron | whole footprint less a 0.3 m margin, skid on the centre line |
@@ -641,6 +648,14 @@ gas_turbine · G2 · TL5 · power · module · footprint 4×3, up to 12.0 m
 | `exhaust_out` | [0, 0] | north | out | exhaust | 3.2 m | ['new:flue_gas'] |
 | `mechanical_out` | [3, 1] | east | out | mechanical | 1.05 m | ['mechanical_power'] |
 | `steam_out` | [2, 2] | south | out | steam | 3.08 m | ['steam'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `fuel_area.fuel_gas_in` | [0, 2] | west | in | gas | row 0, column 0 | 0.65 m | ['fuel_gas', 'coal_gas', 'methane', 'hydrogen'] |
+| `fuel_area.fuel_liquid_in` | [0, 2] | west | in | liquid | row 0, column 1 | 0.65 m | ['kerosene', 'diesel', 'naphtha'] |
+| `fuel_area.water_in` | [0, 2] | west | in | liquid | row 0, column 2 | 0.65 m | ['water'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|

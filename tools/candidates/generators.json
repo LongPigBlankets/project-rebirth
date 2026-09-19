@@ -1,4 +1,5 @@
 {
+  "acceptance": {"triangle_multiplier": 1.2, "exclude_port_band_surface": true, "legibility": "report", "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."},
   "family": "generators",
   "builder": "generator_family_builder.py",
   "factory": "power",

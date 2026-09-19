@@ -412,6 +412,13 @@ electrolyser · G1 · TL3 · chemistry · module · footprint 4×3, up to 7.0 m
 | `brine_in` | [0, 1] | west | in | liquid | 1.05 m | ['new:brine', 'water', 'acid'] |
 | `liquor_out` | [3, 1] | east | out | liquid | 0.65 m | ['alkali', 'copper'] |
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `gas_area.hydrogen_out` | [1, 0] | north | out | gas | row 0, column 0 | 0.65 m | ['hydrogen'] |
+| `gas_area.anode_gas_out` | [1, 0] | north | out | gas | row 0, column 1 | 0.65 m | ['chlorine', 'oxygen'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Bench, catch floor and sump | carries the cells at working height and takes every spill, because a cell house floor is always wet | concrete slab 7.8 x 5.8 x 0.3 m with a tiled acid-proof surface falling to a kerbed sump 0.8 x 0.8 m at the south-east, and two rows of low brick piers 5.4 x 1.2 x 0.15 m with slate cap rails. The piers are low on purpose: the whole bank has been dropped so that feed at the 1.05 m west flange falls into the cells and liquor leaves at the 0.65 m east stub without a pump anywhere, and so that every cock, anode bar and hood edge is reachable from the floor with no platform, rail or stair | concrete, brick, Water | whole footprint less a 0.1 m margin; pier rows north and south of the centre line, caps at 0.15 m |
@@ -467,6 +474,13 @@ electrolyser · G2 · TL4 · chemistry · module · footprint 4×3, up to 8.0 m
 |---|---|---|---|---|---|---|
 | `brine_in` | [0, 1] | west | in | liquid | 1.05 m | ['new:brine', 'water', 'industrial_salt'] |
 | `liquor_out` | [3, 1] | east | out | liquid | 0.65 m | ['alkali'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `gas_area.hydrogen_out` | [1, 0] | north | out | gas | row 0, column 0 | 0.65 m | ['hydrogen'] |
+| `gas_area.anode_gas_out` | [1, 0] | north | out | gas | row 0, column 1 | 0.65 m | ['chlorine', 'oxygen'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|

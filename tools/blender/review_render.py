@@ -334,7 +334,7 @@ def coverage():
         red_cap = overrides.get('signal_red_max', rules['signal_red_max_pressure_vessel'] if spec.get('pressure_vessel') else rules['signal_red_max'])
         if summary['signal_red'] > red_cap:
             problems.append('signal red covers %.1f %%, above the %.0f %% cap' % (summary['signal_red'] * 100, red_cap * 100))
-        visible_ports = [port for port in spec['ports'] if TOKENS.ports[port['transport_class']]['fitting'] != 'none_inboard_box']
+        visible_ports = [port for port in token_module.asset_contract.ports(spec,TOKENS.data) if TOKENS.ports[port['transport_class']]['fitting'] != 'none_inboard_box']
         # Expected band share from the fittings themselves; a model fails when less than half of it shows.
         metrics_file = Path(args.metrics) if args.metrics else first.with_name(candidate + '_metrics.json')
         fitted = json.loads(metrics_file.read_text()).get('port_fittings', {}) if metrics_file.is_file() else {}

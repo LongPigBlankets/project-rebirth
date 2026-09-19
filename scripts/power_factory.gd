@@ -28,6 +28,7 @@ static func create_from(kind:String,path:String) -> Node3D:
 	model.set_script(preload("res://scripts/power_model.gd"))
 	configure(model,preload("res://scripts/building_finish.gd").industry(kind))
 	if kind=="water_wheel": add_froth(model)
+	preload("res://scripts/module_pose_model.gd").bind(model,Routes.row(kind))
 	return model
 static func add_froth(model:Node3D) -> void:
 	# Churned water where the paddles cut the river surface, plus spray where they lift out.

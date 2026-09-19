@@ -18,6 +18,8 @@ import copy
 import json
 from pathlib import Path
 import sys
+import asset_contract
+import asset_motion
 
 PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'blender'))
@@ -29,9 +31,9 @@ BUDGET_KEYS = ('near', 'medium', 'far', 'surfaces')
 PORT_KEYS = ('id', 'offset', 'direction', 'kind', 'transport_class', 'height')
 DIRECTIONS = {'north': (0, -1), 'east': (1, 0), 'south': (0, 1), 'west': (-1, 0)}
 KINDS = ('in', 'out', 'two_way', 'utility')
-STYLE_ENFORCEMENT = ('strict', 'report')   # style_enforcement defaults to strict, legibility_enforcement to report
+STYLE_ENFORCEMENT = ('strict', 'report')   # strict defaults; legacy exceptions are declared in family acceptance
 CONTRACT_FIELDS = ('offset', 'direction', 'kind', 'transport_class', 'height')
-DELTA_KEYS = ('reason', 'footprint', 'add_ports', 'remove_ports', 'rename_ports', 'change_ports', 'site')
+DELTA_KEYS = ('reason', 'footprint', 'add_ports', 'remove_ports', 'rename_ports', 'change_ports', 'site', 'port_areas')
 
 
 class Report:
@@ -116,6 +118,8 @@ def check_candidate(report, entry, family, tokens, ladder_ids, registered=None, 
             report.error(scope, 'duplicate port id %s' % port.get('id'))
         seen.add(port.get('id'))
         check_port(report, scope, port, footprint, tokens)
+    for problem in asset_contract.port_problems(entry, tokens.data) + asset_contract.contract_problems(entry, family) + asset_motion.problems(entry):
+        report.error(scope, problem)
     ladder = entry.get('ladder')
     if 'ladder' not in entry:
         report.error(scope, 'no "ladder" field: name the ladder id, or write null for a building that is on no ladder')
@@ -199,6 +203,8 @@ def apply_delta(report, scope, contract, delta):
         report.error(scope, 'contract_delta needs a "reason" the build menu can show')
     if 'footprint' in delta:
         contract['footprint'] = delta['footprint']
+    if 'port_areas' in delta:
+        contract['port_areas'] = copy.deepcopy(delta['port_areas'])
     if 'site' in delta:
         contract['site'] = delta['site']
     ports = {port['id']: port for port in contract['ports']}
@@ -227,6 +233,8 @@ def apply_delta(report, scope, contract, delta):
 def compare_contract(report, scope, contract, building, source):
     if list(building.get('footprint', [])) != list(contract['footprint']):
         report.error(scope, '%s footprint %s differs from the ladder contract %s (declare a contract_delta)' % (source, building.get('footprint'), contract['footprint']))
+    if building.get('port_areas', []) != contract.get('port_areas', []):
+        report.error(scope, source + ' connector areas differ from the ladder contract (declare contract_delta.port_areas)')
     expected = {port['id']: port for port in contract['ports']}
     actual = {port['id']: port for port in building.get('ports', [])}
     for pid in sorted(set(actual) - set(expected)):
@@ -256,6 +264,8 @@ def check_ladders(report, ladders, specs, catalog, tokens, only=None):
         if 'footprint' not in contract or 'ports' not in contract:
             report.error(scope, 'contract needs footprint and ports')
             continue
+        for problem in asset_contract.port_problems(contract, tokens.data):
+            report.error(scope, problem)
         for port in contract['ports']:
             check_port(report, scope, port, contract['footprint'], tokens)
         previous = None
@@ -313,7 +323,7 @@ def check_catalog_matches_specs(report, specs, catalog, only=None):
         building = catalog.get(building_id)
         if building is None or (only is not None and building_id not in only):
             continue
-        compare_contract(report, building_id, {'footprint': spec['footprint'], 'ports': spec['ports']}, building, 'catalog')
+        compare_contract(report, building_id, {'footprint': spec['footprint'], 'ports': spec['ports'], 'port_areas': spec.get('port_areas', [])}, building, 'catalog')
 
 
 # -------------------------------------------------------------------- migration
@@ -353,6 +363,20 @@ def fix(project, tokens):
     return changed
 
 
+def check_authoritative_briefs(report,project,specs,only=None):
+    for path in Path(project,'docs/asset-workflow/batches/modules-2/briefs').glob('*.json'):
+        for brief in json.loads(path.read_text()).get('modules',[]):
+            asset_id=brief['id']
+            if asset_id not in specs or (only is not None and asset_id not in only): continue
+            spec=specs[asset_id]
+            for key in ('footprint','height_max','ports','port_areas','kind','industry','tech_level','slot_form'):
+                default=[] if key in ('ports','port_areas') else None
+                if spec.get(key,default)!=brief.get(key,default): report.error(asset_id,'candidate '+key+' differs from authoritative '+path.name+'; regenerate the scoped packet')
+            if set(spec.get('moving_groups',[]))!={group['name'] for group in brief.get('moving_groups',[])}:
+                report.error(asset_id,'moving_groups differ from authoritative brief')
+            if 'motion' not in spec: report.error(asset_id,'batch 2 needs an explicit static/articulated/animated motion declaration')
+
+
 # -------------------------------------------------------------------- entry points
 def validate(project=PROJECT, only=None):
     """Report for the whole project, or for the candidates in `only` with their families and ladders."""
@@ -378,6 +402,7 @@ def validate(project=PROJECT, only=None):
             check_family(report, path, family, tokens, project, ladder_ids, only, registered)
     check_ladders(report, ladders, specs, catalog, tokens, only)
     check_catalog_matches_specs(report, specs, catalog, only)
+    check_authoritative_briefs(report,project,specs,only)
     return report
 
 

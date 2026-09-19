@@ -23,6 +23,8 @@ condenser · G2 · TL4 · chemistry · module · footprint 3×3, up to 6.8 m
 | `gas_out` | [2, 1] | east | out | gas | 0.45 m | ['coal_gas', 'nitrogen', 'hydrogen'] |
 | `condensate_out` | [0, 0] | north | out | liquid | 0.65 m | ['tar', 'ammonia_liquor', 'light_oil'] |
 
+**Slot form.** A 2.4 m section with a full-height cooling jacket in two half-shells, bellows-jointed jacket nozzles low on the west face and high on the east so the coolant runs counter to the vapour, a lagged band across the top third, a 0.25 m condensate seal-leg pipe running down the outside of the sections below it to the chassis base, a sight glass beside the manway and a frost-white patch on the jacket when the refrigeration is running.
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Plinth, bund and saddles | carries the shell and the skid, lets the shell expand, and keeps any oil or tar spill inside the module | concrete slab 5.6 x 5.6 x 0.3 m with a 0.15 m kerb around the south half, a fall to a grated sump at the south-west corner that is baled out by hand into the condensate pot, and two plate saddles 1.5 m tall and 1.4 m wide on the slab, the west one bolted through and the east one on a slotted bearing plate with a greased wear strip | concrete, iron | whole footprint less a 0.2 m margin; saddles under the shell at 1.0 m and 3.6 m from its west end, 0.3-1.8 m |
@@ -79,6 +81,15 @@ separator · G1 · TL2 · metallurgy · module · footprint 4×3, up to 4.6 m
 | `feed_in` | [1, 0] | north | in | bulk | 0.8 m | ['hematite', 'coal', 'sand'] |
 | `water_in` | [0, 1] | west | in | liquid | 0.65 m | ['water'] |
 | `black_water_out` | [0, 2] | south | out | liquid | 0.65 m | ['black_water'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `product_area.concentrate_out` | [3, 1] | east | out | bulk | row 0, column 0 | 0.8 m | ['hematite', 'coal', 'tin'] |
+| `product_area.tailings_out` | [3, 1] | east | out | bulk | row 0, column 1 | 0.8 m | ['spoil'] |
+
+**Slot form.** A 2.4 m section with a conical hutch bottom, a bolted draw valve and a short chute stub on the outside, one punched-plate sieve deck showing through a hinged inspection door on the east face, a swan-neck hutch-water pipe clipped down the outside to the chassis base and a plain lever beam parked against the section, which is the cue that this rung is worked by hand.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -138,6 +149,15 @@ separator · G2 · TL3 · metallurgy · module · footprint 4×3, up to 6.6 m
 | `water_in` | [0, 1] | west | in | liquid | 0.65 m | ['water'] |
 | `black_water_out` | [0, 2] | south | out | liquid | 0.65 m | ['black_water'] |
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `product_area.concentrate_out` | [3, 1] | east | out | bulk | row 0, column 0 | 0.8 m | ['hematite', 'coal', 'tin'] |
+| `product_area.tailings_out` | [3, 1] | east | out | bulk | row 0, column 1 | 0.8 m | ['spoil'] |
+
+**Slot form.** A 2.4 m section with a conical hutch bottom and a float gate showing on the south face, a bolted air-chamber blister running up the north side of the section to a small rotary valve and vent stub at the flange, one hinged deck inspection door facing east and a black cable on cleats down the outside to the chassis base.
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Plinth, sumps and slime cone | carries the jig body and both elevator boots, collects the wash-down, and drops the coarsest slime out of it before the water leaves | concrete raft 7.6 x 5.6 x 0.35 m with two recessed sumps 0.8 x 0.8 x 0.5 m, a 0.15 m kerb on the south and west edges and a fall to the south-west; a 0.9 m diameter steel cone 1.8 m deep on three legs set in a pit at the south-west corner with its rim below sump level, a tangential inlet, an overflow launder around the rim at 1.5 m and a sludge valve whose draw is barrowed to the refuse elevator boot, so both sumps drain to it by gravity and nothing has to be pumped out of a recess | concrete, iron | whole footprint less a 0.2 m margin; cone in the south-west pit, rim at 1.5 m, sump inverts falling to it |
@@ -194,6 +214,15 @@ separator · G3 · TL4 · metallurgy · module · footprint 4×3, up to 8.4 m
 | `feed_in` | [1, 0] | north | in | bulk | 0.8 m | ['hematite', 'coal', 'sand'] |
 | `water_in` | [0, 1] | west | in | liquid | 0.65 m | ['water'] |
 | `black_water_out` | [0, 2] | south | out | liquid | 0.65 m | ['black_water'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `product_area.concentrate_out` | [3, 1] | east | out | bulk | row 0, column 0 | 0.8 m | ['hematite', 'coal', 'tin'] |
+| `product_area.tailings_out` | [3, 1] | east | out | bulk | row 0, column 1 | 0.8 m | ['spoil'] |
+
+**Slot form.** A 2.4 m section with a lined cyclone lying against its outside on a bracket, its involute inlet box facing the stair landing and its apex spigot feeding a drain pan below, a magnetite hopper blister with a bag grid beside the manway, two medium pipes with colour bands running down the outside to the chassis base and a small manometer density column mounted at the landing rail.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -252,6 +281,15 @@ separator · G4 · TL5 · metallurgy · module · footprint 4×3, up to 9.6 m
 | `feed_in` | [1, 0] | north | in | bulk | 0.8 m | ['hematite', 'coal', 'sand'] |
 | `water_in` | [0, 1] | west | in | liquid | 0.65 m | ['water'] |
 | `tailings_out` | [3, 1] | east | out | bulk | 0.8 m | ['spoil'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `liquid_out_area.concentrate_slurry_out` | [0, 2] | south | out | liquid | row 0, column 0 | 0.65 m | ['hematite', 'coal', 'tin'] |
+| `liquid_out_area.black_water_out` | [0, 2] | south | out | liquid | row 0, column 1 | 0.65 m | ['black_water'] |
+
+**Slot form.** A 2.4 m stainless section with a glass level window and a froth lip launder wrapped round the outside just under the top flange, a light grey drive pedestal on the section lid with a teal strip at its base, a dart-valve actuator and position scale on the east face, and a small reagent injection quill with a sight tube beside the manway.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -312,6 +350,8 @@ liquid_filter · G1 · TL2 · chemistry · module · footprint 3×3, up to 4.2 m
 | `filtrate_out` | [2, 1] | east | out | liquid | 0.65 m | ['water', 'acid'] |
 | `cake_out` | [1, 2] | south | out | bulk | 0.8 m | ['spoil', 'new:filter_cake'] |
 
+**Slot form.** A 2.4 m section packed as a downflow sand bed: a coarse gravel band and a sand band showing through two small sight glasses one above the other, a hinged media hatch at the top flange for recharging by hand, a perforated underdrain plate visible through the manway and a plain drain cock with a sight funnel on the east face.
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Base slab and drain channel | carries the tank and piers and takes every drip to the cake bay rather than into the ground | concrete slab 5.6 x 5.6 x 0.25 m falling 1 in 80 to the south with a 0.1 m kerb and an open channel along the south edge | concrete | whole footprint less a 0.2 m margin |
@@ -365,6 +405,8 @@ liquid_filter · G2 · TL3 · chemistry · module · footprint 3×3, up to 5.4 m
 | `slurry_in` | [0, 1] | west | in | liquid | 0.65 m | ['black_water', 'sour_water', 'water'] |
 | `filtrate_out` | [2, 1] | east | out | liquid | 0.65 m | ['water', 'acid'] |
 | `cake_out` | [1, 2] | south | out | bulk | 0.8 m | ['spoil', 'new:filter_cake'] |
+
+**Slot form.** A 2.4 m section carrying a short horizontal press pack on brackets against its outside, the ribbed plate edges and cloth tapes showing between them, a painted head casting facing the stair landing with its closing handwheel at landing height, a row of small sight cocks discharging into a launder that runs down the outside to the chassis base, and a hinged cake table under the pack.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -421,6 +463,8 @@ liquid_filter · G3 · TL4 · chemistry · module · footprint 3×3, up to 7.0 m
 | `filtrate_out` | [2, 1] | east | out | liquid | 0.65 m | ['water', 'acid'] |
 | `cake_out` | [1, 2] | south | out | bulk | 0.8 m | ['spoil', 'new:filter_cake'] |
 
+**Slot form.** A 2.4 m section with a short cloth-covered drum lying in a painted half-trough clamped to its outside, the segmented valve head and its four bridge pipes facing the stair landing, a doctor blade and a small cake chute under the drum feeding a leg down the outside to the chassis base, and a vacuum line with a colour band running up to the section above.
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Plinth and bund | carries the drum standards, the trough and the vacuum stand, and holds a spill | concrete raft 5.6 x 5.6 x 0.35 m with a 0.2 m kerb, machined pads under the two drum standards and a fall to a grated sump at the south-west whose collection is drawn back into the trough by the slurry pump's flushing line | concrete | whole footprint less a 0.15 m margin |
@@ -472,6 +516,15 @@ liquid_filter · G4 · TL5 · chemistry · module · footprint 3×3, up to 8.0 m
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
 | `slurry_in` | [0, 1] | west | in | liquid | 0.65 m | ['black_water', 'sour_water', 'water'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `filtrate_area.filtrate_out` | [2, 1] | east | out | liquid | row 0, column 0 | 0.65 m | ['water', 'ultrapure_water', 'acid'] |
+| `filtrate_area.brine_out` | [2, 1] | east | out | liquid | row 0, column 1 | 0.65 m | ['new:brine', 'industrial_salt', 'acid'] |
+
+**Slot form.** A 2.4 m stainless section with three short membrane vessels clamped horizontally around its outside, their swing-bolt caps facing the stair landing with pull space in front of them, a small permeate manifold with sample cocks and a conductivity cell at landing height, a brine take-off with a sight tube below it, a teal strip at the base of the manway and a cleaning-return quill beside it.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -528,6 +581,8 @@ particulate_filter · G1 · TL2 · chemistry · module · footprint 3×3, up to 
 | `gas_out` | [2, 1] | east | out | gas | 0.45 m | ['coal_gas'] |
 | `dust_out` | [1, 2] | south | out | bulk | 0.8 m | ['new:fly_ash'] |
 
+**Slot form.** A 2.4 m section with a plain widened belly and two staggered baffle shelves showing through a large hinged inspection door on the west face, a sloping dust shelf feeding a short leg pipe down the outside of the sections below it to the chassis base, wedge fastenings round the door and a U-tube draught gauge on a bracket beside the manway.
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Foundation and brick chamber | the hero: the wide slow volume the grit falls out of, the sloping floor that feeds it to the hopper, and the doors a man rakes it through | concrete raft 5.6 x 5.6 x 0.3 m carrying a brick box 4.6 x 3.4 m outside with 0.35 m walls, a shallow arched crown at 2.2 m, four iron tie rods with cast plate washers on the north and south faces, and a floor sloped 1 in 6 from both ends to a central slot; two wedge-fastened cast-iron doors 0.7 x 0.8 m in iron frames with rope gaskets at 0.9-1.7 m on the south face, with a rack of four long poking bars with ring handles clipped to the brickwork at 1.2 m between them | concrete, brick, iron | whole footprint less a 0.3 m margin, 0-2.2 m; doors south-west and south-east facing the standing platform |
@@ -577,6 +632,8 @@ particulate_filter · G2 · TL3 · chemistry · module · footprint 3×3, up to 
 | `gas_in` | [0, 1] | west | in | gas | 0.45 m | ['coal_gas'] |
 | `gas_out` | [2, 1] | east | out | gas | 0.45 m | ['coal_gas'] |
 | `dust_out` | [1, 2] | south | out | bulk | 0.8 m | ['new:fly_ash'] |
+
+**Slot form.** A 2.4 m section with four small multiclone inlets showing as a ring of rectangular doors, a dust-leg pipe running down the outside of the sections below it to the chassis base, and a draught gauge by the manway.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -629,6 +686,8 @@ particulate_filter · G3 · TL4 · chemistry · module · footprint 3×3, up to 
 | `gas_in` | [0, 1] | west | in | gas | 0.45 m | ['coal_gas'] |
 | `gas_out` | [2, 1] | east | out | gas | 0.45 m | ['coal_gas'] |
 | `dust_out` | [1, 2] | south | out | bulk | 0.8 m | ['new:fly_ash'] |
+
+**Slot form.** A 2.4 m section with a ring of short filter bags hanging from a tube sheet visible through a hinged media hatch on the west face, a snap-band clamp row just under the top flange, a small shaker crank and its guard on the section lid, a dust leg with a rotary airlock running down the outside to the chassis base and a differential gauge beside the manway.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -683,6 +742,8 @@ particulate_filter · G4 · TL5 · chemistry · module · footprint 3×3, up to 
 | `gas_in` | [0, 1] | west | in | gas | 0.45 m | ['coal_gas'] |
 | `gas_out` | [2, 1] | east | out | gas | 0.45 m | ['coal_gas'] |
 | `dust_out` | [1, 2] | south | out | bulk | 0.8 m | ['new:fly_ash'] |
+
+**Slot form.** A 2.4 m stainless section with two short collecting-plate banks visible through a gas-tight glazed door on the west face, a small transformer-rectifier tank clamped to the outside with its glass bushing entering the section just under the top flange, a rapper head and yellow hazard edging beside the manway, and a heated dust leg with a rotary airlock running down the outside to the chassis base.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|

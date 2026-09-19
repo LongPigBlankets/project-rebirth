@@ -74,6 +74,13 @@ additive_works · G2 · TL4 · manufacturing · module · footprint 4×3, up to 
 | `feedstock_in` | [0, 1] | west | in | palletized | 0.8 m | ['wire', 'sheet'] |
 | `parts_out` | [3, 1] | east | out | palletized | 0.8 m | ['parts', 'moving_parts'] |
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `gas_area.shield_argon` | [2, 0] | north | in | gas | row 0, column 0 | 0.65 m | ['new:argon'] |
+| `gas_area.shield_carbon_dioxide` | [2, 0] | north | in | gas | row 0, column 1 | 0.65 m | ['carbon_dioxide'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Plinth and machine rails | carries the column carriage and holds the turning bed rigid against arc forces | concrete slab 7.6 x 5.6 x 0.35 m with two 3.0 m ground rails set 1.2 m apart and four grouted anchor blocks under the roller bed | concrete, iron | whole footprint less a 0.2 m margin; rails run east-west along the north third |
@@ -127,6 +134,13 @@ additive_works · G3 · TL5 · manufacturing · module · footprint 4×3, up to 
 | `feedstock_in` | [0, 1] | west | in | palletized | 0.8 m | ['new:metal_powder'] |
 | `parts_out` | [3, 1] | east | out | palletized | 0.8 m | ['parts', 'moving_parts'] |
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `gas_area.shield_argon` | [2, 0] | north | in | gas | row 0, column 0 | 0.65 m | ['new:argon'] |
+| `gas_area.purge_nitrogen` | [2, 0] | north | in | gas | row 0, column 1 | 0.65 m | ['nitrogen'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Machine floor and service trench | a flat, clean, level floor for a machine that will not tolerate vibration, with services run below instead of overhead | power-floated concrete slab 7.6 x 5.6 x 0.35 m with a 0.5 m chequer-covered trench running north-south under the machine and three levelling pads | concrete, stainless | whole footprint less a 0.2 m margin, top at 0.35 m |
@@ -179,6 +193,13 @@ additive_works · G4 · TL5 · manufacturing · module · footprint 4×3, up to 
 |---|---|---|---|---|---|---|
 | `feedstock_in` | [0, 1] | west | in | palletized | 0.8 m | ['new:metal_powder'] |
 | `parts_out` | [3, 1] | east | out | palletized | 0.8 m | ['parts', 'moving_parts'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `gas_area.backfill_argon` | [2, 0] | north | in | gas | row 0, column 0 | 0.65 m | ['new:argon'] |
+| `gas_area.cooling_helium` | [2, 0] | north | in | gas | row 0, column 1 | 0.65 m | ['new:helium'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -235,6 +256,13 @@ surface_treatment · G1 · TL2 · manufacturing · module · footprint 5×3, up 
 | `spent_out` | [4, 0] | north | out | liquid | 0.65 m | ['new:spent_liquor'] |
 | `fume_out` | [2, 0] | north | out | exhaust | 3.2 m | ['new:acid_fume'] |
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `liquor_area.acid_in` | [1, 2] | south | in | liquid | row 0, column 0 | 0.65 m | ['acid'] |
+| `liquor_area.water_in` | [1, 2] | south | in | liquid | row 0, column 1 | 0.65 m | ['water'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Vat floor and acid gutter | carries the vats and takes every drip and splash to the sump instead of into the ground | acid-resisting brick paving 9.6 x 5.6 m on a concrete raft 0.25 m, a 0.25 m half-round channel round the vat range falling east and then north along the east end of the paving to a sump pit in the north-east corner, a 0.15 m kerb at the edges | brick, concrete | whole footprint less a 0.2 m margin, paving top at 0.25 m |
@@ -289,6 +317,14 @@ surface_treatment · G2 · TL3 · manufacturing · module · footprint 5×3, up 
 | `parts_out` | [4, 1] | east | out | palletized | 0.8 m | ['parts', 'iron_parts', 'steel_parts', 'sheet', 'fastener'] |
 | `spent_out` | [4, 0] | north | out | liquid | 0.65 m | ['new:spent_liquor'] |
 | `fume_out` | [2, 0] | north | out | exhaust | 3.2 m | ['new:acid_fume'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `liquor_area.acid_in` | [1, 2] | south | in | liquid | row 0, column 0 | 0.65 m | ['acid'] |
+| `liquor_area.salts_in` | [1, 2] | south | in | liquid | row 0, column 1 | 0.65 m | ['mineral_salts'] |
+| `liquor_area.water_in` | [1, 2] | south | in | liquid | row 0, column 2 | 0.65 m | ['water'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -346,6 +382,15 @@ surface_treatment · G3 · TL4 · manufacturing · module · footprint 5×3, up 
 | `spent_out` | [4, 0] | north | out | liquid | 0.65 m | ['new:spent_liquor'] |
 | `fume_out` | [2, 0] | north | out | exhaust | 3.2 m | ['new:acid_fume'] |
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `liquor_area.acid_in` | [1, 2] | south | in | liquid | row 0, column 0 | 0.65 m | ['acid'] |
+| `liquor_area.alkali_in` | [1, 2] | south | in | liquid | row 0, column 1 | 0.65 m | ['alkali'] |
+| `liquor_area.dye_in` | [1, 2] | south | in | liquid | row 0, column 2 | 0.65 m | ['pigment'] |
+| `liquor_area.water_in` | [1, 2] | south | in | liquid | row 1, column 0 | 1.25 m | ['water'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Bunded tank plinth and gutter | carries the line and contains the whole volume of the largest bath if one lets go | concrete plinth 6.9 x 2.2 x 0.5 m with a chemical-resistant topping, a 0.25 m upstand bund, a 0.3 m channel on both long sides falling east and then north round the plinth end to the sump, and an open-grid walkway 0.9 m wide on the south side | concrete, stainless | centre line, x 1.7-8.6 m and y 1.9-4.1 m, top at 0.5 m |
@@ -402,6 +447,15 @@ surface_treatment · G4 · TL5 · manufacturing · module · footprint 5×3, up 
 | `parts_out` | [4, 1] | east | out | palletized | 0.8 m | ['parts', 'tool', 'moving_parts', 'optics'] |
 | `spent_out` | [4, 0] | north | out | liquid | 0.65 m | ['new:spent_liquor'] |
 | `fume_out` | [2, 0] | north | out | exhaust | 3.2 m | ['new:solvent_fume'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `liquor_area.alkali_in` | [1, 2] | south | in | liquid | row 0, column 0 | 0.65 m | ['alkali'] |
+| `liquor_area.solvent_in` | [1, 2] | south | in | liquid | row 0, column 1 | 0.65 m | ['solvent'] |
+| `liquor_area.water_in` | [1, 2] | south | in | liquid | row 0, column 2 | 0.65 m | ['water'] |
+| `liquor_area.ultrapure_water_in` | [1, 2] | south | in | liquid | row 1, column 0 | 1.25 m | ['ultrapure_water'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|

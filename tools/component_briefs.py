@@ -4,6 +4,7 @@
     tools/component_briefs.py context     write docs/asset-workflow/batches/modules-2/context.json from the catalogs
     tools/component_briefs.py validate    check every briefs/*.json against the rules the build tooling enforces later
     tools/component_briefs.py render      write briefs/<family>.md and INDEX.md for reading
+    tools/component_briefs.py packet ID   emit authoritative, scoped JSON for one asset to stdout
 
 A brief fixes what a module is made of before any geometry exists: role, the real machine it copies, the
 contract (footprint, ports), the hero, every component with its material and place, the fluid and solid paths,
@@ -11,6 +12,9 @@ where the paint and the accents go, what moves, and how the rung differs from th
 the ones that would otherwise fail much later in validate_specs.py, the kit or the coverage pass.
 """
 import json, re, sys
+import hashlib
+from asset_provenance import value_hash
+import asset_contract
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -46,8 +50,8 @@ def build_context():
         "materials": materials,
         "industries": {k: {"paint_color": v["paint_color"], "hue": v["hue"]} for k, v in t["industries"].items()},
         "tech_levels": {k: {"era": v["era"], "required_accents": v["required_accents"], "paint_share": v["paint_share"], "accent_share": v["accent_share"]} for k, v in t["tech_levels"].items()},
-        "installed_contracts": {r["id"]: {"name": r["name"], "footprint": r["footprint"], "ports": r.get("ports", [])} for r in rows if r.get("ports")},
-        "installed_without_ports": sorted(r["id"] for r in rows if not r.get("ports")),
+        "installed_contracts": {r["id"]: {"name": r["name"], "footprint": r["footprint"], "ports": r.get("ports", []), "port_areas": r.get("port_areas", [])} for r in rows if r.get("ports") or r.get("port_areas")},
+        "installed_without_ports": sorted(r["id"] for r in rows if not r.get("ports") and not r.get("port_areas")),
         "ladders": {l["id"]: {"name": l["name"], "industry": l["industry"], "contract": l["contract"], "rungs": [{"grade": g["grade"], "building": g["building"], "tech_level": g["tech_level"], "type_name": g.get("type_name", "")} for g in l["rungs"]]} for l in ladders},
         "goods": {g["id"]: g.get("name", g["id"]) for g in goods},
     }
@@ -257,7 +261,7 @@ def orphan_ports(briefs, ctx):
                 record(source, port["transport_class"], port.get("height"), port.get("kind"))
     # A connection inside an area is a real source or consumer too: its height is the area's stub row, not a tier,
     # so it answers the class alone. Without this the check invents orphans as groups convert to areas.
-    for brief in briefs:
+    for brief in list(briefs)+[dict(row,id=key+" (installed)") for key,row in ctx["installed_contracts"].items()]:
         for area in brief.get("port_areas", []):
             for c in area.get("connections", []):
                 if isinstance(c, dict) and "transport_class" in c:
@@ -297,11 +301,11 @@ def render(briefs):
     by_family = {}
     for brief in briefs:
         by_family.setdefault(brief["_file"], []).append(brief)
-    index = ["# Component briefs: index", "", "| Module | Ladder | G | TL | Industry | Footprint | Ports | Components | File |", "|---|---|---|---|---|---|---|---|---|"]
+    index = ["# Component briefs: index", "", "| Module | Ladder | G | TL | Industry | Footprint | Single ports | Areas | Connections total | Components | File |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for name, group in by_family.items():
         lines = ["# Component briefs: " + name.replace(".json", ""), "", "Rendered from `%s` by `tools/component_briefs.py render`. Edit the JSON, not this file." % name, ""]
         for b in group:
-            index.append("| %s | %s | %s | %s | %s | %s | %d | %d | [%s](briefs/%s) |" % (b["name"], b["ladder"] or "-", b["grade"], b["tech_level"], b["industry"], "×".join(map(str, b["footprint"])), len(b["ports"]), len(b["components"]), name.replace(".json", ".md"), name.replace(".json", ".md")))
+            index.append("| %s | %s | %s | %s | %s | %s | %d | %d | %d | %d | [%s](briefs/%s) |" % (b["name"], b["ladder"] or "-", b["grade"], b["tech_level"], b["industry"], "×".join(map(str, b["footprint"])), len(b["ports"]), len(b.get("port_areas",[])), len(b["ports"])+sum(len(a["connections"]) for a in b.get("port_areas",[])), len(b["components"]), name.replace(".json", ".md"), name.replace(".json", ".md")))
             lines += ["## %s (`%s`)" % (b["name"], b["id"]), "",
                       "%s · G%s · TL%s · %s · %s · footprint %s, up to %s m" % (b["ladder"] or "no ladder", b["grade"], b["tech_level"], b["industry"], b["kind"], "×".join(map(str, b["footprint"])), b["height_max"]), "",
                       "**Role.** " + b["role"], "", "**Real machine.** " + b["real_world"], "", "**Why it is better than the rung below.** " + b["efficiency_story"], "",
@@ -309,6 +313,17 @@ def render(briefs):
             if b["ports"]:
                 lines += ["| Port | Tile | Edge | Kind | Class | Height | Carries |", "|---|---|---|---|---|---|---|"]
                 lines += ["| `%s` | %s | %s | %s | %s | %s m | %s |" % (p["id"], p["offset"], p["direction"], p["kind"], p["transport_class"], p["height"], p["carries"]) for p in b["ports"]] + [""]
+            if b.get("port_areas"):
+                lines += ["**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.", "",
+                          "| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |",
+                          "|---|---|---|---|---|---|---|---|"]
+                for p in asset_contract.ports(b, tokens()):
+                    if not p.get("area_id"): continue
+                    lines.append("| `%s.%s` | %s | %s | %s | %s | row %s, column %s | %s m | %s |" %
+                                 (p["area_id"],p["connection_id"],p["offset"],p["direction"],p["kind"],p["transport_class"],p["row"],p["column"],p["height"],p.get("carries",[])))
+                lines += [""]
+            if b.get("slot_form"):
+                lines += ["**Slot form.** " + b["slot_form"], ""]
             lines += ["| Component | Function | Form | Materials | Place |", "|---|---|---|---|---|"]
             lines += ["| %s | %s | %s | %s | %s |" % (c["name"], c["function"], c["form"], ", ".join(c["materials"]), c["place"]) for c in b["components"]] + [""]
             lines += ["**Paths.**"] + ["- " + (c if isinstance(c, str) else c.get("path", json.dumps(c))) for c in b["circuits"]] + [""]
@@ -323,6 +338,27 @@ def render(briefs):
     (BATCH / "INDEX.md").write_text("\n".join(index) + "\n")
 
 
+def packet(asset_id, briefs, ctx):
+    matches=[b for b in briefs if b['id']==asset_id]
+    if len(matches)!=1: raise ValueError('Expected one authoritative brief for '+asset_id)
+    b=matches[0]; brief={k:v for k,v in b.items() if k!='_file'}
+    path=BATCH/'briefs'/b['_file']
+    ports=asset_contract.ports(brief,tokens())
+    materials={m for c in brief['components'] for m in c['materials']}
+    goods=set(brief['capital_components']) | {g for p in ports for g in p.get('carries',[])}
+    ladder=ctx['ladders'].get(brief['ladder'])
+    return {'schema':1,'asset_id':asset_id,'authority':'brief is copied without rewriting; prose is not the build spec',
+            'source':{'file':path.relative_to(PROJECT).as_posix(),'file_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'brief_sha256':value_hash(brief),
+                      'tokens_sha256':hashlib.sha256((PROJECT/'data/catalog/style_tokens.json').read_bytes()).hexdigest()},
+            'brief':brief,'derived_endpoints':ports,
+            'context':{'tile_m':ctx['tile_m'],'materials':{k:ctx['materials'][k] for k in materials},
+                       'tech_level':ctx['tech_levels'][str(brief['tech_level'])],'industry':ctx['industries'][brief['industry']],
+                       'port_classes':{p['transport_class']:ctx['port_classes'][p['transport_class']] for p in ports},
+                       'port_areas':{a['area']:ctx['port_areas'][a['area']] for a in brief.get('port_areas',[])},
+                       'goods':{g:ctx['goods'].get(g,g) for g in goods},'ladder':ladder,
+                       'siblings':[{k:s[k] for k in ('id','grade','tech_level','hero','differs_from_previous')} for s in briefs if brief['ladder'] and s['ladder']==brief['ladder']]}}
+
+
 def main(argv):
     command = argv[1] if len(argv) > 1 else "validate"
     if command == "context":
@@ -334,6 +370,10 @@ def main(argv):
         return 0
     ctx = build_context()
     briefs, broken = load_briefs()
+    if command == "packet":
+        if len(argv)!=3: raise ValueError("Usage: component_briefs.py packet ASSET_ID > packet.json")
+        print(json.dumps(packet(argv[2],briefs,ctx),separators=(",",":")))
+        return 0
     if command == "render":
         render(briefs)
         print("rendered", len(briefs), "briefs")

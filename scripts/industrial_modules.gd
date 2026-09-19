@@ -1,13 +1,16 @@
 extends RefCounted
 ## Value-only industrial network. Geometry is rebuilt only when placement changes.
+const Contract=preload("res://scripts/asset_contract.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const DIRECTIONS={"north":Vector2i.UP,"east":Vector2i.RIGHT,"south":Vector2i.DOWN,"west":Vector2i.LEFT}
 var dirty:=true
 var links: Dictionary={}
 var flowing_water:Dictionary={} # Rebuilt with topology, not every simulation minute.
 static func is_module(b) -> bool: return b!=null and Definitions.BUILDING_TYPES.get(b.kind,{}).get("module",false)
-static func is_connectable(b) -> bool: return is_module(b) or (b!=null and b.kind in ["furnace","boiler"])
+static func is_connectable(b) -> bool: return b!=null and (is_module(b) or not Contract.ports(Definitions.BUILDING_TYPES.get(b.kind,{})).is_empty())
 static func ports_match(p: Dictionary,q: Dictionary) -> bool:
+	# Banked stubs require an individually routed connection; touching a neighbour cannot join the bank.
+	if p.get("connection_mode")=="routed" or q.get("connection_mode")=="routed": return false
 	if p.get("owner_kind")=="furnace" and q.get("owner_kind")!="rudimentary_ventilation": return false
 	if q.get("owner_kind")=="furnace" and p.get("owner_kind")!="rudimentary_ventilation": return false
 	# Exhaust towers attach exclusively to ventilation, not directly to machines.
@@ -73,9 +76,13 @@ static func ports(b) -> Array:
 	var base_size:Vector2i=DataSchema.vector2i_value(type.footprint)
 	var compact:bool=b.kind=="furnace" and b.furnace_layout==1
 	if compact: base_size=Vector2i(3,3)
-	for p in type.ports:
+	for p in Contract.ports(type):
 		var offset:Vector2i=Vector2i(2,1) if compact else DataSchema.vector2i_value(p.offset)
-		result.append({"id":p.id,"cell":b.tile+rotate(offset,b.quarter_turns,base_size),"direction":rotate(DIRECTIONS[p.direction],b.quarter_turns),"kind":p.kind,"transport":p.transport_class,"height":float(p.height),"owner_kind":b.kind})
+		var endpoint:Dictionary=p.duplicate(true)
+		endpoint.merge({"id":p.id,"cell":b.tile+rotate(offset,b.quarter_turns,base_size),"direction":rotate(DIRECTIONS[p.direction],b.quarter_turns),"kind":p.kind,"transport":p.transport_class,"height":float(p.height),"owner_kind":b.kind},true)
+		var direction:Vector2i=endpoint.direction
+		endpoint["position"]=Definitions.tile_center(endpoint.cell)+Vector3(direction.x,float(p.height),direction.y)+Vector3(-direction.y,0,direction.x)*float(p.get("lateral_m",0))
+		result.append(endpoint)
 	return result
 static func outlet(b, id: String) -> Vector2i:
 	for p in ports(b):

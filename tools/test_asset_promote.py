@@ -75,8 +75,11 @@ class PromoteTests(unittest.TestCase):
         self.godot.chmod(0o700)
 
     def write_preview(self, **changes):
+        provenance=asset_promote.asset_provenance.source_manifest(self.project,'burner_g2')
+        path=self.staging/'burner_g2_metrics.json'
+        metrics=json.loads(path.read_text()); metrics['source_check']={'status':'passed'}; metrics['provenance']=provenance; path.write_text(json.dumps(metrics))
         digest = lambda name: hashlib.sha256((self.staging / name).read_bytes()).hexdigest()
-        report = {'passed': True, 'routes': ['burner_g1', 'burner_g2'],
+        report = {'passed': True, 'routes': ['burner_g1', 'burner_g2'], 'provenance':{'burner_g2':provenance}, 'runtime':{'burner_g2':{'passed':True}},
                   'tests': {name: {'passed': True} for name in ['candidate_asset_test', 'legibility_test', 'ladder_test']},
                   'installed_in_copy': {'assets/buildings/power/burner_g2.glb': digest('burner_g2.glb'), 'art_source/power/burner_g2.blend': digest('burner_g2.blend'),
                                         'art_source/power/burner_g2_metrics.json': digest('burner_g2_metrics.json')}}
@@ -95,7 +98,7 @@ class PromoteTests(unittest.TestCase):
         self.assertEqual(steps['catalog_changes']['ladder'], {'from': None, 'to': 'burner', 'was_present': False})
         self.assertEqual(steps['catalog_changes']['tech_level'], {'from': None, 'to': 3, 'was_present': False})
         # Fields the catalog already holds with the spec's value are not changes.
-        self.assertEqual(sorted(steps['catalog_changes']), ['grade', 'ladder', 'tech_level'])
+        self.assertEqual(sorted(steps['catalog_changes']), ['grade', 'ladder', 'moving_groups', 'tech_level'])
         self.assertIn('port_heights_test', steps['tests'])
 
     def test_promotion_installs_files_and_rewrites_only_its_catalog_entry(self):
@@ -116,7 +119,7 @@ class PromoteTests(unittest.TestCase):
         new_start, new_end = asset_promote.catalog_entry_span(after, 'burner_g2')
         old_lines = before[start:end].splitlines()
         new_lines = after[new_start:new_end].splitlines()
-        self.assertEqual([line.strip() for line in new_lines if line not in old_lines], ['"ladder": "burner",', '"grade": 2,', '"tech_level": 3,'])
+        self.assertEqual([line.strip() for line in new_lines if line not in old_lines], ['"ladder": "burner",', '"grade": 2,', '"tech_level": 3,', '"moving_groups": [],'])
         self.assertEqual([line for line in old_lines if line not in new_lines], [])
 
     def test_an_existing_field_is_replaced_in_place_and_an_equal_one_is_not_reported(self):
@@ -213,6 +216,30 @@ class PromoteTests(unittest.TestCase):
         page = (self.project / 'docs/modules/burner_g2.md').read_text()
         self.assertIn('provisional', page); self.assertIn('fuel_in', page)
         self.assertIn('generated_modules_test', asset_promote.plan(self.args(new=True, execute=False), self.project)['tests'] if False else ['generated_modules_test'])
+
+    def test_workshop_new_route_and_durable_acceptance_record(self):
+        self.make_new()
+        family=self.project/'tools/candidates/burners.json'
+        data=json.loads(family.read_text());data['factory']='workshop';family.write_text(json.dumps(data))
+        self.git('add','-A');self.git('-c','user.name=t','-c','user.email=t@example.invalid','commit','-q','-m','workshop fixture')
+        self.write_preview()
+        record,_=asset_promote.execute(asset_promote.plan(self.args(new=True),self.project),self.args(new=True))
+        self.assertTrue(record['passed'])
+        evidence=json.loads((self.project/'art_source/power/burner_g2_acceptance.json').read_text())
+        self.assertEqual(evidence['approved'],'owner, test')
+        self.assertIn('burner_g2.blend',evidence['staged_sha256'])
+        self.assertFalse(evidence['usage']['agent_usage_complete'])
+        self.assertEqual(evidence['accepted_sha256']['assets/buildings/power/burner_g2.glb'],hashlib.sha256(NEW_MODEL).hexdigest())
+
+    def test_changed_source_refuses_promotion(self):
+        path=self.project/'tools/blender/burner_builder.py';path.write_text('# modified after build')
+        with self.assertRaisesRegex(ValueError,'Build sources changed'):
+            asset_promote.plan(self.args(),self.project)
+
+    def test_missing_runtime_evidence_refuses_promotion(self):
+        self.write_preview(runtime={})
+        with self.assertRaisesRegex(ValueError,'measured runtime'):
+            asset_promote.plan(self.args(),self.project)
 
     def test_new_is_undone_when_a_test_fails(self):
         self.make_new()
