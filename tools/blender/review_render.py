@@ -224,8 +224,10 @@ def coverage():
     first = Path(args.glb[0])
     candidate = args.spec or first.stem
     family, spec = find_spec(candidate)
-    # Display-space ID colours on a 0 / 128 / 255 grid survive the PNG round trip exactly.
-    grid = [(r, g, b) for r in (0, 128, 255) for g in (0, 128, 255) for b in (0, 128, 255)][1:]
+    # Display-space ID colours on an exact 8-bit grid survive the PNG round trip. Four levels give 63 usable
+    # colours; three gave 26, which the token library filled exactly, so one more class used to crash here.
+    levels = (0, 85, 170, 255)
+    grid = [(r, g, b) for r in levels for g in levels for b in levels][1:]
     classes = {}
     flat = {}
     for ob in bpy.data.objects:
@@ -236,6 +238,8 @@ def coverage():
                 continue
             name = coverage_class(slot.material.name)
             if name not in classes:
+                if len(classes) >= len(grid):
+                    raise SystemExit('COVERAGE_PROBLEM more colour classes than the ID grid holds (%d); widen the grid.' % len(grid))
                 classes[name] = grid[len(classes)]
             if name not in flat:
                 m = bpy.data.materials.new('Coverage_' + name)

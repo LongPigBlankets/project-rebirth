@@ -21,8 +21,13 @@ contracts to dock with, the ladder registry, goods), `example-brief.json` (the s
   **chutes** (class `bulk`, or `carbon` for Pure Carbon powder) for loose bulk, the **square refractory throat** for
   `heat`, a **half coupling** for `mechanical`. **Electricity is never a visible connection**: no electricity ports,
   no cables to the edge; machines that need power simply have it.
-- **Heat is one ungraded good.** Heat ports are 1.05 m. Heat pipes and heat port bands are **orange, never red**.
-  Red is reserved for mechanical transmission and for real red pressure vessels at TL4.
+- **Heat is one ungraded good.** Heat ports are 1.05 m. The heat port band and the Recovery module's header are
+  **orange, never red** (red is reserved for mechanical transmission and real red pressure vessels at TL4). A heat
+  port is **not a player connection**: heat passes between two modules that touch, or through the Process Heat
+  Recovery module's own map-mode interface. Never describe a heat pipe the player routes (see `DECISIONS.md` §1).
+- **A module rotates.** The player presses R, and both the port's tile and its facing rotate with the building, so
+  no port face is fixed and no module is unreachable because its only source "faces the wrong way". What does
+  constrain a layout is tile occupancy: a 3×3 neighbour docked on one port covers three tiles of that edge.
 - Rungs of one ladder keep a **drop-in contract**: same footprint, same ports in the same places. A rung may add a
   port or move one only with a stated reason (`contract_delta`). If the ladder has rungs in `context.json` →
   `ladders`, reuse that contract.

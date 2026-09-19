@@ -13,6 +13,7 @@ capital goods it plainly contains. The briefs are the input of the build flow; n
 | `briefs/<group>.json` | The briefs, grouped so that one builder file can hold a group. Source of truth |
 | `briefs/<group>.md`, [INDEX.md](INDEX.md) | Rendered for reading: `tools/component_briefs.py render`. Do not edit |
 | [WRITER-TASK.md](WRITER-TASK.md) | What a writing agent is given: the shared procedure and the nine groups |
+| [DECISIONS.md](DECISIONS.md) | The owner's rulings after the reviews, and which findings they cancel |
 | [REVIEWER-TASK.md](REVIEWER-TASK.md) | What an adversarial reviewer checks: engineering realism, component-list discipline, the ladder and the owner's rules |
 | `reviews/<group>.md` | The reviews. A brief is not ready for the owner until its group has one with no critical or major findings |
 
