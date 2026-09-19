@@ -1,0 +1,204 @@
+{
+  "asset": "machine_tool_g3",
+  "reviewer": "primary assistant; builder self-review",
+  "method": "Evaluated saved-mesh BVH surface intersections in all LODs. Discrete sampled poses; not continuous swept motion or containment certification.",
+  "checks": [
+    {
+      "lod": "near",
+      "label": "Cylindrical table +/-0.60 m",
+      "members": 16,
+      "targets": 602,
+      "samples": 25,
+      "pairs": 240775,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Surface table +/-0.275 m",
+      "members": 9,
+      "targets": 597,
+      "samples": 23,
+      "pairs": 123556,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Cylindrical wheel rotation",
+      "members": 4,
+      "targets": 616,
+      "samples": 18,
+      "pairs": 44334,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Magnetic drum rotation",
+      "members": 3,
+      "targets": 617,
+      "samples": 18,
+      "pairs": 33282,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Inspection lamp and full cable route",
+      "members": 3,
+      "targets": 197,
+      "samples": 1,
+      "pairs": 591,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Flood nozzles versus machines",
+      "members": 2,
+      "targets": 155,
+      "samples": 1,
+      "pairs": 310,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Solids route versus furniture and outfeed",
+      "members": 6,
+      "targets": 179,
+      "samples": 1,
+      "pairs": 1074,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Cylindrical table +/-0.60 m",
+      "members": 13,
+      "targets": 373,
+      "samples": 25,
+      "pairs": 121200,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Surface table +/-0.275 m",
+      "members": 9,
+      "targets": 375,
+      "samples": 23,
+      "pairs": 77602,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Cylindrical wheel rotation",
+      "members": 4,
+      "targets": 384,
+      "samples": 18,
+      "pairs": 27630,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Magnetic drum rotation",
+      "members": 3,
+      "targets": 385,
+      "samples": 18,
+      "pairs": 20754,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Inspection lamp and full cable route",
+      "members": 3,
+      "targets": 108,
+      "samples": 1,
+      "pairs": 324,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Flood nozzles versus machines",
+      "members": 2,
+      "targets": 88,
+      "samples": 1,
+      "pairs": 176,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Solids route versus furniture and outfeed",
+      "members": 6,
+      "targets": 97,
+      "samples": 1,
+      "pairs": 582,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Cylindrical table +/-0.60 m",
+      "members": 13,
+      "targets": 289,
+      "samples": 25,
+      "pairs": 93900,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Surface table +/-0.275 m",
+      "members": 3,
+      "targets": 299,
+      "samples": 23,
+      "pairs": 20608,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Cylindrical wheel rotation",
+      "members": 2,
+      "targets": 302,
+      "samples": 18,
+      "pairs": 10854,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Magnetic drum rotation",
+      "members": 3,
+      "targets": 301,
+      "samples": 18,
+      "pairs": 16218,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Inspection lamp and full cable route",
+      "members": 2,
+      "targets": 85,
+      "samples": 1,
+      "pairs": 170,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Flood nozzles versus machines",
+      "members": 0,
+      "targets": 73,
+      "samples": 1,
+      "pairs": 0,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Solids route versus furniture and outfeed",
+      "members": 6,
+      "targets": 74,
+      "samples": 1,
+      "pairs": 444,
+      "hits": []
+    }
+  ],
+  "intentional_contacts": [
+    "cylindrical grinding wheel/workpiece",
+    "surface grinding wheel/workpiece",
+    "separator drum/fines against scraper lip",
+    "table sliding ways/bellows",
+    "inspection lamp attachment to bench"
+  ],
+  "motion_scope": "Articulated candidate geometry. Working animation and deforming hoses are not implemented."
+}

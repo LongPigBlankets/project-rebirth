@@ -1,0 +1,24 @@
+{
+  "asset": "machine_tool_g3",
+  "brief": "concepts/brief.json",
+  "reference": "concepts/reference.png",
+  "reference_route": "Existing user-authorized built-in OpenAI generation; no new image call.",
+  "builder": "primary assistant, no subagents",
+  "decisions": {
+    "main_grinder": "2.80 m bed; 1.80 m table with +/-0.60 m travel; centres at X -1.51 and +0.11, Y 1.25, Z 0.62. Wheel diameter 0.50 m at (-0.70,1.25,0.299). Drive housing on east side exposes west wheel face.",
+    "surface_grinder": "Transverse Z-axis wheel spindle, 0.30 m wheel at (1.35,1.22,-0.83); table +/-0.275 m. Workpiece top 1.068 m, wheel underside 1.070 m (2 mm parked clearance).",
+    "filtration": "1.60 x 1.0 m cabinet, top 2.24 m including panel thickness; drum axis (3.30,2.48,-1.60). Sight window and washer have actual frame openings.",
+    "solids": "Dewatering box discharges to supported covered screw sections around the outfeed; geared corner at (4.25,1.85,1.52), then downhill final chute from (2,1.55,1.52) to the fixed swarf fitting. No uphill gravity route.",
+    "mist": "Two local hoses feed a supported 0.40 m main duct; independent stack foot, open cowl to 4.60 m and beacon top 4.982 m.",
+    "electrical": "North cable tray with wheelhead, hydraulic-unit, filtration and pump isolators plus inspection lamp. Four accent assemblies match the scoped prefix contract.",
+    "furniture": "Wheel store north-west; inspection cabinet/bench south of the grinder; washer moved to (2.78,0.65) X/Z to preserve outfeed and sludge-route separation.",
+    "paint": "Upper grinder casings/splash panel, filtration cabinet top band and stack shroud use shared manufacturing orange. Machine bodies remain grey/iron/stainless.",
+    "frozen": "Approved G1 g1-08 and G2 g2-13 are used unchanged; G4 not edited.",
+    "acceptance": "Strict budgets and thresholds unchanged. All-LOD sampled collision audit, in-game preview and runtime measurements; working animation remains unimplemented."
+  },
+  "engineering_references": [
+    "https://atulmachine.com/products/mechanical-cylindrical-grinding-machine-manufacturers/",
+    "https://innovationfilter.com/products/paper-band-coolant-filtration-system"
+  ],
+  "reference_scope": "Mechanism relationships; not claims of a specific 1955-1975 manufacturer replica."
+}

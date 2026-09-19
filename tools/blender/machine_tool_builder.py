@@ -880,166 +880,321 @@ def build_g2(b):
             for uv in ob.data.uv_layers.active.data:uv.uv*=3.0
 
 
-def g3_pad_and_handling(b):
-    box(b,'Pad_concrete',(0,.175,0),(9.60,.35,5.60),concrete,.025)
-    roller_table(b,'StockIn',port_back('stock_in')[0],-2.55,0)
-    roller_table(b,'ProductOut',3.38,port_back('product_out')[0],0)
-    box(b,'Cyl_grinder_grouted_base',(-.55,.43,.62),(3.05,.50,1.16),concrete,.025)
-    box(b,'Surface_grinder_grouted_base',(1.42,.43,-.88),(1.85,.50,1.40),concrete,.025)
-    box(b,'Coolant_channel',(1.25,.38,-1.72),(4.35,.20,.25),stainless,.008)
+# Direct G3: fresh geometry from the scoped precision-grinding brief and OpenAI target.
+# Frozen G1/G2 helpers are reused; no G1/G2 assembly is edited.
+def f_motor(b,name,p,axis='x',r=.13,length=.36):
+    e_turn(b,name,p,axis,[(-length/2,r*.8),(-length*.38,r),(length*.36,r),(length/2,r*.75)],iron)
+    if b.lod=='near':
+        c=Vector(p);u,v=circle_frame(axis);a=AXES[axis]
+        for i in range(8):
+            q=c+(u*math.cos(i*math.tau/8)+v*math.sin(i*math.tau/8))*r
+            shaft(b,name+'_fin',tuple(q-a*length*.3),tuple(q+a*length*.3),.012,iron)
 
 
-def g3_cyl_grinder(b):
-    x,z=-.55,.62
-    box(b,'Hero_Cyl_base',(x,.67,z),(2.86,.52,.90),iron,.055)
-    for xx in (x-1.05,x+1.05):
-        box(b,'Hero_Cyl_isolation_pad',(xx,.39,z),(.48,.10,.72),dark,.012)
-    box(b,'Hero_Cyl_bed',(x,.92,z),(2.80,.20,.80),iron,.045)
-    for zz in (z-.24,z+.24):
-        box(b,'Hero_Cyl_way',(x,1.035,zz),(2.62,.07,.10),iron,.012)
+def f_panel(b,name,p,size,material=stainless):
+    e_box(b,name,p,size,material,.025)
+    x,y,z=p;sx,sy,sz=size
+    if b.lod=='near':
+        for xx in (x-sx*.40,x+sx*.40):
+            for yy in (y-sy*.40,y+sy*.40):b.cyl(name+'_screw',(xx,yy,z+sz*.5+.008),.012,.012,iron,axis='z',n=6)
+
+
+def f_cyl(b):
+    x,z=-.70,.62
+    e_box(b,'Hero_Grout',(x,.475,.28),(3.10,.25,1.30),concrete,.02)
+    for xx in (x-1.08,x+1.08):e_box(b,'Hero_Isolation',(xx,.615,.34),(.45,.03,.90),dark,0)
+    d_profile(b,'Hero_Cast_bed',x-1.40,x+1.40,[(.63,-.26),(.63,1.05),(.76,1.05),(.88,.99),(.96,.88),(.96,.18),(.82,.08),(.82,-.26)],MACHINE)
+    for xx in (x-.86,x+.86):f_panel(b,'Hero_Service_cover',(xx,.765,1.051),(.70,.22,.024),iron)
+    for zz in (z-.115,z+.115):e_box(b,'Hero_Bed_way',(x,.967,zz),(2.80,.03,.075),stainless,0)
+    # Thin table and wide-set centres leave both full +/-0.60 m endpoints clear.
     def table():
-        box(b,'Hero_Grinder_table',(x,1.08,z),(1.80,.14,.38),MACHINE,.025)
-        box(b,'Hero_Headstock',(x-.72,1.31,z),(.42,.46,.48),iron,.055)
-        b.cyl('Hero_Driving_plate',(x-.47,1.31,z),.19,.12,iron,axis='x',n=lod_pick(b,24,16,10))
-        frustum(b,'Hero_Tailstock',(x+.70,1.28,z),(.40,.46),(.26,.30),.42,MACHINE,False)
-        shaft(b,'Hero_Work_between_centres',(x-.42,1.31,z),(x+.50,1.31,z),.075,iron)
-        b.cyl('Hero_Table_dog',(x-.27,1.31,z),.12,.08,iron,axis='x',n=12)
-    moving(b,'GrinderTable',(x,1.00,z),table)
-
-    box(b,'Hero_Wheelhead_slide',(x-.05,1.10,z-.44),(.94,.18,.42),iron,.035)
-    box(b,'Hero_Wheelhead_casing',(x-.05,1.48,z-.53),(.88,.68,.54),blue,.07)
+        e_box(b,'Hero_Grinder_table',(x,.999,z),(1.80,.034,.35),stainless,0)
+        for xx in (x-.81,x+.81):
+            e_box(b,'Hero_Centre_foot',(xx,1.047,z),(.19,.062,.29),MACHINE,.012)
+            e_box(b,'Hero_Centre_pedestal',(xx,1.125,z),(.16,.10,.19),MACHINE,.018)
+            annulus(b,'Hero_Centre_bore',(xx,1.25,z),'x',.043,.095,.18,MACHINE,n=lod_pick(b,22,14,8))
+        shaft(b,'Hero_Head_quill',(x-.93,1.25,z),(x-.68,1.25,z),.036,iron)
+        shaft(b,'Hero_Tail_quill',(x+.68,1.25,z),(x+.94,1.25,z),.036,iron)
+        b.cyl('Hero_Drive_plate',(x-.705,1.25,z),.092,.04,iron,axis='x',n=lod_pick(b,22,14,8))
+        shaft(b,'Hero_Workpiece',(x-.68,1.25,z),(x+.68,1.25,z),.075,stainless)
+        e_box(b,'Hero_Drive_dog',(x-.68,1.307,z),(.022,.035,.055),iron,0)
+        # Dresser is parked on the tailstock side, outside the rotating disc.
+        e_box(b,'Hero_Dresser_foot',(x+.81,1.078,z-.11),(.13,.04,.07),iron,0)
+        shaft(b,'Hero_Diamond_dresser',(x+.81,1.10,z-.11),(x+.81,1.16,z-.11),.015,stainless)
+        for xx in (x-.63,x+.63):e_box(b,'Hero_Travel_dog',(xx,1.03,z+.185),(.07,.04,.025),iron,0)
+    moving(b,'GrinderTable',(x,1.0,z),table)
+    # Wheel and work axes are parallel. The 0.50 m wheel meets the near flank of the work.
+    wy,wz=1.25,.299
+    e_box(b,'Hero_Wheelhead_foot',(x+.38,.705,-.15),(.88,.21,.75),MACHINE,.025)
+    b.cyl('Hero_Swivel_slide',(x+.38,.852,-.12),.35,.084,iron,n=lod_pick(b,28,16,8))
+    e_box(b,'Hero_Wheelhead_slide',(x+.38,.94,-.07),(.73,.09,.59),iron,.02)
+    case=e_box(b,'Hero_Wheelhead_upper',(x+.39,1.39,.01),(.56,.80,.70),blue,.035)
+    bore(b,case,(x+.39,wy,wz),.065,.80,'x')
+    annulus(b,'Hero_Wheel_bearing',(x+.17,wy,wz),'x',.057,.105,.08,iron,n=lod_pick(b,22,14,8))
     def wheel():
-        b.cyl('Hero_Grinding_wheel',(x-.05,1.31,z-.62),.25,.06,refractory,
-              axis='x',n=lod_pick(b,32,20,12))
-        b.cyl('Hero_Wheel_spindle',(x-.05,1.31,z-.85),.055,.52,iron,axis='x',n=12)
-    moving(b,'GrinderWheel',(x-.05,1.31,z-.62),wheel)
-    arc_shell(b,'Hero_Wheel_guard',(x-.05,1.31,z-.62),'x',.27,.35,.18,
-              0,math.pi,blue)
-    arc_shell(b,'Accent_01_Wheel_hazard_band',(x-.05,1.31,z-.62),'x',.35,.38,.185,
-              .10*math.pi,.40*math.pi,safety_yellow)
-    box(b,'Hero_Inspection_flap',(x-.05,1.54,z-.32),(.34,.20,.055),iron,.018)
-    box(b,'Hero_Cyl_upper_splash',(x,1.60,z-.58),(2.46,.70,.10),blue,.025)
-    box(b,'Hero_Motor_belt_housing',(x-.05,1.55,z-.92),(.84,.52,.36),blue,.07)
-    box(b,'Hero_Hydraulic_power_case',(x+.92,.67,z-.55),(.90,.64,.60),cabinet_grey,.035)
-    box(b,'Hero_Hydraulic_sight',(x+1.39,.77,z-.55),(.02,.28,.12),glass,.004)
-    handwheel(b,'Hero_Grinder_feed_dial',(x+.08,1.02,z+.47),'z',.15,iron)
-    b.cyl('Hero_Diamond_dresser',(x+.62,1.50,z-.02),.035,.28,iron,axis='y',n=10)
+        shaft(b,'Hero_Wheel_spindle',(x-.05,wy,wz),(x+.71,wy,wz),.045,iron)
+        b.cyl('Hero_Grinding_wheel',(x,wy,wz),.25,.06,refractory,axis='x',n=lod_pick(b,40,24,12))
+        for xx in (x-.045,x+.045):b.cyl('Hero_Wheel_flange',(xx,wy,wz),.11,.025,iron,axis='x',n=lod_pick(b,24,14,8))
+    moving(b,'GrinderWheel',(x,wy,wz),wheel)
+    # Front quadrant is open. Guard annulus stays behind the travelling stock.
+    e_arc(b,'Hero_Wheel_guard',(x,wy,wz),'x',.277,.34,.19,-math.pi*.96,math.pi*.13,MACHINE)
+    e_arc(b,'Accent_01_Cyl_guard_band',(x-.11,wy,wz),'x',.282,.344,.030,-math.pi*.85,math.pi*.12,safety_yellow)
+    e_box(b,'Hero_Guard_back_stay',(x,1.19,-.06),(.10,.36,.065),iron,0)
+    e_box(b,'Hero_Inspection_flap',(x,1.586,.27),(.15,.025,.13),MACHINE,.01)
+    b.cyl('Hero_Flap_hinge',(x,1.59,.20),.018,.20,iron,axis='x',n=8)
+    f_motor(b,'Hero_Wheel_motor',(x+.54,1.29,-.29),'x',.15,.50)
+    e_box(b,'Hero_Motor_belt_case',(x+.83,1.28,.00),(.13,.50,.83),blue,.025)
+    # Upper splash panel is behind the stock and wheel, not inside their stroke.
+    e_box(b,'Hero_Upper_splash',(x,1.42,-.43),(2.80,.76,.055),blue,.02)
+    e_box(b,'Hero_Upper_splash_lip',(x,1.785,-.20),(2.80,.03,.75),blue,.012)
+    for xx in (x-1.36,x+1.36):e_box(b,'Hero_Splash_support',(xx,1.05,-.43),(.05,.62,.055),iron,0)
+    for xx in (x-.93,x+.60):
+        e_wheel(b,'Hero_Feed_handwheel',(xx,.80,1.13),'z',.14)
+        b.cyl('Hero_Feed_dial',(xx,.80,1.09),.072,.05,cabinet_grey,axis='z',n=lod_pick(b,20,12,8))
+    e_box(b,'Hero_Hydraulic_unit',(.72,.70,-.08),(.90,.70,.60),cabinet_grey,.025)
+    e_box(b,'Hero_Hydraulic_gauge',(.72,.82,.226),(.10,.23,.016),dark,0)
+    e_box(b,'Hero_Hydraulic_gauge_glass',(.72,.84,.237),(.05,.13,.008),glass,0)
+    e_pipe(b,'Hero_Hydraulic_feed',[(.40,.89,-.11),(.17,.88,-.53),(-1.9,.83,-.53),(-1.9,.87,.15)],.025,cable_black)
+    for xx in (x-1.34,x+1.34):e_box(b,'Accent_01_Table_end',(xx,.97,.93),(.12,.035,.15),safety_yellow,0)
 
 
-def g3_surface_grinder(b):
-    x,z=1.42,-.88
-    frustum(b,'Surface_column',(x,1.22,z-.88),(1.12,.52),(.82,.42),1.65,iron,False)
-    box(b,'Surface_knee',(x,.86,z+.02),(1.20,.40,.74),iron,.055)
-    box(b,'Surface_bellows',(x,.99,z+.05),(1.18,.16,.62),dark,.018)
+def f_surface(b):
+    x,z=1.35,-.83
+    e_box(b,'Surface_grout',(x,.475,z-.17),(1.65,.25,1.43),concrete,.02)
+    e_box(b,'Surface_isolation',(x,.613,z-.14),(1.32,.026,1.10),dark,0)
+    d_profile(b,'Surface_cast_column',x-.38,x+.38,[(.627,z-.72),(.627,z+.28),(.76,z+.28),(.82,z-.28),(1.75,z-.35),(1.92,z-.44),(1.92,z-.68)],MACHINE)
+    e_box(b,'Surface_knee',(x,.803,z),(.90,.20,.64),MACHINE,.025)
+    for zz in (z-.17,z+.17):e_box(b,'Surface_slide_way',(x,.918,zz),(.90,.03,.055),stainless,0)
     def table():
-        box(b,'Surface_table',(x,1.08,z+.10),(1.22,.14,.50),MACHINE,.025)
-        box(b,'Surface_magnetic_chuck',(x,1.19,z+.10),(.60,.10,.25),iron,.012)
-        box(b,'Surface_workpiece',(x,1.315,z+.10),(.30,.22,.16),iron,.008)
-    moving(b,'SurfaceTable',(x,.95,z+.10),table)
-    box(b,'Surface_upper_casing',(x,1.70,z-.12),(1.06,.70,.72),blue,.065)
-    b.cyl('Surface_wheel',(x,1.58,z+.14),.15,.06,refractory,axis='x',
-          n=lod_pick(b,28,18,10))
-    arc_shell(b,'Surface_wheel_guard',(x,1.58,z+.14),'x',.17,.23,.18,
-              0,math.pi,blue)
-    arc_shell(b,'Accent_02_Surface_hazard_band',(x,1.58,z+.14),'x',.23,.26,.185,
-              .05*math.pi,.45*math.pi,safety_yellow)
-    handwheel(b,'Surface_feed_wheel',(x+.66,1.03,z+.37),'z',.14,iron)
+        e_box(b,'Surface_table',(x,.957,z),(1.22,.05,.50),stainless,.012)
+        e_box(b,'Surface_magnetic_chuck',(x,1.00,z),(.60,.036,.25),MACHINE,0)
+        e_box(b,'Surface_workpiece',(x,1.044,z),(.36,.048,.18),iron,0)
+        if b.lod!='far':
+            for i in range(6):e_box(b,'Surface_chuck_pole',(x-.25+i*.10,1.020,z),(.018,.005,.235),stainless,0)
+    moving(b,'SurfaceTable',(x,.95,z),table)
+    # Transverse spindle: wheel is in XY, underside tangential to the flat work.
+    case=e_box(b,'Surface_wheelhead_upper',(x,1.52,z-.46),(.92,.66,.49),blue,.035)
+    bore(b,case,(x,1.22,z-.46),.055,.62,'z')
+    shaft(b,'Surface_spindle',(x,1.22,z-.68),(x,1.22,z+.03),.043,iron)
+    b.cyl('Surface_wheel',(x,1.22,z),.15,.06,refractory,axis='z',n=lod_pick(b,32,20,10))
+    annulus(b,'Surface_spindle_bearing',(x,1.22,z-.14),'z',.05,.095,.09,iron,n=lod_pick(b,20,12,8))
+    e_arc(b,'Surface_wheel_guard',(x,1.22,z),'z',.174,.225,.135,-math.pi*.05,math.pi*1.05,MACHINE)
+    e_arc(b,'Accent_01_Surface_guard_band',(x,1.22,z+.079),'z',.177,.229,.024,-math.pi*.04,math.pi*1.04,safety_yellow)
+    e_box(b,'Surface_inspection_flap',(x,1.442,z),(.23,.025,.12),MACHINE,.01)
+    f_motor(b,'Surface_motor',(x,1.22,z-.88),'z',.13,.37)
+    for xx in (x-.43,x+.43):
+        e_box(b,'Surface_bellows',(xx,.932,z),(.20,.025,.42),dark,0)
+        if b.lod=='near':
+            for i in range(5):e_box(b,'Surface_bellows_fold',(xx-.08+i*.04,.948,z),(.013,.016,.40),iron,0)
+    e_wheel(b,'Surface_feed_wheel',(x+.50,.82,z+.33),'z',.12)
+    e_box(b,'Surface_feed_bracket',(x+.44,.83,z+.20),(.20,.12,.20),MACHINE,.015)
 
 
-def g3_filter_and_stack(b):
-    x,z=3.12,-1.58
-    box(b,'Filter_cabinet_lower',(x,1.05,z),(1.48,1.72,.92),stainless,.045)
-    box(b,'Filter_cabinet_upper',(x,2.13,z),(1.48,.44,.92),blue,.035)
-    box(b,'Filter_sight_window',(x-.76,1.40,z+.15),(.025,.54,.42),glass,.006)
-    box(b,'Paper_band_filter',(x-.22,.58,z+.55),(.82,.54,.48),iron,.025)
+def f_filter(b):
+    x,z=3.30,-1.60
+    e_box(b,'Filter_plinth',(x,.395,z),(1.75,.09,1.16),concrete,.02)
+    # Real framed sight opening, with internal darkness behind the glass.
+    for xx in (x-.765,x+.765):e_box(b,'Filter_side',(xx,1.30,z),(.07,1.72,1.0),stainless,.02)
+    e_box(b,'Filter_rear',(x,1.30,z-.465),(1.46,1.72,.07),stainless,.02)
+    e_box(b,'Filter_floor',(x,.48,z),(1.46,.08,.86),iron,0)
+    f_panel(b,'Filter_front_left',(x-.44,1.30,z+.485),(.58,1.72,.06))
+    f_panel(b,'Filter_front_right',(x+.61,1.30,z+.485),(.26,1.72,.06))
+    for yy,h in ((.88,.88),(1.91,.50)):e_box(b,'Filter_window_rail',(x+.16,yy,z+.485),(.62,h,.06),stainless,.015)
+    e_box(b,'Filter_sight_glass',(x+.16,1.49,z+.467),(.58,.32,.018),glass,0)
+    e_box(b,'Filter_window_inner',(x+.16,1.49,z+.40),(.58,.32,.012),dark,0)
+    e_box(b,'Filter_top_panel',(x,1.97,z),(1.60,.54,1.0),blue,.025)
+    for xx in (x-.33,x+.33):
+        e_box(b,'Separator_bearing_stand',(xx,2.34,z),(.12,.20,.22),MACHINE,.012)
+        annulus(b,'Separator_bearing',(xx,2.48,z),'x',.046,.08,.12,iron,n=lod_pick(b,18,12,8))
     def drum():
-        b.cyl('Separator_drum',(x,2.48,z),.225,.72,iron,axis='x',n=lod_pick(b,28,18,10))
-        for t in range(0,360,60):
-            a=math.radians(t)
-            box(b,'Separator_magnet_bar',(x,2.48+.17*math.sin(a),z+.17*math.cos(a)),
-                (.74,.035,.035),dark,.004)
-    moving(b,'SeparatorDrum',(x,2.45,z),drum)
-    box(b,'Separator_scraper',(x,2.57,z+.28),(.78,.08,.24),stainless,.012)
-    frustum(b,'Separator_sludge_hopper',(x,1.86,z+.47),(.34,.28),(.74,.62),.58,stainless,True)
-    box(b,'Dewatering_screw_box',(x,1.40,z+.64),(.76,.36,.46),stainless,.025)
-    shaft(b,'Dewatering_screw',(x-.28,1.40,z+.64),(x+.28,1.40,z+.64),.055,iron)
-    box(b,'Chiller',(x-.55,.73,z-.58),(.52,.92,.46),cabinet_grey,.035)
-    b.cyl('Pump_set',(x+.45,.72,z-.56),.16,.46,iron,axis='y',n=lod_pick(b,18,12,8))
+        b.cyl('Separator_drum',(x,2.48,z),.225,.50,stainless,axis='x',n=lod_pick(b,32,20,12))
+        shaft(b,'Separator_shaft',(x-.45,2.48,z),(x+.46,2.48,z),.036,iron)
+        e_arc(b,'Separator_fines',(x,2.48,z),'x',.226,.235,.47,-math.pi*.4,math.pi*.15,dark)
+    moving(b,'SeparatorDrum',(x,2.48,z),drum)
+    f_motor(b,'Separator_motor',(x+.61,2.48,z),'x',.10,.28)
+    e_box(b,'Separator_motor_mount',(x+.58,2.32,z),(.28,.16,.22),iron,0)
+    e_box(b,'Separator_scraper',(x,2.40,z+.246),(.50,.025,.11),stainless,0)
+    # Paper band over a filter trough; filtered liquid drops into the cabinet below.
+    open_tray(b,'Paper_filter_trough',(x,2.19,z+.58),(1.00,.16,.44),stainless,.025)
+    e_box(b,'Paper_filter_band',(x,2.242,z+.58),(.74,.015,.40),refractory,0)
+    for xx in (x-.42,x+.42):b.cyl('Paper_roll',(xx,2.29,z+.58),.085,.43,refractory,axis='z',n=lod_pick(b,20,12,8))
+    # Solids are positively conveyed around the outfeed, then fall to the fixed mouth.
+    frustum(b,'Sludge_hopper',(4.25,2.17,-.84),(.30,.24),(.70,.56),.52,stainless,True)
+    e_box(b,'Sludge_dewatering_box',(4.25,1.87,-.84),(.60,.15,.37),stainless,.015)
+    e_pipe(b,'Sludge_scraper_transfer',[(3.61,2.35,-1.33),(4.25,2.28,-1.12),(4.25,2.27,-1.07)],.115,stainless,sides=6)
+    e_pipe(b,'Sludge_powered_transfer',[(4.25,1.92,-.84),(4.25,1.85,1.52),(2.0,1.55,1.52)],.15,stainless,sides=6)
+    for xx,zz,top in [(4.25,-.84,1.77),(4.25,1.52,1.70),(2.0,1.52,1.4)]:
+        for dx in (-.23,.23):e_box(b,'Sludge_support',(xx+dx,(top+.35)/2,zz),(.065,top-.35,.065),iron,0)
+    # Separate straight screw sections meet in a supported corner gearbox.
+    e_box(b,'Sludge_corner_gearbox',(4.25,1.85,1.52),(.42,.36,.42),iron,.02)
+    f_motor(b,'Sludge_corner_drive',(4.25,2.15,1.52),'y',.095,.25)
+    e_box(b,'Sludge_corner_motor_foot',(4.25,2.038,1.52),(.25,.035,.25),iron,0)
+    f_motor(b,'Sludge_screw_drive',(4.25,1.91,-1.18),'z',.10,.26)
+    # Open trough + lid, with a true hollow outlet; 35 degree downhill final run.
+    a=Vector((2,1.55,1.52));q=Vector(port_back('swarf_out'));side=Vector((.24,0,0));up=Vector((0,.83,.56))*.18
+    surface(b,'Sludge_chute_floor',[tuple(a-side),tuple(q-side),tuple(q+side),tuple(a+side)],[(0,1,2,3)],stainless)
+    for sg in (-1,1):surface(b,'Sludge_chute_wall',[tuple(a+side*sg),tuple(q+side*sg),tuple(q+side*sg+up),tuple(a+side*sg+up)],[(0,1,2,3)],stainless)
+    surface(b,'Sludge_chute_cover',[tuple(a-side+up),tuple(q-side+up),tuple(q+side+up),tuple(a+side+up)],[(0,1,2,3)],stainless)
+    e_box(b,'Sludge_slide_gate',(2,.91,q.z-.08),(.55,.07,.10),iron,0)
+    # Stack has a supported vertical barrel and an open rain cowl.
+    e_box(b,'Mist_stack_foot',(4.04,.42,-2.16),(.48,.14,.48),iron,.02)
+    b.cyl('Mist_stack_lower',(4.04,1.65,-2.16),.20,2.32,stainless,n=lod_pick(b,24,16,10))
+    b.cyl('Mist_stack_upper',(4.04,3.585,-2.16),.20,1.55,stainless,n=lod_pick(b,24,16,10))
+    b.cyl('Mist_stack_shroud',(4.04,2.75,-2.16),.26,.42,blue,n=lod_pick(b,24,14,8))
+    annulus(b,'Mist_cowl_rim',(4.04,4.36,-2.16),'y',.17,.245,.05,stainless,n=lod_pick(b,24,16,10))
+    for dx,dz in ((.18,0),(-.18,0),(0,.18),(0,-.18)):shaft(b,'Mist_cowl_stay',(4.04+dx,4.36,-2.16+dz),(4.04+dx,4.52,-2.16+dz),.012,iron)
+    e_turn(b,'Mist_rain_cap',(4.04,4.56,-2.16),'y',[(-.04,.30),(.04,.05)],stainless)
+    e_box(b,'Accent_03_Light_bracket',(3.75,4.31,-2.16),(.65,.06,.09),iron,0)
+    shaft(b,'Accent_03_Light_mast',(3.50,4.31,-2.16),(3.50,4.68,-2.16),.022,iron)
+    for i,mat in enumerate((beacon_green,beacon_amber,beacon_red)):
+        b.cyl('Accent_03_Stack_lens',(3.5,4.715+i*.095,-2.16),.09,.075,mat,n=lod_pick(b,16,10,8))
+        b.cyl('Accent_03_Stack_divider',(3.5,4.757+i*.095,-2.16),.095,.012,iron,n=lod_pick(b,16,10,8))
+    b.cyl('Accent_03_Stack_cap',(3.5,4.966,-2.16),.10,.032,iron,n=lod_pick(b,16,10,8))
+    # Common overhead duct, with separately supported flexible wheelhead pickups.
+    e_pipe(b,'Mist_main',[(-1.09,2.94,-1.98),(3.50,2.94,-1.98),(4.04,3.08,-2.16)],.20,stainless,sides=lod_pick(b,12,8,6))
+    for xx in (-.30,2.45):
+        e_box(b,'Mist_support_foot',(xx,.39,-1.98),(.30,.08,.30),iron,0)
+        shaft(b,'Mist_support_post',(xx,.43,-1.98),(xx,2.68,-1.98),.040,iron)
+        e_box(b,'Mist_support_saddle',(xx,2.715,-1.98),(.18,.07,.30),iron,0)
+    for label,pts in [('Cyl',[(-.31,1.82,.01),(-.31,2.22,.01),(-.31,2.64,-1.32),(-.31,2.94,-1.98)]),('Surface',[(1.35,1.88,-1.29),(1.35,2.27,-1.29),(1.35,2.94,-1.98)])]:
+        e_pipe(b,'Mist_'+label+'_hose',pts,.11,cable_black,sides=lod_pick(b,10,8,6))
+        annulus(b,'Mist_'+label+'_collar',pts[0],'y',.105,.145,.08,stainless,n=lod_pick(b,20,12,8))
+        if b.lod=='near':
+            for i in range(5):annulus(b,'Mist_'+label+'_flex_rib',(pts[0][0],pts[0][1]+.10+i*.045,pts[0][2]),'y',.108,.122,.017,iron,n=12)
 
-    # Dewatered solids cross above the outfeed in a supported closed transfer,
-    # then fall continuously to the fixed mouth without mixing into coolant.
-    transfer=(2.28,1.55,1.82)
-    b.beam('Sludge_closed_transfer',(x,1.50,z+.62),transfer,.34,stainless)
-    for px,pz,py in ((2.72,.10,1.52),(2.28,1.82,1.55)):
-        box(b,'Sludge_transfer_support',(px,py/2,pz),(.16,py,.18),iron,.008)
-    swarf=port_back('swarf_out')
-    b.beam('Sludge_downhill_chute',transfer,swarf,.46,stainless)
-    box(b,'Sludge_slide_gate',(swarf[0],swarf[1]+.16,swarf[2]-.10),(.56,.11,.18),iron,.012)
 
-    # Twin local hoods join a supported stainless stack at the north-east.
-    pipe(b,'Mist_duct_cyl',[(-.20,1.88,.05),(-.20,2.55,-1.75),(3.15,2.75,-1.75)],.16,stainless)
-    pipe(b,'Mist_duct_surface',[(1.42,1.98,-.80),(1.42,2.55,-1.75),(3.15,2.75,-1.75)],.14,stainless)
-    b.cyl('Mist_stack',(3.15,3.70,-1.75),.20,1.90,stainless,axis='y',n=lod_pick(b,24,16,10))
-    b.cyl('Mist_stack_painted_shroud',(3.15,2.80,-1.75),.31,.42,blue,axis='y',n=lod_pick(b,20,14,8))
-    b.cyl('Mist_cowl',(3.15,4.62,-1.75),.32,.18,stainless,axis='y',n=lod_pick(b,24,16,10))
-    stack_light(b,'Accent_04_Stack_light',(3.15,4.2975,-1.75))
-
-
-def g3_services_and_furniture(b):
-    coolant=port_back('coolant_in')
-    pipe(b,'Coolant_supply',[coolant,(-2,.65,2.45),(-1.65,.55,1.85),
-                             (2.85,.55,1.85),(3.12,.62,-1.10)],.055,stainless)
-    pipe(b,'Coolant_return_cyl',[(-.55,.52,.95),(-.55,.44,-1.72),(3.12,.44,-1.72)],.050,stainless)
-    pipe(b,'Coolant_return_surface',[(1.42,.52,-.55),(1.42,.44,-1.72),(3.12,.44,-1.72)],.050,stainless)
-
-    # Washer feeds the east out table but stays north of the south service mouths.
-    box(b,'Part_washer',(2.62,.88,.70),(.90,1.36,.76),stainless,.035)
-    box(b,'Part_washer_door',(2.62,1.02,1.09),(.66,.62,.035),glass,.008)
-    pipe(b,'Washer_drain',[(2.62,.42,.70),(2.62,.38,-1.72)],.035,stainless)
-    box(b,'Out_stillage',(3.74,.44,.78),(.92,.16,.62),stainless,.012)
-
-    # Inspection remains south-west of the solids mouth with a clear front aisle.
-    box(b,'Inspection_bench_top',(.22,.94,2.05),(1.02,.14,.62),iron,.018)
-    for xx in (-.20,.64):
-        for zz in (1.82,2.28):
-            column(b,'Inspection_bench_leg',xx,zz,.15,.86,.06,iron)
-    box(b,'Inspection_granite_plate',(.22,1.04,2.05),(.90,.08,.52),refractory,.006)
-    b.beam('Inspection_comparator_post',(.20,1.08,2.05),(.20,1.58,2.05),.035,iron)
-    handwheel(b,'Accent_03_Comparator_dial',(.20,1.50,2.22),'z',.10,cabinet_grey)
-    box(b,'Gauge_cabinet',(-.72,1.08,2.08),(.74,1.62,.46),cabinet_grey,.035)
-    box(b,'Gauge_cabinet_door',(-.72,1.10,2.32),(.58,1.36,.035),iron,.008)
-
-    # Wheel store and ring-test station sit on the north-west service bay.
-    box(b,'Wheel_store',(-2.55,1.08,-1.92),(1.28,1.76,.46),cabinet_grey,.035)
+def f_furniture(b):
+    # Open wheel store: every wheel stands on its shelf, with a bored centre.
+    x,z=-2.58,-1.99
+    for xx in (x-.68,x+.68):
+        for zz in (z-.23,z+.23):e_box(b,'Wheel_store_post',(xx,1.29,zz),(.05,1.88,.05),stainless,0)
+    e_box(b,'Wheel_store_back',(x,1.29,z-.255),(1.40,1.88,.025),iron,0)
+    for y in (.40,.91,1.42,2.23):e_box(b,'Wheel_store_shelf',(x,y,z),(1.40,.04,.53),stainless,0)
+    for y in (.635,1.145,1.655):
+        for i in range(lod_pick(b,5,3,2)):
+            xx=x-.50+i*1.0/(lod_pick(b,5,3,2)-1)
+            annulus(b,'Stored_wheel',(xx,y,z),'x',.065,.215,.12,refractory,n=lod_pick(b,20,12,6))
+    e_box(b,'Wheel_dresser_drawer',(x,1.995,z+.02),(1.25,.28,.40),MACHINE,.015)
+    shaft(b,'Wheel_drawer_handle',(x-.18,2.0,z+.25),(x+.18,2.0,z+.25),.018,iron)
+    x,z=-1.26,-1.98
+    e_box(b,'Balance_bench_top',(x,.95,z),(.93,.09,.60),stainless,0)
+    for xx in (x-.38,x+.38):
+        for zz in (z-.23,z+.23):e_box(b,'Balance_bench_leg',(xx,.64,zz),(.045,.58,.045),iron,0)
+    for xx in (x-.26,x+.26):
+        e_box(b,'Balance_stand',(xx,1.12,z),(.08,.25,.16),MACHINE,0)
+        b.cyl('Balance_roller',(xx,1.27,z),.055,.16,iron,axis='x',n=lod_pick(b,16,10,6))
+    shaft(b,'Balance_arbor',(x-.4,1.325,z),(x+.4,1.325,z),.020,stainless)
+    annulus(b,'Balance_test_wheel',(x,1.325,z),'x',.021,.18,.05,refractory,n=lod_pick(b,22,12,6))
+    shaft(b,'Ring_test_post',(x+.34,1.0,z-.18),(x+.34,1.50,z-.18),.021,iron)
+    shaft(b,'Ring_test_arm',(x+.34,1.50,z-.18),(x+.1,1.50,z-.18),.021,iron)
+    # Washer is a hollow cabinet with a framed glazed door and interior basket.
+    x,z=2.78,.65
+    for xx in (x-.49,x+.49):e_box(b,'Washer_side',(xx,1.06,z),(.04,1.40,.80),stainless,.015)
+    e_box(b,'Washer_rear',(x,1.06,z-.38),(.94,1.40,.04),stainless,.015)
+    for yy in (.38,1.74):e_box(b,'Washer_horizontal',(x,yy,z),(.94,.04,.80),stainless,.015)
+    for xx in (x-.43,x+.43):e_box(b,'Washer_door_stile',(xx,1.07,z+.42),(.10,1.30,.05),stainless,.01)
+    for yy in (.60,1.53):e_box(b,'Washer_door_rail',(x,yy,z+.42),(.76,.37,.05),stainless,.01)
+    e_box(b,'Washer_glazing',(x,1.067,z+.42),(.74,.53,.018),glass,0)
+    open_tray(b,'Washer_basket',(x,.90,z),(.73,.18,.58),iron,.025)
+    shaft(b,'Washer_handle',(x+.30,.94,z+.49),(x+.30,1.22,z+.49),.018,iron)
+    # Open gauge cabinet and granite metrology bench.
+    x,z=.13,2.05
+    e_box(b,'Inspection_surface_plate',(x,.94,z),(1.0,.09,.63),dark,.02)
+    for xx in (x-.42,x+.42):
+        for zz in (z-.25,z+.25):e_box(b,'Inspection_leg',(xx,.64,zz),(.05,.58,.05),iron,0)
+    e_box(b,'Inspection_shelf',(x,.55,z),(.90,.045,.54),iron,0)
+    for xx in (x-.27,x+.22):
+        e_box(b,'Inspection_bench_centre',(xx,1.025,z),(.09,.08,.16),stainless,0)
+        b.cyl('Inspection_centre_point',(xx,1.10,z),.023,.10,iron,axis='x',n=8)
+    shaft(b,'Inspection_test_bar',(x-.23,1.10,z),(x+.18,1.10,z),.020,stainless)
+    shaft(b,'Inspection_dial_post',(x,1.0,z-.20),(x,1.43,z-.20),.018,iron)
+    b.cyl('Inspection_dial',(x,1.39,z-.15),.07,.028,cabinet_grey,axis='z',n=lod_pick(b,20,12,8))
+    shaft(b,'Inspection_probe',(x,1.38,z-.15),(x,1.12,z),.012,iron)
+    e_box(b,'Inspection_air_gauge',(x+.37,1.18,z-.15),(.09,.39,.10),cabinet_grey,.01)
+    x,z=-.79,2.03
+    for xx in (x-.42,x+.42):e_box(b,'Gauge_cabinet_side',(xx,1.26,z),(.04,1.80,.48),cabinet_grey,0)
+    e_box(b,'Gauge_cabinet_back',(x,1.26,z-.23),(.80,1.80,.04),cabinet_grey,0)
+    for yy in (.39,.84,1.25,1.68,2.15):e_box(b,'Gauge_cabinet_shelf',(x,yy,z),(.80,.025,.44),cabinet_grey,0)
+    f_panel(b,'Gauge_cabinet_lower',(x,.62,z+.22),(.80,.44,.03),cabinet_grey)
+    for yy in (.91,1.32,1.75):
+        for xx in (x-.25,x,x+.25):
+            if b.lod!='far':
+                b.cyl('Gauge_plug',(xx,yy,z),.038,.12,stainless,n=lod_pick(b,12,8,6))
+                annulus(b,'Gauge_ring',(xx,yy+.08,z),'y',.045,.069,.035,iron,n=lod_pick(b,14,8,6))
+    # Lamp anchored to back corner of bench, outside gauges and reach path.
+    e_pipe(b,'Inspection_lamp',[(-.24,.94,1.78),(-.24,1.72,1.78),(.22,1.72,1.94),(.22,1.54,1.94)],.018,iron)
+    e_turn(b,'Inspection_lamp_shade',(.22,1.54,1.94),'y',[(-.055,.11),(-.04,.11),(.08,.04)],MACHINE)
+    # Tray stillage, outside both conveyors and solids transfer.
+    x,z=3.63,2.19
+    e_box(b,'Stillage_floor',(x,.43,z),(1.12,.08,.72),stainless,0)
+    for xx in (x-.53,x+.53):
+        for zz in (z-.33,z+.33):e_box(b,'Stillage_post',(xx,.68,zz),(.035,.60,.035),iron,0)
+    for zz in (z-.33,z+.33):e_box(b,'Stillage_toprail',(x,.97,zz),(1.12,.035,.035),iron,0)
     if b.lod!='far':
-        for row in range(3):
-            for col in range(3 if b.lod=='near' else 2):
-                annulus(b,'Wheel_store_wheel',(-2.92+col*.36,.62+row*.46,-1.66),'z',.08,.17,.055,refractory)
-    box(b,'Balance_bench',(-1.35,.82,-1.95),(.92,.12,.48),iron,.015)
-    for xx in (-1.65,-1.05):
-        b.beam('Balance_stand', (xx,.88,-1.95),(xx,1.26,-1.95),.035,iron)
-    shaft(b,'Balance_arbor',(-1.65,1.22,-1.95),(-1.05,1.22,-1.95),.025,iron)
-    b.beam('Ring_test_post',(-.75,.32,-2.08),(-.75,1.45,-2.08),.04,iron)
+        for i in range(4):shaft(b,'Stillage_finished_part',(x-.4+i*.25,.52,z-.23),(x-.4+i*.25,.52,z+.23),.04,stainless)
 
-    # Restrained guarding: plain steel rails, yellow only at gate/ends.
-    for xx in (-3.65,-1.65,.35,2.35):
-        column(b,'Guardrail_north_post',xx,-2.38,.15,1.10,.045,iron)
-    for y in (.62,1.08):
-        shaft(b,'Guardrail_north_rail',(-3.65,y,-2.38),(2.35,y,-2.38),.025,iron)
-    for zz in (-2.38,-1.50,-.65):
-        column(b,'Guardrail_west_post',-3.65,zz,.15,1.10,.045,iron)
-    for y in (.62,1.08):
-        shaft(b,'Guardrail_west_rail',(-3.65,y,-2.38),(-3.65,y,-.65),.025,iron)
-    box(b,'Accent_03_Gate_post',(-3.65,.78,-.62),(.12,1.18,.12),safety_yellow,.008)
-    b.beam('Accent_03_Pull_wire',(-3.65,1.02,-2.30),(-3.65,1.02,-.72),.012,cable_black)
+
+def f_services(b):
+    # Pad channels are actual shallow open troughs with removable gratings.
+    for label,x,z,sx,sz in [('Rear',1.38,-2.47,4.10,.25),('Return',2.27,-.82,.25,2.95)]:
+        open_tray(b,'Coolant_'+label+'_channel',(x,.386,z),(sx,.07,sz),stainless,.018)
+        if b.lod!='far':
+            count=lod_pick(b,20,10,5)
+            for i in range(count):
+                if sx>sz:e_box(b,'Coolant_grating',(x-sx*.47+i*sx*.94/(count-1),.431,z),(.035,.02,sz),iron,0)
+                else:e_box(b,'Coolant_grating',(x,.431,z-sz*.47+i*sz*.94/(count-1)),(sx,.02,.035),iron,0)
+    e_pipe(b,'Coolant_inlet',[port_back('coolant_in'),(-2,.65,2.42),(-2.37,.46,1.63),(-2.37,.46,-.90),(2.72,.46,-.90),(2.72,.62,-1.3)],.038,stainless,sides=8)
+    e_box(b,'Chiller_case',(2.49,.88,-1.30),(.40,1.03,.44),cabinet_grey,.02)
+    if b.lod!='far':
+        for i in range(7):e_box(b,'Chiller_louvre',(2.49,.62+i*.085,-1.071),(.30,.025,.012),iron,0)
+    f_motor(b,'Coolant_pump',(3.75,.76,-.82),'y',.12,.44)
+    e_box(b,'Coolant_pump_mount',(3.75,.45,-.82),(.38,.20,.34),iron,0)
+    e_pipe(b,'Cyl_flood',[(3.75,.78,-.80),(4.48,.70,-.80),(4.48,.70,-2.53),(-2.18,.70,-2.53),(-2.18,1.95,-.48),(-.53,1.95,-.48),(-.53,1.95,.36),(-.53,1.50,.55),(-.65,1.36,.56)],.023,stainless)
+    e_pipe(b,'Surface_flood',[(3.75,.78,-.80),(2.29,.70,-.80),(2.29,1.36,-1.2),(1.73,1.36,-.63),(1.58,1.12,-.73)],.023,stainless)
+    open_tray(b,'Cyl_splash_tray',(-.70,.81,.51),(3.03,.13,1.13),stainless,.02)
+    e_pipe(b,'Cyl_return',[(-.70,.76,.99),(-.70,.42,1.24),(2.27,.42,1.24)],.025,stainless)
+    e_pipe(b,'Surface_return',[(1.35,.68,-.58),(2.27,.42,-.58)],.025,stainless)
+    e_pipe(b,'Washer_drain',[(2.78,.40,.65),(2.27,.42,.65)],.025,stainless)
+    # Electrical distribution along northern tray, with dedicated motor isolators.
+    e_box(b,'Accent_04_Cable_tray',(.2,.63,-2.65),(7.5,.07,.16),iron,0)
+    for dz in (-.035,.035):shaft(b,'Accent_04_North_cable',(-3.50,.67,-2.65+dz),(3.9,.67,-2.65+dz),.025,cable_black)
+    for label,pts,iso in [('Cyl',[(-1.52,.67,-2.65),(-1.52,.50,-1.26),(-1.65,.50,-.58),(-1.65,1.16,-.58)],(-1.65,1.15,-.48)),('Surface',[(1.35,.67,-2.65),(1.35,.63,-1.82),(1.35,1.43,-1.82)],(1.35,1.45,-1.71)),('Filter',[(3.3,.67,-2.65),(3.3,1.43,-2.15)],(3.3,1.45,-2.11)),('Pump',[(3.91,1.45,-1.08),(3.95,1.45,-.82),(3.75,1.0,-.82)],(3.91,1.45,-1.08)),('Hydraulic',[(.72,.67,-2.65),(.45,.42,-2.20),(.30,.42,-.80),(.72,.42,-.48),(.72,.82,-.415)],(.72,.82,-.415)),('Inspection',[(-.8,.67,-2.65),(-.8,.37,-2.35),(-2.3,.37,-.6),(-2.3,.37,1.60),(-.24,.37,1.60),(-.24,1.65,1.60),(-.24,1.72,1.78),(.22,1.72,1.94),(.22,1.56,1.94)],None)]:
+        e_pipe(b,'Accent_04_'+label+'_cable',pts,.025,cable_black,sides=6)
+        if iso:
+            e_box(b,'Accent_04_'+label+'_isolator',iso,(.18,.22,.12),cabinet_grey,.012)
+            e_box(b,'Accent_04_'+label+'_switch',(iso[0],iso[1],iso[2]+.067),(.045,.09,.025),cable_black,0)
+    # Plain guard rails, hazard marking only on wheel guards and the access gate.
+    for xx in (-3.50,-1.8,.15,2.10):e_box(b,'Guard_north_post',(xx,.91,-2.38),(.045,1.12,.045),iron,0)
+    for yy in (.91,1.45):shaft(b,'Guard_north_rail',(-3.5,yy,-2.38),(2.1,yy,-2.38),.020,iron)
+    for zz in (-2.38,-.72):e_box(b,'Guard_west_post',(-3.50,.91,zz),(.055,1.12,.055),iron,0)
+    for yy in (.91,1.45):shaft(b,'Guard_west_rail',(-3.5,yy,-2.38),(-3.5,yy,-.72),.020,iron)
+    e_box(b,'Accent_01_Gate_post',(-2.89,.95,-.62),(.12,1.20,.12),safety_yellow,0)
+    for yy in (.96,1.45):shaft(b,'Guard_gate',(-3.5,yy,-.62),(-2.89,yy,-.62),.022,iron)
+    e_box(b,'Guard_gate_switch',(-2.79,1.35,-.62),(.08,.12,.08),cable_black,0)
+    e_box(b,'Accent_02_Pullwire_post',(-3.50,1.1,-.73),(.09,.65,.09),signal_red,0)
+    shaft(b,'Accent_02_Pullwire',(-3.50,1.35,-2.31),(-3.50,1.35,-.73),.012,signal_red)
 
 
 def build_g3(b):
-    g3_pad_and_handling(b)
-    g3_cyl_grinder(b)
-    g3_surface_grinder(b)
-    g3_filter_and_stack(b)
-    g3_services_and_furniture(b)
+    e_box(b,'Pad_concrete',(0,.175,0),(9.6,.35,5.6),concrete,.025)
+    d_roller(b,'Stock_in',port_back('stock_in')[0],-2.55)
+    d_roller(b,'Product_out',3.38,port_back('product_out')[0])
+    f_cyl(b);f_surface(b);f_filter(b);f_furniture(b);f_services(b)
+    if b.lod!='near':
+        drop=('Hero_Feed_handwheel','Surface_feed_wheel','Hero_Dresser','Hero_Diamond','Hero_Drive_dog','Hero_Flap_hinge','Mist_cowl_stay','Ring_test_arm','Gauge_ring','Gauge_plug','Stillage_finished_part')
+        for ob in list(b.col.objects):
+            if ob.name.startswith(drop) or '_screw' in ob.name and ob.name.startswith(('Hero_Service','Filter_front','Gauge_cabinet')):bpy.data.objects.remove(ob,do_unlink=True)
+    if b.lod=='far':
+        drop=('Hero_Feed_dial','Hero_Hydraulic_gauge','Hero_Wheel_flange','Surface_bellows','Surface_chuck_pole','Separator_motor','Balance_roller','Balance_test_wheel','Inspection_centre_point','Inspection_test_bar','Inspection_probe','Inspection_dial','Inspection_air_gauge','Washer_handle','Wheel_drawer_handle','Cyl_flood','Surface_flood','Cyl_return','Surface_return','Washer_drain','Accent_04_Inspection','Paper_roll')
+        for ob in list(b.col.objects):
+            if ob.name.startswith(drop):bpy.data.objects.remove(ob,do_unlink=True)
+    for ob in b.col.objects:
+        if ob.type=='MESH' and ob.get('assembly') in ('GrinderTable','SurfaceTable'):
+            for i,mat in enumerate(ob.data.materials):
+                if mat==MACHINE or ob.get('assembly')=='SurfaceTable':ob.data.materials[i]=iron
+        if ob.type=='MESH' and ob.data.uv_layers.active and any(m==iron for m in ob.data.materials):
+            for uv in ob.data.uv_layers.active.data:uv.uv*=3.0
+
 
 
 def g4_pad_and_transfers(b):
