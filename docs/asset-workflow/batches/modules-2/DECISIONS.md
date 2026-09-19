@@ -122,6 +122,8 @@ of one class.
 | `conveyor` | 2 x 2 | 4 | palletized solids |
 | `chute` | 2 x 2 | 4 | bulk and carbon |
 
+- **An area banks connections of one class on one side.** Two inputs of a class bank together; an input and an
+  output of the same class stay two single ports on opposite edges, because that is what an area would force anyway.
 - **Inputs and outputs never share an edge.** Opposite edges are the default. Adjacent edges are allowed only where
   the engineering or the layout earns it, and the brief must say why in `adjacent_areas_reason`.
 - **The stubs are spaced, not stacked in one spot**: the pipe area is three columns 0.6 m apart at two heights

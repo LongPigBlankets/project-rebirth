@@ -128,9 +128,12 @@ def port_problems(brief, ctx):
                 problems.append("port %s: carries %s, which is not a catalogue good (write new:<id> for a good that must be added)" % (pid, good))
         if port.get("transport_class") in ctx["adjacency_classes"]:
             pass   # heat, mechanical, molten and hot cast connect by touching: a single port is correct
-        elif sum(1 for q in brief["ports"] if q.get("transport_class") == port.get("transport_class")) > 1:
-            problems.append("port %s: %s repeats on this module, so those connections belong in one connector area"
-                            % (pid, port.get("transport_class")))
+        elif sum(1 for q in brief["ports"] if q.get("transport_class") == port.get("transport_class")
+                 and q.get("kind") == port.get("kind")) > 1:
+            # Only same-class ports on the SAME side of the module bank together. One in and one out of a class are
+            # two single ports on opposite edges, which is what an area would have forced them into anyway.
+            problems.append("port %s: %s repeats as an %s on this module, so those connections belong in one connector area"
+                            % (pid, port.get("transport_class"), port.get("kind")))
         if port.get("transport_class") == "electricity":
             problems.append("port %s: electricity is never a visible connection (owner rule)" % pid)
         if port.get("kind") not in ("in", "out", "two_way"):
