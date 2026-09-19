@@ -290,7 +290,8 @@ def d_drill(b):
     # Separate countershaft/bevel head drives the vertical spindle, parked source geometry.
     shaft(b,'Drill_drive_countershaft',(x-.22,2.55,z),(x+.22,2.55,z),.055,iron)
     b.cyl('Drill_drive_pulley',(x,2.55,z),.16,.15,iron,axis='x',n=lod_pick(b,24,14,8))
-    arc_shell(b,'Drill_drive_hood',(x,2.55,z),'x',.19,.215,.25,-.40*math.pi,.55*math.pi,blue)
+    # Cover the lower return arc; the two rising belt spans need open exits above.
+    arc_shell(b,'Drill_drive_hood',(x,2.55,z),'x',.21,.235,.25,.65*math.pi,1.45*math.pi,blue)
     box(b,'Drill_bevel_body',(x,2.52,-.21),(.22,.20,.55),MACHINE,.025)
     # The marking-off table uses a real planar surface and a bored angle plate.
     tx,tz=3.24,-1.32
@@ -331,17 +332,23 @@ def d_overhead(b):
         b.cyl('Line_loose_pulley',(-.51,sy,sz),.25,.12,iron,axis='x',n=lod_pick(b,24,14,8))
     moving(b,'LineShaft',(0,sy,sz),line)
     for x,r,w in pulleys:
-        arc_shell(b,'Shaft_curved_hood',(x,sy,sz),'x',r+.04,r+.07,w+.17,-.48*math.pi,.51*math.pi,blue)
+        # Shorter crown leaves both departing belt tangents clear, including coarse LODs.
+        arc_shell(b,'Shaft_curved_hood',(x,sy,sz),'x',r+.06,r+.09,w+.17,-.32*math.pi,.36*math.pi,blue)
         for dx in (-.13,.13):
             b.beam('Shaft_hood_stay',(x+dx,sy,sz-.40),(x+dx,sy+.26,sz-.27),.025,iron)
         shaft(b,'Shaft_hood_backbone',(x-.22,sy-.07,sz-.40),(x+.22,sy-.07,sz-.40),.028,iron)
     # Both belt loops are real closed ribbons tangent to their pulleys.
     for name,top,rt,low,rl in [('Lathe',(-2.61,sy,sz),.31,(-2.61,1.125,.35),.27),('Drill',(1.62,sy,sz),.30,(1.62,2.55,-.55),.16)]:
         belt(b,name+'_leather_belt',top,rt,low,rl,'x',.065 if name=='Lathe' else .135,.012,LEATHER)
-        # Rear half-tunnel leaves the belt visible from the working side.
-        p=Vector(low);q=Vector(top);p.y+=.32;q.y-=.23
-        normal=Vector((0,0,-1));side=Vector((1,0,0))*.115
-        surface(b,name+'_belt_guard_back',[tuple(p-side+normal*.33),tuple(q-side+normal*.33),tuple(q+side+normal*.33),tuple(p+side+normal*.33)],[(0,1,2,3)],blue)
+        # Offset from the actual rear external tangent, not the pulley centreline.
+        # The old fixed-Z panel cut across the sloping belt at both ends.
+        delta=Vector(low)-Vector(top);distance=delta.length
+        angle=math.atan2(delta.z,delta.y)+math.pi/2-math.asin((rt-rl)/distance)
+        normal=Vector((0,math.cos(angle),math.sin(angle)))
+        tangent=(Vector(top)-Vector(low)).normalized();side=Vector((.115,0,0))
+        p=Vector(low)+normal*(rl+.112)+tangent*.22
+        q=Vector(top)+normal*(rt+.112)-tangent*.22
+        surface(b,name+'_belt_guard_back',[tuple(p-side),tuple(q-side),tuple(q+side),tuple(p+side)],[(0,1,2,3)],blue)
     # Fast/loose striking fork, down rod and operator handle.
     pipe(b,'Shaft_striking_rod',[(-.30,3.06,sz),(-.30,2.90,-1.10),(-.30,1.35,-1.10)],.017,iron,sides=6)
     shaft(b,'Shaft_striking_handle',(-.30,1.35,-1.10),(-.08,1.35,-1.10),.024,iron)
