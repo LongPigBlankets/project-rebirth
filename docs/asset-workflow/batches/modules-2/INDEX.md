@@ -56,10 +56,10 @@
 | Surface Treatment G2 · Plating | surface_treatment | 2 | 3 | manufacturing | 5×3 | 4 | 9 | [forming_b.md](briefs/forming_b.md) |
 | Surface Treatment G3 · Anodising | surface_treatment | 3 | 4 | manufacturing | 5×3 | 4 | 10 | [forming_b.md](briefs/forming_b.md) |
 | Surface Treatment G4 · Coating | surface_treatment | 4 | 5 | manufacturing | 5×3 | 4 | 10 | [forming_b.md](briefs/forming_b.md) |
-| Cleanroom G1 · Filtered room | cleanroom | 1 | 4 | manufacturing | 5×5 | 3 | 9 | [forming_b.md](briefs/forming_b.md) |
-| Cleanroom G2 · HEPA and positive pressure | cleanroom | 2 | 5 | manufacturing | 5×5 | 3 | 9 | [forming_b.md](briefs/forming_b.md) |
-| Cleanroom G3 · ULPA, airlocks and gowning | cleanroom | 3 | 5 | manufacturing | 5×5 | 3 | 9 | [forming_b.md](briefs/forming_b.md) |
-| Cleanroom G4 · ISO class 1 and vibration isolation | cleanroom | 4 | 5 | manufacturing | 5×5 | 3 | 10 | [forming_b.md](briefs/forming_b.md) |
+| Cleanroom G1 · Filtered room | cleanroom | 1 | 4 | manufacturing | 6×6 | 3 | 9 | [forming_b.md](briefs/forming_b.md) |
+| Cleanroom G2 · HEPA and positive pressure | cleanroom | 2 | 5 | manufacturing | 6×6 | 3 | 9 | [forming_b.md](briefs/forming_b.md) |
+| Cleanroom G3 · ULPA, airlocks and gowning | cleanroom | 3 | 5 | manufacturing | 6×6 | 3 | 9 | [forming_b.md](briefs/forming_b.md) |
+| Cleanroom G4 · ISO class 1 and vibration isolation | cleanroom | 4 | 5 | manufacturing | 6×6 | 3 | 10 | [forming_b.md](briefs/forming_b.md) |
 | Ventilation G2 · Electric fan set | ventilation | 2 | 4 | metallurgy | 3×3 | 2 | 9 | [mechanical_power.md](briefs/mechanical_power.md) |
 | Ventilation G3 · Vacuum pump set | ventilation | 3 | 5 | metallurgy | 3×3 | 2 | 10 | [mechanical_power.md](briefs/mechanical_power.md) |
 | Cooling G2 · Chemical cooling store | cooling | 2 | 4 | metallurgy | 3×3 | 3 | 9 | [mechanical_power.md](briefs/mechanical_power.md) |
