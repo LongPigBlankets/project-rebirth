@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "ladder": "gas_storage",
+      "camera": {
+        "projection": "orthographic",
+        "direction": [
+          -1,
+          -1,
+          1
+        ],
+        "target": [
+          0,
+          0,
+          7.4
+        ],
+        "ortho_scale": 26.1644,
+        "resolution": [
+          640,
+          640
+        ]
+      },
+      "assets": [
+        {
+          "id": "gas_storage_g1",
+          "motion": "articulated",
+          "status": "Pending production",
+          "issues": []
+        },
+        {
+          "id": "gas_storage_g2",
+          "motion": "articulated",
+          "status": "Pending production",
+          "issues": []
+        },
+        {
+          "id": "gas_storage_g3",
+          "motion": "articulated",
+          "status": "Pending production",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "ladder": "machine_tool",
+      "camera": {
+        "projection": "orthographic",
+        "direction": [
+          -1,
+          -1,
+          1
+        ],
+        "target": [
+          0,
+          0,
+          3.0
+        ],
+        "ortho_scale": 14.1456,
+        "resolution": [
+          640,
+          640
+        ]
+      },
+      "assets": [
+        {
+          "id": "machine_tool_g1",
+          "motion": "articulated",
+          "status": "Pending production",
+          "issues": []
+        },
+        {
+          "id": "machine_tool_g2",
+          "motion": "articulated",
+          "status": "Pending production",
+          "issues": []
+        },
+        {
+          "id": "machine_tool_g3",
+          "motion": "articulated",
+          "status": "Pending production",
+          "issues": []
+        },
+        {
+          "id": "machine_tool_g4",
+          "motion": "articulated",
+          "status": "Pending production",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "ladder": "particulate_filter",
+      "camera": {
+        "projection": "orthographic",
+        "direction": [
+          -1,
+          -1,
+          1
+        ],
+        "target": [
+          0,
+          0,
+          5.5
+        ],
+        "ortho_scale": 16.9625,
+        "resolution": [
+          640,
+          640
+        ]
+      },
+      "assets": [
+        {
+          "id": "particulate_filter_g1",
+          "motion": "articulated",
+          "status": "Pending production",
+          "issues": []
+        },
+        {
+          "id": "particulate_filter_g2",
+          "motion": "articulated",
+          "status": "Pending production",
+          "issues": []
+        },
+        {
+          "id": "particulate_filter_g3",
+          "motion": "articulated",
+          "status": "Pending production",
+          "issues": []
+        },
+        {
+          "id": "particulate_filter_g4",
+          "motion": "articulated",
+          "status": "Pending production",
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "accepted": false,
+  "note": "Technical evidence never replaces visual approval."
+}

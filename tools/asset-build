@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate_specs  # noqa: E402
 import asset_contract
 import asset_provenance
+from asset_job import serialize_execute
 
 EXAMPLES = {
     "retort": ("retort_builder.py", "retort", ["copper_retort.glb", "copper_retort.blend", "copper_retort_metrics.json"]),
@@ -152,6 +153,7 @@ def validate_outputs(output, files):
     return result
 
 
+@serialize_execute
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("example", choices=EXAMPLES)

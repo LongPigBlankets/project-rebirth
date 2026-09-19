@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 import asset_provenance
+from asset_job import serialize_execute
 
 PROJECT = Path(__file__).resolve().parent.parent
 # Never copied: history, other previews and bulky outputs the game does not need.
@@ -241,6 +242,7 @@ def execute(steps, project=PROJECT, keep_project=False):
     return report
 
 
+@serialize_execute
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("route")

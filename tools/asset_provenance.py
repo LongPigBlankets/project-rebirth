@@ -3,6 +3,7 @@
 Reasoning tokens are a subset of output tokens; cached tokens are a subset of input tokens.
 Events describe one provider request or one tool invocation, not parent totals including children.
 """
+import ast
 import datetime
 import hashlib
 import json
@@ -25,15 +26,37 @@ def source_manifest(project, asset_id, kit=None, executable=None):
     sources={}
     def add(path):
         if path.is_file() and '__pycache__' not in path.parts and path.suffix not in ('.pyc','.pyo'): sources[path.relative_to(project).as_posix()]=digest(path)
-    # Conservative closure: builder helpers, runtime configuration, tokens and texture inputs.
-    for folder,pattern in [('tools/blender','*.py'),('tools','asset*'),('scripts','*.gd'),('data/catalog','style_tokens.json'),('assets','*.png'),('assets','*.jpg'),('assets','*.webp')]:
+    # Shared non-builder helpers stay conservative. Builder scripts enter only through
+    # the selected builder's literal dependency closure (including exec/read_text chains).
+    for path in (project/'tools/blender').glob('*.py'):
+        if not path.name.endswith('_builder.py'): add(path)
+    for folder,pattern in [('tools','asset*'),('scripts','*.gd'),('data/catalog','style_tokens.json'),('assets','*.png'),('assets','*.jpg'),('assets','*.webp')]:
         for path in (project/folder).rglob(pattern): add(path)
     for name in ('tools/validate_specs.py','tools/new_module_entry.py','tools/component_briefs.py'): add(project/name)
     family=None; brief=None; candidate_hash=None
     for path in sorted((project/'tools/candidates').glob('*.json')):
         data=json.loads(path.read_text())
         for candidate in data['candidates']:
-            if candidate['id']==asset_id: family=path; candidate_hash=value_hash(candidate); add(path)
+            if candidate['id']==asset_id:
+                family=path; candidate_hash=value_hash(candidate); add(path)
+                pending=[project/'tools/blender'/data['builder']]; seen=set()
+                while pending:
+                    dependency=pending.pop()
+                    if dependency in seen: continue
+                    seen.add(dependency)
+                    if not dependency.is_file(): raise ValueError('Missing builder dependency: '+str(dependency))
+                    add(dependency)
+                    tree=ast.parse(dependency.read_text())
+                    for node in ast.walk(tree):
+                        if isinstance(node,ast.Constant) and isinstance(node.value,str) and node.value.endswith('.py'):
+                            for base in (project/'tools/blender',project/'tools',project):
+                                child=base/node.value
+                                if child.is_file(): pending.append(child); break
+                        if isinstance(node,(ast.Import,ast.ImportFrom)):
+                            names=[n.name for n in node.names] if isinstance(node,ast.Import) else [node.module or '']
+                            for name in names:
+                                child=dependency.parent/(name.replace('.', '/')+'.py')
+                                if child.is_file(): pending.append(child)
     for path in sorted((project/'docs/asset-workflow/batches/modules-2/briefs').glob('*.json')):
         for row in json.loads(path.read_text()).get('modules',[]):
             if row['id']==asset_id: brief={'file':path.relative_to(project).as_posix(),'file_sha256':digest(path),'scoped_sha256':value_hash(row)}
@@ -68,6 +91,7 @@ def append_event(path,event):
     event.setdefault('timestamp',datetime.datetime.now(datetime.timezone.utc).isoformat())
     for field in ('asset_id','run_id','stage','actor','attempt','outcome'):
         if not event.get(field): raise ValueError('Usage event needs '+field)
+    if 'asset_ids' in event and (not isinstance(event['asset_ids'],list) or not event['asset_ids'] or any(not isinstance(v,str) or not v for v in event['asset_ids']) or len(set(event['asset_ids']))!=len(event['asset_ids'])): raise ValueError('asset_ids must be distinct nonempty strings')
     if event['actor'] not in ('agent','tool'): raise ValueError('actor must be agent or tool')
     if not isinstance(event['attempt'],int) or isinstance(event['attempt'],bool) or event['attempt']<1: raise ValueError('attempt must be a positive integer')
     if event['stage'] not in ('build','review','repair','retry','promote'): raise ValueError('Unknown usage stage')
@@ -92,9 +116,9 @@ def append_event(path,event):
 
 def usage_summary(path,asset_id):
     rows=[json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()] if Path(path).is_file() else []
-    rows=[r for r in rows if r['asset_id']==asset_id]
+    rows=[r for r in rows if r['asset_id']==asset_id or asset_id in r.get('asset_ids',[])]
     agents=[r for r in rows if r['actor']=='agent']
     return {'events':rows,'agent_usage_complete':bool(agents) and all(r.get('usage') is not None and all(k in r['usage'] for k in ('input_tokens','output_tokens')) for r in agents),
             'recorded_input_tokens':sum((r.get('usage') or {}).get('input_tokens',0) for r in agents),
             'recorded_output_tokens':sum((r.get('usage') or {}).get('output_tokens',0) for r in agents),
-            'note':'Recorded totals only; unknown calls and omitted agents cannot be inferred. Reasoning is included in output.'}
+            'note':'Recorded totals only; shared ladder requests appear on each linked asset, so do not sum asset totals. Deduplicate by event_id. Unknown calls and omitted agents cannot be inferred. Reasoning is included in output.'}

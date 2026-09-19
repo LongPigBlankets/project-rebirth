@@ -32,6 +32,8 @@ p.add_argument('--out', required=True)
 p.add_argument('--label')
 p.add_argument('--views', default='sw,ne,top,south,east')
 p.add_argument('--water', type=float)
+p.add_argument('--ortho-scale', type=float, help='Fixed square-frame metres for an iso ladder row')
+p.add_argument('--target', help='Fixed Blender XYZ camera target, comma-separated')
 p.add_argument('--show-ports', action='store_true')
 p.add_argument('--res', default='1400x1000')
 p.add_argument('--coverage', action='store_true')
@@ -85,7 +87,7 @@ for m in bpy.data.materials:
         colour = m.node_tree.nodes.new('ShaderNodeVertexColor')
         m.node_tree.links.new(colour.outputs['Color'], m.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
 
-center = (lo + hi) / 2
+center = Vector(tuple(map(float,args.target.split(',')))) if args.target else (lo + hi) / 2
 size = hi - lo
 radius = max(size.length / 2, 1.0)
 
@@ -143,7 +145,13 @@ aspect = width / height
 THREE_QUARTER = {'sw': (-1, -1), 'se': (1, -1), 'ne': (1, 1), 'nw': (-1, 1)}
 ORTHO = {'south': Vector((0, -1, 0)), 'north': Vector((0, 1, 0)), 'east': Vector((1, 0, 0)), 'west': Vector((-1, 0, 0)), 'top': Vector((0, 0, 1))}
 for view in [v for v in args.views.split(',') if v and v != 'none']:
-    if view in THREE_QUARTER:
+    if view == 'iso':
+        if not args.ortho_scale or args.ortho_scale <= 0: raise SystemExit('iso requires positive --ortho-scale')
+        direction = Vector((-1,-1,1)).normalized()
+        camera.data.type = 'ORTHO'
+        camera.data.ortho_scale = args.ortho_scale
+        camera.location = center + direction * (radius * 4 + args.ortho_scale * 2 + 10)
+    elif view in THREE_QUARTER:
         dx, dy = THREE_QUARTER[view]
         direction = Vector((dx, dy, 1.05)).normalized()
         camera.data.type = 'PERSP'
@@ -166,7 +174,7 @@ for view in [v for v in args.views.split(',') if v and v != 'none']:
     camera.rotation_euler = (center - camera.location).to_track_quat('-Z', 'Y').to_euler()
     if view == 'top':
         camera.rotation_euler = (0, 0, 0)
-    camera.data.clip_end = distance * 4 if view in THREE_QUARTER else radius * 12 + 40
+    camera.data.clip_end = distance * 4 if view in THREE_QUARTER else radius * 12 + (args.ortho_scale or 0) * 4 + 40
     scene.render.filepath = str(out / f'{label}-{view}.png')
     bpy.ops.render.render(write_still=True)
     print('REVIEW_RENDER', scene.render.filepath)
