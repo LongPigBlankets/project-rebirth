@@ -9,7 +9,9 @@
     {
       "id": "burner_g1",
       "name": "Burner G1",
-      "ladder": "Burner G1: brick-set gas burner furnace",
+      "ladder": "burner",
+      "grade": 1,
+      "ladder_note": "Burner G1: brick-set gas burner furnace",
       "footprint": [
         3,
         3
@@ -68,13 +70,16 @@
         }
       ],
       "tech_level": 2,
-      "category": "metallurgy",
-      "notes": "Owner request 2026-09-17. Buildings doc: Burner (merged with Heat Source; two outputs, heat + ash/slag/dross): G1 Firebox/grate -> G2 Forced-draught (gas/liquid, no ash, controllable) -> G3 Recuperative (preheats air from exhaust; doubles as heat exchanger) -> G4 Oxy-fuel (consumes Oxygen). Keeps the Heat Source's 3x3 footprint, bulk fuel inlet and heat outlets so it replaces it directly. Module ladders start with brick. Owner 2026-09-17 (redesign): one square heat outlet at the back (east), two pipes one each side: fuel gas N [1,0] at 0.45 m and combustion air S [1,2] at 1.05 m. Bulk fuel and ash chutes removed; short stack is visual only (no exhaust port on G1)."
+      "industry": "metallurgy",
+      "notes": "Owner request 2026-09-17. Buildings doc: Burner (merged with Heat Source; two outputs, heat + ash/slag/dross): G1 Firebox/grate -> G2 Forced-draught (gas/liquid, no ash, controllable) -> G3 Recuperative (preheats air from exhaust; doubles as heat exchanger) -> G4 Oxy-fuel (consumes Oxygen). Keeps the Heat Source's 3x3 footprint, bulk fuel inlet and heat outlets so it replaces it directly. Module ladders start with brick. Owner 2026-09-17 (redesign): one square heat outlet at the back (east), two pipes one each side: fuel gas N [1,0] at 0.45 m and combustion air S [1,2] at 1.05 m. Bulk fuel and ash chutes removed; short stack is visual only (no exhaust port on G1).",
+      "enclosable": true
     },
     {
       "id": "burner_g2",
       "name": "Burner G2",
-      "ladder": "Burner G2: forced-draught gas burner",
+      "ladder": "burner",
+      "grade": 2,
+      "ladder_note": "Burner G2: forced-draught gas burner",
       "footprint": [
         3,
         3
@@ -144,13 +149,16 @@
         }
       ],
       "tech_level": 3,
-      "category": "metallurgy",
-      "notes": "Owner request 2026-09-17. Gas fuel at 0.45 m (the coal-gas height from the retort and condenser line) and combustion air at 1.05 m from a Compressor or Ventilation. No ash. Liquid fuel would need another port; gas chosen. Owner 2026-09-17: a central chamfered-cuboid or octagonal combustion chamber, two pipe inlets (fuel, and air or oxygen), one large square heat outlet (east, the Process Chamber side) and one pipe outlet for flue gas. The three Heat Source outlets are reduced to one."
+      "industry": "metallurgy",
+      "notes": "Owner request 2026-09-17. Gas fuel at 0.45 m (the coal-gas height from the retort and condenser line) and combustion air at 1.05 m from a Compressor or Ventilation. No ash. Liquid fuel would need another port; gas chosen. Owner 2026-09-17: a central chamfered-cuboid or octagonal combustion chamber, two pipe inlets (fuel, and air or oxygen), one large square heat outlet (east, the Process Chamber side) and one pipe outlet for flue gas. The three Heat Source outlets are reduced to one.",
+      "enclosable": true
     },
     {
       "id": "burner_g3",
       "name": "Burner G3",
-      "ladder": "Burner G3: recuperative",
+      "ladder": "burner",
+      "grade": 3,
+      "ladder_note": "Burner G3: recuperative",
       "footprint": [
         3,
         3
@@ -220,13 +228,16 @@
         }
       ],
       "tech_level": 4,
-      "category": "metallurgy",
-      "notes": "Owner request 2026-09-17. A recuperator preheats combustion air with the flue gas, which then leaves through exhaust_out (3.2 m, to an Exhaust Tower). Owner 2026-09-17: a central chamfered-cuboid or octagonal combustion chamber, two pipe inlets (fuel, and air or oxygen), one large square heat outlet (east, the Process Chamber side) and one pipe outlet for flue gas. The three Heat Source outlets are reduced to one."
+      "industry": "metallurgy",
+      "notes": "Owner request 2026-09-17. A recuperator preheats combustion air with the flue gas, which then leaves through exhaust_out (3.2 m, to an Exhaust Tower). Owner 2026-09-17: a central chamfered-cuboid or octagonal combustion chamber, two pipe inlets (fuel, and air or oxygen), one large square heat outlet (east, the Process Chamber side) and one pipe outlet for flue gas. The three Heat Source outlets are reduced to one.",
+      "enclosable": true
     },
     {
       "id": "burner_g4",
       "name": "Burner G4",
-      "ladder": "Burner G4: oxy-fuel",
+      "ladder": "burner",
+      "grade": 4,
+      "ladder_note": "Burner G4: oxy-fuel",
       "footprint": [
         3,
         3
@@ -296,8 +307,9 @@
         }
       ],
       "tech_level": 5,
-      "category": "metallurgy",
-      "notes": "Owner request 2026-09-17. Burns fuel gas in oxygen (gated behind cryogenic air separation). Oxygen arrives as gas at 1.05 m, so it can never dock with the 0.45 m fuel gas line. Owner 2026-09-17: a central chamfered-cuboid or octagonal combustion chamber, two pipe inlets (fuel, and air or oxygen), one large square heat outlet (east, the Process Chamber side) and one pipe outlet for flue gas. The three Heat Source outlets are reduced to one."
+      "industry": "metallurgy",
+      "notes": "Owner request 2026-09-17. Burns fuel gas in oxygen (gated behind cryogenic air separation). Oxygen arrives as gas at 1.05 m, so it can never dock with the 0.45 m fuel gas line. Owner 2026-09-17: a central chamfered-cuboid or octagonal combustion chamber, two pipe inlets (fuel, and air or oxygen), one large square heat outlet (east, the Process Chamber side) and one pipe outlet for flue gas. The three Heat Source outlets are reduced to one.",
+      "enclosable": true
     }
   ]
 }

@@ -87,7 +87,7 @@ You will get the kit API (`tools/blender/candidate_kit.py`), the launcher comman
 - **Budgets:** near/medium/far triangle budgets may be exceeded by at most 20 % (textures will be baked later). Surface limits stay.
 - **Size connections to what flows.** Gas, liquid, oxygen, steam and compressed air travel in round flanged pipes with credible valve trains. Only heat delivery uses a large square refractory outlet, and only low-pressure blast or ventilation air uses a duct. Oversized box ducts read as "huge intakes" and get sent back.
 - **Everything visible must have an obvious purpose.** No unexplained tanks, boards or props.
-  - Red is rare and deep: fire points only via the kit `fire_point`, plus genuinely red pressure vessels at TL4.
+  - Red is rare and deep: genuinely red pressure vessels at TL4 only. No fire points (owner, 2026-09-18): fire suppression becomes an amenity module.
   - No computers or control consoles unless the owner asks for one.
 - **Industry paint marks the building but must not swamp it:** the frame and a few panels, not every surface. Motors and polished parts can be stainless.
 - **Module ladders start with brick** (TL2 at the earliest). Visuals follow the rung's `tech_level`, not its grade number.

@@ -9,5 +9,11 @@
     "ranged_weapons": {"damage": 6, "attacks_per_minute": 2, "range": 20},
     "weapons": {"damage": 3, "attacks_per_minute": 1, "range": 0.5}
   },
-  "armour": {"1": 0.15, "2": 0.30}
+  "armour": {"1": 0.15, "2": 0.30},
+  "darkness": {
+    "_comment": "Ranged weapons below full_damage_grade lose damage_malus of their damage when the target is in the dark: between night_start and night_end (the sun sets 18-19 and rises 05-06) with no lit building within light_radius metres of the target.",
+    "weapons": ["ranged_weapons"], "full_damage_grade": 5, "damage_malus": 0.75,
+    "night_start": 19.0, "night_end": 5.0, "light_radius": 10.0,
+    "light_kinds": ["campfire", "kiln", "furnace", "oven"]
+  }
 }

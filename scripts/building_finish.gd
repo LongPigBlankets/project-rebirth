@@ -7,41 +7,34 @@ const TINTS = {
 	"Tent_Poles": Color(0.94,0.94,0.94),
 }
 static var materials: Dictionary = {}
-# Metallic building surfaces otherwise import at roughness 1.0 and read as matte grey paint.
-const METAL_ROUGHNESS := 0.32
-const METAL_SPECULAR := 0.9
+const Tokens = preload("res://scripts/style_tokens.gd")
+const Catalog = preload("res://scripts/data/catalog.gd")
 
-# Painted accent colour by industry. Only the shared painted-shell materials (named *Blue*) take it;
-# silver, black iron, brick and timber keep their own materials. Tints multiply the blue-shell texture,
-# so values above 1 lift channels the texture lacks.
-const PAINT := {
-	"metallurgy": Color(0.65, 0.72, 0.84),
-	"manufacturing": Color(2.00, 0.95, 0.30),
-	"chemistry": Color(0.88, 0.61, 0.68),
-	"power": Color(1.28, 0.28, 0.22),
-}
-const INDUSTRY := {
-	"water_wheel": "power", "piston_chamber": "power", "shaft_corner": "power", "shaft_tee": "power",
-	"shaft_cross": "power", "electric_turbine": "power", "boiler": "power",
-	"retort": "chemistry", "brick_retort": "chemistry", "alloy_retort": "chemistry",
-	"condenser": "chemistry", "coolant_valve": "chemistry",
-	"workshop": "manufacturing", "advanced_workshop": "manufacturing",
-	"burner_g1": "metallurgy", "burner_g2": "metallurgy", "burner_g3": "metallurgy", "burner_g4": "metallurgy",
-	"process_chamber_g2": "metallurgy", "process_chamber_g3": "metallurgy", "process_chamber_g4": "metallurgy",
-	"injection_lance": "metallurgy", "electric_injection_lance": "metallurgy",
-}
-
+## Industry of a building kind: the catalog entry's "industry", else the token default (metallurgy).
 static func industry(kind: String) -> String:
-	return INDUSTRY.get(kind, "metallurgy")
+	var row: Variant = Catalog.index("buildings").get(kind, {})
+	var value := str(row.get("industry", "")) if row is Dictionary else ""
+	return value if Tokens.has_industry(value) else Tokens.default_industry()
 
+## Painted accent colour by industry, from data/catalog/style_tokens.json. Only the paintable shell
+## material takes it; silver, black iron, brick and timber keep their own materials. The shell's colour map
+## is neutral grey, so the tint from the tokens shows the industry's paint_color as written.
 static func paint_accent(material: BaseMaterial3D, industry_name: String) -> void:
-	if material == null or not material.resource_name.contains("Blue"): return
-	material.albedo_color = PAINT.get(industry_name, PAINT.metallurgy)
+	if material == null: return
+	# Older per-asset shells are not in the tokens; they keep the naming rule they were built under.
+	var known := not Tokens.token_for(material.resource_name).is_empty()
+	if not (Tokens.paintable(material.resource_name) if known else material.resource_name.contains("Blue")): return
+	material.albedo_color = Tokens.paint(industry_name)
 
+## Metallic building surfaces otherwise import at roughness 1.0 and read as matte grey paint.
+## Token materials say whether they are metal; older per-asset materials fall back to their metallic value.
 static func polish_metal(material: BaseMaterial3D) -> void:
-	if material == null or material.metallic < 0.5: return
-	material.roughness = minf(material.roughness, METAL_ROUGHNESS)
-	material.metallic_specular = METAL_SPECULAR
+	if material == null: return
+	var known := not Tokens.token_for(material.resource_name).is_empty()
+	if not (Tokens.is_metal(material.resource_name) if known else material.metallic >= 0.5): return
+	var polish := Tokens.section("metal_polish")
+	material.roughness = minf(material.roughness, float(polish.get("roughness_max", 0.32)))
+	material.metallic_specular = float(polish.get("metallic_specular", 0.9))
 
 static func apply(mesh: MeshInstance3D) -> void:
 	for surface in range(mesh.mesh.get_surface_count()):

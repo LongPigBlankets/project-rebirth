@@ -3,13 +3,16 @@
   "builder": "retort_family_builder.py",
   "factory": "retort",
   "static_group": "Steel",
+  "style_enforcement": "report",
   "install_dir": "assets/buildings/retort",
   "source_dir": "art_source/retort",
   "candidates": [
     {
       "id": "brick_retort",
       "name": "Retort (Brick)",
-      "ladder": "Retort G2, after Retort (Copper)",
+      "ladder": "retort",
+      "grade": 2,
+      "ladder_note": "Retort G2, after Retort (Copper)",
       "footprint": [
         4,
         3
@@ -70,12 +73,15 @@
         }
       ],
       "tech_level": 2,
-      "category": "chemistry"
+      "industry": "chemistry",
+      "enclosable": true
     },
     {
       "id": "alloy_retort",
       "name": "Retort (Alloy)",
-      "ladder": "Retort G3, after Retort (Brick)",
+      "ladder": "retort",
+      "grade": 3,
+      "ladder_note": "Retort G3, after Retort (Brick)",
       "footprint": [
         4,
         3
@@ -170,7 +176,8 @@
       ],
       "notes": "Owner 2026-09-16: remodel as Retort G3 per docs/design/goods-recipes-catalogue.md: high-temperature (1000-1500 C) inert vessel for hard carbon and the graphitisation bake. Electrically heated; inert purge from Ventilation (air-class duct, 1.05 m); cooling water for seals and electrode clamps. gas_out unchanged (offgas to Condenser).",
       "tech_level": 5,
-      "category": "chemistry"
+      "industry": "chemistry",
+      "enclosable": true
     }
   ]
 }

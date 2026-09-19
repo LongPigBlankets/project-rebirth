@@ -3,12 +3,22 @@
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup \
   --python tools/blender/review_render.py -- --glb A.glb [--glb B.glb ...] --out DIR \
   [--views sw,ne,se,nw,top,south,east,west,north] [--water -0.12] [--show-ports] [--res 1400x1000]
+  [--coverage [--spec ID] [--metrics FILE]]
 
 Several GLBs are laid out west to east with a 2 m gap, so a family renders side by side. Port
 markers (Port_*) can be shown as small spheres. Writes <label>-<view>.png into --out.
 Godot and Blender differ only by axis convention: Godot +Z (south) is Blender -Y.
+
+--coverage measures colour coverage on the first GLB: every material becomes one flat colour per
+style-token class (industry paint, each accent, the base families, emissive, port band), the model is
+rendered without lights or anti-aliasing from the game's sw, ne and strategy cameras, and the pixels are
+counted. Shares of the module's visible pixels go to <label>-coverage.json, into the build's
+<id>_metrics.json under "coverage", and are checked against the ranges in data/catalog/style_tokens.json
+for the spec's tech_level. A material whose colour differs from its token counts as unknown. Exit code 1
+when a range is broken, unless the spec's family opted out with "style_enforcement": "report".
 """
 import argparse
+import json
 import math
 import sys
 from pathlib import Path
@@ -24,10 +34,17 @@ p.add_argument('--views', default='sw,ne,top,south,east')
 p.add_argument('--water', type=float)
 p.add_argument('--show-ports', action='store_true')
 p.add_argument('--res', default='1400x1000')
+p.add_argument('--coverage', action='store_true')
+p.add_argument('--spec', help='candidate id for the coverage ranges; default is the first GLB name')
+p.add_argument('--metrics', help='metrics JSON to receive the coverage block; default <glb folder>/<id>_metrics.json')
+p.add_argument('--project', default=str(Path(__file__).resolve().parent.parent.parent))
 args = p.parse_args(sys.argv[sys.argv.index('--') + 1:])
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
 label = args.label or Path(args.glb[0]).stem
+sys.path.insert(0, str(Path(args.project, 'tools/blender')))
+import tokens as token_module  # noqa: E402
+TOKENS = token_module.load(args.project)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -62,6 +79,12 @@ for path in args.glb:
     hi = Vector(map(max, hi, mhi + Vector((shift, 0, 0))))
     ports += [ob for ob in added if ob.type == 'EMPTY' and ob.name.startswith('Port_')]
 
+# Port bands carry their class colour in the vertex colours, as the game shows them.
+for m in bpy.data.materials:
+    if m.use_nodes and TOKENS.token_for_name(m.name) == 'Port_Band':
+        colour = m.node_tree.nodes.new('ShaderNodeVertexColor')
+        m.node_tree.links.new(colour.outputs['Color'], m.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
+
 center = (lo + hi) / 2
 size = hi - lo
 radius = max(size.length / 2, 1.0)
@@ -81,11 +104,13 @@ def material(name, rgb, rough=1.0, emission=0.0):
 
 bpy.ops.mesh.primitive_plane_add(size=1, location=(center.x, center.y, -0.002))
 ground = bpy.context.object
+ground.name = 'Review_Ground'
 ground.scale = (size.x + 40, size.y + 40, 1)
 ground.data.materials.append(material('Review_Ground', (0.19, 0.25, 0.21)))
 if args.water is not None:
     bpy.ops.mesh.primitive_plane_add(size=1, location=(center.x - size.x / 2 - 6, center.y, args.water))
     water = bpy.context.object
+    water.name = 'Review_Water'
     water.scale = (12, size.y + 40, 1)
     water.data.materials.append(material('Review_Water', (0.15, 0.28, 0.31), 0.3))
 if args.show_ports:
@@ -93,6 +118,7 @@ if args.show_ports:
     for empty in ports:
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12, location=empty.matrix_world.translation)
         bpy.context.object.data.materials.append(marker_material)
+        bpy.context.object.name = 'Review_Port'
 
 sun = bpy.data.objects.new('Review_Sun', bpy.data.lights.new('Review_Sun', 'SUN'))
 sun.data.energy = 3.0
@@ -116,7 +142,7 @@ aspect = width / height
 # Blender directions for the Godot compass: north is +Y, south -Y, east +X, west -X.
 THREE_QUARTER = {'sw': (-1, -1), 'se': (1, -1), 'ne': (1, 1), 'nw': (-1, 1)}
 ORTHO = {'south': Vector((0, -1, 0)), 'north': Vector((0, 1, 0)), 'east': Vector((1, 0, 0)), 'west': Vector((-1, 0, 0)), 'top': Vector((0, 0, 1))}
-for view in args.views.split(','):
+for view in [v for v in args.views.split(',') if v and v != 'none']:
     if view in THREE_QUARTER:
         dx, dy = THREE_QUARTER[view]
         direction = Vector((dx, dy, 1.05)).normalized()
@@ -144,3 +170,198 @@ for view in args.views.split(','):
     scene.render.filepath = str(out / f'{label}-{view}.png')
     bpy.ops.render.render(write_still=True)
     print('REVIEW_RENDER', scene.render.filepath)
+
+
+# -------------------------------------------------------------------- colour coverage (ID pass)
+def find_spec(candidate_id):
+    for path in sorted(Path(args.project, 'tools/candidates').glob('*.json')):
+        family = json.loads(path.read_text())
+        for entry in family['candidates']:
+            if entry['id'] == candidate_id:
+                return family, entry
+    return None, None
+
+
+MISCOLOURED = []
+
+
+def glb_colours(path):
+    """{material name: linear base colour} for the untextured materials of a GLB, straight from its JSON chunk."""
+    import struct
+    data = Path(path).read_bytes()
+    size = struct.unpack_from('<I', data, 12)[0]
+    document = json.loads(data[20:20 + size])
+    colours = {}
+    for material in document.get('materials', []):
+        pbr = material.get('pbrMetallicRoughness', {})
+        if 'baseColorTexture' not in pbr:
+            colours[material.get('name', '')] = list(pbr.get('baseColorFactor', [1, 1, 1, 1])[:3])
+    return colours
+
+
+GLB_COLOURS = glb_colours(args.glb[0])
+
+
+def coverage_class(material_name):
+    token = TOKENS.token_for_name(material_name)
+    if token is None:
+        return 'unknown'
+    entry = TOKENS.material(token)
+    # The name is only a claim: an untextured material has to carry its token's colour in the GLB itself
+    # (read from the file: the importer's node graph is not a reliable place to look).
+    found = GLB_COLOURS.get(material_name)
+    if found is not None and token != 'Port_Band':
+        if any(abs(a - b) > 0.01 for a, b in zip(found, entry['albedo'])):
+            if material_name not in MISCOLOURED:
+                MISCOLOURED.append(material_name)
+                print('COVERAGE_PROBLEM', Path(args.glb[0]).stem, '%s is named after %s but its colour is %s, not %s' % (material_name, token, [round(v, 3) for v in found], entry['albedo']))
+            return 'unknown'
+    return 'accent.' + entry['accent'] if entry.get('accent') else entry.get('coverage', 'unknown')
+
+
+def coverage():
+    import numpy
+    first = Path(args.glb[0])
+    candidate = args.spec or first.stem
+    family, spec = find_spec(candidate)
+    # Display-space ID colours on an exact 8-bit grid survive the PNG round trip. Four levels give 63 usable
+    # colours; three gave 26, which the token library filled exactly, so one more class used to crash here.
+    levels = (0, 85, 170, 255)
+    grid = [(r, g, b) for r in levels for g in levels for b in levels][1:]
+    classes = {}
+    flat = {}
+    for ob in bpy.data.objects:
+        if ob.type != 'MESH' or ob.hide_render or ob.name.startswith('Review_'):
+            continue
+        for slot in ob.material_slots:
+            if slot.material is None:
+                continue
+            name = coverage_class(slot.material.name)
+            if name not in classes:
+                if len(classes) >= len(grid):
+                    raise SystemExit('COVERAGE_PROBLEM more colour classes than the ID grid holds (%d); widen the grid.' % len(grid))
+                classes[name] = grid[len(classes)]
+            if name not in flat:
+                m = bpy.data.materials.new('Coverage_' + name)
+                m.use_nodes = True
+                m.node_tree.nodes.clear()
+                emission = m.node_tree.nodes.new('ShaderNodeEmission')
+                emission.inputs['Color'].default_value = (*[token_module.srgb_to_linear(c / 255) for c in classes[name]], 1)
+                output = m.node_tree.nodes.new('ShaderNodeOutputMaterial')
+                m.node_tree.links.new(emission.outputs[0], output.inputs['Surface'])
+                flat[name] = m
+            slot.material = flat[name]
+    for ob in bpy.data.objects:
+        if ob.name.startswith('Review_') and ob is not camera:
+            ob.hide_render = True   # ground, water, port spheres, sun
+    scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0
+    scene.render.film_transparent = True
+    scene.render.filter_size = 0.01
+    scene.render.dither_intensity = 0
+    scene.render.image_settings.file_format = 'PNG'
+    scene.render.image_settings.color_mode = 'RGBA'
+    scene.render.image_settings.color_depth = '8'
+    scene.view_settings.look = 'None'
+    if hasattr(scene.eevee, 'taa_render_samples'):
+        scene.eevee.taa_render_samples = 1
+    scene.render.resolution_x, scene.render.resolution_y = 1280, 720
+    camera.data.type = 'PERSP'
+    camera.data.sensor_fit = 'VERTICAL'
+    camera.data.angle_y = math.radians(42)   # scripts/camera_controller.gd
+    footprint = spec['footprint'] if spec else [math.ceil(size.x / 2), math.ceil(size.y / 2)]
+    reach = max(footprint) * 2.0
+    # tests/asset_preview_capture.gd views(): yaw, tilt, distance around a target 1 m above the centre.
+    views = {'sw': (-.65, .50, reach * 1.1 + 3.5), 'ne': (-.65 + math.pi, .50, reach * 1.1 + 3.5), 'strategy': (-.65, .60, reach * 2.2 + 12.0)}
+    target = Vector((0.0, 0.0, 1.0)) if len(args.glb) == 1 else Vector((center.x, center.y, 1.0))
+    result = {'classes': {name: '%02x%02x%02x' % rgb for name, rgb in classes.items()}, 'views': {}}
+    lookup = {rgb: name for name, rgb in classes.items()}
+    for view, (yaw, tilt, distance) in views.items():
+        godot = Vector((math.sin(yaw) * math.cos(tilt), math.sin(tilt), math.cos(yaw) * math.cos(tilt))) * distance
+        camera.location = target + Vector((godot.x, -godot.z, godot.y))
+        camera.rotation_euler = (target - camera.location).to_track_quat('-Z', 'Y').to_euler()
+        camera.data.clip_end = distance * 4
+        path = out / f'{label}-coverage-{view}.png'
+        scene.render.filepath = str(path)
+        bpy.ops.render.render(write_still=True)
+        image = bpy.data.images.load(str(path))
+        image.colorspace_settings.name = 'Non-Color'
+        pixels = numpy.array(image.pixels[:], dtype=numpy.float32).reshape(-1, 4)
+        solid = pixels[pixels[:, 3] > .5]
+        codes = numpy.rint(solid[:, :3] * 255).astype(numpy.int32)
+        keys, counts = numpy.unique(codes, axis=0, return_counts=True)
+        shares = {}
+        other = 0
+        for key, count in zip(keys, counts):
+            name = lookup.get(tuple(int(v) for v in key))
+            if name is None:
+                other += int(count)
+            else:
+                shares[name] = shares.get(name, 0) + int(count)
+        total = max(1, len(solid) - other)
+        result['views'][view] = {'pixels': int(len(solid)), 'unclassified': other, 'shares': {name: round(count / total, 4) for name, count in sorted(shares.items())}}
+        bpy.data.images.remove(image)
+        print('COVERAGE_RENDER', path)
+
+    def mean(name_test, names=('sw', 'ne')):
+        return round(sum(sum(v for k, v in result['views'][n]['shares'].items() if name_test(k)) for n in names) / len(names), 4)
+
+    rules = TOKENS.coverage
+    near_shares = {}
+    for n in ('sw', 'ne'):
+        for k, v in result['views'][n]['shares'].items():
+            near_shares[k] = near_shares.get(k, 0) + v / 2
+    # An accent that dominates the model (the copper retort) is its base material, not an accent.
+    dominant = {k for k, v in near_shares.items() if k.startswith('accent.') and v > rules['accent_dominant_share']}
+    # A declared red pressure vessel is judged by its own cap, not as an accent.
+    vessel_red = {'accent.signal_red'} if spec and spec.get('pressure_vessel') else set()
+    is_accent = lambda k: k.startswith('accent.') and k not in dominant and k not in vessel_red
+    summary = {'paint': mean(lambda k: k == 'paint'), 'accent': mean(is_accent), 'signal_red': mean(lambda k: k == 'accent.signal_red'),
+               'port_band': mean(lambda k: k == 'port_band'), 'emissive': mean(lambda k: k == 'emissive'), 'unknown': mean(lambda k: k == 'unknown'),
+               'strategy_paint': mean(lambda k: k == 'paint', ('strategy',)), 'strategy_accent': mean(is_accent, ('strategy',)),
+               'dominant_accents': sorted(dominant)}
+    result['summary'] = summary
+    problems = []
+    if spec is None:
+        problems.append('No candidate spec for %s, so no ranges were checked' % candidate)
+    else:
+        level = TOKENS.tech_levels[str(spec['tech_level'])]
+        # coverage_overrides in the spec replace a range or a cap for one candidate, with a reason (an owner-approved exception).
+        overrides = spec.get('coverage_overrides', {})
+        summary['overrides'] = {k: v for k, v in overrides.items() if k != 'reason'}
+        for key, low_high in (('paint', overrides.get('paint_share', level['paint_share'])), ('accent', overrides.get('accent_share', level['accent_share']))):
+            if not low_high[0] - 1e-9 <= summary[key] <= low_high[1] + 1e-9:
+                problems.append('%s share %.1f %% is outside %.0f-%.0f %% for TL%s' % (key, summary[key] * 100, low_high[0] * 100, low_high[1] * 100, spec['tech_level']))
+        red_cap = overrides.get('signal_red_max', rules['signal_red_max_pressure_vessel'] if spec.get('pressure_vessel') else rules['signal_red_max'])
+        if summary['signal_red'] > red_cap:
+            problems.append('signal red covers %.1f %%, above the %.0f %% cap' % (summary['signal_red'] * 100, red_cap * 100))
+        visible_ports = [port for port in spec['ports'] if TOKENS.ports[port['transport_class']]['fitting'] != 'none_inboard_box']
+        # Expected band share from the fittings themselves; a model fails when less than half of it shows.
+        metrics_file = Path(args.metrics) if args.metrics else first.with_name(candidate + '_metrics.json')
+        fitted = json.loads(metrics_file.read_text()).get('port_fittings', {}) if metrics_file.is_file() else {}
+        area = sum(TOKENS.band_area(port, fitted.get(port['id'], {}).get('own_body_width')) for port in visible_ports)
+        expected = rules['port_band_view_factor'] * area / (spec['footprint'][0] * spec['footprint'][1] * 4.0)
+        band_min = expected * rules['port_band_visible_fraction']
+        summary['port_band_expected'] = round(expected, 4)
+        summary['port_band_min'] = round(band_min, 4)
+        if visible_ports and summary['port_band'] < band_min:
+            problems.append('port bands cover %.2f %%: less than half of the %.2f %% their fittings should present, so some are hidden' % (summary['port_band'] * 100, expected * 100))
+        if summary['unknown'] > 0:
+            problems.append('%.1f %% of the model uses materials that are not in style_tokens.json' % (summary['unknown'] * 100))
+    problems += ['%s carries a colour that is not its token colour' % name for name in MISCOLOURED]
+    result['problems'] = problems
+    (out / f'{label}-coverage.json').write_text(json.dumps(result, indent=2) + '\n')
+    metrics_path = Path(args.metrics) if args.metrics else first.with_name(candidate + '_metrics.json')
+    if metrics_path.is_file():
+        metrics = json.loads(metrics_path.read_text())
+        metrics['coverage'] = result
+        metrics_path.write_text(json.dumps(metrics, indent=2))
+    for problem in problems:
+        print('COVERAGE_PROBLEM', candidate, problem)
+    print('COVERAGE', candidate, json.dumps(summary))
+    strict = family is not None and family.get('style_enforcement', 'strict') == 'strict'
+    if strict and problems:
+        raise SystemExit(1)
+
+
+if args.coverage:
+    coverage()

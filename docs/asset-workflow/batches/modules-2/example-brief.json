@@ -1,0 +1,216 @@
+{
+  "_comment": "Worked example of one component brief. Real briefs live in briefs/<family>.json as {\"family\": ..., \"modules\": [brief, ...]}.",
+  "family": "particulate_filters",
+  "modules": [
+    {
+      "id": "particulate_filter_g2",
+      "name": "Particulate Filter G2 · Cyclone",
+      "family": "particulate_filters",
+      "ladder": "particulate_filter",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "chemistry",
+      "kind": "module",
+      "role": "Takes dust out of a gas stream without any filter medium. Sits in the gas line between a Retort or Burner flue and the Condenser or Contactor, so tar and liquor come out cleaner and downstream media last longer; the dust leaves as a bulk by-product (fly ash, coke breeze, ore fines).",
+      "real_world": "Twin reverse-flow cyclone separators of the Morse (1886) and Knickerbocker pattern as built into gasworks and cement plants about 1900-1930: tangential rectangular inlet, cylindrical barrel, long cone, vortex finder, dust hopper with a rotary or flap valve. References: Stairmand high-efficiency cyclone proportions (1951); Perry's Chemical Engineers' Handbook, gas-solids separation; Babcock & Wilcox 'Steam', flue dust collectors.",
+      "efficiency_story": "G1 baffles only drop the coarse grit that falls out when the gas slows. A cyclone spins the gas so dust is thrown to the wall at many times gravity: it catches most particles above about 10 micrometres with no media to replace, at the price of a pressure drop the exhauster has to make up. Two smaller cyclones in parallel beat one large one, which is why the rung shows a pair.",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 7.5,
+      "ports": [
+        {
+          "id": "gas_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas"
+          ]
+        },
+        {
+          "id": "dust_out",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "new:fly_ash"
+          ]
+        }
+      ],
+      "hero": "Two riveted steel cyclones side by side on a braced steel frame in the middle of the pad: barrels 1.1 m across and 1.6 m tall over 2.6 m cones, tops at 6.2 m, turned so both cones and the shared dust hopper face the south-west camera.",
+      "tall_element": "The clean-gas riser: both vortex finders join a 0.5 m header above the barrels and drop down the east side; its top bend at 7.2 m is the far-zoom cue.",
+      "components": [
+        {
+          "name": "Plinth and support frame",
+          "function": "concrete pad carrying four braced columns that hold both cyclones by ring girders at the barrel-cone joint, so the cones hang free to expand",
+          "form": "slab 5.4 x 5.4 x 0.25 m with four raised pads; four riveted angle columns 0.2 m square, 3.6 m tall, with a ring girder per cyclone",
+          "materials": [
+            "concrete",
+            "iron"
+          ],
+          "place": "whole footprint less a 0.3 m margin; columns on a 3.0 x 1.8 m rectangle, long axis north-south"
+        },
+        {
+          "name": "Cyclone barrels",
+          "function": "spin the gas; the painted upper shells",
+          "form": "two riveted cylinders 1.1 m diameter x 1.6 m, flat tops with bolted covers",
+          "materials": [
+            "blue"
+          ],
+          "place": "centre, side by side north and south, 4.6-6.2 m",
+          "connects_to": [
+            "Inlet manifold",
+            "Clean-gas header"
+          ]
+        },
+        {
+          "name": "Cones",
+          "function": "carry the dust spiral down to the hopper",
+          "form": "two riveted cones 1.1 m to 0.3 m over 2.6 m with three stiffening bands",
+          "materials": [
+            "iron"
+          ],
+          "place": "under each barrel, 2.0-4.6 m"
+        },
+        {
+          "name": "Inlet manifold",
+          "function": "brings dusty gas up from the west port and splits it into the two tangential inlets",
+          "form": "0.34 m flanged pipe rising from 0.45 m to 5.4 m, then a Y-piece into two rectangular tangential inlets 0.5 x 0.25 m with a cleaning door on each",
+          "materials": [
+            "iron"
+          ],
+          "place": "west side, riser 0.6 m inside the west edge",
+          "connects_to": [
+            "gas_in",
+            "Cyclone barrels"
+          ]
+        },
+        {
+          "name": "Clean-gas header",
+          "function": "collects clean gas from both vortex finders and returns it to pipe height",
+          "form": "0.3 m vortex finders into a 0.5 m header at 7.0 m, downcomer on the east side to a flange at 0.45 m, one butterfly damper with a quadrant lever at 1.3 m",
+          "materials": [
+            "iron"
+          ],
+          "place": "over the barrels, then down the east side",
+          "connects_to": [
+            "Cyclone barrels",
+            "gas_out"
+          ]
+        },
+        {
+          "name": "Dust hopper and chute",
+          "function": "collects dust from both cones, seals the gas side with a double flap valve and carries it to the south port",
+          "form": "pyramid hopper 1.6 x 0.9 m to a 0.3 m outlet with a poke hole, counterweighted double flap valve, then a covered chute 0.5 m wide falling at 40 degrees to the port mouth",
+          "materials": [
+            "iron"
+          ],
+          "place": "under the cones 1.0-2.0 m, then south to the middle of the south edge",
+          "connects_to": [
+            "Cones",
+            "dust_out"
+          ]
+        },
+        {
+          "name": "Access platform",
+          "function": "reach to the inlet cleaning doors and barrel covers",
+          "form": "open-grid platform 2.6 x 0.9 m at 4.4 m with a plain iron handrail and a straight ladder with a safety hoop",
+          "materials": [
+            "iron"
+          ],
+          "place": "north side of the frame; ladder on the north-east column"
+        },
+        {
+          "name": "Draught gauge board",
+          "function": "shows the pressure drop across the cyclones, the one number an operator watches",
+          "form": "cast-iron board 0.6 x 0.8 m at 1.4 m with two U-tube manometers in brass cases and impulse lines to inlet and outlet",
+          "materials": [
+            "iron",
+            "brass"
+          ],
+          "place": "south-west column, facing south-west"
+        },
+        {
+          "name": "Rapper drive",
+          "function": "a small motor-driven cam knocks the cones so dust does not hang up; the only electrical item",
+          "form": "0.3 m ribbed motor on a bracket with a cam and two spring hammers against the cone bands; a black cable on cleats runs down the column to a cast junction box at 1.2 m",
+          "materials": [
+            "iron",
+            "cable_black"
+          ],
+          "place": "on the frame between the cones at 3.2 m; junction box on the north-west column"
+        }
+      ],
+      "circuits": [
+        "gas_in (west, 0.45 m) -> Inlet manifold riser -> Y-piece -> two tangential inlets -> Cyclone barrels -> vortex finders -> Clean-gas header -> east downcomer -> gas_out (east, 0.45 m). Docks a Retort gas_out (east, 0.45 m) on the west and a Condenser gas_in (west, 0.45 m) on the east, in one straight line.",
+        "Cyclone barrels -> Cones -> Dust hopper and chute (flap valve seals the gas side) -> dust_out (south, 0.8 m bulk chute)."
+      ],
+      "paint": {
+        "painted": "the two cyclone barrels and their top covers (upper third of the machine, facing every camera)",
+        "plain": "cones, frame, manifold, header, hopper, chute and platform stay black iron"
+      },
+      "accents": [
+        "cable_black: the rapper motor cable and junction box on the north-west column (TL3 cue, near the only drive)",
+        "brass: the two manometer cases on the gauge board"
+      ],
+      "moving_groups": [
+        {
+          "name": "Rapper",
+          "pivot": "cam shaft on the frame at 3.2 m",
+          "motion": "cam turns and the two hammers tap the cones about once a second while running"
+        },
+        {
+          "name": "FlapValve",
+          "pivot": "upper flap hinge under the hopper",
+          "motion": "upper and lower flaps open in turn every few seconds when dust is being discharged"
+        }
+      ],
+      "state_cues": {
+        "idle": "rapper and flaps still",
+        "running": "rapper tapping, flaps cycling, a thin dust fall in the chute",
+        "blocked": "flaps held shut and a heap showing at the chute mouth when the dust port has nowhere to go"
+      },
+      "differs_from_previous": [
+        "hero changes from a low brick settling chamber (G1) to two tall steel cyclones: height 3 m to 6.2 m",
+        "material era moves from brick and cast iron (TL2) to riveted steel with the first electric drive (TL3)",
+        "gains a painted element (the barrels) and the cable accent; G1 has neither"
+      ],
+      "capital_components": [
+        "frame",
+        "piping",
+        "motor"
+      ],
+      "slot_form": "A 2.4 m section with four small multiclone inlets showing as a ring of rectangular doors, a dust-leg pipe running down the outside of the sections below it to the chassis base, and a draught gauge by the manway.",
+      "open_questions": [
+        "Should the dust leave as a named good per source (fly ash, coke breeze) or as one 'dust' waste good?",
+        "Gas ports at 0.45 m keep the Retort-Condenser line straight; a flue-gas variant at the 3.2 m exhaust tier would need a second contract."
+      ]
+    }
+  ]
+}

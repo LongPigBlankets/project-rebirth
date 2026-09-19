@@ -2,9 +2,9 @@ extends RefCounted
 ## Cheap static module meshes and clearly labelled, colour-coded edge connectors.
 const Modules=preload("res://scripts/industrial_modules.gd")
 const PortPulse=preload("res://shaders/port_match.gdshader")
-const COLORS={"heat":Color("ed9753"),"carbon":Color("b49875"),"air":Color("89c5d5"),"molten_steel":Color("ffbd6a"),"hot_cast_steel":Color("cc9368"),"bulk":Color("a0ad92"),"palletized":Color("b3c4cb"),"exhaust":Color("828486"),"gas":Color("d8ba86"),"liquid":Color("63bfcf"),"steam":Color("dce9ec"),"hot_water":Color("edaa72")}
+const Tokens=preload("res://scripts/style_tokens.gd")
 static func build(view,visual,b) -> void:
-	if b.kind in preload("res://scripts/retort_factory.gd").SUPPORTED:
+	if b.kind in preload("res://scripts/retort_factory.gd").SUPPORTED or preload("res://scripts/module_routes.gd").factory(b.kind)=="retort":
 		visual.add_child(preload("res://scripts/retort_factory.gd").create(b.kind))
 		return
 	var power=preload("res://scripts/power_factory.gd").create(b.kind)
@@ -66,7 +66,7 @@ static func port_markers(view,parent,b,origin: Vector3,valid: bool=true) -> void
 	for p in Modules.ports(b):
 		var point:=Definitions.tile_center(p.cell)-origin+Vector3(p.direction.x,0,p.direction.y)*0.95
 		point.y=0.3
-		var color: Color=Color("c5a367") if p.transport=="mechanical" else Color("f1d966") if p.transport=="electricity" else COLORS.get(p.transport,Color.WHITE)
+		var color: Color=Tokens.port_color(p.transport) # data/catalog/style_tokens.json ports
 		var marker=view.box(parent,Vector3(0.85,0.06,0.85),point,color)
 		marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		marker.material_override=view.material(color,true)
@@ -100,6 +100,9 @@ static func controls(ui,b) -> void:
 		return
 	if b.kind in preload("res://scripts/retort_factory.gd").RETORTS:
 		ui._paragraph(ui.inspector,"%s · processing not configured yet. The east gas outlet is 45 cm above ground and joins a Condenser; rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
+		return
+	if preload("res://scripts/module_routes.gd").prototype(b.kind):
+		ui._paragraph(ui.inspector,"%s · processing not configured yet. Ports: %s. Rotate with R when placing; matching ports flash green. It does not produce or consume goods until a recipe is defined. This building doesn't need workers. Construction needs two builders for 48 hours; cost and research are provisional."%[Definitions.BUILDINGS[b.kind].name,preload("res://scripts/module_routes.gd").port_summary(b.kind)])
 		return
 	if b.kind in preload("res://scripts/power_factory.gd").BURNERS:
 		ui._paragraph(ui.inspector,"%s · processing not configured yet. Fuel gas enters on the north edge at 45 cm and combustion air or oxygen beside it at 1.05 m; the square east heat outlet sits at 1.05 m and joins a Process Chamber. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)

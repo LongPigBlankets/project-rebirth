@@ -31,6 +31,13 @@ const KNOWN_GAPS:={
 	"unobtainable":{},
 	"waste_without_sink":{
 		"waste_metal":"furnace recipes produce it; no sink recipe or dump yet",
+		# Waste goods from docs/design/goods-recipes-catalogue.md: in the goods table, no recipe makes or sinks them yet.
+		"spoil":"design catalogue good (coal washing); no recipes yet",
+		"black_water":"design catalogue good (coal washing); no recipes yet",
+		"slag":"design catalogue good (blast furnace); no recipes yet",
+		"sour_water":"design catalogue good (refinery condensate); no recipes yet",
+		"oil_waste":"design catalogue good (stale fuel recovery); no recipes yet",
+		"perished_food":"design catalogue good (food decay); compost, digestion, rendering and feed recipes not written yet",
 	},
 }
 var checks:=0
