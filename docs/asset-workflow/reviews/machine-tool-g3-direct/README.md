@@ -1,10 +1,10 @@
 # Machine Tool G3 — direct precision-grinder build
 
-G3 g3-09 is ready for visual review. G1 g1-08 and G2 g2-13 are user-approved and frozen; G2 approval was recorded before starting G3. Built and self-reviewed by the primary assistant without subagents. No live game assets were replaced. Branch: `asset-pilot/machine-tool-g3-direct`.
+G3 g3-09 is user-approved for game integration. See [approval](approval.json). G1 g1-08 and G2 g2-13 are user-approved and frozen; G2 approval was recorded before starting G3. Built and self-reviewed by the primary assistant without subagents. No live game assets were replaced. Branch: `asset-pilot/machine-tool-g3-direct`.
 
 [Open gallery](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g3-direct/index.html) | [Blender source](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g3-direct/artifacts/machine_tool_g3.blend) | [GLB](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g3-direct/artifacts/machine_tool_g3.glb)
 
-| G1 · approved | G2 · approved | G3 · for review |
+| G1 · approved | G2 · approved | G3 · approved |
 |---|---|---|
 | ![G1](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g3-direct/review/approved-g1/g1-iso.png) | ![G2](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g3-direct/review/approved-g2/g2-iso.png) | ![G3](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g3-direct/review/render-09/g3-iso.png) |
 
@@ -25,7 +25,7 @@ Strict source/export, colour coverage, triangle, surface, connector and runtime 
 
 The saved-mesh self-audit passes 24 checks across all three LODs, totaling 862,725 evaluated pairs across sampled poses. Each LOD checks the cylindrical table at 25 positions across ±0.60 m, surface table at 23 positions across ±0.275 m, cylindrical wheel at 18 angles and separator drum at 18 angles. It also checks inspection lamp/cable paths, flood pipes against machines, the solids route against furniture and the outfeed, and the extended outfeed against machines and services. Intentional exclusions are exact wheel/workpiece and scraper process contacts, sliding ways/bellows, and the lamp's bench attachment. Wheel guards and housings are not exempted. Editable collections are explicitly enabled before evaluation so hidden lower-detail objects retain their correct world transforms.
 
-These checks test selected surface intersections at discrete poses. They do not certify continuous swept motion, containment, every static joint, simultaneous cycles or a working machine. This is an articulated geometry candidate; runtime animation, deforming hoses and operating process simulation remain unimplemented. Visual approval is still pending.
+These checks test selected surface intersections at discrete poses. They do not certify continuous swept motion, containment, every static joint, simultaneous cycles or a working machine. This is an articulated geometry candidate; runtime animation, deforming hoses and operating process simulation remain unimplemented. Visual approval has been received; internal auger geometry and working animation remain outside this acceptance.
 
 Engineering dispositions are recorded in [design decisions](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g3-direct/review/design-decisions.json). The cylindrical wheelhead drive sits east of the wheel so its west face is readable, and its spindle stays parallel to the workpiece. The surface wheel uses a transverse spindle and is parked 2 mm above the workpiece. Minor furniture and services move within their bays to retain clear work zones and exact connector coordinates. The scoped brief and unchanged fixed contracts remain attached. Mechanism references were the manufacturer's [cylindrical-grinder construction notes](https://atulmachine.com/products/mechanical-cylindrical-grinding-machine-manufacturers/) and [paper-band coolant-filter description](https://innovationfilter.com/products/paper-band-coolant-filtration-system); these inform the interpretation, not a claim to replicate a particular historical model.
 

@@ -1,7 +1,7 @@
 {
   "asset": "machine_tool_g3",
   "candidate": "direct-g3-09",
-  "status": "ready for visual review; not approved or promoted",
+  "status": "user-approved; integration in progress",
   "builder": "primary assistant",
   "reviewer": "primary assistant; self-review only",
   "subagents": 0,
@@ -88,5 +88,7 @@
     "review/render-09/g3-ne.png": "9426c10a4dce861ff7a9787c726426b2a9e15fc21bd428144ec71cf679e5a9ea",
     "review/render-09/g3-iso.png": "69ffa6abea58d3cad9bed98bab6a6efe3245aa0128b1e54f35695f8df3b531df",
     "review/render-09/g3-top.png": "39de6b9d0857bf777465974d2c7c8bbe604234bb25bf52a0c040a24562afbcfd"
-  }
+  },
+  "approval": "approval.json",
+  "approval_sha256": "79240e5f9810ad7188842c1cf1f5a99348cefc0653e4bfe8e555509a1b5905e6"
 }

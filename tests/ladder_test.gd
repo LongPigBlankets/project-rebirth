@@ -44,6 +44,8 @@ func _init() -> void:
 	expect(parsed is Array and not parsed.is_empty(),"Ladder test needs --spec candidates.json")
 	if not (parsed is Array): quit(1); return
 	var captures:=arg("captures")
+	var through:=arg("through")
+	var endpoint_found:=through.is_empty()
 	var staged:={}
 	for c in parsed: staged[str(c.id)]=c
 	var registry:Variant=Catalog.document("ladders")
@@ -55,11 +57,23 @@ func _init() -> void:
 		var touched:=false
 		for rung in ladder.rungs: touched=touched or staged.has(str(rung.building))
 		if not touched: continue
+		var max_grade:=2147483647
+		if not through.is_empty():
+			for rung in ladder.rungs:
+				if str(rung.building)==through:
+					max_grade=int(rung.grade); endpoint_found=true
+			expect(max_grade!=2147483647,"Scoped endpoint belongs to every previewed ladder")
+			if max_grade==2147483647: continue
+			print("LADDER_SCOPE: contiguous prefix through "+through+"; later uninstalled rungs deferred")
 		tested+=1
 		var id:=str(ladder.id); var previous:Dictionary={}; var previous_metrics:Dictionary={}; var previous_shape:Image=null
 		var names:={}
 		for rung in ladder.rungs:
 			var building:=str(rung.building)
+			if int(rung.grade)>max_grade:
+				expect(not Catalog.index("buildings").has(building) and not staged.has(building),"A later installed/staged rung cannot be deferred: "+building)
+				continue
+			if not through.is_empty(): expect(staged.has(building),"Scoped ladder needs every predecessor staged: "+building)
 			expect(staged.has(building) or Catalog.index("buildings").has(building),"%s G%d %s is a catalog building or a previewed candidate"%[id,int(rung.grade),building])
 			expect(not names.has(str(rung.type_name)),"%s type name '%s' is used once"%[id,rung.type_name]); names[str(rung.type_name)]=true
 			if rung.has("alternative_to"): continue
@@ -107,5 +121,6 @@ func _init() -> void:
 				print("LADDER %s %s -> %s: silhouettes differ by %.0f %%"%[id,previous.building,building,share*100])
 				expect(share>=float(rules.silhouette_xor_min_adjacent_rungs),"%s silhouette differs from %s by %.0f %% (minimum %.0f %%)"%[building,previous.building,share*100,float(rules.silhouette_xor_min_adjacent_rungs)*100])
 			previous=rung; previous_metrics=metrics; previous_shape=shape
+	expect(endpoint_found,"Unknown scoped ladder endpoint: "+through)
 	expect(tested>0,"at least one previewed candidate belongs to a ladder")
 	print("LADDER_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

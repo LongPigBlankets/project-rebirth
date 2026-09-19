@@ -146,6 +146,22 @@ class PromoteTests(unittest.TestCase):
         self.assertFalse((self.project / 'art_source/power/burner_g2_metrics.json').exists())
         self.assertEqual((self.project / 'data/catalog/buildings.json').read_text(), before)
 
+    def test_prefix_evidence_is_retained_and_cannot_skip_a_predecessor(self):
+        path = self.project / 'data/catalog/buildings.json'
+        rows = [r for r in json.loads(path.read_text()) if r['id'] not in ('burner_g3', 'burner_g4')]
+        path.write_text(json.dumps(rows, indent=2) + '\n')
+        scope = asset_promote.asset_ladder.prefix_scope(self.project, 'burner_g2', ['burner_g1', 'burner_g2'])
+        self.write_preview(ladder_scope=scope)
+        steps = asset_promote.plan(self.args(), self.project)
+        evidence = json.loads(steps['documents'][steps['evidence_path']])
+        self.assertEqual(evidence['ladder_scope'], scope)
+        self.write_preview(ladder_scope=dict(scope, included=['burner_g2']))
+        with self.assertRaisesRegex(ValueError, 'prefix evidence differs'):
+            asset_promote.plan(self.args(), self.project)
+        self.write_preview(ladder_scope=scope, routes=['burner_g2'])
+        with self.assertRaisesRegex(ValueError, 'every preceding rung'):
+            asset_promote.plan(self.args(), self.project)
+
     def test_refusals(self):
         self.write_preview(passed=False)
         with self.assertRaisesRegex(ValueError, 'did not pass'):

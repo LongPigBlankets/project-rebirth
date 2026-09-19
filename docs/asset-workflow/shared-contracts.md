@@ -58,6 +58,12 @@ Preview records 60 frame samples after warm-up at the strategy camera: median/p9
 
 ## Source and usage records
 
+### Incremental ladder approval
+
+`asset-preview --ladder-through ASSET` validates the complete prefix ending at ASSET. Stage every preceding rung with `--also`; no intermediate rung may be skipped. It runs the same ladder test, silhouette minimum and measured progression cues as `--ladder`, and records the included/deferred IDs in `ladder_scope`. The endpoint must belong to the staged ladder. A later installed rung prevents prefix mode, because its comparison must also be checked. Full `--ladder` behavior is unchanged.
+
+Promotion validates this scope against the current registry and retains it in acceptance evidence. A prefix pass approves neither the deferred grades nor a full-family comparison. Use this for a user-approved early set while later grades remain under development; never change budgets or omit a failed predecessor to obtain a pass.
+
 `asset-build` reopens the saved `.blend` in a fresh Blender process to check editable LODs, assembly tags and texture references. It records `source-manifest.json`, embeds it in metrics and writes output hashes to `build-report.json`. The manifest covers the brief, candidate family, builders/helpers, external geometry kit, style tokens, runtime scripts, texture inputs and Blender executable/version. Preview records the Godot version, acceptance rules, motion status, runtime metrics and capture hashes. Source changes after build require rebuilding before promotion.
 
 ```sh

@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 import asset_provenance
+import asset_ladder
 from asset_job import serialize_execute
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -82,12 +83,18 @@ def plan(args, project=PROJECT, build=None):
         tests += [t for t in entry["preview"].get("tests", []) if t not in tests]
         if entry["preview"].get("candidate"):
             candidates.append(entry["preview"]["candidate"])
-    if getattr(args, "ladder", False):
+    through = getattr(args, 'ladder_through', None)
+    scope = asset_ladder.prefix_scope(project, through, [c['id'] for c in candidates]) if through else None
+    if through and getattr(args, 'ladder', False):
+        raise ValueError('Choose --ladder or --ladder-through, not both')
+    if getattr(args, "ladder", False) or through:
         # Every rung of the route's ladder in one preview: candidates must be staged, installed rungs are photographed as they are.
         registry = json.loads((project / "data/catalog/ladders.json").read_text())["ladders"]
         ladder = next((l for l in registry if any(r["building"] == args.route for r in l["rungs"])), None)
         if ladder is None:
             raise ValueError(args.route + " is not a rung of any ladder in data/catalog/ladders.json.")
+        if scope:
+            ladder = dict(ladder, rungs=[r for r in ladder['rungs'] if r['building'] in scope['included']])
         staged = {c["id"] for c in candidates}
         missing = [r["building"] for r in ladder["rungs"] if r["building"] not in staged and r["building"] in getattr(build, "PREVIEW", {}) and "candidate" in build.PREVIEW[r["building"]]]
         if missing:
@@ -122,13 +129,15 @@ def plan(args, project=PROJECT, build=None):
             command += ["--", "--spec", str(candidates_file)]
         if name in ("ladder_test", "legibility_test"):
             command += ["--", "--spec", str(candidates_file), "--captures", str(output / "captures")]
+        if name == 'ladder_test' and through:
+            command += ['--through', through]
         test_commands[name] = command
     installs = {}
     for entry in entries:
         installs.update({str(entry["staging"] / name): destination for name, destination in entry["installs"].items()})
     return {
         "route": args.route, "routes": [entry["route"] for entry in entries], "staging": staging, "output": output, "copy": copy,
-        "installs": installs, "kinds": kinds, "candidates": candidates, "candidates_file": candidates_file, "tests": tests,
+        "installs": installs, "kinds": kinds, "candidates": candidates, "candidates_file": candidates_file, "tests": tests, "ladder_scope": scope,
         "commands": {
             "import": [str(godot), "--headless", "--editor", "--path", str(copy), "--import"],
             "capture": capture,
@@ -198,6 +207,7 @@ def execute(steps, project=PROJECT, keep_project=False):
     output, copy = steps["output"], steps["copy"]
     output.mkdir(parents=True)
     report = {"routes": steps["routes"], "staging": str(steps["staging"]), "installs_into_game": False, "installed_in_copy": {}}
+    report['ladder_scope'] = steps.get('ladder_scope')
     copy_project(project, copy)
     for source, destination in steps["installs"].items():
         source = Path(source)
@@ -251,6 +261,7 @@ def main(argv=None):
     parser.add_argument("--also", action="append", metavar="ROUTE=STAGING", help="Preview another staged route in the same copy (repeatable).")
     parser.add_argument("--batch-lineup", action="store_true", help="With several candidates, also photograph them side by side.")
     parser.add_argument("--ladder", action="store_true", help="Preview every rung of the route's ladder together and run tests/ladder_test.gd (stage the other candidate rungs with --also).")
+    parser.add_argument('--ladder-through', metavar='ASSET', help='Validate every rung up to ASSET at unchanged thresholds; later uninstalled rungs are explicitly deferred. Stage every preceding rung with --also.')
     parser.add_argument("--kinds", help="Comma-separated building kinds to capture; default from PREVIEW.")
     parser.add_argument("--tests", help="Comma-separated Godot tests to run in the copy; default from PREVIEW.")
     parser.add_argument("--godot", default=DEFAULT_GODOT)

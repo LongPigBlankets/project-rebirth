@@ -40,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate_specs  # noqa: E402
 import new_module_entry  # noqa: E402
 import asset_provenance
+import asset_ladder
 
 DEFAULT_GODOT = "/Users/crisu/Desktop/Godot.app/Contents/MacOS/Godot"
 CATALOG = "data/catalog/buildings.json"
@@ -207,6 +208,11 @@ def plan(args, project=PROJECT):
         raise ValueError("The preview did not pass; promote only what passed its preview.")
     if route not in previewed.get("routes", []):
         raise ValueError("The preview covered %s, not %s." % (", ".join(previewed.get("routes", [])), route))
+    scope = previewed.get('ladder_scope')
+    if scope:
+        expected = asset_ladder.prefix_scope(project, scope.get('through'), previewed['routes'])
+        if scope != expected or route not in expected['included']:
+            raise ValueError('Ladder prefix evidence differs from the current registry or omits this candidate')
     needed = list(REQUIRED_PREVIEW_TESTS) + (["ladder_test"] if candidate.get("ladder") else [])
     missing = [name for name in needed if not previewed.get("tests", {}).get(name, {}).get("passed")]
     if missing:
@@ -253,7 +259,7 @@ def plan(args, project=PROJECT):
     evidence={'schema':1,'asset_id':route,'provenance':provenance,'usage':usage,'runtime':previewed['runtime'][route],
               'source_check':metrics['source_check'],'preview_tool':previewed.get('tool'),'acceptance':candidate.get('acceptance',{}),'motion':metrics.get('motion_check',{}),
               'preview_sha256':sha256(preview_report),'staged_sha256':{name:sha256(staging/name) for name in build.EXAMPLES[route][2]},
-              'review_captures_sha256':previewed.get('captures_sha256',{})}
+              'review_captures_sha256':previewed.get('captures_sha256',{}), 'ladder_scope':scope}
     blend_name=route+'.blend'
     if sha256(staging/blend_name)!=previewed.get('installed_in_copy',{}).get(build.INSTALLS[route][blend_name]): raise ValueError('Editable Blender source changed after preview')
     documents = {evidence_path:json.dumps(evidence,indent=2)+"\n"}
