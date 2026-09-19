@@ -146,3 +146,23 @@ of one class.
 Column G3 goes from nine ports on eight tiles to four: a liquid-in area, a liquid-out area, the vapour gas port and
 the heat port.
 
+## 12. Cleanroom: flat roof with four long skylights, on a 6x6 pad
+
+**Rulings**, which settle the three questions that were blocking the whole Cleanroom ladder.
+
+- **The enclosure has a flat roof, and it is allowed one.** It carries **four long skylights** running the length of
+  the deck. That answers "is a flat sealed deck with a parapet a roof under section 5" with a plain yes: the
+  Cleanroom joins the Workshop, housing and storage as a thing that may be roofed, and it should read as a roof
+  rather than as a lid pretending not to be one. The skylights are also what stops a large flat panel enclosure
+  reading as a blank box from the strategy camera.
+- **The footprint is 6x6 tiles**, not 5x5. That was the alternative to cutting the attachment bays to three, and the
+  owner chose the space: a 6x6 pad carries **four bays** so the seven lithography and medical attachments have
+  somewhere to go without the entry suite overlapping them.
+- All four rungs keep the same footprint, so the ladder stays a drop-in.
+
+## 13. Gases may share a connector area
+
+**Ruling.** The question raised in section 11 is closed: gases may bank together, including hydrogen beside chlorine.
+A `pipe` area carries liquids and gases as written, no pair is forbidden, and no class is split out. Briefs that
+flagged this in `open_questions` should drop the question.
+
