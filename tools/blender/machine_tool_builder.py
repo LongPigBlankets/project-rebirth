@@ -68,6 +68,13 @@ def _belt(b, name, upper, lower, r1=.23, r2=.22, width=.13):
     belt(b, name, upper, r1, lower, r2, 'x', width, .012, _local('Leather'), segments=lod_pick(b, 14, 9, 6))
 
 
+def _pulley_hood(b, name, x, z):
+    """Open-bottom sheet hood: a thin roof and cheeks, never a solid cube."""
+    b.box(name + '_roof', (x, 3.84, z), (.78, .10, .56), blue, bevel=.035)
+    for zz in (z-.24, z+.24):
+        b.box(name + '_cheek', (x, 3.58, zz), (.78, .52, .08), blue, bevel=.025)
+
+
 def _g1(b):
     machine = _local('MachinePaint'); water = _local('Water')
     _pad(b, brick); _workline(b)
@@ -110,7 +117,7 @@ def _g1(b):
     moving(b, 'LineShaft', (-.38, 3.20, -1.62), line_shaft)
     _belt(b, 'Lathe_drive_belt', (-1.65, 3.20, -1.62), (-1.65, 1.13, .28), .34, .36)
     _belt(b, 'Drill_drive_belt', (2.02, 3.20, -1.62), (2.02, 2.53, -.52), .27, .24)
-    for x in (-1.65, .05, 2.02): b.box('Pulley_hood', (x, 3.58, -1.62), (.78, .62, .48), blue, bevel=.08)
+    for x in (-1.65, .05, 2.02): _pulley_hood(b, 'Pulley_hood', x, -1.62)
     b.box('Suds_tank', (-1.15, .58, 1.55), (1.20, .56, .58), iron, bevel=.025)
     b.box('Suds_surface', (-1.15, .87, 1.55), (1.02, .02, .42), water, bevel=0)
     _coolant_path(b, (-1.15, .65, 1.55))
@@ -121,8 +128,9 @@ def _g1(b):
     for x in (-1.86, -1.58): b.cyl('Accent_01_Spindle_oil_cup', (x, 1.52, .62), .045, .11, brass, n=lod_pick(b, 10, 8, 6))
     for x in (-2.5, 1.72): b.cyl('Accent_02_Hanger_oil_cup', (x, 3.44, -1.62), .045, .11, brass, n=lod_pick(b, 10, 8, 6))
     b.cyl('Accent_02_Suds_cock', (-.92, .98, 1.48), .045, .14, brass, axis='z', n=lod_pick(b, 10, 8, 6))
-    b.box('Tool_rack', (-3.20, 1.10, 1.82), (1.50, 1.52, .28), iron, bevel=.015)
-    b.box('Tool_rack_shelf', (-3.20, 1.34, 1.62), (1.38, .10, .36), wood, bevel=.01)
+    for x in (-3.82, -2.58): b.beam('Tool_rack_post', (x, .34, 1.82), (x, 1.78, 1.82), .055, iron)
+    for y in (.62, 1.18, 1.70): b.beam('Tool_rack_crossbar', (-3.82, y, 1.82), (-2.58, y, 1.82), .045, iron)
+    b.box('Tool_rack_shelf', (-3.20, 1.32, 1.74), (1.38, .10, .34), wood, bevel=.01)
     b.cyl('Grindstone', (-2.20, .72, 1.72), .30, .18, iron, axis='z', n=lod_pick(b, 18, 12, 8))
     if b.lod == 'near':
         for i in range(7): b.beam('Rack_tool', (-3.72+i*.17, 1.45, 1.56), (-3.65+i*.17, 1.05, 1.56), .025, iron)
@@ -162,7 +170,7 @@ def _g2(b):
     moving(b, 'LineShaft', (-.38, 3.20, -1.72), line_shaft)
     _belt(b, 'Mill_belt', (-.70, 3.20, -1.72), (-.70, 2.12, -.48), .31, .29)
     _belt(b, 'Shaper_belt', (1.75, 3.20, -1.72), (1.75, 1.72, .24), .31, .24)
-    for x in (-.70, 1.75): b.box('Pulley_hood', (x, 3.58, -1.72), (.82, .62, .50), blue, bevel=.08)
+    for x in (-.70, 1.75): _pulley_hood(b, 'Pulley_hood', x, -1.72)
     b.box('Cutter_guard', (.25, 1.66, .18), (.58, .45, .48), blue, bevel=.10)
     b.box('Coolant_tank', (-1.70, .60, 1.45), (1.35, .60, .68), iron, bevel=.025)
     _coolant_path(b, (-1.70, .65, 1.45))
@@ -177,15 +185,15 @@ def _g2(b):
     moving(b, 'JibArm', (2.70, 4.10, -1.35), jib)
     b.cyl('Jib_top_collar', (2.70, 4.32, -1.35), .30, .16, iron, n=lod_pick(b, 14, 10, 6))
     b.box('Junction_box', (-.95, 1.34, -.48), (.35, .44, .18), iron, bevel=.025)
-    pipe(b, 'Accent_01_Pump_cable', [(-1.62, .82, 1.22), (-1.62, 1.30, -.58), (-.95, 1.30, -.58)], .028,
+    pipe(b, 'Accent_01_Pump_cable', [(-1.62, .82, 1.22), (-1.62, 1.30, -.58), (-.95, 1.30, -.58)], .040,
          cable_black, bend=.10, sides=lod_pick(b, 8, 6, 4))
     for x in (-.10, 1.75):
-        pipe(b, 'Accent_02_Drop_light_cable', [(-.95, 1.45, -.58), (x, 2.35, -.58), (x, 2.35, .42)], .025,
+        pipe(b, 'Accent_02_Drop_light_cable', [(-.95, 1.45, -.58), (x, 2.35, -.58), (x, 2.35, .42)], .035,
              cable_black, bend=.12, sides=lod_pick(b, 8, 6, 4))
         b.cyl('Drop_light', (x, 2.24, .42), .11, .14, iron, n=lod_pick(b, 12, 8, 6))
     b.box('Cutter_grinder', (-2.45, 1.00, -1.32), (.85, 1.30, .58), machine, bevel=.045)
     pipe(b, 'Accent_03_Grinder_cable', [(-2.45, .72, -1.55), (-2.45, 1.45, -2.08), (-.95, 1.45, -2.08), (-.95, 1.35, -.58)],
-         .028, cable_black, bend=.12, sides=lod_pick(b, 8, 6, 4))
+         .040, cable_black, bend=.12, sides=lod_pick(b, 8, 6, 4))
 
 
 def _g3(b):
@@ -195,7 +203,7 @@ def _g3(b):
     b.box('Hero_Grinder_bed', (-.65, 1.00, .58), (2.82, .25, .78), machine, bevel=.045)
     b.box('Hero_Headstock', (-1.65, 1.30, .58), (.62, .62, .66), machine, bevel=.05)
     b.box('Hero_Tailstock', (.35, 1.27, .58), (.48, .54, .52), iron, bevel=.04)
-    b.box('Hero_Wheelhead', (.88, 1.35, .22), (.90, .90, .78), machine, bevel=.07)
+    b.box('Hero_Wheelhead', (.92, 1.42, .05), (1.38, 1.14, .72), blue, bevel=.07)
     moving(b, 'GrinderWheel', (.76, 1.25, .42), lambda: (
         b.cyl('Hero_Grinding_wheel', (.76, 1.25, .42), .50, .09, iron, axis='x', n=lod_pick(b, 28, 16, 10)),
         b.cyl('Hero_Wheel_hub', (.76, 1.25, .42), .13, .16, iron, axis='x', n=lod_pick(b, 14, 10, 6))))
@@ -204,7 +212,7 @@ def _g3(b):
         b.cyl('Hero_Work_between_centres', (-.55, 1.34, .67), .10, 1.45, iron, axis='x', n=lod_pick(b, 14, 10, 6))
     moving(b, 'GrinderTable', (-.55, 1.00, .67), grinder_table)
     b.box('Surface_grinder_base', (1.75, .70, -.82), (1.55, .82, 1.18), iron, bevel=.07)
-    b.box('Surface_grinder_column', (2.15, 1.40, -1.10), (.70, 1.70, .64), machine, bevel=.06)
+    b.box('Surface_grinder_column', (2.15, 1.45, -1.10), (.92, 1.82, .90), blue, bevel=.06)
     b.box('Surface_wheel_guard', (1.78, 1.62, -.74), (.62, .62, .52), iron, bevel=.14)
     moving(b, 'SurfaceTable', (1.55, .95, -.62), lambda:
         b.box('Surface_magnetic_table', (1.55, .97, -.62), (.78, .16, .42), stainless, bevel=.018))
@@ -216,6 +224,8 @@ def _g3(b):
     b.beam('Accent_02_Pull_wire_post', (-2.45, .35, -.35), (-2.45, 1.48, -.35), .07, signal_red)
     if b.lod != 'far': b.beam('Pull_wire', (-2.45, 1.26, -.35), (.15, 1.26, -.35), .018, signal_red)
     b.box('Filtration_cabinet', (3.10, 1.25, -1.55), (1.45, 2.20, 1.05), stainless, bevel=.055)
+    b.box('Filtration_painted_top', (3.10, 2.31, -1.55), (1.34, .18, .96), blue, bevel=.035)
+    b.box('Filtration_painted_upper_face', (3.10, 1.86, -1.005), (1.34, .72, .08), blue, bevel=.025)
     b.box('Filter_sight_window', (2.36, 1.45, -1.55), (.025, .62, .48), water, bevel=.01)
     def separator():
         b.cyl('Separator_drum', (3.10, 2.46, -1.55), .44, .78, stainless, axis='x', n=lod_pick(b, 22, 14, 8))
@@ -227,6 +237,7 @@ def _g3(b):
     _swarf_path(b, (2.45, .76, 1.82))
     pipe(b, 'Mist_header', [(.80, 1.85, .18), (1.25, 2.55, -1.65), (3.15, 2.55, -1.65), (3.15, 4.60, -1.65)],
          .20, stainless, bend=.30, sides=lod_pick(b, 14, 10, 6))
+    b.box('Mist_stack_painted_shroud', (3.15, 3.30, -1.65), (.82, .72, .82), blue, bevel=.08)
     b.cyl('Mist_cowl', (3.15, 4.64, -1.65), .34, .18, stainless, n=lod_pick(b, 16, 10, 8))
     stack_light(b, 'Accent_03_Stack_light', (3.15, 4.50, -1.65), ('green', 'amber', 'red'), pole=.15)
     b.box('Accent_04_North_cable_tray', (.10, 2.35, -2.18), (5.95, .10, .18), cable_black, bevel=.01)
@@ -248,8 +259,9 @@ def _g4(b):
     b.box('Hero_CNC_west_wall', (-2.31, 1.68, -.72), (.18, 2.42, 2.30), stainless, bevel=.025)
     b.box('Hero_CNC_east_wall', (.51, 1.68, -.72), (.18, 2.42, 2.30), stainless, bevel=.025)
     b.box('Hero_CNC_south_lintel', (-.90, 2.44, .38), (3.00, .58, .18), stainless, bevel=.025)
-    b.box('Hero_Open_door_left', (-1.84, 1.58, .48), (.92, 1.95, .08), glass, bevel=.02)
-    b.box('Hero_Open_door_right', (.05, 1.58, .48), (.92, 1.95, .08), glass, bevel=.02)
+    for name, x in (('left', -1.84), ('right', .05)):
+        b.box('Hero_Open_door_' + name, (x, 1.58, .48), (.92, 1.95, .08), stainless, bevel=.02)
+        b.box('Hero_Door_glass_' + name, (x, 1.62, .525), (.42, 1.05, .018), glass, bevel=.008)
     b.box('Hero_Internal_bed', (-.90, .95, -.70), (1.65, .32, 1.35), iron, bevel=.04)
     b.box('Hero_Spindle_head', (-.90, 2.05, -1.12), (.72, .92, .65), casing, bevel=.06)
     moving(b, 'Trunnion', (-.90, 1.25, -.58), lambda: (
@@ -264,6 +276,7 @@ def _g4(b):
     moving(b, 'ToolChanger', (-1.72, 1.90, -1.10), tool_changer)
     b.box('EDM_base', (1.70, .68, .92), (1.78, .72, 1.55), stainless, bevel=.065)
     b.box('EDM_column', (2.15, 1.58, .62), (.78, 1.72, .72), casing, bevel=.06)
+    b.box('EDM_painted_upper_band', (1.70, 2.31, .92), (1.68, .26, 1.45), blue, bevel=.045)
     b.box('EDM_tank', (1.45, 1.10, 1.00), (.92, .64, .78), glass, bevel=.04)
     b.box('EDM_dielectric', (1.45, 1.00, 1.00), (.82, .35, .68), water, bevel=.02)
     def wire_head():
@@ -300,11 +313,13 @@ def _g4(b):
     _swarf_path(b, (2.40, .76, 1.74))
     for x in (-3.80, 3.25): b.beam('Guard_frame', (x, .35, 1.95), (x, 2.35, 1.95), .07, stainless)
     b.beam('Guard_head_rail', (-3.80, 2.35, 1.95), (3.25, 2.35, 1.95), .07, stainless)
-    b.box('Guard_glass', (-.25, 1.35, 1.98), (5.30, 1.75, .035), glass, bevel=.006)
+    for x in (-2.70, 2.20):
+        b.box('Guard_glass_panel', (x, 1.35, 1.98), (.80, 1.20, .035), glass, bevel=.006)
     b.box('Accent_02_Guard_LED', (-.25, 2.30, 2.02), (5.30, .055, .035), led_teal, bevel=.004)
     for x in (-3.55, 2.95): b.beam('Accent_04_Light_curtain_post', (x, .35, 1.72), (x, 2.28, 1.72), .075, safety_yellow)
     for x in (-3.25, -2.35, -1.45):
-        b.box('Control_cabinet', (x, 1.25, -2.36), (.72, 1.82, .52), cabinet_grey, bevel=.045)
+        b.box('Control_cabinet', (x, 1.25, -2.36), (.72, 1.82, .52), casing, bevel=.045)
+        b.box('Control_cabinet_door', (x, 1.25, -2.085), (.62, 1.62, .035), cabinet_grey, bevel=.018)
         if b.lod != 'far':
             for j in range(3): b.cyl('Cabinet_selector', (x-.18+j*.18, 1.62, -2.64), .035, .035, iron, axis='z', n=8)
     b.box('Accent_06_Cable_tray', (-.45, 2.42, -2.50), (6.10, .10, .18), cable_black, bevel=.01)
@@ -316,6 +331,7 @@ def _g4(b):
     b.box('Accent_02_Metrology_LED', (3.28, 2.12, .10), (.76, .08, .12), led_teal, bevel=.01)
     pipe(b, 'Mist_stack', [(-.90, 2.90, -1.72), (2.95, 3.15, -1.72), (2.95, 5.20, -1.72)], .18,
          stainless, bend=.28, sides=lod_pick(b, 14, 10, 6))
+    b.box('Mist_stack_painted_shroud', (2.95, 3.34, -1.72), (.82, .72, .82), blue, bevel=.08)
     b.cyl('Mist_cowl', (2.95, 5.24, -1.72), .31, .16, stainless, n=lod_pick(b, 16, 10, 8))
     b.beam('Beacon_mast', (2.95, 5.20, -1.72), (2.95, 5.95, -1.72), .045, stainless)
     b.box('Accent_01_Mast_LED', (2.99, 4.48, -1.72), (.035, 2.42, .055), led_teal, bevel=.004)
