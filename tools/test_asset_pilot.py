@@ -60,6 +60,20 @@ class PilotTests(unittest.TestCase):
             (builders/'helper_builder.py').write_text('x=2\n')
             self.assertEqual(provenance.verify_sources(manifest,root),['tools/blender/helper_builder.py'])
 
+    def test_absolute_builder_dependency_is_external_provenance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp);root=base/'project';builders=root/'tools/blender';builders.mkdir(parents=True)
+            candidates=root/'tools/candidates';candidates.mkdir()
+            external=base/'sprite_kit.py';external.write_text('x=1\n')
+            (builders/'selected_builder.py').write_text('kit = '+repr(str(external))+'\n')
+            pilot.write(candidates/'selected.json',{'builder':'selected_builder.py','candidates':[{'id':'selected'}]})
+            manifest=provenance.source_manifest(root,'selected')
+            self.assertEqual(manifest['external_sources'],{str(external):provenance.digest(external)})
+            self.assertNotIn(str(external),manifest['sources'])
+            self.assertEqual(provenance.verify_sources(manifest,root),[])
+            external.write_text('x=2\n')
+            self.assertEqual(provenance.verify_sources(manifest,root),['external source: '+str(external)])
+
     def test_forged_or_changed_capture_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);stage=root/'stage';stage.mkdir();preview=root/'preview';(preview/'captures').mkdir(parents=True)

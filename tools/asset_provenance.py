@@ -23,9 +23,11 @@ def value_hash(value):
 
 def source_manifest(project, asset_id, kit=None, executable=None):
     project=Path(project)
-    sources={}
+    sources={}; external_sources={}
     def add(path):
-        if path.is_file() and '__pycache__' not in path.parts and path.suffix not in ('.pyc','.pyo'): sources[path.relative_to(project).as_posix()]=digest(path)
+        if path.is_file() and '__pycache__' not in path.parts and path.suffix not in ('.pyc','.pyo'):
+            try: sources[path.relative_to(project).as_posix()]=digest(path)
+            except ValueError: external_sources[str(path)]=digest(path)
     # Shared non-builder helpers stay conservative. Builder scripts enter only through
     # the selected builder's literal dependency closure (including exec/read_text chains).
     for path in (project/'tools/blender').glob('*.py'):
@@ -60,7 +62,7 @@ def source_manifest(project, asset_id, kit=None, executable=None):
     for path in sorted((project/'docs/asset-workflow/batches/modules-2/briefs').glob('*.json')):
         for row in json.loads(path.read_text()).get('modules',[]):
             if row['id']==asset_id: brief={'file':path.relative_to(project).as_posix(),'file_sha256':digest(path),'scoped_sha256':value_hash(row)}
-    result={'schema':1,'asset_id':asset_id,'sources':sources,'candidate_family':family.relative_to(project).as_posix() if family else None,
+    result={'schema':1,'asset_id':asset_id,'sources':sources,'external_sources':external_sources,'candidate_family':family.relative_to(project).as_posix() if family else None,
             'candidate_sha256':candidate_hash,'brief':brief,'brief_status':'linked' if brief else 'no_batch_brief','external_kit':{'path':str(kit),'sha256':digest(kit)} if kit else None}
     if executable:
         version=subprocess.run([str(executable),'--version'],capture_output=True,text=True,timeout=30)
@@ -75,6 +77,9 @@ def verify_sources(manifest, project):
     for name,expected in manifest.get('sources',{}).items():
         path=Path(project)/name
         if not path.is_file() or digest(path)!=expected: errors.append(name)
+    for name,expected in manifest.get('external_sources',{}).items():
+        path=Path(name)
+        if not path.is_file() or digest(path)!=expected: errors.append('external source: '+name)
     brief=manifest.get('brief')
     if brief:
         path=Path(project)/brief['file']
