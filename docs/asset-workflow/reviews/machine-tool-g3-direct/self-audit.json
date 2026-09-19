@@ -7,36 +7,36 @@
       "lod": "near",
       "label": "Cylindrical table +/-0.60 m",
       "members": 16,
-      "targets": 602,
+      "targets": 605,
       "samples": 25,
-      "pairs": 240775,
+      "pairs": 241975,
       "hits": []
     },
     {
       "lod": "near",
       "label": "Surface table +/-0.275 m",
       "members": 9,
-      "targets": 597,
+      "targets": 600,
       "samples": 23,
-      "pairs": 123556,
+      "pairs": 124177,
       "hits": []
     },
     {
       "lod": "near",
       "label": "Cylindrical wheel rotation",
       "members": 4,
-      "targets": 616,
+      "targets": 619,
       "samples": 18,
-      "pairs": 44334,
+      "pairs": 44550,
       "hits": []
     },
     {
       "lod": "near",
       "label": "Magnetic drum rotation",
       "members": 3,
-      "targets": 617,
+      "targets": 620,
       "samples": 18,
-      "pairs": 33282,
+      "pairs": 33444,
       "hits": []
     },
     {
@@ -60,46 +60,55 @@
     {
       "lod": "near",
       "label": "Solids route versus furniture and outfeed",
-      "members": 6,
-      "targets": 179,
+      "members": 7,
+      "targets": 181,
       "samples": 1,
-      "pairs": 1074,
+      "pairs": 1267,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Extended outfeed versus machines and services",
+      "members": 55,
+      "targets": 294,
+      "samples": 1,
+      "pairs": 16170,
       "hits": []
     },
     {
       "lod": "medium",
       "label": "Cylindrical table +/-0.60 m",
       "members": 13,
-      "targets": 373,
+      "targets": 376,
       "samples": 25,
-      "pairs": 121200,
+      "pairs": 122175,
       "hits": []
     },
     {
       "lod": "medium",
       "label": "Surface table +/-0.275 m",
       "members": 9,
-      "targets": 375,
+      "targets": 378,
       "samples": 23,
-      "pairs": 77602,
+      "pairs": 78223,
       "hits": []
     },
     {
       "lod": "medium",
       "label": "Cylindrical wheel rotation",
       "members": 4,
-      "targets": 384,
+      "targets": 387,
       "samples": 18,
-      "pairs": 27630,
+      "pairs": 27846,
       "hits": []
     },
     {
       "lod": "medium",
       "label": "Magnetic drum rotation",
       "members": 3,
-      "targets": 385,
+      "targets": 388,
       "samples": 18,
-      "pairs": 20754,
+      "pairs": 20916,
       "hits": []
     },
     {
@@ -123,46 +132,55 @@
     {
       "lod": "medium",
       "label": "Solids route versus furniture and outfeed",
-      "members": 6,
-      "targets": 97,
+      "members": 7,
+      "targets": 99,
       "samples": 1,
-      "pairs": 582,
+      "pairs": 693,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Extended outfeed versus machines and services",
+      "members": 22,
+      "targets": 175,
+      "samples": 1,
+      "pairs": 3850,
       "hits": []
     },
     {
       "lod": "far",
       "label": "Cylindrical table +/-0.60 m",
       "members": 13,
-      "targets": 289,
+      "targets": 292,
       "samples": 25,
-      "pairs": 93900,
+      "pairs": 94875,
       "hits": []
     },
     {
       "lod": "far",
       "label": "Surface table +/-0.275 m",
       "members": 3,
-      "targets": 299,
+      "targets": 302,
       "samples": 23,
-      "pairs": 20608,
+      "pairs": 20815,
       "hits": []
     },
     {
       "lod": "far",
       "label": "Cylindrical wheel rotation",
       "members": 2,
-      "targets": 302,
+      "targets": 305,
       "samples": 18,
-      "pairs": 10854,
+      "pairs": 10962,
       "hits": []
     },
     {
       "lod": "far",
       "label": "Magnetic drum rotation",
       "members": 3,
-      "targets": 301,
+      "targets": 304,
       "samples": 18,
-      "pairs": 16218,
+      "pairs": 16380,
       "hits": []
     },
     {
@@ -186,10 +204,19 @@
     {
       "lod": "far",
       "label": "Solids route versus furniture and outfeed",
-      "members": 6,
-      "targets": 74,
+      "members": 7,
+      "targets": 76,
       "samples": 1,
-      "pairs": 444,
+      "pairs": 532,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Extended outfeed versus machines and services",
+      "members": 18,
+      "targets": 128,
+      "samples": 1,
+      "pairs": 2304,
       "hits": []
     }
   ],

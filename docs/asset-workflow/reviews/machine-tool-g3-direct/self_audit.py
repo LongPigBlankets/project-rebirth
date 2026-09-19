@@ -45,9 +45,12 @@ for lod in ('near','medium','far'):
  members={n:v for n,v in d.items() if n.startswith(('Cyl_flood','Surface_flood'))}
  targets={n:v for n,v in d.items() if n.startswith(('Hero_','Surface_','Mist_')) and n not in members}
  test('Flood nozzles versus machines',members,targets,[(0,I)])
- members={n:v for n,v in d.items() if n.startswith(('Sludge_powered_transfer','Sludge_chute_','Sludge_hopper'))}
+ members={n:v for n,v in d.items() if n.startswith(('Sludge_powered_feed','Sludge_chute_','Sludge_outlet_','Sludge_hopper'))}
  targets={n:v for n,v in d.items() if n.startswith(('Washer_','Product_out','Port_product','Stillage_','Inspection_','Gauge_','Surface_'))}
  test('Solids route versus furniture and outfeed',members,targets,[(0,I)])
+ members={n:v for n,v in d.items() if n.startswith('Product_out')}
+ targets={n:v for n,v in d.items() if n.startswith(('Washer_','Hero_','Surface_','Coolant_','Cyl_','Sludge_','Inspection_','Gauge_'))}
+ test('Extended outfeed versus machines and services',members,targets,[(0,I)])
 result={'asset':'machine_tool_g3','reviewer':'primary assistant; builder self-review','method':'Evaluated saved-mesh BVH surface intersections in all LODs. Discrete sampled poses; not continuous swept motion or containment certification.','checks':checks,'intentional_contacts':['cylindrical grinding wheel/workpiece','surface grinding wheel/workpiece','separator drum/fines against scraper lip','table sliding ways/bellows','inspection lamp attachment to bench'],'motion_scope':'Articulated candidate geometry. Working animation and deforming hoses are not implemented.'}
 out.write_text(json.dumps(result,indent=2)+'\n')
 if any(c['hits'] for c in checks):raise SystemExit('G3 physical coherence check failed')

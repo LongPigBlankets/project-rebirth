@@ -1022,20 +1022,31 @@ def f_filter(b):
     frustum(b,'Sludge_hopper',(4.25,2.17,-.84),(.30,.24),(.70,.56),.52,stainless,True)
     e_box(b,'Sludge_dewatering_box',(4.25,1.87,-.84),(.60,.15,.37),stainless,.015)
     e_pipe(b,'Sludge_scraper_transfer',[(3.61,2.35,-1.33),(4.25,2.28,-1.12),(4.25,2.27,-1.07)],.115,stainless,sides=6)
-    e_pipe(b,'Sludge_powered_transfer',[(4.25,1.92,-.84),(4.25,1.85,1.52),(2.0,1.55,1.52)],.15,stainless,sides=6)
-    for xx,zz,top in [(4.25,-.84,1.77),(4.25,1.52,1.70),(2.0,1.52,1.4)]:
+    e_pipe(b,'Sludge_powered_feed',[(4.25,1.92,-.84),(4.25,1.85,1.66)],.15,stainless,sides=6)
+    for xx,zz,top in [(4.25,-.84,1.77),(4.25,1.66,1.70),(2.0,1.66,1.26)]:
         for dx in (-.23,.23):e_box(b,'Sludge_support',(xx+dx,(top+.35)/2,zz),(.065,top-.35,.065),iron,0)
     # Separate straight screw sections meet in a supported corner gearbox.
-    e_box(b,'Sludge_corner_gearbox',(4.25,1.85,1.52),(.42,.36,.42),iron,.02)
-    f_motor(b,'Sludge_corner_drive',(4.25,2.15,1.52),'y',.095,.25)
-    e_box(b,'Sludge_corner_motor_foot',(4.25,2.038,1.52),(.25,.035,.25),iron,0)
+    e_box(b,'Sludge_corner_gearbox',(4.25,1.85,1.66),(.42,.36,.42),iron,.02)
+    f_motor(b,'Sludge_corner_drive',(4.25,2.15,1.66),'y',.095,.25)
+    e_box(b,'Sludge_corner_motor_foot',(4.25,2.038,1.66),(.25,.035,.25),iron,0)
     f_motor(b,'Sludge_screw_drive',(4.25,1.91,-1.18),'z',.10,.26)
-    # Open trough + lid, with a true hollow outlet; 35 degree downhill final run.
-    a=Vector((2,1.55,1.52));q=Vector(port_back('swarf_out'));side=Vector((.24,0,0));up=Vector((0,.83,.56))*.18
-    surface(b,'Sludge_chute_floor',[tuple(a-side),tuple(q-side),tuple(q+side),tuple(a+side)],[(0,1,2,3)],stainless)
-    for sg in (-1,1):surface(b,'Sludge_chute_wall',[tuple(a+side*sg),tuple(q+side*sg),tuple(q+side*sg+up),tuple(a+side*sg+up)],[(0,1,2,3)],stainless)
-    surface(b,'Sludge_chute_cover',[tuple(a-side+up),tuple(q-side+up),tuple(q+side+up),tuple(a+side+up)],[(0,1,2,3)],stainless)
-    e_box(b,'Sludge_slide_gate',(2,.91,q.z-.08),(.55,.07,.10),iron,0)
+    # One continuous hollow fabricated tunnel: no capped pipe stabbed into a chute.
+    # Shared corner rings join the powered cross-run to the downhill outlet.
+    q=Vector(port_back('swarf_out'))
+    path=rounded_path([(4.25,1.85,1.66),(2.0,1.45,1.66),tuple(q)],.48,lod_pick(b,5,3,2))
+    verts=[]
+    for i,p in enumerate(path):
+        c=Vector(p);t=(Vector(path[min(i+1,len(path)-1)])-Vector(path[max(0,i-1)])).normalized()
+        side=Vector((t.z,0,-t.x)).normalized();up=t.cross(side).normalized()
+        if i==len(path)-1:side=Vector((1,0,0));up=Vector((0,1,0))
+        for sx,sy in ((-1,-1),(1,-1),(1,1),(-1,1)):
+            verts.append(tuple(c+side*(sx*.24)+up*(sy*.15)))
+    faces=[(j*4+k,j*4+(k+1)%4,(j+1)*4+(k+1)%4,(j+1)*4+k) for j in range(len(path)-1) for k in range(4)]
+    surface(b,'Sludge_chute_tunnel',verts,faces,stainless)
+    # Open rectangular collar at the fitting; its bore is the chute's exact outlet.
+    for xx in (q.x-.2575,q.x+.2575):e_box(b,'Sludge_outlet_collar',(xx,q.y,q.z-.015),(.035,.37,.055),iron,0)
+    for yy in (q.y-.1675,q.y+.1675):e_box(b,'Sludge_outlet_collar',(q.x,yy,q.z-.015),(.48,.035,.055),iron,0)
+    e_box(b,'Sludge_slide_gate',(2,.99,q.z-.10),(.56,.055,.10),iron,0)
     # Stack has a supported vertical barrel and an open rain cowl.
     e_box(b,'Mist_stack_foot',(4.04,.42,-2.16),(.48,.14,.48),iron,.02)
     b.cyl('Mist_stack_lower',(4.04,1.65,-2.16),.20,2.32,stainless,n=lod_pick(b,24,16,10))
@@ -1089,7 +1100,7 @@ def f_furniture(b):
     shaft(b,'Ring_test_post',(x+.34,1.0,z-.18),(x+.34,1.50,z-.18),.021,iron)
     shaft(b,'Ring_test_arm',(x+.34,1.50,z-.18),(x+.1,1.50,z-.18),.021,iron)
     # Washer is a hollow cabinet with a framed glazed door and interior basket.
-    x,z=2.78,.65
+    x,z=2.78,.89
     for xx in (x-.49,x+.49):e_box(b,'Washer_side',(xx,1.06,z),(.04,1.40,.80),stainless,.015)
     e_box(b,'Washer_rear',(x,1.06,z-.38),(.94,1.40,.04),stainless,.015)
     for yy in (.38,1.74):e_box(b,'Washer_horizontal',(x,yy,z),(.94,.04,.80),stainless,.015)
@@ -1155,7 +1166,7 @@ def f_services(b):
     open_tray(b,'Cyl_splash_tray',(-.70,.81,.51),(3.03,.13,1.13),stainless,.02)
     e_pipe(b,'Cyl_return',[(-.70,.76,.99),(-.70,.42,1.24),(2.27,.42,1.24)],.025,stainless)
     e_pipe(b,'Surface_return',[(1.35,.68,-.58),(2.27,.42,-.58)],.025,stainless)
-    e_pipe(b,'Washer_drain',[(2.78,.40,.65),(2.27,.42,.65)],.025,stainless)
+    e_pipe(b,'Washer_drain',[(2.78,.40,.89),(2.27,.42,.65)],.025,stainless)
     # Electrical distribution along northern tray, with dedicated motor isolators.
     e_box(b,'Accent_04_Cable_tray',(.2,.63,-2.65),(7.5,.07,.16),iron,0)
     for dz in (-.035,.035):shaft(b,'Accent_04_North_cable',(-3.50,.67,-2.65+dz),(3.9,.67,-2.65+dz),.025,cable_black)
@@ -1179,7 +1190,17 @@ def f_services(b):
 def build_g3(b):
     e_box(b,'Pad_concrete',(0,.175,0),(9.6,.35,5.6),concrete,.025)
     d_roller(b,'Stock_in',port_back('stock_in')[0],-2.55)
-    d_roller(b,'Product_out',3.38,port_back('product_out')[0])
+    # Longer outfeed passes behind the washer; trestles clear the grinder plinth and drain.
+    d_roller(b,'Product_out',1.60,port_back('product_out')[0])
+    for ob in b.col.objects:
+        if ob.type=='MESH' and ob.name.startswith(('Product_out_foot','Product_out_leg')):
+            cx=sum(v.co.x for v in ob.data.vertices)/len(ob.data.vertices)
+            if cx<2.0:
+                for vertex in ob.data.vertices:vertex.co.x+=.83
+    for ob in b.col.objects:
+        if ob.type=='MESH' and ob.name.startswith('Product_out_low_brace'):
+            for vertex in ob.data.vertices:vertex.co.x=max(vertex.co.x,2.60)
+    for zz in (-.40,.40):shaft(b,'Product_out_brace',(2.60,.55,zz),(1.80,.72,zz),.018,iron)
     f_cyl(b);f_surface(b);f_filter(b);f_furniture(b);f_services(b)
     if b.lod!='near':
         drop=('Hero_Feed_handwheel','Surface_feed_wheel','Hero_Dresser','Hero_Diamond','Hero_Drive_dog','Hero_Flap_hinge','Mist_cowl_stay','Ring_test_arm','Gauge_ring','Gauge_plug','Stillage_finished_part')
