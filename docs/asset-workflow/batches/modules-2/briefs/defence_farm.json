@@ -2087,7 +2087,7 @@
       "tech_level": 1,
       "industry": "agriculture",
       "kind": "building",
-      "role": "The first cultivated food in the valley, and the first rung of the Farm chassis. The yard in the north-west corner is the chassis - gate, track, water point and tool store, identical on every rung - and the working ground south and east of it is the attachment, here three stocked stew ponds with their sluices, net racks and a smoke rack. Turns wild-caught Fish G1 into stocked-pond Fish G2 and smokes part of the catch into Preserved Fish.",
+      "role": "The first cultivated food in the valley, and the first rung of the Farm ladder. The yard in the north-west corner is the chassis - gate, track, water point, fertiliser stand and tool store, identical on every rung - and the working ground south and east of it is the attachment, here three stocked stew ponds with their sluices, net racks and a smoke rack. Turns wild-caught Fish G1 into stocked-pond Fish G2 and smokes part of the catch into Preserved Fish. Like every farm rung it carries four single ports: water and fertiliser in on the north edge, waste and produce out on the south, inputs and outputs never sharing an edge.",
       "real_world": "The monastic stew-pond system: a chain of clay-puddled ponds fed by a leat, each drained through a timber monk sluice so it can be fished out and re-stocked, with bank racks for drying seines and an open smoke rack for the catch. References: the stew ponds of Fountains Abbey and other Cistercian houses (12th-15th century); the Bohemian Trebon pond system and Dubisch's stocking method (16th-18th century); FAO Small-scale freshwater fish farming for monk-sluice and pond-depth proportions.",
       "efficiency_story": "First rung, so the comparison is with fishing a wild river: the catch is whatever swims past, it falls with the season, and it does not improve. A stocked pond changes all three. Fish are held at a density the water will carry and fed, so the take per hour of labour is several times a line or a net in open water; the monk lets a pond be drawn down and fished out completely rather than worked over and over; and because the ponds are stepped, the water passes through all three before it leaves, so one leat supports three growing stages instead of one.",
       "footprint": [
@@ -2095,44 +2095,103 @@
         6
       ],
       "height_max": 4.6,
-      "ports": [],
-      "hero": "The upper stew pond: 8.0 x 5.0 m of open water 1.4 m deep with turfed banks and a clay-puddled bed, its timber monk standing at the south-west corner, filling the middle of the plot where both cameras see the water surface.",
+      "ports": [
+        {
+          "id": "water_in",
+          "offset": [
+            6,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water"
+          ]
+        },
+        {
+          "id": "fertiliser_in",
+          "offset": [
+            7,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "fertiliser",
+            "lime"
+          ]
+        },
+        {
+          "id": "waste_out",
+          "offset": [
+            5,
+            5
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "black_water",
+            "agricultural_waste"
+          ]
+        },
+        {
+          "id": "produce_out",
+          "offset": [
+            3,
+            5
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "fish"
+          ]
+        }
+      ],
+      "hero": "The upper stew pond: 8.0 x 4.0 m top-of-bank of open water 0.9 m deep with turfed banks revetted at 1:1 in faggots and a clay-puddled bed, its timber monk standing at the south-east corner, filling the middle of the plot where both cameras see the water surface.",
       "tall_element": "The net-drying racks: two larch A-frames with a ridge pole at 4.6 m carrying a hanging seine net, standing on the bank between the upper and middle ponds - the only thing on the plot above head height and the cue that this is a worked fishery rather than a pond.",
       "components": [
         {
           "name": "Farm yard (chassis)",
-          "function": "the part of the farm that does not change with the rung: the way in, the standing for a cart, water, and somewhere to keep tools",
-          "form": "8.0 x 4.0 m of hard-cored yard bounded by a cleft-paling fence 1.2 m tall, a 2.4 m five-bar field gate on the west, a rutted track to it, a stone-kerbed water point with a dipping step, and an open-fronted tool store 3.0 x 2.0 m with a thatched mono-pitch roof at 2.6 m holding nets, baskets, spades and a barrow",
+          "function": "the part of the farm that does not change with the rung: the way in, the standing for a cart, the water point the water_in stub feeds, the fertiliser stand and somewhere to keep tools",
+          "form": "8.0 x 4.0 m of hard-cored yard bounded by a cleft-paling fence 1.2 m tall, a 2.4 m five-bar field gate on the west, a rutted track to it, a stone-kerbed water point with a dipping step fed by a 0.05 m pipe from the water_in stub, a boarded fertiliser stand at the conveyor end with two bagged pallets on it, and an open-fronted tool store 3.0 x 2.0 m with a thatched mono-pitch roof at 2.6 m holding nets, baskets, spades and a barrow",
           "materials": [
             "wood",
-            "brown",
+            "soil_compact",
             "refractory",
             "iron",
             "roof"
           ],
-          "place": "north-west corner, tiles [0,0] to [3,1], 0-2.6 m"
+          "place": "north-west corner, x 0.2-8.2 m and y 0.2-4.2 m, tiles [0,0] to [3,1], 0-2.6 m"
         },
         {
           "name": "Stew ponds",
-          "function": "the attachment: three stepped ponds that hold, grow and fatten stock in separate stages",
-          "form": "upper pond 8.0 x 5.0 m and 1.4 m deep, middle 8.0 x 4.0 m and 1.2 m, lower fry pond 6.0 x 4.0 m and 0.9 m, all clay-puddled with 1:2 turfed banks, each 0.4 m lower than the one above, with a reed margin on the east side of the lower pond",
+          "function": "the attachment: three ponds that hold, grow and fatten stock in separate stages, each shallow enough to keep a bed and each able to be drawn right down",
+          "form": "upper pond 8.0 x 4.0 m top-of-bank and 0.9 m deep, middle 6.5 x 4.0 m and 0.9 m, lower fry pond 5.0 x 3.0 m and 0.9 m, all clay-puddled with their long sides revetted at 1:1 in faggots and only the short ends turfed at 1:2, so a 4.0 m pond still has a 2.2 m bed instead of being a V of slope; each pond's surface is 0.4 m below the one above and its own monk drains it into the tail channel, not into the pond below",
           "materials": [
             "Water",
-            "brown",
+            "soil_compact",
             "wood"
           ],
-          "place": "centre and south of the plot, tiles [0,2] to [7,5] and [4,0] to [7,1], water surfaces at -0.2, -0.6 and -1.0 m"
+          "place": "upper pond x 0.4-8.4 m and y 4.2-8.2 m, tiles [0,2] to [4,3]; middle pond x 9.0-15.5 m and y 4.2-8.2 m, tiles [4,2] to [7,3]; fry pond x 0.4-5.4 m and y 8.6-11.6 m, tiles [0,4] to [2,5]; surfaces at -0.2, -0.6 and -1.0 m, beds at -1.1, -1.5 and -1.9 m"
         },
         {
-          "name": "Monk sluices and leat",
-          "function": "how a pond is filled, levelled and drawn right down so it can be fished out",
-          "form": "three timber monks, each a 0.8 x 0.8 m upright box of oak with twin grooves holding eight drop boards, a plank footbridge and a lifting hook, discharging into a boarded channel; an inlet leat 0.6 m wide from the stream corner with a slotted screen basket and a diversion board",
+          "name": "Monk sluices, leat and tail channel",
+          "function": "how a pond is filled, levelled and drawn right down so it can be fished out, and how the draw-down leaves without flooding the pond below",
+          "form": "three timber monks, each a 0.8 x 0.8 m upright box of oak with twin grooves holding eight drop boards, a plank footbridge and a lifting hook; an inlet leat 0.6 m wide from the water_in stub at the north-east with a slotted screen basket, a diversion board and a short timber launder over its head where a warm discharge can be turned in; and a boarded tail channel 0.5 m wide running from every monk along the east and south of the plot to the waste_out stub, so any pond can be emptied to its bed while the others stay full - which is what the monks are for and what the first version of this brief could not do, because every bed lay below the next pond's surface",
           "materials": [
             "wood",
             "iron",
             "Water"
           ],
-          "place": "monks at the south-west corner of each pond, -1.2 to 0.6 m; leat along the north-east, tiles [6,0] to [7,2]",
+          "place": "monks at the south-east corner of each pond, -1.9 to 0.6 m; leat from tile [6,0] south-west to the upper pond head; tail channel along the east and south margins to the waste_out stub at tile [5,5]",
           "connects_to": [
             "Stew ponds"
           ]
@@ -2146,7 +2205,7 @@
             "Leather",
             "iron"
           ],
-          "place": "bank between the upper and middle ponds, tiles [2,2] to [4,2], 0-4.6 m"
+          "place": "east of the landing stage, x 10.0-15.8 m and y 8.6-10.2 m, tiles [5,4] to [7,4], 0-4.6 m, clear of the landing stage and the gutting bench"
         },
         {
           "name": "Smoke rack",
@@ -2156,20 +2215,20 @@
             "wood",
             "refractory",
             "ember",
-            "brown"
+            "soil_compact"
           ],
-          "place": "east of the yard at tile [4,1], 0-2.4 m"
+          "place": "east of the yard, x 8.6-11.0 m and y 1.4-3.0 m, tile [4,1], 0-2.4 m"
         },
         {
-          "name": "Landing stage and gutting bench",
-          "function": "where a draw-down is landed, sorted and dealt with",
-          "form": "plank jetty 4.0 x 1.2 m on driven piles standing 0.3 m above the water, a gutting bench 2.4 x 0.8 m with a scrubbed top and a waste tub, two salting barrels, and a wicker keep basket tethered in the shallows",
+          "name": "Landing stage, gutting bench and packing stage",
+          "function": "where a draw-down is landed, sorted, gutted and packed, and where the packed fish get the head they need to run down the chute",
+          "form": "plank jetty 4.0 x 1.2 m on driven piles standing 0.3 m above the water, a gutting bench 2.4 x 0.8 m with a scrubbed top and a waste tub piped to the tail channel, two salting barrels, a wicker keep basket tethered in the shallows, and a boarded packing stage 2.4 x 2.0 m with its floor at 2.4 m on six posts, reached by a five-tread stair, with a slatted drain and a hopper at its south edge whose lip is at 2.2 m",
           "materials": [
             "wood",
             "iron",
             "Water"
           ],
-          "place": "north bank of the upper pond, tiles [2,2] to [3,2], -0.4 to 1.0 m",
+          "place": "jetty into the upper pond's south bank at x 4.0-8.0 m and y 7.0-8.2 m; bench and packing stage south of it at x 6.0-8.4 m and y 8.8-10.8 m, tiles [3,4] to [4,5]; stage floor 2.4 m, hopper lip 2.2 m",
           "connects_to": [
             "Stew ponds"
           ]
@@ -2182,11 +2241,14 @@
             "wood",
             "iron"
           ],
-          "place": "round the lower fry pond, tiles [0,4] to [3,5], 0-1.2 m"
+          "place": "round the lower fry pond, x 0.2-5.6 m and y 8.4-11.8 m, tiles [0,4] to [2,5], 0-1.2 m"
         }
       ],
       "circuits": [
-        "No ports. Water is the only thing that flows: the leat comes in at the north-east through the screen basket, falls through the upper, middle and lower ponds in turn past their monks, and leaves at the south-west corner of the plot. Everything else moves by hand - a draw-down is landed at the jetty, gutted at the bench, and carried as baskets of Fish or smoked Preserved Fish through the yard and out of the five-bar gate on the west; feed, lime and stock fry come in the same way."
+        "water_in (liquid, 0.65 m, north edge at tile [6,0]) feeds both the chassis yard's water point and the inlet leat: through the screen basket and the diversion board into the upper pond, then over each step into the middle and fry ponds in turn.",
+        "fertiliser_in (palletized, 0.8 m, north edge at tile [7,0]) lands bagged lime and fertiliser on the yard's boarded stand; both are broadcast over a drawn-down pond bed from a barrow, which is how a stew pond is kept in heart.",
+        "produce_out (bulk, 0.8 m, south edge at tile [3,5]): a draw-down is landed at the jetty, gutted at the bench and carried up the stair to the packing stage, and packed fish tip from the hopper lip at 2.2 m into the chute mouth at 0.8 m over a 1.2 m run - about 49 degrees, well over the 40 degrees loose bulk needs to flow. Smoked Preserved Fish and anything sold whole leave the other way, by hand through the five-bar gate on the west.",
+        "waste_out (liquid, 0.65 m, south edge at tile [5,5]) takes the gutting bench's waste tub and the boarded tail channel, which is fed by all three monks, so a pond's draw-down and the gutting washings leave together and no pond drains into the one below it."
       ],
       "paint": {
         "painted": "",
@@ -2228,9 +2290,11 @@
       "accent_waivers": [],
       "contract_delta": {},
       "open_questions": [
-        "Is the Farm one asset per rung, as these five briefs assume (chassis yard plus the rung's working ground, all in one model), or a chassis model with the attachment as a separate placeable piece? One asset per rung is simpler to build and reads better; a real chassis would let a settlement run ponds and animals side by side.",
-        "The ponds need a water source. Should the Fish Farm be site-restricted to a stream or river bank like the Hydro ladder, or should it be placeable anywhere and simply fill more slowly?"
-      ]
+        "DESIGN-RULES §4 and docs/design/buildings-and-modules.md line 276 make the Farm a chassis with attachments, each written as its own brief with kind: \"attachment\". These five rungs are still written as one building each, with an identical 8.0 x 4.0 m yard repeated five times, because DECISIONS §4 rules on farm rungs rather than on farm attachments. If the owner wants the chassis split out, all five briefs re-cut into one farm_chassis plus five attachments, and each attachment then owns its own ground instead of five rungs fighting over one 192 m2 plot - which is the structural answer to the dimension failures.",
+        "docs/design/buildings-and-modules.md line 279 makes the Fish Farm dependent on water grade and thermal discharge. Thermal dependence is abstracted here: the leat head carries a timber launder where a warm discharge can be turned in, but there is no hot_water connection, because DECISIONS §4 gives every farm rung exactly four. Should the Fish Farm carry a fifth connection (hot_water at 1.05 m, which the same pipe area would hold) or does the launder read well enough?",
+        "The ponds need a water source. Should the Fish Farm be site-restricted to a stream or river bank like the Hydro ladder, or should it be placeable anywhere and simply fill from its water_in connection more slowly?"
+      ],
+      "port_areas": []
     },
     {
       "id": "farm_g2",
@@ -2241,7 +2305,7 @@
       "tech_level": 1,
       "industry": "agriculture",
       "kind": "building",
-      "role": "The same yard chassis with livestock as its attachment: a byre, fold yard and pens across the plot, a hay rick to carry the herd through winter and a midden that turns what the animals produce into Fertiliser. Makes Meat, Milk, Eggs, Hides and Tallow, and is the first rung whose waste stream feeds another industry.",
+      "role": "The same yard chassis with livestock as its attachment: a byre, fold yard and pens across the plot, a hay rick to carry the herd through winter and a midden that turns what the animals produce into Fertiliser. Makes Meat, Milk, Eggs, Hides and Tallow, and is the first rung whose waste stream feeds another industry. It carries the ladder's four ports: water and bagged fertiliser in on the north edge, the liquor pit's slurry and the midden's made Fertiliser out on the south.",
       "real_world": "The pre-improvement mixed steading of northern Europe, about 1700-1800: a timber-framed byre on a rubble plinth with a thatched roof, an open fold yard the cattle are wintered in, a thatched round rick on a staddle platform, low stone sties and a walled midden with a liquor pit. References: J. C. Loudon, An Encyclopaedia of Agriculture (1825), farmery plans and the midden and liquor-tank arrangement; Cotswold and Pennine field-barn byres; staddle-mounted rick platforms of the English west country.",
       "efficiency_story": "A fishery feeds a settlement but only from water it cannot extend. Animals turn ground the settlement cannot eat from - rough grazing, hay, kitchen waste - into meat, milk and eggs, and they do it while standing still. The byre is what makes it pay in winter: cattle housed and fed off the rick eat a third less than cattle out in weather and keep milking, and their dung is collected in one walled heap instead of being spread over a hillside, which is the first Fertiliser the settlement makes rather than finds.",
       "footprint": [
@@ -2249,35 +2313,94 @@
         6
       ],
       "height_max": 5.6,
-      "ports": [],
-      "hero": "The byre: a timber-framed cattle house 10.0 x 5.0 m on a rubble plinth, eaves at 3.0 m and a thatched roof to a 5.0 m ridge, standing along the south of the plot with its plank doors and pitching hole facing the fold yard and the south-west camera.",
+      "ports": [
+        {
+          "id": "water_in",
+          "offset": [
+            3,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water"
+          ]
+        },
+        {
+          "id": "fertiliser_in",
+          "offset": [
+            4,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "fertiliser"
+          ]
+        },
+        {
+          "id": "waste_out",
+          "offset": [
+            4,
+            5
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "black_water",
+            "agricultural_waste"
+          ]
+        },
+        {
+          "id": "produce_out",
+          "offset": [
+            6,
+            5
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "fertiliser"
+          ]
+        }
+      ],
+      "hero": "The byre: a timber-framed cattle house 9.0 x 4.0 m on a rubble plinth, eaves at 3.0 m and a thatched roof to a 5.0 m ridge, standing along the south of the plot with its plank doors and pitching hole facing north onto the fold yard and its south gable to the south-west camera.",
       "tall_element": "The hay rick: a thatched round rick 4.4 m across on a staddle platform, its pointed thatch and twisted straw finial at 5.6 m, the tallest thing on the plot and the cue that the farm can winter its stock.",
       "components": [
         {
           "name": "Farm yard (chassis)",
-          "function": "the unchanging part: the way in, the cart standing, water and the tool store",
-          "form": "8.0 x 4.0 m of hard-cored yard bounded by a cleft-paling fence 1.2 m tall, a 2.4 m five-bar field gate on the west, a rutted track, a stone-kerbed water point with a dipping step, and an open-fronted tool store 3.0 x 2.0 m with a thatched mono-pitch roof at 2.6 m, now holding pails, a churn stand, forks and a barrow",
+          "function": "the unchanging part: the way in, the cart standing, the water point the water_in stub feeds, the fertiliser stand and the tool store",
+          "form": "8.0 x 4.0 m of hard-cored yard bounded by a cleft-paling fence 1.2 m tall, a 2.4 m five-bar field gate on the west, a rutted track, a stone-kerbed water point with a dipping step fed by a 0.05 m pipe from the water_in stub, a boarded fertiliser stand at the conveyor end, and an open-fronted tool store 3.0 x 2.0 m with a thatched mono-pitch roof at 2.6 m, now holding pails, a churn stand, forks and a barrow",
           "materials": [
             "wood",
-            "brown",
+            "soil_compact",
             "refractory",
             "iron",
             "roof"
           ],
-          "place": "north-west corner, tiles [0,0] to [3,1], 0-2.6 m"
+          "place": "north-west corner, x 0.2-8.2 m and y 0.2-4.2 m, tiles [0,0] to [3,1], 0-2.6 m"
         },
         {
           "name": "Byre",
           "function": "houses the cattle through winter, which is what makes them worth keeping",
-          "form": "timber-framed house 10.0 x 5.0 m on a 0.5 m rubble plinth, oak posts at 2.4 m centres with wattle-and-daub infill, eaves 3.0 m, thatched roof to a 5.0 m ridge, two plank doors, a pitching hole in the gable at 3.4 m, a stall range for eight beasts with a feed passage and a dung channel draining north",
+          "form": "timber-framed house 9.0 x 4.0 m on a 0.5 m rubble plinth, oak posts at 2.25 m centres with wattle-and-daub infill, eaves 3.0 m, thatched roof to a 5.0 m ridge, two plank doors facing north, a pitching hole in the west gable at 3.4 m, a stall range for eight beasts at 1.1 m centres with a feed passage and a dung channel draining east to the midden; at the east end a dairy bay with a copper scald pan on a trivet and a copper-hooped milk cooler on a stone bench",
           "materials": [
             "wood",
             "refractory",
             "roof",
-            "brown",
-            "iron"
+            "soil_compact",
+            "iron",
+            "copper"
           ],
-          "place": "south of the plot, tiles [1,4] to [6,5], 0-5.0 m",
+          "place": "south of the plot, x 0.4-9.4 m and y 7.9-11.9 m, tiles [0,4] to [4,5], 0-5.0 m",
           "connects_to": [
             "Fold yard and pens",
             "Midden and liquor pit"
@@ -2286,14 +2409,14 @@
         {
           "name": "Fold yard and pens",
           "function": "where stock stands, is sorted and is handled",
-          "form": "a strawed fold yard 10.0 x 6.0 m enclosed by post-and-rail 1.3 m tall with four hurdle gates, a handling crush 2.4 x 0.8 m of doubled rails, two stone troughs and a hay crib 3.0 m long on legs",
+          "form": "a strawed fold yard 11.6 x 2.6 m enclosed by post-and-rail 1.3 m tall with four hurdle gates, a handling crush 2.4 x 0.8 m of doubled rails, two stone troughs and a hay crib 3.0 m long on legs",
           "materials": [
             "wood",
             "refractory",
-            "brown",
+            "soil_compact",
             "iron"
           ],
-          "place": "centre of the plot, tiles [2,2] to [6,3], 0-1.6 m",
+          "place": "centre of the plot between the yard and the byre, x 0.4-12.0 m and y 5.2-7.8 m, tiles [0,2] to [5,3], 0-1.6 m",
           "connects_to": [
             "Byre"
           ]
@@ -2306,21 +2429,21 @@
             "wood",
             "roof",
             "refractory",
-            "brown"
+            "soil_compact"
           ],
-          "place": "north-east, tiles [5,0] to [6,1], 0-5.6 m"
+          "place": "north-east, x 8.6-13.4 m and y 0.2-5.0 m, tiles [4,0] to [6,2], 0-5.6 m"
         },
         {
-          "name": "Midden and liquor pit",
-          "function": "collects dung and its drainage in one place, which is where the settlement's Fertiliser comes from",
-          "form": "a walled heap 4.0 x 3.0 m with 1.0 m rubble walls on three sides, a boarded ramp on the fourth, the heap steaming and cut square at the working face, and a sunken liquor pit 1.2 x 1.0 x 0.8 m with a plank lid and a long-handled dipping ladle",
+          "name": "Midden, liquor pit and loading chute",
+          "function": "collects dung and its drainage in one place, and is where both output ports are served: the made Fertiliser down the chute and the liquor by pipe",
+          "form": "a walled heap 4.0 x 3.0 m with 1.0 m rubble walls on three sides and a boarded ramp on the fourth, the heap steaming and cut square at the working face; a sunken liquor pit 1.2 x 1.0 x 0.8 m with a plank lid, a long-handled dipping ladle and a 0.05 m draw pipe to the waste_out stub; and at the heap's south side a boarded tipping stage 2.0 x 1.4 m at 2.4 m reached by the ramp, with a hopper whose lip stands at 2.2 m over the chute mouth",
           "materials": [
             "refractory",
-            "brown",
+            "soil_compact",
             "wood",
             "iron"
           ],
-          "place": "east of the byre, tile [7,4], -0.8 to 1.6 m",
+          "place": "east of the byre, x 10.0-14.0 m and y 8.0-11.0 m, tiles [5,4] to [6,5], -0.8 to 2.4 m",
           "connects_to": [
             "Byre"
           ]
@@ -2335,44 +2458,50 @@
             "roof",
             "iron"
           ],
-          "place": "south-west, tiles [0,3] to [1,4], 0-1.6 m"
+          "place": "east of the fold yard, x 12.2-15.8 m and y 5.4-7.8 m, tiles [6,2] to [7,3], 0-1.6 m"
         },
         {
           "name": "Trough launder and water point",
           "function": "gets water to the stock without a settler carrying every pail of it",
-          "form": "a hollowed timber launder 8.0 m long on forked posts falling from the yard water point to a stone trough 2.0 x 0.7 x 0.5 m in the fold yard, with a plug and a splash stone",
+          "form": "a hollowed timber launder 5.0 m long on forked posts falling from the yard water point to a stone trough 2.0 x 0.7 x 0.5 m in the fold yard, with a plug and a splash stone",
           "materials": [
             "wood",
             "refractory",
             "Water",
             "iron"
           ],
-          "place": "from tile [3,1] south-east to tile [4,2], 0.4-1.1 m",
+          "place": "from tile [3,1] south-east to tile [3,2], 0.4-1.1 m",
           "connects_to": [
             "Farm yard (chassis)",
             "Fold yard and pens"
           ]
         },
         {
-          "name": "Grazing strip and hay crib",
-          "function": "the grass the herd is actually fed off in summer, and the boundary that keeps it there",
-          "form": "a fenced ley 16.0 x 4.0 m of cropped grass with a trodden gateway, a hedge bank on the outer side and a second hay crib 3.0 m long with a slatted rack and a spilled hay skirt",
+          "name": "Grazing ley and hay crib",
+          "function": "the token of the grass the herd is fed off in summer, and the boundary that keeps it there; the outfield the herd actually grazes is abstracted off the plot",
+          "form": "a fenced ley 2.0 x 4.8 m of cropped, trodden turf with a gateway, a hedge bank on the outer side and a hay crib 3.0 m long with a slatted rack and a spilled hay skirt standing in it",
           "materials": [
-            "brown",
+            "soil_compact",
             "wood"
           ],
-          "place": "north and east margins, tiles [4,0] to [7,3] where not otherwise built on, 0-1.4 m"
+          "place": "north-east margin, x 13.8-15.8 m and y 0.2-5.0 m, tiles [7,0] to [7,2], 0-1.4 m"
         }
       ],
       "circuits": [
-        "No ports. Stock walks the loop: byre to fold yard to grazing strip through the hurdle gates, and back to the byre for winter. Water runs by the timber launder from the yard water point to the fold-yard trough. Everything the farm makes leaves by hand and cart through the five-bar gate on the west - pails of Milk, baskets of Eggs, carcasses, Hides and Tallow after a slaughter - and the dung goes the other way, from the byre's channel to the midden, where a cart collects it for the fields."
+        "water_in (liquid, 0.65 m, north edge at tile [3,0]) feeds the chassis yard's water point, and the timber launder carries it on down to the stone trough in the fold yard, so the stock are watered without a settler carrying pails.",
+        "fertiliser_in (palletized, 0.8 m, north edge at tile [4,0]) lands bagged fertiliser on the yard's boarded stand, from which it is barrowed onto the ley and the hay ground.",
+        "produce_out (bulk, 0.8 m, south edge at tile [6,5]): dung goes from the byre's channel to the midden, is turned and rotted at the working face, and is barrowed up the boarded ramp to the tipping stage at 2.4 m, where it tips from the hopper lip at 2.2 m into the chute mouth at 0.8 m over a 1.4 m run - about 45 degrees.",
+        "waste_out (liquid, 0.65 m, south edge at tile [4,5]) takes the liquor pit through its draw pipe, which is the drainage of the byre's dung channel and the washings of the dairy bay.",
+        "Stock walk the loop on foot: byre to fold yard to grazing ley through the hurdle gates, and back to the byre for winter. Milk, Eggs, carcasses, Hides and Tallow leave by hand and cart through the five-bar gate on the west, not by any port."
       ],
       "paint": {
         "painted": "",
-        "plain": "oak frame, wattle and daub, thatch, rubble stone and cleft paling throughout, with iron only at hinges, crush pins and the ladle",
+        "plain": "oak frame, wattle and daub, thatch, rubble stone and cleft paling throughout, with iron at hinges, crush pins and the ladle and copper only in the dairy bay",
         "none_reason": "TL1 has no paint in the kit; this farm's colour is thatch, daub and mud, and the straw paint of the agriculture industry only arrives with the painted granary boarding at G3"
       },
-      "accents": [],
+      "accents": [
+        "copper: the scald pan and the hooped milk cooler in the byre's dairy bay, the only bright metal on the plot and the accent the fishery below has not got"
+      ],
       "moving_groups": [
         {
           "name": "HurdleGates",
@@ -2396,8 +2525,9 @@
         "blocked": "feed or hands short: the rick cut down to its staddles, the cribs empty and licked bare, the midden overtopping its walls and the liquor pit brimming at its lid"
       },
       "differs_from_previous": [
-        "hero scale changes kind and doubles: an open 8.0 x 5.0 m pond becomes a roofed 10.0 x 5.0 m byre with a 5.0 m ridge, so the plot reads as built rather than dug",
+        "hero scale changes kind and doubles: an open 8.0 x 4.0 m pond becomes a roofed 9.0 x 4.0 m byre with a 5.0 m ridge, so the plot reads as built rather than dug",
         "the silhouette rises from flat water and 4.6 m net racks to a thatched ridge and a 5.6 m rick, the first time the farm has a roofline",
+        "accent count goes from none to one: the copper scald pan and milk cooler in the byre's dairy bay; the era stays TL1, because a byre and a stew pond are the same age",
         "the working surface changes completely: clay-puddled water, monks and nets give way to a strawed fold yard, post-and-rail pens, stone troughs and a walled midden"
       ],
       "capital_components": [
@@ -2412,8 +2542,12 @@
       "accent_waivers": [],
       "contract_delta": {},
       "open_questions": [
-        "Livestock want more ground than 8x6 tiles: this plot grazes a token strip and assumes the herd is abstracted. Should the Farm footprint grow with grade (8x6 at G1-G2, larger later), or should grazing be a separate land-use the player paints on the map outside the building?"
-      ]
+        "Livestock want more ground than 8x6 tiles: this plot now budgets yard 4.0 + fold yard 2.6 + byre 4.0 = 10.6 m of its 12.0 m depth, and the grazing is a 2.0 x 4.8 m token ley rather than the 16.0 x 4.0 m strip first written, which needed twice the plot's width. Should the Farm footprint grow with grade, or should grazing be a land-use the player paints on the map outside the building?",
+        "On this rung Fertiliser arrives bagged at fertiliser_in and leaves as muck at produce_out, which will read as a loop. Should fertiliser_in be optional on the stock rung, or is bought mineral fertiliser on the ley and made muck off the midden a distinction the player will accept?",
+        "The token library still has no grass or sward material: DECISIONS §3 added soil_furrow and soil_compact only, so the grazing ley, the hay ground and the G4 orchard sward are all drawn as compacted earth. A crop or sward token would finish the job the two soils started.",
+        "The Farm is written as one asset per rung rather than as the chassis-plus-attachments DESIGN-RULES §4 describes; see farm_g1's first open question, which is the same decision for all five rungs."
+      ],
+      "port_areas": []
     },
     {
       "id": "farm_g3",
