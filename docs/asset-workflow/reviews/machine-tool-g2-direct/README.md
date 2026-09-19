@@ -1,6 +1,6 @@
 # Machine Tool G2 — larger mill revision
 
-G1 g1-08 is approved and frozen. G2 g2-13 is ready for visual review. The prior g2-08 was rejected for insufficient differentiation; it remains available for comparison. This revision was built and reviewed by the primary assistant without subagents. No live game assets were replaced.
+G1 g1-08 is approved and frozen. G2 g2-13 is user-approved; see approval.json. The prior g2-08 was rejected for insufficient differentiation; it remains available for comparison. This revision was built and reviewed by the primary assistant without subagents. No live game assets were replaced.
 
 [Open gallery](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g2-direct/index.html) | [Blender source](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g2-direct/artifacts/machine_tool_g2.blend) | [GLB](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g2-direct/artifacts/machine_tool_g2.glb)
 
