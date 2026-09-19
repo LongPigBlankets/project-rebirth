@@ -1,7 +1,7 @@
 {
   "passed": true,
   "scope": "G1 to G2 only, using unchanged ladder_test.gd image functions",
-  "silhouette_xor_share": 0.222592945662536,
+  "silhouette_xor_share": 0.21067683508103,
   "threshold": 0.2,
   "design_cues": {
     "hero_growth": false,

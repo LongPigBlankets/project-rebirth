@@ -27,7 +27,7 @@ def rotate(axis,p,a):
  p=Vector((p[0],-p[2],p[1]));return Matrix.Translation(p)@Matrix.Rotation(math.radians(a),4,axis)@Matrix.Translation(-p)
 checks=[check('Mill table 0.90 m travel','MillTable',['Hero_','Mill_','Coolant_','Pump_','Shaper_','Lamp_','Chip_'],[(i*.05,Matrix.Translation((i*.05,0,0))) for i in range(-9,10)],exclude=['Hero_Table_feed_screw','Hero_Table_way','Hero_Saddle','Hero_Knee','Hero_Mill_plinth','Hero_Mill_sole','Hero_Column_vertical_way']),
  check('Shaper ram 0.45 m stroke','ShaperRam',['Shaper_','Lamp_Shaper','Vice_bench','Chip_','Product_out'],[(i*.025,Matrix.Translation((i*.025,0,0))) for i in range(-9,10)],exclude=['Shaper_workpiece']),
- check('Mill arbor rotation','MillArbor',['Hero_Arbor_bearing','Hero_Arbor_yoke','Hero_Yoke_neck','Hero_Mill_column','Mill_cutter_guard','Mill_guard_stay','Mill_flood'],[(a,rotate('X',(-.4,1.45,.30),a)) for a in range(0,360,20)]),
+ check('Mill arbor rotation','MillArbor',['Hero_Arbor_bearing','Hero_Arbor_yoke','Hero_Yoke_neck','Hero_Mill_column','Mill_cutter_guard','Mill_guard_stay','Mill_flood'],[(a,rotate('X',(-.65,1.7375,.30),a)) for a in range(0,360,20)]),
  check('Line shaft rotation','LineShaft',['Line_bearing','Line_cast_post','Power_bevel','Mill_upper_upper_hood','Shaper_upper_upper_hood'],[(a,rotate('X',(0,3.3,-2.12),a)) for a in range(0,360,20)]),
  check('Parked-height jib restricted sector 20-160 deg','JibArm',['Line_','Mill_','Shaper_','Hero_','Jib_post','Jib_collar','Arbor_rack','Lamp_','Power_'],[(a,rotate('Z',(.25,4.05,-1.62),-(a-math.degrees(math.atan2(.543,.84))))) for a in range(20,161,10)])]
 # Independent trolley translation along the parked beam; wheel/flange rolling contact is intentional.
@@ -47,10 +47,25 @@ for lod in ('near','medium','far'):
  for n,x in b.items():
   t=tree(x)
   for name,tt in gt.items():belts.append({'lod':lod,'belt':n,'guard':name,'face_pairs':len(t.overlap(tt))})
-result={'reviewer':'primary assistant, also builder; self-review','method':'BVH surface intersections in evaluated saved meshes; no continuous sweep or containment proof','checks':checks,'belt_guard_pairs':belts,'intentional_contacts_excluded':['milling cutter/workpiece','shaper tool/workpiece','table sliding guides and feedscrew','belt/pulley contact'],'jib_scope':'Raised parked hook, unloaded; trolley travel and payload handling need separate runtime animation validation','pick_radii_m':{n:round(math.hypot(x-.25,z+1.62),3) for n,x,z in [('infeed',-2.55,0),('mill',-.4,.3),('shaper',2.69,.62)]}}
+# Lamp poles, shades and full supply cables against the static/moving machinery.
+# The short external mount bracket is intentional attachment, not a lamp-path exemption.
+lamps=[]
+for lod in ('near','medium','far'):
+ d=data(bpy.data.collections['machine_tool_g2_'+lod+'_editable'])
+ sources={n:x for n,x in d.items() if n.startswith(('Lamp_','Accent_02_')) and not n.startswith(('Lamp_Mill_mount','Lamp_Shaper_mount'))}
+ targets={n:x for n,x in d.items() if n.startswith(('Hero_','Mill_','Shaper_','Vice_bench','Jib_','Line_','Power_'))}
+ tt={n:tree(x) for n,x in targets.items()}
+ for n,x in sources.items():
+  t=tree(x)
+  for name,target in tt.items():
+   # Shaper cable terminates on the rear cast body; this is its supply attachment.
+   if n.startswith('Accent_02_Shaper_supply') and name.startswith('Shaper_cast_body'):continue
+   count=len(t.overlap(target))
+   lamps.append({'lod':lod,'lamp':n,'obstacle':name,'face_pairs':count})
+result={'reviewer':'primary assistant, also builder; self-review','method':'BVH surface intersections in evaluated saved meshes; no continuous sweep or containment proof','checks':checks,'belt_guard_pairs':belts,'lamp_machine_pair_count':len(lamps),'lamp_machine_checks_by_lod':{lod:sum(r['lod']==lod for r in lamps) for lod in ('near','medium','far')},'lamp_machine_hits':[r for r in lamps if r['face_pairs']],'intentional_contacts_excluded':['milling cutter/workpiece','shaper tool/workpiece','table sliding guides and feedscrew','belt/pulley contact'],'jib_scope':'Raised parked hook, unloaded; trolley travel and payload handling need separate runtime animation validation','pick_radii_m':{n:round(math.hypot(x-.25,z+1.62),3) for n,x,z in [('infeed',-2.55,0),('mill',-.65,.3),('shaper',2.69,.62)]}}
 out.write_text(json.dumps(result,indent=2)+'\n')
 for c in checks:print(c['label'],len(c['hits']),sorted(set((h['moving'],h['obstacle']) for h in c['hits'])))
-print('BELT_HITS',[r for r in belts if r['face_pairs']]);print('JIB_PICK_RADII',result['pick_radii_m'])
+print('LAMP_HITS',[r for r in lamps if r['face_pairs']]);print('BELT_HITS',[r for r in belts if r['face_pairs']]);print('JIB_PICK_RADII',result['pick_radii_m'])
 
-if any(c['hits'] for c in checks) or any(r['face_pairs'] for r in belts):
+if any(c['hits'] for c in checks) or any(r['face_pairs'] for r in belts+lamps):
  raise SystemExit('G2 physical coherence check failed')

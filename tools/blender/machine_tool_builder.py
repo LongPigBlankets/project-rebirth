@@ -576,11 +576,12 @@ def e_belt(b,name,top,rt,low,rl,width=.15):
 
 
 def e_mill(b):
+    before=set(b.col.objects)
     x=-.40;z=.30
     e_box(b,'Hero_Mill_plinth',(x,.46,-.24),(1.40,.32,1.70),concrete,.025)
     e_box(b,'Hero_Mill_sole',(x,.64,-.25),(1.18,.08,1.36),iron,.025)
     # Flared cast column, narrow neck and projecting shoulders, with visible front relief.
-    d_profile(b,'Hero_Mill_column',x-.46,x+.46,[(.68,-.93),(.68,.13),(.87,.13),(1.24,-.16),(2.47,-.22),(2.60,-.36),(2.60,-.76),(2.42,-.90)],MACHINE)
+    d_profile(b,'Hero_Mill_column',x-.46,x+.46,[(.68,-.93),(.68,.13),(.87,.13),(1.24,-.16),(2.47,-.22),(2.60,-.36),(2.60,-.76),(2.42,-.90)],blue)
     e_box(b,'Hero_Column_front_inset',(x,1.83,-.176),(.61,.78,.025),iron,.025)
     for xx in (x-.34,x+.34):e_box(b,'Hero_Column_vertical_way',(xx,1.11,-.02),(.10,.82,.15),iron,.01)
     d_profile(b,'Hero_Knee_cast',x-.35,x+.35,[(.69,-.08),(.69,.26),(.84,.66),(.92,.66),(.92,-.11)],MACHINE)
@@ -635,6 +636,18 @@ def e_mill(b):
     e_box(b,'Accent_01_Junction_box',(x-.48,1.35,-.72),(.16,.30,.25),cabinet_grey,.015)
     d_fasteners(b,'Hero_Mill_anchor',[(xx,.69,zz) for xx in (x-.51,x+.51) for zz in (-.80,.30)])
 
+    # G2 review: a visibly heavier mill, 1.82 m table and 3.175 m cast-column top.
+    # Scale the complete bored assembly coherently; equal Y/Z scale preserves
+    # circular arbor bearings and rotary clearances. Ground datum stays at .30 m.
+    from mathutils import Matrix
+    transform=Matrix.Translation(Vector((-.65,-.30,.30))) @ Matrix.Diagonal((1.40,1.25,1.25,1.0)) @ Matrix.Translation(Vector((.40,.30,-.30)))
+    bpy.context.view_layer.update()
+    for ob in set(b.col.objects)-before:
+        ob.data.transform(transform @ ob.matrix_world)
+        ob.matrix_world=Matrix.Identity(4)
+    for group in ('MillTable','MillArbor'):
+        p=transform @ Vector(xyz(PIVOTS[group]));PIVOTS[group]=(p.x,p.z,-p.y)
+
 
 def e_shaper(b):
     x=1.50;z=.62
@@ -687,20 +700,21 @@ def e_line(b):
         e_box(b,'Line_bearing_cap',(x,3.44,z),(.27,.05,.23),iron,.008)
     def line():
         shaft(b,'Line_main',(-3.60,y,z),(2.78,y,z),.055,iron)
-        for x,r in ((-1.38,.29),(.52,.29)) :e_pulley(b,'Line_drive_pulley',(x,y,z),r)
+        for x,r in ((-1.918,.29),(.32,.29)) :e_pulley(b,'Line_drive_pulley',(x,y,z),r)
     moving(b,'LineShaft',(0,y,z),line)
     # Fast and loose pulleys occupy different X planes; their two belts never share a rim.
-    for label,x,low in [('Mill',-1.12,(-1.12,1.55,-.40)),('Shaper',.58,(.58,.85,-.20))]:
-        top=(x-.26,y,z);counter=(x-.26,2.60,-1.50);lowercounter=(x,2.60,-1.50)
+    for label,x,low in [('Mill',-1.658,(-1.658,1.8625,-.575)),('Shaper',.58,(.58,.85,-.20))]:
+        cz=-1.97 if label=='Mill' else -1.50
+        top=(x-.26,y,z);counter=(x-.26,2.60,cz);lowercounter=(x,2.60,cz)
         for xx in (x-.49,x+.23):
-            e_box(b,label+'_counter_post',(xx,1.40,-1.50),(.055,2.20,.065),iron,.005)
-            annulus(b,label+'_counter_bearing',(xx,2.60,-1.50),'x',.057,.09,.07,iron,n=lod_pick(b,18,12,8))
-        shaft(b,label+'_countershaft',(x-.55,2.60,-1.50),(x+.29,2.60,-1.50),.043,iron)
-        for xx in (x-.26,x):e_pulley(b,label+'_counter_pulley',(xx,2.60,-1.50),.22)
+            e_box(b,label+'_counter_post',(xx,1.40,cz),(.055,2.20,.065),iron,.005)
+            annulus(b,label+'_counter_bearing',(xx,2.60,cz),'x',.057,.09,.07,iron,n=lod_pick(b,18,12,8))
+        shaft(b,label+'_countershaft',(x-.55,2.60,cz),(x+.29,2.60,cz),.043,iron)
+        for xx in (x-.26,x):e_pulley(b,label+'_counter_pulley',(xx,2.60,cz),.22)
         e_belt(b,label+'_upper',top,.29,counter,.22)
-        e_belt(b,label+'_lower',lowercounter,.22,low,.23,width=.080 if label=='Mill' else .15)
-        e_pipe(b,label+'_striking_fork',[(x+.16,2.62,-1.50),(x+.27,2.43,-1.67),(x+.27,1.30,-1.67)],.015,iron,sides=6)
-        shaft(b,label+'_striking_grip',(x+.27,1.30,-1.67),(x+.43,1.30,-1.67),.020,iron)
+        e_belt(b,label+'_lower',lowercounter,.22,low,.2875 if label=='Mill' else .23,width=.080 if label=='Mill' else .15)
+        e_pipe(b,label+'_striking_fork',[(x+.16,2.62,cz),(x+.27,2.43,cz-.17),(x+.27,1.30,cz-.17)],.015,iron,sides=6)
+        shaft(b,label+'_striking_grip',(x+.27,1.30,cz-.17),(x+.43,1.30,cz-.17),.020,iron)
     # Direct right-angle pair at each end of the vertical line-shaft input.
     shaft(b,'Power_input',port_back('mechanical_in'),(0,1.05,z),.05,iron)
     shaft(b,'Power_vertical',(0,1.05,z),(0,y,z),.042,iron)
@@ -715,15 +729,16 @@ def e_line(b):
 
 
 def e_lamp(b,label,p,end):
-    pts=[p,(p[0],2.55,p[2]),(end[0],2.64,end[2]),end]
+    height=2.88 if label=='Mill' else 2.64
+    pts=[p,(p[0],height,p[2]),(end[0],height,end[2]),end]
     e_pipe(b,'Lamp_'+label+'_swan',pts,.020,iron,sides=lod_pick(b,8,6,4))
-    e_pipe(b,'Accent_02_'+label+'_cable',[(p[0]+.045,p[1],p[2]),(p[0]+.045,2.56,p[2]),(end[0]+.035,2.68,end[2]),(end[0]+.035,end[1],end[2])],.017,cable_black,sides=6)
+    e_pipe(b,'Accent_02_'+label+'_cable',[(p[0]+.045,p[1],p[2]),(p[0]+.045,height+.035,p[2]),(end[0]+.035,height+.035,end[2]),(end[0]+.035,end[1],end[2])],.017,cable_black,sides=6)
     e_turn(b,'Lamp_'+label+'_shade',end,'y',[(-.09,.17),(-.07,.17),(.02,.09),(.13,.05),(.19,.05)],MACHINE)
     b.cyl('Lamp_'+label+'_lens',(end[0],end[1]-.096,end[2]),.145,.008,refractory,n=lod_pick(b,20,12,8))
 
 
 def e_services(b):
-    tx,tz=-1.75,-1.42
+    tx,tz=-2.30,-1.25
     open_tray(b,'Coolant_tank',(tx,.61,tz),(1.12,.62,.64),iron,.025)
     e_box(b,'Coolant_tank_lid',(tx,.93,tz),(1.10,.035,.61),iron,.006)
     e_box(b,'Coolant_access_lid',(tx-.26,.959,tz),(.43,.02,.51),iron,.006)
@@ -735,9 +750,9 @@ def e_services(b):
     b.cyl('Pump_fan_cap',(pump[0],1.405,pump[2]),.115,.04,iron,n=16)
     e_arc(b,'Pump_coupling_guard',(pump[0],1.0,pump[2]),'y',.115,.145,.10,0,math.pi,blue)
     e_pipe(b,'Coolant_inlet',[port_back('coolant_in'),(-2,.65,2.34),(-2.32,.45,1.15),(-2.32,.45,-1.10),(tx-.35,.68,tz)],.038,iron,sides=8)
-    e_pipe(b,'Mill_flood_feed',[(tx+.25,1.04,tz),(-1.44,1.07,-1.04),(-1.03,1.84,-.58),(-.74,1.88,.25),(-.55,1.63,.30)],.023,iron,sides=lod_pick(b,8,6,4))
+    e_pipe(b,'Mill_flood_feed',[(tx+.25,1.04,tz),(-1.82,1.07,-1.01),(-1.82,2.15,.01),(-1.03,2.275,.24),(-.86,1.99,.30)],.023,iron,sides=lod_pick(b,8,6,4))
     e_pipe(b,'Shaper_flood_feed',[(tx+.25,1.02,tz),(-1.1,.39,-1.09),(2.92,.39,-1.09),(2.92,1.43,.78),(2.83,1.20,.78)],.022,iron,sides=lod_pick(b,8,6,4))
-    open_tray(b,'Mill_chip_tray',(-.4,.41,.48),(1.48,.15,.91),iron,.025)
+    open_tray(b,'Mill_chip_tray',(-.65,.44,.53),(2.072,.1875,1.1375),iron,.025)
     open_tray(b,'Shaper_chip_tray',(2.58,.43,.68),(.77,.16,.82),iron,.025)
     e_pipe(b,'Mill_liquid_return',[(-.85,.43,.88),(-1.11,.36,1.03),(-1.12,.36,-1.11),(tx,.42,tz)],.022,iron,sides=6)
     e_pipe(b,'Shaper_liquid_return',[(2.82,.43,.97),(3.05,.35,1.07),(3.05,.35,-1.02),(-1.22,.35,-1.02),(tx,.42,tz)],.022,iron,sides=6)
@@ -752,7 +767,7 @@ def e_services(b):
         b.beam('Chip_drag_flight',tuple(c-side*.85),tuple(c+side*.85),.025,iron)
     for zz,yy in ((1.62,.72),(2.12,1.22)):
         for xx in (1.90,2.30):e_box(b,'Chip_lift_leg',(xx,(yy+.30)/2,zz),(.06,yy-.30,.06),iron,.004)
-    # Short guarded motor drive for the swarf lift is distinct from the coolant motor.
+    # Guarded mechanical drive for the swarf lift.
     # The brief requires shaft power, so take it off the shaper axle via a supported bevel shaft.
     shaft(b,'Chip_drive_input',(.58,.85,-.20),(.58,.85,1.17),.028,iron)
     for zz in (-.20,1.17):e_box(b,'Chip_drive_bevel',(.58,.85,zz),(.16,.16,.16),iron,.015)
@@ -770,13 +785,16 @@ def e_services(b):
     for xx in (1.75,2.43):e_box(b,'Chip_hopper_leg',(xx,.84,2.27),(.065,1.08,.065),iron,.006)
     e_box(b,'Chip_slide_gate',(2.1,1.12,2.51),(.65,.055,.10),iron,.005)
     # Three real cable circuits, bundled along supported trays and cleated drops.
-    paths=[('01_Pump',[(tx+.40,1.18,tz),(tx+.50,.53,tz),(-.95,.53,-1.13),(-.95,1.35,-.72)]),
-           ('02_Lights',[(-.95,1.35,-.72),(-.95,2.28,-.72),(-.78,2.32,-.45),(1.52,2.32,-.45),(1.52,1.76,.11)]),
-           ('03_Grinder',[(-.95,1.35,-.72),(-1.04,.36,-1.08),(-2.5,.36,-2.50),(-3.90,.36,-2.50),(-3.90,1.15,-1.04)])]
+    paths=[('01_Pump',[(tx+.40,1.18,tz),(tx+.50,.53,tz),(-1.46,.53,-1.03),(-1.43,1.6125,-.975)]),
+           ('02_Lights',[(-1.43,1.6125,-.975),(-1.46,2.63,-1.03),(-1.55,2.63,-.15),(-1.55,2.10,-.15)]),
+           ('02_Shaper_supply',[(1.52,1.02,.10),(1.52,1.74,.10)]),
+           ('03_Grinder',[(-1.43,1.6125,-.975),(-1.55,.36,-1.59),(-2.5,.36,-2.50),(-3.90,.36,-2.50),(-3.90,1.15,-1.04)])]
     for label,pts in paths:
         for dx in (-.026,.026):e_pipe(b,'Accent_'+label+'_cable',[(p[0]+dx,p[1],p[2]) for p in pts],.023,cable_black,sides=6)
-    e_lamp(b,'Mill',(-.78,1.78,-.45),(-.40,2.30,.65))
-    e_lamp(b,'Shaper',(1.52,1.74,.11),(2.45,2.22,.87))
+    e_box(b,'Lamp_Mill_mount',(-1.42,2.10,-.15),(.30,.07,.09),iron,0)
+    e_lamp(b,'Mill',(-1.55,2.10,-.15),(-1.55,2.43,.95))
+    e_box(b,'Lamp_Shaper_mount',(1.52,1.065,.18),(.12,.07,.22),iron,0)
+    e_lamp(b,'Shaper',(1.52,1.10,.11),(2.45,2.22,.87))
     if b.lod!='far':
         for i in range(lod_pick(b,15,8,4)):
             e_box(b,'Drain_grating',(-1.00+i*.16,.314,1.43),(.038,.024,.32),iron,0)
@@ -855,7 +873,7 @@ def build_g2(b):
     e_mill(b);e_shaper(b);e_line(b);e_services(b);e_furniture(b);e_jib(b)
     omitted=[]
     if b.lod!='near':omitted+=['Hero_Index_hole','Hero_Mill_anchor','Shaper_cover_bolt','Rack_cutter','Stillage_gear_blank','Pump_motor_fin','Jib_anchor','Mill_liquid_return','Shaper_liquid_return','Rack_arbor','Hero_Index_plate','Hero_Table_wheel','Hero_Knee_wheel','Shaper_feed_wheel','Grinder_axle','Chip_drive_bearing','Hero_Arbor_spacer','Mill_striking','Shaper_striking','Jib_trolley_wheel']
-    if b.lod=='far':omitted+=['Hero_Knee_wheel','Hero_Table_wheel','Shaper_feed_wheel','Bench_vice_handle','Drain_grating','Rack_arbor','Mill_liquid_return','Shaper_liquid_return','Chip_drag_flight','Jib_trolley_wheel','Chip_drive_bearing','Chip_drive_stand','Hero_Index_plate','Grinder_tooth_rest','Bench_vice_screw','Lamp_Mill_lens','Lamp_Shaper_lens','Mill_striking','Shaper_striking','Stillage_rail','Hero_Table_feed_screw','Hero_Arbor_spacer','Mill_cone_step.002','Mill_flood_feed','Shaper_flood_feed','Chip_drive_cross','Chip_drive_input','Chip_drive_bevel','Grinder_axle','Hero_Tailstock_quill','Hero_Index_spindle','Coolant_access_lid','Hero_Table_Trail','Power_riser_bearing','Power_riser_bracket','Pump_fan_cap','Bench_vice_jaw','Mill_guard_stay']
+    if b.lod=='far':omitted+=['Accent_02_Shaper_supply','Hero_Knee_wheel','Hero_Table_wheel','Shaper_feed_wheel','Bench_vice_handle','Drain_grating','Rack_arbor','Mill_liquid_return','Shaper_liquid_return','Chip_drag_flight','Jib_trolley_wheel','Chip_drive_bearing','Chip_drive_stand','Hero_Index_plate','Grinder_tooth_rest','Bench_vice_screw','Lamp_Mill_lens','Lamp_Shaper_lens','Mill_striking','Shaper_striking','Stillage_rail','Hero_Table_feed_screw','Hero_Arbor_spacer','Mill_cone_step.002','Mill_flood_feed','Shaper_flood_feed','Chip_drive_cross','Chip_drive_input','Chip_drive_bevel','Grinder_axle','Hero_Tailstock_quill','Hero_Index_spindle','Coolant_access_lid','Hero_Table_Trail','Power_riser_bearing','Power_riser_bracket','Pump_fan_cap','Bench_vice_jaw','Mill_guard_stay']
     for ob in list(b.col.objects):
         if ob.name.startswith(tuple(omitted)):bpy.data.objects.remove(ob,do_unlink=True);continue
         if ob.type=='MESH' and ob.data.uv_layers.active and any(m==iron for m in ob.data.materials):

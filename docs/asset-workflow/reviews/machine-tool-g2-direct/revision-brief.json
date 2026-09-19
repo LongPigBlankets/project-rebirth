@@ -1,0 +1,35 @@
+{
+  "asset": "machine_tool_g2",
+  "supersedes_visual_candidate": "g2-08",
+  "authorization": "User requested stronger G1/G2 differentiation via a larger central machine or double-axis top rail, and lamp clearance repair. Larger central machine selected.",
+  "mill_dimensions_m": {
+    "table_length": 1.82,
+    "cast_column_top": 3.175,
+    "plinth_size": [
+      1.96,
+      0.4,
+      2.125
+    ],
+    "table_travel": 0.9,
+    "arbor_center": [
+      -0.65,
+      1.7375,
+      0.3
+    ]
+  },
+  "assembly_scale_about_ground_datum": [
+    1.4,
+    1.25,
+    1.25
+  ],
+  "placement": "Mill shifted 0.25 m west; belt drive retargeted, coolant tank shifted west/forward; external lamp brackets and rerouted lighting supply.",
+  "preserved": [
+    "G1 approved source and artifacts",
+    "5x3 footprint",
+    "five connector coordinates",
+    "4.5 m height limit",
+    "strict LOD budgets",
+    "existing OpenAI reference"
+  ],
+  "validation": "Full lamp/cable versus selected machinery mesh pairs in all LODs, sampled articulated travel, belts/guards, Godot preview and runtime measurement. Self-review only; working animation remains unimplemented."
+}

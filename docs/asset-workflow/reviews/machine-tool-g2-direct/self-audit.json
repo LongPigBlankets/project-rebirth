@@ -5,14 +5,14 @@
     {
       "label": "Mill table 0.90 m travel",
       "moving": 28,
-      "targets": 205,
+      "targets": 207,
       "samples": 19,
       "hits": []
     },
     {
       "label": "Shaper ram 0.45 m stroke",
       "moving": 4,
-      "targets": 156,
+      "targets": 157,
       "samples": 19,
       "hits": []
     },
@@ -33,7 +33,7 @@
     {
       "label": "Parked-height jib restricted sector 20-160 deg",
       "moving": 15,
-      "targets": 243,
+      "targets": 245,
       "samples": 15,
       "hits": []
     },
@@ -1199,6 +1199,13 @@
       "face_pairs": 0
     }
   ],
+  "lamp_machine_pair_count": 6684,
+  "lamp_machine_checks_by_lod": {
+    "near": 3058,
+    "medium": 2434,
+    "far": 1192
+  },
+  "lamp_machine_hits": [],
   "intentional_contacts_excluded": [
     "milling cutter/workpiece",
     "shaper tool/workpiece",
@@ -1208,7 +1215,7 @@
   "jib_scope": "Raised parked hook, unloaded; trolley travel and payload handling need separate runtime animation validation",
   "pick_radii_m": {
     "infeed": 3.235,
-    "mill": 2.027,
+    "mill": 2.12,
     "shaper": 3.312
   }
 }
