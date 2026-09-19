@@ -119,219 +119,375 @@ def pulley(b, name, center, axis, radius, width, material=iron):
         b.beam(name + '_spoke', center, p, max(.035, radius*.075), material)
 
 
-def g1_pad_and_handling(b):
-    box(b, 'Pad_concrete', (0, .15, 0), (9.60, .30, 5.60), concrete, .025)
-    roller_table(b, 'StockIn', port_back('stock_in')[0], -2.55, 0)
-    roller_table(b, 'ProductOut', 2.55, port_back('product_out')[0], 0)
-    box(b, 'Stillage_frame', (3.42, .38, .82), (1.10, .12, .70), wood, .012)
-    for x in (3.05, 3.42, 3.79):
-        box(b, 'Stillage_part', (x, .52, .82), (.23, .16, .48), iron, .012)
+# Direct G1 reference study. Authored by the primary assistant, without worker agents.
+# Coordinates: X east, Y up, Z south. Other grades below remain the frozen Sol versions.
+
+def d_profile(b, name, x0, x1, yz, material):
+    n=len(yz);pts=[(x,y,z) for x in (x0,x1) for y,z in yz]
+    faces=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]
+    faces += [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
+    return surface(b,name,pts,faces,material)
 
 
-def g1_lathe(b):
-    for x in (-1.35, .95):
-        box(b, 'Lathe_brick_plinth', (x, .38, .66), (.88, .46, .92), brick, .018)
-        cast_machine_foot(b, 'Lathe_cast_foot', x, .66, .73, .48, .58)
-    box(b, 'Hero_Lathe_bed_spine', (-.25, .76, .66), (3.40, .20, .58), iron, .045)
-    for z in (.47, .85):
-        box(b, 'Hero_Lathe_way', (-.25, .885, z), (3.40, .075, .10), MACHINE, .014)
-    box(b, 'Hero_Lathe_gap_recess', (-1.02, .845, .66), (.45, .08, .38), dark, .008)
-    box(b, 'Hero_Headstock_base', (-1.52, .98, .66), (.72, .54, .70), MACHINE, .075)
-    box(b, 'Hero_Headstock_cap', (-1.52, 1.25, .66), (.58, .26, .58), MACHINE, .075)
-    b.cyl('Hero_Headstock_bearing', (-1.12, 1.125, .66), .25, .18, iron,
-          axis='x', n=lod_pick(b, 24, 16, 10))
-    arc_shell(b, 'Hero_ChangeGear_cover', (-1.82, .92, .90), 'x', .30, .35,
-              .12, 0, math.pi, MACHINE)
+def d_turn(b,name,center,axis,profile,material):
+    # Revolved profile gives cast collars and stepped pedestals genuine silhouette.
+    c=Vector(center);u,v=circle_frame(axis);a0=AXES[axis];n=lod_pick(b,20,12,8)
+    pts=[tuple(c+a0*t+(u*math.cos(i*math.tau/n)+v*math.sin(i*math.tau/n))*r)
+         for t,r in profile for i in range(n)]
+    faces=[tuple(range(n-1,-1,-1)),tuple((len(profile)-1)*n+i for i in range(n))]
+    for j in range(len(profile)-1):
+        for i in range(n):faces.append((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i))
+    return surface(b,name,pts,faces,material)
 
+
+def d_fasteners(b,name,points,axis='y',radius=.020):
+    if b.lod!='near':return
+    for p in points:b.cyl(name,p,radius,.025,iron,axis=axis,n=6)
+
+
+def d_gear(b,name,p,r,axis='x'):
+    # Single toothed annular mesh, with no overlapping tooth cubes.
+    c=Vector(p);u,v=circle_frame(axis);aa=AXES[axis]
+    teeth=lod_pick(b,14,8,5);n=teeth*4 if b.lod=='near' else teeth*2
+    pts=[]
+    for depth in (-.032,.032):
+        for outer in (False,True):
+            for i in range(n):
+                rr=(r if (i%4 in (1,2) if b.lod=='near' else i%2) else r*.87) if outer else r*.25
+                pts.append(tuple(c+aa*depth+(u*math.cos(i*math.tau/n)+v*math.sin(i*math.tau/n))*rr))
+    faces=[]
+    for i in range(n):
+        j=(i+1)%n
+        faces += [(i,j,n+j,n+i),(2*n+i,3*n+i,3*n+j,2*n+j),
+                  (i,2*n+i,2*n+j,j),(n+i,n+j,3*n+j,3*n+i)]
+    surface(b,name,pts,faces,iron)
+    shaft(b,name+'_pin',tuple(c-aa*.07),tuple(c+aa*.07),r*.20,iron)
+
+
+def d_roller(b,name,x0,x1):
+    for z in (-.4,.4):
+        box(b,name+'_angle_rail',((x0+x1)/2,.73,z),(x1-x0,.12,.065),iron,.008)
+        for x in (x0+.17,x1-.17):
+            box(b,name+'_foot',(x,.325,z),(.20,.05,.17),iron,.009)
+            box(b,name+'_leg',(x,.52,z),(.065,.34,.065),iron,.008)
+    count=lod_pick(b,14,9,5)
+    for i in range(count):
+        x=x0+(i+.5)*(x1-x0)/count
+        b.cyl(name+'_roller',(x,.775,0),.05,.73,iron,axis='z',n=lod_pick(b,12,8,6))
+        if b.lod=='near':
+            for z in (-.44,.44):b.cyl(name+'_axle',(x,.775,z),.022,.04,iron,axis='z',n=6)
+    box(b,name+'_low_brace',((x0+x1)/2,.43,-.4),(x1-x0-.32,.045,.045),iron,.004)
+
+
+def d_lathe(b):
+    z=.35
+    # Two small brick plinths, flared cast feet, and genuinely open bed ways.
+    for x in (-1.85,.94):
+        box(b,'Hero_Plinth',(x,.375,z),(1.02,.15,.92),brick,.012)
+        d_profile(b,'Hero_Flared_foot',x-.30,x+.30,
+                  [(.45,-.04),(.45,.74),(.54,.70),(.72,.58),(.75,.58),(.75,.12),(.54,.00)],MACHINE)
+        box(b,'Hero_Pedestal_sole',(x,.475,z),(.70,.05,.85),iron,.010)
+        d_fasteners(b,'Hero_Foot_bolt',[(x+dx,.51,z+dz) for dx in (-.25,.25) for dz in (-.33,.33)])
+    for zz in (.115,.585):
+        box(b,'Hero_Bed_web',(-.45,.72,zz),(3.40,.16,.08),MACHINE,.012)
+        box(b,'Hero_Bed_way',(-.035,.8275,zz),(2.57,.045,.09),iron,.004)
+        box(b,'Hero_Headstock_way',(-1.92,.8275,zz),(.46,.045,.09),iron,.004)
+    for x in (-1.9,-1.15,-.30,.55,1.18):
+        box(b,'Hero_Bed_crossrib',(x,.685,z),(.08,.15,.43),MACHINE,.012)
+    # An open bore through the cast headstock; the spindle does not run through solid metal.
+    box(b,'Hero_Headstock_foot',(-1.90,.905,z),(.66,.11,.62),MACHINE,.025)
+    annulus(b,'Hero_Headstock_casting',(-1.90,1.125,z),'x',.095,.255,.57,MACHINE,n=lod_pick(b,28,18,10))
+    for x in (-2.215,-1.585):
+        annulus(b,'Hero_Spindle_bearing',(x,1.125,z),'x',.074,.16,.09,iron,n=lod_pick(b,24,14,8))
+        b.cyl('Accent_01_Spindle_oiler',(x,1.40,z),.045,.12,brass,n=lod_pick(b,12,8,6))
+        b.cyl('Accent_01_Oiler_cap',(x,1.466,z),.055,.025,brass,n=8)
+    box(b,'Accent_01_Index_plate',(-1.88,1.13,.61),(.18,.10,.012),brass,.004)
+    d_fasteners(b,'Hero_Headstock_cap_bolt',[(x,1.35,zz) for x in (-2.08,-1.73) for zz in (.21,.49)])
     def spindle():
-        shaft(b, 'Hero_Lathe_spindle', (-2.25,1.125,.66), (-.82,1.125,.66), .07, iron)
-        for i, radius in enumerate((.32, .27, .22, .17)):
-            b.cyl('Hero_Cone_step_%d'%i, (-2.06+i*.11,1.125,.66), radius,
-                  .11, iron, axis='x', n=lod_pick(b, 24, 16, 10))
-        b.cyl('Hero_Chuck_body', (-.91,1.125,.66), .23, .18, iron,
-              axis='x', n=lod_pick(b, 24, 16, 10))
-        if b.lod != 'far':
-            for i in range(3):
-                t = i*math.tau/3
-                box(b, 'Hero_Chuck_jaw', (-.79,1.125+.12*math.cos(t),.66+.12*math.sin(t)),
-                    (.16,.07,.07), iron, .008)
-    moving(b, 'LatheSpindle', (-1.30, 1.125, .66), spindle)
-
+        shaft(b,'Hero_Spindle_shaft',(-2.94,1.125,z),(-1.28,1.125,z),.062,iron)
+        b.cyl('Hero_Aux_drive_pulley',(-2.90,1.125,z),.12,.06,iron,axis='x',n=lod_pick(b,16,10,6))
+        for i,r in enumerate((.27,.23,.19,.15)):
+            x=-2.61+i*.09
+            b.cyl('Hero_Cone_step',(x,1.125,z),r,.08,iron,axis='x',n=lod_pick(b,28,16,8))
+            if b.lod!='far':annulus(b,'Hero_Cone_lip',(x-.036,1.125,z),'x',r-.02,r+.010,.012,iron,n=lod_pick(b,24,12,8))
+        b.cyl('Hero_Faceplate',(-1.465,1.125,z),.19,.07,iron,axis='x',n=lod_pick(b,32,18,10))
+        annulus(b,'Hero_Chuck',(-1.385,1.125,z),'x',.069,.17,.09,iron,n=lod_pick(b,28,16,8))
+        for i in range(3):
+            t=i*math.tau/3
+            box(b,'Hero_Chuck_jaw',(-1.325,1.125+.11*math.cos(t),z+.11*math.sin(t)),(.07,.06,.06),iron,.006)
+        shaft(b,'Hero_Workpiece',(-1.31,1.125,z),(.63,1.125,z),.063,iron)
+        b.cyl('Hero_Work_shoulder',(-1.13,1.125,z),.089,.16,iron,axis='x',n=lod_pick(b,20,12,8))
+    moving(b,'LatheSpindle',(-1.90,1.125,z),spindle)
+    # Lead screw and change wheels occupy the outside west/front face.
+    shaft(b,'Hero_Leadscrew',(-2.20,.635,.74),(1.20,.635,.74),.026,iron)
+    shaft(b,'Hero_Feed_rod',(-2.10,.705,.75),(1.20,.705,.75),.018,iron)
+    for x in (-2.11,1.16):
+        annulus(b,'Hero_Leadscrew_bearing',(x,.635,.74),'x',.029,.070,.08,MACHINE,n=12)
+        box(b,'Hero_Lead_bearing_bracket',(x,.69,.68),(.10,.08,.14),MACHINE,.008)
+    if b.lod=='near':
+        pts=[]
+        for i in range(97):
+            t=i/96;theta=t*math.tau*25
+            pts.append((-1.98+3.05*t,.635+.031*math.sin(theta),.74+.031*math.cos(theta)))
+        lean_tube(b,'Hero_Leadscrew_thread',pts,.007,4,iron)
+    for y,zz,r in ((.69,.35,.16),(.69,.64,.15),(.93,.73,.12)):
+        d_gear(b,'Hero_Change_gear',(-2.30,y,zz),r)
+    box(b,'Hero_Change_gear_bracket',(-2.255,.77,.58),(.04,.36,.44),MACHINE,.015)
+    # East tailstock with bored barrel and handwheel, never inside the saddle envelope.
+    box(b,'Hero_Tailstock_sole',(.96,.895,z),(.53,.09,.51),MACHINE,.018)
+    d_profile(b,'Hero_Tailstock_pedestal',.80,1.10,
+              [(.94,.11),(.94,.59),(1.14,.47),(1.18,.44),(1.18,.26),(1.14,.23)],MACHINE)
+    annulus(b,'Hero_Tailstock_barrel_housing',(.97,1.125,z),'x',.049,.13,.39,MACHINE,n=lod_pick(b,24,14,8))
+    shaft(b,'Hero_Tailstock_barrel',(.65,1.125,z),(1.26,1.125,z),.045,iron)
+    d_turn(b,'Hero_Live_center',(.635,1.125,z),'x',[(-.07,.001),(.01,.045)],iron)
+    handwheel(b,'Hero_Tailstock_wheel',(1.30,1.125,z),'x',.12,iron)
+    # Saddle travels from x=-1.00 to+0.20; its complete envelope stays in the open interval.
     def saddle():
-        box(b, 'Hero_Saddle', (.10,.96,.66), (.42,.16,.64), MACHINE, .035)
-        box(b, 'Hero_Apron', (.10,.79,.99), (.38,.34,.12), MACHINE, .025)
-        box(b, 'Hero_CrossSlide', (.10,1.08,.66), (.36,.12,.42), iron, .025)
-        box(b, 'Hero_Compound', (.10,1.18,.62), (.26,.11,.24), MACHINE, .025)
-        box(b, 'Hero_Toolpost', (.10,1.31,.62), (.16,.18,.16), iron, .018)
-        handwheel(b, 'Hero_Apron_handwheel', (.31,.86,1.08), 'x', .13, iron)
-        # The cutting nozzle and its terminal fitting travel with the saddle;
-        # the fixed supply ends in the rear energy-chain trough below.
-        pipe(b, 'Hero_Moving_lathe_swan', [(.10,1.08,.96),(.10,1.52,1.05),
-                                            (.10,1.43,.75)], .025, brass)
-        b.cyl('Hero_Moving_coolant_coupler',(.10,1.07,.99),.045,.08,iron,
-              axis='z',n=lod_pick(b,12,8,6))
-        if b.lod == 'near':
-            handwheel(b, 'Hero_Cross_handwheel', (.10,1.08,1.00), 'z', .10, iron)
-    moving(b, 'LatheSaddle', (.10, .85, .66), saddle)
-
-    box(b, 'Hero_Tailstock_foot', (1.18,.98,.66), (.48,.22,.56), MACHINE, .04)
-    b.cyl('Hero_Tailstock_barrel', (1.18,1.125,.66), .17, .50, MACHINE,
-          axis='x', n=lod_pick(b, 20, 14, 8))
-    b.cyl('Hero_Tailstock_quill', (.96,1.125,.66), .07, .20, iron,
-          axis='x', n=lod_pick(b, 14, 10, 8))
-    handwheel(b, 'Hero_Tailstock_wheel', (1.48,1.125,.66), 'x', .16, iron)
-    shaft(b, 'Hero_Leadscrew', (-1.88,.72,1.02), (1.42,.72,1.02), .035, iron)
-    for x in (-1.88, 1.42):
-        box(b, 'Hero_Leadscrew_bearing', (x,.72,1.02), (.13,.20,.15), iron, .012)
-    b.cyl('Accent_01_Index_plate', (-1.51,1.27,1.02), .11, .025, brass,
-          axis='z', n=lod_pick(b, 16, 10, 8))
-    for x in (-1.70, -1.34):
-        b.cyl('Accent_01_Oil_cup', (x,1.48,.66), .045, .11, brass,
-              axis='y', n=lod_pick(b, 12, 8, 6))
-    if b.lod == 'near':
-        for x in (-.65, .55):
-            box(b, 'Envelope_LatheSaddle_limit', (x,1.05,.66),
-                (.035,.70,.84), iron, .002)
+        box(b,'Hero_Saddle',(-.40,.899,z),(.51,.09,.59),MACHINE,.018)
+        box(b,'Hero_Cross_slide',(-.40,.974,.57),(.36,.06,.50),iron,.008)
+        box(b,'Hero_Compound',(-.40,1.025,.68),(.24,.045,.25),MACHINE,.008)
+        box(b,'Hero_Toolpost',(-.40,1.102,.66),(.13,.11,.13),iron,.006)
+        box(b,'Hero_Cutter',(-.40,1.126,.507),(.045,.035,.24),iron,.003)
+        box(b,'Hero_Apron',(-.40,.80,.89),(.50,.22,.105),MACHINE,.026)
+        handwheel(b,'Hero_Saddle_feed_wheel',(-.40,.83,1.00),'z',.13,iron)
+        handwheel(b,'Hero_Crossfeed_wheel',(-.16,1.00,.94),'z',.075,iron)
+        pipe(b,'Hero_Saddle_swan',[(-.63,.97,.94),(-.63,1.33,.89),(-.47,1.36,.57),(-.41,1.22,.47)],.016,iron,sides=lod_pick(b,8,6,4))
+        b.cyl('Accent_01_Saddle_cock',(-.63,1.26,.90),.028,.075,brass,axis='x',n=8)
+    moving(b,'LatheSaddle',(-.40,.89,.35),saddle)
 
 
-def g1_drill_and_marking(b):
-    x, column_z, quill_z = 1.48, -.76, -.12
-    box(b, 'Drill_brick_plinth', (x,.38,column_z), (.88,.46,.88), brick, .018)
-    box(b, 'Drill_base', (x,.67,column_z), (.78,.18,.82), iron, .04)
-    b.cyl('Drill_column', (x,1.58,column_z), .13, 1.82, iron,
-          axis='y', n=lod_pick(b, 20, 14, 8))
-    box(b, 'Drill_head', (x,2.22,-.54), (.68,.46,.72), MACHINE, .075)
-    b.cyl('Drill_table', (x,1.02,quill_z), .43, .10, iron,
-          axis='y', n=lod_pick(b, 24, 16, 10))
-    box(b, 'Drill_vice_base', (x,1.13,quill_z), (.42,.10,.34), iron, .018)
-    for zz in (quill_z-.14,quill_z+.14):
-        box(b, 'Drill_vice_jaw', (x,1.22,zz), (.34,.18,.06), iron, .010)
-    b.cyl('Drill_sacrificial_workpiece',(x,1.245,quill_z),.075,.15,iron,
-          axis='y',n=lod_pick(b,16,10,8))
+def d_drill(b):
+    x=1.62;z=-.55
+    box(b,'Drill_brick_plinth',(x,.50,z),(.89,.40,.85),brick,.012)
+    box(b,'Drill_baseplate',(x,.735,z),(.64,.07,.65),iron,.020)
+    drill_column=d_turn(b,'Drill_column',(x,0,z),'y',[(.77,.21),(.84,.21),(.91,.13),(2.38,.11),(2.43,.15),(2.57,.15)],MACHINE)
+    bore(b,drill_column,(x,2.55,z),.062,.60,'x')
+    for y in (.87,1.18,2.36):b.cyl('Drill_cast_collar',(x,y,z),.145,.07,iron,n=lod_pick(b,24,14,8))
+    # Table and support are behind/below the cutting zone, not a solid pillar through the bit.
+    b.beam('Drill_table_arm',(x,1.10,z),(x,1.10,.11),.12,MACHINE)
+    b.cyl('Drill_table',(x,1.18,.11),.30,.075,iron,n=lod_pick(b,28,16,10))
+    if b.lod!='far':
+        for dx in (-.15,0,.15):box(b,'Drill_table_Tslot',(x+dx,1.220,.11),(.022,.005,.38),dark,.001)
+    box(b,'Drill_vice_base',(x,1.252,.11),(.34,.06,.26),MACHINE,.012)
+    for dx in (-.135,.135):box(b,'Drill_vice_jaw',(x+dx,1.345,.11),(.075,.125,.24),iron,.008)
+    box(b,'Drill_workpiece',(x,1.465,.11),(.17,.15,.20),iron,.006)
+    for zz in (.035,.185):box(b,'Drill_vice_parallel',(x,1.335,zz),(.18,.11,.05),iron,0)
+    shaft(b,'Drill_vice_screw',(x-.27,1.31,.11),(x+.27,1.31,.11),.022,iron)
+    # Quill head has an actual axial hole, with a forward cantilever clear of the support column.
+    head=box(b,'Drill_head_bridge',(x,2.45,-.22),(.30,.22,.70),MACHINE,.035)
+    bore(b,head,(x,2.45,.11),.052,.60,'y')
+    annulus(b,'Drill_quill_housing',(x,2.27,.11),'y',.05,.145,.46,MACHINE,n=lod_pick(b,28,16,8))
+    b.cyl('Drill_feed_hub',(x+.19,2.28,.11),.10,.14,iron,axis='x',n=lod_pick(b,20,12,8))
+    for angle in (.20,2.30,4.40):
+        end=(x+.28,2.28+.26*math.cos(angle),.11+.26*math.sin(angle))
+        shaft(b,'Drill_feed_spoke',(x+.28,2.28,.11),end,.018,iron)
+        b.cyl('Drill_feed_grip',end,.035,.07,iron,axis='x',n=lod_pick(b,10,8,6))
     def spindle():
-        b.cyl('Drill_quill', (x,1.98,quill_z), .075, .42, iron,
-              axis='y', n=lod_pick(b, 16, 12, 8))
-        b.cyl('Drill_chuck', (x,1.72,quill_z), .105, .14, iron,
-              axis='y', n=lod_pick(b, 16, 10, 8))
-        b.cyl('Drill_bit', (x,1.55,quill_z), .026, .20, iron,
-              axis='y', n=8)
-    moving(b, 'DrillSpindle', (x,1.60,quill_z), spindle)
-    b.cyl('Drill_feed_hub', (1.84,2.18,-.50), .09, .12, iron,
-          axis='x', n=12)
-    for t in (-.75, .05, .85):
-        b.beam('Drill_feed_lever', (1.88,2.18,-.50),
-               (1.88,2.18+.36*math.sin(t),-.50+.36*math.cos(t)), .025, iron)
-    box(b, 'Marking_table_top', (3.25,.92,-1.10), (1.55,.12,.86), iron, .018)
-    for xx in (2.62,3.88):
-        for zz in (-1.42,-.78):
-            column(b, 'Marking_table_leg', xx, zz, .15, .86, .075, iron)
-    box(b, 'Marking_angle_plate', (3.58,1.18,-1.14), (.34,.44,.12), iron, .012)
-    box(b, 'Marking_vee_block', (2.92,1.04,-1.08), (.32,.14,.20), iron, .012)
+        shaft(b,'Drill_quill',(x,1.96,.11),(x,2.48,.11),.033,iron)
+        d_turn(b,'Drill_chuck',(x,1.92,.11),'y',[(-.08,.032),(-.04,.066),(.06,.066),(.09,.045)],iron)
+        shaft(b,'Drill_bit',(x,1.60,.11),(x,1.84,.11),.017,iron)
+    moving(b,'DrillSpindle',(x,2.25,.11),spindle)
+    # Separate countershaft/bevel head drives the vertical spindle, parked source geometry.
+    shaft(b,'Drill_drive_countershaft',(x-.22,2.55,z),(x+.22,2.55,z),.055,iron)
+    b.cyl('Drill_drive_pulley',(x,2.55,z),.16,.15,iron,axis='x',n=lod_pick(b,24,14,8))
+    arc_shell(b,'Drill_drive_hood',(x,2.55,z),'x',.19,.215,.25,-.40*math.pi,.55*math.pi,blue)
+    box(b,'Drill_bevel_body',(x,2.52,-.21),(.22,.20,.55),MACHINE,.025)
+    # The marking-off table uses a real planar surface and a bored angle plate.
+    tx,tz=3.24,-1.32
+    box(b,'Marking_table_top',(tx,.92,tz),(1.60,.12,.93),iron,.015)
+    for xx in (tx-.66,tx+.66):
+        for zz in (tz-.34,tz+.34):
+            box(b,'Marking_table_foot',(xx,.33,zz),(.16,.06,.16),iron,.007)
+            box(b,'Marking_table_leg',(xx,.595,zz),(.07,.47,.07),iron,.007)
+    box(b,'Marking_table_brace',(tx,.48,tz+.34),(1.38,.05,.05),iron,.005)
+    angle=box(b,'Marking_angle_plate',(tx+.30,1.19,tz),(.075,.42,.34),iron,.010)
+    box(b,'Marking_angle_foot',(tx+.44,1.00,tz),(.36,.055,.34),iron,.006)
+    if b.lod!='far':
+        for yy in (1.09,1.26):bore(b,angle,(tx+.30,yy,tz),.038,.20,'x')
+        for xx in (tx-.55,tx-.22):
+            d_profile(b,'Marking_V_block',xx-.10,xx+.10,[(.985,tz-.13),(1.10,tz-.13),(1.045,tz),(1.10,tz+.13),(.985,tz+.13)],iron)
+        b.cyl('Marking_scriber_foot',(tx-.50,1.02,tz+.30),.075,.08,iron,n=12)
+        shaft(b,'Marking_scriber',(tx-.50,1.04,tz+.30),(tx-.50,1.34,tz+.30),.014,iron)
 
 
-def g1_line_drive(b):
-    z = -1.50
-    for x in (-3.40, 2.60):
-        box(b, 'LineShaft_post_foot', (x,.36,z), (.58,.22,.58), iron, .025)
-        b.cyl('LineShaft_post', (x,1.82,z), .10, 2.92, iron,
-              axis='y', n=lod_pick(b, 16, 12, 8))
-        box(b, 'LineShaft_bearing', (x,3.20,z), (.44,.40,.40), iron, .045)
-        b.cyl('Accent_02_Line_oil_cup', (x,3.49,z), .045, .11, brass,
-              axis='y', n=lod_pick(b, 12, 8, 6))
-    mech = port_back('mechanical_in')
-    shaft(b, 'Mechanical_input_shaft', mech, (0,1.05,-2.48), .085, iron)
-    box(b, 'Mechanical_bevel_box_low', (0,1.05,-2.38), (.48,.46,.48), iron, .045)
-    shaft(b, 'Mechanical_vertical_shaft', (0,1.20,-2.38), (0,3.02,-2.38), .065, iron)
-    box(b, 'Mechanical_bevel_box_high', (0,3.20,-2.38), (.44,.44,.44), iron, .045)
-    shaft(b, 'Mechanical_top_link', (0,3.20,-2.20), (0,3.20,z), .075, iron)
-    def line_shaft():
-        shaft(b, 'LineShaft_main', (-3.40,3.20,z), (2.60,3.20,z), .072, iron)
-        pulley(b, 'LineShaft_lathe_pulley', (-1.98,3.20,z), 'x', .34, .22, iron)
-        pulley(b, 'LineShaft_drill_pulley', (1.48,3.20,z), 'x', .29, .20, iron)
-        pulley(b, 'LineShaft_swarf_pulley', (2.02,3.20,z), 'x', .22, .16, iron)
-    moving(b, 'LineShaft', (-.40,3.20,z), line_shaft)
-    belt(b, 'Lathe_drive_belt', (-1.98,3.20,z), .34,
-         (-1.98,1.125,.66), .32, 'x', .14, .014, LEATHER)
-    belt(b, 'Drill_drive_belt', (1.48,3.20,z), .29,
-         (1.48,2.22,-.54), .22, 'x', .13, .014, LEATHER)
-    arc_shell(b, 'Guard_Line_lathe_hood', (-1.98,3.20,z), 'x', .39,.46,.34,
-              0, math.pi, blue)
-    arc_shell(b, 'Guard_Line_drill_hood', (1.48,3.20,z), 'x', .34,.41,.31,
-              0, math.pi, blue)
-    arc_shell(b, 'Guard_Line_swarf_hood', (2.02,3.20,z), 'x', .27,.33,.25,
-              0, math.pi, blue)
-    for name, x, z0, y0 in (
-        ('Lathe',-1.98,.66,1.55), ('Drill',1.48,-.54,2.35)):
-        b.beam('Guard_%s_belt_back'%name, (x-.12,y0,z0), (x-.12,3.20,z), .08, blue)
-        b.beam('Guard_%s_belt_front'%name, (x+.12,y0,z0), (x+.12,3.20,z), .08, blue)
+def d_overhead(b):
+    sz=-.80;sy=3.30
+    for x in (-3.40,2.60):
+        box(b,'Shaft_post_sole',(x,.34,sz),(.48,.08,.48),iron,.015)
+        d_turn(b,'Shaft_cast_post',(x,0,sz),'y',[(.38,.21),(.49,.21),(.58,.125),(3.04,.10),(3.10,.15),(3.24,.15)],iron)
+        for y in (.64,1.70,3.02):b.cyl('Shaft_post_collar',(x,y,sz),.132,.065,iron,n=lod_pick(b,20,12,8))
+        annulus(b,'Shaft_bearing',(x,sy,sz),'x',.071,.15,.27,MACHINE,n=lod_pick(b,24,14,8))
+        box(b,'Shaft_bearing_cap',(x,3.44,sz),(.30,.05,.27),iron,.008)
+        b.cyl('Accent_02_Post_oiler',(x,3.55,sz),.045,.16,brass,n=10)
+        b.cyl('Accent_02_Oiler_cap',(x,3.64,sz),.058,.025,brass,n=8)
+        d_fasteners(b,'Shaft_anchor',[(x+dx,.39,sz+dz) for dx in (-.16,.16) for dz in (-.16,.16)])
+    pulleys=[(-2.61,.31,.16),(-.30,.27,.14),(1.62,.30,.16)]
+    def line():
+        shaft(b,'Line_shaft',(-3.58,sy,sz),(2.78,sy,sz),.057,iron)
+        for x,r,w in pulleys:
+            annulus(b,'Line_pulley_rim',(x,sy,sz),'x',r-.045,r,w,iron,n=lod_pick(b,28,16,8))
+            b.cyl('Line_pulley_hub',(x,sy,sz),.095,w+.02,iron,axis='x',n=lod_pick(b,16,10,6))
+            for point in circle_points((x,sy,sz),'x',r-.025,5):b.beam('Line_pulley_spoke',(x,sy,sz),point,.04,iron)
+        b.cyl('Line_loose_pulley',(-.51,sy,sz),.25,.12,iron,axis='x',n=lod_pick(b,24,14,8))
+    moving(b,'LineShaft',(0,sy,sz),line)
+    for x,r,w in pulleys:
+        arc_shell(b,'Shaft_curved_hood',(x,sy,sz),'x',r+.04,r+.07,w+.17,-.48*math.pi,.51*math.pi,blue)
+        for dx in (-.13,.13):
+            b.beam('Shaft_hood_stay',(x+dx,sy,sz-.40),(x+dx,sy+.26,sz-.27),.025,iron)
+        shaft(b,'Shaft_hood_backbone',(x-.22,sy-.07,sz-.40),(x+.22,sy-.07,sz-.40),.028,iron)
+    # Both belt loops are real closed ribbons tangent to their pulleys.
+    for name,top,rt,low,rl in [('Lathe',(-2.61,sy,sz),.31,(-2.61,1.125,.35),.27),('Drill',(1.62,sy,sz),.30,(1.62,2.55,-.55),.16)]:
+        belt(b,name+'_leather_belt',top,rt,low,rl,'x',.065 if name=='Lathe' else .135,.012,LEATHER)
+        # Rear half-tunnel leaves the belt visible from the working side.
+        p=Vector(low);q=Vector(top);p.y+=.32;q.y-=.23
+        normal=Vector((0,0,-1));side=Vector((1,0,0))*.115
+        surface(b,name+'_belt_guard_back',[tuple(p-side+normal*.33),tuple(q-side+normal*.33),tuple(q+side+normal*.33),tuple(p+side+normal*.33)],[(0,1,2,3)],blue)
+    # Fast/loose striking fork, down rod and operator handle.
+    pipe(b,'Shaft_striking_rod',[(-.30,3.06,sz),(-.30,2.90,-1.10),(-.30,1.35,-1.10)],.017,iron,sides=6)
+    shaft(b,'Shaft_striking_handle',(-.30,1.35,-1.10),(-.08,1.35,-1.10),.024,iron)
+    # North coupling -> supported bevel drive -> shaft. Both gearbox axes are bored.
+    inlet=port_back('mechanical_in')
+    shaft(b,'Mechanical_input',inlet,(0,1.05,sz),.054,iron)
+    box(b,'Bevel_pedestal',(0,.65,sz),(.42,.70,.42),MACHINE,.02)
+    shaft(b,'Vertical_power_shaft',(0,1.05,sz),(0,sy,sz),.039,iron)
+    for y in (1.05,sy):
+        body=box(b,'Bevel_housing',(0,y,sz),(.32,.32,.32),MACHINE,.018)
+        bore(b,body,(0,y,sz),.065,.60,'y')
+        bore(b,body,(0,y,sz),.075,.60,'z' if y<2 else 'x')
+    for y in (1.55,2.55):
+        annulus(b,'Riser_bearing',(0,y,sz),'y',.045,.088,.10,iron,n=12)
+        box(b,'Riser_backstrap',(0,y,sz-.16),(.14,.10,.24),iron,.005)
+    box(b,'Riser_static_support',(0,1.80,sz-.30),(.09,2.90,.09),iron,.006)
 
 
-def g1_coolant_and_swarf(b):
-    coolant = port_back('coolant_in')
-    pipe(b, 'Coolant_feed', [coolant, (-2,.65,2.45), (-1.15,.65,2.05),
-                             (-.88,.62,1.45)], .055, iron)
-    open_tray(b, 'Coolant_tank', (-.35,.45,1.35), (1.20,.58,.62), iron)
-    box(b, 'Coolant_water', (-.35,.66,1.35), (1.02,.025,.44), WATER, .004)
-    box(b, 'Coolant_strainer', (-.83,.70,1.35), (.18,.12,.30), iron, .008)
-    b.cyl('Coolant_hand_pump', (-.10,.88,1.53), .075, .43, iron,
-          axis='y', n=lod_pick(b, 14, 10, 8))
-    handwheel(b, 'Accent_02_Pump_cock', (-.10,1.10,1.63), 'z', .09, brass)
-    open_tray(b, 'Coolant_energy_chain_trough',(-.15,.84,1.26),(1.75,.14,.16),iron,.025)
-    pipe(b, 'Coolant_lathe_fixed_supply', [(-.10,1.05,1.52),(-.15,1.02,1.34),
-                                            (-.15,.90,1.26)], .025, brass)
-    pipe(b, 'Coolant_drill_swan', [(-.10,1.05,1.52), (.65,1.25,.10),
-                                   (1.48,1.50,-.12)], .022, brass)
-    open_tray(b, 'Lathe_swarf_tray', (-.25,.54,.76), (2.95,.18,.86), iron)
-    open_tray(b, 'Drill_swarf_tray', (1.48,.64,-.12), (.84,.16,.74), iron)
-    frustum(b, 'Swarf_low_hopper', (1.45,.49,.95), (.34,.34), (.90,.76),
-            .56, iron, True)
-    lift_lo = (1.58,.52,1.12)
-    lift_hi = (1.92,1.38,1.92)
-    b.beam('Swarf_lift_housing', lift_lo, lift_hi, .34, iron)
-    shaft(b, 'Secondary_Swarf_auger', lift_lo, lift_hi, .055, iron)
-    for p in (lift_lo, lift_hi):
-        box(b, 'Swarf_lift_support', (p[0],p[1]/2,p[2]), (.16,p[1],.20), iron, .008)
-    frustum(b, 'Swarf_elevated_hopper', (1.96,1.26,2.05),
-            (.34,.30), (.72,.66), .48, iron, True)
-    zline = -1.50
-    pulley(b, 'Secondary_Swarf_counter_pulley', (2.02,1.48,zline), 'x', .22,.16, iron)
-    belt(b, 'Swarf_drive_belt', (2.02,3.20,zline), .22,
-         (2.02,1.48,zline), .22, 'x', .11, .012, LEATHER)
-    b.beam('Swarf_countershaft_support', (2.02,.30,zline), (2.02,1.48,zline), .12, iron)
-    shaft(b, 'Secondary_Swarf_countershaft', (2.02,1.48,zline),
-          (2.02,1.48,1.80), .055, iron)
-    box(b, 'Swarf_drive_bevel_box', (2.02,1.48,1.84), (.34,.34,.34), iron, .035)
-    b.beam('Guard_Swarf_drive_back', (1.91,1.36,zline), (1.91,3.20,zline), .075, blue)
-    b.beam('Guard_Swarf_drive_front', (2.13,1.36,zline), (2.13,3.20,zline), .075, blue)
-    swarf = port_back('swarf_out')
-    b.beam('Swarf_final_chute', (1.96,1.22,2.10), swarf, .42, iron)
-    box(b, 'Swarf_slide_gate', (swarf[0],swarf[1]+.16,swarf[2]-.10),
-        (.54,.10,.18), iron, .012)
+def d_services(b):
+    # The low settling tank is a true tray; water stays below its rim.
+    open_tray(b,'Suds_tank',(-.62,.50,1.33),(1.10,.40,.56),iron,.025)
+    box(b,'Suds_water',(-.62,.555,1.33),(1.02,.012,.48),WATER,.001)
+    for x in (-1.13,-.11):box(b,'Suds_tank_ear',(x,.69,1.33),(.06,.025,.59),iron,.005)
+    pump=(-1.31,.78,1.15)
+    d_turn(b,'Suds_pump',pump,'y',[(-.48,.105),(-.43,.105),(-.38,.055),(.14,.055),(.18,.075)],iron)
+    pipe(b,'Coolant_inlet',[port_back('coolant_in'),(-2,.65,2.12),(-1.30,.65,1.68),(-1.04,.55,1.36)],.042,iron)
+    shaft(b,'Suds_pump_lever',(-1.31,.99,1.15),(-1.08,1.10,1.15),.018,iron)
+    b.cyl('Accent_02_Pump_cock',(-1.30,.91,1.15),.037,.12,brass,axis='x',n=10)
+    pipe(b,'Lathe_coolant_hose',[(-1.25,.87,1.15),(-1.15,.77,1.08),(-.86,.75,1.03),(-.63,.97,.94)],.016,iron,sides=6)
+    pipe(b,'Drill_coolant_feed',[(-1.31,.89,1.15),(-1.35,.40,.95),(-1.35,.40,-.98),(1.19,.40,-.98),(1.19,1.83,-.98),(1.19,1.83,.03),(1.56,1.64,.11)],.018,iron,sides=lod_pick(b,8,6,4))
+    open_tray(b,'Lathe_chip_tray',(-.36,.55,.43),(1.86,.08,.70),iron,.02)
+    open_tray(b,'Drill_chip_tray',(1.62,1.10,.12),(.69,.07,.66),iron,.018)
+    pipe(b,'Lathe_liquid_return',[(-.90,.53,.72),(-.90,.50,1.10),(-.80,.52,1.20)],.022,iron,sides=6)
+    pipe(b,'Drill_liquid_return',[(1.32,1.07,.37),(1.12,.45,.77),(-.10,.44,1.16),(-.20,.50,1.26)],.022,iron,sides=6)
+    # Powered chip lift raises solids to a hopper; only the final outlet falls by gravity.
+    p=Vector((.60,.51,.99));q=Vector((1.97,1.50,1.64));dv=(q-p).normalized();side=dv.cross(Vector((0,1,0))).normalized();up=side.cross(dv).normalized()
+    for sign in (-1,1):
+        surface(b,'Chip_lift_side',[tuple(p+side*.21*sign),tuple(q+side*.21*sign),tuple(q+side*.21*sign+up*.21),tuple(p+side*.21*sign+up*.21)],[(0,1,2,3)],iron)
+    surface(b,'Chip_lift_floor',[tuple(p-side*.21),tuple(q-side*.21),tuple(q+side*.21),tuple(p+side*.21)],[(0,1,2,3)],iron)
+    for t in ([.05,.19,.33,.47,.61,.75,.89] if b.lod=='near' else [.12,.4,.7]):
+        c=p+(q-p)*t+up*.06
+        b.beam('Chip_drag_flight',tuple(c-side*.18),tuple(c+side*.18),.035,iron)
+    b.beam('Lathe_chip_transfer',(.25,.54,.69),tuple(p),.22,iron)
+    b.beam('Drill_chip_downpipe',(1.81,1.07,.27),(.83,.65,1.10),.16,iron)
+    for t in (.20,.77):
+        c=p+(q-p)*t
+        for sign in (-1,1):b.beam('Chip_lift_leg',(c.x+side.x*.2*sign,.30,c.z+side.z*.2*sign),tuple(c+side*.2*sign),.055,iron)
+    # Small secondary belt from the lathe countershaft powers the conveyor, not an invented motor.
+    shaft(b,'Chip_drive_crossshaft',(-2.90,.65,.86),(.56,.65,.86),.023,iron)
+    belt(b,'Chip_drive_belt',(-2.90,1.125,.35),.12,(-2.90,.65,.86),.09,'x',.045,.007,LEATHER,segments=8)
+    for x in (-2.90,.56):
+        b.cyl('Chip_drive_pulley',(x,.65,.86),.09,.07,iron,axis='x',n=12)
+        annulus(b,'Chip_drive_bearing',(x+.10,.65,.86),'x',.027,.06,.06,iron,n=10)
+        box(b,'Chip_drive_stand',(x+.10,.47,.86),(.08,.28,.12),iron,.006)
+    shaft(b,'Chip_final_drive',(.56,.65,.86),tuple(p+Vector((0,.06,0))),.025,iron)
+    # Open hopper, flanged top and supported sloping outlet; all within the fixed boundary.
+    hopper=frustum(b,'Chip_hopper',(2,1.29,1.71),(.40,.38),(.88,.70),.44,iron,True)
+    # Remove the lower cap: the hopper drains into a genuinely hollow outlet.
+    import bmesh
+    mesh=bmesh.new();mesh.from_mesh(hopper.data)
+    caps=[f for f in mesh.faces if all(abs(v.co.z-1.07)<.001 for v in f.verts)]
+    bmesh.ops.delete(mesh,geom=caps,context='FACES');mesh.to_mesh(hopper.data);mesh.free()
+    for xx in (1.58,2.42):box(b,'Chip_hopper_rim',(xx,1.51,1.71),(.045,.05,.76),iron,.005)
+    for zz in (1.34,2.08):box(b,'Chip_hopper_rim',(2,1.51,zz),(.89,.05,.045),iron,.005)
+    for x in (1.69,2.31):
+        for z in (1.47,1.95):box(b,'Chip_hopper_leg',(x,.70,z),(.065,.80,.065),iron,.006)
+    # Open at both ends, with four walls around the falling material path.
+    outlet=Vector(port_back('swarf_out'))
+    rings=[[(1.80,1.07,1.52),(2.20,1.07,1.52),(2.20,1.07,1.90),(1.80,1.07,1.90)],
+           [(outlet.x-.20,outlet.y+.20,outlet.z),(outlet.x+.20,outlet.y+.20,outlet.z),
+            (outlet.x+.20,outlet.y-.20,outlet.z),(outlet.x-.20,outlet.y-.20,outlet.z)]]
+    surface(b,'Chip_final_chute',rings[0]+rings[1],[(i,(i+1)%4,(i+1)%4+4,i+4) for i in range(4)],iron)
+    box(b,'Chip_slide_gate',(2,1.12,2.04),(.49,.055,.10),iron,.005)
+    # The exposed drain grating and solid routes sit in their own service strip.
+    if b.lod!='far':
+        for i in range(lod_pick(b,13,7,4)):
+            box(b,'Drain_grating',(-.08+i*.08,.325,1.93),(.024,.02,.33),iron,0)
 
 
-def g1_tools_and_access(b):
-    box(b, 'ToolRack_frame', (-3.85,.92,2.35), (1.80,.10,.40), wood, .012)
-    for x in (-4.62,-3.08):
-        column(b, 'ToolRack_post', x, 2.35, .15, 1.62, .065, iron)
-    for y in (.58,1.05,1.50):
-        box(b, 'ToolRack_shelf', (-3.85,y,2.35), (1.80,.075,.40), wood, .008)
-    if b.lod != 'far':
-        for i in range(7 if b.lod=='near' else 4):
-            b.cyl('ToolRack_tool', (-4.48+i*.21,1.22,2.34), .025, .36, iron,
-                  axis='y', n=6)
-    b.cyl('Grindstone_wheel', (-2.72,.72,2.10), .25, .12, refractory,
-          axis='z', n=lod_pick(b, 24, 16, 10))
-    for x in (-2.90,-2.54):
-        b.beam('Grindstone_leg', (x,.20,2.10), (x,.70,2.10), .055, iron)
+def d_furniture(b):
+    # Open rack, not a solid block in front of the hero.
+    x,z=-3.49,1.72
+    for xx in (x-.48,x+.48):
+        for zz in (z-.18,z+.18):box(b,'Tool_rack_upright',(xx,.99,zz),(.045,1.38,.045),iron,.006)
+    for y in (.38,.77,1.13,1.54):
+        box(b,'Tool_rack_shelf',(x,y,z),(1.03,.04,.44),wood,.006)
+    if b.lod!='far':
+        for i in range(lod_pick(b,8,4,2)):
+            xx=x-.38+i*.105
+            b.cyl('Tool_rack_tool',(xx,1.66,z),.018,.21,iron,n=6)
+            b.cyl('Tool_rack_collar',(xx,1.58,z),.033,.055,iron,n=8)
+        for xx in (x-.27,x+.21):
+            annulus(b,'Tool_rack_chuck',(xx,.86,z),'y',.048,.12,.13,iron,n=lod_pick(b,20,12,8))
+        box(b,'Tool_rack_gauge_box',(x,.52,z),(.50,.24,.33),wood,.009)
+    # Treadle grindstone has a wet trough, journals and four legs.
+    gx,gz=-2.57,1.60
+    open_tray(b,'Grindstone_trough',(gx,.67,gz),(.31,.29,.68),iron,.02)
+    b.cyl('Grindstone_wheel',(gx,.90,gz),.25,.14,refractory,axis='x',n=lod_pick(b,32,18,10))
+    shaft(b,'Grindstone_axle',(gx-.26,.90,gz),(gx+.26,.90,gz),.037,iron)
+    for xx in (gx-.21,gx+.21):
+        for zz in (gz-.25,gz+.25):b.beam('Grindstone_leg',(xx,.30,zz),(xx,.76,gz),.05,iron)
+        annulus(b,'Grindstone_journal',(xx,.90,gz),'x',.040,.075,.07,iron,n=12)
+        box(b,'Grindstone_journal_stand',(xx,.77,gz),(.075,.21,.08),iron,.005)
+    box(b,'Grindstone_treadle',(gx,.36,gz+.24),(.38,.045,.24),wood,.007)
+    shaft(b,'Grindstone_link',(gx+.25,.37,gz+.22),(gx+.25,.88,gz+.10),.012,iron)
+    # Timber stillage below the outgoing stock, with sensible stacked rings.
+    sx,sz=3.66,.94
+    for y in (.36,.58):
+        for zz in (sz-.32,sz,sz+.32):box(b,'Stillage_slat',(sx,y,zz),(.95,.065,.16),wood,.006)
+    for xx in (sx-.43,sx+.43):
+        for zz in (sz-.31,sz+.31):box(b,'Stillage_corner',(xx,.57,zz),(.065,.50,.065),wood,.006)
+    if b.lod!='far':
+        for i in range(3):annulus(b,'Stillage_finished_ring',(sx-.28+i*.28,.68,sz),'y',.05,.10,.13,iron,n=lod_pick(b,16,10,8))
 
 
 def build_g1(b):
-    g1_pad_and_handling(b)
-    g1_lathe(b)
-    g1_drill_and_marking(b)
-    g1_line_drive(b)
-    g1_coolant_and_swarf(b)
-    g1_tools_and_access(b)
+    if b.lod=='medium':b.n=10
+    if b.lod=='far':b.n=6
+    box(b,'Pad_concrete',(0,.15,0),(9.60,.30,5.60),concrete,.030)
+    d_roller(b,'Stock_in',port_back('stock_in')[0],-2.35)
+    d_roller(b,'Product_out',2.43,port_back('product_out')[0])
+    d_lathe(b);d_drill(b);d_overhead(b);d_services(b);d_furniture(b)
+    # Smaller texture grain keeps cast iron readable at this compact machine scale.
+    for ob in b.col.objects:
+        if ob.type=='MESH' and ob.data.uv_layers.active and any(m==iron for m in ob.data.materials):
+            for uv in ob.data.uv_layers.active.data:uv.uv*=3.0
+    # LODs shed subpixel hardware rather than merely lowering cylinder resolution.
+    omit=[]
+    if b.lod!='near':
+        omit += ['Hero_Cone_lip','Shaft_post_collar','Grindstone_journal',
+                 'Tool_rack_tool','Tool_rack_collar','Stillage_finished_ring',
+                 'Drill_feed_grip','Marking_scriber','Marking_V_block',
+                 'Hero_Crossfeed_wheel','Drain_grating']
+    if b.lod=='far':
+        omit += ['Lathe_liquid_return','Drill_liquid_return','Lathe_coolant_hose',
+                 'Drill_coolant_feed','Hero_Saddle_swan','Accent_01_Saddle_cock',
+                 'Hero_Leadscrew_bearing','Hero_Feed_rod','Hero_Work_shoulder',
+                 'Hero_Tailstock_wheel','Grindstone_link','Grindstone_treadle',
+                 'Shaft_hood_stay','Shaft_hood_backbone','Shaft_striking_',
+                 'Riser_bearing','Riser_backstrap','Chip_drag_flight',
+                 'Chip_drive_bearing','Chip_drive_stand','Drill_cast_collar',
+                 'Drill_feed_spoke','Drill_feed_hub','Hero_Change_gear',
+                 'Hero_Lead_bearing_bracket','Accent_01_Oiler_cap','Accent_02_Oiler_cap']
+    for ob in list(b.col.objects):
+        if ob.name.startswith(tuple(omit)):bpy.data.objects.remove(ob,do_unlink=True)
+
 
 
 def g2_pad_and_handling(b):
@@ -918,4 +1074,13 @@ def build(b):
 
 
 PIVOTS.clear()
-export_candidate(build, port_markers(), omit_prefixes=('Internal_', 'Envelope_'))
+try:
+    export_candidate(build, port_markers(), omit_prefixes=('Internal_', 'Envelope_'))
+except AssertionError:
+    for lod in ('near','medium','far'):
+        count=0
+        for ob in scene.objects:
+            if ob.type=='MESH' and ob.name.endswith('_'+lod):
+                ob.data.calc_loop_triangles();count+=len(ob.data.loop_triangles)
+        print('FAILED_BUILD_LOD_TRIANGLES',lod,count)
+    raise

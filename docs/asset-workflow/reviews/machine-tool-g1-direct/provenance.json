@@ -1,0 +1,29 @@
+{
+  "asset": "machine_tool_g1",
+  "candidate": "direct-g1-07",
+  "builder": "primary assistant (Astra), no subagents",
+  "reviewer": "same primary assistant; not independent",
+  "reference": "existing built-in OpenAI image target, no new generation",
+  "build_invocations": 7,
+  "failed_builds": 3,
+  "token_usage": null,
+  "token_usage_status": "unavailable; do not infer zero or compare model efficiency",
+  "animation": "rest pose with sampled geometry self-audit; no working animation",
+  "runtime_cost_status": "inconclusive: standard preview returned zero visible draw-call delta despite a visible asset",
+  "hashes": {
+    "worktree/tools/blender/machine_tool_builder.py": "fdc0918a2c4d5451327753df4bd7d08fa931dd1cc04a6ee2bd3f26597cb97a84",
+    "worktree/tools/candidates/machine_tool.json": "a3ea2c098c08fbefded4e65a7d0fe37c37ab794b3f84d87b4a40124e7c9cfcdc",
+    "review/reference.png": "552e4eb0c3ae75481482a18d73ee4f8d09cf1df7204caf127ef8e4da076b7a7d",
+    "review/self_audit.py": "87b60ee6bf1f890d7360b9b2f76e56e4e02666744a02d7fabee0deeeb9d6566c",
+    "review/audit-g1-07.json": "c3f6d752b9190ec487cf5b1dad8f47764ff86b7771dd07076a1b8791148b45be",
+    "worktree/.asset-image/direct/previews/g1-07/preview-report.json": "2f4db6acd3cbdcfcae6e9af7595c70002942c20a7e7de65e307ff73bb2244ca4",
+    "worktree/.asset-image/direct/previews/g1-07/captures/runtime.json": "4a0598012f2511f35a3bad0e57a2c12d6640c3adcb8851707745355e5d8235d4",
+    "worktree/.asset-image/direct/usage.jsonl": "58c89ae4712fd17c585931808584a08b5630e9df6d4c781f4dfa652b8618a820",
+    "artifacts/source-manifest.json": "e0671ef65bb3298422a66abeaa2fe458dc771207c23f73e43150d65f72061dfe",
+    "artifacts/machine_tool_g1_metrics.json": "9ad16765600e6b850ba39b4ec74f7a9af9d8a54db973b459ccf721bb8b0b47e3",
+    "artifacts/source-check.json": "76725c77b690c5114360a0547e44ab49df473a234f845c9dd6af8da5c17776b2",
+    "artifacts/machine_tool_g1.blend": "5307a92a8bc29356bee51f00a8309e4bf9e9b8deebe31f608930a1db7581855b",
+    "artifacts/build-report.json": "4814b49524b69658d486e0b7c8253333f93e8b2859b097500fb17f7d5616dcc6",
+    "artifacts/machine_tool_g1.glb": "8021dcd7bf2f35b6c09ae86c2ca96eb64345120569de97882ff3f20dfca59c6c"
+  }
+}
