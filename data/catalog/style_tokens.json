@@ -88,6 +88,13 @@
     "electricity":    {"color": "f1d966", "fitting": "none_inboard_box", "heights": [1.05], "direction_cue": "network_view_only"},
     "water_head":     {"color": "3f8fb0", "fitting": "penstock_thimble", "heights": [1.05], "radius_m": 0.2, "direction_cue": "spigot_socket", "status": "proposed (dam)"}
   },
+  "port_areas": {
+   "_comment": "Owner, 2026-09-19. A connector area replaces several same-class ports on one edge tile: a grid of stubs that the linear kit's pipes, belts and chutes plug into. Inputs and outputs may never share an edge; opposite edges are the default and adjacent edges need a stated reason. Adjacency classes (heat, mechanical, molten_steel, hot_cast_steel) keep a single port and their height tier, because they connect by touching rather than by a run the player draws.",
+   "pipe":     {"grid": [3, 2], "capacity": 6, "classes": ["liquid", "gas", "hot_water", "steam", "air"], "column_pitch_m": 0.6, "rows_m": [0.65, 1.25], "stub_radius_m": 0.09, "fitting": "flange_bank", "note": "liquids and gases share one area; each stub carries its own class-coloured band, so the player reads what is connected from the bands"},
+   "conveyor": {"grid": [2, 2], "capacity": 4, "classes": ["palletized"], "column_pitch_m": 0.9, "rows_m": [0.8, 1.5], "width_m": 0.8, "fitting": "roller_bank"},
+   "chute":    {"grid": [2, 2], "capacity": 4, "classes": ["bulk", "carbon"], "column_pitch_m": 0.9, "rows_m": [0.8, 1.4], "aperture_m": 0.5, "fitting": "chute_bank"}
+  },
+  "adjacency_classes": ["heat", "mechanical", "molten_steel", "hot_cast_steel", "exhaust"],
   "port_fitting": {"band_width_m": 0.06, "spigot_m": 0.12, "socket_depth_m": 0.08, "chevron_m": 0.16, "clearance_depth_m": 0.5},
   "height_classes": {"low": 4.5, "high": 8.0},
   "legibility": {"body_luminance_band_srgb": [0.15, 0.55], "ground_contrast_min": 0.1, "industry_pairwise_delta_e_min": 25, "industry_pairwise_luminance_min": 0.08, "lineup_pairwise_delta_e_min": 12, "safety_yellow_vs_manufacturing_luminance_min": 0.15, "accent_pixels_strategy_min": {"3": 0.02, "4": 0.03, "5": 0.03}, "industry_hue_pixels_strategy_min": 0.04, "silhouette_xor_min_adjacent_rungs": 0.2, "hero_growth_min": 0.25, "hue_min_saturation": 0.2, "hue_min_value": 0.12, "emissive_only_above_luminance": 0.8, "cvd_simulations": ["deuteranopia"]}

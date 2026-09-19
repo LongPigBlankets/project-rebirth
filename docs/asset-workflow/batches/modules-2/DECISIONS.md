@@ -108,3 +108,30 @@ the chassis supplies those services, and `slot_form` says so.
 **Recorded for a future batch.** A nuclear reactor is a single large module, **8x8 or 10x10 tiles**, not a rung of
 any existing ladder. The design document already places it beside the Boiler rather than above it. Nothing in this
 batch designs it; the note exists so nobody folds it into the Boiler or the new gas Reactor ladder.
+
+## 11. Connector areas replace repeated same-class ports
+
+**Ruling.** Where a module needs several connections of the same kind, they gather into one **connector area** on a
+single edge tile, instead of one port per good. This was forced: `column_g3` needed nine ports on eight edge tiles and
+could not be built, `column_g2` needed every tile it had, and **74 of 122 ported modules** carried two or more ports
+of one class.
+
+| Area | Grid | Holds | Carries |
+|---|---|---|---|
+| `pipe` | 3 across x 2 high | 6 | liquid, gas, hot water, steam, air — **liquids and gases share one area** |
+| `conveyor` | 2 x 2 | 4 | palletized solids |
+| `chute` | 2 x 2 | 4 | bulk and carbon |
+
+- **Inputs and outputs never share an edge.** Opposite edges are the default. Adjacent edges are allowed only where
+  the engineering or the layout earns it, and the brief must say why in `adjacent_areas_reason`.
+- **The stubs are spaced, not stacked in one spot**: the pipe area is three columns 0.6 m apart at two heights
+  (0.65 m and 1.25 m), the conveyor and chute areas two lanes 0.9 m apart at two levels. Each stub carries its own
+  class-coloured band, so the player reads what is connected from the bands rather than from the tile.
+- **Adjacency classes keep a single port and their height tier**: `heat`, `mechanical`, `molten_steel`,
+  `hot_cast_steel`, `exhaust`. These connect by touching or are always one per module, so an area would be wrong.
+- The player assigns which run carries which good the same way they draw a Process Heat Recovery run and choose a
+  slotted section's recipe: on the module, not by picking a tile.
+
+Column G3 goes from nine ports on eight tiles to four: a liquid-in area, a liquid-out area, the vapour gas port and
+the heat port.
+

@@ -28,6 +28,13 @@ contracts to dock with, the ladder registry, goods), `example-brief.json` (the s
 - **A module rotates.** The player presses R, and both the port's tile and its facing rotate with the building, so
   no port face is fixed and no module is unreachable because its only source "faces the wrong way". What does
   constrain a layout is tile occupancy: a 3×3 neighbour docked on one port covers three tiles of that edge.
+- **Connector areas.** Two or more connections of the same class gather into one area on a single edge tile, not one
+  port per good (`context.json` -> `port_areas`): a `pipe` area holds six (liquids and gases together), a `conveyor`
+  area four, a `chute` area four. **Inputs and outputs never share an edge** and sit opposite each other unless the
+  brief gives an `adjacent_areas_reason`. The classes in `context.json` -> `adjacency_classes` (heat, mechanical,
+  molten steel, hot cast steel, exhaust) keep a single port with its height tier, because they connect by touching.
+  A brief writes an area as `{"id", "kind": "in"|"out", "area": "pipe"|"conveyor"|"chute", "offset", "direction",
+  "connections": [{"id", "transport_class", "carries": [...]}]}` in `port_areas`, beside any single `ports`.
 - Rungs of one ladder keep a **drop-in contract**: same footprint, same ports in the same places. A rung may add a
   port or move one only with a stated reason (`contract_delta`). If the ladder has rungs in `context.json` →
   `ladders`, reuse that contract.
