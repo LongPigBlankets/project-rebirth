@@ -610,7 +610,9 @@ def _check_fittings(b,objects):
         frame=_PortFrame(b,port); cls=TOKENS.ports[port['transport_class']]
         reach=(cls.get('radius_m') or cls.get('aperture_m',cls.get('width_m',.3))/2)*.6
         if cls['fitting']!='none_inboard_box' and pid not in OWN_BODY_PORTS:
-            for l,u in [(0,0),(reach,0),(-reach,0),(0,reach),(0,-reach)]:
+            # Rollers, launders and chutes are low: rays above them would fly over the fitting and blame what is behind.
+            low=cls['fitting'] in ('roller_end','launder','chute_mouth')
+            for l,u in ([(0,-.03),(reach,-.03),(-reach,-.03)] if low else [(0,0),(reach,0),(-reach,0),(0,reach),(0,-reach)]):
                 origin=Vector(frame.at(-1.0,l,u)); best=None
                 for ob,tree in trees:
                     inverse=ob.matrix_world.inverted()

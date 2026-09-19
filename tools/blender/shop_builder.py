@@ -9,19 +9,10 @@ project=sys.argv[sys.argv.index('--project')+1]
 exec(compile(Path(project,'tools/blender/candidate_kit.py').read_text(),'candidate_kit','exec'))
 
 # ---------------------------------------------------------------- materials
-def flatten(m,rgb,rough,metal=0.0):
-    """Drop the kit's mapped textures: the workshop family ships flat materials like the Workshop tiers."""
-    nodes=m.node_tree.nodes; bs=nodes.get('Principled BSDF')
-    for node in list(nodes):
-        if node.type in {'TEX_IMAGE','NORMAL_MAP','MIX_RGB'}: nodes.remove(node)
-    bs.inputs['Base Color'].default_value=(*rgb,1)
-    bs.inputs['Roughness'].default_value=rough
-    bs.inputs['Metallic'].default_value=metal
-    return m
-flatten(wood,(.31,.255,.19),.90)            # Workshop_Timber, rebound to the shared maps in game
-flatten(iron,(.085,.095,.10),.66,.60)       # Workshop_Iron, Workshop tier values
-flatten(brick,(.235,.125,.085),.97)         # Workshop_Brick
-leather=paint('Leather',(.12,.07,.04),.62,0)
+# Every material is the kit's token material, mapped and painted by the game factory like every other module
+# family. This builder used to flatten them to the Workshop tiers' values and to bake a burgundy paint, which
+# the runtime industry paint could never reach.
+leather=paint('Leather')
 
 SLOPE=.20; ANG=math.atan(SLOPE)
 BRICK_L=.41; COURSE=.18                      # Workshop wall brick module
@@ -127,7 +118,7 @@ def drop_hanger(b,x,y_shaft,z,from_y,shaft_r=.031):
     if b.lod=='near': b.box('Hanger_cap',(x,y_shaft+shaft_r*2.3,z),(.16,.06,.22),iron)
     if b.lod=='near':
         for dz in (-.12,.12): b.cyl('Hanger_screw',(x,y_shaft+.11,z+dz),.022,.10,iron,n=6)
-        b.cyl('Oil_cup',(x,y_shaft+.13,z),.032,.08,iron,n=6)
+        b.cyl('Oil_cup',(x,y_shaft+.13,z),.032,.08,brass,n=6)
 
 def web_pulley(b,name,x,y,z,diameter,face=.22,axis='x'):
     n=lod_pick(b,16,10,6)
@@ -208,7 +199,7 @@ def mw_shell(b):
 def mw_drive(b):
     """Port coupling -> open mitre pair -> upright -> open mitre pair -> 120 rpm line shaft."""
     # Half coupling on the footprint edge, exactly as the shaft pieces.
-    b.cyl('Half_coupling',(-5.90,1.05,Z_LINE),.21,.20,iron,axis='x',n=lod_pick(b,16,12,8))
+    # The kit fits the mechanical port with the class half coupling; the line shaft reaches it.
     b.cyl('Coupling_hub',(-5.72,1.05,Z_LINE),.14,.16,iron,axis='x',n=lod_pick(b,12,10,6))
     bolt_circle(b,'Coupling_bolt',(-5.85,1.05,Z_LINE),'x',.155,8,.028,.06,iron)
     b.cyl('Drive_shaft',(-5.30,1.05,Z_LINE),.11,1.00,iron,axis='x',n=lod_pick(b,12,10,6))
@@ -233,7 +224,7 @@ def mw_drive(b):
     b.box('Gear_bracket',(-4.85,3.02,Z_LINE),(1.10,.16,.70),iron)
     for dz in (-.26,.26): b.beam('Bracket_strut',(-5.22,2.30,Z_LINE+dz),(-4.42,2.94,Z_LINE+dz),.08,iron)
     b.box('Upright_top_bearing',(X_UP,3.12,Z_LINE),(.34,.20,.34),iron)
-    if b.lod!='far': b.cyl('Oil_cup',(X_UP,3.26,Z_LINE),.034,.09,iron,n=6)
+    if b.lod!='far': b.cyl('Oil_cup',(X_UP,3.26,Z_LINE),.034,.09,brass,n=6)
     # Upper mitre pair, open: crown on the upright, pinion on the line shaft.
     bevel_wheel(b,'Crown_wheel',(X_UP,3.32,Z_LINE),'y',toward=1)
     bevel_wheel(b,'Line_pinion',(-4.32,Y_LINE,Z_LINE),'x',toward=-1)
@@ -336,7 +327,7 @@ def check_mw(b):
     bpy.context.view_layer.update()
     coupling=[o for o in b.col.objects if o.name.startswith(('Half_coupling','Coupling_'))]
     west=min((o.matrix_world@v.co).x for o in coupling for v in o.data.vertices)
-    assert abs(west+6.0)<.002,('coupling face',west)
+    assert abs(west-port_back('mechanical_in')[0])<.05,('the line shaft must reach the kit coupling on the west edge',west)
     for o in coupling:
         for v in o.data.vertices:
             p=o.matrix_world@v.co
@@ -535,9 +526,6 @@ def check_ah(b):
 # ================================================================ Assembly ladder (shared drop-in contract)
 # parts_in W [0,1] and assembly_out E [5,1] on one line at z -1.00; frame_in N [2,0] at x -1.00; all palletized at 0.80.
 LINE_Z=-1.00; SPUR_X=-1.00; DECK=.80
-BURGUNDY=(.085,.008,.016)             # deep burgundy; the lighter value read as signal red in game
-flatten(blue,BURGUNDY,.55,.10)              # Workshop_Paint: the workshop factory does not tint by category, so bake burgundy
-flatten(concrete,(.075,.072,.066),.94)   # reads mid-grey under the game's lighting         # Workshop_Concrete, flat like the Workshop tiers
 
 def run_pt(axis,u,y,c):
     """Point on a conveyor that runs along `axis` ('x' or 'z'): u along the run, c the cross coordinate."""
@@ -656,6 +644,7 @@ def g1_hoist(b):
     return {'hook_y':hook_y,'casting_bottom':casting_y-.31}
 
 def assembly_g1(b):
+    for _port in ('parts_in','frame_in','assembly_out'): port_fitting(b,_port,own_body=True,width=1.06)   # the conveyors are this builder's
     b.box('Brick_floor',(0,G1_FLOOR/2,0),(11.80,G1_FLOOR,7.80),brick,tint=.78,bevel=0)
     if b.lod=='near':
         # Brick-on-edge paving: joints both ways so it reads as brick, not boards.
@@ -851,10 +840,22 @@ def g2_crane(b,XB=G2_XB,CZ=G2_CZ):
     return hook_y
 
 def assembly_g2(b):
+    for _port in ('parts_in','frame_in','assembly_out'): port_fitting(b,_port,own_body=True,width=1.06)   # the conveyors are this builder's
     b.box('Concrete_floor',(0,G2_FLOOR/2,0),(11.80,G2_FLOOR,7.80),concrete,tint=.95,bevel=0)
     if b.lod=='near':
         for x in (-2.95,0,2.95): b.box('Expansion_joint',(x,G2_FLOOR+.002,0),(.015,.006,7.8),concrete,tint=.6,bevel=0)
     g2_structure(b); hook_y=g2_crane(b)
+    # First electrification has to read on a 6x4 open shop (accents were 0.3 %): the crane's black conductor cables
+    # along the south runway girder on porcelain-style cleats, dropping to a cast-grey switchboard
+    # between the south-east columns.
+    for dy in (-.06,.06): pipe(b,'Crane_conductor_cable',[(-5.50,G2_CAP-.12+dy,Z_RUN+.12),(5.30,G2_CAP-.12+dy,Z_RUN+.12)],.045,cable_black)
+    if b.lod!='far':
+        for x in (-4.05,-1.35,1.35,4.05): b.box('Conductor_cleat',(x,G2_CAP-.12,Z_RUN+.085),(.08,.22,.05),cabinet_grey,bevel=0)
+    pipe(b,'Switchboard_feeder',[(5.30,G2_CAP-.12,Z_RUN+.12),(5.30,2.10,Z_RUN+.32),(4.76,1.95,Z_RUN+.32)],.05,cable_black,bend=.15)
+    b.box('Crane_switchboard',(4.10,G2_FLOOR+1.00,Z_RUN+.32),(1.60,1.90,.30),cabinet_grey)   # the south entry (x 0.25-2.45) stays clear
+    if b.lod!='far':
+        for x in (3.70,4.10,4.50): b.cyl('Switchboard_meter',(x,G2_FLOOR+1.55,Z_RUN+.48),.08,.02,cable_black,axis='z',n=10)
+        for x in (3.80,4.40): b.box('Knife_switch',(x,G2_FLOOR+1.05,Z_RUN+.485),(.06,.22,.03),cable_black,bevel=0)
     # Powered live-roller line, chain guard on the north frame, frame spur from the north.
     roller_table(b,'Roller_line',-6.00,6.00,LINE_Z,'x',width=.94,pitch=.30,r=.045,rail=.06,rail_depth=.15,rail_m=iron,floor_top=G2_FLOOR)
     b.box('Chain_guard',(0,DECK-.10,LINE_Z-.49),(11.90,.10,.04),blue,bevel=0)
@@ -1045,7 +1046,7 @@ def g3_guard(b):
                 if o[1]<p1-.05: segs.append((o[1],p1,.20))
             for s0,s1,yb in segs:
                 b.box('Guard_glass',run_pt(axis,(s0+s1)/2,(yb+y_top-.02)/2,c),run_size(axis,s1-s0,y_top-.02-yb,.008),glass,tint=1.0,bevel=0)
-                if yb>1: b.box('Tunnel_lintel',run_pt(axis,(s0+s1)/2,yb,c),run_size(axis,s1-s0,.04,.05),safety_yellow,bevel=0)
+                if yb>1: b.box('Tunnel_lintel',run_pt(axis,(s0+s1)/2,yb,c),run_size(axis,s1-s0,.04,.05),iron,bevel=0)   # beside a port: not yellow
     # Interlocked gate in the south fence, west end.
     if b.lod!='far':
         b.box('Gate_interlock',(x0+.12,1.20,z1+.05),(.08,.14,.06),safety_yellow,bevel=0)
@@ -1159,6 +1160,7 @@ def g3_tower(b):
     handrail(b,'Stair_rail',[(sx-.26,3.64),(sx-.26,2.86)],half+.30,1.00,safety_yellow,post_spacing=.85)
 
 def assembly_g3(b):
+    for _port in ('parts_in','frame_in','assembly_out'): port_fitting(b,_port,own_body=True,width=0.8)   # the conveyors are this builder's
     b.box('Concrete_floor',(0,G3_FLOOR/2,0),(11.80,G3_FLOOR,7.80),concrete,tint=.95,bevel=0)
     if b.lod!='far':
         x0,x1,z0,z1=CELL
@@ -1179,7 +1181,7 @@ def assembly_g3(b):
         if i<5: b.box('Stop_lift_unit',(x,.66,LINE_Z),(.30,.12,.30),cabinet_grey,bevel=0)
         if b.lod=='near':
             for dx in (-.24,.24): b.cyl('Locating_pin',(x+dx,.83,LINE_Z-.24),.015,.06,iron,n=6)
-            for dz in (-.22,.22): b.box('Toggle_clamp',(x+.24,.845,LINE_Z+dz),(.10,.05,.04),safety_yellow,bevel=0)
+            for dz in (-.22,.22): b.box('Toggle_clamp',(x+.24,.845,LINE_Z+dz),(.10,.05,.04),safety_yellow if abs(x+.24)<HALF_X-1.15 else iron,bevel=0)   # plain within 1 m of a port
     # Progressive build on the pallets: frame, frame + stator, + end shield, finished motor.
     for x,stage in ((-4.60,0),(-3.20,1),(-.20,0),(2.00,2),(4.20,3),(5.55,3)):
         if x==-.20: continue         # R1 is setting this frame down
@@ -1461,6 +1463,7 @@ def g4_line(b):
         for s in (-1,1): b.box('Spur_leg',(SPUR_X+s*.40,(G4_FLOOR+.62)/2,z),(.06,.62-G4_FLOOR,.06),stainless,bevel=0)
 
 def assembly_g4(b):
+    for _port in ('parts_in','frame_in','assembly_out'): port_fitting(b,_port,own_body=True,width=0.8)   # the conveyors are this builder's
     b.box('Concrete_floor',(0,G4_FLOOR/2,0),(11.80,G4_FLOOR,7.80),concrete,tint=1.05,bevel=0)
     if b.lod!='far':
         for z in (1.35,2.95): b.box('AGV_lane_line',(2.90,G4_FLOOR+.002,z),(5.40,.004,.06),safety_yellow,bevel=0)

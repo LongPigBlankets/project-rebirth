@@ -323,14 +323,7 @@
       "tech_level": 5,
       "industry": "power",
       "notes": "Owner request 2026-09-17; owner decision CP4-B 2026-09-17. Large integrally geared centrifugal plant-air compressor (TL5), about 180 m3/min FAD at 10 bar g: a 1.25 MW motor drives a bull-gear case with two pinions and four overhung stages in volutes; filter house, a round horizontal shell-and-tube intercooler after each of stages 1-3 and an aftercooler, blow-off (anti-surge) valve with silencer, lube-oil console, control cabinet with a small HMI, stainless process pipework. Same ports as G2 and G3: electricity_in has no visible supply, compressed air leaves east by a round flanged pipe, coolant_in feeds the cooler water headers.",
-      "enclosable": true,
-      "coverage_overrides": {
-        "paint_share": [
-          0.0,
-          0.4
-        ],
-        "reason": "a stainless skid with little painted shell; to revisit with the power paint decision"
-      }
+      "enclosable": true
     }
   ]
 }
