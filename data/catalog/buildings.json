@@ -1482,5 +1482,71 @@
     "ports": [
       {"id": "coolant_out", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "liquid", "height": 0.65}
     ]
+  },
+  {
+    "id": "machine_tool_g3",
+    "ladder": "machine_tool",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "manufacturing",
+    "name": "Machine tools G3 · Precision grinder",
+    "footprint": [
+      5,
+      3
+    ],
+    "asset": "res://assets/buildings/machine_tool/machine_tool_g3.glb",
+    "factory": "workshop",
+    "prototype": true,
+    "hit_height": 5.1,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "electrical_components": 5,
+      "steel": 10,
+      "concrete": 5,
+      "glass": 5,
+      "brick": 5,
+      "durable_alloy": 5,
+      "piping": 5,
+      "moving_parts": 5,
+      "steel_parts": 5
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 3,
+      "knowledge": {
+        "manufacturing": 120
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "machine_tool"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Machine Tool G3 · Precision grinder. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 10 Steel, 5 Concrete, 5 Glass, 5 Brick, 5 Durable Alloy, 5 Piping, 5 Moving Parts, 5 Steel Parts.",
+    "kind": "module",
+    "motion": "articulated",
+    "moving_groups": [
+      "GrinderWheel",
+      "GrinderTable",
+      "SurfaceTable",
+      "SeparatorDrum"
+    ],
+    "metrics": "res://art_source/machine_tool/machine_tool_g3_metrics.json",
+    "placeable": true,
+    "ports": [
+      {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "iron_parts", "steel_parts", "frame"]},
+      {"id": "coolant_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["water", "lubricant", "solvent"]},
+      {"id": "product_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "tool", "fastener", "steel_parts", "iron_parts"]},
+      {"id": "swarf_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
+    ]
   }
 ]
