@@ -1,0 +1,1214 @@
+{
+  "reviewer": "primary assistant, also builder; self-review",
+  "method": "BVH surface intersections in evaluated saved meshes; no continuous sweep or containment proof",
+  "checks": [
+    {
+      "label": "Mill table 0.90 m travel",
+      "moving": 28,
+      "targets": 205,
+      "samples": 19,
+      "hits": []
+    },
+    {
+      "label": "Shaper ram 0.45 m stroke",
+      "moving": 4,
+      "targets": 156,
+      "samples": 19,
+      "hits": []
+    },
+    {
+      "label": "Mill arbor rotation",
+      "moving": 22,
+      "targets": 11,
+      "samples": 18,
+      "hits": []
+    },
+    {
+      "label": "Line shaft rotation",
+      "moving": 13,
+      "targets": 10,
+      "samples": 18,
+      "hits": []
+    },
+    {
+      "label": "Parked-height jib restricted sector 20-160 deg",
+      "moving": 15,
+      "targets": 243,
+      "samples": 15,
+      "hits": []
+    },
+    {
+      "label": "Unloaded trolley 0.50-3.34 m along parked beam",
+      "moving": 7,
+      "targets": 8,
+      "samples": 21,
+      "hits": []
+    }
+  ],
+  "belt_guard_pairs": [
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Mill_counter_post",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Mill_counter_post.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Mill_upper_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Mill_upper_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Mill_upper_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Mill_lower_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Mill_lower_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Mill_lower_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Shaper_counter_post",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Shaper_counter_post.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Shaper_upper_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Shaper_upper_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Shaper_upper_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Shaper_lower_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Shaper_lower_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_upper_belt",
+      "guard": "Shaper_lower_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Mill_counter_post",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Mill_counter_post.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Mill_upper_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Mill_upper_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Mill_upper_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Mill_lower_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Mill_lower_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Mill_lower_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Shaper_counter_post",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Shaper_counter_post.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Shaper_upper_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Shaper_upper_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Shaper_upper_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Shaper_lower_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Shaper_lower_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Mill_lower_belt",
+      "guard": "Shaper_lower_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Mill_counter_post",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Mill_counter_post.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Mill_upper_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Mill_upper_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Mill_upper_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Mill_lower_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Mill_lower_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Mill_lower_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Shaper_counter_post",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Shaper_counter_post.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Shaper_upper_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Shaper_upper_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Shaper_upper_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Shaper_lower_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Shaper_lower_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_upper_belt",
+      "guard": "Shaper_lower_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Mill_counter_post",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Mill_counter_post.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Mill_upper_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Mill_upper_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Mill_upper_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Mill_lower_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Mill_lower_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Mill_lower_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Shaper_counter_post",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Shaper_counter_post.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Shaper_upper_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Shaper_upper_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Shaper_upper_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Shaper_lower_back_guard",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Shaper_lower_upper_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "near",
+      "belt": "Shaper_lower_belt",
+      "guard": "Shaper_lower_lower_hood",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Mill_counter_post.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Mill_counter_post.003",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Mill_upper_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Mill_upper_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Mill_upper_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Mill_lower_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Mill_lower_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Mill_lower_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Shaper_counter_post.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Shaper_counter_post.003",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Shaper_upper_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Shaper_upper_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Shaper_upper_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Shaper_lower_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Shaper_lower_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_upper_belt.001",
+      "guard": "Shaper_lower_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Mill_counter_post.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Mill_counter_post.003",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Mill_upper_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Mill_upper_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Mill_upper_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Mill_lower_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Mill_lower_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Mill_lower_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Shaper_counter_post.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Shaper_counter_post.003",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Shaper_upper_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Shaper_upper_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Shaper_upper_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Shaper_lower_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Shaper_lower_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Mill_lower_belt.001",
+      "guard": "Shaper_lower_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Mill_counter_post.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Mill_counter_post.003",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Mill_upper_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Mill_upper_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Mill_upper_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Mill_lower_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Mill_lower_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Mill_lower_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Shaper_counter_post.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Shaper_counter_post.003",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Shaper_upper_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Shaper_upper_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Shaper_upper_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Shaper_lower_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Shaper_lower_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_upper_belt.001",
+      "guard": "Shaper_lower_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Mill_counter_post.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Mill_counter_post.003",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Mill_upper_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Mill_upper_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Mill_upper_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Mill_lower_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Mill_lower_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Mill_lower_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Shaper_counter_post.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Shaper_counter_post.003",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Shaper_upper_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Shaper_upper_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Shaper_upper_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Shaper_lower_back_guard.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Shaper_lower_upper_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "medium",
+      "belt": "Shaper_lower_belt.001",
+      "guard": "Shaper_lower_lower_hood.001",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Mill_counter_post.004",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Mill_counter_post.005",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Mill_upper_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Mill_upper_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Mill_upper_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Mill_lower_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Mill_lower_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Mill_lower_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Shaper_counter_post.004",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Shaper_counter_post.005",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Shaper_upper_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Shaper_upper_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Shaper_upper_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Shaper_lower_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Shaper_lower_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_upper_belt.002",
+      "guard": "Shaper_lower_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Mill_counter_post.004",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Mill_counter_post.005",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Mill_upper_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Mill_upper_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Mill_upper_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Mill_lower_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Mill_lower_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Mill_lower_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Shaper_counter_post.004",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Shaper_counter_post.005",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Shaper_upper_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Shaper_upper_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Shaper_upper_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Shaper_lower_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Shaper_lower_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Mill_lower_belt.002",
+      "guard": "Shaper_lower_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Mill_counter_post.004",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Mill_counter_post.005",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Mill_upper_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Mill_upper_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Mill_upper_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Mill_lower_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Mill_lower_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Mill_lower_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Shaper_counter_post.004",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Shaper_counter_post.005",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Shaper_upper_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Shaper_upper_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Shaper_upper_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Shaper_lower_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Shaper_lower_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_upper_belt.002",
+      "guard": "Shaper_lower_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Mill_counter_post.004",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Mill_counter_post.005",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Mill_upper_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Mill_upper_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Mill_upper_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Mill_lower_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Mill_lower_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Mill_lower_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Shaper_counter_post.004",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Shaper_counter_post.005",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Shaper_upper_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Shaper_upper_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Shaper_upper_lower_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Shaper_lower_back_guard.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Shaper_lower_upper_hood.002",
+      "face_pairs": 0
+    },
+    {
+      "lod": "far",
+      "belt": "Shaper_lower_belt.002",
+      "guard": "Shaper_lower_lower_hood.002",
+      "face_pairs": 0
+    }
+  ],
+  "intentional_contacts_excluded": [
+    "milling cutter/workpiece",
+    "shaper tool/workpiece",
+    "table sliding guides and feedscrew",
+    "belt/pulley contact"
+  ],
+  "jib_scope": "Raised parked hook, unloaded; trolley travel and payload handling need separate runtime animation validation",
+  "pick_radii_m": {
+    "infeed": 3.235,
+    "mill": 2.027,
+    "shaper": 3.312
+  }
+}
