@@ -40,6 +40,7 @@ p.add_argument('--coverage', action='store_true')
 p.add_argument('--spec', help='candidate id for the coverage ranges; default is the first GLB name')
 p.add_argument('--metrics', help='metrics JSON to receive the coverage block; default <glb folder>/<id>_metrics.json')
 p.add_argument('--project', default=str(Path(__file__).resolve().parent.parent.parent))
+p.add_argument('--switch', help='switch_parts state to show: comma-separated enabled slots, "none", or "preview" (the default: the spec\'s preview state)')
 args = p.parse_args(sys.argv[sys.argv.index('--') + 1:])
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -47,6 +48,19 @@ label = args.label or Path(args.glb[0]).stem
 sys.path.insert(0, str(Path(args.project, 'tools/blender')))
 import tokens as token_module  # noqa: E402
 TOKENS = token_module.load(args.project)
+sys.path.insert(0, str(Path(args.project, 'tools')))
+import asset_contract  # noqa: E402
+
+
+def hidden_switch_parts(candidate_id):
+    """Switch parts (optional pieces shown by state) that the chosen state hides; a model carries them all."""
+    for path in sorted(Path(args.project, 'tools/candidates').glob('*.json')):
+        for entry in json.loads(path.read_text())['candidates']:
+            if entry['id'] == candidate_id and entry.get('switch_parts'):
+                state = args.switch or 'preview'
+                enabled = entry['switch_parts'].get('preview', []) if state == 'preview' else [] if state == 'none' else state.split(',')
+                return set(asset_contract.switch_groups(entry)) - set(asset_contract.switch_visible(entry, enabled))
+    return set()
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -59,8 +73,12 @@ for path in args.glb:
     bpy.ops.import_scene.gltf(filepath=path)
     added = [ob for ob in bpy.data.objects if ob not in before]
     roots = [ob for ob in added if ob.parent is None]
+    hidden = hidden_switch_parts(Path(path).stem)
     for ob in added:
         if ob.type == 'MESH' and (ob.name.endswith('_medium') or ob.name.endswith('_far') or '_medium.' in ob.name or '_far.' in ob.name):
+            ob.hide_render = True
+            ob.hide_viewport = True
+        if ob.type == 'MESH' and ob.parent is not None and ob.parent.name.split('.')[0] in hidden:
             ob.hide_render = True
             ob.hide_viewport = True
     bpy.context.view_layer.update()

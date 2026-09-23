@@ -179,4 +179,87 @@ def contract_problems(spec, family=None):
     if 'hero' in spec and isinstance(spec['hero'], dict):
         if not spec['hero'].get('objects'): problems.append('hero needs object prefixes for measured bounds')
         if spec['hero'].get('growth_axis','max') not in ('x','y','z','max'): problems.append('hero growth_axis must be x, y, z or max')
+    problems += switch_problems(spec)
+    return problems
+
+
+# ---------------------------------------------------------------- switch parts
+# Optional pieces of one model that the game shows or hides by state instead of moving them (the Process Heat
+# Recovery's rake: which buried runs the player has connected). The pieces are separate named nodes in the GLB;
+# a named selector turns the set of enabled slots into the pieces to show. scripts/module_switch_parts.gd mirrors
+# this exactly; the kit, coverage pass and Godot test all call the same rule.
+SWITCH_SELECTORS = ('edge_manifold',)
+SWITCH_SIDES = ('west', 'east')
+
+
+def switch_slots(spec):
+    parts = spec.get('switch_parts') or {}
+    return [slot for side in SWITCH_SIDES for slot in (parts.get('slots') or {}).get(side, [])]
+
+
+def switch_groups(spec):
+    """Every piece node the model must carry. edge_manifold: slots per side listed innermost first; each slot
+    has a lid (unused), an end tine (outermost enabled on its side) and, unless it is the outermost slot, a tee
+    tine and the manifold run across its cell; the hub is tee, west-only elbow, east-only elbow or blanked."""
+    parts = spec.get('switch_parts')
+    if not parts: return []
+    groups = ['Switch_Hub_T', 'Switch_Hub_W', 'Switch_Hub_E', 'Switch_Hub_0']
+    for side in SWITCH_SIDES:
+        slots = parts['slots'][side]
+        for i, slot in enumerate(slots):
+            groups += ['Switch_Lid_' + slot, 'Switch_End_' + slot]
+            if i < len(slots) - 1: groups += ['Switch_Tee_' + slot, 'Switch_Run_' + slot]
+    return groups
+
+
+def switch_visible(spec, enabled):
+    """Pieces shown for a set of enabled slots. The manifold reaches exactly the outermost enabled slot on each
+    side and ends in that tine; slots inside the reach that are not enabled keep their lids under the run."""
+    parts = spec['switch_parts']; enabled = set(enabled); shown = []; reach = {}
+    for side in SWITCH_SIDES:
+        slots = parts['slots'][side]
+        on = [i for i, slot in enumerate(slots) if slot in enabled]
+        reach[side] = max(on) if on else -1
+        for i, slot in enumerate(slots):
+            if slot not in enabled: shown.append('Switch_Lid_' + slot)
+            elif i == reach[side]: shown.append('Switch_End_' + slot)
+            else: shown.append('Switch_Tee_' + slot)
+            if i < reach[side]: shown.append('Switch_Run_' + slot)
+    west, east = reach['west'] >= 0, reach['east'] >= 0
+    shown.append('Switch_Hub_' + ('T' if west and east else 'W' if west else 'E' if east else '0'))
+    return shown
+
+
+def switch_configs(spec):
+    """Every set of enabled slots, as sorted lists (2^n, n = slot count)."""
+    slots = switch_slots(spec)
+    return [[slot for bit, slot in enumerate(slots) if mask >> bit & 1] for mask in range(1 << len(slots))]
+
+
+def switch_worst(spec, per_group):
+    """Largest sum of per_group values (triangles or surfaces) over every configuration, and that configuration."""
+    best = (0, [])
+    for config in switch_configs(spec):
+        total = sum(per_group.get(group, 0) for group in switch_visible(spec, config))
+        if total > best[0] or not best[1]: best = (total, config)
+    return best
+
+
+def switch_problems(spec):
+    parts = spec.get('switch_parts')
+    if parts is None: return []
+    problems = []
+    if not isinstance(parts, dict): return ['switch_parts must be an object']
+    if parts.get('selector') not in SWITCH_SELECTORS: problems.append('switch_parts selector must be one of ' + ', '.join(SWITCH_SELECTORS))
+    slots = parts.get('slots')
+    if not isinstance(slots, dict) or set(slots) != set(SWITCH_SIDES) or any(not isinstance(v, list) or not v for v in slots.values()):
+        return problems + ['switch_parts slots need nonempty west and east lists, innermost first']
+    names = switch_slots(spec)
+    if len(set(names)) != len(names) or any(not isinstance(n, str) or not ID.fullmatch(n) for n in names):
+        problems.append('switch_parts slot ids must be distinct identifiers')
+    for key in ('default', 'preview'):
+        chosen = parts.get(key, [])
+        if not isinstance(chosen, list) or any(n not in names for n in chosen): problems.append('switch_parts %s must list known slots' % key)
+    if not parts.get('reason'): problems.append('switch_parts needs a reason (what state drives them)')
+    if len(names) > 10: problems.append('switch_parts supports at most ten slots')
     return problems

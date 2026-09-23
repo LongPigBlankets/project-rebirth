@@ -369,7 +369,7 @@ def check_authoritative_briefs(report,project,specs,only=None):
             asset_id=brief['id']
             if asset_id not in specs or (only is not None and asset_id not in only): continue
             spec=specs[asset_id]
-            for key in ('footprint','height_max','ports','port_areas','kind','industry','tech_level','slot_form'):
+            for key in ('footprint','height_max','ports','port_areas','kind','industry','tech_level','slot_form','switch_parts'):
                 default=[] if key in ('ports','port_areas') else None
                 if spec.get(key,default)!=brief.get(key,default): report.error(asset_id,'candidate '+key+' differs from authoritative '+path.name+'; regenerate the scoped packet')
             if set(spec.get('moving_groups',[]))!={group['name'] for group in brief.get('moving_groups',[])}:

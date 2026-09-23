@@ -60,4 +60,27 @@ class Contracts(unittest.TestCase):
             (root/'tools/__pycache__').mkdir();(root/'tools/__pycache__/asset_contract.pyc').write_bytes(b'not a source')
             manifest=provenance.source_manifest(root,'x');self.assertNotIn('tools/__pycache__/asset_contract.pyc',manifest['sources']);self.assertEqual(provenance.verify_sources(manifest,root),[])
             source.write_text('changed');self.assertEqual(provenance.verify_sources(manifest,root),['tools/blender/x.py'])
+class SwitchParts(unittest.TestCase):
+    SPEC={'switch_parts':{'selector':'edge_manifold','reason':'connections','slots':{'west':['W1','W2','W3'],'east':['E1','E2','E3']},'default':[],'preview':['W1','E1']}}
+    def test_every_state_shows_one_hub_and_one_piece_per_slot(self):
+        groups=set(contract.switch_groups(self.SPEC));self.assertEqual(len(groups),24);self.assertEqual(contract.switch_problems(self.SPEC),[])
+        configs=contract.switch_configs(self.SPEC);self.assertEqual(len(configs),64)
+        for config in configs:
+            shown=contract.switch_visible(self.SPEC,config);self.assertTrue(set(shown)<=groups)
+            self.assertEqual(len([g for g in shown if g.startswith('Switch_Hub_')]),1)
+            for slot in contract.switch_slots(self.SPEC):
+                self.assertEqual(len([g for g in shown if g.split('_')[1] in ('Lid','Tee','End') and g.endswith('_'+slot)]),1)
+    def test_manifold_reaches_exactly_the_outermost_connected_slot(self):
+        shown=contract.switch_visible(self.SPEC,['E3'])
+        self.assertEqual(shown[-1],'Switch_Hub_E');self.assertIn('Switch_Run_E1',shown);self.assertIn('Switch_Run_E2',shown);self.assertIn('Switch_End_E3',shown)
+        self.assertNotIn('Switch_Run_W1',shown);self.assertIn('Switch_Lid_E1',shown)
+        self.assertEqual(contract.switch_visible(self.SPEC,[])[-1],'Switch_Hub_0')
+        self.assertEqual(contract.switch_visible(self.SPEC,['W1','E2'])[-1],'Switch_Hub_T')
+        self.assertIn('Switch_Tee_E1',contract.switch_visible(self.SPEC,['E1','E2']))
+    def test_worst_state_and_invalid_contracts(self):
+        per={g:1 for g in contract.switch_groups(self.SPEC)};total,config=contract.switch_worst(self.SPEC,per)
+        self.assertEqual(total,11);self.assertEqual(len(contract.switch_visible(self.SPEC,config)),11)
+        self.assertEqual(contract.switch_worst(self.SPEC,{'Switch_Tee_E1':5})[0],5)
+        bad=copy.deepcopy(self.SPEC);bad['switch_parts']['preview']=['X9'];bad['switch_parts']['selector']='other';del bad['switch_parts']['reason']
+        self.assertEqual(len(contract.switch_problems(bad)),3)
 if __name__=='__main__':unittest.main()

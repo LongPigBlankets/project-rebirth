@@ -19,6 +19,7 @@ var by_id:={}
 var runtime_metrics:={}
 const Pose=preload("res://scripts/module_pose_model.gd")
 const Assembly=preload("res://scripts/module_assembly.gd")
+const Switch=preload("res://scripts/module_switch_parts.gd")
 func _init() -> void: run.call_deferred()
 func arg(name:String,fallback:String) -> String:
 	var args:=OS.get_cmdline_user_args()
@@ -84,6 +85,8 @@ func dress(proxy:BuildingData,candidate:Dictionary) -> bool:
 	model.name="Candidate_"+str(candidate.id)
 	load(FACTORIES[str(candidate.factory)]).configure(model,str(candidate.get("industry",candidate.get("category","metallurgy"))))
 	Pose.bind(model,candidate)
+	# Optional pieces (switch_parts) show the spec's preview state, e.g. four connected tines of six.
+	Switch.apply(model,candidate,candidate.get("switch_parts",{}).get("preview",[]))
 	if candidate.get("kind","") in ["attachment","slot_section"]:
 		var mounting:Dictionary=candidate.preview_mount
 		var host_spec:Dictionary=by_id[str(mounting.host)]

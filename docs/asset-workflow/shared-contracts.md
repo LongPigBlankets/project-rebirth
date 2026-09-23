@@ -48,6 +48,29 @@ Declare `clearances: [{moving:"Rotor",against:["Static"],minimum_m:0.1}]`. An in
 
 Preview captures phases 0, .25, .5, .75 and 1 in active, idle, blocked, disabled and construction states and includes them in the sheet. These are deterministic pose evidence, not video or proof of recipe correctness. Imported GLBs are posed again across the recorded sweep to verify bounds and mounted clearance. Baked GLB clips remain disabled.
 
+## Switch parts: optional pieces shown by state
+
+Some modules change what they show with their state rather than move: the Process Heat Recovery's inlet shows a
+tine for each buried run the player has connected, and its manifold reaches exactly the outermost one. Declare
+`switch_parts` in the spec (and in the authoritative brief, which `validate_specs.py` compares):
+
+```json
+"switch_parts": {"selector": "edge_manifold", "reason": "what state drives them",
+  "slots": {"west": ["W1","W2","W3"], "east": ["E1","E2","E3"]}, "default": [], "preview": ["W1","E1","W2","E2"]}
+```
+
+The selector names the rule that turns a set of enabled slots into the pieces to show; `tools/asset_contract.py`
+(`switch_groups`, `switch_visible`) and `scripts/module_switch_parts.gd` implement it identically. `edge_manifold`
+needs, per slot innermost first, `Switch_Lid_<slot>`, `Switch_End_<slot>` and, except for the outermost slot,
+`Switch_Tee_<slot>` and `Switch_Run_<slot>`, plus `Switch_Hub_T`, `_W`, `_E` and `_0`. A builder authors each with
+`switch(b, group, fn)`; the kit exports every piece as its own node at the model origin (never joined into the static
+model) and refuses a build that lacks one at any LOD. Budgets count the static model plus the **worst** state over
+all 2^n combinations, in triangles and in surfaces; the metrics record that state. The coverage pass and
+`review_render.py` show the `preview` state (`--switch W1,E3` or `none` renders any other), the preview capture shows
+it in game, the Godot candidate test checks every piece at every LOD and applies three states, and the power factory
+applies `default` to a newly placed module. Which slots are enabled at run time belongs to the module's own
+interface; call `module_switch_parts.gd` `apply(model, contract, enabled)` when it changes.
+
 ## Explicit acceptance
 
 New families default to `acceptance: {triangle_multiplier:1.0, exclude_port_band_surface:false, legibility:"strict"}`. Exceptions require a reason and appear in metrics/reports. Existing families explicitly preserve their historical 1.2 multiplier, band-surface exclusion and report-only legibility; those are legacy exceptions, not new defaults. Style-report families retain the legacy fitting-triangle exclusion and report the full total. Promotion still rejects reported style/coverage defects.

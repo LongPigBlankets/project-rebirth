@@ -16,6 +16,7 @@ const FITTING_SUFFIX:={"in":"in","out":"out","two_way":"two","utility":"two"}
 const FACTORIES:={"power":"res://scripts/power_factory.gd","retort":"res://scripts/retort_factory.gd","workshop":"res://scripts/workshop_factory.gd"}
 const Pose=preload("res://scripts/module_pose_model.gd")
 const Assembly=preload("res://scripts/module_assembly.gd")
+const Switch=preload("res://scripts/module_switch_parts.gd")
 var by_id:={}
 var checks:=0
 var failures:=0
@@ -56,13 +57,20 @@ func check_candidate(c:Dictionary) -> void:
 		var meshes:=model.find_children("*_"+lod,"MeshInstance3D",true,false)
 		expect(not meshes.is_empty(),"%s has %s meshes"%[id,lod])
 		var triangles:=0; var surfaces:=0
+		# Switch parts (optional pieces shown by state) count only as far as the fullest state shows them.
+		var switch_names:=Switch.groups(c); var part_triangles:={}; var part_surfaces:={}
 		for mesh in meshes:
-			triangles+=mesh.mesh.get_faces().size()/3
+			var part:=Switch.owner_group(mesh,switch_names)
+			var mesh_triangles:int=mesh.mesh.get_faces().size()/3
+			if part.is_empty(): triangles+=mesh_triangles
+			else: part_triangles[part]=int(part_triangles.get(part,0))+mesh_triangles
 			for i in range(mesh.mesh.get_surface_count()):
 				var material:=mesh.get_active_material(i) as StandardMaterial3D
 				var token:=Tokens.token_for(str(material.resource_name)) if material!=null else ""
 				# The kit's one shared port-band surface rides on top of the builder's surface budget.
-				if token!="Port_Band" or not c.get("acceptance",{}).get("exclude_port_band_surface",false): surfaces+=1
+				if token!="Port_Band" or not c.get("acceptance",{}).get("exclude_port_band_surface",false):
+					if part.is_empty(): surfaces+=1
+					else: part_surfaces[part]=int(part_surfaces.get(part,0))+1
 				if material!=null: used[str(material.resource_name)]=token
 				if material!=null and not token.is_empty(): colours[str(material.resource_name)]=mesh.mesh.surface_get_material(i)
 				# Only the kit's glass may be transparent; everything else stays opaque for sorting and shadows.
@@ -79,6 +87,8 @@ func check_candidate(c:Dictionary) -> void:
 					if mesh.name.begins_with(str(rule[0])) and p.x>=float(rule[2][0]) and p.x<=float(rule[2][1]) and p.z>=float(rule[3][0]) and p.z<=float(rule[3][1]): floor_y=float(rule[1])
 				if absf(p.x)>half.x+.03 or absf(p.z)>half.y+.03 or p.y<floor_y or p.y>float(c.height_max)+.03: inside=false; break
 			expect(inside,"%s geometry inside footprint and height at %s (%s)"%[id,lod,mesh.name])
+		if not switch_names.is_empty():
+			triangles+=Switch.worst(c,part_triangles); surfaces+=Switch.worst(c,part_surfaces)
 		# Both limits come from the explicit acceptance contract.
 		# Families that are not strict yet keep their own collars under the kit's fittings; those ride on top.
 		var fittings:=0 if strict else int(metrics.get(lod,{}).get("fitting_triangles",0))
@@ -111,6 +121,18 @@ func check_candidate(c:Dictionary) -> void:
 	for group in c.get("moving_groups",[]):
 		var node=model.find_child(str(group),true,false)
 		expect(node!=null and node.find_children("*_near","MeshInstance3D",true,false).size()>0,"%s moving group %s with near mesh"%[id,group])
+	for group in Switch.groups(c):
+		var node=model.find_child(str(group),true,false)
+		for lod in ["near","medium","far"]:
+			expect(node!=null and node.find_children("*_"+lod,"MeshInstance3D",true,false).size()>0,"%s switch part %s with %s mesh"%[id,group,lod])
+	if not Switch.groups(c).is_empty():
+		for state in [[],c.switch_parts.get("preview",[]),Switch.slots(c)]:
+			Switch.apply(model,c,state)
+			var shown:=Switch.visible(c,state); var visible_count:=0
+			for group in Switch.groups(c):
+				var node=model.find_child(str(group),true,false)
+				if node!=null and node.visible: visible_count+=1
+			expect(visible_count==shown.size(),"%s switch state %s shows exactly its %d parts"%[id,str(state),shown.size()])
 	check_contract(c,model,metrics)
 	model.free()
 func check_contract(c:Dictionary,model:Node3D,metrics:Dictionary) -> void:

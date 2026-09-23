@@ -1,0 +1,268 @@
+{
+ "family": "process_heat_recovery",
+ "builder": "process_heat_recovery_builder.py",
+ "factory": "power",
+ "static_group": "Static",
+ "install_dir": "assets/buildings/process_heat_recovery",
+ "source_dir": "art_source/process_heat_recovery",
+ "acceptance": {
+  "triangle_multiplier": 1.0,
+  "exclude_port_band_surface": false,
+  "legibility": "strict"
+ },
+ "style_enforcement": "strict",
+ "candidates": [
+  {
+   "id": "process_heat_recovery",
+   "name": "Process Heat Recovery G1 · Buried-header heat connector",
+   "ladder": "process_heat_recovery",
+   "grade": 1,
+   "tech_level": 2,
+   "industry": "metallurgy",
+   "kind": "module",
+   "footprint": [
+    3,
+    3
+   ],
+   "height_max": 7.8,
+   "ports": [
+    {
+     "id": "heat_w",
+     "offset": [
+      0,
+      1
+     ],
+     "direction": "west",
+     "kind": "out",
+     "transport_class": "heat",
+     "height": 1.05,
+     "carries": [
+      "heat"
+     ]
+    },
+    {
+     "id": "heat_s",
+     "offset": [
+      1,
+      2
+     ],
+     "direction": "south",
+     "kind": "out",
+     "transport_class": "heat",
+     "height": 1.05,
+     "carries": [
+      "heat"
+     ]
+    },
+    {
+     "id": "heat_e",
+     "offset": [
+      2,
+      1
+     ],
+     "direction": "east",
+     "kind": "out",
+     "transport_class": "heat",
+     "height": 1.05,
+     "carries": [
+      "heat"
+     ]
+    }
+   ],
+   "budget": {
+    "near": 18000,
+    "medium": 9000,
+    "far": 4500,
+    "surfaces": 24
+   },
+   "moving_groups": [
+    "OutletDampers",
+    "BleederCap"
+   ],
+   "motion": "animated",
+   "hero": {
+    "objects": [
+     "Hero_"
+    ],
+    "growth_axis": "max"
+   },
+   "accent_objects": [
+    "Accent_01_",
+    "Accent_02_"
+   ],
+   "accent_brief_map": {
+    "Accent_01_": "brass: the two dial cases and the two thermocouple pockets on the Pyrometer board at 1.35 m - the only instrument on the module and the TL2 cue",
+    "Accent_02_": "brass: the cast index plates on the three damper winches, reading open and shut"
+   },
+   "enclosable": false,
+   "tall_elements": [
+    {
+     "name": "Bleeder stack",
+     "x": 2.0,
+     "z": 2.0,
+     "radius": 0.55,
+     "height": 7.4
+    }
+   ],
+   "lineup": [
+    {
+     "kind": "burner_g1",
+     "offset": [
+      0,
+      -4
+     ],
+     "turns": 0
+    }
+   ],
+   "runtime_budget": {
+    "visible_draw_call_delta": 128
+   },
+   "ladder_note": "Process Heat Recovery G1: brick plenum, rake of buried-pipe branches, three brick heat channels",
+   "notes": "Owner approval 2026-09-23 of concept v4 (docs/asset-workflow/concepts/process_heat_recovery/); build reviews v7 and v9 on the same day reshaped the inlet and made it configurable. The authoritative brief is thermal_chemical.json. The inlet is 24 switch parts covering all 64 combinations of six slots; default nothing connected, previewed with four. Named moving groups are articulated rest geometry, not validated animation.",
+   "switch_parts": {
+    "selector": "edge_manifold",
+    "reason": "Each buried run the player connects in the module's own interface enables one collar slot; the game shows the tines, manifold runs and hub piece for exactly those slots (owner, 2026-09-23: not all pipes are in use until connected)",
+    "slots": {
+     "west": [
+      "W1",
+      "W2",
+      "W3"
+     ],
+     "east": [
+      "E1",
+      "E2",
+      "E3"
+     ]
+    },
+    "default": [],
+    "preview": [
+     "W1",
+     "E1",
+     "W2",
+     "E2"
+    ]
+   },
+   "animation": {
+    "driver": "power_phase",
+    "keys": [
+     {
+      "phase": 0.0,
+      "groups": {
+       "BleederCap": {
+        "rot_deg": [
+         0,
+         0,
+         0
+        ]
+       }
+      }
+     },
+     {
+      "phase": 0.5,
+      "groups": {
+       "BleederCap": {
+        "rot_deg": [
+         -6,
+         0,
+         0
+        ]
+       }
+      }
+     },
+     {
+      "phase": 1.0,
+      "groups": {
+       "BleederCap": {
+        "rot_deg": [
+         0,
+         0,
+         0
+        ]
+       }
+      }
+     }
+    ],
+    "states": {
+     "active": {
+      "OutletDampers": {
+       "pos": [
+        0,
+        1.26,
+        0
+       ]
+      }
+     },
+     "idle": {
+      "OutletDampers": {
+       "pos": [
+        0,
+        0,
+        0
+       ]
+      },
+      "BleederCap": {
+       "rot_deg": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "blocked": {
+      "OutletDampers": {
+       "pos": [
+        0,
+        0,
+        0
+       ]
+      },
+      "BleederCap": {
+       "rot_deg": [
+        -35,
+        0,
+        0
+       ]
+      }
+     },
+     "disabled": {
+      "OutletDampers": {
+       "pos": [
+        0,
+        0,
+        0
+       ]
+      },
+      "BleederCap": {
+       "rot_deg": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "construction": {
+      "OutletDampers": {
+       "pos": [
+        0,
+        0,
+        0
+       ]
+      },
+      "BleederCap": {
+       "rot_deg": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "clearance_waiver": "The damper plates run in slots through the brick vault crowns and between their guides, and the bleeder cap turns on a hinge pin seated in its brackets: both touch static geometry by design. All-LOD bounds are swept in every state."
+   },
+   "acceptance": {
+    "legibility": "report",
+    "reason": "Owner approval 2026-09-23 ('module is fine, dont change the materials'): a TL2 brick-and-weathered-iron module sits at the grass's luminance (0.29 against 0.29); it reads at the strategy camera by the metallurgy cap, the brick and its 7.4 m stack, as the brick Burner family does."
+   }
+  }
+ ]
+}

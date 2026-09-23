@@ -145,7 +145,7 @@ def generate(project, candidate, family, metrics, ladders=None):
             ", ".join("%d %s" % (amount, goods.get(good, good)) for good, amount in cost.items())),
         "ports": candidate.get("ports", []),
     })
-    for field in ("port_areas", "kind", "mount", "sockets", "slot_form", "motion", "moving_groups", "animation"):
+    for field in ("port_areas", "kind", "mount", "sockets", "slot_form", "motion", "moving_groups", "animation", "switch_parts"):
         if field in candidate: entry[field] = candidate[field]
     if candidate.get("metrics"): entry["metrics"]=candidate["metrics"]
     entry["placeable"] = candidate.get("kind", "module") not in ("attachment", "slot_section")

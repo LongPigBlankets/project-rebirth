@@ -42,6 +42,7 @@ _contract_errors=asset_contract.port_problems(SPEC,json.loads(Path(project,'data
 assert not _contract_errors,'; '.join(_contract_errors)
 SPEC=dict(SPEC, ports=asset_contract.ports(SPEC, json.loads(Path(project,'data/catalog/style_tokens.json').read_text())))
 ACCEPTANCE=asset_contract.acceptance(SOURCE_SPEC,FAMILY)
+SWITCH_GROUPS=asset_contract.switch_groups(SOURCE_SPEC)   # optional pieces shown by state (switch_parts)
 FACTORY=FAMILY['factory']
 HALF_X=SPEC['footprint'][0]*TILE/2
 HALF_Z=SPEC['footprint'][1]*TILE/2
@@ -111,6 +112,13 @@ AXES={'x':Vector((1,0,0)),'y':Vector((0,1,0)),'z':Vector((0,0,1))}
 
 def lod_pick(b,near,medium,far):
     return {'near':near,'medium':medium,'far':far}[b.lod]
+
+def switch(b,group,fn):
+    """Author one optional piece of a switch_parts contract: everything fn() creates becomes that separate node,
+    shown or hidden by the game from state (asset_contract.switch_visible), never joined into the static model."""
+    assert group in SWITCH_GROUPS,'Undeclared switch part '+group
+    before=set(b.col.objects); fn()
+    for ob in set(b.col.objects)-before: ob['switch']=group
 
 def circle_frame(axis):
     """Two unit vectors spanning the plane at right angles to an axis letter."""
@@ -663,10 +671,12 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
             if 'port_fitting' in ob: ob.data.calc_loop_triangles(); fitting_triangles+=len(ob.data.loop_triangles)
         if lod=='near': style_problems.extend(_check_fittings(b,objects))
         groups={}
-        for ob in objects: groups.setdefault(ob.get('assembly','Static'),[]).append(ob)
-        moving_groups=[g for g in groups if g!='Static']
+        for ob in objects: groups.setdefault(ob.get('switch') or ob.get('assembly','Static'),[]).append(ob)
+        moving_groups=[g for g in groups if g!='Static' and g not in SWITCH_GROUPS]
         for group in moving_groups: assert group in pivots,'Moving group without a pivot: '+group
-        triangles=0; surfaces=0; group_report={}
+        missing=[g for g in SWITCH_GROUPS if g not in groups]
+        assert not missing,'%s LOD lacks switch parts: %s'%(lod,', '.join(missing))
+        triangles=0; surfaces=0; group_report={}; switch_tris={}; switch_surfaces={}
         for group,members in groups.items():
             bpy.ops.object.select_all(action='DESELECT'); copies=[]
             for original in members:
@@ -677,7 +687,14 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
             assert not ob.data.validate(),'Invalid mesh %s %s'%(group,lod)
             ob.data.calc_loop_triangles(); tris=len(ob.data.loop_triangles)
             # The kit's one shared port-band surface rides on top of the builder's surface budget.
-            triangles+=tris; surfaces+=len([m for m in ob.data.materials if not (ACCEPTANCE['exclude_port_band_surface'] and m is port_band)]); group_report[group]=tris
+            counted_surfaces=len([m for m in ob.data.materials if not (ACCEPTANCE['exclude_port_band_surface'] and m is port_band)]); group_report[group]=tris
+            if group in SWITCH_GROUPS:
+                # A switch part is its own node at the model origin; only the pieces one state shows count (below).
+                switch_tris[group]=tris; switch_surfaces[group]=counted_surfaces
+                if group not in roots:
+                    root=bpy.data.objects.new(group,None); scene.collection.objects.link(root); roots[group]=root; runtime.append(root)
+                ob.parent=roots[group]; runtime.append(ob); continue
+            triangles+=tris; surfaces+=counted_surfaces
             if group!='Static':
                 if group not in roots:
                     root=bpy.data.objects.new(group,None); scene.collection.objects.link(root)
@@ -686,7 +703,12 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
                 for vertex in ob.data.vertices: vertex.co-=pivot
                 ob.parent=roots[group]
             runtime.append(ob)
+        worst_config=[]
+        if SWITCH_GROUPS:
+            worst_tris,worst_config=asset_contract.switch_worst(SOURCE_SPEC,switch_tris)
+            triangles+=worst_tris; surfaces+=asset_contract.switch_worst(SOURCE_SPEC,switch_surfaces)[0]
         report[lod]={'triangles':triangles,'fitting_triangles':fitting_triangles,'surfaces':surfaces,'groups':group_report,'bounds':bounds}
+        if SWITCH_GROUPS: report[lod]['switch']={'worst_config':worst_config,'all_parts_triangles':sum(switch_tris.values())}
     for child,parent in parents.items():
         assert child in roots and parent in roots,'Nested group missing: %s -> %s'%(child,parent)
         roots[child].parent=roots[parent]
@@ -709,9 +731,9 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
     # One empty per fitting, at its port: the game test reads the kind from the name and the class from the band.
     for port in SPEC['ports']:
         ob=bpy.data.objects.new(fitting_name(port),None); scene.collection.objects.link(ob); ob.location=xyz(port_position(port)); runtime.append(ob)
-    assert set(roots)==set(SOURCE_SPEC.get('moving_groups',[])),'Authored moving groups differ from their contract'
+    assert set(roots)-set(SWITCH_GROUPS)==set(SOURCE_SPEC.get('moving_groups',[])),'Authored moving groups differ from their contract'
     contract_checks.anchors(SOURCE_SPEC,runtime)
-    motion_report=contract_checks.motion_check(SOURCE_SPEC,runtime,roots,below_ground,edge_tolerance)
+    motion_report=contract_checks.motion_check(SOURCE_SPEC,runtime,{k:v for k,v in roots.items() if k not in SWITCH_GROUPS},below_ground,edge_tolerance)
     bpy.ops.object.select_all(action='DESELECT')
     for ob in runtime: ob.select_set(True)
     bpy.context.view_layer.objects.active=runtime[0]
@@ -729,6 +751,6 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
                       'materials':{n:(m.get('token') or TOKENS.token_for_name(n) or '') for n,m in sorted(used.items())},
                       'accents':sorted({TOKENS.accent_id(t) for t in tokens_used if TOKENS.accent_id(t)}),'problems':style_problems},
              'port_fittings':{p['id']:{'node':fitting_name(p),'class':p['transport_class'],'kind':p['kind'],'fitting':asset_contract.fitting(p,TOKENS.data)['fitting'],'own_body':p['id'] in OWN_BODY_PORTS,'own_body_width':OWN_BODY_WIDTHS.get(p['id'])} for p in SPEC['ports']},
-             'design':design_metrics,'motion_check':motion_report,'animation':SOURCE_SPEC.get('animation',{}),'mount':SOURCE_SPEC.get('mount'),'sockets':SOURCE_SPEC.get('sockets',[]),'acceptance':ACCEPTANCE,'kind':SOURCE_SPEC.get('kind','module'),'motion':SOURCE_SPEC.get('motion','articulated' if SOURCE_SPEC.get('moving_groups') else 'static'),'port_areas':SOURCE_SPEC.get('port_areas',[]),'budget':budget,'markers':{k:[round(c,4) for c in v] for k,v in markers.items()},'pivots':{k:[round(c,4) for c in v] for k,v in pivots.items() if k in roots},**report}
+             'design':design_metrics,'motion_check':motion_report,'animation':SOURCE_SPEC.get('animation',{}),'mount':SOURCE_SPEC.get('mount'),'sockets':SOURCE_SPEC.get('sockets',[]),'acceptance':ACCEPTANCE,'kind':SOURCE_SPEC.get('kind','module'),'motion':SOURCE_SPEC.get('motion','articulated' if SOURCE_SPEC.get('moving_groups') else 'static'),'port_areas':SOURCE_SPEC.get('port_areas',[]),'budget':budget,'markers':{k:[round(c,4) for c in v] for k,v in markers.items()},'pivots':{k:[round(c,4) for c in v] for k,v in pivots.items() if k in roots},'switch_parts':SOURCE_SPEC.get('switch_parts'),**report}
     Path(a.output,name+'_metrics.json').write_text(json.dumps(metrics,indent=2))
     print('CANDIDATE_ASSET_COMPLETE',name,json.dumps({lod:{'triangles':report[lod]['triangles'],'surfaces':report[lod]['surfaces']} for lod in ['near','medium','far']}))
