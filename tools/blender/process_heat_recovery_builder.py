@@ -477,10 +477,25 @@ def build_g1(b):
 # build notes in the brief. Same contract and six collar slots as G1; the rake is lagged steel, the fan is
 # vertical-shaft on a platform over the manifold hub, the ducts end in the Burner G2's flanged steel outlet.
 LAG = paint('Lagging')
+PLATE = paint('SteelPlate')           # TL3 mill-finish plate: chamber, ducts, stack, fan platform
 G2 = {'slots': (.75, 1.50, 2.25), 'cells': (.33, 1.08, 1.83), 'hz': -1.85, 'hy': 1.35, 'hr': .33, 'tr': .25,
       'r_up': .30, 'r_in': .30, 'r_hub': .33, 'cz': -2.55, 'c_in': .27, 'c_out': .33, 'c_top': .60, 'riser_r': .28,
-      'deck': 2.12, 'chamber_r': 1.15, 'shell': 3.30, 'cone': 4.10, 'half': .55, 'wall': .22, 'gate_d': 1.75,
-      'stack': (2.0, 2.0), 'stack_r': .40, 'stack_top': 8.80}
+      'chamber_r': 1.15, 'shell': 3.30, 'cone': 4.10, 'half': .55, 'wall': .22, 'gate_d': 1.75,
+      'stack': (2.0, 2.0), 'stack_r': .40, 'stack_top': 8.80, 'stack_orange': (2.5, 6.5)}
+# Upright Sirocco fan over the manifold hub (owner, 2026-09-23: the concept's ventilation plant on top): shaft east-west
+# at 'fy', eye on the scroll's west face, top discharge due south dropping onto the crown, motor east of the scroll.
+FAN = {'x0': .40, 'x1': 1.02, 'fy': 3.50, 'r0': .48, 'r1': .92, 'bend': .35, 'drop': (-.40, .08), 'top': 2.70,
+       'table_x': (.32, 2.66), 'table_z': (-2.62, -1.40), 'legs': ((.32, -2.62), (2.66, -2.62), (.32, -1.40), (1.49, -1.40), (2.66, -1.40)),
+       'motor': (1.57, 2.17), 'coupling': (1.27, 1.50)}
+
+
+def heat_orange(ob):
+    """Colour a port_band-material part in the heat class's orange: the band material takes its colour from the
+    Weathering vertex colours, which the game multiplies in."""
+    colour = TOKENS.port_color_linear('heat')
+    for corner in ob.data.color_attributes['Weathering'].data:
+        corner.color = (*colour, 1)
+    return ob
 
 
 def revolve_y(b, name, cx, cz, profile, material, n=None):
@@ -493,13 +508,14 @@ def revolve_y(b, name, cx, cz, profile, material, n=None):
     return surface(b, name, pts, faces, material, True)
 
 
-def spiral_scroll(b, name, cx, cz, y0, y1, r0, r1, material):
-    """A fan's spiral scroll lying flat: radius grows from r0 to r1 over one turn, ending at the east side heading
-    due south, where the outlet continues. Closed top and bottom as fans from the shaft."""
+def upright_scroll(b, name, x0, x1, cy, cz, r0, r1, material):
+    """A fan's spiral scroll standing upright on an east-west shaft: radius grows from r0 to r1 over one turn, from the
+    tongue at the top round by the south, bottom and north back to the top, where the discharge leaves due south.
+    Closed both faces as fans from the shaft."""
     n = lod_pick(b, 28, 16, 10)
-    outline = [(cx + (r0 + (r1 - r0) * k / n) * math.cos(k / n * math.tau), cz + (r0 + (r1 - r0) * k / n) * math.sin(k / n * math.tau))
+    outline = [(cy + (r0 + (r1 - r0) * k / n) * math.cos(k / n * math.tau), cz + (r0 + (r1 - r0) * k / n) * math.sin(k / n * math.tau))
                for k in range(n + 1)]
-    pts = [(cx, y0, cz), (cx, y1, cz)] + [(x, y, z) for x, z in outline for y in (y0, y1)]
+    pts = [(x0, cy, cz), (x1, cy, cz)] + [(x, y, z) for y, z in outline for x in (x0, x1)]
     faces = []
     for k in range(n + 1):
         a0, a1 = 2 + 2 * k, 2 + 2 * ((k + 1) % (n + 1))
@@ -517,7 +533,7 @@ def g2_raft(b):
 def g2_chamber(b):
     n = lod_pick(b, 32, 20, 12); r = G2['chamber_r']
     annulus(b, 'Hero_Chamber_base_ring', (0, .35, 0), 'y', r - .02, r + .10, .10, iron, n=n)
-    b.cyl('Hero_Chamber_shell', (0, (.30 + 2.30) / 2, 0), r, 2.0, iron, n=n)
+    b.cyl('Hero_Chamber_shell', (0, (.30 + 2.30) / 2, 0), r, 2.0, PLATE, n=n)
     b.cyl('Hero_Chamber_paint', (0, (2.30 + G2['shell']) / 2, 0), r, G2['shell'] - 2.30, blue, n=n)
     revolve_y(b, 'Hero_Chamber_cone', 0, 0, [(G2['shell'], r + .02), (G2['cone'], .30)], blue, n)
     b.cyl('Hero_Chamber_vent_collar', (0, G2['cone'] + .06, 0), .30, .12, iron, n=lod_pick(b, 16, 10, 6))
@@ -530,19 +546,22 @@ def g2_chamber(b):
 
 
 def g2_duct(b, dirn, port_id):
-    """Steel duct from the chamber to the edge in the Burner G2's outlet language: steel skin, firebrick lining,
-    bolted square flange flush with the edge, glowing hot face; a gate frame and actuator over the damper section."""
+    """Steel duct from the chamber to the edge in the Burner G2's outlet language: steel skin, firebrick lining, a
+    square flange flush with the edge in the heat-class colour, glowing hot face; a gate frame and actuator over the
+    damper section."""
     port_fitting(b, port_id, own_body=True)
     half, wall = G2['half'], G2['wall']; ho = half + wall; hi = ho - .045; hf = ho + .10
     d0, df, de = .90, 2.92, 2.998
     for s in (-1, 1):
-        dbox(b, 'Heat_duct_skin', dirn, d0, df, -ho, ho, H + s * hi, H + s * ho, iron)
-        dbox(b, 'Heat_duct_skin', dirn, d0, df, s * hi, s * ho, H - hi, H + hi, iron)
+        dbox(b, 'Heat_duct_skin', dirn, d0, df, -ho, ho, H + s * hi, H + s * ho, PLATE)
+        dbox(b, 'Heat_duct_skin', dirn, d0, df, s * hi, s * ho, H - hi, H + hi, PLATE)
         dbox(b, 'Heat_duct_lining', dirn, d0, de, -hi, hi, H + s * half, H + s * hi, brick)
         dbox(b, 'Heat_duct_lining', dirn, d0, de, s * half, s * hi, H - half, H + half, brick)
-        dbox(b, 'Heat_outlet_flange', dirn, df, de, -hf, hf, H + s * hi, H + s * hf, iron)
-        dbox(b, 'Heat_outlet_flange', dirn, df, de, s * hi, s * hf, H - hi, H + hi, iron)
     dbox(b, 'Heat_outlet_glow', dirn, 2.76, 2.80, -half, half, H - half, H + half, ember)
+    # The square outlet flange in the heat-class colour, as concept v2 rims each duct mouth (owner, 2026-09-23).
+    rim = _PortFrame(b, next(p for p in SPEC['ports'] if p['id'] == port_id)); t0, t1 = 3.0 - de, 3.0 - df
+    for l0, l1, u0, u1 in ((-hf, hf, hi, hf), (-hf, hf, -hf, -hi), (-hf, -hi, -hi, hi), (hi, hf, -hi, hi)):
+        rim.box('rim', t0, t1, l0, l1, u0, u1, port_band, True)
     if not far(b):
         for dj in ((2.52, 2.62) if near(b) else (2.57,)):
             dbox(b, 'Duct_expansion_joint', dirn, dj - .025, dj + .025, -(ho + .04), ho + .04, H + ho, H + ho + .04, iron)
@@ -569,35 +588,71 @@ def g2_duct(b, dirn, port_id):
 
 
 def g2_fan(b):
-    """Vertical-shaft induced-draught fan on a platform over the manifold hub: lagged riser into the eye underneath,
-    spiral scroll, outlet due south into the chamber, motor standing on the scroll."""
-    hz, deck = G2['hz'], G2['deck']
-    box(b, 'Fan_platform_deck', (0, deck - .03, hz + .02), (2.40, .06, 1.10), iron, .008)
-    for x in (-1.12, -.60, .60, 1.12):
-        box(b, 'Fan_platform_leg', (x, (RAFT_TOP + deck - .06) / 2, -1.42), (.08, deck - .06 - RAFT_TOP, .08), iron, .004)
-        box(b, 'Fan_platform_foot', (x, RAFT_TOP + .02, -1.42), (.20, .04, .20), iron, .004)
+    """Induced-draught fan of the Sirocco type standing upright on an open steel table over the rake, as concept v2
+    (owner review of build v5: a bigger scroll on an open stand). The lagged riser rises from the manifold hub beside
+    the table and turns east into the eye on the scroll's west face; the scroll discharges from its top due south as
+    a square steel duct that runs over the chamber and drops onto its crown; the motor stands east of the scroll on
+    the same shaft behind a bearing and a guarded coupling, which turns while the fan draws. The table's legs stand
+    in the gaps between the collars and the rising tines."""
+    hz, rr, top = G2['hz'], G2['riser_r'], FAN['top']
+    x0, x1, fy, r0, r1 = FAN['x0'], FAN['x1'], FAN['fy'], FAN['r0'], FAN['r1']
+    (tx0, tx1), (tz0, tz1) = FAN['table_x'], FAN['table_z']
+    for x, z in FAN['legs']:
+        box(b, 'Fan_table_leg', (x, (RAFT_TOP + top) / 2, z), (.08, top - RAFT_TOP, .08), iron, .004)
+        box(b, 'Fan_table_foot', (x, RAFT_TOP + .02, z), (.20, .04, .20), iron, .004)
+    for z in (tz0, tz1):
+        box(b, 'Fan_table_rail', ((tx0 + tx1) / 2, top - .06, z), (tx1 - tx0 + .08, .12, .08), PLATE, .004)
+    for x in (tx0, x0 + .08, x1 - .08, (x1 + FAN['coupling'][0]) / 2, FAN['motor'][0] + .10, FAN['motor'][1] - .10, tx1):
+        box(b, 'Fan_table_bearer', (x, top - .06, (tz0 + tz1) / 2), (.08, .12, tz1 - tz0), PLATE, .004)
+    for x, z in FAN['legs']:
+        # Knee braces under the top frame, clear above the rake.
+        sx = 1 if x < (tx0 + tx1) / 2 else -1; sz = 1 if z < (tz0 + tz1) / 2 else -1
+        b.beam('Fan_table_knee', (x, top - .55, z), (x + sx * .45, top - .12, z), .05, iron)
+        b.beam('Fan_table_knee', (x, top - .55, z), (x, top - .12, z + sz * .45), .05, iron)
+    # Riser: up beside the table from the hub, one bend east into the eye.
+    bend = FAN['bend']
+    pts = [(0, 1.95, hz), (0, fy - bend, hz)] + arc((bend, fy - bend, hz), (-1, 0, 0), (0, 1, 0), bend, lod_pick(b, 6, 4, 2))[1:] + [(x0 - .03, fy, hz)]
+    lean_tube(b, 'Fan_riser', pts, rr, lod_pick(b, 16, 10, 6), LAG)
+    flange(b, 'Fan_riser_flange', (0, 1.96, hz), 'y', rr + .06, .03, 8, iron)
+    annulus(b, 'Fan_eye_flange', (x0 - .03, fy, hz), 'x', rr - .02, rr + .08, .05, iron, n=lod_pick(b, 16, 10, 6))
+    # Scroll on two cradles, discharge run and drop.
+    upright_scroll(b, 'Hero_Fan_scroll', x0, x1, fy, hz, r0, r1, blue)
+    for dz in (-.35, .35):
+        box(b, 'Fan_scroll_cradle', ((x0 + x1) / 2, (top + fy - .66) / 2, hz + dz), (x1 - x0 + .08, fy - .66 - top, .08), iron, .006)
+    xc, w = (x0 + x1) / 2, x1 - x0; ya, yb = fy + r0, fy + r1; za, zb = FAN['drop']
+    box(b, 'Hero_Fan_outlet', (xc, (ya + yb) / 2, (hz + zb) / 2), (w, yb - ya, zb - hz), PLATE, .01)
+    box(b, 'Hero_Fan_drop', (xc, (G2['shell'] + ya) / 2, (za + zb) / 2), (w, ya - G2['shell'], zb - za), PLATE, .01)
+    for z in (hz + .55, -.80):
+        box(b, 'Fan_duct_flange', (xc, (ya + yb) / 2, z), (w + .08, yb - ya + .08, .05), iron, .004)
+    # Bearing, guarded coupling and motor on the shaft.
+    (c0, c1), (m0, m1) = FAN['coupling'], FAN['motor']
+    box(b, 'Fan_bearing_pedestal', ((x1 + c0) / 2, (top + fy - .10) / 2, hz), (c0 - x1 - .08, fy - .10 - top, .28), iron, .006)
+    b.cyl('Fan_bearing', ((x1 + c0) / 2, fy, hz), .14, c0 - x1 - .02, iron, axis='x', n=lod_pick(b, 12, 8, 6))
+    b.cyl('Fan_shaft', ((x1 + m0) / 2, fy, hz), .05, m0 - x1, iron, axis='x', n=lod_pick(b, 8, 6, 6))
     if not far(b):
-        box(b, 'Fan_platform_rail', (0, deck + .04, hz - .52), (2.40, .05, .05), iron, .004)
-    b.cyl('Fan_riser', (0, (1.95 + deck) / 2, hz), G2['riser_r'], deck - 1.95, LAG, n=lod_pick(b, 16, 10, 6))
-    flange(b, 'Fan_riser_flange', (0, 1.96, hz), 'y', G2['riser_r'] + .06, .03, 8, iron)
-    spiral_scroll(b, 'Hero_Fan_scroll', 0, hz, deck, deck + .50, .45, .75, blue)
-    # Tangential outlet due south from the scroll's east side into the chamber's north shoulder.
-    xo = .60; zc = -math.sqrt(G2['chamber_r'] ** 2 - xo ** 2) + .05
-    box(b, 'Hero_Fan_outlet', (xo, deck + .25, (hz + zc) / 2), (.30, .50, zc - hz), blue, .01)
-    flange(b, 'Fan_outlet_flange', (xo, deck + .25, zc - .06), 'z', .30, .04, 0, iron)
-    b.cyl('Hero_Fan_motor', (0, deck + .50 + .31, hz), .25, .62, iron, n=lod_pick(b, 20, 12, 8))
+        for dy, dz in ((-.18, -.18), (-.18, .18), (.18, -.18), (.18, .18)):
+            box(b, 'Fan_coupling_guard', ((c0 + c1) / 2, fy + dy, hz + dz), (c1 - c0, .03, .03), iron, .003)
+        for x in (c0, c1):
+            for dy, dz, sy, sz in ((-.18, 0, .03, .39), (.18, 0, .03, .39), (0, -.18, .39, .03), (0, .18, .39, .03)):
+                box(b, 'Fan_coupling_guard', (x, fy + dy, hz + dz), (.03, sy, sz), iron, .003)
+    mc = (m0 + m1) / 2
+    b.cyl('Hero_Fan_motor', (mc, fy, hz), .28, m1 - m0, iron, axis='x', n=lod_pick(b, 20, 12, 8))
+    b.cyl('Fan_motor_cowl', (m1 + .05, fy, hz), .24, .10, iron, axis='x', n=lod_pick(b, 16, 10, 6))
+    for x in (m0 + .10, m1 - .10):
+        box(b, 'Fan_motor_foot', (x, (top + fy - .26) / 2, hz), (.10, fy - .26 - top, .44), iron, .006)
     if not far(b):
-        for y in (deck + .70, deck + .86, deck + 1.02):
-            annulus(b, 'Fan_motor_fin', (0, y, hz), 'y', .25, .28, .03, iron, n=lod_pick(b, 20, 12, 8))
-        box(b, 'Accent_02_Motor_terminal_box', (.30, deck + .80, hz), (.12, .18, .16), cabinet_grey, .006)
+        for x in (m0 + .14, mc, m1 - .14):
+            annulus(b, 'Fan_motor_fin', (x, fy, hz), 'x', .28, .31, .03, iron, n=lod_pick(b, 20, 12, 8))
+        box(b, 'Accent_02_Motor_terminal_box', (mc, fy + .06, hz + .34), (.18, .16, .12), cabinet_grey, .006)
 
-    def impeller():
-        b.cyl('Fan_motor_cowl', (0, deck + 1.16, hz), .22, .08, iron, n=lod_pick(b, 16, 10, 6))
+    def coupling():
+        for x in (c0 + .06, c1 - .06):
+            b.cyl('Fan_coupling_half', (x, fy, hz), .12, .05, iron, axis='x', n=lod_pick(b, 12, 8, 6))
         if not far(b):
-            for k in range(6):
-                t = k * math.tau / 6
-                obox(b, 'Fan_cowl_rib', (.13 * math.cos(t), deck + 1.22, hz + .13 * math.sin(t)), (math.cos(t), 0, math.sin(t)), (0, 1, 0), (.16, .04, .03), iron)
-    moving(b, 'FanImpeller', (0, deck + 1.16, hz), impeller)
+            for k in range(4):
+                t = k * math.tau / 4
+                box(b, 'Fan_coupling_bolt', ((c0 + c1) / 2, fy + .085 * math.cos(t), hz + .085 * math.sin(t)), (c1 - c0 - .10, .035, .035), iron, .003)
+    moving(b, 'FanImpeller', ((c0 + c1) / 2, fy, hz), coupling)
 
 
 def g2_tine(b, x, end):
@@ -669,9 +724,12 @@ def g2_rake(b):
 
 def g2_stack(b):
     x, z = G2['stack']; r, top = G2['stack_r'], G2['stack_top']
-    box(b, 'Stack_base', (x, .50, z), (1.10, .40, 1.10), iron, .02)
-    b.cyl('Stack_shell', (x, (.70 + top) / 2, z), r, top - .70, iron, n=lod_pick(b, 20, 12, 8))
-    for y in (2.5, 4.5, 6.5):
+    box(b, 'Stack_base', (x, .50, z), (1.10, .40, 1.10), PLATE, .02)
+    n = lod_pick(b, 20, 12, 8); o0, o1 = G2['stack_orange']
+    for y0, y1 in ((.70, o0), (o1, top)):
+        b.cyl('Stack_shell', (x, (y0 + y1) / 2, z), r, y1 - y0, PLATE, n=n)
+    heat_orange(b.cyl('Stack_orange_section', (x, (o0 + o1) / 2, z), r, o1 - o0, port_band, n=n))
+    for y in (o0, o1):
         annulus(b, 'Stack_band', (x, y, z), 'y', r - .01, r + .04, .08, iron, n=lod_pick(b, 20, 12, 8))
     annulus(b, 'Stack_damper_collar', (x, 1.50, z), 'y', r - .01, r + .08, .20, iron, n=lod_pick(b, 20, 12, 8))
     if not far(b):
@@ -703,20 +761,22 @@ def g2_cabinet(b):
         for dy in (.55, 1.85):
             box(b, 'Cabinet_hinge', (x - .46, dy, z + .20), (.03, .10, .04), iron, .004)
     # Cables on cleats, square runs over the duct tops: fan motor and west gate, south gate, east gate.
-    runs = [[(x, 2.0, z), (x, 2.3, z), (x, 2.3, -1.85), (-.30, 2.3, -1.85), (-.30, G2['deck'] + .80, -1.85)],
+    mc = sum(FAN['motor']) / 2
+    runs = [[(x, 2.0, z), (x, 2.3, z), (x, 2.3, -1.25), (mc, 2.3, -1.25), (mc, FAN['fy'] + .06, -1.25), (mc, FAN['fy'] + .06, -1.45)],
             [(x, 2.3, .30), (x, 3.35, .30)],
             [(x + .30, 2.3, z), (-.40, 2.3, z), (-.40, 3.35, z), (-.19, 3.35, z)],
             [(-.40, 2.3, z), (1.30, 2.3, z), (1.30, 2.3, .30), (1.30, 3.35, .30), (1.56, 3.35, .30)]]
     for pts in runs:
         lean_tube(b, 'Accent_01_Cable', rounded_path(pts, .08, lod_pick(b, 2, 1, 1)), .025, lod_pick(b, 6, 4, 4), cable_black)
     if near(b):
-        for p in ((x, 2.3, 1.0), (x, 2.3, -.8), (-1.0, 2.3, -1.85), (.40, 2.3, z), (1.30, 2.3, 1.1)):
+        for p in ((x, 2.3, 1.0), (x, 2.3, -.8), (-1.0, 2.3, -1.25), (1.0, 2.3, -1.25), (.40, 2.3, z), (1.30, 2.3, 1.1)):
             box(b, 'Cable_cleat', p, (.07, .05, .07), iron, .004)
 
 
-G2_SMALL = ('Collar_lid_ring', 'Cabinet_hinge', 'Cable_cleat', 'Fan_cowl_rib', 'Gate_pointer_quadrant', 'Fan_platform_rail')
+G2_SMALL = ('Collar_lid_ring', 'Cabinet_hinge', 'Cable_cleat', 'Gate_pointer_quadrant', 'Fan_coupling_bolt')
 G2_FAR = ('Stack_damper_lever', 'Stack_cap_hinge_bracket', 'Fan_motor_fin', 'Accent_02_Motor_terminal_box', 'Duct_expansion_joint',
-          'Damper_section_flange', 'Manifold_band', 'Fan_platform_foot', 'Accent_03_Crown_pocket', 'Fan_riser_flange')
+          'Damper_section_flange', 'Manifold_band', 'Fan_table_foot', 'Accent_03_Crown_pocket', 'Fan_riser_flange',
+          'Fan_duct_flange', 'Fan_eye_flange', 'Fan_table_knee', 'Fan_motor_cowl')
 
 
 def build_g2(b):

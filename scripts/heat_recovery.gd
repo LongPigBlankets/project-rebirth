@@ -221,7 +221,10 @@ static func tick(world,industry) -> void:
 		if held>0 and docked: b.stats.phase_state="active"
 		elif held>0: b.stats.phase_state="blocked"
 		else: b.stats.phase_state="idle"
-		if b.stats.phase_state=="active": b.stats.power_phase=fmod(DataSchema.number(b.stats.get("power_phase"))+PHASE_STEP,TAU*1000.0)
+		# The fan (G2) draws while relaying and, slowly, while venting through the bleeder; the blocked state holds
+		# every keyed group, so only a looping group sees the half step.
+		var step:float={"active":PHASE_STEP,"blocked":PHASE_STEP*.5}.get(b.stats.phase_state,0.0)
+		if step>0: b.stats.power_phase=fmod(DataSchema.number(b.stats.get("power_phase"))+step,TAU*1000.0)
 		if not world.usable_building(b): b.status="Unavailable"
 		elif b.mode!="production": b.status="Disabled · buried runs kept"
 		elif links(b).is_empty(): b.status="Connect up to six heat sources within 12 m"

@@ -11,6 +11,32 @@ var failures:=0
 func expect(ok:bool,label:String) -> void:
 	checks+=1
 	if not ok: failures+=1; push_error(label)
+## G2, the induced-draught heat main: same links and collars, twice the relay rate and buffer, the fan's coupling
+## turning on its east-west shaft with the relay phase.
+func g2_rung(w) -> void:
+	var row:=Routes.row("process_heat_recovery_g2")
+	expect(str(row.get("ladder",""))==Recovery.LADDER and not row.get("switch_parts",{}).is_empty(),"G2 is a rung of the Recovery ladder with switch parts")
+	var g2:=w.place_building("process_heat_recovery_g2",Vector2i(60,50),0,true)
+	var source:=w.place_building("heat_source",Vector2i(61,44),0,true)
+	var chamber:=w.place_building("process_chamber",Vector2i(63,49),0,true)
+	expect(g2!=null and source!=null and chamber!=null,"G2 fixture placed")
+	if g2==null or source==null or chamber==null: return
+	expect(Recovery.is_recovery(g2) and Recovery.relay_per_8h(g2)==12.0 and Recovery.buffer_size(g2)==24.0,"G2 relays 12 heat per 8 hours into a 24-unit buffer")
+	expect(Recovery.connect_source(w,g2,source.id).ok and Recovery.enabled_slots(g2)==["W1"],"G2 links through the same collars")
+	Inventory.add(source.inventory_buffers,"heat",30,1)
+	w.industry.dirty=true; w.industry.tick(w)
+	expect(absf(Recovery.heat_held(g2)-12.0*Definitions.TICK/28800.0)<.0001,"G2 relays at twice G1's rate")
+	for i in range(1439): w.industry.tick(w)
+	expect(Recovery.heat_held(g2)<=24.0+.001 and Recovery.heat_held(g2)>23.9,"Buffer fills to 24 (%.2f)"%Recovery.heat_held(g2))
+	var model:=PowerFactory.create("process_heat_recovery_g2")
+	expect(model!=null and model.find_child("ModulePose",true,false)!=null,"Installed G2 model loads with its animation driver")
+	if model!=null:
+		Switch.apply(model,row,Recovery.enabled_slots(g2))
+		expect(model.find_child("Switch_End_W1",true,false).visible and model.find_child("Switch_Hub_W",true,false).visible and not model.find_child("Switch_Hub_0",true,false).visible,"G2 shows the connected tine")
+		var turning:Dictionary=preload("res://scripts/module_pose_model.gd").sample(row,.25,"active",1.25)
+		expect(absf(float(turning.FanImpeller.rot_deg[0])-450.0)<.01 and absf(float(turning.OutletDampers.pos[1])-1.15)<.001,"Fan coupling turns on its east-west shaft with the relay phase; gates raised while active")
+		model.free()
+
 func _init() -> void:
 	var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true
 	expect(Definitions.BUILDING_TYPES.has("process_heat_recovery"),"Recovery module in the catalog")
@@ -77,6 +103,7 @@ func _init() -> void:
 		Inventory.add(lone_source.inventory_buffers,"heat",4,1)
 		w.industry.dirty=true; w.industry.tick(w)
 		expect(lone.stats.get("phase_state")=="blocked","Heat with no docked consumer is blocked")
+		expect(absf(DataSchema.number(lone.stats.get("power_phase"))-Recovery.PHASE_STEP*.5)<.0001,"Blocked: the phase advances at half rate (the G2 fan keeps venting)")
 	# Six collars at most.
 	var full:=[]
 	for slot in Recovery.SLOTS: full.append({"slot":slot,"source":-100-full.size(),"path":[]})
@@ -85,5 +112,6 @@ func _init() -> void:
 	expect(Recovery.disconnect_source(w,recovery,-100).ok and Recovery.links(recovery).size()==5,"Disconnect removes one run")
 	w.industry.tick(w)
 	expect(Recovery.links(recovery).is_empty(),"Runs to sources that no longer exist are dropped")
+	g2_rung(w)
 	print("HEAT_RECOVERY_TEST: %d checks, %d failures"%[checks,failures])
 	quit(1 if failures>0 else 0)

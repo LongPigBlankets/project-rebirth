@@ -382,8 +382,8 @@
      {
       "group": "FanImpeller",
       "rotation_deg": [
-       0,
        360,
+       0,
        0
       ]
      }
@@ -463,7 +463,11 @@
       }
      }
     },
-    "clearance_waiver": "The damper gates run in slots through the duct tops and between their guides, the fan's rotating cap and coupling sit on its shaft, and the bleeder flap turns on a hinge pin seated in its brackets: all touch static geometry by design. All-LOD bounds are swept in every state."
+    "clearance_waiver": "The damper gates run in slots through the duct tops and between their guides, the fan's coupling turns on its shaft inside the guard between the bearing and the motor, and the bleeder flap turns on a hinge pin seated in its brackets: all touch static geometry by design. All-LOD bounds are swept in every state."
+   },
+   "acceptance": {
+    "legibility": "report",
+    "reason": "Owner direction 2026-09-23 ('darker metal', after a light steel plate that passed strict was shown): the TL3 steelwork is a plain mid-grey plate, so the module sits 0.07 above the grass's luminance at the strategy camera (0.36 against 0.29); it reads by its metallurgy-blue chamber and fan, the heat-orange stack section and duct rims, the white lagged rake and its 8.8 m guyed stack."
    },
    "hero": {
     "objects": [
