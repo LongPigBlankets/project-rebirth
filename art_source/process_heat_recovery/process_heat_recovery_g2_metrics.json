@@ -62,7 +62,7 @@
       "min": [
         -1.25,
         0.2999999523162842,
-        -2.6600000858306885
+        -2.662158489227295
       ],
       "max": [
         2.1700000762939453,
@@ -72,7 +72,7 @@
       "size": [
         3.4200000762939453,
         4.120000123977661,
-        3.9100000858306885
+        3.912158489227295
       ],
       "objects": [
         "Hero_Chamber_base_ring",
@@ -417,11 +417,11 @@
     ]
   },
   "near": {
-    "triangles": 12392,
+    "triangles": 13064,
     "fitting_triangles": 360,
     "surfaces": 29,
     "groups": {
-      "Static": 7412,
+      "Static": 8084,
       "FanImpeller": 136,
       "Switch_Hub_T": 152,
       "Switch_Hub_E": 284,
@@ -475,11 +475,11 @@
     }
   },
   "medium": {
-    "triangles": 7160,
+    "triangles": 7576,
     "fitting_triangles": 360,
     "surfaces": 29,
     "groups": {
-      "Static": 4788,
+      "Static": 5204,
       "FanImpeller": 56,
       "Switch_Hub_T": 96,
       "Switch_Hub_E": 136,
@@ -533,11 +533,11 @@
     }
   },
   "far": {
-    "triangles": 3884,
+    "triangles": 4052,
     "fitting_triangles": 312,
     "surfaces": 29,
     "groups": {
-      "Static": 2744,
+      "Static": 2912,
       "FanImpeller": 40,
       "Switch_Hub_T": 56,
       "Switch_Hub_E": 56,
@@ -605,62 +605,62 @@
     },
     "views": {
       "sw": {
-        "pixels": 317842,
+        "pixels": 317885,
         "unclassified": 0,
         "shares": {
           "accent.brass": 0.0046,
           "accent.cabinet_grey": 0.0783,
           "accent.cable_black": 0.0169,
-          "base.iron": 0.1447,
+          "base.iron": 0.1446,
           "base.lagging": 0.022,
           "base.masonry": 0.183,
-          "base.steel": 0.2635,
+          "base.steel": 0.2634,
           "emissive": 0.0204,
-          "paint": 0.1359,
-          "port_band": 0.1307
+          "paint": 0.1361,
+          "port_band": 0.1308
         }
       },
       "ne": {
-        "pixels": 310006,
+        "pixels": 310045,
         "unclassified": 0,
         "shares": {
           "accent.cabinet_grey": 0.0087,
           "accent.cable_black": 0.0042,
-          "base.iron": 0.2321,
+          "base.iron": 0.232,
           "base.lagging": 0.1386,
           "base.masonry": 0.194,
-          "base.steel": 0.2219,
+          "base.steel": 0.2218,
           "emissive": 0.0043,
-          "paint": 0.1059,
+          "paint": 0.1062,
           "port_band": 0.0903
         }
       },
       "strategy": {
-        "pixels": 53391,
+        "pixels": 53476,
         "unclassified": 0,
         "shares": {
           "accent.brass": 0.0029,
-          "accent.cabinet_grey": 0.0538,
+          "accent.cabinet_grey": 0.0537,
           "accent.cable_black": 0.013,
-          "base.iron": 0.1505,
-          "base.lagging": 0.0397,
-          "base.masonry": 0.1489,
+          "base.iron": 0.1504,
+          "base.lagging": 0.0396,
+          "base.masonry": 0.1486,
           "base.steel": 0.3095,
-          "emissive": 0.022,
+          "emissive": 0.0219,
           "paint": 0.1242,
-          "port_band": 0.1356
+          "port_band": 0.1362
         }
       }
     },
     "summary": {
-      "paint": 0.1209,
+      "paint": 0.1212,
       "accent": 0.0563,
       "signal_red": 0.0,
-      "port_band": 0.1105,
+      "port_band": 0.1106,
       "emissive": 0.0123,
       "unknown": 0.0,
       "strategy_paint": 0.1242,
-      "strategy_accent": 0.0697,
+      "strategy_accent": 0.0696,
       "dominant_accents": [],
       "overrides": {},
       "port_band_expected": 0.0151,
@@ -672,7 +672,7 @@
     "schema": 1,
     "asset_id": "process_heat_recovery_g2",
     "sources": {
-      "tools/blender/candidate_kit.py": "69c31b906be429f871a569c9c5c975ccb894d164f06192f0823de6accc0d5ffc",
+      "tools/blender/candidate_kit.py": "4189864852d50f7835bb3cb8d7ab52e81fbe6bca693bd9f9fd9fb31bbc6d8ab0",
       "tools/blender/asset_template.py": "a30d00e1f0a54ddcbfbb5205e550cb844a08914d0d93f13d43df6743e523243c",
       "tools/blender/tokens.py": "bec826b983b85f85232b94f4c0eb866df8be9adad97cd6dc37713afa190ba670",
       "tools/blender/review_render.py": "9280db2f50a71c23858602d6220221da32f300481cf8daf1ee7af20421481559",
@@ -864,7 +864,7 @@
       "tools/new_module_entry.py": "a1649e29e15d80a7dab6730ef5cab82f3219987d28f860d183c95d62e442e6ab",
       "tools/component_briefs.py": "5240c902e456da21fca6fc438f947ca15f660f230535292a3f08af8746a15dd8",
       "tools/candidates/process_heat_recovery.json": "d6f1f102fda517ea97cba23de760932c92f25ed381934de3bedfa590ab363380",
-      "tools/blender/process_heat_recovery_builder.py": "015c49e53663964f71610e9389d12828d92ee8a377c13e66719a24eb7c20ed93",
+      "tools/blender/process_heat_recovery_builder.py": "b534555e40d891322d2b5ea623b29378a9690927cc2a60e1e9118ec120324265",
       "tools/blender/power_builder.py": "fd0c66d714895b23fd17ecc133fb5cf606a6c17df1569ad9312da3cead938764",
       "tools/blender/exhaust_builder.py": "f8ee0805ded0613c74fc5d26e7d7552e9aeac050c86a9ee5092566a93640ea7e",
       "tools/blender/casting_builder.py": "c4aed648ffa12797e1353dd2e62fb5da71c58a63e9bf45b027876f4fc7422dec",
@@ -879,8 +879,8 @@
     "candidate_sha256": "e8a2ec0c4a4100fac59039f2e7938363ef193b4257de82d512f19cfbdeb694d8",
     "brief": {
       "file": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
-      "file_sha256": "2605303fad294e1c5b9a99ac791728012fcb8576d93e9cd7d3ba56cee2651936",
-      "scoped_sha256": "f9f68c28a860117f8c8a04a55dca83ff708b3f02dd0626c62a1f4e685347da05"
+      "file_sha256": "4b178d0cab8eeba7effd027c3567de0815fdf537436a2d8cc1c624596009aafe",
+      "scoped_sha256": "535f3bef4414713d518436aa9ccd3292296683386447a6a6187b5f7da7f53288"
     },
     "brief_status": "linked",
     "external_kit": {
@@ -892,7 +892,7 @@
       "sha256": "60ba7a9b6743f7acf101274361fa76409e382ae07cd2007ce07dea30f6b129f2",
       "version": "Blender 5.2.0 LTS"
     },
-    "source_sha256": "f9f49bab1d32e9a15a94917ba29da363fe7f11da821d828a5e7542444ce1426d"
+    "source_sha256": "73ca7e120165f1330ccbfa685c664ceb8346d558bed2aabad7e3ee712681a66d"
   },
   "source_check": {
     "status": "passed",
