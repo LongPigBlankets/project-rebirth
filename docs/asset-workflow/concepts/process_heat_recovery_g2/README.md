@@ -17,7 +17,7 @@ crown (the brief's first override, a flat fan discharging into the chamber's sid
 - Requests: 3 (1 generate with the G1 v4 concept as reference, 2 edits), no retries. Tokens 3,939 / 5,065 / 3,422.
 - Images and request records: ignored `.asset-image/concepts/process_heat_recovery_g2/`.
 
-**State:** modelled (owner: "Do G2"); build record below.
+**State:** installed 2026-09-23 ([module page](../../../modules/process_heat_recovery_g2.md)); build record below.
 
 ## Build, 2026-09-23
 
@@ -30,4 +30,4 @@ Builder `tools/blender/process_heat_recovery_builder.py` (`build_g2`), spec `pro
 | v2-v3 | Steelwork in a new family plate, `Local_SteelPlate`, at albedo 0.25 and then 0.175 | 0.25 passes strict legibility (0.40); the owner chose darker; 0.175 gives 0.37 |
 | v4-v6 | The concept's fan: upright Sirocco scroll on an east-west shaft, top discharge dropping onto the crown, motor behind a guarded coupling; plate at 0.10 ("darker metal") | 0.34: legibility report-only by the owner's choice, with the reason in the spec |
 | v7-v10 | Owner review of v5: a bigger scroll on an open steel table | The larger model diluted the port bands below their floor (0.75 % against 0.755 %) |
-| v11 | Heat-class orange on the three duct-mouth flanges, as v2 rims them, and on the stack's middle section (owner) | See the preview below |
+| v11-v12 | Heat-class orange on the three duct-mouth flanges, as v2 rims them, and on the stack's middle section (owner) | Candidate test 44,926 checks, ladder, contract and report-only legibility (0.36) pass; v12 (the spec's final waiver reason) promoted with `asset-promote --new` |

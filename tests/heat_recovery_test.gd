@@ -13,7 +13,7 @@ func expect(ok:bool,label:String) -> void:
 	if not ok: failures+=1; push_error(label)
 ## G2, the induced-draught heat main: same links and collars, twice the relay rate and buffer, the fan's coupling
 ## turning on its east-west shaft with the relay phase.
-func g2_rung(w) -> void:
+func g2_rung(w:WorldState) -> void:
 	var row:=Routes.row("process_heat_recovery_g2")
 	expect(str(row.get("ladder",""))==Recovery.LADDER and not row.get("switch_parts",{}).is_empty(),"G2 is a rung of the Recovery ladder with switch parts")
 	var g2:=w.place_building("process_heat_recovery_g2",Vector2i(60,50),0,true)

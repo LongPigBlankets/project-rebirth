@@ -50,7 +50,7 @@ Unlike the other generated prototypes this module has behaviour, in `scripts/hea
   red/green tile-drawing map mode of the design writes the same record when it is built.
 - **Relay.** Each simulation minute, after sources produce and before consumers draw, the module moves the heat its
   sources hold beyond what their own docked consumer needs into its transit buffer, losing 10 %: up to 6 heat per
-  8 hours into 12 units at G1 (the catalog row's `gameplay` block; G2 is briefed at 12 into 24). A Process Chamber
+  8 hours into 12 units at G1 (the catalog row's `gameplay` block; [G2](process_heat_recovery_g2.md) relays 12 into 24). A Process Chamber
   docked on any outlet, or a Burner's consumer, draws from that buffer exactly as from a Heat Source; Burners are
   sources like the Heat Source.
 - **Model.** The switch parts show exactly the connected tines (`module_switch_parts.gd`, applied by the world view

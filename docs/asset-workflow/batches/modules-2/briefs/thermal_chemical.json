@@ -131,6 +131,7 @@
         "Owner review of build v1 (2026-09-23): the fan stands upright on a stand as concept v2 has it (\"doesnt quite look like it has the ventilation tooling on the top that the concept had\"), and the steelwork became a plain steel plate (Local_SteelPlate) instead of weathered iron. Review of build v5: a bigger scroll on an open steel table; the heat-class orange then rims the three duct mouths as concept v2 has them (which keeps the port bands above their share of the larger model) and, at the owner's request, paints the stack's middle section. A light plate passed strict legibility; the owner chose darker (\"darker metal\"), which sits 0.05 above the grass at the strategy camera, so legibility is report-only for this rung, with that reason in the spec."
       ],
       "switch_parts": {"selector": "edge_manifold", "reason": "Each buried run the player connects in the module's own interface enables one collar slot; the game shows the tines, manifold runs and hub piece for exactly those slots (owner, 2026-09-23: not all pipes are in use until connected)", "slots": {"west": ["W1", "W2", "W3"], "east": ["E1", "E2", "E3"]}, "default": [], "preview": ["W1", "E1", "W2", "E2"]},
+      "installed": "2026-09-23: asset-promote --new (build v12); docs/modules/process_heat_recovery_g2.md",
       "gameplay": {"heat_relay_per_8h": 12, "heat_buffer": 24}
     },
     {
