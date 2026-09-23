@@ -27,8 +27,17 @@ const KNOWN_GAPS:={
 	"never_runnable":{
 		"improved_tools_iron":"needs Iron G3; nothing makes Iron G3 yet",
 		"iron_parts_g2":"needs Iron G3; nothing makes Iron G3 yet",
+		"burn_coke_g1":"owner 2026-09-23: Burners burn Coke, incl. Petroleum Needle Coke (Coke G3), ahead of the coker that makes it",
+		"burn_coal_gas_g1":"owner 2026-09-23: Burners burn Coal Gas ahead of a configured Retort and Condenser",
+		"burn_coke_g2":"owner 2026-09-23: Burners burn Coke, incl. Petroleum Needle Coke (Coke G3), ahead of the coker that makes it",
+		"burn_coal_gas_g2":"owner 2026-09-23: Burners burn Coal Gas ahead of a configured Retort and Condenser",
+		"burn_coke_g3":"owner 2026-09-23: Burners burn Coke, incl. Petroleum Needle Coke (Coke G3), ahead of the coker that makes it",
+		"burn_coal_gas_g3":"owner 2026-09-23: Burners burn Coal Gas ahead of a configured Retort and Condenser",
 	},
-	"unobtainable":{},
+	"unobtainable":{
+		"coke":"owner 2026-09-23: Burners burn Coke, incl. Petroleum Needle Coke (Coke G3), ahead of the coker that makes it",
+		"coal_gas":"owner 2026-09-23: Burners burn Coal Gas ahead of a configured Retort and Condenser",
+	},
 	"waste_without_sink":{
 		"waste_metal":"furnace recipes produce it; no sink recipe or dump yet",
 		# Waste goods from docs/design/goods-recipes-catalogue.md: in the goods table, no recipe makes or sinks them yet.

@@ -29,7 +29,7 @@ func _init() -> void:
 	for g in range(1,4):
 		var kind:="burner_g%d"%g
 		var allowed:Array=Definitions.BUILDING_TYPES[kind].allowed_recipes
-		expect(allowed==["burn_coal_g%d"%g,"burn_charcoal_g%d"%g] and float(Definitions.BUILDING_TYPES[kind].storage_capacity)==12,"%s burns Coal or Charcoal into a heat buffer"%kind)
+		expect(allowed==["burn_coal_g%d"%g,"burn_charcoal_g%d"%g,"burn_coke_g%d"%g,"burn_coal_gas_g%d"%g] and float(Definitions.BUILDING_TYPES[kind].storage_capacity)==12,"%s burns Coal, Charcoal, Coke and Coal Gas into a heat buffer"%kind)
 		var recipe:=Definitions.recipe_for(kind,"burn_coal_g%d"%g)
 		expect(float(recipe.produces[0].qty)==[1,2,4][g-1] and absf(float(recipe.consumes[0].qty)-[1.0,1.5,2.25][g-1])<.001,"%s follows the doubling ladder"%kind)
 	expect(Definitions.BUILDING_TYPES.burner_g4.allowed_recipes.is_empty(),"G4 waits for an oxygen supply")
@@ -67,13 +67,17 @@ func _init() -> void:
 			fan.inventory_buffers.car_engine=1
 			w.industry.dirty=true; ticks(w,2)
 			expect(DataSchema.number(fan.stats.get("airflow"))>0 and g2.status.begins_with("Firing Coal · 2 heat per 8 h"),"Engine-driven Ventilation blows; G2 fires at twice G1: "+g2.status+" / "+fan.status)
-	# The gas path, with a temporary recipe until the settlement makes gas: pipe-only fuel from the building docked on
-	# the fuel pipe. On G1, whose air inlet is on the far edge, so a docked supplier has room on the north edge.
-	Definitions.RECIPES["test_burn_coal_gas_g1"]={"id":"test_burn_coal_gas_g1","name":"Heat · Coal Gas","building_type":"burner_g1","consumes":[{"good":"coal_gas","qty":1.0,"min_grade":1}],"produces":[{"good":"heat","qty":1,"grade":1}],"duration":28800}
-	Definitions.BUILDING_TYPES.burner_g1.allowed_recipes.append("test_burn_coal_gas_g1")
+	# Petroleum Needle Coke is Coke G3: the coke recipe takes it from storage.
+	var coke_burner:=w.place_building("burner_g1",Vector2i(20,50),0,true)
+	if coke_burner!=null:
+		coke_burner.current_recipe="burn_coke_g1"; w.stock.erase("coal"); Inventory.add(w.stock,"coke",2,3)
+		w.industry.tick(w)
+		expect(coke_burner.status.begins_with("Firing Coke") and absf(Inventory.quantity(w.stock,"coke",3)-1.0)<.001,"G1 burns Petroleum Needle Coke (Coke G3): "+coke_burner.status)
+	# Coal Gas is pipe-only: it comes from the building docked on the fuel pipe. On G1 the air inlet is on the far edge,
+	# so a docked supplier has room on the north edge.
 	var gas_burner:=w.place_building("burner_g1",Vector2i(30,50),0,true)
 	if gas_burner!=null:
-		gas_burner.current_recipe="test_burn_coal_gas_g1"
+		gas_burner.current_recipe="burn_coal_gas_g1"
 		w.industry.dirty=true; w.industry.tick(w)
 		expect(gas_burner.status=="Needs Coal Gas through the fuel pipe","Pipe-only fuel gas needs a docked supplier: "+gas_burner.status)
 		var works=dock(w,"retort",gas_burner,"fuel_in")
@@ -82,7 +86,6 @@ func _init() -> void:
 			Inventory.add(works.inventory_buffers,"coal_gas",3,1)
 			w.industry.dirty=true; w.industry.tick(w)
 			expect(gas_burner.status.begins_with("Firing Coal Gas") and absf(Inventory.quantity(works.inventory_buffers,"coal_gas")-2.0)<.001,"The Burner draws its gas from the docked supplier: "+gas_burner.status)
-	Definitions.BUILDING_TYPES.burner_g1.allowed_recipes.erase("test_burn_coal_gas_g1"); Definitions.RECIPES.erase("test_burn_coal_gas_g1")
 	var g4:=w.place_building("burner_g4",Vector2i(60,20),0,true)
 	if g4!=null:
 		w.industry.dirty=true; w.industry.tick(w)

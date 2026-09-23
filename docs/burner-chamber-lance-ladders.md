@@ -42,10 +42,16 @@ make today and adds the rest with their producers:
 
 | Rung | Fuels now | Heat per 8 h (fuel per 8 h) | Air | Planned fuels |
 |---|---|---|---|---|
-| G1 | Coal, Charcoal from storage | 1 (1) | natural draught; the air inlet can stay open | Coke, Fuel Coal, Solid Biofuel |
-| G2 | as G1 | 2 (1.5) | forced draught: a Ventilation with airflow docked on the air inlet | adds Coal Gas, Fuel Gas, Methane through the fuel pipe |
+| G1 | Coal, Charcoal, Coke (incl. Petroleum Needle Coke, Coke G3) from storage; Coal Gas through the fuel pipe | 1 (1) | natural draught; the air inlet can stay open | Fuel Coal, Solid Biofuel |
+| G2 | as G1 | 2 (1.5) | forced draught: a Ventilation with airflow docked on the air inlet | adds Fuel Gas, Methane through the fuel pipe |
 | G3 | as G1 | 4 (2.25) | as G2 | as G2 |
 | G4 | none yet | 8 (3.375), planned | oxygen through the oxygen pipe | every fuel above, in oxygen; waits for an oxygen supply (cryogenic air separation) |
+
+Coke and Coal Gas were added on the owner's instruction (2026-09-23) ahead of anything that makes them: Coke comes from
+the coker (Needle Coke from vacuum residue), Coal Gas from a Retort and Condenser, neither configured yet, so both
+recipes sit in the known-gaps ratchet of `tests/catalog_validation_test.gd`. Coal Gas runs on G1-G3 although the
+design table starts gas at G2: G1's model is a gas burner (redesign r3), and it is the only rung where a docked gas
+supplier fits beside the air supply before pipes exist.
 
 Quantities follow the doubling ladder of `docs/asset-roadmap/02-grade-ladders.md` and are provisional. Burners need no
 workers. Heat fills a 12-unit buffer at the square east outlet; a docked Process Chamber draws from it as from a Heat
