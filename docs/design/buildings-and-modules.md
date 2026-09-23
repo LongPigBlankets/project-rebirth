@@ -211,6 +211,8 @@ Attachment submodules: Forge · Chemical Room · Tools Room · Electrical Room �
 | Loss | **10 % in every case**, whatever the number of sources or the length of the pipe |
 | One module per source | A source feeds **one** Recovery module, never several |
 | No chaining | A Recovery module is **never connected to another** Recovery module, by buried pipe or by port |
+
+*Implemented 2026-09-23 (`scripts/heat_recovery.gd`, `docs/modules/process_heat_recovery.md`): links, rules, the 90 % relay into a docked Process Chamber and the model's connected tines. The run is routed automatically as an orthogonal line of tiles until the tile-drawing map mode exists; it is stored as the same record that mode will write.*
 | Pipe colour | **Heat pipes are orange**, the heat class colour in `data/catalog/style_tokens.json` (`ed9753`), on the header, the branches, the buried pipes in the future underground map mode and the port pads. **Never red: red is reserved for mechanical transmission** |
 | Construction | Refractory-lined header and ducts: Brick or Refractory, Frame, Sheet, Insulation, Piping. No fuel, no workers, no recipe |
 

@@ -85,3 +85,12 @@ declared legibility exception for this module, or change its materials.
 Not in this build: the module interface that records which runs are connected and calls
 `module_switch_parts.gd` (the game places the module with nothing connected); working damper and bleeder-cap motion
 (named groups are rest geometry); promotion into the catalog.
+
+## Installed, 2026-09-23
+
+Owner: "module is fine, dont change the materials. Just wire the data model and the new module asset into the game.
+Then create the animations." Build v12 (animation contract: dampers open while heat is relayed, the bleeder cap
+flutters while relaying and lifts 35° when blocked; height limit 7.8 m for the open cap; legibility report-only by
+that approval) passed the ladder preview (candidate test 13,818 checks, ladder 6, contract 22, legibility reported)
+and was promoted with `asset-promote --new`: catalog entry, `assets/buildings/process_heat_recovery/`, and
+[the module page](../../../modules/process_heat_recovery.md), which describes the gameplay wiring.

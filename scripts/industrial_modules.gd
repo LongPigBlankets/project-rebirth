@@ -202,6 +202,9 @@ func tick(world) -> void:
 		b.stats.ventilation_airflow=DataSchema.number(vent.stats.get("airflow")) if vent!=null else 0.0
 	for b in world.prioritized_buildings():
 		if b.kind in ["heat_source","carbon_feeder"] and world.usable_building(b) and b.mode=="production": supply(world,b)
+	# Recovery modules relay spare source heat after sources produce and before consumers draw (loaded, not
+	# preloaded: heat_recovery.gd preloads this script).
+	load("res://scripts/heat_recovery.gd").tick(world,self)
 	for b in world.prioritized_buildings():
 		if b.kind=="process_chamber" and world.usable_building(b) and b.mode=="production": smelt(world,b)
 	# Casting and cooling choose the incoming grade automatically, not the inspector selection.
@@ -244,10 +247,12 @@ func supply(world,b) -> void:
 	DebugLog.write("INFO","production_batch",{"building":b.id,"kind":b.kind,"inputs":batch.inputs,"outputs":recipe.produces},world.elapsed)
 func smelt(world,b) -> void:
 	var heat=connected(world,b,"heat","heat_source")
+	# A Process Heat Recovery docked on the heat port supplies relayed heat from its transit buffer.
+	if heat==null and load("res://scripts/heat_recovery.gd").is_recovery(connected(world,b,"heat")): heat=connected(world,b,"heat")
 	var carbon=connected(world,b,"carbon","carbon_feeder")
 	var vent=connected(world,b,"air","rudimentary_ventilation")
 	var mould=connected(world,b,"molten","casting_mould")
-	if heat==null: b.status="Connect Heat Source to heat port"; return
+	if heat==null: b.status="Connect Heat Source or Process Heat Recovery to heat port"; return
 	if carbon==null: b.status="Connect Carbon Source to carbon port"; return
 	if vent==null: b.status="Connect Rudimentary Ventilation to air port"; return
 	if mould==null or connected(world,mould,"casting","cooling")==null: b.status="Connect Casting Mould and Cooling"; return

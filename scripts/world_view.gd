@@ -551,6 +551,12 @@ func update_people() -> void:
 				elif b.mode!="production" or not state.usable_building(b): phase_state="disabled"
 				var cycles:=DataSchema.number(b.stats.get("power_phase"))/TAU if str(pose.spec.animation.driver)=="power_phase" else float(b.batches)+state.recipe_progress(b)
 				pose.sync(fposmod(cycles,1.0),phase_state,cycles)
+		# Optional pieces follow state: a Recovery module shows the tines of the runs connected to it.
+		if building_nodes.has(b.id) and load("res://scripts/heat_recovery.gd").is_recovery(b):
+			var recovery=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
+			var enabled:Array=load("res://scripts/heat_recovery.gd").enabled_slots(b)
+			if recovery!=null and recovery.get_meta("switch_enabled",[])!=enabled:
+				preload("res://scripts/module_switch_parts.gd").apply(recovery,preload("res://scripts/module_routes.gd").row(b.kind),enabled)
 		if b.kind in preload("res://scripts/power_network.gd").KINDS and building_nodes.has(b.id):
 			var powered=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
 			if powered!=null: powered.sync_power(DataSchema.number(b.stats.get("power_phase")),b.stats.get("power_running")==true)

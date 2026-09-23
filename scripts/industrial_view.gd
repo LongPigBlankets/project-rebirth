@@ -104,6 +104,9 @@ static func controls(ui,b) -> void:
 	if b.kind in preload("res://scripts/retort_factory.gd").RETORTS:
 		ui._paragraph(ui.inspector,"%s · processing not configured yet. The east gas outlet is 45 cm above ground and joins a Condenser; rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
 		return
+	if load("res://scripts/heat_recovery.gd").is_recovery(b):
+		load("res://scripts/heat_recovery.gd").controls(ui,b)
+		return
 	if preload("res://scripts/module_routes.gd").prototype(b.kind):
 		ui._paragraph(ui.inspector,"%s · processing not configured yet. Ports: %s. Rotate with R when placing; matching ports flash green. It does not produce or consume goods until a recipe is defined. This building doesn't need workers. Construction needs two builders for 48 hours; cost and research are provisional."%[Definitions.BUILDINGS[b.kind].name,preload("res://scripts/module_routes.gd").port_summary(b.kind)])
 		return

@@ -53,6 +53,8 @@ func run() -> void:
 		expect(placed!=null,kind+": places on the map")
 		if placed!=null:
 			w.industry.rebuild(w); w.advance(60)
-			expect(str(placed.status).contains("not configured"),kind+": status says processing is not configured: "+str(placed.status))
+			# A Process Heat Recovery is configured behaviour (a connector with no recipe): it asks for sources instead.
+			if load("res://scripts/heat_recovery.gd").is_recovery(placed): expect(str(placed.status).begins_with("Connect up to six"),kind+": asks for heat sources: "+str(placed.status))
+			else: expect(str(placed.status).contains("not configured"),kind+": status says processing is not configured: "+str(placed.status))
 	print("GENERATED_MODULES_TEST: %d checks, %d failures (%d routed modules)"%[checks,failures,routed.size()])
 	quit(1 if failures else 0)
