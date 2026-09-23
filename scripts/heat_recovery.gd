@@ -14,7 +14,10 @@ const LADDER:="process_heat_recovery"
 const MAX_LINKS:=6
 const RANGE_M:=12.0
 const LOSS:=0.10
-const BUFFER:=12.0                          # transit heat held for docked consumers, as a Heat Source's buffer
+## Per rung, from the catalog row's "gameplay" block (doubling ladder, provisional): G1 relays up to 6 heat per 8 hours
+## into a 12-unit transit buffer, G2 12 into 24.
+const DEFAULT_RELAY_PER_8H:=6.0
+const DEFAULT_BUFFER:=12.0
 const PHASE_STEP:=TAU/4.0                   # bleeder-cap flutter: one cycle per four simulation minutes of relay
 ## Collar slots, innermost first, and the local north-edge tile column each one sits in (the model's -x is column 0).
 const SLOTS:=["W1","E1","W2","E2","W3","E3"]
@@ -148,6 +151,16 @@ static func source_alive(world,link) -> bool:
 	var source=world.get_building(int(link.source))
 	return source!=null and is_source(source)
 
+static func gameplay(b) -> Dictionary:
+	var value:Variant=Routes.row(b.kind).get("gameplay",{})
+	return value if value is Dictionary else {}
+
+static func relay_per_8h(b) -> float:
+	return float(gameplay(b).get("heat_relay_per_8h",DEFAULT_RELAY_PER_8H))
+
+static func buffer_size(b) -> float:
+	return float(gameplay(b).get("heat_buffer",DEFAULT_BUFFER))
+
 static func heat_held(b) -> float:
 	return Inventory.quantity(b.inventory_buffers,"heat")
 
@@ -192,12 +205,14 @@ static func tick(world,industry) -> void:
 		var relayed:=0.0
 		var active_sources:=0
 		if world.usable_building(b) and b.mode=="production":
+			# What may arrive this simulation minute: the rung's relay rate, and the room left in its buffer.
+			var allowance:=relay_per_8h(b)*Definitions.TICK/28800.0
 			for link in links(b):
 				var source=world.get_building(int(link.source))
 				if source==null or not world.usable_building(source) or source.mode!="production": continue
 				active_sources+=1
-				var room:=BUFFER-heat_held(b)
-				if room<=0: break
+				var room:=minf(buffer_size(b)-heat_held(b),allowance-relayed)
+				if room<=0: continue
 				var spare:=Inventory.quantity(source.inventory_buffers,"heat")-own_reserve(world,industry,source)
 				if spare>0: relayed+=draw(world,source,b,minf(spare,room/(1.0-LOSS)))
 		var held:=heat_held(b)
@@ -217,7 +232,7 @@ static func tick(world,industry) -> void:
 ## Inspector section: the links, and the sources in range that could be connected.
 static func controls(ui,b) -> void:
 	var world=ui.state
-	ui._paragraph(ui.inspector,"Gathers the heat nearby sources made and their own docked consumer did not take, and hands 90 % of it to modules docked on its west, south and east heat outlets. Up to six sources within 12 m, each through one buried run to a collar on the north edge. This building doesn't need workers.")
+	ui._paragraph(ui.inspector,"Gathers the heat nearby sources made and their own docked consumer did not take, and hands 90 %% of it to modules docked on its west, south and east heat outlets: up to %.0f heat per 8 hours into a %.0f-unit buffer. Up to six sources within 12 m, each through one buried run to a collar on the north edge. This building doesn't need workers."%[relay_per_8h(b),buffer_size(b)])
 	ui._label(ui.inspector,"BURIED RUNS  %d / %d"%[links(b).size(),MAX_LINKS],13,ui.GOLD)
 	for link in links(b):
 		var source=world.get_building(int(link.source))

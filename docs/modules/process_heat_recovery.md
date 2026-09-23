@@ -49,12 +49,14 @@ Unlike the other generated prototypes this module has behaviour, in `scripts/hea
   source, inner first, and the run is routed automatically as one orthogonal line of tiles clear of water. The
   red/green tile-drawing map mode of the design writes the same record when it is built.
 - **Relay.** Each simulation minute, after sources produce and before consumers draw, the module moves the heat its
-  sources hold beyond what their own docked consumer needs into a 12-unit transit buffer, losing 10 %. A Process
-  Chamber docked on any outlet draws from that buffer exactly as from a Heat Source.
+  sources hold beyond what their own docked consumer needs into its transit buffer, losing 10 %: up to 6 heat per
+  8 hours into 12 units at G1 (the catalog row's `gameplay` block; G2 is briefed at 12 into 24). A Process Chamber
+  docked on any outlet, or a Burner's consumer, draws from that buffer exactly as from a Heat Source; Burners are
+  sources like the Heat Source.
 - **Model.** The switch parts show exactly the connected tines (`module_switch_parts.gd`, applied by the world view
   when the links change). The dampers open while heat is relayed to a docked consumer (`active`); with heat gathered
   and nothing docked the bleeder cap lifts (`blocked`); otherwise both are shut (`idle`). `power_phase` advances only
   while relaying and drives the cap's flutter.
 
-Tests: `tests/heat_recovery_test.gd` (32 checks: rules, routing, relay, states, saving, model) and
+Tests: `tests/heat_recovery_test.gd` (33 checks: rules, routing, relay, states, saving, model) and
 `tests/heat_recovery_render_test.gd` (9 checks in the running game: session command, world view, inspector).

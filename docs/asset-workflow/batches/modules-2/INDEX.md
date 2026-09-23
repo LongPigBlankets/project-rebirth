@@ -104,6 +104,7 @@
 | Particulate Filter G3 · Bag house | particulate_filter | 3 | 4 | chemistry | 3×3 | 3 | 0 | 3 | 9 | [separation.md](briefs/separation.md) |
 | Particulate Filter G4 · Electrostatic precipitator | particulate_filter | 4 | 5 | chemistry | 3×3 | 3 | 0 | 3 | 9 | [separation.md](briefs/separation.md) |
 | Process Heat Recovery G1 · Buried-header heat connector | process_heat_recovery | 1 | 2 | metallurgy | 3×3 | 3 | 0 | 3 | 7 | [thermal_chemical.md](briefs/thermal_chemical.md) |
+| Process Heat Recovery G2 · Induced-draught heat main | process_heat_recovery | 2 | 3 | metallurgy | 3×3 | 3 | 0 | 3 | 7 | [thermal_chemical.md](briefs/thermal_chemical.md) |
 | Furnace G2 · Electric arc furnace | furnace | 2 | 4 | metallurgy | 5×5 | 8 | 0 | 8 | 13 | [thermal_chemical.md](briefs/thermal_chemical.md) |
 | Boiler G2 · Electric boiler | boiler | 2 | 4 | power | 3×2 | 3 | 0 | 3 | 10 | [thermal_chemical.md](briefs/thermal_chemical.md) |
 | Heat Battery G1 · Crushed-rock bin | heat_battery | 1 | 3 | power | 3×3 | 1 | 0 | 1 | 7 | [thermal_chemical.md](briefs/thermal_chemical.md) |

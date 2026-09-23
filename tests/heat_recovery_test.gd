@@ -45,10 +45,14 @@ func _init() -> void:
 	# Relay: 10 heat in the source arrives as 9 in the module, and the chamber sees it on its heat port.
 	Inventory.add(source.inventory_buffers,"heat",10,1)
 	w.industry.dirty=true; w.industry.tick(w)
-	expect(absf(Recovery.heat_held(recovery)-9.0)<.001 and Inventory.quantity(source.inventory_buffers,"heat")<.001,"Relay moves spare heat with 10 % loss")
+	# G1 relays up to 6 heat per 8 hours: 0.0125 arrives in one simulation minute, 0.0139 leaves the source.
+	var minute:=6.0*Definitions.TICK/28800.0
+	expect(absf(Recovery.heat_held(recovery)-minute)<.0001 and absf(Inventory.quantity(source.inventory_buffers,"heat")-(10.0-minute/0.9))<.0001,"Relay moves spare heat at the rung's rate with 10 % loss")
+	for i in range(719): w.industry.tick(w)
+	expect(absf(Recovery.heat_held(recovery)-9.0)<.01 and Inventory.quantity(source.inventory_buffers,"heat")<.01,"Over 12 hours the whole 10 arrives as 9 (%.3f held)"%Recovery.heat_held(recovery))
 	expect(recovery.stats.get("phase_state")=="active","Docked consumer with relayed heat: dampers open (active)")
 	expect(DataSchema.number(recovery.stats.get("power_phase"))>0,"Relay advances the animation phase")
-	expect(absf(Inventory.quantity(w.Industry.input_pool(w,chamber),"heat")-9.0)<.001,"Process Chamber draws relayed heat through its heat port")
+	expect(absf(Inventory.quantity(w.Industry.input_pool(w,chamber),"heat")-Recovery.heat_held(recovery))<.001 and Recovery.heat_held(recovery)>8.9,"Process Chamber draws relayed heat through its heat port")
 	expect(not chamber.status.begins_with("Connect Heat Source"),"Chamber accepts the Recovery module as its heat supplier: "+chamber.status)
 	# Saved with the building.
 	var restored:=BuildingData.from_dict(JSON.parse_string(JSON.stringify(recovery.to_dict())))

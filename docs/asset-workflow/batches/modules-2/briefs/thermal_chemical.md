@@ -60,6 +60,61 @@ process_heat_recovery · G1 · TL2 · metallurgy · module · footprint 3×3, up
 - Owner review of build v9, 2026-09-23: the inlet must be configurable, showing only the runs the player has connected, in every permutation, and at TL1-2 / G1 the pipework is weathered metal, not orange. Applied from build v10 as switch parts: 24 pieces covering all 64 combinations of six slots. This supersedes DECISIONS.md section 1's orange header and branches for this rung; the outlet port bands keep the heat colour.
 - Owner, 2026-09-23: 'module is fine, dont change the materials' - the strict legibility ground-contrast rule is waived for this module with that reason (as the Burner family's legibility is report-only). Height limit raised from 7.4 to 7.8 m so the bleeder cap can open 35 degrees; the stack itself still tops out at 7.4 m.
 
+## Process Heat Recovery G2 · Induced-draught heat main (`process_heat_recovery_g2`)
+
+process_heat_recovery · G2 · TL3 · metallurgy · module · footprint 3×3, up to 9.5 m
+
+**Role.** The same connector as G1 - up to six sources within 12 m, each through one buried run, 90 % of their spare heat handed to up to three modules docked on its east, south and west outlets - but an electric induced-draught fan pulls the buried runs, so it relays twice as much heat into a buffer twice as large. It drops into a G1's place: same footprint, outlets and collars.
+
+**Real machine.** The induced-draught flue plant of an electrified works, about 1900-1930: a riveted steel mixing chamber lined with firebrick, a centrifugal induced-draught fan of the Sirocco type (Davidson, 1898) direct-coupled to an electric motor, 85 % magnesia lagging on the steel mains, motorised butterfly dampers, and a recording pyrometer of the Callendar type (1897) in a cast-iron starter cabinet. References: Babcock & Wilcox, 'Steam: Its Generation and Use', mechanical draft chapter; W. Trinks, 'Industrial Furnaces' (1923), waste-heat and draft; Hutte, 'Des Ingenieurs Taschenbuch', fans.
+
+**Why it is better than the rung below.** Loss stays 10 % in every case (owner): the fan does not save heat, it moves more of it. With the runs pulled by the fan instead of drawing on their own, the rung relays up to 12 heat per 8 hours against G1's 6, into a 24-unit transit buffer against 12, so one module can carry a bank of higher-rung Burners. Magnesia lagging on steel replaces fireclay-lined iron and brick, which is lighter and quicker to build; the chamber's thinner lining is why it needs the fan's steady draught rather than the brick mass G1 relies on. Numbers are provisional.
+
+**Hero.** The mixing chamber and its fan: a riveted steel cylinder 2.3 m across rising to 3.3 m under a conical crown to 4.2 m, its upper metre and crown in the metallurgy blue, with the induced-draught fan perched on a steel platform above the manifold on its north side and discharging straight into its shoulder. Taller and harder-edged than G1's brick drum, and the fan's scroll is the new silhouette.
+
+**Tall element.** A guyed steel bleeder stack in the south-east corner: 0.8 m riveted steel on a cast base, rising to 9.0 m with a counterweighted flap at the head and three guy wires to anchors on the pad, fed through the same underground flue as G1. Thin and tall where G1's is square brick.
+
+| Port | Tile | Edge | Kind | Class | Height | Carries |
+|---|---|---|---|---|---|---|
+| `heat_w` | [0, 1] | west | out | heat | 1.05 m | ['heat'] |
+| `heat_s` | [1, 2] | south | out | heat | 1.05 m | ['heat'] |
+| `heat_e` | [2, 1] | east | out | heat | 1.05 m | ['heat'] |
+
+| Component | Function | Form | Materials | Place |
+|---|---|---|---|---|
+| Foundation raft and flue cover | carries the chamber, the fan platform, the ducts and the stack, and marks the underground stack flue | concrete slab 5.8 x 5.8 x 0.3 m with one flush cast-iron cover over the stack flue between the south duct and the stack, and three cast guy anchors for the stack | concrete, iron | whole footprint less a 0.1 m margin, top at 0.3 m |
+| Mixing chamber | the hero: brings the relayed streams to one temperature before they are split three ways | riveted steel cylinder 2.3 m outside diameter, 0.3-3.3 m, lined with 0.25 m of firebrick, with riveted seam bands, a conical steel crown to 4.2 m with a vent collar, a bolted manhole low on the north-west flank, a brass thermocouple pocket in the crown, and the three duct throats and the fan's discharge let into its flank; the upper metre of the shell and the crown are painted metallurgy blue, the rest plain dark iron | iron, blue, refractory, brass | pad centre; shell 0.3-3.3 m, crown to 4.2 m |
+| Induced-draught fan and motor | pulls the buried runs through the manifold and pushes the gas into the chamber: the reason this rung carries twice G1's heat | centrifugal fan with a riveted steel volute 1.4 m across and 0.5 m wide on a north-south axis at 2.9 m, painted metallurgy blue, direct-coupled to an electric motor 0.5 m across and 0.8 m long through a guarded coupling; on a steel platform 2.2 x 1.2 m at 2.1 m on four steel legs that stand between the tines; a lagged riser 0.5 m across rises from the manifold's centre to the volute eye, and a square duct 0.6 m leaves the volute due south into the chamber's north shoulder at 3.0 m | iron, blue, Lagging | north of the chamber over the manifold hub: platform x -1.1 to 1.1, 1.25-2.55 m north of centre; legs at 1.05 m either side of centre; motor on the north end of the platform |
+| Inlet manifold and tines | the ground-port side, as G1: the rake of buried runs, only the connected ones shown | G1's rake in lagged steel: 0.40 m tines and a 0.56 m manifold under 50 mm of grey magnesia lagging held by dark iron bands, the tines rising from round brick collars at the very north edge and turning in toward the manifold, the outermost connected tines forming its ends, and the centre joining the fan riser (a tee when both sides are connected, an elbow toward the only connected side, a blind flange on the riser when nothing is). Switch parts, selector edge_manifold, all 64 combinations; each manifold run on its own cast-iron pipe stool | iron, Lagging, brick | collars 2.55 m north of the pad centre at 0.65, 1.45 and 2.25 m either side of centre; manifold axis 1.85 m north of centre at 1.35 m |
+| Outlet ducts and motorised dampers | the three heat ports and their shut-offs, now worked by motors | three steel ducts from the chamber flank to the edge tiles, square in section, 1.54 m outside with a 0.18 m firebrick lining, ending in the Burner G2's outlet: a square steel flange 1.74 m flush with the edge around the 1.10 m heat throat at 1.05 m with a glowing hot face; in each duct a flanged damper section 0.6 m from the chamber holding a butterfly blade on a horizontal shaft, turned by an electric actuator in a grey cast box on the duct top with an open-shut pointer; steel stools under each duct | iron, refractory, port_band, cabinet_grey, ember | west, south and east centre tiles, 0.28-1.82 m; actuators on the duct tops at 1.9 m |
+| Bleeder stack | vents what no outlet takes | riveted steel stack 0.8 m across on a cast base 1.1 m square, to 9.0 m, with a butterfly flue damper collar at 1.5 m, soot at the head, a counterweighted hinged flap on the head, and three guy wires to cast anchors on the pad; fed through the underground brick flue from the chamber base, due south then one right angle east, as G1 | iron, dark | south-east corner, centred 2.0 m east and 2.0 m south of the pad centre, 0.3-9.0 m |
+| Starter and recording cabinet | the fan's motor starter and the one instrument an operator reads, now recording | cast-iron cabinet 0.9 x 1.6 x 0.4 m on a plinth facing south: a motor starter with a brass-handled lever, a brass-bezelled ammeter, and a recording pyrometer drum behind a hinged door; black cables on cleats run from it along the west duct to the fan motor and to the three damper actuators, and a buried supply cable enters its base (no visible electricity port) | cabinet_grey, cable_black, brass, iron | south-west corner between the west and south ducts, 1.9 m west and 1.9 m south of the pad centre |
+
+**Paths.**
+- Ground inlet, as G1 (DECISIONS.md sections 1 and 14): buried runs drawn or routed in the module's own interface come up through the brick ground collars -> tines -> lagged manifold -> fan riser -> Induced-draught fan -> square discharge -> Mixing chamber. The model shows exactly the connected tines (switch_parts, edge_manifold).
+- Mixing chamber -> west duct and motorised damper -> heat_w (west centre tile, 1.05 m, 1.10 m square heat throat).
+- Mixing chamber -> south duct and motorised damper -> heat_s (south centre tile, 1.05 m).
+- Mixing chamber -> east duct and motorised damper -> heat_e (east centre tile, 1.05 m).
+- What no outlet asks for: Mixing chamber -> underground brick flue -> Bleeder stack -> vented to air.
+- Electric: buried supply cable -> starter cabinet -> fan motor and the three damper actuators, on cleats; no visible electricity port (DECISIONS.md section 5).
+
+**Paint.** painted: the chamber's upper metre and its conical crown, and the fan volute, in the metallurgy blue - about 10 % of what the cameras see, all of it above 2.3 m; plain: lagging stays magnesia grey, the ducts, stools, platform, stack and raft dark iron, concrete and brick; the heat throats carry the heat-class band
+
+**Accents.** cable_black: the cables on cleats from the starter cabinet to the fan motor and the damper actuators - the TL3 cue; cabinet_grey: the starter cabinet and the three damper actuator boxes; brass: the starter lever handle, the ammeter and pyrometer bezels, and the crown thermocouple pocket
+
+**Moves.** FanImpeller (the impeller, shaft and coupling turn continuously while the fan runs: fast while relaying, slowly when blocked, still when idle); DamperW (the butterfly blade turns 90 degrees open while the module relays heat to a docked consumer, and shut otherwise, with the actuator pointer); DamperS (as the west damper); DamperE (as the west damper); BleederCap (the counterweighted flap lifts when heat is gathered with nothing docked to take it)
+
+**States.** idle: fan still, dampers shut, flap down; running: fan turning, dampers open with their pointers at open, the throats glowing, and the tines of the connected runs rising from their collars; blocked: fan turning slowly, dampers shut, the flap lifted with a shimmer over the stack head
+
+**Differs from the rung below.** hero scale and silhouette: a riveted steel chamber with a conical crown to 4.2 m and a fan scroll above the manifold, against G1's brick drum and dome to 3.5 m, and a guyed steel stack to 9.0 m against a square brick stack; material era: steel, firebrick lining and magnesia lagging with motorised dampers, against brick, fireclay and weathered iron with hand winches; accents: TL3 cable black, grey starter and actuator boxes and a recording pyrometer, against G1's brass board and winch plates; and it relays twice the heat (12 per 8 h into 24, against 6 into 12)
+
+**Capital components.** motor, compressor, frame, sheet, piping, insulation, wire
+
+**Open questions.**
+- Provisional numbers: G1 relays up to 6 heat per 8 hours into a 12-unit buffer and G2 up to 12 into 24 (doubling ladder). G1 had no cap before this rung; the cap is set on G1's catalog row with this brief.
+- The fan motor would draw power, but briefs add no electricity port (DECISIONS.md section 5); until the owner rules on the electricity model the fan runs without drawing power. Confirm.
+- Concept pass pending: a Sunburst concept for G2 needs an agreed request budget before it runs.
+
 ## Furnace G2 · Electric arc furnace (`furnace_g2`)
 
 furnace · G2 · TL4 · metallurgy · module · footprint 5×5, up to 12.0 m

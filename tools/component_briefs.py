@@ -390,8 +390,9 @@ def main(argv):
         if brief.get("id") in ids:
             problems.append("duplicate id")
         ids.add(brief.get("id"))
-        if brief.get("id") in ctx["installed_contracts"] or brief.get("id") in ctx["installed_without_ports"]:
-            problems.append("id already exists in the game catalog")
+        # A brief is written before its module exists; once promoted it stays the authority and says so ("installed").
+        if (brief.get("id") in ctx["installed_contracts"] or brief.get("id") in ctx["installed_without_ports"]) and not brief.get("installed"):
+            problems.append("id already exists in the game catalog (mark the brief \"installed\" once it is promoted)")
         problems += oversize(brief) if "components" in brief and "footprint" in brief else []
         for problem in problems:
             total += 1

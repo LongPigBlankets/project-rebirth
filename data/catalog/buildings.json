@@ -1504,6 +1504,7 @@
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
+    "gameplay": {"heat_relay_per_8h": 6, "heat_buffer": 12},
     "allowed_recipes": [],
     "construction_cost": {
       "steel": 10,
