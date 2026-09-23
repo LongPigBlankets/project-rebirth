@@ -267,6 +267,280 @@
     "heat_relay_per_8h": 6,
     "heat_buffer": 12
    }
+  },
+  {
+   "id": "process_heat_recovery_g2",
+   "name": "Process Heat Recovery G2 · Induced-draught heat main",
+   "ladder": "process_heat_recovery",
+   "grade": 2,
+   "tech_level": 3,
+   "industry": "metallurgy",
+   "kind": "module",
+   "footprint": [
+    3,
+    3
+   ],
+   "height_max": 9.5,
+   "ports": [
+    {
+     "id": "heat_w",
+     "offset": [
+      0,
+      1
+     ],
+     "direction": "west",
+     "kind": "out",
+     "transport_class": "heat",
+     "height": 1.05,
+     "carries": [
+      "heat"
+     ]
+    },
+    {
+     "id": "heat_s",
+     "offset": [
+      1,
+      2
+     ],
+     "direction": "south",
+     "kind": "out",
+     "transport_class": "heat",
+     "height": 1.05,
+     "carries": [
+      "heat"
+     ]
+    },
+    {
+     "id": "heat_e",
+     "offset": [
+      2,
+      1
+     ],
+     "direction": "east",
+     "kind": "out",
+     "transport_class": "heat",
+     "height": 1.05,
+     "carries": [
+      "heat"
+     ]
+    }
+   ],
+   "budget": {
+    "near": 24000,
+    "medium": 12000,
+    "far": 6000,
+    "surfaces": 32
+   },
+   "budget_reason": "switch parts are separate nodes, and each lagged piece carries lagging and iron, so the worst connection state draws more surfaces than one joined model",
+   "moving_groups": [
+    "FanImpeller",
+    "OutletDampers",
+    "BleederCap"
+   ],
+   "motion": "animated",
+   "animation": {
+    "driver": "power_phase",
+    "keys": [
+     {
+      "phase": 0.0,
+      "groups": {
+       "BleederCap": {
+        "rot_deg": [
+         0,
+         0,
+         0
+        ]
+       }
+      }
+     },
+     {
+      "phase": 0.5,
+      "groups": {
+       "BleederCap": {
+        "rot_deg": [
+         -4,
+         0,
+         0
+        ]
+       }
+      }
+     },
+     {
+      "phase": 1.0,
+      "groups": {
+       "BleederCap": {
+        "rot_deg": [
+         0,
+         0,
+         0
+        ]
+       }
+      }
+     }
+    ],
+    "loops": [
+     {
+      "group": "FanImpeller",
+      "rotation_deg": [
+       0,
+       360,
+       0
+      ]
+     }
+    ],
+    "states": {
+     "active": {
+      "OutletDampers": {
+       "pos": [
+        0,
+        1.15,
+        0
+       ]
+      }
+     },
+     "idle": {
+      "OutletDampers": {
+       "pos": [
+        0,
+        0,
+        0
+       ]
+      },
+      "BleederCap": {
+       "rot_deg": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "blocked": {
+      "OutletDampers": {
+       "pos": [
+        0,
+        0,
+        0
+       ]
+      },
+      "BleederCap": {
+       "rot_deg": [
+        -25,
+        0,
+        0
+       ]
+      }
+     },
+     "disabled": {
+      "OutletDampers": {
+       "pos": [
+        0,
+        0,
+        0
+       ]
+      },
+      "BleederCap": {
+       "rot_deg": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "construction": {
+      "OutletDampers": {
+       "pos": [
+        0,
+        0,
+        0
+       ]
+      },
+      "BleederCap": {
+       "rot_deg": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "clearance_waiver": "The damper gates run in slots through the duct tops and between their guides, the fan's rotating cap and coupling sit on its shaft, and the bleeder flap turns on a hinge pin seated in its brackets: all touch static geometry by design. All-LOD bounds are swept in every state."
+   },
+   "hero": {
+    "objects": [
+     "Hero_"
+    ],
+    "growth_axis": "max"
+   },
+   "accent_objects": [
+    "Accent_01_",
+    "Accent_02_",
+    "Accent_03_"
+   ],
+   "accent_brief_map": {
+    "Accent_01_": "cable_black: the cables on cleats from the starter cabinet to the fan motor and the damper actuators - the TL3 cue",
+    "Accent_02_": "cabinet_grey: the starter cabinet and the three damper actuator boxes",
+    "Accent_03_": "brass: the starter lever handle, the ammeter and pyrometer bezels, and the crown thermocouple pocket"
+   },
+   "enclosable": false,
+   "tall_elements": [
+    {
+     "name": "Bleeder stack",
+     "x": 2.0,
+     "z": 2.0,
+     "radius": 0.55,
+     "height": 8.8
+    }
+   ],
+   "lineup": [
+    {
+     "kind": "process_heat_recovery",
+     "offset": [
+      -4,
+      0
+     ],
+     "turns": 0
+    },
+    {
+     "kind": "burner_g2",
+     "offset": [
+      0,
+      -4
+     ],
+     "turns": 0
+    }
+   ],
+   "runtime_budget": {
+    "visible_draw_call_delta": 128
+   },
+   "switch_parts": {
+    "selector": "edge_manifold",
+    "reason": "Each buried run the player connects in the module's own interface enables one collar slot; the game shows the tines, manifold runs and hub piece for exactly those slots (owner, 2026-09-23: not all pipes are in use until connected)",
+    "slots": {
+     "west": [
+      "W1",
+      "W2",
+      "W3"
+     ],
+     "east": [
+      "E1",
+      "E2",
+      "E3"
+     ]
+    },
+    "default": [],
+    "preview": [
+     "W1",
+     "E1",
+     "W2",
+     "E2"
+    ]
+   },
+   "gameplay": {
+    "heat_relay_per_8h": 12,
+    "heat_buffer": 24
+   },
+   "ladder_note": "Process Heat Recovery G2: induced-draught fan, steel chamber, lagged rake, motorised gates, guyed steel stack",
+   "notes": "Brief process_heat_recovery_g2 in thermal_chemical.json; concept v2 of record (docs/asset-workflow/concepts/process_heat_recovery_g2/), with the build notes in the brief's open questions. The fan runs unpowered for now (owner)."
   }
  ]
 }

@@ -449,7 +449,7 @@ FAR_OMIT = ('Damper_chain', 'Damper_winch_chain', 'Damper_lifting_eye', 'Heat_ch
             'Branch_sleeve_collar', 'Damper_winch_foot', 'Pyrometer_post_foot')
 
 
-def build(b):
+def build_g1(b):
     raft(b)
     plenum(b)
     nozzle(b)
@@ -470,6 +470,275 @@ def build(b):
     for ob in list(b.col.objects):
         if omit and ob.name.startswith(tuple(omit)):
             bpy.data.objects.remove(ob, do_unlink=True)
+
+
+# ================================================================= G2 (TL3): induced-draught heat main
+# Brief process_heat_recovery_g2; concept v2 of record (docs/asset-workflow/concepts/process_heat_recovery_g2/) with the
+# build notes in the brief. Same contract and six collar slots as G1; the rake is lagged steel, the fan is
+# vertical-shaft on a platform over the manifold hub, the ducts end in the Burner G2's flanged steel outlet.
+LAG = paint('Lagging')
+G2 = {'slots': (.75, 1.50, 2.25), 'cells': (.33, 1.08, 1.83), 'hz': -1.85, 'hy': 1.35, 'hr': .33, 'tr': .25,
+      'r_up': .30, 'r_in': .30, 'r_hub': .33, 'cz': -2.55, 'c_in': .27, 'c_out': .33, 'c_top': .60, 'riser_r': .28,
+      'deck': 2.12, 'chamber_r': 1.15, 'shell': 3.30, 'cone': 4.10, 'half': .55, 'wall': .22, 'gate_d': 1.75,
+      'stack': (2.0, 2.0), 'stack_r': .40, 'stack_top': 8.80}
+
+
+def revolve_y(b, name, cx, cz, profile, material, n=None):
+    """Surface of revolution about a vertical axis: profile is [(y, r), ...] bottom to top."""
+    n = n or lod_pick(b, 32, 20, 12)
+    pts = [(cx + r * math.cos(i * math.tau / n), y, cz + r * math.sin(i * math.tau / n)) for y, r in profile for i in range(n)]
+    faces = [tuple(range(n - 1, -1, -1)), tuple((len(profile) - 1) * n + i for i in range(n))]
+    faces += [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i)
+              for j in range(len(profile) - 1) for i in range(n)]
+    return surface(b, name, pts, faces, material, True)
+
+
+def spiral_scroll(b, name, cx, cz, y0, y1, r0, r1, material):
+    """A fan's spiral scroll lying flat: radius grows from r0 to r1 over one turn, ending at the east side heading
+    due south, where the outlet continues. Closed top and bottom as fans from the shaft."""
+    n = lod_pick(b, 28, 16, 10)
+    outline = [(cx + (r0 + (r1 - r0) * k / n) * math.cos(k / n * math.tau), cz + (r0 + (r1 - r0) * k / n) * math.sin(k / n * math.tau))
+               for k in range(n + 1)]
+    pts = [(cx, y0, cz), (cx, y1, cz)] + [(x, y, z) for x, z in outline for y in (y0, y1)]
+    faces = []
+    for k in range(n + 1):
+        a0, a1 = 2 + 2 * k, 2 + 2 * ((k + 1) % (n + 1))
+        faces += [(0, a1, a0), (1, a0 + 1, a1 + 1), (a0, a1, a1 + 1, a0 + 1)]
+    return surface(b, name, pts, faces, material)
+
+
+def g2_raft(b):
+    box(b, 'Foundation_raft', (0, RAFT_TOP / 2, 0), (5.8, RAFT_TOP, 5.8), concrete, .03)
+    box(b, 'Flue_cover', (1.15, RAFT_TOP + .008, 2.0), (.50, .016, .50), iron, .004)
+    for x, z in ((2.75, 2.75), (2.75, 1.05), (1.05, 2.75)):
+        box(b, 'Guy_anchor', (x, RAFT_TOP + .06, z), (.16, .12, .16), iron, .01)
+
+
+def g2_chamber(b):
+    n = lod_pick(b, 32, 20, 12); r = G2['chamber_r']
+    annulus(b, 'Hero_Chamber_base_ring', (0, .35, 0), 'y', r - .02, r + .10, .10, iron, n=n)
+    b.cyl('Hero_Chamber_shell', (0, (.30 + 2.30) / 2, 0), r, 2.0, iron, n=n)
+    b.cyl('Hero_Chamber_paint', (0, (2.30 + G2['shell']) / 2, 0), r, G2['shell'] - 2.30, blue, n=n)
+    revolve_y(b, 'Hero_Chamber_cone', 0, 0, [(G2['shell'], r + .02), (G2['cone'], .30)], blue, n)
+    b.cyl('Hero_Chamber_vent_collar', (0, G2['cone'] + .06, 0), .30, .12, iron, n=lod_pick(b, 16, 10, 6))
+    for y in (2.05, 3.27):
+        banded(b, 'Hero_Chamber_seam', (0, y, 0), 'y', r + .012, .07, 16)
+    b.cyl('Accent_03_Crown_pocket', (.22, 4.00, 0), .04, .16, brass, n=8)
+    # Bolted manhole low on the north-west flank, square to the shell.
+    x = -.55; z = -math.sqrt(r * r - x * x); normal = Vector((x, 0, z)).normalized(); tangent = Vector((-normal.z, 0, normal.x))
+    obox(b, 'Chamber_manhole', tuple(Vector((x, .80, z)) + normal * .03), tangent, (0, 1, 0), (.50, .55, .06), iron)
+
+
+def g2_duct(b, dirn, port_id):
+    """Steel duct from the chamber to the edge in the Burner G2's outlet language: steel skin, firebrick lining,
+    bolted square flange flush with the edge, glowing hot face; a gate frame and actuator over the damper section."""
+    port_fitting(b, port_id, own_body=True)
+    half, wall = G2['half'], G2['wall']; ho = half + wall; hi = ho - .045; hf = ho + .10
+    d0, df, de = .90, 2.92, 2.998
+    for s in (-1, 1):
+        dbox(b, 'Heat_duct_skin', dirn, d0, df, -ho, ho, H + s * hi, H + s * ho, iron)
+        dbox(b, 'Heat_duct_skin', dirn, d0, df, s * hi, s * ho, H - hi, H + hi, iron)
+        dbox(b, 'Heat_duct_lining', dirn, d0, de, -hi, hi, H + s * half, H + s * hi, brick)
+        dbox(b, 'Heat_duct_lining', dirn, d0, de, s * half, s * hi, H - half, H + half, brick)
+        dbox(b, 'Heat_outlet_flange', dirn, df, de, -hf, hf, H + s * hi, H + s * hf, iron)
+        dbox(b, 'Heat_outlet_flange', dirn, df, de, s * hi, s * hf, H - hi, H + hi, iron)
+    dbox(b, 'Heat_outlet_glow', dirn, 2.76, 2.80, -half, half, H - half, H + half, ember)
+    if not far(b):
+        for dj in ((2.52, 2.62) if near(b) else (2.57,)):
+            dbox(b, 'Duct_expansion_joint', dirn, dj - .025, dj + .025, -(ho + .04), ho + .04, H + ho, H + ho + .04, iron)
+            for s in (-1, 1):
+                dbox(b, 'Duct_expansion_joint', dirn, dj - .025, dj + .025, s * ho, s * (ho + .04), H - ho, H + ho, iron)
+    # Damper section: two flange rings, a gate frame over the duct top and the grey actuator on its crosshead.
+    d = G2['gate_d']
+    for dd in (d - .14, d + .14):
+        dbox(b, 'Damper_section_flange', dirn, dd - .025, dd + .025, -(ho + .05), ho + .05, H + ho, H + ho + .05, iron)
+        for s in (-1, 1):
+            dbox(b, 'Damper_section_flange', dirn, dd - .025, dd + .025, s * ho, s * (ho + .05), H - ho, H + ho, iron)
+    for s in (-1, 1):
+        dbox(b, 'Gate_guide', dirn, d - .05, d + .05, s * .60, s * .68, H + ho, 3.12, iron)
+    dbox(b, 'Gate_crosshead', dirn, d - .07, d + .07, -.72, .72, 3.12, 3.20, iron)
+    dbox(b, 'Accent_02_Gate_actuator', dirn, d - .15, d + .15, -.175, .175, 3.20, 3.50, cabinet_grey)
+    if not far(b):
+        dbox(b, 'Gate_pointer_quadrant', dirn, d + .15, d + .16, .05, .20, 3.24, 3.44, iron)
+
+    def gate():
+        dbox(b, 'Gate_plate', dirn, d - .025, d + .025, -.60, .60, .45, 1.66, iron)
+        dbox(b, 'Gate_head', dirn, d - .05, d + .05, -.64, .64, H + ho + .02, H + ho + .12, iron)
+        dbox(b, 'Gate_rod', dirn, d - .02, d + .02, -.02, .02, H + ho + .12, 2.95, iron)
+    return gate
+
+
+def g2_fan(b):
+    """Vertical-shaft induced-draught fan on a platform over the manifold hub: lagged riser into the eye underneath,
+    spiral scroll, outlet due south into the chamber, motor standing on the scroll."""
+    hz, deck = G2['hz'], G2['deck']
+    box(b, 'Fan_platform_deck', (0, deck - .03, hz + .02), (2.40, .06, 1.10), iron, .008)
+    for x in (-1.12, -.60, .60, 1.12):
+        box(b, 'Fan_platform_leg', (x, (RAFT_TOP + deck - .06) / 2, -1.42), (.08, deck - .06 - RAFT_TOP, .08), iron, .004)
+        box(b, 'Fan_platform_foot', (x, RAFT_TOP + .02, -1.42), (.20, .04, .20), iron, .004)
+    if not far(b):
+        box(b, 'Fan_platform_rail', (0, deck + .04, hz - .52), (2.40, .05, .05), iron, .004)
+    b.cyl('Fan_riser', (0, (1.95 + deck) / 2, hz), G2['riser_r'], deck - 1.95, LAG, n=lod_pick(b, 16, 10, 6))
+    flange(b, 'Fan_riser_flange', (0, 1.96, hz), 'y', G2['riser_r'] + .06, .03, 8, iron)
+    spiral_scroll(b, 'Hero_Fan_scroll', 0, hz, deck, deck + .50, .45, .75, blue)
+    # Tangential outlet due south from the scroll's east side into the chamber's north shoulder.
+    xo = .60; zc = -math.sqrt(G2['chamber_r'] ** 2 - xo ** 2) + .05
+    box(b, 'Hero_Fan_outlet', (xo, deck + .25, (hz + zc) / 2), (.30, .50, zc - hz), blue, .01)
+    flange(b, 'Fan_outlet_flange', (xo, deck + .25, zc - .06), 'z', .30, .04, 0, iron)
+    b.cyl('Hero_Fan_motor', (0, deck + .50 + .31, hz), .25, .62, iron, n=lod_pick(b, 20, 12, 8))
+    if not far(b):
+        for y in (deck + .70, deck + .86, deck + 1.02):
+            annulus(b, 'Fan_motor_fin', (0, y, hz), 'y', .25, .28, .03, iron, n=lod_pick(b, 20, 12, 8))
+        box(b, 'Accent_02_Motor_terminal_box', (.30, deck + .80, hz), (.12, .18, .16), cabinet_grey, .006)
+
+    def impeller():
+        b.cyl('Fan_motor_cowl', (0, deck + 1.16, hz), .22, .08, iron, n=lod_pick(b, 16, 10, 6))
+        if not far(b):
+            for k in range(6):
+                t = k * math.tau / 6
+                obox(b, 'Fan_cowl_rib', (.13 * math.cos(t), deck + 1.22, hz + .13 * math.sin(t)), (math.cos(t), 0, math.sin(t)), (0, 1, 0), (.16, .04, .03), iron)
+    moving(b, 'FanImpeller', (0, deck + 1.16, hz), impeller)
+
+
+def g2_tine(b, x, end):
+    s = 1 if x > 0 else -1; steps = lod_pick(b, 6, 3, 2); hz, hy = G2['hz'], G2['hy']; ru, ri = G2['r_up'], G2['r_in']
+    pts = [(x, G2['c_top'] - .15, G2['cz'])] + arc((x, hy - ru, G2['cz'] + ru), (0, 0, -1), (0, 1, 0), ru, steps)
+    if not end:
+        return pts + [(x, hy, hz)]
+    pts += arc((x - s * ri, hy, hz - ri), (s, 0, 0), (0, 0, 1), ri, steps)
+    return pts + [(x - s * .32, hy, hz)]
+
+
+def g2_hub(b):
+    hz, hy, b0, rr = G2['hz'], G2['hy'], G2['cells'][0], G2['riser_r']
+
+    def tee():
+        b.cyl('Hub_manifold', (0, hy, hz), G2['hr'], 2 * b0, LAG, axis='x', n=lod_pick(b, 24, 16, 10))
+        b.cyl('Hub_riser_stub', (0, (hy + 1.95) / 2, hz), rr, 1.95 - hy, LAG, n=lod_pick(b, 16, 10, 6))
+    switch(b, 'Switch_Hub_T', tee)
+    for side, s in (('E', 1), ('W', -1)):
+        def elbow(s=s):
+            pts = [(s * b0, hy, hz)] + arc((s * G2['r_hub'], hy + G2['r_hub'], hz), (0, -1, 0), (-s, 0, 0), G2['r_hub'], lod_pick(b, 6, 4, 2)) + [(0, 1.95, hz)]
+            lean_tube(b, 'Hub_elbow', pts, rr, lod_pick(b, 16, 10, 6), LAG)
+        switch(b, 'Switch_Hub_' + side, elbow)
+
+    def blank():
+        b.cyl('Hub_blind_flange', (0, 1.92, hz), rr + .06, .05, iron, n=lod_pick(b, 16, 10, 6))
+        b.cyl('Hub_blind_boss', (0, 1.87, hz), .12, .05, iron, n=lod_pick(b, 12, 8, 6))
+    switch(b, 'Switch_Hub_0', blank)
+
+
+def g2_rake(b):
+    hz, hy, hr, tr = G2['hz'], G2['hy'], G2['hr'], G2['tr']
+    for i, v in enumerate(G2['slots']):
+        for side, s in (('W', -1), ('E', 1)):
+            x = s * v; slot = '%s%d' % (side, i + 1)
+            annulus(b, 'Ground_collar', (x, (RAFT_TOP + G2['c_top']) / 2, G2['cz']), 'y', G2['c_in'], G2['c_out'],
+                    G2['c_top'] - RAFT_TOP, brick, n=lod_pick(b, 14, 10, 8))
+            b.cyl('Ground_collar_throat', (x, G2['c_top'] - .12, G2['cz']), G2['c_in'], .02, brick, n=lod_pick(b, 14, 10, 6))
+
+            def lid(x=x):
+                b.cyl('Ground_collar_lid', (x, G2['c_top'] + .03, G2['cz']), G2['c_out'], .03, iron, n=lod_pick(b, 14, 10, 6))
+                if near(b):
+                    annulus(b, 'Collar_lid_ring', (x, G2['c_top'] + .07, G2['cz']), 'z', .03, .045, .015, iron, n=8)
+            switch(b, 'Switch_Lid_' + slot, lid)
+
+            def end(x=x, s=s, i=i):
+                lean_tube(b, 'Tine', g2_tine(b, x, True), tr, lod_pick(b, 16, 10, 6), LAG)
+                x0 = x - s * .33
+                revolve_x(b, 'Tine_reducer', [(x0, tr), (x0 - s * .02, tr), (s * G2['cells'][i], hr)], hy, hz, LAG)
+            switch(b, 'Switch_End_' + slot, end)
+            if i == len(G2['slots']) - 1:
+                continue
+
+            def tee(x=x):
+                lean_tube(b, 'Tine', g2_tine(b, x, False), tr, lod_pick(b, 16, 10, 6), LAG)
+            switch(b, 'Switch_Tee_' + slot, tee)
+
+            def run(s=s, i=i):
+                lo, hi = G2['cells'][i], G2['cells'][i + 1]
+                b.cyl('Manifold_run', (s * (lo + hi) / 2, hy, hz), hr, hi - lo, LAG, axis='x', n=lod_pick(b, 24, 16, 10))
+                annulus(b, 'Manifold_band', (s * (lo + hi) / 2, hy, hz), 'x', hr - .01, hr + .02, .06, iron, n=lod_pick(b, 24, 16, 10))
+                flange(b, 'Manifold_joint', (s * hi, hy, hz), 'x', hr + .05, .04, 8, iron)
+                px = s * (hi - .20)
+                box(b, 'Manifold_stool_foot', (px, RAFT_TOP + .03, hz), (.40, .06, .56), iron, .008)
+                box(b, 'Manifold_stool_web', (px, (RAFT_TOP + hy - hr) / 2, hz), (.10, hy - hr - RAFT_TOP, .40), iron, .008)
+                box(b, 'Manifold_stool_saddle', (px, hy - hr - .02, hz), (.26, .04, .56), iron, .006)
+            switch(b, 'Switch_Run_' + slot, run)
+
+
+def g2_stack(b):
+    x, z = G2['stack']; r, top = G2['stack_r'], G2['stack_top']
+    box(b, 'Stack_base', (x, .50, z), (1.10, .40, 1.10), iron, .02)
+    b.cyl('Stack_shell', (x, (.70 + top) / 2, z), r, top - .70, iron, n=lod_pick(b, 20, 12, 8))
+    for y in (2.5, 4.5, 6.5):
+        annulus(b, 'Stack_band', (x, y, z), 'y', r - .01, r + .04, .08, iron, n=lod_pick(b, 20, 12, 8))
+    annulus(b, 'Stack_damper_collar', (x, 1.50, z), 'y', r - .01, r + .08, .20, iron, n=lod_pick(b, 20, 12, 8))
+    if not far(b):
+        b.beam('Stack_damper_lever', (x - r - .08, 1.50, z), (x - r - .50, 1.62, z), .04, iron)
+    for ax, az in ((2.75, 2.75), (2.75, 1.05), (1.05, 2.75)):
+        d = Vector((ax - x, 0, az - z)).normalized()
+        b.beam('Stack_guy_wire', (x + d.x * (r + .04), 6.5, z + d.z * (r + .04)), (ax, RAFT_TOP + .12, az), .02, iron)
+    for dx in (-.28, .28):
+        box(b, 'Stack_cap_hinge_bracket', (x + dx, top + .06, z - .46), (.06, .12, .10), iron, .006)
+
+    def cap():
+        pts = [(x + sx * s / 2, y, z + sz * s / 2) for y, s in ((top + .02, .86), (top + .25, .34))
+               for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        surface(b, 'Stack_cap_hood', pts, [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], iron)
+        b.cyl('Stack_cap_hinge_pin', (x, top + .05, z - .46), .025, .62, iron, axis='x', n=6)
+        b.beam('Stack_cap_arm', (x, top + .07, z - .43), (x, top + .20, z - .88), .045, iron)
+        b.cyl('Stack_cap_counterweight', (x, top + .20, z - .92), .09, .16, iron, axis='x', n=lod_pick(b, 12, 8, 6))
+    moving(b, 'BleederCap', (x, top + .05, z - .46), cap)
+
+
+def g2_cabinet(b):
+    x, z = -1.90, 1.90
+    box(b, 'Cabinet_plinth', (x, RAFT_TOP + .05, z), (1.00, .10, .50), concrete, .01)
+    box(b, 'Accent_02_Starter_cabinet', (x, .40 + .80, z), (.90, 1.60, .40), cabinet_grey, .02)
+    b.beam('Accent_03_Starter_lever', (x + .30, 1.30, z + .22), (x + .30, 1.55, z + .30), .035, brass)
+    for dx, y, rr in ((-.20, 1.60, .10), (-.20, 1.05, .16)):
+        b.cyl('Accent_03_Cabinet_bezel', (x + dx, y, z + .21), rr, .03, brass, axis='z', n=lod_pick(b, 14, 10, 6))
+    if near(b):
+        for dy in (.55, 1.85):
+            box(b, 'Cabinet_hinge', (x - .46, dy, z + .20), (.03, .10, .04), iron, .004)
+    # Cables on cleats, square runs over the duct tops: fan motor and west gate, south gate, east gate.
+    runs = [[(x, 2.0, z), (x, 2.3, z), (x, 2.3, -1.85), (-.30, 2.3, -1.85), (-.30, G2['deck'] + .80, -1.85)],
+            [(x, 2.3, .30), (x, 3.35, .30)],
+            [(x + .30, 2.3, z), (-.40, 2.3, z), (-.40, 3.35, z), (-.19, 3.35, z)],
+            [(-.40, 2.3, z), (1.30, 2.3, z), (1.30, 2.3, .30), (1.30, 3.35, .30), (1.56, 3.35, .30)]]
+    for pts in runs:
+        lean_tube(b, 'Accent_01_Cable', rounded_path(pts, .08, lod_pick(b, 2, 1, 1)), .025, lod_pick(b, 6, 4, 4), cable_black)
+    if near(b):
+        for p in ((x, 2.3, 1.0), (x, 2.3, -.8), (-1.0, 2.3, -1.85), (.40, 2.3, z), (1.30, 2.3, 1.1)):
+            box(b, 'Cable_cleat', p, (.07, .05, .07), iron, .004)
+
+
+G2_SMALL = ('Collar_lid_ring', 'Cabinet_hinge', 'Cable_cleat', 'Fan_cowl_rib', 'Gate_pointer_quadrant', 'Fan_platform_rail')
+G2_FAR = ('Stack_damper_lever', 'Stack_cap_hinge_bracket', 'Fan_motor_fin', 'Accent_02_Motor_terminal_box', 'Duct_expansion_joint',
+          'Damper_section_flange', 'Manifold_band', 'Fan_platform_foot', 'Accent_03_Crown_pocket', 'Fan_riser_flange')
+
+
+def build_g2(b):
+    g2_raft(b)
+    g2_chamber(b)
+    g2_fan(b)
+    g2_hub(b)
+    g2_rake(b)
+    gates = [g2_duct(b, dirn, PORT_OF[dirn]) for dirn in ('w', 's', 'e')]
+    moving(b, 'OutletDampers', (0, H, 0), lambda: [fn() for fn in gates])
+    g2_stack(b)
+    g2_cabinet(b)
+    omit = [] if near(b) else list(G2_SMALL)
+    if far(b):
+        omit += list(G2_FAR)
+    for ob in list(b.col.objects):
+        if omit and ob.name.startswith(tuple(omit)):
+            bpy.data.objects.remove(ob, do_unlink=True)
+
+
+def build(b):
+    (build_g2 if SPEC['id'] == 'process_heat_recovery_g2' else build_g1)(b)
 
 
 export_candidate(build, port_markers())
