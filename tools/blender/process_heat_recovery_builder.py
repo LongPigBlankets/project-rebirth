@@ -512,7 +512,7 @@ def upright_scroll(b, name, x0, x1, cy, cz, r0, r1, material):
     """A fan's spiral scroll standing upright on an east-west shaft: radius grows from r0 to r1 over one turn, from the
     tongue at the top round by the south, bottom and north back to the top, where the discharge leaves due south.
     Closed both faces as fans from the shaft."""
-    n = lod_pick(b, 28, 16, 10)
+    n = lod_pick(b, 48, 28, 16)
     outline = [(cy + (r0 + (r1 - r0) * k / n) * math.cos(k / n * math.tau), cz + (r0 + (r1 - r0) * k / n) * math.sin(k / n * math.tau))
                for k in range(n + 1)]
     pts = [(x0, cy, cz), (x1, cy, cz)] + [(x, y, z) for y, z in outline for x in (x0, x1)]
@@ -531,7 +531,7 @@ def g2_raft(b):
 
 
 def g2_chamber(b):
-    n = lod_pick(b, 32, 20, 12); r = G2['chamber_r']
+    n = lod_pick(b, 40, 24, 12); r = G2['chamber_r']
     annulus(b, 'Hero_Chamber_base_ring', (0, .35, 0), 'y', r - .02, r + .10, .10, iron, n=n)
     b.cyl('Hero_Chamber_shell', (0, (.30 + 2.30) / 2, 0), r, 2.0, PLATE, n=n)
     b.cyl('Hero_Chamber_paint', (0, (2.30 + G2['shell']) / 2, 0), r, G2['shell'] - 2.30, blue, n=n)
@@ -725,13 +725,13 @@ def g2_rake(b):
 def g2_stack(b):
     x, z = G2['stack']; r, top = G2['stack_r'], G2['stack_top']
     box(b, 'Stack_base', (x, .50, z), (1.10, .40, 1.10), PLATE, .02)
-    n = lod_pick(b, 20, 12, 8); o0, o1 = G2['stack_orange']
+    n = lod_pick(b, 32, 20, 12); o0, o1 = G2['stack_orange']
     for y0, y1 in ((.70, o0), (o1, top)):
         b.cyl('Stack_shell', (x, (y0 + y1) / 2, z), r, y1 - y0, PLATE, n=n)
     heat_orange(b.cyl('Stack_orange_section', (x, (o0 + o1) / 2, z), r, o1 - o0, port_band, n=n))
     for y in (o0, o1):
-        annulus(b, 'Stack_band', (x, y, z), 'y', r - .01, r + .04, .08, iron, n=lod_pick(b, 20, 12, 8))
-    annulus(b, 'Stack_damper_collar', (x, 1.50, z), 'y', r - .01, r + .08, .20, iron, n=lod_pick(b, 20, 12, 8))
+        annulus(b, 'Stack_band', (x, y, z), 'y', r - .01, r + .04, .08, iron, n=n)
+    annulus(b, 'Stack_damper_collar', (x, 1.50, z), 'y', r - .01, r + .08, .20, iron, n=n)
     if not far(b):
         b.beam('Stack_damper_lever', (x - r - .08, 1.50, z), (x - r - .50, 1.62, z), .04, iron)
     for ax, az in ((2.75, 2.75), (2.75, 1.05), (1.05, 2.75)):
@@ -795,6 +795,7 @@ def build_g2(b):
     for ob in list(b.col.objects):
         if omit and ob.name.startswith(tuple(omit)):
             bpy.data.objects.remove(ob, do_unlink=True)
+    smooth_by_angle(b)
 
 
 def build(b):

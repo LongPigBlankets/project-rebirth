@@ -148,6 +148,14 @@ def lean_tube(b,name,points,radius,sides,m=None,caps=True):
     if caps: faces+=[tuple(range(sides-1,-1,-1)),tuple((len(points)-1)*sides+i for i in range(sides))]
     return surface(b,name,verts,faces,m or iron,True)
 
+def smooth_by_angle(b,degrees=40.0):
+    """Smooth-shade every mesh of this LOD, keeping edges sharper than `degrees` hard: cylinders, bends and scrolls
+    read as curves at no triangle cost, while box corners, bevels and caps stay crisp. Opt-in: call it at the end of
+    a builder's build(b). 40 degrees smooths ten or more sides to a circle and leaves eight-sided bolts faceted."""
+    for ob in b.col.objects:
+        if ob.type=='MESH':
+            ob.data.shade_smooth(); ob.data.set_sharp_from_angle(angle=math.radians(degrees))
+
 def pipe(b,name,points,r,m=None,bend=None,wall=None,hollow=False,sides=None):
     """Pipe along a polyline with filleted bends (bend radius defaults to 2.5 r).
 
