@@ -165,7 +165,7 @@ func tick(world) -> void:
 		b.status="Unavailable" if not world.usable_building(b) else "Waiting for connected production"
 		b.stats.workers_present=workers(world,b).size()
 		if world.usable_building(b) and not staffed(world,b): b.status="This building doesn't need workers" if b.worker_capacity()==0 else "Needs 1 worker present"
-		if b.kind in preload("res://scripts/retort_factory.gd").RETORTS or b.kind in preload("res://scripts/power_factory.gd").PROTOTYPES or preload("res://scripts/module_routes.gd").prototype(b.kind):
+		if (b.kind in preload("res://scripts/retort_factory.gd").RETORTS or b.kind in preload("res://scripts/power_factory.gd").PROTOTYPES or preload("res://scripts/module_routes.gd").prototype(b.kind)) and Definitions.BUILDING_TYPES[b.kind].allowed_recipes.is_empty():
 			if world.usable_building(b): b.status="Processing not configured · %s prototype"%Definitions.BUILDINGS[b.kind].name
 			continue
 		if b.kind in ["condenser", "coolant_valve"]:
@@ -183,8 +183,8 @@ func tick(world) -> void:
 		b.stats.airflow=0.0
 		if not world.usable_building(b) or b.mode!="production": continue
 		var chamber=connected(world,b,"air")
-		if chamber!=null and chamber.kind not in ["process_chamber","furnace"]: chamber=null
-		if chamber==null: b.status="Connect air outlet to Process Chamber or Basic Furnace"; continue
+		if chamber!=null and chamber.kind not in ["process_chamber","furnace"] and not (load("res://scripts/burner_production.gd").is_burner(chamber) and load("res://scripts/burner_production.gd").needs_forced_air(chamber)): chamber=null
+		if chamber==null: b.status="Connect air outlet to Process Chamber, Basic Furnace or a forced-draught Burner"; continue
 		var power:=0.0
 		if DataSchema.number(b.inventory_buffers.get("car_engine"))>=1:
 			power=6.0
@@ -202,6 +202,7 @@ func tick(world) -> void:
 		b.stats.ventilation_airflow=DataSchema.number(vent.stats.get("airflow")) if vent!=null else 0.0
 	for b in world.prioritized_buildings():
 		if b.kind in ["heat_source","carbon_feeder"] and world.usable_building(b) and b.mode=="production": supply(world,b)
+		elif load("res://scripts/burner_production.gd").is_burner(b) and not Definitions.BUILDING_TYPES[b.kind].allowed_recipes.is_empty() and world.usable_building(b) and b.mode=="production": load("res://scripts/burner_production.gd").fire(world,self,b)
 	# Recovery modules relay spare source heat after sources produce and before consumers draw (loaded, not
 	# preloaded: heat_recovery.gd preloads this script).
 	load("res://scripts/heat_recovery.gd").tick(world,self)
@@ -247,8 +248,9 @@ func supply(world,b) -> void:
 	DebugLog.write("INFO","production_batch",{"building":b.id,"kind":b.kind,"inputs":batch.inputs,"outputs":recipe.produces},world.elapsed)
 func smelt(world,b) -> void:
 	var heat=connected(world,b,"heat","heat_source")
-	# A Process Heat Recovery docked on the heat port supplies relayed heat from its transit buffer.
-	if heat==null and load("res://scripts/heat_recovery.gd").is_recovery(connected(world,b,"heat")): heat=connected(world,b,"heat")
+	# Any heat producer docked on the heat port (a Burner) or a Process Heat Recovery relaying heat supplies it.
+	var docked=connected(world,b,"heat")
+	if heat==null and (load("res://scripts/heat_recovery.gd").is_source(docked) or load("res://scripts/heat_recovery.gd").is_recovery(docked)): heat=docked
 	var carbon=connected(world,b,"carbon","carbon_feeder")
 	var vent=connected(world,b,"air","rudimentary_ventilation")
 	var mould=connected(world,b,"molten","casting_mould")
