@@ -1,0 +1,13 @@
+A Victorian ironworks heat collector: a module that gathers hot combustion gas from several furnaces through buried pipes and redistributes it. Era about 1870. It stands alone on a square concrete pad 6 metres on each side and at most 7.4 metres tall.
+
+Compose the image as two views of the same module on a plain light grey ground. Left, about two thirds of the width: an elevated three-quarter view from the south-west, looking down at about 35 degrees. Right, smaller: the same module from the north-east at the same elevation.
+
+The centre of the pad is a squat round brick drum, 3.4 m across and 2.6 m tall, with exposed brick courses held by four dark iron hoops, a domed brick crown rising to about 4 m, and a sheet-iron cap over the dome painted a muted slate blue with a narrow blue band beneath it. Two small bolted cast-iron clean-out doors sit low on its north side.
+
+From the middle of the west, south and east sides of the drum, three short square ducts run straight out to the edge of the pad. Each duct is 1.4 m long, wrapped in lagging under thin banded dark iron sheeting, and ends in a square refractory mouth about 1.1 m across, its sill a little over a metre above the ground, with a dark inner lip, a narrow muted-orange band around the mouth and a faint orange glow deep inside. Each duct has a damper worked by a chain from a small iron chain wheel on the drum at waist height, with a small brass index plate beside it.
+
+Along the north side runs one long horizontal header pipe, 5.4 m long and about 1.7 m thick, lagged and finished in muted heat-orange, its axis about 1.5 m above the ground. It rests on three cast roller saddles on a low brick wall, joins the north side of the drum through a short nozzle, ends at the east in a mitred expansion bend and at the west in a bolted round inspection door. Under the header is a row of six flange pads. Three of them carry a short orange elbow pipe that turns straight down into the ground through a round iron collar standing on a lifted square cover plate in a concrete kerb. The other three pads are closed with flat bolted blanking plates, and their cover plates lie bolted flat. No pipe runs along the ground: every branch goes straight down.
+
+On the north-east of the crown stands one square brick chimney, 0.9 m across, rising to 7.4 m, banded with iron every metre or so, with a counterweighted hinged iron cap on top and light soot at the head. On the south-west of the drum, at chest height, a small cast-iron board carries two brass-cased dial gauges. One plainly dressed adult worker stands beside it for scale.
+
+No roof, no shed, no electrical cables, no fire equipment, no red paint, no neighbouring buildings or landscape, no text or labels.
