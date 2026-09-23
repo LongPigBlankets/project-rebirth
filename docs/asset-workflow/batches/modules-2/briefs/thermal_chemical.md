@@ -112,8 +112,8 @@ process_heat_recovery · G2 · TL3 · metallurgy · module · footprint 3×3, up
 
 **Open questions.**
 - Provisional numbers: G1 relays up to 6 heat per 8 hours into a 12-unit buffer and G2 up to 12 into 24 (doubling ladder). G1 had no cap before this rung; the cap is set on G1's catalog row with this brief.
-- The fan motor would draw power, but briefs add no electricity port (DECISIONS.md section 5); until the owner rules on the electricity model the fan runs without drawing power. Confirm.
-- Concept pass pending: a Sunburst concept for G2 needs an agreed request budget before it runs.
+- Settled (owner, 2026-09-23): the fan runs without drawing power until the owner decides the electricity model for modules (DECISIONS.md section 5 leaves electricity ports as they are).
+- Concept pass (owner, 2026-09-23): one high-quality Sunburst generate with the G1 v4 concept as reference, plus up to two corrective edits (docs/asset-workflow/concepts/process_heat_recovery_g2/).
 
 ## Furnace G2 · Electric arc furnace (`furnace_g2`)
 

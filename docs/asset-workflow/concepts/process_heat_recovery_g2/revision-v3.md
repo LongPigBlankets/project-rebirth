@@ -1,0 +1,5 @@
+Edit image 1. Change only one thing: the short square duct that leads from the fan's scroll housing to the chamber.
+
+Now it drops vertically from the fan onto the top of the chamber's cone. Instead, it must leave the fan scroll horizontally and run straight due south, square to the pad edges, and enter the side of the steel chamber just below the chamber's slate-blue upper band, at the same height as it leaves the fan. The cone and its top must be completely clear of any duct. The duct is riveted steel with a flange where it meets the chamber.
+
+Keep absolutely everything else exactly as it is in both views: the pad, the chamber with its slate-blue band and cone, the fan and motor on their platform, the lagged pipes rising from the brick collars along the north edge and turning in to the manifold, the lidded outer collars, the three square steel ducts with their actuators, cables and orange-framed glowing ends, the guyed steel stack, the grey cabinet, the worker, the lighting and the style. Show the change identically in the south-west view and the top-down plan. Return the complete revised image.
