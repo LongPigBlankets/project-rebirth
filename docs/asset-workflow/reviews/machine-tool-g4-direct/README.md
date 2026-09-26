@@ -1,10 +1,10 @@
 # Machine Tool G4 — CNC and EDM cell
 
-G4 g4-10 is built and ready for visual review. It is staged separately and **not installed or approved**. Built directly by the primary assistant, without subagents or new image generation. Branch: `asset-pilot/machine-tool-g4-direct`.
+G4 g4-10 is **approved** by the owner and remains staged separately, **not installed**. Built directly by the primary assistant, without subagents or new image generation. Branch: `asset-pilot/machine-tool-g4-direct`.
 
 [Open gallery](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/index.html) · [Editable Blender](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/artifacts/machine_tool_g4.blend) · [GLB](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/artifacts/machine_tool_g4.glb) · [Scoped JSON brief](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/concepts/brief.json)
 
-| G1 · approved | G2 · approved | G3 · approved | G4 · for review |
+| G1 · approved | G2 · approved | G3 · approved | G4 · approved |
 |---|---|---|---|
 | ![G1](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/reflections-g1/g1-iso.png) | ![G2](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/reflections-g2/g2-iso.png) | ![G3](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/reflections-g3/g3-iso.png) | ![G4](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/render-10/g4-iso.png) |
 
@@ -49,3 +49,5 @@ These are selected surface-crossing checks at discrete poses, not exhaustive con
 The [usage ledger](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/usage.jsonl) retains 10 build attempts and preview outcomes. Geometry audits prompted clearance and junction repairs; a late layout review added the pallet shuttle. Builder/reviewer token counts are unavailable and recorded as null, not zero. No child agents were used. [Provenance](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/provenance.json) links the exact outputs, brief, reference, builder, kit, textures, tool versions and review evidence.
 
 Evidence: [mesh audit](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/audit-g4-10.json), [G3→G4 comparison](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/ladder-pair.json), [runtime](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/runtime.json), [source manifest](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/artifacts/source-manifest.json), [G1 approval](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/g1-approval.json), [G2 approval](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/g2-approval.json), [G3 approval](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/g3-approval.json).
+
+Owner approved g4-10 on 26 September 2026. [Approval record](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/approval.json). [TL3+ rollout review](/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/tl3-rollout/REVIEW.md).

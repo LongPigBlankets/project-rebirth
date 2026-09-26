@@ -1,6 +1,6 @@
 {
   "asset": "machine_tool_g4",
-  "status": "candidate for visual approval; not promoted",
+  "status": "user-approved g4-10; staged, not promoted",
   "basis": "Authoritative scoped forming_a JSON plus existing OpenAI reference; direct primary-assistant build, no child agents or new concept image generation.",
   "preserved_contracts": [
     "5 by 3 tiles; 6 m maximum height",

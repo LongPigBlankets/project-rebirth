@@ -1,6 +1,6 @@
 {
   "asset_id": "machine_tool_g4",
-  "status": "awaiting_visual_approval",
+  "status": "user_approved_staged",
   "build": "g4-10",
   "base_commit": "987a92e7b077346c7efee3522d9b8662950c9e97",
   "branch": "asset-pilot/machine-tool-g4-direct",
@@ -35,8 +35,8 @@
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/data/catalog/style_tokens.json": "fc4536a98bb15240b70400d057a9d01b29af8ffde2ececb1bcd32fd2dfc41455",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/concepts/brief.json": "d947fba9a2befa321af5bdcfad19a7721c1362de108233d93d16bd51ebc8ca13",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/concepts/reference.png": "37108921bbe2bfe181ec9671adb21a50136f839cd72dc19aae35da4df7f64c6c",
-    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/README.md": "f8138b74653cb3491a8ab13c4cd4626172f27a44591ffd68c2ea91f62068063c",
-    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/index.html": "2e739fc0ad0524348ac5ce5931990a762d7fcf21376b09b58d378c496d6f2412",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/README.md": "8d303166b12bb437f822f284497d7772ba3dd5a8601ebd9f4c26bac1794376c3",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/index.html": "de9e4d4661e615ed3554c138c244b1ee56c52e68ef5d2822aa98d2c62ac97975",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/artifacts/source-manifest.json": "cdb73fcfdc493bed92e36de00fed19d93570c10be4e17885ffa40d00f3589c22",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/artifacts/machine_tool_g4_metrics.json": "236ffa3e2a9263a7a571426f190336873f5d6f3b289cbd2abef64c6ca7798684",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/artifacts/machine_tool_g4.blend": "72a4570ea7d710c1bb9ec3d6c417f2d5bb2ac53a01b76f39532b7efd9dd4e399",
@@ -77,7 +77,7 @@
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/g4-legibility.json": "92b19cf61f90d217f2522b4ed0c3580e5e13aca774c4cc32354e0ed3f70be459",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/material-finish-test.json": "f1f7fe9f2fe5097bb70c321b6a469d6b1e9e329e769088fee99b9b63706d9871",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/audit-g4-09.log": "e94a8d9568577f85d0ecefe5504149a56359d81c85e2d4731e571eb374002cad",
-    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/design-decisions.json": "9a89d332181cf6bcfb9f90d565ef32bb9d320d1169facbf77f94ea7fd4097b29",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/design-decisions.json": "050d6521d57ae4c464c135b9fdd9c8dca44509e7442b8038ab09dd255a4bafd6",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/audit-g4-07.json": "62dc1f0df093dc2d74a424f8b63668e4b39fc927276742dbf0f28e388270942a",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/run_audit.py": "4a19089d9781741649b6d20781b716ece2ec66fa36c49f9a9c7a49c08c4e5abf",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/probe-single.json": "5e1d48dd5c508370e84430a6e0a89409d4b01cbbb2185f2b6c4051b6acf86069",
@@ -112,7 +112,7 @@
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/materials/industrial/DarkAlloy_roughness.png": "f156ba78fa5ac510829f834f980068f1d4c49127963e517a7d72421505580b47",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/materials/industrial/reflection_clouds.png": "3c5b5773891da979d527b266d3836ef615e1daffacec24e8842669b1bb2c2cf2",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/materials/industrial/CleanEnamel_color.png": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc",
-    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/material-mix/index.html": "f7657fa9531e6ab090a60821a485bc4d9466b25843a1d4189783dc29cc69997f",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/material-mix/index.html": "f1333815b491d76b5829ccf8f571f6fae86e3d8233e10d7ce9c4707d2febc0e7",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/previous-materials/g4-iso.png": "bbda81776a9d70a00abb3317626f8904268ce5a517e22968e876c0c46354266a",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/previous-materials/g4-ne.png": "950a685be960725612a01df207906bc9b90a17bd937bacfbe1ea75e9e3c54d9b",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/previous-materials/g4-top.png": "19ee4f70f4faf861a666814022522452467e0778376a7b6e3639ca3b5438b6d5",
@@ -120,7 +120,17 @@
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/g2-approval.json": "8671ce712492607d1f0f698f437dc84c2e170c132e586e697c6aa9360406c876",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/g1-approval.json": "0c6db77b9c3f462cef4be73bbcce3dea721e78feda69189d9eb678a92e316431",
     "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-10/captures/machine_tool_g4-sw.png": "4d6c5d76638701496f0dc47c8ac160d8f15aeacea0cf8c7cb05782a54791b247",
-    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-10/captures/machine_tool_g4-strategy.png": "898ad713bc1461c139603982f88b916538b73d6267099cdbda4cb5b73fdfe47b"
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-10/captures/machine_tool_g4-strategy.png": "898ad713bc1461c139603982f88b916538b73d6267099cdbda4cb5b73fdfe47b",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/approval.json": "a3ac28275b3d64d96f86059a0a52af07822a4f9bf2de24530b3b60256d881df9",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/tl3-rollout/image-evidence.json": "3b2b2bf47da7f5b06d4a663e392e513a26e2153ad050c860913e34b80bf1db56",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/tl3-rollout/index.html": "d11b416c85d3bd14b75cd6e6281b0988012995a5ec3bdf0f1c69da38e1635683",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/tl3-rollout/chambers.png": "522ccb493e72e1e00e7162cc3dc7e561412370934e3ddc662149f8588d3b0486",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/tl3-rollout/burners.png": "8237fa30ebc93d4abe07b90178eb94fc98e78e3b3aed7ff0a8db797d452aaa64",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/tl3-rollout/inventory.json": "1fc3b084078af20ee7333afefe45895a07a56eff6448eb814e0a79c64f942457",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/tl3-rollout/assembly.png": "4d542cf751b8631247a7961b27723e2790ec2dd9a0e19847294aa7d6221f71b4",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/tl3-rollout/render_report.py": "f2bee2c5992ba02ceecd44d8f487455935a24974ae0cd62f54f7bd005c276858",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/tl3-rollout/REVIEW.md": "8ef0a495462c2d4d3e70c31e814b96f91e7f36aa5552b1607b9595e4d641f53d",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/tl3-rollout/pilot-history.jpg": "d90d77fb4091e298340008da0a91d2f3873416afe8361e7abbc578586ffe9801"
   },
   "source_provenance": {
     "schema": 1,
@@ -363,5 +373,18 @@
       "version": "Blender 5.2.0 LTS"
     },
     "source_sha256": "fe23a3b1416d076ccb6eda926cee9195cbbc406fb650a0aeb0be272c2888731a"
+  },
+  "approval": {
+    "asset": "machine_tool_g4",
+    "candidate": "g4-10",
+    "status": "user-approved visual asset; staged",
+    "approved_at": "2026-09-26T11:11:32.818048+00:00",
+    "user_instruction": "G4 approved. Review other TL3 and above buildings already done and how to apply those material changes to them too",
+    "source_commit": "6b19781",
+    "approval_scope": "Reviewed mixed materials, reflection presentation and articulated geometry; no working animation claim. No game installation performed in this review.",
+    "artifacts": {
+      "machine_tool_g4.blend": "72a4570ea7d710c1bb9ec3d6c417f2d5bb2ac53a01b76f39532b7efd9dd4e399",
+      "machine_tool_g4.glb": "ba4aa80933b652876427bddb8f76e8dc00ae0d6e1ef22c39a13eeb0525134122"
+    }
   }
 }
