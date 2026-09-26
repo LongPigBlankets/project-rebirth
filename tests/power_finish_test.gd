@@ -9,7 +9,12 @@ func expect(ok:bool,message:String) -> void:
 	checked+=1
 	if not ok: failures.append(message); push_error(message)
 func _init() -> void:
-	for id in IDS:
+	var ids=OS.get_cmdline_user_args()
+	if ids.is_empty():ids=IDS
+	for id in ids:
+		if id not in IDS:
+			expect(false,"Unknown power asset: "+id)
+			continue
 		var model:Node3D=load("res://assets/buildings/power/"+id+".glb").instantiate()
 		Factory.configure(model,"power")
 		var seen:Dictionary={}
@@ -25,6 +30,8 @@ func _init() -> void:
 				expect(material.albedo_texture!=null and material.normal_texture!=null and material.roughness_texture!=null,id+": portable maps for "+token)
 				expect(is_equal_approx(material.normal_scale,source.normal_scale),id+": authored normal strength for "+token)
 				expect(is_equal_approx(material.metallic,source.metallic),id+": metallic factor for "+token)
+				if token=="Local_CleanEnamel":
+					expect(material.albedo_color.is_equal_approx(Tokens.paint("power")),id+": power burgundy tint")
 				if seen.has(token) or material.roughness_texture==null:continue
 				seen[token]=true
 				var image:=material.roughness_texture.get_image()
@@ -42,6 +49,8 @@ func _init() -> void:
 			expect(seen.has("Local_ForgedIron") and not seen.has("Local_WorkingSteel"),id+": shared dark iron")
 		if id=="supercritical_turbine":
 			expect(seen.has("Local_FineConcrete") and seen.has("Local_InsulationLagging"),id+": concrete and insulation are distinct finish roles")
+		if id=="supercritical_co2_turbine":
+			expect(seen.has("Local_FineConcrete") and seen.has("Local_CleanEnamel"),id+": concrete foundation and painted power enclosures")
 		model.free()
 	print("POWER_FINISH_TEST: %d checks, %d failures"%[checked,failures.size()])
 	quit(0 if failures.is_empty() else 1)

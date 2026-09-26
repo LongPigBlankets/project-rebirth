@@ -1,6 +1,13 @@
 """Component finish policies for transmission and steam prime movers; geometry stays with builders."""
 import industrial_finishes
 
+# Cool, serviceable enclosures carry the power colour; pressure pipes, hot
+# casings, flanges and instrument faces retain their engineering finishes.
+RADIAL_PAINTED_ENCLOSURES = frozenset({
+ 'epicyclic_gear_housing', 'generator_gear_case', 'gear_inspection_cover',
+ 'local_control_panel', 'lube_oil_tank', 'lube_pump_motor',
+})
+
 
 def transmission(b, project):
  def choose(ob, old):
@@ -14,6 +21,10 @@ def steam(b, project, make, spec):
  early=spec['tech_level']==2
  def choose(ob, old):
   token=old.get('token');name=ob.name.lower();group=ob.get('assembly','Static')
+  if spec['id']=='supercritical_co2_turbine':
+   component=name.split('.')[0]
+   if component=='base_plinth':return 'FineConcrete'
+   if component in RADIAL_PAINTED_ENCLOSURES:return 'CleanEnamel'
   if spec['id']=='supercritical_turbine' and token=='Shared_Refractory':
    if name.split('.')[0] in ('base_slab','deck_column','turbine_deck'):return 'FineConcrete'
    if any(word in name for word in ('gauge','sight_glass','face')):return None
