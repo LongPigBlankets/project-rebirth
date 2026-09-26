@@ -1,0 +1,147 @@
+{
+  "Workshop_Paint": {
+    "inputs": {
+      "Base Color": {
+        "default": [
+          0.25,
+          0.25,
+          0.25,
+          1.0
+        ],
+        "links": [
+          "Image Texture.Color"
+        ]
+      },
+      "Roughness": {
+        "default": 0.7799999713897705,
+        "links": [
+          "Image Texture.002.Color"
+        ]
+      },
+      "Metallic": {
+        "default": 0.30000001192092896,
+        "links": []
+      },
+      "Normal": {
+        "default": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "links": [
+          "Normal Map.Normal"
+        ]
+      }
+    },
+    "images": [
+      {
+        "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_color.png",
+        "path": "//../../../../assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_color.png",
+        "colorspace": "sRGB",
+        "size": [
+          1024,
+          1024
+        ],
+        "mean_raw": [
+          0.7345004523822354,
+          0.7345004523822354,
+          0.7345004523822354
+        ],
+        "p05_p95_raw": [
+          [
+            0.6784313917160034,
+            0.6784313917160034,
+            0.6784313917160034
+          ],
+          [
+            0.7843137979507446,
+            0.7843137979507446,
+            0.7843137979507446
+          ]
+        ]
+      },
+      {
+        "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_normal.png",
+        "path": "//../../../../assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_normal.png",
+        "colorspace": "Non-Color",
+        "size": [
+          512,
+          512
+        ],
+        "mean_raw": [
+          0.5005187388419472,
+          0.500532935498768,
+          0.9999986536568031
+        ],
+        "p05_p95_raw": [
+          [
+            0.48235297203063965,
+            0.48235297203063965,
+            1.0
+          ],
+          [
+            0.5176470875740051,
+            0.5176470875740051,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_roughness.png",
+        "path": "//../../../../assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_roughness.png",
+        "colorspace": "Non-Color",
+        "size": [
+          256,
+          256
+        ],
+        "mean_raw": [
+          1.0,
+          0.7350267922438434,
+          1.0
+        ],
+        "p05_p95_raw": [
+          [
+            1.0,
+            0.6901960968971252,
+            1.0
+          ],
+          [
+            1.0,
+            0.7764706611633301,
+            1.0
+          ]
+        ]
+      }
+    ]
+  },
+  "Workshop_Stainless": {
+    "inputs": {
+      "Base Color": {
+        "default": [
+          0.7200000286102295,
+          0.7300000190734863,
+          0.7400000095367432,
+          1.0
+        ],
+        "links": []
+      },
+      "Roughness": {
+        "default": 0.2199999988079071,
+        "links": []
+      },
+      "Metallic": {
+        "default": 0.8999999761581421,
+        "links": []
+      },
+      "Normal": {
+        "default": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "links": []
+      }
+    },
+    "images": []
+  }
+}
