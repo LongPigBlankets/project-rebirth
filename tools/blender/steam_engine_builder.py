@@ -46,13 +46,15 @@ def box(b,name,x0,x1,y0,y1,z0,z1,m=None,bevelled=True):
     return plate(b,name,p,s,m or iron) if bevelled else b.box(name,p,s,m or iron)
 def frustum(b,name,c0,c1,r0,r1,axis='y',m=None,n=None,teeth=0):
     """Closed truncated cone; teeth>0 gives a notched (gear) outline."""
+    from curved_shapes import segments
     n=teeth*2 if teeth else (n or lod_pick(b,16,10,6)); u,v=circle_frame(axis); verts=[]
+    if not teeth:n=segments(max(r0,r1),b.lod,n)
     for c,r in ((Vector(c0),r0),(Vector(c1),r1)):
         for i in range(n):
             rr=r-(.007 if teeth and i%2 else 0)
             verts.append(tuple(c+(u*math.cos(i*math.tau/n)+v*math.sin(i*math.tau/n))*rr))
     faces=[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]+[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]
-    return surface(b,name,verts,faces,m or iron)
+    return surface(b,name,verts,faces,m or iron,not teeth)
 def ball(b,name,c,r,m=None):
     rings=lod_pick(b,5,4,2); segs=lod_pick(b,8,6,4); verts=[(c[0],c[1]-r,c[2])]
     for i in range(1,rings):
@@ -65,7 +67,7 @@ def ball(b,name,c,r,m=None):
         for j in range(segs): faces.append((a0+j,a0+(j+1)%segs,a1+(j+1)%segs,a1+j))
     last=1+(rings-2)*segs
     for j in range(segs): faces.append((last+j,last+(j+1)%segs,top))
-    return surface(b,name,verts,faces,m or iron)
+    return surface(b,name,verts,faces,m or iron,True)
 def loft(b,name,sections,m=None):
     """Rectangular sections (z, x0, x1, y0, y1) lofted along z: tapered rods, fish-bellied bars."""
     verts=[]
@@ -89,7 +91,7 @@ def sector_x(b,name,x0,x1,r0,r1,a0,a1,steps,m=None):
         faces+=[(i(0,0,k),i(0,1,k),i(0,1,k+1),i(0,0,k+1)),(i(1,0,k),i(1,0,k+1),i(1,1,k+1),i(1,1,k)),
                 (i(0,0,k),i(0,0,k+1),i(1,0,k+1),i(1,0,k)),(i(0,1,k),i(1,1,k),i(1,1,k+1),i(0,1,k+1))]
     faces+=[(i(0,0,0),i(1,0,0),i(1,1,0),i(0,1,0)),(i(0,0,steps),i(0,1,steps),i(1,1,steps),i(1,0,steps))]
-    return surface(b,name,verts,faces,m or iron)
+    return surface(b,name,verts,faces,m or iron,True)
 def near(b): return b.lod=='near'
 def lag(b,name,points,r,bands,band_axis):
     """Wood lagging sleeve over a hot pipe run, with iron retaining bands."""

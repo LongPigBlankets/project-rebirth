@@ -131,7 +131,7 @@ Burner G1–G4 were promoted with `tools/asset-promote` from the rebuilt, strict
 | Group | Candidates | State | What promotion needs |
 | --- | --- | --- | --- |
 | Installed, same geometry as the builder | `injection_lance`, `electric_injection_lance`, `process_chamber_g2`–`g4`, `brick_retort`, `alloy_retort` (7) | in the catalog, the factory and `assets/`; built before the kit fittings | migrate the builder (own port collars out, runs end at `port_back()`), clear the 1–6 reported style problems each, set the family strict, preview with `--ladder`, promote |
-| Never installed | compressors G1–G4, rolling mill G1–G3, drawing & extrusion G1–G3, generators G2–G4, hydro turbine, high-power hydro turbine, five dams, machine works, assembly G1–G4, steam engine, steam turbine, supercritical turbine, two sCO₂ turbines (30) | spec and builder only | a catalog entry (costs, recipes, research) and a factory route first, which `asset-promote` will not invent; then the same migration |
+| Never installed | compressors G1–G4, rolling mill G1–G3, drawing & extrusion G1–G3, generators G2–G4, hydro turbine, high-power hydro turbine, five dams, machine works, assembly G1–G4, steam engine, steam turbine, supercritical turbine, radial sCO₂ turbine (29; axial removed by owner 2026-09-26) | spec and builder only | a catalog entry (costs, recipes, research) and a factory route first, which `asset-promote` will not invent; then the same migration |
 
 Only `assembly_g1`, `assembly_g2` and `drawing_extrusion_g3` have no style problems today; all three still miss a coverage range (Assembly bakes its paint).
 

@@ -129,6 +129,8 @@ def rounded_path(points,radius,steps):
 
 def lean_tube(b,name,points,radius,sides,m=None,caps=True):
     """Solid tube (outer wall only, optional end caps) with a parallel-transported cross-section."""
+    from curved_shapes import segments
+    sides=segments(radius,b.lod,sides)
     verts=[]; previous_u=None
     for j,point in enumerate(points):
         p=Vector(point); tangent=(Vector(points[min(j+1,len(points)-1)])-Vector(points[max(0,j-1)])).normalized()
@@ -175,7 +177,7 @@ def annulus(b,name,center,axis,inner,outer,depth,m=None,n=None):
     for i in range(n):
         j=(i+1)%n
         faces.extend([(i,j,n+j,n+i),(2*n+i,3*n+i,3*n+j,2*n+j),(i,2*n+i,2*n+j,j),(n+i,n+j,3*n+j,3*n+i)])
-    return surface(b,name,verts,faces,m or iron)
+    return surface(b,name,verts,faces,m or iron,True)
 
 def spoked_wheel(b,name,center,axis,r,rim_depth,rim_width,spokes=6,hub_r=None,spoke_w=None,m=None):
     """Flywheel or pulley: rim, hub and straight spokes in the plane at right angles to axis."""
@@ -691,6 +693,7 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
         assert child in roots and parent in roots,'Nested group missing: %s -> %s'%(child,parent)
         roots[child].parent=roots[parent]
         roots[child].location=Vector(xyz(pivots[child]))-Vector(xyz(pivots[parent]))
+    print('AUTHORING_TRIANGLES '+json.dumps({lod:report[lod]['triangles'] for lod in ('near','medium','far')}))
     for lod in ['near','medium','far']:
         # Explicit acceptance limits govern every build; no implicit overshoot.
         # A family that is not strict yet still carries its own port collars under the kit's fittings: there the

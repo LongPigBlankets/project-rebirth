@@ -44,12 +44,14 @@ def _power_installs(names, extra=()):
 # Where each staged file belongs in a project. Used only by tools/asset-preview, which installs
 # into an isolated project copy; this launcher itself never installs anything.
 INSTALLS = {
+    "retort": {"copper_retort"+suffix:folder+"/copper_retort"+suffix for suffix,folder in [(".glb","assets/buildings/retort"),(".blend","art_source/retort"),("_metrics.json","art_source/retort")]},
     "generator": _power_installs(["electric_turbine"], ["generator_exploded_review.glb", "generator_engineering.json"]),
     "water_wheel": _power_installs(["water_wheel"]),
     "shafts": _power_installs(["piston_chamber", "shaft_corner", "shaft_tee", "shaft_cross"]),
 }
 # Building kinds to photograph and Godot tests to run when previewing a route.
 PREVIEW = {
+    "retort": {"kinds": ["retort"], "tests": ["retort_asset_test", "retort_integration_test", "port_heights_test"]},
     "generator": {"kinds": ["electric_turbine"], "tests": ["magnetic_generator_test", "power_buildings_test", "port_heights_test"]},
     "water_wheel": {"kinds": ["water_wheel"], "tests": ["power_buildings_test", "port_heights_test"]},
     "shafts": {"kinds": ["piston_chamber", "shaft_corner", "shaft_tee", "shaft_cross"], "tests": ["power_buildings_test", "shaft_network_test", "port_heights_test"]},

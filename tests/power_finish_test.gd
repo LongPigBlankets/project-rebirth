@@ -2,7 +2,7 @@ extends SceneTree
 ## Inspect the staged power models through the real runtime material factory.
 const Factory=preload("res://scripts/power_factory.gd")
 const Tokens=preload("res://scripts/style_tokens.gd")
-const IDS=["piston_chamber","shaft_corner","shaft_tee","shaft_cross","steam_engine","steam_turbine","supercritical_turbine","sco2_turbine","supercritical_co2_turbine"]
+const IDS=["piston_chamber","shaft_corner","shaft_tee","shaft_cross","steam_engine","steam_turbine","supercritical_turbine","supercritical_co2_turbine"]
 var failures:Array[String]=[]
 var checked:=0
 func expect(ok:bool,message:String) -> void:
@@ -37,9 +37,11 @@ func _init() -> void:
 						mean+=pixel.g if material.roughness_texture_channel==BaseMaterial3D.TEXTURE_CHANNEL_GREEN else pixel.r
 				mean=mean/1024.0*material.roughness
 				expect(absf(mean-float(entry.roughness))<.025,id+": effective roughness for "+token)
-		expect(seen.size()>=2,id+": distinct component finishes")
+		expect(seen.size()>=(1 if id in IDS.slice(0,5) else 2),id+": distinct component finishes")
 		if id in IDS.slice(0,4):
-			expect(seen.has("Local_WorkingSteel") and seen.has("Local_ForgedIron"),id+": working steel and iron")
+			expect(seen.has("Local_ForgedIron") and not seen.has("Local_WorkingSteel"),id+": shared dark iron")
+		if id=="supercritical_turbine":
+			expect(seen.has("Local_FineConcrete") and seen.has("Local_InsulationLagging"),id+": concrete and insulation are distinct finish roles")
 		model.free()
 	print("POWER_FINISH_TEST: %d checks, %d failures"%[checked,failures.size()])
 	quit(0 if failures.is_empty() else 1)

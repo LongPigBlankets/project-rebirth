@@ -71,7 +71,8 @@ def guard(b):
         faces+=[(v(i,0,0),v(i,0,1),v(i+1,0,1),v(i+1,0,0)),(v(i,1,0),v(i+1,1,0),v(i+1,1,1),v(i,1,1)),
             (v(i,0,0),v(i+1,0,0),v(i+1,1,0),v(i,1,0)),(v(i,0,1),v(i,1,1),v(i+1,1,1),v(i+1,0,1))]
     for i in [0,n]: faces.append((v(i,0,0),v(i,1,0),v(i,1,1),v(i,0,1)))
-    b.volume('Shaft_guard',points,faces,iron)
+    from curved_shapes import smooth
+    smooth(b.volume('Shaft_guard',points,faces,iron))
     for x in [-1.0,1.0]:
         for z in [-.345,.345]:
             plate(b,'Guard_strap',(x,.69,z),(.08,.74,.04),iron)

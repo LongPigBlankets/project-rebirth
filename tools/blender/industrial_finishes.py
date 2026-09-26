@@ -8,6 +8,7 @@ import bpy
 import numpy as np
 
 FINISHES={
+ 'InsulationLagging':([.62,.60,.55],.84,0,.06),
  'WorkingSteel':([.42,.45,.47],.29,.9,.06),
  'SatinSteel':([.32,.345,.36],.56,.95,.10),
  'DarkAlloy':([.145,.165,.19],.43,.95,.16),
@@ -15,7 +16,7 @@ FINISHES={
  'SheetGrey':([.34,.36,.38],.76,.35,.22),
  'CleanEnamel':([.5,.5,.5],.40,0.0,.035),
  'FineConcrete':([.30,.29,.265],.90,0.0,.24),
- 'ForgedIron':([.085,.095,.10],.64,.70,.20),
+ 'ForgedIron':([.035,.042,.045],.72,.70,.20),
  'CoatedCabinet':([.15,.16,.16],.76,0.0,.16),
 }
 
@@ -36,7 +37,8 @@ def generate(project):
   im=bpy.data.images.new(path.stem,width=n,height=n);im.colorspace_settings.name='Non-Color';im.pixels.foreach_set(rgba.ravel());im.filepath_raw=str(path);im.file_format='PNG';im.save();bpy.data.images.remove(im)
  for name,(rgb,rough,metal,normal) in FINISHES.items():
   detail=grain if name in ('DarkAlloy','PolishedMetal','WorkingSteel') else micro
-  strength={'SatinSteel':.018,'DarkAlloy':.023,'PolishedMetal':.006,'SheetGrey':.028,'CleanEnamel':.008,'FineConcrete':.16,'ForgedIron':.12,'CoatedCabinet':.024,'WorkingSteel':.012}[name]
+  strength={'SatinSteel':.018,'DarkAlloy':.023,'PolishedMetal':.006,'SheetGrey':.028,'CleanEnamel':.008,'FineConcrete':.16,'ForgedIron':.12,'CoatedCabinet':.024,'WorkingSteel':.012,'InsulationLagging':.015}[name]
+  if name=='InsulationLagging':detail=fine*.15+.08*np.sin(2*np.pi*x*128)*np.sin(2*np.pi*y*128)
   if name=='FineConcrete':detail=micro*.5+.20*np.sin(2*np.pi*x*3)*np.sin(2*np.pi*y*4)
   if name=='ForgedIron':detail=micro*.6+.12*np.sin(2*np.pi*(x*7+y*9))
   color=np.array(rgb)[None,None,:]*(1+detail[:,:,None]*strength)

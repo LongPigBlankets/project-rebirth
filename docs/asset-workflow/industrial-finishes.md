@@ -12,6 +12,7 @@ Owner-approved rollout, 26 September 2026. Roles are named and labelled in `data
 | CleanEnamel | Clean industry-tinted coating | 3–5 |
 | CoatedCabinet | Rough non-metallic grey coating; cabinet accent retained | 3–5 |
 | ForgedIron | Fine pitted dark iron; earlier machinery/structure | 1–5 |
+| InsulationLagging | Fine off-white lagging cover, distinct from concrete; explicit steam/turbine/retort eligibility | 2–5 |
 | FineConcrete | Matte aggregate concrete with restrained mottling | 1–5 |
 
 The library is `tools/blender/industrial_finishes.py`. It binds portable albedo, roughness and tangent normal maps, which work in editable Blender, exported GLB and rendered sprites. Generate the committed textures explicitly with Blender `--background --python tools/blender/industrial_finishes.py -- --project REPO --generate` under the host asset-job lock, before building so source hashes include the maps. No external image/API call is involved.
@@ -46,4 +47,12 @@ The owner permits triangle increases where shapes/details require them, followed
 
 Regression: `tests/blender_finish_guards.py` tests mixed faces, shared vertices, semantic colours, instancing and idempotence in Blender. `tests/material_finish_test.gd` tests the real imported G4 GLB in an asset-preview fixture, including the power/retort/workshop finish paths and day/night sky fade.
 
-Legacy builders can use `industrial_finishes.material(project, name, factory, family, tech_level)` as the material factory passed to `apply`; it validates explicit family/TL eligibility and sets the token and human-readable label. `tools/blender/power_finishes.py` provides component policies for steam and transmission. Early machinery keeps forged iron and brass with WorkingSteel on sliding/rotating working surfaces; later machinery gains clean enamel, alloy and differentiated steel. Original brick and refractory/insulation remain unchanged.
+Legacy builders can use `industrial_finishes.material(project, name, factory, family, tech_level)` as the material factory passed to `apply`; it validates explicit family/TL eligibility and sets the token and human-readable label. `tools/blender/power_finishes.py` provides component policies for steam and transmission. Early machinery uses the same dark ForgedIron as machining G1, retaining brass; motion alone never selects a brighter finish; later machinery gains clean enamel, alloy and differentiated steel. Original brick and refractory/insulation remain unchanged.
+
+Owner revision, 26 September 2026: shared ForgedIron darkened to linear RGB (0.035, 0.042, 0.045), roughness 0.72. TL2 power and retort use the machining G1 baseline with neutral-weathering retention 0.70. WorkingSteel remains available for suitable later exposed machined components. `retort_finishes.py` maps G1/G2 iron and G3 satin shell, dark alloy hardware and clean enamel while preserving copper, brick, refractory and hot-zone materials. Radial `supercritical_co2_turbine` is the authoritative sCO2 source; the axial candidate and builder have been removed.
+
+## Curved construction
+
+Use `curved_shapes.segments(radius, lod, minimum, span)` for round silhouettes and `curved_shapes.smooth(object)` for smooth walls with hard rims and profile transitions. The shared cylinder, pipe and revolved-shell paths use these helpers. Split normals blend coincident corners within each authored curved object without welding UVs or modifying materials. Do not apply it globally to intentionally faceted structures; hexagonal fasteners retain flat faces. `tests/blender_curved_shapes.py` verifies walls, caps, disconnected panel seams, UV preservation and GLB normal round trips. The current audit covers retort, steam, transmission and machining G1.
+
+G3 steam separates structural slab/deck/columns (FineConcrete) from off-white thermal lagging (InsulationLagging); instrument faces remain unchanged. Do not infer all pale surfaces are concrete or use the foundation material for thermal covers. The insulation map has fine uniform texture with low normal amplitude, without concrete aggregate mottling.

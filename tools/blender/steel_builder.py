@@ -7,6 +7,7 @@ from mathutils import Vector
 p=argparse.ArgumentParser(); p.add_argument('--kind',required=True); p.add_argument('--output',required=True)
 p.add_argument('--project',required=True); p.add_argument('--kit',default='/Users/crisu/Price of Everything/blender-assets/sprite_kit.py')
 a=p.parse_args(sys.argv[sys.argv.index('--')+1:]); os.makedirs(a.output,exist_ok=True)
+sys.path.insert(0,os.path.join(a.project,'tools/blender'))
 scope={}
 with open(a.kit) as f: exec(compile(f.read(),a.kit,'exec'),scope)
 Kit=scope['Kit']; bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
@@ -41,7 +42,11 @@ class Build:
     def box(self,name,p,s,m=iron,tint=None,bevel=.01):
         return decorate(self.k.box(name,*xyz(p),s[0],s[2],s[1],m),self.lod,tint,bevel)
     def cyl(self,name,p,r,h,m=iron,axis='y',n=None):
-        return decorate(self.k.cyl(name,*xyz(p),r,h,m,axis={'x':'X','y':'Z','z':'Y'}[axis],segments=n or self.n,smooth=False),self.lod)
+        from curved_shapes import segments,smooth
+        faceted=any(word in name.lower() for word in ('bolt','nut','hex','gear_tooth'))
+        count=(n or self.n) if faceted else segments(r,self.lod,n or self.n)
+        ob=decorate(self.k.cyl(name,*xyz(p),r,h,m,axis={'x':'X','y':'Z','z':'Y'}[axis],segments=count,smooth=False),self.lod)
+        return ob if faceted else smooth(ob)
     def beam(self,name,p,q,w=.07,m=iron):
         p=Vector(xyz(p)); q=Vector(xyz(q)); mid=(p+q)/2
         ob=self.k.box(name,0,0,0,w,w,(q-p).length,m); ob.location=mid; ob.rotation_euler=(q-p).to_track_quat('Z','Y').to_euler()

@@ -55,6 +55,9 @@ def surface(b,name,points,faces,m=iron,smooth=False):
         for li in poly.loop_indices:
             v=mesh.vertices[mesh.loops[li].vertex_index].co
             mesh.uv_layers.active.data[li].uv=(v[axes[0]]*.7,v[axes[1]]*.7)
+    if smooth:
+        from curved_shapes import smooth as smooth_surface
+        smooth_surface(ob)
     return ob
 
 def tube(b,name,points,radius,wall=.035,m=iron):

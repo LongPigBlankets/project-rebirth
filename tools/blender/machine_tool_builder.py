@@ -137,7 +137,7 @@ def d_turn(b,name,center,axis,profile,material):
     faces=[tuple(range(n-1,-1,-1)),tuple((len(profile)-1)*n+i for i in range(n))]
     for j in range(len(profile)-1):
         for i in range(n):faces.append((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i))
-    return surface(b,name,pts,faces,material)
+    return surface(b,name,pts,faces,material,True)
 
 
 def d_fasteners(b,name,points,axis='y',radius=.020):
@@ -506,7 +506,7 @@ def e_turn(b,name,center,axis,profile,material):
     faces=[tuple(range(n-1,-1,-1)),tuple((len(profile)-1)*n+i for i in range(n))]
     for j in range(len(profile)-1):
         for i in range(n):faces.append((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i))
-    return surface(b,name,pts,faces,material)
+    return surface(b,name,pts,faces,material,True)
 
 
 def e_arc(b, name, center, axis, inner, outer, width, start, end,

@@ -1,5 +1,10 @@
 {
-  "acceptance": {"triangle_multiplier": 1.2, "exclude_port_band_surface": true, "legibility": "report", "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."},
+  "acceptance": {
+    "triangle_multiplier": 1.2,
+    "exclude_port_band_surface": true,
+    "legibility": "report",
+    "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."
+  },
   "family": "turbines",
   "builder": "turbine_builder.py",
   "factory": "power",
@@ -235,115 +240,18 @@
       "enclosable": true
     },
     {
-      "id": "sco2_turbine",
-      "name": "Supercritical CO₂ Turbine",
-      "ladder": "steam",
-      "grade": 3,
-      "ladder_note": "Alternative G3 prime mover: closed supercritical CO2 Brayton cycle, compact beside the steam Supercritical Turbine",
-      "footprint": [
-        4,
-        3
-      ],
-      "height_max": 4.0,
-      "budget": {
-        "near": 14000,
-        "medium": 7000,
-        "far": 3500,
-        "surfaces": 8
-      },
-      "ports": [
-        {
-          "id": "sco2_in",
-          "offset": [
-            0,
-            1
-          ],
-          "direction": "west",
-          "kind": "in",
-          "transport_class": "gas",
-          "height": 1.05
-        },
-        {
-          "id": "mechanical_out",
-          "offset": [
-            3,
-            1
-          ],
-          "direction": "east",
-          "kind": "out",
-          "transport_class": "mechanical",
-          "height": 2.4
-        },
-        {
-          "id": "coolant_in",
-          "offset": [
-            2,
-            2
-          ],
-          "direction": "south",
-          "kind": "in",
-          "transport_class": "liquid",
-          "height": 0.65
-        },
-        {
-          "id": "co2_return_out",
-          "offset": [
-            2,
-            0
-          ],
-          "direction": "north",
-          "kind": "out",
-          "transport_class": "gas",
-          "height": 1.05
-        }
-      ],
-      "moving_groups": [
-        "DriveRotor"
-      ],
-      "lineup": [
-        {
-          "kind": "heat_source",
-          "offset": [
-            -3,
-            0
-          ],
-          "turns": 0
-        },
-        {
-          "kind": "coolant_valve",
-          "offset": [
-            1,
-            3
-          ],
-          "turns": 0
-        },
-        {
-          "kind": "electric_turbine",
-          "offset": [
-            4,
-            0
-          ],
-          "turns": 0
-        }
-      ],
-      "notes": "Owner request 2026-09-16: new asset, smaller than the steam Supercritical Turbine and a different look based on real sCO2 turbomachinery. Ports only (game mechanics later): sco2_in (gas pipe, 1.05 m) takes hot supercritical CO₂ that arrives already heated by an external heater, e.g. a burner (owner 2026-09-17; replaces heat_in): large bolted edge flange, lagged thick-walled line with relief valve and P/T instrument tee, riser to the stop and control valves at the HP expander inlet; co2_return_out (gas pipe, north edge tile [2,0], 1.05 m): CO₂ leaves after the recuperators (HTR cold-side outlet) through an isolation valve and a vent branch (vent valve, silencer, rain cap) to a flanged edge nozzle; connected, it returns to the heater (closed loop); left unconnected, the player vents it (owner 2026-09-17); coolant_in docks with a Coolant Valve placed south; mechanical_out is the same 2.4 m high-speed coupling as the steam unit, for a future Turbogenerator. Built as an integrally geared compander (SwRI/Hanwha type: bull gear 3,000 rpm on the output, turbine pinion 27,000 rpm, compressor pinion 22,500 rpm) on a recompression Brayton skid with PCHE recuperators, precooler and CO2 storage (the primary heater and flue were removed with heat_in). DriveRotor rotation.x = phase (1:1). Design: .asset-image/batches/modules-1/sco2_turbine/design.md",
-      "tech_level": 5,
-      "industry": "power",
-      "enclosable": true
-    },
-    {
       "id": "supercritical_co2_turbine",
-      "name": "Supercritical CO₂ Turbine (Radial)",
+      "name": "Supercritical CO\u2082 Turbine (Radial)",
       "ladder": "steam",
       "grade": 3,
-      "ladder_note": "Owner's draft sCO2 design (radial-flow cartridge skid), finished for comparison with sco2_turbine",
+      "ladder_note": "Authoritative sCO2 design: radial-flow cartridge skid, selected by owner 2026-09-26",
       "footprint": [
         4,
         2
       ],
       "height_max": 3.5,
       "budget": {
-        "near": 14000,
+        "near": 18500,
         "medium": 7000,
         "far": 3500,
         "surfaces": 10
@@ -424,7 +332,7 @@
           "turns": 0
         }
       ],
-      "notes": "Owner's draft `supercritical_co2_turbine` in turbine_builder.py (recovered 2026-09-16), finished in place: 4x2 footprint; simple recuperated sCO2 loop; sco2_in (gas pipe, 1.05 m) takes hot supercritical CO₂ that arrives already heated by an external heater, e.g. a burner (owner 2026-09-17; replaces heat_in and the draft's primary heater and flue): large bolted edge flange, lagged thick-walled spools, hydraulic stop valve, diaphragm control valve, P/T instrument tee, lagged riser to the turbine volute; co2_return_out (gas pipe, north edge tile [2,0], 1.05 m): CO₂ leaves after the recuperator (cold-side outlet) through an isolation valve and a vent branch (vent valve, silencer, rain cap) to a flanged edge nozzle; connected, it returns to the heater (closed loop); left unconnected, the player vents it (owner 2026-09-17); plate recuperator, finned cooler (coolant_in feed/return), owner's coaxial radial cartridge at 9,000 rpm -> epicyclic 7.5:1 -> parallel case 2.5x4 -> 120 rpm coupling on the 1.05 m port axis (z -1). Surfaces 10: six DurableAlloy paints plus the rotor groups. DriveRotor = owner's high-speed rotor, rotation.x = phase (owner check keeps it on the 1.10 m axis); OutputRotor = 120 rpm output coupling, rotation.x = phase, needs a power_model.gd line. Heat-exchanger connections are flanged manifolds/headers (v5); polished DurableAlloy paints brightened for the game's flat-colour reflections. Design: .asset-image/batches/modules-1/supercritical_co2_turbine/design.md",
+      "notes": "Owner selected this radial design as the authoritative sCO2 source on 2026-09-26; axial candidate removed. Owner's draft `supercritical_co2_turbine` in turbine_builder.py (recovered 2026-09-16), finished in place: 4x2 footprint; simple recuperated sCO2 loop; sco2_in (gas pipe, 1.05 m) takes hot supercritical CO\u2082 that arrives already heated by an external heater, e.g. a burner (owner 2026-09-17; replaces heat_in and the draft's primary heater and flue): large bolted edge flange, lagged thick-walled spools, hydraulic stop valve, diaphragm control valve, P/T instrument tee, lagged riser to the turbine volute; co2_return_out (gas pipe, north edge tile [2,0], 1.05 m): CO\u2082 leaves after the recuperator (cold-side outlet) through an isolation valve and a vent branch (vent valve, silencer, rain cap) to a flanged edge nozzle; connected, it returns to the heater (closed loop); left unconnected, the player vents it (owner 2026-09-17); plate recuperator, finned cooler (coolant_in feed/return), owner's coaxial radial cartridge at 9,000 rpm -> epicyclic 7.5:1 -> parallel case 2.5x4 -> 120 rpm coupling on the 1.05 m port axis (z -1). Surfaces 10: six DurableAlloy paints plus the rotor groups. DriveRotor = owner's high-speed rotor, rotation.x = phase (owner check keeps it on the 1.10 m axis); OutputRotor = 120 rpm output coupling, rotation.x = phase, needs a power_model.gd line. Heat-exchanger connections are flanged manifolds/headers (v5); polished DurableAlloy paints brightened for the game's flat-colour reflections. Design: .asset-image/batches/modules-1/supercritical_co2_turbine/design.md Authoring detail revision 2026-09-26: near cap 14000 -> 18500 for curved cylinders and silhouette tessellation; measured total 18316 includes port fittings. Owner permits authoring triangle growth pending later mesh/LOD optimization.",
       "tech_level": 5,
       "industry": "power",
       "enclosable": true

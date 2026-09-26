@@ -90,7 +90,7 @@ mechanical,Mechanical transmission,3,Direct drive,,4,power,not-started,,,,P3,
 mechanical,Steam,1,Steam engine,steam_engine,2,power,candidate-built,3x3,steam_in N 3.08; mechanical_out E 1.05,DriveRotor; PistonSlider; PistonRod; EccentricRod; ValveSlider; GovernorSpindle,P1,Crank relations documented; needs power_model lines
 mechanical,Steam,2,Geared condensing turbine,steam_turbine,3,power,candidate-built,4x3,steam N 3.08; mech E 1.05; coolant S 0.65; condensate W 1.05,DriveRotor; PinionRotor; GovernorSpindle,P1,
 mechanical,Steam,3,Supercritical turbine,supercritical_turbine,5,power,candidate-built,6x3,three steam N 3.08; mech E 2.4; coolant; condensate,DriveRotor,P2,2.4 m coupling = turbogenerator contract
-mechanical,sCO2 turbine (own building),1,Integrally geared compander,sco2_turbine,5,power,candidate-built,4x3,sco2_in W 1.05; mech E 2.4; coolant S; co2_return N,DriveRotor,P2,Owner to choose between the two sCO2 designs
+mechanical,sCO2 turbine (own building),1,Radial cartridge skid,supercritical_co2_turbine,5,power,candidate-built,4x2,sco2_in W 1.05; mech E 1.05; coolant S; co2_return N,DriveRotor + OutputRotor,P2,Owner-selected authoritative sCO2 design 2026-09-26
 mechanical,sCO2 turbine (own building),1,Radial cartridge skid (owner draft),supercritical_co2_turbine,5,power,candidate-built,4x2,sco2_in W; mech E 1.05; coolant S; co2_return N,DriveRotor; OutputRotor,P2,
 mechanical,Gas turbine,1,Open cycle,,4,power,not-started,,,,P4,
 mechanical,Gas turbine,2,Combined cycle,,5,power,not-started,,,,P4,

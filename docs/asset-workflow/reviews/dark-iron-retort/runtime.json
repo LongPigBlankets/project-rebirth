@@ -1,0 +1,266 @@
+{
+	"alloy_retort": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 8.441,
+		"frame_p95_ms": 8.583,
+		"hidden_draws": 1026,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1071,
+		"scene_primitives_max": 8919550.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 231934404.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 45,
+		"visible_draws": 1071
+	},
+	"brick_retort": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 8.575,
+		"frame_p95_ms": 8.763,
+		"hidden_draws": 1026,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1056,
+		"scene_primitives_max": 8903470.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 222846754.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 30,
+		"visible_draws": 1056
+	},
+	"piston_chamber": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 8.445,
+		"frame_p95_ms": 8.562,
+		"hidden_draws": 995,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1011,
+		"scene_primitives_max": 9278868.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 158883669.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 16,
+		"visible_draws": 1011
+	},
+	"retort": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 8.505,
+		"frame_p95_ms": 8.634,
+		"hidden_draws": 1026,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1066,
+		"scene_primitives_max": 8868980.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 172209311.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 40,
+		"visible_draws": 1066
+	},
+	"shaft_corner": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 8.403,
+		"frame_p95_ms": 8.516,
+		"hidden_draws": 995,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1016,
+		"scene_primitives_max": 9283428.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 162247847.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 21,
+		"visible_draws": 1016
+	},
+	"shaft_cross": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 8.375,
+		"frame_p95_ms": 8.496,
+		"hidden_draws": 995,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1021,
+		"scene_primitives_max": 9291088.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 162247847.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 26,
+		"visible_draws": 1021
+	},
+	"shaft_tee": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 8.479,
+		"frame_p95_ms": 8.622,
+		"hidden_draws": 995,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1016,
+		"scene_primitives_max": 9287148.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 162247847.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 21,
+		"visible_draws": 1016
+	},
+	"steam_engine": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 8.486,
+		"frame_p95_ms": 8.725,
+		"hidden_draws": 995,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1055,
+		"scene_primitives_max": 9329246.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 193705109.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 60,
+		"visible_draws": 1055
+	},
+	"steam_turbine": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 8.444,
+		"frame_p95_ms": 8.568,
+		"hidden_draws": 1026,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1066,
+		"scene_primitives_max": 8915320.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 202923829.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 40,
+		"visible_draws": 1066
+	},
+	"supercritical_co2_turbine": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 8.691,
+		"frame_p95_ms": 8.818,
+		"hidden_draws": 1023,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1063,
+		"scene_primitives_max": 8986910.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 204496681.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 40,
+		"visible_draws": 1063
+	},
+	"supercritical_turbine": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 9.153,
+		"frame_p95_ms": 9.282,
+		"hidden_draws": 1089,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1133,
+		"scene_primitives_max": 9193362.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 210001702.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 44,
+		"visible_draws": 1133
+	}
+}
