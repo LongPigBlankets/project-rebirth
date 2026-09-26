@@ -8,6 +8,7 @@ import bpy
 import numpy as np
 
 FINISHES={
+ 'WorkingSteel':([.42,.45,.47],.29,.9,.06),
  'SatinSteel':([.32,.345,.36],.56,.95,.10),
  'DarkAlloy':([.145,.165,.19],.43,.95,.16),
  'PolishedMetal':([.66,.69,.72],.14,1.0,.04),
@@ -34,8 +35,8 @@ def generate(project):
   rgba=np.ones((n,n,4),np.float32);rgba[:,:,:3]=np.clip(arr,0,1)
   im=bpy.data.images.new(path.stem,width=n,height=n);im.colorspace_settings.name='Non-Color';im.pixels.foreach_set(rgba.ravel());im.filepath_raw=str(path);im.file_format='PNG';im.save();bpy.data.images.remove(im)
  for name,(rgb,rough,metal,normal) in FINISHES.items():
-  detail=grain if name in ('DarkAlloy','PolishedMetal') else micro
-  strength={'SatinSteel':.018,'DarkAlloy':.023,'PolishedMetal':.006,'SheetGrey':.028,'CleanEnamel':.008,'FineConcrete':.16,'ForgedIron':.12,'CoatedCabinet':.024}[name]
+  detail=grain if name in ('DarkAlloy','PolishedMetal','WorkingSteel') else micro
+  strength={'SatinSteel':.018,'DarkAlloy':.023,'PolishedMetal':.006,'SheetGrey':.028,'CleanEnamel':.008,'FineConcrete':.16,'ForgedIron':.12,'CoatedCabinet':.024,'WorkingSteel':.012}[name]
   if name=='FineConcrete':detail=micro*.5+.20*np.sin(2*np.pi*x*3)*np.sin(2*np.pi*y*4)
   if name=='ForgedIron':detail=micro*.6+.12*np.sin(2*np.pi*(x*7+y*9))
   color=np.array(rgb)[None,None,:]*(1+detail[:,:,None]*strength)
@@ -120,3 +121,21 @@ def apply(objects, project, make_material, choose, uv_scale=1.0, weathering_rete
     if max(r,g,b)-min(r,g,b)<.01:attr.data[i].color=(1+(r-1)*weathering_retention,1+(g-1)*weathering_retention,1+(b-1)*weathering_retention,a)
   changed_faces+=len(selected)
  return changed_faces
+
+
+def material(project, name, factory, family, tech_level):
+ """Token-backed material factory for legacy/non-candidate builders and sprite sources."""
+ import tokens
+ library=tokens.load(project);entry=library.material('Local_'+name)
+ if family not in entry['families']:raise ValueError('Finish not allowed for family: '+family)
+ lo,hi=entry['tech_levels']
+ if not lo<=tech_level<=hi:raise ValueError('Finish outside technology range: '+name)
+ key=library.factory_name('Local_'+name,factory)
+ result=bpy.data.materials.get(key)
+ if result is None:
+  result=bpy.data.materials.new(key);result.use_nodes=True
+  bs=result.node_tree.nodes.get('Principled BSDF')
+  bs.inputs['Base Color'].default_value=(*entry['albedo'],1)
+  bs.inputs['Roughness'].default_value=entry['roughness'];bs.inputs['Metallic'].default_value=entry['metallic']
+  result['token']='Local_'+name;result['finish_label']=entry['label']
+ return result

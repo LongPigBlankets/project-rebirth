@@ -1,9 +1,10 @@
 # Reusable industrial finishes
 
-Owner-approved rollout, 26 September 2026. Roles are named and labelled in `data/catalog/style_tokens.json`; all runtime prefixes resolve to the same token. Their explicit family allowlist covers machine_tool, shops, process_chambers, burners, lances, retorts, gas_storage, particulate_filter, compressors, generators, forming, hydro and turbines. Eligibility does not automatically repaint existing assets or approve them. Steam work remains deferred.
+Owner-approved rollout, 26 September 2026. Roles are named and labelled in `data/catalog/style_tokens.json`; all runtime prefixes resolve to the same token. Their explicit family allowlist covers machine_tool, shops, process_chambers, burners, lances, retorts, gas_storage, particulate_filter, compressors, generators, forming, hydro, turbines, steam_engine and mechanical_transmission. Eligibility does not automatically repaint existing assets or approve them. Steam and transmission material refreshes are staged for review; mechanism changes remain outside this pass.
 
 | Builder name | Intended role | TL |
 |---|---|---|
+| WorkingSteel | Restrained polish for machined shafts/rods; steam, transmission and turbines only | 2–5 |
 | SatinSteel | Soft broad steel reflections on hardware | 3–5 |
 | DarkAlloy | Dark grained machinery and castings; no titanium claim | 3–5 |
 | PolishedMetal | Strong highlights on working shafts, rollers and tools | 3–5 |
@@ -44,3 +45,5 @@ The relevant role must be mapped explicitly by a family builder. Do not reuse an
 The owner permits triangle increases where shapes/details require them, followed by later runtime mesh/LOD optimization. These Blender and GLB assets already contain meshes. Record any increased authoring triangle cap explicitly in the affected candidate's spec and review manifest with the old/new counts and reason; do not silently switch off geometry checks or change unrelated families. Keep the accepted reference and an unoptimized source copy. Runtime surfaces, draw calls, texture memory, ports and engineering checks still need measurement. This machining material revision needs no triangle-cap increase: topology and all three LOD triangle totals are unchanged. Material consolidation actually reduces G2/G3 surfaces.
 
 Regression: `tests/blender_finish_guards.py` tests mixed faces, shared vertices, semantic colours, instancing and idempotence in Blender. `tests/material_finish_test.gd` tests the real imported G4 GLB in an asset-preview fixture, including the power/retort/workshop finish paths and day/night sky fade.
+
+Legacy builders can use `industrial_finishes.material(project, name, factory, family, tech_level)` as the material factory passed to `apply`; it validates explicit family/TL eligibility and sets the token and human-readable label. `tools/blender/power_finishes.py` provides component policies for steam and transmission. Early machinery keeps forged iron and brass with WorkingSteel on sliding/rotating working surfaces; later machinery gains clean enamel, alloy and differentiated steel. Original brick and refractory/insulation remain unchanged.

@@ -260,6 +260,7 @@ func run() -> void:
 			app.camera_target=b.world_position()+Vector3(0,1.0,0); app.yaw=view[1]; app.tilt=view[2]; app.distance=view[3]; app._update_camera()
 			await capture("%s%s-%s.png"%[out,kind,view[0]])
 			if view[0]=="strategy": await capture_mask("%s%s-strategy-mask.png"%[out,kind],app.view.building_nodes[b.id])
+		if not await measure_runtime({"id":kind},app.view.building_nodes[b.id]): failures+=1
 		captured+=1
 		w.buildings.erase(b); w.rebuild_navigation()
 	for candidate in candidates:

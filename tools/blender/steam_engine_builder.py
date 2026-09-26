@@ -548,6 +548,11 @@ def steam_engine(b):
     drive_rotor(b); piston_slider(b); piston_rod(b); eccentric_rod(b); valve_slider(b); governor_spindle(b)
     check(b)
 
-BUILD={'steam_engine':steam_engine}
+def finished_engine(b):
+    steam_engine(b)
+    from power_finishes import steam
+    steam(b,project,paint,SPEC)
+
+BUILD={'steam_engine':finished_engine}
 export_candidate(BUILD[SPEC['id']],{**port_markers(),'Exhaust_mouth':(-1.40,4.20,-1.565),'Stop_valve_wheel':(.28,1.45,-2.06),
                   'Governor_head':(XG,1.97,0),'Drain_cock_handle':(-.20,1.11,-1.36)},pivots=PIV)

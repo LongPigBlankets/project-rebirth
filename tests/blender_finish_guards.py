@@ -36,3 +36,12 @@ assert finishes.apply([b],project,material,choose,weathering_retention=.2)==1
 for i in (1,2,4,5):assert abs(b.data.color_attributes['Weathering'].data[i].color[0]-.5)<1e-6
 for i in (0,3):assert abs(b.data.color_attributes['Weathering'].data[i].color[0]-.9)<1e-6
 print('FINISH_GUARDS: mixed faces, semantic colours, shared vertices, mesh copies, idempotence passed')
+
+working=finishes.material(project,"WorkingSteel","power","mechanical_transmission",2)
+assert working["token"]=="Local_WorkingSteel" and working["finish_label"]
+assert finishes.material(project,"WorkingSteel","power","mechanical_transmission",2)==working
+for family,tl in [("machine_tool",2),("mechanical_transmission",1)]:
+ try: finishes.material(project,"WorkingSteel","power",family,tl)
+ except ValueError: pass
+ else: raise AssertionError("Legacy finish factory bypassed eligibility")
+print("FINISH_ELIGIBILITY: legacy token factory, labels and family/TL guards passed")

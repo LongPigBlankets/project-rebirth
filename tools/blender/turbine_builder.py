@@ -1416,5 +1416,10 @@ MARKERS={'steam_turbine':{'Governor':(-2.15,2.66,0),'Trip_reset_handwheel':(-1.3
          'supercritical_turbine':{'Hand_trip':(-5.66,2.20,0),'Turning_gear_lever':(5.62,2.50,.30),'Vacuum_gauge':(.67,1.60,2.20),'Air_suction_valve':(0,1.52,2.14)},
          'sco2_turbine':{'Turbine_stop_valve':(.10,3.70,-.42),'Inlet_relief':(-3.55,1.70,0),'Seal_gas_panel':(1.60,1.50,-2.50)},
          'supercritical_co2_turbine':{'Relief_valve':(-1.10,3.29,-1.0),'SCO2_stop_valve':(-3.40,2.45,-1.0),'Gear_inspection_cover':(2.32,1.64,-.44),'Local_control_panel':(3.40,1.55,1.91)}}
-export_candidate(BUILD[SPEC['id']],{**port_markers(),**MARKERS[SPEC['id']]})
+def finished_turbine(b):
+    BUILD[SPEC['id']](b)
+    from power_finishes import steam
+    steam(b,project,paint,SPEC)
+
+export_candidate(finished_turbine,{**port_markers(),**MARKERS[SPEC['id']]})
 Path(a.output,SPEC['id']+'_engineering.json').write_text(json.dumps(ENGINEERING,indent=2))
