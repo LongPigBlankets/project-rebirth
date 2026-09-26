@@ -1514,38 +1514,47 @@ def h_guard_and_controls(b):
 
 
 def h_finish_materials(b):
-    """Four metal finishes by function, with portable maps and no geometry changes."""
+    """G4 component map; surface edits use the shared guarded helper."""
     import industrial_finishes
-    names=('SatinSteel','DarkAlloy','PolishedMetal','SheetGrey','CleanEnamel')
-    materials={}
-    for name in names:
-        material=paint(name)
-        if not material.get('industrial_maps_bound'):
-            industrial_finishes.bind(material,project,name);material['industrial_maps_bound']=True
-        materials[name]=material
-    for ob in b.col.objects:
-        if ob.type!='MESH':continue
-        name=ob.name.split('.')[0];assembly=ob.get('assembly','Static')
-        for slot in ob.material_slots:
-            token=slot.material.get('token') if slot.material else None
-            if token=='Shared_BlueShell':slot.material=materials['CleanEnamel']
-            elif token in ('Shared_Stainless','Shared_Iron'):
-                if assembly in ('Trunnion','WireHead'):finish='PolishedMetal'
-                elif assembly in ('RobotArm','ToolChanger'):finish='DarkAlloy'
-                elif name.startswith(('Control_','Hero_CNC_rear','Hero_CNC_left','Hero_CNC_right','Hero_CNC_side','Hero_CNC_roof','CNC_door_lower','EDM_roof','Guard_kick','CNC_roof_filter','Chiller','EDM_residue_press','Solids_tunnel','EDM_residue_boot','EDM_pressed_solids','Briquetter_service')):finish='SheetGrey'
-                elif name.startswith(('Mist_CNC','Mist_EDM','Mist_stack','Mist_open_cowl','Mist_rain_cap','Magazine_tool','CNC_spindle','CNC_vertical_way','Metrology_probe','Metrology_dial')) or '_roller' in name:finish='PolishedMetal'
-                elif name.startswith(('Hero_CNC_base','CNC_cast','EDM_base','EDM_column','EDM_knee','CNC_trunnion','Hero_Magazine','Chip_sprocket')):finish='DarkAlloy'
-                else:finish='SatinSteel'
-                slot.material=materials[finish]
-        # Match microfinish scale to physical faces rather than stretching across the module.
-        if ob.data.uv_layers.active:
-            for uv in ob.data.uv_layers.active.data:uv.uv*=4.0
-        # Restrained variation on maintained equipment; preserve semantic port colours.
-        attr=ob.data.color_attributes.get('Weathering')
-        if attr:
-            for value in attr.data:
-                r,g,bl,a=value.color
-                if max(r,g,bl)-min(r,g,bl)<.01:value.color=(1+(r-1)*.15,1+(g-1)*.15,1+(bl-1)*.15,a)
+    def choose(ob, material):
+        token=material.get('token');name=ob.name.split('.')[0];assembly=ob.get('assembly','Static')
+        if token=='Shared_Concrete':return 'FineConcrete'
+        if token=='Shared_BlueShell':return 'CleanEnamel'
+        if token not in ('Shared_Stainless','Shared_Iron'):return None
+        if assembly in ('Trunnion','WireHead'):return 'PolishedMetal'
+        if assembly in ('RobotArm','ToolChanger'):return 'DarkAlloy'
+        if name.startswith(('Control_','Hero_CNC_rear','Hero_CNC_left','Hero_CNC_right','Hero_CNC_side','Hero_CNC_roof','CNC_door_lower','EDM_roof','Guard_kick','CNC_roof_filter','Chiller','EDM_residue_press','Solids_tunnel','EDM_residue_boot','EDM_pressed_solids','Briquetter_service')):return 'SheetGrey'
+        if name.startswith(('Mist_CNC','Mist_EDM','Mist_stack','Mist_open_cowl','Mist_rain_cap','Magazine_tool','CNC_spindle','CNC_vertical_way','Metrology_probe','Metrology_dial')) or '_roller' in name:return 'PolishedMetal'
+        if name.startswith(('Hero_CNC_base','CNC_cast','EDM_base','EDM_column','EDM_knee','CNC_trunnion','Hero_Magazine','Chip_sprocket')):return 'DarkAlloy'
+        return 'SatinSteel'
+    industrial_finishes.apply(b.col.objects,project,paint,choose,
+        uv_scale=lambda ob,old,name:1.0 if name=='FineConcrete' else 4.0,weathering_retention=.15)
+
+
+def machining_finishes(b,grade):
+    """Technology-appropriate finish assignments, preserving glass/abrasives/ports."""
+    import industrial_finishes
+    def choose(ob, material):
+        token=material.get('token');name=ob.name.split('.')[0];assembly=ob.get('assembly','Static')
+        if token=='Shared_Concrete':return 'FineConcrete'
+        if grade==1:
+            return 'ForgedIron' if token=='Shared_Iron' else None
+        if token=='Shared_BlueShell':return 'CleanEnamel'
+        if token=='Accent_CabinetGrey':return 'CoatedCabinet'
+        if token not in ('Shared_Iron','Shared_Stainless','Local_MachinePaint'):return None
+        # One functional finish per moving group prevents multiplying articulated draw surfaces.
+        if assembly!='Static':
+            return 'PolishedMetal' if assembly in ('GrinderTable','SurfaceTable','MillSpindle','ShaperRam') else 'DarkAlloy'
+        if token=='Local_MachinePaint':return 'DarkAlloy'
+        if any(word in name.lower() for word in ('roller','workpiece','spindle','quill','arbor','slide','shaft','crossbar','gantry_bar')):return 'PolishedMetal'
+        if token=='Shared_Stainless':return 'SatinSteel'
+        return 'DarkAlloy'
+    # Earlier builders have already tripled iron UVs. Resolve from that existing scale.
+    def scale(ob,old,name):
+        if name=='FineConcrete':return 1.0
+        return 4.0/3.0 if old.get('token')=='Shared_Iron' else 4.0
+    industrial_finishes.apply(b.col.objects,project,paint,choose,uv_scale=scale,
+        weathering_retention={1:.7,2:.35,3:.2}[grade])
 
 
 def build_g4(b):
@@ -1554,12 +1563,15 @@ def build_g4(b):
 def build(b):
     if SPEC['id'] == 'machine_tool_g1':
         build_g1(b)
+        machining_finishes(b,1)
         return
     if SPEC['id'] == 'machine_tool_g2':
         build_g2(b)
+        machining_finishes(b,2)
         return
     if SPEC['id'] == 'machine_tool_g3':
         build_g3(b)
+        machining_finishes(b,3)
         return
     if SPEC['id'] == 'machine_tool_g4':
         build_g4(b)

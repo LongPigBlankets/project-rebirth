@@ -96,6 +96,9 @@ func dress(proxy:BuildingData,candidate:Dictionary) -> bool:
 		model.rotation.y=-int(candidate.get("turns",0))*PI*.5
 		node.add_child(model)
 	return true
+func render_count(info:Viewport.RenderInfo) -> int:
+	return root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,info)+root.get_render_info(Viewport.RENDER_INFO_TYPE_SHADOW,info)
+
 func measure_runtime(candidate:Dictionary,model:Node3D) -> bool:
 	var samples:Array[float]=[]; var draws:Array[float]=[]; var primitives:Array[float]=[]
 	for i in range(10): await process_frame
@@ -103,17 +106,21 @@ func measure_runtime(candidate:Dictionary,model:Node3D) -> bool:
 	for i in range(60):
 		await process_frame
 		var now:=Time.get_ticks_usec(); samples.append(float(now-before)/1000.0); before=now
-		draws.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
-		primitives.append(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+		draws.append(render_count(Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME))
+		primitives.append(render_count(Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME))
 	samples.sort(); draws.sort(); primitives.sort()
-	var scene_draws:=draws[-1]; model.visible=false
+	RenderingServer.force_draw(false)
+	var scene_draws:=render_count(Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME); model.visible=false
 	for i in range(8): await process_frame
-	var hidden_draws:=Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME); model.visible=true
+	RenderingServer.force_draw(false)
+	var hidden_draws:=render_count(Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME); model.visible=true
 	var values:={"frame_p50_ms":samples[30],"frame_p95_ms":samples[56],"scene_draw_calls_max":scene_draws,"visible_draw_call_delta":scene_draws-hidden_draws,
 		"scene_primitives_max":primitives[-1],"texture_memory_bytes":Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),
+		"draw_measurement":"viewport counters after explicit visible/hidden renders","visible_draws":scene_draws,"hidden_draws":hidden_draws,
 		"samples":60,"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),"viewport":[1600,900],
 		"scope":"single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time"}
-	var passed:=true
+	var passed:bool=float(values.visible_draw_call_delta)>0
+	if not passed: push_error("Invalid visible/hidden draw measurement for "+str(candidate.id))
 	for key in candidate.get("runtime_budget",{}):
 		if not values.has(key) or float(values[key])>float(candidate.runtime_budget[key]): passed=false; push_error("Runtime budget exceeded: "+str(candidate.id)+" "+str(key))
 	values["budget"]=candidate.get("runtime_budget",{}); values["budget_status"]="measured_only" if values.budget.is_empty() else ("passed" if passed else "failed"); values["passed"]=passed; runtime_metrics[str(candidate.id)]=values
