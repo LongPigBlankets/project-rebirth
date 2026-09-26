@@ -24,6 +24,10 @@ func sync_power(phase:float,running:bool=true) -> void:
 		var p:=part(id)
 		# Wheel and generator are direct, coaxial shaft drives; no fictitious gearboxes.
 		if p!=null: p.rotation.x=phase*(spin if id=="WheelRotor" else 1.0)
+	# Hydro G2: 38-tooth vertical wheel drives the 32-tooth horizontal pinion.
+	# At the shared pitch cone, opposite angular signs give equal contact velocity.
+	var turbine:=part("TurbineRotor")
+	if turbine!=null: turbine.rotation.y=-phase*(32.0/38.0)
 	# Bevel branches turn about Z: the south gear meshes beside the drive gear and follows it,
 	# while the north gear meshes on the far side and turns the other way.
 	for id in ["BranchSouthRotor","BranchNorthRotor"]:

@@ -288,8 +288,8 @@ def bank(b):
         if b.lod!='far': lbar(b,'Guard_rail',(.60,.60,z),(2.45,.60,z),.05,m=wood,side=(0,1,0))
 
 def hydro_turbine(b):
-    forebay(b); intake(b); casing(b); draft_tube(b); gearing(b); bank(b)
-    if b.lod=='near': check_hydro_turbine(b)
+    from hydro_g2_geometry import build
+    build(b,globals())
 
 def check_hydro_turbine(b):
     n_out=TURBINE_RPM*Z_WHEEL/Z_PINION

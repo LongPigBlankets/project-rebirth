@@ -1,0 +1,17 @@
+{
+  "gross_head_m": 1.52,
+  "turbine_rpm": 101,
+  "output_rpm": 119.9375,
+  "bevel_teeth": [
+    38,
+    32
+  ],
+  "shaft_journal_radial_clearance_m": 0.012,
+  "vertical_journal_radial_clearance_m": 0.009,
+  "draft_outlet_top_m": -0.18,
+  "draft_outlet_bottom_m": -0.94,
+  "moving_groups": {
+    "DriveRotor": "rotation.x = phase",
+    "TurbineRotor": "rotation.y = -(32.0/38.0)*phase"
+  }
+}

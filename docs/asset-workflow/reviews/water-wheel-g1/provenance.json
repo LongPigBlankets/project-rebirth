@@ -1,6 +1,6 @@
 {
   "asset_id": "water_wheel",
-  "status": "staged rebuilt G1; owner approval pending",
+  "status": "Owner-approved G1; installed on branch",
   "source_provenance": {
     "schema": 1,
     "asset_id": "water_wheel",
@@ -428,5 +428,6 @@
     "phases/froth-frame-37.png": "c820fde0020b943979aa7f713b13d82cb7935bdb1c6420a16c2715129d5e80cf",
     "phases/froth-frame-36.png": "777b061aca3e11a54bd32c6256d0741a7514c5958ccc457553b2f40e70fa107d",
     "phases/froth-frame-22.png": "128a427e24614a9d619bfeda2c34d56f892dae4f3db162e59b3ea8f83d6598c5"
-  }
+  },
+  "installation": "approval.json (packed approval artifact and deduplicated runtime hashes)"
 }

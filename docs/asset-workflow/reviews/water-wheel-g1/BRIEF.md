@@ -10,4 +10,4 @@ Wood grain follows spokes, paddles, rails and circumferential felloes. Only rebu
 
 Preserve the original installed model; rebuild all three LODs into a new staging directory and review isometric/reverse/plan, actual river scene and strategy views. Target <10,000 near triangles, decreasing LODs and <=8 material surfaces, retain 512px shared iron/concrete maps and existing timber/brick maps. Record measured counts and runtime cost. Validate full-cycle wheel envelope, stationary-support separation, journal bore clearance, output port and saved-phase/river direction, then visually inspect phase captures. Rest-pose and phase checks do not establish structural load capacity.
 
-Status: authorized build; replacement installation awaits visual approval.
+Status: owner approved; approved build-05 installed on the current branch.

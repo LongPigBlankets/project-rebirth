@@ -169,7 +169,7 @@ def run_step(command, log, timeout):
             code = "timeout"
     text = log.read_text(errors="replace")
     # Godot keeps running after script errors, so they must be counted separately from exit codes.
-    errors = len(re.findall(r"SCRIPT ERROR|Parse Error|Compile Error", text))
+    errors = len(re.findall(r"SCRIPT ERROR|Parse Error|Compile Error|ERROR: (?:Can.t load script|Failed loading resource|Attempt to open script)", text))
     summary = [line.strip() for line in text.splitlines() if re.search(r"_TEST\w*:|checks, \d+ failures|ASSET_PREVIEW_CAPTURE:", line)]
     return {"exit": code, "script_errors": errors, "summary": summary[-1] if summary else "", "log": str(log),
             "passed": code == 0 and errors == 0}

@@ -1,0 +1,35 @@
+{
+  "asset_id": "hydro_turbine",
+  "build": "build-05",
+  "reviewer": "primary assistant (same as builder)",
+  "status": "owner review; G2 not installed",
+  "approved_g1": "installed water-wheel-g1/build-05 on branch",
+  "source_manifest_sha256": "aa1166d564e912d03c77eb84e21b6158c0aa00b8014bf0baf5475fdaea60863c",
+  "brief_sha256": "775871ad457e2c61acfdbcf1ae4d636bff1924826d5d607c01e1a0bc1f548b6f",
+  "artifacts": {
+    "hydro_turbine.blend": "65983d1a8f2c2c539eaf1af0338004d80b819c1a492e26fc169ae5d25265f537",
+    "hydro_turbine.glb": "0286734f3a161a5b2f3c46b65e01c4ccd8f0e4760fa84ef8b9ede7c3cb0226ef",
+    "hydro_turbine_metrics.json": "e6af8d945b2fb05625c2bf9402e22d7b641dc355fb2cf4585ad2c5018b499fb0"
+  },
+  "tests": {
+    "blender_hydro_g2_geometry.py": "165062514a28112012197744dfeaea0df1bf88cf63440d8e4f69c2c78b75996e",
+    "hydro_g2_motion_test.gd": "7dd0560775e47e1cdfaf62f19b05e3e1ace24d2bbc48bd824806d7ae8e10898f"
+  },
+  "captures": {
+    "water-path-iso.png": "8eb363d34cc6d2949218d227de294e61e909d4cd5319c776dac9188e0840569d",
+    "before-top.png": "f69f69c34ec589d758be767e8189dfa3d630988e6664a51ca64767d6fa0f2cc1",
+    "after-game-sw.png": "8fdc37111fa6341bdda167badbe789c84e53ba7cba401aaeffa08ee6a3fe8ea2",
+    "g1-iso.png": "e65870eae4969fd36de9c0bb6d2e338a043688549b9ba19ffb1b58945eb5607c",
+    "before-game-ne.png": "d9169ab49fdfe24b3dce6f46f36ca8782c6692311eee28387b02b8135d33d852",
+    "before-iso.png": "ac156a171bac7ea58764c67b10d2a0371fca94d65b2950583e4c8ade707f29d7",
+    "before-ne.png": "9aae2745a04be20cd273bb1a6ba497f573ef0cd3d2c540792ccee080ddebb47e",
+    "before-game-strategy.png": "80aa3988e609006265ba349810f3c812b5bf1ce1dbf5865e85c1389ef5728c6f",
+    "after-game-strategy.png": "b9dd37e6ab4eb84dad6e3ac1197aadc2d1ba74010c52267c61d607ef2bdf2b15",
+    "after-top.png": "e776e83aabd938b7ffcd0982339faaf6a71bfd931a9c9a4e2db86d61b100478c",
+    "after-iso.png": "28efc1da54565f761ec13b04556e5f03e7b82172fe2fda6f166a3a2c8464c655",
+    "before-game-sw.png": "4a65d6f4a7de7766afd00c04c078085d2fbceb3bec0178101be11c1d8dbdabe9",
+    "after-game-ne.png": "9c52f62df84d68146beb40baed52589c38dc2a12447826bdd94221fc14b538dd",
+    "after-ne.png": "5224c32f1eea3ee845cb577afeec13801c14961d5ec052b6e30d225a6404ea1d"
+  },
+  "limits": "sampled geometry and runtime motion, not hydraulic simulation or structural capacity"
+}

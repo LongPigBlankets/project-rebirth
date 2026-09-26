@@ -1,0 +1,16 @@
+16:57:17 | INFO: Data are loaded, start creating Blender stuff
+16:57:17 | INFO: Blender create Mesh node Bevel_pinion_32T_body.005
+16:57:17 | INFO: Blender create Mesh node Bevel_pinion_32T_body.003
+16:57:17 | INFO: Blender create Mesh node Bevel_pinion_32T_body.001
+16:57:17 | INFO: Blender create Mesh node Wet_forebay_foundation.010
+16:57:17 | INFO: Blender create Mesh node Wet_forebay_foundation.006
+16:57:17 | INFO: Blender create Mesh node Wet_forebay_foundation.002
+16:57:17 | INFO: Blender create Mesh node Turbine_shaft.005
+16:57:17 | INFO: Blender create Mesh node Turbine_shaft.003
+16:57:17 | INFO: Blender create Mesh node Turbine_shaft.001
+16:57:17 | INFO: glTF import finished in 0.04s
+HYDRO_G2_SWEEP: 228 phases across 19 output turns/16 turbine turns; no rotor/static intersections; bounds, packed maps and pitch-contact velocity pass
+HYDRO_G2_MESH: 65 tooth-pitch phases have no drive/turbine surface intersections
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

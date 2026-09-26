@@ -1,6 +1,6 @@
 # Water wheel G1 — rebuilt timber and iron assembly
 
-Owner request: rebuild G1 first. Final output: `.asset-image/water-wheel-g1/build-05`. The installed original is preserved. This is a staged replacement for visual approval; no G2/G3 change or game installation.
+Owner request: rebuild G1 first. Final output: `.asset-image/water-wheel-g1/build-05`. Owner approved the model in the next turn. The approved Blender/GLB/metrics are now installed on this branch; exact previous files are retained in `.asset-image/water-wheel-g1/pre-approval-backup`. See approval.json.
 
 ## What changed
 
@@ -29,3 +29,9 @@ Near geometry remains below the existing 10,000-triangle acceptance limit; no li
 Five build attempts are retained in the usage ledger. Attempt 1 failed a tuple/vector conversion. Attempt 2 exported but was 156 triangles above the intended 10k target. Attempt 3 removed unseen inner hub bolt heads and corrected support geometry, then the new sweep detected collar/base-plate overlap. Attempt 4 moved the collars clear and passed. Attempt 5 removed redundant internal caps at the full-ring seams and is the final validated export. No external image calls, no child agents. Builder and reviewer: the same primary assistant; token counters unavailable, recorded as null.
 
 `waterwheel_geometry.py` isolates the rebuild from other legacy power assets. Its `oriented_block` and `arc_x` helpers provide member-aligned and circumferential timber UVs for future mill components. `tests/blender_waterwheel_geometry.py` checks the exported geometry. `render_review.py`, `verify_and_capture.py` and `package_review.py` reproduce the review. The full-game capture uses the existing river/froth fixture with ninety-six phases and hides scene labels/progress overlays for clarity.
+
+Integration follow-up: the sweep now explicitly sets the imported Blender root to XYZ rotation mode so Euler assignments cannot be ignored. Rechecked all 72 phases successfully; geometry is unchanged.
+
+Installed GLB reuses ten shared texture maps by decoded-pixel equality, retaining two glTF-composed roughness/metal maps beside it. This reduces the GLB from 9.01 MB to 1.27 MB. Approved staging GLB and Blender retain packed images; approval.json records both approved and installed hashes.
+
+The first deduplicated import exposed disabled mipmaps on four newly referenced shared finish maps. Their committed import settings now enable mipmaps; installed power and river-flow checks pass after reimport.

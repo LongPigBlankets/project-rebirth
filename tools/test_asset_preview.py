@@ -5,6 +5,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 loader = importlib.machinery.SourceFileLoader('asset_preview', str(Path(__file__).with_name('asset-preview')))
 spec = importlib.util.spec_from_loader(loader.name, loader)
@@ -30,6 +31,17 @@ class PreviewTests(unittest.TestCase):
     def args(self, route='water_wheel', output=None, kinds=None, tests=None):
         return argparse.Namespace(route=route, staging=str(self.staging), output=str(output) if output else None,
                                   kinds=kinds, tests=tests, godot=str(self.godot))
+
+    def test_missing_script_error_fails_even_when_godot_exits_zero(self):
+        import subprocess
+        def missing_script(command, stdout, **kwargs):
+            stdout.write("ERROR: Can't load script: res://tests/missing.gd\n")
+            stdout.flush()
+            return subprocess.CompletedProcess(command, 0)
+        with patch.object(asset_preview.subprocess, 'run', side_effect=missing_script):
+            result = asset_preview.run_step(['godot'], self.root / 'missing.log', 5)
+        self.assertFalse(result['passed'])
+        self.assertEqual(result['script_errors'], 1)
 
     def test_every_install_map_covers_its_outputs_and_stays_in_asset_folders(self):
         for route, installs in build.INSTALLS.items():

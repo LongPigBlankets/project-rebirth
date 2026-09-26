@@ -7,7 +7,7 @@ import bpy
 from mathutils.bvhtree import BVHTree
 args=sys.argv[sys.argv.index('--')+1:];glb=Path(args[args.index('--glb')+1])
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(glb))
-root=bpy.data.objects['WheelRotor'];rotor=bpy.data.objects['WheelRotor_near'];static=bpy.data.objects['Static_near']
+root=bpy.data.objects['WheelRotor'];root.rotation_mode='XYZ';rotor=bpy.data.objects['WheelRotor_near'];static=bpy.data.objects['Static_near']
 def tree(ob):
  ob.data.calc_loop_triangles()
  return BVHTree.FromPolygons([ob.matrix_world@v.co for v in ob.data.vertices],[tuple(t.vertices) for t in ob.data.loop_triangles],all_triangles=True,epsilon=0)
