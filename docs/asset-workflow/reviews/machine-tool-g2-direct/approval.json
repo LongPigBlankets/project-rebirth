@@ -1,0 +1,12 @@
+{
+  "asset": "machine_tool_g2",
+  "candidate": "direct-g2-13",
+  "status": "user-approved",
+  "user_instruction": "that looks good. now do G3 please",
+  "approval_scope": "visual/geometry candidate with enlarged mill and repaired lamp clearances; working animation remains unimplemented",
+  "source_commit": "48f6e6d",
+  "artifacts": {
+    "machine_tool_g2.blend": "aa6df5060fa94ae805b8d91d597ad6ebd4a4ad36813cf5dcbe9f1e89c3b37725",
+    "machine_tool_g2.glb": "e379a847506d7e0b863e5d398ec9263c681ff6c29c8218f1035feffa4264bbd8"
+  }
+}

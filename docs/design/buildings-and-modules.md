@@ -68,12 +68,14 @@ Two kinds of slot, and mixing them is the point:
 ### Thermal
 | Module | Ladder |
 |---|---|
-| **Burner** (merged with Heat Source; two outputs — heat + ash/slag/dross) | G1 Firebox/grate (solids + ash) → G2 Forced-draught (gas/liquid, no ash, controllable) → G3 Recuperative (preheats air from exhaust; doubles as heat exchanger) → G4 Oxy-fuel (consumes Oxygen; gated behind the cryogenic condenser) |
+| **Burner** (merged with Heat Source; two outputs — heat + ash/slag/dross) | **The generalist: burns any fuel to heat.** G1 Firebox/grate (solids + ash) → G2 Forced-draught (adds gas and liquid fuels: no ash, controllable; still fires solids) → G3 Recuperative (preheats air from exhaust; doubles as heat exchanger) → G4 Oxy-fuel (consumes Oxygen; gated behind the cryogenic condenser) |
 | **Furnace** | Blast Furnace → Electric Arc Furnace (generates its own heat; no separate burner) |
 | **Process Chamber** | Process Chamber → Ultra High Temperature Process Chamber. *The open reaction vessel* |
 | **Retort** | G1 Copper → G2 Brick → G3 Alloy. **Absorbs the Sealed Chamber capability** — seals against air, vents outlet-only. Grades are **temperature ranges**: G1 to ~250°C (distilling liquids), G2 to ~1100°C (coking, zinc), G3 above (controlled atmosphere, reactive metals). **Carries its own heat source; no Burner module is needed**: G1 a firebox cradle, G2 a producer-fired setting, G3 electric heating |
 | **Boiler** | Boiler → Electric Boiler (*sidegrade: clean process heat from surplus power, not a power upgrade*) |
 | **Heat Battery** | G1 Sand/crushed rock (600-800°C) → G2 Ceramic/firebrick → G3 Molten salt → G4 Molten silicon or graphite (1800°C+, **needs inert gas or vacuum**) |
+
+| **Process Heat Recovery** *(owner, 2026-09-18)* | A large heat connector: up to six sources within 12 m through buried pipes, three adjacent outlets, 10 % loss. See below |
 
 *Heat Battery round trip: 30-40% back to electricity (Carnot-limited), 90%+ as process heat. A poor grid battery and an excellent kiln feed. Duration scales with grade and insulation goods.*
 
@@ -112,7 +114,8 @@ Two kinds of slot, and mixing them is the point:
 | **Mechanical transmission** | Piston Chamber → Shaft Drive → Direct Drive |
 | **Steam** | Steam Engine → Steam Turbine → Supercritical Turbine |
 | **sCO₂ Turbine** | *Own building, not a rung.* Different working fluid (CO₂ as a good), near-critical compressor, printed-circuit heat exchangers. Suits nuclear, concentrated solar and waste heat rather than a coal boiler |
-| **Gas turbine** | Open Cycle → Combined Cycle |
+| **Gas turbine** | G1 Open Cycle → G2 Combined Cycle. **A specialist**: gas and liquid fuels only, straight to shaft power, far more efficient than Burner → Boiler → steam |
+| **Hydrogen turbine** | *Later; not in the game yet.* The specialist for Hydrogen |
 | **Generator** | Electric Magnetic → Dynamo → AC → Turbogenerator → Permanent Magnet → Magnetless |
 | **Cable** | Cable → High Voltage → Ultra High Voltage |
 | **Pipe** | **Pipe** carries steam, water, hot water, CO₂, CO and waste water only → **Reinforced Pipe** carries every other liquid or gas |
@@ -187,6 +190,36 @@ Attachment submodules: Forge · Chemical Room · Tools Room · Electrical Room �
 | **Waste Sink** | Latrine → **Public Toilets** | *Demand falls once housing has plumbing* — Modern Houses and apartments absorb their own sanitation |
 | **Crude smithy / anvil** | → Forge attachment on Workshop | Reworks cache scrap into tools |
 | **Watchtower / palisade** | see Defence ladders | |
+| **Fire suppression** *(later)* | not designed yet | An **amenity module** in the same family as security, food distribution and clinics: it serves the buildings around it. Until it exists no module carries a fire point, extinguisher or fire sign of its own (owner, 2026-09-18) |
+
+### Process heat and the Process Heat Recovery module *(owner, 2026-09-18)*
+
+**Heat is one good, ungraded.** Recipes differ only in the **quantity** of heat they take, and heat sources differ in the quantity they make: a higher Burner rung makes more. It is hot combustion gas: through the square refractory heat port (1.05 m, 1.10 m throat) between two touching modules, or through a short buried pipe into a Process Heat Recovery module. It is never stored or hauled.
+
+**Waste heat is deliberate, and it is a balancing lever.** A Burner has a single heat port, so the one consumer docked on it often takes less than the Burner makes, and the rest is vented and lost. Process Heat Recovery exists to **carry that unused heat over from several buildings and use it onward**. Steam, hot water and later thermal oil or molten salt are the media that move heat over distance, each with a temperature ceiling no furnace process can live under.
+
+**Process Heat Recovery** is a large connector. It gathers the **unused heat** of up to **six** sources standing near it and hands it to up to **three** modules that touch it.
+
+| Aspect | Rule |
+|---|---|
+| Sources | **Burner, Gas Turbine, Hydrogen Turbine, Heat Battery.** Up to **6** per Recovery module, each within a **12 m radius** (6 tiles) of it. What travels is the heat the source made and its own docked consumer did not take; from a turbine that is its exhaust, a free byproduct of power. A source keeps serving its own heat port first |
+| Inlet side | A **ground port**: a port that can connect only to the ground, through at most **six** buried pipes, never to another module's port. One long header pipe runs along the module with a **flanged branch for each connected source**, and each branch turns down **into the ground**. The model shows as many branches as there are connections, up to six, so the player reads the number of sources from the module itself |
+| Making a connection | Done **on the Recovery module**: pick a source in range, then **select the underground tiles** the pipe follows from the source to the module. Confirming creates the buried pipe at once; there is no construction job for it |
+| Drawing the pipe | The selected tiles form **one unbroken run** from the source to the module (owner, 2026-09-18). While drawing, every tile **within 5 tiles of the cursor** is pre-shown at **50 % transparency: green where the pipe may go next, red where it may not**, so the player sees the legal route before clicking |
+| Underground layer | The pipe lives on its own layer under the map tiles. Later: a **map mode** that shows buried pipes, and a **depth** setting per pipe so several networks can cross without joining |
+| Outlets | **Three heat ports, east, south and west** at the centre tiles of a 3x3 footprint, 1.05 m, and they **require explicit adjacency**: the consumer docks tile to tile like any other port. These are the legacy Heat Source's outlet positions, so compounds laid out around a Heat Source still work |
+| Loss | **10 % in every case**, whatever the number of sources or the length of the pipe |
+| One module per source | A source feeds **one** Recovery module, never several |
+| No chaining | A Recovery module is **never connected to another** Recovery module, by buried pipe or by port |
+| Pipe colour | **Heat pipes are orange**, the heat class colour in `data/catalog/style_tokens.json` (`ed9753`), on the header, the branches, the buried pipes in the future underground map mode and the port pads. **Never red: red is reserved for mechanical transmission** |
+| Construction | Refractory-lined header and ducts: Brick or Refractory, Frame, Sheet, Insulation, Piping. No fuel, no workers, no recipe |
+
+Proposed, not yet ruled on:
+
+- **The source end must not dangle.** Owner rule "no dangling ends": a burner throat glowing at open grass reads as broken. A one-tile **flue riser** piece on the tile in front of the source's heat port, turning down into the ground, mirrors the branches on the Recovery module; the buried path starts on that tile, which therefore has to be free.
+- **Path rules beyond the unbroken run.** The run stays inside the 12 m radius and does not pass under water or through a cliff edge. Passing under buildings is allowed, since it is underground; whether two pipes may share a tile waits for the depth setting.
+
+**What this needs when it is built**: the Recovery module model with a variable number of inlet branches (0 to 6, a kit function like `port_fitting()` rather than six models), the flue riser kit piece, a `heat_links` record on the module (`source building id`, `tiles`), a tile-selection tool on the module's inspector with the green and red tile preview around the cursor, and the pass-through in the module simulation (the unused heat of the connected sources x 0.9, shared between the outlets that are connected and asking; whatever the outlets do not take is vented in turn), and a heat source that reports what it made, what its port delivered and what was left over.
 
 ### Heat distribution
 There is **no Public Heating building**. Any Burner or Boiler can run a district heating recipe, and housing declares a heating requirement that three different supplies can satisfy.
@@ -312,5 +345,5 @@ Every building can be set to **production**, **research**, or split. Research mo
 ## 6. Open questions
 - ~~Does the attachment-slot pattern generalise?~~ **Resolved**: Workshop, Farm and Process Column all use it. It is a general chassis concept
 - ~~Cleanroom as a building-wide condition~~ **Resolved**: it is an ordinary graded module acting as a chassis, with lithography as its attachments
-- ~~Public Heating as a district utility~~ **Resolved**: removed. Burners and Boilers run district heating recipes; housing accepts hot water, electricity or piped gas
+- ~~Public Heating as a district utility~~ **Resolved**: removed. Burners and Boilers run district heating recipes; housing accepts hot water, electricity or piped gas. *Owner, 2026-09-18: a future **District Heating** module may also burn gas directly, producing heating hot water or steam a little less efficiently than a Boiler on a Burner*
 - Should a module's grade be visible in the building's silhouette at far zoom, or only on inspection?

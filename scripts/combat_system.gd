@@ -15,6 +15,20 @@ static func armour(s) -> float:
 	return DataSchema.number(rules().armour.get(str(s.combat.armour_grade)))
 static func damage(s,target) -> float:
 	return maxf(0,weapon(s).damage*(2.0 if preload("res://scripts/skill_progression.gd").level(s,"weaponry")>=1 else 1.0)*(1.0-armour(target)))
+## True when `target` stands in the dark: night, and no lit building within the light radius (combat.json "darkness").
+static func in_the_dark(world,target) -> bool:
+	var dark:Dictionary=rules().get("darkness",{})
+	if dark.is_empty(): return false
+	var hour:float=world.hour_of_day()
+	if not (hour>=float(dark.night_start) or hour<float(dark.night_end)): return false
+	for b in world.buildings:
+		if b.kind in dark.light_kinds and world.usable_building(b) and b.world_position().distance_to(target.position)<=float(dark.light_radius): return false
+	return true
+## Ranged weapons below the night-capable grade keep a quarter of their damage against a target in the dark.
+static func darkness_factor(world,s,target) -> float:
+	var dark:Dictionary=rules().get("darkness",{})
+	if dark.is_empty() or s.combat.weapon not in dark.weapons or int(s.combat.weapon_grade)>=int(dark.full_damage_grade): return 1.0
+	return 1.0-float(dark.damage_malus) if in_the_dark(world,target) else 1.0
 func get_enemy(id: int) -> SettlerData:
 	for s in enemies:
 		if s.id==id: return s
@@ -143,7 +157,7 @@ func step(world,delta: float) -> void:
 				for enemy in enemies:
 					if can_hit(world,s,enemy): target=enemy; break
 		if target==null or not can_hit(world,s,target): continue
-		hits.append([s,target,damage(s,target)])
+		hits.append([s,target,damage(s,target)*darkness_factor(world,s,target)])
 		s.combat.cooldown=60.0/float(weapon(s).attacks_per_minute)
 	for hit in hits:
 		hit[1].combat.hp=maxf(0,float(hit[1].combat.hp)-float(hit[2]))

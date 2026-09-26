@@ -1,15 +1,19 @@
 {
+  "acceptance": {"triangle_multiplier": 1.2, "exclude_port_band_surface": true, "legibility": "report", "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."},
   "family": "generators",
   "builder": "generator_family_builder.py",
   "factory": "power",
   "static_group": "Static",
+  "style_enforcement": "report",
   "install_dir": "assets/buildings/power",
   "source_dir": "art_source/power",
   "candidates": [
     {
       "id": "generator_g2",
       "name": "Generator G2",
-      "ladder": "Generator G2: Dynamo (DC)",
+      "ladder": "generator",
+      "grade": 2,
+      "ladder_note": "Generator G2: Dynamo (DC)",
       "footprint": [
         3,
         3
@@ -61,13 +65,16 @@
         }
       ],
       "tech_level": 3,
-      "category": "power",
-      "notes": "Owner request 2026-09-17 (overnight). Ladder (buildings doc): Electric Magnetic -> Dynamo -> AC -> Turbogenerator -> Permanent Magnet -> Magnetless; catalogue: G2 Dynamo (DC), G3 Alternator (AC), G4 Turbogenerator, hydrogen-cooled. Same contract as the installed Rudimentary Magnetic Generator (electric_turbine): shaft in W 1.05 (120 rpm network), electricity out E 1.05."
+      "industry": "power",
+      "notes": "Owner request 2026-09-17 (overnight). Ladder (buildings doc): Electric Magnetic -> Dynamo -> AC -> Turbogenerator -> Permanent Magnet -> Magnetless; catalogue: G2 Dynamo (DC), G3 Alternator (AC), G4 Turbogenerator, hydrogen-cooled. Same contract as the installed Rudimentary Magnetic Generator (electric_turbine): shaft in W 1.05 (120 rpm network), electricity out E 1.05.",
+      "enclosable": true
     },
     {
       "id": "generator_g3",
       "name": "Generator G3",
-      "ladder": "Generator G3: Alternator (AC)",
+      "ladder": "generator",
+      "grade": 3,
+      "ladder_note": "Generator G3: Alternator (AC)",
       "footprint": [
         3,
         3
@@ -118,13 +125,16 @@
         }
       ],
       "tech_level": 4,
-      "category": "power",
-      "notes": "Owner request 2026-09-17 (overnight). AC alternator with exciter; same contract as G2."
+      "industry": "power",
+      "notes": "Owner request 2026-09-17 (overnight). AC alternator with exciter; same contract as G2.",
+      "enclosable": true
     },
     {
       "id": "generator_g4",
       "name": "Generator G4",
-      "ladder": "Generator G4: Turbogenerator, hydrogen-cooled",
+      "ladder": "generator",
+      "grade": 4,
+      "ladder_note": "Generator G4: Turbogenerator, hydrogen-cooled",
       "footprint": [
         4,
         3
@@ -193,8 +203,9 @@
         }
       ],
       "tech_level": 5,
-      "category": "power",
-      "notes": "Owner request 2026-09-17 (overnight). A hydrogen-cooled 3,000 rpm turbogenerator. mechanical_in is the batch high-speed coupling at 2.4 m, which mates with the steam Supercritical Turbine's mechanical_out. Stage that turbine with --also supercritical_turbine=.asset-image/builds/supercritical_turbine-v3 for the lineup. Cooling water for the hydrogen coolers comes from the south."
+      "industry": "power",
+      "notes": "Owner request 2026-09-17 (overnight). A hydrogen-cooled 3,000 rpm turbogenerator. mechanical_in is the batch high-speed coupling at 2.4 m, which mates with the steam Supercritical Turbine's mechanical_out. Stage that turbine with --also supercritical_turbine=.asset-image/builds/supercritical_turbine-v3 for the lineup. Cooling water for the hydrogen coolers comes from the south.",
+      "enclosable": true
     }
   ]
 }

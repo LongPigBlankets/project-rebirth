@@ -55,5 +55,5 @@ at the map edge. Default 1; maximum 100. Each has 100 combat HP, 1 damage, body-
 reach, and one attack per in-game minute. They approach the camp and attack settlers
 or obstructing buildings. Invalid counts do not spawn a partial group.
 Attackers appear once spotted (25m by an outdoor settler, or 200m by a manned
-Watchtower); spotting selects 0.5× speed. If paused, the game stays paused and
-resumes at 0.5×. The terminal still pauses the simulation until closed.
+Watchtower); spotting selects 1× speed, the slowest level. If paused, the game stays
+paused and resumes at 1×. The terminal still pauses the simulation until closed.

@@ -2,11 +2,17 @@
 
 # Goods & Recipes Catalogue
 
-Consolidates everything defined so far. Grades run G1 upward; higher satisfies lower within a ladder. Module ladders are capability-based (generic name + grade, monotonic upgrade, never removes a recipe) except the two carved-out technology splits: sCO₂ turbine as its own building, and nuclear beside the boiler rather than above it.
+Consolidates everything defined so far. Grades run G1 upward; higher satisfies lower within a ladder. **Salvage is the G1 rung of many ladders** (Salvaged Motor, Salvaged Car, Salvaged Armour, Stale Diesel): it is found in ruins, scrap and expedition sites rather than manufactured, is derated and unreliable, and the first manufactured rung is G2. Two exceptions: **Broken Tools** and **Broken Ranged Weapons** are separate goods, found as salvage and repaired into their ladders, so Tool and Ranged Weapons have no salvaged rung. Module ladders are capability-based (generic name + grade, monotonic upgrade, never removes a recipe) except the two carved-out technology splits: sCO₂ turbine as its own building, and nuclear beside the boiler rather than above it.
 
 ---
 
 ## 1. Carbon & Fuel
+
+### What burns where (owner, 2026-09-18)
+- **The Burner is the generalist.** It burns any fuel — solid (Fuel Coal, Solid Biofuel, Coke), liquid or gas — and turns it into heat. Every rung keeps the fuels of the rung below (a module ladder never removes a recipe): G1 fires solids on a grate, G2 adds gas and liquid fuels under forced draught.
+- **The turbines are the specialists.** The **Gas Turbine** (G1 Open Cycle, G2 Combined Cycle) burns gas and liquid fuels only and turns them into shaft power far more efficiently than Burner → Boiler → steam. The **Hydrogen Turbine**, later and not in the game yet, does the same for Hydrogen.
+- **District Heating** (a future module) may also burn gas, making heating hot water or steam a little less efficiently than a Boiler fed by a Burner. It buys convenience, not efficiency.
+- Vehicles and the Engine good are outside this: a powertrain draws its own fuel (see Vehicles). Lamps and cooking are settler consumption, not module fuel.
 
 ### Coal — input only, never consumed directly
 | Grade | Good | Routes out |
@@ -63,7 +69,7 @@ G3 Graphite — crucibles, lubricant, moulds, brushes
 G4 Synthetic graphite — arc electrodes, purity work
 
 **Recipes**
-- Carbon black: Fuel oil or methane + partial combustion → Pure Carbon G1 · *Burner G2, Particulate filter*
+- Carbon black: Heavy oil or Methane + partial combustion → Pure Carbon G1 · *Burner G2, Particulate filter*
 - Activated carbon: Coke G1 + Steam → Filter Media G2 · *Retort G2* (adjacent good, see §6)
 - **Hard carbon**: Biofuel G2/G3 or pitch + pyrolysis 1000–1500 °C under inert gas → Pure Carbon G2 · *Retort G3, Ventilation (inert purge).* Non-graphitising by design — disordered structure is the point. Feedstock decides yield: sugar/lignin/phenolic resin all work
 - **Graphitisation**: Coke G3 + Tar G3 (pitch binder) → baked → Pure Carbon G4 · *Press (extrusion), Retort G3 (bake ~1000 °C), Furnace G3 (Acheson, 2800–3000 °C, weeks).* Enormous electricity. Produces the arc electrodes that the arc furnace itself needs — a genuine loop
@@ -74,7 +80,7 @@ G1 Raw foul gas — burnable on site, corrosive
 G2 Scrubbed town gas — pipeable, indoor burning
 G3 Purified gas — chemical feedstock, engines
 
-Uses: lighting, cooking, process heat, self-heating the retort, gas engines, hydrogen, syngas, carbon black.
+Uses: lighting, cooking, process heat in a Burner, self-heating the retort, Gas Turbine fuel, gas engines, hydrogen, syngas, carbon black.
 *Hard to store — behaves like electricity. Needs a gasholder.*
 
 ### Ammonia liquor — ungraded byproduct
@@ -251,10 +257,14 @@ G4 Enzymatic and specialised — biological detergent, degreasers, CIP chemicals
 
 ---
 
-## 4. Plastics — split by processing behaviour
+## 4. Plastics — two ladders, split by processing behaviour
 
-### Thermoset Plastic — moulded once, chars rather than melts
-| Grade | Good | Chain | Modules |
+Two goods, each with its own four-grade ladder: **Thermoset Plastics** and **Thermoplastics**. They are not interchangeable — a recipe names one or the other.
+
+### Thermoset Plastics — moulded once, chars rather than melts
+First ladder, **four grades**. The named polymers are *examples* of what a grade stands for; they guide which recipes make that grade (several recipes can produce the same grade) and are not goods themselves.
+
+| Grade | Example polymer | Chain | Modules |
 |---|---|---|---|
 | G1 | Phenolic (Bakelite) | Coal + wood | 5 |
 | G2 | Urea-formaldehyde | Coal + air + water | 7 |
@@ -264,15 +274,17 @@ G4 Enzymatic and specialised — biological detergent, degreasers, CIP chemicals
 
 Progression axis: **fibre reinforcement** (chopped → glass → carbon).
 
-### Thermoplastic — remeltable, extrudable
-| Grade | Good | Chain | Modules |
+### Thermoplastics — remeltable, extrudable
+Second ladder, **four grades**; the twelve polymers below are examples that guide the recipes for each grade.
+
+| Grade | Example polymer | Chain | Modules |
 |---|---|---|---|
 | G1 | PVC (carbide route) | Limestone + coal + salt | 6 |
 | G1 | PVC (oil route) | Oil + salt | 7 |
 | G1 | Polystyrene | Coal + ethylene source | 8 |
 | G2 | Polyethylene | Oil | 6, but Compressor G4 (1400 bar) |
 | G2 | Polypropylene | Oil + Ziegler-Natta catalyst | 6 |
-| G2 | PET | Oil or rich coal tar | 8. *Only polymer that holds carbonation* |
+| G2 | PET | Oil or rich coal tar | 8 |
 | G3 | Acetal | Wood or coal gas | 5 modules but high knowledge cost — unzipping, needs end-capping, anhydrous feed |
 | G3 | Polycarbonate | Coal + salt (phosgene) | 9 |
 | G3 | Nylon | Coal + air + water | 9 |
@@ -292,7 +304,9 @@ Progression axis: **chemistry** (chlorine → cracking → ammonia → fluorine)
 
 ## 5. Rubbers
 
-| Good | Grade | Chain | Modules |
+One good, **Rubber**, four grades; as with plastics the named rubbers are examples that guide the recipes for each grade.
+
+| Example | Grade | Chain | Modules |
 |---|---|---|---|
 | Natural rubber | G1 | Latex plantation | 3 — cheapest polymer in the game |
 | Reclaimed rubber | G1 | Scrap tyres | 4 |
@@ -334,13 +348,13 @@ Nineteen goods covering the whole gas, liquid and chemical-feedstock layer. Two 
 
 | Good | Grades | Made by | Consumed by |
 |---|---|---|---|
-| **Coal gas** | G1 raw foul · G2 scrubbed town gas · G3 purified | Retort + condenser + contactor train | Lighting, cooking, process heat, gas engines, retort self-heating |
-| **Fuel Gas** | G1 LPG (propane, butane) · G2 Syngas (CO + H2) · G3 purified / hydrogen-rich | G1 from cracker and refinery tops; G2 from gasification or reforming; G3 scrubbed | Burning accepts G1+; **synthesis demands G2+** (methanol, Fischer-Tropsch, ammonia) |
+| **Coal gas** | G1 raw foul · G2 scrubbed town gas · G3 purified | Retort + condenser + contactor train | Lighting, cooking, process heat, Gas Turbine fuel, gas engines, retort self-heating |
+| **Fuel Gas** | G1 LPG (propane, butane) · G2 Syngas (CO + H2) · G3 purified / hydrogen-rich | G1 from cracker and refinery tops; G2 from gasification or reforming; G3 scrubbed | Burning (Burner, Gas Turbine, District Heating) accepts G1+; **synthesis demands G2+** (methanol, Fischer-Tropsch, ammonia) |
 | **Methane** | — | Natural gas, anaerobic digestion, coal gas fraction | Reforming to syngas, carbon black, PTFE chain, fuel |
 | **Ethane** | — | Natural gas, cracker | Steam cracking to Olefins |
 | **Olefins** | G1 mixed (unseparated) · G2 polymer-grade light (ethylene-rich) · G3 polymer-grade heavy (propylene, butadiene) | Cracking, ethanol dehydration, MTO | G1 burn or crude polymer; G2 polyethylene, PVC via EDC, glycol; G3 polypropylene, acrylonitrile, SBR, nitrile |
 | **Acetylene** | — | Calcium carbide + water | VCM, neoprene, welding, interwar chemistry backbone |
-| **Hydrogen** | — | Electrolysis, reforming, chlor-alkali byproduct | Hydrotreating, ammonia, DRI steel, fuel cells, hydrogenation |
+| **Hydrogen** | — | Electrolysis, reforming, chlor-alkali byproduct | Hydrotreating, ammonia, DRI steel, fuel cells, hydrogenation; as a fuel its specialist is the **Hydrogen Turbine** (not in the game yet) |
 | **Carbon monoxide** | — | Carbide furnace offgas, gasification, coke oven | Phosgene (polycarbonate), acetic acid, Mond nickel refining. *Otherwise vented* |
 | **Carbon dioxide** | — | Combustion, calcination, fermentation, amine capture | Carbonated drinks, urea, sCO2 working fluid, carbonates, EOR |
 | **Ammonia** | — | Haber-Bosch; early routes from urine, bone retort, coke liquor | Fertiliser, nitric acid, nitriding, refrigerant, acrylonitrile |
@@ -351,10 +365,10 @@ Nineteen goods covering the whole gas, liquid and chemical-feedstock layer. Two 
 
 | Good | Grades | Made by | Consumed by |
 |---|---|---|---|
-| **Naphtha** | — | Crude column, plastic pyrolysis, delayed coking, Fischer-Tropsch | Cracker feed, solvent, motor spirit blending |
-| **Kerosene** | — | Crude column middle cut | Lamps, jet fuel, heating, solvent |
-| **Diesel** | — | Crude column, FT, stale-fuel recovery | Engines, generators, trucks, locomotives |
-| **Heavy oil fraction** | — | Crude column bottoms | Boiler fuel, vacuum column feed, coker feed, bitumen |
+| **Naphtha** | G1 stale (salvaged, light ends lost) · G2 fresh | G2: crude column, plastic pyrolysis, delayed coking, Fischer-Tropsch; G1 → G2 by stale fuel recovery | Cracker feed, solvent, motor spirit blending |
+| **Kerosene** | — | Crude column middle cut | Lamps, jet fuel, heating, Gas Turbine fuel, solvent |
+| **Diesel** | G1 stale (salvaged: water, microbes, gums) · G2 fresh | G2: crude column, FT; G1 → G2 by stale fuel recovery | Engines, trucks, locomotives, Gas Turbine fuel |
+| **Heavy oil fraction** | — | Crude column bottoms | Burner and boiler fuel, vacuum column feed, coker feed, bitumen |
 | **Methanol** | — | Wood distillation; syngas + Cu-Zn catalyst | Formaldehyde, acetic acid, MTO, fuel |
 | **Ethanol** | — | Grain/sugar fermentation; wood acid hydrolysis | Dehydration to Olefins, solvent, antiseptic, fuel |
 | **Lubricant** | G1 mineral oil + wax · G2 synthetic · G3 fire-resistant phosphate ester | Vacuum column; synthesis | Bearings, hydraulics, engines, greases. **Wax fraction**: candles, waterproofing, investment casting patterns, polish, MDF moisture barrier |
@@ -380,10 +394,10 @@ Nothing consumes crude except a Column, so the "higher satisfies lower" rule nev
 ### Stale fuel recovery
 Decades-old stored fuel fails two different ways: **diesel** grows water, microbes and dissolved gums but keeps its boiling range; **naphtha and petrol** lose their light ends to evaporation, so distillation cleans them but cannot restore volatility.
 
-- Stale diesel → Separator (outside) → Column, 2 slots: Contactor above, **Burner below** → Diesel + Oil waste
-- Stale naphtha → same shape at higher tray grade → Naphtha + Oil waste
+- Diesel G1 (stale) → Separator (outside) → Column, 2 slots: Contactor above, **Burner below** → Diesel G2 + Oil waste
+- Naphtha G1 (stale) → same shape at higher tray grade → Naphtha G2 + Oil waste
 - As **cracker feed** naphtha is finished at that point; as **motor spirit** it needs butane blended back in
-- **Oil waste** absorbs water bottoms, bio sludge, filter cake, spent media and gum residue. Sinks: burn dirty, landfill, or coke it later
+- **Oil waste** absorbs water bottoms, bio sludge, filter cake, spent media and gum residue. Sinks: burn dirty in a Burner, landfill, or coke it later
 - Antioxidant (phenol, via Aromatics) is an **optional input** raising shelf life or output grade
 - Gum residue is effectively Tar G1 — so salvage feeds the tar line before any coal chemistry exists
 
@@ -475,17 +489,13 @@ Glazing: G1 single float · G2 double with low-E silver coat + argon · G3 tripl
 Hardware: G1 zamak · G2 brass + tool steel · G3 stainless + control unit
 
 ### Pipe
-**Plastic pipe**: G1 PVC (drainage, cold water) · G2 HDPE/PP (pressure, gas) · G3 PEX (hot water)
-**Copper pipe**: G1 salvaged, re-annealed · G2 drawn tube · G3 thin-wall seamless
-**Steel pipe**: G1 welded · G2 seamless · G3 alloy/stainless · G4 Inconel
-
-All extruded or drawn — **one module (Drawing & Extrusion Works) serves every pipe good.**
+There are no separate plastic, copper and steel pipe goods: **Piping** (§12) is the one good, and its grade says what it is made of. All of it is extruded or drawn — **one module (Drawing & Extrusion Works) serves every Piping grade.**
 
 ---
 
 ## 11. Equipment
 
-Equipment goods are **manufactured in an Assembly shop, then consumed as capital to install the matching module**. The good is the machine; the module is that machine installed in a building. Salvaged industrial scrap short-circuits the manufacturing step, which is why working salvage is worth more intact than melted.
+**The Compressor is the only module that is also a good** (owner, 2026-09-18). It is manufactured in an Assembly shop and consumed as capital, *together with other construction goods*, to install the Compressor module. **Every other module is built directly from construction goods** — parts, alloys, materials and the component goods below — with no matching equipment good: there is no Generator, Pump, Conveyor or Vacuum Pump good. Motor, Engine, Drill, Lighting and Hydraulic Equipment are component and consumer goods that recipes and construction costs consume; they are not modules. A salvaged G1 short-circuits the manufacturing step, which is why working salvage is worth more intact than melted.
 
 ### Compressor
 Used far more widely than its name suggests — it is a prerequisite for iron, not a reward for construction.
@@ -502,7 +512,7 @@ Used far more widely than its name suggests — it is a prerequisite for iron, n
 ### Motor
 | G | What it is | Inputs |
 |---|---|---|
-| G1 | Salvaged | Salvaged X, Wire G2 (rewind), Insulator G2 |
+| G1 | Salvaged — found, not made; reconditioned by rewinding | *recondition:* Wire G2 (rewind), Insulator G2 |
 | G2 | DC brushed — commutator, brushes, wound field. *No magnets needed* | Wire G2, Magnetic Core G1, Moving Parts G2, Insulator G2 |
 | G3 | AC induction — robust, still no magnets | Wire G2, Magnetic Core G2, Moving Parts G2, Insulator G3 |
 | G4 | PM servo | Wire G3, Magnetic Core G3, Nd-Fe-B + dysprosium, Moving Parts G3, Chips |
@@ -516,14 +526,14 @@ G2 Stationary single-cylinder gas or oil engine — cast iron, slow, forgiving. 
 G3 Multi-cylinder diesel — injectors, precision bores. *Requires Tool G5, Moving Parts G3, Fastener G3*
 G4 Turbocharged with ECU — Inconel turbine wheel, Chips, Electrical Components G4
 
-### Generator
+### Generator — a module, not a good
 G1 Salvaged · G2 Dynamo (DC) · G3 Alternator (AC) · G4 Turbogenerator, hydrogen-cooled
-Inputs mirror Motor: Wire, Magnetic Core, Moving Parts, Insulator, all rising by grade.
+Construction cost: a **Motor** of the matching grade (the same machine run backwards) + Frame + Wire + Electrical Components, all rising by grade. **No Engine**: a Generator makes no power of its own. Its shaft power comes from outside the module — a steam engine, turbine, water wheel or equivalent prime mover on the shaft network.
 
-**Genset** is a *recipe*, not a ladder: Engine + Generator + Frame + Electrical Components + control unit. Portable power, and what a settlement builds before it has a grid.
+**Genset** is therefore a pairing, not a Generator cost: a prime mover beside a Generator. Portable power, and what a settlement builds before it has a grid.
 
-### Pump
-Shares the Compressor ladder's shape; liquids rather than gas.
+### Pump — a module, not a good
+Shares the Compressor ladder's shape; liquids rather than gas. Built from construction goods (Vessel, Moving Parts, Piping, Motor or Engine).
 G1 Hand / salvaged · G2 Piston and gear · G3 Centrifugal, multistage · G4 Hermetic and high-pressure
 
 ### Drill
@@ -544,7 +554,7 @@ Pneumatics folds into this ladder — near-identical components, working fluid i
 
 | G | What it is | Inputs |
 |---|---|---|
-| G1 | Recovered — salvaged cylinders and rams, seals perished, derated | Salvaged X, Insulator G2 (new seals), Lubricant G1 |
+| G1 | Salvaged — cylinders and rams found with perished seals, derated | *recondition:* Insulator G2 (new seals), Lubricant G1 |
 | G2 | Low pressure — gear pumps, mineral oil, rubber seals | Vessel G2, Piping G2, Moving Parts G2, Insulator G2, Lubricant G1 |
 | G3 | High pressure — piston pumps, precision valves, PTFE seals | Vessel G4, Piping G4, Moving Parts G3, Insulator G4, Electrical Components G3, Lubricant G2 |
 | G4 | Servo — proportional valves, position feedback | Moving Parts G4, Chips, Lightweight Alloy G4, Electrical Components G4 |
@@ -553,8 +563,8 @@ Pneumatics folds into this ladder — near-identical components, working fluid i
 
 **Consumed by**: presses, excavators, brakes, aircraft controls, injection moulding, forging.
 
-### Conveyor
-Grade means **throughput**, nothing else. Metal frame and a rubber belt; no belts-vs-screws-vs-elevators distinction.
+### Conveyor — a module (line piece), not a good
+The table is its construction cost per grade. Grade means **throughput**, nothing else. Metal frame and a rubber belt; no belts-vs-screws-vs-elevators distinction.
 
 | G | Frame | Belt | Drive | Relative throughput |
 |---|---|---|---|---|
@@ -592,14 +602,14 @@ G3 Tractor and implements — *Engine G3, Hydraulic G2, Moving Parts G2, Sheet G
 G4 Combine and precision — *Chips, Hydraulic G3, Motor G4, Electrical Components G3*
 
 ### Truck
-G1 Recovered truck — salvaged, derated, unreliable
+G1 Salvaged truck — found, derated, unreliable
 G2 Pickup truck
 G3 Large van
 G4 Lorry
 G5 Articulated or driverless lorry — *+ Chips G3, Electrical Components G4*
 
 ### Car
-G1 Recovered car · G2 Steam car · G3 Diesel car · G4 Modern car · G5 Driverless car
+G1 Salvaged car · G2 Steam car · G3 Diesel car · G4 Modern car · G5 Driverless car
 
 *G3 to G4 is mainly **fuel consumption and powertrain tolerance**: G3 accepts one powertrain, G4 accepts any and burns significantly less. G5 adds autonomy.*
 
@@ -691,7 +701,7 @@ G1 Stainless steel · G2 Nichrome · G3 Inconel · G4 Single-crystal blade alloy
 
 ### Parts goods — nine, condensed
 
-**The part is the good; the alloy family sets the grade.** This avoids 7 families x N part types. A Moving Part G1 is babbitt-and-cast-iron; G3 is alloy steel and ceramic hybrid bearings. Alloy families are *inputs* to these recipes, not stocked goods in their own right.
+**The part is the good; the alloy family sets the grade.** This avoids 7 families x N part types. A Moving Part G1 is babbitt-and-cast-iron; G3 is alloy steel and ceramic hybrid bearings. The alloy families are stocked goods and the *inputs* to these recipes.
 
 | Part | What it absorbs | Typical alloy family | Modules |
 |---|---|---|---|
@@ -700,7 +710,7 @@ G1 Stainless steel · G2 Nichrome · G3 Inconel · G4 Single-crystal blade alloy
 | **Frame** | Beams, angle, rail, chassis, structural sections, brackets | Steel, Lightweight | Rolling mill, Press, Joining |
 | **Sheet** | Plate, sheet, foil, stamped panels, cladding | Steel, Lightweight, Conductive | Rolling mill, Press |
 | **Vessel** | Tanks, drums, housings, pump bodies, engine blocks, pressure shells | Iron, Steel, High-Temp | Casting mould, Press, Joining |
-| **Piping** | Pipe, tube, ducting, manifolds, heat exchanger tube | Steel, Conductive, Lightweight, *or* Thermoplastic | Drawing & Extrusion, Rolling mill |
+| **Piping** | Pipe, tube, ducting, manifolds, heat exchanger tube | Clay or Lead · Steel *or* Thermoplastic G2+ · Copper G3+ · High-Temp G2+ | Drawing & Extrusion, Rolling mill |
 | **Wire** | Wire, cable core, rod, springs, mesh, filament | Conductive Alloy, Flexible | Drawing & Extrusion, Process chamber (anneal, varnish) |
 | **Tool** | Cutting tools, dies, moulds, jigs, hand tools, drill bits | Durable, Steel G4 | Machine Tool, Press, Burner (heat treat) |
 | **Moving Parts** | Gears, bearings, shafts, valves, cams, blades, impellers, pistons, linkages | Steel, Durable, High-Temp, Flexible | Machine Tool, Casting mould, Press, Additive |
@@ -716,7 +726,7 @@ G1 Stainless steel · G2 Nichrome · G3 Inconel · G4 Single-crystal blade alloy
 
 ### Part grade ladders
 
-**Tool** — six grades, tracking *power source and control*, not cutting material. The edge material (carbide, SiC, diamond) is a separate input that rises alongside, not the thing that defines the grade.
+**Tool** — six grades, tracking *power source and control*, not cutting material. **Broken Tools** is a separate good, found as salvage and repaired into Tool G1–G2; it is not a rung of this ladder. The edge material (carbide, SiC, diamond) is a separate input that rises alongside, not the thing that defines the grade.
 
 | G | Tool | Bill of materials |
 |---|---|---|
@@ -738,11 +748,11 @@ G1 Stainless steel · G2 Nichrome · G3 Inconel · G4 Single-crystal blade alloy
 
 *Three properties are in play at the top of this ladder and they pull different ways. **Durable** resists wear and abrasion (slurry vessels, reactor liners). **High-Temp** resists heat and corrosion (pressure shells, chemical service). **Conductive** moves heat through the wall (jackets, coils, heat exchanger bodies, condenser shells) — which is the opposite of what an insulated pressure vessel wants. A recipe should name which it needs rather than accepting any G5 vessel.*
 
-**Piping**
-- G1 Lead or clay — gravity drainage, no pressure
-- G2 Copper — plumbing, small bore, pressure-capable
-- G3 Cast aluminium + PVC — bulk runs, corrosion-resistant, cheap
-- G4 Seamless alloy, PTFE-lined — high pressure, chemical service, heat exchanger tube
+**Piping** — the only pipe good; each grade has its own materials
+- G1 Clay or Lead — gravity drainage, no pressure
+- G2 Steel **or** Thermoplastic G2+ — welded or seamless steel, HDPE/PP pressure pipe; water, gas and bulk runs
+- G3 Copper G3+ — drawn and thin-wall seamless tube; plumbing, heat exchanger tube, refrigeration
+- G4 High-Temperature Alloy G2+ — high pressure, chemical service, furnace and turbine piping
 
 **Wire**
 - G1 Iron — fencing, mesh, chain, springs, and as a poor conductor (telegraph). *Textile braiding is the insulation, not the wire*
@@ -781,7 +791,7 @@ G4 Flex / RF — polyimide or PTFE substrate
 
 | G | What it is | Inputs |
 |---|---|---|
-| G1 | Salvaged — pulled from broken electronics, untested, derated | Salvaged X |
+| G1 | Salvaged — pulled from broken electronics, untested, derated | found, not made |
 | G2 | Basic — carbon resistor, paper-oil capacitor, ferrite inductor, switch, relay, breaker | Wire G2, Insulator G2, Pure Carbon G1 (resistive element), Thermoset G1, Sheet G2 |
 | G3 | Precision — ceramic and electrolytic capacitors, diodes, transistors, connectors, contactors | Insulator G3, Conductive Alloy G2, Chips G1, Thermoplastic G3, silver or gold plating |
 | G4 | Power / high-reliability — film and tantalum capacitors, MLCC, IGBT and SiC modules, vacuum interrupters, rad-hard screened | Insulator G4, Tantalum, Chips G3, Alumina substrate, Conductive Alloy G3 |
@@ -820,9 +830,9 @@ The demand line that drives population. Wild forage (berries, fish, game, mushro
 ### Bottle — one grade, two recipes
 A single ungraded good with two production routes.
 - **Glass**: Silica sand + Alkali G2 + Limestone → *Burner G2, Casting mould.* Cullet from ruins cuts energy ~30%
-- **Plastic**: Thermoplastic G2 (PET) → *Press, Injection mould*
+- **Plastic**: Thermoplastic G2+ → *Press, Injection mould*
 
-**Bottled X** is a recipe pattern, not a good family: Bottle + Water / Carbonated Beverage / Wine / Beer / Milk → the bottled version. PET is required for carbonated drinks (only polymer that holds CO2); glass works for everything.
+**Bottled X** is a recipe pattern, not a good family: Bottle + Water / Carbonated Beverage / Wine / Beer / Milk → the bottled version. Either bottle works for every drink.
 
 ### Field crops
 
@@ -1106,7 +1116,7 @@ Three goods, one shared grade structure. They differ in what they are built to d
 
 | G | Tier | Inputs |
 |---|---|---|
-| G1 | **Recovered** — salvaged industrial arm or unit, reconditioned, limited program | Salvaged X, Moving Parts G2, Electrical Components G2, Chips G1 |
+| G1 | **Salvaged** — industrial arm or unit found and reconditioned, limited program | *recondition:* Moving Parts G2, Electrical Components G2, Chips G1 |
 | G2 | **Human-operated** — teleoperated or assisted. A person is still in the loop | Moving Parts G3, Motor G4, Hydraulic G3, Chips G2, Electrical Components G3, Lightweight Alloy G2 |
 | G3 | **Autonomous** — operates unsupervised within its domain | Moving Parts G4, Motor G5, Hydraulic G4, Chips G3, Computers G3, sensors, Lightweight Alloy G4 |
 
@@ -1132,17 +1142,23 @@ Three goods, one shared grade structure. They differ in what they are built to d
 Raiders, guards and the palisade already exist in the design; this is what arms them. Most of it converges on three chains the settlement already runs: **Steel + Tool grade** for the weapon, **Explosive + Mineral Salts** for the propellant, and **Conductive Alloy** for the case.
 
 ### Melee Weapons
-G1 Improvised — sharpened bar, salvaged tool, spear · *Salvaged X, Iron G1*
+G1 Salvaged and improvised — found blades, sharpened bar, salvaged tool, spear · *found, or Iron G1*
 G2 Forged — blade, axe, pike · *Steel G2-3, Tool G2, Burner G2*
 G3 Alloy — Durable Alloy edge, Flexible Alloy spine, modern combat knife · *Durable Alloy G2, Tool G4*
 
 ### Ranged Weapons
-G1 Bow, crossbow, sling · *Wood, Flexible Alloy G1, Fibre Crops*
-G2 Black-powder firearm — musket, revolver · *Steel G3, Tool G4, Explosive G1*
-G3 Cartridge firearm — bolt rifle, automatic · *Steel G4, Tool G5, Moving Parts G3, precision bores*
-G4 Modern — **requires Optics G3** · *+ Chips G2, Electrical Components G3, Lightweight Alloy G3*
+Five rungs.
+G1 Air-pump weapons — pre-charged air rifles: quiet, no propellant chain · *Steel G2, Vessel G2 (air reservoir), Moving Parts G1; charged by hand pump or Compressor G1*
+G2 Black-powder firearms — musket, revolver · *Steel G3, Tool G4; fires Munitions G1 (Explosive G1)*
+G3 Simple bolt rifles · *Steel G3, Tool G4, Moving Parts G2; fires Munitions G2*
+G4 Advanced modern rifles · *Steel G4, Tool G5, Moving Parts G3, Lightweight Alloy G2, Thermoplastics G3; fires Munitions G3*
+G5 Night-capable weapons — **requires Optics G3** · *+ Chips G2, Electrical Components G3, Lightweight Alloy G3*
 
-*G4 is the night-fighting tier: with Optics G3 the settlement can operate in darkness, which is why Optics gates it rather than metallurgy.*
+**Darkness rule.** G1–G4 take a **75 % damage malus when the target is in the dark**: after dusk and before dawn (19:00–05:00; the sun sets 18–19 and rises 05–06) with no lighting within 10 m of the target. **G5 takes no malus** and fights at full damage at night. Lighting near the target (a campfire, a lit kiln, furnace or oven, later the Lighting good) lifts the malus for everyone, so lighting the perimeter is the cheap answer and G5 the expensive one. Implemented in `scripts/combat_system.gd` from `data/catalog/combat.json` ("darkness").
+
+**Broken Ranged Weapons** is a separate good: what ruins and defeated raiders yield. It is repaired into Ranged Weapons (Tool G2+, Moving Parts, Steel) rather than being a rung of the ladder.
+
+*G5 is the night-fighting tier, which is why Optics gates it rather than metallurgy.*
 
 ### Munitions
 G1 Ball and shot — Lead + Explosive G1 · *Casting mould*
@@ -1157,7 +1173,7 @@ G3 Rocket — solid or liquid propellant, fins · *Vessel G4, High-Temp Alloy G2
 G4 Precision guided — *+ Chips G3, Optics G3, Electrical Components G4*
 
 ### Armour
-G1 Recovered — salvaged plate, improvised, quilted · *Salvaged X, Sheet G2, Fabric G2*
+G1 Salvaged — found plate, improvised, quilted · *recondition: Sheet G2, Fabric G2*
 G2 Metal-ceramic — steel plate with alumina or silicon carbide strike face · *Sheet G3, Durable Alloy G3, Insulator G3*
 G3 Aramid and composite — aramid fabric, UHMWPE, ceramic strike face, spall liner · *Fabric G4, Thermoplastic G3, Durable Alloy G3*
 
@@ -1177,7 +1193,7 @@ G3 Jet — *Lightweight Alloy G4, High-Temp Alloy G3-4, turbofan, Chips G3*
 *Not exclusively military: G1 is reconnaissance and mapping, G2 is transport and crop-dusting, G3 is long-range logistics.*
 
 ### Drones
-G1 Recovered — salvaged hobby or industrial unit · *Salvaged X, Chips G1, Motor G4*
+G1 Salvaged — hobby or industrial unit found and repaired · *recondition: Chips G1, Motor G4*
 G2 Reconnaissance — *Motor G4, Chips G2, Optics G2, battery, Lightweight Alloy G3*
 G3 Armed and autonomous — *Chips G3, Optics G3, Computers G3, Munitions*
 
@@ -1194,7 +1210,7 @@ G3 Armed and autonomous — *Chips G3, Optics G3, Computers G3, Munitions*
 *Optics G4 is where the weapons branch and the semiconductor branch meet: the same lens-grinding capability that makes a rangefinder eventually makes a stepper.*
 
 ### Communications Equipment
-G1 Recovered — field telephone, salvaged set · *Salvaged X, Conductive Alloy G2, Wire*
+G1 Salvaged — field telephone, found set · *recondition: Conductive Alloy G2, Wire*
 G2 Valve radio — *Vacuum Pump, Conductive Alloy G2, Magnetic Core G2, Transformer G2, Glass G2*
 G3 Solid-state radio — *Chips G2, Electrical Components G3, PCB G2*
 G4 Encrypted and networked — *Chips G3, Computers G3, Optics G4 (fibre), satellite link*
@@ -1269,5 +1285,5 @@ Folded into **Large Munitions G1** rather than a separate good: blasting charges
 - ~~Process Chamber / Sealed Chamber / retort vessel~~ **Resolved**: **Retort absorbs the Sealed Chamber capability** — it is the module that seals against air and vents outlet-only, which is what distinguishes pyrolysis from burning. **Process Chamber stays separate** as the open reaction vessel. Two modules, not three
 - ~~Conductor vs Conductive Alloy~~ **Resolved**: **Conductive Alloy** carries current (low resistivity); **Magnetic Core** carries flux (high resistivity). Two goods, opposite properties, no abstraction needed
 - ~~Parts goods multiply fast~~ **Resolved**: nine part goods (Fastener, Insulator, Frame, Sheet, Vessel, Piping, Wire, Tool, Moving Parts). The part is the good; the alloy family sets the grade
-- ~~Salvaged variants on six ladders~~ **Resolved**: one shared **Salvaged X** pattern rather than a G1 rung on each ladder. Salvaged goods are a distinct category with their own condition and depletion rules, not the bottom of a manufacturing ladder
+- ~~Salvaged variants~~ **Resolved (owner, 2026-09-18)**: **salvage is the G1 rung of the good itself** — Salvaged Motor, Salvaged Engine, Salvaged Car, Salvaged Truck, Salvaged Armour, Stale Diesel, Stale Naphtha and so on. **Broken Tools and Broken Ranged Weapons are the exceptions: separate goods**, repaired into Tool and Ranged Weapons rather than sitting on those ladders as G1. There is no separate "Salvaged X" input good. G1 is found rather than made, is finite, and may need a reconditioning recipe; G2 is the first rung a settlement manufactures
 - Still open: whether Insulator belongs with the metal parts at all, since it is the only one of the nine made from non-metals. Arguably it is a separate "Non-Metal Parts" good

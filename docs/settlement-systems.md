@@ -76,7 +76,8 @@ Old furnace-only learning hours migrate into solo Metallurgy credit.
 
 Night uses a cool directional moonlight, brighter sky/fill and modest exposure
 compensation. Moonlight does not cast shadows, avoiding a second directional
-shadow pass. Changes blend at dawn/dusk; sunlight still runs 06:00–18:00. At speeds
+shadow pass. Changes blend across the dawn hour (05:00–06:00) and the dusk hour
+(18:00–19:00), with a little red at dawn and more at dusk. At speeds
 above 2x the established stable-noon rendering is unchanged. Paused loads restore
 lighting for the saved hour.
 

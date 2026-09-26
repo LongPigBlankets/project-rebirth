@@ -1,0 +1,221 @@
+{
+  "status": "held_not_promotable",
+  "frozen_snapshot": "final-02",
+  "builder_sha256": "f638feb1d127eeb10b0fd49d9b332d20eb2361f0086ad1a72915334ae23147c0",
+  "concept_calls": 4,
+  "builder_model": "gpt-5.6-sol",
+  "builder_effort": "high",
+  "reviewer_model": "gpt-5.6-sol",
+  "reviewer_effort": "high",
+  "agent_tokens": null,
+  "image_provider_metadata": null,
+  "artifact_root": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial",
+  "assets": [
+    {
+      "id": "machine_tool_g1",
+      "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g1-final-02",
+      "preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/previews/machine_tool-final-02",
+      "hashes": {
+        "glb": "4030b1d6f190d54869bd100f9096091aa28ae56efd56d10c0ffc4084baa02742",
+        "blend": "06f4a5cee0628124fdb6426e7e78ee46db34b41e2193dfc4740f6b674d93a1f3"
+      },
+      "concept_sha256": "552e4eb0c3ae75481482a18d73ee4f8d09cf1df7204caf127ef8e4da076b7a7d",
+      "concept_prompt_sha256": "2c5c1eb783dbf35a36b647ec68f37a73b10ada603f556596a60a003eefd67972",
+      "engineering_disposition_sha256": "1549aa17a00cd16aca5da45df355de7637ede295cf4a67e47675c03af3336fa3",
+      "triangles": {
+        "near": 13704,
+        "medium": 7168,
+        "far": 4844
+      },
+      "surfaces": {
+        "near": 18,
+        "medium": 18,
+        "far": 18
+      },
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "frame_p50_ms": 8.901,
+        "frame_p95_ms": 9.017,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1165.0,
+        "scene_primitives_max": 9275362.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 183831030.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 90.0
+      },
+      "coverage_problems": []
+    },
+    {
+      "id": "machine_tool_g2",
+      "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g2-final-02",
+      "preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/previews/machine_tool-final-02",
+      "hashes": {
+        "glb": "45e88c37932226c3ce6e89a429f4f31e8ce7367e1298e61d83f336e187126067",
+        "blend": "590fc59355ded9e9a16d43910e6d0d212b7efff2f0c33af5bf779528772f32e2"
+      },
+      "concept_sha256": "40a0a4ac459916411dbfd22e64a2d06504b38f2fa4c49b23974ef61709e40ef4",
+      "concept_prompt_sha256": "a31f7bc1c1af92e07477593f6e2d9bae7e09b043a73b5b11345eb9e7d40b577f",
+      "engineering_disposition_sha256": "1549aa17a00cd16aca5da45df355de7637ede295cf4a67e47675c03af3336fa3",
+      "triangles": {
+        "near": 17604,
+        "medium": 9752,
+        "far": 5816
+      },
+      "surfaces": {
+        "near": 21,
+        "medium": 21,
+        "far": 20
+      },
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "frame_p50_ms": 8.776,
+        "frame_p95_ms": 9.536,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1180.0,
+        "scene_primitives_max": 9289392.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 165743100.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 105.0
+      },
+      "coverage_problems": []
+    },
+    {
+      "id": "machine_tool_g3",
+      "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-final-02",
+      "preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/previews/machine_tool-final-02",
+      "hashes": {
+        "glb": "86f86dac1bee019350023df1d7a7534a3fd3ed588fcbbbc7f10f5413bbdb2aa1",
+        "blend": "9a3feac8328205b806ecac8cb56ddcee09a3fef7d865cff2e40e85c4143ff0e6"
+      },
+      "concept_sha256": "8ae4af283166945e159de4d842cf0c77ae18e610cc3141d7bfe8bf7c1c012ca1",
+      "concept_prompt_sha256": "e6cf31c3fa6e8a09c70ae02f8ad82591cd658d8ccb831783a82e54170b4f0975",
+      "engineering_disposition_sha256": "1549aa17a00cd16aca5da45df355de7637ede295cf4a67e47675c03af3336fa3",
+      "triangles": {
+        "near": 13742,
+        "medium": 5954,
+        "far": 3274
+      },
+      "surfaces": {
+        "near": 22,
+        "medium": 22,
+        "far": 22
+      },
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "frame_p50_ms": 8.924,
+        "frame_p95_ms": 10.469,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1185.0,
+        "scene_primitives_max": 9265632.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 165743100.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 110.0
+      },
+      "coverage_problems": []
+    },
+    {
+      "id": "machine_tool_g4",
+      "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g4-final-02",
+      "preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/previews/machine_tool-final-02",
+      "hashes": {
+        "glb": "f2be51d5252fa1ea566354a8e1fdc0854716b273dca55ef1a75fe885fc82b80b",
+        "blend": "a74a41f0700b91a0503a7d3711b89382bbb64792e604a35a6d8dca0bc2189da8"
+      },
+      "concept_sha256": "37108921bbe2bfe181ec9671adb21a50136f839cd72dc19aae35da4df7f64c6c",
+      "concept_prompt_sha256": "d37a2ba77e18f62c8e7a17f38b702dc48f80aed1b2102f9ad9923afd0786264d",
+      "engineering_disposition_sha256": "1549aa17a00cd16aca5da45df355de7637ede295cf4a67e47675c03af3336fa3",
+      "triangles": {
+        "near": 12940,
+        "medium": 5870,
+        "far": 3938
+      },
+      "surfaces": {
+        "near": 24,
+        "medium": 24,
+        "far": 24
+      },
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "frame_p50_ms": 8.814,
+        "frame_p95_ms": 8.937,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1195.0,
+        "scene_primitives_max": 9271722.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 160238079.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 120.0
+      },
+      "coverage_problems": [
+        "accent share 20.3 % is outside 3-12 % for TL5"
+      ]
+    }
+  ],
+  "final_review_sha256": "bb448a0f660945e9935fc1a82a8684bcddc37ab1ba87a623b47a855a4f15553d",
+  "build_usage": {
+    "ledger": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/usage/machine_tool.jsonl",
+    "ledger_sha256": "33bbc9e0e5fb045c489d5b0aed350d841a37753bfc3af6c3216c0278b0f08974",
+    "per_asset": {
+      "machine_tool_g1": {
+        "build_invocations": 5,
+        "failed_build_invocations": 1,
+        "build_elapsed_seconds": 17.584
+      },
+      "machine_tool_g2": {
+        "build_invocations": 7,
+        "failed_build_invocations": 2,
+        "build_elapsed_seconds": 29.062
+      },
+      "machine_tool_g3": {
+        "build_invocations": 11,
+        "failed_build_invocations": 6,
+        "build_elapsed_seconds": 39.74
+      },
+      "machine_tool_g4": {
+        "build_invocations": 7,
+        "failed_build_invocations": 4,
+        "build_elapsed_seconds": 24.169
+      }
+    },
+    "note": "Tool invocations include initial builds, successful revisions and final freezes. They are not token counts."
+  }
+}

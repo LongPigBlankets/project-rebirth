@@ -17,12 +17,12 @@ static func grouped_buildings() -> Dictionary:
 		result[section.id]=[]
 		if section.get("include_remaining",false): fallback=section.id
 		for kind in section.get("buildings",[]):
-			if Definitions.BUILDINGS.has(kind) and not assigned.has(kind):
+			if Definitions.BUILDINGS.has(kind) and Definitions.BUILDING_TYPES[kind].get("placeable",true) and not assigned.has(kind):
 				result[section.id].append(kind)
 				assigned[kind]=true
 	if not fallback.is_empty():
 		for kind in Definitions.BUILDINGS:
-			if not assigned.has(kind): result[fallback].append(kind)
+			if not assigned.has(kind) and Definitions.BUILDING_TYPES[kind].get("placeable",true): result[fallback].append(kind)
 	return result
 func compact_button(text: String) -> Button:
 	var button:=Button.new()

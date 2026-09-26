@@ -1,0 +1,26 @@
+{
+  "asset": "machine_tool_g3",
+  "brief": "concepts/brief.json",
+  "reference": "concepts/reference.png",
+  "reference_route": "Existing user-authorized built-in OpenAI generation; no new image call.",
+  "builder": "primary assistant, no subagents",
+  "decisions": {
+    "main_grinder": "2.80 m bed; 1.80 m table with +/-0.60 m travel; centres at X -1.51 and +0.11, Y 1.25, Z 0.62. Wheel diameter 0.50 m at (-0.70,1.25,0.299). Drive housing on east side exposes west wheel face.",
+    "surface_grinder": "Transverse Z-axis wheel spindle, 0.30 m wheel at (1.35,1.22,-0.83); table +/-0.275 m. Workpiece top 1.068 m, wheel underside 1.070 m (2 mm parked clearance).",
+    "filtration": "1.60 x 1.0 m cabinet, top 2.24 m including panel thickness; drum axis (3.30,2.48,-1.60). Sight window and washer have actual frame openings.",
+    "solids": "Round powered feed enters a supported corner gearbox at (4.25,1.85,1.66). A continuous hollow 0.48 x 0.30 m rectangular tunnel follows a shared-ring bend near (2.0,1.45,1.66) into the downhill outlet. The open collar matches the final tunnel bore and fixed swarf fitting; no capped tube crosses the transition.",
+    "mist": "Two local hoses feed a supported 0.40 m main duct; independent stack foot, open cowl to 4.60 m and beacon top 4.982 m.",
+    "electrical": "North cable tray with wheelhead, hydraulic-unit, filtration and pump isolators plus inspection lamp. Four accent assemblies match the scoped prefix contract.",
+    "furniture": "Wheel store north-west; inspection cabinet/bench south of the grinder; washer moved 0.24 m south to (2.78,0.89) X/Z to clear the extended conveyor axle tips by 30 mm. Drain follows the moved washer.",
+    "paint": "Upper grinder casings/splash panel, filtration cabinet top band and stack shroud use shared manufacturing orange. Machine bodies remain grey/iron/stainless.",
+    "frozen": "Approved G1 g1-08 and G2 g2-13 are used unchanged; G4 not edited.",
+    "acceptance": "Strict budgets and thresholds unchanged. All-LOD sampled collision audit, in-game preview and runtime measurements; working animation remains unimplemented.",
+    "duct_support_revision": "User requested thicker pillars and shaped supports: post diameter 0.08 -> 0.13 m; feet 0.30 -> 0.38 m square; 0.26 m wide lower 120-degree saddle, inner radius 0.205 m and outer radius 0.265 m around the 0.20 m-radius duct. Five-millimetre nominal radial clearance avoids shell interpenetration.",
+    "outfeed_revision": "Right conveyor starts at X 1.60 instead of 3.38, extending 1.78 m toward the centre behind the washer. Inner trestle and lower longitudinal braces start at X 2.60 to clear the surface-grinder plinth and coolant channel; diagonal stays support the extension. Exact external product fitting unchanged."
+  },
+  "engineering_references": [
+    "https://atulmachine.com/products/mechanical-cylindrical-grinding-machine-manufacturers/",
+    "https://innovationfilter.com/products/paper-band-coolant-filtration-system"
+  ],
+  "reference_scope": "Mechanism relationships; not claims of a specific 1955-1975 manufacturer replica."
+}

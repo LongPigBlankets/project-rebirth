@@ -7,6 +7,65 @@
     3
   ],
   "height_max": 6.0,
+  "style": {
+    "tech_level": 4,
+    "industry": "metallurgy",
+    "enforcement": "strict",
+    "materials": {
+      "Power_AirBand": "Local_AirBand",
+      "Power_BeaconAmber": "Emissive_BeaconAmber",
+      "Power_BeaconGreen": "Emissive_BeaconGreen",
+      "Power_BeaconRed": "Emissive_BeaconRed",
+      "Power_Blue": "Shared_BlueShell",
+      "Power_CableBlack": "Accent_CableBlack",
+      "Power_Hot": "Emissive_Ember",
+      "Power_Iron": "Shared_Iron",
+      "Power_PortBand": "Port_Band",
+      "Power_SafetyYellow": "Accent_SafetyYellow",
+      "Power_Stone": "Shared_Refractory"
+    },
+    "accents": [
+      "cable_black",
+      "pipe_band",
+      "safety_yellow",
+      "stack_light"
+    ],
+    "problems": []
+  },
+  "port_fittings": {
+    "fuel_in": {
+      "node": "PortFitting_fuel_in_in",
+      "class": "gas",
+      "kind": "in",
+      "fitting": "flange",
+      "own_body": false,
+      "own_body_width": null
+    },
+    "air_in": {
+      "node": "PortFitting_air_in_in",
+      "class": "air",
+      "kind": "in",
+      "fitting": "duct_flange",
+      "own_body": false,
+      "own_body_width": null
+    },
+    "heat_out": {
+      "node": "PortFitting_heat_out_out",
+      "class": "heat",
+      "kind": "out",
+      "fitting": "square_throat",
+      "own_body": true,
+      "own_body_width": null
+    },
+    "exhaust_out": {
+      "node": "PortFitting_exhaust_out_out",
+      "class": "exhaust",
+      "kind": "out",
+      "fitting": "duct_flange_soot",
+      "own_body": false,
+      "own_body_width": null
+    }
+  },
   "budget": {
     "near": 14000,
     "medium": 7000,
@@ -37,10 +96,11 @@
   },
   "pivots": {},
   "near": {
-    "triangles": 9018,
+    "triangles": 9906,
+    "fitting_triangles": 1472,
     "surfaces": 10,
     "groups": {
-      "Static": 9018
+      "Static": 9906
     },
     "bounds": {
       "min": [
@@ -49,48 +109,124 @@
         -3.005
       ],
       "max": [
-        2.998,
+        3.0,
         3.78,
         1.525
       ]
     }
   },
   "medium": {
-    "triangles": 5116,
+    "triangles": 5996,
+    "fitting_triangles": 1008,
     "surfaces": 10,
     "groups": {
-      "Static": 5116
+      "Static": 5996
     },
     "bounds": {
       "min": [
         -2.883,
         0.0,
-        -2.997
+        -3.0
       ],
       "max": [
-        2.998,
+        3.0,
         3.78,
         1.525
       ]
     }
   },
   "far": {
-    "triangles": 2688,
+    "triangles": 2956,
+    "fitting_triangles": 332,
     "surfaces": 10,
     "groups": {
-      "Static": 2688
+      "Static": 2956
     },
     "bounds": {
       "min": [
         -2.882,
         0.0,
-        -2.997
+        -3.0
       ],
       "max": [
-        2.998,
+        3.0,
         3.78,
         1.525
       ]
     }
+  },
+  "coverage": {
+    "classes": {
+      "paint": "000080",
+      "base.iron": "0000ff",
+      "accent.cable_black": "008000",
+      "port_band": "008080",
+      "base.masonry": "0080ff",
+      "emissive": "00ff00",
+      "accent.safety_yellow": "00ff80",
+      "accent.pipe_band": "00ffff",
+      "accent.stack_light": "800000"
+    },
+    "views": {
+      "sw": {
+        "pixels": 164796,
+        "unclassified": 0,
+        "shares": {
+          "accent.cable_black": 0.0116,
+          "accent.pipe_band": 0.0021,
+          "accent.safety_yellow": 0.1389,
+          "accent.stack_light": 0.0021,
+          "base.iron": 0.5044,
+          "base.masonry": 0.1015,
+          "emissive": 0.0004,
+          "paint": 0.2301,
+          "port_band": 0.0089
+        }
+      },
+      "ne": {
+        "pixels": 198612,
+        "unclassified": 0,
+        "shares": {
+          "accent.cable_black": 0.0023,
+          "accent.pipe_band": 0.0073,
+          "accent.safety_yellow": 0.0305,
+          "base.iron": 0.6263,
+          "base.masonry": 0.0878,
+          "emissive": 0.0071,
+          "paint": 0.2054,
+          "port_band": 0.0334
+        }
+      },
+      "strategy": {
+        "pixels": 26723,
+        "unclassified": 0,
+        "shares": {
+          "accent.cable_black": 0.0094,
+          "accent.pipe_band": 0.0028,
+          "accent.safety_yellow": 0.1081,
+          "accent.stack_light": 0.0012,
+          "base.iron": 0.5562,
+          "base.masonry": 0.0882,
+          "emissive": 0.0004,
+          "paint": 0.2233,
+          "port_band": 0.0105
+        }
+      }
+    },
+    "summary": {
+      "paint": 0.2177,
+      "accent": 0.0974,
+      "signal_red": 0.0,
+      "port_band": 0.0211,
+      "emissive": 0.0038,
+      "unknown": 0.0,
+      "strategy_paint": 0.2233,
+      "strategy_accent": 0.1215,
+      "dominant_accents": [],
+      "overrides": {},
+      "port_band_expected": 0.0144,
+      "port_band_min": 0.0072
+    },
+    "problems": []
   }
 }

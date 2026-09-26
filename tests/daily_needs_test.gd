@@ -33,24 +33,25 @@ func person(world: WorldState, position := Vector3(21, 0, 21)) -> SettlerData:
 
 func _test_clock() -> void:
 	var world := WorldState.new()
-	world.advance_real_seconds(3, 1)
-	expect(is_equal_approx(world.hour_of_day(), 1), "1x advances one hour per three seconds")
+	world.advance_real_seconds(6, 1)
+	expect(is_equal_approx(world.hour_of_day(), 1), "1x advances one hour per six seconds")
 	world = WorldState.new()
-	world.advance_real_seconds(0.3, 10)
-	expect(is_equal_approx(world.hour_of_day(), 1), "10x advances an hour in 0.3 seconds")
-	world.advance_real_seconds(6.9, 100)
-	expect(world.day_index() == 1 and absf(world.hour_of_day()) < 0.0001, "Speed caps at 10x; a day takes 7.2 seconds")
+	world.advance_real_seconds(1.2, 5)
+	expect(is_equal_approx(world.hour_of_day(), 1), "5x advances an hour in 1.2 seconds")
+	world.advance_real_seconds(27.6, 100)
+	expect(world.day_index() == 1 and absf(world.hour_of_day()) < 0.0001, "Speed caps at 5x; a day takes 28.8 seconds")
+	expect(Definitions.SPEED_LEVELS == [1.0, 2.0, 5.0] and Definitions.DEFAULT_SPEED == 1.0 and Definitions.MAX_SPEED == 5.0, "Speed levels are 1x, 2x and 5x with 1x the default")
 	world = WorldState.new()
-	world.advance_real_seconds(36, 2)
-	expect(world.day_index() == 1, "2x completes a day in 36 seconds")
+	world.advance_real_seconds(72, 2)
+	expect(world.day_index() == 1, "2x completes a day in 72 seconds")
 	world.advance_real_seconds(10, 0)
 	expect(world.day_index() == 1, "Pause freezes the clock")
 	var coarse := WorldState.new()
 	var fine := WorldState.new()
 	person(coarse)
 	person(fine)
-	coarse.advance_real_seconds(7.2, 10)
-	for i in range(120): fine.advance_real_seconds(7.2 / 120, 10)
+	coarse.advance_real_seconds(28.8, 5)
+	for i in range(120): fine.advance_real_seconds(28.8 / 120, 5)
 	expect(coarse.day_index() == fine.day_index() and coarse.stock.berries == fine.stock.berries, "Frame subdivision preserves clock and daily food")
 	expect(is_equal_approx(coarse.settlers[0].health, fine.settlers[0].health), "Health progression is independent of frame subdivision")
 	var walker := SettlerData.new()
@@ -58,13 +59,13 @@ func _test_clock() -> void:
 	world = WorldState.new()
 	world.needs_enabled = false
 	world.settlers.append(walker)
-	world.advance_real_seconds(0.3, 1)
+	world.advance_real_seconds(0.6, 1)
 	expect(is_equal_approx(walker.position.x, 21.6), "0.06 metres per game-second covers 21.6 m in six game minutes")
 	walker.position = Vector3.ZERO
 	walker.animation_distance = 0
 	world.elapsed = 0
 	world.tick_remainder = 0
-	world.advance_real_seconds(0.3, 2)
+	world.advance_real_seconds(0.6, 2)
 	expect(is_equal_approx(walker.position.x, 43.2), "Movement distance scales with the selected game speed")
 
 func _test_regeneration() -> void:
@@ -135,7 +136,7 @@ func _test_work() -> void:
 	b = world.place_building("kiln", Vector2i(10, 10), 0, true)
 	s = person(world, Definitions.tile_center(b.work_tiles()[0]))
 	world.assign(s, "Work", b.id)
-	world.advance_real_seconds(24, 1)
+	world.advance_real_seconds(48, 1)
 	expect(world.stock.brick == 2 and b.batches == 1, "Eight game-hours of baseline work completes exactly one recipe cycle")
 	s.health = -10
 	var poor_health_speed := s.working_speed

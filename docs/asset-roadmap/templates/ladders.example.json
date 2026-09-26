@@ -1,0 +1,60 @@
+{
+  "_comment": "Proposed data/catalog/ladders.json. One entry per module ladder. Buildings reference a ladder through their own ladder/grade fields; tests/ladder_test.gd checks contracts, tech-level monotonicity, hero and tall-element growth, accent counts and naming.",
+  "ladders": [
+    {
+      "id": "burner",
+      "name": "Burner",
+      "role": "thermal.heat",
+      "industry": "metallurgy",
+      "archetype": "batch_furnace",
+      "contract": {
+        "footprint": [3, 3],
+        "ports": ["fuel_in", "air_in", "heat_out"]
+      },
+      "anchor": "square refractory heat outlet on the east edge at 1.05 m",
+      "tall_element": "stack",
+      "capability": {"heat": [1, 2, 3, 4]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "burner_g1", "tech_level": 2, "type_name": "Firebox / grate", "contract_delta": {"air_in": "south"}},
+        {"grade": 2, "building": "burner_g2", "tech_level": 3, "type_name": "Forced draught", "contract_delta": {"add_ports": ["exhaust_out"]}},
+        {"grade": 3, "building": "burner_g3", "tech_level": 4, "type_name": "Recuperative"},
+        {"grade": 4, "building": "burner_g4", "tech_level": 5, "type_name": "Oxy-fuel", "contract_delta": {"rename_ports": {"air_in": "oxygen_in"}}}
+      ]
+    },
+    {
+      "id": "retort",
+      "name": "Retort",
+      "role": "thermal.sealed_vessel",
+      "industry": "chemistry",
+      "archetype": "reaction_vessel",
+      "contract": {"footprint": [4, 3], "ports": ["gas_out"]},
+      "anchor": "low gas outlet on the east edge at 0.45 m, mating the Condenser",
+      "tall_element": "vessel",
+      "capability": {"sealed_heat_c": [250, 1100, 1500]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "retort", "tech_level": 2, "type_name": "Copper alembic"},
+        {"grade": 2, "building": "brick_retort", "tech_level": 2, "type_name": "Brick bench"},
+        {"grade": 3, "building": "alloy_retort", "tech_level": 5, "type_name": "Electric inert vessel", "contract_delta": {"add_ports": ["electricity_in", "inert_gas_in", "coolant_in"]}}
+      ]
+    },
+    {
+      "id": "hydro",
+      "name": "Hydro",
+      "role": "power.prime_mover",
+      "industry": "power",
+      "archetype": "water_works",
+      "contract": {"footprint": [3, 3], "ports": ["mechanical_out"], "site": "river_bank"},
+      "anchor": "east coupling at 1.05 m into the shaft network",
+      "tall_element": "wheel | penstock | dam intake",
+      "capability": {"mechanical_kw": [10, 40, 160]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "water_wheel", "tech_level": 2, "type_name": "Undershot wheel"},
+        {"grade": 2, "building": "hydro_turbine", "tech_level": 3, "type_name": "Flume turbine"},
+        {"grade": 3, "building": "hsw_turbine", "tech_level": 4, "type_name": "Impulse turbine", "contract_delta": {"footprint": [2, 2], "site": "dam_chamber", "add_ports": ["penstock_in"]}, "requires": ["dam"]}
+      ]
+    }
+  ]
+}

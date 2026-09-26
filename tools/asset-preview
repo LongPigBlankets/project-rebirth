@@ -14,6 +14,10 @@ import re
 import shutil
 import subprocess
 import sys
+import time
+import asset_provenance
+import asset_ladder
+from asset_job import serialize_execute
 
 PROJECT = Path(__file__).resolve().parent.parent
 # Never copied: history, other previews and bulky outputs the game does not need.
@@ -79,6 +83,30 @@ def plan(args, project=PROJECT, build=None):
         tests += [t for t in entry["preview"].get("tests", []) if t not in tests]
         if entry["preview"].get("candidate"):
             candidates.append(entry["preview"]["candidate"])
+    through = getattr(args, 'ladder_through', None)
+    scope = asset_ladder.prefix_scope(project, through, [c['id'] for c in candidates]) if through else None
+    if through and getattr(args, 'ladder', False):
+        raise ValueError('Choose --ladder or --ladder-through, not both')
+    if getattr(args, "ladder", False) or through:
+        # Every rung of the route's ladder in one preview: candidates must be staged, installed rungs are photographed as they are.
+        registry = json.loads((project / "data/catalog/ladders.json").read_text())["ladders"]
+        ladder = next((l for l in registry if any(r["building"] == args.route for r in l["rungs"])), None)
+        if ladder is None:
+            raise ValueError(args.route + " is not a rung of any ladder in data/catalog/ladders.json.")
+        if scope:
+            ladder = dict(ladder, rungs=[r for r in ladder['rungs'] if r['building'] in scope['included']])
+        staged = {c["id"] for c in candidates}
+        missing = [r["building"] for r in ladder["rungs"] if r["building"] not in staged and r["building"] in getattr(build, "PREVIEW", {}) and "candidate" in build.PREVIEW[r["building"]]]
+        if missing:
+            raise ValueError("--ladder needs every candidate rung of the %s ladder staged; add %s" % (ladder["id"], " ".join("--also %s=STAGING" % name for name in missing)))
+        kinds += [r["building"] for r in ladder["rungs"] if r["building"] not in staged and r["building"] not in kinds]
+        tests += [t for t in ["ladder_test"] if t not in tests]
+        args.batch_lineup = True
+    for c in candidates:
+        if c.get('kind') in ('attachment','slot_section'):
+            mount=c.get('preview_mount',{})
+            if not mount.get('socket') or mount.get('host') not in {other['id'] for other in candidates}:
+                raise ValueError(c['id']+' needs preview_mount {host,socket} and the host staged with --also')
     if args.kinds:
         kinds = [k for k in args.kinds.split(",") if k]
     if args.tests:
@@ -87,7 +115,7 @@ def plan(args, project=PROJECT, build=None):
         raise ValueError("No building kinds or candidates to capture; pass --kinds.")
     copy = output / "project"
     candidates_file = output / "candidates.json"
-    capture = [str(godot), "--path", str(copy), "--script", "res://tests/asset_preview_capture.gd", "--", "--out", str(output / "captures")]
+    capture = [str(godot), "--log-file", str(output / "capture-engine.log"), "--path", str(copy), "--script", "res://tests/asset_preview_capture.gd", "--", "--out", str(output / "captures")]
     if kinds:
         capture += ["--kinds", ",".join(kinds)]
     if candidates:
@@ -96,16 +124,20 @@ def plan(args, project=PROJECT, build=None):
             capture += ["--batch-lineup"]
     test_commands = {}
     for name in tests:
-        command = [str(godot), "--headless", "--path", str(copy), "--script", "res://tests/" + name + ".gd"]
+        command = [str(godot), "--headless", "--log-file", str(output / (name + "-engine.log")), "--path", str(copy), "--script", "res://tests/" + name + ".gd"]
         if name == "candidate_asset_test":
             command += ["--", "--spec", str(candidates_file)]
+        if name in ("ladder_test", "legibility_test"):
+            command += ["--", "--spec", str(candidates_file), "--captures", str(output / "captures")]
+        if name == 'ladder_test' and through:
+            command += ['--through', through]
         test_commands[name] = command
     installs = {}
     for entry in entries:
         installs.update({str(entry["staging"] / name): destination for name, destination in entry["installs"].items()})
     return {
         "route": args.route, "routes": [entry["route"] for entry in entries], "staging": staging, "output": output, "copy": copy,
-        "installs": installs, "kinds": kinds, "candidates": candidates, "candidates_file": candidates_file, "tests": tests,
+        "installs": installs, "kinds": kinds, "candidates": candidates, "candidates_file": candidates_file, "tests": tests, "ladder_scope": scope,
         "commands": {
             "import": [str(godot), "--headless", "--editor", "--path", str(copy), "--import"],
             "capture": capture,
@@ -171,9 +203,11 @@ def compose_sheet(output, rows):
 
 
 def execute(steps, project=PROJECT, keep_project=False):
+    started=time.monotonic()
     output, copy = steps["output"], steps["copy"]
     output.mkdir(parents=True)
     report = {"routes": steps["routes"], "staging": str(steps["staging"]), "installs_into_game": False, "installed_in_copy": {}}
+    report['ladder_scope'] = steps.get('ladder_scope')
     copy_project(project, copy)
     for source, destination in steps["installs"].items():
         source = Path(source)
@@ -186,23 +220,39 @@ def execute(steps, project=PROJECT, keep_project=False):
     if steps["candidates"]:
         steps["candidates_file"].write_text(json.dumps(steps["candidates"], indent=2) + "\n")
     report["import"] = run_step(steps["commands"]["import"], output / "import.log", 900)
-    ok = report["import"]["exit"] == 0
+    ok = report["import"]["passed"]
     if ok:
         (output / "captures").mkdir()
         report["capture"] = run_step(steps["commands"]["capture"], output / "capture.log", 900)
         report["tests"] = {name: run_step(command, output / (name + ".log"), 600) for name, command in steps["commands"]["tests"].items()}
         rows = [(kind, VIEWS) for kind in steps["kinds"]] + [(c["id"], VIEWS + ["lineup"]) for c in steps["candidates"]]
         rows += [("batch", ["lineup-sw", "lineup-strategy"])]
+        rows += [(c["id"], ["phase-%s-%d"%(state,i) for i in range(5)]) for c in steps["candidates"] if c.get("motion")=="animated" for state in ("active","idle","blocked","disabled","construction")]
         sheet = compose_sheet(output, rows)
         report["review_sheet"] = str(sheet) if sheet else "PIL unavailable; see captures/"
         ok = report["capture"]["passed"] and all(result["passed"] for result in report["tests"].values())
+    runtime=output/'captures/runtime.json'
+    report['runtime']=json.loads(runtime.read_text()) if runtime.is_file() else None
+    report['tool_version']=subprocess.run([str(steps['commands']['import'][0]),'--version'],capture_output=True,text=True,timeout=30).stdout.strip()
+    report['tool']={'executable_sha256':asset_provenance.digest(steps['commands']['import'][0]),'version':report['tool_version'],'version_sha256':asset_provenance.value_hash(report['tool_version'])}
+    report['acceptance']={c['id']:c.get('acceptance',{}) for c in steps['candidates']}
+    report['motion']={c['id']:c.get('motion','articulated' if c.get('moving_groups') else 'static') for c in steps['candidates']}
+    report['provenance']={}
+    for c in steps['candidates']:
+        metric=copy/c['metrics'].removeprefix('res://')
+        if metric.is_file(): report['provenance'][c['id']]=json.loads(metric.read_text()).get('provenance')
+    report['captures_sha256']={p.name:asset_provenance.digest(p) for p in (output/'captures').glob('*') if p.is_file()}
+    report['visual_review']='required separately; passing checks do not approve appearance'
     report["passed"] = ok
     (output / "preview-report.json").write_text(json.dumps(report, indent=2) + "\n")
+    for c in steps['candidates']:
+        asset_provenance.append_event(output/'usage.jsonl',{'asset_id':c['id'],'run_id':str(output),'stage':'review','actor':'tool','attempt':1,'outcome':'passed' if ok else 'failed','elapsed_seconds':round(time.monotonic()-started,3)})
     if not keep_project:
         shutil.rmtree(copy, ignore_errors=True)
     return report
 
 
+@serialize_execute
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("route")
@@ -210,6 +260,8 @@ def main(argv=None):
     parser.add_argument("--output", help="NEW folder; default .asset-image/previews/<route>-<staging name>.")
     parser.add_argument("--also", action="append", metavar="ROUTE=STAGING", help="Preview another staged route in the same copy (repeatable).")
     parser.add_argument("--batch-lineup", action="store_true", help="With several candidates, also photograph them side by side.")
+    parser.add_argument("--ladder", action="store_true", help="Preview every rung of the route's ladder together and run tests/ladder_test.gd (stage the other candidate rungs with --also).")
+    parser.add_argument('--ladder-through', metavar='ASSET', help='Validate every rung up to ASSET at unchanged thresholds; later uninstalled rungs are explicitly deferred. Stage every preceding rung with --also.')
     parser.add_argument("--kinds", help="Comma-separated building kinds to capture; default from PREVIEW.")
     parser.add_argument("--tests", help="Comma-separated Godot tests to run in the copy; default from PREVIEW.")
     parser.add_argument("--godot", default=DEFAULT_GODOT)

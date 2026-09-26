@@ -62,6 +62,7 @@
       4
     ],
     "id": "workshop",
+    "industry": "manufacturing",
     "name": "Rudimentary Workshop",
     "worker_slots": 4,
     "construction_cost": {
@@ -101,6 +102,7 @@
       2
     ],
     "id": "boiler",
+    "industry": "power",
     "ports": [
       {"id":"fuel_in","offset":[0,1],"direction":"west","kind":"in","transport_class":"bulk","height":1.3},
       {"id":"water_in","offset":[2,1],"direction":"south","kind":"in","transport_class":"liquid","height":1.05},
@@ -248,6 +250,7 @@
   },
   {
     "id": "advanced_workshop",
+    "industry": "manufacturing",
     "name": "Workshop",
     "footprint": [
       4,
@@ -364,6 +367,10 @@
   },
   {
     "id": "burner_g1",
+    "ladder": "burner",
+    "grade": 1,
+    "tech_level": 2,
+    "industry": "metallurgy",
     "name": "Burner G1",
     "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g1.glb",
@@ -383,6 +390,10 @@
   },
   {
     "id": "burner_g2",
+    "ladder": "burner",
+    "grade": 2,
+    "tech_level": 3,
+    "industry": "metallurgy",
     "name": "Burner G2",
     "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g2.glb",
@@ -403,6 +414,10 @@
   },
   {
     "id": "burner_g3",
+    "ladder": "burner",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "metallurgy",
     "name": "Burner G3",
     "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g3.glb",
@@ -423,6 +438,10 @@
   },
   {
     "id": "burner_g4",
+    "ladder": "burner",
+    "grade": 4,
+    "tech_level": 5,
+    "industry": "metallurgy",
     "name": "Burner G4",
     "footprint": [3, 3],
     "asset": "res://assets/buildings/power/burner_g4.glb",
@@ -572,6 +591,7 @@
   },
   {
     "id": "process_chamber_g2",
+    "industry": "metallurgy",
     "name": "Process Chamber G2",
     "footprint": [5, 5],
     "asset": "res://assets/buildings/steelworks/process_chamber_g2.glb",
@@ -593,6 +613,7 @@
   },
   {
     "id": "process_chamber_g3",
+    "industry": "metallurgy",
     "name": "Ultra High Temperature Process Chamber G3",
     "footprint": [5, 5],
     "asset": "res://assets/buildings/steelworks/process_chamber_g3.glb",
@@ -615,6 +636,7 @@
   },
   {
     "id": "process_chamber_g4",
+    "industry": "metallurgy",
     "name": "Ultra High Temperature Process Chamber G4",
     "footprint": [5, 5],
     "asset": "res://assets/buildings/steelworks/process_chamber_g4.glb",
@@ -637,6 +659,7 @@
   },
   {
     "id": "injection_lance",
+    "industry": "metallurgy",
     "name": "Injection Lance",
     "footprint": [3, 3],
     "asset": "res://assets/buildings/steelworks/injection_lance.glb",
@@ -656,6 +679,7 @@
   },
   {
     "id": "electric_injection_lance",
+    "industry": "metallurgy",
     "name": "Electric Injection Lance",
     "footprint": [3, 3],
     "asset": "res://assets/buildings/steelworks/electric_injection_lance.glb",
@@ -1054,6 +1078,7 @@
   },
   {
     "id": "water_wheel",
+    "industry": "power",
     "name": "Water Wheel",
     "footprint": [
       3,
@@ -1090,6 +1115,7 @@
   },
   {
     "id": "piston_chamber",
+    "industry": "power",
     "name": "Shaft: Straight",
     "footprint": [
       3,
@@ -1137,6 +1163,7 @@
   },
   {
     "id": "shaft_corner",
+    "industry": "power",
     "name": "Shaft: Corner",
     "inherits": "piston_chamber",
     "footprint": [
@@ -1185,6 +1212,7 @@
   },
   {
     "id": "shaft_tee",
+    "industry": "power",
     "name": "Shaft: Tee",
     "inherits": "piston_chamber",
     "footprint": [
@@ -1244,6 +1272,7 @@
   },
   {
     "id": "shaft_cross",
+    "industry": "power",
     "name": "Shaft: Cross",
     "inherits": "piston_chamber",
     "footprint": [
@@ -1314,6 +1343,7 @@
   },
   {
     "id": "electric_turbine",
+    "industry": "power",
     "name": "Rudimentary Magnetic Generator",
     "footprint": [
       3,
@@ -1361,6 +1391,7 @@
   },
   {
     "id": "retort",
+    "industry": "chemistry",
     "name": "Retort G1",
     "footprint": [4, 3],
     "asset": "res://assets/buildings/retort/copper_retort.glb",
@@ -1378,6 +1409,7 @@
   },
   {
     "id": "brick_retort",
+    "industry": "chemistry",
     "name": "Retort G2",
     "footprint": [4, 3],
     "asset": "res://assets/buildings/retort/brick_retort.glb",
@@ -1395,6 +1427,7 @@
   },
   {
     "id": "alloy_retort",
+    "industry": "chemistry",
     "name": "Retort G3",
     "footprint": [4, 3],
     "asset": "res://assets/buildings/retort/alloy_retort.glb",
@@ -1415,6 +1448,7 @@
   },
   {
     "id": "condenser",
+    "industry": "chemistry",
     "name": "Condenser",
     "footprint": [3, 3],
     "asset": "res://assets/buildings/retort/condenser.glb",
@@ -1433,6 +1467,7 @@
   },
   {
     "id": "coolant_valve",
+    "industry": "chemistry",
     "name": "Coolant Valve",
     "footprint": [3, 3],
     "asset": "res://assets/buildings/retort/coolant_valve.glb",
@@ -1446,6 +1481,72 @@
     "description": "Grey metal coolant tank with a hand-operated valve and two small pipes in a north-facing coolant dock. Connect to the Condenser's coolant inlet. The liquid is not fixed to water; coolant storage and consumption are not configured yet. This building doesn't need workers. Provisional cost: 10 Iron.",
     "ports": [
       {"id": "coolant_out", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "liquid", "height": 0.65}
+    ]
+  },
+  {
+    "id": "machine_tool_g3",
+    "ladder": "machine_tool",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "manufacturing",
+    "name": "Machine tools G3 · Precision grinder",
+    "footprint": [
+      5,
+      3
+    ],
+    "asset": "res://assets/buildings/machine_tool/machine_tool_g3.glb",
+    "factory": "workshop",
+    "prototype": true,
+    "hit_height": 5.1,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "electrical_components": 5,
+      "steel": 10,
+      "concrete": 5,
+      "glass": 5,
+      "brick": 5,
+      "durable_alloy": 5,
+      "piping": 5,
+      "moving_parts": 5,
+      "steel_parts": 5
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 3,
+      "knowledge": {
+        "manufacturing": 120
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "machine_tool"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Machine Tool G3 · Precision grinder. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 10 Steel, 5 Concrete, 5 Glass, 5 Brick, 5 Durable Alloy, 5 Piping, 5 Moving Parts, 5 Steel Parts.",
+    "kind": "module",
+    "motion": "articulated",
+    "moving_groups": [
+      "GrinderWheel",
+      "GrinderTable",
+      "SurfaceTable",
+      "SeparatorDrum"
+    ],
+    "metrics": "res://art_source/machine_tool/machine_tool_g3_metrics.json",
+    "placeable": true,
+    "ports": [
+      {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "iron_parts", "steel_parts", "frame"]},
+      {"id": "coolant_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["water", "lubricant", "solvent"]},
+      {"id": "product_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "tool", "fastener", "steel_parts", "iron_parts"]},
+      {"id": "swarf_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
     ]
   }
 ]

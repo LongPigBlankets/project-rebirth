@@ -1,0 +1,1391 @@
+{
+  "schema": 1,
+  "ladder": "gas_storage",
+  "delivery_gate": "articulated_geometry",
+  "assets": [
+    {
+      "schema": 1,
+      "asset_id": "gas_storage_g1",
+      "authority": "brief is copied without rewriting; prose is not the build spec",
+      "source": {
+        "file": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+        "file_sha256": "ba4f6963bbb5d4008fc9f66f91a125a25ed2f8eac1016eb2b92ce44542326e67",
+        "brief_sha256": "3e49a6f31a09f4f505aa5258f361b688f8ee978d3dbb8a9eb2afc4d90c5ba075",
+        "tokens_sha256": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a"
+      },
+      "brief": {
+        "id": "gas_storage_g1",
+        "name": "Gas Storage G1 · Gasholder",
+        "family": "civic_storage",
+        "ladder": "gas_storage",
+        "grade": 1,
+        "tech_level": 2,
+        "industry": "chemistry",
+        "kind": "building",
+        "role": "The first gas store: a single-lift bell floating in a water-sealed tank inside a guide frame, buffering the hours between a gas works making coal gas and the burners, houses and plant drawing it. Gas cannot be stored for weeks - the holder behaves like a battery, not a warehouse - so it exists to smooth a day, and its own weight is what keeps the mains at pressure.",
+        "real_world": "The early-Victorian water-sealed gasholder, about 1820-1870: a wrought-iron bell hung in a brick-lined water tank, rising and falling in a frame of cast columns and lattice girders, with the crown weighted to set the main pressure. References: Samuel Clegg's guide-framed holders for the Gas Light and Coke Company, London, from the 1820s; the cast-column and lattice-girder frames of the King's Cross and Fulham holders (1860s-1880s); William Newbigging, 'Handbook for Gas Engineers and Managers' (1889), on tank, bell, cups and grips.",
+        "efficiency_story": "This is the first rung, so the comparison is with no store at all: a retort bench makes gas continuously while the settlement draws it in bursts, and without a holder everything made while nobody is burning is vented and lost. A holder takes that surplus and gives it back at the evening peak, so the works runs steadily instead of chasing demand. It also does something a tank cannot: the bell's own weight sets the pressure in the main, so the whole distribution network works without a pump. The price is that the store is shallow - hours, not weeks - and the seal is water, so it freezes, it evaporates, and the bell can only rise as far as its rim can travel and still stay under the water: 4.2 m on this tank, not a metre more.",
+        "footprint": [
+          5,
+          5
+        ],
+        "height_max": 7.8,
+        "ports": [
+          {
+            "id": "gas_in",
+            "offset": [
+              2,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "gas",
+            "height": 0.45,
+            "carries": [
+              "coal_gas",
+              "fuel_gas"
+            ]
+          },
+          {
+            "id": "gas_out",
+            "offset": [
+              2,
+              4
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "gas",
+            "height": 0.45,
+            "carries": [
+              "coal_gas",
+              "fuel_gas"
+            ]
+          }
+        ],
+        "hero": "The bell: a riveted iron drum 7.6 m in diameter and 5.4 m deep with a slightly domed crown, hanging in the water tank and rising through the frame between 1.2 m (empty, crown 0.7 m clear of the water) and 5.4 m (full, the lower rim level with the pad and still 0.5 m into the seal water). Its painted crown is the largest single surface on the pad and the thing that moves.",
+        "tall_element": "The guide frame: six cast-iron columns 0.35 m across with moulded capitals standing on the tank coping and rising to 7.0 m - about 1.5 m above the crown's full position, which is as high as a frame needs to be - tied by two tiers of riveted lattice girders and a top curb ring with a finial at each column head to 7.8 m. The frame stands whether the bell is up or down, so it is the constant silhouette.",
+        "components": [
+          {
+            "name": "Water tank and coping",
+            "function": "holds the water that seals the bell, takes the whole structure's load, and keeps its own level topped up - the seal is the whole safety of the thing",
+            "form": "a circular brick-lined tank 8.4 m across and 6.0 m deep, mostly below ground, floor at -5.4 m, with a 0.5 m dressed stone coping standing 0.6 m above the pad and an overflow weir cut in it on the east side that holds the water surface at 0.5 m; a stepped brick apron outside, the water showing dark inside with a slow ripple, a 0.05 m make-up branch with a ball valve in a small brick box on the coping, a brass gauge cock showing the level, a channel from the weir to a gully, and a timber lid over the syphon pot beside it",
+            "materials": [
+              "brick",
+              "concrete",
+              "Water",
+              "dark",
+              "iron",
+              "brass",
+              "wood"
+            ],
+            "place": "centre of the pad, -5.4 to 0.6 m, water surface at 0.5 m; make-up box, gauge cock and weir on the east of the coping, 0 to 0.9 m"
+          },
+          {
+            "name": "Bell",
+            "function": "the store itself: it rises as gas fills it, its weight pushes gas back out, and its painted crown is the gauge",
+            "form": "a riveted iron drum 7.6 m diameter and 5.4 m deep in three plate courses with double-riveted laps, a domed crown with radial stiffeners and a central king post, a cup and grip ring at the lower rim, and eight cast weight boxes bolted round the crown edge. The domed crown and the top 0.7 m of the drum are painted in the chemistry colour with a scribed line at the plate course and a painted holder number on the crown edge - a finish on the bell plate, not a part of its own; the two lower courses stay tarred riveted iron",
+            "materials": [
+              "iron",
+              "blue"
+            ],
+            "place": "inside the tank and frame, crown travelling from 1.2 m to 5.4 m - 4.2 m of rise, which sweeps about 190 cubic metres. At the top the lower rim stands at 0.0 m, 0.5 m below the water surface, so the seal still holds; the painted crown travels with it",
+            "connects_to": [
+              "Water tank and coping",
+              "Guide frame",
+              "Inlet, outlet and dip pipes"
+            ]
+          },
+          {
+            "name": "Guide frame",
+            "function": "holds the bell true as it rises; the tall element and the building's permanent shape",
+            "form": "six cast-iron columns 0.35 m across with moulded bases and capitals on the coping, rising 6.4 m to a head at 7.0 m, tied by two tiers of riveted lattice girders 0.9 m deep at 3.4 m and 7.0 m, cross-braced in every bay with turnbuckle rods, and a top curb ring carrying a small finial at each column head to 7.8 m",
+            "materials": [
+              "iron"
+            ],
+            "place": "on the tank coping, 0.6 to 7.8 m, ring 9.2 m across"
+          },
+          {
+            "name": "Guide rollers and rails",
+            "function": "the running gear between bell and frame: what makes the rise smooth instead of a jam",
+            "form": "twelve cast roller carriages on the bell crown edge, each with a 0.3 m grooved roller on a bracket, running on flat-bar guide rails bolted up the inner face of every column, with grease cups on the roller pins and a stop block on each rail set at the crown's full position of 5.4 m, so the blocks are what the carriages actually meet and no rail runs on blank above them",
+            "materials": [
+              "iron",
+              "brass"
+            ],
+            "place": "crown edge and the inner faces of the six columns, rails 1.0 to 5.6 m with the stop blocks at 5.4 m",
+            "connects_to": [
+              "Bell",
+              "Guide frame"
+            ]
+          },
+          {
+            "name": "Inlet, outlet and dip pipes",
+            "function": "carries gas under the water seal into the bell and back out to the main; both ports live here",
+            "form": "a 0.25 m inlet from the north port at 0.45 m running to the tank wall and turning down as a dip pipe under the water seal, with a hydraulic valve box and a lever; a matching 0.25 m outlet dip pipe to the south port at 0.45 m through a governor box 0.6 x 0.6 m with a weighted lever and a brass-cased pressure gauge; both pipes on brick piers with flanged joints and a syphon pot at the low point of each",
+            "materials": [
+              "iron",
+              "brick",
+              "brass"
+            ],
+            "place": "north and south of the tank, 0.2 to 1.2 m, dipping into the tank below the coping",
+            "connects_to": [
+              "gas_in",
+              "gas_out",
+              "Bell"
+            ]
+          },
+          {
+            "name": "Valve house",
+            "function": "the small brick shelter where the holder is worked and watched from",
+            "form": "a brick house 1.8 x 1.4 m to 2.8 m with a slated hipped roof, a plank door, one barred window, and inside a slate board with a brass-cased pressure gauge, a holder-position pointer on a cord from the crown, and a hand-wheeled shut-off on the outlet",
+            "materials": [
+              "brick",
+              "roof",
+              "wood",
+              "brass",
+              "iron"
+            ],
+            "place": "south-east corner of the pad outside the 9.2 m frame ring, its nearest corner 4.8 m from the pad centre and so clear of the columns, 0 to 2.8 m"
+          },
+          {
+            "name": "Crown ladder and catwalk",
+            "function": "reach to the crown for tarring, and to the frame top for the rollers",
+            "form": "a fixed iron ladder with a back hoop up the south column to the upper girder tier at 7.0 m with a small grid landing and a plain rail, and a hinged ladder from the coping onto the bell crown with a counterweight so it follows the bell, plus a 0.7 m grid catwalk across the crown to the king post",
+            "materials": [
+              "iron"
+            ],
+            "place": "south column 0.6 to 7.0 m; hinged ladder from the coping to the moving crown"
+          }
+        ],
+        "circuits": [
+          "gas_in (north edge, tile [2,0], gas 0.45 m) -> Inlet, outlet and dip pipes: hydraulic valve box, then down the inlet dip pipe under the water seal and up inside the Bell, which rises as it fills. Gas is a piped class, so this is not a tile-to-tile dock: the player runs a pipe from a Retort's gas_out to it and the works may stand anywhere on the network. In practice the holder is a stop on the gas main between the works and the settlement.",
+          "Bell -> the bell's own weight pushes gas back down under the seal -> outlet dip pipe and governor box, where the weighted lever sets the main pressure -> gas_out (south edge, tile [2,4], gas 0.45 m). A Burner's fuel_in is the usual consumer, at the same class and height, reached down the same main. Because the holder pressurises the main by weight alone, no pump appears anywhere in this path.",
+          "Seal and water path: Water tank and coping keeps itself topped up through the ball valve and lets surplus run over the coping weir at 0.5 m to a gully, which is what fixes the water line the bell seals against; the syphon pots at the low point of each dip pipe catch condensate and tar carried over from the works, and are drained by hand into a bucket at the Valve house. Neither is a player connection."
+        ],
+        "paint": {
+          "painted": "the chemistry colour on Bell: the domed crown and its top plate course with the holder number on the crown edge, about 10 % of what the cameras see, and it moves up and down with the bell so the painted surface is also the level indicator. It is a finish on the bell, not a component",
+          "plain": "the two lower bell courses in tarred riveted iron, the cast guide frame and its lattice girders, the brick tank and coping, all dip pipes, the valve house and the ladders"
+        },
+        "accents": [
+          "brass: the pressure gauge cases on the governor box and the valve house board, the grease cups on the twelve roller pins and the water gauge cock on the coping - the TL2 fitting cue, on every instrument and every bearing",
+          "iron: the cast columns, capitals and finials left dark and unpainted so the frame reads as the period structure it is"
+        ],
+        "moving_groups": [
+          {
+            "name": "Bell",
+            "pivot": "the bell rises vertically, guided by the roller carriages on the frame",
+            "motion": "the crown travels between 1.2 m and 5.4 m as the holder fills and empties; this is the building's whole animation and its gauge"
+          },
+          {
+            "name": "GuideRollers",
+            "pivot": "the twelve roller pins on the crown edge",
+            "motion": "each roller turns against its column rail as the bell moves"
+          },
+          {
+            "name": "GovernorLever",
+            "pivot": "the weighted lever in the governor box on the outlet",
+            "motion": "rocks slightly as the draw changes; the gauge needle beside it follows"
+          },
+          {
+            "name": "CrownLadder",
+            "pivot": "the hinge of the boarding ladder at the tank coping",
+            "motion": "the counterweighted ladder swings up and down to stay on the crown as the bell travels"
+          }
+        ],
+        "state_cues": {
+          "idle": "bell part risen and steady, water surface still, governor lever level, gauge needle steady",
+          "running": "the bell visibly climbing while the works makes gas and sinking while the settlement burns it, ripples spreading from the dip pipes, the boarding ladder tracking the crown, the governor lever working",
+          "blocked": "full with nowhere to go: the crown at 5.4 m with the roller carriages hard against the stop blocks, gas breaking out at the seal as a line of bubbles round the bell rim, and the inlet valve lever thrown shut - or empty and dead, the crown down on the tank floor with the seal water showing all round it"
+        },
+        "differs_from_previous": [],
+        "capital_components": [
+          "vessel",
+          "frame",
+          "piping",
+          "brick",
+          "moving_parts",
+          "fastener"
+        ],
+        "slot_form": "",
+        "open_questions": [
+          "Capacity per rung: the bell sweeps about 190 cubic metres, not the 250 the first draft claimed. A 5.4 m bell with 4.7 m of immersion cannot rise 5.6 m without lifting its rim clear of the water and losing the seal (review C1), so the travel is capped at 4.2 m. The alternative is to dig the tank and deepen the bell by 1.0 m each, which buys back the 250 at the cost of a deeper excavation - the owner's call.",
+          "Since gas buffers hours, not weeks, should holder capacity be expressed as hours of a works' output rather than a volume, and shown that way in the inspector?",
+          "The bell's height is the level, which is the best gauge in the game - should the model's bell position be driven by actual stored quantity like the floating roof at Liquid Storage G3?",
+          "A water seal freezes. Does the game model a frozen or evaporated seal as a winter failure for this rung, which would give the holder a real reason to be upgraded rather than just enlarged?",
+          "height_max drops from 12.4 m to 7.8 m, because a frame standing to 11.0 m over a crown that stops at 5.4 m is 5.6 m of blank guide rail with a stop block that nothing can reach (review M9). The frame now heads at 7.0 m with finials to 7.8 m. That is a real loss of silhouette, and it is deliberate: it leaves the two-lift G2 at 14.2 m as the rung that is visibly taller. If the owner wants the tall frame back, say so and the brief will record that the rails above the stops are built for a future second lift."
+        ]
+      },
+      "derived_endpoints": [
+        {
+          "id": "gas_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "fuel_gas"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            4
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "fuel_gas"
+          ]
+        }
+      ],
+      "context": {
+        "tile_m": 2.0,
+        "materials": {
+          "blue": {
+            "token": "Shared_BlueShell",
+            "tech_levels": [
+              2,
+              5
+            ],
+            "class": "paint"
+          },
+          "iron": {
+            "token": "Shared_Iron",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.iron"
+          },
+          "concrete": {
+            "token": "Shared_Concrete",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.masonry"
+          },
+          "brick": {
+            "token": "Shared_Brick",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.masonry"
+          },
+          "Water": {
+            "token": "Local_Water",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.water"
+          },
+          "roof": {
+            "token": "Shared_Roof",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.roof"
+          },
+          "brass": {
+            "token": "Accent_Brass",
+            "tech_levels": [
+              2,
+              3
+            ],
+            "class": "accent.brass"
+          },
+          "dark": {
+            "token": "Shared_Soot",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.soot"
+          },
+          "wood": {
+            "token": "Shared_Timber",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.timber"
+          }
+        },
+        "tech_level": {
+          "era": "early industrial, 1800-1880",
+          "required_accents": [
+            "brass"
+          ],
+          "paint_share": [
+            0.0,
+            0.1
+          ],
+          "accent_share": [
+            0.0,
+            0.05
+          ]
+        },
+        "industry": {
+          "paint_color": "#2e6b3e",
+          "hue": "forest green (owner, 2026-09-18; plum before, which read as metallurgy)"
+        },
+        "port_classes": {
+          "gas": {
+            "heights_m": [
+              0.45,
+              1.05
+            ],
+            "fitting": "flange",
+            "direction_cue": "spigot_socket"
+          }
+        },
+        "port_areas": {},
+        "goods": {
+          "moving_parts": "Moving Parts",
+          "piping": "Piping",
+          "brick": "Brick",
+          "coal_gas": "Coal Gas",
+          "frame": "Frame",
+          "fastener": "Fastener",
+          "vessel": "Vessel",
+          "fuel_gas": "Fuel Gas"
+        },
+        "ladder": {
+          "name": "Gas storage",
+          "industry": "chemistry",
+          "contract": {
+            "footprint": [
+              5,
+              5
+            ],
+            "ports": [
+              {
+                "id": "gas_in",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "kind": "in",
+                "transport_class": "gas",
+                "height": 0.45,
+                "carries": [
+                  "coal_gas",
+                  "fuel_gas"
+                ]
+              },
+              {
+                "id": "gas_out",
+                "offset": [
+                  2,
+                  4
+                ],
+                "direction": "south",
+                "kind": "out",
+                "transport_class": "gas",
+                "height": 0.45,
+                "carries": [
+                  "coal_gas",
+                  "fuel_gas"
+                ]
+              }
+            ]
+          },
+          "rungs": [
+            {
+              "grade": 1,
+              "building": "gas_storage_g1",
+              "tech_level": 2,
+              "type_name": "Gasholder"
+            },
+            {
+              "grade": 2,
+              "building": "gas_storage_g2",
+              "tech_level": 3,
+              "type_name": "Large telescopic holder"
+            },
+            {
+              "grade": 3,
+              "building": "gas_storage_g3",
+              "tech_level": 4,
+              "type_name": "Industrial pressure spheres"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "asset_id": "gas_storage_g2",
+      "authority": "brief is copied without rewriting; prose is not the build spec",
+      "source": {
+        "file": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+        "file_sha256": "ba4f6963bbb5d4008fc9f66f91a125a25ed2f8eac1016eb2b92ce44542326e67",
+        "brief_sha256": "cfa8be3bdcbfe7df2513d8dedb8875fc8ba94affbc77b321392b2006cff50581",
+        "tokens_sha256": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a"
+      },
+      "brief": {
+        "id": "gas_storage_g2",
+        "name": "Gas Storage G2 · Large telescopic holder",
+        "family": "civic_storage",
+        "ladder": "gas_storage",
+        "grade": 2,
+        "tech_level": 3,
+        "industry": "chemistry",
+        "kind": "building",
+        "role": "The middle gas rung: a two-lift telescopic holder in a lattice guide frame, where the crowned inner lift rises first and then draws the open outer drum up after it, sealed against it by a ring of water in a cup, so the same tank stores far more gas and the bell travels much higher. It still sets the main pressure by weight, and it still buffers hours rather than weeks.",
+        "real_world": "The late-Victorian and inter-war telescopic gasholder, about 1880-1930: two lifts with cup-and-grip seals, running in a frame of riveted lattice standards rather than cast columns, with an electrically driven make-up pump and a pressure recorder in the valve house. References: the two- and three-lift holders of the London, Manchester and Glasgow gasworks from the 1880s; the riveted lattice standard and radial girder frames built by Clayton Son & Co and R & J Dempster; Newbigging's 'Handbook for Gas Engineers and Managers' (1889) on cups, grips and telescopic lifts.",
+        "efficiency_story": "A single-lift holder can only hold what one bell sweeps, and making that bell deeper means digging the tank deeper, which is the most expensive thing on the site. A telescopic holder gets the extra volume upward instead. Gas can only push on a crown, so the crowned inner lift rises first, out of an outer drum that is open at the top; when the inner lift's grip ring reaches the cup round the outer drum's rim it picks the drum up and the two travel on together, sealed by a ring of water in that cup. The store roughly trebles for the cost of one more bell and a taller frame, with no more excavation at all. The lattice frame does the same trick structurally - riveted lattice standards carry the same guide loads as cast columns at a fraction of the weight, so the frame can be far taller than the tank is wide.",
+        "footprint": [
+          6,
+          6
+        ],
+        "height_max": 14.2,
+        "ports": [
+          {
+            "id": "gas_in",
+            "offset": [
+              2,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "gas",
+            "height": 0.45,
+            "carries": [
+              "coal_gas",
+              "fuel_gas",
+              "methane"
+            ]
+          },
+          {
+            "id": "gas_out",
+            "offset": [
+              2,
+              5
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "gas",
+            "height": 0.45,
+            "carries": [
+              "coal_gas",
+              "fuel_gas",
+              "methane"
+            ]
+          }
+        ],
+        "hero": "The two lifts: a crowned inner lift 7.6 m across and 5.9 m deep rising first out of an open outer drum 8.2 m across and 5.6 m deep, the inner crown travelling from 1.6 m to 11.6 m, so the hero changes height by 10 m as the store fills.",
+        "tall_element": "The lattice guide frame: eight riveted lattice standards 0.4 m square rising 12.5 m from the tank coping to a head at 13.2 m - about 1.6 m above the inner crown's full position - tied by three tiers of radial lattice girders and a top curb ring with a lightning finial to 14.2 m. It is the tallest chemistry structure in the civic set and reads as a cage of open steel at any zoom.",
+        "components": [
+          {
+            "name": "Water tank and coping",
+            "function": "holds the seal water and carries the frame and both lifts",
+            "form": "a circular brick-lined tank 9.0 m across and 6.2 m deep with a concrete base slab, a 0.5 m dressed coping standing 0.7 m above the pad with an overflow weir cut in it that holds the water surface at 0.6 m, eight frame bases cast into the coping, a stepped apron outside and the water showing dark within",
+            "materials": [
+              "brick",
+              "concrete",
+              "Water",
+              "dark"
+            ],
+            "place": "centre of the pad, -5.5 to 0.7 m, water surface at 0.6 m; coping outside diameter 10.0 m"
+          },
+          {
+            "name": "Outer lift",
+            "function": "the second bell to move: an open drum with no crown, so gas cannot lift it directly. It seals in the tank water and carries the cup the inner lift seals in, and it is drawn up by the inner lift's grip ring",
+            "form": "a riveted steel drum 8.2 m diameter and 5.6 m deep in three courses, open at the top, with a continuous water cup 0.35 m wide formed round its top rim, a grip ring, sixteen roller carriages on the top curb - two straddling each of the eight standards - and eight bolted weight boxes. The top 0.9 m of the drum is painted in the chemistry colour with a scribed line at the plate course, a finish on the plate rather than a part of its own; the courses below stay tarred riveted steel",
+            "materials": [
+              "iron",
+              "blue"
+            ],
+            "place": "in the tank, top rim travelling from 1.4 m to 5.7 m - 4.3 m of rise, which is all the travel it has: its lower rim starts at -4.2 m and at the top stands at 0.1 m, still 0.5 m below the 0.6 m water surface, so the seal holds to the end of the stroke",
+            "connects_to": [
+              "Water tank and coping",
+              "Inner lift",
+              "Lattice guide frame"
+            ]
+          },
+          {
+            "name": "Inner lift",
+            "function": "the first bell to move: the only one with a crown, so it is the one gas can push on. It rises out of the outer drum, seals in its cup and then lifts it - and its painted crown is the gauge",
+            "form": "a riveted steel drum 7.6 m diameter and 5.9 m deep with a domed crown, radial stiffeners and a king post, a grip ring at its lower rim that hangs in the outer lift's cup, sixteen roller carriages on its crown edge - two straddling each standard - and a crown handrail. The domed crown and the top 0.9 m of the drum are painted in the chemistry colour with a painted holder number on the crown edge, a finish on the plate; the courses below stay tarred riveted steel",
+            "materials": [
+              "iron",
+              "blue"
+            ],
+            "place": "inside the outer lift, crown travelling from 1.6 m to 11.6 m: 5.7 m of it alone, until the grip ring meets the outer cup at 1.4 m and the crown stands at 7.3 m, then 4.3 m more with both lifts rising together"
+          },
+          {
+            "name": "Lattice guide frame",
+            "function": "guides both lifts through their whole travel; the tall element",
+            "form": "eight riveted lattice standards 0.4 m square on cast bases, rising 12.5 m to a head at 13.2 m, tied by three tiers of radial lattice girders 1.1 m deep at 4.4, 8.8 and 13.2 m, cross-braced in every bay, with flat-bar guide rails on the inner faces and stop blocks set at each lift's actual top position - the outer carriages at 5.7 m, the inner at 11.6 m - so no rail runs on blank above a block; a top curb ring and a lightning finial and conductor tape to 14.2 m",
+            "materials": [
+              "iron"
+            ],
+            "place": "on the tank coping, 0.7 to 14.2 m, ring 9.6 m across with the standards' outer faces at 10.0 m",
+            "connects_to": [
+              "Outer lift",
+              "Inner lift"
+            ]
+          },
+          {
+            "name": "Inlet, outlet and governor",
+            "function": "gas in and out under the seal, and the weighted governor that sets main pressure; both ports live here",
+            "form": "a 0.35 m inlet from the north port at 0.45 m on brick piers, turning down as a dip pipe under the seal with a hydraulic valve box and a quadrant lever; a 0.35 m outlet dip pipe to the south port at 0.45 m through a governor box 0.9 x 0.9 m with a weighted lever, a brass-cased pressure gauge and a bypass; syphon pots with screwed caps at the low point of each run",
+            "materials": [
+              "iron",
+              "brick",
+              "brass"
+            ],
+            "place": "north and south of the tank, 0.2 to 1.3 m",
+            "connects_to": [
+              "gas_in",
+              "gas_out",
+              "Outer lift"
+            ]
+          },
+          {
+            "name": "Valve house, recorder and make-up pump",
+            "function": "where the holder is watched and its seal is kept up; the rung's electrification",
+            "form": "a brick house 2.4 x 1.8 m to 3.2 m with a slated roof, a steel door and a barred window, holding a slate board with a brass-cased pressure gauge and a clockwork chart recorder, a grey cast junction box, and outside on a concrete plinth 1.4 x 0.8 m a 0.3 m centrifugal make-up pump close-coupled to a 0.4 m ribbed motor with a guarded coupling, its suction from a small well and its delivery to the tank, with black cable on cleats from the junction box to the motor and to a lamp over the door",
+            "materials": [
+              "brick",
+              "roof",
+              "cable_black",
+              "cabinet_grey",
+              "brass",
+              "concrete",
+              "iron"
+            ],
+            "place": "south-east corner of the pad outside the frame ring, the house's nearest corner 5.5 m from the pad centre and so clear of the 5.0 m standards, 0 to 3.2 m",
+            "connects_to": [
+              "Water tank and coping"
+            ]
+          },
+          {
+            "name": "Stairs, landings and crown ladder",
+            "function": "access up the frame and onto whichever crown is where",
+            "form": "a 0.9 m steel stair wrapping the frame in the 1.0 m annulus between the standards and the pad edge, rising clockwise with a landing at each girder tier to 13.2 m, with a two-rail handrail and toe plates, and a counterweighted boarding ladder from the top landing onto the inner lift crown that follows it through its travel, plus a grid catwalk across the crown to the king post",
+            "materials": [
+              "iron"
+            ],
+            "place": "wrapping the frame, 0.7 to 13.2 m; boarding ladder tracking the crown between 1.6 and 11.6 m"
+          },
+          {
+            "name": "Water service, overflow and compound",
+            "function": "keeps the seal up, takes what runs over, and gives ground to work from",
+            "form": "a make-up line from the pump with a ball valve in a brick box on the coping, a brass water gauge cock, the overflow weir cut in the coping on the east with a channel to a gully, a gravelled standing in the 1.0 m annulus round the tank with a stone kerb, four bollards at the valve house and a wire fence with a gate to the north-east",
+            "materials": [
+              "brick",
+              "concrete",
+              "iron",
+              "brass",
+              "Water"
+            ],
+            "place": "the margin of the pad around the tank, 0 to 0.9 m. Plot budget on the 12.0 x 12.0 m pad: coping outside diameter 10.0 m centred, leaving a 1.0 m annulus all round for the wrapping stair and the standing, with the valve house and pump plinth in the south-east corner outside the frame ring; nothing crosses the pad edge"
+          }
+        ],
+        "circuits": [
+          "gas_in (north edge, tile [2,0], gas 0.45 m) -> Inlet, outlet and governor: hydraulic valve box and inlet dip pipe under the seal -> into the Inner lift, which is the only bell with a crown for gas to push on, so it is the one that rises first. It climbs alone from a crown at 1.6 m to 7.3 m, at which point its grip ring reaches the cup on the Outer lift's rim at 1.4 m and picks the drum up; from there both rise together for 4.3 m more to a crown at 11.6 m, where the outer drum's lower rim is still 0.5 m under the water. Same class, height and column as Gas Storage G1, so an existing works line docks unchanged.",
+          "Inner lift and Outer lift -> the weight of both bells pushes gas back down under the seal -> outlet dip pipe and governor box, whose weighted lever sets main pressure -> gas_out (south edge, tile [2,5], gas 0.45 m). On the way down the outer drum grounds first and the inner lift settles back into it. As at G1 there is no pump in the gas path; the store pressurises the main by weight.",
+          "Seal and water path: the motor-driven make-up pump in Valve house, recorder and make-up pump draws from a small well and feeds the tank through the ball valve in Water service, overflow and compound; surplus runs over the coping weir at 0.6 m to a gully, which is what fixes the water line both seals work against, and the cup between the two lifts is topped from the tank as the bells work. Syphon pots on both dip pipes catch tar and condensate and are drained by hand. None of this is a player connection."
+        ],
+        "paint": {
+          "painted": "the chemistry colour on the two surfaces it sits on: the domed crown and top course of Inner lift with the holder number on the crown edge, and the top course of Outer lift - about 12 % of what the cameras see. It rides up and down with the bells, so the painted band doubles as the level indicator. Neither is a component of its own",
+          "plain": "the lower courses of both lifts in tarred riveted steel, the whole lattice frame, the brick tank and coping, dip pipes, governor, valve house, stairs and compound"
+        },
+        "accents": [
+          "cable_black: the cleated cable from the grey cast junction box in the valve house to the make-up pump motor and the lamp over the door - the TL3 cue, on the holder's only drive",
+          "cabinet_grey: the junction box and the chart recorder case on the valve house board",
+          "brass: the pressure gauge cases on the governor and the board, and the water gauge cock on the coping"
+        ],
+        "moving_groups": [
+          {
+            "name": "InnerLift",
+            "pivot": "rises vertically, guided by its sixteen roller carriages on the frame rails",
+            "motion": "the crown travels from 1.6 m to 11.6 m. It is the crowned bell, so gas lifts it first: it rises alone to 7.3 m, then its grip ring engages the outer cup and the two go on together"
+          },
+          {
+            "name": "OuterLift",
+            "pivot": "rises vertically in the tank water seal, drawn up by the inner lift's grip ring",
+            "motion": "stays down until the inner lift's grip ring reaches its cup, then travels with it from a top rim of 1.4 m to 5.7 m; it has no crown, so nothing else can lift it"
+          },
+          {
+            "name": "MakeUpPump",
+            "pivot": "the pump and motor shaft on the plinth beside the valve house",
+            "motion": "the guarded coupling turns whenever the seal is being topped up"
+          },
+          {
+            "name": "BoardingLadder",
+            "pivot": "the hinge at the top frame landing",
+            "motion": "the counterweighted ladder swings to follow the inner crown through its 10 m of travel"
+          },
+          {
+            "name": "RecorderChart",
+            "pivot": "the clockwork drum in the valve house",
+            "motion": "the chart turns and the pen traces main pressure while the holder is working"
+          }
+        ],
+        "state_cues": {
+          "idle": "both crowns steady, water still, pump stopped, recorder pen drawing a flat line",
+          "running": "the inner lift climbing out of the outer drum first, then the drum coming up after it once the grip ring takes the cup, the painted bands walking up the frame, ripples at the dip pipes, the pump cutting in to top the seal, the recorder pen tracing a working line",
+          "blocked": "full with nowhere to go: the inner crown at 11.6 m with its roller carriages hard on the stop blocks, bubbles breaking round the cup seal, the inlet lever thrown shut and the recorder pen pinned at the top of the chart - or empty, both lifts down in the tank and the frame standing over nothing"
+        },
+        "differs_from_previous": [
+          "hero scale changes from a single 7.6 m bell travelling 4.2 m to two lifts 8.2 and 7.6 m across with the inner crown travelling 10.0 m, about two and a half times the stored volume with no more excavation",
+          "material era moves from cast-iron columns with moulded capitals and hand-tended seals (TL2) to riveted lattice standards and radial girders with an electrically driven make-up pump, cleated cable, a grey junction box and a chart recorder (TL3)",
+          "accent count and kind change from brass alone to the TL3 electrification set, with brass kept only on the gauges and the water cock; and the frame rises from 7.8 m to 14.2 m, which changes the building's silhouette on the skyline more than anything else on the ladder"
+        ],
+        "capital_components": [
+          "vessel",
+          "frame",
+          "piping",
+          "brick",
+          "moving_parts",
+          "motor"
+        ],
+        "slot_form": "",
+        "contract_delta": [
+          {
+            "change": "footprint grows from 5x5 to 6x6; gas_in stays on the north edge at column 2 and gas_out on the south edge at column 2, both still single gas ports at 0.45 m.",
+            "reason": "a two-lift holder needs a wider tank and an eight-standard frame, which will not stand on a 5x5 pad. Both ports keep their edge, their column and their height, so a works line laid to a G1 holder meets a G2 holder after the rebuild; only the south port's row moves with the deeper footprint. One input and one output of a class stay two ports (DECISIONS.md section 11)."
+          }
+        ],
+        "open_questions": [
+          "Capacity per rung: the holder now sweeps about 486 cubic metres against G1's 190 - the inner lift's 45.4 square metres over its first 5.7 m of travel, then the outer lift's 52.8 over the last 4.3 m. The first draft claimed 780 from 9.6 and 9.0 m lifts, but an 11.4 m frame ring on a 12.0 m pad left a 0.3 m annulus with a stair, a valve house, a pump plinth, bollards and a fence all to fit in it (review M2), so the tank is 9.0 m and the lifts 8.2 and 7.6 m. Confirm 486, or grow the pad to 7x7.",
+          "Both crowns move, and the painted bands move with them. Should the model expose two independent lift positions to the simulation, or a single fill fraction that drives them in sequence - inner alone to 7.3 m, then both together to 11.6 m?",
+          "The make-up pump makes the holder depend on power at TL3, which the G1 holder does not. Is that the intended cost of the rung, or should the seal be gravity-fed so a gas store stays independent of the grid?",
+          "height_max drops from 18.6 m to 14.2 m, because a frame standing to 17.6 m over a crown that stops at 11.6 m is six metres of blank guide rail (review M9). The frame heads at 13.2 m, 1.6 m above the crown, with the curb ring and finial to 14.2 m. If the owner wants the taller cage back, the brief will record that the rails above the stops are built for a third lift."
+        ]
+      },
+      "derived_endpoints": [
+        {
+          "id": "gas_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "fuel_gas",
+            "methane"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            5
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "fuel_gas",
+            "methane"
+          ]
+        }
+      ],
+      "context": {
+        "tile_m": 2.0,
+        "materials": {
+          "blue": {
+            "token": "Shared_BlueShell",
+            "tech_levels": [
+              2,
+              5
+            ],
+            "class": "paint"
+          },
+          "cable_black": {
+            "token": "Accent_CableBlack",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.cable_black"
+          },
+          "iron": {
+            "token": "Shared_Iron",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.iron"
+          },
+          "concrete": {
+            "token": "Shared_Concrete",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.masonry"
+          },
+          "brick": {
+            "token": "Shared_Brick",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.masonry"
+          },
+          "Water": {
+            "token": "Local_Water",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.water"
+          },
+          "roof": {
+            "token": "Shared_Roof",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.roof"
+          },
+          "brass": {
+            "token": "Accent_Brass",
+            "tech_levels": [
+              2,
+              3
+            ],
+            "class": "accent.brass"
+          },
+          "dark": {
+            "token": "Shared_Soot",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.soot"
+          },
+          "cabinet_grey": {
+            "token": "Accent_CabinetGrey",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.cabinet_grey"
+          }
+        },
+        "tech_level": {
+          "era": "electrified industrial, 1880-1940",
+          "required_accents": [
+            "cable_black"
+          ],
+          "paint_share": [
+            0.0,
+            0.25
+          ],
+          "accent_share": [
+            0.02,
+            0.08
+          ]
+        },
+        "industry": {
+          "paint_color": "#2e6b3e",
+          "hue": "forest green (owner, 2026-09-18; plum before, which read as metallurgy)"
+        },
+        "port_classes": {
+          "gas": {
+            "heights_m": [
+              0.45,
+              1.05
+            ],
+            "fitting": "flange",
+            "direction_cue": "spigot_socket"
+          }
+        },
+        "port_areas": {},
+        "goods": {
+          "piping": "Piping",
+          "motor": "Motor",
+          "vessel": "Vessel",
+          "fuel_gas": "Fuel Gas",
+          "moving_parts": "Moving Parts",
+          "brick": "Brick",
+          "coal_gas": "Coal Gas",
+          "frame": "Frame",
+          "methane": "Methane"
+        },
+        "ladder": {
+          "name": "Gas storage",
+          "industry": "chemistry",
+          "contract": {
+            "footprint": [
+              5,
+              5
+            ],
+            "ports": [
+              {
+                "id": "gas_in",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "kind": "in",
+                "transport_class": "gas",
+                "height": 0.45,
+                "carries": [
+                  "coal_gas",
+                  "fuel_gas"
+                ]
+              },
+              {
+                "id": "gas_out",
+                "offset": [
+                  2,
+                  4
+                ],
+                "direction": "south",
+                "kind": "out",
+                "transport_class": "gas",
+                "height": 0.45,
+                "carries": [
+                  "coal_gas",
+                  "fuel_gas"
+                ]
+              }
+            ]
+          },
+          "rungs": [
+            {
+              "grade": 1,
+              "building": "gas_storage_g1",
+              "tech_level": 2,
+              "type_name": "Gasholder"
+            },
+            {
+              "grade": 2,
+              "building": "gas_storage_g2",
+              "tech_level": 3,
+              "type_name": "Large telescopic holder"
+            },
+            {
+              "grade": 3,
+              "building": "gas_storage_g3",
+              "tech_level": 4,
+              "type_name": "Industrial pressure spheres"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "asset_id": "gas_storage_g3",
+      "authority": "brief is copied without rewriting; prose is not the build spec",
+      "source": {
+        "file": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+        "file_sha256": "ba4f6963bbb5d4008fc9f66f91a125a25ed2f8eac1016eb2b92ce44542326e67",
+        "brief_sha256": "803a7c2f27472b127349fbbc3f3ad08966fc14cee01663687417ee300c866be5",
+        "tokens_sha256": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a"
+      },
+      "brief": {
+        "id": "gas_storage_g3",
+        "name": "Gas Storage G3 · Industrial pressure spheres",
+        "family": "civic_storage",
+        "ladder": "gas_storage",
+        "grade": 3,
+        "tech_level": 4,
+        "industry": "chemistry",
+        "kind": "building",
+        "role": "The top of the gas ladder: three spherical pressure vessels on legs, holding gas compressed to many times atmospheric instead of floating it on water. The same pad stores several times what a telescopic holder does, and the contents no longer leak away through a water seal - but a sphere needs a compressor to fill it and a regulator to let it out, so it is the first gas store that costs power to run.",
+        "real_world": "The post-war LPG and industrial-gas sphere farm, about 1950-1990: welded spherical vessels on braced tubular legs inside a bunded compound, with a compressor and regulator skid, relief valves piped to a vent riser, and a spiral stair to a top platform. References: the Horton sphere of Chicago Bridge & Iron (patented 1923, built in quantity from the 1950s); API 620 and BS 5500 practice for spherical storage; the post-war European gas-works sphere installations that replaced water-sealed holders from the 1960s.",
+        "efficiency_story": "A water-sealed holder stores gas at the pressure its own weight makes, which is barely above atmospheric, so the volume it stores is very nearly the volume it occupies. A sphere holds the gas compressed, so the same steel encloses many times the gas - and a sphere is the shape that carries pressure with the least material of any vessel, which is why it is worth the difficulty of building one. It also fixes the holder's two real faults: there is no water to freeze or evaporate, and there is no vapour lost to a seal. What it costs is a compressor on the way in and a regulator on the way out, so the store now draws power where the holder ran on gravity.",
+        "footprint": [
+          6,
+          6
+        ],
+        "height_max": 14.8,
+        "ports": [
+          {
+            "id": "gas_in",
+            "offset": [
+              2,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "gas",
+            "height": 0.45,
+            "carries": [
+              "fuel_gas",
+              "methane",
+              "hydrogen",
+              "oxygen",
+              "carbon_dioxide"
+            ]
+          },
+          {
+            "id": "gas_out",
+            "offset": [
+              2,
+              5
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "gas",
+            "height": 0.45,
+            "carries": [
+              "fuel_gas",
+              "methane",
+              "hydrogen",
+              "oxygen",
+              "carbon_dioxide"
+            ]
+          }
+        ],
+        "hero": "Three welded spheres 4.2 m in diameter, their equators at 5.5 m and their crowns at 7.6 m, standing on six braced tubular legs each in an equilateral triangle of 5.0 m centres - two north, one south, 0.8 m of daylight between them - with a signal-red girth band round each equator so the group reads as pressure storage from any distance.",
+        "tall_element": "The relief vent riser: a 0.2 m stainless header collecting the relief valves of all three spheres, carried up a braced mast at the north-east of the compound to a weather cap at 14.8 m with a beacon-red obstruction lamp under it. It is the only thing above the sphere crowns and the visible proof that the vessels are under pressure.",
+        "components": [
+          {
+            "name": "Containment apron, plinths and standing",
+            "function": "carries three spheres and catches fire water, condensate and anything washed off them; it is not a bund, because nothing stored here is a liquid at working pressure",
+            "form": "a reinforced concrete kerb wall 0.3 m thick and 0.9 m tall enclosing 10.4 x 10.4 m with a stepped stairway at the south-west and a valved drain to a sump at the south-east, an apron floor falling 1:60 to that sump, and eighteen 0.7 m square plinths 0.4 m proud in three rings of six. What it holds is fire water from a deluge, rain and the drain pot's condensate - the gases stored here are compressed, not liquefied, so a release leaves as gas and is the detectors' business, not the apron's",
+            "materials": [
+              "concrete",
+              "dark"
+            ],
+            "place": "the footprint less a 0.5 m margin, -0.5 to 0.9 m; the kerb runs 0.5 to 11.5 m in both directions on the 12.0 x 12.0 m pad"
+          },
+          {
+            "name": "Spheres",
+            "function": "the containment: three pressure vessels holding gas compressed instead of floated",
+            "form": "three welded steel spheres 4.2 m across built from curved petal plates with visible ground weld seams, each with a 0.6 m top manway and davit, three nozzle bosses, a vessel data plate and a fireproofed skirt at each leg joint. Both hemispheres are left plain welded steel; the pressure cue is a 1.0 m signal-red girth band centred on each equator at 5.5 m, about 13 square metres a sphere and 40 in all - a third of what whole red hemispheres would have been, and the cap the owner set when the spheres were confirmed as the industrial rung",
+            "materials": [
+              "iron",
+              "signal_red"
+            ],
+            "place": "three positions in an equilateral triangle of 5.0 m centres, two north and one south, 3.4 to 7.6 m; the red girth bands 5.0 to 6.0 m",
+            "connects_to": [
+              "Leg frames and bracing",
+              "Nozzles, relief and valve skid"
+            ]
+          },
+          {
+            "name": "Leg frames and bracing",
+            "function": "holds each sphere clear of the ground and takes the wind load",
+            "form": "six 0.35 m tubular legs per sphere rising from the plinths to a tangential joint at the lower hemisphere at 3.4 m, cross-braced with 0.05 m rods and turnbuckles in every bay, with a fire-resistant coating to 2.5 m and a grounding strap at two legs of each set",
+            "materials": [
+              "iron",
+              "concrete"
+            ],
+            "place": "under each sphere, 0.9 to 3.8 m"
+          },
+          {
+            "name": "Nozzles, relief and valve skid",
+            "function": "everything the pressure system needs at grade: fill, draw, relief and isolation; both ports live here, and the regulator canopy carries the industry paint",
+            "form": "a 0.15 m fill header from the north port at 0.45 m, running down the west side of the apron to the compressor and back through a check and a motor-operated valve with a grey actuator to a branch and gate valve under each sphere; a 0.15 m draw header from each sphere's bottom nozzle through an excess-flow valve to a two-stage regulator skid 2.4 x 1.2 m in the south-east with a stainless body, pressure gauges and a banded outlet to the south port at 0.45 m; two spring relief valves on each sphere crown, their bonnets in signal red, piped into the vent header. The regulator skid's canopy 2.4 x 1.2 m at 2.3 m is finished in the chemistry colour with a painted plant number on it - a finish on the canopy, not a part of its own. Every line is identification-banded and supported on sleepered pipe stands",
+            "materials": [
+              "iron",
+              "stainless",
+              "cabinet_grey",
+              "AirBand",
+              "concrete",
+              "signal_red",
+              "blue"
+            ],
+            "place": "fill header down the west and along the north inside the kerb at 0.45 to 1.4 m, draw header along the south, regulator skid in the south-east corner 0.9 to 2.6 m with its painted canopy at 2.3 m; relief lines up the east legs to the crowns",
+            "connects_to": [
+              "gas_in",
+              "gas_out",
+              "Spheres",
+              "Relief vent riser and mast"
+            ]
+          },
+          {
+            "name": "Relief vent riser and mast",
+            "function": "takes anything the reliefs lift well above head height; the tall element",
+            "form": "a 0.2 m stainless vent header collecting all six relief valves, run up a braced lattice mast 0.5 m square from the apron floor to a weather cap at 14.8 m - 7.2 m clear of the sphere crowns, which is the point of a relief stack - with a drain pot at the base, a hazard-banded exclusion kerb round the mast foot, a beacon-red obstruction lamp under the cap and a 0.4 m chemistry-colour band round the mast head below it",
+            "materials": [
+              "stainless",
+              "iron",
+              "safety_yellow",
+              "beacon_red",
+              "blue"
+            ],
+            "place": "north-east inside the kerb, 0.9 to 14.8 m; the painted head band 13.9 to 14.3 m"
+          },
+          {
+            "name": "Compressor skid",
+            "function": "fills the spheres against their own pressure; the machine that makes the rung work, and the largest painted surface on the pad",
+            "form": "a two-stage reciprocating compressor with a 0.9 m flywheel and finned intercooler, belt-guarded to a 0.7 m ribbed motor on a 3.0 x 1.6 x 0.35 m plinth, with a knockout pot, a discharge check, an unloader, a pressure gauge board and a grey control cabinet with a run lamp, fed by black cable in a galvanised tray from the cabinet to the motor. Its upper casing and the control cabinet plinth top are finished in the chemistry colour, a finish on the casing rather than a part of its own",
+            "materials": [
+              "iron",
+              "cabinet_grey",
+              "cable_black",
+              "concrete",
+              "safety_yellow",
+              "blue"
+            ],
+            "place": "south-west inside the kerb, 0.9 to 2.6 m, with the painted casing at 2.3 to 2.6 m; the fill header reaches it down the west side from the north port",
+            "connects_to": [
+              "gas_in",
+              "Nozzles, relief and valve skid"
+            ]
+          },
+          {
+            "name": "Stairs, platform and davits",
+            "function": "reach to the crowns for the manways and the relief valves",
+            "form": "a spiral stair 0.8 m wide wrapping the south sphere's legs to a grid platform at 7.8 m, a handrailed catwalk 0.8 m wide bridging all three crowns with kick plates, and a hand davit beside each manway; handrails and kick plates in safety yellow",
+            "materials": [
+              "iron",
+              "safety_yellow"
+            ],
+            "place": "south sphere and across all three crowns, 0.9 to 8.2 m"
+          },
+          {
+            "name": "Compound, gas detection and lighting",
+            "function": "the ground round the bund, and the instruments a pressurised store needs to be credible",
+            "form": "a gravelled standing in the 0.5 m margin along the south and west with a stone kerb, six bollards at the two skids, four gas detector heads on 1.6 m stands at the inside corners of the apron wired back to a grey panel with three lamps beside the stair, two 4.0 m column lights on the apron inside the kerb, and a wire fence with a gate to the north-east",
+            "materials": [
+              "concrete",
+              "iron",
+              "cabinet_grey",
+              "safety_yellow",
+              "ember"
+            ],
+            "place": "the 0.5 m margin of the pad outside the kerb wall and the apron inside it, 0 to 4.0 m. Plot budget on the 12.0 x 12.0 m pad: 0.5 m margin + kerb wall and apron 11.0 m + 0.5 m margin = 12.0 m, with the three spheres' 9.2 x 8.5 m triangle, both skids and the mast all inside the 10.4 m enclosure; the detector stands and column lights stand on the apron, not in the margin, so nothing crosses the pad edge"
+          }
+        ],
+        "circuits": [
+          "gas_in (north edge, tile [2,0], gas 0.45 m) -> the fill header in Nozzles, relief and valve skid runs down the west side to the Compressor skid: knockout pot, two-stage compression and intercooler, discharge check -> back to the fill header, motor-operated valve and per-sphere gate valves -> the three Spheres. Gas is a piped class, so the supply reaches this port along a pipe run drawn by the player, not by a neighbour standing against the edge. The compressor is what lets this rung take gas at main pressure and store it at vessel pressure; the two rungs below could not.",
+          "Spheres -> bottom nozzles and excess-flow valves -> Nozzles, relief and valve skid draw header -> two-stage regulator skid in the south-east, which lets the pressure down to main pressure and holds it there -> gas_out (south edge, tile [2,5], gas 0.45 m). Same class, height and column as both rungs below, so a main laid to a gasholder meets the spheres unchanged.",
+          "Relief path: the two spring reliefs on each sphere crown, bonnets in signal red, are piped down the east legs into the Relief vent riser and mast header and up to the weather cap at 14.8 m, with a drain pot at the base. Nothing on this building vents at ground level, which is the reason the mast exists. Not a player connection.",
+          "Fire water and detection path: what a deluge or the drain pot puts on the floor runs down the 1:60 apron of Containment apron, plinths and standing to the sump and out only through the locked drain valve, while the four detector heads in Compound, gas detection and lighting report to the grey panel beside the stair. A compressed-gas release leaves as gas, so detection and not containment is what catches it."
+        ],
+        "paint": {
+          "painted": "the chemistry colour on the three plant surfaces it sits on: the upper casing and cabinet plinth of Compressor skid, the regulator canopy in Nozzles, relief and valve skid with its plant number, and the head band of Relief vent riser and mast - about 9 % of what the cameras see. The spheres are not in the industry colour: the owner's ruling gives them signal red as real pressure vessels, so the chemistry paint stays on the plant beside them. None of it is a component of its own",
+          "plain": "both hemispheres of all three spheres outside the girth bands, all eighteen legs and their bracing, headers, pipe stands, stairs, catwalk, kerb wall and compound"
+        },
+        "accents": [
+          "signal_red: a 1.0 m girth band round the equator of each sphere at 5.5 m, the six relief-valve bonnets and the vent header - about 40 square metres in all. Signal red is reserved at TL4 for real red pressure vessels, and the owner confirmed these are that; the band is the capped form of the allowance, a third of the whole upper hemispheres the first draft painted, so the cue reads at distance without swamping the accent share",
+          "safety_yellow: the stair and catwalk handrails and kick plates, the six bollards at the two skids, the compressor's belt guard and the hazard-banded exclusion kerb at the mast foot - none of it within 1 m of the two gas ports on the north and south kerb",
+          "beacon_red: the obstruction lamp under the vent cap at 14.8 m",
+          "cable_black: the tray run from the compressor control cabinet to its motor and from the detector heads to the panel"
+        ],
+        "moving_groups": [
+          {
+            "name": "CompressorFlywheel",
+            "pivot": "the crankshaft on the compressor skid plinth",
+            "motion": "the 0.9 m flywheel and its belt turn behind the guard while the spheres are being filled; the gauge board needles climb with it"
+          },
+          {
+            "name": "ReliefValves",
+            "pivot": "the six spring relief valve spindles on the sphere crowns",
+            "motion": "a spindle lifts and a red bonnet lifts and a plume shows at the vent cap when a sphere is overpressured; they sit shut the rest of the time"
+          },
+          {
+            "name": "RegulatorDiaphragm",
+            "pivot": "the diaphragm housing on the regulator skid",
+            "motion": "breathes as the draw changes; the outlet gauge needle stays steady while it works"
+          },
+          {
+            "name": "MOVActuator",
+            "pivot": "the motor-operated valve on the fill header",
+            "motion": "the grey actuator turns when the fill path is opened or shut"
+          }
+        ],
+        "state_cues": {
+          "idle": "flywheel still, gauges steady, no plume at the vent cap, detector panel lamps green, obstruction lamp off by day",
+          "running": "the compressor flywheel turning and its gauge board climbing, the regulator holding a steady outlet pressure, the obstruction lamp flashing at night",
+          "blocked": "full with nowhere to go: gauge needles at the red mark, the fill actuator driven shut, the compressor stopped on its unloader, and if it is overpressured a relief lifting with a plume at the weather cap 14.8 m up and the detector panel showing amber - the one failure on this building that is visible from across the map"
+        },
+        "differs_from_previous": [
+          "hero scale and shape change completely: two cylindrical lifts 8.2 and 7.6 m across floating in water become three 4.2 m spheres standing on legs, and the store goes from atmospheric volume to compressed volume - about 116 cubic metres of vessel holding roughly 1,160 at atmospheric equivalent, against the telescopic holder's 486, in a much smaller silhouette",
+          "material era moves from riveted lattice standards, tarred plate and a water seal (TL3) to welded pressure spheres on braced tubular legs with stainless relief headers, motor-operated valves, a regulator skid and gas detection (TL4)",
+          "accent count and kind change from the TL3 electrification set to the TL4 safety set plus the owner's allowed signal red, capped to a girth band round each sphere's equator and the relief bonnets, a beacon-red obstruction lamp and pipe identification bands throughout",
+          "the level cue is lost and replaced: the rising bell that was the gauge for two rungs becomes a pressure gauge board and a set of needles, because a sphere does not change shape as it fills"
+        ],
+        "capital_components": [
+          "vessel",
+          "frame",
+          "piping",
+          "compressor",
+          "motor",
+          "concrete",
+          "moving_parts"
+        ],
+        "slot_form": "",
+        "contract_delta": [
+          {
+            "change": "no change: the same 6x6 footprint and the same two ports on the same north and south tiles, class and height as Gas Storage G2",
+            "reason": "the whole gas ladder keeps one contract so a works line laid once serves whichever holder eventually stands there. Everything this rung changes - compression, spheres, relief - happens inside the bund."
+          }
+        ],
+        "open_questions": [
+          "Capacity per rung: three 4.2 m spheres hold about 116 cubic metres of vessel, roughly 1,160 at atmospheric equivalent if the working pressure is 10 bar, against the telescopic holder's 486. The spheres are 4.2 m and not 5.6 m because three 5.6 m spheres in an equilateral triangle could not be spaced inside the enclosure without touching, let alone leave room for the two skids and the mast (review M3). Confirm the working pressure, because the sphere count and diameter should follow it - two 5.6 m spheres at 7.1 m centres is the alternative the review offered.",
+          "The red is capped as the review asked: a 1.0 m girth band at each equator plus the relief bonnets, about 40 square metres instead of 148. Confirm that reads as a pressure vessel at strategy zoom; if it does not, the next step up is a second band at each crown rather than a return to whole hemispheres.",
+          "Losing the bell costs the ladder its best readout: two rungs show their stock by height and this one shows it only on a gauge. Is a large external pressure dial or a lit level band on each sphere acceptable, or does the design accept that the top gas rung is not readable at strategy zoom?",
+          "The enclosure is now an apron with a kerb, not a bund: none of fuel_gas, methane, hydrogen, oxygen or carbon_dioxide is a liquid at 10 bar, so there is nothing for a bund to hold (review m3). If the intent was ever liquefied storage, say so and the brief will add a vapour-return line at the fill header and put the bund back."
+        ]
+      },
+      "derived_endpoints": [
+        {
+          "id": "gas_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "fuel_gas",
+            "methane",
+            "hydrogen",
+            "oxygen",
+            "carbon_dioxide"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            5
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "fuel_gas",
+            "methane",
+            "hydrogen",
+            "oxygen",
+            "carbon_dioxide"
+          ]
+        }
+      ],
+      "context": {
+        "tile_m": 2.0,
+        "materials": {
+          "blue": {
+            "token": "Shared_BlueShell",
+            "tech_levels": [
+              2,
+              5
+            ],
+            "class": "paint"
+          },
+          "safety_yellow": {
+            "token": "Accent_SafetyYellow",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.safety_yellow"
+          },
+          "cable_black": {
+            "token": "Accent_CableBlack",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.cable_black"
+          },
+          "iron": {
+            "token": "Shared_Iron",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.iron"
+          },
+          "stainless": {
+            "token": "Shared_Stainless",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "base.stainless"
+          },
+          "signal_red": {
+            "token": "Accent_SignalRed",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "accent.signal_red"
+          },
+          "AirBand": {
+            "token": "Local_AirBand",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "accent.pipe_band"
+          },
+          "concrete": {
+            "token": "Shared_Concrete",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.masonry"
+          },
+          "ember": {
+            "token": "Emissive_Ember",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "emissive"
+          },
+          "beacon_red": {
+            "token": "Emissive_BeaconRed",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "emissive"
+          },
+          "dark": {
+            "token": "Shared_Soot",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.soot"
+          },
+          "cabinet_grey": {
+            "token": "Accent_CabinetGrey",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.cabinet_grey"
+          }
+        },
+        "tech_level": {
+          "era": "post-war industrial, 1940-1990",
+          "required_accents": [
+            "safety_yellow"
+          ],
+          "paint_share": [
+            0.08,
+            0.25
+          ],
+          "accent_share": [
+            0.03,
+            0.12
+          ]
+        },
+        "industry": {
+          "paint_color": "#2e6b3e",
+          "hue": "forest green (owner, 2026-09-18; plum before, which read as metallurgy)"
+        },
+        "port_classes": {
+          "gas": {
+            "heights_m": [
+              0.45,
+              1.05
+            ],
+            "fitting": "flange",
+            "direction_cue": "spigot_socket"
+          }
+        },
+        "port_areas": {},
+        "goods": {
+          "piping": "Piping",
+          "hydrogen": "Hydrogen",
+          "vessel": "Vessel",
+          "motor": "Motor",
+          "fuel_gas": "Fuel Gas",
+          "moving_parts": "Moving Parts",
+          "oxygen": "Oxygen",
+          "frame": "Frame",
+          "concrete": "Concrete",
+          "compressor": "Compressor",
+          "carbon_dioxide": "Carbon Dioxide",
+          "methane": "Methane"
+        },
+        "ladder": {
+          "name": "Gas storage",
+          "industry": "chemistry",
+          "contract": {
+            "footprint": [
+              5,
+              5
+            ],
+            "ports": [
+              {
+                "id": "gas_in",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "kind": "in",
+                "transport_class": "gas",
+                "height": 0.45,
+                "carries": [
+                  "coal_gas",
+                  "fuel_gas"
+                ]
+              },
+              {
+                "id": "gas_out",
+                "offset": [
+                  2,
+                  4
+                ],
+                "direction": "south",
+                "kind": "out",
+                "transport_class": "gas",
+                "height": 0.45,
+                "carries": [
+                  "coal_gas",
+                  "fuel_gas"
+                ]
+              }
+            ]
+          },
+          "rungs": [
+            {
+              "grade": 1,
+              "building": "gas_storage_g1",
+              "tech_level": 2,
+              "type_name": "Gasholder"
+            },
+            {
+              "grade": 2,
+              "building": "gas_storage_g2",
+              "tech_level": 3,
+              "type_name": "Large telescopic holder"
+            },
+            {
+              "grade": 3,
+              "building": "gas_storage_g3",
+              "tech_level": 4,
+              "type_name": "Industrial pressure spheres"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
