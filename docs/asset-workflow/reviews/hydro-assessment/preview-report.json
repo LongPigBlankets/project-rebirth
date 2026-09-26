@@ -1,0 +1,212 @@
+{
+  "routes": [
+    "hydro_turbine",
+    "hsw_turbine",
+    "dam_4x2"
+  ],
+  "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-assessment/existing",
+  "installs_into_game": false,
+  "installed_in_copy": {
+    "assets/buildings/power/hydro_turbine.glb": "b43d3e378a54c5f2c5183824b7216f83e6a3eb23585badde6ae82cd4c74cf607",
+    "art_source/power/hydro_turbine.blend": "3326168b95683d8c37368630f22c3193ff3e4d674a4ac24920d747b9f5a8ee82",
+    "art_source/power/hydro_turbine_metrics.json": "be76331fa0c6da9cd3ab2a41d07fc79ade6067942a7cdc3b4d6a5a054e380f12",
+    "assets/buildings/power/hsw_turbine.glb": "a68fce362ae00cee281c2e5c1218705eaa72f71dbef11a35f73e7df1e2714192",
+    "art_source/power/hsw_turbine.blend": "5d01b536a560d3e927fd232c1591dc0918adb05e26d721b21133fd9eace61056",
+    "art_source/power/hsw_turbine_metrics.json": "f87906b0cc8aeda57cec3b20d32b526a6caab5787a1667a9433da9c824475637",
+    "assets/buildings/power/dam_4x2.glb": "a2be427b95a5edcc596e552384e8f2cee08ff061b389f804969c7e8eeb790306",
+    "art_source/power/dam_4x2.blend": "e9ac67e5ff24be1960007306272f63142579af292a58a90f9d10284a332fae13",
+    "art_source/power/dam_4x2_metrics.json": "60d865729a4a85b068cf1505004f605639758cc5739d1caa9385a38759730282"
+  },
+  "ladder_scope": null,
+  "import": {
+    "exit": 0,
+    "script_errors": 0,
+    "summary": "",
+    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-assessment/preview-01/import.log",
+    "passed": true
+  },
+  "capture": {
+    "exit": 0,
+    "script_errors": 0,
+    "summary": "ASSET_PREVIEW_CAPTURE: 4 captured, 0 failures",
+    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-assessment/preview-01/capture.log",
+    "passed": true
+  },
+  "tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 22 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-assessment/preview-01/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 204 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-assessment/preview-01/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 7 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-assessment/preview-01/legibility_test.log",
+      "passed": true
+    }
+  },
+  "review_sheet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-assessment/preview-01/review-sheet.png",
+  "runtime": {
+    "dam_4x2": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.672,
+      "frame_p95_ms": 8.752,
+      "hidden_draws": 1272,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1302,
+      "scene_primitives_max": 10568340.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 172034555.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 30,
+      "visible_draws": 1302
+    },
+    "hsw_turbine": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.256,
+      "frame_p95_ms": 8.378,
+      "hidden_draws": 1143,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1188,
+      "scene_primitives_max": 10566002.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 172034555.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 45,
+      "visible_draws": 1188
+    },
+    "hydro_turbine": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.434,
+      "frame_p95_ms": 8.537,
+      "hidden_draws": 1190,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1235,
+      "scene_primitives_max": 10611228.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 189904032.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 45,
+      "visible_draws": 1235
+    },
+    "water_wheel": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.462,
+      "frame_p95_ms": 8.602,
+      "hidden_draws": 1190,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1224,
+      "scene_primitives_max": 10588808.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 149796018.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 34,
+      "visible_draws": 1224
+    }
+  },
+  "tool_version": "4.6.2.stable.official.71f334935",
+  "tool": {
+    "executable_sha256": "e6b5cfdc226ffb7ec4f4950b0b12ddba4f040624724cff1acce9ae1241cf0034",
+    "version": "4.6.2.stable.official.71f334935",
+    "version_sha256": "c8e399fb6e6457ecb44530bcd87a1a4cc665d7ec94debe93e900721cb6e7640a"
+  },
+  "acceptance": {
+    "hydro_turbine": {
+      "triangle_multiplier": 1.2,
+      "exclude_port_band_surface": true,
+      "legibility": "report",
+      "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."
+    },
+    "hsw_turbine": {
+      "triangle_multiplier": 1.2,
+      "exclude_port_band_surface": true,
+      "legibility": "report",
+      "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."
+    },
+    "dam_4x2": {
+      "triangle_multiplier": 1.2,
+      "exclude_port_band_surface": true,
+      "legibility": "report",
+      "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."
+    }
+  },
+  "motion": {
+    "hydro_turbine": "articulated",
+    "hsw_turbine": "articulated",
+    "dam_4x2": "static"
+  },
+  "provenance": {
+    "hydro_turbine": null,
+    "hsw_turbine": null,
+    "dam_4x2": null
+  },
+  "captures_sha256": {
+    "water_wheel-sw.png": "b3e810b268ac811048de344001db3db0d9d17f390b9ebbb138e857eceb47e6c0",
+    "dam_4x2-lineup.png": "8647e8bd1a6d0b74cbe89b6308033ad54d55db870d9f3bfaffb057031d97e141",
+    "hsw_turbine-strategy-mask.png": "49c6a88b571402eb649804d70d58f69ccad2ad438bf7e03de6cfa89682bff4c1",
+    "runtime.json": "10b449d70c750ced877814146d8375d4dceaf0c933ac1ed0737b49e22ba1e551",
+    "hydro_turbine-strategy.png": "80aa3988e609006265ba349810f3c812b5bf1ce1dbf5865e85c1389ef5728c6f",
+    "hydro_turbine-sw.png": "4a65d6f4a7de7766afd00c04c078085d2fbceb3bec0178101be11c1d8dbdabe9",
+    "hydro_turbine-lineup.png": "22b98baaedb7333c83ed1ceca0144e63096199be91c79e4c8665077ec6907adf",
+    "hsw_turbine-sw.png": "b539bbab92f918a5d913fc315e8bc8f910fa22dadd7a6db45cc4795710625ea3",
+    "hsw_turbine-strategy.png": "c1c4687e539fd5e47e1ed3a696fdc631878ab32fcc1833b751622feba7fb2aaf",
+    "dam_4x2-sw.png": "71dc575391b43dc7aa267ff782f6a2ae65c58a57c3e8046d806f05d3b34103b3",
+    "dam_4x2-sw-mask.png": "d6b78a45d2946d5b1e27a654df5a062077f76c5c87ad6ade1aee862c19bd343e",
+    "hydro_turbine-sw-mask.png": "ceef404cb632bd79cfcac582074c171e6ccbdc770116954981766d6a1d9a287d",
+    "water_wheel-strategy-mask.png": "373441c0a47d6f37fac01bbccde261b10fff8495f17c8c4fe3a77abb88c9e322",
+    "hsw_turbine-sw-mask.png": "f0488e7b1ae681001d1458ac057dd7836ddee79d1822f18dd357e653baf85370",
+    "hsw_turbine-lineup.png": "3e33ae9602e58ed471af08a89845223e88b90c06be8cefcf27402ff14e2e54d2",
+    "hydro_turbine-ne.png": "d9169ab49fdfe24b3dce6f46f36ca8782c6692311eee28387b02b8135d33d852",
+    "dam_4x2-strategy-mask.png": "2e5071d93e348e1add121cb9cffa9076f88a00cfdf6026f3f02586206c3a6fef",
+    "water_wheel-ne.png": "81d5d07de28992a1041a638adf0c75e22e8abc67e12887ec6fcc5ed02fc9ffb5",
+    "dam_4x2-strategy.png": "bd5a4f378821fbae6ffa144b8578525e4eb05536ad98066589f6b1e4bd0aa9d9",
+    "dam_4x2-ne.png": "b94990993d1545ebec573cd34e56c05d071810adc2e50e4545d6a99dde12f9da",
+    "hydro_turbine-strategy-mask.png": "61f8e0db8396999509c998c2b5583aaa163a54b8f7fcc5c91a41f231415ba0b8",
+    "water_wheel-strategy.png": "50580a59bd0d7b1479aee3f4953000220a6b0a2d263d76aee2ebf6f428f225de",
+    "hsw_turbine-ne.png": "9863bef27b97c50f388d52b0fdd19b88fd8a26892fd07bb87ceca8eba104205e"
+  },
+  "visual_review": "required separately; passing checks do not approve appearance",
+  "passed": true
+}
