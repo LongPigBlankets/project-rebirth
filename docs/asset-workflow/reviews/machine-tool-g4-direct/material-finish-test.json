@@ -1,0 +1,33 @@
+{
+  "failures": [],
+  "finishes": {
+    "Local_CleanEnamel": {
+      "effective_mean_roughness": 0.398429846740328,
+      "metallic": 0.0,
+      "normal_scale": 0.0350000001490116
+    },
+    "Local_DarkAlloy": {
+      "effective_mean_roughness": 0.4290709294728,
+      "metallic": 0.949999988079071,
+      "normal_scale": 0.159999996423721
+    },
+    "Local_PolishedMetal": {
+      "effective_mean_roughness": 0.139043358329218,
+      "metallic": 1.0,
+      "normal_scale": 0.0399999991059303
+    },
+    "Local_SatinSteel": {
+      "effective_mean_roughness": 0.558486545924097,
+      "metallic": 0.949999988079071,
+      "normal_scale": 0.100000001490116
+    },
+    "Local_SheetGrey": {
+      "effective_mean_roughness": 0.758371644304134,
+      "metallic": 0.349999994039536,
+      "normal_scale": 0.219999998807907
+    }
+  },
+  "passed": true,
+  "reflection_environment": "shared procedural sky; daylight cover fades at night",
+  "reflection_probe_count": 0
+}

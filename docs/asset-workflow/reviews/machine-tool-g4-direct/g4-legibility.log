@@ -1,7 +1,7 @@
 Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
 
-LEGIBILITY machine_tool_g4 sw: 327920 px, mean #66675f, luminance 0.40, ground 0.30, manufacturing hue 9.9 %
-LEGIBILITY machine_tool_g4 strategy: 57500 px, mean #6c6e67, luminance 0.43, ground 0.30, manufacturing hue 8.9 %
+LEGIBILITY machine_tool_g4 sw: 327935 px, mean #6f7069, luminance 0.44, ground 0.31, manufacturing hue 9.3 %
+LEGIBILITY machine_tool_g4 strategy: 57506 px, mean #747670, luminance 0.46, ground 0.31, manufacturing hue 8.6 %
 LEGIBILITY swatch metallurgy #36475a luminance 0.27 (target [0.22, 0.32])
 LEGIBILITY paint metallurgy / manufacturing: dE 75.3, deuteranopia dE 71.4, luminance gap 0.16
 LEGIBILITY paint metallurgy / chemistry: dE 45.3, deuteranopia dE 33.0, luminance gap 0.09

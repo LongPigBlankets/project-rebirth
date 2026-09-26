@@ -36,6 +36,14 @@
     {
       "area": "Motion acceptance",
       "decision": "All five named moving groups are exported, but no operational animation is implemented. Selected trunnion tilts and tool-changer half-turns are sampled for mesh crossings. Robot, wire head, chain, rack shuttle and services have parked-pose checks only. No full IK, safe interlock sequence, continuous swept-volume or collision-free production-cycle claim."
+    },
+    {
+      "area": "G4 material families",
+      "decision": "Mix satin steel, dark subtly grained alloy, polished metal and rough grey sheet according to component function. Clean enamel replaces the weathered orange finish. Portable 512px PBR maps, fourfold UV scale, restrained vertex weathering. Earlier approved assets unchanged; reusable tokens limited to machine_tool TL3\u2013TL5."
+    },
+    {
+      "area": "Reflection environment",
+      "decision": "Gallery uses bright/dark environment features with unchanged mean radiance. Runtime uses a shared procedural-sky cover texture with daylight fade. Rejected per-building probe after black initial reflections and ground texture artifacts in Compatibility. No extra probe captures; measured final delta 115 draws against 128."
     }
   ],
   "references": [

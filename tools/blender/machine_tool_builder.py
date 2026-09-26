@@ -1512,8 +1512,44 @@ def h_guard_and_controls(b):
         e_pipe(b,'Accent_06_'+name+'_cable',[(-3.40,.60,-2.69),(x,.60,-2.69),(x,.43,-2.1),(x,.43,end[2]),end],.022,cable_black,bend=.08)
 
 
+
+def h_finish_materials(b):
+    """Four metal finishes by function, with portable maps and no geometry changes."""
+    import industrial_finishes
+    names=('SatinSteel','DarkAlloy','PolishedMetal','SheetGrey','CleanEnamel')
+    materials={}
+    for name in names:
+        material=paint(name)
+        if not material.get('industrial_maps_bound'):
+            industrial_finishes.bind(material,project,name);material['industrial_maps_bound']=True
+        materials[name]=material
+    for ob in b.col.objects:
+        if ob.type!='MESH':continue
+        name=ob.name.split('.')[0];assembly=ob.get('assembly','Static')
+        for slot in ob.material_slots:
+            token=slot.material.get('token') if slot.material else None
+            if token=='Shared_BlueShell':slot.material=materials['CleanEnamel']
+            elif token in ('Shared_Stainless','Shared_Iron'):
+                if assembly in ('Trunnion','WireHead'):finish='PolishedMetal'
+                elif assembly in ('RobotArm','ToolChanger'):finish='DarkAlloy'
+                elif name.startswith(('Control_','Hero_CNC_rear','Hero_CNC_left','Hero_CNC_right','Hero_CNC_side','Hero_CNC_roof','CNC_door_lower','EDM_roof','Guard_kick','CNC_roof_filter','Chiller','EDM_residue_press','Solids_tunnel','EDM_residue_boot','EDM_pressed_solids','Briquetter_service')):finish='SheetGrey'
+                elif name.startswith(('Mist_CNC','Mist_EDM','Mist_stack','Mist_open_cowl','Mist_rain_cap','Magazine_tool','CNC_spindle','CNC_vertical_way','Metrology_probe','Metrology_dial')) or '_roller' in name:finish='PolishedMetal'
+                elif name.startswith(('Hero_CNC_base','CNC_cast','EDM_base','EDM_column','EDM_knee','CNC_trunnion','Hero_Magazine','Chip_sprocket')):finish='DarkAlloy'
+                else:finish='SatinSteel'
+                slot.material=materials[finish]
+        # Match microfinish scale to physical faces rather than stretching across the module.
+        if ob.data.uv_layers.active:
+            for uv in ob.data.uv_layers.active.data:uv.uv*=4.0
+        # Restrained variation on maintained equipment; preserve semantic port colours.
+        attr=ob.data.color_attributes.get('Weathering')
+        if attr:
+            for value in attr.data:
+                r,g,bl,a=value.color
+                if max(r,g,bl)-min(r,g,bl)<.01:value.color=(1+(r-1)*.15,1+(g-1)*.15,1+(bl-1)*.15,a)
+
+
 def build_g4(b):
-    h_pad(b);h_cnc(b);h_edm(b);h_robot(b);h_chip_services(b);h_mist(b);h_guard_and_controls(b)
+    h_pad(b);h_cnc(b);h_edm(b);h_robot(b);h_chip_services(b);h_mist(b);h_guard_and_controls(b);h_finish_materials(b)
 
 def build(b):
     if SPEC['id'] == 'machine_tool_g1':

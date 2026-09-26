@@ -5,12 +5,12 @@
     "machine_tool_g2",
     "machine_tool_g3"
   ],
-  "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/builds/g4-06",
+  "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/builds/g4-10",
   "installs_into_game": false,
   "installed_in_copy": {
-    "assets/buildings/machine_tool/machine_tool_g4.glb": "3cb822e99b16519782d6492ccf6ad173e9d7d82c3a15f58ed7980b26d874d0f3",
-    "art_source/machine_tool/machine_tool_g4.blend": "b4a31a5457d5557cf91d72463a45e84136ed42fb792de21aea73b90f97084776",
-    "art_source/machine_tool/machine_tool_g4_metrics.json": "266a6b7d9eb50ade6dd90e96b94b7c581c59ee5e8985af6e956e950a4ac94067",
+    "assets/buildings/machine_tool/machine_tool_g4.glb": "ba4aa80933b652876427bddb8f76e8dc00ae0d6e1ef22c39a13eeb0525134122",
+    "art_source/machine_tool/machine_tool_g4.blend": "72a4570ea7d710c1bb9ec3d6c417f2d5bb2ac53a01b76f39532b7efd9dd4e399",
+    "art_source/machine_tool/machine_tool_g4_metrics.json": "236ffa3e2a9263a7a571426f190336873f5d6f3b289cbd2abef64c6ca7798684",
     "assets/buildings/machine_tool/machine_tool_g1.glb": "eb9807a537ff71af87c0b09ee7080c8927ec6328e9a3b3ea52ea1f4470292cee",
     "art_source/machine_tool/machine_tool_g1.blend": "b7e91b9c0a2198051df1331d155b88dfed43dbc3c459890ca2fcaaeb08353664",
     "art_source/machine_tool/machine_tool_g1_metrics.json": "a53109082e9488f6f421e1bd5357094cdf4211715590b81d9a94ce2121169e62",
@@ -26,14 +26,14 @@
     "exit": 0,
     "script_errors": 0,
     "summary": "",
-    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-06/import.log",
+    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-10/import.log",
     "passed": true
   },
   "capture": {
     "exit": 0,
     "script_errors": 0,
     "summary": "ASSET_PREVIEW_CAPTURE: 4 captured, 0 failures",
-    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-06/capture.log",
+    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-10/capture.log",
     "passed": true
   },
   "tests": {
@@ -41,32 +41,32 @@
       "exit": 0,
       "script_errors": 0,
       "summary": "ASSET_CONTRACT_TEST: 22 checks, 0 failures",
-      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-06/asset_contract_test.log",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-10/asset_contract_test.log",
       "passed": true
     },
     "candidate_asset_test": {
       "exit": 0,
       "script_errors": 0,
-      "summary": "CANDIDATE_ASSET_TEST: 993 checks, 0 failures",
-      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-06/candidate_asset_test.log",
+      "summary": "CANDIDATE_ASSET_TEST: 1010 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-10/candidate_asset_test.log",
       "passed": true
     },
     "legibility_test": {
       "exit": 1,
       "script_errors": 0,
       "summary": "LEGIBILITY_TEST: 23 checks, 1 failures",
-      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-06/legibility_test.log",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-10/legibility_test.log",
       "passed": false
     },
     "ladder_test": {
       "exit": 0,
       "script_errors": 0,
       "summary": "LADDER_TEST: 38 checks, 0 failures",
-      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-06/ladder_test.log",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-10/ladder_test.log",
       "passed": true
     }
   },
-  "review_sheet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-06/review-sheet.png",
+  "review_sheet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-10/review-sheet.png",
   "runtime": {
     "machine_tool_g1": {
       "budget": {
@@ -74,20 +74,20 @@
       },
       "budget_status": "passed",
       "device": "Apple M5 Pro",
-      "frame_p50_ms": 8.756,
-      "frame_p95_ms": 8.816,
+      "frame_p50_ms": 6.899,
+      "frame_p95_ms": 7.006,
       "passed": true,
       "renderer": "gl_compatibility",
       "samples": 60,
       "scene_draw_calls_max": 1165.0,
       "scene_primitives_max": 9321092.0,
       "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
-      "texture_memory_bytes": 200608237.0,
+      "texture_memory_bytes": 201307289.0,
       "viewport": [
         1600,
         900
       ],
-      "visible_draw_call_delta": 90.0
+      "visible_draw_call_delta": 0.0
     },
     "machine_tool_g2": {
       "budget": {
@@ -95,20 +95,20 @@
       },
       "budget_status": "passed",
       "device": "Apple M5 Pro",
-      "frame_p50_ms": 8.746,
-      "frame_p95_ms": 8.822,
+      "frame_p50_ms": 6.904,
+      "frame_p95_ms": 7.353,
       "passed": true,
       "renderer": "gl_compatibility",
       "samples": 60,
       "scene_draw_calls_max": 1170.0,
       "scene_primitives_max": 9324742.0,
       "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
-      "texture_memory_bytes": 195103216.0,
+      "texture_memory_bytes": 195802268.0,
       "viewport": [
         1600,
         900
       ],
-      "visible_draw_call_delta": 95.0
+      "visible_draw_call_delta": 0.0
     },
     "machine_tool_g3": {
       "budget": {
@@ -116,20 +116,20 @@
       },
       "budget_status": "passed",
       "device": "Apple M5 Pro",
-      "frame_p50_ms": 8.773,
-      "frame_p95_ms": 8.849,
+      "frame_p50_ms": 6.884,
+      "frame_p95_ms": 7.343,
       "passed": true,
       "renderer": "gl_compatibility",
       "samples": 60,
       "scene_draw_calls_max": 1195.0,
       "scene_primitives_max": 9345272.0,
       "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
-      "texture_memory_bytes": 166005244.0,
+      "texture_memory_bytes": 166704296.0,
       "viewport": [
         1600,
         900
       ],
-      "visible_draw_call_delta": 120.0
+      "visible_draw_call_delta": 0.0
     },
     "machine_tool_g4": {
       "budget": {
@@ -137,20 +137,20 @@
       },
       "budget_status": "passed",
       "device": "Apple M5 Pro",
-      "frame_p50_ms": 8.711,
-      "frame_p95_ms": 8.818,
+      "frame_p50_ms": 9.204,
+      "frame_p95_ms": 9.812,
       "passed": true,
       "renderer": "gl_compatibility",
       "samples": 60,
-      "scene_draw_calls_max": 1185.0,
-      "scene_primitives_max": 9320732.0,
+      "scene_draw_calls_max": 1190.0,
+      "scene_primitives_max": 9321292.0,
       "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
-      "texture_memory_bytes": 177015286.0,
+      "texture_memory_bytes": 182432921.0,
       "viewport": [
         1600,
         900
       ],
-      "visible_draw_call_delta": 110.0
+      "visible_draw_call_delta": 115.0
     }
   },
   "tool_version": "4.6.2.stable.official.71f334935",
@@ -192,11 +192,13 @@
       "schema": 1,
       "asset_id": "machine_tool_g4",
       "sources": {
+        "tools/blender/reflection_environment.py": "aa4a5bcf79ea6ee99fcdd369bedf8b98f79350fd440baaeffb0dde879332cdf4",
         "tools/blender/candidate_kit.py": "9db702bea4b8e12538beee3287672913e20e89ed6eaff05dafcf7472dd49bb33",
         "tools/blender/asset_template.py": "a30d00e1f0a54ddcbfbb5205e550cb844a08914d0d93f13d43df6743e523243c",
         "tools/blender/tokens.py": "bec826b983b85f85232b94f4c0eb866df8be9adad97cd6dc37713afa190ba670",
         "tools/blender/review_render.py": "c90a83e5817cd31032bba493ae0e154e7b3d3caebc4a4ee0f83e369432aaf1e0",
         "tools/blender/check_source.py": "9faae9d5ca16530292d685d1632c12ac0da607206801aa5906da34b8fe8a02f1",
+        "tools/blender/industrial_finishes.py": "b562142eee543fa70f0b116c65e6c6c8b8893193bc7c74371f570cfdadd57746",
         "tools/blender/contract_checks.py": "76e7d00318f9dd49788e9126bef88e99bbaf8ab384dbb9aae14b1186a2ad02f4",
         "tools/asset_contract.py": "ca905d3ec61ea1c4a4d5996fadf3921c750d2e32cce647d3b0e6f264c3813d6b",
         "tools/asset_ladder.py": "1fa75486c07d2736400b1e982ee18c1a0c5b21d316a2b2c7e5418db45ca9f8ac",
@@ -283,7 +285,7 @@
         "scripts/building_inspector.gd": "3239435665990ce1daa3177c86450f7d920cfd1c72c9637321f5b57f3bd307cc",
         "scripts/module_pose_model.gd": "5b27f21ff4586468b7e6259da61829774aadc1f59ce996294ba91f8206d86143",
         "scripts/ventilation_model.gd": "5a37ebdacedb10e5e42477fa61a18fe6051022880a361c4a8390c83fb69c6c35",
-        "scripts/lighting_controller.gd": "77d4b8eb9cbb43f23bf1dbf0d69751e1a866d4d18b6f7c3cf4e504483fad9c31",
+        "scripts/lighting_controller.gd": "30730bb7ef57a65b7e2db1cdd467a523560e275d8766132f4d60e4b75bc9eb3a",
         "scripts/power_factory.gd": "c11d2d7bc20b5a916ae94609614622463b69e2fdc0585f114e05050ddcd182f3",
         "scripts/world_snapshot.gd": "f94f4dc28159f53b66e8d0bdacf40e54626f9e00696193891a7f14a9962fb2bf",
         "scripts/exhaust_network.gd": "33ce6761d48671ab6b9d399ece70ce47f060fd2cc85e0d2f05542c2c784f61b2",
@@ -295,7 +297,7 @@
         "scripts/starting_supplies.gd": "d2c3fb83875d809bd98da1a431d36e4a77e035605173462f0b6963abb4e1139b",
         "scripts/build_catalog.gd": "fb5d30852c5a112a341fcede6054d257054fd3af366ff306fcb1056679ae2f67",
         "scripts/frontier_view.gd": "a20137daa2b157fcfaf6de42f3929fc6fc5dc4b231165fd8d23459a571e03afc",
-        "scripts/building_finish.gd": "019807f9bc8ff9f0f08df830af5de4ef4cc04972ba900dcbbbc8a2e0aaebf193",
+        "scripts/building_finish.gd": "5395f6d8fa26aac3f9c96616760935c261c650102331cc13629c7908a7a89d3c",
         "scripts/cheats.gd": "ebfb60719cfa74274442ee1c95fc1524f9772f4d99228ec1052860acb6d3af06",
         "scripts/module_assembly.gd": "f103c3945da837da51bc0ab3d658a3822b55b78ae6d874006ca3a556841a36be",
         "scripts/recipe_row.gd": "dcaf81680cc77c1f08de8468431fb0b19c894b6adfac36f592900ba174f56984",
@@ -307,7 +309,7 @@
         "scripts/data/data_schema.gd": "6b9737c41fc8dbfaac9a671e81e0af1f75c0d785c57733592d379c60a45e2859",
         "scripts/data/settler_data.gd": "d16f2e8bfdfc8fa393fbd7e4b38de0d2843af23d94c63053e9899bbdf698cf91",
         "scripts/data/building_data.gd": "f9a85d95ac4fcac448a867cedafb7629413ee039850f78cc3ac3cb2101b4ef6e",
-        "data/catalog/style_tokens.json": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a",
+        "data/catalog/style_tokens.json": "fc4536a98bb15240b70400d057a9d01b29af8ffde2ececb1bcd32fd2dfc41455",
         "assets/buildings/steelworks/exhaust/exhaust_chimneys_chimney_soot_color.png": "f51bffced4019ee06ab627ca1ca6bb68296a2fae9f78c2d4869a8609801a58f2",
         "assets/buildings/steelworks/exhaust/exhaust_chimneys_chimney_soot_orm.png": "ee333f5012d96a97ebf872df6ea81980ab4ffb286266bf6b40717a0e2d5fef3a",
         "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_normal.png": "cfe6358fe51b399cfe52dba9a72069e31a2df04b5067e128e5e5de2006c1a15d",
@@ -355,6 +357,22 @@
         "assets/buildings/retort/condenser_copper_normal.png": "64d188b410032aaaa57eafb0690d3fc63b5c7c49b6951ba6eb149cc3fe56ae08",
         "assets/buildings/retort/condenser_condenser_satin_steel_color.png": "cc64fe47e0261bf424f38ac6872f2ade6b6496bbf048db72664a372728cf2b1b",
         "assets/buildings/retort/condenser_condenser_satin_steel_normal.png": "bf110e2e85782a5dd08429b4682fc22bcd457639bbac5cf33f0e2c9a8f9942e4",
+        "assets/materials/industrial/SheetGrey_color.png": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb",
+        "assets/materials/industrial/DarkAlloy_color.png": "3ddf5e4feeedd5222f4708ca9867781b091df875c1980446e6cc2fb66742453d",
+        "assets/materials/industrial/DarkAlloy_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+        "assets/materials/industrial/PolishedMetal_roughness.png": "c62861c10b946867bdae71088ec518aacc59b3c022617b358863b0fc53d2475b",
+        "assets/materials/industrial/SheetGrey_roughness.png": "0245229b96b7426fce645538da2521c74fe9b1a2d0386b76ff0b0d61338d2fcb",
+        "assets/materials/industrial/SatinSteel_color.png": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84",
+        "assets/materials/industrial/SatinSteel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+        "assets/materials/industrial/SheetGrey_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+        "assets/materials/industrial/CleanEnamel_roughness.png": "c594bb329e6e17b7953f49de52b6be12a21c0f568e4f25a81bf39dfc4351ba28",
+        "assets/materials/industrial/SatinSteel_roughness.png": "d00842cbfeab8769461d4525b3ca50b6b4b68bc66d16f926e012d1acd16d2a8d",
+        "assets/materials/industrial/CleanEnamel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+        "assets/materials/industrial/PolishedMetal_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+        "assets/materials/industrial/PolishedMetal_color.png": "baf1006288712b1093901f1c6b35786fda604997a01325d95d80989d1658fd44",
+        "assets/materials/industrial/DarkAlloy_roughness.png": "f156ba78fa5ac510829f834f980068f1d4c49127963e517a7d72421505580b47",
+        "assets/materials/industrial/reflection_clouds.png": "3c5b5773891da979d527b266d3836ef615e1daffacec24e8842669b1bb2c2cf2",
+        "assets/materials/industrial/CleanEnamel_color.png": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc",
         "assets/looks/lut_dusk_overgrown_25.png": "b45b5e3681288586ae955600bd8c495fa7ac097b1f6b3c46703b8dbf6a223d8d",
         "assets/looks/lut_moonlight.png": "733c28283f245bc6926dfaf04a4c8a79c704f0bd284410a9675030d1dc70d4f3",
         "assets/looks/lut_dusk_reclaimed_75.png": "13472df3d1d0b1bc16e13b1dba5848ae2f15cdd1919c3b20a85730d7adb64e32",
@@ -382,7 +400,7 @@
         "tools/new_module_entry.py": "f947ea50a5d5d291150acc54c8b7df9c177aec4e4ed16f763c3ef05894f24408",
         "tools/component_briefs.py": "d2a8111fe750cdbd5229f7788b2934d121dc3bab519fc76423a646f3e8196a26",
         "tools/candidates/machine_tool.json": "a3ea2c098c08fbefded4e65a7d0fe37c37ab794b3f84d87b4a40124e7c9cfcdc",
-        "tools/blender/machine_tool_builder.py": "41c12086fc5ce1d021a53584ffda2f18337e4857fd6b1f8d39dbf205fc1f432f",
+        "tools/blender/machine_tool_builder.py": "4a208481bb485965394db388bd98bfedb3f19d32ea4e68a26091e3312c02e0e9",
         "tools/blender/power_builder.py": "fd0c66d714895b23fd17ecc133fb5cf606a6c17df1569ad9312da3cead938764",
         "tools/blender/exhaust_builder.py": "f8ee0805ded0613c74fc5d26e7d7552e9aeac050c86a9ee5092566a93640ea7e",
         "tools/blender/casting_builder.py": "c4aed648ffa12797e1353dd2e62fb5da71c58a63e9bf45b027876f4fc7422dec",
@@ -410,7 +428,7 @@
         "sha256": "60ba7a9b6743f7acf101274361fa76409e382ae07cd2007ce07dea30f6b129f2",
         "version": "Blender 5.2.0 LTS"
       },
-      "source_sha256": "ccb8dc37a95462d7d98e00c9f8179545e646faac1443b303e2e0ad7797f8a71e"
+      "source_sha256": "fe23a3b1416d076ccb6eda926cee9195cbbc406fb650a0aeb0be272c2888731a"
     },
     "machine_tool_g1": {
       "schema": 1,
@@ -1084,33 +1102,33 @@
     }
   },
   "captures_sha256": {
-    "machine_tool_g4-sw.png": "05bd62f9c73524f2af6e0d9c060fbea3d795d3bf49bed3f7189bf7eeae5af900",
-    "machine_tool_g1-strategy.png": "52cf0c9eee86291b191e27a68b51feec549f3e9b08e8b4d459fd9ab61a2b1aad",
-    "runtime.json": "f2e41b8cab0c00b8f90f879e0d9ab5abda8852b4ede51843d4d16d022057e5c1",
-    "machine_tool_g4-lineup.png": "484d1654cdcb7c7c80d21fda37b59f16e593c5a7dddbc654015aeb301cc84a0d",
-    "machine_tool_g1-lineup.png": "74565bf1aea59053389d8b5d260943bca3092efd04fb4f40217510043c553fe5",
-    "batch-lineup-sw.png": "60896038d6d6174ae06b563fa33b6d4dd69f8283b7915ea3d65b64430c834066",
-    "machine_tool_g1-ne.png": "d1a442fc72bea80250fce80f307d846e34242c6531bb4f7e5ef0207c45b4dfdb",
-    "machine_tool_g2-sw.png": "a657bbf6f07e3ab1cc680492cdcef98c68709534682841eb7003f906883aba04",
-    "machine_tool_g3-lineup.png": "15e31916a0b3af8d5fa20c23f5078ce4d33fca7ed3e30b734c7dcbca566b794b",
-    "machine_tool_g3-ne.png": "5e5b297a50298aa437199ab0365add34d2093508683e794c2adbf84deb6ee144",
-    "machine_tool_g3-sw-mask.png": "c8fec1291e59b3f3550bea77e7893e714a865cc9d01d31fb031896679e82fd7f",
-    "machine_tool_g4-sw-mask.png": "99f668f12138e1fd1c9abe5c6d7d3417e8e24b63ed86d7f0d1bc3c3630cf86b6",
-    "machine_tool_g4-strategy-mask.png": "c662d2006b4b56e34924f0a00a09a724a51e7bbc7b9f95987abe74972764de09",
-    "machine_tool_g1-strategy-mask.png": "91a82e0735b407aee40a026d120eb8bd11ed99d8e5ffda5ec3c73119ea2ae9a8",
-    "batch-lineup-strategy.png": "be0e8c2c5f9e61af37ab191573779e8a0e1487b1a80ece7d177a16937e335c17",
-    "machine_tool_g4-ne.png": "7d44fc18ccb00b9c8ed5885f7effbdbb2c5e6f35fc6e51b9022850b1a6ae4740",
-    "machine_tool_g1-sw-mask.png": "652093abfc82ba1c72dcac8ea0ad6bf4148d529247549919281b7f702f5631a5",
-    "machine_tool_g3-sw.png": "929b71acf8b859c0591e58d430061a452b3b2969b22ea96033a3b3677a5cadb3",
-    "machine_tool_g2-lineup.png": "55f31ad5d6f6913ba7d91cfa32ea23e32cde6ab65fa82ee6af46469135e78a00",
-    "machine_tool_g2-sw-mask.png": "d82b07290681d7632e942bb40905143a49be8fb271e70ef33932f4754b21f478",
-    "machine_tool_g2-strategy.png": "8727a552dfc1a83f523e4a3322817051be674facd982966e859d4485658430d7",
-    "machine_tool_g3-strategy-mask.png": "d29728950136ad07b431b95c73f213665b2669735deb3d47a626bac913bfcb03",
-    "machine_tool_g3-strategy.png": "499c9ddc7288d00b4ba2909fd570ccd296ffb8fb0db9fde62fa48fde6ec7775f",
-    "machine_tool_g4-strategy.png": "342b5950bb655971b1f12da32b95e82366befd32e949c8bac9b6436b582e1167",
-    "machine_tool_g2-ne.png": "d927e0d08567f91be164e7a1cfa23ee22a54d8c4c5be507f09537bc4f4031fdc",
-    "machine_tool_g1-sw.png": "60b5f96d2fcdbb2d6095b96b7e46489261a6f921cc4bd912b593f28ccd675c6f",
-    "machine_tool_g2-strategy-mask.png": "e2682c44327f3a98820b3fdeb4a0fb963ef9b474f7170a19117cab2c432662ee"
+    "machine_tool_g4-sw.png": "4d6c5d76638701496f0dc47c8ac160d8f15aeacea0cf8c7cb05782a54791b247",
+    "machine_tool_g1-strategy.png": "65414266ef6d7bb6219584e9a499e47202f45630a123f60739eb336ee076938b",
+    "runtime.json": "5f54f30cd4ad8f4a29040c03534429449e939f3b055b29e93c3018dbd4ca25ea",
+    "machine_tool_g4-lineup.png": "a05acc0a8e30c7ef6fd43259d011a5fb7d02921029ddcfca458a5474e3c3af49",
+    "machine_tool_g1-lineup.png": "bd9cf691baeeeb1a9708470828f94de89e5a37e4b27ec90b729489b7aae2f552",
+    "batch-lineup-sw.png": "446809f67a399fc3d238a7765681ed23cd1e3c097688162db40e47611bc491a2",
+    "machine_tool_g1-ne.png": "f10cfe90b4ac799d8848f3fbdf3d08d7a6ca9c9f5cfe59cca1eec98d5ac06ac1",
+    "machine_tool_g2-sw.png": "3550f2c378be59e8231b201b97e95e9cc6a5729f0571cac7f50dd03207f635c9",
+    "machine_tool_g3-lineup.png": "968390f8e6c02bb43b7fc5d6cf1f202b69f64bac151cb81afbd1089ff62c64ee",
+    "machine_tool_g3-ne.png": "e4e43152314969e04d312f1030dafe280ae027a84d90e71e3aebc75e051f4d1e",
+    "machine_tool_g3-sw-mask.png": "a2bd50de37d096246b05e944d84acf9d24ed1999db14f12e969d61d0b30e453d",
+    "machine_tool_g4-sw-mask.png": "f46b3a656f6da2bdfd621250371e1a7dd6b19967aef6aa8fc05cb2a65d98ce99",
+    "machine_tool_g4-strategy-mask.png": "4dc32fd1170eafe75e57411d1690e8517604a2d3889b21f3a899ce39190f3000",
+    "machine_tool_g1-strategy-mask.png": "35df41dd816bc00781d65e23d56df7786562195d664fa7febf7bb96156d32dd2",
+    "batch-lineup-strategy.png": "f91b254e515c0131354eb7ae9b4ca126e5ed1b1b46e99a57fa3fee253f50e815",
+    "machine_tool_g4-ne.png": "e3c394c4c08e07b754bb1826e4814cd4244437bba5b5c41d05e05e28b68ecbec",
+    "machine_tool_g1-sw-mask.png": "83b3bdc63d74c745998ff34959b3605801851157d207998ed3dcac7e7eb3893e",
+    "machine_tool_g3-sw.png": "0f1c23bcf7f10d1876e2cc8ed4f95a9a0de4346fcc3d3ae029eb1765cd5cf029",
+    "machine_tool_g2-lineup.png": "91b256061132bf2a8899c3bb8dce62b52b90a3cbf66213abbe4434d811979530",
+    "machine_tool_g2-sw-mask.png": "2c8978c35281aef06011311a1d869061e88285d8de7a7353885ef5348c63d0e4",
+    "machine_tool_g2-strategy.png": "713a40dfa1bb6d38901f441f97b206cf998ebc53476a74d097f849ee2dc70915",
+    "machine_tool_g3-strategy-mask.png": "71422ca952b9449e88fd013a52c9eb4024a25e1a8a2d638c49e5c043580dff4a",
+    "machine_tool_g3-strategy.png": "4ee78c4bf2e56f6939024e20a23b551162546b35f1f776cf2b4a329b0b0945d8",
+    "machine_tool_g4-strategy.png": "898ad713bc1461c139603982f88b916538b73d6267099cdbda4cb5b73fdfe47b",
+    "machine_tool_g2-ne.png": "a968a2fb12d8532617ba92e61743b2d1be641570f668728994c06d3e8ffe461d",
+    "machine_tool_g1-sw.png": "d2dddca1ea25c56a84a4038c72cc69ec7d4a916f025573e3931e2e2b9bec1349",
+    "machine_tool_g2-strategy-mask.png": "540d9d22d445e32930dc50db1f150ba8984df39d084a6c0ef82db1b839e859b5"
   },
   "visual_review": "required separately; passing checks do not approve appearance",
   "passed": false
