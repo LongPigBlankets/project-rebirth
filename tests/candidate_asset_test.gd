@@ -9,11 +9,15 @@ extends SceneTree
 ## A token name is not enough: an untextured material must carry its token's colour, roughness and metallic.
 ## Run by tools/asset-preview inside a project copy.
 ## Arguments after "--": --spec candidates.json (a JSON array of candidate entries with glb and factory)
+const Contract=preload("res://scripts/asset_contract.gd")
 const Modules=preload("res://scripts/industrial_modules.gd")
 const Tokens=preload("res://scripts/style_tokens.gd")
 const FITTING_SUFFIX:={"in":"in","out":"out","two_way":"two","utility":"two"}
 const FACTORIES:={"power":"res://scripts/power_factory.gd","retort":"res://scripts/retort_factory.gd","workshop":"res://scripts/workshop_factory.gd"}
-const TRIANGLE_ALLOWANCE:=1.2
+const Pose=preload("res://scripts/module_pose_model.gd")
+const Assembly=preload("res://scripts/module_assembly.gd")
+const Switch=preload("res://scripts/module_switch_parts.gd")
+var by_id:={}
 var checks:=0
 var failures:=0
 func expect(ok:bool,label:String) -> void:
@@ -53,13 +57,20 @@ func check_candidate(c:Dictionary) -> void:
 		var meshes:=model.find_children("*_"+lod,"MeshInstance3D",true,false)
 		expect(not meshes.is_empty(),"%s has %s meshes"%[id,lod])
 		var triangles:=0; var surfaces:=0
+		# Switch parts (optional pieces shown by state) count only as far as the fullest state shows them.
+		var switch_names:=Switch.groups(c); var part_triangles:={}; var part_surfaces:={}
 		for mesh in meshes:
-			triangles+=mesh.mesh.get_faces().size()/3
+			var part:=Switch.owner_group(mesh,switch_names)
+			var mesh_triangles:int=mesh.mesh.get_faces().size()/3
+			if part.is_empty(): triangles+=mesh_triangles
+			else: part_triangles[part]=int(part_triangles.get(part,0))+mesh_triangles
 			for i in range(mesh.mesh.get_surface_count()):
 				var material:=mesh.get_active_material(i) as StandardMaterial3D
 				var token:=Tokens.token_for(str(material.resource_name)) if material!=null else ""
 				# The kit's one shared port-band surface rides on top of the builder's surface budget.
-				if token!="Port_Band": surfaces+=1
+				if token!="Port_Band" or not c.get("acceptance",{}).get("exclude_port_band_surface",false):
+					if part.is_empty(): surfaces+=1
+					else: part_surfaces[part]=int(part_surfaces.get(part,0))+1
 				if material!=null: used[str(material.resource_name)]=token
 				if material!=null and not token.is_empty(): colours[str(material.resource_name)]=mesh.mesh.surface_get_material(i)
 				# Only the kit's glass may be transparent; everything else stays opaque for sorting and shadows.
@@ -76,28 +87,31 @@ func check_candidate(c:Dictionary) -> void:
 					if mesh.name.begins_with(str(rule[0])) and p.x>=float(rule[2][0]) and p.x<=float(rule[2][1]) and p.z>=float(rule[3][0]) and p.z<=float(rule[3][1]): floor_y=float(rule[1])
 				if absf(p.x)>half.x+.03 or absf(p.z)>half.y+.03 or p.y<floor_y or p.y>float(c.height_max)+.03: inside=false; break
 			expect(inside,"%s geometry inside footprint and height at %s (%s)"%[id,lod,mesh.name])
-		# Triangle budgets may run up to 20 % over (textures are baked later); surface limits are strict.
+		if not switch_names.is_empty():
+			triangles+=Switch.worst(c,part_triangles); surfaces+=Switch.worst(c,part_surfaces)
+		# Both limits come from the explicit acceptance contract.
 		# Families that are not strict yet keep their own collars under the kit's fittings; those ride on top.
 		var fittings:=0 if strict else int(metrics.get(lod,{}).get("fitting_triangles",0))
-		expect(triangles-fittings<=int(float(budget[lod])*TRIANGLE_ALLOWANCE),"%s %s triangles %d within budget %d"%[id,lod,triangles-fittings,int(float(budget[lod])*TRIANGLE_ALLOWANCE)])
+		expect(triangles-fittings<=int(float(budget[lod])*float(c.get("acceptance",{}).get("triangle_multiplier",1.0))),"%s %s triangles %d within budget %d"%[id,lod,triangles-fittings,int(float(budget[lod])*float(c.get("acceptance",{}).get("triangle_multiplier",1.0)))])
 		expect(surfaces<=int(budget.surfaces),"%s %s surfaces %d within budget %d"%[id,lod,surfaces,int(budget.surfaces)])
 		expect(triangles<previous,"%s LOD triangles decrease at %s"%[id,lod])
 		previous=triangles
 	var markers:=model.find_children("Port_*","Node3D",true,false)
 	var declared:=[]
-	for port in c.ports: declared.append("Port_"+str(port.id))
+	for port in Contract.ports(c): declared.append("Port_"+str(port.id))
 	for marker in markers: expect(str(marker.name) in declared,"%s has no undeclared port marker %s"%[id,marker.name])
 	for turn in range(4):
 		model.rotation.y=-turn*PI*.5
 		var size:=footprint if turn%2==0 else Vector2i(footprint.y,footprint.x)
 		var centre:=Vector2(size)*Definitions.TILE_SIZE*.5
-		for port in c.ports:
+		for port in Contract.ports(c):
 			var anchor=model.find_child("Port_"+str(port.id),true,false)
 			expect(anchor!=null,"%s marker Port_%s exists"%[id,port.id])
 			if anchor==null: continue
 			var cell:=Modules.rotate(Vector2i(int(port.offset[0]),int(port.offset[1])),turn,footprint)
 			var direction:=Modules.rotate(Modules.DIRECTIONS[str(port.direction)],turn)
-			var expected:=(Vector2(cell)+Vector2(.5,.5))*Definitions.TILE_SIZE-centre+Vector2(direction)
+			var expected_point:=Contract.rotate_position(Contract.position(port,c.footprint),turn)
+			var expected:=Vector2(expected_point.x,expected_point.z)
 			var actual:Vector3=model.transform*model_transform(anchor,model).origin
 			expect(Vector2(actual.x,actual.z).distance_to(expected)<.002,"%s Port_%s on its edge tile in rotation %d"%[id,port.id,turn])
 			expect(absf(actual.y-float(port.height))<.005,"%s Port_%s at height %.2f"%[id,port.id,float(port.height)])
@@ -107,7 +121,58 @@ func check_candidate(c:Dictionary) -> void:
 	for group in c.get("moving_groups",[]):
 		var node=model.find_child(str(group),true,false)
 		expect(node!=null and node.find_children("*_near","MeshInstance3D",true,false).size()>0,"%s moving group %s with near mesh"%[id,group])
+	for group in Switch.groups(c):
+		var node=model.find_child(str(group),true,false)
+		for lod in ["near","medium","far"]:
+			expect(node!=null and node.find_children("*_"+lod,"MeshInstance3D",true,false).size()>0,"%s switch part %s with %s mesh"%[id,group,lod])
+	if not Switch.groups(c).is_empty():
+		for state in [[],c.switch_parts.get("preview",[]),Switch.slots(c)]:
+			Switch.apply(model,c,state)
+			var shown:=Switch.visible(c,state); var visible_count:=0
+			for group in Switch.groups(c):
+				var node=model.find_child(str(group),true,false)
+				if node!=null and node.visible: visible_count+=1
+			expect(visible_count==shown.size(),"%s switch state %s shows exactly its %d parts"%[id,str(state),shown.size()])
+	check_contract(c,model,metrics)
 	model.free()
+func check_contract(c:Dictionary,model:Node3D,metrics:Dictionary) -> void:
+	var anchors:Array=c.get("sockets",[]).duplicate(true)
+	for anchor in anchors: anchor.id="Socket_"+str(anchor.id)
+	if c.get("mount") is Dictionary and not c.mount.is_empty():
+		var mount:Dictionary=c.mount.duplicate(true); mount.id="Mount"; anchors.append(mount)
+	for anchor in anchors:
+		var node:Node3D=model.find_child(str(anchor.id),true,false)
+		expect(node!=null,"Anchor exists: "+str(anchor.id))
+		if node!=null: expect(model_transform(node,model).is_equal_approx(Contract.transform(anchor)),"Anchor transform: "+str(anchor.id))
+	var host:Node3D=null; var host_spec:Dictionary={}
+	if c.get("kind","") in ["attachment","slot_section"]:
+		host_spec=by_id.get(str(c.get("preview_mount",{}).get("host","")),{})
+		expect(not host_spec.is_empty(),"Mounted part needs a staged preview host: "+str(c.id))
+		if not host_spec.is_empty(): host=load(str(host_spec.glb)).instantiate()
+	var driver:=Pose.bind(model,c)
+	var phases:Array=[0.0]
+	if c.get("motion","")=="animated":
+		expect(driver!=null and metrics.get("motion_check",{}).get("status")=="passed","Animated asset has a pose driver and passing Blender sweep: "+str(c.id))
+		phases=metrics.get("motion_check",{}).get("phases",[])
+		expect(phases.size()>=33,"Motion sweep sampled across the full cycle")
+	for state in ["active","idle","blocked","disabled","construction"]:
+		for phase in phases:
+			if driver!=null: driver.sync(float(phase),state)
+			if host!=null:
+				var errors:=Assembly.validate(host,host_spec,model,c,str(c.preview_mount.socket))
+				expect(errors.is_empty(),"Mounted clearance at %.3f %s: %s"%[float(phase),state,str(errors)])
+			if driver==null: continue
+			var inside:=true
+			for mesh in model.find_children("*","MeshInstance3D",true,false):
+				var t:=model_transform(mesh,model)
+				for vertex in mesh.mesh.get_faces():
+					var point:Vector3=t*vertex
+					var floor_y:=-.03
+					for rule in c.get("below_ground",[]):
+						if (str(mesh.name).begins_with(str(rule[0])) or str(mesh.get_parent().name)==str(rule[0])) and point.x>=float(rule[2][0]) and point.x<=float(rule[2][1]) and point.z>=float(rule[3][0]) and point.z<=float(rule[3][1]): floor_y=float(rule[1])
+					if absf(point.x)>float(c.footprint[0])+.03 or absf(point.z)>float(c.footprint[1])+.03 or point.y<floor_y or point.y>float(c.height_max)+.03: inside=false; break
+				expect(inside,"Imported motion bounds at %.3f %s: %s"%[float(phase),state,str(c.id)])
+	if host!=null: host.free()
 func check_style(c:Dictionary,model:Node3D,used:Dictionary) -> void:
 	var id:=str(c.id); var strict:=str(c.get("style_enforcement","strict"))=="strict"
 	var level:=int(c.get("tech_level",0))
@@ -126,7 +191,7 @@ func check_style(c:Dictionary,model:Node3D,used:Dictionary) -> void:
 	for accent in Tokens.tech_level(level).get("required_accents",[]):
 		style(accents.has(accent) or accent in waived,strict,"%s carries the %s accent TL%d requires"%[id,accent,level])
 	# Fittings: the node says the kind, the band near it says the class.
-	for port in c.ports:
+	for port in Contract.ports(c):
 		var fitting:="PortFitting_%s_%s"%[port.id,FITTING_SUFFIX.get(str(port.kind),"two")]
 		var node=model.find_child(fitting,true,false)
 		style(node!=null,strict,"%s has the fitting node %s"%[id,fitting])
@@ -149,7 +214,7 @@ func check_style(c:Dictionary,model:Node3D,used:Dictionary) -> void:
 	var red_cap:=float(overrides.get("signal_red_max",rules.signal_red_max_pressure_vessel if c.get("pressure_vessel",false) else rules.signal_red_max))
 	style(float(summary.signal_red)<=red_cap,strict,"%s signal red %.1f %% under its cap"%[id,float(summary.signal_red)*100])
 	var visible:=false
-	for port in c.ports: visible=visible or str(Tokens.port(str(port.transport_class)).get("fitting",""))!="none_inboard_box"
+	for port in Contract.ports(c): visible=visible or str(Tokens.port(str(port.transport_class)).get("fitting",""))!="none_inboard_box"
 	# The minimum is for a 3x3 module with three visible ports and scales with both; review_render.py records the result.
 	var band_min:=float(summary.get("port_band_min",rules.port_band_min_selected))
 	if visible: style(float(summary.port_band)>=band_min,strict,"%s port bands %.2f %% reach the minimum %.2f %%"%[id,float(summary.port_band)*100,band_min*100])
@@ -187,5 +252,6 @@ func _init() -> void:
 	var parsed=JSON.parse_string(FileAccess.get_file_as_string(path)) if not path.is_empty() else null
 	expect(parsed is Array and not parsed.is_empty(),"Candidate spec array loads from "+path)
 	if parsed is Array:
+		for candidate in parsed: by_id[str(candidate.id)]=candidate
 		for candidate in parsed: check_candidate(candidate)
 	print("CANDIDATE_ASSET_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

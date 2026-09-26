@@ -4,6 +4,8 @@ const Modules=preload("res://scripts/industrial_modules.gd")
 const PortPulse=preload("res://shaders/port_match.gdshader")
 const Tokens=preload("res://scripts/style_tokens.gd")
 static func build(view,visual,b) -> void:
+	if preload("res://scripts/module_routes.gd").factory(b.kind)=="workshop":
+		visual.add_child(preload("res://scripts/workshop_factory.gd").create(b.kind)); return
 	if b.kind in preload("res://scripts/retort_factory.gd").SUPPORTED or preload("res://scripts/module_routes.gd").factory(b.kind)=="retort":
 		visual.add_child(preload("res://scripts/retort_factory.gd").create(b.kind))
 		return
@@ -66,8 +68,9 @@ static func port_markers(view,parent,b,origin: Vector3,valid: bool=true) -> void
 	for p in Modules.ports(b):
 		var point:=Definitions.tile_center(p.cell)-origin+Vector3(p.direction.x,0,p.direction.y)*0.95
 		point.y=0.3
+		if p.get("connection_mode")=="routed": point=p.position-origin
 		var color: Color=Tokens.port_color(p.transport) # data/catalog/style_tokens.json ports
-		var marker=view.box(parent,Vector3(0.85,0.06,0.85),point,color)
+		var marker=view.box(parent,(Vector3(.18,.18,.18) if p.get("connection_mode")=="routed" else Vector3(0.85,0.06,0.85)),point,color)
 		marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		marker.material_override=view.material(color,true)
 		if matches.has(p.id):
@@ -101,11 +104,18 @@ static func controls(ui,b) -> void:
 	if b.kind in preload("res://scripts/retort_factory.gd").RETORTS:
 		ui._paragraph(ui.inspector,"%s · processing not configured yet. The east gas outlet is 45 cm above ground and joins a Condenser; rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
 		return
+	if load("res://scripts/heat_recovery.gd").is_recovery(b):
+		load("res://scripts/heat_recovery.gd").controls(ui,b)
+		return
 	if preload("res://scripts/module_routes.gd").prototype(b.kind):
 		ui._paragraph(ui.inspector,"%s · processing not configured yet. Ports: %s. Rotate with R when placing; matching ports flash green. It does not produce or consume goods until a recipe is defined. This building doesn't need workers. Construction needs two builders for 48 hours; cost and research are provisional."%[Definitions.BUILDINGS[b.kind].name,preload("res://scripts/module_routes.gd").port_summary(b.kind)])
 		return
 	if b.kind in preload("res://scripts/power_factory.gd").BURNERS:
-		ui._paragraph(ui.inspector,"%s · processing not configured yet. Fuel gas enters on the north edge at 45 cm and combustion air or oxygen beside it at 1.05 m; the square east heat outlet sits at 1.05 m and joins a Process Chamber. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
+		var Burner=load("res://scripts/burner_production.gd")
+		if Definitions.BUILDING_TYPES[b.kind].allowed_recipes.is_empty():
+			ui._paragraph(ui.inspector,"%s burns fuel gas in oxygen, which reaches it through the oxygen pipe (1.05 m). Nothing in the settlement makes oxygen yet: this rung runs once a cryogenic air separation supply exists. Heat leaves the square east outlet at 1.05 m. This building doesn't need workers."%Definitions.BUILDINGS[b.kind].name)
+			return
+		ui._paragraph(ui.inspector,"%s burns any fuel to heat. Coal, Charcoal or Coke (Petroleum Needle Coke is Coke G3) comes from storage; Coal Gas arrives through the north fuel pipe (45 cm) from a docked supplier%s%s. Heat fills a 12-unit buffer at the square east outlet (1.05 m): a docked Process Chamber draws from it, and a Process Heat Recovery within 12 m takes what that consumer leaves. Choose the fuel in the recipe menu. This building doesn't need workers; quantities are provisional."%[Definitions.BUILDINGS[b.kind].name,"",". Forced draught: dock a Ventilation with airflow on the air inlet (1.05 m)" if Burner.needs_forced_air(b) else (". It burns in oxygen from the oxygen pipe (1.05 m)" if int(preload("res://scripts/module_routes.gd").row(b.kind).get("grade",1))>=4 else "; it draws its combustion air naturally")])
 		return
 	if b.kind in preload("res://scripts/power_factory.gd").CHAMBERS:
 		ui._paragraph(ui.inspector,"%s · processing not configured yet. Iron, heat, carbon and air meet the same edges as the Process Chamber, so a rung drops into an existing line, and the south molten outlet stays at 80 cm. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
@@ -119,9 +129,10 @@ static func controls(ui,b) -> void:
 	if b.kind=="furnace":
 		ui._paragraph(ui.inspector,"One east air intake connects only to Ventilation. Green flashing ports confirm alignment. The charging hopper, fuel hearth and tap runner are integrated parts, not extra module sockets. Existing recipes and Crucible links are unchanged. Ventilation airflow is reported; this asset pass does not change recipe speed or require a blower.")
 		return
-	if not Modules.is_module(b): return
+	if not Modules.is_connectable(b): return
 	ui._paragraph(ui.inspector,"This building doesn't need workers" if b.worker_capacity()==0 else "Requires 1 worker present. A second adds 25% throughput, adjusted for health and skills. Green flashing ports confirm a matching input/output connection.")
-	ui._paragraph(ui.inspector,"Ports connect automatically when matching edge squares touch and face one another. Orange: heat · tan: carbon · blue: air. Rotate with R while placing.")
+	if not Definitions.BUILDING_TYPES[b.kind].get("port_areas",[]).is_empty(): ui._paragraph(ui.inspector,"Each connector-bank stub is a separate connection for a routed pipe, belt or chute. Rotate with R while placing.")
+	else: ui._paragraph(ui.inspector,"Ports connect automatically when matching edge squares touch and face one another. Orange: heat · tan: carbon · blue: air. Rotate with R while placing.")
 	if b.kind=="rudimentary_ventilation":
 		ui._paragraph(ui.inspector,"North exhaust outlet → Rudimentary Exhaust or Exhaust Chimneys. Optional: without a connected, available tower it vents locally, preserving existing compounds. The tower does not filter pollution or grant a speed bonus.")
 		var installed: bool=DataSchema.number(b.inventory_buffers.get("car_engine"))>=1

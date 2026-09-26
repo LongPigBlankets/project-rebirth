@@ -17,6 +17,8 @@ Status on 2026-09-18, against [design/goods-recipes-catalogue.md](design/goods-r
 
 The promoted burners fit a generalist for gas: `fuel_in` is a `gas` port on every rung and G2–G4 carry gas trains. What they lack is the **solids route the ladder text gives G1** ("Firebox/grate, solids + ash"): no rung has a bulk fuel port, a stoking door, a grate or an ash door, and the Burner's second output (ash, slag, dross) has no port at all. A generalist therefore needs one added port for solid fuel (a `bulk` chute at 0.8 m), an ash outlet, and on G1 the grate and stoking door; liquid fuel can share the gas flange's position as a second `liquid` port or wait. Nothing was changed yet.
 
+*2026-09-23: Burners G1-G3 now burn Coal and Charcoal from settlement storage, as the Heat Source does, so production needs no chute yet; the chute, grate and ash outlet remain an open model question. See [burner-chamber-lance-ladders.md](burner-chamber-lance-ladders.md#burner-production-2026-09-23).*
+
 ## What was added
 
 `python3 tools/seed_design_goods.py --write` maintains 217 catalogue goods and their grade rows in `data/catalog/goods.json` and `data/catalog/grades.json` (272 goods and 615 grade rows in total). The script's table is authoritative for every good tagged `catalogue`: a rerun rebuilds those rows, so removing or renaming a line there removes or renames it in the game data, while the game's own hand-formatted rows stay byte for byte.

@@ -1,0 +1,479 @@
+[
+  {
+    "family": "contract_host",
+    "builder": "pipeline_builder.py",
+    "factory": "power",
+    "static_group": "Static",
+    "install_dir": "assets/buildings/contract_fixture",
+    "source_dir": "art_source/contract_fixture",
+    "style_enforcement": "report",
+    "acceptance": {
+      "legibility": "report",
+      "reason": "Synthetic test fixture, not a production art target."
+    },
+    "candidates": [
+      {
+        "id": "contract_host",
+        "name": "Contract host",
+        "industry": "metallurgy",
+        "tech_level": 2,
+        "ladder": null,
+        "footprint": [
+          3,
+          3
+        ],
+        "height_max": 4,
+        "ports": [],
+        "kind": "module",
+        "moving_groups": [
+          "Rotor"
+        ],
+        "motion": "animated",
+        "hero": {
+          "objects": [
+            "Hero"
+          ],
+          "growth_axis": "x"
+        },
+        "accent_objects": [],
+        "budget": {
+          "near": 12000,
+          "medium": 8000,
+          "far": 5000,
+          "surfaces": 10
+        },
+        "animation": {
+          "driver": "recipe_progress",
+          "keys": [
+            {
+              "phase": 0,
+              "groups": {
+                "Rotor": {
+                  "pos": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            {
+              "phase": 0.5,
+              "groups": {
+                "Rotor": {
+                  "pos": [
+                    0,
+                    0.3,
+                    0
+                  ]
+                }
+              }
+            },
+            {
+              "phase": 1,
+              "groups": {
+                "Rotor": {
+                  "pos": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          ],
+          "loops": [
+            {
+              "group": "Rotor",
+              "rotation_deg": [
+                0,
+                360,
+                0
+              ]
+            }
+          ],
+          "states": {
+            "idle": {
+              "Rotor": {
+                "rot_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "blocked": {},
+            "disabled": {}
+          },
+          "clearances": [
+            {
+              "moving": "Rotor",
+              "against": [
+                "Static"
+              ],
+              "minimum_m": 0.1
+            }
+          ]
+        },
+        "port_areas": [
+          {
+            "id": "feed",
+            "area": "pipe",
+            "direction": "north",
+            "offset": [
+              1,
+              0
+            ],
+            "kind": "in",
+            "connections": [
+              {
+                "id": "water",
+                "transport_class": "liquid"
+              },
+              {
+                "id": "gas",
+                "transport_class": "gas",
+                "slot": 5
+              }
+            ]
+          }
+        ],
+        "sockets": [
+          {
+            "id": "tool",
+            "interface": "fixture/tool-v1",
+            "position": [
+              1.7,
+              0,
+              0
+            ],
+            "rotation_deg": [
+              0,
+              90,
+              0
+            ],
+            "clearance": {
+              "min": [
+                -0.8,
+                0,
+                -0.8
+              ],
+              "max": [
+                0.8,
+                2,
+                0.8
+              ]
+            }
+          },
+          {
+            "id": "section",
+            "interface": "fixture/slot-v1",
+            "position": [
+              -1.7,
+              0,
+              0
+            ],
+            "clearance": {
+              "min": [
+                -0.8,
+                0,
+                -0.8
+              ],
+              "max": [
+                0.8,
+                2,
+                0.8
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "family": "contract_attachment",
+    "builder": "pipeline_builder.py",
+    "factory": "workshop",
+    "static_group": "Static",
+    "install_dir": "assets/buildings/contract_fixture",
+    "source_dir": "art_source/contract_fixture",
+    "style_enforcement": "report",
+    "acceptance": {
+      "legibility": "report",
+      "reason": "Synthetic test fixture, not a production art target."
+    },
+    "candidates": [
+      {
+        "id": "contract_attachment",
+        "name": "Fixture attachment",
+        "industry": "metallurgy",
+        "tech_level": 2,
+        "ladder": null,
+        "footprint": [
+          1,
+          1
+        ],
+        "height_max": 4,
+        "ports": [],
+        "kind": "attachment",
+        "moving_groups": [
+          "Rotor"
+        ],
+        "motion": "animated",
+        "hero": {
+          "objects": [
+            "Hero"
+          ],
+          "growth_axis": "x"
+        },
+        "accent_objects": [],
+        "budget": {
+          "near": 12000,
+          "medium": 8000,
+          "far": 5000,
+          "surfaces": 10
+        },
+        "animation": {
+          "driver": "recipe_progress",
+          "keys": [
+            {
+              "phase": 0,
+              "groups": {
+                "Rotor": {
+                  "pos": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            {
+              "phase": 0.5,
+              "groups": {
+                "Rotor": {
+                  "pos": [
+                    0,
+                    0.3,
+                    0
+                  ]
+                }
+              }
+            },
+            {
+              "phase": 1,
+              "groups": {
+                "Rotor": {
+                  "pos": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          ],
+          "loops": [
+            {
+              "group": "Rotor",
+              "rotation_deg": [
+                0,
+                360,
+                0
+              ]
+            }
+          ],
+          "states": {
+            "idle": {
+              "Rotor": {
+                "rot_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "blocked": {},
+            "disabled": {}
+          },
+          "clearances": [
+            {
+              "moving": "Rotor",
+              "against": [
+                "Static"
+              ],
+              "minimum_m": 0.1
+            }
+          ]
+        },
+        "port_areas": [],
+        "sockets": [],
+        "mount": {
+          "interface": "fixture/tool-v1",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            90,
+            0
+          ]
+        },
+        "preview_mount": {
+          "host": "contract_host",
+          "socket": "tool"
+        }
+      }
+    ]
+  },
+  {
+    "family": "contract_slot",
+    "builder": "pipeline_builder.py",
+    "factory": "retort",
+    "static_group": "Steel",
+    "install_dir": "assets/buildings/contract_fixture",
+    "source_dir": "art_source/contract_fixture",
+    "style_enforcement": "report",
+    "acceptance": {
+      "legibility": "report",
+      "reason": "Synthetic test fixture, not a production art target."
+    },
+    "candidates": [
+      {
+        "id": "contract_slot",
+        "name": "Fixture slot",
+        "industry": "metallurgy",
+        "tech_level": 2,
+        "ladder": null,
+        "footprint": [
+          1,
+          1
+        ],
+        "height_max": 4,
+        "ports": [],
+        "kind": "slot_section",
+        "moving_groups": [
+          "Rotor"
+        ],
+        "motion": "animated",
+        "hero": {
+          "objects": [
+            "Hero"
+          ],
+          "growth_axis": "x"
+        },
+        "accent_objects": [],
+        "budget": {
+          "near": 12000,
+          "medium": 8000,
+          "far": 5000,
+          "surfaces": 10
+        },
+        "animation": {
+          "driver": "recipe_progress",
+          "keys": [
+            {
+              "phase": 0,
+              "groups": {
+                "Rotor": {
+                  "pos": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            {
+              "phase": 0.5,
+              "groups": {
+                "Rotor": {
+                  "pos": [
+                    0,
+                    0.3,
+                    0
+                  ]
+                }
+              }
+            },
+            {
+              "phase": 1,
+              "groups": {
+                "Rotor": {
+                  "pos": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          ],
+          "loops": [
+            {
+              "group": "Rotor",
+              "rotation_deg": [
+                0,
+                360,
+                0
+              ]
+            }
+          ],
+          "states": {
+            "idle": {
+              "Rotor": {
+                "rot_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "blocked": {},
+            "disabled": {}
+          },
+          "clearances": [
+            {
+              "moving": "Rotor",
+              "against": [
+                "Static"
+              ],
+              "minimum_m": 0.1
+            }
+          ]
+        },
+        "port_areas": [],
+        "sockets": [],
+        "mount": {
+          "interface": "fixture/slot-v1",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "preview_mount": {
+          "host": "contract_host",
+          "socket": "section"
+        }
+      }
+    ]
+  }
+]

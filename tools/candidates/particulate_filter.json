@@ -1,0 +1,385 @@
+{
+  "family": "particulate_filter",
+  "builder": "particulate_filter_builder.py",
+  "factory": "retort",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/particulate_filter",
+  "source_dir": "art_source/particulate_filter",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "particulate_filter_g1",
+      "name": "Particulate Filter G1 \u00b7 Baffle and settling chamber",
+      "ladder": "particulate_filter",
+      "grade": 1,
+      "tech_level": 2,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 3.6,
+      "ports": [
+        {
+          "id": "gas_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas"
+          ]
+        },
+        {
+          "id": "dust_out",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "new:fly_ash"
+          ]
+        }
+      ],
+      "slot_form": "A 2.4 m section with a plain widened belly and two staggered baffle shelves showing through a large hinged inspection door on the west face, a sloping dust shelf feeding a short leg pipe down the outside of the sections below it to the chassis base, wedge fastenings round the door and a U-tube draught gauge on a bracket beside the manway.",
+      "budget": {
+        "near": 16000,
+        "medium": 8000,
+        "far": 4000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "Dampers",
+        "HopperGate",
+        "CleaningDoors"
+      ],
+      "motion": "articulated",
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_"
+      ],
+      "accent_brief_map": {
+        "Accent_01_": "brass: the two manometer cases on the draught gauge board at the south-west corner, the only bright metal on the module"
+      },
+      "enclosable": false,
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+    },
+    {
+      "id": "particulate_filter_g2",
+      "name": "Particulate Filter G2 \u00b7 Cyclone",
+      "ladder": "particulate_filter",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 7.5,
+      "ports": [
+        {
+          "id": "gas_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas"
+          ]
+        },
+        {
+          "id": "dust_out",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "new:fly_ash"
+          ]
+        }
+      ],
+      "slot_form": "A 2.4 m section with four small multiclone inlets showing as a ring of rectangular doors, a dust-leg pipe running down the outside of the sections below it to the chassis base, and a draught gauge by the manway.",
+      "budget": {
+        "near": 18000,
+        "medium": 9000,
+        "far": 4500,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "Rapper",
+        "FlapValve"
+      ],
+      "motion": "articulated",
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_"
+      ],
+      "accent_brief_map": {
+        "Accent_01_": "cable_black: the rapper motor cable and junction box on the north-west column (TL3 cue, near the only drive)",
+        "Accent_02_": "brass: the two manometer cases on the gauge board"
+      },
+      "enclosable": false,
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+    },
+    {
+      "id": "particulate_filter_g3",
+      "name": "Particulate Filter G3 \u00b7 Bag house",
+      "ladder": "particulate_filter",
+      "grade": 3,
+      "tech_level": 4,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 9.2,
+      "ports": [
+        {
+          "id": "gas_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas"
+          ]
+        },
+        {
+          "id": "dust_out",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "new:fly_ash"
+          ]
+        }
+      ],
+      "slot_form": "A 2.4 m section with a ring of short filter bags hanging from a tube sheet visible through a hinged media hatch on the west face, a snap-band clamp row just under the top flange, a small shaker crank and its guard on the section lid, a dust leg with a rotary airlock running down the outside to the chassis base and a differential gauge beside the manway.",
+      "budget": {
+        "near": 22000,
+        "medium": 11000,
+        "far": 5500,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "ShakerBars",
+        "PoppetDampers",
+        "DustScrew",
+        "RotaryAirlock"
+      ],
+      "motion": "articulated",
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_",
+        "Accent_04_"
+      ],
+      "accent_brief_map": {
+        "Accent_01_": "safety_yellow: the shaker guards, the screw drive guard and the platform handrails and kick plates, all more than a metre from any port",
+        "Accent_02_": "cable_black: the shaker, damper-actuator and screw motor cables in conduit down the north-east column to the grey cabinet",
+        "Accent_03_": "AirBand: a colour band on the dirty-gas riser, so dirty gas reads apart from clean at a glance",
+        "Accent_04_": "beacon_green and beacon_amber: the two-tier stack light over the control cabinet, amber while a compartment is shaking"
+      },
+      "enclosable": false,
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+    },
+    {
+      "id": "particulate_filter_g4",
+      "name": "Particulate Filter G4 \u00b7 Electrostatic precipitator",
+      "ladder": "particulate_filter",
+      "grade": 4,
+      "tech_level": 5,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 11.0,
+      "ports": [
+        {
+          "id": "gas_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas"
+          ]
+        },
+        {
+          "id": "dust_out",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "new:fly_ash"
+          ]
+        }
+      ],
+      "slot_form": "A 2.4 m stainless section with two short collecting-plate banks visible through a gas-tight glazed door on the west face, a small transformer-rectifier tank clamped to the outside with its glass bushing entering the section just under the top flange, a rapper head and yellow hazard edging beside the manway, and a heated dust leg with a rotary airlock running down the outside to the chassis base.",
+      "budget": {
+        "near": 24000,
+        "medium": 12000,
+        "far": 6000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "Rappers",
+        "ScreenRappers",
+        "RotaryAirlock",
+        "OutletDamper"
+      ],
+      "motion": "articulated",
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_",
+        "Accent_04_",
+        "Accent_05_"
+      ],
+      "accent_brief_map": {
+        "Accent_01_": "led_teal: the band up the mast, the edge strips on the rapper sequence cabinet and the control cabinet, and the interlock indicator on the top deck",
+        "Accent_02_": "safety_yellow: the hazard rail round the top deck where the high-voltage set stands, the airlock drive guard and the walkway kick plates, all more than a metre from any port",
+        "Accent_03_": "cable_black: high-voltage and rapper cables in a stainless tray from the top deck down the north-east column to the control cabinet",
+        "Accent_04_": "AirBand: a colour band on the dirty-gas riser, so inlet and outlet read apart on a machine whose two ducts are otherwise identical",
+        "Accent_05_": "beacon_green and beacon_red: the slim beacon at the top of the mast, green while the field is energised"
+      },
+      "enclosable": false,
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+    }
+  ]
+}

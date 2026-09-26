@@ -34,6 +34,35 @@ Burners G2–G4 carry a flue outlet on the north edge at 3.2 m. G1 has none: its
 visual only. Burner G4 takes oxygen instead of air, as gas at 1.05 m, so it can never dock with the
 0.45 m fuel-gas line.
 
+## Burner production (2026-09-23)
+
+Burners make heat now (`scripts/burner_production.gd`, recipes `burn_coal_gN` and `burn_charcoal_gN`). The owner's rule
+is that the Burner is the generalist and each rung keeps the fuels of the rung below; the game ships the fuels it can
+make today and adds the rest with their producers:
+
+| Rung | Fuels now | Heat per 8 h (fuel per 8 h) | Air | Planned fuels |
+|---|---|---|---|---|
+| G1 | Coal, Charcoal, Coke (incl. Petroleum Needle Coke, Coke G3) from storage; Coal Gas through the fuel pipe | 1 (1) | natural draught; the air inlet can stay open | Fuel Coal, Solid Biofuel |
+| G2 | as G1 | 2 (1.5) | forced draught: a Ventilation with airflow docked on the air inlet | adds Fuel Gas, Methane through the fuel pipe |
+| G3 | as G1 | 4 (2.25) | as G2 | as G2 |
+| G4 | none yet | 8 (3.375), planned | oxygen through the oxygen pipe | every fuel above, in oxygen; waits for an oxygen supply (cryogenic air separation) |
+
+Coke and Coal Gas were added on the owner's instruction (2026-09-23) ahead of anything that makes them: Coke comes from
+the coker (Needle Coke from vacuum residue), Coal Gas from a Retort and Condenser, neither configured yet, so both
+recipes sit in the known-gaps ratchet of `tests/catalog_validation_test.gd`. Coal Gas runs on G1-G3 although the
+design table starts gas at G2: G1's model is a gas burner (redesign r3), and it is the only rung where a docked gas
+supplier fits beside the air supply before pipes exist.
+
+Quantities follow the doubling ladder of `docs/asset-roadmap/02-grade-ladders.md` and are provisional. Burners need no
+workers. Heat fills a 12-unit buffer at the square east outlet; a docked Process Chamber draws from it as from a Heat
+Source, and a Process Heat Recovery within 12 m takes what that chamber leaves. Pipe-only fuels (gases, oxygen) come
+from the building docked on the matching pipe; solid fuel comes from settlement storage, as the Heat Source's does, so
+no rung needs a fuel chute until conveyors exist. Tested in `tests/burner_production_test.gd` (23 checks).
+
+Found while testing: on G2 and G3 the air inlet and the fuel pipe are neighbours on the north edge, so a 3x3
+Ventilation docked on the air inlet covers the tile a docked gas supplier would need. Gas will reach those rungs by a
+pipe run (1x1 pieces), not by a docked module, so this matters only if gas arrives before pipes.
+
 ## Files and checks
 
 - Runtime: `assets/buildings/power/burner_g{1..4}.glb` and

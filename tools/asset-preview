@@ -14,6 +14,9 @@ import re
 import shutil
 import subprocess
 import sys
+import time
+import asset_provenance
+from asset_job import serialize_execute
 
 PROJECT = Path(__file__).resolve().parent.parent
 # Never copied: history, other previews and bulky outputs the game does not need.
@@ -92,6 +95,11 @@ def plan(args, project=PROJECT, build=None):
         kinds += [r["building"] for r in ladder["rungs"] if r["building"] not in staged and r["building"] not in kinds]
         tests += [t for t in ["ladder_test"] if t not in tests]
         args.batch_lineup = True
+    for c in candidates:
+        if c.get('kind') in ('attachment','slot_section'):
+            mount=c.get('preview_mount',{})
+            if not mount.get('socket') or mount.get('host') not in {other['id'] for other in candidates}:
+                raise ValueError(c['id']+' needs preview_mount {host,socket} and the host staged with --also')
     if args.kinds:
         kinds = [k for k in args.kinds.split(",") if k]
     if args.tests:
@@ -100,7 +108,7 @@ def plan(args, project=PROJECT, build=None):
         raise ValueError("No building kinds or candidates to capture; pass --kinds.")
     copy = output / "project"
     candidates_file = output / "candidates.json"
-    capture = [str(godot), "--path", str(copy), "--script", "res://tests/asset_preview_capture.gd", "--", "--out", str(output / "captures")]
+    capture = [str(godot), "--log-file", str(output / "capture-engine.log"), "--path", str(copy), "--script", "res://tests/asset_preview_capture.gd", "--", "--out", str(output / "captures")]
     if kinds:
         capture += ["--kinds", ",".join(kinds)]
     if candidates:
@@ -109,7 +117,7 @@ def plan(args, project=PROJECT, build=None):
             capture += ["--batch-lineup"]
     test_commands = {}
     for name in tests:
-        command = [str(godot), "--headless", "--path", str(copy), "--script", "res://tests/" + name + ".gd"]
+        command = [str(godot), "--headless", "--log-file", str(output / (name + "-engine.log")), "--path", str(copy), "--script", "res://tests/" + name + ".gd"]
         if name == "candidate_asset_test":
             command += ["--", "--spec", str(candidates_file)]
         if name in ("ladder_test", "legibility_test"):
@@ -186,6 +194,7 @@ def compose_sheet(output, rows):
 
 
 def execute(steps, project=PROJECT, keep_project=False):
+    started=time.monotonic()
     output, copy = steps["output"], steps["copy"]
     output.mkdir(parents=True)
     report = {"routes": steps["routes"], "staging": str(steps["staging"]), "installs_into_game": False, "installed_in_copy": {}}
@@ -201,23 +210,39 @@ def execute(steps, project=PROJECT, keep_project=False):
     if steps["candidates"]:
         steps["candidates_file"].write_text(json.dumps(steps["candidates"], indent=2) + "\n")
     report["import"] = run_step(steps["commands"]["import"], output / "import.log", 900)
-    ok = report["import"]["exit"] == 0
+    ok = report["import"]["passed"]
     if ok:
         (output / "captures").mkdir()
         report["capture"] = run_step(steps["commands"]["capture"], output / "capture.log", 900)
         report["tests"] = {name: run_step(command, output / (name + ".log"), 600) for name, command in steps["commands"]["tests"].items()}
         rows = [(kind, VIEWS) for kind in steps["kinds"]] + [(c["id"], VIEWS + ["lineup"]) for c in steps["candidates"]]
         rows += [("batch", ["lineup-sw", "lineup-strategy"])]
+        rows += [(c["id"], ["phase-%s-%d"%(state,i) for i in range(5)]) for c in steps["candidates"] if c.get("motion")=="animated" for state in ("active","idle","blocked","disabled","construction")]
         sheet = compose_sheet(output, rows)
         report["review_sheet"] = str(sheet) if sheet else "PIL unavailable; see captures/"
         ok = report["capture"]["passed"] and all(result["passed"] for result in report["tests"].values())
+    runtime=output/'captures/runtime.json'
+    report['runtime']=json.loads(runtime.read_text()) if runtime.is_file() else None
+    report['tool_version']=subprocess.run([str(steps['commands']['import'][0]),'--version'],capture_output=True,text=True,timeout=30).stdout.strip()
+    report['tool']={'executable_sha256':asset_provenance.digest(steps['commands']['import'][0]),'version':report['tool_version'],'version_sha256':asset_provenance.value_hash(report['tool_version'])}
+    report['acceptance']={c['id']:c.get('acceptance',{}) for c in steps['candidates']}
+    report['motion']={c['id']:c.get('motion','articulated' if c.get('moving_groups') else 'static') for c in steps['candidates']}
+    report['provenance']={}
+    for c in steps['candidates']:
+        metric=copy/c['metrics'].removeprefix('res://')
+        if metric.is_file(): report['provenance'][c['id']]=json.loads(metric.read_text()).get('provenance')
+    report['captures_sha256']={p.name:asset_provenance.digest(p) for p in (output/'captures').glob('*') if p.is_file()}
+    report['visual_review']='required separately; passing checks do not approve appearance'
     report["passed"] = ok
     (output / "preview-report.json").write_text(json.dumps(report, indent=2) + "\n")
+    for c in steps['candidates']:
+        asset_provenance.append_event(output/'usage.jsonl',{'asset_id':c['id'],'run_id':str(output),'stage':'review','actor':'tool','attempt':1,'outcome':'passed' if ok else 'failed','elapsed_seconds':round(time.monotonic()-started,3)})
     if not keep_project:
         shutil.rmtree(copy, ignore_errors=True)
     return report
 
 
+@serialize_execute
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("route")

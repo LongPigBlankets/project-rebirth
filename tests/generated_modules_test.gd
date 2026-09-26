@@ -14,6 +14,7 @@ func model_for(kind:String) -> Node3D:
 	match Routes.factory(kind):
 		"power": return preload("res://scripts/power_factory.gd").create(kind)
 		"retort": return preload("res://scripts/retort_factory.gd").create(kind)
+		"workshop": return preload("res://scripts/workshop_factory.gd").create(kind)
 	return null
 func run() -> void:
 	# The routed branch itself, exercised with an installed model so it is covered before the first --new promotion.
@@ -36,13 +37,14 @@ func run() -> void:
 		var model:=model_for(kind)
 		expect(model!=null,kind+": its factory builds the model")
 		if model==null: continue
-		for port in row.get("ports",[]):
+		for port in preload("res://scripts/asset_contract.gd").ports(row):
 			expect(model.find_child("Port_"+str(port.id),true,false)!=null,kind+": model has marker Port_"+str(port.id))
 		var lods:=0
 		for mesh in model.find_children("*","MeshInstance3D",true,false):
 			if str(mesh.name).ends_with("_near"): lods+=1
 		expect(lods>0,kind+": model has near LOD meshes")
 		model.free()
+		if not row.get("placeable",true): continue
 		var w:=WorldState.new(); w.create_map(); w.research.cheat_unlock_all=true
 		var placed:BuildingData=null
 		for y in range(20,60,6):
@@ -51,6 +53,8 @@ func run() -> void:
 		expect(placed!=null,kind+": places on the map")
 		if placed!=null:
 			w.industry.rebuild(w); w.advance(60)
-			expect(str(placed.status).contains("not configured"),kind+": status says processing is not configured: "+str(placed.status))
+			# A Process Heat Recovery is configured behaviour (a connector with no recipe): it asks for sources instead.
+			if load("res://scripts/heat_recovery.gd").is_recovery(placed): expect(str(placed.status).begins_with("Connect up to six"),kind+": asks for heat sources: "+str(placed.status))
+			else: expect(str(placed.status).contains("not configured"),kind+": status says processing is not configured: "+str(placed.status))
 	print("GENERATED_MODULES_TEST: %d checks, %d failures (%d routed modules)"%[checks,failures,routed.size()])
 	quit(1 if failures else 0)

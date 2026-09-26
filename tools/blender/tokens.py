@@ -12,6 +12,10 @@ scripts/style_tokens.gd.
 import json
 import math
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import asset_contract
+from pathlib import Path
 
 TOKEN_PATH = 'data/catalog/style_tokens.json'
 FACTORIES = ('power', 'retort', 'workshop')
@@ -118,7 +122,7 @@ class Tokens:
 
     def band_area(self, port, own_body_width=None):
         """Square metres of class band a port's fitting presents, mirroring candidate_kit.port_fitting()."""
-        cls = self.ports[port['transport_class']]
+        cls = asset_contract.fitting(port, self.data)
         style = cls['fitting']
         band_w = self.port_fitting['band_width_m']
         if style == 'none_inboard_box':

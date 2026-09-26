@@ -24,6 +24,8 @@ class KitEnforcementTests(unittest.TestCase):
         self.project = Path(self.tmp.name, 'project')
         (self.project / 'tools').mkdir(parents=True)
         (self.project / 'data').mkdir()
+        for name in ('asset_contract.py','asset_motion.py'):
+            os.symlink(PROJECT / 'tools' / name, self.project / 'tools' / name)
         os.symlink(PROJECT / 'assets', self.project / 'assets')
         (self.project / 'tools/blender').mkdir()
         for path in (PROJECT / 'tools/blender').iterdir():
@@ -44,6 +46,57 @@ class KitEnforcementTests(unittest.TestCase):
                                  '--', '--project', str(self.project), '--output', str(output), '--kit', str(KIT), '--kind', kind],
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=600)
         return result, output
+
+    def fixture(self,kind='contract_host',change=None):
+        families=json.loads((PROJECT/'tools/fixtures/pipeline.json').read_text())
+        for family in families:
+            if family['candidates'][0]['id']!=kind: continue
+            if change: change(family['candidates'][0])
+            (self.project/'tools/candidates/fixture.json').write_text(json.dumps(family))
+        shutil.copy2(PROJECT/'tools/fixtures/pipeline_builder.py',self.project/'tools/blender/pipeline_builder.py')
+        return self.build(kind,'pipeline_builder.py')
+
+    def test_bank_fittings_keep_slots_and_heights(self):
+        result,output=self.fixture()
+        self.assertEqual(result.returncode,0,result.stdout[-3000:])
+        metrics=json.loads((output/'contract_host_metrics.json').read_text())
+        self.assertEqual(metrics['markers']['Port_feed__water'],[-.6,.65,-3])
+        self.assertEqual(metrics['markers']['Port_feed__gas'],[.6,1.25,-3])
+        self.assertEqual(metrics['port_fittings']['feed__water']['fitting'],'flange')
+        self.assertEqual(metrics['motion_check']['status'],'passed')
+        self.assertGreaterEqual(metrics['motion_check']['samples_checked'],365)
+        self.assertAlmostEqual(metrics['design']['hero']['measure_m'],1.1,places=4)
+
+    def test_full_pipe_conveyor_and_chute_banks_build(self):
+        def banks(spec):
+            spec['port_areas'][0]['connections']=[{'id':'water'+str(i),'transport_class':'liquid'} for i in range(6)]
+            spec['port_areas'] += [
+                {'id':'belt','area':'conveyor','offset':[1,2],'direction':'south','kind':'out','connections':[{'id':'product'+str(i),'transport_class':'palletized'} for i in range(4)]},
+                {'id':'chute','area':'chute','offset':[2,1],'direction':'east','kind':'out','connections':[{'id':'bulk'+str(i),'transport_class':'bulk'} for i in range(4)]}]
+        result,output=self.fixture(change=banks)
+        self.assertEqual(result.returncode,0,result.stdout[-3000:])
+        metrics=json.loads((output/'contract_host_metrics.json').read_text())
+        self.assertEqual(len(metrics['port_fittings']),14)
+        self.assertEqual(metrics['markers']['Port_belt__product3'],[-.45,1.5,3])
+        self.assertEqual(metrics['markers']['Port_chute__bulk3'],[3,1.4,.45])
+
+    def test_retort_supports_moving_slot_geometry(self):
+        result,output=self.fixture('contract_slot')
+        self.assertEqual(result.returncode,0,result.stdout[-3000:])
+        metrics=json.loads((output/'contract_slot_metrics.json').read_text())
+        self.assertEqual(metrics['kind'],'slot_section')
+        self.assertEqual(metrics['motion_check']['status'],'passed')
+        self.assertIn('Rotor',metrics['pivots'])
+
+    def test_motion_rejects_in_bounds_endpoints_with_out_of_bounds_midpoint(self):
+        result,_=self.fixture(change=lambda spec:spec['animation']['keys'][1]['groups']['Rotor'].update(pos=[0,6,0]))
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn('Motion bounds:',result.stdout)
+
+    def test_motion_rejects_intermediate_collision(self):
+        result,_=self.fixture(change=lambda spec:spec['animation']['keys'][1]['groups']['Rotor'].update(pos=[0,-.8,0]))
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn('Motion clearance:',result.stdout)
 
     def test_strict_family_builds_clean_and_records_style_and_fittings(self):
         result, output = self.build('burner_g2')

@@ -59,6 +59,13 @@ housing · G3 · TL2 · civic · building · footprint 6×4, up to 7.4 m
 
 **Tall element.** The brick chimney stack on the east gable: 0.9 x 0.6 m in plan, rising past the ridge to 7.4 m with a corbelled oversailing course and two clay pots. It grows out of the G2 stove flue and is the far-zoom cue for a heated dwelling.
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `service_area.hot_water_in` | [1, 0] | north | in | hot_water | row 0, column 0 | 0.65 m | ['hot_water'] |
+| `service_area.gas_in` | [1, 0] | north | in | gas | row 0, column 1 | 0.65 m | ['coal_gas', 'fuel_gas'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Plinth and footing | carries the walls, keeps the ground floor above the damp and makes the two wall variants sit identically | brick footing 0.45 m wide standing 0.5 m proud of the ground, with a slate damp course showing as a dark line at 0.4 m and three 0.22 x 0.14 m airbricks to the underfloor void on the south face | brick, concrete | under the whole house block, 0 to 0.5 m; the block sits 0.3 m in from the west pad edge and 0.6 m in from the north edge |
@@ -105,6 +112,14 @@ housing · G4 · TL4 · civic · building · footprint 6×4, up to 8.0 m
 **Hero.** The house block: two storeys 9.0 x 6.4 m in plan with a shallow 25-degree roof, eaves at 5.6 m and ridge at 7.1 m, the south-west corner opened up with a wide ground-floor window and a canopy so the camera reads glazing, not wall.
 
 **Tall element.** The service stack on the east side: a slim 0.6 x 0.6 m rendered stack carrying the sealed appliance's flue and the soil vent to 8.0 m with a stainless terminal cowl. It is lighter in mass than the G3 chimney but taller, and it reads at far zoom as a serviced house.
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `service_area.hot_water_in` | [1, 0] | north | in | hot_water | row 0, column 0 | 0.65 m | ['hot_water'] |
+| `service_area.water_in` | [1, 0] | north | in | liquid | row 0, column 1 | 0.65 m | ['water'] |
+| `service_area.gas_in` | [1, 0] | north | in | gas | row 0, column 2 | 0.65 m | ['fuel_gas', 'methane', 'coal_gas'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -155,6 +170,13 @@ dense_housing · G1 · TL2 · civic · building · footprint 8×6, up to 13.4 m
 
 **Tall element.** The west chimney stack: a brick stack 1.4 x 0.7 m in plan standing 1.0 m above the ridge to 13.4 m with six clay pots in two rows of three, the flues of the block's six west fires gathered into one. With the east stack's four, the block shows ten pots for ten fires, and that row at far zoom is what distinguishes dense housing from a house.
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `service_area.hot_water_in` | [1, 0] | north | in | hot_water | row 0, column 0 | 0.65 m | ['hot_water'] |
+| `service_area.gas_in` | [1, 0] | north | in | gas | row 0, column 1 | 0.65 m | ['coal_gas', 'fuel_gas'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Footings and main block | the load-bearing brick shell that is the building, on footings that keep the ground floor dry, and the civic limewash the shell carries | a squared rubble and brick footing 0.6 m wide standing 0.7 m proud with a dressed stone string, four barred basement lights 0.6 x 0.4 m and two pavement coal-chute plates; over it 0.45 m solid brick in English bond, 14.4 x 6.6 m in plan over three storeys of 3.2, 2.9 and 2.9 m, with a moulded eaves cornice, cill bands at each floor and relieving arches over the ground openings. The limewash is a finish on this wall, not a part of its own: a rendered band 14.4 x 0.9 m under the cornice on the south face and 6.6 x 0.9 m on the west, and a limewashed surround 2.4 x 3.4 m to the close arch with a painted name panel | brick, concrete, iron, blue | -0.2 to 10.4 m, long axis east-west, principal elevation facing south; the block stands 0.8 m in from each side of the pad and 4.2 m in from the north edge. The limewashed band 9.3 to 10.2 m on the south and west faces, the close surround 0.7 to 3.6 m |
@@ -202,6 +224,14 @@ dense_housing · G2 · TL3 · civic · building · footprint 8×6, up to 19.6 m
 **Hero.** The five-storey slab: 14.8 x 8.0 m in plan on a concrete frame, roof deck at 15.0 m and parapet at 15.9 m, its south elevation banded by four cantilevered balcony decks over a ground-floor terrace, all with slender iron rails, so the building reads as five horizontal layers of dwelling rather than a wall with holes in it.
 
 **Tall element.** The roof cistern tower: a riveted steel water tank 3.0 x 2.0 x 1.8 m on an open braced frame 2.8 m tall over the stair head, top at 19.6 m, with its ball-valve inspection hatch, an overflow pipe turned down the north face and a lamp on the frame. The gravity cistern is the visible reason the building has plumbing.
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `service_area.hot_water_in` | [1, 0] | north | in | hot_water | row 0, column 0 | 0.65 m | ['hot_water'] |
+| `service_area.water_in` | [1, 0] | north | in | liquid | row 0, column 1 | 0.65 m | ['water'] |
+| `service_area.gas_in` | [1, 0] | north | in | gas | row 0, column 2 | 0.65 m | ['coal_gas', 'fuel_gas'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -251,6 +281,14 @@ dense_housing · G3 · TL4 · civic · building · footprint 8×6, up to 32.4 m
 **Hero.** The nine-storey tower: 15.2 x 9.6 m in plan, roof deck at 28.4 m, built of visible precast panels with a deep recessed balcony to every flat on the south and west faces, so from the strategy camera it is a single bright vertical mass among low roofs and nothing of it oversails the plot.
 
 **Tall element.** The lift motor room on the roof deck: a 4.2 x 3.2 m box standing 3.2 m above the deck to 31.6 m, with a louvred panel, a steel access door, a hoisting beam over an equipment hatch and a caged ladder, topped by a beacon-red obstruction light on a short mast at 32.4 m. It is the tallest civic element in the game and the far-zoom signature of lifts.
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `service_area.hot_water_in` | [1, 0] | north | in | hot_water | row 0, column 0 | 0.65 m | ['hot_water'] |
+| `service_area.water_in` | [1, 0] | north | in | liquid | row 0, column 1 | 0.65 m | ['water'] |
+| `service_area.gas_in` | [1, 0] | north | in | gas | row 0, column 2 | 0.65 m | ['fuel_gas', 'methane', 'coal_gas'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|

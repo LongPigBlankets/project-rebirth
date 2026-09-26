@@ -21,6 +21,16 @@ column · G1 · TL3 · chemistry · module · footprint 3×3, up to 9.0 m
 | `heat_in` | [0, 1] | west | in | heat | 1.05 m | ['heat'] |
 | `vapour_out` | [2, 1] | east | out | gas | 0.45 m | ['fuel_gas', 'coal_gas', 'olefins'] |
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `feed_area.feed` | [1, 2] | south | in | liquid | row 0, column 0 | 0.65 m | ['crude_oil', 'tar', 'diesel', 'naphtha'] |
+| `feed_area.coolant` | [1, 2] | south | in | liquid | row 0, column 1 | 0.65 m | ['water'] |
+| `draw_area.bottom` | [2, 0] | north | out | liquid | row 0, column 0 | 0.65 m | ['heavy_oil_fraction', 'vacuum_residue', 'tar'] |
+| `draw_area.side_draw_1` | [2, 0] | north | out | liquid | row 0, column 1 | 0.65 m | ['diesel', 'kerosene', 'light_oil', 'aromatics'] |
+| `draw_area.side_draw_2` | [2, 0] | north | out | liquid | row 0, column 2 | 0.65 m | ['naphtha', 'kerosene', 'solvent', 'light_oil'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Slab, skirt and drain grating | carries the tower, raises the shell so the bottom draw and the reboiler legs have fall, and catches drips and warm cooling water | concrete slab 5.6 x 5.6 x 0.4 m dished 60 mm to a 0.6 m cast grating at the south-east corner; on it a riveted steel skirt 2.5 m diameter x 1.3 m of 12 mm plate, base ring on eight anchor-bolt chairs, a 0.7 x 1.2 m bolted access door facing south-west and two 0.25 m vent slots | concrete, iron | slab over the whole footprint less a 0.2 m margin, 0 to 0.4 m; skirt centred, 0.4 to 1.7 m |
@@ -78,6 +88,17 @@ column · G2 · TL4 · chemistry · module · footprint 3×3, up to 12.4 m
 | `heat_in` | [0, 1] | west | in | heat | 1.05 m | ['heat'] |
 | `vapour_out` | [2, 1] | east | out | gas | 0.45 m | ['fuel_gas', 'coal_gas', 'olefins'] |
 
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `feed_area.feed` | [1, 2] | south | in | liquid | row 0, column 0 | 0.65 m | ['crude_oil', 'tar', 'diesel', 'naphtha'] |
+| `feed_area.coolant` | [1, 2] | south | in | liquid | row 0, column 1 | 0.65 m | ['water'] |
+| `draw_area.bottom` | [2, 0] | north | out | liquid | row 0, column 0 | 0.65 m | ['heavy_oil_fraction', 'vacuum_residue', 'tar'] |
+| `draw_area.side_draw_1` | [2, 0] | north | out | liquid | row 0, column 1 | 0.65 m | ['diesel', 'kerosene', 'light_oil', 'aromatics'] |
+| `draw_area.side_draw_2` | [2, 0] | north | out | liquid | row 0, column 2 | 0.65 m | ['naphtha', 'kerosene', 'solvent', 'light_oil'] |
+| `draw_area.side_draw_3` | [2, 0] | north | out | liquid | row 1, column 0 | 1.25 m | ['heavy_oil_fraction', 'lubricant', 'diesel', 'aromatics'] |
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Slab, bund and skirt | carries the tower, holds any spill and drains it, and encloses the sump and the reboiler legs | concrete slab 5.6 x 5.6 x 0.5 m with a 0.15 m kerbed bund on the south and east edges and a 0.6 m grated sump at the south-east corner; on it a welded steel skirt 2.5 m diameter x 1.4 m of 16 mm plate, base ring on twelve anchor chairs, a 0.8 x 1.4 m bolted access door facing south-west, two 0.3 m vent slots and a lagged band at the top | concrete, iron, Lagging | slab over the whole footprint less a 0.2 m margin, 0 to 0.5 m; skirt centred, 0.5 to 1.9 m |
@@ -133,6 +154,18 @@ column · G3 · TL5 · chemistry · module · footprint 3×3, up to 15.4 m
 |---|---|---|---|---|---|---|
 | `heat_in` | [0, 1] | west | in | heat | 1.05 m | ['heat'] |
 | `vapour_out` | [2, 1] | east | out | gas | 0.45 m | ['fuel_gas', 'coal_gas', 'olefins'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `feed_area.feed` | [1, 2] | south | in | liquid | row 0, column 0 | 0.65 m | ['crude_oil', 'tar', 'diesel', 'naphtha'] |
+| `feed_area.coolant` | [1, 2] | south | in | liquid | row 0, column 1 | 0.65 m | ['water'] |
+| `draw_area.bottom` | [2, 0] | north | out | liquid | row 0, column 0 | 0.65 m | ['heavy_oil_fraction', 'vacuum_residue', 'tar'] |
+| `draw_area.side_draw_1` | [2, 0] | north | out | liquid | row 0, column 1 | 0.65 m | ['diesel', 'kerosene', 'light_oil', 'aromatics'] |
+| `draw_area.side_draw_2` | [2, 0] | north | out | liquid | row 0, column 2 | 0.65 m | ['naphtha', 'kerosene', 'solvent', 'light_oil'] |
+| `draw_area.side_draw_3` | [2, 0] | north | out | liquid | row 1, column 0 | 1.25 m | ['heavy_oil_fraction', 'lubricant', 'diesel', 'aromatics'] |
+| `draw_area.side_draw_4` | [2, 0] | north | out | liquid | row 1, column 1 | 1.25 m | ['naphtha', 'solvent', 'methanol', 'ethanol'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -359,6 +392,8 @@ contactor · G1 · TL2 · chemistry · module · footprint 3×3, up to 7.0 m
 | `media_in` | [1, 2] | south | in | liquid | 0.65 m | ['water', 'aromatics', 'solvent'] |
 | `spent_out` | [0, 0] | north | out | liquid | 0.65 m | ['ammonia_liquor', 'black_water', 'sour_water'] |
 
+**Slot form.** A 2.4 m section holding one coke-packed bed: a plain riveted shell with an oak-framed media hatch 0.6 m square on the south face through which the coke charge is shovelled, a ring of eight small wash-water tappings around the collar just under the top flange, and a liquor sight box with a brass frame beside the manway. It is the only slot section that shows timber, and the only one whose media is meant to be dug out and replaced. The slot form loses the reaction spray head, the liquor sump and both gas bends; the chassis supplies all three - wash liquor comes down from the section above or from the chassis reflux, the liquor falls to the chassis skirt sump, and the gas path is the tower itself - so a slotted Contactor is the same grade as the stand-alone one and only looks simpler.
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Slab and liquor sump | carries the tower and holds the liquor the tower drains into | concrete slab 5.6 x 5.6 x 0.3 m with a brick-lined sump 1.2 x 1.2 x 0.8 m sunk into it at the north-west corner, a cast grating over the sump and a brick kerb round the tower base | concrete, brick, iron | slab over the whole footprint less a 0.2 m margin, 0 to 0.3 m; sump sunk below it at the north-west, -0.5 to 0.3 m |
@@ -412,6 +447,8 @@ contactor · G2 · TL3 · chemistry · module · footprint 3×3, up to 8.6 m
 | `gas_out` | [2, 1] | east | out | gas | 0.45 m | ['coal_gas', 'fuel_gas', 'air_gas'] |
 | `media_in` | [1, 2] | south | in | liquid | 0.65 m | ['water', 'aromatics', 'solvent', 'amine'] |
 | `spent_out` | [0, 0] | north | out | liquid | 0.65 m | ['ammonia_liquor', 'sour_water', 'oil_waste', 'aromatics'] |
+
+**Slot form.** A 2.4 m section holding one ring bed: a riveted shell with a bolted media hatch 0.5 m square on the south face for charging rings, a cast distributor hand-hole with a small glass at the top collar, and a pair of gauge-glass bosses on the south-west showing the liquor running off the support plate. The slot form loses the circulating pump, the liquor tank and both gas bends, and the chassis supplies all three: the chassis reflux and pumparound circulate the liquor, the chassis skirt sump holds it, and the tower itself is the gas path. The section is therefore the same grade slotted as it is standing alone - it is the same bed doing the same work on services it no longer has to carry.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -467,6 +504,8 @@ contactor · G3 · TL4 · chemistry · module · footprint 3×3, up to 10.4 m
 | `media_in` | [1, 2] | south | in | liquid | 0.65 m | ['amine', 'water', 'alkali', 'solvent'] |
 | `spent_out` | [0, 0] | north | out | liquid | 0.65 m | ['sour_water', 'ammonia_liquor', 'oil_waste', 'acid'] |
 | `heat_in` | [1, 0] | north | in | heat | 1.05 m | ['heat'] |
+
+**Slot form.** A 2.4 m section holding eight trayed decks: a clad shell with a vertical row of eight shallow bands, a davit manway on the north-west, twin lean and rich nozzles on the east collar joined by a short jacketed cross-over so the section reads as a loop rather than a single pass, and a red-banded sight glass at the sump. A slotted G3 shows the absorber only, and loses the regenerator, the reboiler, both pump skids and the lean-rich exchanger; the chassis supplies the circulation, the sump and the heat, because the Column's own reboiler and pumparound are the same services under other names. The section is the same grade in a slot as it is standing alone - what it cannot do in a slot is regenerate, because regeneration needs a second vessel and a slot holds one.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -525,6 +564,8 @@ contactor · G4 · TL5 · chemistry · module · footprint 3×3, up to 11.8 m
 | `spent_out` | [0, 0] | north | out | liquid | 0.65 m | ['sour_water', 'sulfur', 'oil_waste', 'acid'] |
 | `heat_in` | [1, 0] | north | in | heat | 1.05 m | ['heat'] |
 
+**Slot form.** A 2.4 m section holding one catalyst bed: a clad shell with a single 0.2 m glass bed port and teal ring on the south-west, a top-loading catalyst hatch set into the upper flange ring rather than a head, a quench ring boss with its valve on the south face, and a bolted, capped unloading nozzle at the bottom collar with a red band. It is the only slot section whose contents are capital, so it shows a charge plate stamped with the catalyst type beside the port. The slot form loses the fired preheater, the feed-effluent exchanger and the knock-out drum; the chassis supplies all three - the Column's reboiler holds the bed temperature, its feed-bottoms exchanger does the recovery, and its overhead condenser and reflux drum do the knocking out - so a slotted converter is the same grade as the stand-alone one.
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Slab, bund and skirt | carries the converter, contains spill and encloses the outlet header | concrete slab 5.6 x 5.6 x 0.6 m with a 0.2 m kerbed bund and a grated sump at the south-east; a welded stainless-clad skirt 1.7 m diameter x 1.8 m with a 0.8 x 1.4 m hinged door facing south-west, a teal strip over the door head and four vent slots | concrete, stainless, led_teal | slab over the whole footprint less a 0.2 m margin, 0 to 0.6 m; skirt in the north-east quadrant, 0.6 to 2.4 m |
@@ -579,6 +620,8 @@ gas_reactor · G1 · TL3 · chemistry · module · footprint 3×3, up to 7.2 m
 | `heat_in` | [0, 1] | west | in | heat | 1.05 m | ['heat'] |
 | `product_out` | [2, 1] | east | out | gas | 0.45 m | ['olefins', 'hydrogen', 'fuel_gas', 'carbon_dioxide'] |
 | `liquid_out` | [2, 2] | south | out | liquid | 0.65 m | ['acid', 'sour_water', 'ethanol', 'methanol'] |
+
+**Slot form.** A 2.4 m section holding one fixed bed: a riveted shell with a bolted 0.4 m charging nozzle set into the upper flange ring, a raking hand-hole with a cast cover at the bed face on the south, a pair of brass thermocouple heads above and below the bed on the south-west, and a cast grid rim visible through the manway. The slot form loses the preheat box, the interchanger and the knock-out pot; the chassis supplies all three - the Column's reboiler holds the bed temperature, its feed-bottoms exchanger does the recovery and its overhead condenser knocks the liquid out - so a slotted bed is the same grade as the stand-alone converter and simply stops carrying services it no longer needs.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -635,6 +678,8 @@ gas_reactor · G2 · TL4 · chemistry · module · footprint 3×3, up to 10.4 m
 | `exhaust_out` | [2, 0] | north | out | exhaust | 3.2 m | ['new:flue_gas', 'carbon_dioxide'] |
 | `product_out` | [2, 1] | east | out | gas | 0.45 m | ['olefins', 'naphtha', 'fuel_gas', 'hydrogen'] |
 | `liquid_out` | [2, 2] | south | out | liquid | 0.65 m | ['heavy_oil_fraction', 'oil_waste', 'diesel', 'sour_water'] |
+
+**Slot form.** A 2.4 m section holding a fluidised dense bed: a clad shell with a refractory-lined bubble-nozzle floor visible through a bolted floor hand-hole on the south, a pair of cyclone dipleg bulges standing proud of the upper collar, a yellow-guarded slide-valve stub on the east collar where the standpipe would leave, and a red-banded bed level bridle beside the manway. The slot form loses the preheat box, the blower and the knock-out drum, and the chassis supplies all three; it is the same grade in a slot as it is standing alone. What it cannot do in a slot is regenerate, because the regenerator is a second vessel and a slot holds one, so the section reads as the reactor half only.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -695,6 +740,8 @@ gas_reactor · G3 · TL4 · chemistry · module · footprint 3×3, up to 11.6 m
 | `product_out` | [2, 1] | east | out | gas | 0.45 m | ['ammonia', 'methanol', 'hydrogen', 'fuel_gas'] |
 | `liquid_out` | [2, 2] | south | out | liquid | 0.65 m | ['ammonia', 'methanol', 'sour_water', 'oil_waste'] |
 
+**Slot form.** A 2.4 m section holding a pressure basket: a short forged course between two heavy stud-ringed flange rings with a red band at the top ring, noticeably thicker in the wall than any other section, with a lens-ring instrument boss on the south, a spiral annulus line of four turns round the outside, and a yellow-banded lifting lug pair on the top ring. The slot form loses the make-up compressor, the start-up heater, the let-down set and the separator; the chassis supplies them - the Column's own feed pump and reboiler stand in for the first two, and the tower's overhead train does the separating - so the section is the same grade in a slot as it is standing alone. It has no manway, because the basket comes out through the chassis head, which makes it the only slot section a player cannot open in place.
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Foundation block and slab | carries a vessel that weighs more than everything else on the pad put together | concrete slab 5.6 x 5.6 x 0.6 m with a 2.0 x 2.0 x 1.2 m raised block under the converter, eight cast-in anchor bolts, a 0.2 m kerbed bund at the south and east, and a grated sump | concrete, iron | slab over the whole footprint less a 0.2 m margin, 0 to 0.6 m; block centre-east, 0.6 to 1.8 m |
@@ -747,6 +794,19 @@ liquid_reactor · G1 · TL5 · chemistry · module · footprint 3×3, up to 13.4
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
 | `heat_in` | [0, 1] | west | in | heat | 1.05 m | ['heat'] |
+
+**Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
+
+| Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
+|---|---|---|---|---|---|---|---|
+| `feed_area.oil_feed` | [1, 0] | north | in | liquid | row 0, column 0 | 0.65 m | ['heavy_oil_fraction', 'vacuum_residue', 'diesel', 'kerosene'] |
+| `feed_area.process_gas` | [1, 0] | north | in | gas | row 0, column 1 | 0.65 m | ['fuel_gas', 'coal_gas', 'olefins'] |
+| `feed_area.hydrogen_makeup` | [1, 0] | north | in | gas | row 0, column 2 | 0.65 m | ['hydrogen'] |
+| `product_area.distillate` | [1, 2] | south | out | liquid | row 0, column 0 | 0.65 m | ['diesel', 'kerosene', 'naphtha'] |
+| `product_area.sour_water` | [1, 2] | south | out | liquid | row 0, column 1 | 0.65 m | ['sour_water'] |
+| `product_area.purge_gas` | [1, 2] | south | out | gas | row 0, column 2 | 0.65 m | ['fuel_gas', 'hydrogen', 'carbon_dioxide'] |
+
+**Slot form.** A 2.4 m section holding one hydroprocessing bed: a clad shell with a single raised bed band, a quench nozzle ring with its positioner valve standing out on the south collar, a teal-lit differential head beside it with a red runaway band, a top-loading catalyst hatch in the upper flange ring and a capped, red-banded unloading nozzle at the bottom collar. The slot form loses the recycle compressor, the fired preheater, the exchange train and both separators, and the chassis supplies every one of them: the Column's reboiler holds the bed temperature, its feed-bottoms exchanger does the recovery, and its overhead condenser and reflux drum are the separation. The section is the same grade slotted as it is standing alone; what a slot cannot give it is the recycle loop, so a slotted bed runs once-through on the hydrogen the chassis feeds it.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|

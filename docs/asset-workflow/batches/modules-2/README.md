@@ -19,7 +19,7 @@ capital goods it plainly contains. The briefs are the input of the build flow; n
 
 `tools/component_briefs.py validate` checks every brief: all fields present, ports on an edge tile of the footprint at
 a height the class allows, goods that exist, no electricity ports, materials that exist and are allowed at the
-technology level, the level's required accent, paint present from TL3, at least five components, every port traced in
+technology level, the level's required accent, paint present from TL3, two to ten components (up to fifteen only by the documented exception), every port traced in
 a path, technology level never falling along a ladder, two or more differences from the rung below, and none of the
 things the owner has ruled out (fire equipment, roofs on modules, computers).
 
@@ -37,11 +37,13 @@ unlock through their industry's room. Not covered, on purpose:
 
 ## How a build flow uses a brief
 
+Use `python3 tools/component_briefs.py packet ID > /tmp/ID-packet.json` to give a worker one authoritative scoped JSON brief. Read [shared contracts](../../shared-contracts.md) before building: banks remain banks; attachments and slot sections need mount/socket contracts; named moving groups alone are only articulated geometry. Strict defaults, runtime measurements and source/usage evidence apply to this batch.
+
 One agent per group file, in its own worktree; the coordinator alone edits shared files. **A writing agent saves its
 file after the first two or three modules and extends it as it goes**: nine agents were lost to a session limit on
 2026-09-18 having read everything and written nothing.
 
-1. **Contract.** From `footprint`, `height_max`, `ports`, `ladder`, `grade`, `tech_level`, `industry` write the rung
+1. **Contract.** From `footprint`, `height_max`, `ports`, `port_areas`, `kind`, `slot_form`, `ladder`, `grade`, `tech_level`, `industry` write the rung
    into `tools/candidates/<family>.json` and register it in `data/catalog/ladders.json`; `capital_components` goes into
    the spec's `components` list, which seeds the provisional cost. `tools/validate_specs.py` must pass before Blender
    starts. A `contract_delta` in the brief becomes the ladder's `contract_delta` with its reason.

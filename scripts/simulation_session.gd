@@ -142,6 +142,12 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			if not cart.is_empty(): ok=_world.Carts.order(_world,cart,DataSchema.vector2i_value(a.get("tile")),a.get("site")==true)
 		"ventilation_engine":
 			ok=_world.Industry.install_engine(_world,b,a.get("install",true)==true)
+		"heat_link":
+			var Recovery=load("res://scripts/heat_recovery.gd")
+			var result:Dictionary={"ok":false,"message":"Not a Process Heat Recovery module"}
+			if b!=null and Recovery.is_recovery(b):
+				result=Recovery.connect_source(_world,b,int(a.get("source",-1))) if a.get("connect",true)==true else Recovery.disconnect_source(_world,b,int(a.get("source",-1)))
+			ok=result.ok; message=result.message
 		"connect_furnaces":
 			if b!=null: ok=_world.frontier.connect_furnaces(_world,b,int(a.get("source",-1)),int(a.get("destination",-1)))
 		"cheat":

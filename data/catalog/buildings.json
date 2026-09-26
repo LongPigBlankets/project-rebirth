@@ -377,7 +377,8 @@
     "color": "8a5a3e",
     "module": true,
     "worker_slots": 0,
-    "allowed_recipes": [],
+    "allowed_recipes": ["burn_coal_g1", "burn_charcoal_g1", "burn_coke_g1", "burn_coal_gas_g1"],
+    "storage_capacity": 12,
     "construction_cost": {"brick": 20, "iron": 5},
     "construction_hours": 48,
     "research": "basic_furnace",
@@ -400,7 +401,8 @@
     "color": "6e7b8c",
     "module": true,
     "worker_slots": 0,
-    "allowed_recipes": [],
+    "allowed_recipes": ["burn_coal_g2", "burn_charcoal_g2", "burn_coke_g2", "burn_coal_gas_g2"],
+    "storage_capacity": 12,
     "construction_cost": {"brick": 15, "iron": 15, "parts": 5},
     "construction_hours": 48,
     "research": "steelmaking",
@@ -424,7 +426,8 @@
     "color": "67788b",
     "module": true,
     "worker_slots": 0,
-    "allowed_recipes": [],
+    "allowed_recipes": ["burn_coal_g3", "burn_charcoal_g3", "burn_coke_g3", "burn_coal_gas_g3"],
+    "storage_capacity": 12,
     "construction_cost": {"brick": 15, "iron": 20, "parts": 10},
     "construction_hours": 48,
     "research": "steelmaking",
@@ -1481,6 +1484,423 @@
     "description": "Grey metal coolant tank with a hand-operated valve and two small pipes in a north-facing coolant dock. Connect to the Condenser's coolant inlet. The liquid is not fixed to water; coolant storage and consumption are not configured yet. This building doesn't need workers. Provisional cost: 10 Iron.",
     "ports": [
       {"id": "coolant_out", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "liquid", "height": 0.65}
+    ]
+  },
+  {
+    "id": "process_heat_recovery",
+    "ladder": "process_heat_recovery",
+    "grade": 1,
+    "tech_level": 2,
+    "industry": "metallurgy",
+    "name": "Process Heat Recovery G1 · Buried-header heat connector",
+    "footprint": [
+      3,
+      3
+    ],
+    "asset": "res://assets/buildings/process_heat_recovery/process_heat_recovery.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 7.4,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "gameplay": {"heat_relay_per_8h": 6, "heat_buffer": 12},
+    "allowed_recipes": [],
+    "construction_cost": {
+      "steel": 10,
+      "brick": 5,
+      "concrete": 5,
+      "iron": 5,
+      "moving_parts": 5,
+      "parts": 5
+    },
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "unlock": {
+      "room": "metallurgy_room",
+      "room_grade": 1,
+      "knowledge": {
+        "metallurgy": 20
+      },
+      "practice": {
+        "industry": "metallurgy",
+        "prefer_ladder": "process_heat_recovery"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Process Heat Recovery G1: brick plenum, rake of buried-pipe branches, three brick heat channels. Placeable prototype: processing is not configured yet. Provisional cost: 10 Steel, 5 Brick, 5 Concrete, 5 Iron, 5 Moving Parts, 5 Parts.",
+    "kind": "module",
+    "motion": "animated",
+    "moving_groups": [
+      "OutletDampers",
+      "BleederCap"
+    ],
+    "animation": {
+      "driver": "power_phase",
+      "keys": [
+        {
+          "phase": 0.0,
+          "groups": {
+            "BleederCap": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.5,
+          "groups": {
+            "BleederCap": {
+              "rot_deg": [
+                -6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 1.0,
+          "groups": {
+            "BleederCap": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ],
+      "states": {
+        "active": {
+          "OutletDampers": {
+            "pos": [
+              0,
+              1.26,
+              0
+            ]
+          }
+        },
+        "idle": {
+          "OutletDampers": {
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          },
+          "BleederCap": {
+            "rot_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "blocked": {
+          "OutletDampers": {
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          },
+          "BleederCap": {
+            "rot_deg": [
+              -35,
+              0,
+              0
+            ]
+          }
+        },
+        "disabled": {
+          "OutletDampers": {
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          },
+          "BleederCap": {
+            "rot_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "construction": {
+          "OutletDampers": {
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          },
+          "BleederCap": {
+            "rot_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "clearance_waiver": "The damper plates run in slots through the brick vault crowns and between their guides, and the bleeder cap turns on a hinge pin seated in its brackets: both touch static geometry by design. All-LOD bounds are swept in every state."
+    },
+    "switch_parts": {
+      "selector": "edge_manifold",
+      "reason": "Each buried run the player connects in the module's own interface enables one collar slot; the game shows the tines, manifold runs and hub piece for exactly those slots (owner, 2026-09-23: not all pipes are in use until connected)",
+      "slots": {
+        "west": [
+          "W1",
+          "W2",
+          "W3"
+        ],
+        "east": [
+          "E1",
+          "E2",
+          "E3"
+        ]
+      },
+      "default": [],
+      "preview": [
+        "W1",
+        "E1",
+        "W2",
+        "E2"
+      ]
+    },
+    "metrics": "res://art_source/process_heat_recovery/process_heat_recovery_metrics.json",
+    "placeable": true,
+    "ports": [
+      {"id": "heat_w", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": ["heat"]},
+      {"id": "heat_s", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": ["heat"]},
+      {"id": "heat_e", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": ["heat"]}
+    ]
+  },
+  {
+    "id": "process_heat_recovery_g2",
+    "ladder": "process_heat_recovery",
+    "grade": 2,
+    "tech_level": 3,
+    "industry": "metallurgy",
+    "name": "Process Heat Recovery G2 · Induced-draught heat main",
+    "footprint": [
+      3,
+      3
+    ],
+    "asset": "res://assets/buildings/process_heat_recovery/process_heat_recovery_g2.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 9.2,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "wire": 5,
+      "steel": 10,
+      "brick": 5,
+      "concrete": 5,
+      "iron": 5,
+      "moving_parts": 5,
+      "iron_parts": 5
+    },
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "unlock": {
+      "room": "metallurgy_room",
+      "room_grade": 2,
+      "knowledge": {
+        "metallurgy": 60
+      },
+      "practice": {
+        "industry": "metallurgy",
+        "prefer_ladder": "process_heat_recovery"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Process Heat Recovery G2: induced-draught fan, steel chamber, lagged rake, motorised gates, guyed steel stack. Placeable prototype: processing is not configured yet. Provisional cost: 5 Wire, 10 Steel, 5 Brick, 5 Concrete, 5 Iron, 5 Moving Parts, 5 Iron Parts.",
+    "kind": "module",
+    "motion": "animated",
+    "moving_groups": [
+      "FanImpeller",
+      "OutletDampers",
+      "BleederCap"
+    ],
+    "animation": {
+      "driver": "power_phase",
+      "keys": [
+        {
+          "phase": 0.0,
+          "groups": {
+            "BleederCap": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.5,
+          "groups": {
+            "BleederCap": {
+              "rot_deg": [
+                -4,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 1.0,
+          "groups": {
+            "BleederCap": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ],
+      "loops": [
+        {
+          "group": "FanImpeller",
+          "rotation_deg": [
+            360,
+            0,
+            0
+          ]
+        }
+      ],
+      "states": {
+        "active": {
+          "OutletDampers": {
+            "pos": [
+              0,
+              1.15,
+              0
+            ]
+          }
+        },
+        "idle": {
+          "OutletDampers": {
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          },
+          "BleederCap": {
+            "rot_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "blocked": {
+          "OutletDampers": {
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          },
+          "BleederCap": {
+            "rot_deg": [
+              -25,
+              0,
+              0
+            ]
+          }
+        },
+        "disabled": {
+          "OutletDampers": {
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          },
+          "BleederCap": {
+            "rot_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "construction": {
+          "OutletDampers": {
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          },
+          "BleederCap": {
+            "rot_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "clearance_waiver": "The damper gates run in slots through the duct tops and between their guides, the fan's coupling turns on its shaft inside the guard between the bearing and the motor, and the bleeder flap turns on a hinge pin seated in its brackets: all touch static geometry by design. All-LOD bounds are swept in every state."
+    },
+    "switch_parts": {
+      "selector": "edge_manifold",
+      "reason": "Each buried run the player connects in the module's own interface enables one collar slot; the game shows the tines, manifold runs and hub piece for exactly those slots (owner, 2026-09-23: not all pipes are in use until connected)",
+      "slots": {
+        "west": [
+          "W1",
+          "W2",
+          "W3"
+        ],
+        "east": [
+          "E1",
+          "E2",
+          "E3"
+        ]
+      },
+      "default": [],
+      "preview": [
+        "W1",
+        "E1",
+        "W2",
+        "E2"
+      ]
+    },
+    "gameplay": {
+      "heat_relay_per_8h": 12,
+      "heat_buffer": 24
+    },
+    "metrics": "res://art_source/process_heat_recovery/process_heat_recovery_g2_metrics.json",
+    "placeable": true,
+    "ports": [
+      {"id": "heat_w", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": ["heat"]},
+      {"id": "heat_s", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": ["heat"]},
+      {"id": "heat_e", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": ["heat"]}
     ]
   }
 ]

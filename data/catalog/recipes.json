@@ -2024,5 +2024,305 @@
     "remembered": true,
     "research": "steelmaking",
     "labour": []
+  },
+  {
+    "id": "burn_coal_g1",
+    "name": "Heat \u00b7 Coal",
+    "building_type": "burner_g1",
+    "consumes": [
+      {
+        "good": "coal",
+        "qty": 1.0,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 1,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "basic_furnace",
+    "module_process": "burn"
+  },
+  {
+    "id": "burn_charcoal_g1",
+    "name": "Heat \u00b7 Charcoal",
+    "building_type": "burner_g1",
+    "consumes": [
+      {
+        "good": "charcoal",
+        "qty": 1.0,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 1,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "basic_furnace",
+    "module_process": "burn"
+  },
+  {
+    "id": "burn_coal_g2",
+    "name": "Heat \u00b7 Coal",
+    "building_type": "burner_g2",
+    "consumes": [
+      {
+        "good": "coal",
+        "qty": 1.5,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 2,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "steelmaking",
+    "module_process": "burn"
+  },
+  {
+    "id": "burn_charcoal_g2",
+    "name": "Heat \u00b7 Charcoal",
+    "building_type": "burner_g2",
+    "consumes": [
+      {
+        "good": "charcoal",
+        "qty": 1.5,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 2,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "steelmaking",
+    "module_process": "burn"
+  },
+  {
+    "id": "burn_coal_g3",
+    "name": "Heat \u00b7 Coal",
+    "building_type": "burner_g3",
+    "consumes": [
+      {
+        "good": "coal",
+        "qty": 2.25,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 4,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "steelmaking",
+    "module_process": "burn"
+  },
+  {
+    "id": "burn_charcoal_g3",
+    "name": "Heat \u00b7 Charcoal",
+    "building_type": "burner_g3",
+    "consumes": [
+      {
+        "good": "charcoal",
+        "qty": 2.25,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 4,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "steelmaking",
+    "module_process": "burn"
+  },
+  {
+    "id": "burn_coke_g1",
+    "name": "Heat \u00b7 Coke (incl. Petroleum Needle Coke)",
+    "building_type": "burner_g1",
+    "consumes": [
+      {
+        "good": "coke",
+        "qty": 1.0,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 1,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "basic_furnace",
+    "module_process": "burn"
+  },
+  {
+    "id": "burn_coal_gas_g1",
+    "name": "Heat \u00b7 Coal Gas",
+    "building_type": "burner_g1",
+    "consumes": [
+      {
+        "good": "coal_gas",
+        "qty": 1.0,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 1,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "basic_furnace",
+    "module_process": "burn"
+  },
+  {
+    "id": "burn_coke_g2",
+    "name": "Heat \u00b7 Coke (incl. Petroleum Needle Coke)",
+    "building_type": "burner_g2",
+    "consumes": [
+      {
+        "good": "coke",
+        "qty": 1.5,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 2,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "steelmaking",
+    "module_process": "burn"
+  },
+  {
+    "id": "burn_coal_gas_g2",
+    "name": "Heat \u00b7 Coal Gas",
+    "building_type": "burner_g2",
+    "consumes": [
+      {
+        "good": "coal_gas",
+        "qty": 1.5,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 2,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "steelmaking",
+    "module_process": "burn"
+  },
+  {
+    "id": "burn_coke_g3",
+    "name": "Heat \u00b7 Coke (incl. Petroleum Needle Coke)",
+    "building_type": "burner_g3",
+    "consumes": [
+      {
+        "good": "coke",
+        "qty": 2.25,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 4,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "steelmaking",
+    "module_process": "burn"
+  },
+  {
+    "id": "burn_coal_gas_g3",
+    "name": "Heat \u00b7 Coal Gas",
+    "building_type": "burner_g3",
+    "consumes": [
+      {
+        "good": "coal_gas",
+        "qty": 2.25,
+        "min_grade": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "heat",
+        "qty": 4,
+        "grade": 1
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "metallurgy",
+    "labour": [],
+    "labour_profile": {},
+    "research": "steelmaking",
+    "module_process": "burn"
   }
 ]

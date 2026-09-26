@@ -166,3 +166,16 @@ the heat port.
 A `pipe` area carries liquids and gases as written, no pair is forbidden, and no class is split out. Briefs that
 flagged this in `open_questions` should drop the question.
 
+## 14. Process Heat Recovery G1: weathered iron, and only the runs the player connected
+
+**Rulings of 2026-09-23**, from the review of the first Blender builds.
+
+- **At TL1-2 / G1 the inlet pipework is weathered iron, not heat orange.** This narrows section 1 for this rung: the
+  orange stays on the heat port bands and in the map mode's buried runs. Later rungs are decided with their briefs.
+- **The inlet is configurable.** Not every pipe is in use until the player connects a run through the module's
+  interface, so the model carries every piece as a switch part (`docs/asset-workflow/shared-contracts.md`) and shows
+  the tines, manifold runs and hub for exactly the connected slots, in any of the 64 combinations of six.
+- **The manifold is a rake's bar**: tines rise from collars at the very edge and curve in to a manifold only a bit
+  larger than they are, lower and nearer the plenum, which ends in the outermost connected tines and never in a dead
+  end.
+

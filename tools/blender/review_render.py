@@ -32,12 +32,15 @@ p.add_argument('--out', required=True)
 p.add_argument('--label')
 p.add_argument('--views', default='sw,ne,top,south,east')
 p.add_argument('--water', type=float)
+p.add_argument('--ortho-scale', type=float, help='Fixed square-frame metres for an iso ladder row')
+p.add_argument('--target', help='Fixed Blender XYZ camera target, comma-separated')
 p.add_argument('--show-ports', action='store_true')
 p.add_argument('--res', default='1400x1000')
 p.add_argument('--coverage', action='store_true')
 p.add_argument('--spec', help='candidate id for the coverage ranges; default is the first GLB name')
 p.add_argument('--metrics', help='metrics JSON to receive the coverage block; default <glb folder>/<id>_metrics.json')
 p.add_argument('--project', default=str(Path(__file__).resolve().parent.parent.parent))
+p.add_argument('--switch', help='switch_parts state to show: comma-separated enabled slots, "none", or "preview" (the default: the spec\'s preview state)')
 args = p.parse_args(sys.argv[sys.argv.index('--') + 1:])
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -45,6 +48,19 @@ label = args.label or Path(args.glb[0]).stem
 sys.path.insert(0, str(Path(args.project, 'tools/blender')))
 import tokens as token_module  # noqa: E402
 TOKENS = token_module.load(args.project)
+sys.path.insert(0, str(Path(args.project, 'tools')))
+import asset_contract  # noqa: E402
+
+
+def hidden_switch_parts(candidate_id):
+    """Switch parts (optional pieces shown by state) that the chosen state hides; a model carries them all."""
+    for path in sorted(Path(args.project, 'tools/candidates').glob('*.json')):
+        for entry in json.loads(path.read_text())['candidates']:
+            if entry['id'] == candidate_id and entry.get('switch_parts'):
+                state = args.switch or 'preview'
+                enabled = entry['switch_parts'].get('preview', []) if state == 'preview' else [] if state == 'none' else state.split(',')
+                return set(asset_contract.switch_groups(entry)) - set(asset_contract.switch_visible(entry, enabled))
+    return set()
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -57,8 +73,12 @@ for path in args.glb:
     bpy.ops.import_scene.gltf(filepath=path)
     added = [ob for ob in bpy.data.objects if ob not in before]
     roots = [ob for ob in added if ob.parent is None]
+    hidden = hidden_switch_parts(Path(path).stem)
     for ob in added:
         if ob.type == 'MESH' and (ob.name.endswith('_medium') or ob.name.endswith('_far') or '_medium.' in ob.name or '_far.' in ob.name):
+            ob.hide_render = True
+            ob.hide_viewport = True
+        if ob.type == 'MESH' and ob.parent is not None and ob.parent.name.split('.')[0] in hidden:
             ob.hide_render = True
             ob.hide_viewport = True
     bpy.context.view_layer.update()
@@ -85,7 +105,7 @@ for m in bpy.data.materials:
         colour = m.node_tree.nodes.new('ShaderNodeVertexColor')
         m.node_tree.links.new(colour.outputs['Color'], m.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
 
-center = (lo + hi) / 2
+center = Vector(tuple(map(float,args.target.split(',')))) if args.target else (lo + hi) / 2
 size = hi - lo
 radius = max(size.length / 2, 1.0)
 
@@ -143,7 +163,13 @@ aspect = width / height
 THREE_QUARTER = {'sw': (-1, -1), 'se': (1, -1), 'ne': (1, 1), 'nw': (-1, 1)}
 ORTHO = {'south': Vector((0, -1, 0)), 'north': Vector((0, 1, 0)), 'east': Vector((1, 0, 0)), 'west': Vector((-1, 0, 0)), 'top': Vector((0, 0, 1))}
 for view in [v for v in args.views.split(',') if v and v != 'none']:
-    if view in THREE_QUARTER:
+    if view == 'iso':
+        if not args.ortho_scale or args.ortho_scale <= 0: raise SystemExit('iso requires positive --ortho-scale')
+        direction = Vector((-1,-1,1)).normalized()
+        camera.data.type = 'ORTHO'
+        camera.data.ortho_scale = args.ortho_scale
+        camera.location = center + direction * (radius * 4 + args.ortho_scale * 2 + 10)
+    elif view in THREE_QUARTER:
         dx, dy = THREE_QUARTER[view]
         direction = Vector((dx, dy, 1.05)).normalized()
         camera.data.type = 'PERSP'
@@ -166,7 +192,7 @@ for view in [v for v in args.views.split(',') if v and v != 'none']:
     camera.rotation_euler = (center - camera.location).to_track_quat('-Z', 'Y').to_euler()
     if view == 'top':
         camera.rotation_euler = (0, 0, 0)
-    camera.data.clip_end = distance * 4 if view in THREE_QUARTER else radius * 12 + 40
+    camera.data.clip_end = distance * 4 if view in THREE_QUARTER else radius * 12 + (args.ortho_scale or 0) * 4 + 40
     scene.render.filepath = str(out / f'{label}-{view}.png')
     bpy.ops.render.render(write_still=True)
     print('REVIEW_RENDER', scene.render.filepath)
@@ -334,7 +360,7 @@ def coverage():
         red_cap = overrides.get('signal_red_max', rules['signal_red_max_pressure_vessel'] if spec.get('pressure_vessel') else rules['signal_red_max'])
         if summary['signal_red'] > red_cap:
             problems.append('signal red covers %.1f %%, above the %.0f %% cap' % (summary['signal_red'] * 100, red_cap * 100))
-        visible_ports = [port for port in spec['ports'] if TOKENS.ports[port['transport_class']]['fitting'] != 'none_inboard_box']
+        visible_ports = [port for port in token_module.asset_contract.ports(spec,TOKENS.data) if TOKENS.ports[port['transport_class']]['fitting'] != 'none_inboard_box']
         # Expected band share from the fittings themselves; a model fails when less than half of it shows.
         metrics_file = Path(args.metrics) if args.metrics else first.with_name(candidate + '_metrics.json')
         fitted = json.loads(metrics_file.read_text()).get('port_fittings', {}) if metrics_file.is_file() else {}

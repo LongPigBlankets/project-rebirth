@@ -1,13 +1,16 @@
 extends RefCounted
 ## Value-only industrial network. Geometry is rebuilt only when placement changes.
+const Contract=preload("res://scripts/asset_contract.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const DIRECTIONS={"north":Vector2i.UP,"east":Vector2i.RIGHT,"south":Vector2i.DOWN,"west":Vector2i.LEFT}
 var dirty:=true
 var links: Dictionary={}
 var flowing_water:Dictionary={} # Rebuilt with topology, not every simulation minute.
 static func is_module(b) -> bool: return b!=null and Definitions.BUILDING_TYPES.get(b.kind,{}).get("module",false)
-static func is_connectable(b) -> bool: return is_module(b) or (b!=null and b.kind in ["furnace","boiler"])
+static func is_connectable(b) -> bool: return b!=null and (is_module(b) or not Contract.ports(Definitions.BUILDING_TYPES.get(b.kind,{})).is_empty())
 static func ports_match(p: Dictionary,q: Dictionary) -> bool:
+	# Banked stubs require an individually routed connection; touching a neighbour cannot join the bank.
+	if p.get("connection_mode")=="routed" or q.get("connection_mode")=="routed": return false
 	if p.get("owner_kind")=="furnace" and q.get("owner_kind")!="rudimentary_ventilation": return false
 	if q.get("owner_kind")=="furnace" and p.get("owner_kind")!="rudimentary_ventilation": return false
 	# Exhaust towers attach exclusively to ventilation, not directly to machines.
@@ -73,9 +76,13 @@ static func ports(b) -> Array:
 	var base_size:Vector2i=DataSchema.vector2i_value(type.footprint)
 	var compact:bool=b.kind=="furnace" and b.furnace_layout==1
 	if compact: base_size=Vector2i(3,3)
-	for p in type.ports:
+	for p in Contract.ports(type):
 		var offset:Vector2i=Vector2i(2,1) if compact else DataSchema.vector2i_value(p.offset)
-		result.append({"id":p.id,"cell":b.tile+rotate(offset,b.quarter_turns,base_size),"direction":rotate(DIRECTIONS[p.direction],b.quarter_turns),"kind":p.kind,"transport":p.transport_class,"height":float(p.height),"owner_kind":b.kind})
+		var endpoint:Dictionary=p.duplicate(true)
+		endpoint.merge({"id":p.id,"cell":b.tile+rotate(offset,b.quarter_turns,base_size),"direction":rotate(DIRECTIONS[p.direction],b.quarter_turns),"kind":p.kind,"transport":p.transport_class,"height":float(p.height),"owner_kind":b.kind},true)
+		var direction:Vector2i=endpoint.direction
+		endpoint["position"]=Definitions.tile_center(endpoint.cell)+Vector3(direction.x,float(p.height),direction.y)+Vector3(-direction.y,0,direction.x)*float(p.get("lateral_m",0))
+		result.append(endpoint)
 	return result
 static func outlet(b, id: String) -> Vector2i:
 	for p in ports(b):
@@ -158,7 +165,7 @@ func tick(world) -> void:
 		b.status="Unavailable" if not world.usable_building(b) else "Waiting for connected production"
 		b.stats.workers_present=workers(world,b).size()
 		if world.usable_building(b) and not staffed(world,b): b.status="This building doesn't need workers" if b.worker_capacity()==0 else "Needs 1 worker present"
-		if b.kind in preload("res://scripts/retort_factory.gd").RETORTS or b.kind in preload("res://scripts/power_factory.gd").PROTOTYPES or preload("res://scripts/module_routes.gd").prototype(b.kind):
+		if (b.kind in preload("res://scripts/retort_factory.gd").RETORTS or b.kind in preload("res://scripts/power_factory.gd").PROTOTYPES or preload("res://scripts/module_routes.gd").prototype(b.kind)) and Definitions.BUILDING_TYPES[b.kind].allowed_recipes.is_empty():
 			if world.usable_building(b): b.status="Processing not configured · %s prototype"%Definitions.BUILDINGS[b.kind].name
 			continue
 		if b.kind in ["condenser", "coolant_valve"]:
@@ -176,8 +183,8 @@ func tick(world) -> void:
 		b.stats.airflow=0.0
 		if not world.usable_building(b) or b.mode!="production": continue
 		var chamber=connected(world,b,"air")
-		if chamber!=null and chamber.kind not in ["process_chamber","furnace"]: chamber=null
-		if chamber==null: b.status="Connect air outlet to Process Chamber or Basic Furnace"; continue
+		if chamber!=null and chamber.kind not in ["process_chamber","furnace"] and not (load("res://scripts/burner_production.gd").is_burner(chamber) and load("res://scripts/burner_production.gd").needs_forced_air(chamber)): chamber=null
+		if chamber==null: b.status="Connect air outlet to Process Chamber, Basic Furnace or a forced-draught Burner"; continue
 		var power:=0.0
 		if DataSchema.number(b.inventory_buffers.get("car_engine"))>=1:
 			power=6.0
@@ -195,6 +202,10 @@ func tick(world) -> void:
 		b.stats.ventilation_airflow=DataSchema.number(vent.stats.get("airflow")) if vent!=null else 0.0
 	for b in world.prioritized_buildings():
 		if b.kind in ["heat_source","carbon_feeder"] and world.usable_building(b) and b.mode=="production": supply(world,b)
+		elif load("res://scripts/burner_production.gd").is_burner(b) and not Definitions.BUILDING_TYPES[b.kind].allowed_recipes.is_empty() and world.usable_building(b) and b.mode=="production": load("res://scripts/burner_production.gd").fire(world,self,b)
+	# Recovery modules relay spare source heat after sources produce and before consumers draw (loaded, not
+	# preloaded: heat_recovery.gd preloads this script).
+	load("res://scripts/heat_recovery.gd").tick(world,self)
 	for b in world.prioritized_buildings():
 		if b.kind=="process_chamber" and world.usable_building(b) and b.mode=="production": smelt(world,b)
 	# Casting and cooling choose the incoming grade automatically, not the inspector selection.
@@ -237,10 +248,13 @@ func supply(world,b) -> void:
 	DebugLog.write("INFO","production_batch",{"building":b.id,"kind":b.kind,"inputs":batch.inputs,"outputs":recipe.produces},world.elapsed)
 func smelt(world,b) -> void:
 	var heat=connected(world,b,"heat","heat_source")
+	# Any heat producer docked on the heat port (a Burner) or a Process Heat Recovery relaying heat supplies it.
+	var docked=connected(world,b,"heat")
+	if heat==null and (load("res://scripts/heat_recovery.gd").is_source(docked) or load("res://scripts/heat_recovery.gd").is_recovery(docked)): heat=docked
 	var carbon=connected(world,b,"carbon","carbon_feeder")
 	var vent=connected(world,b,"air","rudimentary_ventilation")
 	var mould=connected(world,b,"molten","casting_mould")
-	if heat==null: b.status="Connect Heat Source to heat port"; return
+	if heat==null: b.status="Connect Heat Source or Process Heat Recovery to heat port"; return
 	if carbon==null: b.status="Connect Carbon Source to carbon port"; return
 	if vent==null: b.status="Connect Rudimentary Ventilation to air port"; return
 	if mould==null or connected(world,mould,"casting","cooling")==null: b.status="Connect Casting Mould and Cooling"; return

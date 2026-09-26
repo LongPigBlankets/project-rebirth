@@ -32,6 +32,17 @@ def _find_spec(kind):
             if entry['id']==kind: return family,entry
     raise SystemExit('No candidate spec in tools/candidates for --kind '+kind)
 FAMILY,SPEC=_find_spec(a.kind)
+sys.path.insert(0,str(Path(project,'tools')))
+import asset_contract
+sys.path.insert(0,str(Path(project,'tools/blender')))
+import contract_checks
+SOURCE_SPEC=SPEC
+import asset_motion
+_contract_errors=asset_contract.port_problems(SPEC,json.loads(Path(project,'data/catalog/style_tokens.json').read_text()))+asset_contract.contract_problems(SPEC,FAMILY)+asset_motion.problems(SPEC)
+assert not _contract_errors,'; '.join(_contract_errors)
+SPEC=dict(SPEC, ports=asset_contract.ports(SPEC, json.loads(Path(project,'data/catalog/style_tokens.json').read_text())))
+ACCEPTANCE=asset_contract.acceptance(SOURCE_SPEC,FAMILY)
+SWITCH_GROUPS=asset_contract.switch_groups(SOURCE_SPEC)   # optional pieces shown by state (switch_parts)
 FACTORY=FAMILY['factory']
 HALF_X=SPEC['footprint'][0]*TILE/2
 HALF_Z=SPEC['footprint'][1]*TILE/2
@@ -102,6 +113,13 @@ AXES={'x':Vector((1,0,0)),'y':Vector((0,1,0)),'z':Vector((0,0,1))}
 def lod_pick(b,near,medium,far):
     return {'near':near,'medium':medium,'far':far}[b.lod]
 
+def switch(b,group,fn):
+    """Author one optional piece of a switch_parts contract: everything fn() creates becomes that separate node,
+    shown or hidden by the game from state (asset_contract.switch_visible), never joined into the static model."""
+    assert group in SWITCH_GROUPS,'Undeclared switch part '+group
+    before=set(b.col.objects); fn()
+    for ob in set(b.col.objects)-before: ob['switch']=group
+
 def circle_frame(axis):
     """Two unit vectors spanning the plane at right angles to an axis letter."""
     return {'x':(Vector((0,1,0)),Vector((0,0,1))),'y':(Vector((1,0,0)),Vector((0,0,1))),'z':(Vector((1,0,0)),Vector((0,1,0)))}[axis]
@@ -129,6 +147,14 @@ def lean_tube(b,name,points,radius,sides,m=None,caps=True):
     faces=[(j*sides+i,j*sides+(i+1)%sides,(j+1)*sides+(i+1)%sides,(j+1)*sides+i) for j in range(len(points)-1) for i in range(sides)]
     if caps: faces+=[tuple(range(sides-1,-1,-1)),tuple((len(points)-1)*sides+i for i in range(sides))]
     return surface(b,name,verts,faces,m or iron,True)
+
+def smooth_by_angle(b,degrees=40.0):
+    """Smooth-shade every mesh of this LOD, keeping edges sharper than `degrees` hard: cylinders, bends and scrolls
+    read as curves at no triangle cost, while box corners, bevels and caps stay crisp. Opt-in: call it at the end of
+    a builder's build(b). 40 degrees smooths ten or more sides to a circle and leaves eight-sided bolts faceted."""
+    for ob in b.col.objects:
+        if ob.type=='MESH':
+            ob.data.shade_smooth(); ob.data.set_sharp_from_angle(angle=math.radians(degrees))
 
 def pipe(b,name,points,r,m=None,bend=None,wall=None,hollow=False,sides=None):
     """Pipe along a polyline with filleted bends (bend radius defaults to 2.5 r).
@@ -355,8 +381,7 @@ OWN_BODY_WIDTHS={}     # and, for launders, hoppers and roller tables, the width
 
 def port_position(port):
     """Godot position of a spec port's marker: middle of its edge tile, on the footprint edge."""
-    w,h=SPEC['footprint']; i,j=port['offset']; dx,dz=_DIRECTION[port['direction']]
-    return ((i+.5)*TILE-w+dx,float(port['height']),(j+.5)*TILE-h+dz)
+    return tuple(asset_contract.position(port,SPEC['footprint']))
 
 def fitting_name(port):
     return 'PortFitting_%s_%s'%(port['id'],_FITTING_SUFFIX[port['kind']])
@@ -416,7 +441,7 @@ def _round_sizes(cls):
 def fitting_depth(port):
     """How far inboard of the edge the fitting reaches; a builder's pipe, duct or shaft run stops there."""
     if isinstance(port,str): port=next(p for p in SPEC['ports'] if p['id']==port)
-    cls=TOKENS.ports[port['transport_class']]; style=cls['fitting']; sizes=TOKENS.port_fitting
+    cls=asset_contract.fitting(port,TOKENS.data); style=cls['fitting']; sizes=TOKENS.port_fitting
     if style in _ROUND_FITTINGS:
         body=.10 if style=='half_coupling' else sizes['spigot_m']+.04 if port['kind']=='out' else sizes['socket_depth_m'] if port['kind']=='in' else .04
         return body+sizes['band_width_m']+(.10 if style in ('flange_lagged','duct_flange_soot') else 0)
@@ -438,7 +463,7 @@ def port_fitting(b,port,own_body=False,width=None,band_u=0.0):
     if isinstance(port,str): port=next(p for p in SPEC['ports'] if p['id']==port)
     done=PORT_FITTINGS.setdefault(b.lod,{})
     if port['id'] in done: return done[port['id']]
-    f=_PortFrame(b,port); cls=TOKENS.ports[port['transport_class']]; kind=port['kind']; style=cls['fitting']
+    f=_PortFrame(b,port); cls=asset_contract.fitting(port,TOKENS.data); kind=port['kind']; style=cls['fitting']
     # Fittings must not cost the builder a surface: soot, ember and refractory only where the model has them already.
     in_use={}
     for ob in b.col.objects:
@@ -554,7 +579,6 @@ def _check_bounds(objects,below_ground,tolerance):
     assert not problems,'Geometry outside the footprint/height envelope: '+'; '.join(problems[:12])
     return {'min':[round(v,3) for v in lo],'max':[round(v,3) for v in hi]}
 
-TRIANGLE_ALLOWANCE=1.2
 
 def _world_points(ob):
     matrix=ob.matrix_world
@@ -607,7 +631,7 @@ def _check_fittings(b,objects):
         if pid not in fitted: problems.append('Port %s has no fitting'%pid); continue
         expected=fitting_name(port)
         if fitted[pid]!=expected: problems.append('Port %s fitting is %s, the spec needs %s'%(pid,fitted[pid],expected))
-        frame=_PortFrame(b,port); cls=TOKENS.ports[port['transport_class']]
+        frame=_PortFrame(b,port); cls=asset_contract.fitting(port,TOKENS.data)
         reach=(cls.get('radius_m') or cls.get('aperture_m',cls.get('width_m',.3))/2)*.6
         if cls['fitting']!='none_inboard_box' and pid not in OWN_BODY_PORTS:
             # Rollers, launders and chutes are low: rays above them would fly over the fitting and blame what is behind.
@@ -649,16 +673,18 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
         objects=[ob for ob in b.col.objects if ob.type=='MESH' and not ob.name.startswith(tuple(omit_prefixes))]
         bounds=_check_bounds(objects,below_ground,edge_tolerance)
         used.update(_used_materials(objects))
+        if lod=='near': design_metrics=contract_checks.design_metrics(SOURCE_SPEC,objects)
         fitting_triangles=0
         for ob in objects:
             if 'port_fitting' in ob: ob.data.calc_loop_triangles(); fitting_triangles+=len(ob.data.loop_triangles)
         if lod=='near': style_problems.extend(_check_fittings(b,objects))
         groups={}
-        for ob in objects: groups.setdefault(ob.get('assembly','Static'),[]).append(ob)
-        moving_groups=[g for g in groups if g!='Static']
-        assert not (FACTORY=='retort' and moving_groups),'The retort factory cannot animate moving groups: '+', '.join(moving_groups)
+        for ob in objects: groups.setdefault(ob.get('switch') or ob.get('assembly','Static'),[]).append(ob)
+        moving_groups=[g for g in groups if g!='Static' and g not in SWITCH_GROUPS]
         for group in moving_groups: assert group in pivots,'Moving group without a pivot: '+group
-        triangles=0; surfaces=0; group_report={}
+        missing=[g for g in SWITCH_GROUPS if g not in groups]
+        assert not missing,'%s LOD lacks switch parts: %s'%(lod,', '.join(missing))
+        triangles=0; surfaces=0; group_report={}; switch_tris={}; switch_surfaces={}
         for group,members in groups.items():
             bpy.ops.object.select_all(action='DESELECT'); copies=[]
             for original in members:
@@ -669,7 +695,14 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
             assert not ob.data.validate(),'Invalid mesh %s %s'%(group,lod)
             ob.data.calc_loop_triangles(); tris=len(ob.data.loop_triangles)
             # The kit's one shared port-band surface rides on top of the builder's surface budget.
-            triangles+=tris; surfaces+=len([m for m in ob.data.materials if m is not port_band]); group_report[group]=tris
+            counted_surfaces=len([m for m in ob.data.materials if not (ACCEPTANCE['exclude_port_band_surface'] and m is port_band)]); group_report[group]=tris
+            if group in SWITCH_GROUPS:
+                # A switch part is its own node at the model origin; only the pieces one state shows count (below).
+                switch_tris[group]=tris; switch_surfaces[group]=counted_surfaces
+                if group not in roots:
+                    root=bpy.data.objects.new(group,None); scene.collection.objects.link(root); roots[group]=root; runtime.append(root)
+                ob.parent=roots[group]; runtime.append(ob); continue
+            triangles+=tris; surfaces+=counted_surfaces
             if group!='Static':
                 if group not in roots:
                     root=bpy.data.objects.new(group,None); scene.collection.objects.link(root)
@@ -678,16 +711,21 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
                 for vertex in ob.data.vertices: vertex.co-=pivot
                 ob.parent=roots[group]
             runtime.append(ob)
+        worst_config=[]
+        if SWITCH_GROUPS:
+            worst_tris,worst_config=asset_contract.switch_worst(SOURCE_SPEC,switch_tris)
+            triangles+=worst_tris; surfaces+=asset_contract.switch_worst(SOURCE_SPEC,switch_surfaces)[0]
         report[lod]={'triangles':triangles,'fitting_triangles':fitting_triangles,'surfaces':surfaces,'groups':group_report,'bounds':bounds}
+        if SWITCH_GROUPS: report[lod]['switch']={'worst_config':worst_config,'all_parts_triangles':sum(switch_tris.values())}
     for child,parent in parents.items():
         assert child in roots and parent in roots,'Nested group missing: %s -> %s'%(child,parent)
         roots[child].parent=roots[parent]
         roots[child].location=Vector(xyz(pivots[child]))-Vector(xyz(pivots[parent]))
     for lod in ['near','medium','far']:
-        # Triangle budgets may run up to 20 % over: textures are baked later. Surface limits are strict.
+        # Explicit acceptance limits govern every build; no implicit overshoot.
         # A family that is not strict yet still carries its own port collars under the kit's fittings: there the
         # fittings ride on top of the budget and the overshoot is reported, so the old builders keep building.
-        cap=int(budget[lod]*TRIANGLE_ALLOWANCE); counted=report[lod]['triangles']-(0 if STRICT else report[lod]['fitting_triangles'])
+        cap=int(budget[lod]*ACCEPTANCE['triangle_multiplier']); counted=report[lod]['triangles']-(0 if STRICT else report[lod]['fitting_triangles'])
         assert counted<=cap,'%s LOD over budget: %d > %d'%(lod,counted,cap)
         if report[lod]['triangles']>cap: style_problems.append('%s LOD is over budget with the port fittings (%d > %d): remove the builder\'s own port collars'%(lod,report[lod]['triangles'],cap))
         assert report[lod]['surfaces']<=budget['surfaces'],'%s LOD has %d surfaces > %d'%(lod,report[lod]['surfaces'],budget['surfaces'])
@@ -701,6 +739,9 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
     # One empty per fitting, at its port: the game test reads the kind from the name and the class from the band.
     for port in SPEC['ports']:
         ob=bpy.data.objects.new(fitting_name(port),None); scene.collection.objects.link(ob); ob.location=xyz(port_position(port)); runtime.append(ob)
+    assert set(roots)-set(SWITCH_GROUPS)==set(SOURCE_SPEC.get('moving_groups',[])),'Authored moving groups differ from their contract'
+    contract_checks.anchors(SOURCE_SPEC,runtime)
+    motion_report=contract_checks.motion_check(SOURCE_SPEC,runtime,{k:v for k,v in roots.items() if k not in SWITCH_GROUPS},below_ground,edge_tolerance)
     bpy.ops.object.select_all(action='DESELECT')
     for ob in runtime: ob.select_set(True)
     bpy.context.view_layer.objects.active=runtime[0]
@@ -711,12 +752,13 @@ def export_candidate(build,markers,pivots=None,parents=None,below_ground=(),omit
     bpy.ops.export_scene.gltf(filepath=str(Path(a.output,name+'.glb')),export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_animations=False,export_cameras=False,export_lights=False,export_vertex_color='MATERIAL')
     for ob in runtime: bpy.data.objects.remove(ob,do_unlink=True)
     for col in editable: col.hide_render=col!=editable[0]; col.hide_viewport=col!=editable[0]
+    scene['asset_contract']=json.dumps(SOURCE_SPEC)
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.output,name+'.blend')))
     metrics={'id':name,'family':FAMILY['family'],'factory':FACTORY,'footprint':SPEC['footprint'],'height_max':SPEC['height_max'],
              'style':{'tech_level':TECH_LEVEL,'industry':INDUSTRY,'enforcement':'strict' if STRICT else 'report',
                       'materials':{n:(m.get('token') or TOKENS.token_for_name(n) or '') for n,m in sorted(used.items())},
                       'accents':sorted({TOKENS.accent_id(t) for t in tokens_used if TOKENS.accent_id(t)}),'problems':style_problems},
-             'port_fittings':{p['id']:{'node':fitting_name(p),'class':p['transport_class'],'kind':p['kind'],'fitting':TOKENS.ports[p['transport_class']]['fitting'],'own_body':p['id'] in OWN_BODY_PORTS,'own_body_width':OWN_BODY_WIDTHS.get(p['id'])} for p in SPEC['ports']},
-             'budget':budget,'markers':{k:[round(c,4) for c in v] for k,v in markers.items()},'pivots':{k:[round(c,4) for c in v] for k,v in pivots.items() if k in roots},**report}
+             'port_fittings':{p['id']:{'node':fitting_name(p),'class':p['transport_class'],'kind':p['kind'],'fitting':asset_contract.fitting(p,TOKENS.data)['fitting'],'own_body':p['id'] in OWN_BODY_PORTS,'own_body_width':OWN_BODY_WIDTHS.get(p['id'])} for p in SPEC['ports']},
+             'design':design_metrics,'motion_check':motion_report,'animation':SOURCE_SPEC.get('animation',{}),'mount':SOURCE_SPEC.get('mount'),'sockets':SOURCE_SPEC.get('sockets',[]),'acceptance':ACCEPTANCE,'kind':SOURCE_SPEC.get('kind','module'),'motion':SOURCE_SPEC.get('motion','articulated' if SOURCE_SPEC.get('moving_groups') else 'static'),'port_areas':SOURCE_SPEC.get('port_areas',[]),'budget':budget,'markers':{k:[round(c,4) for c in v] for k,v in markers.items()},'pivots':{k:[round(c,4) for c in v] for k,v in pivots.items() if k in roots},'switch_parts':SOURCE_SPEC.get('switch_parts'),**report}
     Path(a.output,name+'_metrics.json').write_text(json.dumps(metrics,indent=2))
     print('CANDIDATE_ASSET_COMPLETE',name,json.dumps({lod:{'triangles':report[lod]['triangles'],'surfaces':report[lod]['surfaces']} for lod in ['near','medium','far']}))

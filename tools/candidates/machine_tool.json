@@ -1,0 +1,522 @@
+{
+  "family": "machine_tool",
+  "builder": "machine_tool_builder.py",
+  "factory": "workshop",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/machine_tool",
+  "source_dir": "art_source/machine_tool",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "machine_tool_g1",
+      "name": "Machine Tool G1 \u00b7 Lathe and drill",
+      "ladder": "machine_tool",
+      "grade": 1,
+      "tech_level": 2,
+      "industry": "manufacturing",
+      "kind": "module",
+      "footprint": [
+        5,
+        3
+      ],
+      "height_max": 4.0,
+      "ports": [
+        {
+          "id": "stock_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "steel",
+            "iron",
+            "iron_parts",
+            "steel_parts",
+            "frame"
+          ]
+        },
+        {
+          "id": "mechanical_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "lubricant",
+            "solvent"
+          ]
+        },
+        {
+          "id": "product_out",
+          "offset": [
+            4,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "moving_parts",
+            "tool",
+            "fastener",
+            "steel_parts",
+            "iron_parts"
+          ]
+        },
+        {
+          "id": "swarf_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "budget": {
+        "near": 24000,
+        "medium": 12000,
+        "far": 6000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "LineShaft",
+        "LatheSpindle",
+        "LatheSaddle",
+        "DrillSpindle"
+      ],
+      "motion": "articulated",
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_"
+      ],
+      "accent_brief_map": {
+        "Accent_01_": "brass: the index plate on the lathe headstock and the oil cups on both spindle bearings, where the operator's hand goes",
+        "Accent_02_": "brass: the oil cups on the line-shaft drop hangers and the cock on the suds pump"
+      },
+      "enclosable": false,
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+    },
+    {
+      "id": "machine_tool_g2",
+      "name": "Machine Tool G2 \u00b7 Milling machine",
+      "ladder": "machine_tool",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "manufacturing",
+      "kind": "module",
+      "footprint": [
+        5,
+        3
+      ],
+      "height_max": 4.5,
+      "ports": [
+        {
+          "id": "stock_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "steel",
+            "iron",
+            "iron_parts",
+            "steel_parts",
+            "frame"
+          ]
+        },
+        {
+          "id": "mechanical_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "lubricant",
+            "solvent"
+          ]
+        },
+        {
+          "id": "product_out",
+          "offset": [
+            4,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "moving_parts",
+            "tool",
+            "fastener",
+            "steel_parts",
+            "iron_parts"
+          ]
+        },
+        {
+          "id": "swarf_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "budget": {
+        "near": 24000,
+        "medium": 12000,
+        "far": 6000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "LineShaft",
+        "MillArbor",
+        "MillTable",
+        "ShaperRam",
+        "JibArm"
+      ],
+      "motion": "articulated",
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_"
+      ],
+      "accent_brief_map": {
+        "Accent_01_": "cable_black: the coolant pump cable on cleats to a cast junction box at 1.30 m on the mill column - the TL3 cue, on the only motor that runs all day",
+        "Accent_02_": "cable_black: two drop light cables from the same box on swan necks over the mill table and the shaper",
+        "Accent_03_": "cable_black: the cutter grinder's cable run along the north edge to the box"
+      },
+      "enclosable": false,
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+    },
+    {
+      "id": "machine_tool_g3",
+      "name": "Machine Tool G3 \u00b7 Precision grinder",
+      "ladder": "machine_tool",
+      "grade": 3,
+      "tech_level": 4,
+      "industry": "manufacturing",
+      "kind": "module",
+      "footprint": [
+        5,
+        3
+      ],
+      "height_max": 5.0,
+      "ports": [
+        {
+          "id": "stock_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "steel",
+            "iron",
+            "iron_parts",
+            "steel_parts",
+            "frame"
+          ]
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "lubricant",
+            "solvent"
+          ]
+        },
+        {
+          "id": "product_out",
+          "offset": [
+            4,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "moving_parts",
+            "tool",
+            "fastener",
+            "steel_parts",
+            "iron_parts"
+          ]
+        },
+        {
+          "id": "swarf_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "budget": {
+        "near": 28000,
+        "medium": 14000,
+        "far": 7000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "GrinderWheel",
+        "GrinderTable",
+        "SurfaceTable",
+        "SeparatorDrum"
+      ],
+      "motion": "articulated",
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_",
+        "Accent_04_"
+      ],
+      "accent_brief_map": {
+        "Accent_01_": "safety_yellow: banding on both wheel guards and their inspection flaps, and on the gate post of the machine-line rail - the guard that guards a bursting wheel, all more than 1 m from every port",
+        "Accent_02_": "signal_red: the pull-wire post at the west end of the wheel line",
+        "Accent_03_": "beacon_green, beacon_amber, beacon_red: the three-lens stack light on the mist stack at 4.6-5.0 m",
+        "Accent_04_": "cable_black: the tray run along the north edge with a drop cable and a lockable isolator box at every motor - wheelheads, tables, coolant pump and the grinder's own power unit - and the lamp cable over the surface plate"
+      },
+      "enclosable": false,
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+    },
+    {
+      "id": "machine_tool_g4",
+      "name": "Machine Tool G4 \u00b7 CNC and EDM cell",
+      "ladder": "machine_tool",
+      "grade": 4,
+      "tech_level": 5,
+      "industry": "manufacturing",
+      "kind": "module",
+      "footprint": [
+        5,
+        3
+      ],
+      "height_max": 6.0,
+      "ports": [
+        {
+          "id": "stock_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "steel",
+            "iron",
+            "iron_parts",
+            "steel_parts",
+            "frame"
+          ]
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "lubricant",
+            "solvent"
+          ]
+        },
+        {
+          "id": "product_out",
+          "offset": [
+            4,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "moving_parts",
+            "tool",
+            "fastener",
+            "steel_parts",
+            "iron_parts"
+          ]
+        },
+        {
+          "id": "swarf_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "budget": {
+        "near": 32000,
+        "medium": 16000,
+        "far": 8000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "Trunnion",
+        "ToolChanger",
+        "RobotArm",
+        "WireHead",
+        "ChipConveyor"
+      ],
+      "motion": "articulated",
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_",
+        "Accent_04_",
+        "Accent_05_",
+        "Accent_06_",
+        "Accent_07_"
+      ],
+      "accent_brief_map": {
+        "Accent_01_": "led_teal: the vertical strip up the beacon mast at the north-east, the TL5 cue on the tall element",
+        "Accent_02_": "led_teal: strips in the head rail of the guard glazing and a lamp band over the metrology plate; the cabinet row carries a lamp cluster and selector switches only",
+        "Accent_03_": "robot_orange: the six-axis load arm between the two machines, the one thing that moves at human height",
+        "Accent_04_": "safety_yellow: the light-curtain posts at the conveyor and rack openings, set back more than 1 m from every port",
+        "Accent_05_": "beacon_green, beacon_amber, beacon_red: the three-lens stack light on the mast",
+        "Accent_06_": "cable_black: drive and signal cables on trays from the cabinet row to both machines, the robot pedestal and the coolant plant",
+        "Accent_07_": "AirBand: colour bands on the high-pressure coolant feed lines"
+      },
+      "enclosable": false,
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+    }
+  ]
+}

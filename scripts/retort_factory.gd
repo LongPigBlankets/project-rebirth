@@ -13,6 +13,7 @@ static func create(kind:String="retort") -> Node3D:
 	var model:Node3D=load(path).instantiate()
 	model.name="CopperRetort" if kind=="retort" else kind.to_pascal_case()
 	configure(model,preload("res://scripts/building_finish.gd").industry(kind))
+	preload("res://scripts/module_pose_model.gd").bind(model,preload("res://scripts/module_routes.gd").row(kind))
 	return model
 static func configure(node:Node,paint_industry:String="chemistry") -> void:
 	if node is MeshInstance3D:
@@ -35,9 +36,9 @@ static func configure(node:Node,paint_industry:String="chemistry") -> void:
 				preload("res://scripts/building_finish.gd").paint_accent(material,paint_industry)
 				materials[key]=material
 			node.set_surface_override_material(index,materials[key])
-		if node.name=="Steel_near": node.visibility_range_end=40
-		if node.name=="Steel_medium": node.visibility_range_begin=40; node.visibility_range_end=100
-		if node.name=="Steel_far": node.visibility_range_begin=100
+		if str(node.name).ends_with("_near"): node.visibility_range_end=40
+		if str(node.name).ends_with("_medium"): node.visibility_range_begin=40; node.visibility_range_end=100
+		if str(node.name).ends_with("_far"): node.visibility_range_begin=100
 		node.visibility_range_begin_margin=2 if node.visibility_range_begin>0 else 0
 		node.visibility_range_end_margin=2 if node.visibility_range_end>0 else 0
 	for child in node.get_children(): configure(child,paint_industry)

@@ -94,3 +94,7 @@ owner approves them.
 Recipes, worker slots, storage and anything that changes the economy are never generated. The promote mode writes
 `"allowed_recipes": []` and the status line says "Processing not configured", as the retort, burner, chamber and
 lance rungs do today.
+
+## Shared contracts and evidence
+
+All three factories (power, retort, workshop) support `--new`. Mounted attachments and slot sections are catalogued with `placeable:false` and require an assembled preview. Promotion requires current source provenance and measured runtime evidence, retains explicit acceptance exceptions, and writes an acceptance sidecar including agent usage completeness and hashes of the staged and installed artifacts. See [shared contracts](shared-contracts.md) for the schema and limits.

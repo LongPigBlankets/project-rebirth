@@ -74,15 +74,34 @@ func _init() -> void:
 				if str(c.get("name",""))!=label: push_warning("LADDER %s is named '%s'; the ladder pattern is '%s'"%[building,c.get("name",""),label])
 				var loaded:Variant=JSON.parse_string(FileAccess.get_file_as_string(str(c.get("metrics","")))) if FileAccess.file_exists(str(c.get("metrics",""))) else null
 				if loaded is Dictionary: metrics=loaded
-			var shape:=silhouette("%s/%s-strategy-mask.png"%[captures,building]) if not captures.is_empty() and staged.has(building) else null
+			else:
+				var installed:Dictionary=Catalog.index("buildings").get(building,{})
+				var path:=str(installed.get("metrics",""))
+				if not path.is_empty() and FileAccess.file_exists(path):
+					var loaded:Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+					if loaded is Dictionary: metrics=loaded
+			if not previous.is_empty() and staged.get(building,{}).get("acceptance",{}).get("legibility","report")=="strict":
+				expect(not metrics.is_empty() and not previous_metrics.is_empty(),"Strict ladder comparison needs metrics for both rungs: "+building)
+			var shape:=silhouette("%s/%s-strategy-mask.png"%[captures,building]) if not captures.is_empty() else null
 			if not previous.is_empty() and not metrics.is_empty() and not previous_metrics.is_empty():
 				# Two of three cues should change on every step up (section 2.3).
-				var top:=float(metrics.near.bounds.max[1]); var before:=float(previous_metrics.near.bounds.max[1])
-				var hero:=top>=before*(1.0+float(rules.hero_growth_min))
-				var era:=int(rung.tech_level)>int(previous.tech_level)
-				var accents:=int(metrics.style.accents.size())>int(previous_metrics.style.accents.size())
-				print("LADDER %s %s -> %s: hero %.2f -> %.2f m (%s), tech level %d -> %d (%s), accents %d -> %d (%s)"%[id,previous.building,building,before,top,"grows" if hero else "no",int(previous.tech_level),int(rung.tech_level),"steps up" if era else "same",previous_metrics.style.accents.size(),metrics.style.accents.size(),"more" if accents else "no"])
-				if int(hero)+int(era)+int(accents)<2: push_warning("LADDER %s -> %s changes fewer than two of hero scale, material era and accent count"%[previous.building,building])
+				var design:Dictionary=metrics.get("design",{}); var prior:Dictionary=previous_metrics.get("design",{})
+				var measurable:=design.has("hero") and prior.has("hero") and design.get("accent_count")!=null and prior.get("accent_count")!=null
+				var strict:bool=staged.get(building,{}).get("acceptance",{}).get("legibility","strict")=="strict"
+				if not measurable:
+					if strict: expect(false,"Ladder needs measured hero bounds and named accent assemblies: "+building)
+					else: push_warning("LADDER unmeasured design cues: "+building+"; overall height is not hero size")
+				else:
+					var top:=float(design.hero.measure_m); var before:=float(prior.hero.measure_m)
+					var hero:=top>=before*(1.0+float(rules.hero_growth_min))
+					var era:=int(rung.tech_level)>int(previous.tech_level)
+					var accents:=int(design.accent_count)>int(prior.accent_count)
+					print("LADDER %s -> %s: measured hero %.2f -> %.2f m, accent assemblies %d -> %d"%[previous.building,building,before,top,int(prior.accent_count),int(design.accent_count)])
+					if strict: expect(int(hero)+int(era)+int(accents)>=2,"Ladder needs two measured design cues: "+building)
+					elif int(hero)+int(era)+int(accents)<2: push_warning("LADDER fewer than two measured cues: "+building)
+			if staged.get(building,{}).get("acceptance",{}).get("legibility","report")=="strict":
+				expect(shape!=null,"Missing strategy mask: "+building)
+				if not previous.is_empty(): expect(previous_shape!=null,"Missing previous rung strategy mask: "+str(previous.building))
 			if shape!=null and previous_shape!=null:
 				var share:=xor_share(previous_shape,shape)
 				print("LADDER %s %s -> %s: silhouettes differ by %.0f %%"%[id,previous.building,building,share*100])

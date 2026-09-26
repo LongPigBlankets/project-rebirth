@@ -18,6 +18,6 @@ static func hit_height(kind:String) -> float:
 ## One sentence per port for the inspector of a module that has no recipe yet.
 static func port_summary(kind:String) -> String:
 	var parts:Array=[]
-	for port in row(kind).get("ports",[]):
+	for port in preload("res://scripts/asset_contract.gd").ports(row(kind)):
 		parts.append("%s on the %s edge at %s m"%[str(port.id).replace("_"," "),port.direction,str(port.height)])
 	return ", ".join(parts)
