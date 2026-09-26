@@ -78,36 +78,9 @@ def coking(b):
     PIVOTS.clear()
 WHEEL_AXLE=1.05; WHEEL_RADIUS=2.95; RIVER_SURFACE=-.12
 def waterwheel(b):
-    # Overhung undershot wheel. Nothing stands in the western wet strip: a brick bank pier and
-    # two land bearings carry the axle, which sits at the standard 1.05 m shaft height and
-    # drives the output coupling directly. With the river surface at -0.12 m, the lowest ~30%
-    # of the wheel runs under water.
-    def rotor():
-        shaft(b,'Iron_axle',(-2.95,WHEEL_AXLE,0),(2.8,WHEEL_AXLE,0),.16,iron)
-        for x in [-2.65,-1.08]:
-            ring_x(b,'Iron_tyre',x,WHEEL_AXLE,0,2.78,.11,iron)
-            ring_x(b,'Timber_felly',x,WHEEL_AXLE,0,2.64,.19,wood)
-            b.cyl('Axle_hub',(x,WHEEL_AXLE,0),.34,.3,iron,axis='x')
-            for i in range(10):
-                t=i*math.tau/10
-                b.beam('Wheel_spoke',(x,WHEEL_AXLE,0),(x,WHEEL_AXLE+2.58*math.cos(t),2.58*math.sin(t)),.14,wood)
-        n=32 if b.lod!='far' else 20
-        for i in range(n):
-            t=i*math.tau/n
-            # Floats stand proud of the tyre, so their tips set the wheel's 2.95 m radius.
-            ob=plate(b,'Paddle',(0,0,0),(1.53,.42,.12),wood)
-            ob.location=xyz((-1.86,WHEEL_AXLE+2.74*math.cos(t),2.74*math.sin(t)))
-            ob.rotation_euler.x=t
-        coupling(b,2.90)
-    moving(b,'WheelRotor',(-1.86,WHEEL_AXLE,0),rotor)
-    plate(b,'Bank_pier',(-.62,.37,0),(.60,.90,1.10),brick)
-    plate(b,'Pier_coping',(-.62,.86,0),(.70,.08,1.20),refractory)
-    b.cyl('Axle_bearing',(-.62,WHEEL_AXLE,0),.28,.36,iron,axis='x')
-    plate(b,'Bearing_cap',(-.62,1.30,0),(.36,.10,.62),iron)
-    for x in [.9,1.95]: bearing(b,x,WHEEL_AXLE,0)
-    for z in [-.9,.9]:
-        b.beam('Service_rail',(.0,1.1,z),(2.3,1.1,z),.05,wood)
-        for x in [0,2.3]: b.beam('Rail_upright',(x,.1,z),(x,1.1,z),.075,wood)
+    from waterwheel_geometry import build
+    build(b,globals())
+
 def piston(b):
     plate(b,'Masonry_bed',(0,.16,0),(5.6,.32,3.7),brick)
     for x in [-2.05,1.95]: bearing(b,x,1.05,0)

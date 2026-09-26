@@ -1,0 +1,86 @@
+{
+  "routes": [
+    "water_wheel"
+  ],
+  "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-wheel-g1/build-05",
+  "installs_into_game": false,
+  "installed_in_copy": {
+    "assets/buildings/power/water_wheel.glb": "a12d1ec2a149aa08fa2d5e3f1991728826cec53928391e7ad5289688b03d70f8",
+    "art_source/power/water_wheel.blend": "8c50815cd79d7c8dac34303a648a12ab618630dea19b8e696768c7724d17a870",
+    "art_source/power/water_wheel_metrics.json": "487e0dae60fac43ff9fd6fc1910b6cedfac2cba5493bcd2b180f4d14d1a3cfd1"
+  },
+  "ladder_scope": null,
+  "import": {
+    "exit": 0,
+    "script_errors": 0,
+    "summary": "",
+    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-wheel-g1/preview-05/import.log",
+    "passed": true
+  },
+  "capture": {
+    "exit": 0,
+    "script_errors": 0,
+    "summary": "ASSET_PREVIEW_CAPTURE: 1 captured, 0 failures",
+    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-wheel-g1/preview-05/capture.log",
+    "passed": true
+  },
+  "tests": {
+    "power_buildings_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "POWER_BUILDINGS_TEST: 578 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-wheel-g1/preview-05/power_buildings_test.log",
+      "passed": true
+    },
+    "port_heights_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "PORT_HEIGHTS_TEST: 301 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-wheel-g1/preview-05/port_heights_test.log",
+      "passed": true
+    }
+  },
+  "review_sheet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-wheel-g1/preview-05/review-sheet.png",
+  "runtime": {
+    "water_wheel": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.398,
+      "frame_p95_ms": 9.48,
+      "hidden_draws": 1190,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1224,
+      "scene_primitives_max": 10619988.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 173913255.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 34,
+      "visible_draws": 1224
+    }
+  },
+  "tool_version": "4.6.2.stable.official.71f334935",
+  "tool": {
+    "executable_sha256": "e6b5cfdc226ffb7ec4f4950b0b12ddba4f040624724cff1acce9ae1241cf0034",
+    "version": "4.6.2.stable.official.71f334935",
+    "version_sha256": "c8e399fb6e6457ecb44530bcd87a1a4cc665d7ec94debe93e900721cb6e7640a"
+  },
+  "acceptance": {},
+  "motion": {},
+  "provenance": {},
+  "captures_sha256": {
+    "water_wheel-sw.png": "56ef0650b8ec893079a606971a45c23eb80d0d8f2ff5d2f62cdb1d3c265c3e3d",
+    "runtime.json": "3e7e2f1d0838d72aa36b9e84de1367fb8674d10973ac5476b8cba8be6003be21",
+    "water_wheel-strategy-mask.png": "ab3f57c58f39a5446aff701b36fe1633dec11a4092ffe6c1e82c04bed3c14296",
+    "water_wheel-ne.png": "b39573fd766fbae176a0f205b7db7231a6c6f70b0fec97c998018fea93d51377",
+    "water_wheel-strategy.png": "1a99d1f24cdfbbd45a7e58abd51f8a5eee3a3789a5e047d14917231f4efa6c5b"
+  },
+  "visual_review": "required separately; passing checks do not approve appearance",
+  "passed": true
+}
