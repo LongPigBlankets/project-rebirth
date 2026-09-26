@@ -21,6 +21,19 @@ for k in range(24):
   assert fixed.ray_cast(start,Vector((1,0,0)),.25)[0] is None,('intake obstructed',k,r)
   start=Vector((r*math.cos(a),-3.01,1.05+r*math.sin(a)))
   assert fixed.ray_cast(start,Vector((0,1,0)),.25)[0] is None,('discharge obstructed',k,r)
+# The normal asset must expose its runner from the front, retaining the rear shell.
+# Test every runtime LOD, not an inspection-only derivative.
+rotor.rotation_euler.x=0;bpy.context.view_layer.update()
+for lod in ('near','medium','far'):
+ fixed_lod=tree(bpy.data.objects['Static_'+lod]);moving_lod=tree(bpy.data.objects['KaplanRotor_'+lod])
+ front=Vector((-1.54,-2.0,1.05));direction=Vector((0,1,0))
+ visible=moving_lod.ray_cast(front,direction,4)
+ obstruction=fixed_lod.ray_cast(front,direction,4)
+ assert visible[0] is not None,('runner missing from front',lod)
+ assert obstruction[0] is None or visible[3]<obstruction[3],('front runner occluded',lod)
+ back=Vector((-1.54,2.0,1.05));direction=Vector((0,-1,0))
+ shell=fixed_lod.ray_cast(back,direction,4);blade=moving_lod.ray_cast(back,direction,4)
+ assert shell[0] is not None and blade[0] is not None and shell[3]<blade[3],('rear casing missing',lod)
 for image in bpy.data.images:
  if image.name!='Render Result':assert image.packed_file is not None,('unpacked texture',image.name)
-print('KAPLAN_GEOMETRY: 72 rotor phases and 144 pipe-mouth rays passed; textures packed')
+print('KAPLAN_GEOMETRY: 72 rotor phases and 144 pipe-mouth rays passed; all-LOD front visibility/rear shell checks passed; textures packed')

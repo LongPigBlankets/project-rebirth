@@ -1,0 +1,70 @@
+{
+  "id": "hydro-g2-g3-v1",
+  "status": "design contract; runtime enforcement and G2 pipe-feed revision pending",
+  "applies_to": [
+    "hydro_turbine",
+    "kaplan_turbine"
+  ],
+  "foundation_datum_m": 0.0,
+  "lowest_wet_foundation_m": -0.99,
+  "reserved_height_above_datum_m": 4.5,
+  "footprint_tiles": [
+    3,
+    3
+  ],
+  "ports_local_m": {
+    "water_in": [
+      -3,
+      1.05,
+      0
+    ],
+    "water_out": [
+      0,
+      1.05,
+      3
+    ],
+    "mechanical_out": [
+      3,
+      1.05,
+      0
+    ]
+  },
+  "pipe_bore_radius_m": 0.62,
+  "reference_site": {
+    "upstream_surface_m": 1.4,
+    "downstream_surface_m": -0.12,
+    "gross_head_m": 1.52,
+    "net_head_rule": "gross head minus supply and return losses; not dam crest height",
+    "meaning": "Existing G2 reference elevations, not fixed required river levels or a guaranteed operating rating."
+  },
+  "upgrade_invariants": {
+    "retain_foundation_elevation": true,
+    "retain_dam_crest_and_water_levels": true,
+    "retain_supply_return_routes_and_bores": true,
+    "retain_shaft_network": true,
+    "operating_envelope": "G3 must accept every head, flow, priming and tailwater state that operates the revised pipe-fed G2. No higher minimum head/flow, deeper required tailrace or new priming requirement on upgrade.",
+    "capacity": "Additional G3 capacity may use optional increased flow or head; operation at the existing G2 site must not depend on those improvements.",
+    "power": "G3 must retain at least G2 delivered power at the same valid site and hydraulic state; shared operating curves must verify this before gameplay promotion."
+  },
+  "runtime_acceptance": [
+    "For each 1\u20135 m dam crest, start from an operating pipe-fed G2 at an actually valid site; upgrade in place with identical reservoir/tailwater state, pipes and foundation. G3 must remain operating without civil works or loss of delivered power.",
+    "Exercise head and flow boundaries, partial flow, all four orientations, save/load and stopped/blocked phases.",
+    "Compare pre-upgrade and post-upgrade hydraulic state before consuming resources. Reject an invalid migration atomically, preserving the old machine."
+  ],
+  "legacy_g2": "The historical open-forebay G2 has not been converted to this pipe contract; do not silently apply the new ports to its GLB or claim its upgrade is implemented.",
+  "dam_grade_height_ranges_m": {
+    "G1": [
+      1,
+      2
+    ],
+    "G2": [
+      1,
+      5
+    ],
+    "G3": [
+      1,
+      10
+    ]
+  },
+  "height_range_meaning": "Selectable dam crest height above local bed, not fixed machine elevation or guaranteed net head. Higher grades retain all lower heights; G3 can optionally use 6\u201310m sites. Ordinary river depth capped at 10m; mountains separate."
+}

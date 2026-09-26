@@ -93,18 +93,16 @@
     "legibility": "report",
     "reason": "Owner permits extra geometry for shape/detail before optimisation. Explicit 26k/16k/8.5k budgets; no overshoot. Visual approval and measured runtime cost required."
   },
-  "notes": "Closed pipe inlet and discharge; no open forebay, canal or decorative elevated water. Horizontal four-blade adjustable-pitch Kaplan with wicket-gate regulation and hollow elbow draft tube. Shaft exits the elbow through a bored seal into dry bearings. Site and pipe network supply actual head; 1\u20135 m dams do not guarantee that much net head. Not installed; hydraulic simulation is next phase. Upgrade contract: identical G1/G2 3x3 footprint, west wet strip and east shaft port. Required new hydraulic pipes must be checked before an upgrade transaction replaces a working building.",
+  "notes": "Closed pipe inlet and discharge with an owner-requested front runner cutaway; no open forebay, canal or decorative elevated water. Horizontal four-blade adjustable-pitch Kaplan with wicket-gate regulation and hollow elbow draft tube. Shaft exits the elbow through a bored seal into dry bearings. Site and pipe network supply actual head; 1\u201310 m dams do not guarantee that much net head. Not installed; hydraulic simulation is next phase. Upgrade contract: identical G1/G2 3x3 footprint, west wet strip and east shaft port. Pipe-fed G2/G3 share their hydraulic ports; G1 or legacy migrations require validation before replacement. G2/G3 share hydraulic elevations and the valid operating envelope; upgrading must not require raising a dam. Front runner casing is intentionally omitted for visibility; this is a visual section, not a hydraulic leak.",
   "hydraulics": {
-    "design_net_head_m": 3.0,
-    "review_flow_m3_s": 1.5,
-    "assumed_efficiency": 0.82,
-    "illustrative_power_kw": 36.2,
     "runner_radius_m": 0.58,
     "runner_tip_clearance_m": 0.02,
     "pipe_bore_radius_m": 0.62,
     "transport": "pipes_only",
-    "runtime_power_status": "not implemented; example values are not a guaranteed rating",
-    "discharge_contract": "Closed return pipe with submerged remote termination. Tailwater elevation, priming and cavitation margin are site-derived; the connection at 1.05m does not require river water at that height."
+    "runtime_power_status": "not implemented; inherit G2 operating envelope and power floor; no G3-only minimum head or fixed rating",
+    "discharge_contract": "Closed return pipe with submerged remote termination. Tailwater elevation, priming and cavitation margin are site-derived; the connection at 1.05m does not require river water at that height.",
+    "shared_contract": "hydro-g2-g3-v1",
+    "reference_gross_head_m": 1.52
   },
   "references": [
     "https://www.voith.com/corp-en/hydropower-components/small-hydro-products-services.html",
@@ -130,5 +128,11 @@
         3
       ]
     ]
-  ]
+  ],
+  "hydraulic_contract": "hydro-g2-g3-v1",
+  "visualisation_exception": {
+    "front_runner_casing": "omitted in all normal model LODs to expose the rotor, by owner request",
+    "rear_casing_and_pipes": "retained",
+    "hydraulic_boundary": "sealed analytical pressure envelope independent of the visual cutaway; implement with simulation"
+  }
 }

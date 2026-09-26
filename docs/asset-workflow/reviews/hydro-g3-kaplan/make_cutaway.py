@@ -2,7 +2,7 @@
 import bpy,bmesh,sys,math
 from pathlib import Path
 from mathutils import Vector
-W=Path(sys.argv[sys.argv.index('--project')+1]);B=W/'.asset-image/hydro-g3-kaplan/build-13';D=W.parent/'review/hydro-g3-kaplan'
+W=Path(sys.argv[sys.argv.index('--project')+1]);B=W/'.asset-image/hydro-g3-kaplan/build-14';D=W.parent/'review/hydro-g3-kaplan'
 bpy.ops.wm.open_mainfile(filepath=str(B/'kaplan_turbine.blend'))
 keep=set(bpy.data.collections['kaplan_turbine_near_editable'].objects)
 for ob in list(bpy.data.objects):
@@ -10,7 +10,7 @@ for ob in list(bpy.data.objects):
 for col in bpy.data.collections:col.hide_render=False;col.hide_viewport=False
 for ob in keep:
  ob.hide_render=False;ob.hide_viewport=False;ob.hide_set(False)
- if ob.name.startswith(('Runner_pressure_case','Inlet_pipe','Draft_elbow','Pressure_flange','Intake_socket','Discharge_flange','PortFitting_water_')):
+ if ob.name.startswith(('Runner_rear_casing','Inlet_pipe','Draft_elbow','Pressure_flange','Intake_socket','Discharge_flange','PortFitting_water_')):
   bm=bmesh.new();bm.from_mesh(ob.data);local=ob.matrix_world.inverted()@Vector((0,0,1.06));normal=ob.matrix_world.to_3x3().transposed()@Vector((0,0,1))
   bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=.000001,plane_co=local,plane_no=normal,clear_outer=True,clear_inner=False)
   bm.to_mesh(ob.data);bm.free()

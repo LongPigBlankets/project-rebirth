@@ -2,26 +2,26 @@
   "routes": [
     "kaplan_turbine"
   ],
-  "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/build-13",
+  "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/build-14",
   "installs_into_game": false,
   "installed_in_copy": {
-    "assets/buildings/power/kaplan_turbine.glb": "16b98f01477d5693208ab660dacacf8eb285d1e8eaeeb5156e1930e6c51f234e",
-    "art_source/power/kaplan_turbine.blend": "39b74fb6a49680c700d1ac5034c4e1e8a0e9431625d4e3529600902bb19d7c05",
-    "art_source/power/kaplan_turbine_metrics.json": "e212cef783d3b3f4959f720bcdf375a346cbd8b584771fbc087e4a7411feefbb"
+    "assets/buildings/power/kaplan_turbine.glb": "6fdf3a25747e647f231e24b330998fcf3e97b3a79afff6e98dd7fc782ffa9cfb",
+    "art_source/power/kaplan_turbine.blend": "b747a2883748a842d1838fd4454ea8775262153103c23478cc304192fc8d6f7d",
+    "art_source/power/kaplan_turbine_metrics.json": "77954bcc4b5c13d61057fc270b2c1d638b911c83e66b7dac2cb39074c6e2fb9a"
   },
   "ladder_scope": null,
   "import": {
     "exit": 0,
     "script_errors": 0,
     "summary": "",
-    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-13/import.log",
+    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-14/import.log",
     "passed": true
   },
   "capture": {
     "exit": 0,
     "script_errors": 0,
     "summary": "ASSET_PREVIEW_CAPTURE: 1 captured, 0 failures",
-    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-13/capture.log",
+    "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-14/capture.log",
     "passed": true
   },
   "tests": {
@@ -29,53 +29,53 @@
       "exit": 0,
       "script_errors": 0,
       "summary": "CANDIDATE_ASSET_TEST: 2304 checks, 0 failures",
-      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-13/candidate_asset_test.log",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-14/candidate_asset_test.log",
       "passed": true
     },
     "asset_contract_test": {
       "exit": 0,
       "script_errors": 0,
       "summary": "ASSET_CONTRACT_TEST: 22 checks, 0 failures",
-      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-13/asset_contract_test.log",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-14/asset_contract_test.log",
       "passed": true
     },
     "port_heights_test": {
       "exit": 0,
       "script_errors": 0,
       "summary": "PORT_HEIGHTS_TEST: 301 checks, 0 failures",
-      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-13/port_heights_test.log",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-14/port_heights_test.log",
       "passed": true
     },
     "kaplan_motion_test": {
       "exit": 0,
       "script_errors": 0,
       "summary": "KAPLAN_MOTION: 86 checks, 0 failures",
-      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-13/kaplan_motion_test.log",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-14/kaplan_motion_test.log",
       "passed": true
     },
     "legibility_test": {
       "exit": 0,
       "script_errors": 0,
       "summary": "LEGIBILITY_TEST: 3 checks, 0 failures",
-      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-13/legibility_test.log",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-14/legibility_test.log",
       "passed": true
     }
   },
-  "review_sheet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-13/review-sheet.png",
+  "review_sheet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/hydro-g3-kaplan/preview-14/review-sheet.png",
   "runtime": {
     "kaplan_turbine": {
       "budget": {},
       "budget_status": "measured_only",
       "device": "Apple M5 Pro",
       "draw_measurement": "viewport counters after explicit visible/hidden renders",
-      "frame_p50_ms": 8.551,
-      "frame_p95_ms": 8.659,
+      "frame_p50_ms": 8.286,
+      "frame_p95_ms": 8.476,
       "hidden_draws": 1190,
       "passed": true,
       "renderer": "gl_compatibility",
       "samples": 60,
       "scene_draw_calls_max": 1240,
-      "scene_primitives_max": 10617478.0,
+      "scene_primitives_max": 10616858.0,
       "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
       "texture_memory_bytes": 177845400.0,
       "viewport": [
@@ -121,7 +121,7 @@
         "tools/blender/waterwheel_geometry.py": "4a523ce67247539f960260b9256adbba0e529684ceca3c42e1405e213952bf1b",
         "tools/blender/contract_checks.py": "8f6096f13f6f0820aac60e3b83c5a53a62bcf6c169e3bd835aac215608732622",
         "tools/blender/curved_shapes.py": "48f64f84b77b3e1d92ea447043dd3a9143583ec6f06cac07c3db0ff3bf8d72a8",
-        "tools/blender/hydro_g3_geometry.py": "741f2af6a52c7d638a5a7cf03805bae11425eb4e8b00b5de602dc318fbdc1d35",
+        "tools/blender/hydro_g3_geometry.py": "d13100012c437a9d16cb5c404b4396e2bfbb05f70d7a8305fb738dcc2cb6a06b",
         "tools/asset_contract.py": "ca905d3ec61ea1c4a4d5996fadf3921c750d2e32cce647d3b0e6f264c3813d6b",
         "tools/asset_ladder.py": "1fa75486c07d2736400b1e982ee18c1a0c5b21d316a2b2c7e5418db45ca9f8ac",
         "tools/asset_provenance.py": "6c1e145afe853b90d728641fdaeb024f02bc8b60f594a0a7e327f09b659e094b",
@@ -338,7 +338,7 @@
         "tools/validate_specs.py": "f49a3950f70b2e550adfb43a4f610b95b8b851a33aaa2203ccb990f821a29565",
         "tools/new_module_entry.py": "f947ea50a5d5d291150acc54c8b7df9c177aec4e4ed16f763c3ef05894f24408",
         "tools/component_briefs.py": "d2a8111fe750cdbd5229f7788b2934d121dc3bab519fc76423a646f3e8196a26",
-        "tools/candidates/hydro.json": "57e7e995592d0feca4523e76db986d9b2d4b60996e641b44a7671e2e2767bffd",
+        "tools/candidates/hydro.json": "fad0be4fcc4d4599ec547cb744fdee73cbed9aa035d31b9cd810961d0f7ff148",
         "tools/blender/hydro_builder.py": "9be164e1ab63c08fef37e32b39dbaaf939c5906242fb0798620ed70496a7a681",
         "tools/blender/power_builder.py": "36d82e31e8d09a99df1151f85796e697d58aa8960a0e47bbcc9f3c8affc977b8",
         "tools/blender/exhaust_builder.py": "f8ee0805ded0613c74fc5d26e7d7552e9aeac050c86a9ee5092566a93640ea7e",
@@ -351,7 +351,7 @@
         "/Users/crisu/Price of Everything/blender-assets/sprite_kit.py": "8e9b570492ebde6a8a40113b1098793e9ca176292fb98d294671ea92a4d24d41"
       },
       "candidate_family": "tools/candidates/hydro.json",
-      "candidate_sha256": "7343e8ab87115953071e76e1c72caf4737fefd8ac6876918ac527f8695f9beb4",
+      "candidate_sha256": "19622bcea0736ae7785918672c2677e6b517b2a1ec454b51f0a9e8a45b0ceb34",
       "brief": null,
       "brief_status": "no_batch_brief",
       "external_kit": {
@@ -363,42 +363,42 @@
         "sha256": "60ba7a9b6743f7acf101274361fa76409e382ae07cd2007ce07dea30f6b129f2",
         "version": "Blender 5.2.0 LTS"
       },
-      "source_sha256": "4f7920e88dbb9e70977bf4725697e1f4eee44eddead6d66c5de87644fa364f27"
+      "source_sha256": "c8eddd03a9816f39ccc455c869d633f77304163a6dc5a94b7154b47b5c139e5d"
     }
   },
   "captures_sha256": {
-    "runtime.json": "9fb25c2f3b0ff55c939f3a2199fe9b8c93777b4eb41c9c078b2e138d7fcfaa04",
-    "kaplan_turbine-lineup.png": "dfb69038f0bedeb755706656e162961c6bccf15be23b5f1698551fa34f590b19",
-    "kaplan_turbine-phase-construction-1.png": "d4e1cecd11e909970992931b2cf2d8750b09d2c0dce5bf82c9969aec0b6e0989",
-    "kaplan_turbine-phase-construction-0.png": "94136710f109c7e2b0f22063dc20455c1ee196d1c7b9b8efb40def278d1d6bb0",
-    "kaplan_turbine-phase-construction-2.png": "4677d0ce01eac7c4b7677e190b89deea942795871f95aab615d4088b57e38b63",
-    "kaplan_turbine-phase-construction-3.png": "b1596e683bb6100da613705fe05b25441c0565f9c6bdbcec8e380b5ecbda5b27",
-    "kaplan_turbine-sw-mask.png": "6fb2471e4f6e9294cc3211e0b96fd4b940976ac6dc41f9c2312313651d585783",
-    "kaplan_turbine-sw.png": "ebb0b9ec1deac59ca6765a89544e3344850744febd9b438ab70ba18504728011",
-    "kaplan_turbine-phase-construction-4.png": "d14cc09b67e9367925058f7fd57892859fd38cf51089acb55db5f0665d445182",
-    "kaplan_turbine-phase-disabled-0.png": "1f4d7cc8d3eb43f475d54acd123aeb2fe1f4726408b329a19a0f1aa3a78dafcd",
-    "kaplan_turbine-phase-blocked-4.png": "4ab0bc6599e44784fbe4911a440814cffe91e79c0cb03518955c618915200f7a",
-    "kaplan_turbine-phase-disabled-1.png": "75b16dd1625c3e824f9e05d69730d3ab0d78513f0a07130400870f7c5c0e7401",
-    "kaplan_turbine-phase-disabled-3.png": "b33b36e841e2ab2828eaad36d07b71a0f561241afc4c8d8241b074fdebe238c5",
-    "kaplan_turbine-phase-disabled-2.png": "a28f13d2f9c11dddf26513f5aa832ed4d4398d7ba6a05e26e8ecfb9caae6c6bf",
-    "kaplan_turbine-phase-blocked-2.png": "9e4b580e1a924e60ce3ff83c8adff673c0109c83de026f952b919a38f6ced3ab",
-    "kaplan_turbine-phase-blocked-3.png": "4cc5a2f180082c7aab0b9b8591bc46aea935820501d5d359f865875d77bc36dd",
-    "kaplan_turbine-phase-blocked-1.png": "9b5017ad6bf5c735c5e4b0c98bdcdc435f5aff1e47cef7874fe299d0e7d66565",
-    "kaplan_turbine-phase-blocked-0.png": "85aef1af8fa9016195cd4ae47d8daff3ef3b6f26656c9bad2009a38c420e02d5",
-    "kaplan_turbine-phase-disabled-4.png": "e00376c5bc1b5b1f144628d3a3518126386459cc473dba0b375042b87af3e84b",
-    "kaplan_turbine-phase-idle-3.png": "0c1223302c02bcd44ae29a8cda857fddd01c2308fcb95266840f14a0acad3da6",
-    "kaplan_turbine-phase-idle-2.png": "c7db8267e5c72f03b747439b2aa386a1144c35008bc9d8ea213df9fefade4871",
-    "kaplan_turbine-phase-idle-0.png": "725e2cbc792746c1e025791458c931b0dd4e2a4bd5936934bce2bcd19d3aa3cb",
-    "kaplan_turbine-phase-idle-1.png": "2b9e7861df2296732a4bd2bd3930c82c274e47e18688957c49da024311c4e90b",
-    "kaplan_turbine-ne.png": "402e592d6f64e3ddedab4164a7535ee73a6fe8ddbd48b2537fc04559e686c670",
-    "kaplan_turbine-phase-active-4.png": "ac90b184ac0a8489abc40a77435d84de2c803df24aee6fb3f3e4ca231f497c49",
-    "kaplan_turbine-phase-active-0.png": "8a69533f16903c7a8dcb235e4e846f115384840455e6c3e6c72b727d2cb8e23c",
-    "kaplan_turbine-phase-idle-4.png": "f31adb390dbc525ef83174bd839b5e781a221cdc623aacae5ce39c16495567b4",
-    "kaplan_turbine-phase-active-1.png": "6d5eae9f184d772eb89dba247256a67fea54f943d7924e88e2dcfd12d77ae828",
-    "kaplan_turbine-strategy.png": "17a207f317f2b351c487accd288d5af2f9cafe027426fdd75ccb39064d208bbd",
-    "kaplan_turbine-phase-active-3.png": "d9da77b324632dc0af63accb5446713f4ec71ff15456b6b8860b812d402a63c8",
+    "runtime.json": "ce992b9dd8155a0d41fdad45d9a2d2f26abe17155574eed8af89a51ab8580792",
+    "kaplan_turbine-lineup.png": "8cfc4be79ecfe6cc309c6d4a194878996edaeaf8c5f5ebd88ce14cea5c1594b6",
+    "kaplan_turbine-phase-construction-1.png": "65362d915d06e5319bb102973ede98092a810b8d1fec23168ecfdd09ccea9277",
+    "kaplan_turbine-phase-construction-0.png": "5ef3afbbd5fe5a9694349d37379b7b7b88f52075926055a4a939d13b0ab6e1e0",
+    "kaplan_turbine-phase-construction-2.png": "32588d3178b83e5b7c414016ccab44db004559448e0a23a1e84ca2519780b85b",
+    "kaplan_turbine-phase-construction-3.png": "024429b5a28624cd90df779e227c9aee8ece7aa9c896724cb47e3e5a4b5355ac",
+    "kaplan_turbine-sw-mask.png": "c0394b99e8296c4b922fc4f6959c039670e6e4467d2f5c5aa6acccf099a86148",
+    "kaplan_turbine-sw.png": "2b225a02de3e23907ccd164d47b52e579678f9f15ff2f0e6ad3f8aa098eb0d66",
+    "kaplan_turbine-phase-construction-4.png": "178b2192e5224ab09c238d4c3d20c0c00676dfc641ed11391dd343b96127ad39",
+    "kaplan_turbine-phase-disabled-0.png": "5df50640c6480aa207857aa10a9096b9b8af3f13042c9606cb58e65a511bd8c2",
+    "kaplan_turbine-phase-blocked-4.png": "e0a8aeddd587e46097282a229617fa53d85f91dbb529e7a8c8cf488b83de1e7b",
+    "kaplan_turbine-phase-disabled-1.png": "32566e379c083a38bae3bdc4b0bf0f160c3906384ee28b6a33202bd69df93c27",
+    "kaplan_turbine-phase-disabled-3.png": "89365909407aabc0e364a21ba99d5a58fff90ae1631a44fccac03cab57be7d75",
+    "kaplan_turbine-phase-disabled-2.png": "b6ba2327e091605791a32452ce0adb9f0e19d83ca1a06a79be5b7995a52da3ea",
+    "kaplan_turbine-phase-blocked-2.png": "5c63239b7a078e54b0e4d80966f29b1f367760958191fa40950ecea8bf9593f7",
+    "kaplan_turbine-phase-blocked-3.png": "bf1471e8e273d8a1b5b2fb73543cc670f618e32017680474ad6241c011c15d07",
+    "kaplan_turbine-phase-blocked-1.png": "06548b06d66572e159c11ff87543bac17e2dc468208bee34dfb3c866f2a15fab",
+    "kaplan_turbine-phase-blocked-0.png": "7b59cd945d4204f10be2b88332480faa0838ae9d9dc45bae1493b88a3f351a75",
+    "kaplan_turbine-phase-disabled-4.png": "e62d6ffaf3b76e54625b4007208f53a34c60f458e7a65c0d1abf6f5fef14e474",
+    "kaplan_turbine-phase-idle-3.png": "a340d5b2bd9671f76cb71ca2f2fd1cbb73132ee3baea403cd032f658eacb1f3d",
+    "kaplan_turbine-phase-idle-2.png": "06237a1ef230df41dd53f7304a158ad97e40290475652e5f24e7c38465036f77",
+    "kaplan_turbine-phase-idle-0.png": "5ca6908ec05e0760bb26e707cbcf0c38f86b9f40ee0c9caca3059843cbe29687",
+    "kaplan_turbine-phase-idle-1.png": "f8eb0a4d0213ab7adf5658ab4c532aedcb21b27dedeaee31338c96427eedbdda",
+    "kaplan_turbine-ne.png": "f54dd9e88684a6e334b0d3ae05c84c6c3d20af42931dcb898dd0b3b8ed0a3d69",
+    "kaplan_turbine-phase-active-4.png": "ad4dd91acd96144f75a17c502b1ca196ed24441368ce34dd3a27ba142ce6b592",
+    "kaplan_turbine-phase-active-0.png": "9f688b0760553b9d2045a3fca11a0422cae2d871216a6ff6f658756b7df8b8be",
+    "kaplan_turbine-phase-idle-4.png": "a5b8f89c9e91769e413f5fe39d8ab3e13af0984df5c1c9175bf5450b1897b671",
+    "kaplan_turbine-phase-active-1.png": "1eec92300bb6c72d538ef4b2c0931d1ba9441e57b5a66640b5cb8b4de49aeef7",
+    "kaplan_turbine-strategy.png": "797bdf392ed7f6870fa2790340146501489c05d80bd9ef84dbeafed847a14fa6",
+    "kaplan_turbine-phase-active-3.png": "07f186db7420cd8baffc8bfdb5410a60c5780ee8c7a2621424263e7f9898802c",
     "kaplan_turbine-strategy-mask.png": "df26116b343a010a78dce4cd3c1dd14e08dd3fe7896d8b3e05904e3220b6bf1d",
-    "kaplan_turbine-phase-active-2.png": "374bb8d8070ebb1c0da34927cde79ee9c9c5c5a49cfdf384c20873f1c9189b49"
+    "kaplan_turbine-phase-active-2.png": "1af830d4b450b6555bfdf3e97aa8a3aef6aff6ab08d4bdfe2394b0db0cb2eecb"
   },
   "visual_review": "required separately; passing checks do not approve appearance",
   "passed": true

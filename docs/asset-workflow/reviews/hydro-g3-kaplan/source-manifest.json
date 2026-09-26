@@ -15,7 +15,7 @@
     "tools/blender/waterwheel_geometry.py": "4a523ce67247539f960260b9256adbba0e529684ceca3c42e1405e213952bf1b",
     "tools/blender/contract_checks.py": "8f6096f13f6f0820aac60e3b83c5a53a62bcf6c169e3bd835aac215608732622",
     "tools/blender/curved_shapes.py": "48f64f84b77b3e1d92ea447043dd3a9143583ec6f06cac07c3db0ff3bf8d72a8",
-    "tools/blender/hydro_g3_geometry.py": "741f2af6a52c7d638a5a7cf03805bae11425eb4e8b00b5de602dc318fbdc1d35",
+    "tools/blender/hydro_g3_geometry.py": "d13100012c437a9d16cb5c404b4396e2bfbb05f70d7a8305fb738dcc2cb6a06b",
     "tools/asset_contract.py": "ca905d3ec61ea1c4a4d5996fadf3921c750d2e32cce647d3b0e6f264c3813d6b",
     "tools/asset_ladder.py": "1fa75486c07d2736400b1e982ee18c1a0c5b21d316a2b2c7e5418db45ca9f8ac",
     "tools/asset_provenance.py": "6c1e145afe853b90d728641fdaeb024f02bc8b60f594a0a7e327f09b659e094b",
@@ -232,7 +232,7 @@
     "tools/validate_specs.py": "f49a3950f70b2e550adfb43a4f610b95b8b851a33aaa2203ccb990f821a29565",
     "tools/new_module_entry.py": "f947ea50a5d5d291150acc54c8b7df9c177aec4e4ed16f763c3ef05894f24408",
     "tools/component_briefs.py": "d2a8111fe750cdbd5229f7788b2934d121dc3bab519fc76423a646f3e8196a26",
-    "tools/candidates/hydro.json": "57e7e995592d0feca4523e76db986d9b2d4b60996e641b44a7671e2e2767bffd",
+    "tools/candidates/hydro.json": "fad0be4fcc4d4599ec547cb744fdee73cbed9aa035d31b9cd810961d0f7ff148",
     "tools/blender/hydro_builder.py": "9be164e1ab63c08fef37e32b39dbaaf939c5906242fb0798620ed70496a7a681",
     "tools/blender/power_builder.py": "36d82e31e8d09a99df1151f85796e697d58aa8960a0e47bbcc9f3c8affc977b8",
     "tools/blender/exhaust_builder.py": "f8ee0805ded0613c74fc5d26e7d7552e9aeac050c86a9ee5092566a93640ea7e",
@@ -245,7 +245,7 @@
     "/Users/crisu/Price of Everything/blender-assets/sprite_kit.py": "8e9b570492ebde6a8a40113b1098793e9ca176292fb98d294671ea92a4d24d41"
   },
   "candidate_family": "tools/candidates/hydro.json",
-  "candidate_sha256": "7343e8ab87115953071e76e1c72caf4737fefd8ac6876918ac527f8695f9beb4",
+  "candidate_sha256": "19622bcea0736ae7785918672c2677e6b517b2a1ec454b51f0a9e8a45b0ceb34",
   "brief": null,
   "brief_status": "no_batch_brief",
   "external_kit": {
@@ -257,5 +257,5 @@
     "sha256": "60ba7a9b6743f7acf101274361fa76409e382ae07cd2007ce07dea30f6b129f2",
     "version": "Blender 5.2.0 LTS"
   },
-  "source_sha256": "4f7920e88dbb9e70977bf4725697e1f4eee44eddead6d66c5de87644fa364f27"
+  "source_sha256": "c8eddd03a9816f39ccc455c869d633f77304163a6dc5a94b7154b47b5c139e5d"
 }

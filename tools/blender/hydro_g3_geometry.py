@@ -1,5 +1,5 @@
-"""Pipe-fed horizontal Kaplan candidate. Godot metres, closed pressure casing.
-The exposed review cutaway is generated separately from the complete runtime asset.
+"""Pipe-fed horizontal Kaplan with an owner-requested front runner section.
+The rear shell and connected pipes remain; the visual opening is not a simulated leak.
 """
 import math
 from mathutils import Vector
@@ -53,7 +53,9 @@ def build(b,e):
     for x in (1.0,2.45):block('Journal_concrete_pier',(x,.41,0),(.48,.64,.64),stone)
     # Real open inlet and closed barrel; no decorative inlet pond.
     ring('Inlet_pipe',(-2.42,Y,0),'x',.62,.69,.84,paint)
-    ring('Runner_pressure_case',(-1.45,Y,0),'x',.60,.69,1.10,paint)
+    # Rear/north half remains; south/viewer-facing half exposes the working rotor.
+    # arc_x closes the sector edges and preserves real wall thickness at every LOD.
+    arc_x(b,surface,'Runner_rear_casing',-1.45,Y,0,.60,.69,1.10,math.pi,math.tau,paint)
     for x in (-2.88,-2.18,-1.96,-.90):bolted('Pressure_flange',x)
     # The kit labels a full-size opening; our own annular fitting keeps its bore genuinely open.
     e['port_fitting'](b,'water_in',own_body=True)
@@ -176,4 +178,4 @@ def build(b,e):
         if old==iron:return 'ForgedIron'
         return None
     industrial_finishes.apply(b.col.objects,e['project'],e['paint'],choose,uv_scale=lambda ob,old,role:3 if role=='ForgedIron' else 1,weathering_retention=.18)
-    if near:e['ENGINEERING'].update({'type':'horizontal pipe-fed Kaplan','rotor_axis':'X','flow_path':'west intake -> axial runner -> south draft pipe','runner_radius_m':.58,'runner_bore_radius_m':.60,'runner_tip_clearance_m':.02,'shaft_radius_m':.092,'bearing_bore_radius_m':.110,'shaft_radial_clearance_m':.018,'net_head_example_m':3.0,'flow_example_m3_s':1.5,'efficiency_assumption':.82,'illustrative_power_kw':round(9.81*3*1.5*.82,2),'discharge_contract':'closed return pipe; submerged remote outlet, priming and cavitation margin are site requirements, not a fixed water plane in this model','hydraulic_simulation':'not implemented; next phase','blade_pitch':'fixed operating setting; regulation animation pending'})
+    if near:e['ENGINEERING'].update({'type':'horizontal pipe-fed Kaplan','rotor_axis':'X','flow_path':'west intake -> axial runner -> south draft pipe','runner_radius_m':.58,'runner_bore_radius_m':.60,'runner_tip_clearance_m':.02,'shaft_radius_m':.092,'bearing_bore_radius_m':.110,'shaft_radial_clearance_m':.018,'hydraulic_contract':e['FAMILY']['hydraulic_contracts'][e['SPEC']['hydraulic_contract']],'visualisation_exception':e['SPEC']['visualisation_exception'],'discharge_contract':'closed return pipe; submerged remote outlet, priming and cavitation margin are site requirements, not a fixed water plane in this model','hydraulic_simulation':'not implemented; next phase','blade_pitch':'fixed operating setting; regulation animation pending'})

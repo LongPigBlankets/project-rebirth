@@ -84,7 +84,8 @@
       "tech_level": 3,
       "industry": "power",
       "enclosable": false,
-      "hydraulic_status": "review candidate; raised intake is unresolved. Next hydraulic revision must replace forebay transport with pipe feed; no canals."
+      "hydraulic_status": "review candidate; raised intake is unresolved. Next hydraulic revision must replace forebay transport with pipe feed; no canals.",
+      "hydraulic_contract": "hydro-g2-g3-v1"
     },
     {
       "id": "kaplan_turbine",
@@ -181,7 +182,7 @@
         "legibility": "report",
         "reason": "Owner permits extra geometry for shape/detail before optimisation. Explicit 26k/16k/8.5k budgets; no overshoot. Visual approval and measured runtime cost required."
       },
-      "notes": "Closed pipe inlet and discharge; no open forebay, canal or decorative elevated water. Horizontal four-blade adjustable-pitch Kaplan with wicket-gate regulation and hollow elbow draft tube. Shaft exits the elbow through a bored seal into dry bearings. Site and pipe network supply actual head; 1\u20135 m dams do not guarantee that much net head. Not installed; hydraulic simulation is next phase. Upgrade contract: identical G1/G2 3x3 footprint, west wet strip and east shaft port. Required new hydraulic pipes must be checked before an upgrade transaction replaces a working building.",
+      "notes": "Closed pipe inlet and discharge with an owner-requested front runner cutaway; no open forebay, canal or decorative elevated water. Horizontal four-blade adjustable-pitch Kaplan with wicket-gate regulation and hollow elbow draft tube. Shaft exits the elbow through a bored seal into dry bearings. Site and pipe network supply actual head; 1\u201310 m dams do not guarantee that much net head. Not installed; hydraulic simulation is next phase. Upgrade contract: identical G1/G2 3x3 footprint, west wet strip and east shaft port. Pipe-fed G2/G3 share their hydraulic ports; G1 or legacy migrations require validation before replacement. G2/G3 share hydraulic elevations and the valid operating envelope; upgrading must not require raising a dam. Front runner casing is intentionally omitted for visibility; this is a visual section, not a hydraulic leak.",
       "accent_waivers": [
         {
           "accent": "safety_yellow",
@@ -202,7 +203,13 @@
             3
           ]
         ]
-      ]
+      ],
+      "hydraulic_contract": "hydro-g2-g3-v1",
+      "visualisation_exception": {
+        "front_runner_casing": "omitted in all normal model LODs to expose the rotor, by owner request",
+        "rear_casing_and_pipes": "retained",
+        "hydraulic_boundary": "sealed analytical pressure envelope independent of the visual cutaway; implement with simulation"
+      }
     },
     {
       "id": "hsw_turbine",
@@ -510,5 +517,77 @@
       "enclosable": false,
       "status": "draft"
     }
-  ]
+  ],
+  "hydraulic_contracts": {
+    "hydro-g2-g3-v1": {
+      "id": "hydro-g2-g3-v1",
+      "status": "design contract; runtime enforcement and G2 pipe-feed revision pending",
+      "applies_to": [
+        "hydro_turbine",
+        "kaplan_turbine"
+      ],
+      "foundation_datum_m": 0.0,
+      "lowest_wet_foundation_m": -0.99,
+      "reserved_height_above_datum_m": 4.5,
+      "footprint_tiles": [
+        3,
+        3
+      ],
+      "ports_local_m": {
+        "water_in": [
+          -3,
+          1.05,
+          0
+        ],
+        "water_out": [
+          0,
+          1.05,
+          3
+        ],
+        "mechanical_out": [
+          3,
+          1.05,
+          0
+        ]
+      },
+      "pipe_bore_radius_m": 0.62,
+      "reference_site": {
+        "upstream_surface_m": 1.4,
+        "downstream_surface_m": -0.12,
+        "gross_head_m": 1.52,
+        "net_head_rule": "gross head minus supply and return losses; not dam crest height",
+        "meaning": "Existing G2 reference elevations, not fixed required river levels or a guaranteed operating rating."
+      },
+      "upgrade_invariants": {
+        "retain_foundation_elevation": true,
+        "retain_dam_crest_and_water_levels": true,
+        "retain_supply_return_routes_and_bores": true,
+        "retain_shaft_network": true,
+        "operating_envelope": "G3 must accept every head, flow, priming and tailwater state that operates the revised pipe-fed G2. No higher minimum head/flow, deeper required tailrace or new priming requirement on upgrade.",
+        "capacity": "Additional G3 capacity may use optional increased flow or head; operation at the existing G2 site must not depend on those improvements.",
+        "power": "G3 must retain at least G2 delivered power at the same valid site and hydraulic state; shared operating curves must verify this before gameplay promotion."
+      },
+      "runtime_acceptance": [
+        "For each 1\u20135 m dam crest, start from an operating pipe-fed G2 at an actually valid site; upgrade in place with identical reservoir/tailwater state, pipes and foundation. G3 must remain operating without civil works or loss of delivered power.",
+        "Exercise head and flow boundaries, partial flow, all four orientations, save/load and stopped/blocked phases.",
+        "Compare pre-upgrade and post-upgrade hydraulic state before consuming resources. Reject an invalid migration atomically, preserving the old machine."
+      ],
+      "legacy_g2": "The historical open-forebay G2 has not been converted to this pipe contract; do not silently apply the new ports to its GLB or claim its upgrade is implemented.",
+      "dam_grade_height_ranges_m": {
+        "G1": [
+          1,
+          2
+        ],
+        "G2": [
+          1,
+          5
+        ],
+        "G3": [
+          1,
+          10
+        ]
+      },
+      "height_range_meaning": "Selectable dam crest height above local bed, not fixed machine elevation or guaranteed net head. Higher grades retain all lower heights; G3 can optionally use 6\u201310m sites. Ordinary river depth capped at 10m; mountains separate."
+    }
+  }
 }

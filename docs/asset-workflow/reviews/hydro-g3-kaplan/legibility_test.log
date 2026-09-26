@@ -1,7 +1,7 @@
 Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
 
-LEGIBILITY kaplan_turbine sw: 217802 px, mean #554d4d, luminance 0.31, ground 0.32, power hue 17.7 %
-LEGIBILITY kaplan_turbine strategy: 31860 px, mean #595151, luminance 0.32, ground 0.32, power hue 17.5 %
+LEGIBILITY kaplan_turbine sw: 217773 px, mean #504e4e, luminance 0.31, ground 0.32, power hue 12.7 %
+LEGIBILITY kaplan_turbine strategy: 31860 px, mean #555253, luminance 0.33, ground 0.32, power hue 12.5 %
 WARNING: LEGIBILITY kaplan_turbine stands 0.01 away from the ground luminance (minimum 0.10)
      at: push_warning (core/variant/variant_utility.cpp:1034)
      GDScript backtrace (most recent call first):
