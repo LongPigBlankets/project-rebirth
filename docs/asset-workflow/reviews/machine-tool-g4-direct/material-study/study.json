@@ -1,0 +1,106 @@
+{
+  "scope": "Render-only diagnostic; no candidate material changes exported or installed",
+  "geometry": "unchanged G4 g4-06",
+  "paint_source_maps": [
+    {
+      "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_color.png",
+      "path": "//../../../../assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_color.png",
+      "colorspace": "sRGB",
+      "size": [
+        1024,
+        1024
+      ],
+      "mean_raw": [
+        0.7345004523822354,
+        0.7345004523822354,
+        0.7345004523822354
+      ],
+      "p05_p95_raw": [
+        [
+          0.6784313917160034,
+          0.6784313917160034,
+          0.6784313917160034
+        ],
+        [
+          0.7843137979507446,
+          0.7843137979507446,
+          0.7843137979507446
+        ]
+      ]
+    },
+    {
+      "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_normal.png",
+      "path": "//../../../../assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_normal.png",
+      "colorspace": "Non-Color",
+      "size": [
+        512,
+        512
+      ],
+      "mean_raw": [
+        0.5005187388419472,
+        0.500532935498768,
+        0.9999986536568031
+      ],
+      "p05_p95_raw": [
+        [
+          0.48235297203063965,
+          0.48235297203063965,
+          1.0
+        ],
+        [
+          0.5176470875740051,
+          0.5176470875740051,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_roughness.png",
+      "path": "//../../../../assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_roughness.png",
+      "colorspace": "Non-Color",
+      "size": [
+        256,
+        256
+      ],
+      "mean_raw": [
+        1.0,
+        0.7350267922438434,
+        1.0
+      ],
+      "p05_p95_raw": [
+        [
+          1.0,
+          0.6901960968971252,
+          1.0
+        ],
+        [
+          1.0,
+          0.7764706611633301,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "paint_trial": {
+    "albedo_variation_fraction": 0.1,
+    "roughness": 0.4,
+    "metallic": 0,
+    "normal_scale": 0.035
+  },
+  "stainless_trial": {
+    "base_color_linear": [
+      0.56,
+      0.58,
+      0.6
+    ],
+    "metallic": 1,
+    "roughness_range": [
+      0.24,
+      0.36
+    ],
+    "detail": "UV-based directional roughness and fine bump; would require baked maps and per-part grain alignment for GLB"
+  },
+  "lighting_trial": "Directional environment; solid-angle mean RGB equals baseline [0.36,0.40,0.39]; same world strength, sun, camera, exposure and Standard view transform. No local reflection probes added.",
+  "reference_caveat": "Generated reference has no measurable BRDF or known physical light rig; this is a visual comparison.",
+  "note": "Texture statistics are raw stored RGB; colour is sRGB, data maps Non-Color. The roughness map is channel-packed; use the exported-materials report for actual GLB roughness."
+}

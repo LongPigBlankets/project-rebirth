@@ -43,6 +43,8 @@ func configure(settings:Environment,light:DirectionalLight3D) -> void:
 	moon.light_specular=0.25
 	sun.get_parent().add_child(moon)
 	sky_material=ProceduralSkyMaterial.new()
+	# Broad daylight reflection features without per-building probe captures.
+	sky_material.sky_cover=preload("res://assets/materials/industrial/reflection_clouds.png")
 	var sky:=Sky.new()
 	sky.sky_material=sky_material
 	settings.sky=sky
@@ -82,6 +84,7 @@ func update(hour:float,speed:float) -> float:
 	last_hour=hour
 	var day:=day_weight(hour)
 	var night:=1.0-day
+	sky_material.sky_cover_modulate=Color(1,1,1,.40*day)
 	night_weight=night
 	# The sun crosses the horizon at the start of dawn and the end of dusk; the arc peaks at noon.
 	var angle:float=clampf((hour-DAWN_START)/(DUSK_END-DAWN_START),0.0,1.0)*PI

@@ -103,3 +103,5 @@ All API calls in this suite are mocked; it uses a fake credential and never spen
 - [API key setup](https://developers.openai.com/api/docs/quickstart)
 
 Generated drafts under `.asset-image/` are ignored by Git and Godot. Keep keys in the user's existing private environment, not in this directory. Request records contain design prompts and should be reviewed before sharing.
+
+Shared material roles, guarded assignments and sprite preview settings: [industrial finishes](industrial-finishes.md).

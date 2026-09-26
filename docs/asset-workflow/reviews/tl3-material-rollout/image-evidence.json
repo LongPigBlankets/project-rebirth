@@ -1,0 +1,26 @@
+[
+  {
+    "file": "assembly.png",
+    "source": "/Users/crisu/Project Rebirth/.claude/worktrees/style-tokens-kit-enforcement-77f01e/.asset-image/previews/assembly-ladder-1/captures/batch-lineup-sw.png",
+    "sha256": "4d542cf751b8631247a7961b27723e2790ec2dd9a0e19847294aa7d6221f71b4",
+    "label": "Assembly ladder"
+  },
+  {
+    "file": "chambers.png",
+    "source": "/Users/crisu/Project Rebirth/.claude/worktrees/style-tokens-kit-enforcement-77f01e/.asset-image/previews/chambers-ladder-1/captures/batch-lineup-sw.png",
+    "sha256": "522ccb493e72e1e00e7162cc3dc7e561412370934e3ddc662149f8588d3b0486",
+    "label": "Process chambers"
+  },
+  {
+    "file": "burners.png",
+    "source": "/Users/crisu/Project Rebirth/.claude/worktrees/style-tokens-kit-enforcement-77f01e/.asset-image/previews/burners-ladder-4/captures/batch-lineup-sw.png",
+    "sha256": "8237fa30ebc93d4abe07b90178eb94fc98e78e3b3aed7ff0a8db797d452aaa64",
+    "label": "Burners"
+  },
+  {
+    "file": "pilot-history.jpg",
+    "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/pilot-independent-review-2026-09-19/isometric-ladders.jpg",
+    "sha256": "d90d77fb4091e298340008da0a91d2f3873416afe8361e7abbc578586ffe9801",
+    "label": "Historical pilot geometry review; superseded machine-tool row"
+  }
+]

@@ -12,6 +12,8 @@ ENGINEERING={'id':SPEC['id'],'rating_validated':False}
 # ------------------------------------------------------------------ shared helpers
 def revolve(b,name,profile,center,axis,m,n,smooth=True,caps=True):
     """Lathe body: profile is [(offset along axis, radius), ...]."""
+    from curved_shapes import segments
+    n=segments(max(r for _,r in profile),b.lod,n) if smooth else n
     u,v=circle_frame(axis); c=Vector(center); ax=AXES[axis]; verts=[]
     for t,r in profile:
         for i in range(n):
@@ -42,13 +44,14 @@ def inside_margin(poly,point):
         best=min(best,e.x*(point[1]-p.y)-e.y*(point[0]-p.x))
     return best
 
-def prism_x(b,name,poly_yz,x0,x1,m):
+def prism_x(b,name,poly_yz,x0,x1,m,smooth=False):
     n=len(poly_yz); verts=[(x,y,z) for x in (x0,x1) for (y,z) in poly_yz]
     faces=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
-    return surface(b,name,verts,faces,m,False)
+    return surface(b,name,verts,faces,m,smooth)
 
 def half_shell_x(b,name,x0,x1,cy,cz,r_in,r_out,m,n=None,t0=0.0,t1=math.pi):
-    n=n or lod_pick(b,12,8,5); pts=[]
+    from curved_shapes import segments,smooth
+    n=segments(r_out,b.lod,n or lod_pick(b,12,8,5),t1-t0); pts=[]
     for i in range(n+1):
         t=t0+(t1-t0)*i/n
         for r in (r_out,r_in):
@@ -59,7 +62,7 @@ def half_shell_x(b,name,x0,x1,cy,cz,r_in,r_out,m,n=None,t0=0.0,t1=math.pi):
         faces+=[(v(i,0,0),v(i,0,1),v(i+1,0,1),v(i+1,0,0)),(v(i,1,0),v(i+1,1,0),v(i+1,1,1),v(i,1,1)),
                 (v(i,0,0),v(i+1,0,0),v(i+1,1,0),v(i,1,0)),(v(i,0,1),v(i,1,1),v(i+1,1,1),v(i+1,0,1))]
     for i in (0,n): faces.append((v(i,0,0),v(i,1,0),v(i,1,1),v(i,0,1)))
-    return b.volume(name,pts,faces,m)
+    return smooth(b.volume(name,pts,faces,m))
 
 def dished_head(b,name,centre,axis,r,depth,m,sign=1):
     """Torispherical head: a pressure part reads as a dome, not a flat plate."""
@@ -821,11 +824,16 @@ def supercritical_co2_turbine(b):
     b.cyl('Epicyclic_output_adapter',(2.00,1.10,0),.26,.04,alloy_dark,axis='x',n=lod_pick(b,16,12,8))
     # ... then the parallel-shaft generator/gear case: 24:60 then 20:80 (10:1, 1,200 -> 480 -> 120 rpm).  Its
     # intermediate shaft sits above the line between the input (y 1.10, z 0) and the port axis (y 1.05, z -1).
-    ang=[i*math.tau/lod_pick(b,24,16,12) for i in range(lod_pick(b,24,16,12))]
+    # Rounded lobes around the three shaft axes, joined by straight tangent
+    # walls. Dense silhouette sampling and split normals keep the cast shell
+    # curved while its front/back plates retain a crisp machined rim.
+    from curved_shapes import segments
+    case_segments=segments(.53,b.lod,lod_pick(b,48,28,16))
+    ang=[i*math.tau/case_segments for i in range(case_segments)]
     poly=hull2d([(RAD_IN[0]+.22*math.sin(t),RAD_IN[1]+.22*math.cos(t)) for t in ang]+[(yi+.37*math.sin(t),zi+.37*math.cos(t)) for t in ang]+
                 [(RAD_OUT[0]+.53*math.sin(t),RAD_OUT[1]+.53*math.cos(t)) for t in ang]+[(.50,-1.30),(.50,.05)])
     if b.lod=='near': RAD_CASE[:]=poly
-    prism_x(b,'Generator_gear_case',poly,2.02,2.62,alloy_dark)
+    prism_x(b,'Generator_gear_case',poly,2.02,2.62,alloy_dark,smooth=True)
     b.box('Gear_case_pedestal',(2.32,.33,-.60),(.70,.34,1.50),base,bevel=.01)
     for x,side in ((2.645,1),(1.995,-1)):
         for (y,z),r in (((RAD_OUT[0],RAD_OUT[1]),.22),((yi,zi),.16),((RAD_IN[0],RAD_IN[1]),.17)):
@@ -1158,263 +1166,14 @@ def check_supercritical(b):
         'air_removal':'liquid-ring vacuum pump, separator, seal-water cooler, vent','moving_groups':{'DriveRotor':'rotation.x = phase (1:1 at 3,000 rpm)'},
         'hotwell_level_m':.80,'condensate_pump_centreline_m':.30})
 
-# ------------------------------------------------------------------ sCO2 turbine: integrally geared compander skid
-RS=2.40; GX=2.00; ZT=-.50; ZC=.51; XW=1.42; XE=2.58; HOT=3.40
-Z_BULL,Z_TP,Z_CP,MOD=180,20,24,.005
-
-def pline(b,name,points,r,m=None,bend=None,lods=('near','medium','far')):
-    """Skid piping: short runs, so fewer sides and bend steps than the long steam mains."""
-    big=r>=.08
-    return line(b,name,points,r,m,bend,lods,sides=(10,7,5) if big else (6,5,4),steps=(2,1,1))
-
-def sdial(b,name,center,facing,r=.075,stem=.10):
-    if b.lod=='near': dial(b,name,center,facing,r,stem)
-
-def sco2_stage(b,name,x,z,r,sign,m,bolts,rn):
-    """Overhung radial stage on a pinion end: volute, heavy bolted cover, axial nozzle with flange."""
-    w=.13
-    revolve(b,name+'_volute',[(x-w,.16),(x-w,r*.80),(x-w*.5,r),(x+w*.5,r),(x+w,r*.80),(x+w,.16)],(0,RS,z),'x',m,lod_pick(b,20,14,8))
-    flange(b,name+'_cover',(x+sign*(w+.025),RS,z),'x',r*.84,.05,bolts,iron)
-    b.cyl(name+'_axial_nozzle',(x+sign*(w+.15),RS,z),rn,.20,iron,axis='x',n=lod_pick(b,12,10,8))
-    if b.lod!='far': flange(b,name+'_nozzle_flange',(x+sign*(w+.20),RS,z),'x',rn+.05,.04,0,iron)
-
-def pche_block(b,name,x0,x1,z0,z1,y0,y1,m,manifolds):
-    """Diffusion-bonded printed-circuit block: plain core, welded half-round manifolds, nozzles up, one sliding saddle."""
-    xc,zc=(x0+x1)/2,(z0+z1)/2
-    plate(b,name,(xc,(y0+y1)/2,zc),(x1-x0,y1-y0,z1-z0),m)
-    if b.lod!='far':
-        for y in (y0+.03,y1-.03): b.box(name+'_bond_band',(xc,y,zc),(x1-x0+.03,.04,z1-z0+.03),iron)
-    for mx,mz in manifolds:
-        b.cyl(name+'_manifold',(mx,y1,mz),.15,.36,m,axis='z',n=lod_pick(b,12,10,6))
-        b.cyl(name+'_nozzle',(mx,y1+.12,mz),.10,.10,iron,n=lod_pick(b,12,10,8))
-    for sx in (x0+.25,x1-.25): plate(b,name+'_saddle',(sx,(.35+y0)/2,zc),(.16,y0-.35,z1-z0+.10),iron)
-    sole_plate(b,name+'_sole_plate',x1-.25,zc,.37,.30,z1-z0+.16)
-
-def safety_valve(b,name,base,vent_top):
-    """Spring relief valve standing on a line, with its vent rising clear of the plant."""
-    if b.lod=='far': return
-    x,y,z=base
-    b.cyl(name+'_body',(x,y+.13,z),.075,.26,iron,n=lod_pick(b,8,6,6))
-    b.cyl(name+'_spring_bonnet',(x,y+.36,z),.042,.20,iron,n=lod_pick(b,8,6,6))
-    if b.lod=='near':
-        b.cyl(name+'_cap',(x,y+.48,z),.052,.04,iron,n=8)
-        pline(b,name+'_vent',[(x+.06,y+.18,z),(x+.20,y+.18,z),(x+.20,vent_top,z)],.035,iron,bend=.06,lods=('near',))
-
-def stem_valve(b,name,center,body_axis,stem_dir,r=.045,wheel_r=.08,stem=.16):
-    """small_valve with an extended bonnet, so the handwheel sits at a reachable height."""
-    if b.lod=='far': return None
-    c=Vector(center); s=Vector(stem_dir)
-    b.cyl(name+'_body',tuple(c),r,r*2.4,iron,axis=body_axis,n=lod_pick(b,10,8,6))
-    b.beam(name+'_stem',tuple(c),tuple(c+s*(r+stem)),.022,iron)
-    axis='xyz'[max(range(3),key=lambda i:abs(s[i]))]
-    wheel(b,name+'_handwheel',tuple(c+s*(r+stem)),axis,wheel_r)
-    return tuple(c+s*(r+stem))
-
-def sco2_turbine(b):
-    # ---------------------------------------------------------------- pad, skids, sliding plates
-    plate(b,'Foundation_pad',(0,.05,0),(7.90,.10,5.90),refractory)
-    for nm,c,s in (('Recuperator_skid',(-.80,.25,-1.60),(2.50,.20,2.50)),
-                   ('Precooler_skid',(.40,.25,1.90),(2.30,.20,1.00)),('Storage_skid',(-2.90,.25,2.25),(1.90,.20,1.20)),
-                   ('Compander_skid',(2.30,.25,0),(2.70,.20,2.80)),('Lube_skid',(3.05,.25,-2.35),(1.40,.20,1.00))):
-        plate(b,nm,c,s,iron)
-
-    # ---------------------------------------------------------------- sco2_in: hot sCO2 already heated by an external heater (e.g. a burner)
-    # Thick-walled forged line: large bolted weld-neck flange on the west edge, a lagged low run with a relief valve and a
-    # pressure/temperature instrument tee, then the riser to the stop and control valves at the HP expander inlet.
-    b.cyl('SCO2_inlet_edge_flange',(-3.965,1.05,0),.32,.07,iron,axis='x',n=lod_pick(b,20,14,10))
-    bolt_circle(b,'SCO2_inlet_edge_flange_bolt',(-3.95,1.05,0),'x',.26,12,.022,.08,iron)
-    b.cyl('SCO2_inlet_weld_neck',(-3.855,1.05,0),.15,.15,iron,axis='x',n=lod_pick(b,16,12,8))
-    safety_valve(b,'Inlet_relief',(-3.55,1.21,0),2.60)
-    b.cyl('SCO2_instrument_tee_branch',(-3.05,1.33,0),.06,.24,iron,n=lod_pick(b,10,8,6))
-    flange(b,'SCO2_instrument_tee_flange',(-3.05,1.47,0),'y',.11,.04,4,iron)
-    if b.lod!='far':
-        b.cyl('SCO2_gauge_stem',(-3.05,1.57,0),.025,.16,iron,n=lod_pick(b,8,6,6))
-        b.cyl('SCO2_thermowell_boss',(-3.05,1.05,.20),.05,.10,iron,axis='z',n=lod_pick(b,8,8,6))
-    sdial(b,'SCO2_inlet_pressure_gauge',(-3.05,1.63,.06),'z',.08,.06)
-    sdial(b,'SCO2_inlet_thermometer',(-3.05,1.05,.32),'z',.075,.06)
-    plate(b,'SCO2_inlet_pipe_stand',(-3.30,.49,0),(.14,.78,.34),iron)
-    if b.lod!='far': b.box('SCO2_inlet_pipe_shoe',(-3.30,.885,0),(.30,.03,.30),iron)
-
-    # ---------------------------------------------------------------- PCHE recuperators (hot, lagged) and precooler (cold)
-    pche_block(b,'HTR_recuperator',-1.90,.20,-2.75,-1.95,.55,1.55,refractory,[(-1.78,-2.55),(.08,-2.55),(-1.40,-2.15),(-.30,-2.15)])
-    pche_block(b,'LTR_recuperator',-1.90,.20,-1.35,-.55,.55,1.55,refractory,[(-1.78,-1.15),(.08,-1.15),(-1.40,-.75)])
-    b.cyl('LTR_cold_in_manifold',(-.30,1.05,-.55),.13,.60,refractory,n=lod_pick(b,12,10,6))
-    b.cyl('LTR_cold_in_nozzle',(-.30,1.05,-.47),.08,.10,iron,axis='z',n=lod_pick(b,12,10,8))
-    pche_block(b,'Precooler',-.60,1.40,1.55,2.25,.45,1.15,blue,[(-.45,1.90),(1.25,1.90)])
-    b.cyl('Precooler_water_in_manifold',(.84,.65,2.25),.12,.30,blue,n=lod_pick(b,12,10,6))
-    b.cyl('Precooler_water_out_manifold',(1.16,.95,2.25),.12,.30,blue,n=lod_pick(b,12,10,6))
-
-    # ---------------------------------------------------------------- integrally geared compander
-    plate(b,'Gear_case_pedestal',(GX,.985,0),(.76,1.27,1.80),blue)
-    case=hull2d([(RS+.58*math.sin(t),.58*math.cos(t)) for t in [i*math.pi/16 for i in range(17)]]+
-                [(RS+.19*math.sin(t),zc+.19*math.cos(t)) for zc in (ZT,ZC) for t in [i*math.tau/12 for i in range(12)]]+
-                [(1.62,-.78),(1.62,.78)])
-    prism_x(b,'Gear_case',case,1.75,2.25,blue)
-    for s in (-1,1):
-        b.box('Gear_case_joint',(GX,RS,s*.80),(.54,.05,.06),iron)
-        if b.lod=='near':
-            for x in (1.83,2.00,2.17): b.cyl('Gear_case_joint_bolt',(x,RS+.035,s*.80),.016,.08,iron,n=6)
-    if b.lod!='far':
-        plate(b,'Gear_inspection_cover',(GX,2.99,0),(.34,.04,.44),iron)
-        b.cyl('Gear_case_breather',(GX+.10,3.05,.16),.03,.10,iron,n=8)
-        b.beam('Gear_oil_level_glass',(GX+.20,.62,.915),(GX+.20,1.10,.915),.025,refractory)
-    b.cyl('Output_bearing_housing',(2.29,RS,0),.20,.08,iron,axis='x',n=lod_pick(b,16,12,8))
-    for z in (ZT,ZC):
-        b.cyl('Pinion_housing',(GX,RS,z),.17,.90,iron,axis='x',n=lod_pick(b,14,10,8))
-        if b.lod!='far':
-            for x in (1.60,2.40): b.cyl('Dry_gas_seal_housing',(x,RS,z),.21,.06,iron,axis='x',n=lod_pick(b,14,10,8))
-    sco2_stage(b,'HP_expander',XW,ZT,.26,-1,refractory,12,.12)
-    sco2_stage(b,'LP_expander',XE,ZT,.32,1,refractory,12,.13)
-    sco2_stage(b,'Recompressor',XW,ZC,.26,-1,refractory,8,.12)
-    sco2_stage(b,'Main_compressor',XE,ZC,.20,1,blue,8,.09)
-    b.cyl('HP_expander_inlet',(XW,RS+.30,ZT+.08),.10,.14,iron,n=lod_pick(b,12,10,8))
-    b.cyl('LP_expander_inlet',(XE,RS,ZT-.43),.11,.24,iron,axis='z',n=lod_pick(b,12,10,8))
-    b.cyl('Recompressor_discharge_nozzle',(XW,RS+.30,ZC+.08),.08,.14,iron,n=lod_pick(b,12,10,8))
-    b.cyl('Main_compressor_discharge_nozzle',(XE,RS-.25,ZC+.06),.07,.12,iron,n=lod_pick(b,12,10,8))
-    # Output: bull-gear stub, spacer coupling and the batch high-speed coupling face on the east edge.
-    def rotor():
-        b.cyl('Bull_gear_shaft',(2.55,RS,0),.12,.60,iron,axis='x',n=lod_pick(b,14,10,8))
-        b.cyl('Coupling_spacer',(3.315,RS,0),.10,.93,iron,axis='x',n=lod_pick(b,12,10,8))
-        for x in (2.88,3.75): b.cyl('Flex_disc_pack',(x,RS,0),.20,.06,iron,axis='x',n=lod_pick(b,16,12,8))
-        b.cyl('High_speed_coupling',(3.90,RS,0),.32,.20,iron,axis='x',n=lod_pick(b,24,16,10))
-        if b.lod=='near':
-            for p in circle_points((3.90,RS,0),'x',.26,10): b.cyl('Coupling_fitted_bolt',p,.03,.20,iron,axis='x',n=6)
-    moving(b,'DriveRotor',(0,RS,0),rotor)
-    half_shell_x(b,'Coupling_guard',2.80,3.72,RS,0,.25,.28,iron,n=lod_pick(b,10,8,5))
-    for s in ((-1,1) if b.lod!='far' else ()): b.box('Coupling_guard_stand',(3.60,1.375,s*.265),(.05,2.05,.05),iron)
-
-    # ---------------------------------------------------------------- CO2 loop piping (hot lines lagged, cold lines bare)
-    pline(b,'Turbine_inlet_line',[(-3.78,1.05,0),(-2.65,1.05,0),(-2.65,HOT,0),(-2.65,HOT,-.42),(1.42,HOT,-.42),(1.42,2.77,-.42)],.16,refractory,bend=.25)
-    for nm,x in (('Turbine_stop_valve',.10),('Turbine_control_valve',.75)):
-        b.cyl(nm+'_body',(x,3.41,-.42),.21,.42,refractory,n=lod_pick(b,14,10,8))
-        b.cyl(nm+'_bonnet',(x,3.68,-.42),.12,.12,iron,n=lod_pick(b,12,10,8))
-        b.cyl(nm+'_actuator',(x,3.845,-.42),.10,.21,blue,n=lod_pick(b,12,10,8))
-        if b.lod!='far':
-            for s in (-1,1): flange(b,nm+'_flange',(x+s*.25,HOT,-.42),'x',.20,.05,0,iron)
-    pline(b,'Crossover',[(1.04,RS,-.50),(.82,RS,-.50),(.82,RS,-1.25),(2.58,RS,-1.25),(2.58,RS,-1.05)],.16,refractory,bend=.18)
-    pline(b,'Turbine_exhaust_line',[(2.96,RS,-.50),(3.25,RS,-.50),(3.25,HOT,-.50),(3.25,HOT,-2.55),(.08,HOT,-2.55),(.08,1.72,-2.55)],.18,refractory,bend=.22)
-    pline(b,'HTR_to_LTR_hot',[(-1.78,1.72,-2.55),(-1.78,2.25,-2.55),(-1.78,2.25,-1.15),(-1.78,1.72,-1.15)],.17,refractory,bend=.20)
-    pline(b,'LTR_to_recompressor',[(.08,1.72,-1.15),(.08,RS,-1.15),(.45,RS,-1.15),(.45,RS,ZC),(1.04,RS,ZC)],.15,refractory,bend=.16)
-    safety_valve(b,'LP_relief',(.25,2.55,-1.15),3.20)
-    pline(b,'Precooler_feed',[(.45,2.25,.10),(.45,1.85,.10),(-.45,1.85,.10),(-.45,1.85,1.90),(-.45,1.32,1.90)],.15,refractory,bend=.16)
-    pline(b,'Precooler_to_compressor',[(1.25,1.32,1.90),(1.25,1.62,1.90),(3.25,1.62,1.90),(3.25,1.62,ZC),(3.25,RS,ZC),(2.96,RS,ZC)],.09,iron,bend=.14)
-    sdial(b,'Compressor_suction_gauge',(2.40,1.62,1.72),'-z',.075,.10)
-    pline(b,'Compressor_discharge',[(2.58,2.09,.57),(2.58,1.05,.57),(2.58,1.05,1.05),(-.30,1.05,1.05),(-.30,1.05,-.42)],.07,iron,bend=.15)
-    safety_valve(b,'HP_cold_relief',(1.00,1.12,1.05),1.95)
-    pline(b,'Recompressor_discharge',[(1.42,2.77,.59),(1.42,2.95,.59),(-1.10,2.95,.59),(-1.10,2.95,-1.75),(-1.30,2.95,-1.75)],.11,refractory,bend=.10)
-    pline(b,'LTR_to_HTR_cold',[(-1.40,1.72,-.75),(-1.40,2.95,-.75),(-1.40,2.95,-2.15),(-1.40,1.72,-2.15)],.12,refractory,bend=.16)
-    # HTR cold-side outlet -> co2_return_out (north edge, x +1): across at 2.05 m, down through the isolation valve
-    # (handwheel at 1.55 m), vent branch (vent valve, silencer, rain cap), flanged edge nozzle.
-    # Connected, the CO2 returns to the external heater (closed loop); left unconnected, the player vents it.
-    pline(b,'HTR_to_heater',[(-.30,1.72,-2.15),(-.30,2.05,-2.15),(1.00,2.05,-2.15),(1.00,1.05,-2.15),(1.00,1.05,-2.78)],.14,refractory,bend=.20)
-    co2_iso_valve(b,'CO2_return_isolation_valve',(1.00,1.55,-2.15),'y',(1,0,0),iron,iron,iron,r=.16)
-    co2_vent_branch(b,'CO2_vent',(1.00,1.05,-2.52),.14,2.40,(-1,0,0),iron,iron)
-    b.cyl('CO2_return_weld_neck',(1.00,1.05,-2.855),.10,.15,iron,axis='z',n=lod_pick(b,12,10,8))
-    b.cyl('CO2_return_edge_flange',(1.00,1.05,-2.965),.18,.07,iron,axis='z',n=lod_pick(b,16,12,8))
-    bolt_circle(b,'CO2_return_edge_flange_bolt',(1.00,1.05,-2.95),'z',.14,8,.018,.08,iron)
-    if b.lod!='far': b.box('CO2_return_pipe_stand',(1.00,.52,-2.72),(.20,.84,.12),iron)
-    sdial(b,'Turbine_inlet_gauge',(1.42,3.05,-.20),'z',.075,.10)
-    # Pipe frames carry the 3.40 m hot lines; the lines slide on the beams.
-    for x,z0,z1 in ((-2.20,-2.93,-.15),(-.75,-2.93,-.15),(.70,-2.93,-1.55),(2.10,-2.93,-1.55)):
-        if b.lod!='far':
-            for z in (z0,z1): b.box('Pipe_frame_column',(x,1.62,z),(.12,3.04,.12),iron)
-            b.box('Pipe_frame_beam',(x,3.20,(z0+z1)/2),(.12,.12,z1-z0+.12),iron)
-
-    # ---------------------------------------------------------------- CO2 inventory storage and fill
-    b.cyl('CO2_storage_tank',(-2.90,.95,2.25),.42,1.60,blue,axis='x',n=lod_pick(b,16,12,8))
-    dished_head(b,'CO2_tank_head',(-3.70,.95,2.25),'x',.42,.20,blue,-1)
-    dished_head(b,'CO2_tank_head',(-2.10,.95,2.25),'x',.42,.20,blue,1)
-    for x in (-3.35,-2.45): plate(b,'CO2_tank_saddle',(x,.49,2.25),(.14,.28,.70),iron)
-    sole_plate(b,'CO2_tank_sole_plate',-2.45,2.25,.37,.26,.80)
-    safety_valve(b,'CO2_tank_relief',(-3.20,1.37,2.25),2.30)
-    safety_valve(b,'CO2_tank_relief',(-2.85,1.37,2.25),2.30)
-    if b.lod!='far': b.beam('CO2_tank_level_gauge',(-2.70,.62,2.69),(-2.70,1.28,2.69),.03,refractory)
-    sdial(b,'CO2_tank_pressure_gauge',(-3.20,1.10,2.78),'z',.08,.12)
-    # Fill connection: line to the south edge, isolating valve with its handwheel at 1.20 m, a pipe stand,
-    # and a weld-neck flange closed by a bolted blind flange whose face is the footprint edge (z = 3.00).
-    pline(b,'CO2_fill_line',[(-1.95,.80,2.25),(-1.75,.80,2.25),(-1.75,.80,2.92)],.04,iron,bend=.08,lods=('near','medium'))
-    stem_valve(b,'CO2_fill_valve',(-1.75,.80,2.55),'z',(0,1,0),.045,.08,.35)
-    if b.lod=='near':
-        b.cyl('CO2_fill_flange',(-1.75,.80,2.95),.10,.06,iron,axis='z',n=12)
-        b.cyl('CO2_fill_blind_flange',(-1.75,.80,2.99),.10,.02,iron,axis='z',n=12)
-        bolt_circle(b,'CO2_fill_flange_bolt',(-1.75,.80,2.955),'z',.076,4,.014,.07,iron)
-        b.box('CO2_fill_line_stand',(-1.75,.43,2.80),(.06,.66,.06),iron)
-    elif b.lod=='medium': b.cyl('CO2_fill_flange',(-1.75,.80,2.96),.10,.08,iron,axis='z',n=8)
-    plate(b,'CO2_refrigeration_unit',(-3.55,.50,1.45),(.55,.70,.40),blue)
-    if b.lod!='far': b.cyl('Refrigeration_fan',(-3.55,.87,1.45),.16,.04,iron,n=lod_pick(b,12,8,6))
-    # Inventory line: tank top -> along the south side at 1.45 m -> inventory valve (handwheel south, 1.45 m)
-    # -> branch boss on the precooler outlet riser, the loop's lowest-pressure point before the main compressor.
-    pline(b,'Inventory_line',[(-2.40,1.35,2.25),(-2.40,1.45,2.25),(1.25,1.45,2.25),(1.25,1.45,2.04)],.04,iron,bend=.08,lods=('near','medium'))
-    if b.lod!='far': b.cyl('Inventory_tie_in_boss',(1.25,1.45,2.00),.055,.08,iron,axis='z',n=lod_pick(b,8,8,6))
-    small_valve(b,'Inventory_control_valve',(.95,1.45,2.25),'x',(0,0,1),.05,.09)
-
-    # ---------------------------------------------------------------- cooling water to the precooler
-    pline(b,'Cooling_water_feed',[(.84,.65,2.25),(.84,.65,2.84)],.105,iron)
-    pline(b,'Cooling_water_return',[(1.16,.95,2.25),(1.16,.95,2.57),(1.16,.65,2.57),(1.16,.65,2.84)],.105,iron,bend=.12)
-    for x in (.84,1.16): mouth(b,'Coolant_dock',(x,.65,3.0),(0,0,1),.105,.18,.04)
-
-    # ---------------------------------------------------------------- lube oil console, dry-gas-seal panel, local control panel
-    plate(b,'Lube_oil_reservoir',(3.05,.65,-2.35),(1.30,.60,.90),blue)
-    for x in (2.70,3.30):
-        b.cyl('Lube_oil_pump',(x,1.05,-2.05),.08,.20,iron,axis='z',n=lod_pick(b,10,8,6))
-        b.cyl('Lube_pump_motor',(x,1.07,-2.32),.10,.30,blue,axis='z',n=lod_pick(b,10,8,6))
-    b.cyl('Lube_oil_cooler',(3.05,1.07,-2.66),.11,1.00,blue,axis='x',n=lod_pick(b,12,8,6))
-    pline(b,'Oil_supply',[(2.50,1.00,-1.95),(2.30,1.00,-1.95),(2.30,1.00,-.90)],.035,iron,bend=.08,lods=('near','medium'))
-    pline(b,'Oil_return',[(1.90,.60,-.90),(1.90,.60,-2.25),(2.40,.60,-2.25)],.045,iron,bend=.10,lods=('near','medium'))
-    plate(b,'Dry_gas_seal_panel',(1.60,.975,-2.70),(.70,1.75,.30),blue)
-    for x in (1.40,1.60,1.80): sdial(b,'Seal_gas_gauge',(x,1.50,-2.47),'z',.07,.08)
-    pline(b,'Seal_gas_supply',[(1.60,1.85,-2.62),(1.60,2.10,-2.62),(1.60,2.10,-.72),(1.62,2.10,-.72),(1.62,2.26,-.62)],.02,iron,bend=.06,lods=('near',))
-    plate(b,'Local_control_panel',(3.00,1.05,2.67),(1.20,1.90,.34),blue)
-    if b.lod!='far': b.box('Control_panel_screen',(3.00,1.15,2.855),(.60,.40,.03),refractory)
-    for x in (2.65,3.00,3.35): sdial(b,'Control_panel_gauge',(x,1.62,2.92),'z',.08,.10)
-    triangle_report(b,'sco2_turbine')
-    if b.lod=='near': check_sco2(b)
-
-def check_sco2(b):
-    solids=[('HTR','box',((-1.90,.55,-2.75),(.20,1.55,-1.95))),
-        ('LTR','box',((-1.90,.55,-1.35),(.20,1.55,-.55))),('Precooler','box',((-.60,.45,1.55),(1.40,1.15,2.25))),
-        ('Gear_pedestal','box',((1.62,.35,-.90),(2.38,1.62,.90))),('Gear_case','box',((1.75,1.62,-.78),(2.25,2.98,.78))),
-        ('HP_expander','cylx',(1.24,1.60,RS,ZT,.26)),('LP_expander','cylx',(2.40,2.78,RS,ZT,.32)),
-        ('Recompressor','cylx',(1.24,1.60,RS,ZC,.26)),('Main_compressor','cylx',(2.40,2.78,RS,ZC,.20)),
-        ('Turbine_pinion','cylx',(1.55,2.45,RS,ZT,.17)),('Compressor_pinion','cylx',(1.55,2.45,RS,ZC,.17)),
-        ('CO2_tank','cylx',(-3.90,-1.90,.95,2.25,.42)),('Lube_reservoir','box',((2.40,.35,-2.80),(3.70,.95,-1.90))),
-        ('Seal_panel','box',((1.25,.10,-2.85),(1.95,1.85,-2.55))),('Control_panel','box',((2.40,.10,2.50),(3.60,2.00,2.84))),
-        ('Coupling_guard','cylx',(2.80,3.72,RS,0,.28)),
-        ('Refrigeration_unit','box',((-3.83,.15,1.25),(-3.28,.85,1.65)))]
-    for x,z0,z1 in ((-2.20,-2.93,-.15),(-.75,-2.93,-.15),(.70,-2.93,-1.55),(2.10,-2.93,-1.55)):
-        for z in (z0,z1): solids.append(('Frame_column_%.2f_%.2f'%(x,z),'box',((x-.06,.10,z-.06),(x+.06,3.14,z+.06))))
-    for nm,kind,dims in solids: solid(nm,kind,*dims)
-    check_clashes({('Precooler_feed','LTR_to_recompressor'),('Recompressor_discharge','LTR_to_HTR_cold'),('Inventory_line','Precooler_to_compressor')})
-    lo,hi=extent(b,'High_speed_coupling'); assert abs(hi[0]-4.0)<.001,hi
-    lo,hi=extent(b,'SCO2_inlet_edge_flange'); assert abs(lo[0]+4.0)<.001 and abs((lo[1]+hi[1])/2-1.05)<.002 and abs((lo[2]+hi[2])/2)<.002,('sco2 inlet flange face',lo,hi)
-    lo,hi=extent(b,'CO2_return_edge_flange'); assert abs(lo[2]+3.0)<.001 and abs((lo[0]+hi[0])/2-1.0)<.002 and abs((lo[1]+hi[1])/2-1.05)<.002,('co2 return flange face',lo,hi)
-    lo,hi=extent(b,'CO2_return_isolation_valve_handwheel'); assert 1.0<=(lo[1]+hi[1])/2<=1.6,('return isolation handwheel height',lo,hi)
-    lo,hi=extent(b,'Coolant_dock'); assert abs(hi[2]-3.0)<.001,hi
-    lo,hi=extent(b,'CO2_fill_blind_flange'); assert abs(hi[2]-3.0)<.001,('fill connection face on the south edge',hi)
-    lo,hi=extent(b,'CO2_fill_valve_handwheel'); assert 1.0<=(lo[1]+hi[1])/2<=1.5,('fill handwheel height',lo,hi)
-    lo,hi=extent(b,'Inventory_control_valve_handwheel'); assert 1.0<=(lo[1]+hi[1])/2<=1.5,('inventory handwheel height',lo,hi)
-    assert rotor_radius(b,'DriveRotor',RS,0)<=.33
-    for ob in b.col.objects:
-        if ob.type!='MESH': continue
-        for vtx in ob.data.vertices:
-            p=ob.matrix_world@vtx.co; x,y,z=p.x,p.z,-p.y
-            assert not (x>3.75 and abs(y-1.05)<.25 and abs(z)<.25),('geometry near a low-speed coupling position',ob.name)
-    a_t=(Z_BULL+Z_TP)*MOD/2; a_c=(Z_BULL+Z_CP)*MOD/2
-    assert abs(a_t-abs(ZT))<1e-9 and abs(a_c-ZC)<1e-9,'pinion centre distances'
-    n_t=3000*Z_BULL/Z_TP; n_c=3000*Z_BULL/Z_CP; v=math.pi*Z_BULL*MOD*3000/60
-    assert n_t==27000 and n_c==22500 and v<=150,(n_t,n_c,v)
-    assert .26<.32 and .20<.26,'expander and compressor stage sizes grow with volume flow'
-    assert .14/.19<=.75,'hot high-pressure pipe is small-bore and thick-walled'
-    ENGINEERING.update({'reference':'Integrally geared sCO2 compander (SwRI/Hanwha) on a recompression Brayton skid; Dostal 550 C / 20 MPa, 32 C / 7.7 MPa',
-        'rating_MWe_reference':5,'output_rpm':3000,'turbine_pinion_rpm':n_t,'compressor_pinion_rpm':n_c,'pitch_line_m_s':round(v,1),
-        'bull_gear':{'teeth':Z_BULL,'module_m':MOD,'pitch_diameter_m':Z_BULL*MOD},'centre_distances_m':{'turbine_pinion':a_t,'compressor_pinion':a_c},
-        'shaft_centreline_m':RS,'coupling_radius_m':.32,'hot_pipe_m':{'od':.19,'bore':.14},
-        'moving_groups':{'DriveRotor':'rotation.x = phase (1:1 at 3,000 rpm)'}})
-
-BUILD={'steam_turbine':steam_turbine,'supercritical_turbine':supercritical_turbine,'sco2_turbine':sco2_turbine,'supercritical_co2_turbine':supercritical_co2_turbine}
+BUILD={'steam_turbine':steam_turbine,'supercritical_turbine':supercritical_turbine,'supercritical_co2_turbine':supercritical_co2_turbine}
 MARKERS={'steam_turbine':{'Governor':(-2.15,2.66,0),'Trip_reset_handwheel':(-1.30,1.32,-1.50),'Vacuum_gauge':(-.40,1.50,1.89)},
          'supercritical_turbine':{'Hand_trip':(-5.66,2.20,0),'Turning_gear_lever':(5.62,2.50,.30),'Vacuum_gauge':(.67,1.60,2.20),'Air_suction_valve':(0,1.52,2.14)},
-         'sco2_turbine':{'Turbine_stop_valve':(.10,3.70,-.42),'Inlet_relief':(-3.55,1.70,0),'Seal_gas_panel':(1.60,1.50,-2.50)},
          'supercritical_co2_turbine':{'Relief_valve':(-1.10,3.29,-1.0),'SCO2_stop_valve':(-3.40,2.45,-1.0),'Gear_inspection_cover':(2.32,1.64,-.44),'Local_control_panel':(3.40,1.55,1.91)}}
-export_candidate(BUILD[SPEC['id']],{**port_markers(),**MARKERS[SPEC['id']]})
+def finished_turbine(b):
+    BUILD[SPEC['id']](b)
+    from power_finishes import steam
+    steam(b,project,paint,SPEC)
+
+export_candidate(finished_turbine,{**port_markers(),**MARKERS[SPEC['id']]})
 Path(a.output,SPEC['id']+'_engineering.json').write_text(json.dumps(ENGINEERING,indent=2))

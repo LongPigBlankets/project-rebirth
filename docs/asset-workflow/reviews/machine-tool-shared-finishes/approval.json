@@ -1,0 +1,13 @@
+{
+  "status": "user-approved material ladder",
+  "approved_at": "2026-09-26T13:28:36.466947+00:00",
+  "user_instruction": "cool, approved. Next look at mechanical transfer and steam engine materials. All grades. Redo them please with the new scheme",
+  "source_commit": "d1cc271",
+  "scope": "Appearance/materials for four staged machining grades; no automatic game installation or new working-animation acceptance",
+  "artifacts": {
+    "machine_tool_g1.glb": "6484386f3cf6c716e45dc64ab7d898a2445903ecf391ad1540f71d4dad2ae883",
+    "machine_tool_g2.glb": "4c2620944940aea120c8f832ad2d7aa4cf21c915326f163c086d082d1845e888",
+    "machine_tool_g3.glb": "fb4d2dfa51fab4dabf755638f0a5a1c9780e507e368f5e53a1e80e8007bee0bb",
+    "machine_tool_g4.glb": "177409a73d95f613d057623f43aa1605a67b9e0eddc209a31ec92f2aa8ebe68a"
+  }
+}

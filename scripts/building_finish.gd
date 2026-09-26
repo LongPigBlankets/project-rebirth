@@ -32,6 +32,7 @@ static func polish_metal(material: BaseMaterial3D) -> void:
 	if material == null: return
 	var known := not Tokens.token_for(material.resource_name).is_empty()
 	if not (Tokens.is_metal(material.resource_name) if known else material.metallic >= 0.5): return
+	if known and bool(Tokens.material(Tokens.token_for(material.resource_name)).get("preserve_finish", false)): return
 	var polish := Tokens.section("metal_polish")
 	material.roughness = minf(material.roughness, float(polish.get("roughness_max", 0.32)))
 	material.metallic_specular = float(polish.get("metallic_specular", 0.9))

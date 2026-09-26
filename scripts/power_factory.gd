@@ -59,7 +59,9 @@ static func configure(node:Node,paint_industry:String="power") -> void:
 				var material:StandardMaterial3D=original.duplicate()
 				material.vertex_color_use_as_albedo=true
 				material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-				material.normal_scale=.16
+				var token:=preload("res://scripts/style_tokens.gd").token_for(id)
+				if not bool(preload("res://scripts/style_tokens.gd").material(token).get("preserve_finish",false)):
+					material.normal_scale=.16
 				if id=="Power_Timber": material.albedo_color=Color(.68,.61,.53) # weathered timber; darker or redder tints read as rusted iron
 				if id=="Power_Stone": material.albedo_color=Color(.52,.53,.51)
 				if id=="Power_Brick": material.albedo_color=Color(.75,.70,.65)

@@ -133,4 +133,11 @@ def retort(b):
     b.cyl('Gauge_face',(CX+.75,1.84,1.78),.093,.01,refractory,axis='z')
     if b.lod=='near': b.beam('Gauge_needle',(CX+.75,1.84,1.795),(CX+.78,1.89,1.795),.011,dark)
 
-export_asset('copper_retort',retort,{'Port_gas_out':(4,.45,0),'Retort_charge':(CX,2.35,1.81),'Retort_body':(CX,2.6,0),'Retort_top_neck':(-.30,4.15,0)})
+def finished_retort(b):
+    retort(b)
+    sys.path.insert(0,str(Path(project,'tools/blender')))
+    import industrial_finishes,retort_finishes
+    make=lambda name:industrial_finishes.material(project,name,'retort','retorts',2)
+    retort_finishes.apply(b,project,make,1)
+
+export_asset('copper_retort',finished_retort,{'Port_gas_out':(4,.45,0),'Retort_charge':(CX,2.35,1.81),'Retort_body':(CX,2.6,0),'Retort_top_neck':(-.30,4.15,0)})

@@ -1,0 +1,13 @@
+{
+  "asset": "machine_tool_g4",
+  "candidate": "g4-10",
+  "status": "user-approved visual asset; staged",
+  "approved_at": "2026-09-26T11:11:32.818048+00:00",
+  "user_instruction": "G4 approved. Review other TL3 and above buildings already done and how to apply those material changes to them too",
+  "source_commit": "6b19781",
+  "approval_scope": "Reviewed mixed materials, reflection presentation and articulated geometry; no working animation claim. No game installation performed in this review.",
+  "artifacts": {
+    "machine_tool_g4.blend": "72a4570ea7d710c1bb9ec3d6c417f2d5bb2ac53a01b76f39532b7efd9dd4e399",
+    "machine_tool_g4.glb": "ba4aa80933b652876427bddb8f76e8dc00ae0d6e1ef22c39a13eeb0525134122"
+  }
+}

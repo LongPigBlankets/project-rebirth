@@ -1,0 +1,86 @@
+{
+	"machine_tool_g1": {
+		"budget": {
+			"visible_draw_call_delta": 128.0
+		},
+		"budget_status": "passed",
+		"device": "Apple M5 Pro",
+		"frame_p50_ms": 6.899,
+		"frame_p95_ms": 7.006,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1165.0,
+		"scene_primitives_max": 9321092.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 201307289.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 0.0
+	},
+	"machine_tool_g2": {
+		"budget": {
+			"visible_draw_call_delta": 128.0
+		},
+		"budget_status": "passed",
+		"device": "Apple M5 Pro",
+		"frame_p50_ms": 6.904,
+		"frame_p95_ms": 7.353,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1170.0,
+		"scene_primitives_max": 9324742.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 195802268.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 0.0
+	},
+	"machine_tool_g3": {
+		"budget": {
+			"visible_draw_call_delta": 128.0
+		},
+		"budget_status": "passed",
+		"device": "Apple M5 Pro",
+		"frame_p50_ms": 6.884,
+		"frame_p95_ms": 7.343,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1195.0,
+		"scene_primitives_max": 9345272.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 166704296.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 0.0
+	},
+	"machine_tool_g4": {
+		"budget": {
+			"visible_draw_call_delta": 128.0
+		},
+		"budget_status": "passed",
+		"device": "Apple M5 Pro",
+		"frame_p50_ms": 9.204,
+		"frame_p95_ms": 9.812,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1190.0,
+		"scene_primitives_max": 9321292.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 182432921.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 115.0
+	}
+}

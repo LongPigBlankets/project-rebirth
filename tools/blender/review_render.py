@@ -37,6 +37,8 @@ p.add_argument('--target', help='Fixed Blender XYZ camera target, comma-separate
 p.add_argument('--show-ports', action='store_true')
 p.add_argument('--res', default='1400x1000')
 p.add_argument('--coverage', action='store_true')
+p.add_argument('--finish-environment', action='store_true', help='Shared directional industrial reflection rig for material and sprite reviews')
+p.add_argument('--industry', choices=['manufacturing','metallurgy','chemistry','power','agriculture','civic'], help='Preview industry tint without changing the GLB')
 p.add_argument('--spec', help='candidate id for the coverage ranges; default is the first GLB name')
 p.add_argument('--metrics', help='metrics JSON to receive the coverage block; default <glb folder>/<id>_metrics.json')
 p.add_argument('--project', default=str(Path(__file__).resolve().parent.parent.parent))
@@ -87,6 +89,29 @@ for m in bpy.data.materials:
         colour = m.node_tree.nodes.new('ShaderNodeVertexColor')
         m.node_tree.links.new(colour.outputs['Color'], m.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
 
+if args.industry and not args.coverage:
+    # Review-only industry tint, matching style_tokens.gd linear shell-mean ratio.
+    # Applied identically to old/new imported GLBs; does not modify their source artifacts.
+    paint_rgb = token_module.hex_to_linear(TOKENS.industries[args.industry]['paint_color'])
+    shell_mean = TOKENS.material('Shared_BlueShell').get('shell_mean_linear', .5)
+    for mat in bpy.data.materials:
+        token = TOKENS.token_for_name(mat.name)
+        if not token or not TOKENS.material(token).get('paintable') or not mat.use_nodes:
+            continue
+        bsdf = next((n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if bsdf is None:
+            continue
+        base = bsdf.inputs['Base Color']
+        mix = mat.node_tree.nodes.new('ShaderNodeMixRGB')
+        mix.blend_type = 'MULTIPLY'
+        mix.inputs[0].default_value = 1
+        mix.inputs[2].default_value = (*[c / shell_mean for c in paint_rgb], 1)
+        if base.is_linked:
+            mat.node_tree.links.new(base.links[0].from_socket, mix.inputs[1])
+        else:
+            mix.inputs[1].default_value = base.default_value
+        mat.node_tree.links.new(mix.outputs[0], base)
+
 center = Vector(tuple(map(float,args.target.split(',')))) if args.target else (lo + hi) / 2
 size = hi - lo
 radius = max(size.length / 2, 1.0)
@@ -133,6 +158,9 @@ scene.world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.36,
 scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.9
 scene.render.engine = 'BLENDER_EEVEE'
 scene.view_settings.view_transform = 'Standard'
+if args.finish_environment and not args.coverage:
+    from reflection_environment import apply as apply_reflection_environment
+    apply_reflection_environment(scene.world)
 width, height = map(int, args.res.split('x'))
 scene.render.resolution_x = width
 scene.render.resolution_y = height

@@ -48,7 +48,8 @@ def prism(b,name,outline,to3d,m):
     """Closed prism between two copies of an outline; to3d(u, v, side) gives the Godot point."""
     n=len(outline); pts=[to3d(u,v,0) for u,v in outline]+[to3d(u,v,1) for u,v in outline]
     faces=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
-    return b.volume(name,pts,faces,m)
+    from curved_shapes import smooth
+    return smooth(b.volume(name,pts,faces,m))
 
 def aabb(ob):
     """World-space Godot-axis bounds, straight from the mesh (bound_box can be stale mid-build)."""
@@ -74,13 +75,15 @@ def port_connector(b,x_body):
 
 def arc_band(b,name,cx,cz,r,y0,y1,a0,a1,n,m,outward=True):
     """Cylindrical band between two heights over an arc (degrees), normals out or in."""
+    from curved_shapes import segments,smooth
+    n=segments(r,b.lod,n,math.radians(a1-a0))
     polys=[]
     for i in range(n):
         p=math.radians(a0+(a1-a0)*i/n); q=math.radians(a0+(a1-a0)*(i+1)/n)
         mid=(p+q)/2; normal=(math.cos(mid)*(1 if outward else -1),0,math.sin(mid)*(1 if outward else -1))
         polys.append(([(cx+r*math.cos(p),y0,cz+r*math.sin(p)),(cx+r*math.cos(q),y0,cz+r*math.sin(q)),
                        (cx+r*math.cos(q),y1,cz+r*math.sin(q)),(cx+r*math.cos(p),y1,cz+r*math.sin(p))],normal))
-    return oriented(b,name,polys,m)
+    return smooth(oriented(b,name,polys,m))
 
 def arc_plate(b,name,cx,cz,r0,r1,y,a0,a1,n,m,up=True):
     """Flat annular sector at one height (jacket roof, floor, ember bed)."""
@@ -93,6 +96,8 @@ def arc_plate(b,name,cx,cz,r0,r1,y,a0,a1,n,m,up=True):
 
 def shell_of_revolution(b,name,cx,cz,profile,m,n):
     """Loft (y, r) rings into a closed vessel shell: dished heads plus straight barrel."""
+    from curved_shapes import segments
+    n=segments(max(r for _,r in profile),b.lod,n)
     verts=[]
     for y,r in profile:
         for i in range(n): verts.append((cx+r*math.cos(i*math.tau/n),y,cz+r*math.sin(i*math.tau/n)))
@@ -804,4 +809,9 @@ MARKERS={
     'alloy_retort':{'Feed_hopper':(AX,HOPPER_RIM,AZ),'Product_drum':(AX,.98,AZ),'Relief_vent':(relief_xz()[0]-.24,7.29,relief_xz()[1]),
                     'Tar_pot':(APOT[0],APOT_TOP+.06,APOT[1]),'Pyrometer_sight_port':at(290.,RS+.28,4.30),'Furnace_transformer':(-2.50,2.12,0.0)},
 }
-export_candidate(BUILD[SPEC['id']],{**port_markers(),**MARKERS[SPEC['id']]})
+def finished_retort(b):
+    BUILD[SPEC['id']](b)
+    import retort_finishes
+    retort_finishes.apply(b,project,paint,SPEC['grade'])
+
+export_candidate(finished_retort,{**port_markers(),**MARKERS[SPEC['id']]})

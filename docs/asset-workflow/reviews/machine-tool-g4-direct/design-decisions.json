@@ -1,0 +1,60 @@
+{
+  "asset": "machine_tool_g4",
+  "status": "user-approved g4-10; staged, not promoted",
+  "basis": "Authoritative scoped forming_a JSON plus existing OpenAI reference; direct primary-assistant build, no child agents or new concept image generation.",
+  "preserved_contracts": [
+    "5 by 3 tiles; 6 m maximum height",
+    "All four connector markers and transport classes unchanged",
+    "32k/16k/8k triangles, 24 surfaces, 128 additional draws; no overshoot allowance",
+    "G1/G2/G3 builder functions and approved GLBs unchanged"
+  ],
+  "decisions": [
+    {
+      "area": "CNC and tool magazine",
+      "decision": "Real open front bay, parked glazed doors, internal trunnion, spindle, bearing bores and separate tool-change arm. Upper casing remains industry orange. The exterior drum shows a representative subset of the sixty-tool capacity rather than sixty fully modeled tools."
+    },
+    {
+      "area": "Robot and pallets",
+      "decision": "Robot is centered between the CNC and west-facing EDM tank. A two-tier eight-pallet rack has a horizontal shuttle, screw lift, retracted forks and yaw bearing. It indexes pallets to a nearby west handoff instead of claiming the short robot can reach the whole rack. The east handoff feeds a raised transfer around the EDM base to metrology and the outlet. These mechanisms are geometry, not an implemented automated sequence."
+    },
+    {
+      "area": "EDM",
+      "decision": "Wire guides sit above and below the workpiece, with a separate return wire and real glazed tank opening. The lower guide clears the workpiece and tank bed. Dielectric supply/return, resin treatment and filters are separate from the CNC cutting-fluid tank; the chiller serves thermal loops."
+    },
+    {
+      "area": "Waste route",
+      "decision": "The chip conveyor discharges above an open briquetter hopper. Supported covered powered sections route solids around the eastern edge; only the final port descent is gravity fed. An EDM residue press has a motor-driven lift into an open receiving boot. Boot boundary vertices match the omitted tunnel roof panel within 1 mm at every LOD. Drive housings are modeled; internal chains/screws and working conveyance are not."
+    },
+    {
+      "area": "Brief dimensions and layout adjustments",
+      "decision": "CNC sits at x=-1.2, z=-0.85; robot base at x=-0.4, z=1.05. Conveyor discharge raised to 1.94 m to clear the briquetter hopper. The long prescribed 35-degree chute becomes a supported powered route plus final drop, avoiding a claim of gravity transport along flat sections. EDM tank is slightly widened for visible guides and clamping. Cabinet row folds into the northwest corner. All furniture stays inside the tile and height envelope."
+    },
+    {
+      "area": "Visibility",
+      "decision": "Glazed guard panels use thin real panes and separate frames; the lower kick panels keep glass coverage within the accent limit. The central orange robot remains exposed above the guard rail. Cabinet controls are switches/louvres; the only screen is the CNC pendant."
+    },
+    {
+      "area": "Motion acceptance",
+      "decision": "All five named moving groups are exported, but no operational animation is implemented. Selected trunnion tilts and tool-changer half-turns are sampled for mesh crossings. Robot, wire head, chain, rack shuttle and services have parked-pose checks only. No full IK, safe interlock sequence, continuous swept-volume or collision-free production-cycle claim."
+    },
+    {
+      "area": "G4 material families",
+      "decision": "Mix satin steel, dark subtly grained alloy, polished metal and rough grey sheet according to component function. Clean enamel replaces the weathered orange finish. Portable 512px PBR maps, fourfold UV scale, restrained vertex weathering. Earlier approved assets unchanged; reusable tokens limited to machine_tool TL3\u2013TL5."
+    },
+    {
+      "area": "Reflection environment",
+      "decision": "Gallery uses bright/dark environment features with unchanged mean radiance. Runtime uses a shared procedural-sky cover texture with daylight fade. Rejected per-building probe after black initial reflections and ground texture artifacts in Compatibility. No extra probe captures; measured final delta 115 draws against 128."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.haascnc.com/machines/vertical-mills/universal-machine/models/umc-500.html",
+      "purpose": "Trunnion machining centre, tool changer and chip-handling arrangement."
+    },
+    {
+      "url": "https://sales.sodick.com/products/wire-edm/alc600g",
+      "purpose": "Wire EDM work tank, guides and dielectric filtration/cooling."
+    }
+  ],
+  "reference_scope": "Mechanism guidance; not a replica of either manufacturer model."
+}

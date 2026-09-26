@@ -1,0 +1,311 @@
+{
+  "asset": "machine_tool_g4",
+  "reviewer": "primary assistant; builder self-review",
+  "method": "Evaluated saved-mesh BVH surface crossings across all LODs; sampled poses, not continuous motion or containment certification",
+  "checks": [
+    {
+      "lod": "near",
+      "label": "Trunnion tilt +/-60 degrees",
+      "members": 10,
+      "targets": 544,
+      "samples": 25,
+      "pairs": 136000,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Tool changer half turn",
+      "members": 4,
+      "targets": 550,
+      "samples": 19,
+      "pairs": 41800,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Robot parked clearance",
+      "members": 16,
+      "targets": 537,
+      "samples": 1,
+      "pairs": 8591,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "EDM wire assembly rest",
+      "members": 4,
+      "targets": 550,
+      "samples": 1,
+      "pairs": 2196,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Chip chain parked clearance",
+      "members": 18,
+      "targets": 535,
+      "samples": 1,
+      "pairs": 9630,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Product conveyor versus cell",
+      "members": 53,
+      "targets": 87,
+      "samples": 1,
+      "pairs": 4611,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Waste tunnel versus equipment",
+      "members": 1,
+      "targets": 225,
+      "samples": 1,
+      "pairs": 224,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Receiving boot matches open tunnel boundary",
+      "max_seam_m": 8.920806376395086e-07,
+      "tolerance_m": 0.001,
+      "pairs": 4,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Duct supports versus machines",
+      "members": 2,
+      "targets": 43,
+      "samples": 1,
+      "pairs": 86,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Pallet shuttle parked clearance",
+      "members": 31,
+      "targets": 194,
+      "samples": 1,
+      "pairs": 6014,
+      "hits": []
+    },
+    {
+      "lod": "near",
+      "label": "Robot cell furniture",
+      "members": 7,
+      "targets": 185,
+      "samples": 1,
+      "pairs": 1295,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Trunnion tilt +/-60 degrees",
+      "members": 7,
+      "targets": 391,
+      "samples": 25,
+      "pairs": 68425,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Tool changer half turn",
+      "members": 4,
+      "targets": 394,
+      "samples": 19,
+      "pairs": 29944,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Robot parked clearance",
+      "members": 16,
+      "targets": 381,
+      "samples": 1,
+      "pairs": 6095,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "EDM wire assembly rest",
+      "members": 4,
+      "targets": 394,
+      "samples": 1,
+      "pairs": 1572,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Chip chain parked clearance",
+      "members": 11,
+      "targets": 386,
+      "samples": 1,
+      "pairs": 4246,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Product conveyor versus cell",
+      "members": 20,
+      "targets": 63,
+      "samples": 1,
+      "pairs": 1260,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Waste tunnel versus equipment",
+      "members": 1,
+      "targets": 168,
+      "samples": 1,
+      "pairs": 167,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Receiving boot matches open tunnel boundary",
+      "max_seam_m": 8.920806376395086e-07,
+      "tolerance_m": 0.001,
+      "pairs": 4,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Duct supports versus machines",
+      "members": 2,
+      "targets": 35,
+      "samples": 1,
+      "pairs": 70,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Pallet shuttle parked clearance",
+      "members": 15,
+      "targets": 145,
+      "samples": 1,
+      "pairs": 2175,
+      "hits": []
+    },
+    {
+      "lod": "medium",
+      "label": "Robot cell furniture",
+      "members": 7,
+      "targets": 153,
+      "samples": 1,
+      "pairs": 1071,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Trunnion tilt +/-60 degrees",
+      "members": 7,
+      "targets": 343,
+      "samples": 25,
+      "pairs": 60025,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Tool changer half turn",
+      "members": 4,
+      "targets": 346,
+      "samples": 19,
+      "pairs": 26296,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Robot parked clearance",
+      "members": 16,
+      "targets": 333,
+      "samples": 1,
+      "pairs": 5327,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "EDM wire assembly rest",
+      "members": 4,
+      "targets": 346,
+      "samples": 1,
+      "pairs": 1380,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Chip chain parked clearance",
+      "members": 7,
+      "targets": 342,
+      "samples": 1,
+      "pairs": 2394,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Product conveyor versus cell",
+      "members": 16,
+      "targets": 63,
+      "samples": 1,
+      "pairs": 1008,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Waste tunnel versus equipment",
+      "members": 1,
+      "targets": 148,
+      "samples": 1,
+      "pairs": 147,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Receiving boot matches open tunnel boundary",
+      "max_seam_m": 8.920806376395086e-07,
+      "tolerance_m": 0.001,
+      "pairs": 4,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Duct supports versus machines",
+      "members": 2,
+      "targets": 27,
+      "samples": 1,
+      "pairs": 54,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Pallet shuttle parked clearance",
+      "members": 15,
+      "targets": 133,
+      "samples": 1,
+      "pairs": 1995,
+      "hits": []
+    },
+    {
+      "lod": "far",
+      "label": "Robot cell furniture",
+      "members": 7,
+      "targets": 129,
+      "samples": 1,
+      "pairs": 903,
+      "hits": []
+    }
+  ],
+  "intentional_contacts": [
+    "EDM wire/workpiece",
+    "EDM upper slide/support",
+    "robot base/pedestal mounting face",
+    "EDM nozzle/return and slide/feed connections",
+    "chip chain inside its trough",
+    "flexible umbilical attached to robot",
+    "receiving boot/tunnel seam; four matched boundary vertices within 1 mm"
+  ],
+  "motion_scope": "Articulated geometry only; no operational cycle or IK proof."
+}

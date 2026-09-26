@@ -1,0 +1,25 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+
+WARNING: LADDER steam_engine is named 'Steam Engine'; the ladder pattern is 'Steam G1 · Beam and crank engine'
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _init (res://tests/ladder_test.gd:88)
+WARNING: LADDER steam_turbine is named 'Steam Turbine'; the ladder pattern is 'Steam G2 · Condensing turbine'
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _init (res://tests/ladder_test.gd:88)
+WARNING: LADDER unmeasured design cues: steam_turbine; overall height is not hero size
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _init (res://tests/ladder_test.gd:107)
+LADDER steam steam_engine -> steam_turbine: silhouettes differ by 57 %
+WARNING: LADDER supercritical_turbine is named 'Supercritical Turbine'; the ladder pattern is 'Steam G3 · Supercritical reheat turbine'
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _init (res://tests/ladder_test.gd:88)
+WARNING: LADDER unmeasured design cues: supercritical_turbine; overall height is not hero size
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _init (res://tests/ladder_test.gd:107)
+LADDER steam steam_turbine -> supercritical_turbine: silhouettes differ by 34 %
+LADDER_TEST: 23 checks, 0 failures

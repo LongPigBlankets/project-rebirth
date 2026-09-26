@@ -10,6 +10,8 @@ project=sys.argv[sys.argv.index('--project')+1]
 source=Path(project,'tools/blender/power_builder.py').read_text()
 exec(compile(source.split('\ndef coking(b):')[0],'power_shared','exec'))
 assert a.kind=='shafts'
+sys.path.insert(0,str(Path(project,'tools/blender')))
+from power_finishes import transmission as apply_transmission_finishes
 
 H=1.05; EDGE=3.0
 SIDES={'west':(-1,0),'east':(1,0),'north':(0,-1),'south':(0,1)}
@@ -69,7 +71,8 @@ def guard(b):
         faces+=[(v(i,0,0),v(i,0,1),v(i+1,0,1),v(i+1,0,0)),(v(i,1,0),v(i+1,1,0),v(i+1,1,1),v(i,1,1)),
             (v(i,0,0),v(i+1,0,0),v(i+1,1,0),v(i,1,0)),(v(i,0,1),v(i,1,1),v(i+1,1,1),v(i+1,0,1))]
     for i in [0,n]: faces.append((v(i,0,0),v(i,1,0),v(i,1,1),v(i,0,1)))
-    b.volume('Shaft_guard',points,faces,iron)
+    from curved_shapes import smooth
+    smooth(b.volume('Shaft_guard',points,faces,iron))
     for x in [-1.0,1.0]:
         for z in [-.345,.345]:
             plate(b,'Guard_strap',(x,.69,z),(.08,.74,.04),iron)
@@ -162,7 +165,7 @@ def export(kind):
     a.kind=kind
     runtime=[]; cols=[]; report={}; roots={}
     for lod in ['near','medium','far']:
-        random.seed(1405); b=Build(lod); cols.append(b.col); BUILD[kind](b); check(b,kind)
+        random.seed(1405); b=Build(lod); cols.append(b.col); BUILD[kind](b); check(b,kind); apply_transmission_finishes(b,project)
         groups={}
         for ob in b.col.objects: groups.setdefault(ob.get('assembly','Static'),[]).append(ob)
         triangles=0; surfaces=0

@@ -1,0 +1,2 @@
+PYTHONPATH=tools python3 -m unittest tools.test_asset_preview tools.test_style_tokens tools.test_validate_specs
+31 tests passed, 2026-09-26

@@ -1,0 +1,25 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+
+LEGIBILITY machine_tool_g4 sw: 327935 px, mean #6f7069, luminance 0.44, ground 0.31, manufacturing hue 9.3 %
+LEGIBILITY machine_tool_g4 strategy: 57506 px, mean #747670, luminance 0.46, ground 0.31, manufacturing hue 8.6 %
+LEGIBILITY swatch metallurgy #36475a luminance 0.27 (target [0.22, 0.32])
+LEGIBILITY paint metallurgy / manufacturing: dE 75.3, deuteranopia dE 71.4, luminance gap 0.16
+LEGIBILITY paint metallurgy / chemistry: dE 45.3, deuteranopia dE 33.0, luminance gap 0.09
+LEGIBILITY paint metallurgy / power: dE 58.0, deuteranopia dE 45.5, luminance gap 0.10
+LEGIBILITY swatch manufacturing #b8611b luminance 0.43 (target [0.38, 0.5])
+LEGIBILITY paint manufacturing / chemistry: dE 69.9, deuteranopia dE 38.4, luminance gap 0.08
+WARNING: LEGIBILITY industry paints manufacturing and chemistry are closer than the token thresholds
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] industry_table (res://tests/legibility_test.gd:87)
+         [1] _init (res://tests/legibility_test.gd:123)
+LEGIBILITY paint manufacturing / power: dE 36.0, deuteranopia dE 33.4, luminance gap 0.27
+LEGIBILITY swatch chemistry #2e6b3e luminance 0.36 (target [0.3, 0.42])
+LEGIBILITY paint chemistry / power: dE 72.0, deuteranopia dE 18.3, luminance gap 0.19
+WARNING: LEGIBILITY industry paints chemistry and power are closer than the token thresholds
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] industry_table (res://tests/legibility_test.gd:87)
+         [1] _init (res://tests/legibility_test.gd:123)
+LEGIBILITY swatch power #731712 luminance 0.17 (target [0.12, 0.22])
+LEGIBILITY_TEST: 7 checks, 0 failures

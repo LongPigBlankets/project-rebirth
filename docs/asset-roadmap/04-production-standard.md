@@ -156,7 +156,7 @@ Priorities: **P1** finish and promote what is built or half-animated (closes the
 | Hydro | 3 | Pelton in dam chamber | `hsw_turbine` | 4 | power | candidate-built | DriveRotor; RunnerRotor; Head model decision (doc 06) |
 | Dam | 1 | Arch dam 4x2..8x2 | `dam_4x2 dam_5x2 dam_6x2 dam_7x2 dam_8x2` | 4 | power | candidate-built-uncommitted | none (IntakeGate proposed); Stage 0 in doc 06; 6x2 fits current channel |
 | Steam | 3 | Supercritical turbine | `supercritical_turbine` | 5 | power | candidate-built | DriveRotor; 2.4 m coupling = turbogenerator contract |
-| sCO2 turbine (own building) | 1 | Integrally geared compander | `sco2_turbine` | 5 | power | candidate-built | DriveRotor; Owner to choose between the two sCO2 designs |
+| sCO2 turbine (own building) | 1 | Radial cartridge skid | `supercritical_co2_turbine` | 5 | power | candidate-built | DriveRotor + OutputRotor; owner-selected authoritative sCO2 design 2026-09-26 |
 | sCO2 turbine (own building) | 1 | Radial cartridge skid (owner draft) | `supercritical_co2_turbine` | 5 | power | candidate-built | DriveRotor; OutputRotor |
 | Pipe | 1 | Pipe (steam; water; hot water; CO2; CO; waste water) | — | 2 | power | not-started | none; Linear kit (doc 05) |
 | Pipe | 2 | Reinforced pipe (all other fluids) | — | 4 | chemistry | not-started | none |

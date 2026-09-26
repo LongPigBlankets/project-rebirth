@@ -1,0 +1,24 @@
+[
+  {
+    "file": "sunburst-shafts.png",
+    "source": "/Users/crisu/Project Rebirth/.asset-image/shaft-transmission/v2.png",
+    "sha256": "f893cdf626e68ec627a3041e8406a34bc8d5f5d3088148a8942940d77c0c4296",
+    "label": "Sunburst shaft-transmission reference",
+    "model": "gpt-image-2.5-sunburst-2026-09-08",
+    "generation_record_sha256": "73cec3350a89cf573a16ba0d0cda1645e562dde27271556ad7ec5b4c21a426a3"
+  },
+  {
+    "file": "sunburst-beam.png",
+    "source": "/Users/crisu/Project Rebirth/.asset-image/steam-engine/beam-v2.png",
+    "sha256": "3a0fc45cc6bfef701f3ae80444bb46f52907a0e0df9a20d885e27d5d977b5bc5",
+    "label": "Sunburst beam-engine reference; materials only, steam work deferred",
+    "model": "gpt-image-2.5-sunburst-2026-09-08",
+    "generation_record_sha256": "503580286759874744f2b933e84cde240ff3c017a22463381c8a99bca70945bf"
+  },
+  {
+    "file": "machining-reference.png",
+    "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g2-direct/concepts/reference.png",
+    "sha256": "40a0a4ac459916411dbfd22e64a2d06504b38f2fa4c49b23974ef61709e40ef4",
+    "label": "Existing built-in OpenAI machining reference"
+  }
+]
