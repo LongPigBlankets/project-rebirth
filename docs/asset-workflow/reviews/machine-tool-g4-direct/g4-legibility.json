@@ -1,0 +1,8 @@
+{
+  "asset": "machine_tool_g4",
+  "passed": true,
+  "exit": 0,
+  "summary": "LEGIBILITY_TEST: 7 checks, 0 failures",
+  "full_ladder_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/direct/previews/g1-g4-06/preview-report.json",
+  "scope": "G4 only, unchanged strict rules on the full-ladder capture"
+}

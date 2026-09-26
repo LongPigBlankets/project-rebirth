@@ -1,0 +1,325 @@
+{
+  "id": "machine_tool_g4",
+  "name": "Machine Tool G4 \u00b7 CNC and EDM cell",
+  "family": "forming_a",
+  "ladder": "machine_tool",
+  "grade": 4,
+  "tech_level": 5,
+  "industry": "manufacturing",
+  "kind": "module",
+  "role": "One cell that finishes a part in one or two set-ups instead of five. Blanks arrive west on pallets, a robot loads them into a five-axis machining centre or a wire spark-erosion machine, they are measured on the cell's own coordinate measuring column and leave east; chip and sludge leave south. Makes the same goods as the rungs below at the close tolerances and the awkward geometries nothing else can reach: Tool G4 dies and moulds, hardened Moving Parts, turbine and pump work.",
+  "real_world": "A five-axis machining centre with a tool magazine and a pallet pool, and a wire electrical-discharge machine beside it, of the pattern built from about 1995: fully enclosed in sheet stainless and glazed doors, trunnion table, through-spindle coolant at high pressure, a chip conveyor out of the back, a swing-arm control pendant on the door post, and a load robot between the two machines. References: Yamazaki Mazak Integrex and Variaxis machines, Oguchi, Japan; DMG Mori five-axis machining centres, Bielefeld and Iga; Sodick and Agie wire spark-erosion machines; Machinery's Handbook, numerical control and electrical discharge machining.",
+  "efficiency_story": "A grinder finishes one feature at a time and every re-clamping is a fresh chance to lose the datum, so a complicated part is a chain of set-ups and each one adds error. A five-axis machine holds the whole tool path in its program and changes its own tools, so the part is cut complete in one clamping and the hundredth is the same as the first. The wire machine erodes hardened steel and carbide with a spark and no cutting force at all, which is how a die form that no cutter can reach - internal corners, tapers, thin ribs - comes off in a single operation. Between them the cell removes the skill ceiling that limited every rung below it, and pays for that with a machine nobody can repair with a file.",
+  "footprint": [
+    5,
+    3
+  ],
+  "height_max": 6.0,
+  "ports": [
+    {
+      "id": "stock_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "steel",
+        "iron",
+        "iron_parts",
+        "steel_parts",
+        "frame"
+      ]
+    },
+    {
+      "id": "coolant_in",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "lubricant",
+        "solvent"
+      ]
+    },
+    {
+      "id": "product_out",
+      "offset": [
+        4,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "moving_parts",
+        "tool",
+        "fastener",
+        "steel_parts",
+        "iron_parts"
+      ]
+    },
+    {
+      "id": "swarf_out",
+      "offset": [
+        3,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "waste_metal",
+        "scrap"
+      ]
+    }
+  ],
+  "hero": "The five-axis machining centre: a fully enclosed cabinet 3.0 x 2.4 x 2.9 m in sheet stainless with two glazed sliding doors on its south face, a trunnion table 0.5 m across on the inside, the spindle head above it and the tool magazine drum bulging from the west end. Set north of centre with the doors open to the south-west camera so the trunnion and the spindle read through the glass.",
+  "tall_element": "The mist extraction stack and beacon mast at the north-east: a 0.35 m stainless duct from both machine roofs rising to a cowl at 5.20 m, with a mast above carrying the three-lens stack light and a vertical LED strip, top at 6.00 m.",
+  "components": [
+    {
+      "name": "Pad, machine bases and chip channel",
+      "function": "carries two heavy machines on isolated bases and gets chip and coolant to the back of the cell",
+      "form": "concrete raft 9.6 x 5.6 x 0.35 m with two grouted bases 0.25 m proud on levelling pads, a stainless-lined chip and coolant channel 0.3 m wide under a grating running east, and a marked-out pallet lane along the west",
+      "materials": [
+        "concrete",
+        "stainless",
+        "iron"
+      ],
+      "place": "whole footprint less a 0.20 m margin; machining centre base at z -0.8 m, wire machine base at z +1.0 m; pallet lane running from the west edge tile [0,1]",
+      "connects_to": [
+        "Chip conveyor, briquetter and sludge chute"
+      ]
+    },
+    {
+      "name": "Five-axis machining centre",
+      "function": "the hero; cuts the part complete in one clamping, changing its own tools as it goes",
+      "form": "stainless enclosure 3.0 x 2.4 x 2.9 m with two glazed sliding doors 1.2 m wide, a painted upper casing band, an internal cast bed with box ways, a trunnion table 0.50 m across on two axes, a spindle head with a 0.09 m taper, way covers and a wash-down ring, and a swing-arm control pendant with a keypad and lamp cluster on a 1.1 m arm at the east door post",
+      "materials": [
+        "stainless",
+        "glass",
+        "blue",
+        "CasingGrey",
+        "cabinet_grey"
+      ],
+      "place": "north of centre at x -0.8 m, z -0.8 m, 0.25-2.90 m, doors facing south",
+      "connects_to": [
+        "Tool magazine and changer arm",
+        "Pallet pool and load robot",
+        "Coolant plant and through-spindle pump"
+      ]
+    },
+    {
+      "name": "Tool magazine and changer arm",
+      "function": "holds the sixty tools the program calls for and swaps them without anyone opening a door",
+      "form": "a chain magazine drum 1.2 m across and 0.9 m deep on the west end of the enclosure with a glazed inspection panel, and a twin-gripper changer arm 0.6 m long in its own housing on the enclosure wall",
+      "materials": [
+        "stainless",
+        "glass",
+        "CasingGrey"
+      ],
+      "place": "west end of the machining centre at x -2.6 m, magazine axis east-west at 1.9 m",
+      "connects_to": [
+        "Five-axis machining centre"
+      ]
+    },
+    {
+      "name": "Wire spark-erosion machine and dielectric tank",
+      "function": "cuts hardened steel and carbide with a spark and no cutting force, which is how the die forms are made",
+      "form": "a C-frame machine 1.8 x 1.6 x 2.4 m with a glazed work tank 0.7 x 0.5 m that fills with dielectric, upper and lower wire heads on a taper axis, a 0.25 m wire spool and take-up drum on the column, a 1.2 x 0.8 x 1.2 m dielectric tank with its filter pair and resin bottle, and a painted upper casing",
+      "materials": [
+        "stainless",
+        "glass",
+        "blue",
+        "CasingGrey",
+        "Water"
+      ],
+      "place": "south-east at x +1.6 m, z +1.0 m, 0.25-2.40 m, work tank at 1.05 m facing west into the robot envelope",
+      "connects_to": [
+        "Pallet pool and load robot",
+        "Coolant plant and through-spindle pump"
+      ]
+    },
+    {
+      "name": "Pallet pool and load robot",
+      "function": "keeps both machines fed from the west conveyor without a worker inside the guarding, which is what lets the cell run unattended",
+      "form": "a six-axis arm with a 1.8 m reach on a 0.9 m pedestal with an orange finish and a two-jaw gripper, and a pallet pool of eight 0.4 m fixture pallets on a two-tier stainless rack 2.4 x 0.8 x 1.6 m with location cones",
+      "materials": [
+        "robot_orange",
+        "stainless",
+        "iron"
+      ],
+      "place": "arm pedestal at x -0.2 m, z +0.8 m, reaching both machine doors, the rack and the in-feed table; rack against the west third of the south edge",
+      "connects_to": [
+        "stock_in",
+        "Five-axis machining centre",
+        "Wire spark-erosion machine and dielectric tank",
+        "Metrology column and out-feed table"
+      ]
+    },
+    {
+      "name": "Coolant plant and through-spindle pump",
+      "function": "feeds the machining centre at high pressure through the tool itself and keeps the wire machine's dielectric clean and cold",
+      "form": "a stainless tank 1.6 x 0.9 x 0.9 m with a settling weir and a paper-band filter, a high-pressure through-spindle pump set under a light casing, a chiller with a finned condenser, a 0.05 m colour-banded feed line to each machine and return drains from the chip channel",
+      "materials": [
+        "stainless",
+        "CasingGrey",
+        "AirBand",
+        "cable_black",
+        "Water"
+      ],
+      "place": "north edge behind the machining centre at x +0.6 m, z -2.4 m, top 1.35 m",
+      "connects_to": [
+        "coolant_in",
+        "Five-axis machining centre",
+        "Wire spark-erosion machine and dielectric tank"
+      ]
+    },
+    {
+      "name": "Chip conveyor, briquetter and sludge chute",
+      "function": "takes chip out of the back of the machining centre, squeezes the coolant out of it and sends it out as waste metal",
+      "form": "a hinged-belt chip conveyor 2.6 m long rising from the enclosure back to a discharge at 1.30 m, a small briquetting press 1.0 x 0.7 x 1.4 m under it, and a covered chute 0.50 m wide at 35 degrees from the briquette outlet to the south port mouth at 0.80 m with a slide gate",
+      "materials": [
+        "stainless",
+        "iron",
+        "CasingGrey"
+      ],
+      "place": "from the machining centre back along the channel east then south to the south edge tile [3,2]",
+      "connects_to": [
+        "Pad, machine bases and chip channel",
+        "swarf_out"
+      ]
+    },
+    {
+      "name": "Mist extraction stack and beacon mast",
+      "function": "clears oil mist and spark fume from both machines and shows the cell's state from the yard; the tall element",
+      "form": "a 0.35 m stainless duct from a filter unit 0.8 x 0.8 x 1.0 m on the machining centre roof, joined by a branch off the wire machine, rising at the north-east to a cowl at 5.20 m, with a 0.8 m mast above carrying a three-lens stack light 0.18 m across and a 2.4 m vertical LED strip",
+      "materials": [
+        "stainless",
+        "led_teal",
+        "beacon_green",
+        "beacon_amber",
+        "beacon_red",
+        "cable_black"
+      ],
+      "place": "north-east corner at x +3.0 m, z -1.8 m, duct from 2.9 m to the cowl at 5.20 m, mast to 6.00 m",
+      "connects_to": [
+        "Five-axis machining centre",
+        "Wire spark-erosion machine and dielectric tank"
+      ]
+    },
+    {
+      "name": "Guard glazing, light curtains and cabinet row",
+      "function": "fences the robot envelope without hiding it, and holds the drives and the cell controller",
+      "form": "glazed guard panels 2.1 m tall in a stainless frame round the robot and the pallet rack with LED strips in the head rail, two light-curtain post pairs at the conveyor and rack openings, and three light grey cabinets 0.8 x 0.6 x 2.0 m in a row with louvred doors, a lamp cluster and a row of labelled selector switches at 1.5 m",
+      "materials": [
+        "glass",
+        "stainless",
+        "led_teal",
+        "safety_yellow",
+        "cabinet_grey",
+        "cable_black"
+      ],
+      "place": "guarding round the west half of the pad, set back more than 1.2 m from every port mouth; cabinets against the north edge at x -3.0 m facing south",
+      "connects_to": [
+        "Pallet pool and load robot"
+      ]
+    },
+    {
+      "name": "Metrology column and out-feed table",
+      "function": "measures the finished part on the pad, so nothing needs a second journey to prove it, and feeds the east conveyor",
+      "form": "a coordinate measuring column 1.2 m tall on a 0.8 x 0.6 m granite plate under a light hood with a touch probe and a dial comparator on its arm, and an out-feed roller table 1.6 x 0.80 m at 0.80 m with a stillage of part trays",
+      "materials": [
+        "stainless",
+        "cabinet_grey",
+        "iron",
+        "led_teal"
+      ],
+      "place": "east end on the work line, column at x +2.6 m, z +0.2 m, table from x +3.4 m to the east edge tile [4,1]",
+      "connects_to": [
+        "Pallet pool and load robot",
+        "product_out"
+      ]
+    }
+  ],
+  "circuits": [
+    "stock_in (west [0,1], 0.80 m palletized roller end) -> in-feed end of the pallet lane -> Pallet pool and load robot -> Five-axis machining centre or Wire spark-erosion machine -> robot -> Metrology column -> out-feed table -> product_out (east [4,1], 0.80 m). The same west-east line and the same four ports as G3, so the rung is a drop-in.",
+    "coolant_in (south [1,2], 0.65 m flange pair) -> Coolant plant tank and paper-band filter -> high-pressure pump -> through-spindle feed at the machining centre and the dielectric circuit at the wire machine -> chip channel -> back to the tank. Docks a Coolant Valve coolant_out (north [1,0], 0.65 m) south of the pad.",
+    "Chip from the machining centre -> hinged-belt chip conveyor -> briquetting press -> covered chute -> swarf_out (south [3,2], 0.80 m bulk chute mouth).",
+    "Oil mist and spark fume -> roof filter unit and branch duct -> Mist extraction stack -> cowl at 5.20 m to air. There is no exhaust port on this ladder: the volume is small and the stack terminates in its own cowl."
+  ],
+  "paint": {
+    "painted": "the upper casing bands of both machine enclosures above 2.2 m and the shroud at the foot of the mist stack - about 12 % of what the cameras see, inside the TL5 band of 8-25 %",
+    "plain": "machine bases and lower casings, glazing frames, tool magazine, robot pedestal, pallet rack, coolant plant, chip conveyor and briquetter, cabinets, guarding and the metrology column stay stainless, light grey and glass"
+  },
+  "accents": [
+    "led_teal: the vertical strip up the beacon mast at the north-east, the TL5 cue on the tall element",
+    "led_teal: strips in the head rail of the guard glazing and a lamp band over the metrology plate; the cabinet row carries a lamp cluster and selector switches only",
+    "robot_orange: the six-axis load arm between the two machines, the one thing that moves at human height",
+    "safety_yellow: the light-curtain posts at the conveyor and rack openings, set back more than 1 m from every port",
+    "beacon_green, beacon_amber, beacon_red: the three-lens stack light on the mast",
+    "cable_black: drive and signal cables on trays from the cabinet row to both machines, the robot pedestal and the coolant plant",
+    "AirBand: colour bands on the high-pressure coolant feed lines"
+  ],
+  "moving_groups": [
+    {
+      "name": "Trunnion",
+      "pivot": "trunnion axis at 1.25 m inside the machining centre, running east-west, with the table's own axis on top of it",
+      "motion": "tilts through 120 degrees and rotates continuously while the spindle cuts"
+    },
+    {
+      "name": "ToolChanger",
+      "pivot": "changer arm axis at 1.9 m on the enclosure wall",
+      "motion": "swings 180 degrees to swap a tool between magazine and spindle, every minute or two"
+    },
+    {
+      "name": "RobotArm",
+      "pivot": "base yaw axis on the pedestal at x -0.2 m, 0.9 m",
+      "motion": "swings between pallet rack, both machine doors and the metrology plate, one pallet at a time"
+    },
+    {
+      "name": "WireHead",
+      "pivot": "upper wire head slide at 1.65 m on the wire machine column",
+      "motion": "tracks slowly across the work tank while the wire spool feeds and the take-up drum turns"
+    },
+    {
+      "name": "ChipConveyor",
+      "pivot": "drive sprocket axis at the discharge end, 1.30 m",
+      "motion": "the hinged belt climbs east while the machining centre cuts"
+    }
+  ],
+  "state_cues": {
+    "idle": "doors shut and dark inside, trunnion level, robot folded over its pedestal, LED strips dim, stack light green, chip conveyor stopped",
+    "running": "coolant spraying behind the glass with the trunnion tilting, the changer arm swapping tools, a line of sparks in the wire machine's tank, the robot swinging a pallet across, chip climbing the conveyor, LED strips bright and amber on the mast",
+    "blocked": "machining centre stopped with a finished pallet still clamped, robot holding a pallet with nowhere to put it, pallet rack full, briquette chute heaped at the shut gate, red lens lit"
+  },
+  "differs_from_previous": [
+    "hero changes from an open 2.8 m grinder bed to a fully enclosed 3.0 x 2.4 x 2.9 m stainless and glass cabinet with a second machine beside it: the cell reads as one closed box pair instead of a line of open machines, and the tall element grows from 5.0 to 6.0 m",
+    "material era moves from painted steel and stainless with yellow guarding (TL4) to stainless, glazed guards, LED strips and an orange robot arm (TL5)",
+    "accent count goes from four groups to seven, and the pad gains a load robot and a pallet pool - the first Machine Tool rung with no worker standing at a machine"
+  ],
+  "capital_components": [
+    "frame",
+    "moving_parts",
+    "tool",
+    "motor",
+    "industrial_robots",
+    "electrical_components",
+    "chips",
+    "hydraulic_equipment"
+  ],
+  "open_questions": [
+    "capital_components lists Chips, because a numerically controlled machine plainly contains them. If the owner would rather that gate sit only on the recipe and not on the module's construction cost, drop it and leave Electrical Components.",
+    "The owner ruled that the swing-arm pendant on the machining centre door post is machine furniture and stays, and that the cabinet-row recipe panel and the metrology readout head are what tipped the pad over the no-screens rule; both are now a selector-switch panel and a dial comparator. Joining G4 keeps one cabinet recipe panel under the same ruling, so the cell pair reads consistently - worth confirming at first capture that a pendant plus a lamp cluster is the whole screen budget for a TL5 pad."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "G3 to G4 only, using unchanged ladder_test.gd image functions",
+  "silhouette_xor_share": 0.246707193515704,
+  "threshold": 0.2,
+  "design_cues": {
+    "hero_growth": false,
+    "material_era": true,
+    "accent_assemblies": true
+  }
+}

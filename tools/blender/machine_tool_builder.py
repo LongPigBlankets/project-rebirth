@@ -1219,199 +1219,301 @@ def build_g3(b):
 
 
 
-def g4_pad_and_transfers(b):
-    box(b,'Pad_concrete',(0,.175,0),(9.60,.35,5.60),concrete,.025)
-    roller_table(b,'StockIn',port_back('stock_in')[0],-3.38,0)
-    roller_table(b,'ProductOut',3.38,port_back('product_out')[0],0)
-    for x,z,sx,sz in ((-1.0,-.78,3.15,2.55),(1.62,1.08,1.95,1.75)):
-        box(b,'Machine_grouted_base',(x,.43,z),(sx,.50,sz),concrete,.025)
-    # Supported handoff circuit: remote rack/infeed and metrology never require
-    # the 1.8 m robot to reach through a wall or across the whole pad.
-    box(b,'West_shuttle_rail',(-2.54,.72,.38),(1.78,.16,.26),stainless,.015)
-    box(b,'West_handoff_pallet',(-1.65,.86,.38),(.44,.12,.44),stainless,.012)
-    box(b,'East_shuttle_rail',(1.78,.72,.48),(1.58,.16,.26),stainless,.015)
-    box(b,'East_handoff_pallet',(1.00,.86,.48),(.44,.12,.44),stainless,.012)
-    for x,z in ((-2.95,.38),(-2.10,.38),(1.18,.48),(2.35,.48)):
-        column(b,'Shuttle_support',x,z,.18,.66,.055,iron)
-    box(b,'Metrology_plate',(2.62,.86,.18),(.80,.14,.62),stainless,.015)
-    box(b,'Metrology_out_bridge',(3.20,.80,.18),(.40,.12,.62),stainless,.012)
-    for z0 in (-.04,.40):
-        column(b,'Metrology_bridge_support',3.20,z0,.18,.76,.045,iron)
-    box(b,'Metrology_column',(2.82,1.46,.04),(.22,1.12,.22),stainless,.025)
-    b.beam('Metrology_arm',(2.82,1.90,.04),(2.48,1.90,.18),.055,stainless)
-    b.cyl('Metrology_probe',(2.48,1.64,.18),.022,.45,iron,axis='y',n=8)
+# G4 direct build: real openings, separate service circuits, visible robot and supported transfers.
+def h_box(b,name,p,size,m=stainless,bevel=0):
+    return box(b,name,p,size,m,bevel if b.lod=='near' else 0)
 
 
-def g4_cnc(b):
-    x,z=-1.0,-.78
-    # Rear, side and roof panels leave a true south opening with two glazed doors.
-    box(b,'Hero_CNC_rear_lower',(x,1.35,z-1.14),(3.00,2.00,.12),stainless,.025)
-    box(b,'Hero_CNC_rear_upper',(x,2.62,z-1.14),(3.00,.54,.12),blue,.025)
-    for xx in (x-1.44,x+1.44):
-        box(b,'Hero_CNC_side_lower',(xx,1.35,z),(.12,2.00,2.28),stainless,.025)
-        box(b,'Hero_CNC_side_upper',(xx,2.62,z),(.12,.54,2.28),blue,.025)
-    box(b,'Hero_CNC_roof',(x,2.86,z),(3.00,.16,2.40),blue,.025)
-    box(b,'Hero_CNC_base',(x,.64,z),(2.78,.58,2.18),CASING,.05)
-    box(b,'Hero_CNC_upper_band',(x,2.61,z+1.08),(2.96,.28,.16),blue,.025)
-    for xx in (x-1.35,x,x+1.35):
-        box(b,'Hero_CNC_front_post',(xx,1.62,z+1.14),(.12,2.52,.12),stainless,.018)
-    # Doors are parked open against the jambs; center opening is 1.2 m.
-    for xx in (x-.96,x+.96):
-        box(b,'Hero_CNC_door_frame',(xx,1.66,z+1.09),(.62,2.18,.08),stainless,.018)
-        box(b,'Hero_CNC_door_glass',(xx,1.66,z+1.045),(.48,1.90,.025),glass,.006)
-    box(b,'Internal_CNC_bed',(x,.92,z),(1.90,.34,1.42),iron,.045)
-    box(b,'Internal_CNC_column',(x,1.72,z-.66),(.72,1.44,.68),iron,.055)
-    box(b,'Internal_CNC_spindle_head',(x,2.08,z-.18),(.58,.62,.62),CASING,.05)
-    b.cyl('Internal_CNC_spindle',(x,1.68,z-.18),.07,.42,iron,axis='y',n=14)
-    def trunnion():
-        for xx in (x-.38,x+.38):
-            box(b,'Hero_Trunnion_cheek',(xx,1.22,z+.16),(.18,.48,.46),iron,.035)
-        b.cyl('Hero_Trunnion_cradle',(x,1.25,z+.16),.25,.72,iron,axis='x',n=lod_pick(b,24,16,10))
-        b.cyl('Hero_Trunnion_table',(x,1.42,z+.16),.25,.10,stainless,axis='y',n=lod_pick(b,24,16,10))
-    moving(b,'Trunnion',(x,1.25,z+.16),trunnion)
-    # Magazine is outside the west wall and the changer stays in its own bay.
-    b.cyl('Hero_Tool_magazine_drum',(x-1.62,1.90,z-.32),.60,.72,CASING,axis='x',n=lod_pick(b,28,18,10))
-    annulus(b,'Hero_Magazine_window',(x-1.99,1.90,z-.32),'x',.36,.48,.035,glass)
+def h_frame(b,name,x,y,z,w,h,m=stainless,glass_panel=False):
+    for xx in (x-w/2+.025,x+w/2-.025):h_box(b,name+'_jamb',(xx,y,z),(.05,h,.06),m)
+    for yy in (y-h/2+.025,y+h/2-.025):h_box(b,name+'_rail',(x,yy,z),(w-.10,.05,.06),m)
+    if glass_panel:h_box(b,name+'_glass',(x,y,z),(w-.10,h-.10,.016),glass)
+
+
+def h_run(b,name,points,width,height,m=stainless,cap=False,roof_open=False):
+    path=[Vector(p) for p in points];verts=[]
+    for i,c in enumerate(path):
+        t=(path[min(i+1,len(path)-1)]-path[max(i-1,0)]).normalized()
+        side=Vector((t.z,0,-t.x)).normalized();up=t.cross(side).normalized()
+        for a,k in ((-1,-1),(1,-1),(1,1),(-1,1)):verts.append(tuple(c+side*a*width/2+up*k*height/2))
+    faces=[(j*4+k,j*4+(k+1)%4,(j+1)*4+(k+1)%4,(j+1)*4+k) for j in range(len(path)-1) for k in range(4) if not (roof_open and k==2 and 2.94 < (path[j].x+path[j+1].x)/2 < 3.40 and path[j].z>2)]
+    if cap:faces += [(3,2,1,0),tuple(range(len(verts)-4,len(verts)))]
+    return surface(b,name,verts,faces,m)
+
+
+def h_pad(b):
+    h_box(b,'Pad_concrete',(0,.175,0),(9.6,.35,5.6),concrete,.025)
+    d_roller(b,'Stock_in',port_back('stock_in')[0],-2.0)
+    d_roller(b,'Product_out',2.70,port_back('product_out')[0])
+    # Short transfers provide reachable pallet handoffs; no remote robot reach claim.
+    h_box(b,'West_handoff',(-1.90,.84,.94),(.48,.10,.50),stainless,.025)
+    for x in (-2.07,-1.73):h_box(b,'West_handoff_leg',(x,.60,.94),(.065,.50,.34),iron)
+    h_box(b,'East_handoff',(.66,.94,.10),(.44,.10,.46),stainless,.025)
+    h_box(b,'East_handoff_leg',(.66,.62,.10),(.12,.54,.22),iron)
+    h_box(b,'West_transfer',(-2.1,.78,.56),(.75,.10,.34),stainless)
+    h_run(b,'East_transfer',[(.66,.89,.10),(.66,.89,-.43),(2.95,.89,-.43),(2.95,.86,0)],.30,.035,stainless,True)
+    for x in (1.02,2.23):h_box(b,'East_transfer_leg',(x,.60,-.43),(.075,.50,.24),iron)
+    for x,z,w,d in ((-1.2,-.85,3.1,2.50),(1.65,.80,1.88,1.68)):
+        h_box(b,'Grout', (x,.425,z),(w,.15,d),concrete)
+    # Rack and its eight pallets sit outside the robot pedestal, feed via west handoff.
+    for xx in (-4.15,-1.85):
+        for zz in (1.45,2.13):h_box(b,'Pallet_rack_post',(xx,1.17,zz),(.065,1.64,.065),stainless)
+    for y in (.72,1.48):
+        h_box(b,'Pallet_rack_shelf',(-3.0,y,1.79),(2.38,.07,.80),iron)
+        for i in range(4):
+            x=-3.88+i*.59
+            h_box(b,'Pallet_fixture',(x,y+.09,1.79),(.42,.11,.42),stainless,.015)
+            if b.lod!='far':
+                for dx in (-.12,.12):b.cyl('Pallet_locator',(x+dx,y+.17,1.79),.025,.05,iron,n=6)
+    # Rack shuttle indexes all eight fixtures to the reachable west handoff.
+    # Its forks are parked retracted, clear of the loaded upper shelf.
+    for z in (1.17,1.31):h_box(b,'Pallet_shuttle_rail',(-2.90,.47,z),(2.70,.10,.055),iron)
+    for x in (-4.08,-2.70,-1.61):h_box(b,'Pallet_shuttle_foot',(x,.385,1.24),(.16,.07,.32),stainless)
+    h_box(b,'Pallet_shuttle_carriage',(-3.29,.555,1.24),(.48,.07,.30),stainless,.015)
+    b.cyl('Pallet_shuttle_yaw_bearing',(-3.29,.625,1.24),.14,.07,iron,n=lod_pick(b,20,12,8))
+    for x in (-3.46,-3.12):h_box(b,'Pallet_shuttle_mast',(x,1.24,1.13),(.065,1.20,.085),iron)
+    h_box(b,'Pallet_shuttle_lift',(-3.29,1.54,1.14),(.45,.18,.18),stainless,.015)
+    for x in (-3.42,-3.16):h_box(b,'Pallet_shuttle_fork',(x,1.55,1.38),(.045,.03,.32),stainless)
+    shaft(b,'Pallet_shuttle_screw',(-3.29,.64,1.08),(-3.29,1.84,1.08),.027,stainless)
+    f_motor(b,'Pallet_shuttle_lift_drive',(-3.29,.72,1.02),'y',.075,.15)
+    f_motor(b,'Pallet_shuttle_travel_drive',(-3.29,.60,1.44),'z',.065,.16)
+    # Long work pieces are absent from the cell: reference fixture blanks fit the pallets.
+    for x in (-4.10,-3.25,4.12):
+        h_box(b,'Transfer_pallet',(x,.87,0),(.44,.08,.44),stainless)
+        h_box(b,'Transfer_blank',(x,.98,0),(.25,.14,.26),iron,.02)
+
+
+def h_cnc(b):
+    x,z=-1.2,-.85
+    h_box(b,'Hero_CNC_base',(x,.64,z),(2.96,.28,2.35),iron,.045)
+    # Raised bottom sill and distinct side panels frame a real front opening.
+    h_box(b,'Hero_CNC_rear_lower',(x,1.48,-1.99),(3.0,1.40,.12),stainless,.025)
+    h_box(b,'Hero_CNC_rear_upper',(x,2.68,-1.99),(3.0,1.00,.12),blue,.025)
+    h_box(b,'Hero_CNC_left_lower',(-2.64,1.48,z),(.12,1.40,2.28),stainless,.025)
+    # Right-hand low chip hatch: split around the conveyor instead of burying its entry.
+    h_box(b,'Hero_CNC_right_upper',(.24,1.67,z),(.12,1.02,2.28),stainless,.025)
+    for zz,depth in ((-1.66,.64),(-.18,1.00)):
+        h_box(b,'Hero_CNC_chip_jamb',(.24,.96,zz),(.12,.40,depth),stainless)
+    for xx in (-2.64,.24):h_box(b,'Hero_CNC_side_band',(xx,2.68,z),(.12,1.00,2.28),blue,.025)
+    h_box(b,'Hero_CNC_roof',(x,3.24,z),(3.0,.12,2.40),stainless,.025)
+    h_box(b,'Hero_CNC_front_band',(x,2.85,.30),(3.0,.66,.13),blue,.025)
+    h_box(b,'Hero_CNC_threshold',(x,.83,.30),(2.75,.12,.16),stainless)
+    for xx in (-2.57,.17):h_box(b,'Hero_CNC_front_jamb',(xx,1.70,.30),(.14,1.70,.14),stainless)
+    for xx in (-2.38,-.02):
+        h_box(b,'CNC_door_lower',(xx,1.17,.46),(1.12,.58,.07),stainless,.02)
+        h_frame(b,'CNC_door_window',xx,1.99,.46,1.12,1.05,stainless,True)
+        shaft(b,'CNC_door_handle',(xx+.40,1.46,.52),(xx+.40,1.95,.52),.023,iron)
+    for y in (.87,2.54):h_box(b,'CNC_door_track',(-1.2,y,.42),(3.60,.055,.06),iron)
+    # Interior is exported, not hidden by the old Internal_ omission convention.
+    h_box(b,'CNC_cast_bed',(x,.91,-.85),(2.28,.24,1.75),iron,.04)
+    for xx in (-1.79,-.61):
+        h_box(b,'CNC_trunnion_pedestal',(xx,1.13,-.30),(.22,.22,.42),stainless,.035)
+        annulus(b,'CNC_trunnion_bearing',(xx,1.36,-.30),'x',.085,.18,.20,stainless,n=lod_pick(b,20,12,8))
+    def table():
+        shaft(b,'Trunnion_axle',(-1.91,1.36,-.30),(-.49,1.36,-.30),.078,iron)
+        for xx in (-1.62,-.78):h_box(b,'Trunnion_cheek',(xx,1.36,-.30),(.11,.27,.35),iron,.025)
+        h_box(b,'Trunnion_bridge',(-1.2,1.28,-.30),(.89,.10,.42),iron)
+        b.cyl('Trunnion_rotary_base',(-1.2,1.41,-.30),.23,.17,iron,n=lod_pick(b,28,16,10))
+        b.cyl('Trunnion_table',(-1.2,1.53,-.30),.25,.07,stainless,n=lod_pick(b,28,16,10))
+        h_box(b,'Trunnion_fixture',(-1.2,1.62,-.30),(.26,.12,.22),iron,.02)
+        if b.lod=='near':
+            for dx in (-.13,0,.13):h_box(b,'Trunnion_Tslot',(-1.2+dx,1.5705,-.30),(.013,.003,.28),iron)
+    moving(b,'Trunnion',(-1.2,1.36,-.30),table)
+    h_box(b,'CNC_column',(x,1.66,-1.58),(.88,1.30,.38),iron,.03)
+    for xx in (-1.46,-.94):h_box(b,'CNC_vertical_way',(xx,2.03,-1.34),(.065,1.36,.07),stainless)
+    h_box(b,'CNC_head_slide',(x,2.38,-1.17),(.74,.57,.30),iron,.025)
+    h_box(b,'CNC_spindle_ram',(x,2.52,-.80),(.54,.35,.90),stainless,.03)
+    e_turn(b,'CNC_spindle_head',(x,2.30,-.30),'y',[(-.21,.13),(-.12,.19),(.15,.19),(.22,.15)],stainless)
+    e_turn(b,'CNC_tool_holder',(x,2.04,-.30),'y',[(-.14,.04),(-.05,.07),(.07,.095)],iron)
+    shaft(b,'CNC_tool',(x,1.86,-.30),(x,1.94,-.30),.017,iron)
+    # Magazine uses a real annular cover, a visible inner carrier and distinct tools.
+    e_turn(b,'Hero_Magazine_rear',(-2.92,2.00,-1.03),'x',[(-.26,.51),(-.21,.60),(.22,.60),(.29,.50)],iron)
+    annulus(b,'Hero_Magazine_face',(-3.23,2.00,-1.03),'x',.43,.59,.06,stainless,n=lod_pick(b,32,20,12))
+    for p in circle_points((-3.21,2.0,-1.03),'x',.36,lod_pick(b,12,8,6)):
+        e_turn(b,'Magazine_tool',p,'x',[(-.16,.027),(-.08,.044),(.04,.044)],stainless)
+    h_box(b,'Magazine_mount',(-2.73,1.63,-1.03),(.40,.38,.80),iron)
     def changer():
-        b.beam('Hero_Changer_arm',(x-1.18,1.90,z-.02),(x-.58,1.90,z-.02),.09,robot_orange)
-        for xx in (x-1.18,x-.58):
-            box(b,'Hero_Changer_gripper',(xx,1.90,z-.02),(.12,.22,.22),iron,.018)
-    moving(b,'ToolChanger',(x-.88,1.90,z-.02),changer)
-    box(b,'CNC_pendant',(x+1.58,1.70,z+.88),(.18,.72,.42),cabinet_grey,.025)
-    b.beam('CNC_pendant_arm',(x+1.40,2.05,z+.80),(x+1.58,2.05,z+.88),.045,stainless)
+        # Parked side bay; its 180-degree rotation remains clear of spindle and housing.
+        shaft(b,'Changer_hub',(-2.22,2.03,-.86),(-2.22,2.03,-.67),.07,iron)
+        h_box(b,'Changer_arm',(-2.22,2.03,-.64),(.60,.07,.07),iron)
+        for xx in (-2.49,-1.95):annulus(b,'Changer_gripper',(xx,2.03,-.64),'z',.035,.063,.10,iron,n=lod_pick(b,12,8,6))
+    moving(b,'ToolChanger',(-2.22,2.03,-.64),changer)
+    shaft(b,'CNC_pendant_arm',(.20,2.43,.25),(.56,2.43,.55),.045,stainless)
+    shaft(b,'CNC_pendant_drop',(.56,2.43,.55),(.56,1.98,.55),.045,stainless)
+    h_box(b,'CNC_pendant',(.56,1.72,.55),(.40,.56,.15),stainless,.03)
+    h_box(b,'CNC_pendant_display',(.56,1.82,.635),(.29,.20,.02),iron)
+    if b.lod=='near':
+        for xx in (.46,.56,.66):
+            for yy in (1.53,1.61):b.cyl('CNC_pendant_key',(xx,yy,.64),.017,.02,iron,axis='z',n=6)
 
 
-def g4_edm(b):
-    x,z=1.62,1.08
-    # Open west-facing C-frame: plain lower base/column, painted upper bridge.
-    box(b,'EDM_lower_base',(x, .67,z-.08),(1.56,.62,1.22),CASING,.055)
-    box(b,'EDM_rear_column',(x+.56,1.42,z-.38),(.44,1.78,.78),CASING,.06)
-    box(b,'EDM_upper_bridge',(x,2.18,z-.34),(1.56,.44,.86),blue,.055)
-    box(b,'EDM_upper_band',(x,2.38,z-.34),(1.62,.12,.92),blue,.025)
-    open_tray(b,'EDM_work_tank',(x,1.08,z+.26),(.82,.56,.62),stainless,.05)
-    box(b,'EDM_tank_glass',(x-.42,1.10,z+.26),(.025,.40,.48),glass,.006)
-    box(b,'EDM_dielectric_water',(x,1.24,z+.26),(.68,.025,.48),glass,.004)
-    def wire_head():
-        box(b,'EDM_upper_head',(x,1.74,z+.40),(.28,.34,.30),stainless,.025)
-        box(b,'EDM_lower_head',(x,1.02,z+.40),(.24,.20,.26),stainless,.02)
-        shaft(b,'EDM_wire',(x,1.05,z+.40),(x,1.72,z+.40),.006,iron)
-        b.cyl('EDM_wire_spool',(x+.46,1.48,z-.90),.125,.12,iron,axis='z',n=18)
-        b.cyl('EDM_takeup_drum',(x+.46,1.16,z-.90),.11,.12,iron,axis='z',n=16)
-        pipe(b,'EDM_wire_guide',[(x+.46,1.48,z-.90),(x+.86,1.62,z-.90),
-                                 (x+.86,1.68,z+.40),(x,1.72,z+.40)],.008,iron)
-    moving(b,'WireHead',(x,1.65,z+.22),wire_head)
+def h_edm(b):
+    h_box(b,'EDM_base',(1.65,.65,.80),(1.80,.30,1.60),iron,.04)
+    h_box(b,'EDM_column',(2.28,1.65,.62),(.40,1.70,1.05),stainless,.04)
+    h_box(b,'EDM_upper_bridge',(1.70,2.50,.55),(1.56,.42,.78),blue,.04)
+    h_box(b,'EDM_roof',(1.70,2.77,.55),(1.62,.12,.86),stainless,.02)
+    h_box(b,'EDM_knee',(1.49,.91,.85),(1.10,.22,.95),stainless,.025)
+    # Three steel sides, true west window and a submerged-fixture tray.
+    open_tray(b,'EDM_work_tank',(1.43,1.24,.85),(1.04,.48,.92),stainless,.035)
+    for ob in list(b.col.objects):
+        if ob.name.split('.')[0]=='EDM_work_tank_west':bpy.data.objects.remove(ob,do_unlink=True)
+    # Window in the west tank wall, built in the X-normal plane.
+    for zz in (.405,1.295):h_box(b,'EDM_window_post',(.927,1.24,zz),(.04,.48,.03),stainless)
+    for yy in (1.015,1.465):h_box(b,'EDM_window_rail',(.927,yy,.85),(.04,.03,.88),stainless)
+    h_box(b,'EDM_window',(.927,1.24,.85),(.015,.42,.84),glass)
+    h_box(b,'EDM_work_blank',(1.35,1.28,.85),(.22,.14,.23),iron)
+    # Wire guides are outboard of the bridge; no wire tunnels through solid casting.
+    def wire():
+        h_box(b,'Wire_upper_slide',(1.35,2.14,1.01),(.24,.28,.23),stainless,.02)
+        e_turn(b,'Wire_upper_nozzle',(1.35,1.88,.85),'y',[(-.16,.032),(-.09,.06),(.16,.065)],stainless)
+        e_turn(b,'Wire_lower_nozzle',(1.35,1.12,.85),'y',[(-.045,.06),(.035,.06),(.075,.025)],stainless)
+        shaft(b,'Wire_cutting_wire',(1.35,1.14,.85),(1.35,1.75,.85),.004,iron)
+    moving(b,'WireHead',(1.35,1.65,.85),wire)
+    h_box(b,'EDM_head_mount',(1.68,2.14,.85),(.48,.18,.22),stainless)
+    for y in (1.88,1.28):
+        b.cyl('EDM_wire_spool',(2.52,y,.65),.125,.09,iron,axis='x',n=lod_pick(b,20,12,8))
+        b.cyl('EDM_spool_flange',(2.57,y,.65),.15,.016,stainless,axis='x',n=lod_pick(b,20,12,8))
+    e_pipe(b,'EDM_wire_feed',[(2.57,1.88,.65),(2.57,2.11,1.30),(1.35,2.11,1.30),(1.35,2.14,1.12)],.006,iron,bend=.04)
+    e_pipe(b,'EDM_wire_return',[(1.35,1.05,.85),(1.35,.91,1.22),(2.57,.91,1.30),(2.57,1.28,.65)],.006,iron,bend=.04)
+    # Closed dielectric supply/return and resin filters remain separate from CNC coolant.
+    h_box(b,'EDM_DI_tank',(3.27,.83,1.44),(1.20,.94,.80),stainless,.025)
+    for x in (2.98,3.30):
+        e_turn(b,'EDM_DI_filter',(x,1.55,1.44),'y',[(-.25,.11),(-.20,.13),(.20,.13),(.25,.10)],stainless)
+    b.cyl('EDM_resin_bottle',(3.62,1.52,1.44),.115,.43,stainless,n=lod_pick(b,16,10,6))
+    e_pipe(b,'EDM_DI_supply',[(3.00,1.30,1.44),(2.77,1.52,1.56),(2.02,1.52,1.56),(1.82,1.35,1.26)],.034,stainless)
+    e_pipe(b,'EDM_DI_return',[(1.90,1.09,1.15),(2.52,.86,1.60),(3.55,.86,1.60)],.035,stainless)
 
 
-def g4_robot_and_guarding(b):
-    base=(-.20,.90,.82)
-    b.cyl('Robot_pedestal',(-.20,.58,.82),.34,.80,stainless,axis='y',n=lod_pick(b,24,16,10))
-    box(b,'Robot_pedestal_sole',(-.20,.21,.82),(.86,.12,.86),iron,.035)
+def h_robot(b):
+    h_box(b,'Robot_sole',(-.4,.39,1.05),(.74,.08,.74),iron,.02)
+    e_turn(b,'Robot_pedestal',(-.4,.68,1.05),'y',[(-.25,.30),(-.19,.28),(.23,.23),(.30,.23)],stainless)
     def arm():
-        # Folded parked pose sits south of the open CNC threshold. Link sum is
-        # 1.55 m, leaving gripper/pallet allowance inside the 1.8 m rating.
-        p0=Vector((-.20,.98,.82)); p1=Vector((-.20,1.62,1.02)); p2=Vector((.18,2.05,.76)); p3=Vector((.42,1.76,.58))
-        for i,(a,c,r) in enumerate(((p0,p1,.13),(p1,p2,.11),(p2,p3,.085))):
-            b.beam('Robot_link_%d'%i,tuple(a),tuple(c),r,robot_orange)
-        for p,r in ((p0,.22),(p1,.18),(p2,.15),(p3,.11)):
-            b.cyl('Robot_joint',tuple(p),r,.18,iron,axis='y',n=lod_pick(b,20,14,8))
-        box(b,'Robot_two_jaw_gripper',tuple(p3),(.30,.16,.22),iron,.018)
-        for dx in (-.16,.16):
-            box(b,'Robot_gripper_jaw',(p3.x+dx,p3.y-.10,p3.z),(.06,.28,.08),iron,.008)
-    moving(b,'RobotArm',base,arm)
-    # Rack moved into the west bay; a shuttle exposes only the reachable handoff.
-    box(b,'Pallet_rack_frame',(-3.02,1.04,1.30),(2.15,.14,.72),stainless,.015)
-    for xx in (-3.95,-2.10):
-        column(b,'Pallet_rack_post',xx,1.30,.18,1.58,.065,stainless)
-    for y in (.70,1.42):
-        box(b,'Pallet_rack_shelf',(-3.02,y,1.30),(2.15,.08,.72),stainless,.008)
-    if b.lod!='far':
-        for row,y in enumerate((.78,1.50)):
-            for col in range(4 if b.lod=='near' else 2):
-                xx=-3.76+col*.48*(2 if b.lod=='medium' else 1)
-                box(b,'Pallet_fixture',(xx,y,1.30),(.38,.10,.38),iron,.01)
-    # Glazing stops short of every port mouth; two wide transfer gaps remain.
-    for x,z,sx,sz in ((-3.55,.72,.08,1.45),(-2.10,1.76,2.85,.08),(.20,1.76,1.20,.08)):
-        if sx < sz:
-            for zz in (z-sz/2,z+sz/2):
-                box(b,'Guard_frame_post',(x,1.28,zz),(.08,2.05,.08),stainless,.012)
-            for yy in (.295,2.265):
-                box(b,'Guard_frame_rail',(x,yy,z),(.08,.08,sz),stainless,.012)
-        else:
-            for xx in (x-sx/2,x+sx/2):
-                box(b,'Guard_frame_post',(xx,1.28,z),(.08,2.05,.08),stainless,.012)
-            for yy in (.295,2.265):
-                box(b,'Guard_frame_rail',(x,yy,z),(sx,.08,.08),stainless,.012)
-        box(b,'Guard_glass',(x,1.28,z),(max(.025,sx-.035),1.78,max(.025,sz-.035)),glass,.004)
-    for x,z in ((-3.55,-.10),(-3.55,1.55),(-1.62,1.76),(.82,1.76)):
-        column(b,'Accent_06_Light_curtain',x,z,.18,2.05,.045,safety_yellow)
-        b.cyl('Accent_06_Light_emitter',(x,1.25,z),.025,1.55,led_teal,axis='y',n=6)
+        p=[(-.4,1.08,1.05),(-.4,1.40,1.05),(-.68,2.13,1.18),(-1.31,1.92,1.25),(-1.51,1.70,1.25)]
+        h_box(b,'Accent_03_Robot_shoulder',(-.4,1.26,1.05),(.24,.24,.20),robot_orange,.02)
+        b.cyl('Accent_03_Robot_base',p[0],.235,.20,robot_orange,n=lod_pick(b,24,14,8))
+        for i,(a,c) in enumerate(zip(p[1:-1],p[2:])):
+            aa,cc=Vector(a),Vector(c);t=(cc-aa).normalized()
+            b.beam('Accent_03_Robot_link_'+str(i),tuple(aa+t*.10),tuple(cc-t*.07),(.13,.11,.075)[i],robot_orange)
+        for i,q in enumerate(p[1:]):
+            rr=(.205,.16,.12,.08)[i]
+            b.cyl('Robot_joint_'+str(i),q,rr,.20,iron,axis='z',n=lod_pick(b,24,14,8))
+            b.cyl('Accent_03_Robot_joint_cover',tuple(Vector(q)+Vector((0,0,.11))),rr*.80,.035,robot_orange,axis='z',n=lod_pick(b,20,12,8))
+        h_box(b,'Robot_gripper',(-1.51,1.65,1.25),(.22,.12,.18),iron,.02)
+        for x in (-1.59,-1.43):h_box(b,'Robot_finger',(x,1.52,1.25),(.035,.16,.12),iron)
+    moving(b,'RobotArm',(-.4,.98,1.05),arm)
+    e_pipe(b,'Accent_06_Robot_umbilical',[(-.4,.62,1.18),(-.15,1.11,1.24),(-.25,1.56,1.23),(-.60,2.24,1.36),(-1.25,2.01,1.43)],.027,cable_black,bend=.12)
 
 
-def g4_fluids_chips_and_stack(b):
-    # CNC soluble-coolant circuit from the only liquid port.
-    coolant=port_back('coolant_in')
-    pipe(b,'CNC_coolant_supply',[coolant,(-2,.65,2.45),(-1.15,.60,1.92),
-                                 (.55,.60,-1.98),(-.25,.85,-1.55)],.055,stainless)
-    open_tray(b,'CNC_coolant_tank',(.62,.62,-2.10),(1.55,.84,.82),stainless)
-    box(b,'CNC_paper_filter',(.35,1.08,-2.10),(.66,.28,.62),stainless,.02)
-    b.cyl('CNC_high_pressure_pump',(.92,1.22,-2.10),.18,.50,iron,axis='y',n=16)
-    pipe(b,'CNC_pump_discharge',[(.92,1.22,-2.10),(.58,1.22,-1.86),
-                                  (-.25,.85,-1.55)],.045,stainless)
-    pipe(b,'CNC_coolant_return',[(-1.0,.45,-.15),(-.10,.42,-1.92),(.62,.42,-1.92)],.05,stainless)
-    # EDM DI-water remains a visibly closed resin/filter loop.
-    open_tray(b,'EDM_DI_tank',(3.25,.66,1.66),(1.12,.86,.78),stainless)
-    for x in (3.02,3.34):
-        b.cyl('EDM_resin_filter',(x,1.42,1.66),.13,.72,stainless,axis='y',n=16)
-    pipe(b,'EDM_DI_supply',[(3.02,1.18,1.66),(2.72,1.05,1.20),(2.00,1.10,1.18)],.045,stainless)
-    pipe(b,'EDM_DI_return',[(1.95,.72,1.52),(2.70,.55,1.95),(3.34,.72,1.66)],.045,stainless)
-    box(b,'Shared_chiller',(2.62,1.00,-1.78),(.82,1.30,.72),cabinet_grey,.035)
-    pipe(b,'CNC_chiller_heat_only',[(.62,.82,-2.10),(2.18,.88,-1.88)],.035,stainless)
-    pipe(b,'EDM_chiller_heat_only',[(3.25,.82,1.66),(3.65,.86,-.85),(3.02,.88,-1.78)],.035,stainless)
+def h_chip_services(b):
+    a=(.25,.78,-1.00);c=(2.42,1.94,-1.00)
+    # Slat chain lies in an open trough; it has thickness, not a square beam pretending to be a belt.
+    h_run(b,'Chip_trough',[a,c],.48,.20,stainless)
+    def belt():
+        h_run(b,'Chip_belt',[(.25,.82,-1.0),(2.42,1.98,-1.0)],.40,.025,iron,True)
+        for i in range(lod_pick(b,16,9,5)):
+            q=Vector(a).lerp(Vector(c),(i+.5)/lod_pick(b,16,9,5));q.y+=.073
+            h_box(b,'Chip_cleat',tuple(q),(.028,.04,.38),iron)
+        b.cyl('Chip_sprocket',(2.42,1.94,-1.0),.13,.38,iron,axis='z',n=lod_pick(b,20,12,8))
+    moving(b,'ChipConveyor',(2.42,1.94,-1.0),belt)
+    for x in (.72,2.20):
+        y=.78+(1.94-.78)*(x-.25)/(2.42-.25)-.085
+        for z in (-1.20,-.80):h_box(b,'Chip_trestle',(x,(y+.35)/2,z),(.065,y-.35,.065),iron)
+    h_box(b,'Briquetter_frame',(2.86,.90,-1.0),(.78,1.10,.65),iron,.035)
+    h_box(b,'Briquetter_service',(2.86,1.06,-.655),(.61,.80,.045),stainless,.015)
+    frustum(b,'Briquetter_hopper',(2.68,1.55,-1.0),(.30,.26),(.66,.54),.32,stainless,True)
+    h_box(b,'Briquetter_motor_bracket',(3.27,.90,-1.0),(.64,.09,.30),iron)
+    f_motor(b,'Briquetter_motor',(3.40,1.07,-1.0),'x',.13,.38)
+    # A covered powered cross-run has supported corners; only the final port drop is gravity-fed.
+    points=[(3.23,1.35,-1.0),(4.15,1.35,-1.0),(4.15,1.35,2.13),(2.0,1.25,2.13),tuple(port_back('swarf_out'))]
+    path=rounded_path(points,.20,lod_pick(b,4,2,1))
+    # Preserve exact opening boundaries on the straight section at every LOD.
+    for x in (3.40,2.94):
+        for i in range(len(path)-1):
+            if path[i][2]>2 and path[i+1][2]>2 and path[i][0]>x>path[i+1][0]:
+                t=(x-path[i][0])/(path[i+1][0]-path[i][0])
+                path.insert(i+1,tuple(Vector(path[i]).lerp(Vector(path[i+1]),t)));break
+    h_run(b,'Solids_tunnel',path,.38,.24,stainless,roof_open=True)
+    for x,z in ((4.15,-1.0),(4.15,1.0),(4.15,2.13),(2.0,2.13)):
+        for dx in (-.23,.23):h_box(b,'Solids_leg',(x+dx,.78,z),(.055,.86,.055),iron)
+    for z in (-1.0,2.13):
+        h_box(b,'Solids_corner_drive',(4.15,1.37,z),(.34,.32,.34),iron,.02)
+        f_motor(b,'Solids_motor',(4.15,1.70,z),'y',.075,.24)
+    h_box(b,'EDM_residue_press',(3.17,.76,2.52),(.64,.82,.34),stainless,.025)
+    e_pipe(b,'EDM_filter_residue',[(3.30,1.30,1.72),(3.30,1.65,1.72),(3.30,1.65,2.52),(3.17,1.17,2.52)],.075,stainless)
+    h_run(b,'EDM_pressed_solids',[(3.17,1.17,2.70),(3.17,2.10,2.13)],.13,.13,stainless)
+    f_motor(b,'EDM_residue_lift_motor',(3.17,1.10,2.66),'z',.065,.14)
+    # Open four-wall receiving boot aligns with the omitted main-tunnel roof panel.
+    v=[(x,y,z) for y in (0,1) for x,z in ((3.40,1.94),(2.94,1.94),(2.94,2.32),(3.40,2.32))]
+    v=[(x-.005575,1.70 if y else 1.25+(x-2.0)*.1/2.15+.11987,z) for x,y,z in v]
+    surface(b,'EDM_residue_boot',v,[(i,(i+1)%4,(i+1)%4+4,i+4) for i in range(4)],stainless)
+    # CNC coolant plant is below the north rear, with a distinct supply and return.
+    h_box(b,'Coolant_tank',(.35,.78,-2.45),(1.55,.84,.55),stainless,.025)
+    h_box(b,'Coolant_paper_filter',(.15,1.28,-2.45),(.82,.16,.50),stainless,.015)
+    b.cyl('Coolant_paper_roll',(-.10,1.45,-2.45),.12,.45,iron,axis='z',n=lod_pick(b,20,12,8))
+    f_motor(b,'Coolant_pump',(.90,1.45,-2.45),'y',.11,.35)
+    e_pipe(b,'Coolant_external_feed',[port_back('coolant_in'),(-2,.65,2.45),(-1.55,.42,2.26),(-1.55,.42,-2.43),(-.38,.65,-2.43)],.037,stainless)
+    e_pipe(b,'Coolant_pressure_feed',[(.90,1.28,-2.45),(.90,2.02,-2.42),(-1.2,2.02,-2.42),(-1.2,2.55,-1.94),(-1.2,2.60,-.30)],.031,stainless)
+    e_pipe(b,'Coolant_return',[(-1.15,.62,-1.80),(-1.15,.49,-2.42),(.35,.49,-2.42)],.039,stainless)
+    for z in (-2.35,-2.22):b.cyl('Accent_07_Coolant_band',(-1.2,2.12,z),.044,.10,AIR,axis='z',n=8)
+    h_box(b,'Chiller',(2.2,1.07,-2.22),(.85,1.44,.72),stainless,.03)
+    for y in (0.70,.83,.96,1.09,1.22,1.35):h_box(b,'Chiller_louvre',(2.2,y,-1.85),(.62,.045,.028),iron)
+    b.cyl('Chiller_fan',(2.2,1.81,-2.22),.28,.03,iron,n=lod_pick(b,24,14,8))
+    e_pipe(b,'CNC_chiller_heat',[(.55,.92,-2.48),(1.4,.92,-2.48),(1.78,.92,-2.22)],.025,stainless)
+    e_pipe(b,'EDM_chiller_heat',[(3.55,.99,1.44),(3.73,.99,.73),(3.73,.99,-2.22),(2.60,.99,-2.22)],.025,stainless)
 
-    # CNC chip conveyor plus EDM residue press converge only after dewatering.
-    def conveyor():
-        b.beam('Chip_hinged_belt',(-.15,.48,-.05),(2.10,1.30,1.16),.34,stainless)
-        b.cyl('Chip_drive_sprocket',(2.10,1.30,1.16),.16,.30,iron,axis='z',n=16)
-    moving(b,'ChipConveyor',(2.10,1.30,1.16),conveyor)
-    box(b,'Chip_briquetter',(2.52,.84,1.28),(.76,1.30,.66),stainless,.035)
-    box(b,'EDM_residue_press',(3.45,.74,2.18),(.62,1.08,.52),stainless,.03)
-    pipe(b,'EDM_contained_residue',[(3.25,1.20,1.72),(3.45,1.22,2.18),(2.64,1.24,2.34)],.11,stainless)
-    frustum(b,'Solids_final_hopper',(2.34,1.34,2.26),(.34,.30),(.78,.64),.54,stainless,True)
-    b.beam('CNC_briquette_closed_transfer',(2.48,1.28,1.56),(2.40,1.34,2.00),.22,stainless)
-    b.beam('EDM_residue_final_transfer',(3.12,1.24,2.18),(2.66,1.34,2.26),.20,stainless)
-    swarf=port_back('swarf_out')
-    b.beam('Solids_downhill_chute',(2.34,1.18,2.34),swarf,.46,stainless)
-    box(b,'Solids_slide_gate',(swarf[0],swarf[1]+.16,swarf[2]-.10),(.56,.11,.18),iron,.012)
 
-    # Supported joined mist duct, 5.2 m cowl, 6.0 m light top; LED is 2.4 m.
-    pipe(b,'Mist_CNC_branch',[(-.2,2.94,-1.55),(.80,3.18,-1.82),(3.00,3.18,-1.82)],.15,stainless)
-    pipe(b,'Mist_EDM_branch',[(1.62,2.46,.72),(2.65,3.05,-.55),(3.00,3.18,-1.82)],.13,stainless)
-    b.cyl('Mist_stack',(3.00,4.20,-1.82),.18,2.05,stainless,axis='y',n=lod_pick(b,24,16,10))
-    b.cyl('Mist_stack_painted_shroud',(3.00,3.12,-1.82),.30,.46,blue,axis='y',n=lod_pick(b,20,14,8))
-    b.cyl('Mist_cowl',(3.00,5.20,-1.82),.30,.18,stainless,axis='y',n=lod_pick(b,24,16,10))
-    box(b,'Accent_07_LED_strip',(3.19,4.00,-1.82),(.035,2.40,.035),led_teal,.003)
-    stack_light(b,'Accent_05_Stack_light',(3.00,5.2975,-1.82))
+def h_mist(b):
+    h_box(b,'CNC_roof_filter',(-1.20,3.56,-.85),(.76,.52,.68),stainless,.025)
+    e_pipe(b,'Mist_CNC',[(-1.2,3.81,-.85),(-1.2,4.08,-.85),(-.65,4.08,-1.85),(3.5,4.08,-1.85)],.175,stainless,sides=12,bend=.30)
+    e_pipe(b,'Mist_EDM',[(1.70,2.84,.55),(1.70,3.30,.55),(3.50,3.30,-1.85),(3.50,4.08,-1.85)],.15,stainless,sides=10,bend=.28)
+    h_box(b,'Mist_foot',(3.5,.40,-1.85),(.50,.10,.50),iron,.02)
+    b.cyl('Mist_stack',(3.5,2.83,-1.85),.175,4.76,stainless,n=lod_pick(b,28,16,10))
+    b.cyl('Mist_painted_shroud',(3.5,3.44,-1.85),.25,.70,blue,n=lod_pick(b,24,14,8))
+    for x in (-.45,2.85):
+        shaft(b,'Mist_cross_support',(x,3.30 if x<0 else .35,-1.85),(x,3.89,-1.85),.055,iron)
+        e_arc(b,'Mist_saddle',(x,4.08,-1.85),'x',.18,.225,.20,math.radians(210),math.radians(330),iron)
+    annulus(b,'Mist_open_cowl',(3.5,5.18,-1.85),'y',.18,.27,.055,stainless,n=lod_pick(b,28,16,10))
+    b.cyl('Mist_rain_cap',(3.5,5.30,-1.85),.30,.045,stainless,n=lod_pick(b,28,16,10))
+    for dx in (-.21,.21):shaft(b,'Mist_cowl_stay',(3.5+dx,5.16,-1.85),(3.5+dx,5.28,-1.85),.012,iron)
+    h_box(b,'Accent_01_LED_backing',(3.705,3.65,-1.85),(.05,2.40,.09),iron)
+    h_box(b,'Accent_01_LED_strip',(3.736,3.65,-1.85),(.012,2.36,.035),led_teal)
+    stack_light(b,'Accent_05_Beacon',(3.5,5.28,-1.85),pole=.45)
 
 
-def g4_cabinets_and_cables(b):
-    for i,x in enumerate((-3.72,-2.84,-1.96)):
-        box(b,'Cabinet_row',(x,1.20,-2.28),(.74,2.00,.56),cabinet_grey,.035)
-        for y in (.82,1.08,1.34):
-            box(b,'Cabinet_louvre',(x,y,-1.99),(.48,.035,.025),iron,.002)
-    striped_cable(b,'Accent_01_Robot_power',[(-3.40,.35,-2.48),(-1.20,.30,-2.25),(-.20,.40,.82)],.028)
-    striped_cable(b,'Accent_02_CNC_power',[(-2.84,.40,-2.00),(-2.45,.60,-1.55)],.028)
-    striped_cable(b,'Accent_03_EDM_power',[(-1.96,.40,-2.00),(.55,.32,-2.35),(1.62,.55,.20)],.028)
-    striped_cable(b,'Accent_04_Transfer_power',[(-3.72,.40,-2.00),(-3.72,.32,.38),(-2.54,.52,.38)],.024)
+def h_guard_and_controls(b):
+    # Steel kick panels plus genuinely glazed upper windows: no solid box behind glass.
+    for i,x in enumerate((-3.63,-2.42,-.52)):
+        w=1.12 if i<2 else 1.60
+        h_box(b,'Guard_kick',(x,.82,2.51),(w,.82,.045),stainless)
+        h_frame(b,'Guard_window',x,1.77,2.51,w,1.05,stainless,True)
+        for xx in (x-w/2,x+w/2):h_box(b,'Guard_post',(xx,1.37,2.51),(.06,2.04,.06),iron)
+        h_box(b,'Accent_02_Guard_LED',(x,2.32,2.54),(w,.018,.018),led_teal)
+    for x,z in ((-3.65,-.50),(-3.65,.50),(-.85,2.50),(.65,2.50)):
+        h_box(b,'Accent_04_Light_curtain',(x,1.24,z),(.065,1.78,.065),safety_yellow)
+        h_box(b,'Light_curtain_sole',(x,.385,z),(.18,.07,.18),iron)
+    # Cabinets face the aisle; their side walls leave the magazine and stock conveyor clear.
+    for x in (-4.23,-3.39):
+        h_box(b,'Control_cabinet',(x,1.37,-2.23),(.76,2.04,.55),stainless,.025)
+        f_panel(b,'Control_door',(x,1.37,-1.94),(.67,1.91,.035),stainless)
+        if b.lod!='far':
+            for y in (.76,.86,.96,1.06):h_box(b,'Control_louvre',(x,y,-1.912),(.46,.022,.015),iron)
+        for dx in (-.12,0,.12):b.cyl('Control_selector',(x+dx,1.55,-1.89),.025,.025,iron,axis='z',n=8)
+    h_box(b,'Control_aux_cabinet',(-4.23,1.37,-1.62),(.76,2.04,.55),stainless,.025)
+    h_box(b,'Control_aux_panel',(-4.23,1.55,-1.33),(.40,.35,.035),cabinet_grey)
+    # Metrology bridge spans the conveyor, with probe parked above a fixture.
+    for z in (-.58,.58):h_box(b,'Metrology_post',(3.44,1.16,z),(.10,1.62,.10),stainless,.02)
+    h_box(b,'Metrology_bridge',(3.44,1.94,0),(.28,.16,1.26),stainless,.02)
+    h_box(b,'Accent_02_Metrology_LED',(3.28,1.95,0),(.02,.04,.90),led_teal)
+    shaft(b,'Metrology_probe',(3.44,1.20,0),(3.44,1.87,0),.025,stainless)
+    b.cyl('Metrology_dial',(3.27,1.55,.22),.07,.045,stainless,axis='x',n=lod_pick(b,20,12,8))
+    h_box(b,'Accent_06_Cable_tray',(-.15,.58,-2.71),(8.28,.055,.09),iron)
+    for name,end in [('CNC',(-2.45,.78,-1.8)),('EDM',(2.3,.60,.60)),('Pump',(.90,1.24,-2.45)),('Robot',(-.4,.63,1.05))]:
+        x=end[0]
+        e_pipe(b,'Accent_06_'+name+'_cable',[(-3.40,.60,-2.69),(x,.60,-2.69),(x,.43,-2.1),(x,.43,end[2]),end],.022,cable_black,bend=.08)
 
 
 def build_g4(b):
-    g4_pad_and_transfers(b)
-    g4_cnc(b)
-    g4_edm(b)
-    g4_robot_and_guarding(b)
-    g4_fluids_chips_and_stack(b)
-    g4_cabinets_and_cables(b)
-
+    h_pad(b);h_cnc(b);h_edm(b);h_robot(b);h_chip_services(b);h_mist(b);h_guard_and_controls(b)
 
 def build(b):
     if SPEC['id'] == 'machine_tool_g1':
