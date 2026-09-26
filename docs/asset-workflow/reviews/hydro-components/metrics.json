@@ -1,0 +1,38 @@
+{
+  "shared_cached_meshes": 8,
+  "source": "runtime assembler; GLBs are review exports, not baked game variants",
+  "variants": [
+    {
+      "input_m": 2.0,
+      "mesh_instances": 12,
+      "name": "low",
+      "output_m": 1.0,
+      "triangles": 13152,
+      "unique_meshes": 11
+    },
+    {
+      "input_m": 5.0,
+      "mesh_instances": 14,
+      "name": "mid",
+      "output_m": 2.0,
+      "triangles": 13176,
+      "unique_meshes": 13
+    },
+    {
+      "input_m": 9.5,
+      "mesh_instances": 23,
+      "name": "step",
+      "output_m": 1.0,
+      "triangles": 14864,
+      "unique_meshes": 18
+    },
+    {
+      "input_m": 10.0,
+      "mesh_instances": 24,
+      "name": "high",
+      "output_m": 1.0,
+      "triangles": 15120,
+      "unique_meshes": 18
+    }
+  ]
+}

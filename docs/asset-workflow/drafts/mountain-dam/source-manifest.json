@@ -1,0 +1,44 @@
+{
+  "status": "preserved draft, not an 80m rebuilt dam",
+  "previous_ladder": "hydro G3",
+  "new_ladder": "mountain_dam G1",
+  "stable_ids": [
+    "dam_4x2",
+    "hsw_turbine"
+  ],
+  "source_commit": "668b0a3",
+  "artifacts": {
+    "dam_4x2.blend": {
+      "path": ".asset-image/hydro-assessment/existing/dam_4x2.blend",
+      "sha256": "e9ac67e5ff24be1960007306272f63142579af292a58a90f9d10284a332fae13"
+    },
+    "dam_4x2_metrics.json": {
+      "path": ".asset-image/hydro-assessment/existing/dam_4x2_metrics.json",
+      "sha256": "60d865729a4a85b068cf1505004f605639758cc5739d1caa9385a38759730282"
+    },
+    "hsw_turbine_engineering.json": {
+      "path": ".asset-image/hydro-assessment/existing/hsw_turbine_engineering.json",
+      "sha256": "663dc30cad2da15b32429eb51b8e1d809e4e99f5be6d4d39bf1eb14e42328870"
+    },
+    "hsw_turbine.blend": {
+      "path": ".asset-image/hydro-assessment/existing/hsw_turbine.blend",
+      "sha256": "5d01b536a560d3e927fd232c1591dc0918adb05e26d721b21133fd9eace61056"
+    },
+    "dam_4x2.glb": {
+      "path": ".asset-image/hydro-assessment/existing/dam_4x2.glb",
+      "sha256": "a2be427b95a5edcc596e552384e8f2cee08ff061b389f804969c7e8eeb790306"
+    },
+    "hsw_turbine.glb": {
+      "path": ".asset-image/hydro-assessment/existing/hsw_turbine.glb",
+      "sha256": "a68fce362ae00cee281c2e5c1218705eaa72f71dbef11a35f73e7df1e2714192"
+    },
+    "dam_4x2_engineering.json": {
+      "path": ".asset-image/hydro-assessment/existing/dam_4x2_engineering.json",
+      "sha256": "eb49b2fd8291f9d1e72c3ab6755d3865397135ec99197d57c0d511df851862bb"
+    },
+    "hsw_turbine_metrics.json": {
+      "path": ".asset-image/hydro-assessment/existing/hsw_turbine_metrics.json",
+      "sha256": "f87906b0cc8aeda57cec3b20d32b526a6caab5787a1667a9433da9c824475637"
+    }
+  }
+}

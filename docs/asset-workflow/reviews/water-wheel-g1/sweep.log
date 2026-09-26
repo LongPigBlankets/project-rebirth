@@ -1,0 +1,12 @@
+16:22:34 | INFO: Data are loaded, start creating Blender stuff
+16:22:34 | INFO: Blender create Mesh node Pier_footing.015
+16:22:34 | INFO: Blender create Mesh node Pier_footing.009
+16:22:34 | INFO: Blender create Mesh node Pier_footing.003
+16:22:34 | INFO: Blender create Mesh node Iron_axle.005
+16:22:34 | INFO: Blender create Mesh node Iron_axle.003
+16:22:34 | INFO: Blender create Mesh node Iron_axle.001
+16:22:34 | INFO: glTF import finished in 0.03s
+WATERWHEEL_SWEEP: 72 full-cycle phases; no rotor/static surface intersections; river envelope and packed maps pass
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

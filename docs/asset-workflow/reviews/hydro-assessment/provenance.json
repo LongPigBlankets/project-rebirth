@@ -1,0 +1,175 @@
+{
+  "status": "assessment only; hydro artifacts unchanged",
+  "inputs": {
+    "water_wheel": {
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/power/water_wheel.glb",
+      "sha256": "2fae7efcc442fb1838ad683299887adeac03be7fc8a03e274385ae3540467073",
+      "textures": {
+        "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_normal.png": "cfe6358fe51b399cfe52dba9a72069e31a2df04b5067e128e5e5de2006c1a15d",
+        "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_color.png": "96f6593aedbfedfc91c4f395ec30c4204227183ce059b14ed13c92c7dceb89c1",
+        "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d",
+        "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f",
+        "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a",
+        "../steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_normal.png": "964e6db4c49dd0608deffec52fa436c50e15d263b706e68995cabca9b12a1085",
+        "../steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_color.png": "16ada0e874dfeaf1e657bf7f6363572ff70366212e3cc86887dc4b2208d9825c",
+        "../steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_roughness.png": "afb0ad04df770a44ca01e8e04e0ce661dcf9b2a385129c0fd87fb6c5c6684a80",
+        "../storage/timber_storage_Storage_Timber_Normal.png": "291f311b7c477e9d00752eeea43d3625a9a6650400830306d4a352176c17ea6b",
+        "../storage/timber_storage_Storage_Timber_Color.png": "135d93dd4cc1fa004ce80464a80064e624341fa866385c79399750dc6a70f485",
+        "../storage/timber_storage_Storage_Timber_Roughness.png": "80bd474dfbbb54f0f00eab5be7e98381a1f519b142ebc2c16fd361f207be387e"
+      }
+    },
+    "hydro_turbine": {
+      "source": "/Users/crisu/Project Rebirth/.claude/worktrees/style-tokens-kit-enforcement-77f01e/.asset-image/builds/survey2/hydro_turbine/hydro_turbine.glb",
+      "sha256": "b43d3e378a54c5f2c5183824b7216f83e6a3eb23585badde6ae82cd4c74cf607"
+    },
+    "hsw_turbine": {
+      "source": "/Users/crisu/Project Rebirth/.claude/worktrees/style-tokens-kit-enforcement-77f01e/.asset-image/builds/survey2/hsw_turbine/hsw_turbine.glb",
+      "sha256": "a68fce362ae00cee281c2e5c1218705eaa72f71dbef11a35f73e7df1e2714192"
+    },
+    "dam_4x2": {
+      "source": "/Users/crisu/Project Rebirth/.claude/worktrees/style-tokens-kit-enforcement-77f01e/.asset-image/builds/survey2/dam_4x2/dam_4x2.glb",
+      "sha256": "a2be427b95a5edcc596e552384e8f2cee08ff061b389f804969c7e8eeb790306"
+    }
+  },
+  "runtime": {
+    "dam_4x2": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.672,
+      "frame_p95_ms": 8.752,
+      "hidden_draws": 1272,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1302,
+      "scene_primitives_max": 10568340.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 172034555.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 30,
+      "visible_draws": 1302
+    },
+    "hsw_turbine": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.256,
+      "frame_p95_ms": 8.378,
+      "hidden_draws": 1143,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1188,
+      "scene_primitives_max": 10566002.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 172034555.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 45,
+      "visible_draws": 1188
+    },
+    "hydro_turbine": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.434,
+      "frame_p95_ms": 8.537,
+      "hidden_draws": 1190,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1235,
+      "scene_primitives_max": 10611228.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 189904032.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 45,
+      "visible_draws": 1235
+    },
+    "water_wheel": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.462,
+      "frame_p95_ms": 8.602,
+      "hidden_draws": 1190,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1224,
+      "scene_primitives_max": 10588808.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 149796018.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 34,
+      "visible_draws": 1224
+    }
+  },
+  "tests_passed": true,
+  "checks": 233,
+  "source_files_reviewed": {
+    "tools/blender/hydro_builder.py": "c4a56404d3e9e3f71893b88572792cbcca615998dd0dca24a92f55e8b153cb8c",
+    "tools/blender/power_builder.py": "fd0c66d714895b23fd17ecc133fb5cf606a6c17df1569ad9312da3cead938764",
+    "scripts/power_model.gd": "309c6062a296034a1700e90b625e0b290b433cbae522a6d686d93469b9792aaa",
+    "tools/candidates/hydro.json": "806957a862aa2f66bc0ffce2956bb117ffc8dfcd416ffe1aeb0e2c284bae2d52"
+  },
+  "agent_usage": {
+    "builder": "primary assistant",
+    "reviewer": "same assistant",
+    "child_agents": 0,
+    "image_api_calls": 0,
+    "tokens": null
+  },
+  "files": {
+    "hsw_turbine-game-strategy.png": "c1c4687e539fd5e47e1ed3a696fdc631878ab32fcc1833b751622feba7fb2aaf",
+    "candidates.json": "8ab844929ee13cf972c8bd590fe28c18c958e7a517e07df3b362f6e3b366cebe",
+    "dam_4x2-top.png": "5c6d2db1ae936e3c08a6dbc7e0451767757cb55603d533e2d6b267a8baad451d",
+    "hsw_turbine-iso.png": "64fd23c39d94118b5fefc773f4e369ec61015028326721cb7037b8d415aaaad3",
+    "hydro_turbine-game-sw.png": "4a65d6f4a7de7766afd00c04c078085d2fbceb3bec0178101be11c1d8dbdabe9",
+    "input-artifacts.json": "467eb4b25c20ee6542db8630a1bf555150a28fc0faab82dda0144b66d524be6a",
+    "index.html": "ac392b6708330da4f89c6dabdaa72da1ea071ea7a6265c7dcf00be59460a1880",
+    "dam_4x2-game-sw.png": "71dc575391b43dc7aa267ff782f6a2ae65c58a57c3e8046d806f05d3b34103b3",
+    "hydro_turbine-top.png": "ed86fba0041e1a6d58598f7794032d09ac23904011149af4f3fc4c034f9dbb96",
+    "preview-report.json": "34e95188b427ded86d421439fb70f0717dcf6128fc76dd72f9b1980ee0697edf",
+    "hsw_turbine-top.png": "f758e08449f7cab2f25df704759f877b04579bb59cc749f65359efc2309423c7",
+    "dam_4x2-iso.png": "094e2c3eef5436e8fb72b6976b9577649b62bfc44039448190897fb155f1d9d3",
+    "hsw_turbine-render.log": "541ffb558e92b9932b871677be4fab6851d06f9e8f6d41d086c5c8e4c5acf8aa",
+    "hsw_turbine-game-ne.png": "9863bef27b97c50f388d52b0fdd19b88fd8a26892fd07bb87ceca8eba104205e",
+    "dam-fit.png": "8647e8bd1a6d0b74cbe89b6308033ad54d55db870d9f3bfaffb057031d97e141",
+    "water_wheel-game-sw.png": "b3e810b268ac811048de344001db3db0d9d17f390b9ebbb138e857eceb47e6c0",
+    "hydro_turbine-iso.png": "1e4d929d943fd1e04fb476740987568865a372ecc3c73b17694052629530dcad",
+    "README.md": "72f0f6ca7a8669d364ec39f904fa8f32b23066f92b2daa14b57e4a5a47d88317",
+    "hydro_turbine-game-ne.png": "d9169ab49fdfe24b3dce6f46f36ca8782c6692311eee28387b02b8135d33d852",
+    "water_wheel-game-strategy.png": "50580a59bd0d7b1479aee3f4953000220a6b0a2d263d76aee2ebf6f428f225de",
+    "dam_4x2-game-ne.png": "b94990993d1545ebec573cd34e56c05d071810adc2e50e4545d6a99dde12f9da",
+    "hydro_turbine-ne.png": "8b40d92db6e55bcdf442d61fa115b2c1dcc549d5c79389f010ed6a89766db506",
+    "water_wheel-ne.png": "d1375df29d293c7154fec9c2ff671e853729f28c7a4d828fff600ec74b9822c8",
+    "dam_4x2-game-strategy.png": "bd5a4f378821fbae6ffa144b8578525e4eb05536ad98066589f6b1e4bd0aa9d9",
+    "water_wheel-iso.png": "8f3b7195e063fb13ca164633b3542acad9ca200372aa6041644abf2e1560d020",
+    "water_wheel-game-ne.png": "81d5d07de28992a1041a638adf0c75e22e8abc67e12887ec6fcc5ed02fc9ffb5",
+    "hydro_turbine-render.log": "43a699bc46306f978f11c284fc65629ad0d13a65cf7129d918d4a67975cc0a58",
+    "dam_4x2-ne.png": "af064ec073aaf0be3506df021322961a8782d0310db384622db402fa2c4ec306",
+    "hsw_turbine-game-sw.png": "b539bbab92f918a5d913fc315e8bc8f910fa22dadd7a6db45cc4795710625ea3",
+    "dam_4x2-render.log": "7ee6f8aa09c669d860aa73b3cf75ce0f77334057d8c1e55798635a21470a2d24",
+    "water_wheel-top.png": "e0f03b694037f2a43c5c5af81ddf34b81abd28abfafd83db168b5ab69db04050",
+    "water_wheel-render.log": "54025f66c69e68dfc0619d964756997b568c5d8bf82e5d1b96a8bc15cb838eeb",
+    "hydro_turbine-game-strategy.png": "80aa3988e609006265ba349810f3c812b5bf1ce1dbf5865e85c1389ef5728c6f",
+    "hsw_turbine-ne.png": "5779098f51e7c487dd328c9d5450175065cd12203d2d675dd9d988b38c658dae"
+  }
+}

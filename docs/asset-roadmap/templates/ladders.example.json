@@ -40,21 +40,109 @@
       ]
     },
     {
-      "id": "hydro",
-      "name": "Hydro",
-      "role": "power.prime_mover",
-      "industry": "power",
-      "archetype": "water_works",
-      "contract": {"footprint": [3, 3], "ports": ["mechanical_out"], "site": "river_bank"},
-      "anchor": "east coupling at 1.05 m into the shaft network",
-      "tall_element": "wheel | penstock | dam intake",
-      "capability": {"mechanical_kw": [10, 40, 160]},
-      "multipliers": "doubling",
-      "rungs": [
-        {"grade": 1, "building": "water_wheel", "tech_level": 2, "type_name": "Undershot wheel"},
-        {"grade": 2, "building": "hydro_turbine", "tech_level": 3, "type_name": "Flume turbine"},
-        {"grade": 3, "building": "hsw_turbine", "tech_level": 4, "type_name": "Impulse turbine", "contract_delta": {"footprint": [2, 2], "site": "dam_chamber", "add_ports": ["penstock_in"]}, "requires": ["dam"]}
-      ]
+  "id": "hydro",
+  "name": "Hydro",
+  "role": "power.prime_mover",
+  "industry": "power",
+  "archetype": "water_works",
+  "contract": {
+    "footprint": [
+      3,
+      3
+    ],
+    "site": "river_bank",
+    "ports": [
+      {
+        "id": "mechanical_out",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "mechanical",
+        "height": 1.05
+      }
+    ]
+  },
+  "anchor": "east coupling at 1.05 m into the shaft network",
+  "tall_element": "wheel | penstock | dam intake",
+  "capability": {},
+  "multipliers": "site-dependent flow and net head; no automatic grade power multiplier",
+  "rungs": [
+    {
+      "grade": 1,
+      "building": "water_wheel",
+      "tech_level": 2,
+      "type_name": "Undershot wheel"
+    },
+    {
+      "grade": 2,
+      "building": "hydro_turbine",
+      "tech_level": 3,
+      "type_name": "Reaction turbine (pipe-feed revision pending)",
+      "pipe_upgrade_target": {
+        "ports": [
+          {
+            "id": "water_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "hydro_water",
+            "height": 1.05
+          },
+          {
+            "id": "water_out",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "hydro_water",
+            "height": 1.05
+          }
+        ],
+        "status": "pending G2 pipe-feed revision"
+      }
+    },
+    {
+      "grade": 3,
+      "building": "kaplan_turbine",
+      "tech_level": 4,
+      "type_name": "Pipe-fed Kaplan turbine",
+      "contract_delta": {
+        "reason": "Preserves the 3x3 river-bank footprint and east shaft coupling; adds required pipe supply and discharge. Validate the hydraulic connections before replacing the old building.",
+        "add_ports": [
+          {
+            "id": "water_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "hydro_water",
+            "height": 1.05
+          },
+          {
+            "id": "water_out",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "hydro_water",
+            "height": 1.05
+          }
+        ]
+      }
     }
+  ]
+}
   ]
 }

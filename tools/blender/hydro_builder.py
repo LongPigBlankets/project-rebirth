@@ -288,8 +288,8 @@ def bank(b):
         if b.lod!='far': lbar(b,'Guard_rail',(.60,.60,z),(2.45,.60,z),.05,m=wood,side=(0,1,0))
 
 def hydro_turbine(b):
-    forebay(b); intake(b); casing(b); draft_tube(b); gearing(b); bank(b)
-    if b.lod=='near': check_hydro_turbine(b)
+    from hydro_g2_geometry import build
+    build(b,globals())
 
 def check_hydro_turbine(b):
     n_out=TURBINE_RPM*Z_WHEEL/Z_PINION
@@ -689,6 +689,9 @@ def check_dam(b,N,cx):
 KIND=SPEC['id']
 if KIND=='hydro_turbine':
     export_candidate(hydro_turbine,port_markers(),below_ground=[('Wet_',BED_LIMIT,(-3.0,-1.0),(-3.0,3.0))])
+elif KIND=='kaplan_turbine':
+    import hydro_g3_geometry
+    export_candidate(lambda b: hydro_g3_geometry.build(b,globals()),port_markers(),below_ground=[('Wet_',BED_LIMIT,(-3.0,-1.0),(-3.0,3.0)),('Static',BED_LIMIT,(-3.0,-1.0),(-3.0,3.0))])
 elif KIND=='hsw_turbine':
     export_candidate(hydro_hsw,port_markers(),below_ground=[('',BED_LIMIT,(-2.0,2.0),(-2.0,2.0))])
 else:

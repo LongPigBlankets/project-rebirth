@@ -1,0 +1,12 @@
+18:14:44 | INFO: Data are loaded, start creating Blender stuff
+18:14:44 | INFO: Blender create Mesh node Output_half_coupling.005
+18:14:44 | INFO: Blender create Mesh node Output_half_coupling.003
+18:14:44 | INFO: Blender create Mesh node Output_half_coupling.001
+18:14:44 | INFO: Blender create Mesh node Wet_intake_concrete_foot.010
+18:14:44 | INFO: Blender create Mesh node Wet_intake_concrete_foot.006
+18:14:44 | INFO: Blender create Mesh node Wet_intake_concrete_foot.002
+18:14:44 | INFO: glTF import finished in 0.04s
+KAPLAN_GEOMETRY: 72 rotor phases and 144 pipe-mouth rays passed; all-LOD front visibility/rear shell checks passed; textures packed
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

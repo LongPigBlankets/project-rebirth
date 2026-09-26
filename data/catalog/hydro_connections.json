@@ -1,0 +1,246 @@
+{
+  "id": "hydro-adjustable-heights-v1",
+  "status": "runtime data and modular visual assembly; water simulation and site approval pending",
+  "scope": "Ordinary river dam intake and discharge connection elevations; Mountain Dam requires its own range contract.",
+  "datum": "Both elevations use the same stored dam-local bed datum. Never compare heights relative to separate upstream/downstream beds.",
+  "unit": "metres",
+  "step_m": 0.5,
+  "grade_ranges_m": {
+    "1": [
+      1,
+      2
+    ],
+    "2": [
+      1,
+      5
+    ],
+    "3": [
+      1,
+      10
+    ]
+  },
+  "defaults_m": {
+    "input": 2,
+    "output": 1
+  },
+  "save_rule": "output < input",
+  "equal_heights_saveable": false,
+  "edit_contract": {
+    "availability": "Reopen and adjust either value at any time; keep the previously committed configuration operating until a valid edit is saved.",
+    "draft": "Both controls expose the complete grade range in 0.5m increments. Allow temporary equality or reversal while editing; show the error and disable Save. Never clamp the other control automatically.",
+    "save": "Revalidate grade bounds, finite values, 0.5m steps and strict output < input at the authoritative commit boundary; replace the two elevations atomically.",
+    "cancel": "Discard both draft values and preview geometry; restore the saved state exactly.",
+    "grade_upgrade": "Retain the saved input and output heights. Unlock a larger maximum; do not rescale or reset existing values.",
+    "load": "Validate persisted values through the same rules. Invalid records must not become active or silently clamp to a different site; preserve an available valid state and report the invalid record.",
+    "concurrency": "Game implementation must reject a stale commit if the building, grade or site changed during editing."
+  },
+  "visual_contract": {
+    "draft": "Move labelled intake and outlet mouths, gate hardware and collars to draft elevations. Rebuild their connected pipe risers/elbows with continuous open bores; show the saved positions as ghosts and invalid draft geometry in a warning colour.",
+    "commit": "Apply the same saved elevations to mesh attachment transforms, hydraulic endpoints, port mating/selection and collision. Preview geometry never supplies live hydraulic state.",
+    "fixed": "Do not move the dam foundation, selected crest, turbine housing, rotor or mechanical shaft port when adjusting hydraulic connections. Use external supported adjustable risers rather than dragging the whole module or leaving holes in the wall.",
+    "geometry": "Use separate intake/outlet attachment groups and parametric pipe segments; preserve pipe diameter, round bends, supports and clearances. Do not scale a whole static GLB vertically.",
+    "site_checks": "Grade bounds and output < input are necessary but do not prove the pipe route fits, the intake is submerged or the dam retains water. Validate the site and connection route before game commit; never teleport river levels or increase the crest to match a control.",
+    "rotation": "Apply local vertical offsets before the building world transform; preserve endpoint direction and all four placement rotations."
+  },
+  "hydraulic_meaning": "Connection elevation difference is not guaranteed net head or power. Actual upstream/downstream water surfaces, pipe losses, submergence and flow remain authoritative simulation inputs.",
+  "acceptance": [
+    "Every supported pair for each grade saves exactly when both are on the 0.5m grid and output is strictly below input.",
+    "Equal and reversed draft heights remain editable but cannot alter saved state through Save or persistence APIs.",
+    "Invalid grade, out-of-range, off-step, nonfinite and malformed persisted values are rejected.",
+    "Cancel restores saved values and geometry; reopening loads saved values; a grade upgrade preserves them.",
+    "Visually inspect minimum separation, both range limits and maximum separation at every grade.",
+    "Future game checks: endpoints, collision, bores and connected pipes stay aligned in every orientation and LOD; save/load reproduces geometry exactly."
+  ],
+  "profiles": {
+    "river_dam_g1": {
+      "grade": 1,
+      "role": "dam",
+      "status": "draft; not a placement unlock",
+      "ports": {
+        "water_in": {
+          "field": "input",
+          "dock_m": [
+            0,
+            1.05,
+            -1
+          ],
+          "direction": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "water_out": {
+          "field": "output",
+          "dock_m": [
+            0,
+            1.05,
+            1
+          ],
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "external_route_length_m": 4.5,
+      "bore_radius_m": 0.62,
+      "wall_m": 0.07
+    },
+    "river_dam_g2": {
+      "grade": 2,
+      "role": "dam",
+      "status": "draft; not a placement unlock",
+      "ports": {
+        "water_in": {
+          "field": "input",
+          "dock_m": [
+            0,
+            1.05,
+            -1
+          ],
+          "direction": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "water_out": {
+          "field": "output",
+          "dock_m": [
+            0,
+            1.05,
+            1
+          ],
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "external_route_length_m": 4.5,
+      "bore_radius_m": 0.62,
+      "wall_m": 0.07
+    },
+    "river_dam_g3": {
+      "grade": 3,
+      "role": "dam",
+      "status": "draft; not a placement unlock",
+      "ports": {
+        "water_in": {
+          "field": "input",
+          "dock_m": [
+            0,
+            1.05,
+            -1
+          ],
+          "direction": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "water_out": {
+          "field": "output",
+          "dock_m": [
+            0,
+            1.05,
+            1
+          ],
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "external_route_length_m": 4.5,
+      "bore_radius_m": 0.62,
+      "wall_m": 0.07
+    },
+    "hydro_turbine": {
+      "grade": 2,
+      "role": "turbine",
+      "status": "draft; not a placement unlock",
+      "ports": {
+        "water_in": {
+          "field": "input",
+          "dock_m": [
+            -3,
+            1.05,
+            0
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "water_out": {
+          "field": "output",
+          "dock_m": [
+            0,
+            1.05,
+            3
+          ],
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "external_route_length_m": 4.5,
+      "bore_radius_m": 0.62,
+      "wall_m": 0.07
+    },
+    "kaplan_turbine": {
+      "grade": 3,
+      "role": "turbine",
+      "status": "draft; not a placement unlock",
+      "ports": {
+        "water_in": {
+          "field": "input",
+          "dock_m": [
+            -3,
+            1.05,
+            0
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "water_out": {
+          "field": "output",
+          "dock_m": [
+            0,
+            1.05,
+            3
+          ],
+          "direction": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "external_route_length_m": 4.5,
+      "bore_radius_m": 0.62,
+      "wall_m": 0.07
+    }
+  },
+  "component_policy": {
+    "module_m": 0.5,
+    "short_adapter": "one continuous curved sweep for offsets smaller than 4.5m",
+    "high_adapter": "two fixed 2.25m radius elbows, repeated 0.5m straight tubes and one datum trim shorter than 0.5m",
+    "mouth": "shared flanged open bore",
+    "cache_limit": 64,
+    "collision": "shared concave pipe-wall collision; never fill the bore",
+    "route_reservation": "Adapters occupy external pipe corridors, not extra machine foundation tiles. No placement or hydraulic operation is enabled until route/site checks are implemented.",
+    "legacy": "Missing instance settings leave existing ports and models unchanged. Invalid saved settings are retained for repair but never activated."
+  }
+}

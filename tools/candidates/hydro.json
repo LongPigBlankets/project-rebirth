@@ -1,5 +1,10 @@
 {
-  "acceptance": {"triangle_multiplier": 1.2, "exclude_port_band_surface": true, "legibility": "report", "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."},
+  "acceptance": {
+    "triangle_multiplier": 1.2,
+    "exclude_port_band_surface": true,
+    "legibility": "report",
+    "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."
+  },
   "family": "hydro",
   "builder": "hydro_builder.py",
   "factory": "power",
@@ -78,14 +83,140 @@
       "notes": "Owner request 2026-09-16: grade 2 of the hydro ladder (Water Wheel -> Hydro Turbine). Drop-in contract of the Water Wheel: same 3x3 footprint and river-bank placement (western tile strip in flowing river, the rest on dry bank; power_network.gd shore_error), same east mechanical_out at 1.05 m into the shaft network. Previewed on the river via the water_wheel stand-in.",
       "tech_level": 3,
       "industry": "power",
-      "enclosable": false
+      "enclosable": false,
+      "hydraulic_status": "review candidate; raised intake is unresolved. Next hydraulic revision must replace forebay transport with pipe feed; no canals.",
+      "hydraulic_contract": "hydro-g2-g3-v1"
+    },
+    {
+      "id": "kaplan_turbine",
+      "name": "Water Turbine G3 \u2014 Kaplan",
+      "ladder": "hydro",
+      "grade": 3,
+      "ladder_note": "Pipe-fed low-head horizontal Kaplan; replaces the former Pelton rung.",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 4.0,
+      "budget": {
+        "near": 26000,
+        "medium": 16000,
+        "far": 8500,
+        "surfaces": 14
+      },
+      "ports": [
+        {
+          "id": "mechanical_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "mechanical",
+          "height": 1.05
+        },
+        {
+          "id": "water_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "hydro_water",
+          "height": 1.05
+        },
+        {
+          "id": "water_out",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "hydro_water",
+          "height": 1.05
+        }
+      ],
+      "moving_groups": [
+        "KaplanRotor"
+      ],
+      "lineup": [],
+      "tech_level": 4,
+      "industry": "power",
+      "enclosable": false,
+      "status": "review_candidate",
+      "motion": "animated",
+      "animation": {
+        "driver": "power_phase",
+        "loops": [
+          {
+            "group": "KaplanRotor",
+            "rotation_deg": [
+              360,
+              0,
+              0
+            ]
+          }
+        ],
+        "states": {
+          "idle": {},
+          "blocked": {},
+          "disabled": {}
+        },
+        "clearances": [
+          {
+            "moving": "KaplanRotor",
+            "against": [
+              "Static"
+            ],
+            "minimum_m": 0
+          }
+        ],
+        "clearance_measurement": "Triangle and containment sweep; annular tip/bearing distances verified analytically and in mesh test. AABB minimum-distance guard cannot represent concentric bores."
+      },
+      "acceptance": {
+        "triangle_multiplier": 1.0,
+        "exclude_port_band_surface": true,
+        "legibility": "report",
+        "reason": "Owner permits extra geometry for shape/detail before optimisation. Explicit 26k/16k/8.5k budgets; no overshoot. Visual approval and measured runtime cost required."
+      },
+      "notes": "Closed pipe inlet and discharge with an owner-requested front runner cutaway; no open forebay, canal or decorative elevated water. Horizontal four-blade adjustable-pitch Kaplan with wicket-gate regulation and hollow elbow draft tube. Shaft exits the elbow through a bored seal into dry bearings. Site and pipe network supply actual head; 1\u201310 m dams do not guarantee that much net head. Not installed; hydraulic simulation is next phase. Upgrade contract: identical G1/G2 3x3 footprint, west wet strip and east shaft port. Pipe-fed G2/G3 share their hydraulic ports; G1 or legacy migrations require validation before replacement. G2/G3 share hydraulic elevations and the valid operating envelope; upgrading must not require raising a dam. Front runner casing is intentionally omitted for visibility; this is a visual section, not a hydraulic leak.",
+      "accent_waivers": [
+        {
+          "accent": "safety_yellow",
+          "reason": "No exposed gear mesh or pedestrian machinery crossing. Pipe bands remain blue; guards use shared dark iron."
+        }
+      ],
+      "stand_in": "water_wheel",
+      "below_ground": [
+        [
+          "Static",
+          -0.99,
+          [
+            -3,
+            -1
+          ],
+          [
+            -3,
+            3
+          ]
+        ]
+      ],
+      "hydraulic_contract": "hydro-g2-g3-v1",
+      "visualisation_exception": {
+        "front_runner_casing": "omitted in all normal model LODs to expose the rotor, by owner request",
+        "rear_casing_and_pipes": "retained",
+        "hydraulic_boundary": "sealed analytical pressure envelope independent of the visual cutaway; implement with simulation"
+      }
     },
     {
       "id": "hsw_turbine",
-      "name": "High Power Hydro Turbine",
-      "ladder": "hydro",
-      "grade": 3,
-      "ladder_note": "Hydro G3 capstone: impulse (jet) turbine on a concrete platform inside a Dam's turbine chamber",
+      "name": "Mountain Dam G1 \u2014 Pelton machinery draft",
+      "ladder": null,
+      "grade": null,
+      "ladder_note": "Preserved former Hydro G3, now a component of the single-grade Mountain Dam draft.",
       "footprint": [
         2,
         2
@@ -130,18 +261,19 @@
         "RunnerRotor"
       ],
       "lineup": [],
-      "notes": "Owner 2026-09-16 (final): a new turbine type laid on a concrete platform, with the runner in a slot meeting a fast jet of water let through the dam. It sits WITHIN the dam, under the crest, and the dam is taller than the turbine. Placed at dam tile offset (1,0) in the turbine chamber at dam tiles 1-2 from the west end. The jet comes from the upstream (north) side through the dam; the tailrace leaves the downstream (south) face. Output at the 1.05 m shaft height on the downstream row.",
+      "notes": "Retained legacy geometry and stable component ID. Not the river Hydro G3. Requires an actual high-elevation reservoir/penstock; 80 m design head is not supplied by the small legacy dam. See docs/asset-workflow/drafts/mountain-dam/BRIEF.md.",
       "tech_level": 4,
       "industry": "power",
-      "enclosable": false
+      "enclosable": false,
+      "status": "draft_component"
     },
     {
       "id": "dam_4x2",
-      "name": "Dam (4×2)",
-      "ladder": null,
-      "grade": null,
+      "name": "Mountain Dam \u2014 G1 draft",
+      "ladder": "mountain_dam",
+      "grade": 1,
       "tech_level": 4,
-      "ladder_note": "Hydro capstone structure: curved (arch-type) concrete dam; feeds the High Speed Water Turbine's jet",
+      "ladder_note": "Mountain Dam G1 legacy width study; not a modular river dam or an 80 m approved structure.",
       "footprint": [
         4,
         2
@@ -180,17 +312,18 @@
           "turns": 0
         }
       ],
-      "notes": "Owner 2026-09-16 (final): a brand-new asset that curves along its length like a real dam, with a concrete crest road, railings and lighting; 4x2 variation of one parametric design. Long axis crosses the river (X); the arch bows upstream (north). A turbine chamber inside the dam body at dam tiles 1-2 from the west end, under the crest road and taller than the High Speed Water Turbine (clear height >= 4.2 m), holds the turbine at dam tile offset (1,0). A penstock from an upstream intake delivers the jet inside the chamber; the tailrace leaves through the downstream face.",
+      "notes": "Preserved legacy arch and turbine chamber geometry. Draft Mountain Dam only. Geometry is not yet scaled/designed for up to 80 m retained height. See docs/asset-workflow/drafts/mountain-dam/BRIEF.md.",
       "industry": "power",
-      "enclosable": false
+      "enclosable": false,
+      "status": "draft"
     },
     {
       "id": "dam_5x2",
-      "name": "Dam (5×2)",
+      "name": "Mountain Dam G1 \u2014 5x2 width study",
       "ladder": null,
       "grade": null,
       "tech_level": 4,
-      "ladder_note": "Hydro capstone structure: curved (arch-type) concrete dam; feeds the High Speed Water Turbine's jet",
+      "ladder_note": "Mountain Dam G1 legacy width study; not a modular river dam or an 80 m approved structure.",
       "footprint": [
         5,
         2
@@ -229,17 +362,18 @@
           "turns": 0
         }
       ],
-      "notes": "Owner 2026-09-16 (final): a brand-new asset that curves along its length like a real dam, with a concrete crest road, railings and lighting; 5x2 variation of one parametric design. Long axis crosses the river (X); the arch bows upstream (north). A turbine chamber inside the dam body at dam tiles 1-2 from the west end, under the crest road and taller than the High Speed Water Turbine (clear height >= 4.2 m), holds the turbine at dam tile offset (1,0). A penstock from an upstream intake delivers the jet inside the chamber; the tailrace leaves through the downstream face.",
+      "notes": "Preserved legacy arch and turbine chamber geometry. Draft Mountain Dam only. Geometry is not yet scaled/designed for up to 80 m retained height. See docs/asset-workflow/drafts/mountain-dam/BRIEF.md.",
       "industry": "power",
-      "enclosable": false
+      "enclosable": false,
+      "status": "draft"
     },
     {
       "id": "dam_6x2",
-      "name": "Dam (6×2)",
+      "name": "Mountain Dam G1 \u2014 6x2 width study",
       "ladder": null,
       "grade": null,
       "tech_level": 4,
-      "ladder_note": "Hydro capstone structure: curved (arch-type) concrete dam; feeds the High Speed Water Turbine's jet",
+      "ladder_note": "Mountain Dam G1 legacy width study; not a modular river dam or an 80 m approved structure.",
       "footprint": [
         6,
         2
@@ -278,17 +412,18 @@
           "turns": 0
         }
       ],
-      "notes": "Owner 2026-09-16 (final): a brand-new asset that curves along its length like a real dam, with a concrete crest road, railings and lighting; 6x2 variation of one parametric design. Long axis crosses the river (X); the arch bows upstream (north). A turbine chamber inside the dam body at dam tiles 1-2 from the west end, under the crest road and taller than the High Speed Water Turbine (clear height >= 4.2 m), holds the turbine at dam tile offset (1,0). A penstock from an upstream intake delivers the jet inside the chamber; the tailrace leaves through the downstream face.",
+      "notes": "Preserved legacy arch and turbine chamber geometry. Draft Mountain Dam only. Geometry is not yet scaled/designed for up to 80 m retained height. See docs/asset-workflow/drafts/mountain-dam/BRIEF.md.",
       "industry": "power",
-      "enclosable": false
+      "enclosable": false,
+      "status": "draft"
     },
     {
       "id": "dam_7x2",
-      "name": "Dam (7×2)",
+      "name": "Mountain Dam G1 \u2014 7x2 width study",
       "ladder": null,
       "grade": null,
       "tech_level": 4,
-      "ladder_note": "Hydro capstone structure: curved (arch-type) concrete dam; feeds the High Speed Water Turbine's jet",
+      "ladder_note": "Mountain Dam G1 legacy width study; not a modular river dam or an 80 m approved structure.",
       "footprint": [
         7,
         2
@@ -327,17 +462,18 @@
           "turns": 0
         }
       ],
-      "notes": "Owner 2026-09-16 (final): a brand-new asset that curves along its length like a real dam, with a concrete crest road, railings and lighting; 7x2 variation of one parametric design. Long axis crosses the river (X); the arch bows upstream (north). A turbine chamber inside the dam body at dam tiles 1-2 from the west end, under the crest road and taller than the High Speed Water Turbine (clear height >= 4.2 m), holds the turbine at dam tile offset (1,0). A penstock from an upstream intake delivers the jet inside the chamber; the tailrace leaves through the downstream face.",
+      "notes": "Preserved legacy arch and turbine chamber geometry. Draft Mountain Dam only. Geometry is not yet scaled/designed for up to 80 m retained height. See docs/asset-workflow/drafts/mountain-dam/BRIEF.md.",
       "industry": "power",
-      "enclosable": false
+      "enclosable": false,
+      "status": "draft"
     },
     {
       "id": "dam_8x2",
-      "name": "Dam (8×2)",
+      "name": "Mountain Dam G1 \u2014 8x2 width study",
       "ladder": null,
       "grade": null,
       "tech_level": 4,
-      "ladder_note": "Hydro capstone structure: curved (arch-type) concrete dam; feeds the High Speed Water Turbine's jet",
+      "ladder_note": "Mountain Dam G1 legacy width study; not a modular river dam or an 80 m approved structure.",
       "footprint": [
         8,
         2
@@ -376,9 +512,82 @@
           "turns": 0
         }
       ],
-      "notes": "Owner 2026-09-16 (final): a brand-new asset that curves along its length like a real dam, with a concrete crest road, railings and lighting; 8x2 variation of one parametric design. Long axis crosses the river (X); the arch bows upstream (north). A turbine chamber inside the dam body at dam tiles 1-2 from the west end, under the crest road and taller than the High Speed Water Turbine (clear height >= 4.2 m), holds the turbine at dam tile offset (1,0). A penstock from an upstream intake delivers the jet inside the chamber; the tailrace leaves through the downstream face.",
+      "notes": "Preserved legacy arch and turbine chamber geometry. Draft Mountain Dam only. Geometry is not yet scaled/designed for up to 80 m retained height. See docs/asset-workflow/drafts/mountain-dam/BRIEF.md.",
       "industry": "power",
-      "enclosable": false
+      "enclosable": false,
+      "status": "draft"
     }
-  ]
+  ],
+  "hydraulic_contracts": {
+    "hydro-g2-g3-v1": {
+      "id": "hydro-g2-g3-v1",
+      "status": "design contract; runtime enforcement and G2 pipe-feed revision pending",
+      "applies_to": [
+        "hydro_turbine",
+        "kaplan_turbine"
+      ],
+      "foundation_datum_m": 0.0,
+      "lowest_wet_foundation_m": -0.99,
+      "reserved_height_above_datum_m": 4.5,
+      "footprint_tiles": [
+        3,
+        3
+      ],
+      "ports_local_m": {
+        "water_in": [
+          -3,
+          1.05,
+          0
+        ],
+        "water_out": [
+          0,
+          1.05,
+          3
+        ],
+        "mechanical_out": [
+          3,
+          1.05,
+          0
+        ]
+      },
+      "pipe_bore_radius_m": 0.62,
+      "reference_site": {
+        "upstream_surface_m": 1.4,
+        "downstream_surface_m": -0.12,
+        "gross_head_m": 1.52,
+        "net_head_rule": "gross head minus supply and return losses; not dam crest height",
+        "meaning": "Existing G2 reference elevations, not fixed required river levels or a guaranteed operating rating."
+      },
+      "upgrade_invariants": {
+        "retain_foundation_elevation": true,
+        "retain_dam_crest_and_water_levels": true,
+        "retain_supply_return_routes_and_bores": true,
+        "retain_shaft_network": true,
+        "operating_envelope": "G3 must accept every head, flow, priming and tailwater state that operates the revised pipe-fed G2. No higher minimum head/flow, deeper required tailrace or new priming requirement on upgrade.",
+        "capacity": "Additional G3 capacity may use optional increased flow or head; operation at the existing G2 site must not depend on those improvements.",
+        "power": "G3 must retain at least G2 delivered power at the same valid site and hydraulic state; shared operating curves must verify this before gameplay promotion."
+      },
+      "runtime_acceptance": [
+        "For each 1\u20135 m dam crest, start from an operating pipe-fed G2 at an actually valid site; upgrade in place with identical reservoir/tailwater state, pipes and foundation. G3 must remain operating without civil works or loss of delivered power.",
+        "Exercise head and flow boundaries, partial flow, all four orientations, save/load and stopped/blocked phases.",
+        "Compare pre-upgrade and post-upgrade hydraulic state before consuming resources. Reject an invalid migration atomically, preserving the old machine."
+      ],
+      "legacy_g2": "The historical open-forebay G2 has not been converted to this pipe contract; do not silently apply the new ports to its GLB or claim its upgrade is implemented.",
+      "dam_grade_height_ranges_m": {
+        "G1": [
+          1,
+          2
+        ],
+        "G2": [
+          1,
+          5
+        ],
+        "G3": [
+          1,
+          10
+        ]
+      },
+      "height_range_meaning": "Selectable dam crest height above local bed, not fixed machine elevation or guaranteed net head. Higher grades retain all lower heights; G3 can optionally use 6\u201310m sites. Ordinary river depth capped at 10m; mountains separate."
+    }
+  }
 }

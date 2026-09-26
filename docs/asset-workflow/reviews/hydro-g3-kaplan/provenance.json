@@ -1,0 +1,46 @@
+{
+  "asset_id": "kaplan_turbine",
+  "build": "build-14",
+  "status": "candidate awaiting owner visual approval; not installed",
+  "reviewer": "primary assistant (same as builder)",
+  "brief_sha256": "03682ec52abd2c9d602480ce9dacfc3f58aa2277866b4bb9a22a563ca170db32",
+  "scoped_json_sha256": "79d7d54e8f938196e6b6fbaad05867453ec72e8601c809c7a9f06ce06cf68c5b",
+  "water_plan_sha256": "6e2dc60213b62776506630be70314e1e906643d54d64ddb1f5047d012d3cfed3",
+  "hydraulic_contract_sha256": "32d65fa4daa75e25335ae9769893ff0f472fbe5885bc5ec3008e1d43b311280b",
+  "source_manifest_sha256": "976ca0b66bb6c8ff01b31f27e66d2cb99fb13c8a44d6480ed9c8842f3b88ecc7",
+  "artifacts": {
+    "kaplan_turbine.blend": "b747a2883748a842d1838fd4454ea8775262153103c23478cc304192fc8d6f7d",
+    "kaplan_turbine.glb": "6fdf3a25747e647f231e24b330998fcf3e97b3a79afff6e98dd7fc782ffa9cfb",
+    "kaplan_turbine_metrics.json": "77954bcc4b5c13d61057fc270b2c1d638b911c83e66b7dac2cb39074c6e2fb9a"
+  },
+  "tests": {
+    "blender_containment_test.py": "847a7077fb3320b02e618d590ce161d842d44b6b18c2c7404a9474301a0b551c",
+    "blender_kaplan_geometry.py": "d4bc41cbb877892b65fd67a62a9f4db3201413ae3a35335b05a3131c7d3b736b",
+    "kaplan_motion_test.gd": "190995ebbef37a39aaffca8ec59fd8671a3870d1e13c544a7ee94f0068244d68"
+  },
+  "captures": {
+    "g2-iso.png": "64d2b6ba13f24ee9c0914b90877bae7b2253fbb1b99105a3714e8fbf9589939f",
+    "g3-ne.png": "815e9721e92f757d7d3c037138573a572b34bff404f2960e92186365e5fce2ac",
+    "game-strategy.png": "797bdf392ed7f6870fa2790340146501489c05d80bd9ef84dbeafed847a14fa6",
+    "g3-iso.png": "4f8f5bf71334a9512891cbccd23a2932ff6da4dc4e7f4312d0cdc7620305ae08",
+    "runner-02.png": "638ee91e9d4a33043dbbe7c5264c291ae45827c6e64b85f9485dd8c62b88620c",
+    "runner-03.png": "e85f73840c884afeb5e0425aeff94be27de8df8d35717d380bb385b5d01a7b10",
+    "runner-01.png": "292e7dcdf77ef299ddbfde27bfbfbe9d769a7d9bd4b2ab7d540dc7fc540e237e",
+    "g1-iso.png": "2cd9dc6d16b9343e616c8a2a137fd4daaf0b747063410debb1e026645816732e",
+    "runner-00.png": "e88161bacb9f967a9b1139d13f85815f50db5e8664cac3ab14bfd2edd9716cf7",
+    "runner-04.png": "4612fb283a7db7f071b5a9575989e8a399ee1e2a02b5dcd8f07f5320959b1f40",
+    "runner-10.png": "2f807fbea73236a9df7e64a276423e2f220eefd7ae7b3f9be9a6fb5ace1d1448",
+    "g3-top.png": "5b4178a8cd6d0d07ea63400cf41f896332174cc357fa5b99c7bad1b6b26cb48c",
+    "runner-11.png": "3af3f1ed44b9e508786a6ab178bc6946a2934b615027256267daec5d9dd2d9ff",
+    "runner-05.png": "11ac8a33b4835bd4e7e0443c3b59b55e4593b961bbaa6ba7e4c435642ada2a6b",
+    "runner-07.png": "a2035fe5f25914b69cbc42f8929bb9e44892d67d3d0dfd5a3c7841d673b58da7",
+    "game-ne.png": "f54dd9e88684a6e334b0d3ae05c84c6c3d20af42931dcb898dd0b3b8ed0a3d69",
+    "runner-06.png": "cc3af8d15ab98c33aad3df1a400d84e114202dfc057305be871fe63495c56479",
+    "runner-08.png": "bd7791c18296a4c43817ceb9c7fc267fb547cf9ac1f9e1d8a7350f48fba8c79a",
+    "mountain-draft.png": "094e2c3eef5436e8fb72b6976b9577649b62bfc44039448190897fb155f1d9d3",
+    "cutaway-iso.png": "7acd852e747ab8a1569821a36b622db33109ddc24824b85cc7510a6f4ef98a94",
+    "runner-09.png": "e11a447ef7a84e30beca4259a13943179b05271fa62b6ab677af42b73857ebfe",
+    "game-sw.png": "2b225a02de3e23907ccd164d47b52e579678f9f15ff2f0e6ad3f8aa098eb0d66"
+  },
+  "limits": "Geometry and pose checks, not hydraulic simulation, CFD, structural assessment or a power guarantee. Cutaway GLB is inspection only."
+}

@@ -1,3 +1,9 @@
+# Current direction — 2026-09-26
+
+The historical plan below is superseded by [the scoped hydro briefs](../asset-workflow/briefs/hydro/README.md) and `water-system.json`. Pipes are the only constructed water transport. River dams have G1 1–2 m, G2 1–5 m and G3 1–10 m selectable heights and 1/2 m width segments; G1 wood, G2 brick/metal, G3 concrete/metal (TL3+). Former Pelton G3 is now a separate single-grade Mountain Dam draft up to 80 m; Hydro G3 is Kaplan. Intake/output connection elevations are separately adjustable in 0.5m steps; only output < input can be committed. See the scoped adjustable-heights contract and interactive review editor. Build briefs and Kaplan review first; simulation and western sloping river next. **Do not implement the old visual-only/flat-power Stage 0 or its canals/earthworks assumptions.**
+
+---
+
 # 6. Dams: river systems, water management and height management
 
 **Verdict.** A dam asset already exists as a built candidate (five widths, a turbine chamber, a Pelton turbine designed to sit inside it), but the world it needs does not: water is a static set of tiles regenerated from a sine formula on every load, the water surface is one flat plane at a fixed height, flow direction is a hard-coded constant, terrain is forced flat within two tiles of water, the terrain mesh is built once, and hydro output ignores water entirely. A dam that changes the river therefore needs four new simulation layers before it needs more art. The plan below stages it so a placeable dam ships early (visual only, honest about it) and each later stage adds one layer with its own tests.
