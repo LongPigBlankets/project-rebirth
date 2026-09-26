@@ -44,10 +44,10 @@ def inside_margin(poly,point):
         best=min(best,e.x*(point[1]-p.y)-e.y*(point[0]-p.x))
     return best
 
-def prism_x(b,name,poly_yz,x0,x1,m):
+def prism_x(b,name,poly_yz,x0,x1,m,smooth=False):
     n=len(poly_yz); verts=[(x,y,z) for x in (x0,x1) for (y,z) in poly_yz]
     faces=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
-    return surface(b,name,verts,faces,m,False)
+    return surface(b,name,verts,faces,m,smooth)
 
 def half_shell_x(b,name,x0,x1,cy,cz,r_in,r_out,m,n=None,t0=0.0,t1=math.pi):
     from curved_shapes import segments,smooth
@@ -824,11 +824,16 @@ def supercritical_co2_turbine(b):
     b.cyl('Epicyclic_output_adapter',(2.00,1.10,0),.26,.04,alloy_dark,axis='x',n=lod_pick(b,16,12,8))
     # ... then the parallel-shaft generator/gear case: 24:60 then 20:80 (10:1, 1,200 -> 480 -> 120 rpm).  Its
     # intermediate shaft sits above the line between the input (y 1.10, z 0) and the port axis (y 1.05, z -1).
-    ang=[i*math.tau/lod_pick(b,24,16,12) for i in range(lod_pick(b,24,16,12))]
+    # Rounded lobes around the three shaft axes, joined by straight tangent
+    # walls. Dense silhouette sampling and split normals keep the cast shell
+    # curved while its front/back plates retain a crisp machined rim.
+    from curved_shapes import segments
+    case_segments=segments(.53,b.lod,lod_pick(b,48,28,16))
+    ang=[i*math.tau/case_segments for i in range(case_segments)]
     poly=hull2d([(RAD_IN[0]+.22*math.sin(t),RAD_IN[1]+.22*math.cos(t)) for t in ang]+[(yi+.37*math.sin(t),zi+.37*math.cos(t)) for t in ang]+
                 [(RAD_OUT[0]+.53*math.sin(t),RAD_OUT[1]+.53*math.cos(t)) for t in ang]+[(.50,-1.30),(.50,.05)])
     if b.lod=='near': RAD_CASE[:]=poly
-    prism_x(b,'Generator_gear_case',poly,2.02,2.62,alloy_dark)
+    prism_x(b,'Generator_gear_case',poly,2.02,2.62,alloy_dark,smooth=True)
     b.box('Gear_case_pedestal',(2.32,.33,-.60),(.70,.34,1.50),base,bevel=.01)
     for x,side in ((2.645,1),(1.995,-1)):
         for (y,z),r in (((RAD_OUT[0],RAD_OUT[1]),.22),((yi,zi),.16),((RAD_IN[0],RAD_IN[1]),.17)):
