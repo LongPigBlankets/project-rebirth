@@ -1,12 +1,29 @@
 {
   "id": "hydro-adjustable-heights-v1",
-  "status": "review prototype; game integration and hydraulic simulation pending",
+  "authoritative": "data/catalog/hydro_connections.json",
+  "status": "runtime data and modular visual assembly; water simulation and site approval pending",
   "scope": "Ordinary river dam intake and discharge connection elevations; Mountain Dam requires its own range contract.",
   "datum": "Both elevations use the same stored dam-local bed datum. Never compare heights relative to separate upstream/downstream beds.",
   "unit": "metres",
   "step_m": 0.5,
-  "grade_ranges_m": {"1": [1, 2], "2": [1, 5], "3": [1, 10]},
-  "defaults_m": {"input": 2, "output": 1},
+  "grade_ranges_m": {
+    "1": [
+      1,
+      2
+    ],
+    "2": [
+      1,
+      5
+    ],
+    "3": [
+      1,
+      10
+    ]
+  },
+  "defaults_m": {
+    "input": 2,
+    "output": 1
+  },
   "save_rule": "output < input",
   "equal_heights_saveable": false,
   "edit_contract": {

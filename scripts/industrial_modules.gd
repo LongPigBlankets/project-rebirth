@@ -82,6 +82,7 @@ static func ports(b) -> Array:
 		endpoint.merge({"id":p.id,"cell":b.tile+rotate(offset,b.quarter_turns,base_size),"direction":rotate(DIRECTIONS[p.direction],b.quarter_turns),"kind":p.kind,"transport":p.transport_class,"height":float(p.height),"owner_kind":b.kind},true)
 		var direction:Vector2i=endpoint.direction
 		endpoint["position"]=Definitions.tile_center(endpoint.cell)+Vector3(direction.x,float(p.height),direction.y)+Vector3(-direction.y,0,direction.x)*float(p.get("lateral_m",0))
+		endpoint=preload("res://scripts/hydro_connections.gd").endpoint(b,endpoint)
 		result.append(endpoint)
 	return result
 static func outlet(b, id: String) -> Vector2i:

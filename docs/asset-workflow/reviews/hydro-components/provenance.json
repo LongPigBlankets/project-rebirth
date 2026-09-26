@@ -1,0 +1,81 @@
+{
+  "status": "component review; site and hydraulic integration pending",
+  "builder": "primary assistant",
+  "reviewer": "same assistant",
+  "tokens": null,
+  "child_agents": 0,
+  "image_api_calls": 0,
+  "sources": {
+    "data/catalog/hydro_connections.json": "02c55ddb5d599efdc0bad5efd604687ca8b736063c36fce68b4d88c2e9d7b1de",
+    "scripts/hydro_connections.gd": "818e07af033a2b672d6e6722a73c3e35a03ed7c4844d3b676b7f594387341d7d",
+    "scripts/hydro_connection_visual.gd": "6c86c0817e372226b15ff06a567803175d328b97fcc3e7146e19c4ed770d904b",
+    "scripts/data/building_data.gd": "3bdbd36b09b8e01de62055fd369232c9a3d688d992bc439416c0e27454eb92e9",
+    "scripts/industrial_modules.gd": "10842a47a3350b291337322c5a72cd7327606b92e6edfabd370e3fce47e0570c",
+    "scripts/world_view.gd": "d07ee04a73fd189e4f18be2437da6c669c4cf7feaf947b4b3e399e97e7b587c6",
+    "tests/hydro_connections_test.gd": "d6536fd621fd94967e5241b373148a1e7ea865b67a0e53ffceff311adce431ab",
+    "tests/hydro_components_capture.gd": "e77d8542ec66685c59f9477f16ccc45cc47a2adc4c46b345ab0023bfea0fcb34"
+  },
+  "textures": {
+    "SatinSteel_color.png": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84",
+    "SatinSteel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "SatinSteel_roughness.png": "d00842cbfeab8769461d4525b3ca50b6b4b68bc66d16f926e012d1acd16d2a8d",
+    "CleanEnamel_roughness.png": "c594bb329e6e17b7953f49de52b6be12a21c0f568e4f25a81bf39dfc4351ba28",
+    "CleanEnamel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "CleanEnamel_color.png": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc",
+    "ForgedIron_roughness.png": "4d8fb7d0cb92dd9cd72e023fa2038edd57da8316fdae8e1c82acd71908cedeb3",
+    "ForgedIron_normal.png": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844",
+    "ForgedIron_color.png": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425",
+    "FineConcrete_color.png": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+    "FineConcrete_normal.png": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+    "FineConcrete_roughness.png": "5b73d72d64696f633030c0adc9fd632f4c41f32da107707b684a2fd0244415a2"
+  },
+  "base_glb": "6fdf3a25747e647f231e24b330998fcf3e97b3a79afff6e98dd7fc782ffa9cfb",
+  "artifacts": {
+    "connections-high.glb": "3b58767ab835b72ad776d5f18b2d3911cef84c6bd9482a8dd61cdaf639a401ff",
+    "kaplan-step.png": "1c85c09eefe4f5d955e0a90dec24e40796b050257043d0c95c30ac939c3131fd",
+    "kaplan-high.png": "90ac28bcfa798e121983769ad1ddb2847ae3328bbeeac4251ecbdf4697ad9e3a",
+    "connections-step.glb": "7f02945426ae8bf12ef703e831fb5bc1a88bb0ad7783bdc832d7a8795f4a57ce",
+    "kaplan-mid.png": "05d619bb98a4557705a2321e07075a40a7710b6dcaba3d8fdddb72b8f0161d3a",
+    "kaplan-low.png": "ddc4fe025a84b85f0ff4ef7c3450f356ce7674d6e1c1e72ecadf2a63aebdc9f1",
+    "connections-mid.glb": "0215a1f27e93755b4526173e2a0075fd916c3273188e7fb791695f505f28ca26",
+    "connections-low.glb": "957892d05ef0373353ecbd4ea4b35ee25a6b16424d1f14d5213cf90f8ea06236"
+  },
+  "metrics": {
+    "shared_cached_meshes": 8,
+    "source": "runtime assembler; GLBs are review exports, not baked game variants",
+    "variants": [
+      {
+        "input_m": 2.0,
+        "mesh_instances": 12,
+        "name": "low",
+        "output_m": 1.0,
+        "triangles": 13152,
+        "unique_meshes": 11
+      },
+      {
+        "input_m": 5.0,
+        "mesh_instances": 14,
+        "name": "mid",
+        "output_m": 2.0,
+        "triangles": 13176,
+        "unique_meshes": 13
+      },
+      {
+        "input_m": 9.5,
+        "mesh_instances": 23,
+        "name": "step",
+        "output_m": 1.0,
+        "triangles": 14864,
+        "unique_meshes": 18
+      },
+      {
+        "input_m": 10.0,
+        "mesh_instances": 24,
+        "name": "high",
+        "output_m": 1.0,
+        "triangles": 15120,
+        "unique_meshes": 18
+      }
+    ]
+  }
+}

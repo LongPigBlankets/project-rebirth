@@ -383,6 +383,8 @@ func refresh_buildings() -> void:
 			if b.kind not in ["tent", "storage", "latrine", "workshop", "advanced_workshop", "oven", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty():
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
 			if Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty(): IndustrialView.build(self,visual,b)
+			if not b.hydro_connections.is_empty() and b.hydro_connection_error.is_empty():
+				visual.add_child(preload("res://scripts/hydro_connection_visual.gd").create(b.kind,b.hydro_connections))
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
 			preload("res://scripts/defence_view.gd").build(self,visual,b,width,depth)
 			match b.kind:

@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {validate, commit, restore, encode} from './height-state.mjs';
-const contract = JSON.parse(readFileSync(new URL('../../briefs/hydro/adjustable-heights.json', import.meta.url)));
+const contract = JSON.parse(readFileSync(new URL('../../../../data/catalog/hydro_connections.json', import.meta.url)));
 let pairs = 0;
 for (const grade of [1, 2, 3]) {
   const [minimum, maximum] = contract.grade_ranges_m[grade];

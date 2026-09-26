@@ -16,6 +16,12 @@ var priority: int = 3 # 1 highest, 5 lowest.
 var staff_assigned: Array = []
 var inventory_buffers: Dictionary = {}
 var stats: Dictionary = {}
+var hydro_connections: Dictionary = {} # Optional committed elevations; old saves stay unconfigured.
+var hydro_connection_error: String = ""
+
+func set_hydro_heights(input_m: float, output_m: float, bed_local_y: float, expected_revision: int = -1) -> String:
+	return preload("res://scripts/hydro_connections.gd").commit(self,input_m,output_m,bed_local_y,expected_revision)
+
 var progress: float = 0.0
 var batches: int = 0
 var status: String = "Unstaffed"
@@ -53,7 +59,7 @@ func to_dict() -> Dictionary:
 		"schema_version": DataSchema.VERSION, "building_type": kind, "position": [tile.x, tile.y],
 		"hp": hp, "current_recipe": current_recipe, "mode": mode,
 		"staff_assigned": staff_assigned, "inventory_buffers": inventory_buffers, "stats": stats,
-		"progress": progress, "batches": batches,"under_construction":under_construction,"construction_progress":construction_progress}
+		"hydro_connections": hydro_connections.duplicate(true), "progress": progress, "batches": batches,"under_construction":under_construction,"construction_progress":construction_progress}
 
 func entry_tiles() -> Array[Vector2i]:
 	if kind in ["trap","palisade","fortification"]: return []
@@ -132,6 +138,11 @@ static func from_dict(source: Variant) -> BuildingData:
 	b.staff_assigned = record.staff_assigned
 	b.inventory_buffers = record.inventory_buffers
 	b.stats = record.stats
+	b.hydro_connections = DataSchema.dictionary(d.get("hydro_connections")).duplicate(true)
+	b.hydro_connection_error = preload("res://scripts/hydro_connections.gd").error(b.kind,b.hydro_connections) if not b.hydro_connections.is_empty() else ""
+	if not b.hydro_connections.is_empty() and b.hydro_connection_error.is_empty():
+		b.hydro_connections.version=int(b.hydro_connections.version)
+		b.hydro_connections.revision=int(b.hydro_connections.revision)
 	b.progress = maxf(0, DataSchema.number(d.get("progress")))
 	b.batches = maxi(0, int(DataSchema.number(d.get("batches"))))
 	b.under_construction=d.get("under_construction")==true

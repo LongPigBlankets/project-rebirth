@@ -37,3 +37,7 @@ Ordinary river depth is capped at 10 m; Mountain Dam/reservoir sites are separat
 Move each opening, gate and collar with the preview; rebuild continuous supported risers and bends to the fixed turbine connection. The dam crest, foundation, rotor and shaft stay fixed. Saved geometry, hydraulic endpoints, collision and mating heights must agree when game integration is implemented. A changed connection height never teleports river levels or guarantees head/power. External adjustable pipe assemblies avoid leaving openings behind in a solid wall. The review is schematic: actual port clearance, submerged intakes and pipe routing still require site validation and a 3D asset pass. Mountain Dam uses a separate future range contract.
 
 Scope confirmed: interactive review editor and contracts now; game integration with simulation. Browser Save affects the preview only.
+
+## Runtime data and component assembly
+
+The editable-height authority now lives in `data/catalog/hydro_connections.json`, shared by draft dam G1–G3 and turbine G2–G3 profiles. Building instances persist validated heights and a revision. Local endpoint transforms and the procedural pipe assembler consume the same data. [Actual component comparison](http://127.0.0.1:8732/components/) shows 0.5 m extension using shared tubes, mouths and bends, with the unchanged Kaplan body. These adapters reserve 4.5 m external pipe corridors; the foundation and shaft remain fixed. The passive wheel is unchanged. Site approval, in-game controls, G2 pipe-body conversion and water simulation remain pending.

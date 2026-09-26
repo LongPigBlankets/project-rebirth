@@ -50,7 +50,10 @@ class HydroUpgradeContract(unittest.TestCase):
  def test_adjustable_connection_contract_matches_grade_limits(self):
   root=ROOT/'docs/asset-workflow/briefs/hydro'
   water=json.loads((root/'water-system.json').read_text())
-  editing=json.loads((root/'adjustable-heights.json').read_text())
+  editing=json.loads((ROOT/'data/catalog/hydro_connections.json').read_text())
+  mirror=json.loads((root/'adjustable-heights.json').read_text())
+  self.assertEqual(mirror['authoritative'],'data/catalog/hydro_connections.json')
+  self.assertEqual(mirror['grade_ranges_m'],editing['grade_ranges_m'])
   for g in water['river_dam']['grades']:
    limits=g['crest_heights_above_local_bed_m']
    self.assertEqual(editing['grade_ranges_m'][str(g['grade'])],[min(limits),max(limits)])
