@@ -47,6 +47,17 @@ class HydroUpgradeContract(unittest.TestCase):
   self.assertEqual(water['river_dam']['crest_heights_above_local_bed_m'],allowed[2])
   self.assertEqual(water['surface_water']['ordinary_river_max_depth_m'],10)
   self.assertEqual(water['mountain_dam']['max_height_m'],80)
+ def test_adjustable_connection_contract_matches_grade_limits(self):
+  root=ROOT/'docs/asset-workflow/briefs/hydro'
+  water=json.loads((root/'water-system.json').read_text())
+  editing=json.loads((root/'adjustable-heights.json').read_text())
+  for g in water['river_dam']['grades']:
+   limits=g['crest_heights_above_local_bed_m']
+   self.assertEqual(editing['grade_ranges_m'][str(g['grade'])],[min(limits),max(limits)])
+  self.assertEqual(editing['step_m'],.5)
+  self.assertEqual(editing['save_rule'],'output < input')
+  self.assertIs(editing['equal_heights_saveable'],False)
+  self.assertEqual(water['river_dam']['adjustable_connections']['contract'],'adjustable-heights.json')
  def test_pelton_cannot_reenter_river_upgrade_ladder(self):
   ladders={x['id']:x for x in json.loads((ROOT/'data/catalog/ladders.json').read_text())['ladders']}
   self.assertEqual([r['building'] for r in ladders['hydro']['rungs']],['water_wheel','hydro_turbine','kaplan_turbine'])

@@ -1,0 +1,24 @@
+{
+  "artifact": "hydro-height-editor",
+  "status": "review prototype; game and 3D asset integration deferred by owner",
+  "builder": "primary assistant",
+  "reviewer": "primary assistant (self-review)",
+  "image_api_calls": 0,
+  "child_agents": 0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "token_note": "Usage counters unavailable; not estimated.",
+  "sources": {
+    "docs/asset-workflow/briefs/hydro/adjustable-heights.json": "4edf8f6264f4e7bb63b76d958853089e708ceec030ca853103fc6f485e8f5f2c",
+    "docs/asset-workflow/reviews/hydro-height-editor/index.html": "583ba1a308911d8acc925c6a1da8775d8e8769554d86cc143af06a71fa4f87f9",
+    "docs/asset-workflow/reviews/hydro-height-editor/editor.mjs": "c82b03373a980bdb5c93c8f6845172616919ebbb21b47d111a7c859b168f4c5c",
+    "docs/asset-workflow/reviews/hydro-height-editor/height-state.mjs": "0b32f379c8791be017745f3152f80ad418dcb3ba0683982e9d97a0bfe0074e0c",
+    "docs/asset-workflow/reviews/hydro-height-editor/height-state.test.mjs": "979cdf74fcc4a58cf09f64a6e4e754d1c386ed2a5393daab21cd0a67c2c64016"
+  },
+  "validation": {
+    "exhaustive_pairs": 451,
+    "hydro_contract_tests": 5,
+    "browser": "invalid/equal/reversed drafts, cancel, saved persistence, grade compatibility, G1 and G3 range boundaries; passed"
+  },
+  "limits": "Schematic visual preview; does not validate hydraulic simulation or full-size 3D pipe clearances."
+}

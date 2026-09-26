@@ -5,7 +5,7 @@
   "reviewer": "primary assistant (same as builder)",
   "brief_sha256": "03682ec52abd2c9d602480ce9dacfc3f58aa2277866b4bb9a22a563ca170db32",
   "scoped_json_sha256": "79d7d54e8f938196e6b6fbaad05867453ec72e8601c809c7a9f06ce06cf68c5b",
-  "water_plan_sha256": "b4d78c06367d7e6c19e520fed92a741621ba224b64b898612f7ba1325d14d10c",
+  "water_plan_sha256": "6e2dc60213b62776506630be70314e1e906643d54d64ddb1f5047d012d3cfed3",
   "hydraulic_contract_sha256": "32d65fa4daa75e25335ae9769893ff0f472fbe5885bc5ec3008e1d43b311280b",
   "source_manifest_sha256": "976ca0b66bb6c8ff01b31f27e66d2cb99fb13c8a44d6480ed9c8842f3b88ecc7",
   "artifacts": {

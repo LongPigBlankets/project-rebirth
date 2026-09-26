@@ -77,7 +77,15 @@
       }
     ],
     "note": "Grade limits the selectable height range. Structural dimensions need separate design at each height; do not stretch a 1m panel to 10m. No open-channel transport modules. Pipe intake/discharge and direct spill over dam remain allowed.",
-    "upgrade_rule": "Material-grade upgrade preserves the chosen crest height, alignment, foundation datum and retained water. Taller crest is a separate explicit construction action. Reserve the final-grade structural envelope at initial placement so strengthening at the same height does not displace neighbours."
+    "upgrade_rule": "Material-grade upgrade preserves the chosen crest height, alignment, foundation datum and retained water. Taller crest is a separate explicit construction action. Reserve the final-grade structural envelope at initial placement so strengthening at the same height does not displace neighbours.",
+    "adjustable_connections": {
+      "contract": "adjustable-heights.json",
+      "input_output_step_m": 0.5,
+      "save_rule": "output < input",
+      "height_datum": "shared dam-local bed datum",
+      "visuals": "move openings and rebuild supported pipe risers; preserve crest, foundation and mechanical coupling",
+      "implementation": "interactive review editor only; game integration with simulation"
+    }
   },
   "mountain_dam": {
     "ladder": "mountain_dam",
@@ -120,7 +128,8 @@
     "Compare pre-upgrade and post-upgrade hydraulic state before consuming resources. Reject an invalid migration atomically, preserving the old machine.",
     "Dam G1 accepts 1\u20132m, G2 1\u20135m, G3 1\u201310m; reject heights outside the selected grade.",
     "Upgrade dam G1 to G2 at 1m and 2m and G2 to G3 at every 1\u20135m height without changing crest, water level or occupied envelope. Raising a crest requires a separate action.",
-    "Ordinary river depth is at most 10m; high-water escape and bypass remain visible and conserved. Mountain reservoir exception is explicit."
+    "Ordinary river depth is at most 10m; high-water escape and bypass remain visible and conserved. Mountain reservoir exception is explicit.",
+    "Adjust input and output in 0.5m steps throughout each grade range. Permit invalid drafts; reject output >= input atomically at commit. Cancel, reopen, upgrades and save/load preserve committed elevations and matching geometry."
   ],
   "upgrade_contract": {
     "footprint_tiles": [

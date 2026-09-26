@@ -29,3 +29,11 @@ G2→G3 hydraulic height contract: [shared scoped JSON](g2-g3-hydraulics.json), 
 G3’s normal model intentionally exposes the front of its rotor, with rear casing and pipes retained. Future hydraulic boundaries must model the sealed pressure envelope independently of this visual cutaway.
 
 Ordinary river depth is capped at 10 m; Mountain Dam/reservoir sites are separate. The proposed 2–5.5 m cliffs do not contain a 10 m reservoir: higher retention needs a suitable high-bank site and freeboard. Preserve side bypass rather than adding invisible banks.
+
+## Adjustable inlet and outlet elevations
+
+[Interactive height editor](http://127.0.0.1:8732/height-editor/) · [authoritative editing contract](adjustable-heights.json). Both values use one shared dam-local bed datum and the grade range (G1 1–2m, G2 1–5m, G3 1–10m), in 0.5m steps. The owner’s final save rule is strict: **outlet < inlet**, so equality is not saveable. Both controls remain freely editable through their supported range; validation happens before saving the pair atomically. Cancel restores the saved pair. Grade upgrades retain the heights and unlock higher values.
+
+Move each opening, gate and collar with the preview; rebuild continuous supported risers and bends to the fixed turbine connection. The dam crest, foundation, rotor and shaft stay fixed. Saved geometry, hydraulic endpoints, collision and mating heights must agree when game integration is implemented. A changed connection height never teleports river levels or guarantees head/power. External adjustable pipe assemblies avoid leaving openings behind in a solid wall. The review is schematic: actual port clearance, submerged intakes and pipe routing still require site validation and a 3D asset pass. Mountain Dam uses a separate future range contract.
+
+Scope confirmed: interactive review editor and contracts now; game integration with simulation. Browser Save affects the preview only.
