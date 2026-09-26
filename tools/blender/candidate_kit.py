@@ -393,7 +393,8 @@ class _PortFrame:
     def disc(self,part,t0,t1,r,m,band=False,u=0.0,n=None):
         return self.keep(self.b.cyl(self.name+'_'+part,self.at((t0+t1)/2,0,u),r,abs(t1-t0),m,axis=self.axis,n=n or lod_pick(self.b,12,10,6)),part,band)
     def ring(self,part,t0,t1,inner,outer,m,band=False,u=0.0):
-        return self.keep(annulus(self.b,self.name+'_'+part,self.at((t0+t1)/2,0,u),self.axis,inner,outer,abs(t1-t0),m,n=lod_pick(self.b,12,10,6)),part,band)
+        from curved_shapes import segments
+        return self.keep(annulus(self.b,self.name+'_'+part,self.at((t0+t1)/2,0,u),self.axis,inner,outer,abs(t1-t0),m,n=segments(outer,self.b.lod,lod_pick(self.b,12,10,6))),part,band)
     def prism(self,part,outline,u0,u1,m,band=False):
         """Flat plate from a (t, l) outline, between heights u0 and u1 relative to the port."""
         k=len(outline); pts=[self.at(t,l,u0) for t,l in outline]+[self.at(t,l,u1) for t,l in outline]
@@ -461,7 +462,7 @@ def port_fitting(b,port,own_body=False,width=None,band_u=0.0):
     band_w=TOKENS.port_fitting['band_width_m']; spigot=TOKENS.port_fitting['spigot_m']; socket=TOKENS.port_fitting['socket_depth_m']
     if style in _ROUND_FITTINGS:
         r,flange_r,band_r=_round_sizes(cls); back=fitting_depth(port)-(.10 if style in ('flange_lagged','duct_flange_soot') else 0)
-        f.ring('band',back-band_w,back,r*.6,band_r,port_band,True)
+        f.ring('band',back-band_w,back,cls.get('body_outer_radius_m',r) if own_body else r*.6,band_r,port_band,True)
         if not own_body:
             if b.lod=='far':      # one disc reads the same from 100 m
                 f.disc('body',0,back-band_w,flange_r if style!='half_coupling' else r,iron)

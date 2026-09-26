@@ -1,0 +1,18 @@
+{
+  "type": "horizontal pipe-fed Kaplan",
+  "rotor_axis": "X",
+  "flow_path": "west intake -> axial runner -> south draft pipe",
+  "runner_radius_m": 0.58,
+  "runner_bore_radius_m": 0.6,
+  "runner_tip_clearance_m": 0.02,
+  "shaft_radius_m": 0.092,
+  "bearing_bore_radius_m": 0.11,
+  "shaft_radial_clearance_m": 0.018,
+  "net_head_example_m": 3.0,
+  "flow_example_m3_s": 1.5,
+  "efficiency_assumption": 0.82,
+  "illustrative_power_kw": 36.2,
+  "discharge_contract": "closed return pipe; submerged remote outlet, priming and cavitation margin are site requirements, not a fixed water plane in this model",
+  "hydraulic_simulation": "not implemented; next phase",
+  "blade_pitch": "fixed operating setting; regulation animation pending"
+}

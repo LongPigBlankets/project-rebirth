@@ -89,7 +89,7 @@ Make the ladder lineup a first-class output of both review tools:
 
 ## 2.7 Naming
 
-Installed names mix conventions: "Retort G1/G2/G3", "Rudimentary Workshop → Workshop", "Shaft: Straight", "Rudimentary Magnetic Generator", "Ultra High Temperature Process Chamber G3". Standardise display names to `<Ladder> G<n> · <Type name>` ("Burner G2 · Forced draught", "Hydro G3 · Impulse turbine") and keep IDs stable. The design doc's descriptive rung names (Firebox/grate, Forced-draught, Recuperative, Oxy-fuel) become `type_name`. Buildings outside a ladder keep plain names. Old display names migrate as the shaft rename did (`docs/early-power-buildings.md`).
+Installed names mix conventions: "Retort G1/G2/G3", "Rudimentary Workshop → Workshop", "Shaft: Straight", "Rudimentary Magnetic Generator", "Ultra High Temperature Process Chamber G3". Standardise display names to `<Ladder> G<n> · <Type name>` ("Burner G2 · Forced draught", "Hydro G3 · Kaplan turbine") and keep IDs stable. The design doc's descriptive rung names (Firebox/grate, Forced-draught, Recuperative, Oxy-fuel) become `type_name`. Buildings outside a ladder keep plain names. Old display names migrate as the shaft rename did (`docs/early-power-buildings.md`).
 
 ## 2.8 Per-ladder assessment and required fixes
 

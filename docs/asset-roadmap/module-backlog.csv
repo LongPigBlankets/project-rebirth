@@ -80,9 +80,9 @@ mechanical,Water Pump,1,Wooden hand pump,pump,1,civic,installed,2x2,within 3 til
 mechanical,Water Pump,2,Groundwater pump,,3,civic,not-started,2x2,,,P3,
 mechanical,Water Pump,3,Air-water collector,,5,civic,not-started,,,,P4,
 mechanical,Hydro,1,Undershot water wheel,water_wheel,2,power,installed,3x3,west strip in flowing water; mechanical_out E 1.05,WheelRotor; DriveRotor (+ froth shader),P1,Reference loop + effect
-mechanical,Hydro,2,Francis flume turbine,hydro_turbine,3,power,candidate-built,3x3,as G1,DriveRotor; TurbineRotor,P1,Timber forebay contradicts TL3 / ladders-start-with-brick
-mechanical,Hydro,3,Pelton in dam chamber,hsw_turbine,4,power,candidate-built,2x2,mechanical_out E 1.05; penstock from dam,DriveRotor; RunnerRotor,P2,Head model decision (doc 06)
-water,Dam,1,Arch dam 4x2..8x2,dam_4x2 dam_5x2 dam_6x2 dam_7x2 dam_8x2,4,power,candidate-built-uncommitted,Nx2,river crossing; turbine chamber at (1;0),none (IntakeGate proposed),P2,Stage 0 in doc 06; 6x2 fits current channel
+mechanical,Hydro,2,Reaction turbine,hydro_turbine,3,power,candidate-built,3x3,as G1; pipe-feed revision pending,DriveRotor; TurbineRotor,P1,New pipe transport contract requires forebay revision
+mechanical,Hydro,3,Pipe-fed Kaplan,kaplan_turbine,4,power,owner-review,3x3,as G1 shaft and bank; water_in W; water_out S,KaplanRotor,P1,Preserve footprint; validate new pipe prerequisites before upgrading
+water,Mountain Dam,1,Arch and Pelton draft,dam_4x2 hsw_turbine,4,power,draft,Nx2 legacy study,up to 80m future mountain site,DriveRotor; RunnerRotor,P2,Single G1; old small arch is not an 80m asset
 water,Weir / sluice / spillway gate,1,,,3,power,not-started,,,,P3,Stage 2 in doc 06
 mechanical,Mechanical transmission,1,Line shaft pieces (straight; corner; tee; cross),piston_chamber shaft_corner shaft_tee shaft_cross,2,power,installed,3x3,two_way mechanical mid-side 1.05,DriveRotor; BranchSouthRotor; BranchNorthRotor,P3,Reference connector family
 mechanical,Mechanical transmission,2,Shaft drive,,3,power,not-started,,,,P3,Unspecified beyond name

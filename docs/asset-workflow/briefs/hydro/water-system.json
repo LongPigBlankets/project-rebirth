@@ -1,0 +1,106 @@
+{
+  "status": "owner direction; implementation next phase",
+  "constructed_transport": "pipes_only",
+  "excluded": [
+    "player-built channels",
+    "canals",
+    "open headraces"
+  ],
+  "surface_water": {
+    "model": "conserved volume and neighbour flow over terrain",
+    "blocked_flow": "raise upstream level and redirect around barriers; overflow lowest connected escape",
+    "visuals": "surface elevation, velocity, shorelines and overflow from authoritative simulation"
+  },
+  "river_dam": {
+    "crest_heights_above_local_bed_m": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "segment_widths_m": [
+      1,
+      2
+    ],
+    "pillar_spacing_m": [
+      1,
+      2
+    ],
+    "alignment": "continuous crest across variable bed; footing height adjusts to bed; no hidden leaks at half-tile joins",
+    "placement": "span river width and anchor both ends to terrain; reject unsupported foundations",
+    "grades": [
+      {
+        "grade": 1,
+        "tech_level": 2,
+        "material": "timber crib and planking, dark iron fasteners"
+      },
+      {
+        "grade": 2,
+        "tech_level": 2,
+        "material": "brick masonry and metal ties, gates and pillars"
+      },
+      {
+        "grade": 3,
+        "tech_level_min": 3,
+        "material": "concrete and metal"
+      }
+    ],
+    "note": "Grade is material technology, height is an independent choice. Structural dimensions need separate design at each height; do not simply stretch a 1m panel to 5m. No open-channel transport modules. Pipe intake/discharge and direct spill over dam remain allowed."
+  },
+  "mountain_dam": {
+    "ladder": "mountain_dam",
+    "grades": [
+      1
+    ],
+    "max_height_m": 80,
+    "status": "draft",
+    "former_assets": [
+      "dam_4x2",
+      "hsw_turbine"
+    ],
+    "note": "Legacy small arch is only a shape study, not an 80m asset. Net turbine head must derive from actual upstream supply and discharge elevations minus losses."
+  },
+  "western_river": {
+    "status": "proposed test reach; no map edit in this pass",
+    "side": "west",
+    "minimum_wet_width_m": 10,
+    "bed_slope_degrees": 3,
+    "drop_per_100m": 5.2408,
+    "rocky_bank_height_above_local_bed_m": [
+      2,
+      5.5
+    ],
+    "current": "visibly faster; compute from source discharge, slope, cross-section, roughness and obstructions",
+    "dam_sites": "cross-river placement at several sections, including a narrow high-bank section capable of retaining a 5m crest with freeboard",
+    "note": "A 5m crest at a 2m bank does not retain 5m: it floods/bypasses first. Height is measured from local bed, not a global river plane. 3-degree reach should connect smoothly to existing terrain and water boundaries. New maps/test map first; preserve existing saves."
+  },
+  "next_phase_acceptance": [
+    "closed basin and source/outlet volume accounting",
+    "1m through 5m crest retention, overtopping and side bypass",
+    "mixed 1m/2m dam joins seal despite the 2m building grid",
+    "pipe transfer removes upstream volume and adds downstream volume, with no creation",
+    "parallel turbines share flow; head minus losses controls power",
+    "flooding visuals and navigation follow actual wet/dry state",
+    "save/load and fast-forward preserve volume and operation",
+    "profile water update, render rebuilds and navigation together"
+  ],
+  "upgrade_contract": {
+    "footprint_tiles": [
+      3,
+      3
+    ],
+    "wet_strip_local_x_m": [
+      -3,
+      -1
+    ],
+    "mechanical_out_local_m": [
+      3,
+      1.05,
+      0
+    ],
+    "pipe_fed_g2_g3_ports": "same west inlet and south outlet as kaplan-g3.json",
+    "prerequisites": "Validate intended supply/return pipes, real net head/flow and neighbours before replacement. Failure leaves old building and resources unchanged.",
+    "runtime_status": "next phase"
+  }
+}

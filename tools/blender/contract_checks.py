@@ -70,16 +70,52 @@ def geometry(objects):
     for j,p in enumerate(vertices): components.setdefault(root(j),[]).append(p)
     representatives=[points[0] for points in components.values()]
     boxes=[([min(p[i] for p in points) for i in range(3)],[max(p[i] for p in points) for i in range(3)]) for points in components.values()]
-    return vertices, BVHTree.FromPolygons(vertices,triangles,all_triangles=True) if triangles else None,representatives,boxes
+    by_component={key:[] for key in components}
+    for tri in triangles: by_component[root(tri[0])].append(tri)
+    tree=_SolidUnion(vertices,triangles,list(by_component.values()),boxes) if triangles else None
+    return vertices,tree,representatives,boxes
+
+
+class _SolidUnion:
+    """Joined meshes remain a union of closed parts, not an odd/even XOR of parts.
+
+    Fitted flanges/sleeves overlap intentionally. Casting one parity ray through
+    their joined triangle soup can cancel their interiors or miscount shared faces.
+    Test containment per connected component, with bounds culling and lazy BVHs.
+    Surface intersection still uses the complete mesh BVH without exclusions.
+    """
+    def __init__(self,vertices,triangles,components,boxes):
+        self.tree=BVHTree.FromPolygons(vertices,triangles,all_triangles=True)
+        self.vertices=vertices; self.components=components; self.boxes=boxes; self.trees={}
+    def overlap(self,other):
+        return self.tree.overlap(other.tree if isinstance(other,_SolidUnion) else other)
+    def contains(self,point):
+        for index,(lo,hi) in enumerate(self.boxes):
+            if any(point[k]<lo[k] or point[k]>hi[k] for k in range(3)): continue
+            if index not in self.trees:
+                triangles=self.components[index]; ids=sorted({v for tri in triangles for v in tri})
+                lookup={v:i for i,v in enumerate(ids)}
+                self.trees[index]=BVHTree.FromPolygons([self.vertices[v] for v in ids],
+                    [tuple(lookup[v] for v in tri) for tri in triangles],all_triangles=True)
+            if inside(self.trees[index],point): return True
+        return False
 
 
 def inside(tree, point):
     # Odd/even intersections catches complete containment, which triangle overlap alone misses.
+    if isinstance(tree,_SolidUnion): return tree.contains(point)
     direction=Vector((.873,.391,.294)).normalized(); start=point.copy(); hits=0
+    previous_index=None
     for _ in range(256):
         location,normal,index,distance=tree.ray_cast(start,direction)
         if location is None: return hits%2==1
-        hits+=1; start=location+direction*.00001
+        # BVH float error can report the same triangle again just after the ray
+        # advanced past it. A straight ray cannot cross one planar triangle twice.
+        # Do not turn that duplicate into a false odd/even containment result.
+        if index==previous_index and distance<.0001:
+            start=location+direction*.0001
+            continue
+        hits+=1; previous_index=index; start=location+direction*.00001
     raise ValueError('Containment ray exceeded 256 intersections')
 
 

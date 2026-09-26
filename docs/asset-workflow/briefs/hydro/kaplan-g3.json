@@ -1,0 +1,134 @@
+{
+  "id": "kaplan_turbine",
+  "name": "Water Turbine G3 \u2014 Kaplan",
+  "ladder": "hydro",
+  "grade": 3,
+  "ladder_note": "Pipe-fed low-head horizontal Kaplan; replaces the former Pelton rung.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 4.0,
+  "budget": {
+    "near": 26000,
+    "medium": 16000,
+    "far": 8500,
+    "surfaces": 14
+  },
+  "ports": [
+    {
+      "id": "mechanical_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "mechanical",
+      "height": 1.05
+    },
+    {
+      "id": "water_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "hydro_water",
+      "height": 1.05
+    },
+    {
+      "id": "water_out",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "hydro_water",
+      "height": 1.05
+    }
+  ],
+  "moving_groups": [
+    "KaplanRotor"
+  ],
+  "lineup": [],
+  "tech_level": 4,
+  "industry": "power",
+  "enclosable": false,
+  "status": "review_candidate",
+  "motion": "animated",
+  "animation": {
+    "driver": "power_phase",
+    "loops": [
+      {
+        "group": "KaplanRotor",
+        "rotation_deg": [
+          360,
+          0,
+          0
+        ]
+      }
+    ],
+    "states": {
+      "idle": {},
+      "blocked": {},
+      "disabled": {}
+    },
+    "clearances": [
+      {
+        "moving": "KaplanRotor",
+        "against": [
+          "Static"
+        ],
+        "minimum_m": 0
+      }
+    ],
+    "clearance_measurement": "Triangle and containment sweep; annular tip/bearing distances verified analytically and in mesh test. AABB minimum-distance guard cannot represent concentric bores."
+  },
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": true,
+    "legibility": "report",
+    "reason": "Owner permits extra geometry for shape/detail before optimisation. Explicit 26k/16k/8.5k budgets; no overshoot. Visual approval and measured runtime cost required."
+  },
+  "notes": "Closed pipe inlet and discharge; no open forebay, canal or decorative elevated water. Horizontal four-blade adjustable-pitch Kaplan with wicket-gate regulation and hollow elbow draft tube. Shaft exits the elbow through a bored seal into dry bearings. Site and pipe network supply actual head; 1\u20135 m dams do not guarantee that much net head. Not installed; hydraulic simulation is next phase. Upgrade contract: identical G1/G2 3x3 footprint, west wet strip and east shaft port. Required new hydraulic pipes must be checked before an upgrade transaction replaces a working building.",
+  "hydraulics": {
+    "design_net_head_m": 3.0,
+    "review_flow_m3_s": 1.5,
+    "assumed_efficiency": 0.82,
+    "illustrative_power_kw": 36.2,
+    "runner_radius_m": 0.58,
+    "runner_tip_clearance_m": 0.02,
+    "pipe_bore_radius_m": 0.62,
+    "transport": "pipes_only",
+    "runtime_power_status": "not implemented; example values are not a guaranteed rating",
+    "discharge_contract": "Closed return pipe with submerged remote termination. Tailwater elevation, priming and cavitation margin are site-derived; the connection at 1.05m does not require river water at that height."
+  },
+  "references": [
+    "https://www.voith.com/corp-en/hydropower-components/small-hydro-products-services.html",
+    "https://www.energy.gov/cmei/water/types-hydropower-turbines"
+  ],
+  "accent_waivers": [
+    {
+      "accent": "safety_yellow",
+      "reason": "No exposed gear mesh or pedestrian machinery crossing. Pipe bands remain blue; guards use shared dark iron."
+    }
+  ],
+  "stand_in": "water_wheel",
+  "below_ground": [
+    [
+      "Static",
+      -0.99,
+      [
+        -3,
+        -1
+      ],
+      [
+        -3,
+        3
+      ]
+    ]
+  ]
+}
