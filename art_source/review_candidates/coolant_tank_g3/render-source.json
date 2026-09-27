@@ -1,0 +1,11 @@
+{
+  "glb_sha256": "1674e61bd2fceb9ea5933f4c3f53328c723d0880ad3caea97170e9fa4b53257b",
+  "renderer_sha256": "d61bdfd65882eaaedabc4935694bf6a3be4b1fc87b65cee4c18ac2c7706ffdb0",
+  "industry": "chemistry",
+  "scale": 12,
+  "target": [
+    0,
+    0,
+    3
+  ]
+}

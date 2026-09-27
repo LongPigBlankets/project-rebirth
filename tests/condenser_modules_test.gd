@@ -29,17 +29,21 @@ func _init() -> void:
 					var expected:Vector3=Definitions.tile_center(p.cell)-b.world_position()+Vector3(p.direction.x,height,p.direction.y)
 					expect((model.transform*anchor.position).distance_to(expected)<.002,"Physical port alignment "+kind+str(rotation)+p.id)
 			model.free()
-		var model:=Factory.create(kind); var previous:=20000
+		var model:=Factory.create(kind); var previous:=24000
 		for lod in ["near","medium","far"]:
 			var mesh:MeshInstance3D=model.find_child("Steel_"+lod,true,false)
 			var triangles:int=mesh.mesh.get_faces().size()/3
-			expect(triangles<previous and triangles<{"near":16000,"medium":8000,"far":4000}[lod],"Bounded, decreasing LOD "+kind+lod); previous=triangles
+			# Condenser curve samples prevent coarse coolant coils cutting into the process pipe.
+			var limits:Dictionary={"near":20000,"medium":10000,"far":5000} if kind=="condenser" else {"near":16000,"medium":8000,"far":4000}
+			expect(triangles<previous and triangles<limits[lod],"Bounded, decreasing LOD "+kind+lod); previous=triangles
 			var bounds:AABB=mesh.transform*mesh.get_aabb()
 			expect(bounds.position.x>=-3.04 and bounds.end.x<=3.04 and bounds.position.z>=-3.04 and bounds.end.z<=3.04,"6m footprint")
 			expect(bounds.position.y>=-.005 and bounds.end.y<4,"Grounded model")
 			for i in range(mesh.mesh.get_surface_count()):
 				var material:StandardMaterial3D=mesh.get_active_material(i)
-				expect(not material.resource_name.begins_with("Retort_"),"Cooling modules do not inherit Retort materials")
+				var token:=preload("res://scripts/style_tokens.gd").token_for(material.resource_name)
+				var shared_finish:bool=bool(preload("res://scripts/style_tokens.gd").material(token).get("preserve_finish",false))
+				expect(not material.resource_name.begins_with("Retort_") or shared_finish,"Cooling uses own or shared finishes, never legacy retort copper/brick maps")
 				expect(material.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED,"Opaque material")
 				if material.albedo_texture!=null: expect(material.albedo_texture.get_image().has_mipmaps(),"Mipmaps preserved")
 		model.free()

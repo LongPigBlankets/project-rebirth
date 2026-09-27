@@ -141,7 +141,7 @@
     "labour_profile": {
       "general": 2
     },
-    "name": "Heat water · Coal",
+    "name": "Heat water \u00b7 Coal",
     "produces": [
       {
         "good": "hot_water",
@@ -152,25 +152,109 @@
     "remembered": true
   },
   {
-    "id":"boiler_wood", "name":"Heat water · Wood", "building_type":"boiler",
-    "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"wood","min_grade":1,"qty":2}],
-    "produces":[{"good":"hot_water","grade":1,"qty":2}],
-    "duration":28800,"knowledge_domain":"mechanical","remembered":true,
-    "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
+    "id": "boiler_wood",
+    "name": "Heat water \u00b7 Wood",
+    "building_type": "boiler",
+    "consumes": [
+      {
+        "good": "water",
+        "min_grade": 1,
+        "qty": 2
+      },
+      {
+        "good": "wood",
+        "min_grade": 1,
+        "qty": 2
+      }
+    ],
+    "produces": [
+      {
+        "good": "hot_water",
+        "grade": 1,
+        "qty": 2
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "mechanical",
+    "remembered": true,
+    "labour": [
+      {
+        "role": "labourer",
+        "domain": "mechanical",
+        "count": 1,
+        "min_skill": 0
+      }
+    ]
   },
   {
-    "id":"boiler_steam", "name":"Raise steam · Coal", "building_type":"boiler",
-    "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"coal","min_grade":1,"qty":1}],
-    "produces":[{"good":"steam","grade":1,"qty":2}],
-    "duration":28800,"knowledge_domain":"mechanical","remembered":true,
-    "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
+    "id": "boiler_steam",
+    "name": "Raise steam \u00b7 Coal",
+    "building_type": "boiler",
+    "consumes": [
+      {
+        "good": "water",
+        "min_grade": 1,
+        "qty": 2
+      },
+      {
+        "good": "coal",
+        "min_grade": 1,
+        "qty": 1
+      }
+    ],
+    "produces": [
+      {
+        "good": "steam",
+        "grade": 1,
+        "qty": 2
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "mechanical",
+    "remembered": true,
+    "labour": [
+      {
+        "role": "labourer",
+        "domain": "mechanical",
+        "count": 1,
+        "min_skill": 0
+      }
+    ]
   },
   {
-    "id":"boiler_steam_wood", "name":"Raise steam · Wood", "building_type":"boiler",
-    "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"wood","min_grade":1,"qty":2}],
-    "produces":[{"good":"steam","grade":1,"qty":2}],
-    "duration":28800,"knowledge_domain":"mechanical","remembered":true,
-    "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
+    "id": "boiler_steam_wood",
+    "name": "Raise steam \u00b7 Wood",
+    "building_type": "boiler",
+    "consumes": [
+      {
+        "good": "water",
+        "min_grade": 1,
+        "qty": 2
+      },
+      {
+        "good": "wood",
+        "min_grade": 1,
+        "qty": 2
+      }
+    ],
+    "produces": [
+      {
+        "good": "steam",
+        "grade": 1,
+        "qty": 2
+      }
+    ],
+    "duration": 28800,
+    "knowledge_domain": "mechanical",
+    "remembered": true,
+    "labour": [
+      {
+        "role": "labourer",
+        "domain": "mechanical",
+        "count": 1,
+        "min_skill": 0
+      }
+    ]
   },
   {
     "building_type": "oven",
@@ -1405,7 +1489,7 @@
         "min_grade": 1
       },
       {
-        "good": "heat",
+        "good": "high_heat",
         "qty": 2,
         "min_grade": 1
       }
@@ -1425,8 +1509,8 @@
     "module_process": "smelt",
     "route_inputs": {
       "iron": "self",
-      "heat": "heat",
-      "carbon": "carbon"
+      "carbon": "carbon",
+      "high_heat": "heat"
     },
     "required_modules": [
       "heat_source",
@@ -1509,7 +1593,7 @@
         "min_grade": 1
       },
       {
-        "good": "heat",
+        "good": "high_heat",
         "qty": 3,
         "min_grade": 1
       }
@@ -1529,8 +1613,8 @@
     "module_process": "smelt",
     "route_inputs": {
       "iron": "self",
-      "heat": "heat",
-      "carbon": "carbon"
+      "carbon": "carbon",
+      "high_heat": "heat"
     },
     "required_modules": [
       "heat_source",
@@ -1599,7 +1683,7 @@
   },
   {
     "id": "heat_coal",
-    "name": "Generate Heat \u00b7 Coal",
+    "name": "Generate High Heat \u00b7 Coal",
     "building_type": "heat_source",
     "consumes": [
       {
@@ -1610,7 +1694,7 @@
     ],
     "produces": [
       {
-        "good": "heat",
+        "good": "high_heat",
         "qty": 1,
         "grade": 1
       }
@@ -1624,7 +1708,7 @@
   },
   {
     "id": "heat_charcoal",
-    "name": "Generate Heat \u00b7 Charcoal",
+    "name": "Generate High Heat \u00b7 Charcoal",
     "building_type": "heat_source",
     "consumes": [
       {
@@ -1635,7 +1719,7 @@
     ],
     "produces": [
       {
-        "good": "heat",
+        "good": "high_heat",
         "qty": 1,
         "grade": 1
       }

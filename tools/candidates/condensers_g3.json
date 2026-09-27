@@ -1,0 +1,143 @@
+{
+  "family": "condensers",
+  "builder": "cryogenic_condenser_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/power",
+  "source_dir": "art_source/power",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "report",
+    "reason": "G3 appearance review: strict mesh, material and runtime draw limits; legibility measured with owner visual review."
+  },
+  "candidates": [
+    {
+      "id": "condenser_g3",
+      "name": "Condenser G3 \u00b7 Cryogenic condenser",
+      "ladder": "condenser",
+      "grade": 3,
+      "tech_level": 5,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 6.8,
+      "ports": [
+        {
+          "id": "gas_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "air_gas"
+          ]
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "new:brine"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "nitrogen",
+            "hydrogen"
+          ]
+        },
+        {
+          "id": "condensate_out",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "tar",
+            "ammonia_liquor",
+            "light_oil"
+          ]
+        },
+        {
+          "id": "electricity_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "electricity",
+          "height": 1.05,
+          "carries": []
+        }
+      ],
+      "moving_groups": [],
+      "motion": "static",
+      "enclosable": false,
+      "budget": {
+        "near": 44000,
+        "medium": 24000,
+        "far": 11000,
+        "surfaces": 14
+      },
+      "runtime_budget": {
+        "visible_draw_call_delta": 70
+      },
+      "tall_elements": [
+        {
+          "name": "Vacuum cold box",
+          "x": -0.65,
+          "z": -0.55,
+          "radius": 1.13,
+          "height": 6.75
+        },
+        {
+          "name": "Phase separator",
+          "x": 1.48,
+          "z": -0.55,
+          "radius": 0.68,
+          "height": 6.5
+        }
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/separation.json",
+      "notes": "Terminal TL5 appearance rung; same G2 port/space contract. Enclosed rotor machinery is static external geometry. Working thermal state, cryogenic recipes and dirty-feed interlocks are separate work.",
+      "hero": {
+        "objects": [
+          "Vacuum_coldbox",
+          "Phase_separator"
+        ],
+        "growth_axis": "y"
+      }
+    }
+  ]
+}

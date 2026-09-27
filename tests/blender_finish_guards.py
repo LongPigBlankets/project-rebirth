@@ -45,3 +45,15 @@ for family,tl in [("machine_tool",2),("mechanical_transmission",1)]:
  except ValueError: pass
  else: raise AssertionError("Legacy finish factory bypassed eligibility")
 print("FINISH_ELIGIBILITY: legacy token factory, labels and family/TL guards passed")
+
+# Concrete projection ignores inherited UV size and object scale; unrelated faces survive.
+cmesh=mesh.copy();c=bpy.data.objects.new('ConcreteAndBrick',cmesh)
+cmesh.materials[0]=old;cmesh.materials[1]=untouched
+bpy.context.scene.collection.objects.link(c);c.scale=(2,3,1);bpy.context.view_layer.update()
+before=[tuple(d.uv) for d in cmesh.uv_layers.active.data]
+assert finishes.apply([c],project,material,lambda ob,m:'FineConcrete' if m==old else None,uv_scale=19,weathering_retention=.8)==1
+for face in c.data.polygons:
+ for li in face.loop_indices:
+  expected=tuple((c.matrix_world @ c.data.vertices[c.data.loops[li].vertex_index].co)[j]*.24 for j in (0,1)) if face.index==0 else before[li]
+  assert all(abs(x-y)<1e-6 for x,y in zip(c.data.uv_layers.active.data[li].uv,expected))
+print('CONCRETE_UV: world metre scale and untouched brick faces passed')

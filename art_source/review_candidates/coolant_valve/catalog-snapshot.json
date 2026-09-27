@@ -1,0 +1,37 @@
+{
+  "id": "coolant_valve",
+  "industry": "chemistry",
+  "name": "Coolant Tank G2 \u00b7 Metal tank",
+  "footprint": [
+    3,
+    3
+  ],
+  "asset": "res://assets/buildings/retort/coolant_valve.glb",
+  "color": "707c83",
+  "module": true,
+  "worker_slots": 0,
+  "allowed_recipes": [],
+  "construction_cost": {
+    "iron": 10
+  },
+  "construction_hours": 48,
+  "research": "basic_furnace",
+  "description": "G2 metal coolant tank with a manual valve and paired north coolant dock. Existing geometry, building ID, construction cost and ports retained. Coolant storage, consumption and circulation remain unconfigured.",
+  "ports": [
+    {
+      "id": "coolant_out",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65
+    }
+  ],
+  "ladder": "coolant_tank",
+  "grade": 2,
+  "tech_level": 3,
+  "height_max": 6.8
+}

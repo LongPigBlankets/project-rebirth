@@ -11,8 +11,11 @@ static func icon(good: String) -> Texture2D:
 		shape='<path fill="#c5a367" d="M13 2H21L22 7L26 5L31 11L27 15L32 17L30 25L24 24L22 30H14L12 25L7 28L2 21L6 17L2 13L6 6L11 8Z"/><circle cx="17" cy="17" r="7" fill="#27382f"/><circle cx="17" cy="17" r="3" fill="#dac18e"/>'
 	elif good=="electricity":
 		shape='<path fill="#f1d966" d="M19 2L5 20H15L12 33L30 13H20L25 2Z"/>'
-	elif good=="heat":
+	elif Definitions.Heat.is_heat(good):
 		shape='<path fill="#f6a04c" d="M17 2C24 12 12 12 24 17C32 24 24 32 16 32C5 31 2 21 10 12C9 22 19 15 17 2Z"/><path fill="#ffe3a0" d="M17 17C25 25 19 30 15 28C10 27 12 22 17 17Z"/>'
+		shape=shape.replace("#f6a04c",str(Definitions.GOODS[good].indicator_color))
+		var digits: Array=["M24 5L26 3V12M23 12H29", "M23 5Q26 1 29 5L23 12H29", "M23 3H29L26 7Q31 7 28 12H23", "M27 3L23 9H30M28 3V13"]
+		shape+='<path fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" d="%s"/>'%digits[Definitions.Heat.GOODS.find(good)]
 	elif good=="carbon":
 		shape='<path fill="#91a29b" d="M16 3L29 10V24L16 31L3 24V10Z"/><path fill="#28342f" d="M23 10H12L8 16V23L13 27H23V22H15L13 20V17L15 15H23Z"/>'
 	elif good=="wood":

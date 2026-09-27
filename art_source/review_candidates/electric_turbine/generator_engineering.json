@@ -1,0 +1,37 @@
+{
+  "topology": "dual_rotor_single_coreless_stator",
+  "coils": 9,
+  "phases": 3,
+  "magnets_per_rotor": 12,
+  "stator_thickness_m": 0.015,
+  "mechanical_clearance_each_side_m": 0.003,
+  "magnet_face_separation_m": 0.020999999999999998,
+  "phase_groups": [
+    [
+      0,
+      3,
+      6
+    ],
+    [
+      1,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      8
+    ]
+  ],
+  "connection": "series_star",
+  "rating_validated": false,
+  "represented_turns_not_electrical_spec": true,
+  "sources": [
+    "https://scoraigwind.com/SEIpics/axial.htm",
+    "https://scoraigwind.com/axialplans/recipe%20update/index.htm"
+  ],
+  "mesh_validated_clearance_each_side_m": 0.0029999989271163943,
+  "fixed_frame_depth_m": 0.96,
+  "fixed_frame_rib_width_m": 0.1,
+  "full_depth_ribs": 8
+}

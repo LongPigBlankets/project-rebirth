@@ -206,7 +206,7 @@ G2_HX=3.00      # hearth body half length (x)
 G2_HZ=2.20      # hearth body half width (z)
 G2_PAN=1.12     # pan bottom
 G2_SHOULDER=1.78
-G2_WALL=3.72    # wall top; sprung roof rises 0.45 above
+G2_WALL=3.72    # wall top; stepped brick dome rises 2.10 m above
 G2_PINION=.22
 G2_RACK_R=2.50    # rack sector pitch radius on the south face
 G2_RACK_ANGLE=68  # pinion position, degrees south of bottom dead centre
@@ -220,10 +220,34 @@ def g2_body(b):
     T='Tilt_'; HX,HZ,ty=G2_HX,G2_HZ,G2_TY
     # Dished steel pan (bath), brick walls, sprung silica roof.
     prism_x(b,T+'Hearth_pan',-HX,HX,[(-1.55,G2_PAN),(1.55,G2_PAN),(HZ,G2_SHOULDER),(-HZ,G2_SHOULDER)],iron)
-    plate(b,T+'Hearth_walls',(0,(G2_SHOULDER+G2_WALL)/2,0),(2*HX,G2_WALL-G2_SHOULDER,2*HZ),brick)
-    k=lod_pick(b,10,6,4)
-    roof=[((HZ+.03)*math.sin(t),G2_WALL+.45*math.cos(t)) for t in [(-1+2*i/k)*math.pi/2 for i in range(k+1)]]
-    prism_x(b,T+'Sprung_roof',-HX,HX,roof,refractory)
+    wall=plate(b,T+'Hearth_walls',(0,(G2_SHOULDER+G2_WALL)/2,0),(2*HX,G2_WALL-G2_SHOULDER,2*HZ),brick)
+    # Stepped masonry dome: each laid course sets back from the last. The external
+    # envelope follows a spherical crown, but the brick courses remain visibly level.
+    # The rectangular bonded shoulders carry its thrust into the restrained walls.
+    base_radius,rise=HZ-.04,2.10
+    radius=(base_radius*base_radius+rise*rise)/(2*rise)
+    centre_y=G2_WALL+rise-radius
+    from masonry_uv import vertical_density, match_course_uv
+    # The shared brick tile has 11 courses vertically. Match the existing wall's
+    # measured UV/m, so this cannot inherit the metal surface helper's .7 UV/m.
+    course_height=1/(11*vertical_density(wall))
+    levels=[i*course_height for i in range(int(rise/course_height)+1)]+[rise]
+    profile=[]
+    for i,(lo,hi) in enumerate(zip(levels,levels[1:])):
+        # Retain a small flat closing course instead of a needle at the pole.
+        r=math.sqrt(max(0,radius*radius-(G2_WALL+lo-centre_y)**2))
+        profile.extend([(G2_WALL+lo,r),(G2_WALL+hi-.012,r),
+                        (G2_WALL+hi-.012,r-.025),(G2_WALL+hi,r-.025)])
+    crown=lathe(b,T+'Stepped_brick_dome',(0,0),profile,brick,
+                n=lod_pick(b,64,30,18),cap_top=True,cap_bottom=True,smooth=False)
+    uv_report=match_course_uv(crown,wall,G2_WALL)
+    uv_report.update({'asset':SPEC['id'],'lod':b.lod,'course_height_m':course_height,
+                      'brick_courses_per_step':1,'closing_course_height_m':levels[-1]-levels[-2]})
+    Path(a.output,SPEC['id']+'-masonry-uv-'+b.lod+'.json').write_text(json.dumps(uv_report,indent=2)+'\n')
+    print('MASONRY_UV_CHECK',b.lod,uv_report)
+    # Smooth only cylindrical risers, retaining crisp horizontal courses/setbacks.
+    for face in crown.data.polygons:
+        face.use_smooth=abs(face.normal.z)<.15
     for s in (-1,1): b.box(T+'Roof_skewback_channel',(0,G2_WALL+.03,s*(HZ+.05)),(2*HX+.06,.14,.10),iron)
     # End plates round the port openings (fixed port noses stop short: tilt gap) and end girders to the rockers.
     for s in (-1,1):
@@ -235,7 +259,19 @@ def g2_body(b):
     for x in G2_BUCK_X:
         for s in (-1,1):
             plate(b,T+'Buckstay',(x,(G2_SHOULDER+top)/2,s*(HZ+.12)),(.18,top-G2_SHOULDER,.20),blue)
-        b.cyl(T+'Tie_rod',(x,top+.24,0),.028,2*HZ+.56,iron,axis='z',n=6)
+        if abs(x) > base_radius:
+            b.cyl(T+'Tie_rod',(x,top+.24,0),.028,2*HZ+.56,iron,axis='z',n=6)
+        else:
+            # Bent retaining hoops clear each brick-course corner; low anchors keep
+            # the entire tilted hoop away from the fixed south hot-air main.
+            side=[(x,top+.24,-HZ-.28)]
+            for lo,hi in zip(levels,levels[1:]):
+                r2=radius*radius-(G2_WALL+lo-centre_y)**2
+                if r2 <= x*x: continue
+                z=math.sqrt(r2-x*x)+.10
+                side.append((x,G2_WALL+hi+.12,-z))
+            path=side+[(px,py,-pz) for px,py,pz in reversed(side)]
+            lean_tube(b,T+'Dome_retaining_hoop',path,.035,lod_pick(b,6,6,4),iron)
         for s in (-1,1):
             if not far(b): b.cyl(T+'Tie_spring',(x,top+.24,s*(HZ+.22)),.075,.22,dark if near(b) else iron,axis='z',n=lod_pick(b,10,8,6))
             if near(b): b.cyl(T+'Tie_nut',(x,top+.24,s*(HZ+.35)),.045,.05,iron,axis='z',n=6)
@@ -970,4 +1006,9 @@ def process_chamber_g4(b):
         lift_then_tilt_check(b,'Tilt_',cover,G4_COVER_LIFT,G4_TY,list(range(-180,181,15)))
 
 BUILD={'process_chamber_g2':process_chamber_g2,'process_chamber_g3':process_chamber_g3,'process_chamber_g4':process_chamber_g4}
-export_candidate(BUILD[SPEC['id']],port_markers())
+def finished_module(b):
+    BUILD[SPEC['id']](b)
+    from metallurgy_finishes import apply
+    apply(b,project,SPEC,'process_chambers',a.output)
+
+export_candidate(finished_module,port_markers())

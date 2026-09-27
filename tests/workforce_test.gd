@@ -35,13 +35,13 @@ func rates(w,b) -> void:
 func network(w) -> Dictionary:
 	var n: Dictionary={}
 	var offsets={"process_chamber":Vector2i.ZERO,"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5),"cooling":Vector2i(1,8)}
-	for kind in offsets: n[kind]=w.place_building(kind,Vector2i(40,30)+offsets[kind],0)
+	for kind in offsets: n[kind]=w.place_building(kind,Vector2i(40,30)+offsets[kind],0,true)
 	return n
 func _init() -> void:
 	for kind in ["workshop","advanced_workshop","kiln","pump","boiler","oven","furnace","digsite","heat_source","carbon_feeder"]:
 		var w:=world()
 		if kind=="pump": w.water_tiles[Vector2i(28,30)]=true
-		var b:=w.place_building(kind,Vector2i(69,56) if kind=="digsite" else Vector2i(30,30),0)
+		var b:=w.place_building(kind,Vector2i(69,56) if kind=="digsite" else Vector2i(30,30),0,true)
 		expect(b!=null,"Place "+kind)
 		if b==null: continue
 		if kind in ["workshop","advanced_workshop"]: w.set_recipe(b,"scrap_tools")
@@ -49,7 +49,7 @@ func _init() -> void:
 	# Every processing module uses the same crew rule, with independent buffers.
 	for kind in ["process_chamber","casting_mould","cooling"]:
 		var w:=world(); var n:=network(w)
-		n.heat_source.inventory_buffers.heat=12; n.carbon_feeder.inventory_buffers.carbon=12
+		n.heat_source.inventory_buffers.high_heat=12; n.carbon_feeder.inventory_buffers.carbon=12
 		n.rudimentary_ventilation.inventory_buffers.car_engine=1
 		if kind=="casting_mould": n.process_chamber.inventory_buffers.molten_steel=12
 		if kind=="cooling": n.casting_mould.inventory_buffers.hot_cast_steel=12
@@ -74,7 +74,7 @@ func _init() -> void:
 	crew[0].skills.cooking=1
 	expect(is_equal_approx(w.Skills.crew_speed(crew,"cooking"),1.725),"Skill bonus preserved")
 	# Old digsite saves pool shifts once, preserving sleepers and save/load.
-	w=world(); var dig:=w.place_building("digsite",Vector2i(69,56),0)
+	w=world(); var dig:=w.place_building("digsite",Vector2i(69,56),0,true)
 	one=worker(w,dig); two=worker(w,dig)
 	one.task_progress=12000; two.need_task="sleep"; two.suspended_task={"job":"Work","workplace":dig.id,"progress":6000}
 	w._production_tick(dig)
@@ -84,7 +84,7 @@ func _init() -> void:
 	var loaded:=WorldState.load_from("/private/tmp/rebirth-workforce.json")
 	expect(loaded.get_building(dig.id).progress==18120,"Shared shift survives save/load")
 	# Two workers finish one eight-hour baseline shift in 6.4 game hours.
-	w=world(); dig=w.place_building("digsite",Vector2i(69,56),0)
+	w=world(); dig=w.place_building("digsite",Vector2i(69,56),0,true)
 	worker(w,dig); worker(w,dig)
 	for i in range(383): w._production_tick(dig)
 	expect(dig.batches==0,"No premature digging output")

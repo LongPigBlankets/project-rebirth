@@ -7,6 +7,15 @@ import sys
 project=sys.argv[sys.argv.index('--project')+1]
 exec(compile(Path(project,'tools/blender/candidate_kit.py').read_text(),'candidate_kit','exec'))
 
+import generator_finishes
+import category_bands
+from curved_shapes import smooth as smooth_curve
+from generator_supports import casing_saddle
+# G2 retains geometry, but its steel fittings share the new working finish.
+if SPEC['id'] in ('generator_g2','generator_g3'):
+    iron=generator_finishes.industrial_finishes.bind(generator_finishes.industrial_finishes.material(project,'WorkingSteel','power','generators',3),project,'WorkingSteel')
+    pale_dielectric=paint('PaleDielectric')
+
 ENGINEERING={'id':SPEC['id'],'rating_validated':False}
 H=1.05
 F=.15   # slab top
@@ -74,9 +83,10 @@ def dynamo_set(b,sz,xp,group):
             b.box('Tension_screw_head',(x,.36,sz*2.80),(.06,.06,.04),iron,bevel=0)
             b.box('Tension_lug',(x,.36,sz*2.55),(.12,.10,.05),iron,bevel=0)
     # field: black iron yoke, mustard end lips and feet, 4 poles, shoes, copper-taped coils
-    annulus(b,'Field_yoke',centre,'x',.60,.74,.82,iron,n=segs(b,28,16,10))
+    shell=annulus(b,'Field_yoke',centre,'x',.60,.74,.82,iron,n=segs(b,28,16,8))
+    category_bands.centred_half(shell,blue,.74,-zc,H)
     if not_far(b):
-        for x in (-.95,-.15): annulus(b,'Yoke_end_lip',(x,H,zc),'x',.70,.765,.05,blue,n=segs(b,20,12,8))
+        for x in (-.95,-.15):annulus(b,'Yoke_end_lip',(x,H,zc),'x',.70,.765,.05,iron,n=segs(b,20,12,8))
     for k in range(4):
         ang=math.radians(45+90*k)
         radial_box(b,'Pole_core',centre,ang,R_SHOE_IN+.04,.62,.22,.56,iron)
@@ -91,7 +101,7 @@ def dynamo_set(b,sz,xp,group):
     shaft_end=xp+.40 if outboard else xp+.16
     def armature():
         shaft(b,'Armature_shaft',(-1.80,H,zc),(shaft_end,H,zc),.065,iron)
-        b.cyl('Armature_core',centre,R_ARM,.70,iron,axis='x',n=segs(b,24,16,10))
+        b.cyl('Armature_core',centre,R_ARM,.70,iron,axis='x',n=segs(b,24,16,8))
         for x in (-.95,-.15):
             if near(b):
                 annulus(b,'Armature_end_winding',(x,H,zc),'x',.20,.37,.10,copper,n=16)
@@ -124,7 +134,7 @@ def dynamo_set(b,sz,xp,group):
     belt(b,'Flat_leather_belt',(xp,H,0),R_DRIVER+.004,(xp,H,zc),R_DYNAMO+.004,'x',width=.16,thickness=.012,m=cable_black,segments=segs(b,16,10,5))
     # terminal box on the inner bedplate edge; brush lead to it; mains down into a covered floor trench to the panel
     zt=sz*1.12
-    b.box('Dynamo_terminal_box',(-.20,.55,zt),(.36,.34,.26),concrete,bevel=.02)
+    b.box('Dynamo_terminal_box',(-.20,.55,zt),(.36,.34,.26),blue,bevel=.02)
     b.cyl('Terminal_box_conduit',(-.20,(F+.015+.38)/2,zt),.05,.38-F-.015,iron,n=segs(b,10,8,6))
     pipe(b,'Brush_lead',[(-1.55,H,zc-sz*.39),(-1.55,.60,sz*1.30),(-1.55,.60,zt),(-.38,.60,zt)],.022,cable_black,bend=.08,sides=segs(b,6,6,4))
     b.box('Cable_trench_cover',(.95,F+.012,zt),(2.60,.024,.30),iron,bevel=0)
@@ -133,7 +143,7 @@ def dynamo_set(b,sz,xp,group):
     for dz in (0,.08):
         z=sz*(1.00+dz)
         pipe(b,'Panel_riser_cable',[(2.14,F+.02,z),(2.14,1.10,z),(2.025,1.10,z)],.024,cable_black,bend=.10,sides=segs(b,6,6,4))
-    cleat(b,'Riser_cleat',(2.14,.80,sz*1.04),'z',.20,concrete)
+    cleat(b,'Riser_cleat',(2.14,.80,sz*1.04),'z',.20,pale_dielectric)
     # this machine's half of the shared panel: DP knife switch, ammeter, voltmeter, field rheostat
     zp=sz*.575
     for z in (zp-.20,zp-.02):
@@ -141,10 +151,10 @@ def dynamo_set(b,sz,xp,group):
         b.box('Knife_switch_jaw',(1.955,1.46,z),(.04,.07,.07),copper,bevel=0)
         b.box('Knife_switch_blade',(1.93,1.24,z),(.015,.46,.035),copper,bevel=0)
     b.box('Knife_switch_handle_bar',(1.91,1.40,zp-.11),(.03,.03,.32),cable_black,bevel=0)
-    b.cyl('Knife_switch_grip',(1.85,1.40,zp-.11),.022,.10,cable_black,axis='x',n=8)
+    if not_far(b): b.cyl('Knife_switch_grip',(1.85,1.40,zp-.11),.022,.10,cable_black,axis='x',n=8)
     for z,nm in ((zp-.25,'Ammeter'),(zp+.25,'Voltmeter')):
-        b.cyl(nm+'_case',(1.95,1.68,z),.09,.05,iron,axis='x',n=segs(b,16,12,8))
-        b.cyl(nm+'_face',(1.922,1.68,z),.076,.008,concrete,axis='x',n=segs(b,16,12,8))
+        b.cyl(nm+'_case',(1.95,1.68,z),.09,.05,iron,axis='x',n=segs(b,16,12,6))
+        b.cyl(nm+'_face',(1.922,1.68,z),.076,.008,pale_dielectric,axis='x',n=segs(b,16,12,6))
         if near(b): b.beam(nm+'_needle',(1.916,1.68,z),(1.916,1.72,z+.035),.008,cable_black)
     zr=zp+.30
     b.cyl('Field_rheostat_plate',(1.955,.86,zr),.15,.04,cable_black,axis='x',n=segs(b,16,12,8))
@@ -156,8 +166,7 @@ def dynamo_set(b,sz,xp,group):
     if near(b): handwheel(b,'Rheostat_handwheel',(1.88,.86,zr),'x',.08,iron)
 
 def generator_g2(b):
-    # concrete slab; terminal boxes, cleats and meter faces share the concrete material so two armatures and the
-    # line shaft fit the 10-surface limit
+    # Shared foundation; instrument faces and cleats have separate dielectric surfaces.
     b.box('Foundation_slab',(0,F/2,0),(5.9,F,5.9),concrete,bevel=0)
 
     # ---- 120 rpm input: coupling, shared line shaft with two driving pulleys (one per dynamo belt)
@@ -282,7 +291,8 @@ def generator_g3(b):
     moving(b,'DriveRotor',A,rotor)
 
     # ---- stator: painted frame, laminated core, windowed end brackets, sleeve bearings
-    annulus(b,'Stator_frame',(-.12,H,ZA),'x',.66,.74,1.40,iron,n=segs(b,36,24,14))
+    shell=annulus(b,'Stator_frame',(-.12,H,ZA),'x',.66,.74,1.40,iron,n=segs(b,36,24,14))
+    category_bands.centred_half(shell,blue,.74,-ZA,H)
     annulus(b,'Stator_core',(-.12,H,ZA),'x',R_CORE_IN,.66,1.20,iron,n=segs(b,36,24,14))
     for x in (-.86,.62):
         spoked_wheel(b,'End_bracket',(x,H,ZA),'x',.74,.08,.08,4,hub_r=.18,spoke_w=.10,m=blue)   # the only mustard on G3
@@ -438,7 +448,9 @@ def generator_g4(b):
     for x in (gx0,gx1):
         for s in (-1,1): b.beam('Coupling_guard_post',(x,gy0,s*gz),(x,gy1,s*gz),.03,stainless)
         b.beam('Coupling_guard_top_rail',(x,gy1,-gz),(x,gy1,gz),.03,stainless)
-    for s in (-1,1): b.beam('Coupling_guard_foot',(gx0,gy0,s*gz),(gx1,gy0,s*gz),.03,stainless)
+    for s in (-1,1):
+        b.beam('Coupling_guard_foot',(gx0,gy0,s*gz),(gx1,gy0,s*gz),.03,stainless)
+        b.beam('Coupling_guard_support',(gx1,gy0,s*gz),(-3.70,gy0,s*gz),.04,stainless)
 
     # ---- west bearing pedestal
     b.box('West_bearing_pier',(-3.55,(F+2.05)/2,0),(.50,2.05-F,1.10),concrete,bevel=0)
@@ -454,30 +466,36 @@ def generator_g4(b):
 
     # ---- gas-tight stator casing on concrete piers
     L=CAS_X1-CAS_X0; cx=(CAS_X0+CAS_X1)/2
-    b.cyl('Stator_casing',(cx,RC,0),CAS_R,L,casing_grey,axis='x',n=segs(b,40,28,16))
+    casing_segments=segs(b,48,32,16)
+    shell=annulus(b,'Stator_casing',(cx,RC,0),'x',.86,CAS_R,L,casing_grey,n=casing_segments)
+    category_bands.centred_half(shell,blue,CAS_R,0,RC)
+    smooth_curve(shell)
     for x,s in ((CAS_X0,-1),(CAS_X1,1)):
-        b.cyl('End_shield',(x+s*.10,RC,0),.95,.20,casing_grey,axis='x',n=segs(b,36,24,14))
-        b.cyl('End_shield_boss',(x+s*.215,RC,0),.52,.03,casing_grey,axis='x',n=segs(b,24,16,10))
-        b.cyl('Shaft_seal_housing',(x+s*.275,RC,0),.30,.15,stainless,axis='x',n=segs(b,20,14,10))
-        b.cyl('Casing_joint_ring',(x+s*.03,RC,0),CAS_R+.05,.10,blue,axis='x',n=segs(b,40,28,16))
+        smooth_curve(annulus(b,'End_shield',(x+s*.10,RC,0),'x',.18,.95,.20,casing_grey,n=segs(b,40,24,16)))
+        smooth_curve(annulus(b,'End_shield_boss',(x+s*.215,RC,0),'x',.18,.52,.03,casing_grey,n=segs(b,28,16,12)))
+        smooth_curve(annulus(b,'Shaft_seal_housing',(x+s*.275,RC,0),'x',.166,.30,.15,stainless,n=segs(b,24,16,12)))
+        smooth_curve(annulus(b,'Casing_joint_ring',(x+s*.03,RC,0),'x',.96,CAS_R+.05,.10,blue,n=casing_segments))
         if near(b):
             for p in circle_points((x+s*.03,RC,0),'x',CAS_R+.035,8): b.cyl('Joint_bolt',p,.018,.14,iron,axis='x',n=6)
     for x in (-1.75,-.60,.55):
-        if not_far(b): b.cyl('Casing_stiffener_band',(x,RC,0),CAS_R+.025,.08,casing_grey,axis='x',n=segs(b,40,20,16))
+        if not_far(b): smooth_curve(annulus(b,'Casing_stiffener_band',(x,RC,0),'x',CAS_R-.008,CAS_R+.025,.08,casing_grey,n=casing_segments))
     for s in (-1,1):
         b.cyl('Casing_manhole_cover',(-1.15,RC,s*(CAS_R+.02)),.26,.06,stainless,axis='z',n=segs(b,20,14,8))
         if near(b):
             for p in circle_points((-1.15,RC,s*(CAS_R+.05)),'z',.22,6): b.cyl('Manhole_bolt',p,.016,.03,iron,axis='z',n=6)
     for x in (-2.20,.20):
-        b.box('Casing_pier',(x,(F+1.35)/2,0),(.70,1.35-F,2.30),concrete,bevel=0)
-        for s in (-1,1): b.box('Casing_foot_lug',(x,1.55,s*.95),(.50,.40,.30),casing_grey,bevel=0)
+        b.box('Casing_pier',(x,(F+1.18)/2,0),(.70,1.18-F,2.30),concrete,bevel=.025)
+        casing_saddle(b,surface,'Casing_saddle',x,RC,0,CAS_R,1.18,.60,casing_segments,iron)
+        for side in (-1,1):
+            b.box('Saddle_anchor_pad',(x,1.20,side*.98),(.60,.04,.25),iron,bevel=0)
+            if near(b):b.cyl('Saddle_anchor_bolt',(x,1.245,side*.98),.035,.05,stainless,n=6)
     for s in (-1,1):
         b.box('RTD_junction_box',(-1.60,RC-.10,s*(CAS_R+.05)),(.26,.30,.12),cabinet_grey,bevel=.01)
         if not_far(b): b.box('RTD_status_led',(-1.60,RC+.02,s*(CAS_R+.115)),(.18,.025,.01),led_teal,bevel=0)
     # casing hydrogen pressure gauge (south, facing the sw camera)
     pipe(b,'Casing_gauge_tap',[(-2.00,2.40,1.04),(-2.00,2.40,1.16)],.015,stainless)
     b.cyl('Casing_pressure_gauge',(-2.00,2.40,1.18),.10,.05,iron,axis='z',n=segs(b,16,12,8))
-    b.cyl('Casing_pressure_gauge_face',(-2.00,2.40,1.206),.085,.006,cabinet_grey,axis='z',n=segs(b,16,12,8))
+    b.cyl('Casing_pressure_gauge_face',(-2.00,2.40,1.206),.085,.006,paint('PaleDielectric'),axis='z',n=segs(b,16,12,8))
     if near(b): b.beam('Casing_pressure_gauge_needle',(-2.00,2.40,1.212),(-1.95,2.45,1.212),.01,iron)
 
     # ---- hydrogen coolers on the top shoulders with painted water boxes
@@ -505,8 +523,10 @@ def generator_g4(b):
         for x,z in ((-1.18,1.95),(-1.85,1.60),(-.82,2.70),(.45,1.35)):
             b.box('Pipe_support',(x,(F+.57)/2,z),(.06,.57-F,.06),stainless,bevel=0)
             b.box('Pipe_support_shoe',(x,.57,z),(.16,.02,.16),stainless,bevel=0)
-        for y in (1.6,2.6): b.box('Riser_bracket',(-2.51,y,1.29),(.05,.05,.54),stainless,bevel=0)
-        for y in (1.6,2.6): b.box('Riser_bracket',(1.11,y,1.19),(.05,.05,.30),stainless,bevel=0)
+        for x,end in ((-2.51,1.60),(1.11,1.35)):
+            for y in (1.6,2.6):
+                skin=math.sqrt(CAS_R**2-(y-RC)**2)
+                b.box('Riser_bracket',(x,y,(skin-.015+end)/2),(.05,.05,end-skin+.015),stainless,bevel=0)
 
     # ---- NDE bearing, brushless exciter on a stainless frame
     for x in (2.05,2.45,3.05):
@@ -583,7 +603,9 @@ def generator_g4(b):
     b.cyl('Vent_rain_hood',(-1.45,4.385,-2.70),.10,.05,stainless,n=segs(b,12,10,6))
     if not_far(b):
         b.box('Vent_stay',(-1.45,2.9,-2.75),(.04,.04,.10),stainless,bevel=0)
-        for x in (-1.35,-.75): b.box('Line_support',(x,(F+.41)/2 if x==-1.35 else 1.0,-1.8 if x==-1.35 else -1.35),(.05,.41-F if x==-1.35 else .05,.05),stainless,bevel=0)
+        b.box('Line_support',(-1.35,(F+.41)/2,-1.8),(.05,.41-F,.05),stainless,bevel=0)
+        skin=math.sqrt(CAS_R**2-(2.60-RC)**2)
+        b.box('H2_riser_bracket',(-.75,2.60,-(skin-.015+1.35)/2),(.05,.05,1.35-skin+.015),stainless,bevel=0)
 
     # ---- seal oil unit (south-east): tank, twin pumps, air-oil cooler, local panel
     b.box('Seal_oil_skid',(1.60,.20,2.375),(2.00,.10,.95),iron,bevel=0)
@@ -595,12 +617,13 @@ def generator_g4(b):
         if not_far(b): pipe(b,'Pump_suction',[(1.57,.45,z),(1.30,.45,z),(1.30,.45,2.40+(z-2.40)*.3)],.025,stainless,bend=.06,sides=6)
     b.box('Air_oil_cooler',(2.35,.95,2.40),(.35,.80,.70),iron,bevel=0)
     b.cyl('Cooler_fan_ring',(2.54,.95,2.40),.28,.05,stainless,axis='x',n=segs(b,20,14,8))
-    pipe(b,'Cooler_oil_loop',[(1.99,.62,2.60),(2.20,.62,2.60)],.025,stainless)
+    pipe(b,'Cooler_oil_loop',[(1.65,.54,2.60),(1.65,.68,2.60),(2.20,.68,2.60)],.025,stainless,bend=.06)
+    pipe(b,'Cooler_oil_return',[(2.18,.95,2.40),(2.10,.95,2.40),(2.10,.95,2.02),(1.10,.95,2.02),(1.10,.95,2.10)],.025,stainless,bend=.06)
     b.box('Seal_oil_panel',(1.50,.95,2.33),(.30,.80,.10),cabinet_grey,bevel=.01)   # local panel kept 0.65 m inside the south edge
     b.box('Seal_oil_panel_led',(1.50,1.30,2.383),(.22,.025,.008),led_teal,bevel=0)
     b.box('Seal_oil_panel_post',(1.50,(.25+.55)/2,2.33),(.06,.30,.06),stainless,bevel=0)
     for x in ((-3.025,1.825) if not_far(b) else ()): flange(b,'Seal_oil_inlet_boss',(x,2.40,-.32 if x>0 else .32),'z',.06,.04,0,iron)
-    pipe(b,'Seal_oil_feed_west',[(.68,.45,2.25),(-3.025,.45,2.25),(-3.025,.45,.85),(-3.025,2.40,.85),(-3.025,2.40,.28)],.03,stainless,bend=.12,sides=segs(b,8,6,6))
+    pipe(b,'Seal_oil_feed_west',[(.73,.45,2.25),(-3.025,.45,2.25),(-3.025,.45,.85),(-3.025,2.40,.85),(-3.025,2.40,.28)],.03,stainless,bend=.12,sides=segs(b,8,6,6))
     pipe(b,'Seal_oil_feed_east',[(1.10,.45,2.10),(1.10,.45,1.95),(1.825,.45,1.95),(1.825,.45,-.85),(1.825,2.40,-.85),(1.825,2.40,-.28)],.03,stainless,bend=.12,sides=segs(b,8,6,6))
 
 
@@ -610,7 +633,9 @@ def check_g4(b):
     lo,hi=extent(b,'Coupling_guard'); assert lo.x>=-4.0,'guard inside footprint'
     ENGINEERING.update({'type':'2-pole hydrogen-cooled cylindrical-rotor turbogenerator, brushless exciter (SGen5-2000H class)','tech_level':5,
         'real_class_rating':'~400 MVA / 340 MW at pf .85','voltage':'20 kV 3-phase 50 Hz','rpm':3000,'coupling':'direct to steam turbine, 1:1',
-        'hydrogen_pressure_bar_g':4,'efficiency':.988,'geometry_compressed':True})
+        'hydrogen_pressure_bar_g':4,'efficiency':.988,'geometry_compressed':True,
+        'shaft_nominal_radial_clearance_m':.006,'near_seal_bore_min_radial_clearance_m':round(.166*math.cos(math.pi/24)-.16,6),'housing_band_fraction':.5,'curved_saddles':2,
+        'review_scope':'Illustrative geometry and materials; sealed housing is not a complete internal electromagnetic model'})
 
 # ------------------------------------------------------------------ dispatch and export
 BUILD={'generator_g2':generator_g2,'generator_g3':generator_g3,'generator_g4':generator_g4}
@@ -626,6 +651,16 @@ def triangle_report(b):
 
 def build(b):
     BUILD[SPEC['id']](b)
+    if SPEC['id']=='generator_g2':
+        generator_finishes.dynamo_g2(b,project,a.output)
+        # The authored shaft coupling already occupies this interface; keep only the kit's band.
+        port_fitting(b,'mechanical_in',own_body=True)
+    if SPEC['id']=='generator_g3':
+        generator_finishes.alternator_g3(b,project,a.output)
+        port_fitting(b,'mechanical_in',own_body=True)
+    if SPEC['id']=='generator_g4':
+        generator_finishes.turbo_g4(b,project,a.output)
+        port_fitting(b,'mechanical_in',own_body=True)
     bpy.context.view_layer.update(); triangle_report(b)
     if b.lod=='near':
         bpy.context.view_layer.update(); CHECKS[SPEC['id']](b)

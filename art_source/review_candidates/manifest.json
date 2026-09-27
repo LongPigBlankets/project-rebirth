@@ -1,0 +1,1676 @@
+{
+  "scope": "Current non-river asset candidates; exact reviewed binaries, not installed",
+  "assets": [
+    {
+      "id": "process_chamber_g2",
+      "family": "metallurgy-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/source-manifest.json",
+          "sha256": "b8a333f785c93e5f6a01526f8dc84aa8f7e5c25e1659ff5618a27e06a3f09717"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/process_chamber_g2-masonry-uv-far.json",
+          "sha256": "dd79f087df86d1896e7d83002a744699ba59543b598d8f946caf6bb36c61bead"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/process_chamber_g2_metrics.json",
+          "sha256": "e73c0e851be25f4769dbfd0097d474bc78f466624657c4712bb510fe4c09a30d"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/process_chamber_g2-masonry-uv-medium.json",
+          "sha256": "980abe147c795ce469f54c33d30c57e2a726dd94460e022e83505f8a1ac4c9d9"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/process_chamber_g2-surfaces-medium.json",
+          "sha256": "6b467a9cd544e5ed1d34535e45976d54f867e8fcc85f879e069c0e698aaa5416"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/process_chamber_g2.blend",
+          "sha256": "938877dd35346c1d38aa95dd269d0edca63554aee4d6b1ee9887e8207aeb0568"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/process_chamber_g2-surfaces-near.json",
+          "sha256": "2d8acab24b2fe56cde2debde4451b902799b2fd1d8051194be4304294b4f8ced"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/process_chamber_g2.glb",
+          "sha256": "631a5295b659944457494aba1aabfa032a3768846c477606ef9ca847fe7215d4"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/process_chamber_g2-masonry-uv-near.json",
+          "sha256": "b66754cf7bb3aee337f9fc8556dc2afbf30f5b643649b612cc0517c38d345d02"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/process_chamber_g2-surfaces-far.json",
+          "sha256": "fe919a53df207ca7595c23f5beca056414a5b0228cb908be74e303538d9af5c0"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/source-check.json",
+          "sha256": "35fb816ef90dfdee2c041465dbfecacb97570e81418efeab30ceb19a3eec5353"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/usage.jsonl",
+          "sha256": "87bb607008ed768e87287e4d3e843c1d4f0097091c6b106d4527f6dc816711cf"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g2/build-report.json",
+          "sha256": "73003877d227612e31b861095ea0002a9d7aa2fa04d0fbab261ddbe7690aeda6"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/process_chamber_g2.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "process_chamber_g3",
+      "family": "metallurgy-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/process_chamber_g3/process_chamber_g3_metrics.json",
+          "sha256": "fb2f3d7baee838f8c5453879e67651960d978ade3cbcc74f245fdc2cc7014b88"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g3/source-manifest.json",
+          "sha256": "49d9dee01920501df580b0ee53ac94387944c41b22f755433ea5cee3812691e8"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g3/process_chamber_g3.blend",
+          "sha256": "1490d5af7525f666cda144ab79ae77bf55f271654d480811438d8b8895c1074f"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g3/process_chamber_g3-surfaces-medium.json",
+          "sha256": "a1a3075690a34615e8355f61234602f0677043a99c3f2d8cc2d70b48154c32e6"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g3/process_chamber_g3-surfaces-far.json",
+          "sha256": "7ffc623221695fa95ffd9c00bf7f29fee127b5ae900eb57ab90e5ffc461660f6"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g3/process_chamber_g3.glb",
+          "sha256": "a5dda15fac8bae3d160229774391ccaaf3674403dd25622d26b236b728c35221"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g3/source-check.json",
+          "sha256": "0e133e3179882e28f3138147e73f241f5ff732adf4a1978a5f92c9b1bc5506aa"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g3/process_chamber_g3-surfaces-near.json",
+          "sha256": "3877166171345a5c39356396abcf59379f24e03ba738062ba4e83a447c17a2b7"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g3/usage.jsonl",
+          "sha256": "376ba654b7290ca3055f038ade51c22f072f94ed8972a5e1cf8e262d24dc55dc"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g3/build-report.json",
+          "sha256": "ad18b4fbc053d65f806e936e8868d2f701006b9e0ea01ce32b2e679f67b73b24"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/process_chamber_g3.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "process_chamber_g4",
+      "family": "metallurgy-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/process_chamber_g4/process_chamber_g4_metrics.json",
+          "sha256": "96ade0037785fcfce944a9fab3f198a460e72494cc89c86de8d162c5fa1b2583"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g4/source-manifest.json",
+          "sha256": "2d31c2d9288840f42ec6081f4ba2f73281a78e33dbe9c6d1ad1c50e352d908e8"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g4/process_chamber_g4.blend",
+          "sha256": "4c4a61e93cdde3369524286544ff54992ff68fca360342ac3834b2def97b293a"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g4/process_chamber_g4-surfaces-near.json",
+          "sha256": "7cec6d6cf525e3b860d969b8686c8b00d6c5d1f8a80387833c4b63b10fadad8c"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g4/process_chamber_g4.glb",
+          "sha256": "cea688308249a4dca34e6fdd2a2bbededb33e5987b76d88b88474624445c5072"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g4/source-check.json",
+          "sha256": "da7b4b9e5f01fcd5d7b43b7608c4163d6bbedba42cbba5dc0b6fab27fc2362bc"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g4/process_chamber_g4-surfaces-medium.json",
+          "sha256": "5e9901ef8355a44686580c2a0b2600e563f5a8c6c1db248939a4e531e6175396"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g4/process_chamber_g4-surfaces-far.json",
+          "sha256": "b420f2beb1cc69a1c633000532029ddc7992b8260621de1eea2661695a349cd6"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g4/usage.jsonl",
+          "sha256": "0cfdcc616ec7019221851c9cffb1f9c90721d17a6806cf2f0fa51b7ecd13e52e"
+        },
+        {
+          "file": "art_source/review_candidates/process_chamber_g4/build-report.json",
+          "sha256": "60c3b7a149743d4bcefe6ac51646d704a5745f0945cf816e256f3aaf8973d2d6"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/process_chamber_g4.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "burner_g1",
+      "family": "metallurgy-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/burner_g1/source-manifest.json",
+          "sha256": "04e81d5f6f60e00d14bbed8a91190f8a011004a243122a1a33637e2d958b318f"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g1/burner_g1-surfaces-medium.json",
+          "sha256": "4944b28b45ea026d6451598014193fc09ef0f147e540e9d870562f37f1dcc7fa"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g1/burner_g1.blend",
+          "sha256": "0ef13c7ad73f80f7e8ec49e66d8b9a55cfa7149a69b52afcfdfaf565857cacc1"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g1/burner_g1.glb",
+          "sha256": "2ba9b243d4caa47cd47010e3bfb67b1aae60cf2595d3044dab37739fe8b26e7d"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g1/burner_g1_metrics.json",
+          "sha256": "4fa4aae2f5ce636cbc3c84589f52730117b6bdbfa2d03f5fc1a8a724c523d1ac"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g1/burner_g1-surfaces-near.json",
+          "sha256": "b8c24ba7ac1da9278fd1782ded145aa1fe8919a65aaaf214f927e64349bdb023"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g1/source-check.json",
+          "sha256": "1adae363d6927362c4f254cc9caed0173884dace40be135f2aad568f961d77c1"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g1/burner_g1-surfaces-far.json",
+          "sha256": "23a80e885388406fe43109974278b416260fe850fc4f007d56db135a0ad16136"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g1/usage.jsonl",
+          "sha256": "0fa34e64bf00d3986c42189797c21916675e9d8924c260a42fe1763dbb837e34"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g1/build-report.json",
+          "sha256": "077a722b3b888a3b6f57054d19dbcf1d415dada487b3d9d93242abd4f8911a39"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/burner_g1.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "burner_g2",
+      "family": "metallurgy-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/burner_g2/source-manifest.json",
+          "sha256": "8dd1d0ffd852eb58856694b77605a4709ebd8731449b1cd0d7bcc0ef598b9702"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g2/burner_g2_metrics.json",
+          "sha256": "d928bbee0880ee4a1b59b5d4b5e255c8f7d9ae8dc90f29ee011fed010ac3f9ee"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g2/burner_g2.glb",
+          "sha256": "cea5db7f896f2422375bc10cff65e44c7923fedf44a768c7e69b6ee5505f28e5"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g2/burner_g2-surfaces-near.json",
+          "sha256": "fe5f36c0263763a23ff82e48674b1ab3c7be97dad34683a434118cd09c5dec2c"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g2/burner_g2-surfaces-far.json",
+          "sha256": "a604e004801017fb655556151953db63a7593fb6b79eca12dc9e4206732df90c"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g2/source-check.json",
+          "sha256": "56c72f9e98b90339ebfc631f9834e48a12a79e40d7536ea53c77c97207f6d1af"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g2/burner_g2.blend",
+          "sha256": "9dec7a179648853ad292ef176e4c06f20323b24091a52a29d65177dfe3824b7d"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g2/usage.jsonl",
+          "sha256": "ad1086fed532a88b336b4f036ecfff25171d875262bb2dfa32db6b69420df3ab"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g2/burner_g2-surfaces-medium.json",
+          "sha256": "37ea3f021170c92f9a77f1888d57c96fa817e01c179c9557fbe4771123868ba3"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g2/build-report.json",
+          "sha256": "a644ef0ff3194e0cdd595f7e1bc785acfaa6ddfca86c0ed4044485ec802d9fd1"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/burner_g2.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "burner_g3",
+      "family": "metallurgy-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/burner_g3/source-manifest.json",
+          "sha256": "d4aed3e7632de4609d282f291349c4664f6610ac089aa5c8458a471621cf2946"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g3/burner_g3_metrics.json",
+          "sha256": "a3d791867082593996c01da71f1ebf950f1d6f715e1a98e7699c6ee618e7cea8"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g3/burner_g3-surfaces-near.json",
+          "sha256": "c97bd53bb2697c7b57abc0bae899a2a445ece5bc8a560b430396b72c3a92af13"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g3/burner_g3-surfaces-far.json",
+          "sha256": "67577997288ea72878ccdd411803acaaa14e1394dd21f0770672befc93f9176a"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g3/burner_g3.blend",
+          "sha256": "947a65f511464e29565e79519d38361f4e657d6c531fb404c2ac8fc35a3431b0"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g3/burner_g3.glb",
+          "sha256": "7c76536b80d3ccfca930e9b2abda201978b8b6a37729e8b89e477133d3475111"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g3/burner_g3-surfaces-medium.json",
+          "sha256": "ba11d4467dfdc6a14a91dab6b070656501d8124ac416344d3fcf8739a4a68d00"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g3/source-check.json",
+          "sha256": "79d61044a68ea14465b683b57fd3e378250fbbfb27384c5fa47faede9fa59455"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g3/usage.jsonl",
+          "sha256": "7c8ce4c42074461821b753732daa70b61df77ddeae03caf6cb8115fde5b74581"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g3/build-report.json",
+          "sha256": "88d7492cda28304aabcd92117abc4a416bb73cc4b64e8541d347c0d62b5b83a4"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/burner_g3.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "burner_g4",
+      "family": "metallurgy-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/burner_g4/burner_g4-surfaces-medium.json",
+          "sha256": "ad58d2af0464602fba4e2fc2efd1f7750b374fdfa81860dd04cc309983b1a2ee"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g4/source-manifest.json",
+          "sha256": "78740d4e99f2e9498b5e98a9a50eb6b32bc01dfd1bd54cad07f5d9459ef1856d"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g4/burner_g4_metrics.json",
+          "sha256": "b3adf3e66fcdfebe2de881064ae223ae2e23b048ca3432f59083d15333907b41"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g4/burner_g4.glb",
+          "sha256": "802e9e6cb416376832d8544869203572118081e439ea0524d3cc9f8f7f2063b3"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g4/source-check.json",
+          "sha256": "74e307aef59cf124806c822042d6533187f235fafcd595f4aeac7672dd1105e5"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g4/burner_g4-surfaces-far.json",
+          "sha256": "6f1d1b3d72ee4964853e10f6a636caeb8cd07786fd7f260e74e31898498a143f"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g4/burner_g4-surfaces-near.json",
+          "sha256": "da2fb9b053840656b15295e18877f1ccade384dbde7094f52733ebddf429a1f2"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g4/usage.jsonl",
+          "sha256": "3dbe6c7385ca8758c7e5f9aa6a1b8a7e1f721c53b49ffd4d9b6a856238b36a31"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g4/build-report.json",
+          "sha256": "02c813c5a2335e0cf993b71e3ee84406749fb7e6e6e9f868d2455893c4b388dc"
+        },
+        {
+          "file": "art_source/review_candidates/burner_g4/burner_g4.blend",
+          "sha256": "53b8306c4ecef7bd77111b4cc051cb46a289868b6eb88d6df1493e978ff8910a"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/burner_g4.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "injection_lance",
+      "family": "metallurgy-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/injection_lance/injection_lance-surfaces-medium.json",
+          "sha256": "73fbbb1c17301ae8398c8506ed75dbd451108337be3c574e71082b49e05a75d3"
+        },
+        {
+          "file": "art_source/review_candidates/injection_lance/source-manifest.json",
+          "sha256": "8da974c420a2a408e3973bd268013bc04ad378d4b653e83ce50d6e5f3170f8f2"
+        },
+        {
+          "file": "art_source/review_candidates/injection_lance/injection_lance-surfaces-far.json",
+          "sha256": "8564070861da63676258aa040d7b8143c5d3bd40e2a8b42e8147c3b8575d5f0f"
+        },
+        {
+          "file": "art_source/review_candidates/injection_lance/injection_lance.blend",
+          "sha256": "dc8bfa4d8ba70172605790503460628dff372fee955ad6c848551f712a60b6d9"
+        },
+        {
+          "file": "art_source/review_candidates/injection_lance/injection_lance-surfaces-near.json",
+          "sha256": "f3cd7c6fe5083a56739c7089e69e1839a6008628be2b1e6291a3187e49ec6e20"
+        },
+        {
+          "file": "art_source/review_candidates/injection_lance/injection_lance_metrics.json",
+          "sha256": "22ff1952ed3931876191290029b5ab566f529d945d1030996797a23a9cd33ad1"
+        },
+        {
+          "file": "art_source/review_candidates/injection_lance/injection_lance.glb",
+          "sha256": "950d106e150c417e82b22a0448093b7edd86e1688dba567bd655561b8b7445f4"
+        },
+        {
+          "file": "art_source/review_candidates/injection_lance/source-check.json",
+          "sha256": "27499eeaf01e330b3209688bffce806268ab319b0778130cbe162013ac38a0d9"
+        },
+        {
+          "file": "art_source/review_candidates/injection_lance/usage.jsonl",
+          "sha256": "1b6988982057a1218a2ee0ca0af1cd1dd933398f8997b7bfbbb097bcac54465f"
+        },
+        {
+          "file": "art_source/review_candidates/injection_lance/build-report.json",
+          "sha256": "4b5904024d0f8b81dfb0ff1ebf15265ed75c69e3e1331f038d8016c7fa93ff0e"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/injection_lance.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "electric_injection_lance",
+      "family": "metallurgy-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/electric_injection_lance/source-manifest.json",
+          "sha256": "549b2be3a4f789bd3e6600200b329621af5bd36a45f359f59f7c9b810aac19b6"
+        },
+        {
+          "file": "art_source/review_candidates/electric_injection_lance/electric_injection_lance_metrics.json",
+          "sha256": "d451f8b0ffe6b9f809110a10b89f49c446345b4d47763f20aefa4a69de0d5624"
+        },
+        {
+          "file": "art_source/review_candidates/electric_injection_lance/electric_injection_lance-surfaces-near.json",
+          "sha256": "4d215f607c22a1307121fc2ee2d75eefd603336d45df7c80f00207da8ecdb924"
+        },
+        {
+          "file": "art_source/review_candidates/electric_injection_lance/electric_injection_lance.blend",
+          "sha256": "fa297bc6a6dc567f8f6fcb1184576eca835a0b7881ad982d509d2d07bb6b385d"
+        },
+        {
+          "file": "art_source/review_candidates/electric_injection_lance/electric_injection_lance-surfaces-far.json",
+          "sha256": "8c8a57d287454e927621e17fcee9fba7ece541b7e2cadc5d654ba8fbc1321e73"
+        },
+        {
+          "file": "art_source/review_candidates/electric_injection_lance/source-check.json",
+          "sha256": "cf932362fb1cf7d2471b3edb546f6941cb383337c67c2e3c35e300dc58e39f26"
+        },
+        {
+          "file": "art_source/review_candidates/electric_injection_lance/electric_injection_lance-surfaces-medium.json",
+          "sha256": "1a9190061a47c225ee92af0a0a9e7f5fe9df44f7f2fb2f38a2067b4aa1baefaa"
+        },
+        {
+          "file": "art_source/review_candidates/electric_injection_lance/usage.jsonl",
+          "sha256": "3c5b29375c4e22fbec58fe3357bb24d06a4617ce7a6126db0ff9a87752a41ff0"
+        },
+        {
+          "file": "art_source/review_candidates/electric_injection_lance/electric_injection_lance.glb",
+          "sha256": "3aeb043c8def3f15dfa83a150bf11feb1758b07f95b06364ddd641e87ee38c2d"
+        },
+        {
+          "file": "art_source/review_candidates/electric_injection_lance/build-report.json",
+          "sha256": "7c1a11392a563cb6240c060edd80726309feb81bb5fd637b6041460b45ed8c6d"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/electric_injection_lance.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "compressor_g1",
+      "family": "compressor-cooling-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/compressor_g1/source-manifest.json",
+          "sha256": "ee7ffff386d285d170f4efd328759c675db5bfb25336ef774cdaaa213be790e9"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g1/compressor_g1-surfaces-near.json",
+          "sha256": "d11636d8cd9bc8a5b766e5caf37064f9c4cdae2f89c1aac5cbdae76fa7828046"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g1/compressor_g1-surfaces-far.json",
+          "sha256": "f0596c007803fe97c5171f46668c6502c06392f68f660445a51fc01b5829a4ed"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g1/compressor_g1.glb",
+          "sha256": "af23fbc73bb9d36b219d58c56e2503d2f70960b3f7c53547767203fde9c3bbdc"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g1/source-check.json",
+          "sha256": "ad8d90b0f47ae2dbccb3bc9f3ad7a93fd4a5c8ef730f6b96882d80682e3b5b04"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g1/compressor_g1-surfaces-medium.json",
+          "sha256": "bfe5d014e9a8ef48295d20bccdbb4fafe2886d2cb644e13841ec8622036caff0"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g1/compressor_g1_metrics.json",
+          "sha256": "3422d0d40a9cb44359e116f3dd41ff48ff029a73a677a87ed305c469f4b9b7ea"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g1/usage.jsonl",
+          "sha256": "85d671176d897dcfef30bced85c9dd5a17dd3fabbd39a8ad5b446a41f44e11f1"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g1/compressor_g1.blend",
+          "sha256": "39e5ea56ea57c49764dd3cd59ec820c4f555edfde023151a45a53b039c84d7e9"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g1/build-report.json",
+          "sha256": "e5bedd4a2ff3eda1f80470ca478b5ffb93747e0254eb2aefa3e291559489c5e9"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/compressor_g1.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "compressor_g2",
+      "family": "compressor-cooling-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/compressor_g2/source-manifest.json",
+          "sha256": "e6374dd531670dabdf199fbda6edf34d19e8ce660432bed08c607c0d8e771b0a"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g2/compressor_g2_metrics.json",
+          "sha256": "891eb2deecc19a78e49a0f92eb00f192d9e2494497ac3bb463ad945a7e23b5e5"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g2/compressor_g2-surfaces-near.json",
+          "sha256": "ebdbed95c21902ff719e5dd20eeedd9df060333ba78a317d42d287fdcaa4b59e"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g2/compressor_g2-surfaces-medium.json",
+          "sha256": "4672e5e299c42014c559f306d3341ceb2c3992910052c17b5048a23aa52ffdda"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g2/compressor_g2-surfaces-far.json",
+          "sha256": "2d49412bc9304721fa9cf6b7e1be10c121196d374c5e53ea25003f2850141280"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g2/compressor_g2.blend",
+          "sha256": "0d5d837c76ba7f260794ff42e463aa720a9f9c27ffbecee6e600f46a78e58710"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g2/compressor_g2.glb",
+          "sha256": "1f9814fabb5b443a414de6abce76022573d06a4d713375a67f93e6b42edfb1fe"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g2/source-check.json",
+          "sha256": "025b8e3d467c3c62171654284ffdf58bef4ff8ba66be8573539646070f063827"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g2/usage.jsonl",
+          "sha256": "0c8d60fbdde39cfbb081c8ef8984ea425c760e8297b7809c6bb926edc2dbb636"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g2/build-report.json",
+          "sha256": "34110ed63b6b3df7cc4edd2d7574f087b8cc9fb2644783ad2534bd5d5e9e991e"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/compressor_g2.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "compressor_g3",
+      "family": "compressor-cooling-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/compressor_g3/source-manifest.json",
+          "sha256": "f98a5f28ba6aeb3759eff6d11f8e0573b0b7bb9b45c7be2730957bc9c9f3464c"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g3/compressor_g3_metrics.json",
+          "sha256": "889c500770fff5f848a4a207492cfedb83438c8552fdc3066f763ffd97df9aca"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g3/compressor_g3-surfaces-medium.json",
+          "sha256": "fc701f182970899a3c5daa59910fdd82f82664d84c9dbc08815d83f3677e44d3"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g3/compressor_g3-surfaces-far.json",
+          "sha256": "516cd90f42853d564f027ae29d5500089a22519296b5af9c5a1212e19e35167f"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g3/source-check.json",
+          "sha256": "2301083446dcaa20323d31b41f8dcd958ef5df1120f4ba991ed2619396821c3c"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g3/compressor_g3.glb",
+          "sha256": "248d2c49c95c6a194cffa96c629e753dfaa2d27489767d57a7c265071165637b"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g3/compressor_g3-surfaces-near.json",
+          "sha256": "fc2134bac31a84489a49d983307899d03f2785305495a27bbabae03392412c4b"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g3/usage.jsonl",
+          "sha256": "64955260545c98697bb1c77590911bbe53bbe9446c1ac454257ee211cf25489d"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g3/compressor_g3.blend",
+          "sha256": "0cf367eb5af71c4877cd33c915a81c70381a842783e3b5f36def42e76ab3176a"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g3/build-report.json",
+          "sha256": "99c17562013de1113ecb13da1e9d48a0f3842b0783eae152e36dd105d544c48b"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/compressor_g3.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "compressor_g4",
+      "family": "compressor-cooling-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/compressor_g4/source-manifest.json",
+          "sha256": "bd0bd0d809ea1fdc3e949c71512cd1fa1da9946a169384d5b41eb431c89c9382"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g4/compressor_g4-surfaces-far.json",
+          "sha256": "05e4d21553a468209db826ceba9cb94b4887ccc876e97a579d663ccfe623cb5a"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g4/compressor_g4_metrics.json",
+          "sha256": "2576edd832d1663b576c0b6880b0e8d980d8da36710e745ecbd74bbb1f53f3b9"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g4/compressor_g4-surfaces-near.json",
+          "sha256": "02158617927118e39f5824d86aa6251458916a965a26e388561c23853fb52b5c"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g4/compressor_g4.blend",
+          "sha256": "20057a862edc418de4286269c56defa9f28452dce1923501f9563ec30efbb145"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g4/compressor_g4.glb",
+          "sha256": "5ae2b9eb5253a348e7e8f94b9940023f69d70e06750728962d212d0640222dee"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g4/source-check.json",
+          "sha256": "7aa707ef6d77871a81de7fe2c5842bd79ea7fc7837f0bf0f70801ef0c89a0d8b"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g4/compressor_g4-surfaces-medium.json",
+          "sha256": "cf850b7da5f98d81131a49d351031c5791cc592cc4161537ee1627f57bd14449"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g4/usage.jsonl",
+          "sha256": "be39aaf92e697baa4b44b2efd9fc748b6a702da5ec96b7e209e9d508a660a207"
+        },
+        {
+          "file": "art_source/review_candidates/compressor_g4/build-report.json",
+          "sha256": "2e1e9beed305ee28abbf6132ddb3402a62397beb149533e25408778cc3f0e0da"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/compressor_g4.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "condenser",
+      "family": "condenser-g3",
+      "files": [
+        {
+          "file": "art_source/review_candidates/condenser/source-manifest.json",
+          "sha256": "e1b0f7e72d8ce39932968ce98b62e4fb584f1ffbe52a6f24abad57e67ef2ba8d"
+        },
+        {
+          "file": "art_source/review_candidates/condenser/condenser.blend",
+          "sha256": "58f951e0c5ea609bd5b674032d4f85140d633d6dddbfd68d53c2c0a3b1dbf8e4"
+        },
+        {
+          "file": "art_source/review_candidates/condenser/condenser.glb",
+          "sha256": "999475319f632aca121bf6bc6a00f470cd8afa68ffa40c03876144969c6194de"
+        },
+        {
+          "file": "art_source/review_candidates/condenser/render-source.json",
+          "sha256": "b8fb3945ba6da744191e7fe7bf70dff57a27eeca40481ac7dec510b3afbd91df"
+        },
+        {
+          "file": "art_source/review_candidates/condenser/usage.jsonl",
+          "sha256": "54b619d7f40086116c97ca8815c175d85cdff1bfb9217bdbb40395038deff109"
+        },
+        {
+          "file": "art_source/review_candidates/condenser/condenser_metrics.json",
+          "sha256": "8d56aaed685b47470fc0fc0a5672ed11a5fc88fb780af02441b3419a99cece16"
+        },
+        {
+          "file": "art_source/review_candidates/condenser/build-report.json",
+          "sha256": "353fe7760b13fada4ac77efc7e4ac889720872e745073eac62e9e31bc6bae6d5"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/condenser.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "coolant_valve",
+      "family": "coolant-tanks",
+      "files": [
+        {
+          "file": "art_source/review_candidates/coolant_valve/source-manifest.json",
+          "sha256": "480a597b924675ce1cacf55d4e8b49d622891742e540e3bc461cc21ff8bc2c11"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_valve/coolant_valve-surfaces-medium.json",
+          "sha256": "9be6d7a54a24757c686036b0ce8c9023dfa5c44618d84a8c347e42b271768e62"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_valve/coolant_valve.glb",
+          "sha256": "e9608a93a8cc6d9b45595d2d0ee3c21f9ec9f2c758b486d9a57080d186792ad1"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_valve/coolant_valve.blend",
+          "sha256": "b50bd1c3131cbf5b87bb09b9bfb5545fd1d887b74af06b39a9dc7f8f4bfebc28"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_valve/coolant_valve-surfaces-near.json",
+          "sha256": "40a278f7a47c1d93c750c8c2bc62b672d1bbd77fb73177f1935e4564a6b467ac"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_valve/catalog-snapshot.json",
+          "sha256": "60f3ddf7e16e0f1b4b55ff567917f15e1933f0b04f8bf32397cc307c95a3fcb8"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_valve/render-source.json",
+          "sha256": "b4a55e55a0da616e1c48e184ef75ae13ddf61a9722455940ea9e0faf3a66034b"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_valve/coolant_valve-surfaces-far.json",
+          "sha256": "b3c0abd58c47fff3af830aaf4545f025cd25271b35edde9ff9a6662cf74c4668"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_valve/coolant_valve_metrics.json",
+          "sha256": "95da20e7d962ef66ecb9b1319e47f8b693fb4b22ad11bbc1ac9cf714f7816cf0"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_valve/usage.jsonl",
+          "sha256": "421548b05442965c4e0fd364ac1c6e38cac5af43ac2c5b307d7eca3de8eedbb2"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_valve/build-report.json",
+          "sha256": "32642ce68d0ecca21e7c2382799647e711ecb9247d68f1ab5ebb92f05903667f"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/coolant_valve.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "condenser_g2",
+      "family": "condenser-g3",
+      "files": [
+        {
+          "file": "art_source/review_candidates/condenser_g2/source-manifest.json",
+          "sha256": "23d8f01e4d260023910d5655a6ab2e22a4b0162ce334cba5607a35929a129f5d"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g2/condenser_g2.blend",
+          "sha256": "d7bfdc3f8fdfefe841c66d9b513ef547efb59a2d33439de52c5d98258cd94690"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g2/condenser_g2.glb",
+          "sha256": "b9acf5efba1718c2a7f3d5a88542843f883b1f83dbaaf7a6ecf7338bfbc70256"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g2/render-source.json",
+          "sha256": "af3f214efeddd6cff3bce44c3d577a3298eb5573c41eddbc17370d28d13d257e"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g2/condenser_g2_metrics.json",
+          "sha256": "f50e5fce5ce4fc77daa8dc77374ba0ca387d2f400cbd08ccbe6db29d3738e392"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g2/usage.jsonl",
+          "sha256": "3043b73221eaab2f6318088357c71cc0094730a0abde1a04b06bd23900a0a02a"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g2/build-report.json",
+          "sha256": "b90ed2efc606166db03cfdb3c054232216931cdd2d2ea77f6020d3e0d74443ac"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/condenser_g2.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "condenser_g3",
+      "family": "condenser-g3",
+      "files": [
+        {
+          "file": "art_source/review_candidates/condenser_g3/source-manifest.json",
+          "sha256": "271bddfc3976854d191aa754491cb2d9dadc104b55248c240d41e1ca1e9e1a04"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g3/condenser_g3.glb",
+          "sha256": "7b3ec45233b9a394d816b790bf8a15d2a0f5e9f4162949414c27c7725cba8aed"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g3/condenser_g3.blend",
+          "sha256": "3663dccd96dad0b3069ce66ecd260f97a5c2c53a12a0145a3c77839431616053"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g3/render-source.json",
+          "sha256": "7d5209729e86420e874fd542a67181681a85df7413e56444ed810f1b7fd5e906"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g3/usage.jsonl",
+          "sha256": "45d9618589c6ba8da4e0ea9b9830bb00ba812a5b660d02a96be11ce41b5728a2"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g3/condenser_g3_metrics.json",
+          "sha256": "a3a321648b675a15d52adb655a0be1ba1cc32e9679a2b6468daf55c94c30e3ac"
+        },
+        {
+          "file": "art_source/review_candidates/condenser_g3/build-report.json",
+          "sha256": "f5d07a972055f3b5ab70c387002dd084277f064fe0c0e487a03d99576e5d41bc"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/condenser_g3.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "coolant_tank_g1",
+      "family": "coolant-tanks",
+      "files": [
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/source-manifest.json",
+          "sha256": "08e045379df6c72807e5a277243970a7b9a12937a3a9f04331150a964b5ae4dd"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1_metrics.json",
+          "sha256": "0f53a47c0cf13758dec677866cf720ad4e9bce6efeb18206ceead5b87d70d422"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1-surfaces-medium.json",
+          "sha256": "1032ceac440769068e15d0d63261110f046e28e8af902be5509f76f6f153abac"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1-contacts-near.json",
+          "sha256": "4e31818917adf35d2ba2edb1fecc5a3ec8f8eb750d965c612d04271fea447bd0"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1-contacts-far.json",
+          "sha256": "a0da905d300d898f42c936c22e11d7269e6b51428fd1d4031e2dedf0b3075665"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1.blend",
+          "sha256": "e208cfe604962e5c3022bc74e5c0451192a9e7ff1216b4b282b48b4d560b2249"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1-bends-near.json",
+          "sha256": "59334e5a37fa1b934a6601536796178685cdfba36c9b5d9a4301b738eb01e6fa"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/render-source.json",
+          "sha256": "e154874e62fe8708ca6da15796c4eb7829ab68f3cefd1e446fefe0886fd1652c"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1.glb",
+          "sha256": "cfd6453ee1e57206f6bc1b132aa24f415c402ed3f14b91caf7c24e7fee65ee35"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/source-check.json",
+          "sha256": "e796e2d0089504e128b787bdaa3450b7225c1ca4fa4cb0465507c3f75839f817"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1-contacts-medium.json",
+          "sha256": "f6d2c260f8ac8af9f2cdf10a6296b38f4b731d2b2834186907b7270bb22c4015"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1-surfaces-far.json",
+          "sha256": "b6d893e87d78cfedea5b0218fc362e11d8be758809223a6c704857cbc283eb45"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/scoped-brief.json",
+          "sha256": "12acfb5b86948086e75549afb9c6c0d58a52afcdf8d12839d7e9472bbe4ac795"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/usage.jsonl",
+          "sha256": "6208d0bb7471351a784debee4e51901b11c34955686316e5d1acb4c1330f29bd"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1-bends-medium.json",
+          "sha256": "59334e5a37fa1b934a6601536796178685cdfba36c9b5d9a4301b738eb01e6fa"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1-bends-far.json",
+          "sha256": "59334e5a37fa1b934a6601536796178685cdfba36c9b5d9a4301b738eb01e6fa"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/build-report.json",
+          "sha256": "35d7bcdb162ae2795faee808802361c6bd96d420502f78fe3338d6125fe1b425"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g1/coolant_tank_g1-surfaces-near.json",
+          "sha256": "49d52a9629df74b1f773728e731c652e06d36841a0f52912964a0e718d4c05c3"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/coolant_tank_g1.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "coolant_tank_g3",
+      "family": "coolant-tanks",
+      "files": [
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/source-manifest.json",
+          "sha256": "fc3a7914a3b0b99c8710a56d5b369558057a08ceed83c21ea1e1105f72fcdd05"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3-contacts-medium.json",
+          "sha256": "9c0cda75202be5581dc1331d1abcbb2954a3991d3ffb925d06c30d30283f5f70"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3-contacts-far.json",
+          "sha256": "f113f9f9f11ba92fafb6ef454f2e77012eb7a4a0199976e1da47d84a5bceb335"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3-surfaces-near.json",
+          "sha256": "72ad011b754a3e870f814ff844bb876cb3f9221cc5c4361b9fce44e0a215629b"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3-bends-near.json",
+          "sha256": "cc26bce47bc89c17335770a792b5f2f684c1092256c604dad5752f3faa53f7d9"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3-bends-far.json",
+          "sha256": "cc26bce47bc89c17335770a792b5f2f684c1092256c604dad5752f3faa53f7d9"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3-contacts-near.json",
+          "sha256": "c09abd5f4ee86ef9a8ea909f8c318ad8b88835e953ea06918064f1ac4fc4e628"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3-surfaces-far.json",
+          "sha256": "39f5f188128278d4249f858d7b0032d81490ae7a93bc83f2e54ce08e3508e6b0"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3.blend",
+          "sha256": "2c859601edfbf7fbb26482a2d81757b5bc0639854de691e30e5771e170286bed"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/render-source.json",
+          "sha256": "49613ae3e4589825135a8a825533b93fb38916bb6d979359c4fc1e9a858b1f83"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3-bends-medium.json",
+          "sha256": "cc26bce47bc89c17335770a792b5f2f684c1092256c604dad5752f3faa53f7d9"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3.glb",
+          "sha256": "1674e61bd2fceb9ea5933f4c3f53328c723d0880ad3caea97170e9fa4b53257b"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/source-check.json",
+          "sha256": "f1f9753a382522b9162b6ffa218a10499979a72fe8787b2e5543f6acae1caef8"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/scoped-brief.json",
+          "sha256": "eab321bd5206fa134aa8e6bb8fe63242cdd344620d1a9410609e66388be52ba6"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3-surfaces-medium.json",
+          "sha256": "c784d68295118a0a6e294bcf8828810630164c86935a871fc0bf2c998b8203c5"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/coolant_tank_g3_metrics.json",
+          "sha256": "bb11fd1ea039a73e849bb3528c2f4de93447cefaef5c636b3954da26fa9bafa6"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/usage.jsonl",
+          "sha256": "ec656f5475cfb28ae8ea73a45b839b40a7aa342e9af7f6d3eddd601f85f33eac"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g3/build-report.json",
+          "sha256": "8ef5e7cad76fa5fe2c035d79a8b5a1586eda6f1c492781fcdb0f1dfac891116d"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/coolant_tank_g3.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "coolant_tank_g4",
+      "family": "coolant-tanks",
+      "files": [
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/source-manifest.json",
+          "sha256": "7528ea3e9bd48aec56e00916b0e3ee65cf293705d4a9a508f21b353ab2ac2769"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4-contacts-near.json",
+          "sha256": "15ad71a428a47f2372a56a62885f3a80cab27ef165a39a87a35a388d97028797"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4-surfaces-medium.json",
+          "sha256": "7fe283aaf98e8469cfc8263939236229b83b64312e739e15d561c8df7e980b12"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4-contacts-far.json",
+          "sha256": "720eb173fec3e97ae3613469e67afdfb192c775bf127c253581ab7f3a3c49b9e"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4-bends-near.json",
+          "sha256": "ac0b712148094fc52adf92e03d5f828b4bf508a9338787a320b9b9a50948ab6e"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4-bends-far.json",
+          "sha256": "ac0b712148094fc52adf92e03d5f828b4bf508a9338787a320b9b9a50948ab6e"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/render-source.json",
+          "sha256": "625f1004a2bee55ac300b947624c4e7bb6766e8bcc89d5ed13e97cdeeaea7e8d"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4.glb",
+          "sha256": "1bd6f86efb16bf8b9649b53a41320f4cbfc790d97dd2113e9b0184e11d947450"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4-surfaces-near.json",
+          "sha256": "dc7f8927f3144062df23411e1670ec9d1c148fb278b88dca76aef2b32ca3ff6b"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4-contacts-medium.json",
+          "sha256": "c06d566443837f28e85d1d5080f916a53585e0824f22e14a194d7ec97e0dac0c"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/source-check.json",
+          "sha256": "9001ba0a225ac83a617611edb6b19c6643a472c10e071f85bef610ca7b50a0ea"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4-surfaces-far.json",
+          "sha256": "58e2f8300bd1a9837e69d3d2804180dcdac813aef0188c96e1ff68deed46b465"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/scoped-brief.json",
+          "sha256": "8880e3aabd531f359b74d9d78d74fe30e54400b4911c1d61f63d13a2243a7c55"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/usage.jsonl",
+          "sha256": "613db638a5bbd66f731e5f0b5fb7d4eb0e09b84fb6e1c9006c98b45ed98982d3"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4_metrics.json",
+          "sha256": "50408c1b668ddc529e1aee7f2063251e8f3e23cc82e5db2fba908acb38196ee9"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4.blend",
+          "sha256": "bb8550c250aa9f639a0f62075c69576a1ec24afe3fe92d9b5901509614e4d540"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/build-report.json",
+          "sha256": "5779441154ffb4fbe0acf2fcd85956371c768640633fbbb2efa9f46e9974e4ac"
+        },
+        {
+          "file": "art_source/review_candidates/coolant_tank_g4/coolant_tank_g4-bends-medium.json",
+          "sha256": "ac0b712148094fc52adf92e03d5f828b4bf508a9338787a320b9b9a50948ab6e"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/coolant_tank_g4.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "electric_turbine",
+      "family": "generator-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/electric_turbine/source-manifest.json",
+          "sha256": "1ca7b5faa0536d7b53672c180936ac3af2612731527312bfbf56e98617354d0b"
+        },
+        {
+          "file": "art_source/review_candidates/electric_turbine/electric_turbine.glb",
+          "sha256": "f98077043ccdfd01018f7f11239685ce4dbfd46b58c7a23064c4fb47f4c92074"
+        },
+        {
+          "file": "art_source/review_candidates/electric_turbine/electric_turbine_metrics.json",
+          "sha256": "5e14470a5b2e53a1cd8bd3e345270d848f54db8784202cc794b2eba577137312"
+        },
+        {
+          "file": "art_source/review_candidates/electric_turbine/electric_turbine.blend",
+          "sha256": "7c6cc276b3753ae631e270c0457e6fc94f886b7d55c7c24f5aa5e2657754482a"
+        },
+        {
+          "file": "art_source/review_candidates/electric_turbine/electric_turbine-surfaces-medium.json",
+          "sha256": "a6c00878a46f0fa7a50ae75080d9e8e7e3ce608c41e39d476333434d96cfacc6"
+        },
+        {
+          "file": "art_source/review_candidates/electric_turbine/generator_engineering.json",
+          "sha256": "de011e32f8724b71e54f498a2c79a2d5f38b49d58f3c6f4078b34a5952576ded"
+        },
+        {
+          "file": "art_source/review_candidates/electric_turbine/electric_turbine-surfaces-near.json",
+          "sha256": "30891347cbb329f3cc4ee1eab5f8e4b29fd8d855adfbc4d2f5861786957e2b9b"
+        },
+        {
+          "file": "art_source/review_candidates/electric_turbine/electric_turbine-surfaces-far.json",
+          "sha256": "463c41486735945139b60ed7a7163c937661f86170aad451b29381f1d3012acd"
+        },
+        {
+          "file": "art_source/review_candidates/electric_turbine/scoped-contract.json",
+          "sha256": "a2bf84c5dd5eed167bfdf4a819daff274e1460bc48e478c03fda29f0d31ff498"
+        },
+        {
+          "file": "art_source/review_candidates/electric_turbine/usage.jsonl",
+          "sha256": "d0559defa8eeab7cf6f921598bd0aa14e86fb420e9e0d0ac9afc8de3712641d8"
+        },
+        {
+          "file": "art_source/review_candidates/electric_turbine/build-report.json",
+          "sha256": "07738233549a33eb3b8097b1c697d019f43a3d586cd27be8258de326bd2522df"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/electric_turbine.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "generator_g2",
+      "family": "generator-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/generator_g2/source-manifest.json",
+          "sha256": "80c5e9d8131e9757955b25d21bcbfbc64f6f43c90fddfac85ee64529c9c34294"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/generator_g2-surfaces-near.json",
+          "sha256": "113991591b6c3b0ae365f278d0afb9a741339affc3f1c0b12c7aa31b852eb62c"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/study-family-contract.json",
+          "sha256": "6054e3531c46f41f97c1c23b27cf7ed8844167e0f6aa47bc0f1a7bed1dcb7923"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/generator_g2-surfaces-medium.json",
+          "sha256": "164dedfbe7972d06f0cf8b90e476073fdd445df70a01eff2cf787b9acae21719"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/generator_g2_metrics.json",
+          "sha256": "fedbb5c1fb750e412fc9761f99e6c612c6163f99b16029180977d2fb98efab05"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/production-contract.json",
+          "sha256": "f1a98f97f822c1d9a31ee31a0b1d5e7ce35fe8e40aed97f87d4e5659a749f899"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/generator_g2_engineering.json",
+          "sha256": "f5a79d57aeca8c646c9a3558ec7b82160bf19ea26b990813b08cfd1d9efaa000"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/generator_g2-surfaces-far.json",
+          "sha256": "e64fd6ba422be5748f6c5d4ff0f8e6a4145d7b8d9ead0fe175517c03e310ad40"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/production-surface-gate.json",
+          "sha256": "23a8209af60821851b35d2dced0b5e0dc12f301be947c2c717da96b68ffb098f"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/source-check.json",
+          "sha256": "11ceb9acaf8f89a7708506d919f698eac98998450e8e323edebc47e44476469e"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/scoped-contract.json",
+          "sha256": "7a4ea6d502c522c35524526ee64b75646a2388d4d5fb070bd25d8bf9159b09c2"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/generator_g2.blend",
+          "sha256": "221c5ee66fbbb3511974376ce8cbc36b59f31baf957a4c548f6455fd0911d1c8"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/generator_g2.glb",
+          "sha256": "c84468702c2f66b483016b829c9fd0ead2f24e9ca1cb99e4fa9042b721eb1f20"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/usage.jsonl",
+          "sha256": "5fa847c0802f5f92f19f7b4aa3668343fa95e68ee1add0bb80aad14db9d0cb9d"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g2/build-report.json",
+          "sha256": "f4920024fdaa495409b2f53733cc0a32dce6b0e16ff6ef37137d78a4a7590d21"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/generator_g2.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "generator_g3",
+      "family": "generator-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/generator_g3/source-manifest.json",
+          "sha256": "c1d3a4f44a4c9f5ae9a246c93ca6ed368a026585e0da39872e09126fec89eabc"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/generator_g3-surfaces-medium.json",
+          "sha256": "7fe1146e516526c9f4ea8c1ff7289d31878440d2b5b0c2318316d28c4f719e7b"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/study-family-contract.json",
+          "sha256": "21d3a5f436813f96d1c234d5797334e7610ca0c2ac3ff3b69046c7059cb986a5"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/generator_g3_engineering.json",
+          "sha256": "6122fc7ecfca4846f14c2f4eb427227419858277600d175d063eabd86b71fa63"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/production-contract.json",
+          "sha256": "7d242dff03c437b0adf38564cea09602cf73ea238b3116dad7c12bd6c3ca36a3"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/generator_g3_metrics.json",
+          "sha256": "93b639d60bea93e48522be5bd61ccfee9d0ab13bfacf85b63e351105734b2b66"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/generator_g3.blend",
+          "sha256": "f85b5942f2864ceed17d7bd6a29a901c409b27c1864cff2b4319bf11cfb9a626"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/production-surface-gate.json",
+          "sha256": "4e931a65f0111af2e295142ff0e9c8ed5e0a07cc0692914787867e52e780581e"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/generator_g3-surfaces-far.json",
+          "sha256": "54d11e4e90985f9d90995415f824a7b9a57a7f469b514410fd7cf52cc8ff2759"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/source-check.json",
+          "sha256": "6f45c2604f0bdd399c26a674bdb381d0b1e2c3c70cf8bcebeffbeb7b83a0be70"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/scoped-contract.json",
+          "sha256": "b359931f9dd6c48bf33c62aa689dbfbfe3b8ff77afe826f68ba5ff2127dd524c"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/generator_g3.glb",
+          "sha256": "6ab7e0d0967cd86a6f0174c7c8444312e6a467759ce33faf048e24d1091949d6"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/usage.jsonl",
+          "sha256": "90caf29cd04ea408daa60386c1306991d06150c393402645f7b0da68bf2198c0"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/build-report.json",
+          "sha256": "454ee6a844174f6c775d6e21bca480a2095ecc8fa52f24ffaa69f27724315873"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g3/generator_g3-surfaces-near.json",
+          "sha256": "35ffb75f9ea2534c697dbcb4f03554173afa9fc1efeb8295bcaeac2142928eef"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/generator_g3.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "generator_g4",
+      "family": "generator-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/generator_g4/source-manifest.json",
+          "sha256": "40516b6313d4add273432c5dc1205276267817d1d03f5e012015ced5da9f6f83"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/study-family-contract.json",
+          "sha256": "1f29b766d23b1ed2e20637b60b7ce977a1a8f2cdf5f68abfd25783f9e3ff6af1"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/production-contract.json",
+          "sha256": "ae7dfa7f2e8b62ac36f897504118dbb9d72dbc9b6553d2dd47408c6c762eb690"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/generator_g4-surfaces-near.json",
+          "sha256": "2042e1ef2990edbf7fc89b5d7e392c2a33254d10e1afb2c6dd5de382a6edd018"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/generator_g4_metrics.json",
+          "sha256": "5dbafc111f9b39cdf7127c06d22c071fc118032e21e1413e61d6fc90c614b382"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/production-surface-gate.json",
+          "sha256": "e66b14b51bc12d55ac150de79496fb8e3f9b7a84c5d7066dc30f265cc612518b"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/source-check.json",
+          "sha256": "057bb7b5f914b8e6d0a0f2044841d68c412188733d08cb49b84cf6bf3c02f341"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/generator_g4-surfaces-medium.json",
+          "sha256": "7ce1e7d2e202871a0918ecebb78d65d6425d515c2dcbe2335b67f5faa8822d8a"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/scoped-contract.json",
+          "sha256": "3b78f47357db9d3f84bedf858c160690bb397f16a7b982f3586a4b047df0e8ea"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/generator_g4_engineering.json",
+          "sha256": "8da89ad1fab737d98cf159ad247905329af79acf0ab3efd778e10edb56c2ceaf"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/generator_g4-surfaces-far.json",
+          "sha256": "ee8606f183849d97f281a968cbae4b7c397e01645ab09497925bad890ae3afcd"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/generator_g4.blend",
+          "sha256": "5ba3ba035531368e3b058167cc7c9e682d2adab22d18c2833f4c96606bbc79f3"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/generator_g4.glb",
+          "sha256": "fc754814df06bfd8c89413bc962334beee9d73e11f2519822bfc626aad69ded3"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/usage.jsonl",
+          "sha256": "06f452cce4d04828dea553aaee3c9bc3d6996296eec7f4fea5f300d4cd019cd9"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/geometry-review.json",
+          "sha256": "291071e1c4365c20bc449260bad69c91044717ea42ba1e4a366936fb7d77ac6f"
+        },
+        {
+          "file": "art_source/review_candidates/generator_g4/build-report.json",
+          "sha256": "35078973a43298b0f67576b709852ac0c56a0ef01745f2a9600d80feaea585d3"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/generator_g4.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "rolling_mill",
+      "family": "rolling-mill-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/rolling_mill/source-manifest.json",
+          "sha256": "2176596c0dfd14607001f5f2dacfb8ec44735378a10583c439ed6d82a86aff98"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/revision-checks.json",
+          "sha256": "b147a8f004d41fd4cc0a43ebbd11e1c91d20c1995670388bf820811ec12068a2"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/production-contract.json",
+          "sha256": "8756b0f10fd94659df85e7fb5348492cc52909e79c156fda23cf39bffe8d0e8a"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/rolling_mill-surfaces-far.json",
+          "sha256": "a557d72796f0ac1f69bc241bcd4bf469c992b1aa3cbcd666e68d6e877a410c53"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/rolling_mill_metrics.json",
+          "sha256": "572ce8d13ddfbc518ea7b7c131e8a2bcdea32ac35b3b50c4b545135c5bbe6c1b"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/rolling_mill-surfaces-near.json",
+          "sha256": "d8780d01cd1404174eccddf997ef73ceabaa0731294296ba5cacd0a5f229ff34"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/rolling_mill.glb",
+          "sha256": "28d9db1469d21384c6c20ee76c79a8c2609d62de9ebcfa98edda8f4cfb9f5e07"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/production-surface-gate.json",
+          "sha256": "0aaec61d849484c2d361c441e3f3807d0b84a0980ee20adb20a2734271c98e1f"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/rolling_mill-surfaces-medium.json",
+          "sha256": "99c672417d9487482a94e23e9689fa5c00aa6a12b893efef0ff977e9c4911842"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/source-check.json",
+          "sha256": "b586e7dbec987fb372c9e89760d844afc015d77c52694a5c3b74b100d9cb0513"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/scoped-contract.json",
+          "sha256": "21062eeac2128b8555846310937ff7e34678812f6b2f7b9d723a49dc7b7b87f3"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/usage.jsonl",
+          "sha256": "7cadbc6ffa3a8152b0a2ea938beedfc1527216753d9b6d4ce05f659c5848edb3"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/rolling_mill.blend",
+          "sha256": "3cf702e75a7ceeb16125bac1fe4a2fa66987b46520880cc9ffd1da5885e678fa"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill/build-report.json",
+          "sha256": "49e6144c53ea004cad1eeb29904742f48ed3a42a14a40c6943aab21556866573"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/rolling_mill.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "rolling_mill_g2",
+      "family": "rolling-mill-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/source-manifest.json",
+          "sha256": "267e31eb8b7fcfb89142a7012d4f3db38829dbd38768cd73a04768e396a7eb6d"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/rolling_mill_g2.glb",
+          "sha256": "7edf8615a5ec97d8cc217a0f2e959c0ef15f86fcf11defcadd2dfd9bb90fc260"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/production-contract.json",
+          "sha256": "62c5c4ba491e9363d57539970a9cb1fce3792dcf7972683e1010b38d684f926a"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/rolling_mill_g2-surfaces-near.json",
+          "sha256": "2766af7d094844985f00b4290fb7362e9dfb43fbb99a070d431b468d0add2ddb"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/rolling_mill_g2-surfaces-medium.json",
+          "sha256": "9e21d97df53621200596390d39fed5ec9acfaa566c57a72a7b2cb8082af9a0bf"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/production-surface-gate.json",
+          "sha256": "014820964c4801a44040133161bc3b854ddbab204da929eb2d9153d1973acdc4"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/source-check.json",
+          "sha256": "a2fd4c74b52fd4f0079a38a1adfa48abdd541689d4692f9a6d350acf1a53e38e"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/rolling_mill_g2_metrics.json",
+          "sha256": "f260e2001e8e9c7df678339944ca2765faa65c17ec51a838adeececf696f8ad5"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/rolling_mill_g2.blend",
+          "sha256": "8922cf312ea393a98ef3ac77579dc338e78c1bba2a32fe90006026dea061a470"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/scoped-contract.json",
+          "sha256": "c3099dc48ca84d57ae964e82822a616286406111a35abfdbeeb18fc78e07df2f"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/rolling_mill_g2-surfaces-far.json",
+          "sha256": "7503f380d373f78f5c22e35f20e19d63d08016a1581d641151114828d607f709"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/usage.jsonl",
+          "sha256": "9d2a61a22819a6e7ce570e8b248b46d8fc3c978fa16a81a787dab6cd817069aa"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/geometry-review.json",
+          "sha256": "1d7aaf71e5fae301526cfa07b94a83e5addd862743271080927c2fa49d281921"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g2/build-report.json",
+          "sha256": "98f6953cf6e3dc63fbeb2ef7d54b1b47c812ca389b22e8d4d1df1aafd383e22c"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/rolling_mill_g2.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "rolling_mill_g3",
+      "family": "rolling-mill-finishes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/source-manifest.json",
+          "sha256": "c9d2810c93adcf70638b0ed60f83a88aa049486b77ee7165b601f7da1fe1e158"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/paint-revision.json",
+          "sha256": "3343e90fec5d876b8dc8a9724158f95883edfd90ca73543e14f535ed382710be"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/rolling_mill_g3.glb",
+          "sha256": "768dc6216a849e17b15bb6046c942181de2e58e07229dd6958a5455038f52c9e"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/production-contract.json",
+          "sha256": "8186f74979136527b105d5b2d1f18009646d821e3474af98f5a6d73cd8e4e454"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/rolling_mill_g3-surfaces-near.json",
+          "sha256": "c375cbedd1b3d4af2f40eecd4f5097ceeec49a8a860860f1dbcf1a19ff530bdc"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/rolling_mill_g3_metrics.json",
+          "sha256": "10b859ad8234880a8b4e53c256ba5210e4efa2ddb361be34544d2ca3682dffb1"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/rolling_mill_g3.blend",
+          "sha256": "6583faeb9c796980c6d0a3f46d681ad79f252d2ec3dbf5217ddb096253f65145"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/production-surface-gate.json",
+          "sha256": "27d11b856b9e73112624ceaf5c2ed1d7ceffffd160b97736e48d7490863c8d47"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/source-check.json",
+          "sha256": "6a077e6e027ff0e38db35c24029dd7d3a87921a93749131c81051ff4d4fff55b"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/scoped-contract.json",
+          "sha256": "6fdc5621795e80ff0136ee9f02428ce7096dc7071e64f0d1f653e2a3f15845ca"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/rolling_mill_g3-surfaces-medium.json",
+          "sha256": "8bbf836cca3e31240c8a52689f79b55c9f422deb1f07b3625dfe51668af75ed5"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/usage.jsonl",
+          "sha256": "1cd9e3f0ce96ad28c33cb6dfd1c40a4c343d404fe87b38da4aa64c6d66e933e5"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/geometry-review.json",
+          "sha256": "825b75f3f17fa9a8279dc8ca6f42cefe6fa028237d3884252970b304550cdf35"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/rolling_mill_g3-surfaces-far.json",
+          "sha256": "f22ce9922a8771910fa1d17aa6c8696850e65d9cebc45d9ac5c81f775890a600"
+        },
+        {
+          "file": "art_source/review_candidates/rolling_mill_g3/build-report.json",
+          "sha256": "0761b2619d32966af12bf376ef25ac5912b2baa263bd9b00639c91436eb83635"
+        }
+      ],
+      "image": "docs/asset-workflow/reviews/current-assets/rolling_mill_g3.png",
+      "status": "review candidate; no live installation"
+    },
+    {
+      "id": "pipe-kit",
+      "family": "pipes",
+      "files": [
+        {
+          "file": "art_source/review_candidates/pipes/valve.glb",
+          "sha256": "33750452733b3e1b59c035f8be1f6695c231e0b1ad1284610a9dff75d43139e5"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/straight_200.glb",
+          "sha256": "753058314e51de5a0855bbcc14fba96a5fc206322ddcdc28ae168d70da56ce4f"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_connector_bank.glb",
+          "sha256": "1d26bfecc83c8b6bc51e8b2779aa649f65658086fd494392bbd6894a95061d7f"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/clear_span_5m.glb",
+          "sha256": "9dfefd057fe7813de47592c0ffba620b7f4c355625a218b424e98f798dbea655"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/endcap.glb",
+          "sha256": "9b5100ad46938246f8229a7d208f83008222406332aafcbd8bea69d05c429cb9"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_upward_feed.glb",
+          "sha256": "bf95b9a0dc3f6fbbf7e02a99c8c6ef4881f4070b006e23ec8a5fb12fd6fce0a4"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/cross.glb",
+          "sha256": "3c68026593051f4fca268775b9d2a4365e35cacb0f98e628edca244adf72d377"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/adapter_upper.glb",
+          "sha256": "56156fe9d4a2e8959eb6114e37f0689cd765f49b7435cd0bee6a9b449eb34bc3"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_straight_200.glb",
+          "sha256": "12042fbe614e3fc93775a3330804b9b3b9f9fbe1372ac6e9e10394b93d211460"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_pillars_4.glb",
+          "sha256": "fc153466b4e276df8b65aea31fd8fd79d511c303fb2d7f1d73d2de084b8b1f89"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_pillars_5.glb",
+          "sha256": "52814da0aaac9fb4e9ffa1b959612ce4e78c970e192ae5e4d291e39d951df8ab"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/riser_1.glb",
+          "sha256": "55d7dfb5f4c9d5c7336e06e851dcb18bbd0c907e06cbd68f681e286366df7173"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/straight_100.glb",
+          "sha256": "50a1608c765c5fe0f5c08237a1b553124702aa4ba7ac5b1422ccb256373ef47e"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/riser_3.glb",
+          "sha256": "bdf1cbdea2337819abc4017e025fd790db5250cc9b599b19a554557121f2ea22"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/corner.glb",
+          "sha256": "30cb02ca749e4225d2551b6358f2e4869cfe637788bc80b5b416d4603ae11a51"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/riser_2.glb",
+          "sha256": "e28cf48600c7a4aba1686500d0f20f1e5e8330d581c2c15369791cc042c6dc26"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/tee.glb",
+          "sha256": "5c84ca14b046e545ef05a211cb6b4f711c047018aa2d7927a2b1d4e378c371eb"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/pipe_g1_sources.blend",
+          "sha256": "6e5ed3c03295859248a94340cef8cbb6b5648e5560b212c012aadfa2d4e55bac"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_cross.glb",
+          "sha256": "35a491f192855806eeb461c7e3fb0e54cf900c9b069372436b2f74a41fa53757"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_pillars_2.glb",
+          "sha256": "82e03b0192a81226beb04ef249aa9f352fc2781ba278e04c049f712963acdee6"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_pillars_3.glb",
+          "sha256": "53536a2f4d7828161bf7891d53a8e8256e347d2dc2073ff7d543fb10a48a4b30"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_corner.glb",
+          "sha256": "29f97424dabeffacdd089441335f69b69589837063dc07dd4cecf266f6b8166f"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/riser_braces.glb",
+          "sha256": "89d0d84298df177b7992aeaa6e1dc51ef50f54b463136055488d5c77d91a18c5"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/riser_5.glb",
+          "sha256": "d6d90f52e48bbf8bb48c01ba89644bedeee0e027afac409cc19ba46def7d5918"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_pillars_1.glb",
+          "sha256": "2dad527aa5b11e1d586784cde0cc2c3ddf361dcf93d9676462a81abff76c1c6e"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/riser_4.glb",
+          "sha256": "57da4f460f2113cac9b70d9d5941da4e14c0f2a30d0eb369d59c94d4bc6b0b36"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/joint_tl5.glb",
+          "sha256": "a9f52d879481be402910d185d06ee38aef8d6e25f2c88b50d456deca504adf69"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_branching_network.glb",
+          "sha256": "9028e759c868aef93ed1f097d0dace032b299d21150443365e9c45d9fc900f08"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_isolated_crossing.glb",
+          "sha256": "ff46f8e45dbb9381a996303b6749831c8d9da62efd3bc69e1ecd7961356483f2"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/joint_tl2.glb",
+          "sha256": "1807eb29377859bbfcfd7c27267aede6490fd216def505b849de7b356a035050"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/joint_tl3.glb",
+          "sha256": "ea93b3f6ed9be39536b17fb71ef7fb892524ccd4909de906d35e2f116899b39c"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/manifest.json",
+          "sha256": "d2d23cafefdb8b5930b806c7c900f857030148d5e98d5db983d840bcb15e3ea3"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/straight_050.glb",
+          "sha256": "f7d2edf4af52db5ee8b03fc091a29398dca032fb030aee3bd20afb986792b120"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/grade_g2_copper.glb",
+          "sha256": "51275d284da536756d7e531ea2fd4b1402097035c937ba24734c0281563dd6a2"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/bank_rack.glb",
+          "sha256": "59a9b638cf8de817db7af51050761776723c31e23be80d5dc275a262bf537276"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/support_2.glb",
+          "sha256": "363efe9c531f0568909a75c6c921ed1148ef5ae8b4b16ed52ce3631b2a6e2238"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/support_3.glb",
+          "sha256": "a8d0d79b1cbbb5c9e75711e6d1ec7637174fd267d7c8803635a48c3b8440db04"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/review_tee.glb",
+          "sha256": "80ef958c0e4c0921c2360bf64c96654951faf710449a82eb85e1ad4c890f04e7"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/support_1.glb",
+          "sha256": "91151b8b23b83f6fb607ed59d585edae2720c20260990b713b966b79a777b93a"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/support_4.glb",
+          "sha256": "e8a95b87805d067e1b4a6a75f2a5e00fd457977b86a55d6d19a5914f350faa43"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/grade_g1_clay_lead.glb",
+          "sha256": "536daddbe392373f20012b4b11e551230b0845430f73d319ccedf4f00ef5d6ca"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/support_low.glb",
+          "sha256": "c3a978e2a40132ab9c2544308e6613c02507100de7e01bffd950a285522f0e54"
+        },
+        {
+          "file": "art_source/review_candidates/pipes/support_5.glb",
+          "sha256": "d3c1019b3ef58dc18f70b43a0097b96feefc57ab12f90ffbb66bbec495feaf44"
+        }
+      ],
+      "status": "visual routing kit; no hydraulic integration"
+    }
+  ]
+}

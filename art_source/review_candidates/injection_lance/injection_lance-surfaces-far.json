@@ -1,0 +1,905 @@
+{
+  "asset": "injection_lance",
+  "lod": "far",
+  "changed_faces": 1018,
+  "geometry_sha256": "b9f8bf9da7425c17201f3edae1648ce4d4c479cfb943d997100b0c33440c57e9",
+  "geometry_preserved": true,
+  "assignments": [
+    {
+      "object": "Port_pad.002",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Port_pedestal.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Port_pedestal_foot.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Port_spigot.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_port_flange.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Port_ball.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_gland_sleeve.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_gland_follower.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_nozzle_glow.002",
+      "group": "Static",
+      "source_token": "Local_LanceFlare",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Lance_hot_white.002",
+      "group": "Static",
+      "source_token": "Local_LanceFlare",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Lance_hot_front.002",
+      "group": "Static",
+      "source_token": "Local_LanceHot",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Lance_coating.002",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Tip_flare_core.002",
+      "group": "Static",
+      "source_token": "Local_LanceFlare",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Tip_flare_ray.014",
+      "group": "Static",
+      "source_token": "Local_LanceFlare",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Tip_flare_ray.015",
+      "group": "Static",
+      "source_token": "Local_LanceFlare",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Tip_flare_ray.016",
+      "group": "Static",
+      "source_token": "Local_LanceFlare",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Tip_flare_ray.017",
+      "group": "Static",
+      "source_token": "Local_LanceFlare",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Lance_pipe.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_head.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_head_nipple.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Monorail_web.002",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Monorail_flange.004",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Monorail_flange.005",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Trolley_plate.004",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Trolley_plate.005",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Trolley_spacer.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_clamp.004",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Clamp_hanger.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Trolley_spacer.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_clamp.005",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Clamp_hanger.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "West_portal_pad.004",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "West_portal_leg.004",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "West_portal_pad.005",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "West_portal_leg.005",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "West_portal_beam.002",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "West_portal_hanger.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "East_portal_pad.004",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "East_portal_leg.004",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "East_portal_pad.005",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "East_portal_leg.005",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "East_portal_beam.002",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "East_portal_hanger.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sheave_bracket.002",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sheave_cheek.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sheave_cheek.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Head_sheave.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Head_sheave_hub.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Weight_guide.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Weight_guide.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Weight_guide_pad.002",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Counterweight.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rope_trolley.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rope_weight.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lead_sheave.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lead_sheave_pin.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lead_sheave_cheek.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lead_sheave_cheek.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rope_winch.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rope_to_drum.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Winch_frame.004",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Winch_frame.005",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Winch_drum.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Winch_shaft.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_in_flange.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_main.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_main_support.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_main_support.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_gate_valve_body.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_gate_valve_bonnet.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_gate_valve_stem.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Relief_valve_riser.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Relief_valve_body.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_globe_valve_body.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_globe_valve_bonnet.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_globe_valve_stem.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Injector_body.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Injector_branch.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Injector_outlet.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pressurising_line.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pressurising_support.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_motor_tap.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Carbon_chute_floor.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Carbon_chute_cheek.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Carbon_chute_cheek.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Carbon_hopper.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Slide_gate_body.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Slide_gate_plate.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Carbon_spout.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Elevator_boot.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Elevator_casing.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Elevator_head.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Elevator_head_base.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Elevator_air_motor.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_motor_silencer.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Elevator_discharge.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Blow_tank.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charging_valve.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_relief_valve.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_lug.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_lug.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_lug.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_pad.002",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Metering_cock_body.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Metering_spindle.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Metering_floor_stand.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Metering_handwheel_rim.020",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Metering_handwheel_rim.021",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Metering_handwheel_rim.022",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Metering_handwheel_rim.023",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Metering_handwheel_rim.024",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Metering_handwheel_rim.025",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Metering_handwheel_hub.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Powder_line.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Powder_line_stool.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Powder_line_stool.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_hose.002",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Lance_rack_trestle.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_rack_bar.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_rack_pad.004",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_rack_trestle.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_rack_bar.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Lance_rack_pad.005",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spare_lance_coating.006",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spare_lance_pipe.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    }
+  ]
+}

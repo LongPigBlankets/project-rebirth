@@ -1,0 +1,1753 @@
+{
+  "lod": "far",
+  "geometry_preserved": true,
+  "geometry_sha256": "29e1c0349411c152de468b17d0f28844f679c1b60df7e026ab6bfe53854e6f2b",
+  "retained_surfaces_preserved": true,
+  "retained_surfaces_sha256": "dc114adbf8c16a5f568b361b3e919edda743bd37072622d0e1e15558791dce3f",
+  "changed_faces": 1797,
+  "assignments": [
+    {
+      "object": "Stand_housing_foot.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_housing_post.008",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_housing_post.009",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_housing_cap.004",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_housing_sill.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_chock.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_chock.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_housing_foot.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_housing_post.010",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_housing_post.011",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_housing_cap.005",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_housing_sill.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_chock.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_chock.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_roll.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_roll.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screwdown_screw.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screwdown_worm_box.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screwdown_screw.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screwdown_worm_box.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screwdown_cross_shaft.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screwdown_motor_bracket.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screwdown_motor_frame.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screwdown_motor_fan_cowl.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screwdown_motor_terminal_box.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screwdown_motor_shaft.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spindle_coupling_box.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spindle_coupling_box.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spindle.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spindle_coupling_box.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spindle_coupling_box.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spindle.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pinion_case.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pinion_case_flange.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pinion_bearing_cap.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pinion_bearing_cap.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mill_motor_coupling.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mill_motor_bed.002",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mill_motor_foot.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mill_motor_foot.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mill_motor_yoke.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mill_motor_end_bell.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mill_motor_end_bell.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mill_motor_commutator.002",
+      "group": "Static",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Mill_motor_shaft.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mill_motor_terminal_box.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Terminal_box.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SheetGrey",
+      "decision": "assigned"
+    },
+    {
+      "object": "Switchgear.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SheetGrey",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_bed.002",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_AC_motor_yoke.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_AC_motor_foot.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_AC_motor_foot.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_DC_generator_yoke.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_DC_generator_foot.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_DC_generator_foot.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_DC_generator_commutator.002",
+      "group": "Static",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "MG_shaft.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_flywheel_rim.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_flywheel_hub.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_flywheel_spoke.012",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_flywheel_spoke.013",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_flywheel_spoke.014",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_flywheel_spoke.015",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_flywheel_spoke.016",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_flywheel_spoke.017",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_bearing_-4.05_housing.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_bearing_-4.05_cap.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_bearing_-4.05_pedestal.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_bearing_-3.45_housing.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_bearing_-3.45_cap.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "MG_bearing_-3.45_pedestal.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_tray_tray.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SheetGrey",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_tray_cables.006",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cable_tray_tray.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SheetGrey",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_tray_cables.007",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cable_tray_tray.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SheetGrey",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_tray_cables.008",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cable_tray_post.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_drop_switchgear_drop.002",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cable_drop_drop.002",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cable_drop_mg_drop.002",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cable_drop_ac_drop.002",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Hot_plate.002",
+      "group": "Static",
+      "source_token": "Emissive_Ember",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Entry_table_girder.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_girder.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_live_roller.022",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_live_roller.023",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_live_roller.024",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_live_roller.025",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_live_roller.026",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_live_roller.027",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_leg.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_foot.008",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_leg.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_foot.009",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_leg.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_foot.010",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_leg.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_foot.011",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_bevel_drive.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_motor_frame.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_motor_fan_cowl.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_motor_terminal_box.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_table_motor_shaft.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_girder.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_girder.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_live_roller.014",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_live_roller.015",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_live_roller.016",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_live_roller.017",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_leg.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_foot.008",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_leg.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_foot.009",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_leg.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_foot.010",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_leg.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_table_foot.011",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_girder.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_girder.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_live_roller.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_live_roller.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_leg.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_foot.008",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_leg.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_foot.009",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_leg.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_foot.010",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_leg.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Delivery_table_foot.011",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_manipulator_guard.004",
+      "group": "Manipulator",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_manipulator_guard.005",
+      "group": "Manipulator",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_manipulator_rack.006",
+      "group": "Manipulator",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_manipulator_rack.007",
+      "group": "Manipulator",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Entry_manipulator_rack.008",
+      "group": "Manipulator",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_manipulator_guard.004",
+      "group": "ExitManipulator",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_manipulator_guard.005",
+      "group": "ExitManipulator",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_manipulator_rack.006",
+      "group": "ExitManipulator",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_manipulator_rack.007",
+      "group": "ExitManipulator",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_manipulator_rack.008",
+      "group": "ExitManipulator",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Soaking_pit_block.002",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pit_cover.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_mouth_glow.004",
+      "group": "Static",
+      "source_token": "Emissive_Ember",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pit_burner_quarl.004",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pit_burner_body.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_flue_offtake.004",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pit_cover.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_mouth_glow.005",
+      "group": "Static",
+      "source_token": "Emissive_Ember",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pit_burner_quarl.005",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pit_burner_body.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_flue_offtake.005",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pit_flue_duct.002",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pit_recuperator.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_stack.002",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pit_stack_cap.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_inlet_flange.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_fuel_gas_main_riser.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_fuel_gas_main_header.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_fuel_gas_main_drop.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_fuel_gas_drop.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_fuel_valve_body.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_fuel_pipe_stand.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_hot_air_main.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pit_hot_air_header.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_base.002",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_column.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_ring.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_stop.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_jib.002",
+      "group": "CraneJib",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_jib_stay.002",
+      "group": "CraneJib",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_mast_top.002",
+      "group": "CraneJib",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_hoist_trolley.002",
+      "group": "CraneJib",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_hoist_motor.002",
+      "group": "CraneJib",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_rope.002",
+      "group": "CraneJib",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_tongs.002",
+      "group": "CraneJib",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shear_housing.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shear_housing.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shear_crosshead.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shear_bottom_blade.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shear_top_blade.002",
+      "group": "ShearBlade",
+      "source_token": "Shared_Iron",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shear_crank_case.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shear_motor_frame.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shear_motor_fan_cowl.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shear_motor_terminal_box.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shear_motor_shaft.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_skid.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_skid.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_skid.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_girder.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_leg.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_foot.008",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_leg.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_foot.009",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_girder.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_leg.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_foot.010",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_leg.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_foot.011",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_drive_motor_frame.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_drive_motor_fan_cowl.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_drive_motor_terminal_box.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_drive_motor_shaft.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cooling_flat.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_transfer_rail.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_transfer_rail.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_transfer_frame.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_transfer_leg.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_transfer_foot.004",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_transfer_leg.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_transfer_foot.005",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_transfer_motor_frame.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_transfer_motor_fan_cowl.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_transfer_motor_terminal_box.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_transfer_motor_shaft.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pulpit_deck.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pulpit_leg.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pulpit_leg.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pulpit_leg.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pulpit_leg.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drum_controller.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SheetGrey",
+      "decision": "assigned"
+    },
+    {
+      "object": "Controller_lever.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drum_controller.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SheetGrey",
+      "decision": "assigned"
+    },
+    {
+      "object": "Controller_lever.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drum_controller.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SheetGrey",
+      "decision": "assigned"
+    },
+    {
+      "object": "Controller_lever.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Liquid_inlet_flange.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Liquid_inlet_pipe.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Liquid_isolating_valve_body.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Liquid_pipe_pier.002",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Liquid_main_entry.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Liquid_main_exit.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Descale_header.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Descale_header_arm.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Descale_header_arm.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Header_blank_flange.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Header_blank_flange.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Header_blank_flange.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Descale_feed.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roll_cooling_arm.012",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roll_cooling_arm.013",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roll_cooling_arm.014",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roll_cooling_arm.015",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Liquid_main_pier.006",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Liquid_main_pier.007",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Liquid_main_pier.008",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flume.002",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stand_drip_pan.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sump.002",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sump_cover.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    }
+  ]
+}

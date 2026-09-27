@@ -75,6 +75,21 @@ if __name__=='__main__':
  if '--generate' in args:generate(args[args.index('--project')+1])
 
 
+def concrete_uv(ob, polygons=None):
+ """Shared 0.24 repeats/metre, independent of helper UVs, object scale and LOD.
+ Only the supplied concrete faces are changed; brick/metal UVs stay untouched.
+ """
+ mesh=ob.data
+ uv=mesh.uv_layers.active or mesh.uv_layers.new(name='Surface')
+ for face in mesh.polygons if polygons is None else polygons:
+  normal=ob.matrix_world.to_3x3().inverted().transposed() @ face.normal
+  axes=[i for i in range(3) if i!=max(range(3),key=lambda j:abs(normal[j]))]
+  for li in face.loop_indices:
+   point=ob.matrix_world @ mesh.vertices[mesh.loops[li].vertex_index].co
+   uv.data[li].uv=(point[axes[0]]*.24,point[axes[1]]*.24)
+ ob['concrete_uv_repeats_per_metre']=.24
+
+
 def apply(objects, project, make_material, choose, uv_scale=1.0, weathering_retention=1.0):
  """Reassign finish roles before joining. choose(object, old_material) returns a name or None.
 
@@ -110,6 +125,9 @@ def apply(objects, project, make_material, choose, uv_scale=1.0, weathering_rete
   if mesh.uv_layers.active:
    for p in selected:
     for i in p.loop_indices:mesh.uv_layers.active.data[i].uv*=changes[p.material_index][1]
+  concrete_faces=[p for p in selected if changes[p.material_index][0].get('industrial_finish')=='FineConcrete']
+  if concrete_faces:concrete_uv(ob,concrete_faces)
+  concrete_corners={i for p in concrete_faces for i in p.loop_indices}
   attr=mesh.color_attributes.get('Weathering')
   if attr:
    if attr.domain=='CORNER':indices=corners
@@ -120,7 +138,9 @@ def apply(objects, project, make_material, choose, uv_scale=1.0, weathering_rete
    else:indices=set()
    for i in indices:
     r,g,b,a=attr.data[i].color
-    if max(r,g,b)-min(r,g,b)<.01:attr.data[i].color=(1+(r-1)*weathering_retention,1+(g-1)*weathering_retention,1+(b-1)*weathering_retention,a)
+    if max(r,g,b)-min(r,g,b)<.01:
+     retention=0 if attr.domain=='CORNER' and i in concrete_corners else weathering_retention
+     attr.data[i].color=(1+(r-1)*retention,1+(g-1)*retention,1+(b-1)*retention,a)
   changed_faces+=len(selected)
  return changed_faces
 

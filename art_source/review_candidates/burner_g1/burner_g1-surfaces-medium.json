@@ -1,0 +1,898 @@
+{
+  "asset": "burner_g1",
+  "lod": "medium",
+  "changed_faces": 822,
+  "geometry_sha256": "e33302726d41cdc83ed3f30ed9f2bcbabda7fd25f0a2b8ea1656453fa3044dbe",
+  "geometry_preserved": true,
+  "assignments": [
+    {
+      "object": "Stone_footing.001",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brick_setting.001",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coping.001",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brass_nameplate.001",
+      "group": "Static",
+      "source_token": "Accent_Brass",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Buckstay_octagonal_strap.003",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tie_lug.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tie_lug.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tie_rod.003",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Buckstay_octagonal_strap.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tie_lug.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tie_lug.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tie_rod.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Buckstay_octagonal_strap.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tie_lug.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tie_lug.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tie_rod.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "PortFitting_heat_out_out_band.004",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_band.005",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_band.006",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_band.007",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_chevron.003",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_chevron.004",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_chevron.005",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_brick.004",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_brick.005",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_lining.004",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_lining.005",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_frame.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_outlet_frame.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_outlet_brick.006",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_brick.007",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_lining.006",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_lining.007",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_frame.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_outlet_frame.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_outlet_glow.001",
+      "group": "Static",
+      "source_token": "Emissive_Ember",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_plinth.001",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Outlet_tie_band.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Outlet_tie_band.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Outlet_tie_band.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Outlet_tie_band.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stack_base.001",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brick_stack.001",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stack_oversailing.001",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stack_mouth.001",
+      "group": "Static",
+      "source_token": "Shared_Soot",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stack_band.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stack_band.003",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Damper_frame.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Damper_plate.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Damper_handle.001",
+      "group": "Static",
+      "source_token": "Accent_Brass",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Damper_guide.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Damper_guide.003",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Damper_guide_head.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Burner_quarl_frame.001",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Quarl_iron_frame.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Burner_throat_glow.001",
+      "group": "Static",
+      "source_token": "Emissive_Ember",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Burner_mounting_flange.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_register_drum.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Register_rib.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Register_rib.003",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Register_shutter_ring.001",
+      "group": "Static",
+      "source_token": "Accent_Brass",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Register_port.006",
+      "group": "Static",
+      "source_token": "Shared_Soot",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Register_port.007",
+      "group": "Static",
+      "source_token": "Shared_Soot",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Register_port.008",
+      "group": "Static",
+      "source_token": "Shared_Soot",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Register_port.009",
+      "group": "Static",
+      "source_token": "Shared_Soot",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Register_handle.001",
+      "group": "Static",
+      "source_token": "Accent_Brass",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Register_handle_knob.001",
+      "group": "Static",
+      "source_token": "Accent_Brass",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Burner_rear_cover.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_nozzle_boss.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Peep_hole_box.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Peep_hole_glow.001",
+      "group": "Static",
+      "source_token": "Emissive_Ember",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Peep_hole_cover.001",
+      "group": "Static",
+      "source_token": "Accent_Brass",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Peep_cover_pivot.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_main.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_plug_cock_body.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_plug_cock_stem.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_plug_cock_lever.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_pipe_pier.003",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Gas_pipe_pier_coping.003",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Gas_pipe_pier.004",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Gas_pipe_pier_coping.004",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Gas_pipe_pier.005",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Gas_pipe_pier_coping.005",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Gas_gate_valve_body.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_end.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_end.003",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_bonnet.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_stem.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_rim.012",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_rim.013",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_rim.014",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_rim.015",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_rim.016",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_rim.017",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_rim.018",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_rim.019",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_spoke.003",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_spoke.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_spoke.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gate_valve_handwheel_hub.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_gauge_tap.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "U_tube_gauge_board.001",
+      "group": "Static",
+      "source_token": "Shared_Timber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "U_tube_gauge_tube.001",
+      "group": "Static",
+      "source_token": "Accent_Brass",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Air_main.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_register_inlet_flange.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_body.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_flange.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_flange.003",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_spindle.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_gearbox.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_rim.012",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_rim.013",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_rim.014",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_rim.015",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_rim.016",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_rim.017",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_rim.018",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_rim.019",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_spoke.003",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_spoke.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_spoke.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_butterfly_handwheel_hub.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_handwheel_stem.001",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Air_pipe_pier.002",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Air_pipe_pier_coping.002",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Air_pipe_pier.003",
+      "group": "Static",
+      "source_token": "Shared_Brick",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Air_pipe_pier_coping.003",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    }
+  ]
+}

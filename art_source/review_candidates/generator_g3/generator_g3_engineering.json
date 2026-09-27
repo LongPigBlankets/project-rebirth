@@ -1,0 +1,25 @@
+{
+  "id": "generator_g3",
+  "rating_validated": false,
+  "type": "8-pole salient-pole 3-phase alternator with overhung DC exciter and slip rings, geared, c.1950-65",
+  "tech_level": 4,
+  "rating_kw": 320,
+  "rating_kva": 400,
+  "power_factor": 0.8,
+  "voltage": "415 V 3-phase 50 Hz",
+  "alternator_rpm": 750,
+  "input_rpm": 120,
+  "gear": {
+    "type": "single-stage helical step-up",
+    "wheel_pitch_r_m": 0.6,
+    "pinion_pitch_r_m": 0.096,
+    "centre_distance_m": 0.696,
+    "ratio": 6.25
+  },
+  "air_gap_m": 0.01,
+  "efficiency": {
+    "alternator": 0.945,
+    "gearbox": 0.98,
+    "overall": 0.926
+  }
+}

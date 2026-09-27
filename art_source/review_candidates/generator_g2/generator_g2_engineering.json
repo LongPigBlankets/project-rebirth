@@ -1,0 +1,20 @@
+{
+  "id": "generator_g2",
+  "rating_validated": false,
+  "type": "twin 4-pole shunt-wound belt-driven DC dynamos, mirrored, c.1895-1915",
+  "tech_level": 3,
+  "rating_kw": 150,
+  "rating_kw_each": 75,
+  "voltage": "230 V DC",
+  "armature_rpm": 600,
+  "input_rpm": 120,
+  "belt_ratio": 4.72,
+  "belt_wrap_deg": 139.8,
+  "belt_speed_m_s": 10.7,
+  "air_gap_m": 0.015,
+  "efficiency": {
+    "dynamo": 0.91,
+    "belt": 0.97,
+    "overall": 0.88
+  }
+}

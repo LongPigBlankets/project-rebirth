@@ -136,6 +136,7 @@ static func from_dict(source: Variant) -> BuildingData:
 	b.current_recipe = record.current_recipe
 	b.mode = record.mode
 	b.staff_assigned = record.staff_assigned
+	preload("res://scripts/heat_contract.gd").migrate_building(record)
 	b.inventory_buffers = record.inventory_buffers
 	b.stats = record.stats
 	b.hydro_connections = DataSchema.dictionary(d.get("hydro_connections")).duplicate(true)

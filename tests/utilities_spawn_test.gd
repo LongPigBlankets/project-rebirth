@@ -19,13 +19,13 @@ func staff(w,b) -> void:
 func network(w) -> Dictionary:
 	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5),"cooling":Vector2i(1,8)}
 	var n: Dictionary={}
-	for kind in offsets: n[kind]=w.place_building(kind,Vector2i(40,30)+offsets[kind],0)
+	for kind in offsets: n[kind]=w.place_building(kind,Vector2i(40,30)+offsets[kind],0,true)
 	for kind in n: staff(w,n[kind])
 	return n
 func _init() -> void:
 	for kind in ["heat_source","carbon_feeder"]:
 		for recipe_id in Definitions.BUILDING_TYPES[kind].allowed_recipes:
-			var w:=world(); var b:=w.place_building(kind,Vector2i(30,30),0); staff(w,b)
+			var w:=world(); var b:=w.place_building(kind,Vector2i(30,30),0,true); staff(w,b)
 			w.set_recipe(b,recipe_id)
 			var recipe: Dictionary=Definitions.RECIPES[recipe_id]
 			var fuel: String=recipe.consumes[0].good; var output: String=recipe.produces[0].good
@@ -42,13 +42,29 @@ func _init() -> void:
 		w.stock.coal=3 if fuel_mode=="coal" else 2 if fuel_mode=="mixed" else 0
 		w.stock.charcoal=3 if fuel_mode=="charcoal" else 1 if fuel_mode=="mixed" else 0
 		w.stock["iron@2"]=2
+		w.stock.water=2 # Cooling now reserves real water.
 		for i in range(1200):
 			w.industry.tick(w)
 			if not DataSchema.dictionary(n.process_chamber.stats.get("industrial_batch")).is_empty(): break
 		expect(n.process_chamber.progress>0,"Utilities feed actual chamber: "+fuel_mode)
 		expect(Row.availability(w,n.process_chamber,Definitions.RECIPES.steel_g1).ready,"Reserved Heat/Carbon show ready")
 		var path: String="/private/tmp/rebirth-utilities-"+fuel_mode+".json"
-		w.save_to(path); w=WorldState.load_from(path)
+		w.save_to(path)
+		if fuel_mode=="coal":
+			# A real reserved batch from the previous generic-heat save format.
+			var legacy: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(path))
+			for saved in legacy.buildings:
+				if saved.inventory_buffers.has("high_heat"):
+					saved.inventory_buffers.heat=saved.inventory_buffers.high_heat
+					saved.inventory_buffers.erase("high_heat")
+				var batch: Dictionary=saved.stats.get("industrial_batch",{})
+				for field in ["inputs","routes"]:
+					if batch.get(field,{}).has("high_heat"):
+						batch[field].heat=batch[field].high_heat
+						batch[field].erase("high_heat")
+			var file:=FileAccess.open(path,FileAccess.WRITE)
+			file.store_string(JSON.stringify(legacy)); file.close()
+		w=WorldState.load_from(path)
 		for s in w.settlers: s.path.clear(); s.position=Definitions.tile_center(s.work_tile)
 		for i in range(1000): w.industry.tick(w)
 		var steel:=0
@@ -56,7 +72,7 @@ func _init() -> void:
 			if pile.good=="steel": steel+=pile.quantity
 		expect(steel==2,"Exactly two steel after utility batch save/load: "+fuel_mode)
 		expect(w.stock.coal==0 and w.stock.charcoal==0,"Consumes exactly three fuel, no duplicate burn: "+fuel_mode)
-		expect(w.stock.heat==0 and w.stock.carbon==0,"Utilities remain local after load")
+		expect(w.stock.high_heat==0 and w.stock.carbon==0,"Utilities remain local after load")
 	# Previous version-7 batches finish their original reserved fuel, once.
 	var w:=world(); var n:=network(w); var chamber: BuildingData=n.process_chamber
 	chamber.inventory_buffers={"iron@2":2}; n.heat_source.inventory_buffers.coal=2; n.carbon_feeder.inventory_buffers.charcoal=1
@@ -64,7 +80,7 @@ func _init() -> void:
 	chamber.progress=Definitions.RECIPES.steel_g1.duration-1
 	w.industry.tick(w)
 	expect(chamber.batches==1 and n.heat_source.inventory_buffers.coal==0 and n.carbon_feeder.inventory_buffers.charcoal==0,"Legacy fuel reservations complete without duplication")
-	for good in ["heat","carbon"]:
+	for good in Definitions.Heat.GOODS+["carbon"]:
 		for method in ["settler","cart","pipe","conveyor"]: expect(not Definitions.can_transport(good,method),good+" blocks "+method)
 		expect(Definitions.can_transport(good,"building_connection"),"Matching building transfer permitted")
 		expect(not SettlerData.new().can_carry(good),"Not haulable")

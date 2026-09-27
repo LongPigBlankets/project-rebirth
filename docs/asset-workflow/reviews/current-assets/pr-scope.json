@@ -1,0 +1,28 @@
+{
+  "base": "5badcc6456b0c4ba0db85e9b9a91e5f46dd6b73f",
+  "base_branch": "asset-pilot/pre-water-finishes",
+  "excluded_paths_verified_unchanged": [
+    "project.godot",
+    "scripts/lighting_controller.gd",
+    "scripts/main.gd",
+    "scripts/power_network.gd",
+    "scripts/hydro_connection_visual.gd",
+    "scripts/simulation_session.gd",
+    "scripts/terrain_layer.gd",
+    "scripts/water_access.gd",
+    "scripts/world_snapshot.gd",
+    "scripts/world_view.gd",
+    "shaders/ground.gdshader",
+    "shaders/river.gdshader",
+    "data/catalog/hydro_connections.json"
+  ],
+  "excluded_directories": [
+    "scripts/water",
+    "tests/water",
+    "docs/water-system"
+  ],
+  "renderer": "gl_compatibility",
+  "mixed_file_note": "world_state.gd includes only heat transport guards; buildings/recipes retain baseline hydro entries.",
+  "artifacts": "27 module candidates plus pipe visual kit, outside Godot imports",
+  "live_installation": false
+}

@@ -1,0 +1,672 @@
+[
+  {
+    "object": "PortFitting_coolant_out_out_paired_socket.004",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "PortFitting_coolant_out_out_band.004",
+    "source": "Power_PortBand",
+    "finish": "Port_Band"
+  },
+  {
+    "object": "PortFitting_coolant_out_out_paired_socket.005",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "PortFitting_coolant_out_out_band.005",
+    "source": "Power_PortBand",
+    "finish": "Port_Band"
+  },
+  {
+    "object": "PortFitting_coolant_out_out_chevron.006",
+    "source": "Power_PortBand",
+    "finish": "Port_Band"
+  },
+  {
+    "object": "PortFitting_coolant_out_in_chevron.006",
+    "source": "Power_PortBand",
+    "finish": "Port_Band"
+  },
+  {
+    "object": "Dock_support.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Masonry_foot.008",
+    "source": "Power_Concrete",
+    "finish": "FineConcrete"
+  },
+  {
+    "object": "Timber_leg.008",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Post_shoe.008",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Masonry_foot.009",
+    "source": "Power_Concrete",
+    "finish": "FineConcrete"
+  },
+  {
+    "object": "Timber_leg.009",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Post_shoe.009",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Masonry_foot.010",
+    "source": "Power_Concrete",
+    "finish": "FineConcrete"
+  },
+  {
+    "object": "Timber_leg.010",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Post_shoe.010",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Masonry_foot.011",
+    "source": "Power_Concrete",
+    "finish": "FineConcrete"
+  },
+  {
+    "object": "Timber_leg.011",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Post_shoe.011",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Bearer.004",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Bearer.005",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Floor_joist.006",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Floor_joist.007",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Floor_joist.008",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Tower_brace.008",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Tower_brace.009",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Tower_brace.010",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Tower_brace.011",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.072",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.073",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.074",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.075",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.076",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.077",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.078",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.079",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.080",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.081",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.082",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.083",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.084",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.085",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.086",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.087",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.088",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.089",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.090",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.091",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.092",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.093",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.094",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Wooden_stave.095",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Tank_bottom.002",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Iron_hoop.008",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Hoop_tensioner.008",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Hoop_bolt.008",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Iron_hoop.009",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Hoop_tensioner.009",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Hoop_bolt.009",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Iron_hoop.010",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Hoop_tensioner.010",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Hoop_bolt.010",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Iron_hoop.011",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Hoop_tensioner.011",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Hoop_bolt.011",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Roof_plank.072",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.073",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.074",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.075",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.076",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.077",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.078",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.079",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.080",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.081",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.082",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.083",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.084",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.085",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.086",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.087",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.088",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.089",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.090",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.091",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.092",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.093",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.094",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Roof_plank.095",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Eave_band.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Water_supply.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_body.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_stem.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.024",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.025",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.026",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.027",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.028",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.029",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.030",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.031",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_spoke.006",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_spoke.007",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_spoke.008",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_hub.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Water_return.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_pipe_bracket.004",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_clamp.004",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_pipe_bracket.005",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_clamp.005",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Ladder_stile.004",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Ladder_stile.005",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Ladder_rung.018",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Ladder_rung.019",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Ladder_rung.020",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Ladder_rung.021",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Ladder_rung.022",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Ladder_rung.023",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Ladder_rung.024",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Ladder_rung.025",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Ladder_rung.026",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Landing.002",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_brace.004",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_brace.005",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_post.008",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_post.009",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_post.010",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_post.011",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_rail.012",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_rail.013",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_rail.014",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_rail.015",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_rail.016",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  },
+  {
+    "object": "Landing_rail.017",
+    "source": "Power_Timber",
+    "finish": "Shared_Timber"
+  }
+]

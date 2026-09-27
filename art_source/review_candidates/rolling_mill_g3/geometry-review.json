@@ -1,0 +1,882 @@
+{
+  "checks": [
+    {
+      "check": "near: two hollow coiler shells",
+      "passed": true
+    },
+    {
+      "check": "near: reel cavity Coiler_drum_housing",
+      "passed": true
+    },
+    {
+      "check": "near: clear transverse stock slot Coiler_drum_housing z=-0.5",
+      "passed": true
+    },
+    {
+      "check": "near: clear transverse stock slot Coiler_drum_housing z=0",
+      "passed": true
+    },
+    {
+      "check": "near: clear transverse stock slot Coiler_drum_housing z=0.5",
+      "passed": true
+    },
+    {
+      "check": "near: inner top wall exists Coiler_drum_housing",
+      "passed": true
+    },
+    {
+      "check": "near: reel cavity Coiler_drum_housing.001",
+      "passed": true
+    },
+    {
+      "check": "near: clear transverse stock slot Coiler_drum_housing.001 z=-0.5",
+      "passed": true
+    },
+    {
+      "check": "near: clear transverse stock slot Coiler_drum_housing.001 z=0",
+      "passed": true
+    },
+    {
+      "check": "near: clear transverse stock slot Coiler_drum_housing.001 z=0.5",
+      "passed": true
+    },
+    {
+      "check": "near: inner top wall exists Coiler_drum_housing.001",
+      "passed": true
+    },
+    {
+      "check": "near: shaft clears north cover Coiler_end_cover",
+      "passed": true
+    },
+    {
+      "check": "near: shaft clears north cover Coiler_end_cover.002",
+      "passed": true
+    },
+    {
+      "check": "near: four curved saddle supports",
+      "passed": true
+    },
+    {
+      "check": "medium: two hollow coiler shells",
+      "passed": true
+    },
+    {
+      "check": "medium: reel cavity Coiler_drum_housing.002",
+      "passed": true
+    },
+    {
+      "check": "medium: clear transverse stock slot Coiler_drum_housing.002 z=-0.5",
+      "passed": true
+    },
+    {
+      "check": "medium: clear transverse stock slot Coiler_drum_housing.002 z=0",
+      "passed": true
+    },
+    {
+      "check": "medium: clear transverse stock slot Coiler_drum_housing.002 z=0.5",
+      "passed": true
+    },
+    {
+      "check": "medium: inner top wall exists Coiler_drum_housing.002",
+      "passed": true
+    },
+    {
+      "check": "medium: reel cavity Coiler_drum_housing.003",
+      "passed": true
+    },
+    {
+      "check": "medium: clear transverse stock slot Coiler_drum_housing.003 z=-0.5",
+      "passed": true
+    },
+    {
+      "check": "medium: clear transverse stock slot Coiler_drum_housing.003 z=0",
+      "passed": true
+    },
+    {
+      "check": "medium: clear transverse stock slot Coiler_drum_housing.003 z=0.5",
+      "passed": true
+    },
+    {
+      "check": "medium: inner top wall exists Coiler_drum_housing.003",
+      "passed": true
+    },
+    {
+      "check": "medium: shaft clears north cover Coiler_end_cover.004",
+      "passed": true
+    },
+    {
+      "check": "medium: shaft clears north cover Coiler_end_cover.006",
+      "passed": true
+    },
+    {
+      "check": "medium: four curved saddle supports",
+      "passed": true
+    },
+    {
+      "check": "far: two hollow coiler shells",
+      "passed": true
+    },
+    {
+      "check": "far: reel cavity Coiler_drum_housing.004",
+      "passed": true
+    },
+    {
+      "check": "far: clear transverse stock slot Coiler_drum_housing.004 z=-0.5",
+      "passed": true
+    },
+    {
+      "check": "far: clear transverse stock slot Coiler_drum_housing.004 z=0",
+      "passed": true
+    },
+    {
+      "check": "far: clear transverse stock slot Coiler_drum_housing.004 z=0.5",
+      "passed": true
+    },
+    {
+      "check": "far: inner top wall exists Coiler_drum_housing.004",
+      "passed": true
+    },
+    {
+      "check": "far: reel cavity Coiler_drum_housing.005",
+      "passed": true
+    },
+    {
+      "check": "far: clear transverse stock slot Coiler_drum_housing.005 z=-0.5",
+      "passed": true
+    },
+    {
+      "check": "far: clear transverse stock slot Coiler_drum_housing.005 z=0",
+      "passed": true
+    },
+    {
+      "check": "far: clear transverse stock slot Coiler_drum_housing.005 z=0.5",
+      "passed": true
+    },
+    {
+      "check": "far: inner top wall exists Coiler_drum_housing.005",
+      "passed": true
+    },
+    {
+      "check": "far: shaft clears north cover Coiler_end_cover.008",
+      "passed": true
+    },
+    {
+      "check": "far: shaft clears north cover Coiler_end_cover.010",
+      "passed": true
+    },
+    {
+      "check": "far: four curved saddle supports",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base Mill_motor_mount",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base Mill_motor_mount.001",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base Mill_motor_mount.002",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base Mill_motor_mount.003",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base Reel_motor_mount",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base Reel_motor_mount.001",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base Reel_motor_mount.002",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base Reel_motor_mount.003",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base Downcoiler_motor_mount",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base Downcoiler_motor_mount.001",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base HP_pump_motor_mount",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base HP_pump_motor_mount.001",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base HPU_motor_mount",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base HPU_motor_mount.001",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base HPU_motor_mount.002",
+      "passed": true
+    },
+    {
+      "check": "near: motor foot contacts casing and base HPU_motor_mount.003",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base Mill_motor_mount.004",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base Mill_motor_mount.005",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base Mill_motor_mount.006",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base Mill_motor_mount.007",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base Reel_motor_mount.004",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base Reel_motor_mount.005",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base Reel_motor_mount.006",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base Reel_motor_mount.007",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base Downcoiler_motor_mount.002",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base Downcoiler_motor_mount.003",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base HP_pump_motor_mount.002",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base HP_pump_motor_mount.003",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base HPU_motor_mount.004",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base HPU_motor_mount.005",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base HPU_motor_mount.006",
+      "passed": true
+    },
+    {
+      "check": "medium: motor foot contacts casing and base HPU_motor_mount.007",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base Mill_motor_mount.008",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base Mill_motor_mount.009",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base Mill_motor_mount.010",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base Mill_motor_mount.011",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base Reel_motor_mount.008",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base Reel_motor_mount.009",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base Reel_motor_mount.010",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base Reel_motor_mount.011",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base Downcoiler_motor_mount.004",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base Downcoiler_motor_mount.005",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base HP_pump_motor_mount.004",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base HP_pump_motor_mount.005",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base HPU_motor_mount.008",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base HPU_motor_mount.009",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base HPU_motor_mount.010",
+      "passed": true
+    },
+    {
+      "check": "far: motor foot contacts casing and base HPU_motor_mount.011",
+      "passed": true
+    }
+  ],
+  "contacts": {
+    "scope": "selected route surface intersections, all authored meshes; tagged dock fittings excluded; not containment or motion certification",
+    "contacts": [
+      {
+        "route": "HGC_crossover",
+        "component": "HGC_valve_block",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "HGC_crossover",
+        "component": "HGC_valve_block.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Coil_coolant_flow",
+        "component": "Induction_coil_box",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Coil_coolant_flow",
+        "component": "Induction_inverter",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Coil_coolant_return",
+        "component": "Induction_coil_box",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Coil_coolant_return",
+        "component": "Induction_inverter",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Descaler_HP_header",
+        "component": "Descaler_hood",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Descaler_HP_header",
+        "component": "Descaler_hood_door",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Descaler_HP_header",
+        "component": "Descaler_blank_flange",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Descaler_HP_header",
+        "component": "Descaler_header_tee",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Descaler_HP_header.001",
+        "component": "Descaler_hood",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Descaler_HP_header.001",
+        "component": "Descaler_hood_door",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Descaler_HP_header.001",
+        "component": "Descaler_blank_flange.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Descaler_HP_header.001",
+        "component": "Descaler_header_tee",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Descaler_header_tee",
+        "component": "Descaler_HP_header",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Descaler_header_tee",
+        "component": "Descaler_HP_header.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Descaler_header_tee",
+        "component": "HP_descale_line",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "HP_descale_line",
+        "component": "Descaler_header_tee",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "HP_descale_line",
+        "component": "HP_plunger_pump",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_manifold",
+        "component": "Laminar_blank_flange",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_manifold",
+        "component": "Laminar_header",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_manifold",
+        "component": "Laminar_header.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_manifold",
+        "component": "Laminar_header.002",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_manifold",
+        "component": "Laminar_header.003",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_manifold",
+        "component": "Laminar_feed",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header",
+        "component": "Laminar_manifold",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header",
+        "component": "Laminar_nozzle",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header",
+        "component": "Laminar_nozzle.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header",
+        "component": "Laminar_nozzle.002",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.001",
+        "component": "Laminar_manifold",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.001",
+        "component": "Laminar_nozzle.003",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.001",
+        "component": "Laminar_nozzle.004",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.001",
+        "component": "Laminar_nozzle.005",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.002",
+        "component": "Laminar_manifold",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.002",
+        "component": "Laminar_nozzle.006",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.002",
+        "component": "Laminar_nozzle.007",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.002",
+        "component": "Laminar_nozzle.008",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.003",
+        "component": "Laminar_manifold",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.003",
+        "component": "Laminar_nozzle.009",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.003",
+        "component": "Laminar_nozzle.010",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_header.003",
+        "component": "Laminar_nozzle.011",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "HGC_rack_line",
+        "component": "HGC_valve_block.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "HGC_rack_line",
+        "component": "HPU_tank",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "HGC_rack_line.001",
+        "component": "HGC_valve_block.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "HGC_rack_line.001",
+        "component": "HPU_tank",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_inlet_flange",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_body",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end_bolt.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end_bolt.004",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end_bolt.007",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end_bolt.010",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_strainer_body",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_strainer_screen_leg",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Treatment_exchanger",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Supply_main",
+        "component": "Treatment_exchanger",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Supply_main",
+        "component": "Spray_feed",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Supply_main",
+        "component": "Spray_feed.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Supply_main",
+        "component": "Laminar_feed",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Spray_feed",
+        "component": "Supply_main",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Spray_feed",
+        "component": "Work_roll_spray_link",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Spray_feed",
+        "component": "Work_roll_spray",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray_link",
+        "component": "Spray_feed",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray_link",
+        "component": "Work_roll_spray",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray_link",
+        "component": "Work_roll_spray.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray",
+        "component": "Spray_feed",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray",
+        "component": "Work_roll_spray_link",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray",
+        "component": "Work_roll_spray_arm",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray",
+        "component": "Work_roll_spray_arm.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray",
+        "component": "Work_roll_spray_arm.002",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray",
+        "component": "Work_roll_spray_arm.003",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray",
+        "component": "Spray_blank_flange",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.001",
+        "component": "Work_roll_spray_link",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.001",
+        "component": "Work_roll_spray_arm.004",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.001",
+        "component": "Work_roll_spray_arm.005",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.001",
+        "component": "Work_roll_spray_arm.006",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.001",
+        "component": "Work_roll_spray_arm.007",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.001",
+        "component": "Spray_blank_flange.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Spray_feed.001",
+        "component": "Supply_main",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Spray_feed.001",
+        "component": "Work_roll_spray_link.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Spray_feed.001",
+        "component": "Work_roll_spray.002",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray_link.001",
+        "component": "Spray_feed.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray_link.001",
+        "component": "Work_roll_spray.002",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray_link.001",
+        "component": "Work_roll_spray.003",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.002",
+        "component": "Spray_feed.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.002",
+        "component": "Work_roll_spray_link.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.002",
+        "component": "Work_roll_spray_arm.008",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.002",
+        "component": "Work_roll_spray_arm.009",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.002",
+        "component": "Work_roll_spray_arm.010",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.002",
+        "component": "Work_roll_spray_arm.011",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.002",
+        "component": "Spray_blank_flange.002",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.003",
+        "component": "Work_roll_spray_link.001",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.003",
+        "component": "Work_roll_spray_arm.012",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.003",
+        "component": "Work_roll_spray_arm.013",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.003",
+        "component": "Work_roll_spray_arm.014",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.003",
+        "component": "Work_roll_spray_arm.015",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Work_roll_spray.003",
+        "component": "Spray_blank_flange.003",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_feed",
+        "component": "Laminar_manifold",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Laminar_feed",
+        "component": "Supply_main",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Make_up_line",
+        "component": "Induction_inverter",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      },
+      {
+        "route": "Make_up_line",
+        "component": "Treatment_exchanger",
+        "reason": "Designed nozzle, inline tee, enclosed process connection or support"
+      }
+    ],
+    "unexpected": []
+  },
+  "tool_sha256": "2034e9e5dc218611dd6180582fc3db5a04c5e48d9458d8f606b95675e6f1e6c9",
+  "limits": "Coiler shell stock-path rays, shaft bore clearance and selected pipe surface contacts. Not full internal machinery, fluid balance or complete working-animation certification."
+}

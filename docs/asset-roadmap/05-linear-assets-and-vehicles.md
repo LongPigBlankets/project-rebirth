@@ -81,6 +81,8 @@ Add a `linear` family to `tools/candidates/linear.json`:
 
 `register_candidates()` in `tools/asset-build` expands `variants` × `heights` into routes (`pipe_straight_105`, `pipe_riser_045_105`, …) and one preview lineup that lays all pieces in a snake so every mating face is photographed. `linear_builder.py` uses `pipe()`, `flange()`, `valve()`, `belt()`, `brick_pier()` and a shared **end-face contract**: the mating face sits exactly on the tile edge at the class height with the class radius, asserted before export as `shaft_builder.py:145-165` asserts edge reach. LOD budgets are small (a pipe piece is a few hundred triangles) so hundreds of pieces stay cheap; all classes share `Shared_Iron`, `Shared_Stainless` (reinforced pipe), `Shared_Timber` (G1 conveyor frame) and one belt texture.
 
+**Superseded for pipe appearance by the owner on 2026-09-27:** G1 brown clay with lead lining, G2 copper with iron fittings, G3+ machined alloys; see `../design/buildings-and-modules.md`. The historical proposal follows and must not drive new pipe materials.
+
 Grades are visual as well as numeric: G1 pipe is riveted black iron on brick piers (TL2); Reinforced Pipe is flanged stainless on steel stands with pipe colour bands (TL4, and the bands double as the transport-class colour from the style tokens). Conveyor G1 is timber frame and canvas belt with a hand or shaft drive; G2 steel frame, rubber belt, motor at the head; G3 adds guards and hazard bands; G4 adds a cabinet and stack light.
 
 ## 5.7 Motion

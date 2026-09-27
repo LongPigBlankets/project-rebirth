@@ -1,0 +1,105 @@
+{
+  "asset": "electric_turbine",
+  "grade": 1,
+  "glb_sha256": "51cec772c81205e205de7a103007dfac94c029f2a64c8d45d0291c31115dd7b4",
+  "blend_sha256": "2f4c04408bcc9bbfac3f4d38f57aeb2d3ebe13c38bf1fc1a9290991c7f9d641d",
+  "metrics": {
+    "near": {
+      "triangles": 7952,
+      "surfaces": 11
+    },
+    "medium": {
+      "triangles": 4372,
+      "surfaces": 11
+    },
+    "far": {
+      "triangles": 3464,
+      "surfaces": 11
+    }
+  },
+  "runtime": {
+    "budget": {},
+    "budget_status": "measured_only",
+    "device": "Apple M5 Pro",
+    "draw_measurement": "viewport counters after explicit visible/hidden renders",
+    "frame_p50_ms": 13.282,
+    "frame_p95_ms": 18.736,
+    "hidden_draws": 979,
+    "passed": true,
+    "renderer": "gl_compatibility",
+    "samples": 60,
+    "scene_draw_calls_max": 1035,
+    "scene_primitives_max": 9365098.0,
+    "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+    "texture_memory_bytes": 450152576.0,
+    "viewport": [
+      1600,
+      900
+    ],
+    "visible_draw_call_delta": 56,
+    "visible_draws": 1035
+  },
+  "tests": {
+    "magnetic_generator_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "MAGNETIC_GENERATOR_TEST: 33 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g1-v1/magnetic_generator_test.log",
+      "passed": true
+    },
+    "generator_finish_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "GENERATOR_FINISH_TEST: 31 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g1-v1/generator_finish_test.log",
+      "passed": true
+    },
+    "power_buildings_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "POWER_BUILDINGS_TEST: 586 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g1-v1/power_buildings_test.log",
+      "passed": true
+    },
+    "port_heights_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "PORT_HEIGHTS_TEST: 309 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g1-v1/port_heights_test.log",
+      "passed": true
+    },
+    "shared_concrete_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "SHARED_CONCRETE_TEST: 25 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g1-v1/shared_concrete_test.log",
+      "passed": true
+    }
+  },
+  "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/g1-v1",
+  "approval": "pending owner appearance review; not installed",
+  "reviewer": "primary author",
+  "agent_tokens": null,
+  "child_agents": [],
+  "image_api_requests": 0,
+  "later_grades": "Baseline assessment only; no G2\u2013G4 mutations",
+  "baseline_artifacts": {
+    "electric_turbine": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/power/electric_turbine.glb",
+      "sha256": "6ede01add8e9636672f041622e4dc2772595896b06e79815396c1ad037bd22d1"
+    },
+    "generator_g2": {
+      "path": "/Users/crisu/Project Rebirth/.claude/worktrees/style-tokens-kit-enforcement-77f01e/.asset-image/builds/survey2/generator_g2/generator_g2.glb",
+      "sha256": "f1669543987478318160e78723aa46ea474c7c7e6fdc5586cad083ea1c8ed7dd"
+    },
+    "generator_g3": {
+      "path": "/Users/crisu/Project Rebirth/.claude/worktrees/style-tokens-kit-enforcement-77f01e/.asset-image/builds/survey2/generator_g3/generator_g3.glb",
+      "sha256": "cf1f79621e55bad6b26c09d75e2b882e1393e8ce52e1547e2fce40fdf0c58c25"
+    },
+    "generator_g4": {
+      "path": "/Users/crisu/Project Rebirth/.claude/worktrees/style-tokens-kit-enforcement-77f01e/.asset-image/builds/survey2/generator_g4/generator_g4.glb",
+      "sha256": "9583104d1edc454f1cf147bafaa8b6b250c398d2e6ca2f0dac11480fb49d52ff"
+    }
+  },
+  "scoped_contract_sha256": "06645dad5b4ed1b14a7de088ea3ef84d9e95de4e5a129c59565afdf6bc9b6b5d"
+}

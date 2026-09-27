@@ -109,7 +109,7 @@ class PromoteTests(unittest.TestCase):
         self.assertEqual((folder / 'backup/assets/buildings/power/burner_g2.glb').read_bytes(), b'installed model')
         after = (self.project / 'data/catalog/buildings.json').read_text()
         entry = next(row for row in json.loads(after) if row['id'] == 'burner_g2')
-        self.assertEqual((entry['ladder'], entry['grade'], entry['tech_level'], entry['industry']), ('burner', 2, 3, 'metallurgy'))
+        self.assertEqual((entry['ladder'], entry['grade'], entry['tech_level'], entry['industry']), ('burner', 2, 3, 'power'))
         start, end = asset_promote.catalog_entry_span(before, 'burner_g2')
         self.assertEqual(after[:start], before[:start])
         self.assertEqual(after[len(after) - (len(before) - end):], before[end:])
@@ -127,13 +127,13 @@ class PromoteTests(unittest.TestCase):
         spec = dict(next(row for row in json.loads(text) if row['id'] == 'burner_g2'))
         same, none = asset_promote.updated_catalog(text, spec)
         self.assertEqual((same, none), (text, {}))
-        spec['industry'] = 'power'
+        spec['industry'] = 'metallurgy'
         changed, changes = asset_promote.updated_catalog(text, spec)
-        self.assertEqual(changes, {'industry': {'from': 'metallurgy', 'to': 'power', 'was_present': True}})
+        self.assertEqual(changes, {'industry': {'from': 'power', 'to': 'metallurgy', 'was_present': True}})
         start, end = asset_promote.catalog_entry_span(changed, 'burner_g2')
-        restored = changed[:start] + changed[start:end].replace('"industry": "power"', '"industry": "metallurgy"', 1) + changed[end:]
+        restored = changed[:start] + changed[start:end].replace('"industry": "metallurgy"', '"industry": "power"', 1) + changed[end:]
         self.assertEqual(restored, text)   # nothing else moved
-        self.assertEqual(next(row for row in json.loads(changed) if row['id'] == 'burner_g2')['industry'], 'power')
+        self.assertEqual(next(row for row in json.loads(changed) if row['id'] == 'burner_g2')['industry'], 'metallurgy')
 
     def test_failing_test_restores_everything(self):
         steps = asset_promote.plan(self.args(), self.project)
@@ -223,7 +223,7 @@ class PromoteTests(unittest.TestCase):
         self.assertEqual(entry['asset'], 'res://assets/buildings/power/burner_g2.glb')
         self.assertEqual(entry['hit_height'], 3.6)
         self.assertEqual(entry['provisional'], ['construction_cost', 'research', 'unlock'])
-        self.assertEqual(entry['unlock']['room'], 'metallurgy_room')
+        self.assertEqual(entry['unlock']['room'], 'power_room')
         self.assertEqual(entry['research'], rows['burner_g1']['research'])             # the rung below's gate
         self.assertTrue({'iron', 'steel', 'brick', 'wire', 'piping'} <= set(entry['construction_cost']))
         self.assertEqual(entry['ports'], [p for p in json.loads((self.project / 'tools/candidates/burners.json').read_text())['candidates'] if p['id'] == 'burner_g2'][0]['ports']

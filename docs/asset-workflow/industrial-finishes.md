@@ -4,7 +4,7 @@ Owner-approved rollout, 26 September 2026. Roles are named and labelled in `data
 
 | Builder name | Intended role | TL |
 |---|---|---|
-| WorkingSteel | Restrained polish for machined shafts/rods; steam, transmission and turbines only | 2–5 |
+| WorkingSteel | Restrained polish for machined shafts/rods; explicit steam, transmission, turbine, pipe, chamber and lance components | 2–5 |
 | SatinSteel | Soft broad steel reflections on hardware | 3–5 |
 | DarkAlloy | Dark grained machinery and castings; no titanium claim | 3–5 |
 | PolishedMetal | Strong highlights on working shafts, rollers and tools | 3–5 |
@@ -12,7 +12,7 @@ Owner-approved rollout, 26 September 2026. Roles are named and labelled in `data
 | CleanEnamel | Clean industry-tinted coating | 3–5 |
 | CoatedCabinet | Rough non-metallic grey coating; cabinet accent retained | 3–5 |
 | ForgedIron | Fine pitted dark iron; earlier machinery/structure | 1–5 |
-| InsulationLagging | Fine off-white lagging cover, distinct from concrete; explicit steam/turbine/retort eligibility | 2–5 |
+| InsulationLagging | Fine off-white lagging cover, distinct from concrete; explicit steam/turbine/retort/chamber/burner eligibility | 2–5 |
 | FineConcrete | Matte aggregate concrete with restrained mottling | 1–5 |
 
 The library is `tools/blender/industrial_finishes.py`. It binds portable albedo, roughness and tangent normal maps, which work in editable Blender, exported GLB and rendered sprites. Generate the committed textures explicitly with Blender `--background --python tools/blender/industrial_finishes.py -- --project REPO --generate` under the host asset-job lock, before building so source hashes include the maps. No external image/API call is involved.
@@ -58,3 +58,19 @@ Use `curved_shapes.segments(radius, lod, minimum, span)` for round silhouettes a
 G3 steam separates structural slab/deck/columns (FineConcrete) from off-white thermal lagging (InsulationLagging); instrument faces remain unchanged. Do not infer all pale surfaces are concrete or use the foundation material for thermal covers. The insulation map has fine uniform texture with low normal amplitude, without concrete aggregate mottling.
 
 Radial sCO₂ explicitly assigns Base_plinth to FineConcrete: its legacy DurableAlloy_Base token does not describe the foundation's intended material. `RADIAL_PAINTED_ENCLOSURES` scopes CleanEnamel to the cool gear housings, inspection cover, oil tank/pump motor and control panel, tinted with the shared power colour. Hot pressure machinery, pipes, lagging and instruments retain their separate finishes. `power_finish_test.gd -- supercritical_co2_turbine` checks the focused staged model, including exact runtime power tint. See [the correction review](reviews/radial-power-finish/README.md).
+
+Chamber, burner and lance policies live in `tools/blender/metallurgy_finishes.py`. They emit an object-by-object surface decision ledger and assert geometry/assembly transforms are unchanged by assignment. See [engineering interpretations](reviews/metallurgy-finishes/ENGINEERING.md). The converter steel shell must not inherit a soot-only finish; trunnion carriers retain dark ferrous surfaces. Lagged hot-air ducts are distinct from structural concrete and hot-face refractory. The lance preheater uses a metal sheet jacket; ceramic lance coatings and gauge faces remain unchanged. New material-surface allocations are explicitly marked as candidate review costs, not installation approval.
+
+## Compressor and cooling rollout
+
+`tools/blender/compressor_finishes.py` assigns finishes by component role and source token; its per-LOD ledger verifies material assignment preserves geometry. G1 retains black enamel, brass and masonry. G2 retains coated machinery; G3/G4 separate concrete, satin steel, sheet enclosures, coated cabinets and polished shafts. G4 uses power burgundy on the gearbox.
+
+The legacy condenser/tank builder now uses the same portable maps through an explicit `cooling` family allow list (SatinSteel, WorkingSteel, ForgedIron, CoatedCabinet). No new texture sets. Its finish-vocabulary selection does not add a research tier to these ungraded utilities. See [the material review](reviews/compressor-cooling-finishes/REVIEW.md) for geometry corrections, measured costs and the unresolved G3 surface budget.
+
+### Rolling mill G1
+
+`forming_finishes.rolling_g1` selects WorkingSteel for contact rolls/rollers and shafts, ForgedIron for unpainted cast machinery and wet-service hardware, and FineConcrete for machine beds/supports and wet collection structures. Furnace brick, early-grade category paint and hot-stock materials retain their existing UVs and weathering. WorkingSteel now explicitly allows the forming family at TL2–5. Geometry/assembly and untouched-surface hashes guard the assignment. See [the G1 review](reviews/rolling-mill-finishes/REVIEW.md) for the isolated 13/8 surface study and declared curve/support/fitting repairs.
+
+Rolling mill G1 v3 reduces orange coverage to about 14.5% by assigning table frames, tank supports, cooling-bed framing and gear guards to ForgedIron; shape hashes remain unchanged. `forming_finishes.rolling_g2` reuses the guarded assignment helper for clean housing trim, WorkingSteel contact surfaces, SatinSteel casings/plumbing, DarkAlloy structure, SheetGrey cabinets and FineConcrete supports. Furnace brick/hot-face refractory, copper and black cable insulation remain distinct. See [the current ladder review](reviews/rolling-mill-finishes/CURRENT-REVIEW.md).
+
+Rolling mill G2 v3 adds modest orange accents to the screwdown boxes and shear head. G3 uses `rolling_g3` for clean category paint, sheet casings, working rolls and polished hydraulic rods. `forming_shapes.slotted_drum` supplies reusable hollow casings with real stock slots; `drum_saddle` follows the same circular profile. G3 final review verifies 90 coiler/shaft/motor-support checks and selected hydraulic/cooling route contacts. Production surface acceptance remains 14/10; see the current ladder report.

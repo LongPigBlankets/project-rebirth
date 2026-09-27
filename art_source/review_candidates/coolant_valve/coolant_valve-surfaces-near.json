@@ -1,0 +1,673 @@
+{
+  "asset": "coolant_valve",
+  "lod": "near",
+  "changed_faces": 4260,
+  "assignments": [
+    {
+      "object": "Tank_foot",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_foot.001",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg.001",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_foot.002",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg.002",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_foot.003",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg.003",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_tank",
+      "source_material": "Coolant_TankGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_seam",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_seam.001",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_seam.002",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_lid",
+      "source_material": "Coolant_TankGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fill_hatch",
+      "source_material": "Cooling_DarkFittings",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hatch_handle",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sight_glass_tap",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sight_glass_tap.001",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tube",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick.001",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick.002",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick.003",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick.004",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick.005",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gravity_feed",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Return_line",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Valve_body",
+      "source_material": "Cooling_DarkFittings",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Valve_spindle",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.001",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.002",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.003",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.004",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.005",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.006",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.007",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.008",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.009",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.010",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.011",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.012",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.013",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.014",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.015",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_spoke",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_spoke.001",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_spoke.002",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_hub",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_dock",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_dock.001",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dock_support",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.001",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.002",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.003",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.004",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.005",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.006",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.007",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.008",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.009",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.010",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.011",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.012",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.013",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.014",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.015",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.016",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.017",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.018",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.019",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.020",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.021",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.022",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.023",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.024",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.025",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.026",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.027",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.028",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.029",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.030",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.031",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.032",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.033",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.034",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.035",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.036",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.037",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.038",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.039",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.040",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.041",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.042",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.043",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.044",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.045",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.046",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.047",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.048",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.049",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.050",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.051",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.052",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.053",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.054",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.055",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.056",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.057",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.058",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rivet.059",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    }
+  ]
+}

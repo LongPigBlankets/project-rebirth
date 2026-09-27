@@ -1,0 +1,1094 @@
+{
+  "scope": "Nine staged material candidates; no game installation",
+  "assets": [
+    {
+      "id": "process_chamber_g2",
+      "family": "Process chambers",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v10",
+      "sha256": {
+        ".blend": "938877dd35346c1d38aa95dd269d0edca63554aee4d6b1ee9887e8207aeb0568",
+        ".glb": "631a5295b659944457494aba1aabfa032a3768846c477606ef9ca847fe7215d4"
+      },
+      "lods": {
+        "near": {
+          "triangles": 19698,
+          "fitting_triangles": 860,
+          "surfaces": 18,
+          "groups": {
+            "Tilt": 6304,
+            "Static": 13382,
+            "PourStream": 12
+          },
+          "bounds": {
+            "min": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "max": [
+              5.005,
+              7.0,
+              5.001
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 9904,
+          "fitting_triangles": 648,
+          "surfaces": 18,
+          "groups": {
+            "Tilt": 3280,
+            "Static": 6612,
+            "PourStream": 12
+          },
+          "bounds": {
+            "min": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "max": [
+              5.0,
+              7.0,
+              5.001
+            ]
+          }
+        },
+        "far": {
+          "triangles": 5446,
+          "fitting_triangles": 328,
+          "surfaces": 18,
+          "groups": {
+            "Tilt": 1796,
+            "Static": 3638,
+            "PourStream": 12
+          },
+          "bounds": {
+            "min": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "max": [
+              5.0,
+              7.0,
+              5.001
+            ]
+          }
+        }
+      },
+      "source_manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v10/source-manifest.json",
+      "source_sha256": "d3a98d8bcb98bf794dba7ed4e4bb4db52aeabcbd05eb5c70d7bec32ebce991ad",
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.039,
+        "frame_p95_ms": 8.386,
+        "hidden_draws": 1063,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1158,
+        "scene_primitives_max": 9400736.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 462517024.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 95,
+        "visible_draws": 1158
+      },
+      "industry": "metallurgy",
+      "game_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-matched-brick-dome",
+      "approval": "appearance accepted; staged",
+      "original_surface_limit": 16,
+      "original_surface_limit_passed": false,
+      "surface_study": {
+        "baseline_surface_budget": 16,
+        "review_surface_budget": 18,
+        "reason": "Three physically distinct static roles split legacy material slots: concrete foundations, thermal lagging and machined roller/shaft surfaces. Candidate-only material study; original runtime budget remains an explicit acceptance debt until owner review or optimization.",
+        "status": "proposed allocation only; production budget unchanged"
+      },
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v1",
+          "passed": false
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v10",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v2",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v3",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v4",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v5",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v6",
+          "passed": false
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v7",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v8",
+          "passed": false
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g2-v9",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "process_chamber_g3",
+      "family": "Process chambers",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g3-v4",
+      "sha256": {
+        ".blend": "1490d5af7525f666cda144ab79ae77bf55f271654d480811438d8b8895c1074f",
+        ".glb": "a5dda15fac8bae3d160229774391ccaaf3674403dd25622d26b236b728c35221"
+      },
+      "lods": {
+        "near": {
+          "triangles": 19458,
+          "fitting_triangles": 1216,
+          "surfaces": 16,
+          "groups": {
+            "Tilt": 2288,
+            "Static": 17158,
+            "PourStream": 12
+          },
+          "bounds": {
+            "min": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "max": [
+              5.005,
+              7.47,
+              5.005
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 9004,
+          "fitting_triangles": 852,
+          "surfaces": 16,
+          "groups": {
+            "Tilt": 1096,
+            "Static": 7896,
+            "PourStream": 12
+          },
+          "bounds": {
+            "min": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "max": [
+              5.0,
+              7.47,
+              5.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 4922,
+          "fitting_triangles": 292,
+          "surfaces": 16,
+          "groups": {
+            "Tilt": 640,
+            "Static": 4270,
+            "PourStream": 12
+          },
+          "bounds": {
+            "min": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "max": [
+              5.0,
+              7.47,
+              5.0
+            ]
+          }
+        }
+      },
+      "source_manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g3-v4/source-manifest.json",
+      "source_sha256": "04b9188e8c77ef7a820b2b7ee59aa9404fa41e6010d56dc7382cab992f95e9d3",
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.043,
+        "frame_p95_ms": 8.635,
+        "hidden_draws": 1063,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1148,
+        "scene_primitives_max": 9407226.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 473248534.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 85,
+        "visible_draws": 1148
+      },
+      "industry": "metallurgy",
+      "game_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-chamber-final",
+      "approval": "appearance accepted; staged",
+      "original_surface_limit": 16,
+      "original_surface_limit_passed": true,
+      "surface_study": null,
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g3-v1",
+          "passed": false
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g3-v2",
+          "passed": false
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g3-v3",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g3-v4",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "process_chamber_g4",
+      "family": "Process chambers",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g4-v2",
+      "sha256": {
+        ".blend": "4c4a61e93cdde3369524286544ff54992ff68fca360342ac3834b2def97b293a",
+        ".glb": "cea688308249a4dca34e6fdd2a2bbededb33e5987b76d88b88474624445c5072"
+      },
+      "lods": {
+        "near": {
+          "triangles": 20976,
+          "fitting_triangles": 1264,
+          "surfaces": 25,
+          "groups": {
+            "Tilt": 4072,
+            "Static": 15706,
+            "PourStream": 12,
+            "CoverLift": 1186
+          },
+          "bounds": {
+            "min": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "max": [
+              5.005,
+              7.42,
+              5.005
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 10358,
+          "fitting_triangles": 900,
+          "surfaces": 24,
+          "groups": {
+            "Tilt": 1936,
+            "Static": 7786,
+            "PourStream": 12,
+            "CoverLift": 624
+          },
+          "bounds": {
+            "min": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "max": [
+              5.0,
+              7.42,
+              5.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 5704,
+          "fitting_triangles": 372,
+          "surfaces": 23,
+          "groups": {
+            "Tilt": 980,
+            "Static": 4296,
+            "PourStream": 12,
+            "CoverLift": 416
+          },
+          "bounds": {
+            "min": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "max": [
+              5.0,
+              7.42,
+              5.0
+            ]
+          }
+        }
+      },
+      "source_manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g4-v2/source-manifest.json",
+      "source_sha256": "96bc2688653012fdb09ef331eced62a0e1d86293574dfdd8a64f89ebe54fce6a",
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.054,
+        "frame_p95_ms": 8.619,
+        "hidden_draws": 1063,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1193,
+        "scene_primitives_max": 9405436.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 460141348.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 130,
+        "visible_draws": 1193
+      },
+      "industry": "metallurgy",
+      "game_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-chamber-final",
+      "approval": "appearance accepted; staged",
+      "original_surface_limit": 20,
+      "original_surface_limit_passed": false,
+      "surface_study": {
+        "baseline_surface_budget": 20,
+        "review_surface_budget": 25,
+        "reason": "Separate foundation concrete, duct insulation, machined guide/lift-rod surfaces and retained disposable probe finishes across static and CoverLift assemblies. Candidate-only allocation; original runtime limit remains an owner-review/optimization debt.",
+        "status": "proposed allocation only; production budget unchanged"
+      },
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g4-v1",
+          "passed": false
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/process_chamber_g4-v2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "burner_g1",
+      "family": "Burners",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g1-v3",
+      "sha256": {
+        ".blend": "0ef13c7ad73f80f7e8ec49e66d8b9a55cfa7149a69b52afcfdfaf565857cacc1",
+        ".glb": "2ba9b243d4caa47cd47010e3bfb67b1aae60cf2595d3044dab37739fe8b26e7d"
+      },
+      "lods": {
+        "near": {
+          "triangles": 5864,
+          "fitting_triangles": 1036,
+          "surfaces": 7,
+          "groups": {
+            "Static": 5864
+          },
+          "bounds": {
+            "min": [
+              -2.79,
+              0.0,
+              -3.005
+            ],
+            "max": [
+              3.0,
+              4.475,
+              3.005
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 3212,
+          "fitting_triangles": 672,
+          "surfaces": 7,
+          "groups": {
+            "Static": 3212
+          },
+          "bounds": {
+            "min": [
+              -2.79,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              4.475,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 1884,
+          "fitting_triangles": 208,
+          "surfaces": 6,
+          "groups": {
+            "Static": 1884
+          },
+          "bounds": {
+            "min": [
+              -2.79,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              4.475,
+              3.0
+            ]
+          }
+        }
+      },
+      "source_manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g1-v3/source-manifest.json",
+      "source_sha256": "4f5f78090c3e2652a4ae9acf4de2a67034da2d1cc761d18b794099eb373b69c0",
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.123,
+        "frame_p95_ms": 9.045,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1019,
+        "scene_primitives_max": 9359166.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 453604143.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 40,
+        "visible_draws": 1019
+      },
+      "industry": "power",
+      "game_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-thermal-shapes",
+      "approval": "appearance accepted; staged",
+      "original_surface_limit": 10,
+      "original_surface_limit_passed": true,
+      "surface_study": null,
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g1-v1",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g1-v2",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g1-v3",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "burner_g2",
+      "family": "Burners",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g2-v2",
+      "sha256": {
+        ".blend": "9dec7a179648853ad292ef176e4c06f20323b24091a52a29d65177dfe3824b7d",
+        ".glb": "cea5db7f896f2422375bc10cff65e44c7923fedf44a768c7e69b6ee5505f28e5"
+      },
+      "lods": {
+        "near": {
+          "triangles": 6700,
+          "fitting_triangles": 1616,
+          "surfaces": 7,
+          "groups": {
+            "Static": 6700
+          },
+          "bounds": {
+            "min": [
+              -2.88,
+              0.0,
+              -3.005
+            ],
+            "max": [
+              3.0,
+              3.508,
+              1.264
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 4012,
+          "fitting_triangles": 1008,
+          "surfaces": 7,
+          "groups": {
+            "Static": 4012
+          },
+          "bounds": {
+            "min": [
+              -2.876,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              3.492,
+              1.264
+            ]
+          }
+        },
+        "far": {
+          "triangles": 2180,
+          "fitting_triangles": 332,
+          "surfaces": 7,
+          "groups": {
+            "Static": 2180
+          },
+          "bounds": {
+            "min": [
+              -2.876,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              3.466,
+              1.264
+            ]
+          }
+        }
+      },
+      "source_manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g2-v2/source-manifest.json",
+      "source_sha256": "7095f8bc820fa23beb2b85c986c8a86a37c0db9c06962fd0dad57816e27531ad",
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 6.9,
+        "frame_p95_ms": 6.96,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1019,
+        "scene_primitives_max": 9363346.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 455176999.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 40,
+        "visible_draws": 1019
+      },
+      "industry": "power",
+      "game_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-thermal-shapes",
+      "approval": "appearance accepted; staged",
+      "original_surface_limit": 10,
+      "original_surface_limit_passed": true,
+      "surface_study": null,
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g2-v1",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g2-v2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "burner_g3",
+      "family": "Burners",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g3-v3",
+      "sha256": {
+        ".blend": "947a65f511464e29565e79519d38361f4e657d6c531fb404c2ac8fc35a3431b0",
+        ".glb": "7c76536b80d3ccfca930e9b2abda201978b8b6a37729e8b89e477133d3475111"
+      },
+      "lods": {
+        "near": {
+          "triangles": 10232,
+          "fitting_triangles": 1616,
+          "surfaces": 12,
+          "groups": {
+            "Static": 10232
+          },
+          "bounds": {
+            "min": [
+              -2.882,
+              0.0,
+              -3.005
+            ],
+            "max": [
+              3.0,
+              3.78,
+              1.525
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 5996,
+          "fitting_triangles": 1008,
+          "surfaces": 12,
+          "groups": {
+            "Static": 5996
+          },
+          "bounds": {
+            "min": [
+              -2.883,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              3.78,
+              1.525
+            ]
+          }
+        },
+        "far": {
+          "triangles": 2956,
+          "fitting_triangles": 332,
+          "surfaces": 12,
+          "groups": {
+            "Static": 2956
+          },
+          "bounds": {
+            "min": [
+              -2.882,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              3.78,
+              1.525
+            ]
+          }
+        }
+      },
+      "source_manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g3-v3/source-manifest.json",
+      "source_sha256": "3831ca779f371b5ccf04ac98af1b480012a79275eee5e28703dde3d5611f6753",
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 6.904,
+        "frame_p95_ms": 7.586,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1044,
+        "scene_primitives_max": 9380676.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 478507789.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 65,
+        "visible_draws": 1044
+      },
+      "industry": "power",
+      "game_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-thermal-shapes",
+      "approval": "appearance accepted; staged",
+      "original_surface_limit": 10,
+      "original_surface_limit_passed": false,
+      "surface_study": {
+        "baseline_surface_budget": 10,
+        "review_surface_budget": 12,
+        "reason": "Distinguish the hot bare recuperator shell from enamel casing, and insulation cover from refractory ceramics. Candidate-only material allocation pending owner review or runtime optimization.",
+        "status": "proposed allocation only; production budget unchanged"
+      },
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g3-v1",
+          "passed": false
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g3-v2",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g3-v3",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "burner_g4",
+      "family": "Burners",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g4-v2",
+      "sha256": {
+        ".blend": "53b8306c4ecef7bd77111b4cc051cb46a289868b6eb88d6df1493e978ff8910a",
+        ".glb": "802e9e6cb416376832d8544869203572118081e439ea0524d3cc9f8f7f2063b3"
+      },
+      "lods": {
+        "near": {
+          "triangles": 8832,
+          "fitting_triangles": 1556,
+          "surfaces": 8,
+          "groups": {
+            "Static": 8832
+          },
+          "bounds": {
+            "min": [
+              -2.75,
+              0.0,
+              -3.005
+            ],
+            "max": [
+              3.0,
+              3.508,
+              2.55
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 5536,
+          "fitting_triangles": 1008,
+          "surfaces": 8,
+          "groups": {
+            "Static": 5536
+          },
+          "bounds": {
+            "min": [
+              -2.75,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              3.492,
+              2.55
+            ]
+          }
+        },
+        "far": {
+          "triangles": 3092,
+          "fitting_triangles": 332,
+          "surfaces": 8,
+          "groups": {
+            "Static": 3092
+          },
+          "bounds": {
+            "min": [
+              -2.75,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              3.466,
+              2.55
+            ]
+          }
+        }
+      },
+      "source_manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g4-v2/source-manifest.json",
+      "source_sha256": "85ca298189242e2a862c19a7f0c38c1ea074a5a2e5e917535c280cce4f59d405",
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 6.885,
+        "frame_p95_ms": 7.652,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1024,
+        "scene_primitives_max": 9374006.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 481653514.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 45,
+        "visible_draws": 1024
+      },
+      "industry": "power",
+      "game_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-thermal-shapes",
+      "approval": "appearance accepted; staged",
+      "original_surface_limit": 10,
+      "original_surface_limit_passed": true,
+      "surface_study": null,
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g4-v1",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/burner_g4-v2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "injection_lance",
+      "family": "Injection lances",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/injection_lance-v1",
+      "sha256": {
+        ".blend": "dc8bfa4d8ba70172605790503460628dff372fee955ad6c848551f712a60b6d9",
+        ".glb": "950d106e150c417e82b22a0448093b7edd86e1688dba567bd655561b8b7445f4"
+      },
+      "lods": {
+        "near": {
+          "triangles": 9774,
+          "fitting_triangles": 1036,
+          "surfaces": 9,
+          "groups": {
+            "Static": 9774
+          },
+          "bounds": {
+            "min": [
+              -3.014,
+              0.0,
+              -3.005
+            ],
+            "max": [
+              3.01,
+              3.241,
+              2.68
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 5702,
+          "fitting_triangles": 640,
+          "surfaces": 8,
+          "groups": {
+            "Static": 5702
+          },
+          "bounds": {
+            "min": [
+              -3.014,
+              0.0,
+              -3.005
+            ],
+            "max": [
+              3.0,
+              3.241,
+              2.68
+            ]
+          }
+        },
+        "far": {
+          "triangles": 2732,
+          "fitting_triangles": 220,
+          "surfaces": 8,
+          "groups": {
+            "Static": 2732
+          },
+          "bounds": {
+            "min": [
+              -3.014,
+              0.0,
+              -3.005
+            ],
+            "max": [
+              3.0,
+              3.241,
+              2.68
+            ]
+          }
+        }
+      },
+      "source_manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/injection_lance-v1/source-manifest.json",
+      "source_sha256": "9c85a35477ebc3975fb888819b826e70307c722e9fc868b0c492434cd61b6884",
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.343,
+        "frame_p95_ms": 9.167,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1029,
+        "scene_primitives_max": 9378716.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 444937008.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 50,
+        "visible_draws": 1029
+      },
+      "industry": "metallurgy",
+      "game_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-lance-final",
+      "approval": "appearance accepted; staged",
+      "original_surface_limit": 10,
+      "original_surface_limit_passed": true,
+      "surface_study": null,
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/injection_lance-v1",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "electric_injection_lance",
+      "family": "Injection lances",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/electric_injection_lance-v2",
+      "sha256": {
+        ".blend": "fa297bc6a6dc567f8f6fcb1184576eca835a0b7881ad982d509d2d07bb6b385d",
+        ".glb": "3aeb043c8def3f15dfa83a150bf11feb1758b07f95b06364ddd641e87ee38c2d"
+      },
+      "lods": {
+        "near": {
+          "triangles": 12366,
+          "fitting_triangles": 1072,
+          "surfaces": 12,
+          "groups": {
+            "Static": 12366
+          },
+          "bounds": {
+            "min": [
+              -3.012,
+              0.0,
+              -3.004
+            ],
+            "max": [
+              3.01,
+              4.37,
+              2.915
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 6770,
+          "fitting_triangles": 676,
+          "surfaces": 12,
+          "groups": {
+            "Static": 6770
+          },
+          "bounds": {
+            "min": [
+              -3.012,
+              0.0,
+              -3.004
+            ],
+            "max": [
+              3.0,
+              4.37,
+              2.915
+            ]
+          }
+        },
+        "far": {
+          "triangles": 3268,
+          "fitting_triangles": 244,
+          "surfaces": 11,
+          "groups": {
+            "Static": 3268
+          },
+          "bounds": {
+            "min": [
+              -3.012,
+              0.0,
+              -3.004
+            ],
+            "max": [
+              3.0,
+              4.37,
+              2.915
+            ]
+          }
+        }
+      },
+      "source_manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/electric_injection_lance-v2/source-manifest.json",
+      "source_sha256": "094b1110ed86e84c720a08f295e7b78d2849807bfaf7e44290595de595732c32",
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 7.895,
+        "frame_p95_ms": 9.131,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1044,
+        "scene_primitives_max": 9391566.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 461976349.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 65,
+        "visible_draws": 1044
+      },
+      "industry": "metallurgy",
+      "game_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-lance-final",
+      "approval": "appearance accepted; staged",
+      "original_surface_limit": 10,
+      "original_surface_limit_passed": false,
+      "surface_study": {
+        "baseline_surface_budget": 10,
+        "review_surface_budget": 12,
+        "reason": "Preserve instrument faces separately from coated controls and distinguish machined running surfaces from structural iron. Candidate-only material allocation pending owner review or runtime optimization.",
+        "status": "proposed allocation only; production budget unchanged"
+      },
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/electric_injection_lance-v1",
+          "passed": false
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/electric_injection_lance-v2",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "reviewer": "primary author; not independent",
+  "agent_tokens": null,
+  "child_agents": [],
+  "new_texture_sets": [],
+  "image_api_requests": 0
+}

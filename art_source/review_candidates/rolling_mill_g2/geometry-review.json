@@ -1,0 +1,300 @@
+{
+  "checks": [
+    {
+      "check": "near: two smooth roll profiles",
+      "passed": true
+    },
+    {
+      "check": "near: authored Liquid_inlet_flange",
+      "passed": true
+    },
+    {
+      "check": "near: authored Fuel_inlet_flange",
+      "passed": true
+    },
+    {
+      "check": "near: cable insulation separate from metal",
+      "passed": true
+    },
+    {
+      "check": "medium: two smooth roll profiles",
+      "passed": true
+    },
+    {
+      "check": "medium: authored Liquid_inlet_flange",
+      "passed": true
+    },
+    {
+      "check": "medium: authored Fuel_inlet_flange",
+      "passed": true
+    },
+    {
+      "check": "medium: cable insulation separate from metal",
+      "passed": true
+    },
+    {
+      "check": "far: two smooth roll profiles",
+      "passed": true
+    },
+    {
+      "check": "far: authored Liquid_inlet_flange",
+      "passed": true
+    },
+    {
+      "check": "far: authored Fuel_inlet_flange",
+      "passed": true
+    },
+    {
+      "check": "far: cable insulation separate from metal",
+      "passed": true
+    }
+  ],
+  "contacts": {
+    "scope": "selected route surface intersections, all authored meshes; tagged dock fittings excluded; not containment or motion certification",
+    "contacts": [
+      {
+        "route": "Pit_fuel_gas_main_riser",
+        "component": "Fuel_inlet_flange",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_fuel_gas_main_riser",
+        "component": "Pit_fuel_gas_main_header",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_fuel_gas_main_riser",
+        "component": "Pit_fuel_valve_body",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_fuel_gas_main_riser",
+        "component": "Pit_fuel_valve_end",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_fuel_gas_main_riser",
+        "component": "Pit_fuel_valve_end.001",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_fuel_gas_main_header",
+        "component": "Pit_fuel_gas_main_riser",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_fuel_gas_main_header",
+        "component": "Pit_fuel_gas_main_drop",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_fuel_gas_main_header",
+        "component": "Pit_fuel_gas_drop",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_fuel_gas_main_drop",
+        "component": "Pit_fuel_gas_main_header",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_fuel_gas_drop",
+        "component": "Pit_fuel_gas_main_header",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_hot_air_main",
+        "component": "Pit_recuperator",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_hot_air_main",
+        "component": "Pit_hot_air_header",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Pit_hot_air_header",
+        "component": "Pit_hot_air_main",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_inlet_flange",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_body",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end_bolt.001",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end_bolt.004",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end.001",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end_bolt.007",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_isolating_valve_end_bolt.010",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_strainer_body",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_strainer_screen_leg",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_pipe_pier",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_main_entry",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_inlet_pipe",
+        "component": "Liquid_main_exit",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_entry",
+        "component": "Liquid_inlet_pipe",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_entry",
+        "component": "Header_blank_flange.001",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_entry",
+        "component": "Descale_feed",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_entry",
+        "component": "Roll_cooling_arm",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_entry",
+        "component": "Roll_cooling_arm.001",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_entry",
+        "component": "Roll_cooling_arm.002",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_entry",
+        "component": "Roll_cooling_arm.003",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_exit",
+        "component": "Liquid_inlet_pipe",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_exit",
+        "component": "Header_blank_flange.002",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_exit",
+        "component": "Roll_cooling_arm.004",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_exit",
+        "component": "Roll_cooling_arm.005",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_exit",
+        "component": "Roll_cooling_arm.006",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Liquid_main_exit",
+        "component": "Roll_cooling_arm.007",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Descale_header",
+        "component": "Descale_header_arm",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Descale_header",
+        "component": "Descale_header_arm.001",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Descale_header",
+        "component": "Descale_header_arm.002",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Descale_header",
+        "component": "Descale_header_arm.003",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Descale_header",
+        "component": "Descale_header_arm.004",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Descale_header",
+        "component": "Header_blank_flange",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Descale_header",
+        "component": "Descale_feed",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Descale_feed",
+        "component": "Liquid_main_entry",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      },
+      {
+        "route": "Descale_feed",
+        "component": "Descale_header",
+        "reason": "Designed inline joint, nozzle, end closure or support"
+      }
+    ],
+    "unexpected": []
+  },
+  "tool_sha256": "4d2f768847d71ce9a4291b54e463eb30eab4dfb618b8c89464a97a4fd1bf363b",
+  "limits": "Selected pipe surface intersections; tagged generic fittings excluded. Builder separately samples manipulator, crane and shear travel. Not continuous all-component motion or internal-fluid certification."
+}

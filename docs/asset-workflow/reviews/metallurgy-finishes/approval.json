@@ -1,0 +1,69 @@
+{
+  "approval": "appearance accepted; production budget gates remain separate",
+  "user_message": "ok cool, approved. Next look at the other modules - compressors and condensers",
+  "assets": [
+    {
+      "id": "process_chamber_g2",
+      "sha256": {
+        ".blend": "938877dd35346c1d38aa95dd269d0edca63554aee4d6b1ee9887e8207aeb0568",
+        ".glb": "631a5295b659944457494aba1aabfa032a3768846c477606ef9ca847fe7215d4"
+      }
+    },
+    {
+      "id": "process_chamber_g3",
+      "sha256": {
+        ".blend": "1490d5af7525f666cda144ab79ae77bf55f271654d480811438d8b8895c1074f",
+        ".glb": "a5dda15fac8bae3d160229774391ccaaf3674403dd25622d26b236b728c35221"
+      }
+    },
+    {
+      "id": "process_chamber_g4",
+      "sha256": {
+        ".blend": "4c4a61e93cdde3369524286544ff54992ff68fca360342ac3834b2def97b293a",
+        ".glb": "cea688308249a4dca34e6fdd2a2bbededb33e5987b76d88b88474624445c5072"
+      }
+    },
+    {
+      "id": "burner_g1",
+      "sha256": {
+        ".blend": "0ef13c7ad73f80f7e8ec49e66d8b9a55cfa7149a69b52afcfdfaf565857cacc1",
+        ".glb": "2ba9b243d4caa47cd47010e3bfb67b1aae60cf2595d3044dab37739fe8b26e7d"
+      }
+    },
+    {
+      "id": "burner_g2",
+      "sha256": {
+        ".blend": "9dec7a179648853ad292ef176e4c06f20323b24091a52a29d65177dfe3824b7d",
+        ".glb": "cea5db7f896f2422375bc10cff65e44c7923fedf44a768c7e69b6ee5505f28e5"
+      }
+    },
+    {
+      "id": "burner_g3",
+      "sha256": {
+        ".blend": "947a65f511464e29565e79519d38361f4e657d6c531fb404c2ac8fc35a3431b0",
+        ".glb": "7c76536b80d3ccfca930e9b2abda201978b8b6a37729e8b89e477133d3475111"
+      }
+    },
+    {
+      "id": "burner_g4",
+      "sha256": {
+        ".blend": "53b8306c4ecef7bd77111b4cc051cb46a289868b6eb88d6df1493e978ff8910a",
+        ".glb": "802e9e6cb416376832d8544869203572118081e439ea0524d3cc9f8f7f2063b3"
+      }
+    },
+    {
+      "id": "injection_lance",
+      "sha256": {
+        ".blend": "dc8bfa4d8ba70172605790503460628dff372fee955ad6c848551f712a60b6d9",
+        ".glb": "950d106e150c417e82b22a0448093b7edd86e1688dba567bd655561b8b7445f4"
+      }
+    },
+    {
+      "id": "electric_injection_lance",
+      "sha256": {
+        ".blend": "fa297bc6a6dc567f8f6fcb1184576eca835a0b7881ad982d509d2d07bb6b385d",
+        ".glb": "3aeb043c8def3f15dfa83a150bf11feb1758b07f95b06364ddd641e87ee38c2d"
+      }
+    }
+  ]
+}

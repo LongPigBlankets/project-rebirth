@@ -1,0 +1,131 @@
+{
+  "family": "condensers",
+  "builder": "electric_condenser_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/power",
+  "source_dir": "art_source/power",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "report",
+    "reason": "First G2 geometry review; strict triangle/surface and style limits, legibility measured for visual acceptance."
+  },
+  "candidates": [
+    {
+      "id": "condenser_g2",
+      "name": "Condenser G2 \u00b7 Electric condenser",
+      "ladder": "condenser",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "chemistry",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 6.8,
+      "budget": {
+        "near": 38000,
+        "medium": 22000,
+        "far": 11000,
+        "surfaces": 16
+      },
+      "ports": [
+        {
+          "id": "gas_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "air_gas"
+          ]
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "new:brine"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "nitrogen",
+            "hydrogen"
+          ]
+        },
+        {
+          "id": "condensate_out",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "tar",
+            "ammonia_liquor",
+            "light_oil"
+          ]
+        },
+        {
+          "id": "electricity_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "electricity",
+          "height": 1.05,
+          "carries": []
+        }
+      ],
+      "moving_groups": [
+        "Compressor",
+        "CondenserFan",
+        "CoolantPump"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "tall_elements": [
+        {
+          "name": "Refrigerant fan stack",
+          "x": 1.35,
+          "z": -1.65,
+          "radius": 0.74,
+          "height": 6.5
+        }
+      ],
+      "notes": "Appearance candidate only. Scoped source: modules-2/briefs/separation.json condenser_g2. Existing west gas and south paired coolant docks retained. Added east gas outlet, north condensate outlet and electricity. 6.8 m headroom required. No cryogenic performance or thermal recipes implied.",
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/separation.json",
+      "kind": "module",
+      "slot_form": "A 2.4 m section with a full-height cooling jacket in two half-shells, bellows-jointed jacket nozzles low on the west face and high on the east so the coolant runs counter to the vapour, a lagged band across the top third, a 0.25 m condensate seal-leg pipe running down the outside of the sections below it to the chassis base, a sight glass beside the manway and a frost-white patch on the jacket when the refrigeration is running."
+    }
+  ]
+}

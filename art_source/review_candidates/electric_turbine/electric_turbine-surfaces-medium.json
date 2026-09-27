@@ -1,0 +1,1076 @@
+{
+  "lod": "medium",
+  "geometry_preserved": true,
+  "geometry_sha256": "264b55680cda1ac89f1b1bbe42a9a98237ad0129e010bbf1a617e7f4e5241d73",
+  "changed_faces": 1230,
+  "assignments": [
+    {
+      "object": "Generator_foundation.001",
+      "source": "Power_Stone",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Salvaged_skid.002",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Salvaged_skid.003",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bearing_crossmember.002",
+      "source": "Power_Blue",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bearing_pedestal.002",
+      "source": "Power_Blue",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Split_bearing_foot.002",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Open_bearing_bush.002",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bearing_cap_bolt.004",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bearing_cap_bolt.005",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bearing_crossmember.003",
+      "source": "Power_Blue",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bearing_pedestal.003",
+      "source": "Power_Blue",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Split_bearing_foot.003",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Open_bearing_bush.003",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bearing_cap_bolt.006",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bearing_cap_bolt.007",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Potted_stator.001",
+      "source": "Generator_Ceramic",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_00_continuous_spiral.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_00_start.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_00_finish_under_winding.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_01_continuous_spiral.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_01_start.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_01_finish_under_winding.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_02_continuous_spiral.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_02_start.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_02_finish_under_winding.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_03_continuous_spiral.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_03_start.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_03_finish_under_winding.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_04_continuous_spiral.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_04_start.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_04_finish_under_winding.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_05_continuous_spiral.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_05_start.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_05_finish_under_winding.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_06_continuous_spiral.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_06_start.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_06_finish_under_winding.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_07_continuous_spiral.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_07_start.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_07_finish_under_winding.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_08_continuous_spiral.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_08_start.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Coil_08_finish_under_winding.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_0_series_link.002",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_0_series_link.003",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_0_star_lead.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_0_line_lead.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_1_series_link.002",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_1_series_link.003",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_1_star_lead.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_1_line_lead.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_2_series_link.002",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_2_series_link.003",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_2_star_lead.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_2_line_lead.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Insulated_phase_junction.001",
+      "source": "Generator_Ceramic",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stator_mount.002",
+      "source": "Power_Blue",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fixed_stator_stay.002",
+      "source": "Power_Blue",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stator_mount.003",
+      "source": "Power_Blue",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fixed_stator_stay.003",
+      "source": "Power_Blue",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Continuous_driven_shaft.001",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shaft_key.001",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rotor_axial_tie.006",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rotor_axial_tie.007",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rotor_axial_tie.008",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rotor_axial_tie.009",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rotor_axial_tie.010",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rotor_axial_tie.011",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Front_steel_flux_return.001",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Front_clamping_hub.001",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Front_shaft_locknut.001",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Front_magnet_retention_bed.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_00_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_01_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_02_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_03_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_04_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_05_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_06_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_07_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_08_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_09_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_10_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Front_Magnet_11_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_steel_flux_return.001",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rear_clamping_hub.001",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rear_shaft_locknut.001",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rear_magnet_retention_bed.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_00_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_01_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_02_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_03_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_04_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_05_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_06_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_07_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_08_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_09_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_10_S.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rear_Magnet_11_N.001",
+      "source": "Generator_Ferrite",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Shaft_coupling.001",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Keyed_input_coupling.001",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Guard_mount_crossbar.002",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Guard_mount_crossbar.003",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Guard_edge.002",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Guard_inner_collar.002",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Guard_edge.003",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Guard_inner_collar.003",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Peripheral_splash_guard.001",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Peripheral_splash_guard.001",
+      "source": "Power_Blue",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Deep_rib_west.008",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_east.008",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_full_depth_bridge.008",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_west.009",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_east.009",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_full_depth_bridge.009",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_west.010",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_east.010",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_full_depth_bridge.010",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_west.011",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_east.011",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_full_depth_bridge.011",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_west.012",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_east.012",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_full_depth_bridge.012",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_west.013",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_east.013",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_full_depth_bridge.013",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_west.014",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_east.014",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_full_depth_bridge.014",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_west.015",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_east.015",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Deep_rib_full_depth_bridge.015",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cream_rim_saddle.001",
+      "source": "Generator_Ceramic",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cream_top_junction.001",
+      "source": "Generator_Ceramic",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Clamp_cheek_strap.004",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Clamp_cheek_strap.005",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Clamp_cheek_strap.006",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Clamp_cheek_strap.007",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Top_junction_cable_gland.003",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Top_junction_cable_gland.004",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Top_junction_cable_gland.005",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Terminal_pedestal.001",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Terminal_box.001",
+      "source": "Power_Blue",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Electrical_dock.001",
+      "source": "Power_Blue",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dock_anchor_foot.002",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dock_support_post.002",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dock_anchor_foot.003",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dock_support_post.003",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Phase_0_bushing_flange.001",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Phase_0_terminal_bushing.001",
+      "source": "Generator_Ceramic",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_0_copper_contact.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_0_stator_output.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_0_electrical_output.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_1_bushing_flange.001",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Phase_1_terminal_bushing.001",
+      "source": "Generator_Ceramic",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_1_copper_contact.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_1_stator_output.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_1_electrical_output.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_2_bushing_flange.001",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Phase_2_terminal_bushing.001",
+      "source": "Generator_Ceramic",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_2_copper_contact.001",
+      "source": "Power_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_2_stator_output.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Phase_2_electrical_output.001",
+      "source": "Generator_CableRubber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Edge_cable_cleat.002",
+      "source": "Generator_Ceramic",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Edge_cable_cleat.003",
+      "source": "Generator_Ceramic",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cable_bracket_base.002",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_bracket_arm.002",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_bracket_diagonal.002",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_bracket_base.003",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_bracket_arm.003",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_bracket_diagonal.003",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Terminal_access_cover.001",
+      "source": "Power_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cover_screw.004",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cover_screw.005",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cover_screw.006",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cover_screw.007",
+      "source": "Generator_MachinedSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    }
+  ]
+}

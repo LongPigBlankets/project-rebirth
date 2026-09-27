@@ -1,0 +1,166 @@
+{
+  "scope": "selected route surface intersections, all authored meshes; tagged dock fittings excluded; not containment or motion certification",
+  "contacts": [
+    {
+      "route": "Nitrogen_supply",
+      "component": "Nitrogen_jacket",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Nitrogen_supply",
+      "component": "Supply_valve_body",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Nitrogen_supply",
+      "component": "Supply_valve_stem",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Nitrogen_supply",
+      "component": "Supply_flange",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Nitrogen_return",
+      "component": "Nitrogen_jacket",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Nitrogen_return",
+      "component": "Return_flange",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Nitrogen_return",
+      "component": "Return_valve_body",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Nitrogen_return",
+      "component": "Return_valve_stem",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_builder_0",
+      "component": "Vaporiser_fin.002",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_builder_0",
+      "component": "Pressure_lower",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_builder_0",
+      "component": "Pressure_upper",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_builder_1",
+      "component": "Vaporiser_fin.005",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_builder_1",
+      "component": "Pressure_lower",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_builder_1",
+      "component": "Pressure_upper",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_builder_2",
+      "component": "Vaporiser_fin.008",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_builder_2",
+      "component": "Pressure_lower",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_builder_2",
+      "component": "Pressure_upper",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_lower",
+      "component": "Nitrogen_jacket",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_lower",
+      "component": "Nitrogen_jacket_seam",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_lower",
+      "component": "Pressure_builder_0",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_lower",
+      "component": "Pressure_builder_1",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_lower",
+      "component": "Pressure_builder_2",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_lower",
+      "component": "Vaporiser_lower_rail",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_upper",
+      "component": "Nitrogen_jacket",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_upper",
+      "component": "Pressure_builder_0",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_upper",
+      "component": "Pressure_builder_1",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_upper",
+      "component": "Pressure_builder_2",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_upper",
+      "component": "Pressure_regulator",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_upper",
+      "component": "Vaporiser_riser_clamp",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Pressure_upper",
+      "component": "Vaporiser_riser_clamp.001",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Relief_line",
+      "component": "Nitrogen_jacket",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Relief_line",
+      "component": "Relief_valve",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    }
+  ],
+  "unexpected": []
+}

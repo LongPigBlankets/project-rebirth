@@ -1,0 +1,138 @@
+{
+  "asset": {
+    "id": "rolling_mill_g3",
+    "name": "Rolling Mill (G3)",
+    "ladder": "rolling_mill",
+    "grade": 3,
+    "ladder_note": "Rolling Mill G3, capstone",
+    "footprint": [
+      6,
+      3
+    ],
+    "height_max": 6.0,
+    "budget": {
+      "near": 20000,
+      "medium": 10000,
+      "far": 5000,
+      "surfaces": 10
+    },
+    "ports": [
+      {
+        "id": "electricity_in",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "electricity",
+        "height": 1.05
+      },
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "hot_cast_steel",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          5,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "liquid_in",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65
+      }
+    ],
+    "moving_groups": [
+      "EntryReel",
+      "ExitReel",
+      "Downcoiler"
+    ],
+    "lineup": [
+      {
+        "kind": "electric_turbine",
+        "offset": [
+          2,
+          -3
+        ],
+        "turns": 1
+      },
+      {
+        "kind": "casting_mould",
+        "offset": [
+          -3,
+          0
+        ],
+        "turns": 3
+      },
+      {
+        "kind": "cooling",
+        "offset": [
+          7,
+          0
+        ],
+        "turns": 0
+      }
+    ],
+    "notes": "Four-high reversing hot Steckel mill with coiler furnaces (electric heated), HGC cylinders, work-roll sprays, induction heater, laminar cooling and downcoiler. Reels rotate about Z at their drum axes. Design: .asset-image/batches/modules-1/rolling_mill_g3/design.md.",
+    "tech_level": 5,
+    "industry": "manufacturing",
+    "enclosable": true
+  },
+  "family": {
+    "acceptance": {
+      "triangle_multiplier": 1.2,
+      "exclude_port_band_surface": true,
+      "legibility": "report",
+      "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."
+    },
+    "family": "forming",
+    "builder": "forming_builder.py",
+    "factory": "power",
+    "static_group": "Static",
+    "style_enforcement": "report",
+    "install_dir": "assets/buildings/metalworks",
+    "source_dir": "art_source/metalworks"
+  },
+  "scope": "G3 finish refresh and coiler casing corrections. Retain 12x6m footprint, four ports, existing four-high stack and low coiler layout.",
+  "materials": {
+    "CleanEnamel": "Restrained manufacturing orange on housing posts and coiler end rings",
+    "WorkingSteel": "Contact rolls, exposed shafts, reels and mandrel",
+    "PolishedMetal": "Hydraulic piston rods",
+    "SatinSteel": "Wet-service pipework, motor casings and hydraulic equipment",
+    "DarkAlloy": "Machine structure and gearbox bodies",
+    "SheetGrey": "Cabinets, sheet enclosures, coiler outer shells",
+    "FineConcrete": "Foundations, wet collection and external insulated-coiler supports"
+  },
+  "geometry_repairs": [
+    "Hollow coiler casings with real side stock slots instead of solid cylinders.",
+    "Hollow end rings and a bored north end cover leave reel and shaft clearance.",
+    "Concave coiler saddles meet curved shell instead of overlapping it.",
+    "Existing rolls re-tessellated and smoothed with preserved radii and contact heights.",
+    "Pressure/return risers moved to the tank sides to clear the hydraulic power-unit motors and fan cowls.",
+    "Add motor feet and downcoiler motor plinth where legacy motor bodies floated above their foundations."
+  ],
+  "acceptance": "Unchanged production budgets reported separately from isolated appearance-study cap. No complete working-animation certification.",
+  "approval": "pending",
+  "integration": "not performed",
+  "revision": "Approximately 27% more orange than the previous revision, added to the pinion drive casing and flange. Clean orange posts and coiler rings, silver rolls and hydraulic rods, differentiated casings and cabinets. Hollow slotted coilers, curved saddles, clear hydraulic routes and supported motors."
+}

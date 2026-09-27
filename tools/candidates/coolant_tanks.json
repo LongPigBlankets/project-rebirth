@@ -1,0 +1,197 @@
+{
+  "family": "coolant_tanks",
+  "builder": "coolant_tank_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/power",
+  "source_dir": "art_source/power",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "report",
+    "reason": "Strict geometry/material limits; owner appearance review, measured silhouette and runtime cost."
+  },
+  "candidates": [
+    {
+      "id": "coolant_tank_g1",
+      "name": "Coolant Tank G1 \u00b7 Wooden tower",
+      "ladder": "coolant_tank",
+      "grade": 1,
+      "tech_level": 1,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 6.8,
+      "ports": [
+        {
+          "id": "coolant_out",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": []
+        }
+      ],
+      "moving_groups": [],
+      "motion": "static",
+      "enclosable": false,
+      "budget": {
+        "near": 18000,
+        "medium": 10000,
+        "far": 6500,
+        "surfaces": 14
+      },
+      "runtime_budget": {
+        "visible_draw_call_delta": 70
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/coolant_tanks.json",
+      "notes": "Appearance candidate. Same G2 dock and footprint; reserve 6.8 m overhead across the ladder. Paired physical supply/liquid return represents one legacy logical port. New coolant goods, replenishment and phase-aware returns remain future gameplay work.",
+      "tall_elements": [
+        {
+          "name": "Wooden tower",
+          "x": 0,
+          "z": 0,
+          "radius": 1.25,
+          "height": 4.65
+        }
+      ]
+    },
+    {
+      "id": "coolant_tank_g3",
+      "name": "Coolant Tank G3 \u00b7 Nitrogen Dewar",
+      "ladder": "coolant_tank",
+      "grade": 3,
+      "tech_level": 4,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 6.8,
+      "ports": [
+        {
+          "id": "coolant_out",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": []
+        }
+      ],
+      "moving_groups": [],
+      "motion": "static",
+      "enclosable": false,
+      "budget": {
+        "near": 30000,
+        "medium": 18000,
+        "far": 10000,
+        "surfaces": 14
+      },
+      "runtime_budget": {
+        "visible_draw_call_delta": 70
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/coolant_tanks.json",
+      "notes": "Appearance candidate. Same G2 dock and footprint; reserve 6.8 m overhead across the ladder. Paired physical supply/liquid return represents one legacy logical port. New coolant goods, replenishment and phase-aware returns remain future gameplay work.",
+      "tall_elements": [
+        {
+          "name": "Nitrogen Dewar",
+          "x": 0,
+          "z": 0.3,
+          "radius": 1.13,
+          "height": 5.35
+        }
+      ]
+    },
+    {
+      "id": "coolant_tank_g4",
+      "name": "Coolant Tank G4 \u00b7 Four-container helium bank",
+      "ladder": "coolant_tank",
+      "grade": 4,
+      "tech_level": 5,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        4,
+        4
+      ],
+      "height_max": 6.8,
+      "ports": [
+        {
+          "id": "coolant_out",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": []
+        }
+      ],
+      "moving_groups": [],
+      "motion": "static",
+      "enclosable": false,
+      "budget": {
+        "near": 40000,
+        "medium": 22000,
+        "far": 11000,
+        "surfaces": 14
+      },
+      "runtime_budget": {
+        "visible_draw_call_delta": 70
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/coolant_tanks.json",
+      "notes": "Owner-directed 8\u00d78 m exception. Preserve the northwest placement anchor, expand 2 m east/south, retaining north tile [1,0] and 0.65 m dock height. Upgrade must require the extra site to be free. Four isolated nitrogen shield containers plus one helium Dewar. No new fluid simulation.",
+      "tall_elements": [
+        {
+          "name": "Helium Dewar service head",
+          "x": 0.6,
+          "z": 2.15,
+          "radius": 0.5,
+          "height": 6.25
+        },
+        {
+          "name": "Coolant container 1",
+          "x": -1.8,
+          "z": -1.8,
+          "radius": 0.66,
+          "height": 5.65
+        },
+        {
+          "name": "Coolant container 2",
+          "x": -0.2,
+          "z": -1.8,
+          "radius": 0.66,
+          "height": 5.65
+        },
+        {
+          "name": "Coolant container 3",
+          "x": -1.8,
+          "z": -0.2,
+          "radius": 0.66,
+          "height": 5.65
+        },
+        {
+          "name": "Coolant container 4",
+          "x": -0.2,
+          "z": -0.2,
+          "radius": 0.66,
+          "height": 5.65
+        }
+      ]
+    }
+  ]
+}

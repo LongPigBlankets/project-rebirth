@@ -1,0 +1,32 @@
+{
+  "baseline": "g3-v4",
+  "candidate": "g3-v7",
+  "requested_relative_increase": 0.25,
+  "measurement": "Mean SW/NE visible category-paint pixel share; equal cameras and lighting",
+  "before": 0.0906,
+  "after": 0.1149,
+  "relative_increase": 0.26821192052980125,
+  "checks": [
+    {
+      "lod": "near",
+      "geometry_unchanged": true,
+      "retained_surfaces_unchanged": true
+    },
+    {
+      "lod": "medium",
+      "geometry_unchanged": true,
+      "retained_surfaces_unchanged": true
+    },
+    {
+      "lod": "far",
+      "geometry_unchanged": true,
+      "retained_surfaces_unchanged": true
+    }
+  ],
+  "build_attempts": [
+    "g3-v5",
+    "g3-v6",
+    "g3-v7"
+  ],
+  "notes": "Three finish selections measured; the final selection paints only the pinion casing and its flange. Geometry, surfaces and triangle totals unchanged."
+}

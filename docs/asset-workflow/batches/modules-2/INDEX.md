@@ -18,6 +18,9 @@
 | Gas Storage G3 · Industrial pressure spheres | gas_storage | 3 | 4 | chemistry | 6×6 | 2 | 0 | 2 | 8 | [civic_storage.md](briefs/civic_storage.md) |
 | Frozen Storage G1 · Cold store | frozen_storage | 1 | 4 | civic | 6×5 | 2 | 0 | 2 | 9 | [civic_storage.md](briefs/civic_storage.md) |
 | Waste Sink G2 · Public toilets | waste_sink | 2 | 3 | civic | 4×3 | 2 | 0 | 2 | 9 | [civic_storage.md](briefs/civic_storage.md) |
+| Coolant Tank G1 · Wooden tower | coolant_tank | 1 | 1 | chemistry | 3×3 | 1 | 0 | 1 | 2 | [coolant_tanks.md](briefs/coolant_tanks.md) |
+| Coolant Tank G3 · Nitrogen Dewar | coolant_tank | 3 | 4 | chemistry | 3×3 | 1 | 0 | 1 | 3 | [coolant_tanks.md](briefs/coolant_tanks.md) |
+| Coolant Tank G4 · Four-container helium bank | coolant_tank | 4 | 5 | chemistry | 4×4 | 1 | 0 | 1 | 4 | [coolant_tanks.md](briefs/coolant_tanks.md) |
 | Armoury G2 · Arsenal | armoury | 2 | 3 | civic | 4×3 | 0 | 0 | 0 | 8 | [defence_farm.md](briefs/defence_farm.md) |
 | Surveillance G2 · Metal Outpost | surveillance | 2 | 3 | civic | 2×2 | 0 | 0 | 0 | 8 | [defence_farm.md](briefs/defence_farm.md) |
 | Surveillance G3 · Reinforced Tower | surveillance | 3 | 4 | civic | 2×2 | 0 | 0 | 0 | 7 | [defence_farm.md](briefs/defence_farm.md) |
@@ -90,7 +93,8 @@
 | Gas Reactor G2 · Fluidised regenerating bed | gas_reactor | 2 | 4 | chemistry | 3×3 | 5 | 0 | 5 | 10 | [process_column.md](briefs/process_column.md) |
 | Gas Reactor G3 · High-pressure synthesis | gas_reactor | 3 | 4 | chemistry | 3×3 | 4 | 0 | 4 | 9 | [process_column.md](briefs/process_column.md) |
 | Liquid Reactor G1 · Hydroprocessing with recycle | liquid_reactor | 1 | 5 | chemistry | 3×3 | 1 | 2 | 7 | 10 | [process_column.md](briefs/process_column.md) |
-| Condenser G2 · Electric condenser | condenser | 2 | 4 | chemistry | 3×3 | 4 | 0 | 4 | 10 | [separation.md](briefs/separation.md) |
+| Condenser G2 · Electric condenser | condenser | 2 | 4 | chemistry | 3×3 | 5 | 0 | 5 | 10 | [separation.md](briefs/separation.md) |
+| Condenser G3 · Cryogenic condenser | condenser | 3 | 5 | chemistry | 3×3 | 5 | 0 | 5 | 8 | [separation.md](briefs/separation.md) |
 | Separator G1 · Hand jig | separator | 1 | 2 | metallurgy | 4×3 | 3 | 1 | 5 | 10 | [separation.md](briefs/separation.md) |
 | Separator G2 · Pulsating jig | separator | 2 | 3 | metallurgy | 4×3 | 3 | 1 | 5 | 10 | [separation.md](briefs/separation.md) |
 | Separator G3 · Dense medium with magnetite | separator | 3 | 4 | metallurgy | 4×3 | 3 | 1 | 5 | 10 | [separation.md](briefs/separation.md) |

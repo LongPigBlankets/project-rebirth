@@ -1,0 +1,13 @@
+{
+  "reference": "Tilt_Hearth_walls",
+  "uv_per_m": 0.2399999840668796,
+  "measured_dome_uv_per_m": 0.23999996987355796,
+  "riser_mapping": "circumferential arc length",
+  "tread_mapping": "wall-density planar",
+  "geometry_changed_by_uv": false,
+  "asset": "process_chamber_g2",
+  "lod": "near",
+  "course_height_m": 0.3787879039348508,
+  "brick_courses_per_step": 1,
+  "closing_course_height_m": 0.2060604803257462
+}

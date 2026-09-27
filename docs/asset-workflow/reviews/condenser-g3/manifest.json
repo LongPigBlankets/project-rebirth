@@ -1,0 +1,316 @@
+{
+  "assets": [
+    {
+      "id": "condenser",
+      "title": "G1 \u00b7 Passive condenser",
+      "glb_sha256": "999475319f632aca121bf6bc6a00f470cd8afa68ffa40c03876144969c6194de",
+      "blend_sha256": "58f951e0c5ea609bd5b674032d4f85140d633d6dddbfd68d53c2c0a3b1dbf8e4",
+      "lods": {
+        "near": {
+          "triangles": 16344,
+          "surfaces": 3
+        },
+        "medium": {
+          "triangles": 8708,
+          "surfaces": 3
+        },
+        "far": {
+          "triangles": 3488,
+          "surfaces": 3
+        }
+      },
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 7.96,
+        "frame_p95_ms": 8.576,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 994,
+        "scene_primitives_max": 9389966.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 435996809.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 15,
+        "visible_draws": 994
+      },
+      "source_sha256": "9449ac637645d9a0baa062442eec32e8bb57747b5dd866af6db7bf2c1ca2afe2"
+    },
+    {
+      "id": "condenser_g2",
+      "title": "G2 \u00b7 Electric condenser",
+      "glb_sha256": "b9acf5efba1718c2a7f3d5a88542843f883b1f83dbaaf7a6ecf7338bfbc70256",
+      "blend_sha256": "d7bfdc3f8fdfefe841c66d9b513ef547efb59a2d33439de52c5d98258cd94690",
+      "lods": {
+        "near": {
+          "triangles": 37024,
+          "fitting_triangles": 1976,
+          "surfaces": 15,
+          "groups": {
+            "Static": 36824,
+            "Compressor": 72,
+            "CondenserFan": 100,
+            "CoolantPump": 28
+          },
+          "bounds": {
+            "min": [
+              -3.005,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              6.523,
+              3.0
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 18160,
+          "fitting_triangles": 1344,
+          "surfaces": 15,
+          "groups": {
+            "Static": 17988,
+            "Compressor": 56,
+            "CondenserFan": 88,
+            "CoolantPump": 28
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              6.523,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 10956,
+          "fitting_triangles": 524,
+          "surfaces": 15,
+          "groups": {
+            "Static": 10784,
+            "Compressor": 56,
+            "CondenserFan": 88,
+            "CoolantPump": 28
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              6.523,
+              3.0
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.006,
+        "frame_p95_ms": 8.534,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1054,
+        "scene_primitives_max": 9507696.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 477939809.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 75,
+        "visible_draws": 1054
+      },
+      "source_sha256": "7dfcaf3a1f791135f5d5cf3c3aba4d788d071010ed66712fb3f01f95b0492038"
+    },
+    {
+      "id": "condenser_g3",
+      "title": "G3 \u00b7 Cryogenic condenser",
+      "glb_sha256": "7b3ec45233b9a394d816b790bf8a15d2a0f5e9f4162949414c27c7725cba8aed",
+      "blend_sha256": "3663dccd96dad0b3069ce66ecd260f97a5c2c53a12a0145a3c77839431616053",
+      "lods": {
+        "near": {
+          "triangles": 26156,
+          "fitting_triangles": 1976,
+          "surfaces": 11,
+          "groups": {
+            "Static": 26156
+          },
+          "bounds": {
+            "min": [
+              -3.005,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              6.745,
+              3.0
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 12672,
+          "fitting_triangles": 1344,
+          "surfaces": 11,
+          "groups": {
+            "Static": 12672
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              6.745,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 9008,
+          "fitting_triangles": 524,
+          "surfaces": 11,
+          "groups": {
+            "Static": 9008
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              3.0,
+              6.745,
+              3.0
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 70.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 7.909,
+        "frame_p95_ms": 8.567,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1034,
+        "scene_primitives_max": 9460626.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 461162609.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 55,
+        "visible_draws": 1034
+      },
+      "source_sha256": "3f200b5de2dafa1c4eb8ea07891e1dc694af8048cb2416201ca666c5066cc7c3"
+    }
+  ],
+  "tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 22 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/preview-v8/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 416 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/preview-v8/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 5 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/preview-v8/legibility_test.log",
+      "passed": true
+    },
+    "shared_concrete_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "SHARED_CONCRETE_TEST: 25 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/preview-v8/shared_concrete_test.log",
+      "passed": true
+    },
+    "ladder_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LADDER_TEST: 18 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/preview-v8/ladder_test.log",
+      "passed": true
+    }
+  },
+  "reviewer": "primary author, no independent agent",
+  "agent_tokens": null,
+  "child_agents": [],
+  "image_api_requests": 0,
+  "approval": "pending owner review; not installed",
+  "attempts": [
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/v1",
+      "passed": false
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/v2",
+      "passed": false
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/v3",
+      "passed": false
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/v4",
+      "passed": false
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/v5",
+      "passed": false
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/v6",
+      "passed": true
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/v7",
+      "passed": true
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/condenser-g3/v8",
+      "passed": true
+    }
+  ]
+}

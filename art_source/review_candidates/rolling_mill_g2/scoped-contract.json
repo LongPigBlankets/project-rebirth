@@ -1,0 +1,146 @@
+{
+  "asset": {
+    "id": "rolling_mill_g2",
+    "name": "Rolling Mill (G2)",
+    "ladder": "rolling_mill",
+    "grade": 2,
+    "ladder_note": "Rolling Mill G2, after the G1 hand-worked three-high bar mill",
+    "footprint": [
+      6,
+      3
+    ],
+    "height_max": 6.0,
+    "budget": {
+      "near": 18000,
+      "medium": 9000,
+      "far": 4500,
+      "surfaces": 10
+    },
+    "ports": [
+      {
+        "id": "electricity_in",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "electricity",
+        "height": 1.05
+      },
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "hot_cast_steel",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          5,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "liquid_in",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "fuel_in",
+        "offset": [
+          0,
+          2
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
+      }
+    ],
+    "moving_groups": [
+      "Manipulator",
+      "ExitManipulator",
+      "CraneJib",
+      "ShearBlade"
+    ],
+    "lineup": [
+      {
+        "kind": "electric_turbine",
+        "offset": [
+          2,
+          -3
+        ],
+        "turns": 1
+      },
+      {
+        "kind": "casting_mould",
+        "offset": [
+          -3,
+          0
+        ],
+        "turns": 3
+      },
+      {
+        "kind": "cooling",
+        "offset": [
+          7,
+          0
+        ],
+        "turns": 0
+      }
+    ],
+    "notes": "Electric two-high reversing mill (Ward-Leonard M-G set, DC mill motor, electric screwdown, manipulators, Gjers pits, hot shear). Groups: manipulators translate Z +-0.35; CraneJib rotates about Y at (-3.55, z 1.35) within a 270 deg slew stop; ShearBlade translates Y. Design: .asset-image/batches/modules-1/rolling_mill_g2/design.md.",
+    "tech_level": 3,
+    "industry": "manufacturing",
+    "enclosable": true
+  },
+  "family": {
+    "acceptance": {
+      "triangle_multiplier": 1.2,
+      "exclude_port_band_surface": true,
+      "legibility": "report",
+      "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."
+    },
+    "family": "forming",
+    "builder": "forming_builder.py",
+    "factory": "power",
+    "static_group": "Static",
+    "style_enforcement": "report",
+    "install_dir": "assets/buildings/metalworks",
+    "source_dir": "art_source/metalworks"
+  },
+  "scope": "G2 finishes and targeted geometry review; retain electric reversing two-high mill, 12x6m plan and current five connector locations. No G3 changes.",
+  "materials": {
+    "CleanEnamel": "Restrained manufacturing orange on stand posts/caps",
+    "WorkingSteel": "Rolls, exposed drive and screwdown shafts, shear blades",
+    "SatinSteel": "Motor casings and wet-service pipes",
+    "DarkAlloy": "Machinery frames, gearcases and crane",
+    "SheetGrey": "Switchgear and operator controller cabinets, cable trays",
+    "FineConcrete": "Support foundations and wet collection structures",
+    "retained": "Copper commutators, dark cable insulation, hot plate, furnace brick and hot-face refractory"
+  },
+  "geometry_scope": "Smooth existing curved roll profiles without changing radii or pass line; authored fluid/gas flanges own their fitting bodies. Any contact repairs recorded separately.",
+  "acceptance": "Unchanged production gates retained; isolated appearance study reports surface overage separately.",
+  "approval": "pending",
+  "integration": "not performed",
+  "geometry_repairs": [
+    "Shear crosshead span ends at the inner upright faces, removing overlapping coplanar ends revealed by its orange paint. Overall machine envelope retained."
+  ],
+  "revision": "Added orange on screwdown boxes and shear head; bright working metal and darker structure retained. Shear beam now meets uprights without overlapping faces."
+}

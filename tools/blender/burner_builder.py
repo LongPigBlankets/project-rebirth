@@ -113,28 +113,37 @@ SX0,SX1,SZ,STOP=-1.60,1.90,1.40,2.35     # setting: west front, east back, half 
 G1_BX=-2.02                               # burner body centre x
 def g1_setting(b):
     box(b,'Stone_footing',SX0-.15,SX1+.10,0,.15,-SZ-.15,SZ+.15,refractory,bevel=.02)
-    plate(b,'Brick_setting',((SX0+SX1)/2,(.15+STOP)/2,0),(SX1-SX0,STOP-.15,2*SZ),brick)
-    box(b,'Coping',SX0-.06,SX1+.06,STOP,STOP+.12,-SZ-.06,SZ+.06,refractory,bevel=.015)
-    # Sprung firebrick arch over the chamber: its thrust is why the setting wears buckstays.
-    n=lod_pick(b,12,8,5); rise=.30; half=SZ-.03
-    prof=[(half,STOP+.12),(-half,STOP+.12)]+[(-half+2*half*i/n,STOP+.12+rise*(1-((-half+2*half*i/n)/half)**2)) for i in range(n+1)]
-    loft(b,'Sprung_arch_crown',[[(x,y,z) for z,y in prof] for x in (SX0+.04,SX1-.04)],brick)
-    for s in (-1,1): box(b,'Arch_skewback',SX0-.02,SX1+.02,STOP+.08,STOP+.32,s*(SZ+.02)-.07,s*(SZ+.02)+.07,iron)
+    # Eight-sided masonry section: broad chamfered shoulders and toes, with the same
+    # axis and port centres as the later steel-cased chambers. Iron stays restrain thrust.
+    low,high,cut=.15,STOP+.42,.65
+    profile=[(-SZ+cut,low),(SZ-cut,low),(SZ,low+cut),(SZ,high-cut),
+             (SZ-cut,high),(-SZ+cut,high),(-SZ,high-cut),(-SZ,low+cut)]
+    loft(b,'Brick_setting',[[(x,y,z) for z,y in profile] for x in (SX0,SX1)],brick)
+    box(b,'Coping',SX0-.02,SX1+.02,high,high+.08,-SZ+cut,SZ-cut,refractory,bevel=.015)
     box(b,'Brass_nameplate',SX0-.03,SX0,1.95,2.13,-.30,.30,brass)
 
 def g1_buckstays(b):
-    top=STOP+.62; y=top-.07
+    # Three open iron straps follow the eight-sided brick setting; no rectangular
+    # cage hiding the shoulders. Small upper lugs carry the expansion tie rods.
+    low,high,cut=.15,STOP+.42,.65
+    inner=[(-SZ+cut,low),(SZ-cut,low),(SZ,low+cut),(SZ,high-cut),
+           (SZ-cut,high),(-SZ+cut,high),(-SZ,high-cut),(-SZ,low+cut)]
+    cy=(low+high)/2
+    outer=[(z*1.025,cy+(y-cy)*1.025) for z,y in inner]
     for x in (-1.15,.15,1.45):
-        for s in (-1,1): box(b,'Buckstay',x-.07,x+.07,.15,top,s*(SZ+.01),s*(SZ+.13),iron)
-        b.cyl('Tie_rod',(x,y,0),.028,2*SZ+.50,iron,axis='z',n=lod_pick(b,8,6,4))
+        verts=[(xx,y,z) for xx in (x-.05,x+.05) for profile in (inner,outer) for z,y in profile]
+        faces=[]
+        for i in range(8):
+            j=(i+1)%8
+            faces += [(i,j,16+j,16+i),(8+i,24+i,24+j,8+j),
+                      (i,8+i,8+j,j),(16+i,16+j,24+j,24+i)]
+        surface(b,'Buckstay_octagonal_strap',verts,faces,iron)
+        half=SZ-cut+.05; y=high+.16
+        for sign in (-1,1):
+            box(b,'Tie_lug',x-.07,x+.07,high+.02,y+.05,sign*half-.05,sign*half+.05,iron)
+        b.cyl('Tie_rod',(x,y,0),.028,2*half+.22,iron,axis='z',n=lod_pick(b,8,6,4))
         if near(b):
-            for s in (-1,1): b.cyl('Tie_rod_nut',(x,y,s*(SZ+.19)),.055,.06,iron,axis='z',n=6)
-    for s in (-1,1):
-        z=s*1.12
-        for x in (SX0-.13,SX1+.01): box(b,'Buckstay',x,x+.12,.15,top,z-.07,z+.07,iron)
-        b.cyl('Tie_rod',(0.15,y-.08,z),.028,SX1-SX0+.50,iron,axis='x',n=lod_pick(b,8,6,4))
-        if near(b):
-            for x in (SX0-.19,SX1+.19): b.cyl('Tie_rod_nut',(x,y-.08,z),.055,.06,iron,axis='x',n=6)
+            for sign in (-1,1): b.cyl('Tie_rod_nut',(x,y,sign*(half+.08)),.055,.05,iron,axis='z',n=6)
 
 def g1_heat_outlet(b):
     """Square firebrick-lined hot-gas outlet at the back: brick casing, cast-iron face frame, glowing throat."""
@@ -724,6 +733,9 @@ def burner_g4(b):
     drop_far(b,('Burner_jacket_collar','Tank_relief','Analyser_probe','Flue_TC','Skid_sole','Duct_stool_sole','Fuel_stand_sole','O2_stand','Tray_post','Mounting_bolt','Spark_igniter','Cooling_pipe_arm'))
 
 BUILD={'burner_g1':burner_g1,'burner_g2':burner_g2,'burner_g3':burner_g3,'burner_g4':burner_g4}
-if __name__=='__main__' or True:
-    fn=BUILD[SPEC['id']]
-    export_candidate(fn,port_markers())
+def finished_module(b):
+    BUILD[SPEC['id']](b)
+    from metallurgy_finishes import apply
+    apply(b,project,SPEC,'burners',a.output)
+
+export_candidate(finished_module,port_markers())

@@ -6,7 +6,7 @@ Rendered from `separation.json` by `tools/component_briefs.py render`. Edit the 
 
 condenser · G2 · TL4 · chemistry · module · footprint 3×3, up to 6.8 m
 
-**Role.** Drops the dew point of a vapour stream below ambient with its own refrigeration skid, so fractions the G1 rack cannot catch fall out as liquid. Sits east of a Retort or under a Column overhead: raw gas comes in on the west and leaves on the east to a Contactor, chilled coolant circulates from the Coolant Valve on the south, and the condensate (tar, ammonia liquor, light oils) leaves on the north, opposite the coolant it came from and clear of the valve's body. Completes the gas works, the refinery overhead and, with a cold enough coolant, air separation.
+**Role.** Drops the dew point of a vapour stream below ambient with its own refrigeration skid, so fractions the G1 rack cannot catch fall out as liquid. Sits east of a Retort or under a Column overhead: raw gas comes in on the west and leaves on the east to a Contactor, chilled coolant circulates from the Coolant Valve on the south, and the condensate (tar, ammonia liquor, light oils) leaves on the north, opposite the coolant it came from and clear of the valve's body. Completes the gas works and refinery overhead at subambient water/brine temperatures. Cryogenic air separation requires a separate cold-box design.
 
 **Real machine.** A 1960s single-stage ammonia refrigeration plant condensing a gas main: a horizontal shell-and-tube exchanger on saddles with a floating head and a chilled secondary circuit, fed by a reciprocating compressor skid with oil separator, liquid receiver and air-cooled refrigerant condenser. References: Alfa Laval shell-and-tube water-cooled condensers (the reference in the owner's own condenser note); Vilter and York single-stage ammonia compressors, 1950-1975; ASHRAE Refrigeration Handbook, chapters on condensers, expansion valves and liquid receivers.
 
@@ -19,9 +19,10 @@ condenser · G2 · TL4 · chemistry · module · footprint 3×3, up to 6.8 m
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
 | `gas_in` | [0, 1] | west | in | gas | 0.45 m | ['coal_gas', 'air_gas'] |
-| `coolant_in` | [1, 2] | south | in | liquid | 0.65 m | ['water', 'new:brine', 'new:refrigerant', 'new:liquid_nitrogen'] |
+| `coolant_in` | [1, 2] | south | in | liquid | 0.65 m | ['water', 'new:brine'] |
 | `gas_out` | [2, 1] | east | out | gas | 0.45 m | ['coal_gas', 'nitrogen', 'hydrogen'] |
 | `condensate_out` | [0, 0] | north | out | liquid | 0.65 m | ['tar', 'ammonia_liquor', 'light_oil'] |
+| `electricity_in` | [1, 0] | north | in | electricity | 1.05 m | [] |
 
 **Slot form.** A 2.4 m section with a full-height cooling jacket in two half-shells, bellows-jointed jacket nozzles low on the west face and high on the east so the coolant runs counter to the vapour, a lagged band across the top third, a 0.25 m condensate seal-leg pipe running down the outside of the sections below it to the chassis base, a sight glass beside the manway and a frost-white patch on the jacket when the refrigeration is running.
 
@@ -36,7 +37,7 @@ condenser · G2 · TL4 · chemistry · module · footprint 3×3, up to 6.8 m
 | Refrigeration skid | makes the cold: a reciprocating compressor and its motor on one bedplate with an oil separator | bedplate 2.4 x 1.2 m carrying a four-cylinder compressor 1.1 m tall, a ribbed 0.6 m motor, a coupling under a yellow mesh guard, a 0.4 m oil separator, suction and discharge pipes with colour bands, and a black cable on cleats to a grey control box 0.4 x 0.6 m bolted to the north leg of the receiver stand at 1.3 m | iron, safety_yellow, cable_black, cabinet_grey, AirBand | north-east quarter, bedplate 0.3-1.6 m, cable up the receiver stand leg to the box |
 | Receiver and air-cooled refrigerant condenser | rejects the heat the compressor lifted, and stores liquid refrigerant for the chiller | 0.9 m horizontal receiver 2.2 m long on a steel stand at 3.4 m with a level glass, two stop valves, a purge point with a small valve at the top of the shell and a spring relief valve whose discharge pipe is carried up clear of the deck and turned over at 5.6 m; a finned coil block 2.0 x 1.4 m above it, and a 1.2 m fan in a ring guard at 6.5 m with its painted cowl | iron, blue, safety_yellow | north-east corner, stand 0-3.4 m, coil and fan 4.6-6.5 m; the grey control box bolts to the north stand leg at 1.3 m |
 | Coolant chiller and pump | boils refrigerant against the coolant loop and pushes the chilled coolant through the tube bundle and back to the south port; carries the expansion valve the refrigerant circuit throttles through | 0.6 m diameter chiller shell 2.4 m long lagged to 0.75 m on low stools, a hand-expansion valve with a float pilot and a handwheel at 1.2 m on the liquid line at the chiller inlet with its bulb line clipped to the suction, a close-coupled 0.4 m pump with a guarded coupling, a basket strainer with a swing-bolt cover, and flow and return pipes with colour bands to the south coolant port at 0.65 m | iron, Lagging, AirBand | south-east quarter, chiller 0.6-1.4 m, pump at 0.4 m, expansion valve handwheel at 1.2 m |
-| Platform, stair and instrument stand | reach to the floating head bolts, the mesh pad lid, the receiver valves and the relief bonnet, and the numbers an operator walks up to: suction and discharge pressure, coolant temperature and the state lamp | open-grid platform 3.2 x 0.9 m at 3.2 m on four legs with a yellow handrail and kick plate and a 45-degree stair of seven treads; at its foot a 1.8 m post with a grey instrument plate 0.7 x 0.6 m at 1.4 m carrying four gauges and two dial thermometers, and a two-tier stack light at 2.3 m | iron, safety_yellow, cabinet_grey, beacon_green, beacon_red | platform on the north side of the shell, stair rising west to east; instrument post at the south-west, facing the south-west camera, no rail within 1 m of any port |
+| Platform, stair and instrument stand | reach to the floating head bolts, the mesh pad lid, the receiver valves and the relief bonnet, and the numbers an operator walks up to: suction and discharge pressure, coolant temperature and the state lamp | open-grid platform 3.2 x 0.9 m at 3.2 m on four legs with a yellow handrail and kick plate and a fixed service ladder with 0.28 m rung pitch, landing handholds and a self-closing gate; the original seven-tread stair cannot safely rise 3.2 m within this footprint; at its foot a 1.8 m post with a grey instrument plate 0.7 x 0.6 m at 1.4 m carrying four gauges and two dial thermometers, and a two-tier stack light at 2.3 m | iron, safety_yellow, cabinet_grey, beacon_green, beacon_red | platform on the north side of the shell, stair rising west to east; instrument post at the south-west, facing the south-west camera, no rail within 1 m of any port |
 
 **Paths.**
 - gas_in (west, 0.45 m) -> Vapour inlet riser -> top nozzle -> Condenser shell -> Gas outlet and mist catcher -> east downcomer -> gas_out (east, 0.45 m). Docks a Retort G2 gas_out (east, 0.45 m) or a Particulate Filter gas_out on the west, and a Contactor gas_in on the east, in one straight line.
@@ -52,7 +53,7 @@ condenser · G2 · TL4 · chemistry · module · footprint 3×3, up to 6.8 m
 
 **States.** idle: fan and flywheel still, no frost, level glass in the condensate pot low, green lamp dark; running: flywheel and fan turning, a white frost line along the suction pipe and the chiller lagging, condensate visibly dripping at the pot's level glass, green lamp lit; blocked: flywheel and fan stopped, the condensate pot level glass full to the top, a bead of liquid standing in the outlet seal leg and the red lamp lit
 
-**Differs from the rung below.** hero changes from an open serpentine pipe rack about 3.5 m tall to a closed 1.25 m shell-and-tube vessel with a compressor skid beside it, height 3.5 m to 6.8 m; material era moves from bare satin steel and grey frame (no paint, no accents) to painted steel with stainless bonnets, yellow guards, pipe colour bands and a stack light; accent count goes from none to four, and the module gains two moving groups it did not have
+**Differs from the rung below.** hero changes from an open serpentine pipe rack about 3.5 m tall to a closed 1.25 m shell-and-tube vessel with a compressor skid beside it, height 3.5 m to 6.8 m; material era moves from bare satin steel and grey frame (no paint, no accents) to painted steel with stainless bonnets, yellow guards, pipe colour bands and a stack light; accent count goes from none to four, and the module gains three articulated groups; operation, thermal logic and state animation require separate validation
 
 **Capital components.** vessel, compressor, motor, piping, frame
 
@@ -60,7 +61,65 @@ condenser · G2 · TL4 · chemistry · module · footprint 3×3, up to 6.8 m
 - Should the two added ports be back-fitted to Condenser G1 so the ladder keeps a clean drop-in contract, or does G1 stay a dead end that must be replaced before a gas works can run? Back-fitting is the cheaper story and costs G1 nothing visually.
 - The design doc sets the condenser's grade by the coolant good, not the module (air, water, brine, refrigerant, liquid nitrogen). coolant_in now lists water plus new:brine, new:refrigerant and new:liquid_nitrogen, none of which the catalogue has; an air-cooled setting has no coolant connection at all. Add the three goods, or make the coolant good a setting on the Coolant Valve and let this port stay generic water?
 - This brief builds the refrigerant rung. A liquid-nitrogen cold box is a different machine: a lagged cold box with vacuum-jacketed lines, not a shell on saddles. Is that G3, or a coolant setting on this same model?
-- One liquid port stands for the coolant feed and return pair (the owner's ruling in docs/condenser-coolant-modules.md). If a later chilled-water network has to meter the return separately, feed and return become two inlets of one class and bank into a pipe area on the south edge, and the Coolant Valve needs the matching area.
+- One logical liquid port stands for the coolant feed and return pair (the owner's ruling in docs/condenser-coolant-modules.md). If a later chilled-water network has to meter the return separately, feed and return become two inlets of one class and bank into a pipe area on the south edge, and the Coolant Valve needs the matching area.
+
+## Condenser G3 · Cryogenic condenser (`condenser_g3`)
+
+condenser · G3 · TL5 · chemistry · module · footprint 3×3, up to 6.8 m
+
+**Role.** Pinnacle condenser: selectable warm-service condensation or cryogenic liquefaction on purified dry feed. Retains G2 external interfaces. Other modules provide feed compression, purification and fractionation; this is not an entire air-separation plant.
+
+**Real machine.** Packaged oil-free reverse Turbo-Brayton refrigerator feeding an insulated recuperative cold box and separate vacuum-jacketed phase separator, with a service exchanger for warmer duties. Manufacturer references: Air Liquide Turbo-Brayton cryogenic systems; Chart brazed-aluminium heat exchangers and vacuum-insulated piping. Compact game arrangement, not a vendor capacity claim.
+
+**Why it is better than the rung below.** Recovers cold from the returning gas, controls the cold end automatically, and suppresses heat leaks with vacuum jackets. The warm-service branch preserves lower-temperature process duties without sending dirty wet gas into a narrow cryogenic core. Recipe-defined feed preparation and heat-rejection water remain necessary; electricity does not create free cooling.
+
+**Hero.** Twin tall vacuum-jacketed vessels: a 2.2 m diameter cold box with barrel Y 1.1–6.1 m and a 1.3 m diameter phase separator with barrel Y 1.3–6.2 m. Dished heads, upper vapour bridge and mid-level transfer bridge form a broad upper silhouette. Satin shells, green waist bands and polished connections; low front service exchanger.
+
+**Tall element.** Primary cold box and lifting lugs reach 6.745 m; separator head about 6.493 m. Both main bodies, not the relief pipe, occupy the upper silhouette. Existing 6.8 m envelope retained.
+
+| Port | Tile | Edge | Kind | Class | Height | Carries |
+|---|---|---|---|---|---|---|
+| `gas_in` | [0, 1] | west | in | gas | 0.45 m | ['coal_gas', 'air_gas'] |
+| `coolant_in` | [1, 2] | south | in | liquid | 0.65 m | ['water', 'new:brine'] |
+| `gas_out` | [2, 1] | east | out | gas | 0.45 m | ['coal_gas', 'nitrogen', 'hydrogen'] |
+| `condensate_out` | [0, 0] | north | out | liquid | 0.65 m | ['tar', 'ammonia_liquor', 'light_oil'] |
+| `electricity_in` | [1, 0] | north | in | electricity | 1.05 m | [] |
+
+| Component | Function | Form | Materials | Place |
+|---|---|---|---|---|
+| Shared foundation and support skirts | Carries pressure/vacuum equipment and the service skid | 5.6×5.6×0.3 m common concrete slab, bolted base rings and open skirt supports; curved saddles under the horizontal exchanger | concrete, iron | within G2 footprint; datum unchanged |
+| Vacuum cold box | Contains recuperator, cold-end exchanger and expander; keeps process and closed refrigerant circuits separate | Dished cylindrical jacket with segmented shell, removable warm-end service interfaces, vacuum tap, lifting lugs and pressure protection. Internal equipment is enclosed rather than falsely exposed to ambient air | iron, blue | X −0.65, Z −0.55; 2.2 m diameter, barrel Y 1.1–6.1 |
+| Cryogenic phase separator | Separates condensed liquid from returning vapour | 1.3 m diameter vertical vacuum-jacketed vessel, separate cold feed and gas-return nozzles, bottom product valve, level transmitter | iron, blue | X 1.48, Z −0.55; barrel Y 1.3–6.2; top vapour takeoff radial at Y 5.65 |
+| Warm-service exchanger | Retains noncryogenic process duties when the cold branch is isolated | Horizontal 0.9 m diameter, 3.4 m straight shell, bolted axial end nozzles on distinct routes; removable bonnet, two saddles, bottom drain | iron, blue | front, centreline Y 1.6 and Z 1.5 |
+| Turbo-Brayton warm package | Supplies shaft work and rejects compression heat to the water circuit | Enclosed oil-free compressor and motor, guarded coaxial shaft, plate aftercooler, high/low-pressure connections to cold box; internal cold expander remains enclosed | iron, blue, safety_yellow | rear skid, Z −2.0; machinery about 0.4–2.5 m |
+| Mode and product manifolds | Selects warm or cryogenic service while preserving all old dock locations | Positively identifiable isolation valves, straight nozzle necks before bends, distinct warm bypass, cold transfer and shared outlet collector. Mutual exclusion is a future recipe rule, not simulated by the static asset | iron | west inlet, east gas return, north condensate; all previous port heights |
+| Water and controls | Supplies heat-rejection water and places controls at working height | Paired south dock; separated feed/return, basket strainer, panel with status display, cable route to the retained north electricity connection | iron, cabinet_grey, led_teal, cable_black | ground-level south controls and rear cooling package |
+| Access and protection | Protects the service valve bank without obstructing docks | Ground-level controls, low yellow protective rail away from ports, removable insulated shell sections and lifting points; no unsupported access ladder | iron, safety_yellow | all inside the existing footprint; maintenance lifting is temporary external work |
+
+**Paths.**
+- gas_in -> selector -> warm exchanger -> gas_out OR gas_in -> cold box -> phase separator -> recuperator return -> gas_out. Branches are isolated, not simultaneously blended.
+- Warm drain OR cryogenic liquid -> isolated product collector -> unchanged north condensate_out.
+- South coolant_in feed -> compressor aftercooler -> south coolant return. Heat is rejected to external cooling-water infrastructure.
+- Closed refrigerant: compressor -> water aftercooler -> recuperator -> enclosed expander -> cold-end exchanger -> recuperator -> compressor. No invented external refrigerant port.
+- Closed secondary coolant: cold box warm-service circuit -> horizontal service exchanger -> cold box. This circuit does not mix with the external heat-rejection water.
+- electricity_in (invisible utility, not a visible pipe connection) -> embedded cable conduit -> compressor motor and control cabinet.
+
+**Paint.** painted: Chemistry-green waist bands and machinery casing; most vacuum jackets remain satin silver. TL5 uses clean maintained enamel.; plain: Dark structural metal, rough coated cabinet, brighter machined joints, common concrete; no uniform chrome or grunge.
+
+**Accents.** safety_yellow: ground service protection away from docks; enclosed coupling has a dark alloy cover; led_teal: restrained diagnostic display; no decorative glowing pipework; cable_black: electrical cable and display backing
+
+**Moves.** nothing
+
+**States.** idle: Static enclosed equipment; external drive motion is not exposed.; running: Future control/display state and internal refrigeration operation; no visible frost is promised.; blocked: Future interlocked valves and fault display, not a static-geometry claim.
+
+**Differs from the rung below.** Broad pair of near-full-height vacuum vessels replaces G2’s open refrigeration tower; 2.2 m primary and 1.3 m secondary diameter.; Clean precision jackets, remote valves and insulated connections replace open reciprocating machinery.; All five external interfaces, footprint and 6.8 m height envelope remain unchanged.
+
+**Capital components.** vessel, compressor, motor, piping
+
+**Open questions.**
+- Gameplay recipes must gate cryogenic service on dry purified feed and pressure; no throughput or minimum temperature is assigned by this geometry.
+- Hydrogen liquefaction is a specialised deeper-cryogenic process and is not implied by a liquid-nitrogen label.
+- The legacy single coolant connection represents a physical pair; separate return metering remains future network work.
 
 ## Separator G1 · Hand jig (`separator_g1`)
 

@@ -1,0 +1,507 @@
+[
+  {
+    "object": "PortFitting_coolant_out_out_paired_socket.004",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "PortFitting_coolant_out_out_band.004",
+    "source": "Power_PortBand",
+    "finish": "Port_Band"
+  },
+  {
+    "object": "PortFitting_coolant_out_out_paired_socket.005",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "PortFitting_coolant_out_out_band.005",
+    "source": "Power_PortBand",
+    "finish": "Port_Band"
+  },
+  {
+    "object": "PortFitting_coolant_out_out_chevron.006",
+    "source": "Power_PortBand",
+    "finish": "Port_Band"
+  },
+  {
+    "object": "PortFitting_coolant_out_in_chevron.006",
+    "source": "Power_PortBand",
+    "finish": "Port_Band"
+  },
+  {
+    "object": "Dock_support.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Concrete_slab.002",
+    "source": "Power_Concrete",
+    "finish": "FineConcrete"
+  },
+  {
+    "object": "Nitrogen_jacket.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Nitrogen_jacket.002",
+    "source": "Power_PolishedMetal",
+    "finish": "PolishedMetal"
+  },
+  {
+    "object": "Nitrogen_jacket.002",
+    "source": "Power_Blue",
+    "finish": "CleanEnamel"
+  },
+  {
+    "object": "Nitrogen_jacket_seam.004",
+    "source": "Power_PolishedMetal",
+    "finish": "PolishedMetal"
+  },
+  {
+    "object": "Nitrogen_jacket_seam.005",
+    "source": "Power_PolishedMetal",
+    "finish": "PolishedMetal"
+  },
+  {
+    "object": "Tank_skirt.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Anchor_ring.002",
+    "source": "Power_DarkAlloy",
+    "finish": "DarkAlloy"
+  },
+  {
+    "object": "Nitrogen_supply.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Supply_valve_body.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Supply_valve_stem.002",
+    "source": "Power_PolishedMetal",
+    "finish": "PolishedMetal"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.024",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.025",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.026",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.027",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.028",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.029",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.030",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_rim.031",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_spoke.006",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_spoke.007",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_spoke.008",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_valve_wheel_hub.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Supply_flange.002",
+    "source": "Power_PolishedMetal",
+    "finish": "PolishedMetal"
+  },
+  {
+    "object": "Nitrogen_return.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Return_flange.002",
+    "source": "Power_PolishedMetal",
+    "finish": "PolishedMetal"
+  },
+  {
+    "object": "Return_valve_body.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Return_valve_stem.002",
+    "source": "Power_PolishedMetal",
+    "finish": "PolishedMetal"
+  },
+  {
+    "object": "Return_valve_wheel_rim.024",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_valve_wheel_rim.025",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_valve_wheel_rim.026",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_valve_wheel_rim.027",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_valve_wheel_rim.028",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_valve_wheel_rim.029",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_valve_wheel_rim.030",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_valve_wheel_rim.031",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_valve_wheel_spoke.006",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_valve_wheel_spoke.007",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_valve_wheel_spoke.008",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Return_valve_wheel_hub.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Pressure_builder_0.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Vaporiser_fin.018",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Vaporiser_fin.019",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Vaporiser_fin.020",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Pressure_builder_1.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Vaporiser_fin.021",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Vaporiser_fin.022",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Vaporiser_fin.023",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Pressure_builder_2.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Vaporiser_fin.024",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Vaporiser_fin.025",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Vaporiser_fin.026",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Pressure_lower.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Pressure_upper.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Pressure_regulator.002",
+    "source": "Power_DarkAlloy",
+    "finish": "DarkAlloy"
+  },
+  {
+    "object": "Vaporiser_riser_support_base.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Vaporiser_riser_support.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Vaporiser_riser_clamp.004",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Vaporiser_riser_clamp.005",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Vaporiser_stand.004",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Vaporiser_stand.005",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Vaporiser_lower_rail.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Relief_line.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Relief_valve.002",
+    "source": "Power_DarkAlloy",
+    "finish": "DarkAlloy"
+  },
+  {
+    "object": "Relief_open.002",
+    "source": "Power_Stainless",
+    "finish": "SatinSteel"
+  },
+  {
+    "object": "Vacuum_tap.002",
+    "source": "Power_PolishedMetal",
+    "finish": "PolishedMetal"
+  },
+  {
+    "object": "Vacuum_cap.002",
+    "source": "Power_DarkAlloy",
+    "finish": "DarkAlloy"
+  },
+  {
+    "object": "Warning_mount.002",
+    "source": "Power_DarkAlloy",
+    "finish": "DarkAlloy"
+  },
+  {
+    "object": "Cold_contents_warning.002",
+    "source": "Power_SafetyYellow",
+    "finish": "Accent_SafetyYellow"
+  },
+  {
+    "object": "Cold_symbol.006",
+    "source": "Power_CableBlack",
+    "finish": "Accent_CableBlack"
+  },
+  {
+    "object": "Cold_symbol.007",
+    "source": "Power_CableBlack",
+    "finish": "Accent_CableBlack"
+  },
+  {
+    "object": "Cold_symbol.008",
+    "source": "Power_CableBlack",
+    "finish": "Accent_CableBlack"
+  },
+  {
+    "object": "Panel_post.002",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Instrument_panel.002",
+    "source": "Power_CabinetGrey",
+    "finish": "CoatedCabinet"
+  },
+  {
+    "object": "Panel_gauge_case.004",
+    "source": "Power_DarkAlloy",
+    "finish": "DarkAlloy"
+  },
+  {
+    "object": "Panel_gauge_face.004",
+    "source": "Power_CabinetGrey",
+    "finish": "CoatedCabinet"
+  },
+  {
+    "object": "Panel_gauge_needle.004",
+    "source": "Power_PolishedMetal",
+    "finish": "PolishedMetal"
+  },
+  {
+    "object": "Panel_gauge_case.005",
+    "source": "Power_DarkAlloy",
+    "finish": "DarkAlloy"
+  },
+  {
+    "object": "Panel_gauge_face.005",
+    "source": "Power_CabinetGrey",
+    "finish": "CoatedCabinet"
+  },
+  {
+    "object": "Panel_gauge_needle.005",
+    "source": "Power_PolishedMetal",
+    "finish": "PolishedMetal"
+  },
+  {
+    "object": "Panel_control.004",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Panel_control.005",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Guard_base.006",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Guard_post.006",
+    "source": "Power_SafetyYellow",
+    "finish": "Accent_SafetyYellow"
+  },
+  {
+    "object": "Guard_base.007",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Guard_post.007",
+    "source": "Power_SafetyYellow",
+    "finish": "Accent_SafetyYellow"
+  },
+  {
+    "object": "Guard_base.008",
+    "source": "Power_Iron",
+    "finish": "ForgedIron"
+  },
+  {
+    "object": "Guard_post.008",
+    "source": "Power_SafetyYellow",
+    "finish": "Accent_SafetyYellow"
+  },
+  {
+    "object": "Guard_rail.004",
+    "source": "Power_SafetyYellow",
+    "finish": "Accent_SafetyYellow"
+  },
+  {
+    "object": "Guard_rail.005",
+    "source": "Power_SafetyYellow",
+    "finish": "Accent_SafetyYellow"
+  },
+  {
+    "object": "Tank_lifting_eye.004",
+    "source": "Power_DarkAlloy",
+    "finish": "DarkAlloy"
+  },
+  {
+    "object": "Lifting_seat.004",
+    "source": "Power_DarkAlloy",
+    "finish": "DarkAlloy"
+  },
+  {
+    "object": "Tank_lifting_eye.005",
+    "source": "Power_DarkAlloy",
+    "finish": "DarkAlloy"
+  },
+  {
+    "object": "Lifting_seat.005",
+    "source": "Power_DarkAlloy",
+    "finish": "DarkAlloy"
+  }
+]

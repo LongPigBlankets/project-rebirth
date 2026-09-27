@@ -195,11 +195,13 @@ def generator(b):
     def guard():
         for z in [-.78,.78]: b.beam('Guard_mount_crossbar',(-FRAME_HALF,H,z),(FRAME_HALF,H,z),.065,blue)
         for x in [-FRAME_HALF,FRAME_HALF]:
-            annulus(b,'Guard_edge',x,FRAME_RADIUS,.79,.06,blue)
+            annulus(b,'Guard_edge',x,FRAME_RADIUS,.79,.06,steel)
             annulus(b,'Guard_inner_collar',x,.27,.205,.065,blue,n=16 if b.lod=='near' else 12)
         n={'near':32,'medium':20,'far':12}[b.lod]
-        pts=[(x,H+FRAME_RADIUS*math.sin(i*math.tau/n),FRAME_RADIUS*math.cos(i*math.tau/n)) for x in [-FRAME_HALF,FRAME_HALF] for i in range(n)]
-        surface(b,'Peripheral_splash_guard',pts,[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n) if abs((i+.5)*math.tau/n-math.pi/2)>.34],blue,True)
+        pts=[(x,H+FRAME_RADIUS*math.sin(i*math.tau/n),FRAME_RADIUS*math.cos(i*math.tau/n)) for x in [-FRAME_HALF+.03,FRAME_HALF-.03] for i in range(n)]
+        shell=surface(b,'Peripheral_splash_guard',pts,[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n) if abs((i+.5)*math.tau/n-math.pi/2)>.34],steel,True)
+        import category_bands
+        category_bands.centred_half(shell,blue,FRAME_RADIUS,0,H)
         # Each rib spans the full frame depth at its rim. Its central relief leaves
         # the fixed stator and rotating magnet discs unobstructed.
         for i in range(8):
@@ -213,6 +215,10 @@ def generator(b):
     plate(b,'Terminal_pedestal',(1.78,.62,.0),(.48,.73,.60),iron)
     plate(b,'Terminal_box',(1.78,1.21,0),(.74,.50,.73),blue)
     plate(b,'Electrical_dock',(2.83,H,0),(.32,.36,.61),blue)
+    # The edge terminal box needs a load path; cables are not structural supports.
+    for z in [-.20,.20]:
+        plate(b,'Dock_anchor_foot',(2.72,.23,z),(.16,.06,.16),iron)
+        b.beam('Dock_support_post',(2.72,.26,z),(2.72,.87,z),.06,iron)
     for phase in range(3):
         z=(phase-1)*.20
         b.cyl('Phase_%d_bushing_flange'%phase,(1.78,1.49,z),.082,.07,steel,n=b.n)
@@ -292,6 +298,13 @@ def potted_detail(ob):
     # don't send invisible conductors inside opaque potting to the game GPU.
     return ob.name.startswith('Coil_') or (ob.name.startswith('Phase_') and
         any(part in ob.name for part in ['series_link','star_lead','line_lead']))
+
+# Apply finishes before making the engineering cutaway and runtime copies.
+import generator_finishes
+_original_generator=generator
+def generator(b):
+    _original_generator(b)
+    generator_finishes.magnetic_g1(b,project,a.output)
 
 # Reuse the established three-LOD join/export path: same two runtime draw groups.
 turbine=generator

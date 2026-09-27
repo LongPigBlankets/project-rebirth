@@ -1,0 +1,29 @@
+[
+  {
+    "asset": "electric_turbine",
+    "glb_sha256": "f98077043ccdfd01018f7f11239685ce4dbfd46b58c7a23064c4fb47f4c92074",
+    "scope": "appearance",
+    "status": "approved",
+    "user_quote": "great now go for G4",
+    "recorded_at": "2026-09-27T20:07:46.787860+00:00",
+    "integration": "not performed"
+  },
+  {
+    "asset": "generator_g2",
+    "glb_sha256": "c84468702c2f66b483016b829c9fd0ead2f24e9ca1cb99e4fa9042b721eb1f20",
+    "scope": "appearance",
+    "status": "approved",
+    "user_quote": "great now go for G4",
+    "recorded_at": "2026-09-27T20:07:46.790579+00:00",
+    "integration": "not performed"
+  },
+  {
+    "asset": "generator_g3",
+    "glb_sha256": "6ab7e0d0967cd86a6f0174c7c8444312e6a467759ce33faf048e24d1091949d6",
+    "scope": "appearance",
+    "status": "approved",
+    "user_quote": "great now go for G4",
+    "recorded_at": "2026-09-27T20:07:46.793057+00:00",
+    "integration": "not performed"
+  }
+]
