@@ -35,6 +35,21 @@ static func populate(world) -> void:
 			for site in world.resources:
 				if site.good!="wood" and Vector2(site.cell-Vector2i(x,z)).length()<2.1: clearing=true
 			if clearing: continue
-			world._add_resource("wood",Vector2i(x,z),rng.randi_range(15,30))
+			var tile:=Vector2i(x,z)
+			if world.water_tiles.has(tile): tile=_free_woodland_tile(world,tile)
+			var amount:=rng.randi_range(15,30)
+			if tile.x>=0: world._add_resource("wood",tile,amount)
 	preload("res://scripts/map_expansion.gd").populate(world)
 	world.terrain_heights=world.Elevation.generate(world)
+
+## Where the widened river covers a woodland spot, its tree takes the nearest free spot
+## to the west in the same row (off the trail lattice and clear of named sites), so every
+## later tree keeps its id and therefore its shape. (-1,-1) if the row has no room.
+static func _free_woodland_tile(world,tile:Vector2i) -> Vector2i:
+	while tile.x>=4:
+		var free:bool=tile.x%3!=0 and not world.water_tiles.has(tile)
+		for site in world.resources:
+			if site.cell==tile or (site.good!="wood" and Vector2(site.cell-tile).length()<2.1): free=false
+		if free: return tile
+		tile.x-=1
+	return Vector2i(-1,-1)

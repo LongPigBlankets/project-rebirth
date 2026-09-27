@@ -50,7 +50,21 @@ colours and daylight into the water material.
 
 ## Channel shape, banks and bed
 
-The channel shape, banks and stones apply at both qualities. The submerged riverbed
+The channel shape, banks and stones apply at both qualities.
+
+- **Width.** The floodplain river is 3 to 7 tiles (6 to 14 m) wide
+  (`scripts/river_course.gd`). Its east bank keeps the original course and the west
+  bank moves: wide where the channel swings west into its outer bank, narrow at the
+  opposite bends, and exactly four tiles around the starting bridge and the river
+  fishing site, so both stay where they were. A bridge now also crosses a three-tile
+  narrows, with the first tile of its deck on the bank; 54 of the 125 rows offer a
+  crossing (97 did at a constant four tiles, 21 would with four-tile crossings only).
+  The wide reach below the bridge has none. No row sticks out past both neighbours, so
+  the banks have no one-tile notches. Where the wider channel covers a woodland spot
+  on the west bank, that tree moves to the nearest free spot west of it; every other
+  resource keeps its tile and id. The current runs slower through wide reaches and
+  faster through narrows, and the bank-side boulder bars and driftwood scale with
+  the channel. The submerged riverbed
 shading runs only with High; Standard's opaque water would hide it, so the ground
 shader skips it (`riverbed_detail`, set by `water_look.gd`).
 
@@ -76,9 +90,9 @@ shader skips it (`riverbed_detail`, set by `water_look.gd`).
   water. Extra clusters sit half-buried along the waterline and in the shallows.
   Boulders over deep pools extend down to the bed.
 
-Water tiles, navigation, bridge and building placement, drinking banks and dry
-walking heights are unchanged; `landscape_test`, `hills_test`, `river_detail_test`
-and `decoration_test` cover those invariants.
+Apart from the width, water tiles, navigation, bridge and building placement,
+drinking banks and dry walking heights follow the same rules; `landscape_test`,
+`hills_test`, `river_detail_test` and `decoration_test` cover those invariants.
 
 ## Optical presets
 

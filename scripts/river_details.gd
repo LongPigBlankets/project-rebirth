@@ -4,7 +4,6 @@ const RESOLUTION:int=512
 const METRES:float=200.0
 const PIXEL:float=METRES/RESOLUTION
 var terrain
-var centers:=PackedFloat32Array()
 var obstacles:Array[Dictionary]=[]
 var base_image:Image
 var flow_image:Image
@@ -12,9 +11,12 @@ var flow_texture:ImageTexture
 var active_signature:String="unbuilt"
 var field_revision:int=0
 
+## Smoothed centreline and half width of the floodplain river, from the terrain.
 func center_at(z:float) -> float:
-	var row:=clampf(z*0.5,0,99)
-	return lerpf(centers[floori(row)],centers[mini(99,floori(row)+1)],fposmod(row,1.0))
+	return terrain._channel_at(z).x
+
+func half_width_at(z:float) -> float:
+	return terrain._channel_at(z).w
 
 func direction_at(p:Vector2) -> Vector2:
 	if p.x>90: return Vector2(0.25,1).normalized()
@@ -22,15 +24,6 @@ func direction_at(p:Vector2) -> Vector2:
 
 func build(owner,model) -> void:
 	terrain=owner
-	centers.resize(100)
-	for z in range(100):
-		var total:=0.0
-		var count:=0
-		for x in range(40):
-			if model.water_tiles.has(Vector2i(x,z)): total+=x*2+1; count+=1
-		centers[z]=total/maxi(count,1) if count else 50.0
-	var raw:=centers.duplicate()
-	for z in range(100): centers[z]=(raw[maxi(z-1,0)]+raw[z]*2+raw[mini(z+1,99)])/4.0
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=927184
 	var rocks:Array[Transform3D]=[]
@@ -38,12 +31,14 @@ func build(owner,model) -> void:
 	# Partial bank-side bars: retain an open central channel, never a full dam.
 	for z in range(14,193,11):
 		var side:=1.0 if rng.randf()>0.5 else -1.0
+		# Offsets scale with the channel so wide and narrow reaches keep an open lane.
+		var scale:=half_width_at(z)/4.0
 		for i in range(3 if z%3==0 else 2):
-			var p:=Vector2(center_at(z)+side*(3.0-i*0.7),z+rng.randf_range(-1,1))
+			var p:=Vector2(center_at(z)+side*(3.0-i*0.7)*scale,z+rng.randf_range(-1,1))
 			_add_rock(p,rng.randf_range(0.65,1.12),rng,rocks)
 		for bank in [-1,1]:
 			if rng.randf()<0.2: continue
-			var p:=Vector2(center_at(z)+bank*3.65,z+3.0)
+			var p:=Vector2(center_at(z)+bank*3.65*half_width_at(z+3.0)/4.0,z+3.0)
 			_add_wood(p,rng,wood)
 			if z%3==0:
 				# A second caught branch makes a small jam, not a channel-wide dam.
@@ -119,9 +114,10 @@ func _bake_base() -> void:
 			var flow:=direction_at(p)
 			flow=(flow-normal*flow.dot(normal)*0.85*(1.0-smoothstep(0.55,0.95,wet))).normalized()
 			var speed:=lerpf(0.10,lerpf(0.35,0.9,smoothstep(0.5,0.95,wet)),river)
-			# Same discharge: pools run slower, shallow riffles faster and broken.
+			# Same discharge: pools and wide reaches run slower, riffles and narrows faster.
 			var deeper:float=terrain.channel_depth_offset(p.x,p.y,wet)*river
-			speed=clampf(speed*(1.0-deeper*0.28),0.05,1.0)
+			var narrowing:=lerpf(1.0,clampf(4.0/half_width_at(p.y),0.65,1.3),river)
+			speed=clampf(speed*(1.0-deeper*0.28)*narrowing,0.05,1.0)
 			var chop:=clampf(-deeper*0.8,0.0,0.22)
 			base_image.set_pixel(x,y,Color(flow.x*0.5+0.5,flow.y*0.5+0.5,speed,chop))
 

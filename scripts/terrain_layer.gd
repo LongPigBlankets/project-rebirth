@@ -19,9 +19,10 @@ var visual_water: Dictionary={}
 var ridge_noise:=FastNoiseLite.new()
 var hill_noise:=FastNoiseLite.new()
 var bank_noise:=FastNoiseLite.new()
-## Smoothed floodplain-river centreline (world x) and signed bend curvature per 2 m row,
-## for tile rows CHANNEL_FIRST_ROW..99.
+## Smoothed floodplain-river centreline (world x), signed bend curvature and half width
+## (metres) per 2 m row, for tile rows CHANNEL_FIRST_ROW..99.
 var channel_centre:=PackedFloat32Array()
+var channel_half:=PackedFloat32Array()
 ## The same centreline as a CHANNEL_ROWS×1 float texture (z −50…200 m), for shaders.
 var channel_texture:ImageTexture
 var channel_curve:=PackedFloat32Array()
@@ -130,20 +131,21 @@ func wetness(x: float, z: float) -> float:
 	# Point bars: gravel builds out from the inside of each bend of the floodplain river.
 	var bend := _channel_at(z)
 	if absf(x-bend.x) < 16.0:
-		var inner := smoothstep(0.15,0.85,(x-bend.x)/4.0*signf(bend.y))
+		var inner := smoothstep(0.15,0.85,(x-bend.x)/bend.w*signf(bend.y))
 		shift -= inner*smoothstep(0.25,0.9,absf(bend.y))*0.30*bend.z
 	return wet + band*shift
 
-## Floodplain river at z: smoothed centre (world x), normalised curvature, and a weight
-## that fades the in-map channel shaping out beyond the map's north and south edges.
-func _channel_at(z: float) -> Vector3:
-	if channel_centre.is_empty(): return Vector3(50.0,0.0,0.0)
+## Floodplain river at z: smoothed centre (world x), normalised curvature, a weight that
+## fades the in-map channel shaping out beyond the map's north and south edges, and the
+## smoothed half width (metres).
+func _channel_at(z: float) -> Vector4:
+	if channel_centre.is_empty(): return Vector4(50.0,0.0,0.0,4.0)
 	var row := clampf(z*0.5-0.5-CHANNEL_FIRST_ROW,0.0,CHANNEL_ROWS-1)
 	var i := floori(row)
 	var f := row-i
 	var j := mini(i+1,CHANNEL_ROWS-1)
 	var inside := 1.0-smoothstep(0.0,20.0,maxf(-50.0-z,z-200.0))
-	return Vector3(lerpf(channel_centre[i],channel_centre[j],f),lerpf(channel_curve[i],channel_curve[j],f),inside)
+	return Vector4(lerpf(channel_centre[i],channel_centre[j],f),lerpf(channel_curve[i],channel_curve[j],f),inside,lerpf(channel_half[i],channel_half[j],f))
 
 func surface_height(x: float, z: float) -> float:
 	var outside := maxf(maxf(-x,x-250.0),maxf(-50.0-z,z-200.0))
@@ -179,7 +181,7 @@ func surface_height(x: float, z: float) -> float:
 func cut_bank(x: float, z: float) -> float:
 	var bend := _channel_at(z)
 	if bend.z <= 0.0 or absf(x-bend.x) >= 16.0: return 0.0
-	return smoothstep(0.15,0.85,-(x-bend.x)/4.0*signf(bend.y))*smoothstep(0.25,0.9,absf(bend.y))*bend.z
+	return smoothstep(0.15,0.85,-(x-bend.x)/bend.w*signf(bend.y))*smoothstep(0.25,0.9,absf(bend.y))*bend.z
 
 ## Wetness up to which turf grows: along the river grass reaches the water in places
 ## and stops short elsewhere; the pond keeps its wider shore.
@@ -197,7 +199,7 @@ func channel_depth_offset(x: float, z: float, wet: float) -> float:
 	var bend := _channel_at(z)
 	if bend.z <= 0.0 or absf(x-bend.x) >= 16.0: return 0.0
 	var pool := clampf(absf(bend.y)*0.85+0.35*(0.5+0.5*sin(z*0.17+1.3))-0.12,0.0,1.0)
-	var across := (x-bend.x)/4.0
+	var across := (x-bend.x)/bend.w
 	var outer := -signf(bend.y)*absf(bend.y)*0.5
 	var lateral := clampf(1.0-pow((across-outer)/1.15,2.0),0.0,1.0)
 	# Beyond the playable rows the apron channel keeps its plain profile.
@@ -206,23 +208,31 @@ func channel_depth_offset(x: float, z: float, wet: float) -> float:
 func _build_channel(model) -> void:
 	channel_centre.resize(CHANNEL_ROWS)
 	channel_curve.resize(CHANNEL_ROWS)
+	channel_half.resize(CHANNEL_ROWS)
 	var raw:=PackedFloat32Array()
 	raw.resize(CHANNEL_ROWS)
+	var raw_half:=PackedFloat32Array()
+	raw_half.resize(CHANNEL_ROWS)
 	for r in range(CHANNEL_ROWS):
 		var total:=0.0
 		var count:=0
 		for x in range(40):
 			if model.water_tiles.has(Vector2i(x,r+CHANNEL_FIRST_ROW)): total+=x*2+1; count+=1
 		raw[r]=total/count if count>0 else (raw[r-1] if r>0 else 50.0)
+		# Each 2 m water tile adds a metre to the half width.
+		raw_half[r]=float(count) if count>0 else (raw_half[r-1] if r>0 else 4.0)
 	# The tile centreline is stair-stepped; smooth it before taking curvature.
 	for r in range(CHANNEL_ROWS):
 		var sum:=0.0
+		var half_sum:=0.0
 		var weight:=0.0
 		for k in range(-6,7):
 			var w:=exp(-k*k/18.0)
 			sum+=raw[clampi(r+k,0,CHANNEL_ROWS-1)]*w
+			half_sum+=raw_half[clampi(r+k,0,CHANNEL_ROWS-1)]*w
 			weight+=w
 		channel_centre[r]=sum/weight
+		channel_half[r]=half_sum/weight
 	for r in range(CHANNEL_ROWS):
 		var bend:=channel_centre[mini(r+2,CHANNEL_ROWS-1)]-2.0*channel_centre[r]+channel_centre[maxi(r-2,0)]
 		channel_curve[r]=clampf(bend/FULL_BEND,-1.0,1.0)
@@ -380,7 +390,9 @@ func _stand_in_current(c: Vector2) -> Vector3:
 	var direction := Vector2((ahead-behind)/4.0,1.0).normalized()
 	var wet := _raw_wetness(c.x,c.y)
 	var deeper := channel_depth_offset(c.x,c.y,wet)
-	var speed := clampf(lerpf(0.35,0.9,smoothstep(0.5,0.95,wet))*(1.0-deeper*0.28),0.05,1.0)
+	# The same discharge runs slower through wide reaches and faster through narrows.
+	var narrowing := clampf(4.0/_channel_at(c.y).w,0.65,1.3)
+	var speed := clampf(lerpf(0.35,0.9,smoothstep(0.5,0.95,wet))*(1.0-deeper*0.28)*narrowing,0.05,1.0)
 	var velocity := direction*speed*STAND_IN_METRES_PER_UNIT
 	return Vector3(velocity.x,velocity.y,clampf(-deeper*0.8,0.0,0.22))
 
