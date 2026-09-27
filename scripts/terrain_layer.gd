@@ -7,6 +7,14 @@ var water_material: ShaderMaterial
 var river_mouths := Vector2.ZERO
 var ridge_noise:=FastNoiseLite.new()
 var hill_noise:=FastNoiseLite.new()
+var bank_noise:=FastNoiseLite.new()
+## Smoothed river centreline (world x) and signed bend curvature per 2 m row.
+var channel_centre:=PackedFloat32Array()
+## The same centreline as a 100×1 float texture (row i at u=(i+0.5)/100), for shaders.
+var channel_texture:ImageTexture
+var channel_curve:=PackedFloat32Array()
+const POOL_DEPTH:=1.3
+const RIFFLE_RISE:=0.3
 var material_textures: Dictionary={}
 var clearing_texture: ImageTexture
 var clearing_image:Image
@@ -46,7 +54,9 @@ const BAKED={
 	"soil_color":preload("res://assets/terrain/soil_color.png"),
 	"soil_surface":preload("res://assets/terrain/soil_surface.png"),
 	"rock_color":preload("res://assets/terrain/rock_color.png"),
-	"rock_surface":preload("res://assets/terrain/rock_surface.png")
+	"rock_surface":preload("res://assets/terrain/rock_surface.png"),
+	"riverbed_color":preload("res://assets/terrain/riverbed_color.png"),
+	"riverbed_surface":preload("res://assets/terrain/riverbed_surface.png")
 }
 
 func _init() -> void:
@@ -58,6 +68,10 @@ func _init() -> void:
 	ridge_noise.fractal_lacunarity=1.8
 	hill_noise.seed=1938
 	hill_noise.frequency=0.013
+	bank_noise.seed=5519
+	bank_noise.frequency=0.085
+	bank_noise.fractal_octaves=3
+	bank_noise.fractal_gain=0.55
 
 func _baked_texture(id: String) -> ImageTexture:
 	var texture: Texture2D=BAKED[id]
@@ -76,7 +90,26 @@ func wetness(x: float, z: float) -> float:
 	var p := Vector2(clampf(x * 0.5,0,99.999),clampf(z * 0.5,0,99.999))
 	var ix := floori(p.x)
 	var iz := floori(p.y)
-	return lerpf(lerpf(mask.get_pixel(ix,iz).r,mask.get_pixel(ix+1,iz).r,p.x-ix),lerpf(mask.get_pixel(ix,iz+1).r,mask.get_pixel(ix+1,iz+1).r,p.x-ix),p.y-iz)
+	var wet := lerpf(lerpf(mask.get_pixel(ix,iz).r,mask.get_pixel(ix+1,iz).r,p.x-ix),lerpf(mask.get_pixel(ix,iz+1).r,mask.get_pixel(ix+1,iz+1).r,p.x-ix),p.y-iz)
+	# Uneven river banks: gravel bars push the waterline in, small bays let it out.
+	# Only the waterline and bank slope move; dry navigation tiles (wet <= 0.30), the
+	# channel core and the pond keep their exact profile.
+	if wet <= 0.30 or x >= 100.0: return wet
+	var river := 1.0-smoothstep(75.0,100.0,x)
+	var band := smoothstep(0.30,0.52,wet)*(1.0-smoothstep(0.80,0.99,wet))*river
+	var n := bank_noise.get_noise_2d(x,z)
+	var shift := n*0.22 if n < 0.0 else n*0.08
+	# Point bars: gravel builds out from the inside of each bend.
+	if not channel_centre.is_empty():
+		var row := clampf(z*0.5-0.5,0.0,99.0)
+		var i := floori(row)
+		var f := row-i
+		var centre := lerpf(channel_centre[i],channel_centre[mini(i+1,99)],f)
+		var curve := lerpf(channel_curve[i],channel_curve[mini(i+1,99)],f)
+		var inner := smoothstep(0.15,0.85,(x-centre)/4.0*signf(curve))
+		var inside := 1.0-smoothstep(0.0,20.0,maxf(-z,z-200.0))
+		shift -= inner*smoothstep(0.25,0.9,absf(curve))*0.30*inside
+	return wet + band*shift
 
 func surface_height(x: float, z: float) -> float:
 	var outside := maxf(maxf(-x,x-250.0),maxf(-50.0-z,z-200.0))
@@ -97,11 +130,85 @@ func surface_height(x: float, z: float) -> float:
 	# Hold the dry lip at walking height, then cut more sharply into the river.
 	# Keep the pond's gradual shore and all navigation/water tiles unchanged.
 	var river:=1.0-smoothstep(75.0,100.0,x)
-	var drop:=lerpf(smoothstep(0.40,0.95,wet),smoothstep(0.43,0.76,wet),river)
-	return hills+Elevation.height_at(terrain_heights,Vector3(x,0,z))-drop*0.95-0.035
+	var ground:=hills+Elevation.height_at(terrain_heights,Vector3(x,0,z))-0.035
+	if wet<=0.18: return ground
+	# Outer bends cut steeper banks; only the river's underwater slope is affected.
+	var cut:=cut_bank(x,z) if river>0.0 and wet>0.43 else 0.0
+	var drop:=lerpf(smoothstep(0.40,0.95,wet),smoothstep(0.43,0.76-0.14*cut,wet),river)
+	# Small erosion dips along the bank lip (at most 6 cm, so dry tiles stay within
+	# the navigation tolerance).
+	var lip:=smoothstep(0.18,0.30,wet)*(1.0-smoothstep(0.36,0.46,wet))*river
+	var dips:=maxf(0.0,bank_noise.get_noise_2d(x*2.3+11.0,z*2.3-5.0))*0.06*lip if lip>0.0 else 0.0
+	return ground-drop*0.95-dips-river*channel_depth_offset(x,z,wet)
+
+## 1 on the outer bank of a bend (a steeper cut bank), 0 elsewhere.
+func cut_bank(x: float, z: float) -> float:
+	if channel_centre.is_empty() or z<0.0 or z>200.0: return 0.0
+	var row := clampf(z*0.5-0.5,0.0,99.0)
+	var i := floori(row)
+	var f := row-i
+	var centre := lerpf(channel_centre[i],channel_centre[mini(i+1,99)],f)
+	var curve := lerpf(channel_curve[i],channel_curve[mini(i+1,99)],f)
+	return smoothstep(0.15,0.85,-(x-centre)/4.0*signf(curve))*smoothstep(0.25,0.9,absf(curve))
+
+## Wetness up to which turf grows: along the river grass reaches the water in places
+## and stops short elsewhere; the pond keeps its wider shore.
+func grass_reach(x: float, z: float) -> float:
+	var river := 1.0-smoothstep(75.0,100.0,x)
+	var reach := 0.29+0.09*clampf(bank_noise.get_noise_2d(z*0.7+40.0,x*0.7-13.0)*1.6,-0.6,1.0)
+	return lerpf(0.13,reach,river)
+
+## Extra depth below the base channel profile (negative on riffles). Pools form at
+## bends with the thalweg toward the outer bank, riffles between them. Only the
+## channel core (wet > 0.66) moves, so banks, the waterline and navigation stay put.
+func channel_depth_offset(x: float, z: float, wet: float) -> float:
+	var core := smoothstep(0.66,0.97,wet)
+	if core <= 0.0 or channel_centre.is_empty(): return 0.0
+	var row := clampf(z*0.5-0.5,0.0,99.0)
+	var i := floori(row)
+	var f := row-i
+	var centre := lerpf(channel_centre[i],channel_centre[mini(i+1,99)],f)
+	var curve := lerpf(channel_curve[i],channel_curve[mini(i+1,99)],f)
+	var pool := clampf(absf(curve)*0.85+0.35*(0.5+0.5*sin(z*0.17+1.3))-0.12,0.0,1.0)
+	var across := (x-centre)/4.0
+	var outer := -signf(curve)*absf(curve)*0.5
+	var lateral := clampf(1.0-pow((across-outer)/1.15,2.0),0.0,1.0)
+	# Beyond the playable rows the apron channel keeps its plain profile.
+	var inside := 1.0-smoothstep(0.0,20.0,maxf(-z,z-200.0))
+	return core*inside*(POOL_DEPTH*pool*lateral-RIFFLE_RISE*(1.0-pool))
+
+func _build_channel(model) -> void:
+	channel_centre.resize(100)
+	channel_curve.resize(100)
+	var raw:=PackedFloat32Array()
+	raw.resize(100)
+	for z in range(100):
+		var total:=0.0
+		var count:=0
+		for x in range(40):
+			if model.water_tiles.has(Vector2i(x,z)): total+=x*2+1; count+=1
+		raw[z]=total/count if count>0 else (raw[z-1] if z>0 else 50.0)
+	# The tile centreline is stair-stepped; smooth it before taking curvature.
+	for z in range(100):
+		var sum:=0.0
+		var weight:=0.0
+		for k in range(-6,7):
+			var w:=exp(-k*k/18.0)
+			sum+=raw[clampi(z+k,0,99)]*w
+			weight+=w
+		channel_centre[z]=sum/weight
+	var strongest:=0.0001
+	for z in range(100):
+		channel_curve[z]=channel_centre[mini(z+2,99)]-2.0*channel_centre[z]+channel_centre[maxi(z-2,0)]
+		strongest=maxf(strongest,absf(channel_curve[z]))
+	for z in range(100): channel_curve[z]/=strongest
+	var centre_image:=Image.create(100,1,false,Image.FORMAT_RF)
+	for z in range(100): centre_image.set_pixel(z,0,Color(channel_centre[z],0,0))
+	channel_texture=ImageTexture.create_from_image(centre_image)
 
 func build(model) -> void:
 	terrain_heights=model.terrain_heights.duplicate()
+	_build_channel(model)
 	mask = Image.create(101,101,false,Image.FORMAT_RF)
 	for z in range(101):
 		for x in range(101):
@@ -148,7 +255,7 @@ func build(model) -> void:
 	ground.mesh = surface.commit()
 	var ground_material := ShaderMaterial.new()
 	ground_material.shader = preload("res://shaders/ground.gdshader")
-	for id in ["grass_color","grass_surface","meadow_color","soil_color","soil_surface","rock_color","rock_surface","ground_mosaic","dirt_color","dirt_surface"]:
+	for id in ["grass_color","grass_surface","meadow_color","soil_color","soil_surface","rock_color","rock_surface","ground_mosaic","dirt_color","dirt_surface","riverbed_color","riverbed_surface"]:
 		ground_material.set_shader_parameter(id,_baked_texture(id))
 	ground.material_override = ground_material
 	add_child(ground)
@@ -182,6 +289,7 @@ func build(model) -> void:
 	water_material.shader = preload("res://shaders/river.gdshader")
 	water_material.set_shader_parameter("shore_mask",ImageTexture.create_from_image(mask))
 	water_material.set_shader_parameter("riverbed_color",material_textures.soil_color)
+	water_material.set_shader_parameter("channel_centre",channel_texture)
 	water.material_override = water_material
 	add_child(water)
 	_details(model)
@@ -215,9 +323,10 @@ func _details(model) -> void:
 	stone.height = 2.0
 	stone.radial_segments = 7
 	stone.rings = 3
-	var stone_mat := StandardMaterial3D.new()
-	stone_mat.albedo_color = Color("65685a")
-	stone_mat.roughness = 0.96
+	# Mixed river stones: basalt, slate, brown, ochre and sandstone, darker when wet.
+	var stone_mat := ShaderMaterial.new()
+	stone_mat.shader = preload("res://shaders/bank_stone.gdshader")
+	stone_mat.set_shader_parameter("rock_color",material_textures.rock_color)
 	positions.clear()
 	for i in range(16000):
 		var x := rng.randf_range(1,199)
@@ -225,9 +334,29 @@ func _details(model) -> void:
 		var wet := wetness(x,z)
 		if wet<0.08 or wet>0.68 or _building_at(model,Vector2i(x/2,z/2)): continue
 		if x<75 and (wet<0.32 or i%4!=0): continue
-		var size := rng.randf_range(0.06,0.25)
+		# Many small stones, a few cobbles: same draw as before, skewed toward small.
+		var size := 0.04+0.30*pow((rng.randf_range(0.06,0.25)-0.06)/0.19,2.4)
 		positions.append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(size,size*0.48,size*0.8)),Vector3(x,surface_height(x,z)+size*0.22,z)))
-	add_detail_batch("BankPebbles",stone,null,stone_mat,positions,100)
+	# Waterline clusters from their own random stream, so the outcrop layout below
+	# (which continues the shared stream) is unchanged.
+	var shore_rng := RandomNumberGenerator.new()
+	shore_rng.seed = 44117
+	for cluster in range(760):
+		var cz := shore_rng.randf_range(1,199)
+		var side := -1.0 if shore_rng.randf()<0.5 else 1.0
+		var cx := channel_centre[clampi(int(cz*0.5),0,99)]+side*shore_rng.randf_range(2.6,5.2)
+		for k in range(shore_rng.randi_range(2,7)):
+			var px := cx+shore_rng.randf_range(-0.9,0.9)
+			var pz := cz+shore_rng.randf_range(-1.4,1.4)
+			var size := 0.035+0.22*pow(shore_rng.randf(),2.3)
+			var yaw := shore_rng.randf()*TAU
+			var flat := shore_rng.randf_range(0.38,0.6)
+			var long := shore_rng.randf_range(0.7,1.2)
+			var wet := wetness(px,pz)
+			if wet<0.38 or wet>0.80 or _building_at(model,Vector2i(floori(px/2),floori(pz/2))): continue
+			# Half-buried: stones sit in the bed rather than on it.
+			positions.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(size,size*flat,size*long)),Vector3(px,surface_height(px,pz)+size*flat*0.05,pz)))
+	add_detail_batch("BankPebbles",preload("res://scripts/meadow_details.gd").rock_mesh(),null,stone_mat,positions,100)
 	# Larger fractured outcrops break the smooth hillside silhouette and cast shadows.
 	positions.clear()
 	for i in range(1100):

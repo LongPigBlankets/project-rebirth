@@ -44,11 +44,47 @@ Reflections follow the day: `lighting_controller.gd` increments a revision whene
 it recomputes, and `world_view.gd` then calls `water_look.gd` to copy the sky
 colours and daylight into the water material.
 
+## Channel shape, banks and bed
+
+The channel shape, banks and stones apply at both qualities. The submerged riverbed
+shading runs only with High; Standard's opaque water would hide it, so the ground
+shader skips it (`riverbed_detail`, set by `water_look.gd`).
+
+- **Pools and riffles.** `terrain_layer.gd` smooths the river centreline from the
+  water tiles and takes its curvature. Bends get pools up to 1.3 m deeper, with the
+  deepest line toward the outer bank; straights between them rise into 0.3 m
+  shallower riffles. Only the channel core (wetness above 0.66) moves. The current
+  field slows in pools and adds a little chop over riffles.
+- **Uneven banks.** Noise moves the waterline in and out over a 12 m scale, gravel
+  point bars build out from the inside of bends, outer bends cut steeper banks, and
+  the bank lip gets small dips (at most 6 cm, inside the navigation tolerance).
+  Turf stops at a varying distance from the water. The bank strip widens and
+  narrows, gravel spills onto it in patches, and a darker splash line runs just
+  above the water.
+- **Riverbed.** `tools/bake_water_textures.py` bakes a 512 px pebble material
+  (`assets/terrain/riverbed_*`): black basalt, charcoal, slate, brown, rust,
+  sandstone, quartz and greenish stones from gravel to fist size, in a dirt and sand
+  matrix. The ground shader mixes it at two scales sorted by a broad field, with
+  silt settling in patches and in deep pools, and algae on the deeper stones.
+  Deep pools hide the bed through absorption and scattering.
+- **Stones.** Bank pebbles are skewed toward small sizes and tinted per instance from
+  the same palette (`shaders/bank_stone.gdshader`), darker and glossier near the
+  water. Extra clusters sit half-buried along the waterline and in the shallows.
+  Boulders over deep pools extend down to the bed.
+
+Water tiles, navigation, bridge and building placement, drinking banks and dry
+walking heights are unchanged; `landscape_test`, `hills_test`, `river_detail_test`
+and `decoration_test` cover those invariants.
+
 ## Optical presets
 
 `scripts/water_look.gd` holds named parameter sets (`PRESETS`): temperate (the
-default), clear and polluted. They only change shader inputs, so a future water
-simulation can drive the same inputs from sediment and pollutant fields.
+default), clear, silty and polluted. They only change shader inputs, so a future
+water simulation can drive the same inputs from sediment and pollutant fields.
+Silty is dusty grey-beige rather than brown: silt plumes are streaked along the
+channel, sampled in channel coordinates (distance from the centreline, and z) so
+they follow the bends, with clearer lanes between them and murkier water along
+the banks.
 
 ## Textures
 
@@ -88,4 +124,21 @@ WATER_BENCH_JSON=/tmp/water-bench.json godot --path . --script res://tests/water
 
 Per-viewport GPU timestamps read as zero on the Apple M5 Pro test machine on both
 renderers, so the bench reports wall-clock frame intervals and the viewport's CPU
-render time.
+render time. Frame time only shows GPU work when the GPU is the bottleneck, so a
+second mode holds each variant at a capped frame rate while
+`tools/gpu_utilization_sampler.py` records the GPU's own utilisation counter:
+
+```sh
+python3 tools/gpu_utilization_sampler.py /tmp/gpu.jsonl /tmp/gpu.stop &
+WATER_BENCH_MODE=utilization godot --path . --script res://tests/water_quality_bench.gd > /tmp/util.log
+touch /tmp/gpu.stop
+```
+
+### Measured cost
+
+On the Apple M5 Pro (Compatibility, 27 September 2026), Standard costs the same
+as no water within noise. High's extra cost follows render resolution: most of it
+is copying the frame's colour and depth so the water can show what lies beneath,
+then the reflection trace, then the shading. See the round-2 profile in the
+review report for per-view numbers; rerun the bench on other hardware before
+choosing defaults there.

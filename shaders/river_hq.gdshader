@@ -8,6 +8,8 @@ render_mode depth_draw_opaque, cull_back;
 // Existing inputs, bound by terrain_layer.gd and river_details.gd.
 uniform sampler2D shore_mask : filter_linear, repeat_disable;
 uniform sampler2D flow_map : filter_linear, repeat_disable;
+// River centreline x (metres) per 2 m row, from terrain_layer.gd.
+uniform sampler2D channel_centre : filter_linear, repeat_disable;
 uniform float motion_time = -1.0;
 uniform float interaction_strength : hint_range(0.0, 1.0) = 1.0;
 
@@ -23,6 +25,9 @@ uniform vec3 absorption = vec3(0.42, 0.13, 0.18);
 uniform vec3 scattering = vec3(0.22, 0.24, 0.23);
 uniform vec3 scatter_albedo = vec3(0.085, 0.152, 0.138);
 uniform vec3 pond_scatter_albedo = vec3(0.060, 0.135, 0.098);
+// Suspended-silt plumes stretched along the current, plus murkier water near banks.
+uniform float streak_strength : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 streak_albedo = vec3(0.21, 0.20, 0.17);
 uniform float refraction = 0.024;
 uniform float caustic_strength = 1.6;
 // Sky, bound from the lighting controller so reflections follow the day.
@@ -178,10 +183,29 @@ void fragment() {
 	caustic *= smoothstep(0.02, 0.3, bed_depth) * exp(-bed_depth * 1.1) * sun_visibility * caustic_strength;
 	bed *= 1.0 + caustic;
 
-	vec3 extinction = absorption + scattering;
+	vec3 silt_scatter = scattering;
+	vec3 albedo = mix(pond_scatter_albedo, scatter_albedo, river);
+	if (streak_strength > 0.0) {
+		// Plumes stretched along the channel: sample noise in channel coordinates
+		// (across = distance from the centreline, along = z), drifting downstream with
+		// the same two phases. A shear follows the bends without rotation moire.
+		vec2 channel = p;
+		if (river > 0.5) channel.x -= texture(channel_centre, vec2(clamp(p.y / 200.0, 0.0, 1.0), 0.5)).r;
+		float drift_a = speed * current_speed * (phase_a - 0.5) * cycle * 0.7;
+		float drift_b = speed * current_speed * (phase_b - 0.5) * cycle * 0.7;
+		float sa = texture(water_foam, vec2(channel.x / 3.4, (channel.y - drift_a) / 20.0)).b * 0.65 + texture(water_foam, vec2(channel.x / 1.1 + 0.31, (channel.y - drift_a) / 6.0)).b * 0.35;
+		float sb = texture(water_foam, vec2(channel.x / 3.4, (channel.y - drift_b) / 20.0)).b * 0.65 + texture(water_foam, vec2(channel.x / 1.1 + 0.31, (channel.y - drift_b) / 6.0)).b * 0.35;
+		float streaks = smoothstep(0.28, 0.72, sa * weight_a + sb * weight_b);
+		float bankside = 1.0 - smoothstep(0.1, 0.7, column);
+		// Clearer lanes (scatter_albedo) alternate with dense, dusty plumes (streak_albedo).
+		float plume = clamp(streaks * 0.9 + bankside * 0.35 + turbulence * 0.3, 0.0, 1.0);
+		silt_scatter *= mix(1.0, mix(0.62, 1.30, plume), streak_strength);
+		albedo = mix(albedo, streak_albedo, streak_strength * plume);
+	}
+	vec3 extinction = absorption + silt_scatter;
 	vec3 transmit_bed = exp(-extinction * (view_path + bed_depth));
 	vec3 transmit_view = exp(-extinction * view_path);
-	vec3 volume = mix(pond_scatter_albedo, scatter_albedo, river) * (1.0 - transmit_view);
+	vec3 volume = albedo * (1.0 - transmit_view);
 
 	// Foam: contact lines at banks, rocks and driftwood (from depth), obstacle rims and
 	// wakes (flow-field turbulence), and sparse flecks in the fast channel. The baked

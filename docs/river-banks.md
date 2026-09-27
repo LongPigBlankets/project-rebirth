@@ -31,5 +31,8 @@ Grass instance count increases slightly as it grows closer to the river; small
 river-pebble density decreases. Drinking, bridge access and worker navigation are
 covered by their existing regression tests.
 
+Later pass: pools and riffles, uneven waterlines, point bars, cut banks, a pebble
+riverbed and waterline stones. See [river water look](river-water-look.md).
+
 The previous shoreline is preserved under [the future sea-shore concept](concepts/sea-shores/README.md),
 with its original screenshot, source snapshots and material/profile parameters.

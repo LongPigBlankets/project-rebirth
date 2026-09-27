@@ -12,6 +12,11 @@ extends SceneTree
 ##   WATER_BENCH_ROUNDS   rounds per view and scale (default 6)
 ##   WATER_BENCH_FRAMES   frames per sample (default 36)
 ##   WATER_BENCH_JSON     optional path for the raw results
+##   WATER_BENCH_MODE     "frametime" (default) or "utilization": hold each variant
+##                        at a capped frame rate and print wall-clock hold windows,
+##                        for tools/gpu_utilization_sampler.py to join by timestamp
+##   WATER_BENCH_FPS      frame cap for utilization mode (default 20)
+##   WATER_BENCH_HOLD     seconds per utilization hold (default 4)
 const Capture=preload("res://tests/river_look_capture.gd")
 const WaterLook=preload("res://scripts/water_look.gd")
 # The fixed cost of any refractive water: transparent pass plus depth and colour copies.
@@ -55,11 +60,11 @@ func shader(code:String) -> Shader:
 func use(variant:String) -> void:
 	var material:ShaderMaterial=terrain.water_material
 	water.visible=variant!="none"
+	# Every variant starts from Standard's ground (no hidden riverbed shading); only
+	# the High variants turn it on, because the High setting does.
+	WaterLook.set_quality(app.view,"high" if variant.begins_with("high") else "standard")
 	match variant:
-		"standard": WaterLook.set_quality(app.view,"standard")
-		"high","high_no_ssr":
-			WaterLook.set_quality(app.view,"high")
-			material.set_shader_parameter("ssr_steps",0 if variant=="high_no_ssr" else 28)
+		"high","high_no_ssr": material.set_shader_parameter("ssr_steps",0 if variant=="high_no_ssr" else 28)
 		"transparency_only": material.shader=shader(TRANSPARENCY_ONLY)
 		"coverage": material.shader=shader(COVERAGE)
 func sample(frames:int) -> Vector2:
@@ -75,6 +80,37 @@ func quartiles(values:Array) -> Vector3:
 	var sorted:=values.duplicate(); sorted.sort()
 	var n:=sorted.size()
 	return Vector3(sorted[int(floor((n-1)*0.25))],sorted[(n-1)/2] if n%2 else (sorted[n/2-1]+sorted[n/2])*0.5,sorted[int(ceil((n-1)*0.75))])
+func utilization() -> void:
+	# A fixed frame rate for every variant, so the GPU's busy share measures work per
+	# frame. Frames are forced at that rate: an unfocused macOS window otherwise stops
+	# drawing. Holds alternate like the frame-time rounds.
+	var interval:=1.0/float(env("WATER_BENCH_FPS","20"))
+	var hold:=float(env("WATER_BENCH_HOLD","4"))
+	var variants:=env("WATER_BENCH_VARIANTS","none,standard,high").split(",")
+	for view_name in env("WATER_BENCH_VIEWS","boulders,bridge,overview").split(","):
+		var v:Dictionary=Capture.VIEWS[view_name]
+		app.camera_target=v.get("target",Vector3(terrain.river_details.center_at(v.get("z",100.0)),0,v.get("z",100.0)))
+		app.distance=v.distance; app.yaw=v.yaw; app.tilt=v.tilt
+		app._update_camera()
+		for variant in variants: use(variant); await sample(12)
+		for r in range(int(env("WATER_BENCH_ROUNDS","4"))):
+			var order:=Array(variants)
+			if r%2==1: order.reverse()
+			for variant in order:
+				use(variant)
+				await sample(6) # settle
+				var start:=Time.get_unix_time_from_system()
+				var frames:=0
+				while Time.get_unix_time_from_system()-start<hold:
+					var t0:=Time.get_ticks_usec()
+					RenderingServer.force_draw(false)
+					frames+=1
+					OS.delay_usec(maxi(0,int(interval*1e6)-(Time.get_ticks_usec()-t0)))
+				var end:=Time.get_unix_time_from_system()
+				print("WATER_UTIL_HOLD view=%s variant=%s start=%.3f end=%.3f fps=%.1f"%[view_name,variant,start,end,frames/(end-start)])
+	print("WATER_BENCH_DONE")
+	quit(0)
+
 func run() -> void:
 	viewport_rid=root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(viewport_rid,true)
@@ -92,6 +128,9 @@ func run() -> void:
 	terrain=app.view.map_layer.get_node("Terrain")
 	water=terrain.get_node("Water")
 	terrain.water_material.set_shader_parameter("motion_time",12.0)
+	if env("WATER_BENCH_MODE","frametime")=="utilization":
+		await utilization()
+		return
 	var variants:=env("WATER_BENCH_VARIANTS","none,standard,high,high_no_ssr,transparency_only").split(",")
 	var views:=env("WATER_BENCH_VIEWS","boulders,close,bridge,low-reflect,pond,overview").split(",")
 	var scales:=Array(env("WATER_BENCH_SCALES","1.0,0.5,0.3").split(",")).map(func(s): return float(s))

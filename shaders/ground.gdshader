@@ -12,6 +12,10 @@ uniform sampler2D soil_color : source_color, filter_linear_mipmap_anisotropic, r
 uniform sampler2D soil_surface : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rock_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rock_surface : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D riverbed_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D riverbed_surface : filter_linear_mipmap_anisotropic, repeat_enable;
+// Set by water_look.gd: only High water shows the submerged bed.
+uniform bool riverbed_detail = true;
 varying vec3 world;
 varying vec3 terrain_normal;
 float hash(vec2 p) { vec3 a=fract(vec3(p.xyx)*0.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
@@ -42,8 +46,10 @@ void fragment() {
 	vec4 ss=texture(soil_surface,uv*0.83);
 	float shore=COLOR.r;
 	float river=1.0-smoothstep(75.0,100.0,world.x);
+	// The bank strip widens and narrows along the river instead of a constant band.
+	float bank_shift=(noise(world.xz*0.085+vec2(7.3,1.9))-0.5)*0.16*river;
 	// River turf reaches a narrow soil bank, instead of a broad gravel beach.
-	float gravel=smoothstep(mix(0.035,0.28,river),mix(0.28,0.49,river),shore+0.03*(patch-0.5));
+	float gravel=smoothstep(mix(0.035,0.28,river)+bank_shift,mix(0.28,0.49,river)+bank_shift,shore+0.03*(patch-0.5));
 	float bare=smoothstep(0.66,0.88,macro+patch*0.10)*0.12*(1.0-meadow_lod);
 	float blend=max(gravel,bare);
 	vec3 vegetation=grass.rgb*mix(vec3(0.78,0.91,0.70),vec3(0.93,0.98,0.80),macro)*(0.96+patch*0.08);
@@ -55,7 +61,7 @@ void fragment() {
 	vec4 mosaic=texture(ground_mosaic,(world.xz+vec2(160.0))/520.0);
 	float green_shift=(mosaic.a-0.5)*ground_detail_amount*mix(0.36,0.16,meadow_lod);
 	vegetation*=vec3(1.0+green_shift*0.7,1.0+green_shift,1.0+green_shift*0.6);
-	float bank_soil=river*smoothstep(0.20,0.42,shore);
+	float bank_soil=river*smoothstep(0.20+bank_shift,0.42+bank_shift,shore);
 	vec3 sediment=soil.rgb*mix(vec3(1.0),vec3(0.46,0.38,0.30),bank_soil);
 	// Subtle horizontal sediment layers on the steeper bank faces.
 	sediment*=1.0-bank_soil*0.10*(0.5+0.5*sin(world.y*42.0+macro*4.0));
@@ -85,18 +91,35 @@ void fragment() {
 		color=mix(color,stone*(0.66+macro*0.25),rock);
 		detail=mix(detail,texture(rock_surface,world.xz*0.22),rock);
 	}
-	float wet=smoothstep(0.28,0.58,shore);
-	ALBEDO=color*mix(1.0,0.53,wet);
-	// Submerged bed: gravel, cobbles and algae below the -0.12 m water plane. Only the
-	// transparent review water shows it; the opaque river shader covers it entirely.
 	float bed=smoothstep(-0.13,-0.42,world.y);
-	if(bed>0.001) {
-		vec3 gravel=soil.rgb*vec3(0.86,0.83,0.72);
-		float cobble=smoothstep(0.42,0.78,noise(world.xz*1.3+vec2(macro*2.0)));
-		vec3 stones=texture(rock_color,world.xz*0.83).rgb*vec3(0.80,0.80,0.74);
-		vec3 bed_color=mix(gravel,stones,cobble*0.7);
-		bed_color=mix(bed_color,gravel*vec3(0.55,0.72,0.42),smoothstep(0.40,0.85,patch)*0.6*smoothstep(-0.3,-0.7,world.y));
-		ALBEDO=mix(ALBEDO,bed_color*0.78,bed);
+	// Gravel spills onto the exposed bank in patches.
+	float bank_gravel=bank_soil*smoothstep(0.50,0.80,noise(world.xz*0.21+vec2(macro*2.3,4.1)))*(1.0-bed);
+	if(bank_gravel>0.001) {
+		vec2 buv=world.xz/1.25;
+		color=mix(color,texture(riverbed_color,buv).rgb*vec3(1.04,1.02,0.97),bank_gravel);
+		detail=mix(detail,texture(riverbed_surface,buv),bank_gravel);
+	}
+	float wet=smoothstep(0.28,0.58,shore);
+	// Splash line: the few centimetres of bank above the water stay darker and glossier.
+	float splash=(1.0-smoothstep(-0.12,-0.02+0.03*patch,world.y))*(1.0-bed)*river;
+	ALBEDO=color*mix(1.0,0.53,wet)*mix(1.0,0.78,splash);
+	// Submerged bed below the -0.12 m water plane. Only High water shows it; Standard's
+	// opaque water covers it, so Standard skips this work.
+	if(bed>0.001 && riverbed_detail) {
+		// Mixed pebbles at two sizes, sorted by a broad field: cobbles where the
+		// current is strong, finer gravel elsewhere, silt settling in patches and in
+		// deep pools, and a little algae on the slower, deeper stones.
+		vec2 coarse_uv=world.xz/1.25;
+		vec2 fine_uv=vec2(-world.z,world.x)/0.62+vec2(0.37,0.11);
+		float sorting=smoothstep(0.35,0.65,noise(world.xz*0.19+vec2(macro*2.1,patch)));
+		vec3 pebbles=mix(texture(riverbed_color,fine_uv).rgb,texture(riverbed_color,coarse_uv).rgb,sorting);
+		float below=-0.12-world.y;
+		float silt=clamp(smoothstep(0.60,0.86,noise(world.xz*0.33+vec2(3.7,1.9)))*0.85+smoothstep(1.0,2.0,below)*0.75,0.0,1.0);
+		vec3 bed_color=mix(pebbles,soil.rgb*vec3(0.56,0.50,0.42),silt*0.85);
+		bed_color=mix(bed_color,bed_color*vec3(0.62,0.80,0.50),smoothstep(0.45,0.85,patch)*0.45*smoothstep(0.3,0.9,below));
+		ALBEDO=mix(ALBEDO,bed_color*0.80,bed);
+		vec4 pebble_surface=mix(texture(riverbed_surface,fine_uv),texture(riverbed_surface,coarse_uv),sorting);
+		detail=mix(detail,mix(pebble_surface,vec4(0.5,0.5,0.9,0.9),silt*0.85),bed);
 	}
 	// Linear-luminance-preserving desaturation; shared by all ground LODs.
 	ALBEDO=mix(vec3(dot(ALBEDO,vec3(0.2126,0.7152,0.0722))),ALBEDO,look_saturation);

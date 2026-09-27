@@ -18,6 +18,8 @@ const VIEWS:={
 	"bridge":{"z":102.0,"distance":42.0,"yaw":0.5,"tilt":0.7},
 	"low-reflect":{"z":126.0,"distance":34.0,"yaw":1.45,"tilt":0.42},
 	"close":{"z":58.0,"distance":14.0,"yaw":0.9,"tilt":0.95},
+	"pool":{"z":42.0,"distance":26.0,"yaw":0.3,"tilt":0.95},
+	"riffle":{"z":84.0,"distance":24.0,"yaw":0.6,"tilt":0.9},
 	"pond":{"target":Vector3(146,0,134),"distance":52.0,"yaw":0.5,"tilt":0.7},
 	"overview":{"target":Vector3(50,0,105),"distance":180.0,"yaw":0.5,"tilt":0.7},
 }

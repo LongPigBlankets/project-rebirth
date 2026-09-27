@@ -72,7 +72,8 @@ static func grass_positions(terrain,thin_terrain:bool=true) -> Array[Transform3D
 					var pz:=z+(floori(float(attempt)/2.0)+rng.randf_range(0.08,0.92))*0.5
 					# Turf approaches the river's soil lip; pond keeps its wider shore.
 					var wet:float=terrain.wetness(px,pz)
-					if wet>lerpf(0.29,0.13,smoothstep(75.0,100.0,px)): continue
+					# Turf never stops below wetness 0.13, so most candidates skip the lookup.
+					if wet>0.13 and wet>terrain.grass_reach(px,pz): continue
 					var fertility:float=clampf(meadow.get_noise_2d(px,pz)*0.5+0.5,0,1)
 					var scale_value:=rng.randf_range(0.83,1.10)*lerpf(0.87,1.03,fertility)
 					var yaw:=rng.randf()*TAU

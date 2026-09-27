@@ -68,8 +68,16 @@ func build(owner,model) -> void:
 func _add_rock(p:Vector2,radius:float,rng:RandomNumberGenerator,out:Array[Transform3D]) -> void:
 	if terrain.wetness(p.x,p.y)<0.35: return
 	var height:float=terrain.surface_height(p.x,p.y)
-	var basis:=Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(radius,radius*0.95,radius*0.8))
-	out.append(Transform3D(basis,Vector3(p.x,maxf(height+0.24,-0.12-radius*0.55),p.y)))
+	var centre:=maxf(height+0.24,-0.12-radius*0.55)
+	var tall:=radius*0.95
+	# The mesh spans -0.55..1.25 of its scale. Over a deep pool, keep the visible top
+	# and lengthen the rock down to the bed instead of leaving it floating.
+	if centre-0.55*tall>height+0.03:
+		var top:=centre+1.25*tall
+		tall=(top-height+0.03)/1.8
+		centre=top-1.25*tall
+	var basis:=Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(radius,tall,radius*0.8))
+	out.append(Transform3D(basis,Vector3(p.x,centre,p.y)))
 	obstacles.append({"position":p,"radius":radius*0.85,"kind":"rock"})
 
 func _add_wood(p:Vector2,rng:RandomNumberGenerator,out:Array[Transform3D]) -> void:
@@ -108,7 +116,11 @@ func _bake_base() -> void:
 			var flow:=direction_at(p)
 			flow=(flow-normal*flow.dot(normal)*0.85*(1.0-smoothstep(0.55,0.95,wet))).normalized()
 			var speed:=lerpf(0.10,lerpf(0.35,0.9,smoothstep(0.5,0.95,wet)),river)
-			base_image.set_pixel(x,y,Color(flow.x*0.5+0.5,flow.y*0.5+0.5,speed,0))
+			# Same discharge: pools run slower, shallow riffles faster and broken.
+			var deeper:float=terrain.channel_depth_offset(p.x,p.y,wet)*river
+			speed=clampf(speed*(1.0-deeper*0.28),0.05,1.0)
+			var chop:=clampf(-deeper*0.8,0.0,0.22)
+			base_image.set_pixel(x,y,Color(flow.x*0.5+0.5,flow.y*0.5+0.5,speed,chop))
 
 func update_clearings(clearings:Image) -> void:
 	var active:Array[Dictionary]=[]

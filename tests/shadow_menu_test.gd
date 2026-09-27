@@ -69,6 +69,7 @@ func run() -> void:
 	menu.water_picker.item_selected.emit(menu.water_picker.selected)
 	menu.apply_button.pressed.emit()
 	expect(app.shadow_settings.water_quality=="standard" and app.view.map_layer.get_node("Terrain").water_material.shader==WaterLook.STANDARD,"Apply switches to the original opaque water")
+	expect(app.view.map_layer.get_node("Terrain/Ground").material_override.get_shader_parameter("riverbed_detail")==false,"Standard skips the hidden riverbed shading")
 	expect(app.view.environment_settings.ssao_enabled,"Apply enables contact shading")
 	app.ui.hide()
 	await capture("24-optimized-shadows")

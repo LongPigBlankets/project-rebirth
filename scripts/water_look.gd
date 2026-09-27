@@ -15,9 +15,11 @@ const TEXTURES:={
 }
 ## Optical parameter sets for High. Temperate is the shader default.
 const PRESETS:={
-	"temperate":{"absorption":Vector3(0.42,0.13,0.18),"scattering":Vector3(0.22,0.24,0.23),"scatter_albedo":Vector3(0.085,0.152,0.138),"foam_color":Vector3(0.60,0.65,0.63),"foam_strength":1.0},
-	"clear":{"absorption":Vector3(0.36,0.10,0.11),"scattering":Vector3(0.16,0.18,0.18),"scatter_albedo":Vector3(0.07,0.15,0.16),"foam_color":Vector3(0.60,0.65,0.63),"foam_strength":1.0},
-	"polluted":{"absorption":Vector3(0.30,0.55,0.95),"scattering":Vector3(1.6,1.3,0.9),"scatter_albedo":Vector3(0.17,0.115,0.05),"foam_color":Vector3(0.55,0.52,0.42),"foam_strength":1.4},
+	"temperate":{"absorption":Vector3(0.42,0.13,0.18),"scattering":Vector3(0.22,0.24,0.23),"scatter_albedo":Vector3(0.085,0.152,0.138),"foam_color":Vector3(0.60,0.65,0.63),"foam_strength":1.0,"streak_strength":0.0},
+	"clear":{"absorption":Vector3(0.36,0.10,0.11),"scattering":Vector3(0.16,0.18,0.18),"scatter_albedo":Vector3(0.07,0.15,0.16),"foam_color":Vector3(0.60,0.65,0.63),"foam_strength":1.0,"streak_strength":0.0},
+	# Dusty grey-beige silt with plumes streaked along the current, not flat brown.
+	"silty":{"absorption":Vector3(0.26,0.24,0.31),"scattering":Vector3(1.05,1.02,0.95),"scatter_albedo":Vector3(0.150,0.158,0.140),"streak_albedo":Vector3(0.330,0.312,0.268),"foam_color":Vector3(0.58,0.56,0.50),"foam_strength":0.8,"streak_strength":0.9},
+	"polluted":{"absorption":Vector3(0.30,0.55,0.95),"scattering":Vector3(1.6,1.3,0.9),"scatter_albedo":Vector3(0.17,0.115,0.05),"foam_color":Vector3(0.55,0.52,0.42),"foam_strength":1.4,"streak_strength":0.0},
 }
 
 static func validated_quality(id:String) -> String:
@@ -32,6 +34,8 @@ static func set_quality(view,quality:String) -> void:
 	var high:=validated_quality(quality)=="high"
 	var shader:Shader=HIGH if high else STANDARD
 	if material.shader!=shader: material.shader=shader
+	# Ground, hills and outcrops share one material.
+	terrain.get_node("Ground").material_override.set_shader_parameter("riverbed_detail",high)
 	if high: bind(material,view.lighting)
 
 static func bind(material:ShaderMaterial,lighting) -> void:

@@ -28,7 +28,7 @@ void fragment() {
 	vec2 sample_pos=world.xz;
 	sample_pos.x+=sin((sample_pos.y-clamp(sample_pos.y,0.0,200.0))*0.06)*3.0;
 	float depth=texture(shore_mask,(sample_pos*0.5+0.5)/101.0).r;
-	if(depth<0.49) discard;
+	if(depth<0.44) discard;
 	float t=motion_time>=0.0?motion_time:TIME;
 	float river=1.0-smoothstep(75.0,100.0,world.x);
 	float fine=1.0-smoothstep(0.035,0.20,max(fwidth(world.x),fwidth(world.z)));
