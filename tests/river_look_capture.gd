@@ -2,6 +2,7 @@ extends SceneTree
 ## Captures the river from fixed review cameras so water looks can be compared
 ## like for like. Environment variables (all optional):
 ##   RIVER_LOOK_QUALITY Water quality setting: high (default) or standard
+##   RIVER_LOOK_LIGHTING lighting look id from lighting_looks.gd (default baseline)
 ##   RIVER_LOOK_PRESET  High-quality optical preset from water_look.gd PRESETS
 ##   RIVER_LOOK_SHADER  experimental shader file to swap onto the water (absolute or res://)
 ##   RIVER_LOOK_OUT     output folder name under res://test-results/river-look/
@@ -21,6 +22,8 @@ const VIEWS:={
 	"pool":{"z":42.0,"distance":26.0,"yaw":0.3,"tilt":0.95},
 	"riffle":{"z":84.0,"distance":24.0,"yaw":0.6,"tilt":0.9},
 	"pond":{"target":Vector3(146,0,134),"distance":52.0,"yaw":0.5,"tilt":0.7},
+	"camp":{"target":Vector3(100,0,100),"distance":60.0,"yaw":0.5,"tilt":0.8},
+	"forest":{"target":Vector3(26,0,112),"distance":38.0,"yaw":2.2,"tilt":0.62},
 	"overview":{"target":Vector3(50,0,105),"distance":180.0,"yaw":0.5,"tilt":0.7},
 }
 var app
@@ -41,7 +44,9 @@ func run() -> void:
 	app.view.update_lighting(1)
 	for key in app.shadow_settings.values: app.shadow_settings.values[key]=true
 	app.shadow_settings.water_quality=env("RIVER_LOOK_QUALITY","high")
+	app.shadow_settings.lighting_look=env("RIVER_LOOK_LIGHTING","baseline")
 	app.shadow_settings.apply_to(app.view,30)
+	app.view.update_lighting(1) # applies the look's scene-node responses (terrain saturation, emissives)
 	var terrain=app.view.map_layer.get_node("Terrain")
 	var shader_path:=env("RIVER_LOOK_SHADER","")
 	if not shader_path.is_empty():
@@ -51,6 +56,8 @@ func run() -> void:
 		WaterLook.bind(terrain.water_material,app.view.lighting)
 	if not env("RIVER_LOOK_PRESET","").is_empty(): WaterLook.apply_preset(terrain.water_material,env("RIVER_LOOK_PRESET",""))
 	terrain.water_material.set_shader_parameter("motion_time",float(env("RIVER_LOOK_TIME","12")))
+	# Freeze the meadow wind too: travelling gusts shift field brightness between runs.
+	terrain.get_node("MeadowTufts").material_override.set_shader_parameter("motion_time",5.0)
 	if env("RIVER_LOOK_HIDE_WATER","0")=="1": terrain.get_node("Water").visible=false
 	# RIVER_LOOK_PARAMS="name=value;name=value" overrides float/int/vec3 shader inputs.
 	for pair in env("RIVER_LOOK_PARAMS","").split(";",false):

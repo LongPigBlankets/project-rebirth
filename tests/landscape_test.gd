@@ -47,7 +47,9 @@ func _init() -> void:
 	light_rig.add_child(sun)
 	lighting.configure(environment,sun)
 	check(is_equal_approx(environment.fog_density,0.0004),"Approved preview uses lighter distance haze")
-	check(is_equal_approx(environment.fog_light_energy,0.4),"Daytime haze no longer washes out the dark green palette")
+	# The approved haze, times the Forward+ correction that keeps the look across renderers.
+	var haze:float=0.4*(float(lighting.FORWARD_DAY.fog_light) if lighting.forward_renderer else 1.0)
+	check(is_equal_approx(environment.fog_light_energy,haze),"Daytime haze no longer washes out the dark green palette")
 	light_rig.free()
 	for id in terrain.material_textures:
 		var image: Image=terrain.material_textures[id].get_image()

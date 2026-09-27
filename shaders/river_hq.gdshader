@@ -3,7 +3,10 @@ shader_type spatial;
 // painted surface. Everything below the surface comes from the rendered scene
 // (depth + colour), so the bed, rocks, shadows and banks show through and are
 // tinted by the water actually above them. Runs on Compatibility and Forward+.
-render_mode depth_draw_opaque, cull_back;
+// Scene ambient is excluded: the shader adds its own sky reflection, and the renderers
+// disagree on ambient (Forward+ lights the water body with the full sky, Compatibility
+// barely at all), which made the same water milky on Forward+.
+render_mode depth_draw_opaque, cull_back, ambient_light_disabled;
 
 // Existing inputs, bound by terrain_layer.gd and river_details.gd.
 uniform sampler2D shore_mask : filter_linear, repeat_disable;
@@ -36,6 +39,8 @@ uniform vec3 sky_horizon : source_color = vec3(0.81, 0.84, 0.84);
 uniform float sky_energy = 1.0;
 // The procedural sky is tuned as ambient fill; a real sky is brighter than lit ground.
 uniform float reflection_boost = 1.9;
+// Share of the sky's light that reaches the water body and foam.
+uniform float sky_fill = 0.15;
 uniform float cloud_amount : hint_range(0.0, 1.0) = 0.4;
 uniform float sun_visibility = 1.0;
 // Surface and quality knobs (quality tiers lower these).
@@ -238,10 +243,14 @@ void fragment() {
 		hit_confidence = hit.a;
 	}
 
+	// Skylight on the water body and foam, from the same sky the reflections use, so
+	// both renderers light them alike (scene ambient is excluded above).
+	vec3 skylight = mix(sky_horizon, sky_zenith, 0.6) * sky_energy * sky_fill;
 	// Fade the whole surface out at the contact line so the bank meets the bed cleanly.
 	float surface = smoothstep(0.0, 0.035, column);
 	ALBEDO = mix(volume, foam_color, foam) * surface;
-	EMISSION = bed * transmit_bed * (1.0 - fresnel * surface) * (1.0 - foam * surface) + reflected * fresnel * surface * (1.0 - foam);
+	EMISSION = bed * transmit_bed * (1.0 - fresnel * surface) * (1.0 - foam * surface) + reflected * fresnel * surface * (1.0 - foam)
+		+ mix(volume, foam_color, foam) * skylight * surface;
 	float footprint = length(fwidth(p));
 	ROUGHNESS = clamp(0.075 + 0.04 * smoothstep(0.3, 0.8, calm) + turbulence * 0.06 + footprint * 0.45 + foam * 0.55, 0.07, 0.8);
 	SPECULAR = 0.0; // reflections are handled above; light() adds the sun and moon glints
