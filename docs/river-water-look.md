@@ -94,6 +94,40 @@ Apart from the width, water tiles, navigation, bridge and building placement,
 drinking banks and dry walking heights follow the same rules; `landscape_test`,
 `hills_test`, `river_detail_test` and `decoration_test` cover those invariants.
 
+## Rapids, spray, mist and plants
+
+- **Whitewater.** Where the water field reports fast, tumbling water (the western
+  river's rapids), both water shaders draw standing waves that stay put across the
+  current, broken and unevenly spaced, with aerated streaks racing along it and
+  darker, milky water in the troughs. Slow water, even around rocks, keeps the
+  ordinary contact and wake foam. Standard caps the ripple steepness on rapids so its
+  opaque surface does not mirror the sky there.
+- **Spray and mist** (`scripts/river_spray.gd`). Each rapid throws up small droplets
+  that fall back within a second and trails a thin veil of mist downstream. GPU
+  particles with fixed seeds, lit by the scene; High water only.
+- **Mist on the water** (`scripts/river_mist.gd`, `shaders/river_mist.gdshader`). A
+  sheet of drifting billows a little above both rivers and the pond, following the
+  western river's slope: thick from first light until about 7:00, gone by 9:00, a faint
+  veil at night. It thins over the banks and fades where it meets them. High only.
+- **Reeds and lily pads** (`scripts/river_plants.gd`, `shaders/river_plants.gdshader`).
+  Reed stands with cattails grow at the waterline of still water: the pond, the
+  floodplain river's wide reaches and the inside of its bends. Lily rafts, some in
+  flower, float on still water 0.3 to 1.2 m deep. Never on the fast western river;
+  buildings clear them. Each candidate has its own random seed, so a moved shoreline
+  changes only the plants along it.
+- **Pool boulders.** A few boulders rest on the bed of the deeper pools, visible
+  through High water.
+
+## Silt, pollution and wet ground from the water field
+
+The water field's quality arrays drive local optics, so a water simulation can show
+what it computes: `sediment` blends a cell toward the silty preset (absorption,
+scattering, colour), `pollutant` toward the polluted preset and its yellowed foam,
+and `wet_memory` keeps banks and grass dark and glossy up to 2.5 m above the water
+while they dry. The stand-in leaves them at zero. Preview them with
+`RIVER_LOOK_FIELD="sediment=0.9"` (or `pollutant`, `wet_memory`) in
+`tests/river_look_capture.gd`.
+
 ## Optical presets
 
 `scripts/water_look.gd` holds named parameter sets (`PRESETS`): temperate (the

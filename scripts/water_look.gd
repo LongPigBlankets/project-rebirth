@@ -36,7 +36,13 @@ static func set_quality(view,quality:String) -> void:
 	if material.shader!=shader: material.shader=shader
 	# Ground, hills and outcrops share one material.
 	terrain.get_node("Ground").material_override.set_shader_parameter("riverbed_detail",high)
-	if high: bind(material,view.lighting)
+	# Spray and mist belong to High; Standard keeps the original water's cost.
+	for effect in ["RiverSpray","RiverMist"]:
+		var node:Node3D=terrain.get_node_or_null(effect)
+		if node!=null: node.visible=high
+	if high:
+		bind(material,view.lighting)
+		sync_mist(terrain,view.lighting)
 
 static func bind(material:ShaderMaterial,lighting) -> void:
 	for id in TEXTURES: material.set_shader_parameter(id,load(TEXTURES[id]))
@@ -44,6 +50,12 @@ static func bind(material:ShaderMaterial,lighting) -> void:
 
 static func apply_preset(material:ShaderMaterial,id:String) -> void:
 	for key in PRESETS[id]: material.set_shader_parameter(key,PRESETS[id][key])
+
+## Mist on the water follows the hour: thick at dawn, faint at night (river_mist.gd).
+static func sync_mist(terrain,lighting) -> void:
+	var mist=terrain.get_node_or_null("RiverMist")
+	if mist==null: return
+	mist.material_override.set_shader_parameter("mist_amount",mist.amount_at(lighting.last_hour))
 
 static func sync_lighting(material:ShaderMaterial,lighting) -> void:
 	# Reflections follow the procedural sky the environment already uses.

@@ -57,13 +57,15 @@ void fragment() {
 	direction=normalize(direction+vec2(0.0001));
 	float speed=mix(field.b,local.b,interaction);
 	float turbulence=mix(field.a,local.a,interaction);
+	// Rapids churn the foam, not the ripples: steeper ripples would mirror the sky.
+	float wave_turbulence=min(turbulence,0.3);
 	float phase=fract(t*0.14);
 	vec2 offset_a=direction*speed*phase*3.0;
 	vec2 offset_b=direction*speed*fract(phase+0.5)*3.0;
 	float blend=abs(phase*2.0-1.0);
-	float w=waves(p,fine,turbulence,offset_a,offset_b,blend);
-	float dx=waves(p+vec2(0.045,0),fine,turbulence,offset_a,offset_b,blend)-w;
-	float dz=waves(p+vec2(0,0.045),fine,turbulence,offset_a,offset_b,blend)-w;
+	float w=waves(p,fine,wave_turbulence,offset_a,offset_b,blend);
+	float dx=waves(p+vec2(0.045,0),fine,wave_turbulence,offset_a,offset_b,blend)-w;
+	float dz=waves(p+vec2(0,0.045),fine,wave_turbulence,offset_a,offset_b,blend)-w;
 	vec3 n=normalize(vec3(-dx*1.6,1.0,-dz*1.6));
 	NORMAL=normalize((VIEW_MATRIX*vec4(n,0)).xyz);
 	float bank=1.0-smoothstep(0.49,mix(0.95,0.70,river),depth);
@@ -82,7 +84,25 @@ void fragment() {
 	float contact=shore*flecks*(0.25+0.5*wash)*mix(0.35,0.18,river);
 	float froth=turbulence*flecks*(0.60+0.40*sin(w*22.0+ambient_phase*2.0));
 	float foam=clamp(contact+froth,0.0,0.88);
-	ALBEDO=mix(ALBEDO,vec3(0.65,0.73,0.69),foam*0.8);
+	// Whitewater on fast, tumbling water: standing waves across the current, streaks along it.
+	float white=smoothstep(0.35,0.85,turbulence)*smoothstep(1.3,2.4,speed);
+	if(white>0.001){
+		vec2 across_dir=vec2(-direction.y,direction.x);
+		float along=dot(p,direction);
+		float across=dot(p,across_dir);
+		float crest=sin(along*4.4+noise(vec2(across/6.0,along/9.0))*7.0+noise(vec2(across/2.5+3.1,along/3.2))*3.5+sin(across*0.8)*1.6+sin(t*2.7+across*1.3)*0.35);
+		vec2 qa=p-offset_a;
+		vec2 qb=p-offset_b;
+		float streaks=smoothstep(0.5,0.85,mix(noise(vec2(dot(qa,across_dir)/1.3,dot(qa,direction)/5.5)*3.0),noise(vec2(dot(qb,across_dir)/1.3+0.37,dot(qb,direction)/5.5)*3.0),blend));
+		float crests=smoothstep(0.55,0.98,crest)*smoothstep(0.2,0.62,noise(vec2(across/2.2+5.3,along/1.7)));
+		float aerated=clamp(crests*0.85+streaks*0.55*(0.4+0.6*crests),0.0,1.0)*white;
+		foam=max(foam*(1.0-white*0.85),aerated*0.9);
+		ALBEDO=mix(ALBEDO,vec3(0.30,0.35,0.33),white*0.5);
+	}
+	// Silt and pollution from the water field tint the opaque water too.
+	vec4 quality=texture(field_b,field_uv(p));
+	ALBEDO=mix(mix(ALBEDO,vec3(0.36,0.35,0.30),quality.g*0.7),vec3(0.24,0.19,0.08),quality.b*0.8);
+	ALBEDO=mix(ALBEDO,mix(vec3(0.65,0.73,0.69),vec3(0.55,0.52,0.42),quality.b),foam*0.8);
 	METALLIC=0.12;
 	ROUGHNESS=0.21+bank*0.15+(1.0-fine)*0.06+foam*0.35;
 	SPECULAR=0.65;

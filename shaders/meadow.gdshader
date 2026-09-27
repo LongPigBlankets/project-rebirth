@@ -7,9 +7,20 @@ uniform float motion_time = -1.0;
 uniform vec3 lod_camera_position = vec3(100.0,60.0,160.0);
 uniform vec3 lod_camera_forward = vec3(0.0,-0.7,-0.7);
 uniform float lod_pixel_scale = 1000.0;
+// Water field (terrain_layer.gd): grass the water covered recently stays dark while it dries.
+uniform sampler2D field_a : filter_linear, repeat_disable;
+uniform sampler2D field_b : filter_linear, repeat_disable;
+uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
+uniform bool field_bound = false;
 varying float blade_height;
+varying float flooded;
 void vertex() {
 	vec3 origin=(MODEL_MATRIX*vec4(0,0,0,1)).xyz;
+	flooded=0.0;
+	if(field_bound){
+		vec2 field_uv=(origin.xz-field_rect.xy)/field_rect.zw;
+		flooded=textureLod(field_b,field_uv,0.0).a*(1.0-smoothstep(0.3,2.5,origin.y-textureLod(field_a,field_uv,0.0).r));
+	}
 	// Main-camera parameters also apply during shadow rendering; a light's
 	// projection must not choose a different blade silhouette or culling LOD.
 	float dist=distance(lod_camera_position,origin);
@@ -44,7 +55,8 @@ void vertex() {
 void fragment() {
 	ALBEDO=mix(vec3(0.14,0.19,0.075),vec3(0.34,0.39,0.17),blade_height)*COLOR.rgb*meadow_tint;
 	ALBEDO=mix(vec3(dot(ALBEDO,vec3(0.2126,0.7152,0.0722))),ALBEDO,look_saturation);
-	ROUGHNESS=0.95;
+	ALBEDO*=mix(1.0,0.62,flooded);
+	ROUGHNESS=mix(0.95,0.5,flooded);
 	// Bent-grass lighting avoids black paper-like back faces at grazing angles.
 	NORMAL=normalize(mix(NORMAL,(VIEW_MATRIX*vec4(0,1,0,0)).xyz,0.65));
 	BACKLIGHT=vec3(0.045,0.055,0.018)*blade_height;

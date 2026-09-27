@@ -182,6 +182,29 @@ void fragment() {
 	float calm = texture(water_foam, (p - offset_a) / 13.0).b * weight_a + texture(water_foam, (p - offset_b) / 13.0).b * weight_b;
 	float agitation = mix(mix(0.30, 1.0, clamp(speed, 0.0, 1.0)), 0.45, 1.0 - river) * mix(0.35, 1.35, smoothstep(0.25, 0.75, calm)) + turbulence * 1.4;
 	vec2 slope = (mid * 0.74 + fine * 0.22) * ripple_strength * agitation + broad * ripple_strength * 0.35;
+	// Whitewater where fast water tumbles down a rapid (turbulence and speed from the
+	// water field): standing waves stay put across the current while aerated streaks
+	// race along it. Slow water, even around rocks, keeps the ordinary foam below.
+	float white = smoothstep(0.35, 0.85, turbulence) * smoothstep(1.3, 2.4, speed);
+	float aerated = 0.0;
+	if (white > 0.001) {
+		vec2 across_dir = vec2(-direction.y, direction.x);
+		float along = dot(p, direction);
+		float across = dot(p, across_dir);
+		// Uneven spacing and broken crests: no two waves line up.
+		float wobble = texture(water_foam, vec2(across / 6.0, along / 9.0)).b * 7.0 + texture(water_foam, vec2(across / 2.5 + 0.21, along / 3.2)).b * 3.5 + sin(across * 0.8) * 1.6;
+		float crest = sin(along * 4.4 + wobble + sin(t * 2.7 + across * 1.3) * 0.35);
+		vec2 qa = p - offset_a;
+		vec2 qb = p - offset_b;
+		float sa = texture(water_foam, vec2(dot(qa, across_dir) / 1.3, dot(qa, direction) / 5.5), 0.8).r;
+		float sb = texture(water_foam, vec2(dot(qb, across_dir) / 1.3 + 0.37, dot(qb, direction) / 5.5), 0.8).r;
+		float streaks = smoothstep(0.42, 0.85, (sa * weight_a + sb * weight_b) * renorm * 0.8);
+		// White on the crests, thinner streaks in the darker troughs between them.
+		float crests = smoothstep(0.55, 0.98, crest) * smoothstep(0.2, 0.62, texture(water_foam, vec2(across / 2.2 + 0.53, along / 1.7)).b);
+		aerated = clamp(crests * 0.85 + streaks * 0.55 * (0.4 + 0.6 * crests), 0.0, 1.0) * white;
+		// Crests tilt the surface toward the current and break up the reflection.
+		slope += direction * cos(along * 4.4 + wobble) * 0.45 * white;
+	}
 	vec3 n = normalize(vec3(slope.x, 1.0, slope.y));
 	vec3 flat_view = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
@@ -226,10 +249,20 @@ void fragment() {
 		silt_scatter *= mix(1.0, mix(0.62, 1.30, plume), streak_strength);
 		albedo = mix(albedo, streak_albedo, streak_strength * plume);
 	}
-	vec3 extinction = absorption + silt_scatter;
+	// Silt and pollution carried by the water field (a simulation's sediment and pollutant)
+	// blend each cell toward the silty and polluted presets.
+	vec4 quality = texture(field_b, field_uv(p));
+	vec3 absorb = mix(mix(absorption, vec3(0.26, 0.24, 0.31), quality.g), vec3(0.30, 0.55, 0.95), quality.b);
+	silt_scatter = mix(mix(silt_scatter, vec3(1.05, 1.02, 0.95), quality.g), vec3(1.6, 1.3, 0.9), quality.b);
+	albedo = mix(mix(albedo, vec3(0.150, 0.158, 0.140), quality.g), vec3(0.17, 0.115, 0.05), quality.b);
+	vec3 foam_tint = mix(foam_color, vec3(0.55, 0.52, 0.42), quality.b);
+	vec3 extinction = absorb + silt_scatter;
 	vec3 transmit_bed = exp(-extinction * (view_path + bed_depth));
 	vec3 transmit_view = exp(-extinction * view_path);
 	vec3 volume = albedo * (1.0 - transmit_view);
+	// Air churned into a rapid turns the water milky and hides the bed.
+	volume = mix(volume, vec3(0.30, 0.35, 0.33), white * 0.55);
+	transmit_bed *= 1.0 - white * 0.6;
 
 	// Foam: contact lines at banks, rocks and driftwood (from depth), obstacle rims and
 	// wakes (flow-field turbulence), and sparse flecks in the fast channel. The baked
@@ -247,7 +280,8 @@ void fragment() {
 	float lace = texture(water_foam, (p - offset_a) / 4.0, 0.6).r * weight_a + texture(water_foam, (p - offset_b) / 4.0, 0.6).r * weight_b;
 	float amount = clamp(turbulence * 0.5 + trail * 0.7 + contact * mix(0.06, 0.26, speed) + max(speed - 0.6, 0.0) * 0.12, 0.0, 0.9) * foam_strength;
 	float foam = smoothstep(1.0 - amount - 0.08, min(1.0, 1.0 - amount + 0.5), lace) * amount * 1.5;
-	foam = clamp(foam, 0.0, 0.85) * smoothstep(0.0, 0.03, column);
+	foam = max(foam * (1.0 - white * 0.85), aerated * 0.9);
+	foam = clamp(foam, 0.0, 0.92) * smoothstep(0.0, 0.03, column);
 
 	// Reflection: Schlick Fresnel for water (F0 = 0.02) over the sky, replaced by
 	// screen-space hits on banks, trees and buildings where the trace finds them.
@@ -267,9 +301,9 @@ void fragment() {
 	vec3 skylight = mix(sky_horizon, sky_zenith, 0.6) * sky_energy * sky_fill;
 	// Fade the whole surface out at the contact line so the bank meets the bed cleanly.
 	float surface = smoothstep(0.0, 0.035, column);
-	ALBEDO = mix(volume, foam_color, foam) * surface;
+	ALBEDO = mix(volume, foam_tint, foam) * surface;
 	EMISSION = bed * transmit_bed * (1.0 - fresnel * surface) * (1.0 - foam * surface) + reflected * fresnel * surface * (1.0 - foam)
-		+ mix(volume, foam_color, foam) * skylight * surface;
+		+ mix(volume, foam_tint, foam) * skylight * surface;
 	float footprint = length(fwidth(p));
 	ROUGHNESS = clamp(0.075 + 0.04 * smoothstep(0.3, 0.8, calm) + turbulence * 0.06 + footprint * 0.45 + foam * 0.55, 0.07, 0.8);
 	SPECULAR = 0.0; // reflections are handled above; light() adds the sun and moon glints

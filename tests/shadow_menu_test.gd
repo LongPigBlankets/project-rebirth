@@ -43,6 +43,7 @@ func run() -> void:
 	expect(water_material.shader==WaterLook.HIGH,"High water uses the transparent water shader")
 	for id in WaterLook.TEXTURES: expect(water_material.get_shader_parameter(id)==load(WaterLook.TEXTURES[id]),"High water binds "+id)
 	expect(water_material.get_shader_parameter("flow_map")!=null and water_material.get_shader_parameter("shore_mask")!=null,"High water keeps the current field and shore mask")
+	expect(app.view.map_layer.get_node("Terrain/RiverSpray").visible and app.view.map_layer.get_node("Terrain/RiverMist").visible,"High water shows spray and mist")
 	app.speed=5
 	escape()
 	expect(app.game_menu.visible and app.speed==0 and app.camera_controller.input_blocked,"Esc opens modal menu and suspends simulation and camera")
@@ -70,6 +71,7 @@ func run() -> void:
 	menu.apply_button.pressed.emit()
 	expect(app.shadow_settings.water_quality=="standard" and app.view.map_layer.get_node("Terrain").water_material.shader==WaterLook.STANDARD,"Apply switches to the original opaque water")
 	expect(app.view.map_layer.get_node("Terrain/Ground").material_override.get_shader_parameter("riverbed_detail")==false,"Standard skips the hidden riverbed shading")
+	expect(not app.view.map_layer.get_node("Terrain/RiverSpray").visible and not app.view.map_layer.get_node("Terrain/RiverMist").visible,"Standard leaves out spray and mist")
 	expect(app.view.environment_settings.ssao_enabled,"Apply enables contact shading")
 	app.ui.hide()
 	await capture("24-optimized-shadows")

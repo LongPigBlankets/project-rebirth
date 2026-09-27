@@ -283,7 +283,9 @@ func update_lighting(speed: float) -> void:
 	if lighting.revision!=water_lighting_revision:
 		water_lighting_revision=lighting.revision
 		var terrain=map_layer.get_node_or_null("Terrain") if map_layer!=null else null
-		if terrain!=null and WaterLook.is_high(terrain.water_material): WaterLook.sync_lighting(terrain.water_material,lighting)
+		if terrain!=null and WaterLook.is_high(terrain.water_material):
+			WaterLook.sync_lighting(terrain.water_material,lighting)
+			WaterLook.sync_mist(terrain,lighting)
 
 ## The lighting look's responses that live on scene nodes rather than in the environment:
 ## terrain saturation and the night boost of emissive materials (hearths are scaled in update_people).

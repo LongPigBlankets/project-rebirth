@@ -13,6 +13,7 @@ extends SceneTree
 ##   RIVER_LOOK_HIDE_WATER "1" hides the water surface (reference frames)
 ##   RIVER_LOOK_CLIP    number of 24 fps motion frames to write per view (default 0)
 ##   RIVER_LOOK_PARAMS  "name=value;..." shader overrides, values in Godot var syntax
+##   RIVER_LOOK_FIELD   "sediment=0.8;..." fills water field arrays (sediment, pollutant, wet_memory)
 const WaterLook=preload("res://scripts/water_look.gd")
 const VIEWS:={
 	"boulders":{"z":69.0,"distance":23.0,"yaw":0.5,"tilt":0.7},
@@ -78,7 +79,26 @@ func run() -> void:
 	# Freeze the meadow wind too: travelling gusts shift field brightness between runs.
 	terrain.get_node("MeadowTufts").material_override.set_shader_parameter("motion_time",5.0)
 	_freeze_foliage(app.view)
+	# Reeds sway, mist drifts and spray flies on the engine clock: pin them too.
+	for label in ["RiverReeds","LilyPads","LilyFlowers"]:
+		var batch=terrain.get_node_or_null(label)
+		if batch!=null: batch.material_override.set_shader_parameter("motion_time",5.0)
+	var mist=terrain.get_node_or_null("RiverMist")
+	if mist!=null: mist.material_override.set_shader_parameter("motion_time",40.0)
+	var spray=terrain.get_node_or_null("RiverSpray")
+	if spray!=null:
+		for particles in spray.get_children():
+			particles.speed_scale=0.0
+			particles.restart()
 	if env("RIVER_LOOK_HIDE_WATER","0")=="1": terrain.get_node("Water").visible=false
+	# RIVER_LOOK_FIELD="sediment=0.8;pollutant=0.3;wet_memory=1" fills the water field's
+	# quality arrays everywhere, to preview what a water simulation would show.
+	for pair in env("RIVER_LOOK_FIELD","").split(";",false):
+		var kv:=pair.split("=")
+		var values:PackedFloat32Array=terrain.water_field.get(kv[0].strip_edges())
+		values.fill(float(kv[1]))
+		terrain.water_field.set(kv[0].strip_edges(),values)
+	if not env("RIVER_LOOK_FIELD","").is_empty(): terrain.water_field.upload()
 	# RIVER_LOOK_PARAMS="name=value;name=value" overrides float/int/vec3 shader inputs.
 	for pair in env("RIVER_LOOK_PARAMS","").split(";",false):
 		var kv:=pair.split("=")

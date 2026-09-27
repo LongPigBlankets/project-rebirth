@@ -49,6 +49,18 @@ func build(owner,model) -> void:
 		var p:=Vector2(146,134)+Vector2(cos(angle),sin(angle))*14.8
 		_add_rock(p,rng.randf_range(0.5,0.85),rng,rocks)
 		if i%3==0: _add_wood(p+Vector2(cos(angle),sin(angle))*0.6,rng,wood)
+	# A few boulders lie on the bed of the deeper pools, visible through High water.
+	for z in range(10,196,7):
+		var bend:Vector4=terrain._channel_at(z)
+		var draws:=[rng.randf(),rng.randf(),rng.randf(),rng.randf()]
+		var x:float=bend.x-signf(bend.y)*absf(bend.y)*0.5*bend.w+(draws[0]-0.5)*bend.w*0.6
+		var wet:float=terrain.wetness(x,z)
+		if draws[1]>0.55 or wet<0.8 or terrain.channel_depth_offset(x,z,wet)<0.6: continue
+		var bed:float=terrain.surface_height(x,z)
+		var radius:=lerpf(0.45,0.85,draws[2])
+		var top:float=terrain.water_level_at(x,z)-lerpf(0.2,0.45,draws[3])
+		var tall:=maxf((top-bed)/1.8,radius*0.5)
+		rocks.append(Transform3D(Basis(Vector3.UP,draws[0]*TAU).scaled(Vector3(radius,tall,radius*0.8)),Vector3(x,top-1.25*tall,z)))
 	# Boulders in the western river's rapids (placed by the terrain, which also stamps
 	# their whitewater into the water field).
 	for boulder in terrain.west_boulders:

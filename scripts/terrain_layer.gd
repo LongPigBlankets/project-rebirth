@@ -53,6 +53,8 @@ var last_detail_viewport:=Vector2.ZERO
 var detail_camera_initialized:=false
 var last_cull_usec:int=0
 var river_details
+## Reed and lily transforms by kind (river_plants.gd), kept for inspection and tests.
+var river_plants:Dictionary={}
 
 func _process(_delta:float) -> void:
 	var camera:=get_viewport().get_camera_3d()
@@ -743,6 +745,7 @@ func _build_hill_shadows() -> void:
 
 func _details(model) -> void:
 	preload("res://scripts/meadow_details.gd").scatter(self)
+	_bind_field(get_node("MeadowTufts").material_override)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 71932
 	var positions: Array[Transform3D] = []
@@ -809,6 +812,14 @@ func _details(model) -> void:
 	add_detail_batch("HillOutcrops",outcrop_mesh,null,get_node("Ground").material_override,positions,600)
 	river_details=preload("res://scripts/river_details.gd").new()
 	river_details.build(self,model)
+	river_plants=preload("res://scripts/river_plants.gd").scatter(self,model)
+	# Spray over the rapids and mist on the water, drawn only with High water.
+	var spray=preload("res://scripts/river_spray.gd").new()
+	spray.build()
+	add_child(spray)
+	var mist=preload("res://scripts/river_mist.gd").new()
+	mist.build(water_field,water_material.get_shader_parameter("shore_mask"))
+	add_child(mist)
 	update_clearings(model)
 
 func update_clearings(model) -> void:
@@ -834,7 +845,7 @@ func update_clearings(model) -> void:
 	get_node("MeadowTufts").material_override.set_shader_parameter("building_clearings",grass_clearing_texture)
 	get_node("FieldRocks").material_override.set_shader_parameter("building_clearings",clearing_texture)
 	if river_details!=null:
-		for label in ["RiverBoulders","ShoreDriftwood"]:
+		for label in ["RiverBoulders","ShoreDriftwood","RiverReeds","LilyPads","LilyFlowers"]:
 			get_node(label).material_override.set_shader_parameter("building_clearings",clearing_texture)
 		river_details.update_clearings(clearings)
 
