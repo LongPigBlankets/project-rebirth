@@ -9,6 +9,12 @@ static func populate(world) -> void:
 	for y in range(58, 76):
 		for x in range(64, 83):
 			if Vector2(x - 73, y - 67).length() < 8: world.water_tiles[Vector2i(x, y)] = true
+	# The western river falls 5.24 m down the annex in pools and rapids.
+	for y in range(50, 100):
+		var west:=RiverCourse.west_span(y)
+		for x in range(west.x, west.y + 1):
+			world.water_tiles[Vector2i(x, y)] = true
+			world.water_surface[Vector2i(x, y)] = RiverCourse.west_level(y * 2.0 + 1.0)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 24062026
 	for index in range(90):

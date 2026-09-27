@@ -19,11 +19,16 @@ var visual_water: Dictionary={}
 var ridge_noise:=FastNoiseLite.new()
 var hill_noise:=FastNoiseLite.new()
 var bank_noise:=FastNoiseLite.new()
+## Boulders in the western river's rapids: world x, z, radius and top height.
+var west_boulders:Array[Vector4]=[]
+## West of this x (metres) the landscape belongs to the western river and its upland.
+const WEST_SIDE:=-2.0
 ## Smoothed floodplain-river centreline (world x), signed bend curvature and half width
 ## (metres) per 2 m row, for tile rows CHANNEL_FIRST_ROW..99.
 var channel_centre:=PackedFloat32Array()
 var channel_half:=PackedFloat32Array()
-## The same centreline as a CHANNEL_ROWS×1 float texture (z −50…200 m), for shaders.
+## Both river centrelines as a 260×1 texture over the landscape (z −160…360 m, one
+## texel per 2 m row): red the floodplain river, green the western river. For shaders.
 var channel_texture:ImageTexture
 var channel_curve:=PackedFloat32Array()
 const CHANNEL_FIRST_ROW:=-25
@@ -154,10 +159,14 @@ func surface_height(x: float, z: float) -> float:
 	outside=minf(outside,annex_outside)
 	var wet := wetness(x,z)
 	var hills := 0.0
+	var west := x < WEST_SIDE
 	if outside > 0:
 		var valley := 1.0
-		# The floodplain river runs on through the hills beyond the map in its own valley.
-		if z < -50.0 or z > 200.0:
+		# Both rivers run on through the hills beyond the map in their own valleys.
+		if west:
+			var half := RiverCourse.west_half_width(z)
+			valley = smoothstep(half+3.0,half+18.0,absf(x-RiverCourse.west_centre(z)))
+		elif z < -50.0 or z > 200.0:
 			valley = smoothstep(7.0,22.0,absf(x-RiverCourse.main_centre(z)))
 		var warp:=hill_noise.get_noise_2d(x,z)*11.0
 		var ridge:=ridge_noise.get_noise_2d(x+warp,z-warp)*0.5+0.5
@@ -166,7 +175,12 @@ func surface_height(x: float, z: float) -> float:
 	# Hold the dry lip at walking height, then cut more sharply into the river.
 	# Keep the pond's gradual shore and all navigation/water tiles unchanged.
 	var river:=1.0-smoothstep(75.0,100.0,x)
-	var ground:=hills+Elevation.height_at(terrain_heights,Vector3(x,0,z))-0.035
+	var tiles:=Elevation.height_at(terrain_heights,Vector3(x,0,z))
+	var ground:=hills+tiles-0.035
+	if west:
+		# Past the annex the western upland carries on under the hills.
+		if outside > 0.0: ground=hills+lerpf(tiles,RiverCourse.west_upland(x,z),smoothstep(0.0,6.0,outside))-0.035
+		return _west_channel(x,z,wet,ground)
 	if wet<=0.18: return ground
 	# Outer bends cut steeper banks; only the river's underwater slope is affected.
 	var cut:=cut_bank(x,z) if river>0.0 and wet>0.43 else 0.0
@@ -176,6 +190,31 @@ func surface_height(x: float, z: float) -> float:
 	var lip:=smoothstep(0.18,0.30,wet)*(1.0-smoothstep(0.36,0.46,wet))*river
 	var dips:=maxf(0.0,bank_noise.get_noise_2d(x*2.3+11.0,z*2.3-5.0))*0.06*lip if lip>0.0 else 0.0
 	return ground-drop*0.95-dips-river*channel_depth_offset(x,z,wet)
+
+## The western river's gorge: rock walls from the upland down to the waterline, gentle
+## gravel on the low east beaches, pools about 1.3 m deep and shallow, rocky rapids.
+func _west_channel(x: float, z: float, wet: float, ground: float) -> float:
+	if wet<=0.18: return ground
+	var lip:=RiverCourse.west_level(z)+0.12
+	var beach:=RiverCourse.west_beach(z) if x>RiverCourse.west_centre(z) else 0.0
+	# The wall follows the smoothed shoreline, but never cuts into a dry tile's centre:
+	# it also rises at least as fast as the distance from the water tiles.
+	var wall:=lip+maxf(maxf(0.0,0.46-wet)*lerpf(24.0,3.0,beach),_water_distance(x,z)*lerpf(4.0,1.2,beach))
+	var rapid:=RiverCourse.west_rapid(z)
+	var depth:=lerpf(1.3,0.55,rapid)+bank_noise.get_noise_2d(x*1.9,z*1.9)*lerpf(0.12,0.3,rapid)
+	return minf(ground,wall)-smoothstep(0.43,0.80,wet)*depth
+
+## Distance (metres) from (x, z) to the nearest water tile, up to 4 m; 0 inside one.
+func _water_distance(x: float, z: float) -> float:
+	var tile := Vector2i(floori(x*0.5),floori(z*0.5))
+	var best := 4.0
+	for dz in range(-2,3):
+		for dx in range(-2,3):
+			var t := tile+Vector2i(dx,dz)
+			if not visual_water.has(t): continue
+			var lo := Vector2(t)*2.0
+			best=minf(best,Vector2(maxf(maxf(lo.x-x,x-lo.x-2.0),0.0),maxf(maxf(lo.y-z,z-lo.y-2.0),0.0)).length())
+	return best
 
 ## 1 on the outer bank of a bend of the floodplain river (a steeper cut bank), 0 elsewhere.
 func cut_bank(x: float, z: float) -> float:
@@ -236,19 +275,27 @@ func _build_channel(model) -> void:
 	for r in range(CHANNEL_ROWS):
 		var bend:=channel_centre[mini(r+2,CHANNEL_ROWS-1)]-2.0*channel_centre[r]+channel_centre[maxi(r-2,0)]
 		channel_curve[r]=clampf(bend/FULL_BEND,-1.0,1.0)
-	var centre_image:=Image.create(CHANNEL_ROWS,1,false,Image.FORMAT_RF)
-	for r in range(CHANNEL_ROWS): centre_image.set_pixel(r,0,Color(channel_centre[r],0,0))
+	var centre_image:=Image.create(260,1,false,Image.FORMAT_RGF)
+	for r in range(260):
+		var z:=MASK_ORIGIN.y+r*2.0+1.0
+		var row:=r-80-CHANNEL_FIRST_ROW
+		var main:=channel_centre[row] if row>=0 and row<CHANNEL_ROWS else RiverCourse.main_centre(z)
+		centre_image.set_pixel(r,0,Color(main,RiverCourse.west_centre(z),0))
 	channel_texture=ImageTexture.create_from_image(centre_image)
 
-## Gameplay water plus the floodplain river's continuation into the hills beyond the map.
+## Gameplay water plus both rivers' continuations into the hills beyond the map.
 func _collect_visual_water(model) -> void:
 	visual_water.clear()
 	for tile in model.water_tiles: visual_water[tile]=model.water_level(tile)
 	var region:=Definitions.map_region()
 	for y in range(-80,180):
-		if y>=region.position.y and y<region.end.y: continue
-		var span:=RiverCourse.main_span(y)
-		for x in range(span.x,span.y+1): visual_water[Vector2i(x,y)]=WaterField.FLAT_LEVEL
+		if y<region.position.y or y>=region.end.y:
+			var span:=RiverCourse.main_span(y)
+			for x in range(span.x,span.y+1): visual_water[Vector2i(x,y)]=WaterField.FLAT_LEVEL
+		# The western river comes down from the hills north of the annex and leaves south.
+		if y<50 or y>=100:
+			var west:=RiverCourse.west_span(y)
+			for x in range(west.x,west.y+1): visual_water[Vector2i(x,y)]=RiverCourse.west_level(y*2.0+1.0)
 
 func _build_mask() -> void:
 	var corners:=PackedFloat32Array()
@@ -277,19 +324,22 @@ func _build_mask() -> void:
 ## the filtered cross-section of a straight tile river, so the two meet seamlessly.
 func _smooth_scenery_banks() -> void:
 	var region:=Definitions.map_region()
-	var north:=region.position.y*2.0
-	var south:=region.end.y*2.0
-	for j in range(MASK_SIZE):
-		var z:=MASK_ORIGIN.y+j*2.0
-		var beyond:=maxf(north-z,z-south)
-		if beyond<=0.0: continue
-		var blend:=smoothstep(0.0,8.0,beyond)
-		var centre:=RiverCourse.main_centre(z)
-		var half:=RiverCourse.main_half_width(z)
-		for i in range(maxi(0,floori((centre-half-8.0-MASK_ORIGIN.x)*0.5)),mini(MASK_SIZE,ceili((centre+half+8.0-MASK_ORIGIN.x)*0.5)+1)):
-			var d:=absf(MASK_ORIGIN.x+i*2.0-centre)-half
-			var k:=j*MASK_SIZE+i
-			mask_values[k]=lerpf(mask_values[k],_bank_profile(d),blend)
+	for western in [false,true]:
+		# Rows where each river is gameplay water: the whole map for the floodplain river,
+		# the annex for the western river.
+		var north:float=RiverCourse.WEST_FIRST_Z if western else region.position.y*2.0
+		var south:float=RiverCourse.WEST_LAST_Z if western else region.end.y*2.0
+		for j in range(MASK_SIZE):
+			var z:=MASK_ORIGIN.y+j*2.0
+			var beyond:=maxf(north-z,z-south)
+			if beyond<=0.0: continue
+			var blend:=smoothstep(0.0,8.0,beyond)
+			var centre:float=RiverCourse.west_centre(z) if western else RiverCourse.main_centre(z)
+			var half:float=RiverCourse.west_half_width(z) if western else RiverCourse.main_half_width(z)
+			for i in range(maxi(0,floori((centre-half-8.0-MASK_ORIGIN.x)*0.5)),mini(MASK_SIZE,ceili((centre+half+8.0-MASK_ORIGIN.x)*0.5)+1)):
+				var d:=absf(MASK_ORIGIN.x+i*2.0-centre)-half
+				var k:=j*MASK_SIZE+i
+				mask_values[k]=lerpf(mask_values[k],_bank_profile(d),blend)
 
 ## Filtered water fraction at distance d (metres) outside a straight tile river's edge.
 static func _bank_profile(d: float) -> float:
@@ -302,6 +352,7 @@ static func _bank_profile(d: float) -> float:
 
 func build(model) -> void:
 	terrain_heights=model.terrain_heights.duplicate()
+	_extend_upland()
 	_build_channel(model)
 	_collect_visual_water(model)
 	_build_mask()
@@ -318,36 +369,31 @@ func build(model) -> void:
 			var px := x*0.5
 			var pz := z*0.5
 			surface.set_color(Color(wetness(px,pz),0,0))
-			surface.add_vertex(Vector3(px,surface_height(px,pz),pz))
+			surface.add_vertex(Vector3(px,_square_height(px,pz,MAIN_SQUARE),pz))
 	for z in range(400):
 		for x in range(400):
 			var i := z*401+x
 			for index in [i,i+1,i+402,i,i+402,i+401]: surface.add_index(index)
 	surface.generate_normals()
 	ground.mesh = surface.commit()
+	var annex := MeshInstance3D.new()
+	annex.name = "AnnexGround"
+	annex.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	annex.mesh = _grid_mesh(ANNEX_SQUARE,201,0.5)
 	var ground_material := ShaderMaterial.new()
 	ground_material.shader = preload("res://shaders/ground.gdshader")
 	for id in ["grass_color","grass_surface","meadow_color","soil_color","soil_surface","rock_color","rock_surface","ground_mosaic","dirt_color","dirt_surface","riverbed_color","riverbed_surface"]:
 		ground_material.set_shader_parameter(id,_baked_texture(id))
 	ground.material_override = ground_material
 	add_child(ground)
+	# The western river's gorge needs the same half-metre detail as the floodplain.
+	annex.material_override = ground_material
+	add_child(annex)
 	_build_hill_shadows()
-	var hills := SurfaceTool.new()
-	hills.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for z in range(-160,360,2):
-		for x in range(-160,360,2):
-			if x>=0 and x<200 and z>=0 and z<200: continue
-			for offset in [Vector2(0,0),Vector2(2,0),Vector2(2,2),Vector2(0,0),Vector2(2,2),Vector2(0,2)]:
-				var px: float = x+offset.x
-				var pz: float = z+offset.y
-				hills.set_color(Color(wetness(px,pz),0,0))
-				hills.add_vertex(Vector3(px,surface_height(px,pz),pz))
-	# Share ring vertices before generating normals: no flat-shaded grid facets.
-	hills.index()
-	hills.generate_normals()
+	_build_annex_shadows()
 	var backdrop := MeshInstance3D.new()
 	backdrop.name = "SurroundingHills"
-	backdrop.mesh = hills.commit()
+	backdrop.mesh = _ring_mesh()
 	backdrop.material_override = ground_material
 	add_child(backdrop)
 	_build_water(model)
@@ -364,6 +410,8 @@ func _build_water(_model) -> void:
 		var level:float=visual_water[tile]
 		var current:=_stand_in_current(c)
 		water_field.set_water(cell,level,level-surface_height(c.x,c.y),Vector2(current.x,current.y),current.z)
+	_place_west_boulders()
+	_stamp_boulder_wakes()
 	water_field.upload()
 	var water := MeshInstance3D.new()
 	water.name = "Water"
@@ -382,6 +430,7 @@ func _build_water(_model) -> void:
 ## current field (river_details.gd): down the channel, faster in its core, slower over
 ## pools and broken over riffles; a slow drift on the pond.
 func _stand_in_current(c: Vector2) -> Vector3:
+	if c.x < WEST_SIDE: return _west_current(c)
 	if c.x >= 100.0:
 		var drift := Vector2(0.25,1.0).normalized()*0.10*STAND_IN_METRES_PER_UNIT
 		return Vector3(drift.x,drift.y,0.0)
@@ -395,6 +444,171 @@ func _stand_in_current(c: Vector2) -> Vector3:
 	var speed := clampf(lerpf(0.35,0.9,smoothstep(0.5,0.95,wet))*(1.0-deeper*0.28)*narrowing,0.05,1.0)
 	var velocity := direction*speed*STAND_IN_METRES_PER_UNIT
 	return Vector3(velocity.x,velocity.y,clampf(-deeper*0.8,0.0,0.22))
+
+## The western river: current from the local fall of its surface, 1.3 m/s over pools
+## and 3 m/s down the rapids, with whitewater mixing on the steep reaches.
+func _west_current(c: Vector2) -> Vector3:
+	var direction := Vector2((RiverCourse.west_centre(c.y+2.0)-RiverCourse.west_centre(c.y-2.0))/4.0,1.0).normalized()
+	var fall := maxf(0.0,(RiverCourse.west_level(c.y-1.0)-RiverCourse.west_level(c.y+1.0))*0.5)
+	var core := lerpf(0.6,1.0,smoothstep(0.5,0.95,_raw_wetness(c.x,c.y)))
+	var velocity := direction*clampf(0.8+fall*18.0,0.8,3.2)*core
+	return Vector3(velocity.x,velocity.y,clampf(fall*6.0,0.0,0.9)*core)
+
+## The two half-metre squares: the floodplain map and the western annex.
+const MAIN_SQUARE:=Rect2(0,0,200,200)
+const ANNEX_SQUARE:=Rect2(-100,100,100,100)
+
+## Mesh spacing (metres) of the 2 m cell whose corner is (x, z): half a metre in the two
+## detailed squares, a metre along both rivers beyond them, two metres elsewhere.
+func _cell_step(x: float, z: float) -> float:
+	var centre := Vector2(x+1.0,z+1.0)
+	if MAIN_SQUARE.has_point(centre) or ANNEX_SQUARE.has_point(centre): return 0.5
+	if centre.x < WEST_SIDE:
+		if absf(centre.x-RiverCourse.west_centre(centre.y)) < RiverCourse.west_half_width(centre.y)+10.0: return 1.0
+	elif absf(centre.x-RiverCourse.main_centre(centre.y)) < RiverCourse.main_half_width(centre.y)+10.0: return 1.0
+	return 2.0
+
+const RING_ORIGIN:=-160
+const RING_POINTS:=261
+
+## The landscape around the detailed squares: a 2 m lattice (1 m along the rivers)
+## sampled once per point, with shared vertices so normals are smooth.
+func _ring_mesh() -> ArrayMesh:
+	var n:=RING_POINTS
+	var heights:=PackedFloat32Array()
+	heights.resize(n*n)
+	var wets:=PackedFloat32Array()
+	wets.resize(n*n)
+	for j in range(n):
+		var z:=RING_ORIGIN+j*2.0
+		for i in range(n):
+			var x:=RING_ORIGIN+i*2.0
+			# Points inside the detailed squares belong to no ring cell.
+			if (x>0.0 and x<200.0 and z>0.0 and z<200.0) or (x>-100.0 and x<=0.0 and z>100.0 and z<200.0): continue
+			heights[j*n+i]=surface_height(x,z)
+			wets[j*n+i]=wetness(x,z)
+	var steps:=PackedFloat32Array()
+	steps.resize((n-1)*(n-1))
+	for j in range(n-1):
+		for i in range(n-1): steps[j*(n-1)+i]=_cell_step(RING_ORIGIN+i*2.0,RING_ORIGIN+j*2.0)
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in range(n-1):
+		for i in range(n-1):
+			var step:=steps[j*(n-1)+i]
+			if step<1.0: continue
+			if step<2.0:
+				_add_river_cell(st,i,j,heights,wets,steps)
+				continue
+			for corner in [Vector2i(0,0),Vector2i(1,0),Vector2i(1,1),Vector2i(0,0),Vector2i(1,1),Vector2i(0,1)]:
+				var k:int=(j+corner.y)*n+i+corner.x
+				st.set_color(Color(wets[k],0,0))
+				st.add_vertex(Vector3(RING_ORIGIN+(i+corner.x)*2.0,heights[k],RING_ORIGIN+(j+corner.y)*2.0))
+	# Share ring vertices before generating normals: no flat-shaded grid facets.
+	st.index()
+	st.generate_normals()
+	return st.commit()
+
+## A metre-spaced river cell (lattice cell i, j) in the ring. The middle vertex of an
+## edge facing a coarser cell follows that cell's straight edge, so meshes meet without
+## cracks.
+func _add_river_cell(st: SurfaceTool, i: int, j: int, lattice: PackedFloat32Array, lattice_wets: PackedFloat32Array, steps: PackedFloat32Array) -> void:
+	var n:=RING_POINTS
+	var x:=RING_ORIGIN+i*2
+	var z:=RING_ORIGIN+j*2
+	var corners:=PackedFloat32Array([lattice[j*n+i],lattice[j*n+i+1],lattice[(j+1)*n+i],lattice[(j+1)*n+i+1]])
+	var corner_wets:=PackedFloat32Array([lattice_wets[j*n+i],lattice_wets[j*n+i+1],lattice_wets[(j+1)*n+i],lattice_wets[(j+1)*n+i+1]])
+	var heights:=PackedFloat32Array()
+	heights.resize(9)
+	var wets:=PackedFloat32Array()
+	wets.resize(9)
+	for b in range(3):
+		for a in range(3):
+			var coarse:=false
+			if a!=1 and b!=1:
+				heights[b*3+a]=corners[(b/2)*2+a/2]
+				wets[b*3+a]=corner_wets[(b/2)*2+a/2]
+				continue
+			if a==1 and b!=1: coarse=_ring_step_at(i,j+b-1,steps)>=2.0
+			elif b==1 and a!=1: coarse=_ring_step_at(i+a-1,j,steps)>=2.0
+			if coarse and a==1:
+				heights[b*3+a]=(corners[(b/2)*2]+corners[(b/2)*2+1])*0.5
+				wets[b*3+a]=(corner_wets[(b/2)*2]+corner_wets[(b/2)*2+1])*0.5
+			elif coarse:
+				heights[b*3+a]=(corners[a/2]+corners[2+a/2])*0.5
+				wets[b*3+a]=(corner_wets[a/2]+corner_wets[2+a/2])*0.5
+			else:
+				heights[b*3+a]=surface_height(x+a,z+b)
+				wets[b*3+a]=wetness(x+a,z+b)
+	for b in range(2):
+		for a in range(2):
+			for corner in [Vector2i(0,0),Vector2i(1,0),Vector2i(1,1),Vector2i(0,0),Vector2i(1,1),Vector2i(0,1)]:
+				var v:Vector2i=Vector2i(a,b)+corner
+				st.set_color(Color(wets[v.y*3+v.x],0,0))
+				st.add_vertex(Vector3(x+v.x,heights[v.y*3+v.x],z+v.y))
+
+## Mesh spacing of ring lattice cell (i, j); outside the lattice counts as coarse.
+func _ring_step_at(i: int, j: int, steps: PackedFloat32Array) -> float:
+	if i<0 or j<0 or i>=RING_POINTS-1 or j>=RING_POINTS-1: return 2.0
+	return steps[j*(RING_POINTS-1)+i]
+
+## Height of a vertex in a detailed square. Edge vertices facing coarser ring cells take
+## the height of that cell's straight edge, so the meshes meet without cracks.
+func _square_height(px: float, pz: float, square: Rect2) -> float:
+	var along_x := false
+	var across := Vector2.ZERO
+	if is_equal_approx(pz,square.position.y): along_x=true; across=Vector2(0,-1)
+	elif is_equal_approx(pz,square.end.y): along_x=true; across=Vector2(0,1)
+	elif is_equal_approx(px,square.position.x): across=Vector2(-1,0)
+	elif is_equal_approx(px,square.end.x): across=Vector2(1,0)
+	else: return surface_height(px,pz)
+	var cell := (Vector2(px,pz)+across*1.0+(Vector2(0.5,0) if along_x else Vector2(0,0.5))*0.01)
+	var step := _cell_step(floorf(cell.x/2.0)*2.0,floorf(cell.y/2.0)*2.0)
+	var t := px if along_x else pz
+	var lo := floorf(t/step+0.0001)*step
+	if absf(t-lo)<0.001 or step<1.0: return surface_height(px,pz)
+	var a := Vector2(lo,pz) if along_x else Vector2(px,lo)
+	var b := Vector2(lo+step,pz) if along_x else Vector2(px,lo+step)
+	return lerpf(surface_height(a.x,a.y),surface_height(b.x,b.y),(t-lo)/step)
+
+## Upland heights for the tiles just outside the annex, so the terrain continues across
+## its edges. Rendering only: navigation keeps the world's own heights.
+func _extend_upland() -> void:
+	for y in range(46,104):
+		for x in range(-54,0):
+			var tile:=Vector2i(x,y)
+			if Definitions.on_map(tile) or terrain_heights.has(tile): continue
+			var h:=RiverCourse.west_upland(x*2.0+1.0,y*2.0+1.0)
+			if h>0.0: terrain_heights[tile]=h
+
+## Boulders strewn across the western river's rapids, some breaking the surface.
+func _place_west_boulders() -> void:
+	west_boulders.clear()
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=51207
+	for rapid in RiverCourse.WEST_RAPIDS:
+		for i in range(14):
+			var z:float=rapid.x+rng.randf_range(-1.0,rapid.y+3.0)
+			var half:=RiverCourse.west_half_width(z)
+			var x:=RiverCourse.west_centre(z)+rng.randf_range(-0.85,0.85)*half
+			var radius:=rng.randf_range(0.35,0.95)
+			var top:=RiverCourse.west_level(z)+rng.randf_range(-0.25,0.45)
+			west_boulders.append(Vector4(x,z,radius,top))
+
+## Whitewater in the water field around and below each rapids boulder.
+func _stamp_boulder_wakes() -> void:
+	for boulder in west_boulders:
+		var at:=Vector2(boulder.x,boulder.y)
+		var downstream:=Vector2(0.0,1.0)
+		for dz in range(-1,5):
+			for dx in range(-1,2):
+				var cell:Vector2i=WaterField.cell_of(at)+Vector2i(dx,dz)
+				if not water_field.is_wet(cell): continue
+				var offset:=WaterField.cell_centre(cell)-at
+				var along:=offset.dot(downstream)
+				var wake:=exp(-pow(offset.x/(boulder.z*2.2),2.0))*(1.0-smoothstep(0.0,9.0,along))*(0.6 if along<-0.5 else 1.0)
+				var i:int=water_field.index(cell)
+				water_field.turbulence[i]=maxf(water_field.turbulence[i],clampf(wake,0.0,1.0))
 
 ## Water surface height for things placed in or beside the water.
 func water_level_at(x: float, z: float) -> float:
@@ -470,10 +684,48 @@ func _level_between(levels: PackedFloat32Array, pw: Vector2) -> float:
 		weight+=w
 	return total/weight if weight>0.0001 else WaterField.FLAT_LEVEL
 
+## A detailed square of terrain with `count`×`count` vertices spaced `step` metres.
+func _grid_mesh(square: Rect2, count: int, step: float) -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for z in range(count):
+		for x in range(count):
+			var p := square.position+Vector2(x,z)*step
+			surface.set_color(Color(wetness(p.x,p.y),0,0))
+			surface.add_vertex(Vector3(p.x,_square_height(p.x,p.y,square),p.y))
+	for z in range(count-1):
+		for x in range(count-1):
+			var i := z*count+x
+			for index in [i,i+1,i+count+1,i,i+count+1,i+count]: surface.add_index(index)
+	surface.generate_normals()
+	return surface.commit()
+
+## The annex's upland and gorge cast shadows through a 2 m caster, as they did when the
+## coarse ring drew the annex; the half-metre annex mesh stays out of shadow passes.
+func _build_annex_shadows() -> void:
+	var heights:=PackedFloat32Array()
+	heights.resize(51*51)
+	for j in range(51):
+		for i in range(51): heights[j*51+i]=surface_height(ANNEX_SQUARE.position.x+i*2.0,ANNEX_SQUARE.position.y+j*2.0)-0.015
+	var surface:=SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in range(50):
+		for i in range(50):
+			for corner in [Vector2i(0,0),Vector2i(1,0),Vector2i(1,1),Vector2i(0,0),Vector2i(1,1),Vector2i(0,1)]:
+				var v:Vector2i=Vector2i(i,j)+corner
+				surface.add_vertex(Vector3(ANNEX_SQUARE.position.x+v.x*2.0,heights[v.y*51+v.x],ANNEX_SQUARE.position.y+v.y*2.0))
+	surface.index()
+	surface.generate_normals()
+	var caster:=MeshInstance3D.new()
+	caster.name="AnnexShadows"
+	caster.mesh=surface.commit()
+	caster.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	add_child(caster)
+
 func _build_hill_shadows() -> void:
 	var cells: Dictionary={}
 	for tile in terrain_heights:
-		if tile.x<0: continue # Annex relief already belongs to the coarse ring mesh.
+		if tile.x<0: continue # The annex has its own caster (_build_annex_shadows).
 		for offset in [Vector2i.ZERO,Vector2i.LEFT,Vector2i.UP,Vector2i(-1,-1)]: cells[tile+offset]=true
 	if cells.is_empty(): return
 	var surface:=SurfaceTool.new()

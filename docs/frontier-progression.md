@@ -39,8 +39,9 @@ textures. The pit is excluded from normal walking navigation.
 ## Western ruins and carts
 
 A 100×100m annex spans x=-100..0, z=100..200, adjoining the existing southwest
-side without relocating old buildings. A ruined garage stands in its southwest
-corner. Mira (third settler) starts with Survival. Select her and secondary-click
+side without relocating old buildings. The western river runs down its west side
+in a gorge ([western-river.md](western-river.md)). A ruined garage stands in the
+south of the annex, east of the river. Mira (third settler) starts with Survival. Select her and secondary-click
 the ruin to recover one Car Engine and ten Fuels. Salvage appears outside and
 must be hauled to Storage. Recovery is once-only and persists in saves.
 
@@ -85,7 +86,8 @@ inspector. It transfers three molten units per game-hour, bounded by available
 material. A furnace has at most one outgoing/incoming connection; disabled or
 damaged endpoints stop flow. Visible troughs show the configured links.
 
-At the start of day 12, three refugees arrive at the annex's northwest edge and
+At the start of day 12, three refugees arrive at the annex's north edge, east of
+the western river, and
 walk towards camp: Sable (Survival), Anika (Metallurgy), Bram (Weaponry). They
 become ordinary settlers immediately. Weaponry has no effect yet. Any worker
 accumulates furnace experience only while actually producing; twenty cumulative

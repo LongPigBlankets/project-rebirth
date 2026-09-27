@@ -1,6 +1,9 @@
 extends RefCounted
 ## Physical water access: reachable river banks or water actually hauled to storage.
 const SIDES=[Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]
+const Elevation=preload("res://scripts/terrain_elevation.gd")
+## Highest a bank may stand above the water for someone to drink from it.
+const DRINK_REACH:=0.75
 
 static func rebuild_banks(world) -> void:
 	world.river_banks.clear()
@@ -21,7 +24,7 @@ static func rebuild_banks(world) -> void:
 				if not visited.has(next):
 					visited[next]=true
 					queue.append(next)
-			elif world.navigation.region.has_point(next): banks[next]=true
+			elif world.navigation.region.has_point(next) and Elevation.level(world.terrain_heights,next)-world.water_level(tile)<=DRINK_REACH: banks[next]=true
 	for tile in banks: world.river_banks.append(tile)
 
 static func stored(building) -> float:

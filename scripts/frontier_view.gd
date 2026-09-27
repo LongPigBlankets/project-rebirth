@@ -38,6 +38,7 @@ func build(owner_view: WorldView) -> void:
 	view._collider(self,Vector3(10,0.1,10),Vector3(143,0,105),"excavation",0)
 	var ruin=Node3D.new()
 	ruin.position=Definitions.tile_center(view.state.Frontier.RUIN)
+	ruin.position.y=view.state.walking_surface_height(ruin.position)
 	add_child(ruin)
 	view.box(ruin,Vector3(5.8,0.15,5.8),Vector3.ZERO,Color("67625a"))
 	for x in [-2.5,2.5]:

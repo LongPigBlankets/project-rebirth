@@ -49,6 +49,13 @@ func build(owner,model) -> void:
 		var p:=Vector2(146,134)+Vector2(cos(angle),sin(angle))*14.8
 		_add_rock(p,rng.randf_range(0.5,0.85),rng,rocks)
 		if i%3==0: _add_wood(p+Vector2(cos(angle),sin(angle))*0.6,rng,wood)
+	# Boulders in the western river's rapids (placed by the terrain, which also stamps
+	# their whitewater into the water field).
+	for boulder in terrain.west_boulders:
+		var ground:float=terrain.surface_height(boulder.x,boulder.y)
+		var tall:float=maxf((boulder.w-ground)/1.8,boulder.z*0.6)
+		var centre:float=boulder.w-1.25*tall
+		rocks.append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(boulder.z,tall,boulder.z*0.85)),Vector3(boulder.x,centre,boulder.y)))
 	var rock_mat:=ShaderMaterial.new()
 	rock_mat.shader=preload("res://shaders/river_debris.gdshader")
 	rock_mat.set_shader_parameter("rock_color",terrain.material_textures.rock_color)

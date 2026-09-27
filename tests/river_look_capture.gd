@@ -29,6 +29,12 @@ const VIEWS:={
 	"north":{"target":Vector3(50,0,-24),"distance":40.0,"yaw":0.5,"tilt":0.75},
 	"north-apron":{"target":Vector3(50,0,-72),"distance":55.0,"yaw":0.3,"tilt":0.62},
 	"south-apron":{"target":Vector3(60,0,214),"distance":55.0,"yaw":2.9,"tilt":0.62},
+	# The western river in the annex: its gorge, a rapid, a beach, the exit cascade.
+	"west-gorge":{"target":Vector3(-80,0,108),"distance":30.0,"yaw":0.9,"tilt":0.72},
+	"west-rapids":{"target":Vector3(-80,0,122),"distance":22.0,"yaw":1.2,"tilt":0.8},
+	"west-beach":{"target":Vector3(-79,0,151),"distance":28.0,"yaw":1.3,"tilt":0.7},
+	"west-cascade":{"target":Vector3(-88,0,197),"distance":30.0,"yaw":1.0,"tilt":0.7},
+	"west-overview":{"target":Vector3(-60,0,150),"distance":110.0,"yaw":0.8,"tilt":0.75},
 }
 var app
 func _init() -> void: run.call_deferred()

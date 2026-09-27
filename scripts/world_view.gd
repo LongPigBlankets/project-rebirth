@@ -359,7 +359,14 @@ func _set_wheel_river(node: Node3D, visual: Node3D, b) -> void:
 	if wheel==null: return
 	var flow:=Vector2(0,1)
 	var terrain=map_layer.get_node_or_null("Terrain")
-	if terrain!=null and terrain.river_details!=null: flow=terrain.river_details.direction_at(Vector2(node.position.x,node.position.z))
+	if terrain!=null and terrain.water_field!=null:
+		# The wheel stands on the bank: take the strongest current beside it.
+		var best:=Vector2.ZERO
+		for offset in [Vector2.ZERO,Vector2(-2,0),Vector2(2,0),Vector2(0,-2),Vector2(0,2)]:
+			var current:Vector2=terrain.water_field.velocity_at(Vector2(node.position.x,node.position.z)+offset)
+			if current.length()>best.length(): best=current
+		if best.length()>0.01: flow=best.normalized()
+	elif terrain!=null and terrain.river_details!=null: flow=terrain.river_details.direction_at(Vector2(node.position.x,node.position.z))
 	# The model sits at its bank's walking height; the paddles meet the local water surface.
 	var level:float=terrain.water_level_at(node.position.x,node.position.z) if terrain!=null else -0.12
 	wheel.set_river(level-node.position.y,wheel.river_downstream(b.quarter_turns,flow))

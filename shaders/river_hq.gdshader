@@ -11,7 +11,8 @@ render_mode depth_draw_opaque, cull_back, ambient_light_disabled;
 // Existing inputs, bound by terrain_layer.gd and river_details.gd.
 uniform sampler2D shore_mask : filter_linear, repeat_disable;
 uniform sampler2D flow_map : filter_linear, repeat_disable;
-// Floodplain river centreline x (metres) per 2 m row, z -50...200 m, from terrain_layer.gd.
+// River centrelines x (metres) per 2 m row over z -160...360 m, from terrain_layer.gd:
+// red the floodplain river, green the western river.
 uniform sampler2D channel_centre : filter_linear, repeat_disable;
 uniform float motion_time = -1.0;
 uniform float interaction_strength : hint_range(0.0, 1.0) = 1.0;
@@ -212,7 +213,8 @@ void fragment() {
 		// (across = distance from the centreline, along = z), drifting downstream with
 		// the same two phases. A shear follows the bends without rotation moire.
 		vec2 channel = p;
-		if (river > 0.5) channel.x -= texture(channel_centre, vec2(clamp((p.y + 50.0) / 250.0, 0.0, 1.0), 0.5)).r;
+		vec2 centres = texture(channel_centre, vec2(clamp((p.y + 160.0) / 520.0, 0.0, 1.0), 0.5)).rg;
+		if (river > 0.5) channel.x -= p.x < 0.0 ? centres.g : centres.r;
 		float drift_a = speed * current_speed * (phase_a - 0.5) * cycle * 0.7;
 		float drift_b = speed * current_speed * (phase_b - 0.5) * cycle * 0.7;
 		float sa = texture(water_foam, vec2(channel.x / 3.4, (channel.y - drift_a) / 20.0)).b * 0.65 + texture(water_foam, vec2(channel.x / 1.1 + 0.31, (channel.y - drift_a) / 6.0)).b * 0.35;

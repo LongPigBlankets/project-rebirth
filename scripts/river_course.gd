@@ -46,3 +46,105 @@ static func main_centre(z:float) -> float:
 ## Half the water width (metres) of the floodplain river at world z, without tile steps.
 static func main_half_width(z:float) -> float:
 	return clampf(_main_width(z*0.5-0.5),3.0,7.0)
+
+## The western river: a steep reach down the annex's upland, 3° on average (5.24 m over
+## the annex's 100 m), falling through pools and four rapids and leaving the map at the
+## floodplain level. North of the annex it keeps climbing into the hills.
+const WEST_TOP_LEVEL:=5.12 # water surface where it enters the annex (world z 100 m)
+const WEST_SLOPE:=0.0524 # tan 3°
+const WEST_FIRST_Z:=100.0
+const WEST_LAST_Z:=200.0
+## Rapids inside the annex: start z (m), length (m), drop (m).
+const WEST_RAPIDS:=[Vector3(118.0,6.0,0.7),Vector3(141.0,5.0,0.6),Vector3(166.0,7.0,0.8),Vector3(193.0,7.0,0.9)]
+## Low east banks (z from, z to) where the gorge opens onto gravel beaches.
+const WEST_BEACHES:=[Vector2(146.0,156.0),Vector2(176.0,188.0)]
+const FLOODPLAIN_LEVEL:=-0.12
+
+static func west_centre(z:float) -> float:
+	return -84.0+5.0*sin((z-100.0)*0.05)
+
+static func west_half_width(z:float) -> float:
+	return 5.6+1.1*sin(z*0.09+0.4)
+
+## Water columns of the western river on tile row y.
+static func west_span(y:int) -> Vector2i:
+	var z:=y*2.0+1.0
+	var centre:=west_centre(z)
+	var half:=west_half_width(z)
+	return Vector2i(roundi((centre-half)*0.5),roundi((centre+half)*0.5)-1)
+
+## Water surface (m) of the western river at world z.
+static func west_level(z:float) -> float:
+	if z<=WEST_FIRST_Z: return WEST_TOP_LEVEL+WEST_SLOPE*(WEST_FIRST_Z-z)
+	if z>=WEST_LAST_Z: return FLOODPLAIN_LEVEL
+	var rapid_drop:=0.0
+	var rapid_length:=0.0
+	for rapid in WEST_RAPIDS:
+		rapid_length+=rapid.y
+		rapid_drop+=rapid.z
+	var fall:=WEST_TOP_LEVEL-FLOODPLAIN_LEVEL
+	var pool_slope:=(fall-rapid_drop)/(WEST_LAST_Z-WEST_FIRST_Z-rapid_length)
+	var drop:=0.0
+	var reached:=WEST_FIRST_Z
+	for rapid in WEST_RAPIDS:
+		drop+=pool_slope*maxf(0.0,minf(z,rapid.x)-reached)
+		reached=maxf(reached,minf(z,rapid.x))
+		if z>rapid.x:
+			drop+=rapid.z*smoothstep(0.0,1.0,(minf(z,rapid.x+rapid.y)-rapid.x)/rapid.y)
+			reached=maxf(reached,minf(z,rapid.x+rapid.y))
+	drop+=pool_slope*maxf(0.0,z-reached)
+	return WEST_TOP_LEVEL-drop
+
+## 1 inside a rapid of the western river, easing off over a few metres either side.
+static func west_rapid(z:float) -> float:
+	var amount:=0.0
+	for rapid in WEST_RAPIDS:
+		amount=maxf(amount,smoothstep(rapid.x-3.0,rapid.x+1.0,z)*(1.0-smoothstep(rapid.x+rapid.y-1.0,rapid.x+rapid.y+4.0,z)))
+	return amount
+
+## 1 on the gravel beaches of the east bank, 0 along the gorge.
+static func west_beach(z:float) -> float:
+	var amount:=0.0
+	for beach in WEST_BEACHES:
+		amount=maxf(amount,smoothstep(beach.x-14.0,beach.x,z)*(1.0-smoothstep(beach.y,beach.y+14.0,z)))
+	return amount
+
+## Height of each bank above the water: a gorge 2-3.5 m deep whose east side opens
+## onto the beaches.
+static func west_east_freeboard(z:float) -> float:
+	return lerpf(2.6+0.8*sin(z*0.083+0.6),0.45,west_beach(z))
+
+static func west_west_freeboard(z:float) -> float:
+	return 2.4+0.6*sin(z*0.11)
+
+## Ground height (m) of the western upland at world (x, z), before the river is cut
+## into it: level with the west bank top on the west side; on the east side a flat rim
+## WEST_RIM wide, then an even slope down to the floodplain at x = WEST_UPLAND_EAST.
+const WEST_UPLAND_EAST:=-24.0
+const WEST_RIM:=4.0
+static func west_upland(x:float,z:float) -> float:
+	var level:=west_level(z)
+	var centre:=west_centre(z)
+	if x<=centre: return maxf(0.0,level+west_west_freeboard(z))
+	var rim:=centre+west_half_width(z)+WEST_RIM
+	var t:=clampf((x-rim)/(WEST_UPLAND_EAST-rim),0.0,1.0)
+	return maxf(0.0,(level+west_east_freeboard(z))*(1.0-t))
+
+## Candidate dam sites for a future water simulation: in each stretch of gorge with
+## banks at least 1.8 m high on both sides (no rapids, no beaches), the point where the
+## crest would be shortest. Each entry: z (m), crest length (m), greatest dam height (m).
+static func west_dam_sites() -> Array[Vector3]:
+	var sites:Array[Vector3]=[]
+	var best:=Vector3.ZERO
+	var z:=WEST_FIRST_Z+2.0
+	while z<=WEST_LAST_Z:
+		var height:=minf(west_east_freeboard(z),west_west_freeboard(z))
+		var gorge:=z<WEST_LAST_Z-2.0 and height>=1.8 and west_rapid(z)<0.05 and west_beach(z)<0.05
+		if gorge:
+			var site:=Vector3(z,west_half_width(z)*2.0,height)
+			if best==Vector3.ZERO or site.y<best.y: best=site
+		elif best!=Vector3.ZERO:
+			sites.append(best)
+			best=Vector3.ZERO
+		z+=2.0
+	return sites

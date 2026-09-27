@@ -48,8 +48,11 @@ read-only snapshots.
 
 No grass density, culling margin, mipmaps or lighting preset was changed. The
 320,000-triangle central ground remains excluded from shadow passes; a small
-hill-only shadow caster supplies new relief shadows. The annex uses its existing
-coarse terrain mesh. A single height field drives both visuals and navigation.
+hill-only shadow caster supplies new relief shadows. The annex has its own
+half-metre terrain mesh, stitched crack-free to the coarser surroundings, and its
+upland casts shadows through the same caster. A single height field drives both
+visuals and navigation. The annex's upland and the western river's gorge are
+described in [western-river.md](western-river.md).
 
 Tests: `hills_test.gd`, `hills_render_test.gd`, updated `landscape_test.gd`, and the
 existing cross-speed, simulation, collision, site access and needs regressions.

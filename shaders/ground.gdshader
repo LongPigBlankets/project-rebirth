@@ -66,6 +66,12 @@ void fragment() {
 	float green_shift=(mosaic.a-0.5)*ground_detail_amount*mix(0.36,0.16,meadow_lod);
 	vegetation*=vec3(1.0+green_shift*0.7,1.0+green_shift,1.0+green_shift*0.6);
 	float bank_soil=river*smoothstep(0.20+bank_shift,0.42+bank_shift,shore);
+	// Water surface here: far below the ground away from water, so no bed or splash.
+	float level=field_bound?texture(field_a,(world.xz-field_rect.xy)/field_rect.zw).r:-0.12;
+	// Tall gorge walls show rock, dry above the splash zone; low banks stay earth.
+	float above=world.y-level;
+	float cliff=smoothstep(0.6,1.3,above)*smoothstep(0.2,0.5,1.0-abs(normalize(terrain_normal).y));
+	bank_soil*=1.0-cliff;
 	vec3 sediment=soil.rgb*mix(vec3(1.0),vec3(0.46,0.38,0.30),bank_soil);
 	// Subtle horizontal sediment layers on the steeper bank faces.
 	sediment*=1.0-bank_soil*0.10*(0.5+0.5*sin(world.y*42.0+macro*4.0));
@@ -95,8 +101,6 @@ void fragment() {
 		color=mix(color,stone*(0.66+macro*0.25),rock);
 		detail=mix(detail,texture(rock_surface,world.xz*0.22),rock);
 	}
-	// Water surface here: far below the ground away from water, so no bed or splash.
-	float level=field_bound?texture(field_a,(world.xz-field_rect.xy)/field_rect.zw).r:-0.12;
 	float bed=smoothstep(level-0.01,level-0.30,world.y);
 	// Gravel spills onto the exposed bank in patches.
 	float bank_gravel=bank_soil*smoothstep(0.50,0.80,noise(world.xz*0.21+vec2(macro*2.3,4.1)))*(1.0-bed);
@@ -105,7 +109,7 @@ void fragment() {
 		color=mix(color,texture(riverbed_color,buv).rgb*vec3(1.04,1.02,0.97),bank_gravel);
 		detail=mix(detail,texture(riverbed_surface,buv),bank_gravel);
 	}
-	float wet=smoothstep(0.28,0.58,shore);
+	float wet=smoothstep(0.28,0.58,shore)*(1.0-smoothstep(0.35,1.1,above));
 	// Splash line: the few centimetres of bank above the water stay darker and glossier.
 	float splash=(1.0-smoothstep(level,level+0.10+0.03*patch,world.y))*(1.0-bed)*river;
 	ALBEDO=color*mix(1.0,0.53,wet)*mix(1.0,0.78,splash);

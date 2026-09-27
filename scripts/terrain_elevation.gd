@@ -1,6 +1,7 @@
 extends RefCounted
 ## Authoritative half-metre heights at centres of the existing 2m cells.
 const STEP:=0.5
+const RiverCourse=preload("res://scripts/river_course.gd")
 const HILLS=[
 	{"name":"Northwest knoll","center":Vector2(9,10),"radius":Vector2(7,7),"height":2.0},
 	{"name":"Northeast ridge","center":Vector2(79,18),"radius":Vector2(15,13),"height":4.0},
@@ -19,15 +20,31 @@ static func generate(world) -> Dictionary:
 				# Exposed east face: reach the bluff by its other, ramped sides.
 				if hill.name=="Southeast bluff" and x>=92 and z>=79 and z<=92: h=0
 				if Rect2i(37,36,29,28).has_point(tile) or Rect2i(66,47,11,11).has_point(tile): h=0
+				# Hills flatten beside the floodplain river and pond; the western river
+				# runs in a gorge cut into the upland instead.
 				for dz in range(-2,3):
 					for dx in range(-2,3):
-						if world.water_tiles.has(tile+Vector2i(dx,dz)): h=0
+						if world.water_tiles.has(tile+Vector2i(dx,dz)) and _floodplain(world,tile+Vector2i(dx,dz)): h=0
 				for building in world.buildings:
 					var pad:=Rect2(Vector2(building.tile)-Vector2.ONE*2,Vector2(building.footprint())+Vector2.ONE*4)
 					var distance:=Vector2(tile).distance_to(Vector2(tile).clamp(pad.position,pad.end))
 					h=minf(h,floorf(distance)*STEP)
 				if h>0: result[tile]=maxf(float(result.get(tile,0)),h)
+	# The western upland: banks above the western river, falling east to the floodplain.
+	# Its water tiles keep the upland height too; the terrain mesh cuts the channel.
+	for z in range(50,100):
+		for x in range(-50,0):
+			var tile:=Vector2i(x,z)
+			# Rounded, not floored: beach banks land 0.2-0.7 m above the water.
+			var h:float=roundf(RiverCourse.west_upland(x*2.0+1.0,z*2.0+1.0)/STEP)*STEP
+			for building in world.buildings:
+				var pad:=Rect2(Vector2(building.tile)-Vector2.ONE*2,Vector2(building.footprint())+Vector2.ONE*4)
+				var distance:=Vector2(tile).distance_to(Vector2(tile).clamp(pad.position,pad.end))
+				h=minf(h,floorf(distance)*STEP)
+			if h>0: result[tile]=maxf(float(result.get(tile,0)),h)
 	return result
+static func _floodplain(world,tile:Vector2i) -> bool:
+	return not world.has_method("water_level") or world.water_level(tile)<=RiverCourse.FLOODPLAIN_LEVEL+0.01
 static func level(heights: Dictionary,tile: Vector2i) -> float:
 	return float(heights.get(tile,0.0))
 static func height_at(heights: Dictionary,point: Vector3) -> float:

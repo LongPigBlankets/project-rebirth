@@ -10,6 +10,8 @@ static func placement_error(world, candidate) -> String:
 			var cell: Vector2i = candidate.tile + (Vector2i(along, across) if horizontal else Vector2i(across, along))
 			var water: bool = world.water_tiles.has(cell)
 			if along in [0, 5] and water: return "Both bridge ends must rest on dry riverbanks."
+			# Decks sit at floodplain height; the western river runs in a gorge.
+			if water and world.has_method("water_level") and world.water_level(cell) > -0.11: return "Bridges cross the floodplain river, not the western gorge."
 			if along not in [0, 5] and not water:
 				if along in [1, 4] and dry_under_deck==0:
 					dry_under_deck+=1
