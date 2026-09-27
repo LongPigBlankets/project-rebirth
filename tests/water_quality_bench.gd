@@ -28,8 +28,8 @@ uniform sampler2D screen_tex : hint_screen_texture, filter_linear, repeat_disabl
 varying vec3 world;
 void vertex() { world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
 void fragment() {
-	vec2 p=world.xz; p.x+=sin((p.y-clamp(p.y,0.0,200.0))*0.06)*3.0;
-	if(texture(shore_mask,(p*0.5+0.5)/101.0).r<0.42) discard;
+	vec2 p=world.xz;
+	if(texture(shore_mask,((p+160.0)*0.5+0.5)/261.0).r<0.42) discard;
 	ALBEDO=textureLod(screen_tex,SCREEN_UV,0.0).rgb+vec3(texture(depth_tex,SCREEN_UV).r*1e-6);
 }
 """
@@ -39,8 +39,8 @@ uniform sampler2D shore_mask : filter_linear, repeat_disable;
 varying vec3 world;
 void vertex() { world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
 void fragment() {
-	vec2 p=world.xz; p.x+=sin((p.y-clamp(p.y,0.0,200.0))*0.06)*3.0;
-	if(texture(shore_mask,(p*0.5+0.5)/101.0).r<0.42) discard;
+	vec2 p=world.xz;
+	if(texture(shore_mask,((p+160.0)*0.5+0.5)/261.0).r<0.42) discard;
 	ALBEDO=vec3(1.0,0.0,1.0);
 }
 """

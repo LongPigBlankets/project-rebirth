@@ -1,9 +1,11 @@
 extends RefCounted
 ## Deterministic terrain and deposit layout, independent of UI and rendering.
+const RiverCourse = preload("res://scripts/river_course.gd")
 static func populate(world) -> void:
+	world.water_surface.clear()
 	for y in range(100):
-		var river_x: int = 23 + roundi(sin(y * 0.075) * 5)
-		for x in range(river_x, river_x + 4): world.water_tiles[Vector2i(x, y)] = true
+		var span:=RiverCourse.main_span(y)
+		for x in range(span.x, span.y + 1): world.water_tiles[Vector2i(x, y)] = true
 	for y in range(58, 76):
 		for x in range(64, 83):
 			if Vector2(x - 73, y - 67).length() < 8: world.water_tiles[Vector2i(x, y)] = true

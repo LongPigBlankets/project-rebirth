@@ -360,8 +360,9 @@ func _set_wheel_river(node: Node3D, visual: Node3D, b) -> void:
 	var flow:=Vector2(0,1)
 	var terrain=map_layer.get_node_or_null("Terrain")
 	if terrain!=null and terrain.river_details!=null: flow=terrain.river_details.direction_at(Vector2(node.position.x,node.position.z))
-	# The river surface is a world plane at -0.12 m; the model sits at its bank's walking height.
-	wheel.set_river(-0.12-node.position.y,wheel.river_downstream(b.quarter_turns,flow))
+	# The model sits at its bank's walking height; the paddles meet the local water surface.
+	var level:float=terrain.water_level_at(node.position.x,node.position.z) if terrain!=null else -0.12
+	wheel.set_river(level-node.position.y,wheel.river_downstream(b.quarter_turns,flow))
 
 func refresh_buildings() -> void:
 	map_layer.get_node("Terrain").update_clearings(state)

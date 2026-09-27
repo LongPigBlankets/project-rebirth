@@ -39,6 +39,10 @@ var caches: Array = []
 var events: Array = []
 var ground_goods: Array[Dictionary] = []
 var water_tiles: Dictionary = {}
+## Water surface height (m) of water tiles that are not at the floodplain level. A stand-in
+## for simulated levels; regenerated with the map, like water_tiles.
+var water_surface: Dictionary = {}
+const FLOODPLAIN_WATER_LEVEL := -0.12
 var stock: Dictionary = {"wood": 12, "coal": 6, "scrap": 10, "glass": 0, "clay": 8, "berries": 50, "mushrooms": 0, "fish": 0, "hides": 0, "brick": 0, "parts": 0, "water": 20, "hot_water": 0}
 const Elevation=preload("res://scripts/terrain_elevation.gd")
 const TerrainNavigation=preload("res://scripts/terrain_navigation.gd")
@@ -188,6 +192,11 @@ func carried_bottles() -> Vector2i:
 		if s.carried_good=="bottles": count.x+=s.carried_amount
 		elif s.carried_good=="bottled_water": count.y+=s.carried_amount
 	return count
+
+## Water surface height on a water tile; -1000 on dry land.
+func water_level(tile: Vector2i) -> float:
+	if not water_tiles.has(tile): return -1000.0
+	return float(water_surface.get(tile, FLOODPLAIN_WATER_LEVEL))
 
 func walking_surface_height(position: Vector3) -> float:
 	var tile := Definitions.world_tile(position)

@@ -57,18 +57,21 @@ func build(owner,model) -> void:
 	var rock_mat:=ShaderMaterial.new()
 	rock_mat.shader=preload("res://shaders/river_debris.gdshader")
 	rock_mat.set_shader_parameter("rock_color",terrain.material_textures.rock_color)
+	terrain._bind_field(rock_mat)
 	terrain.add_detail_batch("RiverBoulders",preload("res://scripts/meadow_details.gd").rock_mesh(),null,rock_mat,rocks,220)
 	var wood_mat:=ShaderMaterial.new()
 	wood_mat.shader=preload("res://shaders/river_debris.gdshader")
 	wood_mat.set_shader_parameter("wood",true)
 	wood_mat.set_shader_parameter("rock_color",terrain.material_textures.rock_color)
+	terrain._bind_field(wood_mat)
 	terrain.add_detail_batch("ShoreDriftwood",driftwood_mesh(),null,wood_mat,wood,220)
 	_bake_base()
 
 func _add_rock(p:Vector2,radius:float,rng:RandomNumberGenerator,out:Array[Transform3D]) -> void:
+	var yaw:=rng.randf()*TAU
 	if terrain.wetness(p.x,p.y)<0.35: return
 	var height:float=terrain.surface_height(p.x,p.y)
-	var centre:=maxf(height+0.24,-0.12-radius*0.55)
+	var centre:=maxf(height+0.24,terrain.water_level_at(p.x,p.y)-radius*0.55)
 	var tall:=radius*0.95
 	# The mesh spans -0.55..1.25 of its scale. Over a deep pool, keep the visible top
 	# and lengthen the rock down to the bed instead of leaving it floating.
@@ -76,15 +79,15 @@ func _add_rock(p:Vector2,radius:float,rng:RandomNumberGenerator,out:Array[Transf
 		var top:=centre+1.25*tall
 		tall=(top-height+0.03)/1.8
 		centre=top-1.25*tall
-	var basis:=Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(radius,tall,radius*0.8))
+	var basis:=Basis(Vector3.UP,yaw).scaled(Vector3(radius,tall,radius*0.8))
 	out.append(Transform3D(basis,Vector3(p.x,centre,p.y)))
 	obstacles.append({"position":p,"radius":radius*0.85,"kind":"rock"})
 
 func _add_wood(p:Vector2,rng:RandomNumberGenerator,out:Array[Transform3D]) -> void:
-	if terrain.wetness(p.x,p.y)<0.12: return
 	var angle:=rng.randf_range(-0.65,0.65)
 	var size:=rng.randf_range(0.8,1.25)
-	var height:float=maxf(-0.22,terrain.surface_height(p.x,p.y)+0.1)
+	if terrain.wetness(p.x,p.y)<0.12: return
+	var height:float=maxf(terrain.water_level_at(p.x,p.y)-0.1,terrain.surface_height(p.x,p.y)+0.1)
 	out.append(Transform3D(Basis(Vector3.UP,angle).scaled(Vector3.ONE*size),Vector3(p.x,height,p.y)))
 	obstacles.append({"position":p,"radius":0.55*size,"kind":"wood"})
 

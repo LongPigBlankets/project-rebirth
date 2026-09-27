@@ -11,10 +11,15 @@ render_mode depth_draw_opaque, cull_back, ambient_light_disabled;
 // Existing inputs, bound by terrain_layer.gd and river_details.gd.
 uniform sampler2D shore_mask : filter_linear, repeat_disable;
 uniform sampler2D flow_map : filter_linear, repeat_disable;
-// River centreline x (metres) per 2 m row, from terrain_layer.gd.
+// Floodplain river centreline x (metres) per 2 m row, z -50...200 m, from terrain_layer.gd.
 uniform sampler2D channel_centre : filter_linear, repeat_disable;
 uniform float motion_time = -1.0;
 uniform float interaction_strength : hint_range(0.0, 1.0) = 1.0;
+// Water field (scripts/water_field.gd): surface, depth and current per 2 m cell over the
+// whole landscape, plus turbulence, sediment, pollutant and wet memory.
+uniform sampler2D field_a : filter_linear, repeat_disable;
+uniform sampler2D field_b : filter_linear, repeat_disable;
+uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
 
 // Baked by tools/bake_water_textures.py.
 uniform sampler2D water_normal : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -54,6 +59,10 @@ uniform float ssr_strength : hint_range(0.0, 1.0) = 1.0;
 uniform int debug_view = 0;
 
 varying vec3 world;
+
+// Filtered water fraction at 2 m tile corners from world -160 m (terrain_layer.gd).
+vec2 shore_uv(vec2 p) { return ((p + 160.0) * 0.5 + 0.5) / 261.0; }
+vec2 field_uv(vec2 p) { return (p - field_rect.xy) / field_rect.zw; }
 
 float hash(vec2 p) { vec3 a = fract(vec3(p.xyx) * 0.1031); a += dot(a, a.yzx + 33.33); return fract((a.x + a.y) * a.z); }
 float noise(vec2 p) {
@@ -126,25 +135,33 @@ vec4 trace_reflection(vec3 origin, vec3 dir, mat4 proj, mat4 inv_proj, int steps
 	return vec4(0.0);
 }
 
-void vertex() { world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void vertex() {
+	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	// The surface follows the water field, so a changing level needs no new mesh.
+	float level = textureLod(field_a, field_uv(world.xz), 0.0).r;
+	if (level > -500.0) { VERTEX.y += level - world.y; world.y = level; }
+}
 
 void fragment() {
-	vec2 mask_pos = world.xz;
-	mask_pos.x += sin((mask_pos.y - clamp(mask_pos.y, 0.0, 200.0)) * 0.06) * 3.0;
-	if (texture(shore_mask, (mask_pos * 0.5 + 0.5) / 101.0).r < 0.42) discard;
+	if (texture(shore_mask, shore_uv(world.xz)).r < 0.42) discard;
 	float t = motion_time >= 0.0 ? motion_time : TIME;
 	float river = 1.0 - smoothstep(75.0, 100.0, world.x);
 	vec2 p = world.xz;
 	float camera_distance = distance(CAMERA_POSITION_WORLD, world);
 
-	// Local current from the baked obstacle-aware field (river_details.gd).
+	// Current from the water field everywhere, refined near the camera by the baked
+	// obstacle-aware flow map (river_details.gd). Speeds are in flow-map units.
 	float interaction = interaction_strength * (1.0 - smoothstep(95.0, 180.0, camera_distance));
-	if (p.y < 0.0 || p.y > 200.0) interaction = 0.0;
-	vec4 field = vec4(0.5, 1.0, mix(0.1, 0.7, river), 0.0);
-	if (interaction > 0.0) field = texture(flow_map, p / 200.0);
-	vec2 direction = normalize(mix(vec2(0.0, 1.0), field.rg * 2.0 - 1.0, interaction) + vec2(0.0001));
-	float speed = mix(mix(0.1, 0.7, river), field.b, interaction);
-	float turbulence = field.a * interaction;
+	if (p.x < 0.0 || p.x > 200.0 || p.y < 0.0 || p.y > 200.0) interaction = 0.0;
+	vec4 cell = texture(field_a, field_uv(p));
+	vec2 cell_current = cell.zw / 0.8;
+	float cell_speed = length(cell_current);
+	vec4 field = vec4(cell_speed > 0.001 ? cell_current / cell_speed * 0.5 + 0.5 : vec2(0.5, 1.0), cell_speed, texture(field_b, field_uv(p)).r);
+	vec4 local = field;
+	if (interaction > 0.0) local = texture(flow_map, p / 200.0);
+	vec2 direction = normalize(mix(field.rg * 2.0 - 1.0, local.rg * 2.0 - 1.0, interaction) + vec2(0.0001));
+	float speed = mix(field.b, local.b, interaction);
+	float turbulence = mix(field.a, local.a, interaction);
 	vec2 velocity = direction * speed * current_speed;
 
 	// Two-phase flow-map advection with a per-area phase offset (no global pulsing).
@@ -195,7 +212,7 @@ void fragment() {
 		// (across = distance from the centreline, along = z), drifting downstream with
 		// the same two phases. A shear follows the bends without rotation moire.
 		vec2 channel = p;
-		if (river > 0.5) channel.x -= texture(channel_centre, vec2(clamp(p.y / 200.0, 0.0, 1.0), 0.5)).r;
+		if (river > 0.5) channel.x -= texture(channel_centre, vec2(clamp((p.y + 50.0) / 250.0, 0.0, 1.0), 0.5)).r;
 		float drift_a = speed * current_speed * (phase_a - 0.5) * cycle * 0.7;
 		float drift_b = speed * current_speed * (phase_b - 0.5) * cycle * 0.7;
 		float sa = texture(water_foam, vec2(channel.x / 3.4, (channel.y - drift_a) / 20.0)).b * 0.65 + texture(water_foam, vec2(channel.x / 1.1 + 0.31, (channel.y - drift_a) / 6.0)).b * 0.35;

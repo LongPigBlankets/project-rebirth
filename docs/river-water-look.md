@@ -7,9 +7,12 @@ is the default. **Standard** restores the original opaque water
 preferences, and follows the same staged Apply/Back behaviour. Old configuration
 files without a water entry get High.
 
-Both qualities draw the same water plane, shore mask and obstacle-aware current
-field (`river_details.gd`). Nothing here changes water tiles, navigation, drinking,
-fishing or power; it is presentation only.
+Both qualities draw the same water surface, shore mask and currents. The surface is a
+mesh over the wet cells of the water field (`scripts/water_field.gd`, contract in
+[water-field.md](water-field.md)), which holds the level, depth and current of every
+2 m cell of the landscape; near the camera the obstacle-aware current field
+(`river_details.gd`) refines the current. Nothing here changes water tiles,
+navigation, drinking, fishing or power; it is presentation only.
 
 ## What High draws
 
@@ -37,8 +40,9 @@ carved riverbed instead of a painted lid.
 - **Foam** comes from contact depth at banks and rocks, obstacle turbulence and a
   short upstream trail, drawn with a bubble-cluster texture.
 
-`shaders/ground.gdshader` adds a submerged gravel, cobble and algae bed below
-−0.13 m. Standard's opaque water hides it completely.
+`shaders/ground.gdshader` adds a submerged gravel, cobble and algae bed below the
+local water surface, read from the water field. Standard's opaque water hides it
+completely.
 
 Reflections follow the day: `lighting_controller.gd` increments a revision whenever
 it recomputes, and `world_view.gd` then calls `water_look.gd` to copy the sky

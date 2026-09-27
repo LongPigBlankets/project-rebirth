@@ -25,9 +25,22 @@ const VIEWS:={
 	"camp":{"target":Vector3(100,0,100),"distance":60.0,"yaw":0.5,"tilt":0.8},
 	"forest":{"target":Vector3(26,0,112),"distance":38.0,"yaw":2.2,"tilt":0.62},
 	"overview":{"target":Vector3(50,0,105),"distance":180.0,"yaw":0.5,"tilt":0.7},
+	# The northern strip (rows -25..-1) and the river's valleys beyond both map edges.
+	"north":{"target":Vector3(50,0,-24),"distance":40.0,"yaw":0.5,"tilt":0.75},
+	"north-apron":{"target":Vector3(50,0,-72),"distance":55.0,"yaw":0.3,"tilt":0.62},
+	"south-apron":{"target":Vector3(60,0,214),"distance":55.0,"yaw":2.9,"tilt":0.62},
 }
 var app
 func _init() -> void: run.call_deferred()
+## Tree leaves sway on the engine clock; pin them so repeated captures match.
+func _freeze_foliage(node:Node) -> void:
+	var foliage:=load("res://shaders/foliage.gdshader")
+	for child in node.find_children("*","MeshInstance3D",true,false):
+		var mesh:Mesh=child.mesh
+		if mesh==null: continue
+		for i in range(mesh.get_surface_count()):
+			var material:=mesh.surface_get_material(i)
+			if material is ShaderMaterial and material.shader==foliage: material.set_shader_parameter("motion_time",5.0)
 func env(key:String,fallback:String) -> String:
 	var value:=OS.get_environment(key)
 	return fallback if value.is_empty() else value
@@ -58,6 +71,7 @@ func run() -> void:
 	terrain.water_material.set_shader_parameter("motion_time",float(env("RIVER_LOOK_TIME","12")))
 	# Freeze the meadow wind too: travelling gusts shift field brightness between runs.
 	terrain.get_node("MeadowTufts").material_override.set_shader_parameter("motion_time",5.0)
+	_freeze_foliage(app.view)
 	if env("RIVER_LOOK_HIDE_WATER","0")=="1": terrain.get_node("Water").visible=false
 	# RIVER_LOOK_PARAMS="name=value;name=value" overrides float/int/vec3 shader inputs.
 	for pair in env("RIVER_LOOK_PARAMS","").split(";",false):

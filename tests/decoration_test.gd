@@ -33,7 +33,9 @@ func run() -> void:
 	check(grass.full_mesh.get_faces().size()/3==56,"Full field tuft uses 24 blades / 56 triangles")
 	check(grass.medium_mesh.get_faces().size()/3==8,"Medium grass preserves eight blades with 86% fewer triangles")
 	check(grass.far_mesh.get_faces().size()/3==4,"Far fields use four triangles instead of disappearing")
-	check(rocks.total_instances==1157,"Grass density does not reshuffle existing rocks")
+	# Pinned layout: rocks draw every random value before filtering, so neither grass
+	# density nor a moved shoreline reshuffles the rest of the scatter.
+	check(rocks.total_instances==1093,"Grass density does not reshuffle existing rocks")
 	var occupied:Dictionary={}
 	var camp_coverage:=0
 	# Validate source transforms; the headless dummy renderer does not support

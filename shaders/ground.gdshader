@@ -16,6 +16,10 @@ uniform sampler2D riverbed_color : source_color, filter_linear_mipmap_anisotropi
 uniform sampler2D riverbed_surface : filter_linear_mipmap_anisotropic, repeat_enable;
 // Set by water_look.gd: only High water shows the submerged bed.
 uniform bool riverbed_detail = true;
+// Local water surface from the water field (terrain_layer.gd binds it).
+uniform sampler2D field_a : filter_linear, repeat_disable;
+uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
+uniform bool field_bound = false;
 varying vec3 world;
 varying vec3 terrain_normal;
 float hash(vec2 p) { vec3 a=fract(vec3(p.xyx)*0.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
@@ -91,7 +95,9 @@ void fragment() {
 		color=mix(color,stone*(0.66+macro*0.25),rock);
 		detail=mix(detail,texture(rock_surface,world.xz*0.22),rock);
 	}
-	float bed=smoothstep(-0.13,-0.42,world.y);
+	// Water surface here: far below the ground away from water, so no bed or splash.
+	float level=field_bound?texture(field_a,(world.xz-field_rect.xy)/field_rect.zw).r:-0.12;
+	float bed=smoothstep(level-0.01,level-0.30,world.y);
 	// Gravel spills onto the exposed bank in patches.
 	float bank_gravel=bank_soil*smoothstep(0.50,0.80,noise(world.xz*0.21+vec2(macro*2.3,4.1)))*(1.0-bed);
 	if(bank_gravel>0.001) {
@@ -101,9 +107,9 @@ void fragment() {
 	}
 	float wet=smoothstep(0.28,0.58,shore);
 	// Splash line: the few centimetres of bank above the water stay darker and glossier.
-	float splash=(1.0-smoothstep(-0.12,-0.02+0.03*patch,world.y))*(1.0-bed)*river;
+	float splash=(1.0-smoothstep(level,level+0.10+0.03*patch,world.y))*(1.0-bed)*river;
 	ALBEDO=color*mix(1.0,0.53,wet)*mix(1.0,0.78,splash);
-	// Submerged bed below the -0.12 m water plane. Only High water shows it; Standard's
+	// Submerged bed below the water surface. Only High water shows it; Standard's
 	// opaque water covers it, so Standard skips this work.
 	if(bed>0.001 && riverbed_detail) {
 		// Mixed pebbles at two sizes, sorted by a broad field: cobbles where the
@@ -113,7 +119,7 @@ void fragment() {
 		vec2 fine_uv=vec2(-world.z,world.x)/0.62+vec2(0.37,0.11);
 		float sorting=smoothstep(0.35,0.65,noise(world.xz*0.19+vec2(macro*2.1,patch)));
 		vec3 pebbles=mix(texture(riverbed_color,fine_uv).rgb,texture(riverbed_color,coarse_uv).rgb,sorting);
-		float below=-0.12-world.y;
+		float below=level-world.y;
 		float silt=clamp(smoothstep(0.60,0.86,noise(world.xz*0.33+vec2(3.7,1.9)))*0.85+smoothstep(1.0,2.0,below)*0.75,0.0,1.0);
 		vec3 bed_color=mix(pebbles,soil.rgb*vec3(0.56,0.50,0.42),silt*0.85);
 		bed_color=mix(bed_color,bed_color*vec3(0.62,0.80,0.50),smoothstep(0.45,0.85,patch)*0.45*smoothstep(0.3,0.9,below));

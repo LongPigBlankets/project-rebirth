@@ -5,7 +5,15 @@ uniform sampler2D riverbed_color : source_color, filter_linear_mipmap_anisotropi
 uniform float motion_time = -1.0;
 uniform sampler2D flow_map : filter_linear, repeat_disable;
 uniform float interaction_strength : hint_range(0.0,1.0) = 1.0;
+// Water field (scripts/water_field.gd): surface, depth and current per 2 m cell over the
+// whole landscape, plus turbulence, sediment, pollutant and wet memory.
+uniform sampler2D field_a : filter_linear, repeat_disable;
+uniform sampler2D field_b : filter_linear, repeat_disable;
+uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
 varying vec3 world;
+// Filtered water fraction at 2 m tile corners from world -160 m (terrain_layer.gd).
+vec2 shore_uv(vec2 p) { return ((p+160.0)*0.5+0.5)/261.0; }
+vec2 field_uv(vec2 p) { return (p-field_rect.xy)/field_rect.zw; }
 float hash(vec2 p) { vec3 a=fract(vec3(p.xyx)*0.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
 float noise(vec2 p) {
 	vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
@@ -23,24 +31,32 @@ float waves(vec2 p,float fine,float turbulence,vec2 offset_a,vec2 offset_b,float
 	// with the local current creates tight moire; unbounded TIME stretches UVs.
 	return mix(water_height(p-offset_a,fine,turbulence),water_height(p-offset_b,fine,turbulence),blend);
 }
-void vertex() { world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
+void vertex() {
+	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
+	// The surface follows the water field, so a changing level needs no new mesh.
+	float level=textureLod(field_a,field_uv(world.xz),0.0).r;
+	if(level>-500.0) { VERTEX.y+=level-world.y; world.y=level; }
+}
 void fragment() {
-	vec2 sample_pos=world.xz;
-	sample_pos.x+=sin((sample_pos.y-clamp(sample_pos.y,0.0,200.0))*0.06)*3.0;
-	float depth=texture(shore_mask,(sample_pos*0.5+0.5)/101.0).r;
+	float depth=texture(shore_mask,shore_uv(world.xz)).r;
 	if(depth<0.44) discard;
 	float t=motion_time>=0.0?motion_time:TIME;
 	float river=1.0-smoothstep(75.0,100.0,world.x);
 	float fine=1.0-smoothstep(0.035,0.20,max(fwidth(world.x),fwidth(world.z)));
 	vec2 p=world.xz;
 	float interaction=interaction_strength*(1.0-smoothstep(95.0,180.0,distance(CAMERA_POSITION_WORLD,world)));
-	if(p.y<0.0 || p.y>200.0) interaction=0.0;
-	vec4 field=vec4(0.5,1.0,mix(0.1,0.7,river),0.0);
-	if(interaction>0.0) field=texture(flow_map,p/200.0);
-	vec2 direction=mix(vec2(0.0,1.0),field.rg*2.0-1.0,interaction);
+	if(p.x<0.0 || p.x>200.0 || p.y<0.0 || p.y>200.0) interaction=0.0;
+	// The water field carries the current everywhere; near the camera the baked
+	// obstacle-detail flow map refines it (0.8 m/s per flow-map speed unit).
+	vec2 current=texture(field_a,field_uv(p)).zw/0.8;
+	float cell_speed=length(current);
+	vec4 field=vec4(cell_speed>0.001?current/cell_speed*0.5+0.5:vec2(0.5,1.0),cell_speed,texture(field_b,field_uv(p)).r);
+	vec4 local=field;
+	if(interaction>0.0) local=texture(flow_map,p/200.0);
+	vec2 direction=mix(field.rg*2.0-1.0,local.rg*2.0-1.0,interaction);
 	direction=normalize(direction+vec2(0.0001));
-	float speed=mix(mix(0.1,0.7,river),field.b,interaction);
-	float turbulence=field.a*interaction;
+	float speed=mix(field.b,local.b,interaction);
+	float turbulence=mix(field.a,local.a,interaction);
 	float phase=fract(t*0.14);
 	vec2 offset_a=direction*speed*phase*3.0;
 	vec2 offset_b=direction*speed*fract(phase+0.5)*3.0;

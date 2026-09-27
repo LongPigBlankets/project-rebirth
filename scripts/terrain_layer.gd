@@ -1,18 +1,37 @@
 extends Node3D
 ## Terrain mesh follows the same half-step elevation field as the simulation.
 const Elevation=preload("res://scripts/terrain_elevation.gd")
+const WaterField=preload("res://scripts/water_field.gd")
+const RiverCourse=preload("res://scripts/river_course.gd")
 var terrain_heights: Dictionary={}
+## Filtered water mask at 2 m tile corners over the water field's extent: corner (i,j)
+## sits at MASK_ORIGIN + 2*(i,j) and averages the four tiles that meet there.
 var mask: Image
+## The same values as a flat array, row-major, for fast sampling while building.
+var mask_values:=PackedFloat32Array()
+const MASK_ORIGIN:=Vector2(-160.0,-160.0)
+const MASK_SIZE:=261
 var water_material: ShaderMaterial
-var river_mouths := Vector2.ZERO
+## Water state for rendering (scripts/water_field.gd), built from the map below.
+var water_field
+## Water tiles to draw: gameplay water plus the river's continuation beyond the map.
+var visual_water: Dictionary={}
 var ridge_noise:=FastNoiseLite.new()
 var hill_noise:=FastNoiseLite.new()
 var bank_noise:=FastNoiseLite.new()
-## Smoothed river centreline (world x) and signed bend curvature per 2 m row.
+## Smoothed floodplain-river centreline (world x) and signed bend curvature per 2 m row,
+## for tile rows CHANNEL_FIRST_ROW..99.
 var channel_centre:=PackedFloat32Array()
-## The same centreline as a 100×1 float texture (row i at u=(i+0.5)/100), for shaders.
+## The same centreline as a CHANNEL_ROWS×1 float texture (z −50…200 m), for shaders.
 var channel_texture:ImageTexture
 var channel_curve:=PackedFloat32Array()
+const CHANNEL_FIRST_ROW:=-25
+const CHANNEL_ROWS:=125
+## Water shaders read current speed in flow-map units; one unit is this many m/s.
+const STAND_IN_METRES_PER_UNIT:=0.8
+## Centreline bend (second difference over ±2 rows, metres) that counts as a full bend:
+## the strongest bend of the original map, so its bars and pools keep their approved size.
+const FULL_BEND:=0.9176
 const POOL_DEPTH:=1.3
 const RIFFLE_RISE:=0.3
 var material_textures: Dictionary={}
@@ -83,14 +102,23 @@ func _baked_texture(id: String) -> ImageTexture:
 	material_textures[id]=baked
 	return baked
 
+## Bilinear water fraction from the mask, before the bank shaping below.
+func _raw_wetness(x: float, z: float) -> float:
+	var px := clampf((x-MASK_ORIGIN.x)*0.5,0.0,MASK_SIZE-1.001)
+	var pz := clampf((z-MASK_ORIGIN.y)*0.5,0.0,MASK_SIZE-1.001)
+	var ix := floori(px)
+	var iz := floori(pz)
+	var i := iz*MASK_SIZE+ix
+	return lerpf(lerpf(mask_values[i],mask_values[i+1],px-ix),lerpf(mask_values[i+MASK_SIZE],mask_values[i+MASK_SIZE+1],px-ix),pz-iz)
+
 func wetness(x: float, z: float) -> float:
-	# Continue the endpoint cross-section through the non-playable landscape apron.
-	var beyond := z-clampf(z,0.0,200.0)
-	x += sin(beyond*0.06)*3.0
-	var p := Vector2(clampf(x * 0.5,0,99.999),clampf(z * 0.5,0,99.999))
-	var ix := floori(p.x)
-	var iz := floori(p.y)
-	var wet := lerpf(lerpf(mask.get_pixel(ix,iz).r,mask.get_pixel(ix+1,iz).r,p.x-ix),lerpf(mask.get_pixel(ix,iz+1).r,mask.get_pixel(ix+1,iz+1).r,p.x-ix),p.y-iz)
+	# The same lookup as _raw_wetness, inlined: this runs for every terrain vertex.
+	var px := clampf((x-MASK_ORIGIN.x)*0.5,0.0,MASK_SIZE-1.001)
+	var pz := clampf((z-MASK_ORIGIN.y)*0.5,0.0,MASK_SIZE-1.001)
+	var ix := floori(px)
+	var iz := floori(pz)
+	var i := iz*MASK_SIZE+ix
+	var wet := lerpf(lerpf(mask_values[i],mask_values[i+1],px-ix),lerpf(mask_values[i+MASK_SIZE],mask_values[i+MASK_SIZE+1],px-ix),pz-iz)
 	# Uneven river banks: gravel bars push the waterline in, small bays let it out.
 	# Only the waterline and bank slope move; dry navigation tiles (wet <= 0.30), the
 	# channel core and the pond keep their exact profile.
@@ -99,17 +127,23 @@ func wetness(x: float, z: float) -> float:
 	var band := smoothstep(0.30,0.52,wet)*(1.0-smoothstep(0.80,0.99,wet))*river
 	var n := bank_noise.get_noise_2d(x,z)
 	var shift := n*0.22 if n < 0.0 else n*0.08
-	# Point bars: gravel builds out from the inside of each bend.
-	if not channel_centre.is_empty():
-		var row := clampf(z*0.5-0.5,0.0,99.0)
-		var i := floori(row)
-		var f := row-i
-		var centre := lerpf(channel_centre[i],channel_centre[mini(i+1,99)],f)
-		var curve := lerpf(channel_curve[i],channel_curve[mini(i+1,99)],f)
-		var inner := smoothstep(0.15,0.85,(x-centre)/4.0*signf(curve))
-		var inside := 1.0-smoothstep(0.0,20.0,maxf(-z,z-200.0))
-		shift -= inner*smoothstep(0.25,0.9,absf(curve))*0.30*inside
+	# Point bars: gravel builds out from the inside of each bend of the floodplain river.
+	var bend := _channel_at(z)
+	if absf(x-bend.x) < 16.0:
+		var inner := smoothstep(0.15,0.85,(x-bend.x)/4.0*signf(bend.y))
+		shift -= inner*smoothstep(0.25,0.9,absf(bend.y))*0.30*bend.z
 	return wet + band*shift
+
+## Floodplain river at z: smoothed centre (world x), normalised curvature, and a weight
+## that fades the in-map channel shaping out beyond the map's north and south edges.
+func _channel_at(z: float) -> Vector3:
+	if channel_centre.is_empty(): return Vector3(50.0,0.0,0.0)
+	var row := clampf(z*0.5-0.5-CHANNEL_FIRST_ROW,0.0,CHANNEL_ROWS-1)
+	var i := floori(row)
+	var f := row-i
+	var j := mini(i+1,CHANNEL_ROWS-1)
+	var inside := 1.0-smoothstep(0.0,20.0,maxf(-50.0-z,z-200.0))
+	return Vector3(lerpf(channel_centre[i],channel_centre[j],f),lerpf(channel_curve[i],channel_curve[j],f),inside)
 
 func surface_height(x: float, z: float) -> float:
 	var outside := maxf(maxf(-x,x-250.0),maxf(-50.0-z,z-200.0))
@@ -120,9 +154,9 @@ func surface_height(x: float, z: float) -> float:
 	var hills := 0.0
 	if outside > 0:
 		var valley := 1.0
-		if z<0 or z>200:
-			var center := (river_mouths.x if z<0 else river_mouths.y)-sin((z-clampf(z,0,200))*0.06)*3.0
-			valley = smoothstep(7.0,22.0,absf(x-center))
+		# The floodplain river runs on through the hills beyond the map in its own valley.
+		if z < -50.0 or z > 200.0:
+			valley = smoothstep(7.0,22.0,absf(x-RiverCourse.main_centre(z)))
 		var warp:=hill_noise.get_noise_2d(x,z)*11.0
 		var ridge:=ridge_noise.get_noise_2d(x+warp,z-warp)*0.5+0.5
 		var broad:=hill_noise.get_noise_2d(x+130,z-75)*0.5+0.5
@@ -141,15 +175,11 @@ func surface_height(x: float, z: float) -> float:
 	var dips:=maxf(0.0,bank_noise.get_noise_2d(x*2.3+11.0,z*2.3-5.0))*0.06*lip if lip>0.0 else 0.0
 	return ground-drop*0.95-dips-river*channel_depth_offset(x,z,wet)
 
-## 1 on the outer bank of a bend (a steeper cut bank), 0 elsewhere.
+## 1 on the outer bank of a bend of the floodplain river (a steeper cut bank), 0 elsewhere.
 func cut_bank(x: float, z: float) -> float:
-	if channel_centre.is_empty() or z<0.0 or z>200.0: return 0.0
-	var row := clampf(z*0.5-0.5,0.0,99.0)
-	var i := floori(row)
-	var f := row-i
-	var centre := lerpf(channel_centre[i],channel_centre[mini(i+1,99)],f)
-	var curve := lerpf(channel_curve[i],channel_curve[mini(i+1,99)],f)
-	return smoothstep(0.15,0.85,-(x-centre)/4.0*signf(curve))*smoothstep(0.25,0.9,absf(curve))
+	var bend := _channel_at(z)
+	if bend.z <= 0.0 or absf(x-bend.x) >= 16.0: return 0.0
+	return smoothstep(0.15,0.85,-(x-bend.x)/4.0*signf(bend.y))*smoothstep(0.25,0.9,absf(bend.y))*bend.z
 
 ## Wetness up to which turf grows: along the river grass reaches the water in places
 ## and stops short elsewhere; the pond keeps its wider shore.
@@ -163,76 +193,108 @@ func grass_reach(x: float, z: float) -> float:
 ## channel core (wet > 0.66) moves, so banks, the waterline and navigation stay put.
 func channel_depth_offset(x: float, z: float, wet: float) -> float:
 	var core := smoothstep(0.66,0.97,wet)
-	if core <= 0.0 or channel_centre.is_empty(): return 0.0
-	var row := clampf(z*0.5-0.5,0.0,99.0)
-	var i := floori(row)
-	var f := row-i
-	var centre := lerpf(channel_centre[i],channel_centre[mini(i+1,99)],f)
-	var curve := lerpf(channel_curve[i],channel_curve[mini(i+1,99)],f)
-	var pool := clampf(absf(curve)*0.85+0.35*(0.5+0.5*sin(z*0.17+1.3))-0.12,0.0,1.0)
-	var across := (x-centre)/4.0
-	var outer := -signf(curve)*absf(curve)*0.5
+	if core <= 0.0: return 0.0
+	var bend := _channel_at(z)
+	if bend.z <= 0.0 or absf(x-bend.x) >= 16.0: return 0.0
+	var pool := clampf(absf(bend.y)*0.85+0.35*(0.5+0.5*sin(z*0.17+1.3))-0.12,0.0,1.0)
+	var across := (x-bend.x)/4.0
+	var outer := -signf(bend.y)*absf(bend.y)*0.5
 	var lateral := clampf(1.0-pow((across-outer)/1.15,2.0),0.0,1.0)
 	# Beyond the playable rows the apron channel keeps its plain profile.
-	var inside := 1.0-smoothstep(0.0,20.0,maxf(-z,z-200.0))
-	return core*inside*(POOL_DEPTH*pool*lateral-RIFFLE_RISE*(1.0-pool))
+	return core*bend.z*(POOL_DEPTH*pool*lateral-RIFFLE_RISE*(1.0-pool))
 
 func _build_channel(model) -> void:
-	channel_centre.resize(100)
-	channel_curve.resize(100)
+	channel_centre.resize(CHANNEL_ROWS)
+	channel_curve.resize(CHANNEL_ROWS)
 	var raw:=PackedFloat32Array()
-	raw.resize(100)
-	for z in range(100):
+	raw.resize(CHANNEL_ROWS)
+	for r in range(CHANNEL_ROWS):
 		var total:=0.0
 		var count:=0
 		for x in range(40):
-			if model.water_tiles.has(Vector2i(x,z)): total+=x*2+1; count+=1
-		raw[z]=total/count if count>0 else (raw[z-1] if z>0 else 50.0)
+			if model.water_tiles.has(Vector2i(x,r+CHANNEL_FIRST_ROW)): total+=x*2+1; count+=1
+		raw[r]=total/count if count>0 else (raw[r-1] if r>0 else 50.0)
 	# The tile centreline is stair-stepped; smooth it before taking curvature.
-	for z in range(100):
+	for r in range(CHANNEL_ROWS):
 		var sum:=0.0
 		var weight:=0.0
 		for k in range(-6,7):
 			var w:=exp(-k*k/18.0)
-			sum+=raw[clampi(z+k,0,99)]*w
+			sum+=raw[clampi(r+k,0,CHANNEL_ROWS-1)]*w
 			weight+=w
-		channel_centre[z]=sum/weight
-	var strongest:=0.0001
-	for z in range(100):
-		channel_curve[z]=channel_centre[mini(z+2,99)]-2.0*channel_centre[z]+channel_centre[maxi(z-2,0)]
-		strongest=maxf(strongest,absf(channel_curve[z]))
-	for z in range(100): channel_curve[z]/=strongest
-	var centre_image:=Image.create(100,1,false,Image.FORMAT_RF)
-	for z in range(100): centre_image.set_pixel(z,0,Color(channel_centre[z],0,0))
+		channel_centre[r]=sum/weight
+	for r in range(CHANNEL_ROWS):
+		var bend:=channel_centre[mini(r+2,CHANNEL_ROWS-1)]-2.0*channel_centre[r]+channel_centre[maxi(r-2,0)]
+		channel_curve[r]=clampf(bend/FULL_BEND,-1.0,1.0)
+	var centre_image:=Image.create(CHANNEL_ROWS,1,false,Image.FORMAT_RF)
+	for r in range(CHANNEL_ROWS): centre_image.set_pixel(r,0,Color(channel_centre[r],0,0))
 	channel_texture=ImageTexture.create_from_image(centre_image)
+
+## Gameplay water plus the floodplain river's continuation into the hills beyond the map.
+func _collect_visual_water(model) -> void:
+	visual_water.clear()
+	for tile in model.water_tiles: visual_water[tile]=model.water_level(tile)
+	var region:=Definitions.map_region()
+	for y in range(-80,180):
+		if y>=region.position.y and y<region.end.y: continue
+		var span:=RiverCourse.main_span(y)
+		for x in range(span.x,span.y+1): visual_water[Vector2i(x,y)]=WaterField.FLAT_LEVEL
+
+func _build_mask() -> void:
+	var corners:=PackedFloat32Array()
+	corners.resize(MASK_SIZE*MASK_SIZE)
+	var offset:=Vector2i(roundi(-MASK_ORIGIN.x*0.5),roundi(-MASK_ORIGIN.y*0.5))
+	for tile in visual_water:
+		var c:Vector2i=tile+offset
+		for corner in [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.ONE]:
+			var v:Vector2i=c+corner
+			if v.x>=0 and v.y>=0 and v.x<MASK_SIZE and v.y<MASK_SIZE: corners[v.y*MASK_SIZE+v.x]+=0.25
+	# A compact binomial filter removes tile-step corners without changing the nav mask.
+	mask_values.resize(MASK_SIZE*MASK_SIZE)
+	for z in range(MASK_SIZE):
+		for x in range(MASK_SIZE):
+			var value:=corners[z*MASK_SIZE+x]*0.6
+			value+=corners[z*MASK_SIZE+maxi(x-1,0)]*0.1
+			value+=corners[z*MASK_SIZE+mini(x+1,MASK_SIZE-1)]*0.1
+			value+=corners[maxi(z-1,0)*MASK_SIZE+x]*0.1
+			value+=corners[mini(z+1,MASK_SIZE-1)*MASK_SIZE+x]*0.1
+			mask_values[z*MASK_SIZE+x]=value
+	_smooth_scenery_banks()
+	mask=Image.create_from_data(MASK_SIZE,MASK_SIZE,false,Image.FORMAT_RF,mask_values.to_byte_array())
+
+## Beyond the map the river is scenery: its banks follow the smooth course instead of
+## one-tile steps, blending in over the first metres past the map edge. The profile is
+## the filtered cross-section of a straight tile river, so the two meet seamlessly.
+func _smooth_scenery_banks() -> void:
+	var region:=Definitions.map_region()
+	var north:=region.position.y*2.0
+	var south:=region.end.y*2.0
+	for j in range(MASK_SIZE):
+		var z:=MASK_ORIGIN.y+j*2.0
+		var beyond:=maxf(north-z,z-south)
+		if beyond<=0.0: continue
+		var blend:=smoothstep(0.0,8.0,beyond)
+		var centre:=RiverCourse.main_centre(z)
+		var half:=RiverCourse.main_half_width(z)
+		for i in range(maxi(0,floori((centre-half-8.0-MASK_ORIGIN.x)*0.5)),mini(MASK_SIZE,ceili((centre+half+8.0-MASK_ORIGIN.x)*0.5)+1)):
+			var d:=absf(MASK_ORIGIN.x+i*2.0-centre)-half
+			var k:=j*MASK_SIZE+i
+			mask_values[k]=lerpf(mask_values[k],_bank_profile(d),blend)
+
+## Filtered water fraction at distance d (metres) outside a straight tile river's edge.
+static func _bank_profile(d: float) -> float:
+	if d <= -4.0: return 1.0
+	if d <= -2.0: return lerpf(1.0,0.95,(d+4.0)*0.5)
+	if d <= 0.0: return lerpf(0.95,0.5,(d+2.0)*0.5)
+	if d <= 2.0: return lerpf(0.5,0.05,d*0.5)
+	if d <= 4.0: return lerpf(0.05,0.0,(d-2.0)*0.5)
+	return 0.0
 
 func build(model) -> void:
 	terrain_heights=model.terrain_heights.duplicate()
 	_build_channel(model)
-	mask = Image.create(101,101,false,Image.FORMAT_RF)
-	for z in range(101):
-		for x in range(101):
-			var wet := 0.0
-			for dz in [-1,0]:
-				for dx in [-1,0]:
-					if model.water_tiles.has(Vector2i(clampi(x+dx,0,99),clampi(z+dz,0,99))): wet += 0.25
-			mask.set_pixel(x,z,Color(wet,0,0))
-	# A compact binomial filter removes tile-step corners without changing the nav mask.
-	var original: Image = mask.duplicate()
-	for z in range(101):
-		for x in range(101):
-			var value := original.get_pixel(x,z).r * 0.6
-			for offset in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
-				value += original.get_pixel(clampi(x+offset.x,0,100),clampi(z+offset.y,0,100)).r*0.1
-			mask.set_pixel(x,z,Color(value,0,0))
-	for endpoint in range(2):
-		var weighted := 0.0
-		var total := 0.0
-		for x in range(101):
-			var wet := mask.get_pixel(x,endpoint*100).r
-			weighted += x*2.0*wet
-			total += wet
-		river_mouths[endpoint] = weighted/maxf(total,0.001)
+	_collect_visual_water(model)
+	_build_mask()
 	var ground := MeshInstance3D.new()
 	ground.name = "Ground"
 	# Keep the dense ground out of shadow passes; a coarse hill-only caster below
@@ -278,21 +340,123 @@ func build(model) -> void:
 	backdrop.mesh = hills.commit()
 	backdrop.material_override = ground_material
 	add_child(backdrop)
-	var water_mesh := PlaneMesh.new()
-	water_mesh.size = Vector2(200,520)
+	_build_water(model)
+	for material in [ground_material]: _bind_field(material)
+	_details(model)
+
+## Stand-in water state: gameplay levels, beds from the terrain, currents along the channel.
+func _build_water(_model) -> void:
+	water_field=WaterField.new()
+	for tile in visual_water:
+		var cell:Vector2i=WaterField.tile_cell(tile)
+		if not water_field.valid(cell): continue
+		var c:=WaterField.cell_centre(cell)
+		var level:float=visual_water[tile]
+		var current:=_stand_in_current(c)
+		water_field.set_water(cell,level,level-surface_height(c.x,c.y),Vector2(current.x,current.y),current.z)
+	water_field.upload()
 	var water := MeshInstance3D.new()
 	water.name = "Water"
-	water.mesh = water_mesh
-	water.position = Vector3(100,-0.12,100)
+	water.mesh = _water_mesh()
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	water_material = ShaderMaterial.new()
 	water_material.shader = preload("res://shaders/river.gdshader")
 	water_material.set_shader_parameter("shore_mask",ImageTexture.create_from_image(mask))
 	water_material.set_shader_parameter("riverbed_color",material_textures.soil_color)
 	water_material.set_shader_parameter("channel_centre",channel_texture)
+	_bind_field(water_material)
 	water.material_override = water_material
 	add_child(water)
-	_details(model)
+
+## Current (m/s) and riffle chop for the stand-in, matching the base of the local
+## current field (river_details.gd): down the channel, faster in its core, slower over
+## pools and broken over riffles; a slow drift on the pond.
+func _stand_in_current(c: Vector2) -> Vector3:
+	if c.x >= 100.0:
+		var drift := Vector2(0.25,1.0).normalized()*0.10*STAND_IN_METRES_PER_UNIT
+		return Vector3(drift.x,drift.y,0.0)
+	var ahead := RiverCourse.main_centre(c.y+2.0) if _channel_at(c.y).z <= 0.0 else _channel_at(c.y+2.0).x
+	var behind := RiverCourse.main_centre(c.y-2.0) if _channel_at(c.y).z <= 0.0 else _channel_at(c.y-2.0).x
+	var direction := Vector2((ahead-behind)/4.0,1.0).normalized()
+	var wet := _raw_wetness(c.x,c.y)
+	var deeper := channel_depth_offset(c.x,c.y,wet)
+	var speed := clampf(lerpf(0.35,0.9,smoothstep(0.5,0.95,wet))*(1.0-deeper*0.28),0.05,1.0)
+	var velocity := direction*speed*STAND_IN_METRES_PER_UNIT
+	return Vector3(velocity.x,velocity.y,clampf(-deeper*0.8,0.0,0.22))
+
+## Water surface height for things placed in or beside the water.
+func water_level_at(x: float, z: float) -> float:
+	return water_field.level_near(Vector2(x,z)) if water_field!=null else WaterField.FLAT_LEVEL
+
+func _bind_field(material: ShaderMaterial) -> void:
+	material.set_shader_parameter("field_a",water_field.field_a)
+	material.set_shader_parameter("field_b",water_field.field_b)
+	material.set_shader_parameter("field_rect",WaterField.uv_transform())
+	material.set_shader_parameter("field_bound",true)
+
+## Water surface mesh: 1 m quads over wet cells and a two-cell margin. Vertices sit at the
+## field's level and the shader re-reads it, so level changes need no rebuild.
+func _water_mesh() -> ArrayMesh:
+	var levels:PackedFloat32Array=water_field.dilated
+	var size:Vector2i=WaterField.SIZE
+	var vertices:=PackedVector3Array()
+	var indices:=PackedInt32Array()
+	var lattice:={}
+	for i in range(levels.size()):
+		if levels[i]<=WaterField.DRY*0.5: continue
+		var x:=i%size.x
+		var y:=i/size.x
+		if x<1 or y<1 or x>=size.x-1 or y>=size.y-1: continue
+		# Every texel the shader's bilinear lookup can touch must hold a level.
+		var covered:=true
+		for dy in range(-1,2):
+			for dx in range(-1,2):
+				if levels[i+dy*size.x+dx]<=WaterField.DRY*0.5: covered=false
+		if not covered: continue
+		# A 3×3 lattice of 1 m points per cell, shared with neighbouring cells.
+		var ids:=PackedInt32Array()
+		for sy in range(3):
+			for sx in range(3):
+				var key:=Vector2i(x*2+sx,y*2+sy)
+				var id:int=lattice.get(key,-1)
+				if id<0:
+					id=vertices.size()
+					lattice[key]=id
+					var pw:=WaterField.ORIGIN+Vector2(key)
+					vertices.append(Vector3(pw.x,_level_between(levels,pw),pw.y))
+				ids.append(id)
+		for sy in range(2):
+			for sx in range(2):
+				var a:=ids[sy*3+sx]
+				indices.append_array([a,ids[sy*3+sx+1],ids[sy*3+sx+4],a,ids[sy*3+sx+4],ids[sy*3+sx+3]])
+	var normals:=PackedVector3Array()
+	normals.resize(vertices.size())
+	normals.fill(Vector3.UP)
+	var arrays:=[]
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX]=vertices
+	arrays[Mesh.ARRAY_NORMAL]=normals
+	arrays[Mesh.ARRAY_INDEX]=indices
+	var mesh:=ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return mesh
+
+## Bilinear level between cell centres, ignoring cells without water.
+func _level_between(levels: PackedFloat32Array, pw: Vector2) -> float:
+	var p:=(pw-WaterField.ORIGIN)/WaterField.CELL-Vector2(0.5,0.5)
+	var base:=Vector2i(floori(p.x),floori(p.y))
+	var f:=p-Vector2(base)
+	var total:=0.0
+	var weight:=0.0
+	for offset in [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.ONE]:
+		var cell:Vector2i=base+offset
+		if cell.x<0 or cell.y<0 or cell.x>=WaterField.SIZE.x or cell.y>=WaterField.SIZE.y: continue
+		var level:float=levels[cell.y*WaterField.SIZE.x+cell.x]
+		if level<=WaterField.DRY*0.5: continue
+		var w:=(f.x if offset.x==1 else 1.0-f.x)*(f.y if offset.y==1 else 1.0-f.y)
+		total+=level*w
+		weight+=w
+	return total/weight if weight>0.0001 else WaterField.FLAT_LEVEL
 
 func _build_hill_shadows() -> void:
 	var cells: Dictionary={}
@@ -331,12 +495,14 @@ func _details(model) -> void:
 	for i in range(16000):
 		var x := rng.randf_range(1,199)
 		var z := rng.randf_range(1,199)
+		# Many small stones, a few cobbles, skewed toward small. Drawn before filtering so
+		# a moved shoreline does not reshuffle the outcrops that continue this stream.
+		var size := 0.04+0.30*pow((rng.randf_range(0.06,0.25)-0.06)/0.19,2.4)
+		var yaw := rng.randf()*TAU
 		var wet := wetness(x,z)
 		if wet<0.08 or wet>0.68 or _building_at(model,Vector2i(x/2,z/2)): continue
 		if x<75 and (wet<0.32 or i%4!=0): continue
-		# Many small stones, a few cobbles: same draw as before, skewed toward small.
-		var size := 0.04+0.30*pow((rng.randf_range(0.06,0.25)-0.06)/0.19,2.4)
-		positions.append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(size,size*0.48,size*0.8)),Vector3(x,surface_height(x,z)+size*0.22,z)))
+		positions.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(size,size*0.48,size*0.8)),Vector3(x,surface_height(x,z)+size*0.22,z)))
 	# Waterline clusters from their own random stream, so the outcrop layout below
 	# (which continues the shared stream) is unchanged.
 	var shore_rng := RandomNumberGenerator.new()
@@ -344,7 +510,7 @@ func _details(model) -> void:
 	for cluster in range(760):
 		var cz := shore_rng.randf_range(1,199)
 		var side := -1.0 if shore_rng.randf()<0.5 else 1.0
-		var cx := channel_centre[clampi(int(cz*0.5),0,99)]+side*shore_rng.randf_range(2.6,5.2)
+		var cx := channel_centre[clampi(int(cz*0.5)-CHANNEL_FIRST_ROW,0,CHANNEL_ROWS-1)]+side*shore_rng.randf_range(2.6,5.2)
 		for k in range(shore_rng.randi_range(2,7)):
 			var px := cx+shore_rng.randf_range(-0.9,0.9)
 			var pz := cz+shore_rng.randf_range(-1.4,1.4)
@@ -362,12 +528,12 @@ func _details(model) -> void:
 	for i in range(1100):
 		var x:=rng.randf_range(-90,290)
 		var z:=rng.randf_range(-90,290)
+		var radius:=rng.randf_range(0.5,1.8)
+		var basis:=Basis.from_euler(Vector3(rng.randf()*0.4,rng.randf()*TAU,rng.randf()*0.3))
 		if Definitions.on_map(Vector2i(floori(x/2.0),floori(z/2.0))): continue
 		var height:=surface_height(x,z)
 		if height<7 or wetness(x,z)>0.1: continue
 		if ridge_noise.get_noise_2d(x,z)<0.1: continue
-		var radius:=rng.randf_range(0.5,1.8)
-		var basis:=Basis.from_euler(Vector3(rng.randf()*0.4,rng.randf()*TAU,rng.randf()*0.3))
 		positions.append(Transform3D(basis.scaled(Vector3(radius,radius*0.65,radius*1.3)),Vector3(x,height-radius*0.25,z)))
 	var rock_arrays:=stone.surface_get_arrays(0)
 	var dry_colors:=PackedColorArray()
