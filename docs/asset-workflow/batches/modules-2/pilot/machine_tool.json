@@ -1,0 +1,2681 @@
+{
+  "schema": 1,
+  "ladder": "machine_tool",
+  "delivery_gate": "articulated_geometry",
+  "assets": [
+    {
+      "schema": 1,
+      "asset_id": "machine_tool_g1",
+      "authority": "brief is copied without rewriting; prose is not the build spec",
+      "source": {
+        "file": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+        "file_sha256": "bbba56a976a3b4f79978542f09cc7e09c5078fde3679732ee2ccb55a8b231f30",
+        "brief_sha256": "26fd351cd0bc9e10f2dd74cba101b307af512cfb63c28b96b26dd758a51fcb64",
+        "tokens_sha256": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a"
+      },
+      "brief": {
+        "id": "machine_tool_g1",
+        "name": "Machine Tool G1 · Lathe and drill",
+        "family": "forming_a",
+        "ladder": "machine_tool",
+        "grade": 1,
+        "tech_level": 2,
+        "industry": "manufacturing",
+        "kind": "module",
+        "role": "The settlement's first module that cuts metal to a size rather than beating it to a shape. Stock and rough forgings arrive west, are turned, faced, bored, screw-cut and drilled, and leave east; swarf goes out south as waste metal. Makes Moving Parts, Tool, Fastener and finished Iron and Steel Parts, and is the module that puts a thread on anything. Stands in the open on its own pad with belt guards and no cover of any kind.",
+        "real_world": "A line-shaft machine shop of about 1860: a gap-bed screw-cutting engine lathe with a leadscrew and change wheels, and a pillar drilling machine, both belted from one overhead shaft. References: Joseph Whitworth and Co., Manchester, gap-bed screw-cutting lathes (1850s) and the Whitworth thread standard; William Sellers and Co., Philadelphia, pillar drilling machines (1870s); Holtzapffel, Turning and Mechanical Manipulation vol. 2 (1846), on the slide rest and screw cutting.",
+        "efficiency_story": "Before this module a round hole is reamed by hand and a thread is chased by eye, so two parts that should be the same never are, and nothing can be replaced without being fitted. A slide rest carries the tool on a machined way and a leadscrew moves it a known amount per turn, so the size comes from the machine and the cut goes on while the operator only watches. One shaft drives both machines, so a single prime mover keeps a lathe and a drill in work - and interchangeable parts, which every Assembly rung above G1 assumes, start here.",
+        "footprint": [
+          5,
+          3
+        ],
+        "height_max": 4.0,
+        "ports": [
+          {
+            "id": "stock_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "steel",
+              "iron",
+              "iron_parts",
+              "steel_parts",
+              "frame"
+            ]
+          },
+          {
+            "id": "mechanical_in",
+            "offset": [
+              2,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "mechanical",
+            "height": 1.05,
+            "carries": [
+              "mechanical_power"
+            ]
+          },
+          {
+            "id": "coolant_in",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "kind": "in",
+            "transport_class": "liquid",
+            "height": 0.65,
+            "carries": [
+              "water",
+              "lubricant",
+              "solvent"
+            ]
+          },
+          {
+            "id": "product_out",
+            "offset": [
+              4,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "moving_parts",
+              "tool",
+              "fastener",
+              "steel_parts",
+              "iron_parts"
+            ]
+          },
+          {
+            "id": "swarf_out",
+            "offset": [
+              3,
+              2
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "bulk",
+            "height": 0.8,
+            "carries": [
+              "waste_metal",
+              "scrap"
+            ]
+          }
+        ],
+        "hero": "The gap-bed engine lathe lying along the work line: a 3.4 m cast bed on two low brick plinths with its bed top at 0.85 m and its centres at 1.125 m, 0.55 m swing over the bed and 0.9 m in the gap, headstock with a four-step cone pulley and backgear, leadscrew and change wheels at the west end, saddle, apron and tailstock. Set just south of centre with the spindle axis east-west, broadside to the south-west camera so the whole bed and the belt down from the shaft read in one look.",
+        "tall_element": "The line-shaft post and its guard hood: a 0.20 m cast post 3.4 m tall at the north-west carrying the shaft and its widest pulley, the sheet-iron hood over that pulley topping out at 3.90 m.",
+        "components": [
+          {
+            "name": "Pad, machine plinths and swarf channel",
+            "function": "carries the machines on something stiff enough to hold a cut, and gathers swarf where it falls",
+            "form": "concrete raft 9.6 x 5.6 x 0.30 m with a 0.15 m brick plinth under the lathe bed, which puts the centre of the 0.55 m swing at 1.125 m where an engine lathe's centres belong, and a 0.40 m plinth under the drill column, and a 0.35 m wide swarf channel under a cast grating running south-east between them",
+            "materials": [
+              "concrete",
+              "brick",
+              "iron"
+            ],
+            "place": "whole footprint less a 0.20 m margin; lathe plinth at z +0.6 m, drill plinth at x +1.4 m, channel to the south edge",
+            "connects_to": [
+              "Swarf tray, hopper and chute"
+            ]
+          },
+          {
+            "name": "Line shaft, posts and belt drive",
+            "function": "brings shaft power up from the north port and hands it to both machines by belt; the only prime mover on the pad",
+            "form": "half coupling at the north port at 1.05 m into a cast bevel box, a 0.09 m vertical shaft in a pedestal to a second bevel at 3.20 m, a 6.0 m line shaft in drop hangers on two 0.20 m cast posts with brass oil cups, three pulleys including a fast-and-loose pair with a striking fork and handle at 1.30 m, and two 0.15 m leather belts down to the lathe cone pulley and the drill",
+            "materials": [
+              "iron",
+              "Leather",
+              "brass"
+            ],
+            "place": "north edge tile [2,0] up to the shaft at 3.20 m running east between posts at x -3.4 m and x +2.6 m",
+            "connects_to": [
+              "mechanical_in",
+              "Gap-bed engine lathe",
+              "Pillar drill and marking-off table"
+            ]
+          },
+          {
+            "name": "Gap-bed engine lathe",
+            "function": "the hero; turns, faces, bores and screw-cuts everything round the settlement makes",
+            "form": "cast bed 3.4 x 0.55 m with V and flat ways, a gap 0.45 m deep at the headstock, headstock with a four-step cone pulley and backgear, a 0.35 m faceplate and a three-jaw chuck, leadscrew with change wheels under a hinged cover, saddle with cross slide and compound rest, hand wheels at 1.05 and 1.20 m, tailstock with a 0.05 m barrel, a brass index plate on the headstock and brass oil cups on both spindle bearings",
+            "materials": [
+              "iron",
+              "MachinePaint",
+              "brass"
+            ],
+            "place": "south of centre at z +0.6 m, bed top at 0.85 m, spindle axis at 1.125 m running east-west with the headstock west",
+            "connects_to": [
+              "Line shaft, posts and belt drive",
+              "Suds tank, pump and swan necks",
+              "Roller tables and stillage"
+            ]
+          },
+          {
+            "name": "Pillar drill and marking-off table",
+            "function": "drills and reams to a marked centre, and gives the flat reference the shop measures from",
+            "form": "a 0.22 m cast column 2.6 m tall with a bevel head and a 0.32 m cone pulley, hand-lever and screw feed, a swivelling 0.5 m table with T-slots and a machine vice; beside it a marking-off table 1.6 x 1.0 m of planed cast iron at 0.90 m with vee blocks, a scribing block and an angle plate",
+            "materials": [
+              "iron",
+              "MachinePaint"
+            ],
+            "place": "north-east of centre at x +1.4 m, z -0.4 m; table against the east third of the north edge",
+            "connects_to": [
+              "Line shaft, posts and belt drive",
+              "Roller tables and stillage"
+            ]
+          },
+          {
+            "name": "Belt guards and pulley hoods",
+            "function": "keeps hands and sleeves out of the belts and the shaft nips - the module's own guarding, in place of any cover over it - and carries the paint",
+            "form": "sheet-iron hoods 0.9 x 0.5 m over the three shaft pulleys, two half-round belt guards 2.4 m long following the belt runs down to each machine, and a knee-high rail round the drill belt, all on light iron brackets",
+            "materials": [
+              "blue",
+              "iron"
+            ],
+            "place": "hoods at 3.20-3.90 m on the line shaft, belt guards running down the north face of each machine to 1.6 m",
+            "connects_to": [
+              "Line shaft, posts and belt drive"
+            ]
+          },
+          {
+            "name": "Suds tank, pump and swan necks",
+            "function": "keeps the tool cool and washes the chip out of the cut; the reason the module takes a liquid port",
+            "form": "riveted iron tank 1.2 x 0.6 x 0.6 m holding soluble oil and water with a strainer basket, a hand-primed lift pump with a brass cock, and two swan-neck pipes 0.9 m long with hand valves over the lathe tool post and the drill spindle, draining back through the trays",
+            "materials": [
+              "iron",
+              "Water",
+              "brass"
+            ],
+            "place": "tank under the lathe bed at z +1.2 m, rim at 0.60 m; feed from the south edge tile [1,2] at 0.65 m through a flanged pair and the strainer",
+            "connects_to": [
+              "coolant_in",
+              "Gap-bed engine lathe",
+              "Pillar drill and marking-off table"
+            ]
+          },
+          {
+            "name": "Swarf tray, hopper and chute",
+            "function": "collects turnings and drillings and sends them out as waste metal",
+            "form": "sheet-iron trays under the lathe bed and the drill table falling into a 1.0 x 0.8 m hopper with a 0.30 m outlet, then a covered chute 0.50 m wide at 35 degrees to the south port mouth at 0.80 m with a hand slide gate",
+            "materials": [
+              "iron"
+            ],
+            "place": "from under both machines south-east along the channel to the south edge tile [3,2]",
+            "connects_to": [
+              "Pad, machine plinths and swarf channel",
+              "swarf_out"
+            ]
+          },
+          {
+            "name": "Roller tables and stillage",
+            "function": "brings stock off the west conveyor to the machines and carries finished work to the east conveyor",
+            "form": "two gravity roller tables of 0.10 m iron rollers on trestles at 0.80 m - the in table 2.4 x 0.80 m with a stop bar, the out table 2.0 x 0.80 m - and a timber stillage 1.2 x 0.8 m with part trays beside the out table",
+            "materials": [
+              "iron",
+              "wood"
+            ],
+            "place": "in table from the west edge tile [0,1] east 2.4 m; out table from x +2.4 m to the east edge tile [4,1]",
+            "connects_to": [
+              "stock_in",
+              "Gap-bed engine lathe",
+              "Pillar drill and marking-off table",
+              "product_out"
+            ]
+          },
+          {
+            "name": "Tool rack, chuck stand and grindstone",
+            "function": "holds the cutting tools, chucks and gauges the two machines swap all day, and puts an edge back on them",
+            "form": "an iron rack 1.8 x 0.4 x 1.6 m of turning tools, drills and taps with a timber shelf of gauges and a chuck stand below, and a treadle grindstone 0.5 m across in a wet trough",
+            "materials": [
+              "iron",
+              "wood"
+            ],
+            "place": "south-west beside the lathe headstock, rack against the south edge at x -2.4 m, grindstone at its east end"
+          }
+        ],
+        "circuits": [
+          "stock_in (west [0,1], 0.80 m palletized roller end) -> in roller table -> Gap-bed engine lathe and Pillar drill -> out roller table and stillage -> product_out (east [4,1], 0.80 m). West to east across the pad, so a Press product_out (east, 0.80 m) docks straight onto stock_in and an Assembly parts_in (west, 0.80 m) takes the product_out.",
+          "mechanical_in (north [2,0], 1.05 m half coupling) -> bevel box -> vertical shaft -> line shaft at 3.20 m -> fast-and-loose pulleys -> two leather belts -> the lathe cone pulley and the drill head. A Shaft: Tee north of the pad delivers on its shaft_south (1.05 m).",
+          "coolant_in (south [1,2], 0.65 m flange pair) -> strainer -> Suds tank -> hand pump -> swan necks over the lathe tool post and the drill spindle -> trays -> back to the tank. Docks a Coolant Valve coolant_out (north [1,0], 0.65 m) placed south of the pad.",
+          "Turnings and drillings -> Swarf tray and hopper -> slide gate -> swarf_out (south [3,2], 0.80 m bulk chute mouth)."
+        ],
+        "paint": {
+          "painted": "the three sheet-iron pulley hoods on the line shaft at 3.20-3.90 m and the two belt guards below them - the highest ironwork on the pad and about 8 % of what the cameras see, inside the TL2 ceiling of 10 %",
+          "plain": "pad, plinths, lathe bed and headstock, drill column, marking-off table, tanks, trays, chutes, racks and the line-shaft posts stay concrete, brick and plain machine iron"
+        },
+        "accents": [
+          "brass: the index plate on the lathe headstock and the oil cups on both spindle bearings, where the operator's hand goes",
+          "brass: the oil cups on the line-shaft drop hangers and the cock on the suds pump"
+        ],
+        "moving_groups": [
+          {
+            "name": "LineShaft",
+            "pivot": "shaft axis at 3.20 m running east-west",
+            "motion": "turns continuously whenever the module has drive, with the belts running whether or not a machine is cutting"
+          },
+          {
+            "name": "LatheSpindle",
+            "pivot": "headstock spindle axis at 1.125 m, running east-west",
+            "motion": "turns the chuck or faceplate; the cone pulley steps set the speed"
+          },
+          {
+            "name": "LatheSaddle",
+            "pivot": "slides east-west along the bed ways at 0.85 m",
+            "motion": "creeps 1.2 m along the bed under the leadscrew during a cut, then is wound back by hand"
+          },
+          {
+            "name": "DrillSpindle",
+            "pivot": "drill spindle axis at 1.6 m, vertical",
+            "motion": "turns and feeds down 0.20 m on the hand lever, then springs back"
+          }
+        ],
+        "state_cues": {
+          "idle": "shaft and belts still, chuck stopped with a part in its jaws, suds dripping and the trays wet, tools laid on the marking-off table",
+          "running": "shaft and both belts running, chuck spinning, saddle creeping east with a curl of swarf coming off the tool, suds running from the swan neck and washing chip into the tray, drill feeding and springing back",
+          "blocked": "belts thrown onto the loose pulleys while the shaft still turns, machines stopped mid-part, the out table and stillage full, slide gate shut over a heaped swarf chute"
+        },
+        "differs_from_previous": [],
+        "capital_components": [
+          "frame",
+          "moving_parts",
+          "tool",
+          "iron_parts"
+        ],
+        "open_questions": [
+          "coolant_in is on the contract from G1 so that all four rungs drop in. A TL2 shop could equally hand-fill its suds tank; keeping the port means the player must run a liquid line to a lathe, which may read as fussy for the first machine shop. Keep it, or start the port at G2 and accept a contract change there?",
+          "swarf_out carries waste_metal, the same good as the Press's scale and flash. Clean steel turnings are the best scrap a Furnace can get; if the owner wants that distinction, this port and the Press's should carry different goods."
+        ]
+      },
+      "derived_endpoints": [
+        {
+          "id": "stock_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "steel",
+            "iron",
+            "iron_parts",
+            "steel_parts",
+            "frame"
+          ]
+        },
+        {
+          "id": "mechanical_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "lubricant",
+            "solvent"
+          ]
+        },
+        {
+          "id": "product_out",
+          "offset": [
+            4,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "moving_parts",
+            "tool",
+            "fastener",
+            "steel_parts",
+            "iron_parts"
+          ]
+        },
+        {
+          "id": "swarf_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "context": {
+        "tile_m": 2.0,
+        "materials": {
+          "blue": {
+            "token": "Shared_BlueShell",
+            "tech_levels": [
+              2,
+              5
+            ],
+            "class": "paint"
+          },
+          "Leather": {
+            "token": "Local_Leather",
+            "tech_levels": [
+              1,
+              3
+            ],
+            "class": "accent.leather_belt"
+          },
+          "iron": {
+            "token": "Shared_Iron",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.iron"
+          },
+          "MachinePaint": {
+            "token": "Local_MachinePaint",
+            "tech_levels": [
+              2,
+              5
+            ],
+            "class": "base.iron"
+          },
+          "Water": {
+            "token": "Local_Water",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.water"
+          },
+          "brick": {
+            "token": "Shared_Brick",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.masonry"
+          },
+          "concrete": {
+            "token": "Shared_Concrete",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.masonry"
+          },
+          "brass": {
+            "token": "Accent_Brass",
+            "tech_levels": [
+              2,
+              3
+            ],
+            "class": "accent.brass"
+          },
+          "wood": {
+            "token": "Shared_Timber",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.timber"
+          }
+        },
+        "tech_level": {
+          "era": "early industrial, 1800-1880",
+          "required_accents": [
+            "brass"
+          ],
+          "paint_share": [
+            0.0,
+            0.1
+          ],
+          "accent_share": [
+            0.0,
+            0.05
+          ]
+        },
+        "industry": {
+          "paint_color": "#b8611b",
+          "hue": "orange (trial; burgundy before)"
+        },
+        "port_classes": {
+          "palletized": {
+            "heights_m": [
+              0.8
+            ],
+            "fitting": "roller_end",
+            "direction_cue": "painted_roller_out_stop_bar_in"
+          },
+          "mechanical": {
+            "heights_m": [
+              1.05,
+              2.4
+            ],
+            "fitting": "half_coupling",
+            "direction_cue": "none_two_way"
+          },
+          "liquid": {
+            "heights_m": [
+              0.65,
+              1.05
+            ],
+            "fitting": "flange_pair",
+            "direction_cue": "spigot_socket"
+          },
+          "bulk": {
+            "heights_m": [
+              0.8,
+              1.3
+            ],
+            "fitting": "chute_mouth",
+            "direction_cue": "lip_out_hopper_in"
+          }
+        },
+        "port_areas": {},
+        "goods": {
+          "waste_metal": "Waste Metal",
+          "iron": "Iron",
+          "scrap": "Scrap",
+          "moving_parts": "Moving Parts",
+          "water": "Water",
+          "solvent": "Solvent",
+          "frame": "Frame",
+          "tool": "Tool",
+          "fastener": "Fastener",
+          "steel_parts": "Steel Parts",
+          "lubricant": "Lubricant",
+          "steel": "Steel",
+          "mechanical_power": "Mechanical Power",
+          "iron_parts": "Iron Parts"
+        },
+        "ladder": {
+          "name": "Machine tools",
+          "industry": "manufacturing",
+          "contract": {
+            "footprint": [
+              5,
+              3
+            ],
+            "ports": [
+              {
+                "id": "stock_in",
+                "offset": [
+                  0,
+                  1
+                ],
+                "direction": "west",
+                "kind": "in",
+                "transport_class": "palletized",
+                "height": 0.8,
+                "carries": [
+                  "steel",
+                  "iron",
+                  "iron_parts",
+                  "steel_parts",
+                  "frame"
+                ]
+              },
+              {
+                "id": "mechanical_in",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "kind": "in",
+                "transport_class": "mechanical",
+                "height": 1.05,
+                "carries": [
+                  "mechanical_power"
+                ]
+              },
+              {
+                "id": "coolant_in",
+                "offset": [
+                  1,
+                  2
+                ],
+                "direction": "south",
+                "kind": "in",
+                "transport_class": "liquid",
+                "height": 0.65,
+                "carries": [
+                  "water",
+                  "lubricant",
+                  "solvent"
+                ]
+              },
+              {
+                "id": "product_out",
+                "offset": [
+                  4,
+                  1
+                ],
+                "direction": "east",
+                "kind": "out",
+                "transport_class": "palletized",
+                "height": 0.8,
+                "carries": [
+                  "moving_parts",
+                  "tool",
+                  "fastener",
+                  "steel_parts",
+                  "iron_parts"
+                ]
+              },
+              {
+                "id": "swarf_out",
+                "offset": [
+                  3,
+                  2
+                ],
+                "direction": "south",
+                "kind": "out",
+                "transport_class": "bulk",
+                "height": 0.8,
+                "carries": [
+                  "waste_metal",
+                  "scrap"
+                ]
+              }
+            ]
+          },
+          "rungs": [
+            {
+              "grade": 1,
+              "building": "machine_tool_g1",
+              "tech_level": 2,
+              "type_name": "Lathe and drill"
+            },
+            {
+              "grade": 2,
+              "building": "machine_tool_g2",
+              "tech_level": 3,
+              "type_name": "Milling machine"
+            },
+            {
+              "grade": 3,
+              "building": "machine_tool_g3",
+              "tech_level": 4,
+              "type_name": "Precision grinder"
+            },
+            {
+              "grade": 4,
+              "building": "machine_tool_g4",
+              "tech_level": 5,
+              "type_name": "CNC and EDM cell"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "asset_id": "machine_tool_g2",
+      "authority": "brief is copied without rewriting; prose is not the build spec",
+      "source": {
+        "file": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+        "file_sha256": "bbba56a976a3b4f79978542f09cc7e09c5078fde3679732ee2ccb55a8b231f30",
+        "brief_sha256": "019eefa627d1322aca5b463a11c1948b6a0d77352a30e34d840aa1ecaad7e6c1",
+        "tokens_sha256": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a"
+      },
+      "brief": {
+        "id": "machine_tool_g2",
+        "name": "Machine Tool G2 · Milling machine",
+        "family": "forming_a",
+        "ladder": "machine_tool",
+        "grade": 2,
+        "tech_level": 3,
+        "industry": "manufacturing",
+        "kind": "module",
+        "role": "Adds flat, slotted and toothed work to the ladder on the same pad and the same contract. Stock and forgings arrive west, are milled, slotted, shaped and divided, and leave east; swarf goes out south. Makes the same goods as G1 - Moving Parts, Tool, Fastener, Iron and Steel Parts - but can now cut gears, keyways, splines and flat faces to a size, which is what the Assembly and Generator ladders need above their first rungs.",
+        "real_world": "A knee-and-column horizontal milling machine of the Brown and Sharpe and Cincinnati pattern, 1900-1930, still belted from the shop line shaft: column, knee, saddle and table, an overarm with arbor supports, a universal dividing head, with a crank shaper beside it for flat work. References: Brown and Sharpe universal milling machines, Providence, Rhode Island; Cincinnati Milling Machine Company plain and universal mills; Colvin and Stanley, American Machinists' Handbook (1908), on milling practice, cutter speeds and dividing.",
+        "efficiency_story": "A lathe only makes what is round, and a shaper cuts on one stroke in two with a single point. A milling cutter keeps several teeth in the cut at once and each tooth cools on the way round, so a flat, a slot or a gear tooth comes off in one pass at many times the shaper's rate and the cutter lasts longer doing it. The dividing head indexes the work by exact fractions of a turn, so a gear blank becomes a gear without marking out - the first point in the ladder where toothed Moving Parts can be made at rate instead of one at a time.",
+        "footprint": [
+          5,
+          3
+        ],
+        "height_max": 4.5,
+        "ports": [
+          {
+            "id": "stock_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "steel",
+              "iron",
+              "iron_parts",
+              "steel_parts",
+              "frame"
+            ]
+          },
+          {
+            "id": "mechanical_in",
+            "offset": [
+              2,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "mechanical",
+            "height": 1.05,
+            "carries": [
+              "mechanical_power"
+            ]
+          },
+          {
+            "id": "coolant_in",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "kind": "in",
+            "transport_class": "liquid",
+            "height": 0.65,
+            "carries": [
+              "water",
+              "lubricant",
+              "solvent"
+            ]
+          },
+          {
+            "id": "product_out",
+            "offset": [
+              4,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "moving_parts",
+              "tool",
+              "fastener",
+              "steel_parts",
+              "iron_parts"
+            ]
+          },
+          {
+            "id": "swarf_out",
+            "offset": [
+              3,
+              2
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "bulk",
+            "height": 0.8,
+            "carries": [
+              "waste_metal",
+              "scrap"
+            ]
+          }
+        ],
+        "hero": "The horizontal milling machine at the centre of the pad: a 2.2 m cast column with a knee, saddle and a 1.30 x 0.28 m table, an overarm carrying two arbor supports on a 0.10 m arbor with a 0.20 m slab cutter, the dividing head and its tailstock bolted to the table. Column broadside to the south-west camera with the table travel running east-west along the work line.",
+        "tall_element": "The pillar jib crane at the north-east: a 0.20 m cast post 4.1 m tall with a 2.2 m slewing arm and a chain block, arm collar topping out at 4.40 m - what lifts arbors, vices and the dividing head onto the table.",
+        "components": [
+          {
+            "name": "Pad, machine plinths and swarf channel",
+            "function": "carries the machines on something stiff enough to hold a cut, and gathers swarf where it falls",
+            "form": "concrete raft 9.6 x 5.6 x 0.30 m with two 0.40 m plinths under the mill column and the shaper, a grouted base for the jib post, and a 0.35 m swarf channel under a cast grating running south-east",
+            "materials": [
+              "concrete",
+              "brick",
+              "iron"
+            ],
+            "place": "whole footprint less a 0.20 m margin; mill plinth at x -0.4 m, shaper plinth at x +1.8 m, channel to the south edge",
+            "connects_to": [
+              "Swarf tray, hopper and chute"
+            ]
+          },
+          {
+            "name": "Line shaft, countershafts and belt drive",
+            "function": "brings shaft power up from the north port and hands it to the mill and the shaper through their countershafts",
+            "form": "half coupling at the north port at 1.05 m into a cast bevel box, a 0.09 m vertical shaft to a bevel at 3.20 m, a 6.0 m line shaft in drop hangers on two 0.20 m cast posts, a countershaft with a fast-and-loose pair and a striking fork at 1.30 m over each machine, and two 0.15 m leather belts down to the mill cone pulley and the shaper",
+            "materials": [
+              "iron",
+              "Leather"
+            ],
+            "place": "north edge tile [2,0] up to the shaft at 3.20 m running east between posts at x -3.4 m and x +2.6 m; countershafts at 2.60 m",
+            "connects_to": [
+              "mechanical_in",
+              "Horizontal milling machine",
+              "Crank shaper and vice bench"
+            ]
+          },
+          {
+            "name": "Horizontal milling machine",
+            "function": "the hero; mills flats, slots, keyways and gear teeth with a many-toothed cutter on an arbor",
+            "form": "cast column 2.2 m tall and 0.9 x 0.8 m with a stepped cone pulley and backgear, knee and saddle on dovetail ways, table 1.30 x 0.28 m with T-slots and 0.9 m of travel, an overarm 1.1 m long with two arbor supports, a 0.10 m arbor with a 0.20 m slab cutter and spacing collars, a universal dividing head 0.35 m with its change gears and tailstock, hand wheels with micrometer dials at 1.00 and 1.25 m",
+            "materials": [
+              "iron",
+              "MachinePaint"
+            ],
+            "place": "centre of the pad at x -0.4 m on the work line, column 0.40-2.60 m, table top at 1.05 m, arbor axis east-west",
+            "connects_to": [
+              "Line shaft, countershafts and belt drive",
+              "Coolant tank, pump and flood nozzles",
+              "Roller tables and stillage"
+            ]
+          },
+          {
+            "name": "Crank shaper and vice bench",
+            "function": "takes the long flat cuts and the keyseats that do not pay for a cutter, and gives the fitter a bench and vices",
+            "form": "a crank shaper with a 0.45 m stroke: 1.6 x 0.9 m box body, a rocker arm in the column, a ram with a clapper box and tool head, a 0.45 m cross-slide table with a machine vice; beside it a cast bench 2.0 x 0.7 m at 0.90 m with two parallel vices and a scribing plate",
+            "materials": [
+              "iron",
+              "MachinePaint"
+            ],
+            "place": "east of the mill at x +1.8 m, z +0.4 m, ram axis east-west at 1.25 m; bench against the south edge at x +0.6 m",
+            "connects_to": [
+              "Line shaft, countershafts and belt drive",
+              "Roller tables and stillage"
+            ]
+          },
+          {
+            "name": "Belt guards, pulley hoods and cutter guard",
+            "function": "guards the belts, the shaft nips and the cutter on a machine that stands in the open, and carries the paint",
+            "form": "sheet-steel hoods 0.9 x 0.5 m over the shaft and countershaft pulleys, half-round belt guards 2.4 m long down each belt run, and a hinged cutter guard 0.5 x 0.4 m over the arbor, all on light steel brackets",
+            "materials": [
+              "blue",
+              "iron"
+            ],
+            "place": "hoods at 2.60-3.90 m on the shaft and countershafts, belt guards down the north face of each machine to 1.6 m, cutter guard at 1.45 m on the overarm",
+            "connects_to": [
+              "Line shaft, countershafts and belt drive",
+              "Horizontal milling machine"
+            ]
+          },
+          {
+            "name": "Coolant tank, pump and flood nozzles",
+            "function": "floods the cutter, which is what lets a milling cut run fast enough to be worth it; the pad's first motor",
+            "form": "welded steel tank 1.4 x 0.7 x 0.6 m with a settling baffle and a strainer basket, a 0.25 m motor-driven pump on its lid with a guarded coupling, two 0.025 m flood nozzles on jointed arms over the arbor and the shaper tool, return drains from both trays, and a black cable on cleats from the pump to a cast junction box at 1.30 m on the mill column",
+            "materials": [
+              "iron",
+              "Water",
+              "cable_black"
+            ],
+            "place": "tank behind the mill at z -1.4 m, rim at 0.60 m; feed from the south edge tile [1,2] at 0.65 m through a flanged pair and the strainer",
+            "connects_to": [
+              "coolant_in",
+              "Horizontal milling machine",
+              "Crank shaper and vice bench"
+            ]
+          },
+          {
+            "name": "Swarf tray, hopper and chute",
+            "function": "collects milling chip and shaper swarf and sends both out as waste metal",
+            "form": "sheet-steel trays under the mill knee and the shaper table falling into a 1.0 x 0.8 m hopper with a 0.30 m outlet, then a covered chute 0.50 m wide at 35 degrees to the south port mouth at 0.80 m with a rack-and-pinion slide gate",
+            "materials": [
+              "iron"
+            ],
+            "place": "from under both machines south-east along the channel to the south edge tile [3,2]",
+            "connects_to": [
+              "Pad, machine plinths and swarf channel",
+              "swarf_out"
+            ]
+          },
+          {
+            "name": "Roller tables and stillage",
+            "function": "brings stock off the west conveyor to the machines and carries finished work to the east conveyor",
+            "form": "two gravity roller tables of 0.10 m rollers on trestles at 0.80 m - the in table 2.4 x 0.80 m with a stop bar, the out table 2.0 x 0.80 m - and a steel stillage 1.2 x 0.8 m with part trays beside the out table",
+            "materials": [
+              "iron"
+            ],
+            "place": "in table from the west edge tile [0,1] east 2.4 m; out table from x +2.4 m to the east edge tile [4,1]",
+            "connects_to": [
+              "stock_in",
+              "Horizontal milling machine",
+              "Crank shaper and vice bench",
+              "product_out"
+            ]
+          },
+          {
+            "name": "Cutter grinder, arbor rack and drop lights",
+            "function": "keeps the cutters sharp - a blunt cutter is what stops this module - and lights the work now that there is a supply on the pad",
+            "form": "a small motor-driven cutter grinder 0.9 x 0.6 x 1.4 m with a 0.15 m wheel and a tooth rest, a rack of six arbors and a cabinet of cutters and collets 1.6 x 0.5 x 1.6 m, and two drop lights on swan necks over the mill table and the shaper, cabled on cleats back to the same junction box",
+            "materials": [
+              "iron",
+              "MachinePaint",
+              "cable_black"
+            ],
+            "place": "north-west, grinder and rack against the north edge at x -2.6 m; drop lights at 2.20 m over each machine"
+          },
+          {
+            "name": "Pillar jib crane",
+            "function": "lifts arbors, vices and the dividing head onto the table, which is what makes a set-up change a job for one worker; the tall element",
+            "form": "a 0.20 m cast post 4.1 m tall on a grouted base with two collar bearings, a 2.2 m slewing arm with a stop at 270 degrees, a 0.5 tonne chain block on a trolley and a hand chain to 1.2 m",
+            "materials": [
+              "iron"
+            ],
+            "place": "north-east at x +2.2 m, z -1.6 m, arm sweeping the mill table, the shaper and the in roller table, collar top at 4.40 m"
+          }
+        ],
+        "circuits": [
+          "stock_in (west [0,1], 0.80 m palletized roller end) -> in roller table -> Horizontal milling machine and Crank shaper -> out roller table and stillage -> product_out (east [4,1], 0.80 m). The same straight west-east line and the same five ports as G1, so the rung is a drop-in.",
+          "mechanical_in (north [2,0], 1.05 m half coupling) -> bevel box -> vertical shaft -> line shaft at 3.20 m -> countershafts at 2.60 m -> two leather belts -> the mill cone pulley and the shaper. A Shaft: Tee north of the pad delivers on its shaft_south (1.05 m).",
+          "coolant_in (south [1,2], 0.65 m flange pair) -> strainer -> Coolant tank -> motor pump -> flood nozzles over the arbor and the shaper tool -> trays -> back to the tank. Docks a Coolant Valve coolant_out (north [1,0], 0.65 m) placed south of the pad.",
+          "Milling chip and shaper swarf -> Swarf tray and hopper -> slide gate -> swarf_out (south [3,2], 0.80 m bulk chute mouth)."
+        ],
+        "paint": {
+          "painted": "the pulley hoods on the line shaft and both countershafts, the belt guards under them and the hinged cutter guard - the highest ironwork on the pad and about 16 % of what the cameras see, inside the TL3 ceiling of 25 %",
+          "plain": "pad and plinths, mill column and knee, table and overarm, shaper body and ram, bench, coolant tank, trays, chutes, roller tables, cutter grinder and the jib post stay machine grey and plain steel"
+        },
+        "accents": [
+          "cable_black: the coolant pump cable on cleats to a cast junction box at 1.30 m on the mill column - the TL3 cue, on the only motor that runs all day",
+          "cable_black: two drop light cables from the same box on swan necks over the mill table and the shaper",
+          "cable_black: the cutter grinder's cable run along the north edge to the box"
+        ],
+        "moving_groups": [
+          {
+            "name": "LineShaft",
+            "pivot": "shaft axis at 3.20 m running east-west",
+            "motion": "turns continuously whenever the module has drive; the countershafts turn with it"
+          },
+          {
+            "name": "MillArbor",
+            "pivot": "arbor axis at 1.45 m, running east-west between the column and the overarm supports",
+            "motion": "turns the slab cutter; the cone pulley steps set the speed"
+          },
+          {
+            "name": "MillTable",
+            "pivot": "slides east-west on the saddle at 1.05 m",
+            "motion": "feeds 0.9 m under power during a cut, then is wound back on the hand wheel"
+          },
+          {
+            "name": "ShaperRam",
+            "pivot": "rocker arm pivot in the shaper column at 0.85 m",
+            "motion": "strokes 0.45 m east and back, slow on the cut and fast on the return"
+          },
+          {
+            "name": "JibArm",
+            "pivot": "post collar bearings at 1.0 and 4.2 m",
+            "motion": "slews through 270 degrees when a set-up is changed"
+          }
+        ],
+        "state_cues": {
+          "idle": "shaft and belts still, cutter stopped with a part clamped on the table, coolant tank quiet, drop lights on over an empty machine",
+          "running": "belts running, arbor turning under the raised cutter guard, table feeding east with chip breaking off in front of the cutter, coolant flooding from both nozzles, shaper ram stroking, chip washing down the trays",
+          "blocked": "belts thrown onto the loose pulleys, cutter stopped mid-cut with coolant off, out table and stillage stacked, slide gate shut over a heaped swarf chute"
+        },
+        "differs_from_previous": [
+          "hero changes from a 3.4 m horizontal lathe bed to a 2.2 m vertical cast column with a knee and an overarm: the silhouette turns from a long low machine into an upright one, and the tall element moves from a 3.9 m shaft post to a 4.4 m jib crane",
+          "material era moves from plain machine iron with brass index plates and oil cups (TL2) to machine grey steel with a motor-driven coolant pump, black cable on cleats, a cast junction box and drop lights (TL3)",
+          "accent count goes from two brass items to three cable runs, and the painted guarding rises from about 8 % to about 16 %"
+        ],
+        "capital_components": [
+          "frame",
+          "moving_parts",
+          "tool",
+          "motor",
+          "steel_parts"
+        ],
+        "open_questions": [
+          "The mill stays on the line shaft while the coolant pump and the cutter grinder have their own motors, which is what a 1915 shop looked like. If the owner would rather TL3 mean no shaft at all, mechanical_in leaves one rung earlier and the mill grows a motor and a gearbox on the back of the column - a visibly different machine."
+        ]
+      },
+      "derived_endpoints": [
+        {
+          "id": "stock_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "steel",
+            "iron",
+            "iron_parts",
+            "steel_parts",
+            "frame"
+          ]
+        },
+        {
+          "id": "mechanical_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "lubricant",
+            "solvent"
+          ]
+        },
+        {
+          "id": "product_out",
+          "offset": [
+            4,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "moving_parts",
+            "tool",
+            "fastener",
+            "steel_parts",
+            "iron_parts"
+          ]
+        },
+        {
+          "id": "swarf_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "context": {
+        "tile_m": 2.0,
+        "materials": {
+          "blue": {
+            "token": "Shared_BlueShell",
+            "tech_levels": [
+              2,
+              5
+            ],
+            "class": "paint"
+          },
+          "cable_black": {
+            "token": "Accent_CableBlack",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.cable_black"
+          },
+          "Leather": {
+            "token": "Local_Leather",
+            "tech_levels": [
+              1,
+              3
+            ],
+            "class": "accent.leather_belt"
+          },
+          "iron": {
+            "token": "Shared_Iron",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.iron"
+          },
+          "MachinePaint": {
+            "token": "Local_MachinePaint",
+            "tech_levels": [
+              2,
+              5
+            ],
+            "class": "base.iron"
+          },
+          "Water": {
+            "token": "Local_Water",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.water"
+          },
+          "brick": {
+            "token": "Shared_Brick",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.masonry"
+          },
+          "concrete": {
+            "token": "Shared_Concrete",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.masonry"
+          }
+        },
+        "tech_level": {
+          "era": "electrified industrial, 1880-1940",
+          "required_accents": [
+            "cable_black"
+          ],
+          "paint_share": [
+            0.0,
+            0.25
+          ],
+          "accent_share": [
+            0.02,
+            0.08
+          ]
+        },
+        "industry": {
+          "paint_color": "#b8611b",
+          "hue": "orange (trial; burgundy before)"
+        },
+        "port_classes": {
+          "palletized": {
+            "heights_m": [
+              0.8
+            ],
+            "fitting": "roller_end",
+            "direction_cue": "painted_roller_out_stop_bar_in"
+          },
+          "mechanical": {
+            "heights_m": [
+              1.05,
+              2.4
+            ],
+            "fitting": "half_coupling",
+            "direction_cue": "none_two_way"
+          },
+          "liquid": {
+            "heights_m": [
+              0.65,
+              1.05
+            ],
+            "fitting": "flange_pair",
+            "direction_cue": "spigot_socket"
+          },
+          "bulk": {
+            "heights_m": [
+              0.8,
+              1.3
+            ],
+            "fitting": "chute_mouth",
+            "direction_cue": "lip_out_hopper_in"
+          }
+        },
+        "port_areas": {},
+        "goods": {
+          "waste_metal": "Waste Metal",
+          "iron": "Iron",
+          "scrap": "Scrap",
+          "moving_parts": "Moving Parts",
+          "water": "Water",
+          "solvent": "Solvent",
+          "frame": "Frame",
+          "tool": "Tool",
+          "fastener": "Fastener",
+          "steel_parts": "Steel Parts",
+          "lubricant": "Lubricant",
+          "motor": "Motor",
+          "steel": "Steel",
+          "mechanical_power": "Mechanical Power",
+          "iron_parts": "Iron Parts"
+        },
+        "ladder": {
+          "name": "Machine tools",
+          "industry": "manufacturing",
+          "contract": {
+            "footprint": [
+              5,
+              3
+            ],
+            "ports": [
+              {
+                "id": "stock_in",
+                "offset": [
+                  0,
+                  1
+                ],
+                "direction": "west",
+                "kind": "in",
+                "transport_class": "palletized",
+                "height": 0.8,
+                "carries": [
+                  "steel",
+                  "iron",
+                  "iron_parts",
+                  "steel_parts",
+                  "frame"
+                ]
+              },
+              {
+                "id": "mechanical_in",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "kind": "in",
+                "transport_class": "mechanical",
+                "height": 1.05,
+                "carries": [
+                  "mechanical_power"
+                ]
+              },
+              {
+                "id": "coolant_in",
+                "offset": [
+                  1,
+                  2
+                ],
+                "direction": "south",
+                "kind": "in",
+                "transport_class": "liquid",
+                "height": 0.65,
+                "carries": [
+                  "water",
+                  "lubricant",
+                  "solvent"
+                ]
+              },
+              {
+                "id": "product_out",
+                "offset": [
+                  4,
+                  1
+                ],
+                "direction": "east",
+                "kind": "out",
+                "transport_class": "palletized",
+                "height": 0.8,
+                "carries": [
+                  "moving_parts",
+                  "tool",
+                  "fastener",
+                  "steel_parts",
+                  "iron_parts"
+                ]
+              },
+              {
+                "id": "swarf_out",
+                "offset": [
+                  3,
+                  2
+                ],
+                "direction": "south",
+                "kind": "out",
+                "transport_class": "bulk",
+                "height": 0.8,
+                "carries": [
+                  "waste_metal",
+                  "scrap"
+                ]
+              }
+            ]
+          },
+          "rungs": [
+            {
+              "grade": 1,
+              "building": "machine_tool_g1",
+              "tech_level": 2,
+              "type_name": "Lathe and drill"
+            },
+            {
+              "grade": 2,
+              "building": "machine_tool_g2",
+              "tech_level": 3,
+              "type_name": "Milling machine"
+            },
+            {
+              "grade": 3,
+              "building": "machine_tool_g3",
+              "tech_level": 4,
+              "type_name": "Precision grinder"
+            },
+            {
+              "grade": 4,
+              "building": "machine_tool_g4",
+              "tech_level": 5,
+              "type_name": "CNC and EDM cell"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "asset_id": "machine_tool_g3",
+      "authority": "brief is copied without rewriting; prose is not the build spec",
+      "source": {
+        "file": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+        "file_sha256": "bbba56a976a3b4f79978542f09cc7e09c5078fde3679732ee2ccb55a8b231f30",
+        "brief_sha256": "7641c8d68ad074f2e82ef4311081aa911428f4affbf96b94f69ad2cc108cb24c",
+        "tokens_sha256": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a"
+      },
+      "brief": {
+        "id": "machine_tool_g3",
+        "name": "Machine Tool G3 · Precision grinder",
+        "family": "forming_a",
+        "ladder": "machine_tool",
+        "grade": 3,
+        "tech_level": 4,
+        "industry": "manufacturing",
+        "kind": "module",
+        "role": "Finishes hardened work to a size no cutter can hold. Heat-treated blanks and rough-machined parts arrive west, are ground between centres or on a magnetic chuck, washed, gauged and sent east; grinding sludge leaves south. Makes the same goods as the rungs below, but to the tolerance that bearings, valve seats, gauges, hydraulic spools and Tool G4 actually need - which is what stops a Motor, a Compressor or a Pump from leaking or running hot.",
+        "real_world": "A cylindrical grinder and a surface grinder of the Churchill, Landis and Jones and Shipman pattern, 1955-1975: a hydraulic table traverse, a wheelhead with its own motor on a swivel slide, a diamond dresser, and a coolant tank with a magnetic separator and a paper-band filter. References: Churchill Machine Tool Company, Broadheath, Manchester, cylindrical grinders; Landis Tool Company, Waynesboro, Pennsylvania; the Jones and Shipman 540 surface grinder, Leicester; Machinery's Handbook, grinding wheels, dressing and allowances.",
+        "efficiency_story": "A milling cutter leaves a surface you can feel and a size good to about a tenth of a millimetre, and it will not touch a part once that part is hardened - so everything above it has to be built with clearance and it wears out early. A grinding wheel cuts with thousands of hard grains that break and self-sharpen, takes a few micrometres a pass and does it after heat treatment, so the part is finished in its final condition instead of being distorted afterwards. The rung is the point where parts stop being fitted to each other and start being made to a drawing.",
+        "footprint": [
+          5,
+          3
+        ],
+        "height_max": 5.0,
+        "ports": [
+          {
+            "id": "stock_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "steel",
+              "iron",
+              "iron_parts",
+              "steel_parts",
+              "frame"
+            ]
+          },
+          {
+            "id": "coolant_in",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "kind": "in",
+            "transport_class": "liquid",
+            "height": 0.65,
+            "carries": [
+              "water",
+              "lubricant",
+              "solvent"
+            ]
+          },
+          {
+            "id": "product_out",
+            "offset": [
+              4,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "moving_parts",
+              "tool",
+              "fastener",
+              "steel_parts",
+              "iron_parts"
+            ]
+          },
+          {
+            "id": "swarf_out",
+            "offset": [
+              3,
+              2
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "bulk",
+            "height": 0.8,
+            "carries": [
+              "waste_metal",
+              "scrap"
+            ]
+          }
+        ],
+        "hero": "The cylindrical grinder along the work line: a 2.8 m cast bed on a fabricated base, a hydraulic table carrying a headstock and tailstock on centres, and a wheelhead on a swivel slide with a 0.50 m wheel under a heavy guard, its motor and belt housing behind. Set just south of centre with the table travel east-west, wheel guard open to the south-west camera.",
+        "tall_element": "The coolant and mist stack at the north-east: the filtration cabinet at 2.2 m with the separator drum on top, and a 0.40 m extraction duct rising from the two machine hoods to a cowl at 4.60 m, with the stack light on a short mast to 5.00 m.",
+        "components": [
+          {
+            "name": "Pad, machine bases and coolant channel",
+            "function": "carries the grinders on bases stiff and heavy enough to hold a micrometre, and returns coolant to the filtration plant",
+            "form": "concrete raft 9.6 x 5.6 x 0.35 m with two grouted machine bases 0.25 m proud, isolation pads under each, and a stainless-lined coolant channel 0.25 m wide under a grating running east to the filtration cabinet",
+            "materials": [
+              "concrete",
+              "iron",
+              "stainless"
+            ],
+            "place": "whole footprint less a 0.20 m margin; cylindrical grinder base at z +0.6 m, surface grinder base at x +1.6 m, z -0.8 m",
+            "connects_to": [
+              "Coolant filtration, separator, sludge chute and mist stack"
+            ]
+          },
+          {
+            "name": "Cylindrical grinder",
+            "function": "the hero; grinds shafts, spindles and bores round and to size between centres",
+            "form": "cast bed 2.8 x 0.8 m on a fabricated base, a hydraulic table 1.8 x 0.35 m with dogs and stops, headstock with a driving plate and tailstock with a spring-loaded centre, a wheelhead on a swivel slide with a 0.50 x 0.06 m wheel, a motor and vee-belt housing, a diamond dresser on the tailstock, hand wheels with 0.002 mm dials at 1.05 m, a heavy pressed wheel guard 0.70 m across with a hinged inspection flap and yellow banding over that wheel, the machine's own hydraulic power unit in a 0.9 x 0.6 x 0.7 m case with a sight gauge on the back of the base, and a painted upper casing over the wheelhead",
+            "materials": [
+              "iron",
+              "MachinePaint",
+              "blue",
+              "safety_yellow"
+            ],
+            "place": "south of centre at z +0.6 m, base 0.0-0.55 m, table top at 1.00 m, wheel axis east-west at 1.25 m, casing top 1.80 m",
+            "connects_to": [
+              "Wheel balancing stand, ring-test post and wheel store",
+              "Coolant filtration, separator, sludge chute and mist stack",
+              "Roller tables, part washer and stillage"
+            ]
+          },
+          {
+            "name": "Surface grinder and magnetic chuck",
+            "function": "grinds flats, steps and die faces on a chuck that holds the work by magnetism rather than by clamps",
+            "form": "column-and-knee surface grinder 1.6 x 1.2 x 1.9 m with a 0.60 x 0.25 m electromagnetic chuck, a hydraulic reciprocating table with 0.55 m of travel, a 0.30 m wheel on a direct motor spindle, a pressed wheel guard 0.45 m across with a hinged inspection flap and yellow banding, a bellows way cover, a painted upper casing",
+            "materials": [
+              "iron",
+              "MachinePaint",
+              "blue",
+              "safety_yellow"
+            ],
+            "place": "north-east of centre at x +1.6 m, z -0.8 m, chuck at 0.95 m, casing top 1.95 m",
+            "connects_to": [
+              "Wheel balancing stand, ring-test post and wheel store",
+              "Coolant filtration, separator, sludge chute and mist stack"
+            ]
+          },
+          {
+            "name": "Wheel balancing stand, ring-test post and wheel store",
+            "function": "keeps the wheels true and balanced and stores the spares that a grinding shop lives on",
+            "form": "a bench-mounted wheel balancing stand with its arbors and a ring-test post, and a steel wheel store 1.4 x 0.5 x 1.8 m with shelves of wheels on edge and a diamond dresser drawer",
+            "materials": [
+              "iron",
+              "MachinePaint"
+            ],
+            "place": "store against the north edge at x -1.0 m with the balancing stand and the ring-test post beside it, all more than 1.2 m from any port",
+            "connects_to": [
+              "Cylindrical grinder",
+              "Surface grinder and magnetic chuck"
+            ]
+          },
+          {
+            "name": "Coolant filtration, separator, sludge chute and mist stack",
+            "function": "cleans the grinding coolant, pulls the magnetic fines out of it takes the magnetic fines and spent filter cake out as waste metal, and takes the oil mist off both machines; the tall element",
+            "form": "a filtration cabinet 1.6 x 1.0 x 2.2 m with a paper-band filter and a sight window, a magnetic separator drum 0.45 m on top with its sludge lip over a 0.8 x 0.6 m stainless hopper with a screw dewatering box and a 0.30 m outlet falling to a covered chute 0.50 m wide at 35 degrees to the south port mouth at 0.80 m with a slide gate, a pump set and a small chiller, and two flexible extraction hoods over the machine wheel guards feeding a 0.40 m duct that rises at the north-east to a cowl at 4.60 m",
+            "materials": [
+              "stainless",
+              "iron",
+              "MachinePaint",
+              "cable_black",
+              "Water"
+            ],
+            "place": "north-east corner at x +3.2 m, z -1.6 m, cabinet 0.0-2.2 m, drum at 2.2-2.7 m, duct to 4.60 m; hopper under the drum lip with its chute running south-west to the south edge tile [3,2]",
+            "connects_to": [
+              "coolant_in",
+              "Cylindrical grinder",
+              "Surface grinder and magnetic chuck",
+              "swarf_out"
+            ]
+          },
+          {
+            "name": "Guarding, hazard bands and stack light",
+            "function": "keeps people clear of the wheel line and the hydraulic table, and shows the state of the cell from the yard",
+            "form": "welded rails 1.10 m tall along the north and west of the wheel line with a hinged gate and limit switch, 0.10 m hazard bands on the gate post and the table ends, a red pull-wire post at the west end, and a 0.6 m mast on the mist stack carrying a three-lens stack light 0.18 m across",
+            "materials": [
+              "safety_yellow",
+              "iron",
+              "signal_red",
+              "beacon_green",
+              "beacon_amber",
+              "beacon_red",
+              "cable_black"
+            ],
+            "place": "rails round the machine line set back more than 1.2 m from every port mouth; stack light lenses at 4.6-5.0 m on the mist stack",
+            "connects_to": [
+              "Coolant filtration, separator, sludge chute and mist stack"
+            ]
+          },
+          {
+            "name": "Roller tables, part washer and stillage",
+            "function": "brings blanks off the west conveyor, washes the coolant and grit off finished parts, and feeds the east conveyor",
+            "form": "an in roller table 2.4 x 0.80 m at 0.80 m with a stop bar, a stainless cabinet washer 1.0 x 0.8 x 1.4 m with a basket and a drain to the coolant channel, an out roller table 1.6 x 0.80 m and a stillage 1.2 x 0.8 m of part trays",
+            "materials": [
+              "iron",
+              "stainless"
+            ],
+            "place": "in table from the west edge tile [0,1] east 2.4 m; washer at x +2.0 m, z +1.4 m; out table to the east edge tile [4,1]",
+            "connects_to": [
+              "stock_in",
+              "Cylindrical grinder",
+              "Inspection bench and gauge cabinet",
+              "product_out"
+            ]
+          },
+          {
+            "name": "Inspection bench and gauge cabinet",
+            "function": "the reason the rung exists: nothing leaves until it has been measured",
+            "form": "a granite surface plate 1.0 x 0.63 m on a welded stand at 0.90 m with bench centres, a dial comparator stand and an air gauge column, and a light grey gauge cabinet 0.9 x 0.5 x 1.8 m of plug and ring gauges with a lamp over the plate",
+            "materials": [
+              "stainless",
+              "cabinet_grey",
+              "iron",
+              "cable_black"
+            ],
+            "place": "south-east against the south edge at x +1.0 m, plate at 0.90 m, cabinet beside it",
+            "connects_to": [
+              "Roller tables, part washer and stillage"
+            ]
+          }
+        ],
+        "circuits": [
+          "stock_in (west [0,1], 0.80 m palletized roller end) -> in roller table -> Cylindrical grinder and Surface grinder -> part washer -> Inspection bench -> out roller table and stillage -> product_out (east [4,1], 0.80 m). The same west-east line and the same conveyor ports as G1 and G2, so the rung is a drop-in.",
+          "coolant_in (south [1,2], 0.65 m flange pair) -> Coolant filtration cabinet -> pump and chiller -> flood nozzles at both wheels -> coolant channel -> paper-band filter and magnetic separator -> back to the cabinet. Docks a Coolant Valve coolant_out (north [1,0], 0.65 m) south of the pad.",
+          "Magnetic fines and spent filter cake -> separator lip -> the filtration plant's own hopper, dewatering screw and covered chute -> slide gate -> swarf_out (south [3,2], 0.80 m bulk chute mouth).",
+          "Oil mist from both wheel guards -> flexible extraction hoods -> 0.40 m duct -> cowl at 4.60 m to air. There is no exhaust port on this ladder: the volume is small and the duct terminates in its own cowl."
+        ],
+        "paint": {
+          "painted": "the upper casings over both wheelheads, the top panel of the filtration cabinet and the shroud at the foot of the mist stack - the highest surfaces on each machine and about 13 % of what the cameras see, inside the TL4 band of 8-25 %",
+          "plain": "pad and bases, grinder beds and tables, headstock and tailstock, wheel guards, chuck, balancing stand and store, washer, roller tables, inspection bench, cabinets and ducting stay machine grey, iron and stainless"
+        },
+        "accents": [
+          "safety_yellow: banding on both wheel guards and their inspection flaps, and on the gate post of the machine-line rail - the guard that guards a bursting wheel, all more than 1 m from every port",
+          "signal_red: the pull-wire post at the west end of the wheel line",
+          "beacon_green, beacon_amber, beacon_red: the three-lens stack light on the mist stack at 4.6-5.0 m",
+          "cable_black: the tray run along the north edge with a drop cable and a lockable isolator box at every motor - wheelheads, tables, coolant pump and the grinder's own power unit - and the lamp cable over the surface plate"
+        ],
+        "moving_groups": [
+          {
+            "name": "GrinderWheel",
+            "pivot": "wheelhead spindle axis at 1.25 m, running east-west",
+            "motion": "turns fast and continuously while the machine is live; the wheel visibly shrinks between dressings"
+          },
+          {
+            "name": "GrinderTable",
+            "pivot": "slides east-west on the bed ways at 1.00 m",
+            "motion": "traverses 1.2 m and reverses on its hydraulic dogs, several times a minute"
+          },
+          {
+            "name": "SurfaceTable",
+            "pivot": "slides east-west on the surface grinder knee at 0.95 m",
+            "motion": "reciprocates 0.55 m and steps across between strokes"
+          },
+          {
+            "name": "SeparatorDrum",
+            "pivot": "drum axis at 2.45 m on the filtration cabinet",
+            "motion": "turns slowly, lifting a dark band of magnetic fines to the scraper lip"
+          }
+        ],
+        "state_cues": {
+          "idle": "wheels stopped, tables at the end of travel, coolant off and the sight window clear, stack light green, mist hoods quiet",
+          "running": "both wheels turning with a bright spark fan under the guard flap, tables traversing, coolant flooding and running dark down the channel, the separator drum turning with a band of fines on it, amber on the mast",
+          "blocked": "wheels stopped clear of the work, tables parked, washer basket full, out table and stillage stacked, slide gate shut over a heaped sludge chute and the red lens lit"
+        },
+        "differs_from_previous": [
+          "hero changes from an upright 2.2 m milling column to a low 2.8 m grinder bed with a wheelhead: the silhouette goes back to horizontal but gains a 4.6 m mist stack and filtration cabinet at the north-east, so the tall element grows from a 4.4 m jib to 5.0 m",
+          "material era moves from belted machine grey with cables on cleats (TL3) to painted steel and stainless with yellow wheel guarding, a red pull-wire and a three-lens stack light (TL4); the line shaft and both leather belts are gone",
+          "accent count goes from three cable runs to four groups - yellow guarding, a red pull-wire, three beacons and a tray run - and the paint moves from guard hoods to the machines' own upper casings"
+        ],
+        "capital_components": [
+          "frame",
+          "moving_parts",
+          "tool",
+          "motor",
+          "hydraulic_equipment",
+          "filter_media",
+          "electrical_components"
+        ],
+        "contract_delta": {
+          "change": "drops mechanical_in (north [2,0], 1.05 m), which G1 and G2 carry",
+          "reason": "a grinding wheel has to run at a fixed high surface speed with no belt slip, so each wheelhead has its own motor; a shaft coupling on this face would drive nothing. Every goods and liquid port is unchanged, so the rung still drops into a G1 or G2 pad."
+        },
+        "open_questions": [
+          "A shaft line laid to feed a G1 or G2 Machine Tool dead-ends here. Press G3 and Joining G3 drop mechanical_in for the same kind of reason, so the three ladders want one answer: keep the port as a dummy on the upper rungs so a shaft network survives an upgrade, or accept the re-plan as the cost of the upgrade? Note for the owner: the installed Rolling Mill G2/G3 and Drawing & Extrusion G2/G3 swapped mechanical_in for an electricity_in port at the same offset (tools/candidates/forming.json), which the no-visible-electricity rule forbids - so those candidates, not these briefs, are the ones out of step.",
+          "Both grinders draw a lot of power for their size and the module now has no drive port at all, so nothing on the pad shows where the energy comes in. That is the owner's no-visible-electricity rule working as intended, but this is the first Machine Tool rung where a viewer may read the machines as unpowered - worth a check at first capture."
+        ]
+      },
+      "derived_endpoints": [
+        {
+          "id": "stock_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "steel",
+            "iron",
+            "iron_parts",
+            "steel_parts",
+            "frame"
+          ]
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "lubricant",
+            "solvent"
+          ]
+        },
+        {
+          "id": "product_out",
+          "offset": [
+            4,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "moving_parts",
+            "tool",
+            "fastener",
+            "steel_parts",
+            "iron_parts"
+          ]
+        },
+        {
+          "id": "swarf_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "context": {
+        "tile_m": 2.0,
+        "materials": {
+          "blue": {
+            "token": "Shared_BlueShell",
+            "tech_levels": [
+              2,
+              5
+            ],
+            "class": "paint"
+          },
+          "safety_yellow": {
+            "token": "Accent_SafetyYellow",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.safety_yellow"
+          },
+          "cable_black": {
+            "token": "Accent_CableBlack",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.cable_black"
+          },
+          "MachinePaint": {
+            "token": "Local_MachinePaint",
+            "tech_levels": [
+              2,
+              5
+            ],
+            "class": "base.iron"
+          },
+          "iron": {
+            "token": "Shared_Iron",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.iron"
+          },
+          "Water": {
+            "token": "Local_Water",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.water"
+          },
+          "stainless": {
+            "token": "Shared_Stainless",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "base.stainless"
+          },
+          "signal_red": {
+            "token": "Accent_SignalRed",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "accent.signal_red"
+          },
+          "beacon_green": {
+            "token": "Emissive_BeaconGreen",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "emissive"
+          },
+          "beacon_amber": {
+            "token": "Emissive_BeaconAmber",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "emissive"
+          },
+          "concrete": {
+            "token": "Shared_Concrete",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.masonry"
+          },
+          "beacon_red": {
+            "token": "Emissive_BeaconRed",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "emissive"
+          },
+          "cabinet_grey": {
+            "token": "Accent_CabinetGrey",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.cabinet_grey"
+          }
+        },
+        "tech_level": {
+          "era": "post-war industrial, 1940-1990",
+          "required_accents": [
+            "safety_yellow"
+          ],
+          "paint_share": [
+            0.08,
+            0.25
+          ],
+          "accent_share": [
+            0.03,
+            0.12
+          ]
+        },
+        "industry": {
+          "paint_color": "#b8611b",
+          "hue": "orange (trial; burgundy before)"
+        },
+        "port_classes": {
+          "palletized": {
+            "heights_m": [
+              0.8
+            ],
+            "fitting": "roller_end",
+            "direction_cue": "painted_roller_out_stop_bar_in"
+          },
+          "liquid": {
+            "heights_m": [
+              0.65,
+              1.05
+            ],
+            "fitting": "flange_pair",
+            "direction_cue": "spigot_socket"
+          },
+          "bulk": {
+            "heights_m": [
+              0.8,
+              1.3
+            ],
+            "fitting": "chute_mouth",
+            "direction_cue": "lip_out_hopper_in"
+          }
+        },
+        "port_areas": {},
+        "goods": {
+          "waste_metal": "Waste Metal",
+          "filter_media": "Filter Media",
+          "iron": "Iron",
+          "electrical_components": "Electrical Components",
+          "hydraulic_equipment": "Hydraulic Equipment",
+          "scrap": "Scrap",
+          "moving_parts": "Moving Parts",
+          "water": "Water",
+          "solvent": "Solvent",
+          "frame": "Frame",
+          "tool": "Tool",
+          "fastener": "Fastener",
+          "steel_parts": "Steel Parts",
+          "lubricant": "Lubricant",
+          "motor": "Motor",
+          "steel": "Steel",
+          "iron_parts": "Iron Parts"
+        },
+        "ladder": {
+          "name": "Machine tools",
+          "industry": "manufacturing",
+          "contract": {
+            "footprint": [
+              5,
+              3
+            ],
+            "ports": [
+              {
+                "id": "stock_in",
+                "offset": [
+                  0,
+                  1
+                ],
+                "direction": "west",
+                "kind": "in",
+                "transport_class": "palletized",
+                "height": 0.8,
+                "carries": [
+                  "steel",
+                  "iron",
+                  "iron_parts",
+                  "steel_parts",
+                  "frame"
+                ]
+              },
+              {
+                "id": "mechanical_in",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "kind": "in",
+                "transport_class": "mechanical",
+                "height": 1.05,
+                "carries": [
+                  "mechanical_power"
+                ]
+              },
+              {
+                "id": "coolant_in",
+                "offset": [
+                  1,
+                  2
+                ],
+                "direction": "south",
+                "kind": "in",
+                "transport_class": "liquid",
+                "height": 0.65,
+                "carries": [
+                  "water",
+                  "lubricant",
+                  "solvent"
+                ]
+              },
+              {
+                "id": "product_out",
+                "offset": [
+                  4,
+                  1
+                ],
+                "direction": "east",
+                "kind": "out",
+                "transport_class": "palletized",
+                "height": 0.8,
+                "carries": [
+                  "moving_parts",
+                  "tool",
+                  "fastener",
+                  "steel_parts",
+                  "iron_parts"
+                ]
+              },
+              {
+                "id": "swarf_out",
+                "offset": [
+                  3,
+                  2
+                ],
+                "direction": "south",
+                "kind": "out",
+                "transport_class": "bulk",
+                "height": 0.8,
+                "carries": [
+                  "waste_metal",
+                  "scrap"
+                ]
+              }
+            ]
+          },
+          "rungs": [
+            {
+              "grade": 1,
+              "building": "machine_tool_g1",
+              "tech_level": 2,
+              "type_name": "Lathe and drill"
+            },
+            {
+              "grade": 2,
+              "building": "machine_tool_g2",
+              "tech_level": 3,
+              "type_name": "Milling machine"
+            },
+            {
+              "grade": 3,
+              "building": "machine_tool_g3",
+              "tech_level": 4,
+              "type_name": "Precision grinder"
+            },
+            {
+              "grade": 4,
+              "building": "machine_tool_g4",
+              "tech_level": 5,
+              "type_name": "CNC and EDM cell"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "asset_id": "machine_tool_g4",
+      "authority": "brief is copied without rewriting; prose is not the build spec",
+      "source": {
+        "file": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+        "file_sha256": "bbba56a976a3b4f79978542f09cc7e09c5078fde3679732ee2ccb55a8b231f30",
+        "brief_sha256": "5aad534c92bb66c5be8422837e9fed1fe606d3c820cdf313b22a7cd34c42125a",
+        "tokens_sha256": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a"
+      },
+      "brief": {
+        "id": "machine_tool_g4",
+        "name": "Machine Tool G4 · CNC and EDM cell",
+        "family": "forming_a",
+        "ladder": "machine_tool",
+        "grade": 4,
+        "tech_level": 5,
+        "industry": "manufacturing",
+        "kind": "module",
+        "role": "One cell that finishes a part in one or two set-ups instead of five. Blanks arrive west on pallets, a robot loads them into a five-axis machining centre or a wire spark-erosion machine, they are measured on the cell's own coordinate measuring column and leave east; chip and sludge leave south. Makes the same goods as the rungs below at the close tolerances and the awkward geometries nothing else can reach: Tool G4 dies and moulds, hardened Moving Parts, turbine and pump work.",
+        "real_world": "A five-axis machining centre with a tool magazine and a pallet pool, and a wire electrical-discharge machine beside it, of the pattern built from about 1995: fully enclosed in sheet stainless and glazed doors, trunnion table, through-spindle coolant at high pressure, a chip conveyor out of the back, a swing-arm control pendant on the door post, and a load robot between the two machines. References: Yamazaki Mazak Integrex and Variaxis machines, Oguchi, Japan; DMG Mori five-axis machining centres, Bielefeld and Iga; Sodick and Agie wire spark-erosion machines; Machinery's Handbook, numerical control and electrical discharge machining.",
+        "efficiency_story": "A grinder finishes one feature at a time and every re-clamping is a fresh chance to lose the datum, so a complicated part is a chain of set-ups and each one adds error. A five-axis machine holds the whole tool path in its program and changes its own tools, so the part is cut complete in one clamping and the hundredth is the same as the first. The wire machine erodes hardened steel and carbide with a spark and no cutting force at all, which is how a die form that no cutter can reach - internal corners, tapers, thin ribs - comes off in a single operation. Between them the cell removes the skill ceiling that limited every rung below it, and pays for that with a machine nobody can repair with a file.",
+        "footprint": [
+          5,
+          3
+        ],
+        "height_max": 6.0,
+        "ports": [
+          {
+            "id": "stock_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "steel",
+              "iron",
+              "iron_parts",
+              "steel_parts",
+              "frame"
+            ]
+          },
+          {
+            "id": "coolant_in",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "kind": "in",
+            "transport_class": "liquid",
+            "height": 0.65,
+            "carries": [
+              "water",
+              "lubricant",
+              "solvent"
+            ]
+          },
+          {
+            "id": "product_out",
+            "offset": [
+              4,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "moving_parts",
+              "tool",
+              "fastener",
+              "steel_parts",
+              "iron_parts"
+            ]
+          },
+          {
+            "id": "swarf_out",
+            "offset": [
+              3,
+              2
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "bulk",
+            "height": 0.8,
+            "carries": [
+              "waste_metal",
+              "scrap"
+            ]
+          }
+        ],
+        "hero": "The five-axis machining centre: a fully enclosed cabinet 3.0 x 2.4 x 2.9 m in sheet stainless with two glazed sliding doors on its south face, a trunnion table 0.5 m across on the inside, the spindle head above it and the tool magazine drum bulging from the west end. Set north of centre with the doors open to the south-west camera so the trunnion and the spindle read through the glass.",
+        "tall_element": "The mist extraction stack and beacon mast at the north-east: a 0.35 m stainless duct from both machine roofs rising to a cowl at 5.20 m, with a mast above carrying the three-lens stack light and a vertical LED strip, top at 6.00 m.",
+        "components": [
+          {
+            "name": "Pad, machine bases and chip channel",
+            "function": "carries two heavy machines on isolated bases and gets chip and coolant to the back of the cell",
+            "form": "concrete raft 9.6 x 5.6 x 0.35 m with two grouted bases 0.25 m proud on levelling pads, a stainless-lined chip and coolant channel 0.3 m wide under a grating running east, and a marked-out pallet lane along the west",
+            "materials": [
+              "concrete",
+              "stainless",
+              "iron"
+            ],
+            "place": "whole footprint less a 0.20 m margin; machining centre base at z -0.8 m, wire machine base at z +1.0 m; pallet lane running from the west edge tile [0,1]",
+            "connects_to": [
+              "Chip conveyor, briquetter and sludge chute"
+            ]
+          },
+          {
+            "name": "Five-axis machining centre",
+            "function": "the hero; cuts the part complete in one clamping, changing its own tools as it goes",
+            "form": "stainless enclosure 3.0 x 2.4 x 2.9 m with two glazed sliding doors 1.2 m wide, a painted upper casing band, an internal cast bed with box ways, a trunnion table 0.50 m across on two axes, a spindle head with a 0.09 m taper, way covers and a wash-down ring, and a swing-arm control pendant with a keypad and lamp cluster on a 1.1 m arm at the east door post",
+            "materials": [
+              "stainless",
+              "glass",
+              "blue",
+              "CasingGrey",
+              "cabinet_grey"
+            ],
+            "place": "north of centre at x -0.8 m, z -0.8 m, 0.25-2.90 m, doors facing south",
+            "connects_to": [
+              "Tool magazine and changer arm",
+              "Pallet pool and load robot",
+              "Coolant plant and through-spindle pump"
+            ]
+          },
+          {
+            "name": "Tool magazine and changer arm",
+            "function": "holds the sixty tools the program calls for and swaps them without anyone opening a door",
+            "form": "a chain magazine drum 1.2 m across and 0.9 m deep on the west end of the enclosure with a glazed inspection panel, and a twin-gripper changer arm 0.6 m long in its own housing on the enclosure wall",
+            "materials": [
+              "stainless",
+              "glass",
+              "CasingGrey"
+            ],
+            "place": "west end of the machining centre at x -2.6 m, magazine axis east-west at 1.9 m",
+            "connects_to": [
+              "Five-axis machining centre"
+            ]
+          },
+          {
+            "name": "Wire spark-erosion machine and dielectric tank",
+            "function": "cuts hardened steel and carbide with a spark and no cutting force, which is how the die forms are made",
+            "form": "a C-frame machine 1.8 x 1.6 x 2.4 m with a glazed work tank 0.7 x 0.5 m that fills with dielectric, upper and lower wire heads on a taper axis, a 0.25 m wire spool and take-up drum on the column, a 1.2 x 0.8 x 1.2 m dielectric tank with its filter pair and resin bottle, and a painted upper casing",
+            "materials": [
+              "stainless",
+              "glass",
+              "blue",
+              "CasingGrey",
+              "Water"
+            ],
+            "place": "south-east at x +1.6 m, z +1.0 m, 0.25-2.40 m, work tank at 1.05 m facing west into the robot envelope",
+            "connects_to": [
+              "Pallet pool and load robot",
+              "Coolant plant and through-spindle pump"
+            ]
+          },
+          {
+            "name": "Pallet pool and load robot",
+            "function": "keeps both machines fed from the west conveyor without a worker inside the guarding, which is what lets the cell run unattended",
+            "form": "a six-axis arm with a 1.8 m reach on a 0.9 m pedestal with an orange finish and a two-jaw gripper, and a pallet pool of eight 0.4 m fixture pallets on a two-tier stainless rack 2.4 x 0.8 x 1.6 m with location cones",
+            "materials": [
+              "robot_orange",
+              "stainless",
+              "iron"
+            ],
+            "place": "arm pedestal at x -0.2 m, z +0.8 m, reaching both machine doors, the rack and the in-feed table; rack against the west third of the south edge",
+            "connects_to": [
+              "stock_in",
+              "Five-axis machining centre",
+              "Wire spark-erosion machine and dielectric tank",
+              "Metrology column and out-feed table"
+            ]
+          },
+          {
+            "name": "Coolant plant and through-spindle pump",
+            "function": "feeds the machining centre at high pressure through the tool itself and keeps the wire machine's dielectric clean and cold",
+            "form": "a stainless tank 1.6 x 0.9 x 0.9 m with a settling weir and a paper-band filter, a high-pressure through-spindle pump set under a light casing, a chiller with a finned condenser, a 0.05 m colour-banded feed line to each machine and return drains from the chip channel",
+            "materials": [
+              "stainless",
+              "CasingGrey",
+              "AirBand",
+              "cable_black",
+              "Water"
+            ],
+            "place": "north edge behind the machining centre at x +0.6 m, z -2.4 m, top 1.35 m",
+            "connects_to": [
+              "coolant_in",
+              "Five-axis machining centre",
+              "Wire spark-erosion machine and dielectric tank"
+            ]
+          },
+          {
+            "name": "Chip conveyor, briquetter and sludge chute",
+            "function": "takes chip out of the back of the machining centre, squeezes the coolant out of it and sends it out as waste metal",
+            "form": "a hinged-belt chip conveyor 2.6 m long rising from the enclosure back to a discharge at 1.30 m, a small briquetting press 1.0 x 0.7 x 1.4 m under it, and a covered chute 0.50 m wide at 35 degrees from the briquette outlet to the south port mouth at 0.80 m with a slide gate",
+            "materials": [
+              "stainless",
+              "iron",
+              "CasingGrey"
+            ],
+            "place": "from the machining centre back along the channel east then south to the south edge tile [3,2]",
+            "connects_to": [
+              "Pad, machine bases and chip channel",
+              "swarf_out"
+            ]
+          },
+          {
+            "name": "Mist extraction stack and beacon mast",
+            "function": "clears oil mist and spark fume from both machines and shows the cell's state from the yard; the tall element",
+            "form": "a 0.35 m stainless duct from a filter unit 0.8 x 0.8 x 1.0 m on the machining centre roof, joined by a branch off the wire machine, rising at the north-east to a cowl at 5.20 m, with a 0.8 m mast above carrying a three-lens stack light 0.18 m across and a 2.4 m vertical LED strip",
+            "materials": [
+              "stainless",
+              "led_teal",
+              "beacon_green",
+              "beacon_amber",
+              "beacon_red",
+              "cable_black"
+            ],
+            "place": "north-east corner at x +3.0 m, z -1.8 m, duct from 2.9 m to the cowl at 5.20 m, mast to 6.00 m",
+            "connects_to": [
+              "Five-axis machining centre",
+              "Wire spark-erosion machine and dielectric tank"
+            ]
+          },
+          {
+            "name": "Guard glazing, light curtains and cabinet row",
+            "function": "fences the robot envelope without hiding it, and holds the drives and the cell controller",
+            "form": "glazed guard panels 2.1 m tall in a stainless frame round the robot and the pallet rack with LED strips in the head rail, two light-curtain post pairs at the conveyor and rack openings, and three light grey cabinets 0.8 x 0.6 x 2.0 m in a row with louvred doors, a lamp cluster and a row of labelled selector switches at 1.5 m",
+            "materials": [
+              "glass",
+              "stainless",
+              "led_teal",
+              "safety_yellow",
+              "cabinet_grey",
+              "cable_black"
+            ],
+            "place": "guarding round the west half of the pad, set back more than 1.2 m from every port mouth; cabinets against the north edge at x -3.0 m facing south",
+            "connects_to": [
+              "Pallet pool and load robot"
+            ]
+          },
+          {
+            "name": "Metrology column and out-feed table",
+            "function": "measures the finished part on the pad, so nothing needs a second journey to prove it, and feeds the east conveyor",
+            "form": "a coordinate measuring column 1.2 m tall on a 0.8 x 0.6 m granite plate under a light hood with a touch probe and a dial comparator on its arm, and an out-feed roller table 1.6 x 0.80 m at 0.80 m with a stillage of part trays",
+            "materials": [
+              "stainless",
+              "cabinet_grey",
+              "iron",
+              "led_teal"
+            ],
+            "place": "east end on the work line, column at x +2.6 m, z +0.2 m, table from x +3.4 m to the east edge tile [4,1]",
+            "connects_to": [
+              "Pallet pool and load robot",
+              "product_out"
+            ]
+          }
+        ],
+        "circuits": [
+          "stock_in (west [0,1], 0.80 m palletized roller end) -> in-feed end of the pallet lane -> Pallet pool and load robot -> Five-axis machining centre or Wire spark-erosion machine -> robot -> Metrology column -> out-feed table -> product_out (east [4,1], 0.80 m). The same west-east line and the same four ports as G3, so the rung is a drop-in.",
+          "coolant_in (south [1,2], 0.65 m flange pair) -> Coolant plant tank and paper-band filter -> high-pressure pump -> through-spindle feed at the machining centre and the dielectric circuit at the wire machine -> chip channel -> back to the tank. Docks a Coolant Valve coolant_out (north [1,0], 0.65 m) south of the pad.",
+          "Chip from the machining centre -> hinged-belt chip conveyor -> briquetting press -> covered chute -> swarf_out (south [3,2], 0.80 m bulk chute mouth).",
+          "Oil mist and spark fume -> roof filter unit and branch duct -> Mist extraction stack -> cowl at 5.20 m to air. There is no exhaust port on this ladder: the volume is small and the stack terminates in its own cowl."
+        ],
+        "paint": {
+          "painted": "the upper casing bands of both machine enclosures above 2.2 m and the shroud at the foot of the mist stack - about 12 % of what the cameras see, inside the TL5 band of 8-25 %",
+          "plain": "machine bases and lower casings, glazing frames, tool magazine, robot pedestal, pallet rack, coolant plant, chip conveyor and briquetter, cabinets, guarding and the metrology column stay stainless, light grey and glass"
+        },
+        "accents": [
+          "led_teal: the vertical strip up the beacon mast at the north-east, the TL5 cue on the tall element",
+          "led_teal: strips in the head rail of the guard glazing and a lamp band over the metrology plate; the cabinet row carries a lamp cluster and selector switches only",
+          "robot_orange: the six-axis load arm between the two machines, the one thing that moves at human height",
+          "safety_yellow: the light-curtain posts at the conveyor and rack openings, set back more than 1 m from every port",
+          "beacon_green, beacon_amber, beacon_red: the three-lens stack light on the mast",
+          "cable_black: drive and signal cables on trays from the cabinet row to both machines, the robot pedestal and the coolant plant",
+          "AirBand: colour bands on the high-pressure coolant feed lines"
+        ],
+        "moving_groups": [
+          {
+            "name": "Trunnion",
+            "pivot": "trunnion axis at 1.25 m inside the machining centre, running east-west, with the table's own axis on top of it",
+            "motion": "tilts through 120 degrees and rotates continuously while the spindle cuts"
+          },
+          {
+            "name": "ToolChanger",
+            "pivot": "changer arm axis at 1.9 m on the enclosure wall",
+            "motion": "swings 180 degrees to swap a tool between magazine and spindle, every minute or two"
+          },
+          {
+            "name": "RobotArm",
+            "pivot": "base yaw axis on the pedestal at x -0.2 m, 0.9 m",
+            "motion": "swings between pallet rack, both machine doors and the metrology plate, one pallet at a time"
+          },
+          {
+            "name": "WireHead",
+            "pivot": "upper wire head slide at 1.65 m on the wire machine column",
+            "motion": "tracks slowly across the work tank while the wire spool feeds and the take-up drum turns"
+          },
+          {
+            "name": "ChipConveyor",
+            "pivot": "drive sprocket axis at the discharge end, 1.30 m",
+            "motion": "the hinged belt climbs east while the machining centre cuts"
+          }
+        ],
+        "state_cues": {
+          "idle": "doors shut and dark inside, trunnion level, robot folded over its pedestal, LED strips dim, stack light green, chip conveyor stopped",
+          "running": "coolant spraying behind the glass with the trunnion tilting, the changer arm swapping tools, a line of sparks in the wire machine's tank, the robot swinging a pallet across, chip climbing the conveyor, LED strips bright and amber on the mast",
+          "blocked": "machining centre stopped with a finished pallet still clamped, robot holding a pallet with nowhere to put it, pallet rack full, briquette chute heaped at the shut gate, red lens lit"
+        },
+        "differs_from_previous": [
+          "hero changes from an open 2.8 m grinder bed to a fully enclosed 3.0 x 2.4 x 2.9 m stainless and glass cabinet with a second machine beside it: the cell reads as one closed box pair instead of a line of open machines, and the tall element grows from 5.0 to 6.0 m",
+          "material era moves from painted steel and stainless with yellow guarding (TL4) to stainless, glazed guards, LED strips and an orange robot arm (TL5)",
+          "accent count goes from four groups to seven, and the pad gains a load robot and a pallet pool - the first Machine Tool rung with no worker standing at a machine"
+        ],
+        "capital_components": [
+          "frame",
+          "moving_parts",
+          "tool",
+          "motor",
+          "industrial_robots",
+          "electrical_components",
+          "chips",
+          "hydraulic_equipment"
+        ],
+        "open_questions": [
+          "capital_components lists Chips, because a numerically controlled machine plainly contains them. If the owner would rather that gate sit only on the recipe and not on the module's construction cost, drop it and leave Electrical Components.",
+          "The owner ruled that the swing-arm pendant on the machining centre door post is machine furniture and stays, and that the cabinet-row recipe panel and the metrology readout head are what tipped the pad over the no-screens rule; both are now a selector-switch panel and a dial comparator. Joining G4 keeps one cabinet recipe panel under the same ruling, so the cell pair reads consistently - worth confirming at first capture that a pendant plus a lamp cluster is the whole screen budget for a TL5 pad."
+        ]
+      },
+      "derived_endpoints": [
+        {
+          "id": "stock_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "steel",
+            "iron",
+            "iron_parts",
+            "steel_parts",
+            "frame"
+          ]
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "lubricant",
+            "solvent"
+          ]
+        },
+        {
+          "id": "product_out",
+          "offset": [
+            4,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "moving_parts",
+            "tool",
+            "fastener",
+            "steel_parts",
+            "iron_parts"
+          ]
+        },
+        {
+          "id": "swarf_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "context": {
+        "tile_m": 2.0,
+        "materials": {
+          "blue": {
+            "token": "Shared_BlueShell",
+            "tech_levels": [
+              2,
+              5
+            ],
+            "class": "paint"
+          },
+          "cable_black": {
+            "token": "Accent_CableBlack",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.cable_black"
+          },
+          "safety_yellow": {
+            "token": "Accent_SafetyYellow",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.safety_yellow"
+          },
+          "iron": {
+            "token": "Shared_Iron",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.iron"
+          },
+          "Water": {
+            "token": "Local_Water",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.water"
+          },
+          "robot_orange": {
+            "token": "Accent_RobotOrange",
+            "tech_levels": [
+              5,
+              5
+            ],
+            "class": "accent.robot_orange"
+          },
+          "glass": {
+            "token": "Shared_Glass",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "accent.glass"
+          },
+          "stainless": {
+            "token": "Shared_Stainless",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "base.stainless"
+          },
+          "beacon_green": {
+            "token": "Emissive_BeaconGreen",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "emissive"
+          },
+          "CasingGrey": {
+            "token": "Local_CasingGrey",
+            "tech_levels": [
+              5,
+              5
+            ],
+            "class": "base.painted_steel"
+          },
+          "AirBand": {
+            "token": "Local_AirBand",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "accent.pipe_band"
+          },
+          "beacon_amber": {
+            "token": "Emissive_BeaconAmber",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "emissive"
+          },
+          "concrete": {
+            "token": "Shared_Concrete",
+            "tech_levels": [
+              1,
+              5
+            ],
+            "class": "base.masonry"
+          },
+          "beacon_red": {
+            "token": "Emissive_BeaconRed",
+            "tech_levels": [
+              4,
+              5
+            ],
+            "class": "emissive"
+          },
+          "cabinet_grey": {
+            "token": "Accent_CabinetGrey",
+            "tech_levels": [
+              3,
+              5
+            ],
+            "class": "accent.cabinet_grey"
+          },
+          "led_teal": {
+            "token": "Emissive_LedTeal",
+            "tech_levels": [
+              5,
+              5
+            ],
+            "class": "emissive"
+          }
+        },
+        "tech_level": {
+          "era": "modern automated, 1990 on",
+          "required_accents": [
+            "led_teal"
+          ],
+          "paint_share": [
+            0.08,
+            0.25
+          ],
+          "accent_share": [
+            0.03,
+            0.12
+          ]
+        },
+        "industry": {
+          "paint_color": "#b8611b",
+          "hue": "orange (trial; burgundy before)"
+        },
+        "port_classes": {
+          "palletized": {
+            "heights_m": [
+              0.8
+            ],
+            "fitting": "roller_end",
+            "direction_cue": "painted_roller_out_stop_bar_in"
+          },
+          "liquid": {
+            "heights_m": [
+              0.65,
+              1.05
+            ],
+            "fitting": "flange_pair",
+            "direction_cue": "spigot_socket"
+          },
+          "bulk": {
+            "heights_m": [
+              0.8,
+              1.3
+            ],
+            "fitting": "chute_mouth",
+            "direction_cue": "lip_out_hopper_in"
+          }
+        },
+        "port_areas": {},
+        "goods": {
+          "chips": "Chips",
+          "waste_metal": "Waste Metal",
+          "iron": "Iron",
+          "electrical_components": "Electrical Components",
+          "hydraulic_equipment": "Hydraulic Equipment",
+          "scrap": "Scrap",
+          "moving_parts": "Moving Parts",
+          "water": "Water",
+          "industrial_robots": "Industrial Robots",
+          "solvent": "Solvent",
+          "frame": "Frame",
+          "tool": "Tool",
+          "fastener": "Fastener",
+          "steel_parts": "Steel Parts",
+          "lubricant": "Lubricant",
+          "motor": "Motor",
+          "steel": "Steel",
+          "iron_parts": "Iron Parts"
+        },
+        "ladder": {
+          "name": "Machine tools",
+          "industry": "manufacturing",
+          "contract": {
+            "footprint": [
+              5,
+              3
+            ],
+            "ports": [
+              {
+                "id": "stock_in",
+                "offset": [
+                  0,
+                  1
+                ],
+                "direction": "west",
+                "kind": "in",
+                "transport_class": "palletized",
+                "height": 0.8,
+                "carries": [
+                  "steel",
+                  "iron",
+                  "iron_parts",
+                  "steel_parts",
+                  "frame"
+                ]
+              },
+              {
+                "id": "mechanical_in",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "kind": "in",
+                "transport_class": "mechanical",
+                "height": 1.05,
+                "carries": [
+                  "mechanical_power"
+                ]
+              },
+              {
+                "id": "coolant_in",
+                "offset": [
+                  1,
+                  2
+                ],
+                "direction": "south",
+                "kind": "in",
+                "transport_class": "liquid",
+                "height": 0.65,
+                "carries": [
+                  "water",
+                  "lubricant",
+                  "solvent"
+                ]
+              },
+              {
+                "id": "product_out",
+                "offset": [
+                  4,
+                  1
+                ],
+                "direction": "east",
+                "kind": "out",
+                "transport_class": "palletized",
+                "height": 0.8,
+                "carries": [
+                  "moving_parts",
+                  "tool",
+                  "fastener",
+                  "steel_parts",
+                  "iron_parts"
+                ]
+              },
+              {
+                "id": "swarf_out",
+                "offset": [
+                  3,
+                  2
+                ],
+                "direction": "south",
+                "kind": "out",
+                "transport_class": "bulk",
+                "height": 0.8,
+                "carries": [
+                  "waste_metal",
+                  "scrap"
+                ]
+              }
+            ]
+          },
+          "rungs": [
+            {
+              "grade": 1,
+              "building": "machine_tool_g1",
+              "tech_level": 2,
+              "type_name": "Lathe and drill"
+            },
+            {
+              "grade": 2,
+              "building": "machine_tool_g2",
+              "tech_level": 3,
+              "type_name": "Milling machine"
+            },
+            {
+              "grade": 3,
+              "building": "machine_tool_g3",
+              "tech_level": 4,
+              "type_name": "Precision grinder"
+            },
+            {
+              "grade": 4,
+              "building": "machine_tool_g4",
+              "tech_level": 5,
+              "type_name": "CNC and EDM cell"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

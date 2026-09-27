@@ -6,6 +6,8 @@ var tree:=Tree.new()
 var rows: Dictionary={}
 var grade_rows: Dictionary={}
 var search:=LineEdit.new()
+var show_all:=CheckBox.new()
+var active:={}
 
 func _ready() -> void:
 	name="ResourcesPanel"
@@ -40,6 +42,10 @@ func _ready() -> void:
 	search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	search.text_changed.connect(func(_text): _filter())
 	controls.add_child(search)
+	# Goods from the design catalogue have no recipes yet; they appear once the settlement holds or moves some.
+	show_all.text="Show goods with none in the settlement"
+	show_all.toggled.connect(func(_on): _filter())
+	controls.add_child(show_all)
 	for expanded in [true,false]:
 		var button:=Button.new()
 		button.text="Expand grades" if expanded else "Collapse grades"
@@ -74,6 +80,7 @@ func _ready() -> void:
 func refresh(report: Dictionary) -> void:
 	for good in rows:
 		var data: Dictionary=report.get(good,{})
+		active[good]=DataSchema.number(data.get("quantity"))>0 or DataSchema.number(data.get("produced"))>0 or DataSchema.number(data.get("consumed"))>0
 		_set_values(rows[good],data)
 		var locations:=PackedStringArray()
 		for location in DataSchema.dictionary(data.get("locations")):
@@ -90,6 +97,7 @@ func refresh(report: Dictionary) -> void:
 				row.set_custom_color(0,Color("b1c3af"))
 				grade_rows[good][grade]=row
 			_set_values(grade_rows[good][grade],data.grades[grade])
+	_filter()
 
 func _set_values(row: TreeItem, data: Dictionary) -> void:
 	var produced:=DataSchema.number(data.get("produced"))
@@ -101,7 +109,10 @@ func _set_values(row: TreeItem, data: Dictionary) -> void:
 	row.set_custom_color(4,Color("b5d49a") if produced>consumed else (Color("e4a08e") if produced<consumed else Color("bac4bd")))
 
 func _filter() -> void:
-	for good in rows: rows[good].visible=search.text.strip_edges().is_empty() or rows[good].get_text(0).to_lower().contains(search.text.strip_edges().to_lower())
+	var wanted:=search.text.strip_edges().to_lower()
+	for good in rows:
+		var listed:bool=show_all.button_pressed or not wanted.is_empty() or active.get(good,false) or "catalogue" not in DataSchema.array(Definitions.GOODS[good].get("tags"))
+		rows[good].visible=listed and (wanted.is_empty() or rows[good].get_text(0).to_lower().contains(wanted))
 
 static func _number(value: float) -> String:
 	return str(roundi(value)) if is_equal_approx(value,roundf(value)) else ("%.2f"%value).trim_suffix("0").trim_suffix("0").trim_suffix(".")

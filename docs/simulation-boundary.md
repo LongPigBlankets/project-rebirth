@@ -38,7 +38,7 @@ Collision radius in metres:
 The initial bucket query uses the fastest present settler as a conservative
 bound, followed by the pair-specific radius. Walkers therefore use at least
 1.5m; two full-speed carts use 2.45m. Speeds are **metres per game-second**:
-starvation, carried loads and driving affect the radius; the 1x–10x wall-clock
+starvation, carried loads and driving affect the radius; the 1x–5x wall-clock
 multiplier does not. Swept tests cover the whole imminent movement segment.
 Path replanning uses a separate, longer two-minute travel horizon to avoid
 nearby stationary crowds; it is not an all-map collision scan.

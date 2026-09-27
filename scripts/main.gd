@@ -9,9 +9,9 @@ const ShadowSettings=preload("res://scripts/shadow_settings.gd")
 var shadow_settings=ShadowSettings.new()
 var game_menu: GameMenu
 var menu_button: Button
-var menu_previous_speed: float=1
+var menu_previous_speed: float=Definitions.DEFAULT_SPEED
 var debug_terminal: PanelContainer
-var terminal_previous_speed: float=1
+var terminal_previous_speed: float=Definitions.DEFAULT_SPEED
 var skills_label: Label
 var building_progress_bar: ProgressBar
 var building_panel: PanelContainer
@@ -38,8 +38,10 @@ func _sync_snapshot() -> void:
 	if is_instance_valid(goods_graph): goods_graph.model=state
 	if state!=null and int(state.combat_alert_revision)>combat_alert_seen:
 		combat_alert_seen=int(state.combat_alert_revision)
-		if speed>0: speed=0.5
-		previous_speed=0.5; menu_previous_speed=0.5; terminal_previous_speed=0.5
+		# An enemy sighting drops fast-forward to the slowest level.
+		var slowest: float=Definitions.SPEED_LEVELS[0]
+		if speed>0: speed=slowest
+		previous_speed=slowest; menu_previous_speed=slowest; terminal_previous_speed=slowest
 		if is_instance_valid(notice): message(state.combat_alert_text)
 
 func _edit_settler(id:int,field:String,value:Variant) -> void:
@@ -65,8 +67,8 @@ var distance: float:
 	get: return camera_controller.distance
 	set(value): camera_controller.distance = value
 var combat_alert_seen:=0
-var speed: float = 1
-var previous_speed: float = 1
+var speed: float = Definitions.DEFAULT_SPEED
+var previous_speed: float = Definitions.DEFAULT_SPEED
 var selected_kind: String = ""
 var selected_id: int = -1
 var build_kind: String = ""
@@ -655,8 +657,8 @@ func _create_ui() -> void:
 	food_popup.hide()
 	clock_label = _label(heading, "", 13, GOLD)
 	_button(heading, "Pause / play", _toggle_pause)
-	for rate in [0.5, 1.0, 2.0, 5.0, 10.0]:
-		_button(heading, str(rate)+"×", func() -> void: speed = rate; previous_speed = rate)
+	for rate in Definitions.SPEED_LEVELS:
+		_button(heading, "%d×"%int(rate), func() -> void: speed = rate; previous_speed = rate)
 	menu_button=_button(heading,"☰",_open_menu)
 	menu_button.name="MenuButton"
 	menu_button.tooltip_text="Menu · Esc"
@@ -1246,7 +1248,7 @@ func _refresh_summary() -> void:
 	for person in state.settlers: carried_items+=person.carried_amount
 	metrics.tooltip_text="Carried supplies: %d / %d slots. Construction can use these or Storage. Click All resources for the full inventory."%[carried_items,state.settlers.size()*SettlerData.CARRY_CAPACITY]
 	var minutes = floori(state.hour_of_day() * 60.0 + 0.000001) % 1440
-	clock_label.text = "DAY %02d · %02d:%02d\n%s" % [1 + state.day_index(), minutes / 60, minutes % 60, "PAUSED" if speed == 0 else str(speed)+"× speed"]
+	clock_label.text = "DAY %02d · %02d:%02d\n%s" % [1 + state.day_index(), minutes / 60, minutes % 60, "PAUSED" if speed == 0 else "%d× speed"%int(speed)]
 	var carried=state.carried_bottles()
 	stock_label.text = "WOOD %d  COAL %d  SCRAP %d  SHARDS %d  GLASS %d  CLAY %d  HEMATITE %d\nBRICKS %d  PARTS %d  IRON %d  STEEL %d  WASTE %d  WATER %d  BOTTLES %d (+%d carried)" % [state.stock.wood,state.stock.coal,state.stock.scrap,state.stock.broken_glass,state.stock.glass,state.stock.clay,state.stock.hematite,state.stock.brick,state.stock.parts,state.Inventory.quantity(state.stock,"iron"),state.Inventory.quantity(state.stock,"steel"),state.stock.waste_metal,state.Water.total_stored(state),state.stock.bottles,carried.x+carried.y]
 	var food_details = PackedStringArray()

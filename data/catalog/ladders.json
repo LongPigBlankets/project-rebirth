@@ -1,0 +1,276 @@
+{
+  "_comment": "One entry per module ladder. contract is the first rung's footprint and ports; each contract_delta changes it for that rung and every rung after it, and carries the reason the build menu shows. Rungs marked alternative_to share a grade and do not carry their delta forward. Checked by tools/validate_specs.py (specs and catalog against the contract, grade and tech_level order, budgets) and later by tests/ladder_test.gd (docs/asset-roadmap/02-grade-ladders.md).",
+  "ladders": [
+    {
+      "id": "burner",
+      "name": "Burner",
+      "role": "thermal.heat",
+      "industry": "metallurgy",
+      "archetype": "batch_furnace",
+      "contract": {
+        "footprint": [3, 3],
+        "ports": [
+          {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
+          {"id": "air_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "air", "height": 1.05},
+          {"id": "heat_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05}
+        ]
+      },
+      "anchor": "square refractory heat outlet on the east edge at 1.05 m",
+      "tall_element": "stack",
+      "capability": {"heat": [1, 2, 3, 4]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "burner_g1", "tech_level": 2, "type_name": "Firebox / grate"},
+        {"grade": 2, "building": "burner_g2", "tech_level": 3, "type_name": "Forced draught", "contract_delta": {"reason": "Forced draught moves the air inlet to the north-west tile and adds a flue to the exhaust network.", "change_ports": {"air_in": {"offset": [0, 0], "direction": "north"}}, "add_ports": [{"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}]}},
+        {"grade": 3, "building": "burner_g3", "tech_level": 4, "type_name": "Recuperative"},
+        {"grade": 4, "building": "burner_g4", "tech_level": 5, "type_name": "Oxy-fuel", "contract_delta": {"reason": "Burns oxygen instead of air: the inlet becomes a gas flange at the same tile and height.", "rename_ports": {"air_in": "oxygen_in"}, "change_ports": {"oxygen_in": {"transport_class": "gas"}}}}
+      ]
+    },
+    {
+      "id": "process_chamber",
+      "name": "Process Chamber",
+      "role": "thermal.reaction_vessel",
+      "industry": "metallurgy",
+      "archetype": "reaction_vessel",
+      "contract": {
+        "footprint": [5, 5],
+        "ports": [
+          {"id": "iron", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8},
+          {"id": "heat", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05},
+          {"id": "carbon", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2},
+          {"id": "air", "offset": [4, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+          {"id": "molten", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "molten_steel", "height": 0.8}
+        ]
+      },
+      "anchor": "molten steel launder on the south edge at 0.8 m",
+      "tall_element": "vessel",
+      "capability": {"process_temperature": [1, 2, 3, 4]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "process_chamber", "tech_level": 2, "type_name": "Steel-shell chamber"},
+        {"grade": 2, "building": "process_chamber_g2", "tech_level": 3, "type_name": "Tilting open hearth"},
+        {"grade": 3, "building": "process_chamber_g3", "tech_level": 4, "type_name": "Oxygen converter", "contract_delta": {"reason": "Ultra high temperature rungs need cooling water.", "add_ports": [{"id": "coolant_in", "offset": [1, 4], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}]}},
+        {"grade": 4, "building": "process_chamber_g4", "tech_level": 5, "type_name": "Sealed vacuum vessel", "contract_delta": {"reason": "The cooling skid sits on the other side of the tap hole.", "change_ports": {"coolant_in": {"offset": [3, 4]}}}}
+      ]
+    },
+    {
+      "id": "retort",
+      "name": "Retort",
+      "role": "thermal.sealed_vessel",
+      "industry": "chemistry",
+      "archetype": "reaction_vessel",
+      "contract": {
+        "footprint": [4, 3],
+        "ports": [
+          {"id": "gas_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45}
+        ]
+      },
+      "anchor": "low gas outlet on the east edge at 0.45 m, mating the Condenser",
+      "tall_element": "vessel",
+      "capability": {"sealed_heat_c": [250, 1100, 1500]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "retort", "tech_level": 2, "type_name": "Copper alembic"},
+        {"grade": 2, "building": "brick_retort", "tech_level": 2, "type_name": "Brick bench"},
+        {"grade": 3, "building": "alloy_retort", "tech_level": 5, "type_name": "Electric inert vessel", "contract_delta": {"reason": "Electric heating under inert gas with a water-cooled shell.", "add_ports": [{"id": "electricity_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "electricity", "height": 1.05}, {"id": "inert_gas_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05}, {"id": "coolant_in", "offset": [2, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}]}}
+      ]
+    },
+    {
+      "id": "compressor",
+      "name": "Compressor",
+      "role": "power.air",
+      "industry": "power",
+      "archetype": "rotary_machine",
+      "contract": {
+        "footprint": [4, 3],
+        "ports": [
+          {"id": "mechanical_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "mechanical", "height": 1.05},
+          {"id": "air_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "air", "height": 1.05}
+        ]
+      },
+      "anchor": "air flange on the east edge at 1.05 m",
+      "tall_element": "receiver",
+      "capability": {"air": [1, 2, 3, 4]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "compressor_g1", "tech_level": 2, "type_name": "Blowing engine"},
+        {"grade": 2, "building": "compressor_g2", "tech_level": 3, "type_name": "Electric piston", "contract_delta": {"reason": "Electric drive replaces the line shaft on the same tile, and the cylinders need cooling water.", "remove_ports": ["mechanical_in"], "add_ports": [{"id": "electricity_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "electricity", "height": 1.05}, {"id": "coolant_in", "offset": [2, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}]}},
+        {"grade": 3, "building": "compressor_g3", "tech_level": 4, "type_name": "Multistage centrifugal"},
+        {"grade": 4, "building": "compressor_g4", "tech_level": 5, "type_name": "Integrally geared centrifugal"}
+      ]
+    },
+    {
+      "id": "generator",
+      "name": "Generator",
+      "role": "power.electricity",
+      "industry": "power",
+      "archetype": "rotary_machine",
+      "contract": {
+        "footprint": [3, 3],
+        "ports": [
+          {"id": "mechanical_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "mechanical", "height": 1.05},
+          {"id": "electricity_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "electricity", "height": 1.05}
+        ]
+      },
+      "anchor": "shaft coupling on the west edge, electricity out on the east",
+      "tall_element": "exciter or cubicle",
+      "capability": {"electricity_kw": [1, 2, 4, 8]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "electric_turbine", "tech_level": 2, "type_name": "Rudimentary magnetic generator"},
+        {"grade": 2, "building": "generator_g2", "tech_level": 3, "type_name": "Dynamo (DC)"},
+        {"grade": 3, "building": "generator_g3", "tech_level": 4, "type_name": "Alternator (AC)"},
+        {"grade": 4, "building": "generator_g4", "tech_level": 5, "type_name": "Hydrogen-cooled turbogenerator", "contract_delta": {"reason": "Turbogenerator line: one tile longer, driven by the 2.4 m high-speed shaft, with hydrogen coolers on cooling water.", "footprint": [4, 3], "change_ports": {"mechanical_in": {"height": 2.4}, "electricity_out": {"offset": [3, 1]}}, "add_ports": [{"id": "coolant_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}]}}
+      ]
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "role": "power.prime_mover",
+      "industry": "power",
+      "archetype": "rotary_machine",
+      "contract": {
+        "footprint": [3, 3],
+        "ports": [
+          {"id": "steam_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "steam", "height": 3.08},
+          {"id": "mechanical_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "mechanical", "height": 1.05}
+        ]
+      },
+      "anchor": "raised steam inlet on the north edge at 3.08 m and the east coupling",
+      "tall_element": "steam chest or casing",
+      "capability": {"mechanical_kw": [1, 2, 4]},
+      "multipliers": "doubling",
+      "note": "Prime movers are not drop-in: the footprint grows with every rung.",
+      "rungs": [
+        {"grade": 1, "building": "steam_engine", "tech_level": 2, "type_name": "Beam and crank engine"},
+        {"grade": 2, "building": "steam_turbine", "tech_level": 3, "type_name": "Condensing turbine", "contract_delta": {"reason": "One tile longer; a surface condenser needs cooling water and returns condensate.", "footprint": [4, 3], "change_ports": {"mechanical_out": {"offset": [3, 1]}}, "add_ports": [{"id": "coolant_in", "offset": [2, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}, {"id": "condensate_out", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "liquid", "height": 1.05}]}},
+        {"grade": 3, "building": "supercritical_turbine", "tech_level": 5, "type_name": "Supercritical reheat turbine", "contract_delta": {"reason": "Six tiles with a reheat loop; drives the 2.4 m high-speed shaft.", "footprint": [6, 3], "rename_ports": {"steam_in": "main_steam_in"}, "change_ports": {"mechanical_out": {"offset": [5, 1], "height": 2.4}, "coolant_in": {"offset": [3, 2]}}, "add_ports": [{"id": "cold_reheat_out", "offset": [3, 0], "direction": "north", "kind": "out", "transport_class": "steam", "height": 3.08}, {"id": "hot_reheat_in", "offset": [4, 0], "direction": "north", "kind": "in", "transport_class": "steam", "height": 3.08}]}},
+        {"grade": 3, "building": "sco2_turbine", "tech_level": 5, "type_name": "Supercritical CO2 turbine (axial)", "contract_delta": {"reason": "Closed CO2 Brayton cycle: gas in and out instead of steam and condensate.", "footprint": [4, 3], "remove_ports": ["steam_in", "condensate_out"], "change_ports": {"mechanical_out": {"height": 2.4}}, "add_ports": [{"id": "sco2_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "gas", "height": 1.05}, {"id": "co2_return_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "gas", "height": 1.05}]}, "alternative_to": "supercritical_turbine", "status": "owner decides which sCO2 design ships (doc 02 section 2.8)"},
+        {"grade": 3, "building": "supercritical_co2_turbine", "tech_level": 5, "type_name": "Supercritical CO2 turbine (radial)", "contract_delta": {"reason": "Radial cartridge skid on a 4x2 footprint.", "footprint": [4, 2], "remove_ports": ["steam_in", "condensate_out"], "change_ports": {"mechanical_out": {"offset": [3, 0]}, "coolant_in": {"offset": [0, 1]}}, "add_ports": [{"id": "sco2_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "gas", "height": 1.05}, {"id": "co2_return_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "gas", "height": 1.05}]}, "alternative_to": "supercritical_turbine", "status": "owner decides which sCO2 design ships (doc 02 section 2.8)"}
+      ]
+    },
+    {
+      "id": "hydro",
+      "name": "Hydro",
+      "role": "power.prime_mover",
+      "industry": "power",
+      "archetype": "water_works",
+      "contract": {
+        "footprint": [3, 3],
+        "site": "river_bank",
+        "ports": [
+          {"id": "mechanical_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "mechanical", "height": 1.05}
+        ]
+      },
+      "anchor": "east coupling at 1.05 m into the shaft network",
+      "tall_element": "wheel | penstock | dam intake",
+      "capability": {"mechanical_kw": [10, 40, 160]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "water_wheel", "tech_level": 2, "type_name": "Undershot wheel"},
+        {"grade": 2, "building": "hydro_turbine", "tech_level": 3, "type_name": "Flume turbine"},
+        {"grade": 3, "building": "hsw_turbine", "tech_level": 4, "type_name": "Impulse turbine", "contract_delta": {"reason": "Sits on a 2x2 platform inside a dam turbine chamber.", "footprint": [2, 2], "site": "dam_chamber", "change_ports": {"mechanical_out": {"offset": [1, 1]}}}, "requires": ["dam"]}
+      ]
+    },
+    {
+      "id": "rolling_mill",
+      "name": "Rolling Mill",
+      "role": "forming.rolling",
+      "industry": "manufacturing",
+      "archetype": "line_machine",
+      "contract": {
+        "footprint": [6, 3],
+        "ports": [
+          {"id": "mechanical_in", "offset": [3, 0], "direction": "north", "kind": "in", "transport_class": "mechanical", "height": 1.05},
+          {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "hot_cast_steel", "height": 0.8},
+          {"id": "product_out", "offset": [5, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8},
+          {"id": "liquid_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65}
+        ]
+      },
+      "anchor": "hot stock in on the west edge, product out on the east, both at 0.8 m",
+      "tall_element": "mill stand",
+      "capability": {"rolling": [1, 2, 3]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "rolling_mill", "tech_level": 2, "type_name": "Three-high bar mill"},
+        {"grade": 2, "building": "rolling_mill_g2", "tech_level": 3, "type_name": "Two-high reversing mill", "contract_delta": {"reason": "Electric main drive replaces the line shaft on the same tile; a gas-fired reheat furnace needs fuel.", "remove_ports": ["mechanical_in"], "add_ports": [{"id": "electricity_in", "offset": [3, 0], "direction": "north", "kind": "in", "transport_class": "electricity", "height": 1.05}, {"id": "fuel_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "gas", "height": 0.45}]}},
+        {"grade": 3, "building": "rolling_mill_g3", "tech_level": 5, "type_name": "Four-high Steckel mill", "contract_delta": {"reason": "Coiler furnaces are electric: no fuel gas.", "remove_ports": ["fuel_in"]}}
+      ]
+    },
+    {
+      "id": "drawing_extrusion",
+      "name": "Drawing & Extrusion",
+      "role": "forming.drawing",
+      "industry": "manufacturing",
+      "archetype": "line_machine",
+      "contract": {
+        "footprint": [6, 3],
+        "ports": [
+          {"id": "mechanical_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "mechanical", "height": 1.05},
+          {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8},
+          {"id": "product_out", "offset": [5, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8}
+        ]
+      },
+      "anchor": "stock in on the west edge, product out on the east, both at 0.8 m",
+      "tall_element": "press frame",
+      "capability": {"drawing": [1, 2, 3]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "drawing_extrusion", "tech_level": 2, "type_name": "Draw bench and screw press"},
+        {"grade": 2, "building": "drawing_extrusion_g2", "tech_level": 4, "type_name": "Hydraulic extrusion press", "contract_delta": {"reason": "Electric hydraulic drive replaces the line shaft on the same tile.", "remove_ports": ["mechanical_in"], "add_ports": [{"id": "electricity_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "electricity", "height": 1.05}]}},
+        {"grade": 3, "building": "drawing_extrusion_g3", "tech_level": 5, "type_name": "Automated extrusion line"}
+      ]
+    },
+    {
+      "id": "assembly",
+      "name": "Assembly",
+      "role": "manufacturing.assembly",
+      "industry": "manufacturing",
+      "archetype": "frame",
+      "contract": {
+        "footprint": [6, 4],
+        "ports": [
+          {"id": "parts_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8},
+          {"id": "frame_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8},
+          {"id": "assembly_out", "offset": [5, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8}
+        ]
+      },
+      "anchor": "parts in on the west edge, assemblies out on the east, conveyors at 0.8 m",
+      "tall_element": "crane or roof line",
+      "capability": {"assembly": [1, 2, 3, 4]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "assembly_g1", "tech_level": 2, "type_name": "Bench"},
+        {"grade": 2, "building": "assembly_g2", "tech_level": 3, "type_name": "Fitting shop"},
+        {"grade": 3, "building": "assembly_g3", "tech_level": 4, "type_name": "Production line"},
+        {"grade": 4, "building": "assembly_g4", "tech_level": 5, "type_name": "Clean / precision"}
+      ]
+    },
+    {
+      "id": "injection_lance",
+      "name": "Injection Lance",
+      "role": "thermal.injection",
+      "industry": "metallurgy",
+      "archetype": "tower",
+      "contract": {
+        "footprint": [3, 3],
+        "ports": [
+          {"id": "lance_out", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "air", "height": 1.05},
+          {"id": "air_in", "offset": [2, 1], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
+          {"id": "carbon_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "carbon", "height": 1.2}
+        ]
+      },
+      "anchor": "lance outlet on the west edge at 1.05 m",
+      "tall_element": "lance mast",
+      "capability": {"injection": [1, 2]},
+      "multipliers": "doubling",
+      "rungs": [
+        {"grade": 1, "building": "injection_lance", "tech_level": 3, "type_name": "Carbon and air lance"},
+        {"grade": 2, "building": "electric_injection_lance", "tech_level": 4, "type_name": "Electric arc lance", "contract_delta": {"reason": "The arc needs electricity.", "add_ports": [{"id": "electricity_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "electricity", "height": 1.05}]}}
+      ]
+    },
+    {"id": "gas_storage", "name": "Gas storage", "role": "gas_storage", "industry": "chemistry", "archetype": "plant", "contract": {"footprint": [5, 5], "ports": [{"id": "gas_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas"]}, {"id": "gas_out", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas"]}]}, "anchor": "Authoritative ports and connector areas in the scoped pilot packet.", "tall_element": "The relief vent riser: a 0.2 m stainless header collecting the relief valves of all three spheres, carried up a braced mast at the north-east of the compound to a weather cap at 14.8 m with a beacon-red obstruction lamp under it. It is the only thing above the sphere crowns and the visible proof that the vessels are under pressure.", "capability": {}, "multipliers": "doubling", "rungs": [{"grade": 1, "building": "gas_storage_g1", "tech_level": 2, "type_name": "Gasholder"}, {"grade": 2, "building": "gas_storage_g2", "tech_level": 3, "type_name": "Large telescopic holder", "contract_delta": {"reason": "Preserve the authoritative batch-2 geometry and connections at this grade.", "footprint": [6, 6], "change_ports": {"gas_in": {"id": "gas_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas", "methane"]}, "gas_out": {"id": "gas_out", "offset": [2, 5], "direction": "south", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas", "methane"]}}}}, {"grade": 3, "building": "gas_storage_g3", "tech_level": 4, "type_name": "Industrial pressure spheres", "contract_delta": {"reason": "Preserve the authoritative batch-2 geometry and connections at this grade.", "change_ports": {"gas_in": {"id": "gas_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["fuel_gas", "methane", "hydrogen", "oxygen", "carbon_dioxide"]}, "gas_out": {"id": "gas_out", "offset": [2, 5], "direction": "south", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["fuel_gas", "methane", "hydrogen", "oxygen", "carbon_dioxide"]}}}}]},
+    {"id": "machine_tool", "name": "Machine tools", "role": "machine_tool", "industry": "manufacturing", "archetype": "plant", "contract": {"footprint": [5, 3], "ports": [{"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "iron_parts", "steel_parts", "frame"]}, {"id": "mechanical_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}, {"id": "coolant_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["water", "lubricant", "solvent"]}, {"id": "product_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "tool", "fastener", "steel_parts", "iron_parts"]}, {"id": "swarf_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}]}, "anchor": "Authoritative ports and connector areas in the scoped pilot packet.", "tall_element": "The mist extraction stack and beacon mast at the north-east: a 0.35 m stainless duct from both machine roofs rising to a cowl at 5.20 m, with a mast above carrying the three-lens stack light and a vertical LED strip, top at 6.00 m.", "capability": {}, "multipliers": "doubling", "rungs": [{"grade": 1, "building": "machine_tool_g1", "tech_level": 2, "type_name": "Lathe and drill"}, {"grade": 2, "building": "machine_tool_g2", "tech_level": 3, "type_name": "Milling machine"}, {"grade": 3, "building": "machine_tool_g3", "tech_level": 4, "type_name": "Precision grinder", "contract_delta": {"reason": "Preserve the authoritative batch-2 geometry and connections at this grade.", "remove_ports": ["mechanical_in"]}}, {"grade": 4, "building": "machine_tool_g4", "tech_level": 5, "type_name": "CNC and EDM cell"}]},
+    {"id": "particulate_filter", "name": "Particulate filters", "role": "particulate_filter", "industry": "chemistry", "archetype": "plant", "contract": {"footprint": [3, 3], "ports": [{"id": "gas_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]}, {"id": "gas_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]}, {"id": "dust_out", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["new:fly_ash"]}]}, "anchor": "Authoritative ports and connector areas in the scoped pilot packet.", "tall_element": "The outlet duct and beacon mast: a 0.5 m duct leaving the casing top, rising to a bend at 10.4 m before it drops down the east face, with a teal band and a slim beacon carried to 11.0 m alongside it.", "capability": {}, "multipliers": "doubling", "rungs": [{"grade": 1, "building": "particulate_filter_g1", "tech_level": 2, "type_name": "Baffle and settling chamber"}, {"grade": 2, "building": "particulate_filter_g2", "tech_level": 3, "type_name": "Cyclone"}, {"grade": 3, "building": "particulate_filter_g3", "tech_level": 4, "type_name": "Bag house"}, {"grade": 4, "building": "particulate_filter_g4", "tech_level": 5, "type_name": "Electrostatic precipitator"}]}
+  ]
+}

@@ -1,0 +1,66 @@
+{
+	"driver": "opengl3",
+	"gpu": "Apple M5 Pro",
+	"modules_placed": 24,
+	"passes": [
+		{
+			"draw_calls": 1301,
+			"mean_ms": 7.237,
+			"median_ms": 7.235,
+			"objects": 1301,
+			"p95_ms": 7.343,
+			"primitives": 1409272,
+			"shadow_draw_calls": 0,
+			"shadow_primitives": 7575392,
+			"view": "near35"
+		},
+		{
+			"draw_calls": 3147,
+			"mean_ms": 12.227,
+			"median_ms": 12.224,
+			"objects": 3147,
+			"p95_ms": 12.342,
+			"primitives": 2637712,
+			"shadow_draw_calls": 0,
+			"shadow_primitives": 8261232,
+			"view": "strategy90"
+		},
+		{
+			"draw_calls": 3823,
+			"mean_ms": 17.437,
+			"median_ms": 17.441,
+			"objects": 3823,
+			"p95_ms": 17.794,
+			"primitives": 6008084,
+			"shadow_draw_calls": 0,
+			"shadow_primitives": 7598082,
+			"view": "far180"
+		},
+		{
+			"draw_calls": 1411,
+			"mean_ms": 9.081,
+			"median_ms": 9.074,
+			"objects": 1411,
+			"p95_ms": 9.265,
+			"primitives": 2636186,
+			"shadow_draw_calls": 0,
+			"shadow_primitives": 344000,
+			"view": "strategy90_shadowopt"
+		},
+		{
+			"draw_calls": 454,
+			"mean_ms": 4.262,
+			"median_ms": 4.252,
+			"objects": 454,
+			"p95_ms": 4.365,
+			"primitives": 1409272,
+			"shadow_draw_calls": 0,
+			"shadow_primitives": 405246,
+			"view": "near35_shadowopt"
+		}
+	],
+	"render_resolution": "(1920.0, 1080.0)",
+	"renderer": "gl_compatibility",
+	"timing": "wall-clock intervals between explicitly drawn frames, not GPU timestamps",
+	"vsync": "disabled"
+}

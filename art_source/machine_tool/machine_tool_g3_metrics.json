@@ -1,0 +1,631 @@
+{
+  "id": "machine_tool_g3",
+  "family": "machine_tool",
+  "factory": "workshop",
+  "footprint": [
+    5,
+    3
+  ],
+  "height_max": 5.0,
+  "style": {
+    "tech_level": 4,
+    "industry": "manufacturing",
+    "enforcement": "strict",
+    "materials": {
+      "Workshop_BeaconAmber": "Emissive_BeaconAmber",
+      "Workshop_BeaconGreen": "Emissive_BeaconGreen",
+      "Workshop_BeaconRed": "Emissive_BeaconRed",
+      "Workshop_CabinetGrey": "Accent_CabinetGrey",
+      "Workshop_CableBlack": "Accent_CableBlack",
+      "Workshop_Concrete": "Shared_Concrete",
+      "Workshop_Glass": "Shared_Glass",
+      "Workshop_Iron": "Shared_Iron",
+      "Workshop_MachinePaint": "Local_MachinePaint",
+      "Workshop_Paint": "Shared_BlueShell",
+      "Workshop_PortBand": "Port_Band",
+      "Workshop_SafetyYellow": "Accent_SafetyYellow",
+      "Workshop_SignalRed": "Accent_SignalRed",
+      "Workshop_Soot": "Shared_Soot",
+      "Workshop_Stainless": "Shared_Stainless",
+      "Workshop_Stone": "Shared_Refractory"
+    },
+    "accents": [
+      "cabinet_grey",
+      "cable_black",
+      "glass",
+      "safety_yellow",
+      "signal_red",
+      "stack_light"
+    ],
+    "problems": []
+  },
+  "port_fittings": {
+    "stock_in": {
+      "node": "PortFitting_stock_in_in",
+      "class": "palletized",
+      "kind": "in",
+      "fitting": "roller_end",
+      "own_body": false,
+      "own_body_width": null
+    },
+    "coolant_in": {
+      "node": "PortFitting_coolant_in_in",
+      "class": "liquid",
+      "kind": "in",
+      "fitting": "flange_pair",
+      "own_body": false,
+      "own_body_width": null
+    },
+    "product_out": {
+      "node": "PortFitting_product_out_out",
+      "class": "palletized",
+      "kind": "out",
+      "fitting": "roller_end",
+      "own_body": false,
+      "own_body_width": null
+    },
+    "swarf_out": {
+      "node": "PortFitting_swarf_out_out",
+      "class": "bulk",
+      "kind": "out",
+      "fitting": "chute_mouth",
+      "own_body": false,
+      "own_body_width": null
+    }
+  },
+  "design": {
+    "hero": {
+      "min": [
+        -2.25,
+        0.3499999940395355,
+        -0.574999988079071
+      ],
+      "max": [
+        1.1700000762939453,
+        1.7999999523162842,
+        1.1649999618530273
+      ],
+      "size": [
+        3.4200000762939453,
+        1.4499999582767487,
+        1.7399999499320984
+      ],
+      "objects": [
+        "Hero_Grout",
+        "Hero_Isolation",
+        "Hero_Isolation.001",
+        "Hero_Cast_bed",
+        "Hero_Service_cover",
+        "Hero_Service_cover_screw",
+        "Hero_Service_cover_screw.001",
+        "Hero_Service_cover_screw.002",
+        "Hero_Service_cover_screw.003",
+        "Hero_Service_cover.001",
+        "Hero_Service_cover_screw.004",
+        "Hero_Service_cover_screw.005",
+        "Hero_Service_cover_screw.006",
+        "Hero_Service_cover_screw.007",
+        "Hero_Bed_way",
+        "Hero_Bed_way.001",
+        "Hero_Grinder_table",
+        "Hero_Centre_foot",
+        "Hero_Centre_pedestal",
+        "Hero_Centre_bore",
+        "Hero_Centre_foot.001",
+        "Hero_Centre_pedestal.001",
+        "Hero_Centre_bore.001",
+        "Hero_Head_quill",
+        "Hero_Tail_quill",
+        "Hero_Drive_plate",
+        "Hero_Workpiece",
+        "Hero_Drive_dog",
+        "Hero_Dresser_foot",
+        "Hero_Diamond_dresser",
+        "Hero_Travel_dog",
+        "Hero_Travel_dog.001",
+        "Hero_Wheelhead_foot",
+        "Hero_Swivel_slide",
+        "Hero_Wheelhead_slide",
+        "Hero_Wheelhead_upper",
+        "Hero_Wheel_bearing",
+        "Hero_Wheel_spindle",
+        "Hero_Grinding_wheel",
+        "Hero_Wheel_flange",
+        "Hero_Wheel_flange.001",
+        "Hero_Wheel_guard",
+        "Hero_Guard_back_stay",
+        "Hero_Inspection_flap",
+        "Hero_Flap_hinge",
+        "Hero_Wheel_motor",
+        "Hero_Wheel_motor_fin",
+        "Hero_Wheel_motor_fin.001",
+        "Hero_Wheel_motor_fin.002",
+        "Hero_Wheel_motor_fin.003",
+        "Hero_Wheel_motor_fin.004",
+        "Hero_Wheel_motor_fin.005",
+        "Hero_Wheel_motor_fin.006",
+        "Hero_Wheel_motor_fin.007",
+        "Hero_Motor_belt_case",
+        "Hero_Upper_splash",
+        "Hero_Upper_splash_lip",
+        "Hero_Splash_support",
+        "Hero_Splash_support.001",
+        "Hero_Feed_handwheel_rim",
+        "Hero_Feed_handwheel_hub",
+        "Hero_Feed_handwheel_spoke",
+        "Hero_Feed_handwheel_spoke.001",
+        "Hero_Feed_handwheel_spoke.002",
+        "Hero_Feed_dial",
+        "Hero_Feed_handwheel_rim.001",
+        "Hero_Feed_handwheel_hub.001",
+        "Hero_Feed_handwheel_spoke.003",
+        "Hero_Feed_handwheel_spoke.004",
+        "Hero_Feed_handwheel_spoke.005",
+        "Hero_Feed_dial.001",
+        "Hero_Hydraulic_unit",
+        "Hero_Hydraulic_gauge",
+        "Hero_Hydraulic_gauge_glass",
+        "Hero_Hydraulic_feed"
+      ],
+      "measure_m": 3.4200000762939453
+    },
+    "accent_count": 4
+  },
+  "motion_check": {
+    "status": "not_animated",
+    "scope": "rest pose only"
+  },
+  "animation": {},
+  "mount": null,
+  "sockets": [],
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "kind": "module",
+  "motion": "articulated",
+  "port_areas": [],
+  "budget": {
+    "near": 28000,
+    "medium": 14000,
+    "far": 7000,
+    "surfaces": 24
+  },
+  "markers": {
+    "Port_stock_in": [
+      -5.0,
+      0.8,
+      0.0
+    ],
+    "Port_coolant_in": [
+      -2.0,
+      0.65,
+      3.0
+    ],
+    "Port_product_out": [
+      5.0,
+      0.8,
+      0.0
+    ],
+    "Port_swarf_out": [
+      2.0,
+      0.8,
+      3.0
+    ]
+  },
+  "pivots": {
+    "GrinderTable": [
+      -0.7,
+      1.0,
+      0.62
+    ],
+    "GrinderWheel": [
+      -0.7,
+      1.25,
+      0.299
+    ],
+    "SurfaceTable": [
+      1.35,
+      0.95,
+      -0.83
+    ],
+    "SeparatorDrum": [
+      3.3,
+      2.48,
+      -1.6
+    ]
+  },
+  "near": {
+    "triangles": 27914,
+    "fitting_triangles": 848,
+    "surfaces": 24,
+    "groups": {
+      "Static": 26258,
+      "GrinderTable": 848,
+      "GrinderWheel": 416,
+      "SurfaceTable": 108,
+      "SeparatorDrum": 284
+    },
+    "bounds": {
+      "min": [
+        -5.0,
+        0.0,
+        -2.8
+      ],
+      "max": [
+        5.0,
+        4.982,
+        3.005
+      ]
+    }
+  },
+  "medium": {
+    "triangles": 10630,
+    "fitting_triangles": 648,
+    "surfaces": 24,
+    "groups": {
+      "Static": 9618,
+      "GrinderTable": 492,
+      "GrinderWheel": 240,
+      "SurfaceTable": 108,
+      "SeparatorDrum": 172
+    },
+    "bounds": {
+      "min": [
+        -5.0,
+        0.0,
+        -2.8
+      ],
+      "max": [
+        5.0,
+        4.982,
+        3.0
+      ]
+    }
+  },
+  "far": {
+    "triangles": 5974,
+    "fitting_triangles": 328,
+    "surfaces": 24,
+    "groups": {
+      "Static": 5434,
+      "GrinderTable": 324,
+      "GrinderWheel": 72,
+      "SurfaceTable": 36,
+      "SeparatorDrum": 108
+    },
+    "bounds": {
+      "min": [
+        -5.0,
+        0.0,
+        -2.8
+      ],
+      "max": [
+        5.0,
+        4.982,
+        3.0
+      ]
+    }
+  },
+  "coverage": {
+    "classes": {
+      "base.stainless": "000055",
+      "base.iron": "0000aa",
+      "base.masonry": "0000ff",
+      "base.soot": "005500",
+      "paint": "005555",
+      "accent.safety_yellow": "0055aa",
+      "accent.cabinet_grey": "0055ff",
+      "accent.glass": "00aa00",
+      "accent.cable_black": "00aa55",
+      "accent.stack_light": "00aaaa",
+      "accent.signal_red": "00aaff",
+      "port_band": "00ff00"
+    },
+    "views": {
+      "sw": {
+        "pixels": 178737,
+        "unclassified": 0,
+        "shares": {
+          "accent.cabinet_grey": 0.0613,
+          "accent.cable_black": 0.0217,
+          "accent.glass": 0.0022,
+          "accent.safety_yellow": 0.0055,
+          "accent.signal_red": 0.0024,
+          "accent.stack_light": 0.0008,
+          "base.iron": 0.1603,
+          "base.masonry": 0.4308,
+          "base.soot": 0.0075,
+          "base.stainless": 0.2339,
+          "paint": 0.0656,
+          "port_band": 0.0081
+        }
+      },
+      "ne": {
+        "pixels": 159634,
+        "unclassified": 0,
+        "shares": {
+          "accent.cabinet_grey": 0.0318,
+          "accent.cable_black": 0.0352,
+          "accent.safety_yellow": 0.0037,
+          "accent.signal_red": 0.0001,
+          "accent.stack_light": 0.0024,
+          "base.iron": 0.19,
+          "base.masonry": 0.307,
+          "base.soot": 0.0079,
+          "base.stainless": 0.3229,
+          "paint": 0.0959,
+          "port_band": 0.0032
+        }
+      },
+      "strategy": {
+        "pixels": 33092,
+        "unclassified": 0,
+        "shares": {
+          "accent.cabinet_grey": 0.056,
+          "accent.cable_black": 0.0227,
+          "accent.glass": 0.0024,
+          "accent.safety_yellow": 0.0053,
+          "accent.signal_red": 0.0023,
+          "accent.stack_light": 0.0008,
+          "base.iron": 0.1631,
+          "base.masonry": 0.402,
+          "base.soot": 0.008,
+          "base.stainless": 0.2637,
+          "paint": 0.0656,
+          "port_band": 0.0081
+        }
+      }
+    },
+    "summary": {
+      "paint": 0.0808,
+      "accent": 0.0835,
+      "signal_red": 0.0012,
+      "port_band": 0.0056,
+      "emissive": 0.0,
+      "unknown": 0.0,
+      "strategy_paint": 0.0656,
+      "strategy_accent": 0.0895,
+      "dominant_accents": [],
+      "overrides": {},
+      "port_band_expected": 0.0043,
+      "port_band_min": 0.0021
+    },
+    "problems": []
+  },
+  "provenance": {
+    "schema": 1,
+    "asset_id": "machine_tool_g3",
+    "sources": {
+      "tools/blender/candidate_kit.py": "9db702bea4b8e12538beee3287672913e20e89ed6eaff05dafcf7472dd49bb33",
+      "tools/blender/asset_template.py": "a30d00e1f0a54ddcbfbb5205e550cb844a08914d0d93f13d43df6743e523243c",
+      "tools/blender/tokens.py": "bec826b983b85f85232b94f4c0eb866df8be9adad97cd6dc37713afa190ba670",
+      "tools/blender/review_render.py": "c90a83e5817cd31032bba493ae0e154e7b3d3caebc4a4ee0f83e369432aaf1e0",
+      "tools/blender/check_source.py": "9faae9d5ca16530292d685d1632c12ac0da607206801aa5906da34b8fe8a02f1",
+      "tools/blender/contract_checks.py": "76e7d00318f9dd49788e9126bef88e99bbaf8ab384dbb9aae14b1186a2ad02f4",
+      "tools/asset_contract.py": "ca905d3ec61ea1c4a4d5996fadf3921c750d2e32cce647d3b0e6f264c3813d6b",
+      "tools/asset_ladder.py": "1fa75486c07d2736400b1e982ee18c1a0c5b21d316a2b2c7e5418db45ca9f8ac",
+      "tools/asset_provenance.py": "6c1e145afe853b90d728641fdaeb024f02bc8b60f594a0a7e327f09b659e094b",
+      "tools/asset-pilot": "1b8ce82b6efa4fe858336a54921f0771f68f5a249dae2fee8e64403bb7b2badb",
+      "tools/asset_motion.py": "23cae9ba782e1f9bcde71f7aec767a27583c28d3629ca4e5cdcbe65b82e62253",
+      "tools/asset-build": "b50038ede732037278ec108ce9e1ce73a43d78d118256b6b42e063da17bbbe0a",
+      "tools/asset_pilot.py": "992cd6b65293c0806c2d8941bf33dd02e001b71423683603b41d21edb3c6e081",
+      "tools/asset-promote": "ec21a2bc85d2e2e641c227570f8e132de7cff9e68e9008e86391cfd500b6cb02",
+      "tools/asset_job.py": "65ea3c9eb62f28f9861e9eee73827c155b58a234a4ab04aa7d963b3d0bb7c974",
+      "tools/asset-usage": "a57036d9c60a4650d99f3e71652191fe93aec8af09652a5995078142a3583522",
+      "tools/asset-preview": "2f984d06cea19722e498177b4c37c6e085b74f2ef54089c2fd4bafa9a677cd98",
+      "tools/asset-image": "0807eb1d259384e7a16a4f12bbefe189d7834308e642634d2f49789f3f75ece1",
+      "scripts/world_state.gd": "40627f6bf7309f2d3617a422694dc497be105c9419c37e261c543398474d5f34",
+      "scripts/power_network.gd": "facc25007573c21bdedbe5cd5147f57f4f6bb71fc5c36cc8ffae7f2a631cefcb",
+      "scripts/resources_panel.gd": "fbe1356d61f229683d66045a0d788f1763126e54d0efeb82522421ee362c23fd",
+      "scripts/campfire_model.gd": "ac603acd023136307bd8e9b3cfee5823bfafe688ec841297cf103e5327385376",
+      "scripts/frontier_definitions.gd": "355a0595668bca78b7c77f06e803c49e8508383de523a25187e3b96455007bf6",
+      "scripts/construction_view.gd": "6ee116ae7bd9b8eca4a5a32b35fd5ff9384cdbd49469ca9456b4dd70df5a843a",
+      "scripts/cooling_model.gd": "89c287a0bbbc9655aedf7c0bb79386a501b991a769f347844ba66f14a64873da",
+      "scripts/lighting_looks.gd": "329935b3b845e3bd219e0ad914b5741cd6b2e55c23ca31ad8e1a3c86bd1c29a0",
+      "scripts/recipe_progress_view.gd": "5448ed74895d495ac374588a3fa5fe15c3d49994ad80c70880ee5209aef3877e",
+      "scripts/module_routes.gd": "1c239d33f9e428d5a40536c054edee9c364a3e39ed260469ed80ef9bad7648d6",
+      "scripts/storage_factory.gd": "495bb57a82e69827c1d50c57742d8244c930c80632b5805d3581858ed808cf7b",
+      "scripts/world_view.gd": "75768027d65ce13886b8384491d0d7bd060999e953f4c9a2327398778298c340",
+      "scripts/frontier_panel.gd": "3dbee379a5bb20554f8aac94097eb1ff0745360c9cbb58254f9dafba02ada3a6",
+      "scripts/debug_log.gd": "a2ab7bdd1f00b3d4d68454d271ae03135afe71a1766bfd5445b570f1eb2f0244",
+      "scripts/terrain_elevation.gd": "16480a2f9f1b37c6256d0bfb8ddb2a0d46150546ad9fc4c07bec55e02bbafac8",
+      "scripts/tent_factory.gd": "3f6c95134d42e721e8b6ca2e1268b949825c75709dd4bd79bea53bc59322102b",
+      "scripts/cart_logistics.gd": "ec173c742238a6b9ba8babb8d33ed5fcd2d3335b4ee7022059d375b3e21b1ece",
+      "scripts/meadow_details.gd": "0d49f5768bc10dc5b0bb4c5f4bba01e505381c7025891b1f281826c4b4149d1d",
+      "scripts/tree_factory.gd": "f0df740d4428c674864d2e0471fa65c4a49f365962b713751328e05ad04d6612",
+      "scripts/industrial_view.gd": "64770ae608febf65b7f6d0d700c00f59da329ba18ac8088ccc8365ef70285a63",
+      "scripts/terrain_layer.gd": "16df452f37409417687b9237174d89433b0737c956473f34ddb580d1cc18ebee",
+      "scripts/map_expansion.gd": "575c9a0acab362f9ce6268dcaeefc8d0ef358d00776a1981a3e0ab36f765d7bb",
+      "scripts/skill_progression.gd": "f9128718eb9d726a410817a6304457f69c65938920fc0c31952b15fd189dbbf3",
+      "scripts/snapshot_record.gd": "38438efef85ca08569ffe473296a8993eecb26dd9049cea2f39088d8b4d79955",
+      "scripts/pickup_view.gd": "2083eff31c777602b10091a06f1c0c31932f8f9bc37c045d8d63e6d19ee5d9c8",
+      "scripts/casting_model.gd": "1dd54d2170f419cfb510198f9289c88c2224980d4989523e6345fb9603ea1c99",
+      "scripts/combat_system.gd": "09d37450d8c61c44efce4d1177a05fbe1c9cd70d4d9c3f8ea2aba2b735ffcb16",
+      "scripts/ground_cover.gd": "b4a19d9356f66a85c15def46184af39c99715a02cceae6db5e499da88c70c3fa",
+      "scripts/game_menu.gd": "4df1bd15c022452fa85bda1539674be69a76e4aaeea95f512f9ba5d623a885e8",
+      "scripts/industrial_modules.gd": "25c162418f45e6fac538989ce021827feb8dd4e3aec863d771291f1bd9768884",
+      "scripts/defence_panel.gd": "e992ab9e8300308c49e15db76b65bc7e8ad2335a94c27e7bacb411ae22aebefe",
+      "scripts/frontier.gd": "eb39328fb495bd7d1ef1bf7e8f546bfb1f3523dfb18ae31fb365b07b14de8e79",
+      "scripts/oven_factory.gd": "3812d392599da07fbc3bac41890196fce6fcf01b1f205ad23ecec89cbf4b6ebb",
+      "scripts/retort_factory.gd": "5d4453af0a97a2c09a9183926d49748c6936f7ae17c657cf4a242cdab1d2b801",
+      "scripts/latrine_factory.gd": "e5b6493ed108600b15c7570e99639109f16200285008b64caa96a2312e12717c",
+      "scripts/defence_view.gd": "cec6c1f76064cf9b9ab6dcbd2a3e973fe7772fa99ae0a9c233317c5e61c641eb",
+      "scripts/kiln_factory.gd": "c7f18d0a5e1206902e26b7f73c40a03b190a2854c9a9423027eb9272b11133b3",
+      "scripts/pump_factory.gd": "2947118128f84b41ace2107abf4d34d6821f61712046f5d44c8ede1a5c52a3f5",
+      "scripts/research_panel.gd": "e21dfd7975906d831a374b2eebbd9dce1859abd7d461fbe96d4e69449d8a605d",
+      "scripts/style_tokens.gd": "add1aa7ced8c7e20b217f56357dfd6e272820ed37f31392369423bbedad12e3f",
+      "scripts/good_icons.gd": "0fa1fa8ed70aaa0bb00574f7db28e1017e8c9b0e761fc707df3b2dd10d0bfddd",
+      "scripts/power_model.gd": "309c6062a296034a1700e90b625e0b290b433cbae522a6d686d93469b9792aaa",
+      "scripts/map_generator.gd": "c302040200b89a84a9c5d2c5748e5da2626b30d8170bbd633f1eea9062dbfdae",
+      "scripts/bridge_layout.gd": "951fb75f4553abebe66ed39f454d23b6d5aa2fdc15249cba37acecfef33e07d5",
+      "scripts/settler_needs.gd": "b232c9116c2c76df2bff8f035cf91ed2ea5406df0a70bc085675bd0d3f1fcd40",
+      "scripts/main.gd": "737267ce620a9a097abaef97d17a9362871e17030b79cfbe15e4b481de68906e",
+      "scripts/simulation_session.gd": "db70ad076ef0c4bca1f83574f97c6cb955c88acad36d7ffdcd0131239413ff3a",
+      "scripts/goods_accounting.gd": "0de2a1414a7c1df2a21a899d5484c036588827f12a2c6c615d52a071f00b7f5b",
+      "scripts/process_chamber_model.gd": "c8eb345ca1878bbae6dbfafd29c6b9376d116cfcec5cebe62a097e2f80b31f6a",
+      "scripts/digsite_factory.gd": "517db2242072ebb41a11d650e7252b177557e1e0c51221533b472c92a6890a9d",
+      "scripts/save_panel.gd": "34eca14f1318b67df4e0429ec06ddc5f3d18f25fd4acc9f1c64caa4c467d69dd",
+      "scripts/steel_factory.gd": "0c502f6b5b5493fbf204cdc55c0190ac611150443b1da6bb09cc5177edd34597",
+      "scripts/carbon_model.gd": "def862bea311ef5cb94d57b2064052d9d461144cb53b58ca762f02a8242cafb0",
+      "scripts/combat_data.gd": "ab58e382043ead7443e12b38598bf69f6f97192a5971b4a306a418b54b43a4f4",
+      "scripts/debug_terminal.gd": "021afd06bf8e5f09d0e1abd64a824387c444d6826a51b36afa72982df3edd95d",
+      "scripts/water_access.gd": "21c7d4e2d65aacea53c734ba44a7cebc3c34efd8b7388719f226eae7158f3cfc",
+      "scripts/detail_batch.gd": "9ee2c27743f4307f60bb9dc7b2294b4b957a6963bee68ea998ede498dabd615a",
+      "scripts/settler_accordion.gd": "73591d9eb7b4b8b5de491f9dcb34a845964f3506e7a97a18fe0e638a6d84a603",
+      "scripts/research.gd": "4ad031428e3c0b4fd98060425f50972259074bd610c1b5255e2195c412252491",
+      "scripts/shadow_settings.gd": "86be70b48c6e95f76e5b0bef3126bff80114850a77cbc542cf35c3e4163d6232",
+      "scripts/camera_controller.gd": "966b4d1ce8d471fef40765a6ab4590eaddf496479ed111f6be30081474873853",
+      "scripts/settler_movement.gd": "6efab1917fc3b81762e3b15cc146923fe3f4f9481d62b7d4d98b976c4fc57917",
+      "scripts/settlement_support.gd": "5da50d37f5c5c963bad0f2485c390a3c23e6c9695a4890a8fcce5b9a304d7417",
+      "scripts/terrain_graph.gd": "29c55f1876a59122c997582ee05f997915481fd43004e06e550258cbcdc763af",
+      "scripts/goods_graph.gd": "b7752134be26bd5b17116983bbec5005ce66b594c5d4db8eb479d457aa7ad794",
+      "scripts/settler_spatial_index.gd": "ab954c7482a0d8d9727978e2c46134a55918f8102d9566bb40b17085eef4b578",
+      "scripts/asset_contract.gd": "425435a837a662fa01220992f5ae8bad3c6ac1af699e726dba5edc04c0518226",
+      "scripts/graded_inventory.gd": "84b09ed950f8d53a1cfbdcd9f4fcaa4a78ff234a8531bff025ae948aa5a4bac6",
+      "scripts/river_details.gd": "dfd29a1fd375479ba31e1695542a0ce755d105417419e33dafc4b0b70be596ab",
+      "scripts/site_access.gd": "55eeff8bcbdbb345a4fba59406e4175bbadf6873fa916915a57b8039e5d47f5e",
+      "scripts/building_inspector.gd": "3239435665990ce1daa3177c86450f7d920cfd1c72c9637321f5b57f3bd307cc",
+      "scripts/module_pose_model.gd": "5b27f21ff4586468b7e6259da61829774aadc1f59ce996294ba91f8206d86143",
+      "scripts/ventilation_model.gd": "5a37ebdacedb10e5e42477fa61a18fe6051022880a361c4a8390c83fb69c6c35",
+      "scripts/lighting_controller.gd": "77d4b8eb9cbb43f23bf1dbf0d69751e1a866d4d18b6f7c3cf4e504483fad9c31",
+      "scripts/power_factory.gd": "c11d2d7bc20b5a916ae94609614622463b69e2fdc0585f114e05050ddcd182f3",
+      "scripts/world_snapshot.gd": "f94f4dc28159f53b66e8d0bdacf40e54626f9e00696193891a7f14a9962fb2bf",
+      "scripts/exhaust_network.gd": "33ce6761d48671ab6b9d399ece70ce47f060fd2cc85e0d2f05542c2c784f61b2",
+      "scripts/heat_pilot_factory.gd": "176cd4082ee03df88117095ca408e142ffb78e6ef92fa832582789825d577f44",
+      "scripts/boiler_factory.gd": "66da09a5e087c42526e5122fb4384959631982d7ad19da7954f8aae9bf530c57",
+      "scripts/construction.gd": "19c81aa649b2db0b3887d2b07e26434773f5f5e9c9ba0e47508722c56158d82e",
+      "scripts/workshop_factory.gd": "0076cf5956f56f8ca1059762f1ffd2e5afa5c287a0fd889c5d9d4dbd87318a63",
+      "scripts/terrain_navigation.gd": "047846f87e23a1c8db049c019aa0edaa84ce7d2dda5efbb3e263e9ce7e7ed474",
+      "scripts/starting_supplies.gd": "d2c3fb83875d809bd98da1a431d36e4a77e035605173462f0b6963abb4e1139b",
+      "scripts/build_catalog.gd": "fb5d30852c5a112a341fcede6054d257054fd3af366ff306fcb1056679ae2f67",
+      "scripts/frontier_view.gd": "a20137daa2b157fcfaf6de42f3929fc6fc5dc4b231165fd8d23459a571e03afc",
+      "scripts/building_finish.gd": "019807f9bc8ff9f0f08df830af5de4ef4cc04972ba900dcbbbc8a2e0aaebf193",
+      "scripts/cheats.gd": "ebfb60719cfa74274442ee1c95fc1524f9772f4d99228ec1052860acb6d3af06",
+      "scripts/module_assembly.gd": "f103c3945da837da51bc0ab3d658a3822b55b78ae6d874006ca3a556841a36be",
+      "scripts/recipe_row.gd": "dcaf81680cc77c1f08de8468431fb0b19c894b6adfac36f592900ba174f56984",
+      "scripts/settler_priorities.gd": "15148409f7b7ddb3f7a12158457def76d7115678de37c566a2c686e930802150",
+      "scripts/save_manager.gd": "49053e6b600a9772c7117a049283a9da8d9d3954ea8bf6b08c2b7553f79fb60a",
+      "scripts/data/recipe_def.gd": "5e113415ab5cf5e7d725d1cb1e95bd3fd7b11ec8a3f4a69ca6a252c6bfafdec8",
+      "scripts/data/definitions.gd": "bc92792ea1167ce638953038624025559af3bfb97303e06c1269514d1529df6c",
+      "scripts/data/catalog.gd": "f1af6c974240370366a9df00a2ea7d8b5c9560fab70c2b7d3d61208d7e2758e8",
+      "scripts/data/data_schema.gd": "6b9737c41fc8dbfaac9a671e81e0af1f75c0d785c57733592d379c60a45e2859",
+      "scripts/data/settler_data.gd": "d16f2e8bfdfc8fa393fbd7e4b38de0d2843af23d94c63053e9899bbdf698cf91",
+      "scripts/data/building_data.gd": "f9a85d95ac4fcac448a867cedafb7629413ee039850f78cc3ac3cb2101b4ef6e",
+      "data/catalog/style_tokens.json": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a",
+      "assets/buildings/steelworks/exhaust/exhaust_chimneys_chimney_soot_color.png": "f51bffced4019ee06ab627ca1ca6bb68296a2fae9f78c2d4869a8609801a58f2",
+      "assets/buildings/steelworks/exhaust/exhaust_chimneys_chimney_soot_orm.png": "ee333f5012d96a97ebf872df6ea81980ab4ffb286266bf6b40717a0e2d5fef3a",
+      "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_normal.png": "cfe6358fe51b399cfe52dba9a72069e31a2df04b5067e128e5e5de2006c1a15d",
+      "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Steelworks_Concrete_roughness.png": "8e8582b09e06e1d3705b7fa3bfac2fdaf70835dc8e94b312f1f5b68d9d82b107",
+      "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Steelworks_Iron_roughness.png": "351a5a2484d62458bedefbca29ddcf123d46b0f6b6101cc09f22f3cd8cad57fc",
+      "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Steelworks_Iron_color.png": "b0eb6c205e335a4b07f09e0824b1c3234353d3fb455e04b38cb6108db136de4d",
+      "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_color.png": "96f6593aedbfedfc91c4f395ec30c4204227183ce059b14ed13c92c7dceb89c1",
+      "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Steelworks_Iron_normal.png": "f433fbd365e11b19863603a465ebde481ede271c8ad64375ef1e1644722a7c7a",
+      "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Steelworks_Concrete_normal.png": "8a46bd54a686771953bf1ec1ef441b27990334c3282e2ccbd190e393d04b6317",
+      "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d",
+      "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Steelworks_Concrete_color.png": "2cdf7496f25f8cba9240deb41bc9786482b18170c27b0779873617166314a037",
+      "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_normal.png": "d49531fb73287764ada28f3f4f0661279a896fcdace098d650cf0973790bd47d",
+      "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_roughness.png": "926612c5ac6561c9f51add991fe484cc614f7c5cd22873a96eec5f8422b31cbe",
+      "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a",
+      "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_color.png": "ab7da69f2828a0ed0a1a09bbf5db4a59bf3f150dc48721734228d22bb86d25db",
+      "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f",
+      "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d",
+      "assets/buildings/steelworks/pilot/heat_source_pilot_Pilot_Steelworks_Iron_color.png": "0ecedbd113dc6824c809ab13282bafbc61e7b1fa494c086d3fa8baca02d191e2",
+      "assets/buildings/steelworks/pilot/heat_source_pilot_Pilot_Steelworks_Oxide_normal.png": "844488e00280fca04b4e8a234be2ac2ebe5119d1ceddb4ec6305fbebaf2830bc",
+      "assets/buildings/steelworks/pilot/heat_source_pilot_Pilot_Steelworks_Iron_normal.png": "9895e42abe615c72a6c19276ee136b8c4c205d65b02704e68ec6c57263f9e368",
+      "assets/buildings/steelworks/pilot/heat_source_pilot_Pilot_Steelworks_Oxide_color.png": "5d73c75e5a5045604927231951c644bdb522da3f8f9c04e2828e1a0635c8e327",
+      "assets/buildings/steelworks/pilot/heat_source_pilot_Pilot_Kiln_Brick_color.png": "0538af4c11ee43d79317380bfced776c96362bceae2e4b636ed1579ff10b9614",
+      "assets/buildings/steelworks/pilot/heat_source_pilot_Pilot_Kiln_Brick_roughness.png": "eabb5f2ad589d00f800b74a4bcb19aa9e71d47c19be9edb227435c7c20a6a703",
+      "assets/buildings/steelworks/pilot/heat_source_pilot_Pilot_Steelworks_Concrete_color.png": "cf7ae8d2f8a6e97899e2597198857fe4ff196411f4bcf056546e69beae927f0b",
+      "assets/buildings/steelworks/pilot/heat_source_pilot_Pilot_Steelworks_Oxide_roughness.png": "d51784ec3a8c25c76a16986cdebd77e3f4eba494ad825dac4718f1e9be5ad349",
+      "assets/buildings/steelworks/pilot/heat_source_pilot_Pilot_Steelworks_Concrete_normal.png": "88ab4b87ed1dcc2e522276e02752ec8de6f8cf2b0035f56eb4176a3b179616a6",
+      "assets/buildings/steelworks/pilot/heat_source_pilot_Pilot_Kiln_Brick_normal.png": "b81fa52fdbf5cfe52b0aee029ee92acdbc766c02a7111e64bbf46525f88168ec",
+      "assets/buildings/steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_normal.png": "964e6db4c49dd0608deffec52fa436c50e15d263b706e68995cabca9b12a1085",
+      "assets/buildings/steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_color.png": "16ada0e874dfeaf1e657bf7f6363572ff70366212e3cc86887dc4b2208d9825c",
+      "assets/buildings/steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_roughness.png": "afb0ad04df770a44ca01e8e04e0ce661dcf9b2a385129c0fd87fb6c5c6684a80",
+      "assets/buildings/oven/brick_oven_Oven_Clay_Roughness.png": "f3b59b17221d3b1caec625b3a348fef14c63be6248899d00f92177a7f738be2b",
+      "assets/buildings/oven/brick_oven_Oven_Clay_Color.png": "1bcdf0b47e80bd83e1319aa425976288ca08e4e54d7e5c7e70b0cc6867b13ee4",
+      "assets/buildings/oven/brick_oven_Oven_Clay_Normal.png": "69fe80c7b9cf4d54d7081a1f0373e804a44332f450a3bd8adf3041ef8c9e9163",
+      "assets/buildings/storage/timber_storage_Storage_Timber_Color.png": "135d93dd4cc1fa004ce80464a80064e624341fa866385c79399750dc6a70f485",
+      "assets/buildings/storage/timber_storage_Storage_Timber_Normal.png": "291f311b7c477e9d00752eeea43d3625a9a6650400830306d4a352176c17ea6b",
+      "assets/buildings/storage/timber_storage_Storage_Timber_Roughness.png": "80bd474dfbbb54f0f00eab5be7e98381a1f519b142ebc2c16fd361f207be387e",
+      "assets/buildings/tent/communal_tent_tent_plastic_color.png": "cc9306948ea352223ae7a9f752c32e39e033197f94127199f35a3bdae0857e8c",
+      "assets/buildings/tent/communal_tent_tent_plastic_normal.png": "9c5bc8b59d6e1d68f1d990c0c38c48172d86fb2c9de9749ef4920b12cdb019dc",
+      "assets/buildings/tent/communal_tent_tent_plastic_roughness.png": "bc3549b37b9b9319b8c20866a9a64c5c25e7c69a37a334c5d545dea1ee976f41",
+      "assets/buildings/retort/condenser_copper_color.png": "73f5eb570c0e0609f9668cd3edcf1a81278fd798a066b46da4859f5523dec2c1",
+      "assets/buildings/retort/condenser_condenser_satin_steel_orm.png": "646b4994c848a09d1dc50ee855820e24e8cc76a3dfe663946df980dd9102fd0e",
+      "assets/buildings/retort/coolant_valve_coolant_tank_grey_orm.png": "9ceb61725a20ff5eddb1b6c6bdba65602a50772fd8395f946ff72e9c9d66cb03",
+      "assets/buildings/retort/coolant_valve_coolant_tank_grey_color.png": "6c23992d407d2c3f76ad0870a00f1b5b6672eef5821cc5fc5c05268fac9d9efa",
+      "assets/buildings/retort/condenser_copper_orm.png": "e57cac18c3dd3cb2310fa3a3294da49bf82a4cd2eaa525090419cd7f0a56cf4a",
+      "assets/buildings/retort/condenser_copper_normal.png": "64d188b410032aaaa57eafb0690d3fc63b5c7c49b6951ba6eb149cc3fe56ae08",
+      "assets/buildings/retort/condenser_condenser_satin_steel_color.png": "cc64fe47e0261bf424f38ac6872f2ade6b6496bbf048db72664a372728cf2b1b",
+      "assets/buildings/retort/condenser_condenser_satin_steel_normal.png": "bf110e2e85782a5dd08429b4682fc22bcd457639bbac5cf33f0e2c9a8f9942e4",
+      "assets/looks/lut_dusk_overgrown_25.png": "b45b5e3681288586ae955600bd8c495fa7ac097b1f6b3c46703b8dbf6a223d8d",
+      "assets/looks/lut_moonlight.png": "733c28283f245bc6926dfaf04a4c8a79c704f0bd284410a9675030d1dc70d4f3",
+      "assets/looks/lut_dusk_reclaimed_75.png": "13472df3d1d0b1bc16e13b1dba5848ae2f15cdd1919c3b20a85730d7adb64e32",
+      "assets/looks/lut_clean.png": "7be13f1713cccc46f5cd15e0810236bc494f5177d8bf34e93efb4c108a5319e0",
+      "assets/looks/lut_dusk_overgrown_50.png": "a7964458f72eaa27f66d3f1c1549f8174384940ccfb9252d067cfea29b06db6a",
+      "assets/looks/lut_overgrown.png": "132cbfe2badc38bb7c4ff3e8417bb26a00f13dcd69478d1041210a89a3985540",
+      "assets/looks/lut_dusk_overgrown_75.png": "1911f4a6d4b0861f75ce2f56c1f67a0bda6ddaff9e138a3e547ce68ae4fd30e1",
+      "assets/looks/lut_dusk_reclaimed_50.png": "b4e58a96be91f0d491b27d5e116d56ae38e6c107e28afc49f99dbf8f9949a069",
+      "assets/looks/lut_reclaimed.png": "5e25953f767319b7cda5820d73e3f9718b659df920b37dc94f1e39a438daf6f9",
+      "assets/looks/lut_bleached.png": "8441a2d2a921f1824d3dba61eea28c30667649b796410c2092bf1b6b128ace08",
+      "assets/looks/lut_dusk_reclaimed_25.png": "c4f795845267b0f12a23d4f87b2d1b63e425e4d56ea43cec105ae7eb8adf5e46",
+      "assets/looks/lut_identity.png": "91322a4f9115efe6d590f75d52b66e76d667fd47dc63b6eac7af94e78bf5dff4",
+      "assets/looks/lut_hearth.png": "7c79ca5e31129df98718f65f39975e085b2bb3963443f036c330cb7208a961b3",
+      "assets/terrain/meadow_color.png": "644a4bd160eb306f092bf3d80044c6300466146d35fdceb5a80645520b3a4012",
+      "assets/terrain/dirt_color.png": "de2dcad5e49f32ca6a862779e2b52efb09a6534a315ce3d5eb80fbd128c862ca",
+      "assets/terrain/ground_mosaic.png": "a0b4661a7f88abea0a1c1df71cf0ce96dfb211aff292b819868fd332a490be96",
+      "assets/terrain/soil_surface.png": "bb69aec9a3f070141c56fb06bbb3561977a88aae8096f70bf143dca76b183fb3",
+      "assets/terrain/grass_color.png": "b864f42e5a39e9732f53035e67a0eed29820b386e631fb31f4bf1397c23a7411",
+      "assets/terrain/dirt_surface.png": "3b47227569202b0c968a7dc8600d7a44e50f1e320bfa24dcb9bd628ef5db11c8",
+      "assets/terrain/rock_surface.png": "202a3dcb553c078d433f013c627d5f94a8755511a3424286e7072cca23f48de9",
+      "assets/terrain/soil_color.png": "fd42cdfe651b76f099ac91a3453264e19da4d4d74665399d05b1d37f7a160fe3",
+      "assets/terrain/grass_surface.png": "dbec2c72516e7951bbc3f71358508705d749fa4ddabcb5115ce1f3533aced1f8",
+      "assets/terrain/rock_color.png": "4e13e0ca13142916a837fb89564c452ebd6b3507957f39df8677933d8a3b5cb9",
+      "tools/validate_specs.py": "f49a3950f70b2e550adfb43a4f610b95b8b851a33aaa2203ccb990f821a29565",
+      "tools/new_module_entry.py": "f947ea50a5d5d291150acc54c8b7df9c177aec4e4ed16f763c3ef05894f24408",
+      "tools/component_briefs.py": "d2a8111fe750cdbd5229f7788b2934d121dc3bab519fc76423a646f3e8196a26",
+      "tools/candidates/machine_tool.json": "a3ea2c098c08fbefded4e65a7d0fe37c37ab794b3f84d87b4a40124e7c9cfcdc",
+      "tools/blender/machine_tool_builder.py": "862030ae0179fdda9a664cf9a1546e7f450f6592c8cb276460370556aef24f80",
+      "tools/blender/power_builder.py": "fd0c66d714895b23fd17ecc133fb5cf606a6c17df1569ad9312da3cead938764",
+      "tools/blender/exhaust_builder.py": "f8ee0805ded0613c74fc5d26e7d7552e9aeac050c86a9ee5092566a93640ea7e",
+      "tools/blender/casting_builder.py": "c4aed648ffa12797e1353dd2e62fb5da71c58a63e9bf45b027876f4fc7422dec",
+      "tools/blender/ventilation_builder.py": "009bd000b40b423b035bbcf5cbb7114923273b445db85cfdf6d376c898daff99",
+      "tools/blender/heat_pilot_builder.py": "fd49660148e3e209e6caa6f008cc260f1564c33d67931bcd3e4a864ceed74aa8",
+      "tools/blender/steel_builder.py": "6a6cb34ddd56a824daa06874e386941c72e8cafee4e1035874c32df18a69e701"
+    },
+    "external_sources": {
+      "/Users/crisu/Price of Everything/blender-assets/sprite_kit.py": "8e9b570492ebde6a8a40113b1098793e9ca176292fb98d294671ea92a4d24d41"
+    },
+    "candidate_family": "tools/candidates/machine_tool.json",
+    "candidate_sha256": "359e7173a3a07e0547426b1c15717aaeb367dc4cc7c415c244c0a6a0111b8861",
+    "brief": {
+      "file": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "file_sha256": "bbba56a976a3b4f79978542f09cc7e09c5078fde3679732ee2ccb55a8b231f30",
+      "scoped_sha256": "7641c8d68ad074f2e82ef4311081aa911428f4affbf96b94f69ad2cc108cb24c"
+    },
+    "brief_status": "linked",
+    "external_kit": {
+      "path": "/Users/crisu/Price of Everything/blender-assets/sprite_kit.py",
+      "sha256": "8e9b570492ebde6a8a40113b1098793e9ca176292fb98d294671ea92a4d24d41"
+    },
+    "tool": {
+      "path": "/Applications/Blender.app/Contents/MacOS/Blender",
+      "sha256": "60ba7a9b6743f7acf101274361fa76409e382ae07cd2007ce07dea30f6b129f2",
+      "version": "Blender 5.2.0 LTS"
+    },
+    "source_sha256": "ba336847f9eb62ce8b5c938bca14f73bcc57f3c58d721479ce2ed4e9c4e1ad1e"
+  },
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 623,
+      "medium": 391,
+      "far": 307
+    },
+    "packed_images": 15
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "scope": "Original three Sol Extra High ladders and subsequent machine-tool Dream trial with Sol High builder and reviewer",
+  "method": "Retrospective inspection of saved reports, repair records, artifacts and usage ledgers; no new agents and no inferred provider tokens",
+  "sources": {
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/pilot-independent-review-2026-09-19/REVIEW.md": "f63ff7cbbd36551cd1d9fdc68b13b3fe74462e89a134f79324142a30272f863d",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/TRIAL.md": "74c0f241be3157ee7ffb5de3e13d02b550bf4d16509aaf03311a299d8550fb20",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/review/FINAL_REVIEW.md": "bb448a0f660945e9935fc1a82a8684bcddc37ab1ba87a623b47a855a4f15553d",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/review/coordinator-dispositions.md": "1549aa17a00cd16aca5da45df355de7637ede295cf4a67e47675c03af3336fa3",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/review/reviewer-g2-rough-gate.md": "9fc72dd60e4f9b36c5cfbacb0316f18d69a7ab1dad41380e96d00795e96acf49",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/review/reviewer-g3-rough-gate.md": "f65d82e4b9ed8a0145ed7d2b799d7794821d71ad85d00a02d1655320893eec23",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/review/reviewer-g4-rough-gate.md": "528a61407a2c5d2488175911dfcbee9eed1a179df6a5f2d9d81921634ce2b68e",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/usage/agents.jsonl": "e93ba6e71914661ce7ec6d6bb30fab679eaa20c631277420b3000d9a33c1cb60",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/usage/coordinator-events.jsonl": "3cee3a6a06832fb4ac0f72cb2d06b3072c80bc111e88ea0c97cb696f7d4956d6",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/comparison/COMPARISON.md": "f8b0d290c2070b9c71febd25be75765b9c23df6178da3ca740148131d182230a"
+  },
+  "dream_artifact_folders": {
+    "g1": [
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g1-final-01",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g1-final-02",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g1-rough-01",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g1-rough-01b",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g1-rough-02",
+        "completion_report": true
+      }
+    ],
+    "g2": [
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g2-final-01",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g2-final-02",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g2-rough-01",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g2-rough-02",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g2-rough-03",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g2-rough-04",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g2-rough-05",
+        "completion_report": true
+      }
+    ],
+    "g3": [
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-final-01",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-final-02",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-rough-01",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-rough-01b",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-rough-01c",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-rough-01d",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-rough-01e",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-rough-01f",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-rough-02",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-rough-03",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g3-rough-04",
+        "completion_report": true
+      }
+    ],
+    "g4": [
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g4-final-01",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g4-final-02",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g4-rough-01",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g4-rough-02",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g4-rough-03",
+        "completion_report": false
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g4-rough-04",
+        "completion_report": true
+      },
+      {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-dream-trial/worktree/.asset-image/dream/builds/machine_tool_g4-rough-05",
+        "completion_report": true
+      }
+    ]
+  },
+  "direct_build_events": {
+    "g1": {
+      "builds_to_visual_approval": 8,
+      "failed_tool_builds": 3,
+      "ledger": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g1-direct/worktree/.asset-image/direct/usage.jsonl",
+      "ledger_sha256": "feaea340241f52c0cba02d1274912d0c61f39ce3e11506ef240d6740ecd3689d"
+    },
+    "g2": {
+      "builds_to_visual_approval": 13,
+      "failed_tool_builds": 6,
+      "ledger": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g2-direct/worktree/.asset-image/direct/usage.jsonl",
+      "ledger_sha256": "c0c583a66909372b72b1d3f267cb56ff387a5f6d60369d5dd2097115d4d0fc29"
+    },
+    "g3": {
+      "builds_to_visual_approval": 9,
+      "failed_tool_builds": 3,
+      "ledger": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g3-direct/worktree/.asset-image/direct/usage.jsonl",
+      "ledger_sha256": "2399420281fe4d0b770f5760cd6bdd92694dd13362147a05ea273691b28a733b"
+    }
+  },
+  "provider_tokens": null
+}

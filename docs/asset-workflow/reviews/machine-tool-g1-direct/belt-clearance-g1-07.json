@@ -1,0 +1,511 @@
+{
+  "scope": "full closed belt ribbon vs every orange guard and overhead hood support; all three LODs",
+  "method": "evaluated mesh BVH surface intersections; symmetric vertex-to-surface distance is diagnostic only",
+  "pairs": [
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Drill_drive_hood",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.072552
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_curved_hood",
+      "face_intersections": 8,
+      "sampled_surface_distance_m": 0.025879
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_hood_stay",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 0.088439
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_hood_stay.001",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 0.088439
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_hood_backbone",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 0.056556
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_curved_hood.001",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.1225
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_hood_stay.002",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.135139
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_hood_stay.003",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.395124
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_hood_backbone.001",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.058277
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_curved_hood.002",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.032501
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_hood_stay.004",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.055073
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_hood_stay.005",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.315069
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Shaft_hood_backbone.002",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 3.977902
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Lathe_belt_guard_back",
+      "face_intersections": 4,
+      "sampled_surface_distance_m": 0.088852
+    },
+    {
+      "lod": "near",
+      "belt": "Lathe_leather_belt",
+      "guard": "Drill_belt_guard_back",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.082631
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Drill_drive_hood",
+      "face_intersections": 10,
+      "sampled_surface_distance_m": 0.016953
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_curved_hood",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 3.997633
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_hood_stay",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.280129
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_hood_stay.001",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.020138
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_hood_backbone",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 3.943077
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_curved_hood.001",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 1.6975
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_hood_stay.002",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 1.970281
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_hood_stay.003",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 1.710324
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_hood_backbone.001",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 1.633893
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_curved_hood.002",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 0.025914
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_hood_stay.004",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 0.060064
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_hood_stay.005",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 0.060064
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Shaft_hood_backbone.002",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 0.068712
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Lathe_belt_guard_back",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.0475
+    },
+    {
+      "lod": "near",
+      "belt": "Drill_leather_belt",
+      "guard": "Drill_belt_guard_back",
+      "face_intersections": 4,
+      "sampled_surface_distance_m": 0.053091
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Drill_drive_hood.001",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.072552
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_curved_hood.003",
+      "face_intersections": 8,
+      "sampled_surface_distance_m": 0.022834
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_hood_stay.006",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.674288
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_hood_stay.007",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.674288
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_hood_backbone.003",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.641682
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_curved_hood.004",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.1225
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_hood_stay.008",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.674288
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_hood_stay.009",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.674288
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_hood_backbone.004",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.641682
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_curved_hood.005",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.032501
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_hood_stay.010",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.674288
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_hood_stay.011",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.674288
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Shaft_hood_backbone.005",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.641682
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Lathe_belt_guard_back.001",
+      "face_intersections": 4,
+      "sampled_surface_distance_m": 0.088852
+    },
+    {
+      "lod": "medium",
+      "belt": "Lathe_leather_belt.001",
+      "guard": "Drill_belt_guard_back.001",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.082631
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Drill_drive_hood.001",
+      "face_intersections": 10,
+      "sampled_surface_distance_m": 0.016959
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_curved_hood.003",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 3.997633
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_hood_stay.006",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.762107
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_hood_stay.007",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.762107
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_hood_backbone.003",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.69454
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_curved_hood.004",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 1.6975
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_hood_stay.008",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.762107
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_hood_stay.009",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.762107
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_hood_backbone.004",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.69454
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_curved_hood.005",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 0.022938
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_hood_stay.010",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.762107
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_hood_stay.011",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.762107
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Shaft_hood_backbone.005",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.69454
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Lathe_belt_guard_back.001",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.047501
+    },
+    {
+      "lod": "medium",
+      "belt": "Drill_leather_belt.001",
+      "guard": "Drill_belt_guard_back.001",
+      "face_intersections": 4,
+      "sampled_surface_distance_m": 0.053091
+    },
+    {
+      "lod": "far",
+      "belt": "Lathe_leather_belt.002",
+      "guard": "Drill_drive_hood.002",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.072552
+    },
+    {
+      "lod": "far",
+      "belt": "Lathe_leather_belt.002",
+      "guard": "Shaft_curved_hood.006",
+      "face_intersections": 8,
+      "sampled_surface_distance_m": 0.011211
+    },
+    {
+      "lod": "far",
+      "belt": "Lathe_leather_belt.002",
+      "guard": "Shaft_curved_hood.007",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 2.1225
+    },
+    {
+      "lod": "far",
+      "belt": "Lathe_leather_belt.002",
+      "guard": "Shaft_curved_hood.008",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.0325
+    },
+    {
+      "lod": "far",
+      "belt": "Lathe_leather_belt.002",
+      "guard": "Lathe_belt_guard_back.002",
+      "face_intersections": 4,
+      "sampled_surface_distance_m": 0.088852
+    },
+    {
+      "lod": "far",
+      "belt": "Lathe_leather_belt.002",
+      "guard": "Drill_belt_guard_back.002",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.082631
+    },
+    {
+      "lod": "far",
+      "belt": "Drill_leather_belt.002",
+      "guard": "Drill_drive_hood.002",
+      "face_intersections": 8,
+      "sampled_surface_distance_m": 0.009601
+    },
+    {
+      "lod": "far",
+      "belt": "Drill_leather_belt.002",
+      "guard": "Shaft_curved_hood.006",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 3.997572
+    },
+    {
+      "lod": "far",
+      "belt": "Drill_leather_belt.002",
+      "guard": "Shaft_curved_hood.007",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 1.6975
+    },
+    {
+      "lod": "far",
+      "belt": "Drill_leather_belt.002",
+      "guard": "Shaft_curved_hood.008",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 0.014563
+    },
+    {
+      "lod": "far",
+      "belt": "Drill_leather_belt.002",
+      "guard": "Lathe_belt_guard_back.002",
+      "face_intersections": 0,
+      "sampled_surface_distance_m": 4.047501
+    },
+    {
+      "lod": "far",
+      "belt": "Drill_leather_belt.002",
+      "guard": "Drill_belt_guard_back.002",
+      "face_intersections": 4,
+      "sampled_surface_distance_m": 0.053091
+    }
+  ],
+  "intersection_pairs": 12
+}

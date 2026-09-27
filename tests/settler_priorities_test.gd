@@ -99,8 +99,8 @@ func _init() -> void:
 	if not a.path.is_empty() or not b.path.is_empty(): print("HEADON ",a.position," ",a.path," / ",b.position," ",b.path)
 	world.command_move(a,Vector2i(12,12))
 	world.command_move(b,Vector2i(12,12))
-	world.advance_real_seconds(0.5,10)
-	expect(a.position.distance_to(b.position)>=0.999,"Shared destination remains separated at 10x")
+	world.advance_real_seconds(2.0,5) # the same 100 game-minutes as before, at the new top speed
+	expect(a.position.distance_to(b.position)>=0.999,"Shared destination remains separated at 5x")
 	b.position=a.position
 	world.advance(Definitions.SIMULATION_STEP)
 	expect(a.position.distance_to(b.position)>=0.999,"Pre-existing stacked positions are separated safely")

@@ -1,0 +1,19 @@
+{
+  "asset": "machine_tool_g3",
+  "candidate": "direct-g3-09",
+  "status": "user-approved for game integration",
+  "approved_at": "2026-09-19T20:11:19.808195+00:00",
+  "user_instruction": "cool. approve it and add it to the game. Then do a review why the Sol agents struggled so much and what they struggled with.",
+  "approval_scope": "Visual/articulated geometry; user approved after disclosure that internal auger and discharge mechanism are not modeled. No working-animation or production-simulation claim.",
+  "source_commit": "70539b5",
+  "artifacts": {
+    "machine_tool_g3.blend": "ca92688133cae4a937d32c8c1fec967f849a04a67cbbaab94867334d0d885104",
+    "machine_tool_g3.glb": "9fd355a5109da1dccabea3e4aa73179beae8e1c8f11f558dca2b935c3274bf4c"
+  },
+  "promotion_rebuild": {
+    "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g3-direct/worktree/.asset-image/direct/builds/g3-10",
+    "reason": "Refresh source provenance for explicit contiguous-prefix ladder validation; builder and geometry unchanged.",
+    "glb_sha256": "9fd355a5109da1dccabea3e4aa73179beae8e1c8f11f558dca2b935c3274bf4c",
+    "matches_approved_glb": true
+  }
+}

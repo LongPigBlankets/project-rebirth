@@ -82,6 +82,8 @@ Defaults: one 1536×1024 PNG, medium quality, opaque background. `--quality low|
 
 The [Blender playbook](blender.md) includes dependency setup, a runnable builder scaffold, exact build/export/test commands, coordinate/port conventions, material and LOD contracts, and a staged installation checklist. Its four source-backed worked examples are the [copper retort](examples/retort.md), [animated casting mould](examples/casting.md), [magnetic generator](examples/generator.md) and [two workshop tiers](examples/workshops.md).
 
+How a new module gets its research gate and provisional cost is in [promotion-rules.md](promotion-rules.md). Batch rules for candidate modules (shared brief, build instructions, visual technology levels, adversarial reviewer protocol, owner feedback standard, coordinator log and checks) are versioned in [batches/modules-1/](batches/modules-1/README.md).
+
 `./tools/asset-build` rebuilds those examples (or the teaching template) into NEW staging folders. It does not promote them into the game. `asset-image` remains the separate, Sunburst-only concept-image tool.
 
 This document defines the workflow; it is not an autonomous scheduler, multi-agent orchestrator or automatic image-to-Blender conversion service. The project root `CLAUDE.md` and `AGENTS.md` point agents here.

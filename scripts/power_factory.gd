@@ -10,15 +10,25 @@ const LANCES=["injection_lance","electric_injection_lance"]
 const PROTOTYPES=["burner_g1","burner_g2","burner_g3","burner_g4","process_chamber_g2","process_chamber_g3","process_chamber_g4","injection_lance","electric_injection_lance"]
 const MAPS={"Power_Iron":"steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron","Power_Brick":"steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick","Power_Stone":"steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory","Power_Blue":"steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell","Power_Timber":"storage/timber_storage_Storage_Timber"}
 static var materials:Dictionary={}
+const Routes=preload("res://scripts/module_routes.gd")
+static func supports(kind:String) -> bool:
+	return kind in SUPPORTED or Routes.factory(kind)=="power"
 static func create(kind:String) -> Node3D:
-	if kind not in SUPPORTED: return null
+	if not supports(kind): return null
 	# Chambers and lances ship with the steelworks assets; everything else with the power kit.
 	var folder:String="steelworks" if kind in CHAMBERS or kind in LANCES else "power"
-	var model:Node3D=load("res://assets/buildings/"+folder+"/"+kind+".glb").instantiate()
+	var path:String="res://assets/buildings/"+folder+"/"+kind+".glb"
+	# Modules installed by asset-promote --new name their model in the catalog.
+	if kind not in SUPPORTED: path=Routes.asset(kind)
+	return create_from(kind,path)
+static func create_from(kind:String,path:String) -> Node3D:
+	if not ResourceLoader.exists(path): return null
+	var model:Node3D=load(path).instantiate()
 	model.name="DetailedPower_"+kind
 	model.set_script(preload("res://scripts/power_model.gd"))
 	configure(model,preload("res://scripts/building_finish.gd").industry(kind))
 	if kind=="water_wheel": add_froth(model)
+	preload("res://scripts/module_pose_model.gd").bind(model,Routes.row(kind))
 	return model
 static func add_froth(model:Node3D) -> void:
 	# Churned water where the paddles cut the river surface, plus spray where they lift out.

@@ -1,0 +1,12 @@
+{
+  "asset": "machine_tool_g1",
+  "candidate": "direct-g1-08",
+  "status": "user-approved",
+  "user_instruction": "ok approve it and move to G2",
+  "approval_scope": "visual/geometry candidate including belt-guard correction; working animation remains unimplemented",
+  "source_commit": "95020c9",
+  "artifacts": {
+    "machine_tool_g1.blend": "b7e91b9c0a2198051df1331d155b88dfed43dbc3c459890ca2fcaaeb08353664",
+    "machine_tool_g1.glb": "eb9807a537ff71af87c0b09ee7080c8927ec6328e9a3b3ea52ea1f4470292cee"
+  }
+}

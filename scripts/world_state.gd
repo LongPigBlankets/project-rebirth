@@ -216,6 +216,7 @@ func staff_counts(b: BuildingData) -> Vector2i:
 
 func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int = -1, scenario: bool=false) -> String:
 	if not Definitions.BUILDING_TYPES.has(kind): return "Unknown building type."
+	if not Definitions.BUILDING_TYPES[kind].get("placeable",true): return "This part mounts on a compatible host."
 	if ignore_id<0 and not scenario:
 		var shortage:=Construction.shortage(self,kind)
 		if not shortage.is_empty(): return shortage
@@ -828,12 +829,18 @@ func _tick() -> void:
 			_gather_tick(s)
 		elif s.path.is_empty():
 			s.activity = "Resting at workplace"
+	var poses_before:={}
+	for b in buildings: poses_before[b.id]=[b.progress,b.batches]
 	for b in prioritized_buildings():
 		var previous_status: String = b.status
 		_production_tick(b)
 		if b.status != previous_status:
 			DebugLog.write("INFO", "building_status", {"building": b.id, "previous": previous_status, "status": b.status}, elapsed)
 	industry.tick(self)
+	for b in buildings:
+		var before:Array=poses_before.get(b.id,[b.progress,b.batches])
+		var progressed:=b.progress!=float(before[0]) or b.batches!=int(before[1])
+		b.stats.phase_state="active" if progressed or b.stats.get("power_running")==true else ("blocked" if b.progress>0 or not b.stats.get("industrial_batch",{}).is_empty() else "idle")
 	combat.watch_tick(self,Definitions.TICK)
 	Skills.finish_tick(self)
 	if needs_enabled:

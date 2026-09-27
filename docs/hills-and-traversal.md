@@ -38,7 +38,7 @@ See [Godot's AStar2D API](https://docs.godotengine.org/en/4.6/classes/class_asta
 The simulation remains planar for collision/logistics bookkeeping; elevation is
 sampled for movement rules and visual placement. Need costs accumulate during
 the existing swept movement steps and are consumed once per fixed simulation
-step. This preserves results across 1x, 2x, 5x, 10x and variable frame durations.
+step. This preserves results across 1x, 2x, 5x and variable frame durations.
 
 Heights are saved explicitly. Old saves without height data receive the hills on
 load, with their existing buildings and access pads kept flat and graded around

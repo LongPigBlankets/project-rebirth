@@ -1,0 +1,407 @@
+#!/usr/bin/env python3
+"""Promote a previewed candidate into the live game: files, catalog fields and tests in one command.
+
+    tools/asset-promote burner_g2 --staging .asset-image/builds/burner_g2-v3 --preview .asset-image/previews/burners-ladder   # dry run
+    tools/asset-promote burner_g2 --staging … --preview … --approved "owner, 2026-09-20, review r3" --execute
+
+It refuses unless all of this holds:
+  - the spec, its family and its ladder pass tools/validate_specs.py;
+  - the preview report passed and covered this candidate, with the candidate, legibility and (for a
+    ladder rung) ladder tests, and the staged files are still the ones that were previewed;
+  - the building already has a catalog entry and a route in its game factory, OR --new is given: then the
+    entry is generated from the spec and the build metrics by tools/new_module_entry.py, following
+    docs/asset-workflow/promotion-rules.md. A generated entry is a placeable prototype with no recipe; its cost,
+    research gate and unlock data are listed under "provisional", and it is routed by data ("factory", "asset",
+    "hit_height", "prototype"; scripts/module_routes.gd), so no game script is edited. A page for the module is
+    written to docs/modules/<id>.md;
+  - the git working tree is clean outside the paths this promotion writes;
+  - --approved says who approved the replacement (existing assets stay until a replacement is approved).
+Then it backs up what it overwrites, installs the GLB and the metrics (never the .blend: none is committed;
+the builder reproduces it), writes into the catalog entry only those of industry, ladder, grade, tech_level,
+footprint and ports that differ from the spec, leaving every other character of the file alone, imports the
+project and runs the promotion tests. A failing import or test restores the backup. The record of each promotion
+is written to .asset-image/promotions/<id>-<time>/promotion.json.
+"""
+import argparse
+import datetime
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import struct
+from urllib.parse import unquote
+
+PROJECT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import validate_specs  # noqa: E402
+import new_module_entry  # noqa: E402
+import asset_provenance
+import asset_ladder
+
+DEFAULT_GODOT = "/Users/crisu/Desktop/Godot.app/Contents/MacOS/Godot"
+CATALOG = "data/catalog/buildings.json"
+CATALOG_FIELDS = ("industry", "ladder", "grade", "tech_level", "footprint", "ports", "port_areas", "kind", "mount", "sockets", "slot_form", "motion", "moving_groups", "animation", "placeable")
+REQUIRED_PREVIEW_TESTS = ("candidate_asset_test", "legibility_test")
+FACTORY_SCRIPTS = {"power": "scripts/power_factory.gd", "retort": "scripts/retort_factory.gd", "workshop": "scripts/workshop_factory.gd"}
+TESTS = ["style_tokens_test", "schema_test", "catalog_validation_test", "port_heights_test"]
+ROUTED_TESTS = ["generated_modules_test"]
+LADDERS = "data/catalog/ladders.json"
+
+
+def load_asset_build(project):
+    loader = importlib.machinery.SourceFileLoader("asset_build", str(Path(project) / "tools/asset-build"))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def externalise_textures(project, destination):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("dedupe_textures", str(Path(__file__).resolve().parent / "dedupe_textures.py"))
+    dedupe = importlib.util.module_from_spec(spec); spec.loader.exec_module(dedupe)
+    _groups, canonical, _keep, _glbs = dedupe.survey(Path(project))
+    folder = str(Path(destination).parent)
+    _before, _after, created = dedupe.rewrite(Path(project), Path(destination), canonical, folder, execute=True, write_new_into=folder)
+    return [path.as_posix() for path in created]
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def installed_dependencies(project,installs):
+    result={}
+    for destination in installs.values():
+        if not destination.endswith('.glb'): continue
+        path=Path(project)/destination; data=path.read_bytes()
+        size=struct.unpack_from('<I',data,12)[0]; gltf=json.loads(data[20:20+size])
+        for item in gltf.get('images',[])+gltf.get('buffers',[]):
+            uri=item.get('uri','')
+            if not uri or uri.startswith('data:'): continue
+            texture=(path.parent/unquote(uri)).resolve()
+            relative=texture.relative_to(Path(project).resolve()).as_posix()
+            result[relative]=sha256(texture)
+    return result
+
+
+def catalog_entry_span(text, building_id):
+    """(start, end) of one top-level entry in the hand-formatted catalog, so only that entry is rewritten."""
+    depth = 0
+    start = None
+    in_string = False
+    escape = False
+    for index, char in enumerate(text):
+        if in_string:
+            escape = (char == "\\") and not escape
+            if char == '"' and not escape:
+                in_string = False
+            if char != "\\":
+                escape = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char in "{[":
+            depth += 1
+            if depth == 2 and char == "{":
+                start = index
+        elif char in "}]":
+            if depth == 2 and char == "}" and start is not None:
+                if json.loads(text[start:index + 1]).get("id") == building_id:
+                    return start, index + 1
+                start = None
+            depth -= 1
+    return None
+
+
+def top_level_values(entry_text):
+    """{key: (start, end)} of each top-level value inside one JSON object's text."""
+    spans, depth, in_string, escape, key, key_start, value_start = {}, 0, False, False, None, None, None
+    for index, char in enumerate(entry_text):
+        if in_string:
+            if escape:
+                escape = False
+            elif char == "\\":
+                escape = True
+            elif char == '"':
+                in_string = False
+                if depth == 1 and value_start is None and key is None:
+                    key = json.loads(entry_text[key_start:index + 1])
+            continue
+        if char == '"':
+            in_string = True
+            if depth == 1 and key is None:
+                key_start = index
+            elif depth == 1 and value_start is None:
+                value_start = index   # a string value
+            continue
+        if depth == 1 and key is not None and value_start is None:
+            if char == ":":
+                continue
+            if not char.isspace():
+                value_start = index
+        if char in "{[":
+            depth += 1
+        elif char in "}]":
+            depth -= 1
+            if depth == 0 and key is not None and value_start is not None:
+                spans[key] = (value_start, len(entry_text[:index].rstrip()))
+        elif char == "," and depth == 1 and key is not None and value_start is not None:
+            spans[key] = (value_start, index)
+            key, value_start = None, None
+    return spans
+
+
+def updated_catalog(text, spec):
+    """The catalog text with only the fields that really differ rewritten, and what changed.
+
+    A field that already holds the spec's value is left exactly as it is written, and so is the rest of the
+    entry: a changed value is replaced in place, a missing field becomes one new line after "id"."""
+    span = catalog_entry_span(text, spec["id"])
+    if span is None:
+        return None, {}
+    entry_text = text[span[0]:span[1]]
+    entry = json.loads(entry_text)
+    changes = {}
+    for field in CATALOG_FIELDS:
+        if field in spec and spec[field] is not None and (field not in entry or entry[field] != spec[field]):
+            changes[field] = {"from": entry.get(field), "to": spec[field], "was_present": field in entry}
+    if not changes:
+        return text, {}
+    # Right to left, so earlier spans stay valid while later ones are replaced.
+    spans = top_level_values(entry_text)
+    for field in sorted((f for f in changes if f in entry), key=lambda f: -spans[f][0]):
+        start, end = spans[field]
+        entry_text = entry_text[:start] + json.dumps(spec[field]) + entry_text[end:]
+    missing = [field for field in CATALOG_FIELDS if field in changes and field not in entry]
+    if missing:
+        id_end = top_level_values(entry_text)["id"][1]
+        line_start = entry_text.rfind("\n", 0, id_end) + 1
+        indent = entry_text[line_start:len(entry_text[:id_end]) - len(entry_text[line_start:id_end].lstrip())]
+        addition = "".join(",\n%s%s: %s" % (indent, json.dumps(field), json.dumps(spec[field])) for field in missing)
+        entry_text = entry_text[:id_end] + addition + entry_text[id_end:]
+    assert {k: v for k, v in json.loads(entry_text).items() if k not in changes} == {k: v for k, v in entry.items() if k not in changes}
+    assert all(json.loads(entry_text)[field] == spec[field] for field in changes)
+    return text[:span[0]] + entry_text + text[span[1]:], changes
+
+
+def plan(args, project=PROJECT):
+    project = Path(project)
+    build = load_asset_build(project)
+    route = args.candidate
+    if "candidate" not in getattr(build, "PREVIEW", {}).get(route, {}):
+        raise ValueError(route + " is not a candidate in tools/candidates.")
+    candidate = build.PREVIEW[route]["candidate"]
+    report = validate_specs.validate(project, {route})
+    if report.errors:
+        raise ValueError("Spec validation failed:\n" + "\n".join("  %s: %s" % error for error in report.errors))
+    preview = Path(args.preview).expanduser().absolute()
+    preview_report = preview / "preview-report.json"
+    if not preview_report.is_file():
+        raise ValueError("No preview-report.json in " + str(preview) + "; run tools/asset-preview --execute first.")
+    previewed = json.loads(preview_report.read_text())
+    if not previewed.get("passed"):
+        raise ValueError("The preview did not pass; promote only what passed its preview.")
+    if route not in previewed.get("routes", []):
+        raise ValueError("The preview covered %s, not %s." % (", ".join(previewed.get("routes", [])), route))
+    scope = previewed.get('ladder_scope')
+    if scope:
+        expected = asset_ladder.prefix_scope(project, scope.get('through'), previewed['routes'])
+        if scope != expected or route not in expected['included']:
+            raise ValueError('Ladder prefix evidence differs from the current registry or omits this candidate')
+    needed = list(REQUIRED_PREVIEW_TESTS) + (["ladder_test"] if candidate.get("ladder") else [])
+    missing = [name for name in needed if not previewed.get("tests", {}).get(name, {}).get("passed")]
+    if missing:
+        hint = " (preview the whole ladder with --ladder)" if "ladder_test" in missing else ""
+        raise ValueError("The preview has no passing " + ", ".join(missing) + hint + ".")
+    # Install file policy (owner, 2026-09-18): .glb into assets/, _metrics.json into art_source/, no .blend in git.
+    # The .blend stays in the staging folder; the builder reproduces it.
+    installs = {name: destination for name, destination in build.INSTALLS[route].items() if not name.endswith(".blend")}
+    staging = Path(args.staging).expanduser().absolute()
+    staged = {}
+    for name, destination in installs.items():
+        source = staging / name
+        if not source.is_file():
+            raise ValueError("Staged file missing: " + str(source))
+        # The preview report records the hash of every file it installed into its project copy.
+        if sha256(source) != previewed.get("installed_in_copy", {}).get(destination):
+            raise ValueError("%s is not the file that was previewed (hash differs from the preview report)." % source)
+        staged[source] = destination
+    metrics = json.loads((staging / (route + "_metrics.json")).read_text())
+    if metrics.get("style", {}).get("problems") or metrics.get("coverage", {}).get("problems"):
+        raise ValueError("The build still reports style or coverage problems; promote a clean build:\n  " +
+                         "\n  ".join(metrics.get("style", {}).get("problems", []) + metrics.get("coverage", {}).get("problems", [])))
+    if metrics.get('source_check',{}).get('status')!='passed': raise ValueError('Saved Blender source has no passing reopen check; rebuild')
+    provenance=metrics.get('provenance')
+    if not provenance or provenance.get('asset_id')!=route: raise ValueError('Missing asset-linked provenance; rebuild this candidate')
+    changed=asset_provenance.verify_sources(provenance,project)
+    if changed: raise ValueError('Build sources changed; rebuild and preview: '+', '.join(changed[:8]))
+    if previewed.get('provenance',{}).get(route)!=provenance: raise ValueError('Preview provenance differs; run preview again')
+    if candidate.get('motion')=='animated':
+        if metrics.get('motion_check',{}).get('status')!='passed': raise ValueError('Animated candidate has no passing sampled motion check')
+        for state in ('active','idle','blocked','disabled','construction'):
+            for i in range(5):
+                name='%s-phase-%s-%d.png'%(route,state,i)
+                path=preview/'captures'/name
+                if not path.is_file() or sha256(path)!=previewed.get('captures_sha256',{}).get(name): raise ValueError('Missing/changed phase capture '+name)
+    if not previewed.get('runtime',{}).get(route,{}).get('passed'): raise ValueError('No passing measured runtime record; run preview again')
+    build_report=staging/'build-report.json'
+    ledger=json.loads(build_report.read_text()).get('usage_ledger',str(staging/'usage.jsonl')) if build_report.is_file() else staging/'usage.jsonl'
+    usage=asset_provenance.usage_summary(ledger,route)
+    usage['preview_events']=asset_provenance.usage_summary(preview/'usage.jsonl',route)['events']
+    catalog_text = (project / CATALOG).read_text()
+    new_catalog, changes = updated_catalog(catalog_text, candidate)
+    evidence_path=str(Path(installs[route+'_metrics.json']).parent/(route+'_acceptance.json'))
+    evidence={'schema':1,'asset_id':route,'provenance':provenance,'usage':usage,'runtime':previewed['runtime'][route],
+              'source_check':metrics['source_check'],'preview_tool':previewed.get('tool'),'acceptance':candidate.get('acceptance',{}),'motion':metrics.get('motion_check',{}),
+              'preview_sha256':sha256(preview_report),'staged_sha256':{name:sha256(staging/name) for name in build.EXAMPLES[route][2]},
+              'review_captures_sha256':previewed.get('captures_sha256',{}), 'ladder_scope':scope}
+    blend_name=route+'.blend'
+    if sha256(staging/blend_name)!=previewed.get('installed_in_copy',{}).get(build.INSTALLS[route][blend_name]): raise ValueError('Editable Blender source changed after preview')
+    documents = {evidence_path:json.dumps(evidence,indent=2)+"\n"}
+    routed = False
+    if new_catalog is None:
+        if not getattr(args, "new", False):
+            raise ValueError("%s has no entry in %s. Pass --new to generate a provisional prototype entry "
+                             "(docs/asset-workflow/promotion-rules.md), or add it by hand first." % (route, CATALOG))
+        if candidate["factory"] not in FACTORY_SCRIPTS:
+            raise ValueError("--new requires a supported factory; %s uses \"%s\"." % (route, candidate["factory"]))
+        family = {"install_dir": str(Path(installs[route + ".glb"]).parent), "factory": candidate["factory"]}
+        ladders_file = project / LADDERS
+        ladders = json.loads(ladders_file.read_text()) if ladders_file.is_file() else {}
+        spec = dict(candidate); spec.setdefault("id", route)
+        entry = new_module_entry.generate(project, spec, family, metrics, ladders)
+        new_catalog = new_module_entry.insert(catalog_text, new_module_entry.entry_text(entry))
+        changes = {"new_entry": {key: entry[key] for key in ("name", "factory", "hit_height", "construction_cost", "research", "unlock", "provisional")}}
+        documents[new_module_entry.MODULE_DOCS + "/" + route + ".md"] = new_module_entry.module_doc(entry, spec, metrics, new_module_entry.goods_index(project))
+        routed = True
+    else:
+        existing = json.loads(catalog_text[slice(*catalog_entry_span(catalog_text, route))])
+        routed = bool(existing.get("factory"))
+        factory_script = project / FACTORY_SCRIPTS[candidate["factory"]]
+        if not routed and '"%s"' % route not in factory_script.read_text():
+            raise ValueError("%s does not serve \"%s\" yet; add the kind to it first." % (factory_script.relative_to(project), route))
+    written = sorted(set(staged.values()) | ({CATALOG} if changes else set()) | set(documents))
+    dirty = []
+    status = subprocess.run(["git", "-C", str(project), "status", "--porcelain"], stdout=subprocess.PIPE, text=True, check=True).stdout
+    for line in status.splitlines():
+        path = line[3:].strip().strip('"').split(" -> ")[-1]
+        if path not in written and not path.endswith(".import"):
+            dirty.append(path)
+    if dirty:
+        raise ValueError("Working tree has other changes; commit or set them aside first: " + ", ".join(dirty[:8]))
+    tests = list(TESTS) + (ROUTED_TESTS if routed else []) + [name for name in getattr(args, "tests", None) or [] if name not in TESTS]
+    return {"candidate": route, "project": project, "staging": staging, "preview": preview, "installs": {str(k): v for k, v in staged.items()},
+            "provenance":provenance,"usage":usage,"runtime":previewed["runtime"][route],"evidence_path":evidence_path,"catalog_changes": changes, "catalog_text": new_catalog, "documents": documents, "tests": tests, "written": written}
+
+
+def run(command, log, timeout):
+    with Path(log).open("w") as stream:
+        try:
+            return subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, timeout=timeout).returncode
+        except subprocess.TimeoutExpired:
+            return 124
+
+
+def execute(steps, args):
+    project = steps["project"]
+    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    record_dir = project / ".asset-image/promotions" / (steps["candidate"] + "-" + stamp)
+    backup = record_dir / "backup"
+    backup.mkdir(parents=True)
+    existed = {}
+    for relative in steps["written"]:
+        target = project / relative
+        existed[relative] = target.is_file()
+        if target.is_file():
+            (backup / relative).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(target, backup / relative)
+
+    def restore():
+        for relative, was_there in existed.items():
+            if was_there:
+                shutil.copy2(backup / relative, project / relative)
+            elif (project / relative).exists():
+                (project / relative).unlink()
+            # Godot wrote an import file beside anything new; without its source it would be a stray.
+            sidecar = project / (relative + ".import")
+            if not was_there and sidecar.exists():
+                sidecar.unlink()
+
+    results = {}
+    try:
+        for source, destination in steps["installs"].items():
+            (project / destination).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, project / destination)
+            if destination.endswith(".glb"):
+                # Store each texture once: the installed GLB refers to the project's copy of every picture it
+                # embeds (tools/dedupe_textures.py); a picture the project lacks is written beside the GLB.
+                created = externalise_textures(project, destination)
+                for extra in created:
+                    existed.setdefault(extra, False)
+        if steps["catalog_changes"]:
+            (project / CATALOG).write_text(steps["catalog_text"])
+        for relative, text in steps.get("documents", {}).items():
+            (project / relative).parent.mkdir(parents=True, exist_ok=True)
+            (project / relative).write_text(text)
+        if steps.get('evidence_path'):
+            path=project/steps['evidence_path']; evidence=json.loads(path.read_text())
+            evidence['approved']=args.approved; evidence['accepted_at']=stamp
+            evidence['accepted_sha256']={destination:sha256(project/destination) for destination in steps['installs'].values()}
+            evidence['installed_dependencies_sha256']=installed_dependencies(project,steps['installs'])
+            path.write_text(json.dumps(evidence,indent=2)+'\n')
+        godot = str(Path(args.godot).expanduser())
+        results["import"] = run([godot, "--headless", "--editor", "--path", str(project), "--import"], record_dir / "import.log", 2400)
+        for name in steps["tests"]:
+            results[name] = run([godot, "--headless", "--log-file", str(record_dir / (name + "-engine.log")), "--path", str(project), "--script", "res://tests/" + name + ".gd"], record_dir / (name + ".log"), 1200)
+            if "SCRIPT ERROR" in (record_dir / (name + ".log")).read_text(errors="replace"):
+                results[name] = results[name] or 1
+    except BaseException:
+        restore()
+        raise
+    passed = all(code == 0 for code in results.values())
+    if not passed:
+        restore()
+    record = {"candidate": steps["candidate"], "approved": args.approved, "time": stamp, "passed": passed, "restored": not passed,
+              "installs": steps["installs"], "catalog_changes": steps["catalog_changes"], "results": results,
+              "provenance":steps.get("provenance"),"usage":steps.get("usage"),"runtime":steps.get("runtime"),
+              "accepted_sha256":{destination:sha256(project/destination) for destination in steps["installs"].values() if (project/destination).is_file()},
+              "sha256": {destination: sha256(source) for source, destination in steps["installs"].items()}}
+    (record_dir / "promotion.json").write_text(json.dumps(record, indent=2) + "\n")
+    return record, record_dir
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("candidate")
+    parser.add_argument("--staging", required=True, help="The tools/asset-build output folder that was previewed.")
+    parser.add_argument("--preview", required=True, help="tools/asset-preview output folder whose report passed.")
+    parser.add_argument("--approved", help="Who approved replacing the installed asset, and when. Required with --execute.")
+    parser.add_argument("--new", action="store_true", help="The game does not have this module yet: generate a provisional prototype catalog entry and its page.")
+    parser.add_argument("--tests", action="append", help="Extra Godot test to run after installing (repeatable), e.g. metallurgy_ladder_test.")
+    parser.add_argument("--godot", default=DEFAULT_GODOT)
+    parser.add_argument("--execute", action="store_true", help="Actually install. Default only prints the checked plan.")
+    args = parser.parse_args(argv)
+    try:
+        steps = plan(args)
+        printable = {key: (str(value) if isinstance(value, Path) else value) for key, value in steps.items() if key not in ("catalog_text", "documents")}
+        printable["documents"] = sorted(steps.get("documents", {}))
+        print(json.dumps({"status": "promoting" if args.execute else "dry_run", **printable}, indent=2), flush=True)
+        if not args.execute:
+            return 0
+        if not args.approved:
+            raise ValueError("--execute needs --approved \"who, when\": existing assets stay until a replacement is approved.")
+        record, record_dir = execute(steps, args)
+        print(json.dumps({"passed": record["passed"], "restored": record["restored"], "record": str(record_dir / "promotion.json")}, indent=2))
+        return 0 if record["passed"] else 1
+    except (ValueError, OSError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
+        print("asset-promote: " + str(exc), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

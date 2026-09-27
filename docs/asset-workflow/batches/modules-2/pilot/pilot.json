@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "modules-2-three-ladder-pilot",
+  "baseline_commit": "3ed2186",
+  "model": "gpt-5.6-sol",
+  "effort": "xhigh",
+  "max_workers": 3,
+  "max_repairs_per_rung": 2,
+  "max_build_attempts_per_rung": 3,
+  "delivery_gate": "articulated_geometry",
+  "animation_status": "not_validated",
+  "ladders": [
+    {
+      "id": "gas_storage",
+      "name": "Gas storage",
+      "assets": [
+        "gas_storage_g1",
+        "gas_storage_g2",
+        "gas_storage_g3"
+      ],
+      "candidate_file": "tools/candidates/gas_storage.json",
+      "builder": "tools/blender/gas_storage_builder.py",
+      "packet": "docs/asset-workflow/batches/modules-2/pilot/gas_storage.json",
+      "worker": "docs/asset-workflow/batches/modules-2/pilot/gas_storage.md",
+      "result": ".asset-image/pilot/results/gas_storage.json"
+    },
+    {
+      "id": "machine_tool",
+      "name": "Machine tools",
+      "assets": [
+        "machine_tool_g1",
+        "machine_tool_g2",
+        "machine_tool_g3",
+        "machine_tool_g4"
+      ],
+      "candidate_file": "tools/candidates/machine_tool.json",
+      "builder": "tools/blender/machine_tool_builder.py",
+      "packet": "docs/asset-workflow/batches/modules-2/pilot/machine_tool.json",
+      "worker": "docs/asset-workflow/batches/modules-2/pilot/machine_tool.md",
+      "result": ".asset-image/pilot/results/machine_tool.json"
+    },
+    {
+      "id": "particulate_filter",
+      "name": "Particulate filters",
+      "assets": [
+        "particulate_filter_g1",
+        "particulate_filter_g2",
+        "particulate_filter_g3",
+        "particulate_filter_g4"
+      ],
+      "candidate_file": "tools/candidates/particulate_filter.json",
+      "builder": "tools/blender/particulate_filter_builder.py",
+      "packet": "docs/asset-workflow/batches/modules-2/pilot/particulate_filter.json",
+      "worker": "docs/asset-workflow/batches/modules-2/pilot/particulate_filter.md",
+      "result": ".asset-image/pilot/results/particulate_filter.json"
+    }
+  ]
+}
