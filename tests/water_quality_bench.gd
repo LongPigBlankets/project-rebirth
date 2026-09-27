@@ -137,7 +137,10 @@ func run() -> void:
 	var rounds:=int(env("WATER_BENCH_ROUNDS","6"))
 	var frames:=int(env("WATER_BENCH_FRAMES","36"))
 	var results:Array=[]
-	print("WATER_BENCH_SETUP renderer=",RenderingServer.get_current_rendering_method()," adapter=",RenderingServer.get_video_adapter_name()," render_size=",root.get_texture().get_size()," variants=",variants)
+	# ViewportTexture.get_size() over-reports with canvas_items stretch (6750×3797 for a
+	# 3600×2025 frame on a 2× display); the read-back image is the size actually drawn.
+	var render_size:=Vector2(root.get_texture().get_image().get_size())
+	print("WATER_BENCH_SETUP renderer=",RenderingServer.get_current_rendering_method()," adapter=",RenderingServer.get_video_adapter_name()," render_size=",render_size," variants=",variants)
 	for view_name in views:
 		var v:Dictionary=Capture.VIEWS[view_name]
 		app.camera_target=v.get("target",Vector3(terrain.river_details.center_at(v.get("z",100.0)),0,v.get("z",100.0)))
@@ -169,7 +172,7 @@ func run() -> void:
 					use(variant)
 					var result:Vector2=await sample(frames)
 					frame_ms[variant].append(result.x); cpu_ms[variant].append(result.y)
-			var pixels:float=root.get_texture().get_size().x*root.get_texture().get_size().y*scale*scale
+			var pixels:float=render_size.x*render_size.y*scale*scale
 			var row:={"view":view_name,"scale":scale,"render_mpx":pixels/1e6,"water_coverage":coverage,"variants":{}}
 			var line:="WATER_BENCH view=%s scale=%.2f render_mpx=%.1f coverage=%.2f"%[view_name,scale,pixels/1e6,coverage]
 			for variant in variants:
