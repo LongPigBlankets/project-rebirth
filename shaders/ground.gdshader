@@ -87,6 +87,17 @@ void fragment() {
 	}
 	float wet=smoothstep(0.28,0.58,shore);
 	ALBEDO=color*mix(1.0,0.53,wet);
+	// Submerged bed: gravel, cobbles and algae below the -0.12 m water plane. Only the
+	// transparent review water shows it; the opaque river shader covers it entirely.
+	float bed=smoothstep(-0.13,-0.42,world.y);
+	if(bed>0.001) {
+		vec3 gravel=soil.rgb*vec3(0.86,0.83,0.72);
+		float cobble=smoothstep(0.42,0.78,noise(world.xz*1.3+vec2(macro*2.0)));
+		vec3 stones=texture(rock_color,world.xz*0.83).rgb*vec3(0.80,0.80,0.74);
+		vec3 bed_color=mix(gravel,stones,cobble*0.7);
+		bed_color=mix(bed_color,gravel*vec3(0.55,0.72,0.42),smoothstep(0.40,0.85,patch)*0.6*smoothstep(-0.3,-0.7,world.y));
+		ALBEDO=mix(ALBEDO,bed_color*0.78,bed);
+	}
 	// Linear-luminance-preserving desaturation; shared by all ground LODs.
 	ALBEDO=mix(vec3(dot(ALBEDO,vec3(0.2126,0.7152,0.0722))),ALBEDO,look_saturation);
 	ROUGHNESS=mix(detail.b,0.36,wet);

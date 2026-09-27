@@ -137,7 +137,7 @@ func _ready() -> void:
 		camera_controller.input_blocked=false)
 	game_menu.settings_applied.connect(func() -> void:
 		shadow_settings.apply_to(view,distance)
-		message("Shadow settings applied."))
+		message("Graphics settings applied."))
 	_refresh_roster()
 	_refresh_summary()
 	_show_overview()

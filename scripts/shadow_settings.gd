@@ -14,7 +14,9 @@ var values: Dictionary={}
 var path: String="user://graphics.cfg"
 var proxy_mesh: ArrayMesh
 const Looks = preload("res://scripts/lighting_looks.gd")
+const WaterLook = preload("res://scripts/water_look.gd")
 var lighting_look: String = "baseline"
+var water_quality: String = WaterLook.DEFAULT_QUALITY
 
 func _init() -> void:
 	for option in OPTIONS: values[option[0]]=false
@@ -24,14 +26,17 @@ func load_preferences() -> void:
 	var config:=ConfigFile.new()
 	if config.load(path)!=OK: return
 	lighting_look = Looks.validated(str(config.get_value("lighting", "look", "baseline")))
+	water_quality = WaterLook.validated_quality(str(config.get_value("water", "quality", WaterLook.DEFAULT_QUALITY)))
 	for key in values:
 		values[key]=config.get_value("lighting" if key=="contact_shading" else "shadows",key,key=="contact_shading")==true
 
-func commit(draft: Dictionary, look: String = "") -> Error:
+func commit(draft: Dictionary, look: String = "", water: String = "") -> Error:
 	var config:=ConfigFile.new()
 	var next: Dictionary={}
 	var next_look := lighting_look if look.is_empty() else Looks.validated(look)
+	var next_water := water_quality if water.is_empty() else WaterLook.validated_quality(water)
 	config.set_value("lighting", "look", next_look)
+	config.set_value("water", "quality", next_water)
 	for key in values:
 		next[key]=draft.get(key,values[key])==true
 		config.set_value("lighting" if key=="contact_shading" else "shadows",key,next[key])
@@ -39,11 +44,13 @@ func commit(draft: Dictionary, look: String = "") -> Error:
 	if error==OK:
 		values=next
 		lighting_look=next_look
+		water_quality=next_water
 	return error
 
 func apply_to(view: WorldView, zoom: float) -> void:
 	view.lighting.set_look(lighting_look)
 	Looks.terrain(view, lighting_look)
+	WaterLook.set_quality(view, water_quality)
 	view.environment_settings.ssao_enabled=values.contact_shading
 	view.sunlight.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if values.two_cascades else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	RenderingServer.directional_shadow_atlas_set_size(2048 if values.lower_resolution else 4096,true)

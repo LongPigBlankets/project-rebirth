@@ -1,0 +1,247 @@
+shader_type spatial;
+// Review water: a transparent volume over the real riverbed instead of an opaque,
+// painted surface. Everything below the surface comes from the rendered scene
+// (depth + colour), so the bed, rocks, shadows and banks show through and are
+// tinted by the water actually above them. Runs on Compatibility and Forward+.
+render_mode depth_draw_opaque, cull_back;
+
+// Existing inputs, bound by terrain_layer.gd and river_details.gd.
+uniform sampler2D shore_mask : filter_linear, repeat_disable;
+uniform sampler2D flow_map : filter_linear, repeat_disable;
+uniform float motion_time = -1.0;
+uniform float interaction_strength : hint_range(0.0, 1.0) = 1.0;
+
+// Baked by tools/bake_water_textures.py.
+uniform sampler2D water_normal : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D water_foam : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D water_caustics : filter_linear_mipmap, repeat_enable;
+uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear, repeat_disable;
+
+// Optics, per metre of water. Red is absorbed first; silt scatters grey-green.
+uniform vec3 absorption = vec3(0.42, 0.13, 0.18);
+uniform vec3 scattering = vec3(0.22, 0.24, 0.23);
+uniform vec3 scatter_albedo = vec3(0.085, 0.152, 0.138);
+uniform vec3 pond_scatter_albedo = vec3(0.060, 0.135, 0.098);
+uniform float refraction = 0.024;
+uniform float caustic_strength = 1.6;
+// Sky, bound from the lighting controller so reflections follow the day.
+uniform vec3 sky_zenith : source_color = vec3(0.47, 0.61, 0.69);
+uniform vec3 sky_horizon : source_color = vec3(0.81, 0.84, 0.84);
+uniform float sky_energy = 1.0;
+// The procedural sky is tuned as ambient fill; a real sky is brighter than lit ground.
+uniform float reflection_boost = 1.9;
+uniform float cloud_amount : hint_range(0.0, 1.0) = 0.4;
+uniform float sun_visibility = 1.0;
+// Surface and quality knobs (quality tiers lower these).
+uniform float ripple_strength = 0.26;
+uniform float current_speed = 0.8; // metres per second at flow-map speed 1
+uniform float foam_strength = 1.0;
+uniform vec3 foam_color = vec3(0.60, 0.65, 0.63);
+uniform int ssr_steps : hint_range(0, 48) = 28;
+uniform float ssr_strength : hint_range(0.0, 1.0) = 1.0;
+// 0 final, 1 volume, 2 bed through water, 3 reflection, 4 reflection-hit confidence, 5 water column (m)
+uniform int debug_view = 0;
+
+varying vec3 world;
+
+float hash(vec2 p) { vec3 a = fract(vec3(p.xyx) * 0.1031); a += dot(a, a.yzx + 33.33); return fract((a.x + a.y) * a.z); }
+float noise(vec2 p) {
+	vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+float fbm(vec2 p) {
+	float v = 0.0, a = 0.5;
+	for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + vec2(17.1, 3.7); a *= 0.5; }
+	return v;
+}
+
+vec3 view_from_depth(vec2 uv, float d, mat4 inv_proj) {
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	vec3 ndc = vec3(uv, d) * 2.0 - 1.0;
+#else
+	vec3 ndc = vec3(uv * 2.0 - 1.0, d);
+#endif
+	vec4 v = inv_proj * vec4(ndc, 1.0);
+	return v.xyz / v.w;
+}
+
+vec3 sky_color(vec3 dir, float t) {
+	// Matches ProceduralSkyMaterial's gradient (sky_curve 0.15), plus soft fair-weather
+	// clouds that exist only in reflections: the strategy camera never sees the sky.
+	float c = asin(clamp(dir.y, 0.0, 1.0)) / 1.5707963;
+	vec3 sky = mix(sky_horizon, sky_zenith, clamp(1.0 - pow(1.0 - c, 1.0 / 0.15), 0.0, 1.0)) * sky_energy;
+	if (cloud_amount > 0.0 && dir.y > 0.03) {
+		vec2 plane = dir.xz / dir.y * 0.0022 + vec2(t * 0.0021, t * 0.0009);
+		float cover = fbm(plane * 3.0);
+		float cloud = smoothstep(0.62 - cloud_amount * 0.22, 0.86, cover) * smoothstep(0.03, 0.3, dir.y);
+		vec3 lit = mix(sky_horizon * 1.12, vec3(dot(sky_horizon, vec3(0.3333))) * 1.18, 0.5) * sky_energy;
+		sky = mix(sky, lit, cloud * 0.8);
+	}
+	return sky;
+}
+
+vec2 ripple(vec2 uv) { return texture(water_normal, uv).rg * 2.0 - 1.0; }
+
+vec4 trace_reflection(vec3 origin, vec3 dir, mat4 proj, mat4 inv_proj, int steps) {
+	float t = 0.12;
+	float previous = 0.0;
+	for (int i = 0; i < 48; i++) {
+		if (i >= steps) break;
+		vec3 pos = origin + dir * t;
+		vec4 clip = proj * vec4(pos, 1.0);
+		if (clip.w <= 0.0) break;
+		vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
+		if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) break;
+		vec3 scene = view_from_depth(uv, texture(depth_tex, uv).r, inv_proj);
+		float behind = scene.z - pos.z;
+		if (behind > 0.0 && behind < 0.5 + t * 0.12) {
+			float lo = previous, hi = t;
+			for (int j = 0; j < 5; j++) {
+				float mid = (lo + hi) * 0.5;
+				vec4 mc = proj * vec4(origin + dir * mid, 1.0);
+				vec2 muv = mc.xy / mc.w * 0.5 + 0.5;
+				vec3 ms = view_from_depth(muv, texture(depth_tex, muv).r, inv_proj);
+				if (ms.z - (origin + dir * mid).z > 0.0) hi = mid; else lo = mid;
+			}
+			vec4 hc = proj * vec4(origin + dir * hi, 1.0);
+			vec2 huv = hc.xy / hc.w * 0.5 + 0.5;
+			vec2 edge = smoothstep(vec2(0.0), vec2(0.07), huv) * smoothstep(vec2(0.0), vec2(0.07), 1.0 - huv);
+			float fade = edge.x * edge.y * (1.0 - smoothstep(30.0, 60.0, hi));
+			return vec4(textureLod(screen_tex, huv, 0.0).rgb, fade);
+		}
+		previous = t;
+		t *= 1.27;
+	}
+	return vec4(0.0);
+}
+
+void vertex() { world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+
+void fragment() {
+	vec2 mask_pos = world.xz;
+	mask_pos.x += sin((mask_pos.y - clamp(mask_pos.y, 0.0, 200.0)) * 0.06) * 3.0;
+	if (texture(shore_mask, (mask_pos * 0.5 + 0.5) / 101.0).r < 0.42) discard;
+	float t = motion_time >= 0.0 ? motion_time : TIME;
+	float river = 1.0 - smoothstep(75.0, 100.0, world.x);
+	vec2 p = world.xz;
+	float camera_distance = distance(CAMERA_POSITION_WORLD, world);
+
+	// Local current from the baked obstacle-aware field (river_details.gd).
+	float interaction = interaction_strength * (1.0 - smoothstep(95.0, 180.0, camera_distance));
+	if (p.y < 0.0 || p.y > 200.0) interaction = 0.0;
+	vec4 field = vec4(0.5, 1.0, mix(0.1, 0.7, river), 0.0);
+	if (interaction > 0.0) field = texture(flow_map, p / 200.0);
+	vec2 direction = normalize(mix(vec2(0.0, 1.0), field.rg * 2.0 - 1.0, interaction) + vec2(0.0001));
+	float speed = mix(mix(0.1, 0.7, river), field.b, interaction);
+	float turbulence = field.a * interaction;
+	vec2 velocity = direction * speed * current_speed;
+
+	// Two-phase flow-map advection with a per-area phase offset (no global pulsing).
+	float cycle = 1.8;
+	float phase_a = fract(t / cycle + texture(water_foam, p * 0.021).b * 2.0);
+	float phase_b = fract(phase_a + 0.5);
+	float weight_a = 1.0 - abs(2.0 * phase_a - 1.0);
+	float weight_b = 1.0 - weight_a;
+	float renorm = inversesqrt(weight_a * weight_a + weight_b * weight_b);
+	vec2 offset_a = velocity * (phase_a - 0.5) * cycle;
+	vec2 offset_b = velocity * (phase_b - 0.5) * cycle;
+	vec2 fine = (ripple((p - offset_a) / 1.9 + vec2(0.37, 0.71)) * weight_a + ripple((p - offset_b) / 1.9 + vec2(0.37, 0.71)) * weight_b) * renorm;
+	vec2 mid = (ripple((p - offset_a) / 4.6) * weight_a + ripple((p - offset_b) / 4.6) * weight_b) * renorm;
+	vec2 broad = ripple(p / 19.0 + velocity * t * 0.012 + vec2(t * 0.004, -t * 0.003));
+	// Slicks and boils: an advected broad field varies chop so the surface is not one
+	// uniform texture; calm patches also read glassier in the reflection.
+	float calm = texture(water_foam, (p - offset_a) / 13.0).b * weight_a + texture(water_foam, (p - offset_b) / 13.0).b * weight_b;
+	float agitation = mix(mix(0.30, 1.0, clamp(speed, 0.0, 1.0)), 0.45, 1.0 - river) * mix(0.35, 1.35, smoothstep(0.25, 0.75, calm)) + turbulence * 1.4;
+	vec2 slope = (mid * 0.74 + fine * 0.22) * ripple_strength * agitation + broad * ripple_strength * 0.35;
+	vec3 n = normalize(vec3(slope.x, 1.0, slope.y));
+	vec3 flat_view = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
+	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
+
+	// What lies beneath: depth under this pixel, then a refracted look-up of the bed.
+	vec3 bed_view = view_from_depth(SCREEN_UV, texture(depth_tex, SCREEN_UV).r, INV_PROJECTION_MATRIX);
+	float column = max(world.y - (INV_VIEW_MATRIX * vec4(bed_view, 1.0)).y, 0.0);
+	vec2 refracted_uv = SCREEN_UV + (NORMAL.xy - flat_view.xy) * refraction * clamp(column * 2.5, 0.0, 1.0) * 12.0 / max(-VERTEX.z, 4.0);
+	vec3 refracted_bed = view_from_depth(refracted_uv, texture(depth_tex, refracted_uv).r, INV_PROJECTION_MATRIX);
+	if (refracted_bed.z > VERTEX.z - 0.02) { refracted_uv = SCREEN_UV; refracted_bed = bed_view; }
+	vec3 bed_world = (INV_VIEW_MATRIX * vec4(refracted_bed, 1.0)).xyz;
+	float bed_depth = max(world.y - bed_world.y, 0.0);
+	float view_path = length(refracted_bed - VERTEX);
+	vec3 bed = textureLod(screen_tex, refracted_uv, 0.0).rgb;
+
+	// Caustics focus a little below the surface and fade with depth. Multiplying the
+	// already-lit bed keeps them out of tree and building shadows.
+	vec2 drift = velocity * t * 0.35;
+	float caustic_a = texture(water_caustics, bed_world.xz / 2.6 - drift / 2.6 + vec2(t * 0.013, 0.0)).r;
+	float caustic_b = texture(water_caustics, bed_world.xz / 3.3 + vec2(-t * 0.017, t * 0.011) - drift / 3.3).g;
+	float caustic = min(caustic_a, caustic_b) * 2.2 + caustic_a * caustic_b * 1.5;
+	caustic *= smoothstep(0.02, 0.3, bed_depth) * exp(-bed_depth * 1.1) * sun_visibility * caustic_strength;
+	bed *= 1.0 + caustic;
+
+	vec3 extinction = absorption + scattering;
+	vec3 transmit_bed = exp(-extinction * (view_path + bed_depth));
+	vec3 transmit_view = exp(-extinction * view_path);
+	vec3 volume = mix(pond_scatter_albedo, scatter_albedo, river) * (1.0 - transmit_view);
+
+	// Foam: contact lines at banks, rocks and driftwood (from depth), obstacle rims and
+	// wakes (flow-field turbulence), and sparse flecks in the fast channel. The baked
+	// lace is advected with the same two phases as the ripples and thresholded.
+	float contact = 1.0 - smoothstep(0.0, 0.09, column);
+	// Foam made at an obstacle keeps travelling: look back upstream along the current.
+	float trail = turbulence;
+	if (interaction > 0.0) {
+		for (int i = 1; i <= 5; i++) {
+			vec4 upstream = texture(flow_map, (p - direction * float(i) * 1.8) / 200.0);
+			trail = max(trail, upstream.a * interaction * (1.0 - float(i) * 0.14));
+		}
+	}
+	// A positive mip bias softens the lace so foam reads as bubbles, not cracks.
+	float lace = texture(water_foam, (p - offset_a) / 4.0, 0.6).r * weight_a + texture(water_foam, (p - offset_b) / 4.0, 0.6).r * weight_b;
+	float amount = clamp(turbulence * 0.5 + trail * 0.7 + contact * mix(0.06, 0.26, speed) + max(speed - 0.6, 0.0) * 0.12, 0.0, 0.9) * foam_strength;
+	float foam = smoothstep(1.0 - amount - 0.08, min(1.0, 1.0 - amount + 0.5), lace) * amount * 1.5;
+	foam = clamp(foam, 0.0, 0.85) * smoothstep(0.0, 0.03, column);
+
+	// Reflection: Schlick Fresnel for water (F0 = 0.02) over the sky, replaced by
+	// screen-space hits on banks, trees and buildings where the trace finds them.
+	vec3 v = normalize(CAMERA_POSITION_WORLD - world);
+	float fresnel = 0.02 + 0.98 * pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 5.0);
+	vec3 reflected = sky_color(reflect(-v, n), t) * reflection_boost;
+	float hit_confidence = 0.0;
+	int steps = int(mix(float(ssr_steps), float(min(ssr_steps, 10)), smoothstep(90.0, 200.0, camera_distance)));
+	if (ssr_strength > 0.0 && steps > 0) {
+		vec4 hit = trace_reflection(VERTEX, reflect(normalize(VERTEX), NORMAL), PROJECTION_MATRIX, INV_PROJECTION_MATRIX, steps);
+		reflected = mix(reflected, hit.rgb, hit.a * ssr_strength);
+		hit_confidence = hit.a;
+	}
+
+	// Fade the whole surface out at the contact line so the bank meets the bed cleanly.
+	float surface = smoothstep(0.0, 0.035, column);
+	ALBEDO = mix(volume, foam_color, foam) * surface;
+	EMISSION = bed * transmit_bed * (1.0 - fresnel * surface) * (1.0 - foam * surface) + reflected * fresnel * surface * (1.0 - foam);
+	float footprint = length(fwidth(p));
+	ROUGHNESS = clamp(0.075 + 0.04 * smoothstep(0.3, 0.8, calm) + turbulence * 0.06 + footprint * 0.45 + foam * 0.55, 0.07, 0.8);
+	SPECULAR = 0.0; // reflections are handled above; light() adds the sun and moon glints
+	METALLIC = 0.0;
+	if (debug_view > 0) {
+		vec3 shown = debug_view == 1 ? volume : debug_view == 2 ? bed * transmit_bed : debug_view == 3 ? reflected * fresnel : debug_view == 4 ? vec3(hit_confidence, fresnel * 10.0, 0.0) : vec3(column);
+		if (debug_view == 1) { ALBEDO = volume; EMISSION = vec3(0.0); } else { ALBEDO = vec3(0.0); EMISSION = shown; }
+	}
+}
+
+void light() {
+	// Diffuse light for the water volume and foam (shadowed by ATTENUATION), plus a
+	// GGX glint with water's Fresnel so shadows remove highlights, not the colour.
+	float n_dot_l = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
+	DIFFUSE_LIGHT += n_dot_l * ATTENUATION * LIGHT_COLOR / PI;
+	vec3 h = normalize(VIEW + LIGHT);
+	float n_dot_h = clamp(dot(NORMAL, h), 0.0, 1.0);
+	float n_dot_v = clamp(dot(NORMAL, VIEW), 0.001, 1.0);
+	float a = ROUGHNESS * ROUGHNESS;
+	float a2 = a * a;
+	float d = n_dot_h * n_dot_h * (a2 - 1.0) + 1.0;
+	float distribution = a2 / (PI * d * d);
+	float k = a * 0.5;
+	float visibility = 1.0 / ((n_dot_l * (1.0 - k) + k) * (n_dot_v * (1.0 - k) + k));
+	float f = 0.02 + 0.98 * pow(1.0 - clamp(dot(VIEW, h), 0.0, 1.0), 5.0);
+	SPECULAR_LIGHT += distribution * visibility * f * 0.25 * n_dot_l * ATTENUATION * LIGHT_COLOR * SPECULAR_AMOUNT;
+}

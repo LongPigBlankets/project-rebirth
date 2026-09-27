@@ -15,6 +15,8 @@ var sunlight: DirectionalLight3D
 var environment_settings: Environment
 var daylight: float = 1.0
 var lighting=preload("res://scripts/lighting_controller.gd").new()
+const WaterLook=preload("res://scripts/water_look.gd")
+var water_lighting_revision:int=-1
 var selected_access_building:int=-1
 const MapLayer = preload("res://scenes/map_layer.tscn")
 const TreeFactory = preload("res://scripts/tree_factory.gd")
@@ -275,6 +277,10 @@ func _settler_rig(node: Node3D, color: Color) -> void:
 
 func update_lighting(speed: float) -> void:
 	daylight=lighting.update(state.hour_of_day(),speed)
+	if lighting.revision==water_lighting_revision: return
+	water_lighting_revision=lighting.revision
+	var terrain=map_layer.get_node_or_null("Terrain")
+	if terrain!=null and WaterLook.is_high(terrain.water_material): WaterLook.sync_lighting(terrain.water_material,lighting)
 
 func _resource_visual(r: Dictionary) -> Node3D:
 	var node = Node3D.new()

@@ -57,6 +57,11 @@ zoom-dependent range, and a 2048px map. Disabling an optimization restores that
 part of the original rendering. All start disabled to preserve existing visuals.
 Closing the menu restores the previous speed, including an already-paused game.
 
+Graphics also has **Water quality**. High, the default, draws the river and pond as
+transparent water over the real riverbed, with depth colour, reflections of banks
+and trees, sun glints, caustics and moving foam. Standard restores the original
+opaque water and uses less GPU time. See [river water look](docs/river-water-look.md).
+
 Lighting now uses sky-based ambient fill, ACES highlight handling, warm low sun,
 cool readable nights and light distance haze. Sunrise remains 06:00 and sunset
 18:00; high simulation speeds keep noon lighting. A separate Lighting section in

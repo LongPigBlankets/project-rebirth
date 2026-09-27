@@ -1,0 +1,97 @@
+extends SceneTree
+## Captures the river from fixed review cameras so water looks can be compared
+## like for like. Environment variables (all optional):
+##   RIVER_LOOK_QUALITY Water quality setting: high (default) or standard
+##   RIVER_LOOK_PRESET  High-quality optical preset from water_look.gd PRESETS
+##   RIVER_LOOK_SHADER  experimental shader file to swap onto the water (absolute or res://)
+##   RIVER_LOOK_OUT     output folder name under res://test-results/river-look/
+##   RIVER_LOOK_VIEWS   comma-separated view names (default: all)
+##   RIVER_LOOK_HOUR    hour of day (default 10)
+##   RIVER_LOOK_TIME    fixed water animation time in seconds (default 12)
+##   RIVER_LOOK_TIMING  "1" samples frame time for each view
+##   RIVER_LOOK_HIDE_WATER "1" hides the water surface (reference frames)
+##   RIVER_LOOK_CLIP    number of 24 fps motion frames to write per view (default 0)
+##   RIVER_LOOK_PARAMS  "name=value;..." shader overrides, values in Godot var syntax
+const WaterLook=preload("res://scripts/water_look.gd")
+const VIEWS:={
+	"boulders":{"z":69.0,"distance":23.0,"yaw":0.5,"tilt":0.7},
+	"bridge":{"z":102.0,"distance":42.0,"yaw":0.5,"tilt":0.7},
+	"low-reflect":{"z":126.0,"distance":34.0,"yaw":1.45,"tilt":0.42},
+	"close":{"z":58.0,"distance":14.0,"yaw":0.9,"tilt":0.95},
+	"pond":{"target":Vector3(146,0,134),"distance":52.0,"yaw":0.5,"tilt":0.7},
+	"overview":{"target":Vector3(50,0,105),"distance":180.0,"yaw":0.5,"tilt":0.7},
+}
+var app
+func _init() -> void: run.call_deferred()
+func env(key:String,fallback:String) -> String:
+	var value:=OS.get_environment(key)
+	return fallback if value.is_empty() else value
+func run() -> void:
+	var out:="res://test-results/river-look/"+env("RIVER_LOOK_OUT","current")
+	DirAccess.make_dir_recursive_absolute(out)
+	app=load("res://scenes/main.tscn").instantiate()
+	root.add_child(app)
+	app.speed=0
+	app.ui.hide()
+	app.simulation._world.elapsed=float(env("RIVER_LOOK_HOUR","10"))*3600.0
+	app.simulation.publish()
+	app._sync_snapshot()
+	app.view.update_lighting(1)
+	for key in app.shadow_settings.values: app.shadow_settings.values[key]=true
+	app.shadow_settings.water_quality=env("RIVER_LOOK_QUALITY","high")
+	app.shadow_settings.apply_to(app.view,30)
+	var terrain=app.view.map_layer.get_node("Terrain")
+	var shader_path:=env("RIVER_LOOK_SHADER","")
+	if not shader_path.is_empty():
+		var shader:=Shader.new()
+		shader.code=FileAccess.get_file_as_string(shader_path)
+		terrain.water_material.shader=shader
+		WaterLook.bind(terrain.water_material,app.view.lighting)
+	if not env("RIVER_LOOK_PRESET","").is_empty(): WaterLook.apply_preset(terrain.water_material,env("RIVER_LOOK_PRESET",""))
+	terrain.water_material.set_shader_parameter("motion_time",float(env("RIVER_LOOK_TIME","12")))
+	if env("RIVER_LOOK_HIDE_WATER","0")=="1": terrain.get_node("Water").visible=false
+	# RIVER_LOOK_PARAMS="name=value;name=value" overrides float/int/vec3 shader inputs.
+	for pair in env("RIVER_LOOK_PARAMS","").split(";",false):
+		var kv:=pair.split("=")
+		var value:Variant=str_to_var(kv[1])
+		terrain.water_material.set_shader_parameter(kv[0].strip_edges(),value)
+	var names:=env("RIVER_LOOK_VIEWS",",".join(VIEWS.keys())).split(",")
+	for view_name in names:
+		var v:Dictionary=VIEWS[view_name]
+		app.camera_target=v.get("target",Vector3(terrain.river_details.center_at(v.get("z",100.0)),0,v.get("z",100.0)))
+		app.distance=v.distance
+		app.yaw=v.yaw
+		app.tilt=v.tilt
+		app._update_camera()
+		for i in range(6): await process_frame
+		RenderingServer.force_draw(false)
+		root.get_texture().get_image().save_png(out+"/"+view_name+".png")
+		# RIVER_LOOK_CLIP="frames" also writes a 1280-wide motion sequence at 24 fps.
+		var clip:=int(env("RIVER_LOOK_CLIP","0"))
+		for f in range(clip):
+			terrain.water_material.set_shader_parameter("motion_time",float(env("RIVER_LOOK_TIME","12"))+f/24.0)
+			for i in range(2): await process_frame
+			RenderingServer.force_draw(false)
+			var frame:=root.get_texture().get_image()
+			frame.resize(1280,int(1280.0*frame.get_height()/frame.get_width()),Image.INTERPOLATE_LANCZOS)
+			DirAccess.make_dir_recursive_absolute(out+"/"+view_name+"-clip")
+			frame.save_jpg(out+"/"+view_name+"-clip/%03d.jpg"%f,0.9)
+		if env("RIVER_LOOK_TIMING","0")=="1":
+			# GPU timestamps for the main viewport are far less sensitive to other
+			# processes than wall-clock frame intervals.
+			var viewport_rid:=root.get_viewport_rid()
+			RenderingServer.viewport_set_measure_render_time(viewport_rid,true)
+			for i in range(30): await process_frame; RenderingServer.force_draw(false)
+			var start:=Time.get_ticks_usec()
+			var gpu:=0.0
+			for i in range(120):
+				await process_frame; RenderingServer.force_draw(false)
+				gpu+=RenderingServer.viewport_get_measured_render_time_gpu(viewport_rid)
+			print("RIVER_LOOK_PERF ",view_name," frame_ms=%.2f gpu_ms=%.2f"%[(Time.get_ticks_usec()-start)/120000.0,gpu/120.0])
+	print("RIVER_LOOK_RENDERER ",RenderingServer.get_current_rendering_method()," ",RenderingServer.get_video_adapter_name())
+	DebugLog.flush_engine_errors()
+	var errors:=0
+	for entry in DebugLog.recent:
+		if entry.begins_with("ERROR"): errors+=1; print(entry)
+	print("RIVER_LOOK_DONE errors=",errors)
+	quit(errors)

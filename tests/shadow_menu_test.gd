@@ -28,12 +28,21 @@ func run() -> void:
 	expect(not app.view.environment_settings.ssao_enabled,"Contact shading can be disabled")
 	var defaults=app.ShadowSettings.new()
 	expect(defaults.values.contact_shading,"Contact shading defaults on")
+	expect(defaults.water_quality=="high","Water quality defaults to High")
 	var legacy:=ConfigFile.new()
 	legacy.set_value("shadows","two_cascades",true)
 	legacy.save("/private/tmp/rebirth-legacy-graphics.cfg")
 	defaults.path="/private/tmp/rebirth-legacy-graphics.cfg"
 	defaults.load_preferences()
 	expect(defaults.values.two_cascades and defaults.values.contact_shading,"Old shadow preferences retain new contact default")
+	expect(defaults.water_quality=="high","Old preferences without a water entry get High water")
+	var WaterLook=app.ShadowSettings.WaterLook
+	var water_material:ShaderMaterial=app.view.map_layer.get_node("Terrain").water_material
+	app.shadow_settings.water_quality="high"
+	app.shadow_settings.apply_to(app.view,app.distance)
+	expect(water_material.shader==WaterLook.HIGH,"High water uses the transparent water shader")
+	for id in WaterLook.TEXTURES: expect(water_material.get_shader_parameter(id)==load(WaterLook.TEXTURES[id]),"High water binds "+id)
+	expect(water_material.get_shader_parameter("flow_map")!=null and water_material.get_shader_parameter("shore_mask")!=null,"High water keeps the current field and shore mask")
 	app.speed=5
 	escape()
 	expect(app.game_menu.visible and app.speed==0 and app.camera_controller.input_blocked,"Esc opens modal menu and suspends simulation and camera")
@@ -45,13 +54,21 @@ func run() -> void:
 	for key in menu.choices:
 		menu.choices[key][0].button_pressed=true
 		expect(menu.pending[key] and not app.shadow_settings.values[key],"Edits are staged for "+key)
+	expect(menu.water_picker.selected==WaterLook.QUALITIES.find("high"),"Water quality picker shows the applied High setting")
+	menu.water_picker.select(WaterLook.QUALITIES.find("standard"))
+	menu.water_picker.item_selected.emit(menu.water_picker.selected)
+	expect(menu.pending_water=="standard" and app.shadow_settings.water_quality=="high" and water_material.shader==WaterLook.HIGH,"Water quality edits are staged until Apply")
 	await capture("23-shadow-settings")
 	escape()
 	expect(not menu.settings_panel.visible and menu.menu_panel.visible,"Esc discards settings back to menu")
 	for key in app.shadow_settings.values: expect(not app.shadow_settings.values[key],"Discard preserves "+key)
+	expect(app.shadow_settings.water_quality=="high","Discard preserves water quality")
 	menu.open_settings()
 	for key in menu.choices: menu.choices[key][0].button_pressed=true
+	menu.water_picker.select(WaterLook.QUALITIES.find("standard"))
+	menu.water_picker.item_selected.emit(menu.water_picker.selected)
 	menu.apply_button.pressed.emit()
+	expect(app.shadow_settings.water_quality=="standard" and app.view.map_layer.get_node("Terrain").water_material.shader==WaterLook.STANDARD,"Apply switches to the original opaque water")
 	expect(app.view.environment_settings.ssao_enabled,"Apply enables contact shading")
 	app.ui.hide()
 	await capture("24-optimized-shadows")
@@ -74,14 +91,20 @@ func run() -> void:
 	saved.path=app.shadow_settings.path
 	saved.load_preferences()
 	for key in saved.values: expect(saved.values[key],"Applied preference persists: "+key)
+	expect(saved.water_quality=="standard","Applied water quality persists")
 	app.simulation.publish()
 	app._sync_snapshot()
 	app._create_view()
 	expect(app.view.environment_settings.ssao_enabled,"Contact setting survives rebuilding view")
 	expect(app.view.sunlight.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS,"Preferences survive rebuilding view / settlement load")
+	expect(app.view.map_layer.get_node("Terrain").water_material.shader==WaterLook.STANDARD,"Water quality survives rebuilding view / settlement load")
 	menu.open_settings()
 	for key in menu.choices: menu.choices[key][1].button_pressed=true
+	menu.water_picker.select(WaterLook.QUALITIES.find("high"))
+	menu.water_picker.item_selected.emit(menu.water_picker.selected)
 	menu.apply_changes()
+	var rebuilt_water:ShaderMaterial=app.view.map_layer.get_node("Terrain").water_material
+	expect(rebuilt_water.shader==WaterLook.HIGH and rebuilt_water.get_shader_parameter("water_normal")!=null,"Switching back to High rebinds the water textures")
 	expect(not app.view.environment_settings.ssao_enabled,"Disable and Apply remove contact shading")
 	app.ui.hide()
 	await capture("25-original-shadows")

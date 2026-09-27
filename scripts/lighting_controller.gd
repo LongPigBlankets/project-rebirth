@@ -8,6 +8,8 @@ var daylight:=1.0
 var last_hour:float=-1.0
 const Looks = preload("res://scripts/lighting_looks.gd")
 var look_id: String = "baseline"
+## Increments whenever update() recomputes, so dependants re-sync only on change.
+var revision: int = 0
 
 func set_look(id: String) -> void:
 	id = Looks.validated(id)
@@ -59,6 +61,7 @@ func update(hour:float,speed:float) -> float:
 	if speed not in [0.5,1.0,2.0]: hour=12.0
 	if hour==last_hour: return daylight
 	last_hour=hour
+	revision+=1
 	var angle:float=(hour-6.0)*PI/12.0
 	daylight=maxf(0,sin(angle)) if hour>6 and hour<18 else 0.0
 	var sky_day:=smoothstep(-0.18,0.45,sin(angle))

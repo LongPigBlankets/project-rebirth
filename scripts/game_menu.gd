@@ -15,6 +15,8 @@ var apply_button: Button
 var status: Label
 var look_picker: OptionButton
 var pending_look: String = "baseline"
+var water_picker: OptionButton
+var pending_water: String = Shadows.WaterLook.DEFAULT_QUALITY
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -111,6 +113,15 @@ func build_settings() -> void:
 		for look_label in Shadows.Looks.LABELS: look_picker.add_item(look_label)
 		look_picker.item_selected.connect(func(index:int): pending_look=Shadows.Looks.IDS[index])
 		content.add_child(look_picker)
+		heading(content,"WATER QUALITY",24)
+		var water_note:=heading(content,"High shows the riverbed through clear water, with reflections, caustics and moving foam. Standard restores the original opaque water and uses less GPU time.",16)
+		water_note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		water_picker=OptionButton.new()
+		water_picker.name="WaterQuality"
+		water_picker.custom_minimum_size=Vector2(320,44)
+		for water_label in Shadows.WaterLook.LABELS: water_picker.add_item(water_label)
+		water_picker.item_selected.connect(func(index:int): pending_water=Shadows.WaterLook.QUALITIES[index])
+		content.add_child(water_picker)
 		heading(content,"SHADOWS",24)
 		heading(content,"Enable individual optimizations. Changes take effect only when you press Apply.",16)
 		for option in Shadows.OPTIONS + Shadows.LIGHTING_OPTIONS:
@@ -161,6 +172,8 @@ func open_settings() -> void:
 	pending=preferences.values.duplicate()
 	pending_look=preferences.lighting_look
 	look_picker.select(Shadows.Looks.IDS.find(pending_look))
+	pending_water=preferences.water_quality
+	water_picker.select(Shadows.WaterLook.QUALITIES.find(pending_water))
 	for key in choices:
 		choices[key][0].set_pressed_no_signal(pending[key])
 		choices[key][1].set_pressed_no_signal(not pending[key])
@@ -179,7 +192,7 @@ func escape() -> void:
 	else: close_menu()
 
 func apply_changes() -> void:
-	var error: Error=preferences.commit(pending,pending_look)
+	var error: Error=preferences.commit(pending,pending_look,pending_water)
 	if error!=OK:
 		status.text="Could not save settings: "+error_string(error)
 		return
