@@ -112,6 +112,8 @@ func _init() -> void:
 			var step:=Elevation.level(w.terrain_heights,Vector2i(x+1,row))-Elevation.level(w.terrain_heights,Vector2i(x,row))
 			expect(step>=0.0 and step<=0.5,"Cove path on row %d climbs in walkable steps" % row)
 	expect(seen.has(w.Frontier.RUIN+Vector2i(0,2)),"The ruin stays reachable")
+	# The ruin blocks 3 x 3 tiles: a kiln whose entrance would fall inside is refused.
+	expect(w.placement_error("kiln",w.Frontier.RUIN+Vector2i(-1,-4),0,-1,true).contains("ruined"),"No entrance inside the ruin's block")
 	for k in range(3): expect(seen.has(Vector2i(-24+k*2,51)),"Refugees arrive on reachable ground")
 	# Terrain and water field agree with the simulation.
 	var terrain=preload("res://scripts/terrain_layer.gd").new()

@@ -48,7 +48,8 @@ func placement_error(world,kind: String,tile: Vector2i,rotation: int,ignore_id: 
 	candidate.quarter_turns=rotation
 	var rect:=Rect2i(tile,candidate.footprint())
 	if rect.intersects(PATCH_TILES): return "Keep the excavation patch clear."
-	if rect.grow(1).has_point(RUIN): return "The ruined building occupies this site."
+	# The ruin blocks a 3 x 3 area; no footprint, entrance or access ring may reach into it.
+	if rect.grow(1).intersects(Rect2i(RUIN-Vector2i.ONE,Vector2i(3,3))): return "The ruined building occupies this site."
 	if kind=="digsite":
 		var footprint:=Rect2(Vector2(tile)*2,Vector2(candidate.footprint())*2)
 		var gap:=Vector2(maxf(maxf(PATCH.position.x-footprint.end.x,footprint.position.x-PATCH.end.x),0),maxf(maxf(PATCH.position.y-footprint.end.y,footprint.position.y-PATCH.end.y),0))
