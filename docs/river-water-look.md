@@ -135,7 +135,9 @@ drinking banks and dry walking heights follow the same rules; `landscape_test`,
   current, broken and unevenly spaced, with aerated streaks racing along it and
   darker, milky water in the troughs. Slow water, even around rocks, keeps the
   ordinary contact and wake foam. Standard caps the ripple steepness on rapids so its
-  opaque surface does not mirror the sky there.
+  opaque surface does not mirror the sky there. A rapid with a quarter-metre patch
+  (the exit cascade so far) draws its own shape and whitewater instead; see
+  [water-system.md](water-system.md).
 - **Spray and mist** (`scripts/river_spray.gd`). Each rapid throws up small droplets
   that fall back within a second and trails a thin veil of mist downstream. GPU
   particles with fixed seeds, lit by the scene; High water only.

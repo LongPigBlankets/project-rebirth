@@ -362,7 +362,16 @@ void fragment() {
 	ROUGHNESS = clamp(0.075 + 0.04 * smoothstep(0.3, 0.8, calm) + turbulence * 0.06 + footprint * 0.45 + foam * 0.55, 0.07, 0.8);
 	SPECULAR = 0.0; // reflections are handled above; light() adds the sun and moon glints
 	METALLIC = 0.0;
-	if (debug_view > 0) {
+	if (debug_view == 6) {
+		// Contours on the water surface every 10 cm (white) and 50 cm (amber), a few
+		// pixels wide whatever the slope: the surface's real shape, not its shading.
+		float grad = max(length(vec2(dFdx(world.y), dFdy(world.y))), 1e-6);
+		float minor = 1.0 - smoothstep(2.0, 3.5, abs(fract(world.y / 0.1 + 0.5) - 0.5) * 0.1 / grad);
+		float major = 1.0 - smoothstep(3.5, 5.5, abs(fract(world.y / 0.5 + 0.5) - 0.5) * 0.5 / grad);
+		ALBEDO = vec3(0.0);
+		EMISSION = mix(mix(vec3(0.07, 0.20, 0.22) + vec3(0.05) * n.x, vec3(0.92), minor), vec3(1.0, 0.72, 0.18), major) * surface;
+		ROUGHNESS = 1.0;
+	} else if (debug_view > 0) {
 		vec3 shown = debug_view == 1 ? volume : debug_view == 2 ? bed * transmit_bed : debug_view == 3 ? reflected * fresnel : debug_view == 4 ? vec3(hit_confidence, fresnel * 10.0, 0.0) : vec3(column);
 		if (debug_view == 1) { ALBEDO = volume; EMISSION = vec3(0.0); } else { ALBEDO = vec3(0.0); EMISSION = shown; }
 	}
