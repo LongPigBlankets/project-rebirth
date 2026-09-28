@@ -51,6 +51,10 @@ water in the channel, small caustic patterns and broken shoreline highlights.
 Advected wave normals combine differently sized ripples; fine ripples fade when
 their projected footprint becomes subpixel. Pond motion remains slower.
 
+With Water quality set to High (the default), the river is instead a transparent
+volume over this bed; see [river water look](river-water-look.md). The rest of
+this section describes Standard.
+
 Water remains an opaque depth-coloured surface with environment reflections,
 not fluid simulation or true refraction of arbitrary submerged objects.
 

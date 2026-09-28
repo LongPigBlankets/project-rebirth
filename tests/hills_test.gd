@@ -96,7 +96,10 @@ func _init() -> void:
 		expect(is_equal_approx(Elevation.level(world.terrain_heights,Vector2i(hill.center)),hill.height),"Hill has its configured summit: "+hill.name)
 	for tile in world.terrain_heights: expect(fmod(world.terrain_heights[tile],0.5)==0,"Every elevation is on the half-step lattice")
 	expect(Elevation.level(world.terrain_heights,world.depot)==0,"Camp stays flat")
-	for tile in world.water_tiles: expect(Elevation.level(world.terrain_heights,tile)==0,"Water remains at its original level")
+	# The floodplain river and pond stay level with the camp; the western river runs in
+	# a gorge cut into the annex's upland (western_river_test.gd).
+	for tile in world.water_tiles:
+		if tile.x>=0 and world.water_level(tile)<=-0.11: expect(Elevation.level(world.terrain_heights,tile)==0,"Water remains at its original level")
 	var ridge:=Vector3(159,0,37)
 	var hit: Variant=Elevation.raycast(world.terrain_heights,ridge+Vector3.UP*40,Vector3.DOWN)
 	expect(hit!=null and absf(hit.y-4)<0.001,"Ground picking lands on hill, not old y=0 plane")

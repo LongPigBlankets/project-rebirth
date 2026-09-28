@@ -1,6 +1,8 @@
 extends RefCounted
 ## Authoritative half-metre heights at centres of the existing 2m cells.
 const STEP:=0.5
+const RiverCourse=preload("res://scripts/river_course.gd")
+const NorthSwamp=preload("res://scripts/north_swamp.gd")
 const HILLS=[
 	{"name":"Northwest knoll","center":Vector2(9,10),"radius":Vector2(7,7),"height":2.0},
 	{"name":"Northeast ridge","center":Vector2(79,18),"radius":Vector2(15,13),"height":4.0},
@@ -19,15 +21,63 @@ static func generate(world) -> Dictionary:
 				# Exposed east face: reach the bluff by its other, ramped sides.
 				if hill.name=="Southeast bluff" and x>=92 and z>=79 and z<=92: h=0
 				if Rect2i(37,36,29,28).has_point(tile) or Rect2i(66,47,11,11).has_point(tile): h=0
+				# Hills flatten beside the floodplain river and pond; the western river
+				# runs in a gorge cut into the upland instead.
 				for dz in range(-2,3):
 					for dx in range(-2,3):
-						if world.water_tiles.has(tile+Vector2i(dx,dz)): h=0
+						if world.water_tiles.has(tile+Vector2i(dx,dz)) and _floodplain(world,tile+Vector2i(dx,dz)): h=0
 				for building in world.buildings:
 					var pad:=Rect2(Vector2(building.tile)-Vector2.ONE*2,Vector2(building.footprint())+Vector2.ONE*4)
 					var distance:=Vector2(tile).distance_to(Vector2(tile).clamp(pad.position,pad.end))
 					h=minf(h,floorf(distance)*STEP)
 				if h>0: result[tile]=maxf(float(result.get(tile,0)),h)
+	# The northern bend cuts into an old terrace on its outer (west) bank: a cliff up to
+	# 2 m over the water, the terrace flat for three tiles behind it, then falling to the
+	# floodplain half a metre per tile.
+	for z in range(-25,0):
+		var cliff:=RiverCourse.north_cut_bank(z)
+		if cliff<=0.0: continue
+		var edge:=RiverCourse.main_span(z).x
+		for x in range(maxi(edge-8,0),edge):
+			var h:=maxf(0.0,cliff-maxf(0.0,float(edge-3-x))*STEP)
+			if h>0.0: result[Vector2i(x,z)]=maxf(float(result.get(Vector2i(x,z),0.0)),h)
+	# The northern backswamp lies in a hollow ringed by a low rise.
+	for z in range(NorthSwamp.RECT.position.y,NorthSwamp.RECT.end.y):
+		for x in range(NorthSwamp.RECT.position.x,NorthSwamp.RECT.end.x):
+			var h:=NorthSwamp.rim_height(Vector2i(x,z))
+			if h>0.0: result[Vector2i(x,z)]=maxf(float(result.get(Vector2i(x,z),0.0)),h)
+	# The western upland: banks above the western river, falling east to the floodplain.
+	# Its water tiles keep the upland height too; the terrain mesh cuts the channel.
+	for z in range(50,100):
+		for x in range(-50,0):
+			var tile:=Vector2i(x,z)
+			# Rounded, not floored: beach banks land 0.2-0.7 m above the water.
+			var h:float=roundf(RiverCourse.west_upland(x*2.0+1.0,z*2.0+1.0)/STEP)*STEP
+			# Coves: paths cut down the bank to a landing just above the water.
+			h=minf(h,RiverCourse.west_cove_height(tile))
+			for building in world.buildings:
+				var pad:=Rect2(Vector2(building.tile)-Vector2.ONE*2,Vector2(building.footprint())+Vector2.ONE*4)
+				var distance:=Vector2(tile).distance_to(Vector2(tile).clamp(pad.position,pad.end))
+				h=minf(h,floorf(distance)*STEP)
+			if h>0: result[tile]=maxf(float(result.get(tile,0)),h)
+	# The concrete bridge's deck is the walking height across its whole footprint.
+	var bridge:=RiverCourse.west_bridge_rect()
+	var deck:=RiverCourse.west_bridge_deck()
+	for z in range(bridge.position.y,bridge.end.y):
+		for x in range(bridge.position.x,bridge.end.x): result[Vector2i(x,z)]=deck
+	# Its approaches climb to the deck half a metre per tile where a bank lies lower.
+	for z in range(bridge.position.y,bridge.end.y):
+		for side in [-1,1]:
+			var x:int=bridge.position.x-1 if side<0 else bridge.end.x
+			for k in range(4):
+				var tile:=Vector2i(x+side*k,z)
+				var ramp:=deck-STEP*float(k+1)
+				if ramp>float(result.get(tile,0.0)): result[tile]=ramp
 	return result
+## Floodplain water: the main map's river and pond, level with the camp. The western
+## river's last pool lies at the same level but in the annex's gorge.
+static func _floodplain(world,tile:Vector2i) -> bool:
+	return tile.x>=0 and (not world.has_method("water_level") or world.water_level(tile)<=RiverCourse.FLOODPLAIN_LEVEL+0.01)
 static func level(heights: Dictionary,tile: Vector2i) -> float:
 	return float(heights.get(tile,0.0))
 static func height_at(heights: Dictionary,point: Vector3) -> float:

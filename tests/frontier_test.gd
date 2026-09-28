@@ -22,7 +22,7 @@ func _init() -> void:
 	w.needs_enabled=false
 	w.create_map()
 	expect(w.settlers[2].skills.get("survival")==1,"Third settler starts with Survival")
-	expect(w.walkable(Vector2i(-48,51)) and not w.walkable(Vector2i(-48,49)),"Western annex adds exactly a 100m square")
+	expect(w.walkable(Vector2i(-20,51)) and not w.walkable(Vector2i(-20,49)),"Western annex adds exactly a 100m square")
 	expect(not w.walkable(Vector2i(70,51)),"Excavation is not a walk-through pit")
 	var workshop:=w.place_building("workshop",Vector2i(40,40),0)
 	var s:=w.settlers[0]

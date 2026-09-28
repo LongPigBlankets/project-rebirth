@@ -2,7 +2,7 @@ extends RefCounted
 ## Excavation and progression state, independent of scene/UI nodes.
 const PATCH:=Rect2(Vector2(138,100),Vector2(10,10))
 const PATCH_TILES:=Rect2i(69,50,5,5)
-const RUIN:=Vector2i(-46,94)
+const RUIN:=Vector2i(-24,93)
 const DAY:=86400.0
 const HEMATITE_PER_BLOCK:=10
 var depths: Array[int]=[]
@@ -48,7 +48,8 @@ func placement_error(world,kind: String,tile: Vector2i,rotation: int,ignore_id: 
 	candidate.quarter_turns=rotation
 	var rect:=Rect2i(tile,candidate.footprint())
 	if rect.intersects(PATCH_TILES): return "Keep the excavation patch clear."
-	if rect.grow(1).has_point(RUIN): return "The ruined building occupies this site."
+	# The ruin blocks a 3 x 3 area; no footprint, entrance or access ring may reach into it.
+	if rect.grow(1).intersects(Rect2i(RUIN-Vector2i.ONE,Vector2i(3,3))): return "The ruined building occupies this site."
 	if kind=="digsite":
 		var footprint:=Rect2(Vector2(tile)*2,Vector2(candidate.footprint())*2)
 		var gap:=Vector2(maxf(maxf(PATCH.position.x-footprint.end.x,footprint.position.x-PATCH.end.x),0),maxf(maxf(PATCH.position.y-footprint.end.y,footprint.position.y-PATCH.end.y),0))
@@ -143,7 +144,7 @@ func tick(world) -> void:
 			s.display_name=["Sable","Anika","Bram"][i]
 			s.skills[["survival","metallurgy","weaponry"][i]]=1
 			s.home_cell=world.depot
-			s.position=Definitions.tile_center(Vector2i(-48+i*2,51))
+			s.position=Definitions.tile_center(Vector2i(-24+i*2,51))
 			world.settlers.append(s)
 			world.command_move(s,world.depot+Vector2i(i-1,2))
 		world.apply_research()

@@ -29,7 +29,7 @@ func _init(world:WorldState=null,nav=null) -> void:
 		var copy:BuildingData=Record.clone(b)
 		_query.buildings.append(copy)
 		_buildings[b.id]=Record.new(copy)
-	for name in ["stock","resources","ground_goods","caches","events","cells","water_tiles","elapsed","depot","pending_seconds","tick_remainder"]:
+	for name in ["stock","resources","ground_goods","caches","events","cells","water_tiles","water_surface","fixed_bridges","terrain_revision","elapsed","depot","pending_seconds","tick_remainder"]:
 		_fields[name]=Record.frozen(_query.get(name))
 	_fields.settlers=Record.frozen(_people.values())
 	_fields.buildings=Record.frozen(_buildings.values())
@@ -53,6 +53,7 @@ func get_settler(id:int): return _people.get(id)
 func day_index() -> int: return _query.day_index()
 func hour_of_day() -> float: return _query.hour_of_day()
 func walkable(tile:Vector2i) -> bool: return _query.walkable(tile)
+func water_level(tile:Vector2i) -> float: return _query.water_level(tile)
 func can_recover(good:String) -> bool: return _query.can_recover(good)
 func food_total() -> float: return _query.food_total()
 func recipe_unlocked(id:String) -> bool: return _query.recipe_unlocked(id)

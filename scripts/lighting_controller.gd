@@ -8,6 +8,15 @@ var daylight:=1.0
 var last_hour:float=-1.0
 const Looks = preload("res://scripts/lighting_looks.gd")
 var look_id: String = "baseline"
+## Increments whenever update() recomputes, so dependants re-sync only on change.
+var revision: int = 0
+## Forward+ lights the scene with the full sky radiance: shadows lift, foliage pales and
+## nights turn bright compared with the Compatibility renderer the looks were approved on.
+## Fitted against Compatibility captures of the baseline and overgrown looks at 10:00 and
+## 21:30 (docs/renderer-look-match.md); blended by the night weight in between.
+const FORWARD_DAY:={"ambient":0.45,"exposure":0.75,"saturation":1.26,"contrast":1.05,"sun":1.1,"sky":1.0,"fog_light":2.2}
+const FORWARD_NIGHT:={"ambient":0.78,"exposure":0.40,"saturation":1.29,"contrast":1.05,"sun":1.0,"sky":0.52,"fog_light":1.0}
+var forward_renderer:=RenderingServer.get_current_rendering_method()!="gl_compatibility"
 ## The sun rises across 05:00-06:00 and sets across 18:00-19:00. Each transition starts on the first
 ## hour and is complete one hour later. Dawn carries a little red; dusk carries more.
 const DAWN_START:=5.0
@@ -80,6 +89,7 @@ func update(hour:float,speed:float) -> float:
 	if speed not in Definitions.DAY_NIGHT_SPEEDS: hour=12.0 # fast-forward holds steady noon light
 	if hour==last_hour: return daylight
 	last_hour=hour
+	revision+=1
 	var day:=day_weight(hour)
 	var night:=1.0-day
 	night_weight=night
@@ -129,7 +139,24 @@ func update(hour:float,speed:float) -> float:
 	environment.tonemap_exposure *= lerpf(1.0, float(look.exposure), day)
 	terrain_saturation=float(look.saturation)
 	if look.has("day") and look.has("night"): _apply_day_night(look.day,look.night,night,clampf(dawn+dusk,0.0,1.0))
+	_match_renderer(night)
 	return daylight
+
+## Applied last, on top of whichever look is active, so every look transfers to Forward+.
+func _match_renderer(night:float) -> void:
+	environment.adjustment_saturation=1.0
+	environment.adjustment_contrast=1.0
+	if not forward_renderer: return
+	var fix:={}
+	for key in FORWARD_DAY: fix[key]=lerpf(float(FORWARD_DAY[key]),float(FORWARD_NIGHT[key]),night)
+	environment.ambient_light_energy*=fix.ambient
+	environment.tonemap_exposure*=fix.exposure
+	environment.ambient_light_sky_contribution=clampf(environment.ambient_light_sky_contribution*fix.sky,0.0,1.0)
+	sun.light_energy*=fix.sun
+	environment.fog_light_energy*=fix.fog_light
+	environment.adjustment_enabled=true
+	environment.adjustment_saturation=fix.saturation
+	environment.adjustment_contrast=fix.contrast
 
 func _tint(base:Color,target:String,weight:float) -> Color:
 	return base if target=="" else base.lerp(Color(target),weight)

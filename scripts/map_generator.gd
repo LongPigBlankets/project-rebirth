@@ -1,12 +1,28 @@
 extends RefCounted
 ## Deterministic terrain and deposit layout, independent of UI and rendering.
+const RiverCourse = preload("res://scripts/river_course.gd")
 static func populate(world) -> void:
+	world.water_surface.clear()
+	world.fixed_bridges.clear()
 	for y in range(100):
-		var river_x: int = 23 + roundi(sin(y * 0.075) * 5)
-		for x in range(river_x, river_x + 4): world.water_tiles[Vector2i(x, y)] = true
+		var span:=RiverCourse.main_span(y)
+		for x in range(span.x, span.y + 1): world.water_tiles[Vector2i(x, y)] = true
 	for y in range(58, 76):
 		for x in range(64, 83):
 			if Vector2(x - 73, y - 67).length() < 8: world.water_tiles[Vector2i(x, y)] = true
+	# The western river falls 5.24 m down the annex in pools and rapids.
+	for y in range(50, 100):
+		var west:=RiverCourse.west_span(y)
+		for x in range(west.x, west.y + 1):
+			world.water_tiles[Vector2i(x, y)] = true
+			world.water_surface[Vector2i(x, y)] = RiverCourse.west_level(y * 2.0 + 1.0)
+	# Each cove's small bay, below its path down from the upland.
+	for row in RiverCourse.WEST_COVE_ROWS:
+		var bay:=RiverCourse.west_cove_bay(row)
+		world.water_tiles[bay] = true
+		world.water_surface[bay] = RiverCourse.west_level(row * 2.0 + 1.0)
+	# The concrete bridge over the gorge, a fixed landmark.
+	world.fixed_bridges = [{"rect": RiverCourse.west_bridge_rect(), "deck": RiverCourse.west_bridge_deck(), "kind": "concrete", "condition": 1.0}]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 24062026
 	for index in range(90):
@@ -33,6 +49,29 @@ static func populate(world) -> void:
 			for site in world.resources:
 				if site.good!="wood" and Vector2(site.cell-Vector2i(x,z)).length()<2.1: clearing=true
 			if clearing: continue
-			world._add_resource("wood",Vector2i(x,z),rng.randi_range(15,30))
+			var tile:=Vector2i(x,z)
+			if world.water_tiles.has(tile): tile=_free_woodland_tile(world,tile)
+			var amount:=rng.randi_range(15,30)
+			if tile.x>=0: world._add_resource("wood",tile,amount)
 	preload("res://scripts/map_expansion.gd").populate(world)
+	# Fishing spots at the western river's coves, added last so every earlier resource
+	# keeps its id.
+	for row in RiverCourse.WEST_COVE_ROWS:
+		world._add_resource("fish", RiverCourse.west_cove_fishing(row), 300)
+		var cove_fishing: Dictionary = world.resources[-1]
+		cove_fishing.site_type = "river"
+		cove_fishing.regen_rate = 2.0
+		cove_fishing.capacity = 300.0
 	world.terrain_heights=world.Elevation.generate(world)
+
+## Where the widened river covers a woodland spot, its tree takes the nearest free spot
+## to the west in the same row (off the trail lattice and clear of named sites), so every
+## later tree keeps its id and therefore its shape. (-1,-1) if the row has no room.
+static func _free_woodland_tile(world,tile:Vector2i) -> Vector2i:
+	while tile.x>=4:
+		var free:bool=tile.x%3!=0 and not world.water_tiles.has(tile)
+		for site in world.resources:
+			if site.cell==tile or (site.good!="wood" and Vector2(site.cell-tile).length()<2.1): free=false
+		if free: return tile
+		tile.x-=1
+	return Vector2i(-1,-1)

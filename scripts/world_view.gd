@@ -17,9 +17,12 @@ var daylight: float = 1.0
 var emissive_materials: Dictionary = {} # material instance id -> [material, authored emission strength]
 var applied_emissive_boost: float = -1.0
 var lighting=preload("res://scripts/lighting_controller.gd").new()
+const WaterLook=preload("res://scripts/water_look.gd")
+var water_lighting_revision:int=-1
 var selected_access_building:int=-1
 const MapLayer = preload("res://scenes/map_layer.tscn")
 const TreeFactory = preload("res://scripts/tree_factory.gd")
+const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 const IndustrialView = preload("res://scripts/industrial_view.gd")
 const TentFactory = preload("res://scripts/tent_factory.gd")
 const StorageFactory = preload("res://scripts/storage_factory.gd")
@@ -278,6 +281,12 @@ func _settler_rig(node: Node3D, color: Color) -> void:
 func update_lighting(speed: float) -> void:
 	daylight=lighting.update(state.hour_of_day(),speed)
 	_apply_look_response()
+	if lighting.revision!=water_lighting_revision:
+		water_lighting_revision=lighting.revision
+		var terrain=map_layer.get_node_or_null("Terrain") if map_layer!=null else null
+		if terrain!=null and WaterLook.follows_sky(terrain.water_material):
+			WaterLook.sync_lighting(terrain.water_material,lighting)
+			WaterLook.sync_mist(terrain,lighting)
 
 ## The lighting look's responses that live on scene nodes rather than in the environment:
 ## terrain saturation and the night boost of emissive materials (hearths are scaled in update_people).
@@ -353,11 +362,21 @@ func _set_wheel_river(node: Node3D, visual: Node3D, b) -> void:
 	if wheel==null: return
 	var flow:=Vector2(0,1)
 	var terrain=map_layer.get_node_or_null("Terrain")
-	if terrain!=null and terrain.river_details!=null: flow=terrain.river_details.direction_at(Vector2(node.position.x,node.position.z))
-	# The river surface is a world plane at -0.12 m; the model sits at its bank's walking height.
-	wheel.set_river(-0.12-node.position.y,wheel.river_downstream(b.quarter_turns,flow))
+	if terrain!=null and terrain.water_field!=null:
+		# The wheel stands on the bank: take the strongest current beside it.
+		var best:=Vector2.ZERO
+		for offset in [Vector2.ZERO,Vector2(-2,0),Vector2(2,0),Vector2(0,-2),Vector2(0,2)]:
+			var current:Vector2=terrain.water_field.velocity_at(Vector2(node.position.x,node.position.z)+offset)
+			if current.length()>best.length(): best=current
+		if best.length()>0.01: flow=best.normalized()
+	elif terrain!=null and terrain.river_details!=null: flow=terrain.river_details.direction_at(Vector2(node.position.x,node.position.z))
+	# The model sits at its bank's walking height; the paddles meet the local water surface.
+	var level:float=terrain.water_level_at(node.position.x,node.position.z) if terrain!=null else -0.12
+	wheel.set_river(level-node.position.y,wheel.river_downstream(b.quarter_turns,flow))
 
 func refresh_buildings() -> void:
+	# New buildings may have flattened their sites.
+	map_layer.get_node("Terrain").update_terrain(state)
 	map_layer.get_node("Terrain").update_clearings(state)
 	for child in buildings_root.get_children():
 		buildings_root.remove_child(child)
@@ -373,6 +392,7 @@ func refresh_buildings() -> void:
 		node.add_child(visual)
 		var size: Vector2i = Definitions.BUILDINGS[b.kind].size
 		if b.kind=="furnace" and b.furnace_layout==1: size=Vector2i(3,3)
+		if b.kind=="bridge": size=Vector2i(b.bridge_span()+2,2)
 		var width: float = size.x * 2.0 - 0.3
 		var depth: float = size.y * 2.0 - 0.3
 		var color: Color = Definitions.BUILDINGS[b.kind].color
@@ -389,12 +409,15 @@ func refresh_buildings() -> void:
 				"coking_furnace":
 					visual.add_child(preload("res://scripts/power_factory.gd").create(b.kind))
 				"bridge":
-					for i in range(24):
-						box(visual, Vector3(0.43, 0.12, depth), Vector3(-width / 2 + (i + 0.5) * width / 24, 0.2, 0), color.lightened(0.06 if i % 2 == 0 else 0))
+					# Planks every half metre and a post about every 3 m, whatever the span.
+					var planks:=int(round(width/0.5))
+					for i in range(planks):
+						box(visual, Vector3(0.43, 0.12, depth), Vector3(-width / 2 + (i + 0.5) * width / planks, 0.2, 0), color.lightened(0.06 if i % 2 == 0 else 0))
+					var posts:=maxi(3,int(round(width/3.0))+1)
 					for z in [-depth * 0.46, depth * 0.46]:
 						box(visual, Vector3(width, 0.12, 0.12), Vector3(0, 1.05, z), color.darkened(0.15))
-						for x in [-width * 0.46, 0, width * 0.46]:
-							box(visual, Vector3(0.15, 1.6, 0.15), Vector3(x, 0.35, z), color.darkened(0.2))
+						for i in range(posts):
+							box(visual, Vector3(0.15, 1.6, 0.15), Vector3(lerpf(-width * 0.46, width * 0.46, float(i) / (posts - 1)), 0.35, z), color.darkened(0.2))
 				"oven":
 					visual.add_child(preload("res://scripts/oven_factory.gd").create())
 				"campfire":
@@ -651,6 +674,9 @@ func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> v
 	b.kind = kind
 	b.tile = tile
 	b.quarter_turns = rotation
+	if kind == "bridge":
+		var span: int = BridgeLayout.span_at(state, tile, rotation)
+		b.stats.span = span if span > 0 else 4
 	preview.visible = true
 	preview.position = b.world_position()
 	preview.position.y=state.walking_surface_height(preview.position) if kind!="bridge" else 0.0

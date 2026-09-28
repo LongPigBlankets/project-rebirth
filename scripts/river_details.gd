@@ -4,7 +4,6 @@ const RESOLUTION:int=512
 const METRES:float=200.0
 const PIXEL:float=METRES/RESOLUTION
 var terrain
-var centers:=PackedFloat32Array()
 var obstacles:Array[Dictionary]=[]
 var base_image:Image
 var flow_image:Image
@@ -12,9 +11,12 @@ var flow_texture:ImageTexture
 var active_signature:String="unbuilt"
 var field_revision:int=0
 
+## Smoothed centreline and half width of the floodplain river, from the terrain.
 func center_at(z:float) -> float:
-	var row:=clampf(z*0.5,0,99)
-	return lerpf(centers[floori(row)],centers[mini(99,floori(row)+1)],fposmod(row,1.0))
+	return terrain._channel_at(z).x
+
+func half_width_at(z:float) -> float:
+	return terrain._channel_at(z).w
 
 func direction_at(p:Vector2) -> Vector2:
 	if p.x>90: return Vector2(0.25,1).normalized()
@@ -22,15 +24,6 @@ func direction_at(p:Vector2) -> Vector2:
 
 func build(owner,model) -> void:
 	terrain=owner
-	centers.resize(100)
-	for z in range(100):
-		var total:=0.0
-		var count:=0
-		for x in range(40):
-			if model.water_tiles.has(Vector2i(x,z)): total+=x*2+1; count+=1
-		centers[z]=total/maxi(count,1) if count else 50.0
-	var raw:=centers.duplicate()
-	for z in range(100): centers[z]=(raw[maxi(z-1,0)]+raw[z]*2+raw[mini(z+1,99)])/4.0
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=927184
 	var rocks:Array[Transform3D]=[]
@@ -38,12 +31,14 @@ func build(owner,model) -> void:
 	# Partial bank-side bars: retain an open central channel, never a full dam.
 	for z in range(14,193,11):
 		var side:=1.0 if rng.randf()>0.5 else -1.0
+		# Offsets scale with the channel so wide and narrow reaches keep an open lane.
+		var scale:=half_width_at(z)/4.0
 		for i in range(3 if z%3==0 else 2):
-			var p:=Vector2(center_at(z)+side*(3.0-i*0.7),z+rng.randf_range(-1,1))
+			var p:=Vector2(center_at(z)+side*(3.0-i*0.7)*scale,z+rng.randf_range(-1,1))
 			_add_rock(p,rng.randf_range(0.65,1.12),rng,rocks)
 		for bank in [-1,1]:
 			if rng.randf()<0.2: continue
-			var p:=Vector2(center_at(z)+bank*3.65,z+3.0)
+			var p:=Vector2(center_at(z)+bank*3.65*half_width_at(z+3.0)/4.0,z+3.0)
 			_add_wood(p,rng,wood)
 			if z%3==0:
 				# A second caught branch makes a small jam, not a channel-wide dam.
@@ -54,29 +49,59 @@ func build(owner,model) -> void:
 		var p:=Vector2(146,134)+Vector2(cos(angle),sin(angle))*14.8
 		_add_rock(p,rng.randf_range(0.5,0.85),rng,rocks)
 		if i%3==0: _add_wood(p+Vector2(cos(angle),sin(angle))*0.6,rng,wood)
+	# A few boulders lie on the bed of the deeper pools, visible through High water.
+	for z in range(10,196,7):
+		var bend:Vector4=terrain._channel_at(z)
+		var draws:=[rng.randf(),rng.randf(),rng.randf(),rng.randf()]
+		var x:float=bend.x-signf(bend.y)*absf(bend.y)*0.5*bend.w+(draws[0]-0.5)*bend.w*0.6
+		var wet:float=terrain.wetness(x,z)
+		if draws[1]>0.55 or wet<0.8 or terrain.channel_depth_offset(x,z,wet)<0.6: continue
+		var bed:float=terrain.surface_height(x,z)
+		var radius:=lerpf(0.45,0.85,draws[2])
+		var top:float=terrain.water_level_at(x,z)-lerpf(0.2,0.45,draws[3])
+		var tall:=maxf((top-bed)/1.8,radius*0.5)
+		rocks.append(Transform3D(Basis(Vector3.UP,draws[0]*TAU).scaled(Vector3(radius,tall,radius*0.8)),Vector3(x,top-1.25*tall,z)))
+	# Boulders in the western river's rapids (placed by the terrain, which also stamps
+	# their whitewater into the water field).
+	for boulder in terrain.west_boulders:
+		var ground:float=terrain.surface_height(boulder.x,boulder.y)
+		var tall:float=maxf((boulder.w-ground)/1.8,boulder.z*0.6)
+		var centre:float=boulder.w-1.25*tall
+		rocks.append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(boulder.z,tall,boulder.z*0.85)),Vector3(boulder.x,centre,boulder.y)))
 	var rock_mat:=ShaderMaterial.new()
 	rock_mat.shader=preload("res://shaders/river_debris.gdshader")
 	rock_mat.set_shader_parameter("rock_color",terrain.material_textures.rock_color)
+	terrain._bind_field(rock_mat)
 	terrain.add_detail_batch("RiverBoulders",preload("res://scripts/meadow_details.gd").rock_mesh(),null,rock_mat,rocks,220)
 	var wood_mat:=ShaderMaterial.new()
 	wood_mat.shader=preload("res://shaders/river_debris.gdshader")
 	wood_mat.set_shader_parameter("wood",true)
 	wood_mat.set_shader_parameter("rock_color",terrain.material_textures.rock_color)
+	terrain._bind_field(wood_mat)
 	terrain.add_detail_batch("ShoreDriftwood",driftwood_mesh(),null,wood_mat,wood,220)
 	_bake_base()
 
 func _add_rock(p:Vector2,radius:float,rng:RandomNumberGenerator,out:Array[Transform3D]) -> void:
+	var yaw:=rng.randf()*TAU
 	if terrain.wetness(p.x,p.y)<0.35: return
 	var height:float=terrain.surface_height(p.x,p.y)
-	var basis:=Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(radius,radius*0.95,radius*0.8))
-	out.append(Transform3D(basis,Vector3(p.x,maxf(height+0.24,-0.12-radius*0.55),p.y)))
+	var centre:=maxf(height+0.24,terrain.water_level_at(p.x,p.y)-radius*0.55)
+	var tall:=radius*0.95
+	# The mesh spans -0.55..1.25 of its scale. Over a deep pool, keep the visible top
+	# and lengthen the rock down to the bed instead of leaving it floating.
+	if centre-0.55*tall>height+0.03:
+		var top:=centre+1.25*tall
+		tall=(top-height+0.03)/1.8
+		centre=top-1.25*tall
+	var basis:=Basis(Vector3.UP,yaw).scaled(Vector3(radius,tall,radius*0.8))
+	out.append(Transform3D(basis,Vector3(p.x,centre,p.y)))
 	obstacles.append({"position":p,"radius":radius*0.85,"kind":"rock"})
 
 func _add_wood(p:Vector2,rng:RandomNumberGenerator,out:Array[Transform3D]) -> void:
-	if terrain.wetness(p.x,p.y)<0.12: return
 	var angle:=rng.randf_range(-0.65,0.65)
 	var size:=rng.randf_range(0.8,1.25)
-	var height:float=maxf(-0.22,terrain.surface_height(p.x,p.y)+0.1)
+	if terrain.wetness(p.x,p.y)<0.12: return
+	var height:float=maxf(terrain.water_level_at(p.x,p.y)-0.1,terrain.surface_height(p.x,p.y)+0.1)
 	out.append(Transform3D(Basis(Vector3.UP,angle).scaled(Vector3.ONE*size),Vector3(p.x,height,p.y)))
 	obstacles.append({"position":p,"radius":0.55*size,"kind":"wood"})
 
@@ -107,8 +132,13 @@ func _bake_base() -> void:
 			var normal:=gradient.normalized()
 			var flow:=direction_at(p)
 			flow=(flow-normal*flow.dot(normal)*0.85*(1.0-smoothstep(0.55,0.95,wet))).normalized()
-			var speed:=lerpf(0.10,lerpf(0.35,0.9,smoothstep(0.5,0.95,wet)),river)
-			base_image.set_pixel(x,y,Color(flow.x*0.5+0.5,flow.y*0.5+0.5,speed,0))
+			# The river's speed comes from the water field, where continuity carries the same
+			# discharge through every section: slow in pools, fast over riffles and bars.
+			var current:Vector3=terrain.water_field.current_at(p)
+			var speed:=clampf(lerpf(0.10,Vector2(current.x,current.y).length()/terrain.STAND_IN_METRES_PER_UNIT,river),0.05,3.0)
+			var deeper:float=terrain.channel_depth_offset(p.x,p.y,wet)*river
+			var chop:=maxf(clampf(-deeper*0.8,0.0,0.22),current.z*0.6*river)
+			base_image.set_pixel(x,y,Color(flow.x*0.5+0.5,flow.y*0.5+0.5,speed,chop))
 
 func update_clearings(clearings:Image) -> void:
 	var active:Array[Dictionary]=[]

@@ -6,6 +6,8 @@ const SOURCES=["water_wheel"]
 const TRANSMISSIONS=["piston_chamber","shaft_corner","shaft_tee","shaft_cross"]
 const CONSUMERS=["electric_turbine"]
 const KINDS=["water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","electric_turbine"]
+## Highest a wheel's bank may stand above the water it turns in.
+const WHEEL_REACH:=0.6
 static func flowing_cells(world) -> Dictionary:
 	# Rivers connect to the map boundary; closed pond components do not.
 	var bounds:=Definitions.map_region(); var found:Dictionary={}; var queue:Array=[]
@@ -26,6 +28,10 @@ static func shore_error(world,b,flowing:Dictionary={}) -> String:
 			var cell:Vector2i=b.tile+world.Industry.rotate(Vector2i(x,z),b.quarter_turns,Vector2i(3,3))
 			if x==0 and not flowing.has(cell): return "Put the wheel's western strip in flowing river water. Rotate with R."
 			if x>0 and world.water_tiles.has(cell): return "The wheel's gearing and shaft need dry riverbank."
+	# The paddles must reach the water: no wheels on high gorge banks.
+	var strip:Vector2i=b.tile+world.Industry.rotate(Vector2i(0,1),b.quarter_turns,Vector2i(3,3))
+	var bank:Vector2i=b.tile+world.Industry.rotate(Vector2i(1,1),b.quarter_turns,Vector2i(3,3))
+	if world.Elevation.level(world.terrain_heights,bank)-world.water_level(strip)>WHEEL_REACH: return "The bank stands too high above the water for a wheel."
 	return ""
 static func enabled(world,b) -> bool:
 	return b!=null and world.usable_building(b) and b.mode=="production" and world.recipe_unlocked(b.current_recipe)

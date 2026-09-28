@@ -16,5 +16,10 @@ static func populate(world) -> void:
 			if x%4==0 or y%4==0 or Vector2(Vector2i(x,y)-center).length()<2.5 or rng.randf()>float(data.forest.density): continue
 			world._add_resource("wood",Vector2i(x,y),rng.randi_range(15,30))
 	for y in range(-25,0):
-		var river_x:=23-roundi(sin(float(y)*2.0*0.06)*1.5)
-		for x in range(river_x,river_x+4): world.water_tiles[Vector2i(x,y)]=true
+		var span:=preload("res://scripts/river_course.gd").main_span(y)
+		for x in range(span.x,span.y+1): world.water_tiles[Vector2i(x,y)]=true
+	# Standing water in the northern backswamp: pools at the floodplain level.
+	var swamp:=preload("res://scripts/north_swamp.gd")
+	for y in range(swamp.RECT.position.y,swamp.RECT.end.y):
+		for x in range(swamp.RECT.position.x,swamp.RECT.end.x):
+			if swamp.pool(Vector2i(x,y)): world.water_tiles[Vector2i(x,y)]=true

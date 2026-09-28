@@ -7,6 +7,7 @@ const SAMPLES_PER_METRE:int=4
 # Independent stream, preserving the existing rock layout as grass is refined.
 const ROCK_LAYOUT_STATE:int=426870019339230926
 const GroundCover=preload("res://scripts/ground_cover.gd")
+const NorthSwamp=preload("res://scripts/north_swamp.gd")
 static func grass_mesh(detailed:bool,far:bool=false) -> ArrayMesh:
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=78934
@@ -70,14 +71,21 @@ static func grass_positions(terrain,thin_terrain:bool=true) -> Array[Transform3D
 				for attempt in range(SAMPLES_PER_METRE):
 					var px:=x+((attempt%2)+rng.randf_range(0.08,0.92))*0.5
 					var pz:=z+(floori(float(attempt)/2.0)+rng.randf_range(0.08,0.92))*0.5
+					# Every candidate draws all its random values before any filter, so a
+					# moved shoreline changes only the tufts along it, not the whole meadow.
+					var size_roll:=rng.randf_range(0.83,1.10)
+					var yaw:=rng.randf()*TAU
 					# Turf approaches the river's soil lip; pond keeps its wider shore.
 					var wet:float=terrain.wetness(px,pz)
-					if wet>lerpf(0.29,0.13,smoothstep(75.0,100.0,px)): continue
+					# Turf never stops below wetness 0.13, so most candidates skip the lookup.
+					if wet>0.13 and wet>terrain.grass_reach(px,pz): continue
+					# Open peat in the backswamp: sedge grows in tussocks, not a lawn.
+					if z<-10 and x>=90 and x<150:
+						var bog:=NorthSwamp.marsh(px,pz)
+						if bog>0.3 and meadow.get_noise_2d(px*2.0,pz*2.0)<bog*0.7-0.25: continue
 					var fertility:float=clampf(meadow.get_noise_2d(px,pz)*0.5+0.5,0,1)
-					var scale_value:=rng.randf_range(0.83,1.10)*lerpf(0.87,1.03,fertility)
-					var yaw:=rng.randf()*TAU
-					# Consume the original random stream before filtering; survivors keep
-					# their exact positions/yaw/height and rocks use their own stream.
+					var scale_value:=size_roll*lerpf(0.87,1.03,fertility)
+					# Thinning is deterministic per candidate; rocks use their own stream.
 					if thin_terrain and GroundCover.rank(x,z,attempt)>=GroundCover.retention(GroundCover.coverage(px,pz),wet,px): continue
 					grass.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3.ONE*scale_value),Vector3(px,terrain.surface_height(px,pz),pz)))
 	return grass
@@ -99,10 +107,12 @@ static func scatter(terrain) -> void:
 		var center:=Vector2(rng.randf_range(-97,197),rng.randf_range(3,197))
 		for i in range(rng.randi_range(2,5)):
 			var p:=center+Vector2(rng.randf_range(-2.2,2.2),rng.randf_range(-2.2,2.2))
+			# Draw the whole stone before filtering, so shorelines do not reshuffle the rest.
+			var radius:=rng.randf_range(0.20,0.72)
+			var basis:=Basis.from_euler(Vector3(rng.randf_range(-0.15,0.15),rng.randf()*TAU,rng.randf_range(-0.15,0.15)))
+			var shape:=Vector3(radius,radius*rng.randf_range(0.38,0.72),radius*rng.randf_range(0.7,1.35))
 			if p.x<0 and p.y<100: continue
 			if p.distance_to(Vector2(100,100))<8: continue
 			if terrain.wetness(p.x,p.y)>0.10: continue
-			var radius:=rng.randf_range(0.20,0.72)
-			var basis:=Basis.from_euler(Vector3(rng.randf_range(-0.15,0.15),rng.randf()*TAU,rng.randf_range(-0.15,0.15)))
-			stones.append(Transform3D(basis.scaled(Vector3(radius,radius*rng.randf_range(0.38,0.72),radius*rng.randf_range(0.7,1.35))),Vector3(p.x,terrain.surface_height(p.x,p.y)-0.035,p.y)))
+			stones.append(Transform3D(basis.scaled(shape),Vector3(p.x,terrain.surface_height(p.x,p.y)-0.035,p.y)))
 	terrain.add_detail_batch("FieldRocks",rock_mesh(),null,rock_mat,stones,220)

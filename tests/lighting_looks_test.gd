@@ -117,7 +117,8 @@ func run() -> void:
 	expect(is_equal_approx(app.view.lighting.terrain_saturation,0.84),"Night desaturates the terrain")
 	app.view.lighting.set_look("baseline")
 	app.view.lighting.last_hour=-1; app.view.lighting.update(23.0,1)
-	expect(not env.adjustment_enabled and env.adjustment_color_correction==null and not env.glow_enabled and is_equal_approx(app.view.lighting.hearth_boost,1.0),"Returning to baseline removes the cube, glow and boosts")
+	# Forward+ keeps adjustments on for its renderer match (saturation/contrast), never a cube.
+	expect(env.adjustment_enabled==app.view.lighting.forward_renderer and env.adjustment_color_correction==null and not env.glow_enabled and is_equal_approx(app.view.lighting.hearth_boost,1.0),"Returning to baseline removes the cube, glow and boosts")
 	expect(day_exposure>0,"Exposure sampled")
 	# Inspect the actual menu at normal resolution as well.
 	app.ui.show(); overlay.hide(); app.game_menu.show(); app.game_menu.open_settings()

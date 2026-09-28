@@ -57,6 +57,14 @@ zoom-dependent range, and a 2048px map. Disabling an optimization restores that
 part of the original rendering. All start disabled to preserve existing visuals.
 Closing the menu restores the previous speed, including an already-paused game.
 
+Graphics also has **Water quality**. High, the default, draws the river and pond as
+transparent water over the real riverbed, with depth colour, reflections of banks
+and trees, sun glints, caustics and moving foam. Medium keeps the same surface as a
+translucent layer without copying the frame, and Standard restores the original
+opaque water; both use less GPU time. See [river water look](docs/river-water-look.md)
+and, for how the rivers are shaped, measured and drawn, [how the water
+works](docs/water-system.md).
+
 Lighting now uses sky-based ambient fill, ACES highlight handling, warm low sun,
 cool readable nights and light distance haze. The sun rises across 05:00–06:00 and
 sets across 18:00–19:00: each transition starts on the hour and is complete an hour
@@ -73,8 +81,9 @@ and compares contact shading on/off in a paused scene. On the M5 Pro with all fi
 shadow optimizations enabled, a native-window run measured approximately 9.8 ms
 mean frame interval with contact shading versus 8.3 ms without (120 samples after
 30 warm-up frames; 3600×2025 captured viewport). These are display/frame timings,
-not isolated GPU timings or a simulation-throughput benchmark. The renderer stays
-Compatibility; terrain textures and mipmaps are unchanged by this lighting pass.
+not isolated GPU timings or a simulation-throughput benchmark. They were taken on
+the Compatibility renderer, before the project moved to Forward+; terrain textures and
+mipmaps are unchanged by this lighting pass.
 
 ### Work areas, sleeping and exploration
 
@@ -93,9 +102,11 @@ Compatibility; terrain textures and mipmaps are unchanged by this lighting pass.
   Ada retains Mechanical for repairing those tools. Discovered caches stay found.
 
 A Godot 4.6 strategy-game prototype: 20 settlers in a wooded, resource-filled floodplain.
-No external assets, plugins, or packages are required. The project uses the
-Compatibility renderer with procedural branching trees, moving reflective water,
-gravel banks, surrounding hills and readable day/night lighting. Settlers and
+No external assets, plugins, or packages are required. The project renders with
+Forward+ (Metal, Vulkan or Direct3D 12), falling back to Compatibility on machines
+without them ([renderer notes](docs/renderer-look-match.md)), with procedural
+branching trees, moving reflective water, gravel banks, surrounding hills and
+readable day/night lighting. Settlers and
 buildings retain their simple prototype forms. See the [landscape review and
 reproduction guide](docs/landscape-gauntlet.md).
 

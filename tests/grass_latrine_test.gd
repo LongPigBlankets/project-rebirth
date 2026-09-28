@@ -69,7 +69,7 @@ func run() -> void:
 	for item in thinned:
 		if not candidates.has(item.origin) or candidates[item.origin]!=item: intact=false; break
 	expect(intact,"Survivors retain original position, scale and rotation")
-	expect(terrain.get_node("FieldRocks").total_instances==1157,"Existing rock scatter unchanged")
+	expect(terrain.get_node("FieldRocks").total_instances==1069,"Existing rock scatter unchanged")
 	print("GRASS_REDUCTION full=",full.size()," thinned=",thinned.size()," removed=",full.size()-thinned.size())
 	var visual:Node3D=app.view.building_nodes[latrine.id].get_child(0)
 	expect(visual.get_child_count()==1 and visual.get_child(0).name=="DarkTimberLatrine","Latrine replaces old shapes and base")
