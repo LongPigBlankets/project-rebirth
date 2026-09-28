@@ -132,12 +132,12 @@ func _bake_base() -> void:
 			var normal:=gradient.normalized()
 			var flow:=direction_at(p)
 			flow=(flow-normal*flow.dot(normal)*0.85*(1.0-smoothstep(0.55,0.95,wet))).normalized()
-			var speed:=lerpf(0.10,lerpf(0.35,0.9,smoothstep(0.5,0.95,wet)),river)
-			# Same discharge: pools and wide reaches run slower, riffles and narrows faster.
+			# The river's speed comes from the water field, where continuity carries the same
+			# discharge through every section: slow in pools, fast over riffles and bars.
+			var current:Vector3=terrain.water_field.current_at(p)
+			var speed:=clampf(lerpf(0.10,Vector2(current.x,current.y).length()/terrain.STAND_IN_METRES_PER_UNIT,river),0.05,3.0)
 			var deeper:float=terrain.channel_depth_offset(p.x,p.y,wet)*river
-			var narrowing:=lerpf(1.0,clampf(4.0/half_width_at(p.y),0.65,1.3),river)
-			speed=clampf(speed*(1.0-deeper*0.28)*narrowing,0.05,1.0)
-			var chop:=clampf(-deeper*0.8,0.0,0.22)
+			var chop:=maxf(clampf(-deeper*0.8,0.0,0.22),current.z*0.6*river)
 			base_image.set_pixel(x,y,Color(flow.x*0.5+0.5,flow.y*0.5+0.5,speed,chop))
 
 func update_clearings(clearings:Image) -> void:

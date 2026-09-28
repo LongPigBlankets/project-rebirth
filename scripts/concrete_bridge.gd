@@ -27,17 +27,11 @@ static func build(terrain, bridge: Dictionary) -> MeshInstance3D:
 		_box(st, Vector3((x0 + x1) * 0.5, deck + 1.04, z), Vector3(length + 0.1, 0.1, 0.4))
 		# Longitudinal beams under the slab.
 		_box(st, Vector3((x0 + x1) * 0.5, deck - DECK_THICKNESS - 0.3, mid_z + side * width * 0.28), Vector3(length - 1.0, 0.6, 0.55))
-	# Two piers in the river at a third and two thirds of the water, with cutwaters facing
-	# upstream (north, -z).
+	# Two piers in the river at a third and two thirds of the water, with pointed
+	# cutwaters at both ends, standing in the scour holes the current digs round them.
 	var level := RiverCourse.west_level(mid_z)
-	var water_x0 := 9999.0
-	var water_x1 := -9999.0
-	for y in range(rect.position.y, rect.end.y):
-		var span := RiverCourse.west_span(y)
-		water_x0 = minf(water_x0, span.x * 2.0)
-		water_x1 = maxf(water_x1, (span.y + 1) * 2.0)
-	for f: float in [1.0 / 3.0, 2.0 / 3.0]:
-		var px: float = lerpf(water_x0, water_x1, f)
+	for pier in RiverCourse.west_bridge_piers():
+		var px: float = pier.x
 		var bed: float = terrain.surface_height(px, mid_z) - 0.3
 		var top := deck - DECK_THICKNESS
 		_box(st, Vector3(px, (bed + top) * 0.5, mid_z), Vector3(1.1, top - bed, width - 1.4))

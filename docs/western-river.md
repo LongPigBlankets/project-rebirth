@@ -81,6 +81,10 @@ shortest. They are data for a future water simulation; nothing builds dams yet.
   the tongue.
 - Fallen boulders line the foot of both walls, thickest at the rapids, some breaking
   the surface, with whitewater around them.
+- Under the concrete bridge the banks are kept clear, so both piers stand in open water,
+  in scour holes; water breaks on their noses and trails whitewater downstream. The
+  channel there keeps its depth: the river carries its full discharge through every
+  section (see [water-field.md](water-field.md)).
 - Boulders are strewn across the rapids, some breaking the surface, and the water
   field carries whitewater mixing around and below them and along the banks.
 - The water field holds the sloping level, a current from the local fall (about

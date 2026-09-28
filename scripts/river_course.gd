@@ -198,6 +198,32 @@ static func west_bridge_rect() -> Rect2i:
 		hi=maxi(hi,span.y+1)
 	return Rect2i(lo,WEST_BRIDGE_FIRST_ROW,hi-lo+1,WEST_BRIDGE_ROWS)
 
+## The concrete bridge's two piers, at a third and two thirds of the water under it:
+## centre (x, z) in metres and the pier's length along the current (m), cutwaters
+## included. The piers are 1.1 m wide.
+const WEST_PIER_WIDTH:=1.1
+static func west_bridge_piers() -> Array[Vector3]:
+	var rect:=west_bridge_rect()
+	var water_x0:=9999.0
+	var water_x1:=-9999.0
+	for y in range(rect.position.y,rect.end.y):
+		var span:=west_span(y)
+		water_x0=minf(water_x0,span.x*2.0)
+		water_x1=maxf(water_x1,(span.y+1)*2.0)
+	var mid_z:=(rect.position.y+rect.end.y)*1.0
+	var length:=rect.size.y*2.0-1.4+1.1
+	var piers:Array[Vector3]=[]
+	for f in [1.0/3.0,2.0/3.0]:
+		piers.append(Vector3(lerpf(water_x0,water_x1,f),mid_z,length))
+	return piers
+
+## 1 under the concrete bridge and for a few metres either side, fading out: the banks
+## there are kept clear so its piers stand in open water.
+static func west_bridge_nearby(z:float) -> float:
+	var rect:=west_bridge_rect()
+	var gap:=maxf(maxf(rect.position.y*2.0-z,z-rect.end.y*2.0),0.0)
+	return 1.0-smoothstep(2.0,5.0,gap)
+
 static func west_bridge_deck() -> float:
 	var rect:=west_bridge_rect()
 	var deck:=0.0

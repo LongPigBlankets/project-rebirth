@@ -62,6 +62,23 @@ func level_at(world_xz:Vector2) -> float:
 		weight+=w
 	return total/weight if weight>0.0001 else DRY
 
+## Bilinear current (x, z in m/s) and mixing (z of the result) over the wet cells
+## around a world position; zero away from water.
+func current_at(world_xz:Vector2) -> Vector3:
+	var p:=(world_xz-ORIGIN)/CELL-Vector2(0.5,0.5)
+	var base:=Vector2i(floori(p.x),floori(p.y))
+	var f:=p-Vector2(base)
+	var total:=Vector3.ZERO
+	var weight:=0.0
+	for offset in [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.ONE]:
+		var cell:Vector2i=base+offset
+		if not is_wet(cell): continue
+		var w:=(f.x if offset.x==1 else 1.0-f.x)*(f.y if offset.y==1 else 1.0-f.y)
+		var i:=index(cell)
+		total+=Vector3(vel_x[i],vel_z[i],turbulence[i])*w
+		weight+=w
+	return total/weight if weight>0.0001 else Vector3.ZERO
+
 func velocity_at(world_xz:Vector2) -> Vector2:
 	var cell:=cell_of(world_xz)
 	if not valid(cell): return Vector2.ZERO

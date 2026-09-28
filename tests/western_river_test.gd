@@ -128,13 +128,21 @@ func _init() -> void:
 			expect(height>=expected-0.08 and height<=expected+0.001,"Dry annex tile agrees with simulation elevation: %s %.2f vs %.2f" % [tile,height,expected])
 	var field=terrain.water_field
 	var rapid_cells:=0
+	# Continuity sets the speed: slower through the deep pools, faster down the rapids.
+	var pool_speed:=Vector2.ZERO
+	var rapid_speed:=Vector2.ZERO
 	for y in range(50,100):
 		var span:=RiverCourse.west_span(y)
 		var cell:Vector2i=field.tile_cell(Vector2i((span.x+span.y)/2,y))
 		var index:int=field.index(cell)
 		expect(absf(field.surface[index]-w.water_level(Vector2i(span.x,y)))<0.01,"Water field carries the western river's level on row %d" % y)
-		expect(Vector2(field.vel_x[index],field.vel_z[index]).length()>=0.9,"The western river runs fast on row %d" % y)
-		if RiverCourse.west_rapid(y*2.0+1.0)>0.9 and field.turbulence[index]>=0.5: rapid_cells+=1
+		var speed:=Vector2(field.vel_x[index],field.vel_z[index]).length()
+		expect(speed>=0.3,"The western river flows on row %d: %.2f m/s" % [y,speed])
+		if RiverCourse.west_rapid(y*2.0+1.0)>0.9:
+			rapid_speed+=Vector2(speed,1.0)
+			if field.turbulence[index]>=0.5: rapid_cells+=1
+		elif RiverCourse.west_rapid(y*2.0+1.0)<0.05: pool_speed+=Vector2(speed,1.0)
+	expect(rapid_speed.x/rapid_speed.y>pool_speed.x/pool_speed.y*1.3,"Rapids run faster than pools: %.2f against %.2f m/s" % [rapid_speed.x/rapid_speed.y,pool_speed.x/pool_speed.y])
 	expect(rapid_cells>=6,"Rapids churn into whitewater: %d rows" % rapid_cells)
 	expect(terrain.west_boulders.size()>=40,"Boulders strew the rapids")
 	var model_node:MeshInstance3D=terrain.get_node_or_null("ConcreteBridge")

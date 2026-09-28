@@ -35,6 +35,32 @@ same 2 m spacing. Inside the map it is filtered from the water tiles, so banks m
 navigation. Beyond the map's north and south edges the river is scenery, and its
 banks follow the smooth course in `scripts/river_course.gd` instead of one-tile steps.
 
+## The stand-in's hydraulics
+
+The stand-in keeps each river physically consistent, so the current the shaders draw
+matches the depth under it (`tests/river_hydraulics_test.gd` checks it):
+
+- **Continuity.** Each river has a design discharge: 8 m³/s for the western river and
+  2.5 m³/s for the floodplain river. In every 2 m row of cells the river carries exactly
+  that discharge, shared across the row by depth^(2/3) as in Manning's equation, so water
+  runs fast over shallow, narrow sections and slowly through deep pools. The direction
+  still follows the channel.
+- **Capacity.** Before the terrain is drawn, every metre of each river's playable reach
+  is measured. Where a section is too small to pass its discharge at a plausible mean
+  speed (1.8 m/s in the western river's pools and runs, 3.5 m/s down its rapids, 1.3 m/s
+  in the floodplain river), the middle of the section is deepened. The banks do not move.
+- **Mixing** rises with the Froude number as flow turns supercritical (above about 0.75),
+  on top of the rapids' own whitewater.
+- **Bridge piers.** The concrete bridge's piers stand in scour holes up to 0.7 m deep.
+  Water breaks on their upstream noses, runs about 30% faster past their sides and leaves
+  a whitewater wake with slack water right behind each pier.
+
+Measured before these rules, the western river's discharge ranged from 0.7 to 24.5 m³/s
+along its length and fell to 0.7 m³/s in a 0.1 m deep section just below the bridge.
+With them it stays within sampling noise of the design, 5.4 to 9.0 m³/s from the 5th to
+the 95th percentile of its sections, and the channel under the bridge keeps 0.6 to
+1.1 m of water.
+
 ## What reads it
 
 - **Water surface mesh.** Built over wet cells and a two-cell margin; its vertex shader

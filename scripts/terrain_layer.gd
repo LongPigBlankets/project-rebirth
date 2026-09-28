@@ -38,6 +38,23 @@ const CHANNEL_FIRST_ROW:=-25
 const CHANNEL_ROWS:=125
 ## Water shaders read current speed in flow-map units; one unit is this many m/s.
 const STAND_IN_METRES_PER_UNIT:=0.8
+## Design discharges (m³/s). Every cross-section of a river carries its discharge
+## (continuity, Q = width × mean depth × mean speed): the stand-in current is derived
+## from it, and the bed is deepened where a section is too small to pass it at a
+## plausible speed. tests/river_hydraulics_test.gd checks the result.
+const WEST_DISCHARGE:=8.0
+const MAIN_DISCHARGE:=2.5
+## Fastest mean speed (m/s) a section may need: the western river's pools and runs,
+## its rapids, and the floodplain river.
+const WEST_POOL_SPEED:=1.8
+const WEST_RAPID_SPEED:=3.5
+const MAIN_SPEED:=1.3
+## Capacity rows, one per metre of z over each river's playable reach: the wet extent
+## (x from, x to) and the extra depth at its middle, a half-sine across it.
+const CAPACITY_STEP:=1.0
+var capacity:={"west":PackedVector3Array(),"main":PackedVector3Array()}
+var capacity_ready:=false
+var west_piers:Array[Vector3]=[]
 ## Centreline bend (second difference over ±2 rows, metres) that counts as a full bend:
 ## the strongest bend of the original map, so its bars and pools keep their approved size.
 const FULL_BEND:=0.9176
@@ -206,7 +223,7 @@ func surface_height(x: float, z: float) -> float:
 	# The pond's middle is uneven: soft holes and shallows away from its gradual shore.
 	var hollow:=0.0
 	if river<1.0 and wet>0.85: hollow=smoothstep(0.85,0.99,wet)*(1.0-river)*(bed_noise.get_noise_2d(x*1.6+900.0,z*1.6)*0.9+0.15)
-	return ground-drop*0.95-dips-river*channel_depth_offset(x,z,wet)-hollow
+	return ground-drop*0.95-dips-river*(channel_depth_offset(x,z,wet)+_capacity_extra("main",x,z))-hollow
 
 ## The western river's gorge: rock walls from the upland down to the waterline, gentle
 ## gravel on the low east beaches, pools of varying depth and shallow, rocky rapids.
@@ -243,20 +260,90 @@ func _west_channel(x: float, z: float, wet: float, ground: float) -> float:
 		depth+=RiverCourse.west_plunge(z)*1.1*lateral-RiverCourse.west_tailout(z)*0.35
 		# Down a rapid a smooth tongue runs along the thalweg between shallow rock,
 		# crossed by ribs of harder rock.
-		depth+=rapid*(0.45*lateral-0.3*(1.0-lateral))
+		depth+=rapid*(0.2*lateral-0.2*(1.0-lateral))
 		depth-=rapid*smoothstep(0.45,0.8,bed_noise.get_noise_1d(z*3.1+side*13.0))*0.35
 		depth+=bank_noise.get_noise_2d(x*1.9,z*1.9)*lerpf(0.12,0.3,rapid)
 		# In the wet corner beside a cove the bed stops short of the dry landing's centre.
 		bed-=smoothstep(0.43,0.80,wet)*depth*(1.0-smoothstep(0.5,1.0,distance))
+		bed-=_capacity_extra("west",x,z)+_pier_scour(x,z)
 	# The apron at the foot of the wall: fallen rock and gravel from just under the water
 	# to 1.4 m above it, flat for up to a metre, then down into the channel. Its height
 	# and reach change every few metres; none on the beaches or at the coves.
-	var shelter:=maxf(beach*2.0,RiverCourse.west_cove_nearby(z) if side>0.0 else 0.0)
+	var shelter:=maxf(maxf(beach*2.0,RiverCourse.west_cove_nearby(z) if side>0.0 else 0.0),RiverCourse.west_bridge_nearby(z))
 	var height:=lerpf(-0.5,1.4,smoothstep(0.2,0.85,bed_noise.get_noise_1d(z*1.7+side*311.0)*0.5+0.5))
 	height=lerpf(height,-0.6,clampf(shelter,0.0,1.0))
 	var reach:=lerpf(0.0,0.26,bed_noise.get_noise_1d(z*1.1+side*177.0)*0.5+0.5)
 	var apron:=level+height-maxf(0.0,wet-0.46-reach)*6.0+bank_noise.get_noise_2d(x*3.1,z*3.1)*0.15
 	return maxf(bed,minf(apron,ground))
+
+## Capacity: each row's wet section is measured on the bed as shaped above, and the
+## middle of the section is deepened until it can carry the river's discharge at no
+## more than the river's plausible speed there.
+func _build_capacity() -> void:
+	capacity_ready=false
+	for river in ["west","main"]:
+		var rows:=PackedVector3Array()
+		var z:=_capacity_start(river)+0.5*CAPACITY_STEP
+		while z<_capacity_end(river):
+			rows.append(_capacity_row(river,z))
+			z+=CAPACITY_STEP
+		capacity[river]=rows
+	capacity_ready=true
+
+func _capacity_start(river:String) -> float:
+	return RiverCourse.WEST_FIRST_Z if river=="west" else -50.0
+
+func _capacity_end(river:String) -> float:
+	return RiverCourse.WEST_LAST_Z if river=="west" else 200.0
+
+func _capacity_row(river:String,z:float) -> Vector3:
+	var west:=river=="west"
+	var level:=RiverCourse.west_level(z) if west else WaterField.FLAT_LEVEL
+	var centre:float=RiverCourse.west_centre(z) if west else _channel_at(z).x
+	var reach:=12.0 if west else 15.0
+	var left:=INF
+	var right:=-INF
+	var area:=0.0
+	var x:=centre-reach
+	while x<=centre+reach:
+		if wetness(x,z)>0.46:
+			var depth:=level-surface_height(x,z)
+			if depth>0.0:
+				area+=depth*0.5
+				left=minf(left,x)
+				right=maxf(right,x)
+		x+=0.5
+	if right<=left: return Vector3.ZERO
+	var speed:float=lerpf(WEST_POOL_SPEED,WEST_RAPID_SPEED,RiverCourse.west_rapid(z)) if west else MAIN_SPEED
+	var needed:float=(WEST_DISCHARGE if west else MAIN_DISCHARGE)/speed
+	# A half-sine across the section adds 2/π of its width times the extra depth.
+	return Vector3(left,right,maxf(0.0,needed-area)/(0.6366*(right-left)))
+
+## Extra depth (m) at (x, z) from the capacity pass: none at the banks.
+func _capacity_extra(river:String,x:float,z:float) -> float:
+	if not capacity_ready: return 0.0
+	var rows:PackedVector3Array=capacity[river]
+	if rows.is_empty(): return 0.0
+	var start:=_capacity_start(river)
+	var f:=(z-start)/CAPACITY_STEP-0.5
+	if f<0.0 or f>rows.size()-1: return 0.0
+	var i:=floori(f)
+	var a:=rows[i]
+	var b:=rows[mini(i+1,rows.size()-1)]
+	var t:=f-i
+	var left:=lerpf(a.x,b.x,t)
+	var right:=lerpf(a.y,b.y,t)
+	var extra:=lerpf(a.z,b.z,t)*smoothstep(0.0,3.0,z-start)*smoothstep(0.0,3.0,_capacity_end(river)-z)
+	if extra<=0.0 or x<=left or x>=right: return 0.0
+	return extra*sin(PI*(x-left)/(right-left))
+
+## Scour holes the current digs round the concrete bridge's piers (m of extra depth).
+func _pier_scour(x:float,z:float) -> float:
+	var deepest:=0.0
+	for pier in west_piers:
+		var gap:=Vector2(maxf(absf(x-pier.x)-RiverCourse.WEST_PIER_WIDTH*0.5,0.0),maxf(absf(z-pier.y)-pier.z*0.5,0.0)).length()
+		deepest=maxf(deepest,0.7*(1.0-smoothstep(0.0,2.5,gap)))
+	return deepest
 
 ## Distance (metres) from (x, z) to the nearest water tile, up to 4 m; 0 inside one.
 func _water_distance(x: float, z: float) -> float:
@@ -426,6 +513,8 @@ func build(model) -> void:
 	_build_channel(model)
 	_collect_visual_water(model)
 	_build_mask()
+	west_piers=RiverCourse.west_bridge_piers()
+	_build_capacity()
 	# Half-metre ground over the map and the annex, in chunks under one node that owns
 	# the shared material; coarser outer hills in a separate ring mesh. The dense ground
 	# stays out of shadow passes; coarse casters below keep the relief's shadows.
@@ -474,6 +563,8 @@ func _build_water(_model) -> void:
 			var i:int=water_field.index(cell)
 			if water_field.is_wet(cell): water_field.sediment[i]=maxf(water_field.sediment[i],0.7)
 			else: water_field.wet_memory[i]=maxf(water_field.wet_memory[i],NorthSwamp.marsh(c.x,c.y)*0.8)
+	_apply_continuity()
+	_stamp_pier_wakes()
 	_place_west_boulders()
 	_stamp_boulder_wakes()
 	water_field.upload()
@@ -490,6 +581,61 @@ func _build_water(_model) -> void:
 	_bind_field(water_material)
 	water.material_override = water_material
 	add_child(water)
+
+## The current from continuity: in each 2 m row of cells a river carries its design
+## discharge, shared across the row by depth^(2/3) as in Manning's equation, so water
+## runs fast over shallow, narrow sections and slowly through deep pools. Directions
+## stay the stand-in's. Mixing rises with the Froude number as flow turns supercritical.
+func _apply_continuity() -> void:
+	for river in ["west","main"]:
+		var discharge:=WEST_DISCHARGE if river=="west" else MAIN_DISCHARGE
+		for cy in range(WaterField.SIZE.y):
+			var rows:=PackedInt32Array()
+			var total:=0.0
+			for cx in range(WaterField.SIZE.x):
+				var cell:=Vector2i(cx,cy)
+				if not water_field.is_wet(cell): continue
+				var c:=WaterField.cell_centre(cell)
+				if river=="west" and c.x>=WEST_SIDE: continue
+				if river=="main" and (c.x<WEST_SIDE or c.x>=90.0): continue
+				var i:int=water_field.index(cell)
+				rows.append(i)
+				total+=pow(maxf(water_field.depth[i],0.02),5.0/3.0)*WaterField.CELL
+			if total<=0.0: continue
+			for i in rows:
+				var depth:=maxf(water_field.depth[i],0.02)
+				var speed:=clampf(discharge*pow(depth,2.0/3.0)/total,0.05,5.0)
+				var direction:=Vector2(water_field.vel_x[i],water_field.vel_z[i])
+				direction=direction.normalized() if direction.length()>0.001 else Vector2(0.0,1.0)
+				water_field.vel_x[i]=direction.x*speed
+				water_field.vel_z[i]=direction.y*speed
+				var froude:=speed/sqrt(9.81*depth)
+				water_field.turbulence[i]=maxf(water_field.turbulence[i],smoothstep(0.75,1.6,froude)*(0.9 if river=="west" else 0.5))
+
+## The concrete bridge's piers split the current: water heaps up and breaks on each
+## upstream nose, runs faster past the sides, and leaves a whitewater wake that widens
+## downstream with slack water right behind the pier.
+func _stamp_pier_wakes() -> void:
+	for pier in west_piers:
+		var at:=Vector2(pier.x,pier.y)
+		var half:=pier.z*0.5
+		for dz in range(-4,9):
+			for dx in range(-3,4):
+				var cell:=WaterField.cell_of(at)+Vector2i(dx,dz)
+				if not water_field.is_wet(cell): continue
+				var offset:=WaterField.cell_centre(cell)-at
+				var i:int=water_field.index(cell)
+				var beside:=absf(offset.x)
+				var behind:=offset.y-half
+				var ahead:=-offset.y-half
+				var spread:=1.3+maxf(behind,0.0)*0.3
+				var wake:=exp(-pow(beside/spread,2.0))*smoothstep(-1.5,0.5,behind)*(1.0-smoothstep(2.0,10.0,behind))
+				var cushion:=exp(-pow(beside/1.5,2.0))*smoothstep(-1.0,0.0,ahead)*(1.0-smoothstep(0.5,2.5,ahead))
+				var past:=exp(-pow((beside-1.6)/1.0,2.0))*(1.0-smoothstep(half,half+1.0,absf(offset.y)))
+				var scale:=(1.0+0.3*past)*(1.0-0.75*wake*exp(-maxf(behind,0.0)/4.0))
+				water_field.vel_x[i]*=scale
+				water_field.vel_z[i]*=scale
+				water_field.turbulence[i]=maxf(water_field.turbulence[i],clampf(wake*0.95+cushion*0.9+past*0.25,0.0,0.95))
 
 ## Current (m/s) and riffle chop for the stand-in, matching the base of the local
 ## current field (river_details.gd): down the channel, faster in its core, slower over
