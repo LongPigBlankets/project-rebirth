@@ -1,4 +1,5 @@
 extends SceneTree
+const RiverCourse=preload("res://scripts/river_course.gd")
 var checks := 0
 var failures := 0
 
@@ -30,7 +31,12 @@ func _init() -> void:
 				if world.walkable(r.cell+offset) and not world.navigation.get_id_path(Definitions.world_tile(world.settlers[0].position),r.cell+offset).is_empty(): reachable=true
 			expect(reachable,"Far-bank food site reachable through bridge and forest trails")
 	expect(west.wood>150 and west.wild_game==3 and west.mushrooms==2 and west.berries==3,"Dense west-bank forest and exact extra food sites")
-	expect(fish.size()==2 and fish[1].capacity==fish[0].capacity*1.5 and fish[1].regen_rate==fish[0].regen_rate*2,"River fishing doubles recovery and has 1.5x capacity")
+	# One pond site; river fishing on the floodplain river and at each western cove.
+	var pond:=fish.filter(func(site): return site.site_type=="pond")
+	var river:=fish.filter(func(site): return site.site_type=="river")
+	expect(pond.size()==1 and river.size()==1+RiverCourse.WEST_COVE_ROWS.size(),"Fishing sites: one pond, the floodplain river and every cove: %d pond, %d river" % [pond.size(),river.size()])
+	for site in river:
+		expect(pond.size()==1 and site.capacity==pond[0].capacity*1.5 and site.regen_rate==pond[0].regen_rate*2,"River fishing doubles recovery and has 1.5x capacity")
 	fish[0].quantity=100
 	fish[1].quantity=100
 	world.settlers.clear()
