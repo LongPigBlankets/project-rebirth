@@ -29,6 +29,7 @@ func capture(label:String,markers:bool=false) -> void:
 	RenderingServer.force_draw(false)
 	expect(root.get_texture().get_image().save_png(OUT+kind+"-"+label+".png")==OK,"Capture saved")
 func run() -> void:
+	DirAccess.make_dir_recursive_absolute(OUT)
 	if OS.get_cmdline_user_args().size()>0: kind=OS.get_cmdline_user_args()[0]
 	var model:=Factory.create(kind); var camera:=Camera3D.new()
 	root.add_child(model); root.add_child(camera); camera.current=true
@@ -180,11 +181,11 @@ func run() -> void:
 		b.inventory_buffers={"molten_steel":2}; b.status="Casting"
 		for slot in range(3):
 			for pose in range(12):
-				b.batches=slot; b.progress=(float(pose)+.5)/12*3600
+				b.batches=slot; b.progress=casting.phase_progress(pose,.5)*3600
 				app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 				expect(casting.active_slot==slot and casting.pose_index==pose,"Snapshot drives slot %d pose %d"%[slot,pose])
 				if slot==1: await capture("pose-%d"%pose)
-			b.progress=7.5/12*3600
+			b.progress=casting.phase_progress(7,.5)*3600
 			app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 			await capture("pickup-slot-%d"%(slot+1))
 		var ram:Vector3=casting.parts.PressRam.position

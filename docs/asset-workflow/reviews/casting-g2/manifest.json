@@ -1,0 +1,247 @@
+{
+  "asset": "casting_mould_g2",
+  "approval": "Owner appearance approved v14 on 2026-09-28; staged, not installed",
+  "glb_sha256": "2acc8b08ff2e4be3fc3d60f6019d0eb2365b7736664329064d42a8cedf1c2666",
+  "blend_sha256": "faea46e4a39bf88e68fd0380537a7c6f20c39f7a33640d07bb1b23df1df55b39",
+  "source_sha256": "e47ed195f935d3b184890618455bb143eeb7d34aeb72280f9f5adb6502aec474",
+  "supplemental_source_hashes": {
+    "tests/casting_g2_review_capture.gd": "7941411b668613c3cd5a95b55dac3927769103168def586ff19b0902baf3533f",
+    "tools/check_casting_g2_clearance.py": "899f9c6da95e19240431b3b76a93c2c6f1a7dfcd3aa107aa647d0bad47a53bc6",
+    "tools/check_casting_hood.py": "3e554ef7843e88c0577280c3556700b5563e93ab0f5dc9cbbcd5e3d392b2ad54",
+    "tools/blender/fabricated_ducts.py": "9d1d08374d7b5af6108cea0c37e62787fec10cb597d4e96e94471260483c7889",
+    "tools/package_casting_g2_review.py": "5df22c4b8a0127d09a2fda382696894d574e59e1bec1a120d3b299afa27139ee",
+    "data/catalog/ladders.json": "2ffb7641217134a824e3808de853e4ef8651fefed8d5d83448cf0242af72cd04",
+    "docs/asset-workflow/reviews/casting-g2/ENGINEERING.md": "1cb7ce60d519e816514f539680a521374835599a573a0f0618ffb9d797f78969"
+  },
+  "g1_comparison_sha256": "751a1a1949939b3d06ff54df5430d7283feca7ba295e57e3d24741a73c9e0457",
+  "motion_clearance": {
+    "passed": true,
+    "checks": 9861,
+    "intersections": 0,
+    "first_intersections": [],
+    "target_summary": [],
+    "lods": 3,
+    "scope": "Sampled actual editable triangles: carousel/moulds and payload versus stationary equipment; extractor versus moving mould tooling and stationary equipment excluding its fitted rails. Designed bearing/guide contacts excluded; not a continuous or all-pairs collision proof."
+  },
+  "hood_checks": {
+    "passed": true,
+    "checks": 45,
+    "failures": [],
+    "scope": "All LODs: service landing/ladder versus canopy, duct versus canopy panels, fan bracket versus casing; nine take-off and three discharge opening rays per LOD. Intended seams/fittings excluded. Not ventilation performance or all-pairs certification."
+  },
+  "tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 22 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g2/preview-v7/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 164752 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g2/preview-v7/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 3 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g2/preview-v7/legibility_test.log",
+      "passed": true
+    }
+  },
+  "runtime": {
+    "budget": {},
+    "budget_status": "measured_only",
+    "device": "Apple M5 Pro",
+    "draw_measurement": "viewport counters after explicit visible/hidden renders",
+    "frame_p50_ms": 8.016,
+    "frame_p95_ms": 8.539,
+    "hidden_draws": 979,
+    "passed": true,
+    "renderer": "gl_compatibility",
+    "samples": 60,
+    "scene_draw_calls_max": 1179,
+    "scene_primitives_max": 9440676.0,
+    "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+    "texture_memory_bytes": 457536288.0,
+    "viewport": [
+      1600,
+      900
+    ],
+    "visible_draw_call_delta": 200,
+    "visible_draws": 1179
+  },
+  "motion": {
+    "fps": 24,
+    "frames": 240,
+    "glb_sha256": "2acc8b08ff2e4be3fc3d60f6019d0eb2365b7736664329064d42a8cedf1c2666",
+    "max_draws": 82,
+    "scope": "One 60-degree index cycle sampled from the actual six-station recipe-progress pose contract. Illustrative playback timing; no inventory or recipe integration."
+  },
+  "lods": {
+    "near": {
+      "triangles": 22452,
+      "fitting_triangles": 120,
+      "surfaces": 40,
+      "groups": {
+        "Static": 16640,
+        "CarouselDeck": 3940,
+        "DieJaw0": 212,
+        "DieJaw1": 212,
+        "DieJaw2": 212,
+        "DieJaw3": 212,
+        "DieJaw4": 212,
+        "DieJaw5": 212,
+        "StopperRod": 36,
+        "ExtractionShuttle": 80,
+        "ExtractionLift": 212,
+        "HotCasting": 96,
+        "SprayBar": 176
+      },
+      "bounds": {
+        "min": [
+          -2.825,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          2.919,
+          5.745,
+          3.0
+        ]
+      }
+    },
+    "medium": {
+      "triangles": 13268,
+      "fitting_triangles": 120,
+      "surfaces": 40,
+      "groups": {
+        "Static": 9664,
+        "CarouselDeck": 2456,
+        "DieJaw0": 132,
+        "DieJaw1": 132,
+        "DieJaw2": 132,
+        "DieJaw3": 132,
+        "DieJaw4": 132,
+        "DieJaw5": 132,
+        "StopperRod": 36,
+        "ExtractionShuttle": 48,
+        "ExtractionLift": 84,
+        "HotCasting": 96,
+        "SprayBar": 92
+      },
+      "bounds": {
+        "min": [
+          -2.825,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          2.919,
+          5.745,
+          3.0
+        ]
+      }
+    },
+    "far": {
+      "triangles": 9612,
+      "fitting_triangles": 56,
+      "surfaces": 40,
+      "groups": {
+        "Static": 6904,
+        "CarouselDeck": 1800,
+        "DieJaw0": 100,
+        "DieJaw1": 100,
+        "DieJaw2": 100,
+        "DieJaw3": 100,
+        "DieJaw4": 100,
+        "DieJaw5": 100,
+        "StopperRod": 36,
+        "ExtractionShuttle": 48,
+        "ExtractionLift": 84,
+        "HotCasting": 96,
+        "SprayBar": 44
+      },
+      "bounds": {
+        "min": [
+          -2.825,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          2.919,
+          5.745,
+          3.0
+        ]
+      }
+    }
+  },
+  "agent_tokens": null,
+  "child_agents": [],
+  "independent_review": false,
+  "image_api_requests": 0,
+  "attempts": {
+    "builds": [
+      "v1: contract metadata corrected",
+      "v2: air material helper corrected",
+      "v3: surface count consolidated",
+      "v4: first geometry",
+      "v5: separate extractor slide/lift",
+      "v6: supported rails, reservoir, stack",
+      "v7: deck raised clear of plinth",
+      "v8: accent guard too close to port",
+      "v9: relocated guard, mould support and two-stage approach",
+      "v10: tundish sweep and gripper clearances",
+      "v11: hood supports and stack collar heights",
+      "v12: stack brackets stop at external collar; coverage 2.9% failed",
+      "v13: enlarge existing west guard for strict accent coverage",
+      "v14: owner-requested fabricated canopy, open take-off, hollow flanged duct and supported extraction fan"
+    ],
+    "previews": [
+      "v1: accent coverage below minimum",
+      "v2: passed",
+      "v3: passed",
+      "v4: accent coverage 2.9% failed",
+      "v5: accent coverage 2.9% failed",
+      "v6: passed previous G2",
+      "v7: fabricated hood revision verification"
+    ],
+    "capture": [
+      "First attempt relative spec path failed; restarted with absolute path",
+      "Final capture uses actual G2 spec and approved G1 geometry"
+    ],
+    "clearance": [
+      "Initial test found real stopper, tundish and roller contacts",
+      "Hidden editable LOD transforms required evaluation before checking; corrected checker",
+      "Final scope includes extractor versus moving mould tooling"
+    ]
+  },
+  "limitations": [
+    "Illustrative 10-second playback per 60-degree index; recipe timing not installed",
+    "No new casting recipes, insert accounting, solidification model, spray or trim-press operation",
+    "Fan is static visual geometry; airflow, filtration and fan power demand are not simulated",
+    "Mesh sampling excludes designed fitted contacts and is not continuous/all-pairs certification"
+  ],
+  "render_notes": "G1/G2 comparison and animation use the same Godot noon lighting, camera, orthographic scale and floor. Blender alternate views are secondary geometry previews.",
+  "approval_record": "APPROVAL.json",
+  "review_artifact_hashes": {
+    "pickup.png": "148711753fd885de4b4a52f52d12f45cfe2481200494a8cac6f49acef012d537",
+    "index.png": "bc73513c1ab8f397c84f439656c4f7a8f44d9ed9f86bad49652241f39ba9cc57",
+    "godot-strategy.png": "3135769d76ac17fa343457ac83d2c2a9f17c21663e1514f627671d174909628e",
+    "g1-iso.png": "10ac8abaf63b271707f38d3156934ecb12256606b9feb06b55a7f05487fbc5e6",
+    "lower.png": "d9eb5f56f2a0e6763e3835887c7f92694e9c9d0979bb12918339ea0009628e94",
+    "lift.png": "66556added33b56d3963316da3451b69cdda799c5062d32f5dbbfc3ca28db556",
+    "godot-ne.png": "bced8029e689a2e7edd625580e33bdcc7cbb8f0298b10cf894f0a274be582519",
+    "transfer.png": "9d30f26a9734cafe20fd4909729d72988946c890b7cb423ab820f0c91f4ee954",
+    "casting_mould_g2-top.png": "6ed2ef89a0a444b68bdef3d65e3262a39705c219ac466fb660e8fee83bd27b25",
+    "animation.mp4": "e1e18de79757d06081f8474b3604f4c20412a76051090f63304ab05a2bc6aef5",
+    "godot-sw.png": "b31f86919cb5f8835589c8ef10ecc2e01806bae45aeb4c2109e2d95c4ed1e8d6",
+    "casting_mould_g2-iso.png": "cdc7cd976ae6d1f9af1cf06f2b7188ed6535efbb4f4aab81857e6df779af2b52",
+    "casting_mould_g2-ne.png": "0f85e241de59d953197030355075eee39e02fa1cc710eb25314f5c18c6abdd85",
+    "iso.png": "66556added33b56d3963316da3451b69cdda799c5062d32f5dbbfc3ca28db556",
+    "detail/casting_mould_g2-iso.png": "4bbd1739f09f12e17df9c215872c79f26bd1e8522fdfae2f7a208b0fd80b110c"
+  }
+}

@@ -1,0 +1,1725 @@
+{
+  "lod": "medium",
+  "geometry_preserved": true,
+  "geometry_sha256": "9ccd4bbc71f038bff411fa49e022db26e54eefd12ee08502ffe2bfe198b30cca",
+  "retained_surfaces_preserved": true,
+  "retained_surfaces_sha256": "99f31885f6edc1b335d9c9b138beabf046d5724dda46a47479b490650fcad76f",
+  "changed_faces": 1658,
+  "assignments": [
+    {
+      "object": "Foundation_foot.013",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.013",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foundation_foot.014",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.014",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_stringer.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Foundation_foot.015",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.015",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foundation_foot.016",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.016",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bed_stringer.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bed_crossmember.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bed_crossmember.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bed_crossmember.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Tapered_ingot_mould.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_floor.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Mould_cast_rib.018",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.019",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.020",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_trunnion.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Trunnion_bearing.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Mould_cast_rib.021",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.022",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.023",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_trunnion.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Trunnion_bearing.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Mould_lug.012",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_lug.013",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_lug.014",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_lug.015",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tapered_ingot_mould.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_floor.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Mould_cast_rib.024",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.025",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.026",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_trunnion.008",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Trunnion_bearing.008",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Mould_cast_rib.027",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.028",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.029",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_trunnion.009",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Trunnion_bearing.009",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Mould_lug.016",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_lug.017",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_lug.018",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_lug.019",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tapered_ingot_mould.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_floor.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Mould_cast_rib.030",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.031",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.032",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_trunnion.010",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Trunnion_bearing.010",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Mould_cast_rib.033",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.034",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_cast_rib.035",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_trunnion.011",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Trunnion_bearing.011",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Mould_lug.020",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_lug.021",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_lug.022",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mould_lug.023",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tundish_shell.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Replaceable_tundish_lining.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Tundish_bottom.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Tundish_bottom.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Nozzle_throat.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pour_spout_bed.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spout_cheek.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spout_cheek.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Ceramic_stopper.003",
+      "group": "Stopper0",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stopper_head.003",
+      "group": "Stopper0",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stopper_link_guide.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stopper_guide.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Nozzle_throat.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pour_spout_bed.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spout_cheek.008",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spout_cheek.009",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Ceramic_stopper.004",
+      "group": "Stopper1",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stopper_head.004",
+      "group": "Stopper1",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stopper_link_guide.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stopper_guide.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Nozzle_throat.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pour_spout_bed.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spout_cheek.010",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spout_cheek.011",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Ceramic_stopper.005",
+      "group": "Stopper2",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stopper_head.005",
+      "group": "Stopper2",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stopper_link_guide.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stopper_guide.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Molten_inlet_bed.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Molten_inlet_cheek.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Molten_inlet_cheek.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foundation_foot.017",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.017",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inlet_support.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foundation_foot.018",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.018",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_column.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Foundation_foot.019",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.019",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_column.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Press_end_bridge.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Foundation_foot.020",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.020",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_column.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Foundation_foot.021",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.021",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_column.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Press_end_bridge.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Press_traverse_rail.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_traverse_rail.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_leadscrew.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_gearbox.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Traverse_drive_shaft.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_rim.016",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_rim.017",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_rim.018",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_rim.019",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_rim.020",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_rim.021",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_rim.022",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_rim.023",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_spoke.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_spoke.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_spoke.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_hub.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Traverse_handwheel_grip.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sliding_crosshead.001",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Carriage_roller.004",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Carriage_roller.005",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Carriage_roller.006",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Carriage_roller.007",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screw_nut_housing.001",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Ram_guide.002",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Ram_guide.003",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_drive_column.001",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_reduction_case.001",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_rim.016",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_rim.017",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_rim.018",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_rim.019",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_rim.020",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_rim.021",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_rim.022",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_rim.023",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_spoke.003",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_spoke.004",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_spoke.005",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_hub.001",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_control_grip.001",
+      "group": "PressCarriage",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Full_length_press_platen.001",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Press_screw.001",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screw_thread.018",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screw_thread.019",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screw_thread.020",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screw_thread.021",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screw_thread.022",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screw_thread.023",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screw_thread.024",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Screw_thread.025",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Platen_guide_boss.002",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Platen_guide_boss.003",
+      "group": "PressRam",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_foundation_raft.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_anchor_plate.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stacked_ballast_block.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stacked_ballast_block.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Ballast_retaining_strap.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Ballast_tie_down.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Ballast_tie_down.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Ballast_retaining_strap.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Ballast_tie_down.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Ballast_tie_down.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_backstay.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_chassis_tie.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Crane_anchor_nut.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_anchor_nut.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_anchor_nut.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_anchor_nut.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_column.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Column_bearing.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Column_bearing.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Column_gusset.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Column_gusset.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_rim.016",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_rim.017",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_rim.018",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_rim.019",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_rim.020",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_rim.021",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_rim.022",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_rim.023",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_spoke.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_spoke.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_spoke.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_hub.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_slew_control_grip.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Crane_geared_drive.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Jib_I_beam.001",
+      "group": "CraneYaw",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Jib_top_flange.001",
+      "group": "CraneYaw",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Jib_lower_flange.001",
+      "group": "CraneYaw",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Jib_diagonal.001",
+      "group": "CraneYaw",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Jib_slew_bearing.001",
+      "group": "CraneYaw",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_trolley.001",
+      "group": "CraneTrolley",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_wheel.002",
+      "group": "CraneTrolley",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_wheel.003",
+      "group": "CraneTrolley",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chain_block.001",
+      "group": "CraneTrolley",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Load_chain.001",
+      "group": "CraneChain",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tong_pin.001",
+      "group": "CraneGrab",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tong_upper.002",
+      "group": "CraneGrab",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tong_jaw.002",
+      "group": "CraneGrab",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tong_grip.002",
+      "group": "CraneGrab",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tong_upper.003",
+      "group": "CraneGrab",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tong_jaw.003",
+      "group": "CraneGrab",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tong_grip.003",
+      "group": "CraneGrab",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_hoist_chain.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_hoist_chain.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hand_chain_loop.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hand_chain_gear.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Output_stringer.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Output_stringer.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Output_roller.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Output_roller.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Output_roller.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Output_roller.008",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Output_roller.009",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foundation_foot.022",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.022",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Output_leg.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foundation_foot.023",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.023",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Output_leg.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foundation_foot.024",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.024",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Output_leg.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foundation_foot.025",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Base_plate.025",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Output_leg.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Slag_pan.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rising_liquid.001",
+      "group": "CastingFill",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Falling_stream.001",
+      "group": "CastingStream",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spout_liquid.001",
+      "group": "CastingStream",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Tundish_melt.001",
+      "group": "CastingBath",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Inlet_melt.001",
+      "group": "CastingBath",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pressed_hot_bar.002",
+      "group": "CastingBar",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pressed_hot_bar.003",
+      "group": "OutputBar",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    }
+  ]
+}

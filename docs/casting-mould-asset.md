@@ -99,3 +99,11 @@ No independent review score or thermal performance claim is made.
 Implementation logs and a 12-second, three-slot in-game preview are staged at
 `/Users/crisu/Documents/ChatGPT/Project Rebirth/casting-build/`.
 The extended, slower preview and new logs are in the sibling `casting-rollout/`.
+
+## Casting finish review: crane pacing
+
+The crane pickup/lift/traverse/lowering phase now occupies 48–84% of the existing recipe cycle (36% total, formerly 8.3%). Named phases use `phase_progress()` for deterministic sampling. Smooth easing, three-slot sequence, connectors, recipe time, pause behavior and save-driven reconstruction remain unchanged. The staged finish review retains the same video playback speed for before/after timing comparisons.
+
+## Crane/frame clearance repair
+
+The hoist is raised by 0.35 m, press rails widened to z = −0.72 / +1.20 m, and the drive screw moved to the rear. The press parks before the empty grab approaches. The bar now rises fully above the frame to y = 2.55 m before transfer and lowers only over the output rollers. The open grab span is limited to avoid the parked crosshead at the rightmost mould. Total recipe time is unchanged; the longer physical route receives 48% of progress (35–83%). Dense actual-mesh sampling reproduced the earlier collision and verifies the corrected route at all LODs, without claiming continuous swept-volume certification.

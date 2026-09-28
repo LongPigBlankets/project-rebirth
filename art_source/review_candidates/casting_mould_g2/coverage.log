@@ -1,0 +1,59 @@
+17:22:55 | INFO: Data are loaded, start creating Blender stuff
+17:22:55 | INFO: Blender create Mesh node Carousel_deck.005
+17:22:55 | INFO: Blender create Mesh node Carousel_deck.003
+17:22:55 | INFO: Blender create Mesh node Carousel_deck.001
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.030
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.018
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.006
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.031
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.019
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.007
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.032
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.020
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.008
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.033
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.021
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.009
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.034
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.022
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.010
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.035
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.023
+17:22:55 | INFO: Blender create Mesh node Mould_precision_insert_moving.011
+17:22:55 | INFO: Blender create Mesh node Extractor_lift_rod.005
+17:22:55 | INFO: Blender create Mesh node Extractor_lift_rod.003
+17:22:55 | INFO: Blender create Mesh node Extractor_lift_rod.001
+17:22:55 | INFO: Blender create Mesh node Extractor_head.005
+17:22:55 | INFO: Blender create Mesh node Extractor_head.003
+17:22:55 | INFO: Blender create Mesh node Extractor_head.001
+17:22:55 | INFO: Blender create Mesh node Hot_precision_housing.005
+17:22:55 | INFO: Blender create Mesh node Hot_precision_housing.003
+17:22:55 | INFO: Blender create Mesh node Hot_precision_housing.001
+17:22:55 | INFO: Blender create Mesh node Spray_arm.005
+17:22:55 | INFO: Blender create Mesh node Spray_arm.003
+17:22:55 | INFO: Blender create Mesh node Spray_arm.001
+17:22:55 | INFO: Blender create Mesh node Shared_concrete_base.005
+17:22:55 | INFO: Blender create Mesh node Shared_concrete_base.003
+17:22:55 | INFO: Blender create Mesh node Shared_concrete_base.001
+17:22:56 | INFO: Blender create Mesh node Ceramic_stopper.005
+17:22:56 | INFO: Blender create Mesh node Ceramic_stopper.003
+17:22:56 | INFO: Blender create Mesh node Ceramic_stopper.001
+17:22:56 | INFO: glTF import finished in 0.08s
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:99: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m.use_nodes and TOKENS.token_for_name(m.name) == 'Port_Band':
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:133: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:167: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:294: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:00.545  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g2/v14/coverage/casting_mould_g2-coverage-sw.png'
+00:00.804  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g2/v14/coverage/casting_mould_g2-coverage-ne.png'
+00:01.072  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g2/v14/coverage/casting_mould_g2-coverage-strategy.png'
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g2/v14/coverage/casting_mould_g2-coverage-sw.png
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g2/v14/coverage/casting_mould_g2-coverage-ne.png
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g2/v14/coverage/casting_mould_g2-coverage-strategy.png
+COVERAGE casting_mould_g2 {"paint": 0.1718, "accent": 0.041, "signal_red": 0.0, "port_band": 0.0042, "emissive": 0.006, "unknown": 0.0, "strategy_paint": 0.1983, "strategy_accent": 0.0278, "dominant_accents": [], "overrides": {}, "port_band_expected": 0.0019, "port_band_min": 0.001}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

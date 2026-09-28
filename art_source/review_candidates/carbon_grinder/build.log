@@ -1,0 +1,49 @@
+steel_shared:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+13:01:35 | INFO: Starting glTF 2.0 export
+13:01:35 | INFO: Extracting primitive: Mill_drive_gear.005
+13:01:35 | INFO: Primitives created: 3
+13:01:35 | INFO: Extracting primitive: Mill_drive_gear.003
+13:01:35 | INFO: Primitives created: 3
+13:01:35 | INFO: Extracting primitive: Mill_drive_gear.001
+13:01:35 | INFO: Primitives created: 3
+13:01:35 | INFO: Extracting primitive: CarbonLoaderCrank_rim.005
+13:01:35 | INFO: Primitives created: 2
+13:01:35 | INFO: Extracting primitive: CarbonLoaderCrank_rim.003
+13:01:35 | INFO: Primitives created: 2
+13:01:35 | INFO: Extracting primitive: CarbonLoaderCrank_rim.001
+13:01:35 | INFO: Primitives created: 2
+13:01:35 | INFO: Extracting primitive: Mill_pinion.005
+13:01:35 | INFO: Primitives created: 1
+13:01:35 | INFO: Extracting primitive: Mill_pinion.003
+13:01:35 | INFO: Primitives created: 1
+13:01:35 | INFO: Extracting primitive: Mill_pinion.001
+13:01:35 | INFO: Primitives created: 1
+13:01:35 | INFO: Extracting primitive: Riveted_hopper.005
+13:01:35 | INFO: Primitives created: 4
+13:01:35 | INFO: Extracting primitive: Riveted_hopper.003
+13:01:35 | INFO: Primitives created: 4
+13:01:35 | INFO: Extracting primitive: Riveted_hopper.001
+13:01:35 | INFO: Primitives created: 4
+13:01:35 | INFO: Finished glTF 2.0 export in 0.09248590469360352 s
+
+Info: Saved as "carbon_grinder.blend"
+CARBON_COMPLETE carbon_grinder {"near": {"triangles": 13928, "surfaces": 10, "parts": 252, "assemblies": {"CarbonGrinderCrank": {"triangles": 904, "surfaces": 3}, "CarbonLoaderCrank": {"triangles": 480, "surfaces": 2}, "CarbonMillPinion": {"triangles": 348, "surfaces": 1}, "Steel": {"triangles": 12196, "surfaces": 4}}}, "medium": {"triangles": 4856, "surfaces": 10, "parts": 138, "assemblies": {"CarbonGrinderCrank": {"triangles": 568, "surfaces": 3}, "CarbonLoaderCrank": {"triangles": 304, "surfaces": 2}, "CarbonMillPinion": {"triangles": 220, "surfaces": 1}, "Steel": {"triangles": 3764, "surfaces": 4}}}, "far": {"triangles": 2732, "surfaces": 10, "parts": 100, "assemblies": {"CarbonGrinderCrank": {"triangles": 376, "surfaces": 3}, "CarbonLoaderCrank": {"triangles": 192, "surfaces": 2}, "CarbonMillPinion": {"triangles": 156, "surfaces": 1}, "Steel": {"triangles": 2008, "surfaces": 4}}}}
+13:01:35 | INFO: Starting glTF 2.0 export
+13:01:35 | INFO: Extracting primitive: Carbon_adapter_plate.005
+13:01:35 | INFO: Primitives created: 1
+13:01:35 | INFO: Extracting primitive: Carbon_adapter_plate.003
+13:01:35 | INFO: Primitives created: 1
+13:01:35 | INFO: Extracting primitive: Carbon_adapter_plate.001
+13:01:35 | INFO: Primitives created: 1
+13:01:35 | INFO: Finished glTF 2.0 export in 0.012279033660888672 s
+
+Info: Saved as "carbon_chamber_adapter.blend"
+CARBON_COMPLETE carbon_chamber_adapter {"near": {"triangles": 448, "surfaces": 1, "parts": 2, "assemblies": {"Steel": {"triangles": 448, "surfaces": 1}}}, "medium": {"triangles": 256, "surfaces": 1, "parts": 2, "assemblies": {"Steel": {"triangles": 256, "surfaces": 1}}}, "far": {"triangles": 128, "surfaces": 1, "parts": 2, "assemblies": {"Steel": {"triangles": 128, "surfaces": 1}}}}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

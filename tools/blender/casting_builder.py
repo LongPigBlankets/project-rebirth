@@ -32,7 +32,7 @@ dark.name='Cast_MouldCoating'; dark.node_tree.nodes.get('Principled BSDF').input
 ember.name='Cast_Hot'; bs=ember.node_tree.nodes.get('Principled BSDF')
 bs.inputs['Base Color'].default_value=(.85,.14,.018,1); bs.inputs['Emission Color'].default_value=(1,.20,.015,1); bs.inputs['Emission Strength'].default_value=.8
 accent=iron
-PIVOTS={'PressCarriage':(0,0,0),'PressRam':(0,0,0),'CastingFill':(0,.31,.27),'CastingStream':(0,.40,-.59),'CastingBath':(0,0,0),'CastingBar':(0,.46,.27),'OutputBar':(0,.92,2.14),'CraneYaw':(2.48,0,1.55),'CraneTrolley':(0,3.04,0),'CraneChain':(0,0,0),'CraneGrab':(0,0,0)}
+PIVOTS={'PressCarriage':(0,0,0),'PressRam':(0,0,0),'CastingFill':(0,.31,.27),'CastingStream':(0,.40,-.59),'CastingBath':(0,0,0),'CastingBar':(0,.46,.27),'OutputBar':(0,.92,2.14),'CraneYaw':(2.48,0,1.55),'CraneTrolley':(0,3.39,0),'CraneChain':(0,0,0),'CraneGrab':(0,0,0)}
 PARENTS={'PressRam':'PressCarriage','CraneTrolley':'CraneYaw','CraneChain':'CraneTrolley','CraneGrab':'CraneTrolley'}
 for i,x in enumerate([-1.12,0,1.12]): PIVOTS['Stopper%d'%i]=(x,.61,-1.17)
 
@@ -113,24 +113,24 @@ def build(b):
     # Two rails carry one press carriage across all three slots. End stands leave
     # the rear feed and front extraction path clear. No three giant duplicate rigs.
     for x in [-1.93,2.42]:
-        for z in [-.20,.71]:
+        for z in [-.72,1.20]:
             footing(b,x,z); plate(b,'Press_column',(x,1.16,z),(.13,1.95,.16),blue)
-        plate(b,'Press_end_bridge',(x,2.10,.255),(.25,.18,1.1),blue)
-    for z in [-.20,.71]: plate(b,'Press_traverse_rail',(.245,2.12,z),(4.6,.15,.12))
-    b.cyl('Traverse_leadscrew',(.245,2.27,.76),.035,4.58,axis='x',n=12 if b.lod=='near' else 8)
-    plate(b,'Traverse_gearbox',(2.48,1.12,.76),(.25,.28,.30),blue)
-    b.beam('Traverse_drive_shaft',(2.48,1.25,.76),(2.48,2.27,.76),.04)
-    wheel(b,'Traverse_handwheel',(2.69,1.12,.76),.21)
+        plate(b,'Press_end_bridge',(x,2.10,.24),(.25,.18,2.20),blue)
+    for z in [-.72,1.20]: plate(b,'Press_traverse_rail',(.245,2.12,z),(4.6,.15,.12))
+    b.cyl('Traverse_leadscrew',(.245,2.27,-.88),.035,4.58,axis='x',n=12 if b.lod=='near' else 8)
+    plate(b,'Traverse_gearbox',(2.48,1.12,-.88),(.25,.28,.30),blue)
+    b.beam('Traverse_drive_shaft',(2.48,1.25,-.88),(2.48,2.27,-.88),.04)
+    wheel(b,'Traverse_handwheel',(2.69,1.12,-.88),.21)
     def carriage():
-        plate(b,'Sliding_crosshead',(0,2.20,.255),(.98,.19,1.2))
-        for z in [-.20,.71]:
+        plate(b,'Sliding_crosshead',(0,2.20,.24),(.98,.19,2.18))
+        for z in [-.72,1.20]:
             for x in [-.37,.37]: b.cyl('Carriage_roller',(x,2.14,z),.08,.13,axis='z',n=12 if b.lod=='near' else 8)
         plate(b,'Screw_nut_housing',(0,2.38,.27),(.33,.24,.34))
         for x in [-.34,.34]: b.cyl('Ram_guide',(x,1.78,.27),.035,1.0,n=12 if b.lod=='near' else 8)
         # Low crank turns the sleeve through an enclosed vertical gearbox.
         b.beam('Press_drive_column',(.49,1.12,.60),(.49,2.4,.60),.07)
         plate(b,'Press_reduction_case',(.40,2.38,.4),(.55,.22,.34))
-        wheel(b,'Press_control',(.66,1.12,.60),.19)
+        wheel(b,'Press_control',(.60,1.12,.60),.19)
     assembly(b,'PressCarriage',carriage)
     def ram():
         plate(b,'Full_length_press_platen',(0,1.48,.27),(.75,.16,1.74))
@@ -154,27 +154,27 @@ def build(b):
             plate(b,'Ballast_retaining_strap',(x,.71,2.24),(.065,.055,.94))
             for z in [1.80,2.68]:
                 plate(b,'Ballast_tie_down',(x,.47,z),(.065,.51,.055))
-        b.beam('Crane_backstay',(2.48,1.92,1.55),(2.48,.29,2.64),.11)
+        b.beam('Crane_backstay',(2.48,2.27,1.55),(2.48,.29,2.64),.11)
         b.beam('Crane_chassis_tie',(2.48,.80,1.55),(1.75,.27,1.15),.12,blue)
         for x in [2.26,2.70]:
             for z in [1.33,1.77]: b.cyl('Crane_anchor_nut',(x,.345,z),.038,.07,n=6)
-    b.cyl('Crane_column',(2.48,1.61,1.55),.15,2.90,blue,n={'near':32,'medium':16,'far':10}[b.lod])
-    for y in [.3,2.87]: tube(b,'Column_bearing',[(2.48,y,1.55),(2.48,y+.10,1.55)],.20,.05)
+    b.cyl('Crane_column',(2.48,1.785,1.55),.15,3.25,blue,n={'near':32,'medium':16,'far':10}[b.lod])
+    for y in [.3,3.22]: tube(b,'Column_bearing',[(2.48,y,1.55),(2.48,y+.10,1.55)],.20,.05)
     for side in [-1,1]: b.beam('Column_gusset',(2.48+side*.25,.32,1.55),(2.48,1.04,1.55),.10)
     wheel(b,'Crane_slew_control',(2.72,1.1,1.55),.21)
-    b.beam('Crane_geared_drive',(2.59,1.10,1.55),(2.59,2.87,1.55),.045)
+    b.beam('Crane_geared_drive',(2.59,1.10,1.55),(2.59,3.22,1.55),.045)
     def jib():
-        plate(b,'Jib_I_beam',(.48,3.14,1.55),(4.02,.17,.17))
-        plate(b,'Jib_top_flange',(.48,3.24,1.55),(4.02,.04,.28))
-        plate(b,'Jib_lower_flange',(.48,3.04,1.55),(4.02,.04,.27))
-        b.beam('Jib_diagonal',(2.48,2.59,1.55),(.65,3.10,1.55),.08)
-        b.cyl('Jib_slew_bearing',(2.48,3.0,1.55),.24,.3,n={'near':24,'medium':12,'far':8}[b.lod])
+        plate(b,'Jib_I_beam',(.48,3.49,1.55),(4.02,.17,.17))
+        plate(b,'Jib_top_flange',(.48,3.59,1.55),(4.02,.04,.28))
+        plate(b,'Jib_lower_flange',(.48,3.39,1.55),(4.02,.04,.27))
+        b.beam('Jib_diagonal',(2.48,2.94,1.55),(.65,3.45,1.55),.08)
+        b.cyl('Jib_slew_bearing',(2.48,3.35,1.55),.24,.3,n={'near':24,'medium':12,'far':8}[b.lod])
     assembly(b,'CraneYaw',jib)
     # Nested group geometry uses origin-local coordinates; export binds hierarchy.
     def trolley():
-        plate(b,'Hoist_trolley',(0,3.02,0),(.27,.13,.37))
-        for z in [-.16,.16]: b.cyl('Hoist_wheel',(0,3.13,z),.075,.08,axis='z',n=12 if b.lod=='near' else 8)
-        b.cyl('Chain_block',(0,2.82,0),.15,.17,axis='z',n=16 if b.lod=='near' else 8)
+        plate(b,'Hoist_trolley',(0,3.37,0),(.27,.13,.37))
+        for z in [-.16,.16]: b.cyl('Hoist_wheel',(0,3.48,z),.075,.08,axis='z',n=12 if b.lod=='near' else 8)
+        b.cyl('Chain_block',(0,3.17,0),.15,.17,axis='z',n=16 if b.lod=='near' else 8)
     assembly(b,'CraneTrolley',trolley)
     def chain():
         # Long unbroken load chain; runtime stretches only this inexpensive group.
@@ -220,6 +220,8 @@ def build(b):
 report={}; runtime=[]; cols=[]
 for lod in ['near','medium','far']:
     random.seed(913); b=Build(lod); cols.append(b.col); build(b)
+    import casting_finishes
+    casting_finishes.apply(b,project,a.output)
     report[lod]={'triangles':0,'surfaces':0,'assemblies':{}}
     for group in ['Steel']+list(PIVOTS):
         originals=[o for o in b.col.objects if o.get('assembly','Steel')==group]

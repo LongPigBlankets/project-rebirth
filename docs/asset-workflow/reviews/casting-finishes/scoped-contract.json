@@ -1,0 +1,91 @@
+{
+  "asset": {
+    "id": "casting_mould",
+    "name": "Casting Mould",
+    "footprint": [
+      3,
+      3
+    ],
+    "worker_slots": 2,
+    "color": "786253",
+    "description": "Requires one worker; a second adds 25% speed. One connector must touch the Process Chamber and the other Cooling. Casts the incoming steel grade in one game-hour.",
+    "module": true,
+    "ports": [
+      {
+        "id": "molten",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "molten_steel",
+        "height": 0.8
+      },
+      {
+        "id": "casting",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "hot_cast_steel",
+        "height": 0.8
+      }
+    ],
+    "allowed_recipes": [
+      "cast_steel_g1",
+      "cast_steel_g2"
+    ],
+    "research": "steelmaking",
+    "storage_capacity": 12,
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48
+  },
+  "scope": "Approved finishes with corrected crane/frame clearance; preserve footprint, ports, recipe and group names",
+  "footprint_metres": [
+    6,
+    6
+  ],
+  "height_max": 4,
+  "source": "tools/blender/casting_builder.py",
+  "runtime": "scripts/casting_model.gd",
+  "finishes": {
+    "structure_moulds_chain": "ForgedIron",
+    "contact_rollers_rails_screw_rods": "WorkingSteel",
+    "foundation_and_ballast": "FineConcrete"
+  },
+  "retained": [
+    "early metallurgy paint",
+    "hot-face refractory",
+    "mould floor coating",
+    "hot-metal emission"
+  ],
+  "budgets": {
+    "triangles": [
+      16000,
+      8000,
+      4000
+    ],
+    "production_surfaces": 18,
+    "appearance_study_surfaces": 22
+  },
+  "animation": "Saved-progress-driven crane: park press, approach above rails, descend, grip, lift fully above rails, traverse and lower to rollers. Transfer gets 48% of the same recipe duration.",
+  "clearance_revision": {
+    "hoist_height_m": 3.39,
+    "raised_by_m": 0.35,
+    "loaded_transfer_height_m": 2.55,
+    "rail_z_m": [
+      -0.72,
+      1.2
+    ],
+    "drive_screw_z_m": -0.88,
+    "press_park_x_m": 2.2,
+    "grab_open_scale": 1.5
+  }
+}

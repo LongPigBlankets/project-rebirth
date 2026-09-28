@@ -28,6 +28,28 @@ class Contracts(unittest.TestCase):
         self.assertEqual(motion.sample(HOST,.5,'blocked'),motion.sample(HOST,.5))
         phases=motion.sweep_phases(HOST)
         self.assertIn(.5,phases); self.assertGreaterEqual(len(phases),73)
+    def test_payload_visibility_steps_without_scaling(self):
+        spec=copy.deepcopy(HOST)
+        spec['animation']['keys']=[{'phase':0,'groups':{'Rotor':{'visible':True}}},{'phase':.4,'groups':{'Rotor':{'visible':False}}},{'phase':.7,'groups':{'Rotor':{'visible':True}}}]
+        self.assertEqual(motion.problems(spec),[])
+        for phase,visible in [(.399,True),(.4,False),(.699,False),(.7,True),(.2,True)]:
+            self.assertEqual(motion.sample(spec,phase)['Rotor']['visible'],visible)
+            self.assertEqual(motion.sample(spec,phase)['Rotor']['scale'],[1,1,1])
+        spec['animation']['states']['disabled']={'Rotor':{'visible':False}}
+        self.assertFalse(motion.sample(spec,.2,'disabled')['Rotor']['visible'])
+        spec['animation']['keys'][0]['groups']['Rotor']['visible']=.5
+        self.assertIn('animation visible must be boolean',motion.problems(spec))
+    def test_casting_g3_handoff_keeps_full_size_and_reaches_output(self):
+        spec=json.loads((ROOT/'tools/candidates/casting_automated.json').read_text())['candidates'][0]
+        for phase in [i/1000 for i in range(1001)]:
+            self.assertEqual(motion.sample(spec,phase)['HotCasting']['scale'],[1,1,1])
+        for event in spec['animation']['output_handoff']['phases']:
+            before=motion.sample(spec,event-.00001)['HotCasting']
+            after=motion.sample(spec,event)['HotCasting']
+            self.assertTrue(before['visible']);self.assertFalse(after['visible'])
+            self.assertGreaterEqual(before['pos'][2]-.2+.215,2.99)
+            self.assertEqual(after['pos'],[0,.45,2.98])
+
     def test_animation_is_not_inferred_from_group_names(self):
         spec=copy.deepcopy(HOST);spec['motion']='articulated'
         self.assertIn('animation requires motion: animated',contract.contract_problems(spec))

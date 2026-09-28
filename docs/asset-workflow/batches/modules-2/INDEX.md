@@ -65,7 +65,7 @@
 | Cleanroom G4 · ISO class 1 and vibration isolation | cleanroom | 4 | 5 | manufacturing | 6×6 | 3 | 0 | 3 | 10 | [forming_b.md](briefs/forming_b.md) |
 | Ventilation G2 · Electric fan set | ventilation | 2 | 4 | metallurgy | 3×3 | 2 | 0 | 2 | 9 | [mechanical_power.md](briefs/mechanical_power.md) |
 | Ventilation G3 · Vacuum pump set | ventilation | 3 | 5 | metallurgy | 3×3 | 2 | 0 | 2 | 10 | [mechanical_power.md](briefs/mechanical_power.md) |
-| Cooling G2 · Chemical cooling store | cooling | 2 | 4 | metallurgy | 3×3 | 3 | 0 | 3 | 9 | [mechanical_power.md](briefs/mechanical_power.md) |
+| Cooling G2 · Controlled quench cell | cooling | 2 | 4 | metallurgy | 3×3 | 4 | 0 | 4 | 10 | [mechanical_power.md](briefs/mechanical_power.md) |
 | Casting Mould G2 · Precision casting mould | casting_mould | 2 | 4 | metallurgy | 3×3 | 2 | 0 | 2 | 9 | [mechanical_power.md](briefs/mechanical_power.md) |
 | Crusher G1 · Jaw crusher | crusher | 1 | 2 | metallurgy | 4×3 | 3 | 0 | 3 | 8 | [mechanical_power.md](briefs/mechanical_power.md) |
 | Crusher G2 · Fine grinder | crusher | 2 | 3 | metallurgy | 4×3 | 3 | 0 | 3 | 10 | [mechanical_power.md](briefs/mechanical_power.md) |
@@ -78,6 +78,7 @@
 | Gas Turbine G2 · Combined cycle | gas_turbine | 2 | 5 | power | 4×3 | 3 | 1 | 6 | 9 | [mechanical_power.md](briefs/mechanical_power.md) |
 | Generator G5 · Permanent magnet | generator | 5 | 5 | power | 3×3 | 1 | 0 | 1 | 8 | [mechanical_power.md](briefs/mechanical_power.md) |
 | Generator G6 · Magnetless wound rotor | generator | 6 | 5 | power | 3×3 | 1 | 0 | 1 | 9 | [mechanical_power.md](briefs/mechanical_power.md) |
+| Casting Mould G3 · Automated precision casting cell | casting_mould | 3 | 5 | metallurgy | 3×3 | 2 | 0 | 2 | 6 | [mechanical_power.md](briefs/mechanical_power.md) |
 | Column G1 · Two-slot chassis | column | 1 | 3 | chemistry | 3×3 | 2 | 2 | 7 | 9 | [process_column.md](briefs/process_column.md) |
 | Column G2 · Three-slot chassis | column | 2 | 4 | chemistry | 3×3 | 2 | 2 | 8 | 10 | [process_column.md](briefs/process_column.md) |
 | Column G3 · Four-slot chassis | column | 3 | 5 | chemistry | 3×3 | 2 | 2 | 9 | 11 | [process_column.md](briefs/process_column.md) |
@@ -117,7 +118,7 @@
 | Electrolyser G1 · Open cell bank | electrolyser | 1 | 3 | chemistry | 4×3 | 2 | 1 | 4 | 8 | [thermal_chemical.md](briefs/thermal_chemical.md) |
 | Electrolyser G2 · Membrane cell stack | electrolyser | 2 | 4 | chemistry | 4×3 | 2 | 1 | 4 | 9 | [thermal_chemical.md](briefs/thermal_chemical.md) |
 | Electrolyser G3 · Molten-salt smelting cell | electrolyser | 3 | 5 | chemistry | 4×3 | 4 | 0 | 4 | 9 | [thermal_chemical.md](briefs/thermal_chemical.md) |
-| Carbon Source G2 · Pure carbon source | carbon_feeder | 2 | 4 | metallurgy | 3×3 | 2 | 0 | 2 | 9 | [thermal_chemical.md](briefs/thermal_chemical.md) |
+| Carbon Source G2 · Pure carbon source | carbon_feeder | 2 | 4 | metallurgy | 3×3 | 4 | 0 | 4 | 9 | [thermal_chemical.md](briefs/thermal_chemical.md) |
 | Workshop G3 · Advanced workshop | workshop | 3 | 4 | manufacturing | 4×4 | 0 | 0 | 0 | 8 | [workshop_craft.md](briefs/workshop_craft.md) |
 | Forge Room G1 · Metallurgy room | workshop_room_forge | 1 | 3 | metallurgy | 2×2 | 0 | 0 | 0 | 5 | [workshop_craft.md](briefs/workshop_craft.md) |
 | Chemical Room G1 · Chemistry room | workshop_room_chemical | 1 | 3 | chemistry | 2×2 | 0 | 0 | 0 | 6 | [workshop_craft.md](briefs/workshop_craft.md) |

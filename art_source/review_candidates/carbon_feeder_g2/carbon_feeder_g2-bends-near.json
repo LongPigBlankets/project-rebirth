@@ -1,0 +1,187 @@
+[
+  {
+    "route": "Elevator_discharge",
+    "centre_radius": 0.41600000000000004,
+    "outer_radius": 0.16
+  },
+  {
+    "route": "Elevator_discharge",
+    "centre_radius": 0.24397609179399632,
+    "outer_radius": 0.16
+  },
+  {
+    "route": "Raw_feed",
+    "centre_radius": 0.1886627253443523,
+    "outer_radius": 0.135
+  },
+  {
+    "route": "Raw_feed",
+    "centre_radius": 0.35100000000000003,
+    "outer_radius": 0.135
+  },
+  {
+    "route": "Pulse_jet_1.01",
+    "centre_radius": 0.08330000345424773,
+    "outer_radius": 0.024
+  },
+  {
+    "route": "Pulse_jet_1.35",
+    "centre_radius": 0.08330000345424773,
+    "outer_radius": 0.024
+  },
+  {
+    "route": "Pulse_jet_1.69",
+    "centre_radius": 0.08330000345424773,
+    "outer_radius": 0.024
+  },
+  {
+    "route": "Fines_duct",
+    "centre_radius": 0.33319999234179015,
+    "outer_radius": 0.2
+  },
+  {
+    "route": "Fines_duct",
+    "centre_radius": 0.34299997791404113,
+    "outer_radius": 0.2
+  },
+  {
+    "route": "Fines_duct",
+    "centre_radius": 0.34299997791404113,
+    "outer_radius": 0.2
+  },
+  {
+    "route": "Sweep_recycle",
+    "centre_radius": 0.18619999222986078,
+    "outer_radius": 0.13
+  },
+  {
+    "route": "Sweep_recycle",
+    "centre_radius": 0.2939999443129791,
+    "outer_radius": 0.13
+  },
+  {
+    "route": "Sweep_recycle",
+    "centre_radius": 0.2939999443129791,
+    "outer_radius": 0.13
+  },
+  {
+    "route": "Sweep_recycle",
+    "centre_radius": 0.338,
+    "outer_radius": 0.13
+  },
+  {
+    "route": "Sweep_recycle",
+    "centre_radius": 0.16660000690849547,
+    "outer_radius": 0.13
+  },
+  {
+    "route": "Injection_line",
+    "centre_radius": 0.18,
+    "outer_radius": 0.055
+  },
+  {
+    "route": "Injection_line",
+    "centre_radius": 0.18,
+    "outer_radius": 0.055
+  },
+  {
+    "route": "Injection_line",
+    "centre_radius": 0.18,
+    "outer_radius": 0.055
+  },
+  {
+    "route": "Injection_line",
+    "centre_radius": 0.1420999753785863,
+    "outer_radius": 0.055
+  },
+  {
+    "route": "Receiver_vent",
+    "centre_radius": 0.18,
+    "outer_radius": 0.055
+  },
+  {
+    "route": "Receiver_vent",
+    "centre_radius": 0.18,
+    "outer_radius": 0.055
+  },
+  {
+    "route": "Receiver_vent",
+    "centre_radius": 0.18,
+    "outer_radius": 0.055
+  },
+  {
+    "route": "Receiver_vent",
+    "centre_radius": 0.18,
+    "outer_radius": 0.055
+  },
+  {
+    "route": "Nitrogen_supply",
+    "centre_radius": 0.18,
+    "outer_radius": 0.035
+  },
+  {
+    "route": "Blanket_header",
+    "centre_radius": 0.18,
+    "outer_radius": 0.03
+  },
+  {
+    "route": "Blanket_header",
+    "centre_radius": 0.18,
+    "outer_radius": 0.03
+  },
+  {
+    "route": "Blanket_header",
+    "centre_radius": 0.18,
+    "outer_radius": 0.03
+  },
+  {
+    "route": "Blanket_header",
+    "centre_radius": 0.18,
+    "outer_radius": 0.03
+  },
+  {
+    "route": "Blanket_header",
+    "centre_radius": 0.18,
+    "outer_radius": 0.03
+  },
+  {
+    "route": "Blanket_header",
+    "centre_radius": 0.11270000450862264,
+    "outer_radius": 0.03
+  },
+  {
+    "route": "Transmitter_gas",
+    "centre_radius": 0.18,
+    "outer_radius": 0.024
+  },
+  {
+    "route": "Transmitter_gas",
+    "centre_radius": 0.18,
+    "outer_radius": 0.024
+  },
+  {
+    "route": "Transmitter_gas",
+    "centre_radius": 0.18,
+    "outer_radius": 0.024
+  },
+  {
+    "route": "Transmitter_gas",
+    "centre_radius": 0.18,
+    "outer_radius": 0.024
+  },
+  {
+    "route": "Silo_blanket",
+    "centre_radius": 0.18,
+    "outer_radius": 0.025
+  },
+  {
+    "route": "Silo_blanket",
+    "centre_radius": 0.18,
+    "outer_radius": 0.025
+  },
+  {
+    "route": "Power_conduit",
+    "centre_radius": 0.1338370392245735,
+    "outer_radius": 0.03
+  }
+]

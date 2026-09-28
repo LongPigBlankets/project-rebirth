@@ -1,0 +1,65 @@
+{
+  "building": {
+    "id": "cooling",
+    "name": "Cooling",
+    "footprint": [
+      3,
+      3
+    ],
+    "worker_slots": 2,
+    "color": "786253",
+    "description": "Must touch Casting Mould. Spray cooling requires Water from Storage for each batch; missing Water pauses production. A nominal one-hour cycle releases grade-preserving Steel at the out-port for settlers to haul to Storage.",
+    "module": true,
+    "ports": [
+      {
+        "id": "casting",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "hot_cast_steel",
+        "height": 0.8
+      },
+      {
+        "id": "steel",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      }
+    ],
+    "allowed_recipes": [
+      "cool_steel_g1",
+      "cool_steel_g2"
+    ],
+    "research": "steelmaking",
+    "storage_capacity": 12,
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48
+  },
+  "visual_asset": "cooling_spray",
+  "grade": 1,
+  "finish_tech_level": 2,
+  "source_builder": "tools/blender/cooling_builder.py",
+  "finish_policy": "tools/blender/cooling_finishes.py",
+  "preserve": [
+    "geometry",
+    "ports",
+    "seven moving groups",
+    "spray",
+    "hot-metal material",
+    "recipes"
+  ],
+  "production_surface_cap": 11,
+  "appearance_surface_cap": 13
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": 43011,
+  "runtime_poses": 1803,
+  "lods": 3,
+  "intersection_samples": 0,
+  "first_intersections": [],
+  "minimum_sampled_chain_vertex_gap_m": 0.36952149868011475,
+  "glb_sha256": "751a1a1949939b3d06ff54df5430d7283feca7ba295e57e3d24741a73c9e0457",
+  "scope": "Actual exported mesh triangles at 601 progress samples per slot, all 3 slots and LODs. Chain versus fixed machinery/press; grab and billet versus elevated machinery/press. Excludes intended low mould/roller contact; no continuous swept-volume claim."
+}

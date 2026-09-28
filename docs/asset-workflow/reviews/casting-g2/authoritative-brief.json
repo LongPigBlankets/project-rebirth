@@ -1,0 +1,276 @@
+{
+  "id": "casting_mould_g2",
+  "name": "Casting Mould G2 \u00b7 Precision casting mould",
+  "family": "mechanical_power",
+  "ladder": "casting_mould",
+  "grade": 2,
+  "tech_level": 4,
+  "industry": "metallurgy",
+  "kind": "module",
+  "role": "Receives molten metal at the north 0.8m inlet and forms near-net annular castings in shallow refractory inserts on an indexed carousel; guided extraction delivers them to the south 0.8m outlet for cooling. This visual candidate preserves the existing steel transport contract; new precision recipes are deferred.",
+  "real_world": "Indexed precision mould handling inspired by industrial gravity casting carousels. Steel-compatible refractory inserts in reusable steel carriers replace bare aluminium-style permanent dies; no investment shell production line is implied.",
+  "efficiency_story": "Repeatable mould positioning, filtered pouring and powered extraction reduce handling and machining allowance. Six stations provide dwell between pouring and extraction. Reusable metal carriers hold replaceable refractory inserts; neither infinite insert life nor faster steel solidification is assumed. Recipe yields, cooling time and consumable accounting require later gameplay design.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 5.8,
+  "ports": [
+    {
+      "id": "molten",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "molten_steel",
+      "height": 0.8,
+      "carries": [
+        "molten_steel",
+        "molten_hematite"
+      ]
+    },
+    {
+      "id": "casting",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "hot_cast_steel",
+      "height": 0.8,
+      "carries": [
+        "hot_cast_steel"
+      ]
+    }
+  ],
+  "hero": "Six shallow split precision mould carriers on a 3.1m indexing carousel, with visible refractory cavity inserts and hydraulic clamps. The low deck preserves the 0.8m gravity-fed inlet.",
+  "tall_element": "The fume stack: the hood's 0.45 m duct rising on the north-east from the hood crown at 3.6 m to a cowl at 5.8 m, its painted collar the module's far-zoom cue.",
+  "components": [
+    {
+      "name": "Plinth and spill pit",
+      "function": "a hard, drained floor under a machine that will one day spill metal",
+      "form": "5.65x5.65m common concrete raft, 0.14m thick, with dry refractory spill collection below the launder. No wet drain under molten metal.",
+      "materials": [
+        "concrete",
+        "refractory"
+      ],
+      "place": "whole footprint less a 0.2 m margin; pit under the north-centre, between the tundish stool and the carousel rim"
+    },
+    {
+      "name": "Pouring launder and tundish",
+      "function": "receives the molten stream from the north port, holds a head of metal, skims it and meters it through a filter into the die \u2014 and does all of it downhill, because 0.8 m is the whole head the port gives",
+      "form": "Gravity-only launder from the north port at 0.80m to a shallow refractory tundish; receiving bath at 0.713m, short open filtered spout at 0.62m above a 0.545m die lip. Ground-access stopper post at 1.28m. No uphill or unsupported molten route.",
+      "materials": [
+        "refractory",
+        "iron",
+        "ember"
+      ],
+      "place": "north-centre; launder from tile [1,0] falling south to the tundish, tundish and stool 0.0-0.66 m, stopper gear post to 1.35 m",
+      "connects_to": [
+        "molten",
+        "Die carousel"
+      ]
+    },
+    {
+      "name": "Die carousel",
+      "function": "Six precision insert carriers index between pouring, cooling dwell, opening, extraction and service.",
+      "form": "3.1m indexing deck at 0.20m; six low split carriers with replaceable refractory cavity inserts from 0.285 to 0.545m, paired sliding guides and hydraulic clamps. Each outside half opens radially 0.22m at extraction. Shallow inserts replace the tall tilting bare dies to preserve the low-head steel contract.",
+      "materials": [
+        "iron"
+      ],
+      "place": "Centre shifted 0.15m north; deck centre 0.20m, insert tops 0.545m, clamp tooling below 0.58m.",
+      "connects_to": [
+        "Pouring launder and tundish",
+        "Die service station",
+        "Extraction arm and degating station"
+      ]
+    },
+    {
+      "name": "Die service station",
+      "function": "Visible provision for insert dressing and dry-air service; no water spray or separate preheat operation is simulated.",
+      "form": "Shelf-supported 0.5m dressing reservoir, short parked articulated service arm and dry-air header with light-blue identification bands.",
+      "materials": [
+        "iron",
+        "stainless",
+        "AirBand",
+        "refractory",
+        "ember"
+      ],
+      "place": "East of the carousel, reservoir centred 1.20m high and arm at 1.13m; header at 0.95m.",
+      "connects_to": [
+        "Die carousel"
+      ]
+    },
+    {
+      "name": "Extraction arm and degating station",
+      "function": "lifts the solidified casting out of the opened die and breaks the gate off it",
+      "form": "Cantilever-supported twin rails carry a hydraulic lift and internal expanding gripper for an annular casting. Separate slide and lift groups approach above the front die, descend, pick vertically, transfer and set down on the 0.8m roller deck. Adjacent trim press and scrap bin are visible tooling only.",
+      "materials": [
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "South-east column and rail bed; front pickup centred z=0.85m, output set-down z=2.2m, trim table at 0.8m.",
+      "connects_to": [
+        "Die carousel",
+        "Cooling conveyor"
+      ]
+    },
+    {
+      "name": "Cooling conveyor",
+      "function": "carries the hot casting to the south port at the class height",
+      "form": "Seven steel rollers with upper tangent at 0.8m, supported by paired stringers and legs, continuing to the standard south fitting.",
+      "materials": [
+        "iron"
+      ],
+      "place": "from the degating station south to the middle of the south edge, deck at 0.8 m",
+      "connects_to": [
+        "Extraction arm and degating station",
+        "casting"
+      ]
+    },
+    {
+      "name": "Fume hood and stack",
+      "function": "takes the pour smoke and spray mist up and out so it does not hang over the carousel; with the machine dropped to the ground this is also the module's only high surface, so it carries the paint",
+      "form": "Open-bottom formed sheet canopy with short skirt, folded edges, stiffened panels, inspection cover and a real open rectangular-to-round take-off. Hollow circular elbows and bolted flanges lead to an inline axial extraction fan with supported casing and an open discharge below 5.8m. Fan rotor is static visual geometry; no airflow or filtration simulation.",
+      "materials": [
+        "iron",
+        "blue"
+      ],
+      "place": "over the north half of the carousel; duct over tile [2,0] rising 3.6-5.8 m"
+    },
+    {
+      "name": "Control panel and stack light",
+      "function": "the index timer, the die temperatures and the pour signal",
+      "form": "a grey panel 0.9 x 0.5 x 1.9 m with dial controllers, a hand/auto index selector and a gland plate, black cables in a floor trunk to the index drive and the hydraulic set, and a three-lamp stack light on a 0.7 m post on its top",
+      "materials": [
+        "cabinet_grey",
+        "cable_black",
+        "beacon_green",
+        "beacon_amber",
+        "beacon_red"
+      ],
+      "place": "south-west corner, facing south-west"
+    },
+    {
+      "name": "Guard fence and ladder",
+      "function": "keeps a walker out of the swing of the carousel and gives access to the hood damper and gutter, which are now the only things above head height",
+      "form": "West splash guard and trim guard, plus a freestanding rear-east service landing at 3.55m outside the canopy envelope; ladder access to damper and fan service area.",
+      "materials": [
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "West of carousel; landing north-east beside stack."
+    }
+  ],
+  "circuits": [
+    "North molten port 0.8m -> descending refractory launder -> shallow filtered tundish bath 0.713m -> stopper/spout mouth 0.62m -> precision cavity lip 0.545m.",
+    "Index carousel -> closed-mould dwell -> front split die opens -> guided extractor lifts vertically -> lowers the hot shaped casting onto the south rollers at 0.8m -> Cooling. Adjacent trim press is visible tooling; its separate operation is not animated yet.",
+    "Die service provisions remain visible; no wet spray, preheat flame, fumes or solidification effects are simulated in this candidate."
+  ],
+  "paint": {
+    "painted": "the sloping top face of the fume hood at 3.2-3.6 m and the 0.8 m collar of its duct above it \u2014 the module's highest large surface and, with the machine dropped to the ground, the only one either camera reads at distance",
+    "plain": "Standard concrete raft, refractory flow surfaces and inserts, satin steel carriers, dark alloy structure, polished rods, working steel rollers and grey controls."
+  },
+  "accents": [
+    "safety_yellow: the hazard-striped guard panel at the degating press and the post-and-mesh fence with its interlocked gate on the west and north, all more than 1 m from either port",
+    "cable_black: the floor trunk from the control panel to the index drive under the deck and to the hydraulic set",
+    "beacon_green / beacon_amber / beacon_red: the three-lamp stack light on the control panel",
+    "ember: hot metal in the receiving bath and illustrative extracted casting; no preheat flame."
+  ],
+  "moving_groups": [
+    {
+      "name": "CarouselDeck",
+      "pivot": "See scoped candidate geometry pivots",
+      "motion": "Recipe-progress-driven indexed pose; stopped progress holds all mechanisms."
+    },
+    {
+      "name": "DieJaw0",
+      "pivot": "See scoped candidate geometry pivots",
+      "motion": "Recipe-progress-driven indexed pose; stopped progress holds all mechanisms."
+    },
+    {
+      "name": "DieJaw1",
+      "pivot": "See scoped candidate geometry pivots",
+      "motion": "Recipe-progress-driven indexed pose; stopped progress holds all mechanisms."
+    },
+    {
+      "name": "DieJaw2",
+      "pivot": "See scoped candidate geometry pivots",
+      "motion": "Recipe-progress-driven indexed pose; stopped progress holds all mechanisms."
+    },
+    {
+      "name": "DieJaw3",
+      "pivot": "See scoped candidate geometry pivots",
+      "motion": "Recipe-progress-driven indexed pose; stopped progress holds all mechanisms."
+    },
+    {
+      "name": "DieJaw4",
+      "pivot": "See scoped candidate geometry pivots",
+      "motion": "Recipe-progress-driven indexed pose; stopped progress holds all mechanisms."
+    },
+    {
+      "name": "DieJaw5",
+      "pivot": "See scoped candidate geometry pivots",
+      "motion": "Recipe-progress-driven indexed pose; stopped progress holds all mechanisms."
+    },
+    {
+      "name": "ExtractionLift",
+      "pivot": "See scoped candidate geometry pivots",
+      "motion": "Recipe-progress-driven indexed pose; stopped progress holds all mechanisms."
+    },
+    {
+      "name": "HotCasting",
+      "pivot": "See scoped candidate geometry pivots",
+      "motion": "Recipe-progress-driven indexed pose; stopped progress holds all mechanisms."
+    },
+    {
+      "name": "StopperRod",
+      "pivot": "See scoped candidate geometry pivots",
+      "motion": "Recipe-progress-driven indexed pose; stopped progress holds all mechanisms."
+    },
+    {
+      "name": "SprayBar",
+      "pivot": "See scoped candidate geometry pivots",
+      "motion": "Recipe-progress-driven indexed pose; stopped progress holds all mechanisms."
+    },
+    {
+      "name": "ExtractionShuttle",
+      "pivot": "Guided overhead extraction slide",
+      "motion": "Travels between front mould and outlet while its nested lift moves vertically."
+    }
+  ],
+  "state_cues": {
+    "idle": "Recipe-progress pose held; no free-running machinery.",
+    "running": "Each mould opens in turn for guided lift, transfer and set-down; jaws close and extractor retracts before the next 60-degree index.",
+    "blocked": "Current recipe-progress pose held. No independent warning-light or molten-stream animation is claimed."
+  },
+  "differs_from_previous": [
+    "Three open ingot moulds with manual crane become six indexed precision mould carriers with guided powered extraction.",
+    "TL4 clean metallurgy-blue fabricated enclosures, satin steel carriers, machined rods and refractory inserts replace dark early machinery.",
+    "Own fume hood and stack rise to 5.75m; 6x6m footprint and both 0.8m docks remain fixed."
+  ],
+  "capital_components": [
+    "moving_parts",
+    "frame",
+    "hydraulic_equipment",
+    "motor",
+    "piping",
+    "brick",
+    "electrical_components"
+  ],
+  "slot_form": "",
+  "open_questions": [
+    "The visual candidate does not implement new precision-casting recipes, consumable insert accounting, or utility demand. Those require gameplay integration.",
+    "The trim press and die-service spray/preheat effects remain separate from the validated indexing/extraction sequence."
+  ],
+  "engineering_revision": {
+    "date": "2026-09-28",
+    "reason": "Preserve gravity-fed 0.8m inlet and steel compatibility. Replace tall bare permanent dies with shallow refractory precision inserts in reusable split carriers. Powered guided extractor replaces hand crane. Six-station carousel retained.",
+    "authoritative_scoped_geometry": "tools/candidates/casting_precision.json",
+    "retained_contract": "6x6m, north molten and south hot casting docks at 0.8m; no additional external utilities or recipe changes in visual candidate.",
+    "hood_revision": "Owner-approved 2026-09-28: fabricated canopy, hollow take-off, flanged circular elbows, supported inline extraction fan and accessible service landing; unchanged docks/site/headroom."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "checks": 21,
+  "failures": [],
+  "scope": "All LODs: centreline rays above the descending launder floor through the tundish inlet and both metered branches. Valves and illustrative liquid surfaces excluded. Does not simulate fluid flow."
+}

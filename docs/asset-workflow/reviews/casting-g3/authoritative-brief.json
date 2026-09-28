@@ -1,0 +1,202 @@
+{
+  "id": "casting_mould_g3",
+  "name": "Casting Mould G3 \u00b7 Automated precision casting cell",
+  "family": "mechanical_power",
+  "ladder": "casting_mould",
+  "grade": 3,
+  "tech_level": 5,
+  "industry": "metallurgy",
+  "kind": "module",
+  "role": "Twin independently controlled precision casting cassettes share the existing low molten inlet; overhead Cartesian handling delivers hot castings through an inspection station to the original south outlet.",
+  "real_world": "Automated foundry handling and controlled pouring inspired by industrial robotic casting cells. Steel-compatible refractory inserts retained; this is not a vacuum furnace or a bare permanent-die aluminium machine.",
+  "efficiency_story": "Independent dosing/clamping, repeatable extraction, inspection and traceability improve process control and reduce handling variability. No higher throughput, faster steel solidification or recipe yield is asserted by the visual asset.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 5.8,
+  "ports": [
+    {
+      "id": "molten",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "molten_steel",
+      "height": 0.8,
+      "carries": [
+        "molten_steel",
+        "molten_hematite"
+      ]
+    },
+    {
+      "id": "casting",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "hot_cast_steel",
+      "height": 0.8,
+      "carries": [
+        "hot_cast_steel"
+      ]
+    }
+  ],
+  "hero": "Twin independent casting stations and a full overhead Cartesian gantry replace the carousel and cantilever extractor.",
+  "tall_element": "The fume stack: the hood's 0.45 m duct rising on the north-east from the hood crown at 3.6 m to a cowl at 5.8 m, its painted collar the module's far-zoom cue.",
+  "components": [
+    {
+      "name": "Twin precision casting stations",
+      "function": "Hold refractory precision inserts for repeatable casting.",
+      "form": "Two low circular split insert cassettes at x +/-0.85m, z -0.2m; shallow cavities remain below the molten head, with outward-opening clamp jaws.",
+      "materials": [
+        "stainless",
+        "refractory",
+        "iron"
+      ],
+      "place": "Centre, below 0.8m inlet head."
+    },
+    {
+      "name": "Cartesian extraction portal",
+      "function": "Pick vertically, translate above the tooling and place at the output.",
+      "form": "Twin longitudinal rails on four posts, transverse moving bridge, cross-carriage and telescoping gripper lift.",
+      "materials": [
+        "stainless",
+        "blue",
+        "iron"
+      ],
+      "place": "Above the stations and south rollers; no suspended unsupported tooling."
+    },
+    {
+      "name": "Dosing tundish and split launders",
+      "function": "Feed either mould downhill.",
+      "form": "Refractory north launder, low tundish and two downhill branches ending above the station cavities; independent stopper rods.",
+      "materials": [
+        "refractory",
+        "iron",
+        "ember"
+      ],
+      "place": "North inlet 0.8m to insert lip 0.58m."
+    },
+    {
+      "name": "Inspection and control",
+      "function": "Show automated process monitoring and cast-part inspection.",
+      "form": "Output inspection arch, protected sensors and HMI console with restrained teal status indicators.",
+      "materials": [
+        "cabinet_grey",
+        "led_teal",
+        "iron"
+      ],
+      "place": "South outlet and west service side."
+    },
+    {
+      "name": "Fume hood and stack",
+      "function": "takes the pour smoke and spray mist up and out so it does not hang over the carousel; with the machine dropped to the ground this is also the module's only high surface, so it carries the paint",
+      "form": "Open-bottom formed sheet canopy with short skirt, folded edges, stiffened panels, inspection cover and a real open rectangular-to-round take-off. Hollow circular elbows and bolted flanges lead to an inline axial extraction fan with supported casing and an open discharge below 5.8m. Fan rotor is static visual geometry; no airflow or filtration simulation.",
+      "materials": [
+        "iron",
+        "blue"
+      ],
+      "place": "over the north half of the carousel; duct over tile [2,0] rising 3.6-5.8 m"
+    },
+    {
+      "name": "Guard fence and ladder",
+      "function": "keeps a walker out of the swing of the carousel and gives access to the hood damper and gutter, which are now the only things above head height",
+      "form": "West splash guard and trim guard, plus a freestanding rear-east service landing at 3.55m outside the canopy envelope; ladder access to damper and fan service area.",
+      "materials": [
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "West of carousel; landing north-east beside stack."
+    }
+  ],
+  "circuits": [
+    "North 0.8m molten inlet -> low tundish -> independently metered descending branches -> left/right refractory moulds.",
+    "Open selected jaw -> vertical grip/lift -> overhead X/Z transfer -> lower to 0.8m rollers -> inspection arch -> existing south casting outlet.",
+    "Fabricated canopy -> hollow duct -> inline extraction fan -> open discharge; filtration and airflow remain outside this visual candidate."
+  ],
+  "paint": {
+    "painted": "Clean blue canopy panels, portal frame and selected lower service panels; natural steel on working surfaces.",
+    "plain": "FineConcrete base, refractory launders/inserts, grey side cabinets, satin and polished tooling, dark structural fittings."
+  },
+  "accents": [
+    "led_teal: HMI bars, carriage and cell status lights, inspection arch indicators.",
+    "safety_yellow: splash guards, damper lever and service-platform handrails, clear of both docks.",
+    "cable_black: control conduits and linear-drive elements.",
+    "ember: receiving bath and illustrative hot casting."
+  ],
+  "moving_groups": [
+    {
+      "name": "GantryBridge",
+      "pivot": "See scoped candidate geometry",
+      "motion": "Recipe-progress controlled; stopped progress holds the current pose."
+    },
+    {
+      "name": "GantryCarriage",
+      "pivot": "See scoped candidate geometry",
+      "motion": "Recipe-progress controlled; stopped progress holds the current pose."
+    },
+    {
+      "name": "ExtractionLift",
+      "pivot": "See scoped candidate geometry",
+      "motion": "Recipe-progress controlled; stopped progress holds the current pose."
+    },
+    {
+      "name": "HotCasting",
+      "pivot": "See scoped candidate geometry",
+      "motion": "Recipe-progress controlled; stopped progress holds the current pose."
+    },
+    {
+      "name": "MouldLeftJaw",
+      "pivot": "See scoped candidate geometry",
+      "motion": "Recipe-progress controlled; stopped progress holds the current pose."
+    },
+    {
+      "name": "MouldRightJaw",
+      "pivot": "See scoped candidate geometry",
+      "motion": "Recipe-progress controlled; stopped progress holds the current pose."
+    },
+    {
+      "name": "StopperLeft",
+      "pivot": "See scoped candidate geometry",
+      "motion": "Recipe-progress controlled; stopped progress holds the current pose."
+    },
+    {
+      "name": "StopperRight",
+      "pivot": "See scoped candidate geometry",
+      "motion": "Recipe-progress controlled; stopped progress holds the current pose."
+    }
+  ],
+  "state_cues": {
+    "idle": "Current pose held; no free-running mechanism.",
+    "running": "Left/right jaw release, vertical pickup, X/Z gantry transfer, roller set-down and inspection handoff alternate.",
+    "blocked": "All recipe-progress poses hold; no independent flashing-light or fan simulation."
+  },
+  "differs_from_previous": [
+    "Carousel replaced by twin stationary precision cassettes with independent outward-opening clamps.",
+    "Full two-axis portal robot and telescoping lift replace the single cantilever extractor.",
+    "Integrated side service cabinets, electronic controls and an optical inspection arch distinguish TL5."
+  ],
+  "capital_components": [
+    "moving_parts",
+    "frame",
+    "hydraulic_equipment",
+    "motor",
+    "piping",
+    "brick",
+    "electrical_components"
+  ],
+  "slot_form": "",
+  "open_questions": [
+    "Visual candidate only: casting recipes, dwell times, yield, utility demand and inspection logic still require gameplay integration."
+  ],
+  "engineering_revision": {
+    "date": "2026-09-28",
+    "reason": "Owner explicitly requested a new G3 at TL5. Same footprint, docks and 5.8m headroom; new twin-station Cartesian cell.",
+    "authoritative_scoped_geometry": "tools/candidates/casting_automated.json"
+  }
+}

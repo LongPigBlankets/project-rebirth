@@ -1,0 +1,23 @@
+{
+  "change": "Cache imported mesh bounds results by mesh identity and exact composed Transform3D within a single contract check. Mesh vertices and below-ground rules are immutable during pose sampling.",
+  "unchanged": "Every state, phase and mesh assertion; exact vertex checks for each distinct transform; all thresholds and allowance rectangles.",
+  "baseline_asset": "v4",
+  "positive_log": "/tmp/cooling-g2-cached-validation.log",
+  "positive_checks": 67864,
+  "positive_failures": 0,
+  "negative_case": "Set basket x=10 metres at phase 0.08 in a temporary spec; must reject motion bounds.",
+  "negative_log": "/tmp/cooling-g2-negative-validation.log",
+  "original_checks": 67864,
+  "original_failures": 0,
+  "negative_failures": 3210,
+  "negative_exit": 1,
+  "evidence": {
+    "original": "1919354f568e3c5aa140804d18edd77e7f776f593a43822e405c24c70155def7",
+    "cached": "1919354f568e3c5aa140804d18edd77e7f776f593a43822e405c24c70155def7",
+    "negative": "7009d526606a3245b1f0a9a5eb349e66428dd7d3f8a3720f4e1e34347312192e"
+  },
+  "final_v5": {
+    "summary": "CANDIDATE_ASSET_TEST: 67864 checks, 0 failures",
+    "passed": true
+  }
+}

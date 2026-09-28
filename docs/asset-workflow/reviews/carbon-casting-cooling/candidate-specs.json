@@ -1,0 +1,8063 @@
+[
+  {
+    "id": "carbon_feeder_g2",
+    "name": "Pure Carbon Source",
+    "ladder": "carbon_feeder",
+    "grade": 2,
+    "tech_level": 4,
+    "industry": "metallurgy",
+    "kind": "module",
+    "footprint": [
+      3,
+      3
+    ],
+    "height_max": 8.2,
+    "ports": [
+      {
+        "id": "supply",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "bulk",
+        "height": 0.8,
+        "carries": [
+          "coke",
+          "charcoal",
+          "coal",
+          "carbon"
+        ]
+      },
+      {
+        "id": "carbon",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "carbon",
+        "height": 1.2,
+        "carries": [
+          "carbon"
+        ]
+      },
+      {
+        "id": "electricity_in",
+        "offset": [
+          0,
+          2
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "electricity",
+        "height": 1.05,
+        "carries": []
+      },
+      {
+        "id": "nitrogen_in",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "nitrogen"
+        ]
+      }
+    ],
+    "moving_groups": [],
+    "motion": "static",
+    "enclosable": false,
+    "budget": {
+      "near": 44000,
+      "medium": 24000,
+      "far": 11000,
+      "surfaces": 14
+    },
+    "runtime_budget": {
+      "visible_draw_call_delta": 70
+    },
+    "tall_elements": [
+      {
+        "name": "Independent filter tower",
+        "x": 1.35,
+        "z": 0.7,
+        "radius": 1.0,
+        "height": 8.15
+      }
+    ],
+    "source_brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+    "hero": {
+      "objects": [
+        "Mill_body",
+        "Classifier"
+      ],
+      "growth_axis": "y"
+    },
+    "notes": "Appearance candidate. Enclosed mechanisms are static external geometry, not validated animation. Material docks unchanged; electricity, nitrogen and 8.2 m headroom are explicit upgrade requirements. Qualified carbon feed, not chemical purification.",
+    "family": "carbon_sources",
+    "factory": "power",
+    "static_group": "Static",
+    "style_enforcement": "strict",
+    "legibility_enforcement": "report",
+    "acceptance": {
+      "triangle_multiplier": 1.0,
+      "exclude_port_band_surface": false,
+      "legibility": "report",
+      "reason": "Geometry, surfaces and route contacts strict; measured legibility with owner visual review."
+    },
+    "glb": "res://test-results/pr-approved-assets/carbon_feeder_g2.glb",
+    "metrics": "res://test-results/pr-approved-assets/carbon_feeder_g2_metrics.json"
+  },
+  {
+    "id": "casting_mould_g2",
+    "name": "Precision Casting Mould",
+    "ladder": "casting_mould",
+    "grade": 2,
+    "tech_level": 4,
+    "industry": "metallurgy",
+    "kind": "module",
+    "footprint": [
+      3,
+      3
+    ],
+    "height_max": 5.8,
+    "ports": [
+      {
+        "id": "molten",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "molten_steel",
+        "height": 0.8,
+        "carries": [
+          "molten_steel",
+          "molten_hematite"
+        ]
+      },
+      {
+        "id": "casting",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "hot_cast_steel",
+        "height": 0.8,
+        "carries": [
+          "hot_cast_steel"
+        ]
+      }
+    ],
+    "moving_groups": [
+      "CarouselDeck",
+      "DieJaw0",
+      "DieJaw1",
+      "DieJaw2",
+      "DieJaw3",
+      "DieJaw4",
+      "DieJaw5",
+      "ExtractionLift",
+      "HotCasting",
+      "StopperRod",
+      "SprayBar",
+      "ExtractionShuttle"
+    ],
+    "motion": "animated",
+    "enclosable": false,
+    "budget": {
+      "near": 38000,
+      "medium": 22000,
+      "far": 11000,
+      "surfaces": 44
+    },
+    "tall_elements": [
+      {
+        "name": "Fume stack",
+        "x": 2.35,
+        "z": -2.1,
+        "radius": 0.3,
+        "height": 5.72
+      }
+    ],
+    "hero": {
+      "objects": [
+        "Carousel",
+        "Die_",
+        "Mould_"
+      ],
+      "reason": "Six indexed precision mould carriers replace the three open ingot moulds."
+    },
+    "animation": {
+      "driver": "recipe_progress",
+      "keys": [
+        {
+          "phase": 0.0,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.013333333333333334,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.02666666666666667,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.7,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.22
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.043333333333333335,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.22
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.06333333333333334,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.22
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.08333333333333333,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.27,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.22
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.10666666666666667,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.22
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.12333333333333334,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                4.884981308350689e-17
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.13999999999999999,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.16666666666666666,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                60,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.18000000000000002,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                60,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.19333333333333333,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                60,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.7,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.1905255888325765,
+                0,
+                0.11000000000000003
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.21,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                60,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.1905255888325765,
+                0,
+                0.11000000000000003
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.22999999999999998,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                60,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.1905255888325765,
+                0,
+                0.11000000000000003
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.25,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                60,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.27,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.1905255888325765,
+                0,
+                0.11000000000000003
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.2733333333333334,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                60,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.1905255888325765,
+                0,
+                0.11000000000000003
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.29,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                60,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -4.2305179100438407e-17,
+                0,
+                2.442490654175345e-17
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.30666666666666664,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                60,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.3333333333333333,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                120,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.3466666666666667,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                120,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.36000000000000004,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                120,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.7,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.19052558883257645,
+                0,
+                -0.1100000000000001
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.37666666666666665,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                120,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.19052558883257645,
+                0,
+                -0.1100000000000001
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.39666666666666667,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                120,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.19052558883257645,
+                0,
+                -0.1100000000000001
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.4166666666666667,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                120,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.27,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.19052558883257645,
+                0,
+                -0.1100000000000001
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.44,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                120,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.19052558883257645,
+                0,
+                -0.1100000000000001
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.4566666666666667,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                120,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -4.2305179100438394e-17,
+                0,
+                -2.4424906541753466e-17
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.47333333333333333,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                120,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.5,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                180,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.5133333333333333,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                180,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.5266666666666667,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                180,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.7,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                2.694222958124177e-17,
+                0,
+                -0.22
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.5433333333333333,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                180,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                2.694222958124177e-17,
+                0,
+                -0.22
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.5633333333333334,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                180,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                2.694222958124177e-17,
+                0,
+                -0.22
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.5833333333333334,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                180,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.27,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                2.694222958124177e-17,
+                0,
+                -0.22
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.6066666666666667,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                180,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                2.694222958124177e-17,
+                0,
+                -0.22
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.6233333333333334,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                180,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                5.9823767231663204e-33,
+                0,
+                -4.884981308350689e-17
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.64,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                180,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.6666666666666666,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                240,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.68,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                240,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.6933333333333334,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                240,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.7,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.1905255888325765,
+                0,
+                -0.10999999999999996
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.71,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                240,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.1905255888325765,
+                0,
+                -0.10999999999999996
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.73,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                240,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.1905255888325765,
+                0,
+                -0.10999999999999996
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.75,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                240,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.27,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.1905255888325765,
+                0,
+                -0.10999999999999996
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.7733333333333333,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                240,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.1905255888325765,
+                0,
+                -0.10999999999999996
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.79,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                240,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                4.2305179100438407e-17,
+                0,
+                -2.4424906541753435e-17
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.8066666666666666,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                240,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.8333333333333334,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                300,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.8466666666666667,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                300,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.86,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                300,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.7,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.1905255888325765,
+                0,
+                0.11000000000000003
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.8766666666666666,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                300,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.1905255888325765,
+                0,
+                0.11000000000000003
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                -1.35
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.8966666666666666,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                300,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0.04,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.1905255888325765,
+                0,
+                0.11000000000000003
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.9166666666666666,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                300,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.27,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.1905255888325765,
+                0,
+                0.11000000000000003
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.94,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                300,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0.0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.1905255888325765,
+                0,
+                0.11000000000000003
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.9566666666666667,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                300,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                4.2305179100438407e-17,
+                0,
+                2.442490654175345e-17
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.9733333333333333,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                300,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.42999999999999994,
+                1.35
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 1.0,
+          "groups": {
+            "CarouselDeck": {
+              "rot_deg": [
+                0,
+                360.0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRod": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SprayBar": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "DieJaw0": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw1": {
+              "pos": [
+                0.0,
+                0,
+                0.0
+              ]
+            },
+            "DieJaw2": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw3": {
+              "pos": [
+                0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw4": {
+              "pos": [
+                -0.0,
+                0,
+                -0.0
+              ]
+            },
+            "DieJaw5": {
+              "pos": [
+                -0.0,
+                0,
+                0.0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                0.001,
+                0.001,
+                0.001
+              ]
+            },
+            "ExtractionShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ],
+      "states": {
+        "idle": {},
+        "blocked": {},
+        "disabled": {}
+      },
+      "clearance_waiver": "Mould halves mate, clamp guides slide, and the billet/tongs intentionally contact. Separate scoped geometry/phase review required; generic moving-group AABB overlap is not an engineering collision proof."
+    },
+    "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+    "notes": "Scoped engineering correction: shallow refractory precision inserts in reusable split carriers permit a continuously downhill 0.8m inlet. No bare permanent metal dies claimed for steel. Carousel/extractor animated from recipe progress for review; no recipe or inventory integration.",
+    "slot_form": "",
+    "family": "casting_precision",
+    "factory": "power",
+    "static_group": "Static",
+    "style_enforcement": "strict",
+    "legibility_enforcement": "report",
+    "acceptance": {
+      "triangle_multiplier": 1.0,
+      "exclude_port_band_surface": false,
+      "legibility": "report",
+      "reason": "Strict geometry/LOD/material budgets, measured legibility plus visual review."
+    },
+    "glb": "res://test-results/pr-approved-assets/casting_mould_g2.glb",
+    "metrics": "res://test-results/pr-approved-assets/casting_mould_g2_metrics.json"
+  },
+  {
+    "id": "casting_mould_g3",
+    "name": "Automated Precision Casting Cell",
+    "ladder": "casting_mould",
+    "grade": 3,
+    "tech_level": 5,
+    "industry": "metallurgy",
+    "kind": "module",
+    "footprint": [
+      3,
+      3
+    ],
+    "height_max": 5.8,
+    "ports": [
+      {
+        "id": "molten",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "molten_steel",
+        "height": 0.8,
+        "carries": [
+          "molten_steel",
+          "molten_hematite"
+        ]
+      },
+      {
+        "id": "casting",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "hot_cast_steel",
+        "height": 0.8,
+        "carries": [
+          "hot_cast_steel"
+        ]
+      }
+    ],
+    "moving_groups": [
+      "GantryBridge",
+      "GantryCarriage",
+      "ExtractionLift",
+      "HotCasting",
+      "MouldLeftJaw",
+      "MouldRightJaw",
+      "StopperLeft",
+      "StopperRight"
+    ],
+    "motion": "animated",
+    "enclosable": false,
+    "budget": {
+      "near": 45000,
+      "medium": 25000,
+      "far": 13000,
+      "surfaces": 44
+    },
+    "tall_elements": [
+      {
+        "name": "Fume stack",
+        "x": 2.35,
+        "z": -2.1,
+        "radius": 0.3,
+        "height": 5.72
+      }
+    ],
+    "hero": {
+      "objects": [
+        "Precision_cell",
+        "Gantry_",
+        "Servo_portal"
+      ],
+      "reason": "Twin independent casting stations and a full overhead Cartesian gantry replace the carousel and cantilever extractor."
+    },
+    "animation": {
+      "driver": "recipe_progress",
+      "keys": [
+        {
+          "phase": 0.0,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                -0.85,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.04,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                -2.4
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                -0.85,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                -0.85,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                -0.26,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0.035,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.08,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                -2.4
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                -0.85,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.7,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                -0.85,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                -0.26,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0.035,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.13,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                -2.4
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                -0.85,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                -0.85,
+                0.7,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                -0.26,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0.035,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.2,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                2.4
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                -0.26,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0.035,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.26,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.25,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.45,
+                2.4
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                -0.26,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.32,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.45,
+                2.4
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                -0.26,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.375,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.45,
+                2.94
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.409,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.45,
+                2.98
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.41,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.45,
+                2.98
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": false
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.499,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0.85,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": false
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.5,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0.85,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.54,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                -2.4
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0.85,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0.85,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0.26,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0.035,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.58,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                -2.4
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0.85,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.7,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0.85,
+                0.0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0.26,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0.035,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.63,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                -2.4
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0.85,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0.85,
+                0.7,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0.26,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0.035,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.7,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.7,
+                2.4
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0.26,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0.035,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.76,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                -0.25,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.45,
+                2.4
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0.26,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.82,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.45,
+                2.4
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0.26,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.875,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.45,
+                2.94
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.909,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.45,
+                2.98
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": true
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 0.91,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.45,
+                2.98
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": false
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "phase": 1.0,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GantryCarriage": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ExtractionLift": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HotCasting": {
+              "pos": [
+                0,
+                0.45,
+                2.98
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "visible": false
+            },
+            "MouldLeftJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MouldRightJaw": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperLeft": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "StopperRight": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ],
+      "states": {
+        "idle": {},
+        "blocked": {},
+        "disabled": {}
+      },
+      "clearance_waiver": "Intentional mould mating, linear guide bearing contact and internal gripper contact are checked with scoped triangle tests; generic all-pairs AABBs do not distinguish fitted joints.",
+      "output_handoff": {
+        "group": "HotCasting",
+        "port": "casting",
+        "phases": [
+          0.41,
+          0.91
+        ],
+        "position": [
+          0,
+          0.885,
+          2.78
+        ],
+        "note": "Full-size payload ownership changes at the discharge edge. A receiver must continue transport; the review demonstrates this on a receiving roller fixture. No game inventory transfer installed."
+      }
+    },
+    "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+    "notes": "Owner-requested TL5 G3. Same site and low gravity-fed molten docks. Twin refractory-insert casting stations, Cartesian handling and outlet inspection; visual candidate, no new throughput or utility accounting.",
+    "slot_form": "",
+    "family": "casting_precision",
+    "factory": "power",
+    "static_group": "Static",
+    "style_enforcement": "strict",
+    "legibility_enforcement": "report",
+    "acceptance": {
+      "triangle_multiplier": 1.0,
+      "exclude_port_band_surface": false,
+      "legibility": "report",
+      "reason": "Strict geometry/LOD/material budgets, measured legibility plus visual review."
+    },
+    "glb": "res://test-results/pr-approved-assets/casting_mould_g3.glb",
+    "metrics": "res://test-results/pr-approved-assets/casting_mould_g3_metrics.json"
+  },
+  {
+    "id": "cooling_g2",
+    "name": "Controlled Quench Cooling Station",
+    "ladder": "cooling",
+    "grade": 2,
+    "tech_level": 4,
+    "industry": "metallurgy",
+    "kind": "module",
+    "footprint": [
+      3,
+      3
+    ],
+    "height_max": 5.6,
+    "ports": [
+      {
+        "id": "casting",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "hot_cast_steel",
+        "height": 0.8,
+        "carries": [
+          "hot_cast_steel"
+        ]
+      },
+      {
+        "id": "steel",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8,
+        "carries": [
+          "steel",
+          "steel_parts"
+        ]
+      },
+      {
+        "id": "coolant_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65,
+        "carries": [
+          "water"
+        ]
+      },
+      {
+        "id": "coolant_return",
+        "offset": [
+          0,
+          2
+        ],
+        "direction": "west",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65,
+        "carries": [
+          "water"
+        ]
+      }
+    ],
+    "motion": "animated",
+    "enclosable": false,
+    "moving_groups": [
+      "GantryBridge",
+      "HoistCrab",
+      "HoistBlock",
+      "HoistRopes",
+      "QuenchBasket",
+      "HotLoad",
+      "CooledLoad",
+      "OilProp0",
+      "OilProp1",
+      "OilProp2",
+      "PolyProp",
+      "RackSpray"
+    ],
+    "budget": {
+      "near": 48000,
+      "medium": 27000,
+      "far": 15000,
+      "surfaces": 48
+    },
+    "tall_elements": [
+      {
+        "name": "Mist stack",
+        "x": 2.57,
+        "z": -2.05,
+        "radius": 0.35,
+        "height": 5.55
+      }
+    ],
+    "hero": {
+      "objects": [
+        "Oil_",
+        "Polymer_",
+        "Gantry_"
+      ],
+      "reason": "Two distinct baths and a full transfer gantry replace the manual spray cooler."
+    },
+    "below_ground": [
+      [
+        "Static",
+        -0.68,
+        [
+          -1.8,
+          1.9
+        ],
+        [
+          -1.8,
+          1.25
+        ]
+      ],
+      [
+        "OilProp0",
+        -0.55,
+        [
+          -1.8,
+          1.9
+        ],
+        [
+          -1.8,
+          1.25
+        ]
+      ],
+      [
+        "OilProp1",
+        -0.55,
+        [
+          -1.8,
+          1.9
+        ],
+        [
+          -1.8,
+          1.25
+        ]
+      ],
+      [
+        "OilProp2",
+        -0.55,
+        [
+          -1.8,
+          1.9
+        ],
+        [
+          -1.8,
+          1.25
+        ]
+      ],
+      [
+        "PolyProp",
+        -0.55,
+        [
+          -1.8,
+          1.9
+        ],
+        [
+          -1.8,
+          1.25
+        ]
+      ],
+      [
+        "Oil_",
+        -0.68,
+        [
+          -1.8,
+          1.9
+        ],
+        [
+          -1.8,
+          1.25
+        ]
+      ],
+      [
+        "Polymer_",
+        -0.68,
+        [
+          -1.8,
+          1.9
+        ],
+        [
+          -1.8,
+          1.25
+        ]
+      ]
+    ],
+    "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+    "notes": "Staged TL4 visual candidate. Product docks preserved; new west supply/return water service. Independent oil/polymer circuits. Pit excavation and 5.6m headroom require upgrade checks; no recipe or fluid simulation installed. Oil path animated; polymer bath is alternate process provision.",
+    "animation": {
+      "driver": "recipe_progress",
+      "keys": [
+        {
+          "phase": 0,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0.0
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                -0.75,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                1.8333333333333333,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                0,
+                0.0,
+                0.0
+              ]
+            },
+            "HotLoad": {
+              "visible": true
+            },
+            "CooledLoad": {
+              "visible": false
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.08,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                0.0
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                0.83,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                0.07777777777777778,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                0,
+                1.58,
+                0.0
+              ]
+            },
+            "HotLoad": {
+              "visible": true
+            },
+            "CooledLoad": {
+              "visible": false
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.17,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                2.3000000000000003
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                -0.65,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                0.83,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                0.07777777777777778,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                -0.65,
+                1.58,
+                2.3000000000000003
+              ]
+            },
+            "HotLoad": {
+              "visible": true
+            },
+            "CooledLoad": {
+              "visible": false
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.25,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                2.3000000000000003
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                -0.65,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                -1.32,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                2.466666666666667,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                -0.65,
+                -0.57,
+                2.3000000000000003
+              ]
+            },
+            "HotLoad": {
+              "visible": true
+            },
+            "CooledLoad": {
+              "visible": false
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.31,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                2.3000000000000003
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                -0.65,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                -1.32,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                2.466666666666667,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                -0.65,
+                -0.57,
+                2.3000000000000003
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.38,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                2.3000000000000003
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                -0.65,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                -1.32,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                2.466666666666667,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                -0.65,
+                -0.57,
+                2.3000000000000003
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.46,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                2.3000000000000003
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                -0.65,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                0.83,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                0.07777777777777778,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                -0.65,
+                1.58,
+                2.3000000000000003
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.58,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                3.6
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                1.25,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                0.83,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                0.07777777777777778,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                1.25,
+                1.58,
+                3.6
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.63,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                3.6
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                1.25,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                0.18999999999999995,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                0.7888888888888889,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                1.25,
+                0.94,
+                3.6
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.65,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                3.6
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                1.25,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                0.18999999999999995,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                0.7888888888888889,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                1.25,
+                0.94,
+                3.6
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": true
+            }
+          }
+        },
+        {
+          "phase": 0.76,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                3.6
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                1.25,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                0.18999999999999995,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                0.7888888888888889,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                1.25,
+                0.94,
+                3.6
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.79,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                3.6
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                1.25,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                0.18999999999999995,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                0.7888888888888889,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                1.25,
+                0.94,
+                3.6
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.84,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                3.6
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                1.25,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                0.83,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                0.07777777777777778,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                1.25,
+                1.58,
+                3.6
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.9,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                4.65
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                0.83,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                0.07777777777777778,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                0,
+                1.58,
+                4.65
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 0.96,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                4.65
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                -0.75,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                1.8333333333333333,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                0,
+                0.0,
+                4.65
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        {
+          "phase": 1,
+          "groups": {
+            "GantryBridge": {
+              "pos": [
+                0,
+                0,
+                4.65
+              ]
+            },
+            "HoistCrab": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HoistBlock": {
+              "pos": [
+                0,
+                0.5500000000000003,
+                0
+              ]
+            },
+            "HoistRopes": {
+              "scale": [
+                1,
+                0.3888888888888885,
+                1
+              ]
+            },
+            "QuenchBasket": {
+              "pos": [
+                0,
+                0.0,
+                4.65
+              ]
+            },
+            "HotLoad": {
+              "visible": false
+            },
+            "CooledLoad": {
+              "visible": true
+            },
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        }
+      ],
+      "loops": [
+        {
+          "group": "OilProp0",
+          "rotation_deg": [
+            0,
+            1440,
+            0
+          ]
+        },
+        {
+          "group": "OilProp1",
+          "rotation_deg": [
+            0,
+            1440,
+            0
+          ]
+        },
+        {
+          "group": "OilProp2",
+          "rotation_deg": [
+            0,
+            1440,
+            0
+          ]
+        },
+        {
+          "group": "PolyProp",
+          "rotation_deg": [
+            0,
+            1440,
+            0
+          ]
+        }
+      ],
+      "states": {
+        "idle": {
+          "RackSpray": {
+            "visible": false
+          }
+        },
+        "blocked": {
+          "RackSpray": {
+            "visible": false
+          }
+        },
+        "disabled": {
+          "RackSpray": {
+            "visible": false
+          }
+        },
+        "construction": {
+          "RackSpray": {
+            "visible": false
+          }
+        }
+      },
+      "clearance_waiver": "Scoped actual mesh tests distinguish fitted bearings, rope/hook contacts, baskets and bath immersion from collisions. No generic all-pairs AABB claim."
+    },
+    "slot_form": "",
+    "accent_objects": [
+      "Bund_south_guard",
+      "Platform_guard",
+      "Hoist_hazard",
+      "Status",
+      "Polymer_guard"
+    ],
+    "spray_groups": [
+      "RackSpray"
+    ],
+    "family": "cooling",
+    "factory": "power",
+    "static_group": "Static",
+    "style_enforcement": "strict",
+    "legibility_enforcement": "strict",
+    "acceptance": {
+      "triangle_multiplier": 1.0,
+      "exclude_port_band_surface": false,
+      "legibility": "strict"
+    },
+    "glb": "res://test-results/pr-approved-assets/cooling_g2.glb",
+    "metrics": "res://test-results/pr-approved-assets/cooling_g2_metrics.json"
+  }
+]

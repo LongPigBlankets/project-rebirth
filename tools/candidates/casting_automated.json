@@ -1,0 +1,1598 @@
+{
+  "family": "casting_precision",
+  "builder": "casting_automated_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/metalworks",
+  "source_dir": "art_source/metalworks",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "report",
+    "reason": "Strict geometry/LOD/material budgets, measured legibility plus visual review."
+  },
+  "candidates": [
+    {
+      "id": "casting_mould_g3",
+      "name": "Automated Precision Casting Cell",
+      "ladder": "casting_mould",
+      "grade": 3,
+      "tech_level": 5,
+      "industry": "metallurgy",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 5.8,
+      "ports": [
+        {
+          "id": "molten",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "molten_steel",
+          "height": 0.8,
+          "carries": [
+            "molten_steel",
+            "molten_hematite"
+          ]
+        },
+        {
+          "id": "casting",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "hot_cast_steel",
+          "height": 0.8,
+          "carries": [
+            "hot_cast_steel"
+          ]
+        }
+      ],
+      "moving_groups": [
+        "GantryBridge",
+        "GantryCarriage",
+        "ExtractionLift",
+        "HotCasting",
+        "MouldLeftJaw",
+        "MouldRightJaw",
+        "StopperLeft",
+        "StopperRight"
+      ],
+      "motion": "animated",
+      "enclosable": false,
+      "budget": {
+        "near": 45000,
+        "medium": 25000,
+        "far": 13000,
+        "surfaces": 44
+      },
+      "tall_elements": [
+        {
+          "name": "Fume stack",
+          "x": 2.35,
+          "z": -2.1,
+          "radius": 0.3,
+          "height": 5.72
+        }
+      ],
+      "hero": {
+        "objects": [
+          "Precision_cell",
+          "Gantry_",
+          "Servo_portal"
+        ],
+        "reason": "Twin independent casting stations and a full overhead Cartesian gantry replace the carousel and cantilever extractor."
+      },
+      "animation": {
+        "driver": "recipe_progress",
+        "keys": [
+          {
+            "phase": 0.0,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  -0.85,
+                  0.0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.04,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  -2.4
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  -0.85,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  -0.85,
+                  0.0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  -0.26,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0.035,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.08,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  -2.4
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  -0.85,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  -0.7,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  -0.85,
+                  0.0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  -0.26,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0.035,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.13,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  -2.4
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  -0.85,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  -0.85,
+                  0.7,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  -0.26,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0.035,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.2,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.7,
+                  2.4
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  -0.26,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0.035,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.26,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  -0.25,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.45,
+                  2.4
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  -0.26,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.32,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.45,
+                  2.4
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  -0.26,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.375,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.45,
+                  2.94
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.409,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.45,
+                  2.98
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.41,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.45,
+                  2.98
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": false
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.499,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0.85,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": false
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.5,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0.85,
+                  0.0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.54,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  -2.4
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0.85,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0.85,
+                  0.0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0.26,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0.035,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.58,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  -2.4
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0.85,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  -0.7,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0.85,
+                  0.0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0.26,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0.035,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.63,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  -2.4
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0.85,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0.85,
+                  0.7,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0.26,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0.035,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.7,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.7,
+                  2.4
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0.26,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0.035,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.76,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  -0.25,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.45,
+                  2.4
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0.26,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.82,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.45,
+                  2.4
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0.26,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.875,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.45,
+                  2.94
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.909,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.45,
+                  2.98
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": true
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.91,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.45,
+                  2.98
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": false
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 1.0,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GantryCarriage": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ExtractionLift": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HotCasting": {
+                "pos": [
+                  0,
+                  0.45,
+                  2.98
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ],
+                "visible": false
+              },
+              "MouldLeftJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MouldRightJaw": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperLeft": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "StopperRight": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "states": {
+          "idle": {},
+          "blocked": {},
+          "disabled": {}
+        },
+        "clearance_waiver": "Intentional mould mating, linear guide bearing contact and internal gripper contact are checked with scoped triangle tests; generic all-pairs AABBs do not distinguish fitted joints.",
+        "output_handoff": {
+          "group": "HotCasting",
+          "port": "casting",
+          "phases": [
+            0.41,
+            0.91
+          ],
+          "position": [
+            0,
+            0.885,
+            2.78
+          ],
+          "note": "Full-size payload ownership changes at the discharge edge. A receiver must continue transport; the review demonstrates this on a receiving roller fixture. No game inventory transfer installed."
+        }
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "notes": "Owner-requested TL5 G3. Same site and low gravity-fed molten docks. Twin refractory-insert casting stations, Cartesian handling and outlet inspection; visual candidate, no new throughput or utility accounting.",
+      "slot_form": ""
+    }
+  ]
+}

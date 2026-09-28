@@ -1,0 +1,24 @@
+{
+  "lod": "medium",
+  "geometry_preserved": true,
+  "geometry_sha256": "bee79c558eef06b93cb6b534f751d7c240612030c3bdd2b480bc62bf77ebf260",
+  "retained_surfaces_preserved": true,
+  "retained_surfaces_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "changed_faces": 128,
+  "assignments": [
+    {
+      "object": "Carbon_adapter_plate.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chamber_powder_liner.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "test": "candidate_asset_test",
+    "arguments": [
+      "--spec",
+      "res://test-results/pr-approved-assets/candidates.json"
+    ],
+    "exit_code": 0,
+    "summary": [
+      "CANDIDATE_ASSET_TEST: 296865 checks, 0 failures"
+    ]
+  },
+  {
+    "test": "cooling_g2_spray_test",
+    "arguments": [
+      "res://test-results/pr-approved-assets/cooling.json"
+    ],
+    "exit_code": 0,
+    "summary": [
+      "COOLING_G2_SPRAY_TEST: 1176 checks, 0 failures"
+    ]
+  },
+  {
+    "test": "asset_contract_test",
+    "arguments": [],
+    "exit_code": 0,
+    "summary": [
+      "ASSET_CONTRACT_TEST: 32 checks, 0 failures"
+    ]
+  },
+  {
+    "test": "carbon_asset_test",
+    "arguments": [],
+    "exit_code": 0,
+    "summary": [
+      "CARBON_ASSET_TEST: 152 checks, 0 failures"
+    ]
+  },
+  {
+    "test": "casting_asset_test",
+    "arguments": [],
+    "exit_code": 0,
+    "summary": [
+      "CASTING_ASSET_TEST: 1070 checks, 0 failures"
+    ]
+  },
+  {
+    "test": "cooling_asset_test",
+    "arguments": [],
+    "exit_code": 0,
+    "summary": [
+      "COOLING_ASSET_TEST: 266 checks, 0 failures"
+    ]
+  },
+  {
+    "test": "cooling_production_test",
+    "arguments": [],
+    "exit_code": 0,
+    "summary": [
+      "COOLING_PRODUCTION_TEST: 31 checks, 0 failures"
+    ]
+  },
+  {
+    "test": "casting_asset_test",
+    "arguments": [
+      "--candidate",
+      "res://test-results/pr-approved-assets/casting_press.glb",
+      "--finish-study"
+    ],
+    "exit_code": 0,
+    "summary": [
+      "CASTING_ASSET_TEST: 1118 checks, 0 failures"
+    ]
+  }
+]

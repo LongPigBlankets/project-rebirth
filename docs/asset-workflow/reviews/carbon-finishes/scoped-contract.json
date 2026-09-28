@@ -1,0 +1,82 @@
+{
+  "asset": {
+    "id": "carbon_feeder",
+    "name": "Carbon Source",
+    "footprint": [
+      3,
+      3
+    ],
+    "worker_slots": 2,
+    "color": "786253",
+    "description": "Requires one worker; a second adds 25% speed. Convert Coal or Charcoal into Carbon. Carbon stays inside modules and can only pass through matching carbon connections.",
+    "module": true,
+    "ports": [
+      {
+        "id": "supply",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "bulk",
+        "height": 0.8
+      },
+      {
+        "id": "carbon",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "carbon",
+        "height": 1.2
+      }
+    ],
+    "allowed_recipes": [
+      "carbon_coal",
+      "carbon_charcoal"
+    ],
+    "research": "steelmaking",
+    "storage_capacity": 12,
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48
+  },
+  "source_builder": "tools/blender/carbon_builder.py",
+  "runtime_asset": "assets/buildings/steelworks/carbon/carbon_grinder.glb",
+  "footprint_metres": [
+    6,
+    6
+  ],
+  "height_max_metres": 4.8,
+  "budget": {
+    "near": 16000,
+    "medium": 8000,
+    "far": 4000,
+    "surfaces": 8
+  },
+  "scope": "Owner-requested 0.85m vat extension, larger irregular coal and production-driven coal/dust presentation. Preserve footprint, both ports, base and grinder.",
+  "retained_materials": [
+    "brick",
+    "coal",
+    "wood"
+  ],
+  "assigned_roles": {
+    "structure_hopper_casings": "ForgedIron",
+    "exposed_shafts_flight": "WorkingSteel"
+  },
+  "recipe_change": false,
+  "image_api_requests": 0,
+  "runtime_effects": {
+    "falling_coal_instances": 20,
+    "dust_puff_instances": 36,
+    "active_only": true,
+    "pause": "freeze with production snapshot",
+    "distance_cull_metres": 55
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": 7560,
+  "intersections": 0,
+  "first_intersections": [],
+  "target_summary": [],
+  "lods": 3,
+  "scope": "All-LOD sampled actual meshes: gantry/crab/ropes/block/basket/load versus stationary equipment; crab/block/ropes versus bridge; basket versus agitators. Bath immersion and designed bearing/rack/roller contact excluded. Not continuous or all-pairs certification."
+}

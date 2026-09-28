@@ -1,0 +1,224 @@
+{
+  "asset": "casting_mould_g3",
+  "grade": 3,
+  "tech_level": 5,
+  "approval": "Pending owner review; staged, not installed",
+  "glb_sha256": "1c4fb7c8abebe533b8da0bb19b6aa0fdd327cbb0ae6eedd69b7674fd4d8121eb",
+  "blend_sha256": "4ec6933f0d1935f0d4f53f1c4311a1f16dbd394cf151a93058cedd96d488f12c",
+  "source_sha256": "6ddd33bad66a42080811e9df0fda74a2b8156c9a31b6d7c9671a96cea4375283",
+  "supplemental_source_hashes": {
+    "scripts/module_pose_model.gd": "066fc871ffbd1fda6a2a64b8ddcd91cf47a7b9c24e5453a9ef6c8f742efae058",
+    "tools/asset_motion.py": "1990851ea3bbe827cd845333a6ddd03e469d5e020b79cc88ef969902204eba7c",
+    "tests/asset_contract_test.gd": "1d571e22a1c41b2f97dce117006f5959b427f1b55d1ca32d5ad03c639c3d6885",
+    "tools/test_asset_contracts.py": "d3a6b89dc03ab67af9d5476192ebbc6f76c37d9b028431bec79c83155f540bd0",
+    "tests/casting_g3_review_capture.gd": "5e7f7b1e138490c4473065d66b7091b144eb61350fb1f14621dd16a25774ad52",
+    "tools/check_casting_g3_clearance.py": "92f1958adacf8aa5cb7b3ffeb301398fe6933d8bb783f6078c390b51b8b5faf5",
+    "tools/check_casting_g3_hood.py": "fb35813bd65c32015fd61b82553f269ad97b293c9215c8f250831db0525dfc26",
+    "tools/check_casting_g3_feed.py": "2334dd84c3e0268063bea1937a06f7eec34748aa39fec3d33a2c9809ad0849bd",
+    "tools/package_casting_g3_review.py": "fa4144605be6d61a105604f9b64d7b06c2c2b09a90bb603afc71c1d2daf57297",
+    "docs/asset-workflow/reviews/casting-g3/ENGINEERING.md": "7bd0285d10d26ffc451c1ed1765349337aa6ddf44c2b02c827f02ab753e92771",
+    "data/catalog/ladders.json": "158b4dbb7f61f0e99c11f64066c15250072a863807bc4759dc7e26a3389a0e0d"
+  },
+  "checks": {
+    "clearance": {
+      "passed": true,
+      "checks": 6006,
+      "intersections": 0,
+      "first_intersections": [],
+      "target_summary": [],
+      "lods": 3,
+      "scope": "Sampled actual editable triangles: gantry, lift, jaws and payload versus stationary equipment; carriage/lift versus moving bridge structure. Designed guides, gripper, mould mating interfaces and the nonphysical output paint band excluded. Not a continuous or all-pairs collision proof."
+    },
+    "hood-checks": {
+      "passed": true,
+      "checks": 45,
+      "failures": [],
+      "scope": "All LODs: service landing/ladder versus canopy, duct versus canopy panels, fan bracket versus casing; nine take-off and three discharge opening rays per LOD. Intended seams/fittings excluded. Not ventilation performance or all-pairs certification."
+    },
+    "feed-checks": {
+      "passed": true,
+      "checks": 21,
+      "failures": [],
+      "scope": "All LODs: centreline rays above the descending launder floor through the tundish inlet and both metered branches. Valves and illustrative liquid surfaces excluded. Does not simulate fluid flow."
+    }
+  },
+  "tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 32 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g3/preview-v4/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 49035 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g3/preview-v4/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 3 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g3/preview-v4/legibility_test.log",
+      "passed": true
+    }
+  },
+  "runtime": {
+    "budget": {},
+    "budget_status": "measured_only",
+    "device": "Apple M5 Pro",
+    "draw_measurement": "viewport counters after explicit visible/hidden renders",
+    "frame_p50_ms": 8.147,
+    "frame_p95_ms": 8.6,
+    "hidden_draws": 979,
+    "passed": true,
+    "renderer": "gl_compatibility",
+    "samples": 60,
+    "scene_draw_calls_max": 1144,
+    "scene_primitives_max": 9422646.0,
+    "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+    "texture_memory_bytes": 457536288.0,
+    "viewport": [
+      1600,
+      900
+    ],
+    "visible_draw_call_delta": 165,
+    "visible_draws": 1144
+  },
+  "motion": {
+    "fps": 24,
+    "frames": 576,
+    "glb_sha256": "1c4fb7c8abebe533b8da0bb19b6aa0fdd327cbb0ae6eedd69b7674fd4d8121eb",
+    "max_draws": 140,
+    "receiver_fixture": true,
+    "scope": "Both independent stations sampled across the actual recipe-progress pose contract. Illustrative playback with a receiving roller fixture and a full-size visual handoff; no inventory or recipe integration."
+  },
+  "lods": {
+    "near": {
+      "triangles": 18724,
+      "fitting_triangles": 120,
+      "surfaces": 33,
+      "groups": {
+        "Static": 17264,
+        "MouldLeftJaw": 244,
+        "MouldRightJaw": 244,
+        "StopperLeft": 36,
+        "StopperRight": 36,
+        "GantryBridge": 400,
+        "GantryCarriage": 160,
+        "ExtractionLift": 212,
+        "HotCasting": 128
+      },
+      "bounds": {
+        "min": [
+          -2.825,
+          0.0,
+          -3.002
+        ],
+        "max": [
+          2.919,
+          5.745,
+          3.0
+        ]
+      }
+    },
+    "medium": {
+      "triangles": 10196,
+      "fitting_triangles": 120,
+      "surfaces": 33,
+      "groups": {
+        "Static": 9280,
+        "MouldLeftJaw": 148,
+        "MouldRightJaw": 148,
+        "StopperLeft": 36,
+        "StopperRight": 36,
+        "GantryBridge": 240,
+        "GantryCarriage": 96,
+        "ExtractionLift": 84,
+        "HotCasting": 128
+      },
+      "bounds": {
+        "min": [
+          -2.825,
+          0.0,
+          -3.002
+        ],
+        "max": [
+          2.919,
+          5.745,
+          3.0
+        ]
+      }
+    },
+    "far": {
+      "triangles": 7964,
+      "fitting_triangles": 56,
+      "surfaces": 33,
+      "groups": {
+        "Static": 7112,
+        "MouldLeftJaw": 116,
+        "MouldRightJaw": 116,
+        "StopperLeft": 36,
+        "StopperRight": 36,
+        "GantryBridge": 240,
+        "GantryCarriage": 96,
+        "ExtractionLift": 84,
+        "HotCasting": 128
+      },
+      "bounds": {
+        "min": [
+          -2.825,
+          0.0,
+          -3.002
+        ],
+        "max": [
+          2.919,
+          5.745,
+          3.0
+        ]
+      }
+    }
+  },
+  "agent_tokens": null,
+  "child_agents": [],
+  "independent_review": false,
+  "image_api_requests": 0,
+  "attempts": [
+    "v1: initial geometry; jaw/workplate and carriage/bridge contacts found",
+    "v2: raised jaws, separated crossbeams and carriage; motion checks passed",
+    "v3: opened tundish inlet and joined branch bends; feed rays found floor thickness extending upwards",
+    "v4: corrected channel thickness; lower floor skin contacted moving inserts",
+    "v5: raised branch floors to clear inserts while retaining gravity fall",
+    "v6: removed scale disappearance; discrete full-size payload handoff with receiving roller demonstration"
+  ],
+  "limitations": [
+    "Staged asset only; no game installation or production recipes.",
+    "20-second production cycle plus four seconds of receiving transport; illustrative timing, no faster solidification or throughput claim.",
+    "Inspection equipment is visual provision; no inspection decisions or utility accounting.",
+    "Exhaust fan is static geometry; ventilation performance is not simulated.",
+    "Receiving rollers and downstream payload continuation are review fixtures, not installed game transport.",
+    "Sampled, scoped collision and opening checks; not continuous/all-pairs certification.",
+    "Author review only; owner appearance approval pending. G1 production surface gate remains separate."
+  ],
+  "render_notes": "G1\u2013G3 row uses identical Godot camera, scale, noon lighting and floor. Blender alternate views are secondary geometry previews.",
+  "review_artifact_hashes": {
+    "g2-iso.png": "66556added33b56d3963316da3451b69cdda799c5062d32f5dbbfc3ca28db556",
+    "pickup.png": "b27b53d0ee8f53ca51966d1ad852e4cfc32b050ac03bb19f7389152289dc4d89",
+    "godot-strategy.png": "95bf9ebd34b8e57eeedf556351871cabde7d8eefdb37782040b124da955cd391",
+    "casting_mould_g3-ne.png": "4c195d83da4bbf2ba02cd974f95ee8267b4a080213a2487d5287fc7dcaa5a048",
+    "g1-iso.png": "10ac8abaf63b271707f38d3156934ecb12256606b9feb06b55a7f05487fbc5e6",
+    "lower.png": "74f58bf53a3dbe297f609ed30d6fb800fabcb0571c06914ede94846c7bca7a30",
+    "right_pickup.png": "c968c6664d947c5fafd03d129baeb5cef0323a7c5d5a8f34406bdb1bd7ccd839",
+    "lift.png": "41065f0d561716c0d1323507fe329065818216e31d76a3a99640c51e01dfdc4c",
+    "godot-ne.png": "e623996740968607014c0ae5fadd6a98a51c0525f28d43494b36555c3c805ca9",
+    "transfer.png": "ca68ba0e7ccbe3ee0739f456ea0979e1ecb5a901dd311092f81189a957d7dd5b",
+    "animation.mp4": "8faccc724fb01c2f073f2137837acea95af2502bdcfe05f8780ceda29973c302",
+    "handoff.png": "4aca1263a6e2f58bb70aef4e4b16ee219318c7f42177af23fe4b8b864574fa70",
+    "casting_mould_g3-top.png": "c2646e234c1e01d1faf7fc9e17f7480233b0d3d748180ad35aa6f7e236694ebb",
+    "godot-sw.png": "dddca81e19121a6669cc1a7c8e35f537b95a47153ff44a05198ee530d3d3e417",
+    "iso.png": "41065f0d561716c0d1323507fe329065818216e31d76a3a99640c51e01dfdc4c",
+    "casting_mould_g3-iso.png": "59eea1a79fca577bfb2f68d920a7020d668d38856a070e5cb95afc258c2a600c"
+  }
+}

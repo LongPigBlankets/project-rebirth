@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": 9861,
+  "intersections": 0,
+  "first_intersections": [],
+  "target_summary": [],
+  "lods": 3,
+  "scope": "Sampled actual editable triangles: carousel/moulds and payload versus stationary equipment; extractor versus moving mould tooling and stationary equipment excluding its fitted rails. Designed bearing/guide contacts excluded; not a continuous or all-pairs collision proof."
+}

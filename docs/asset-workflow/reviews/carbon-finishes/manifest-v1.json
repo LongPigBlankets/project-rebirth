@@ -1,0 +1,155 @@
+{
+  "asset": "carbon_grinder",
+  "status": "G1 appearance ready for owner review; not installed",
+  "g2_status": "brief review only",
+  "sha256": {
+    "glb": "ee4b5d533f4108574b0bae06c24946fcb2208fcf04585e7e1e535adddf6cb9f7",
+    "blend": "cb220086da450709c604a256b2decefeeecc644f25d2a9f1e20a8c218c7031d1",
+    "source": "ef754ab0fff499eb2511331fe9ea7d02fff1be02e4a10777cc66689f1196648a"
+  },
+  "metrics": {
+    "near": {
+      "triangles": 13796,
+      "surfaces": 10,
+      "parts": 252,
+      "assemblies": {
+        "CarbonGrinderCrank": {
+          "triangles": 904,
+          "surfaces": 3
+        },
+        "CarbonLoaderCrank": {
+          "triangles": 480,
+          "surfaces": 2
+        },
+        "CarbonMillPinion": {
+          "triangles": 348,
+          "surfaces": 1
+        },
+        "Steel": {
+          "triangles": 12064,
+          "surfaces": 4
+        }
+      }
+    },
+    "medium": {
+      "triangles": 4788,
+      "surfaces": 10,
+      "parts": 138,
+      "assemblies": {
+        "CarbonGrinderCrank": {
+          "triangles": 568,
+          "surfaces": 3
+        },
+        "CarbonLoaderCrank": {
+          "triangles": 304,
+          "surfaces": 2
+        },
+        "CarbonMillPinion": {
+          "triangles": 220,
+          "surfaces": 1
+        },
+        "Steel": {
+          "triangles": 3696,
+          "surfaces": 4
+        }
+      }
+    },
+    "far": {
+      "triangles": 2704,
+      "surfaces": 10,
+      "parts": 100,
+      "assemblies": {
+        "CarbonGrinderCrank": {
+          "triangles": 376,
+          "surfaces": 3
+        },
+        "CarbonLoaderCrank": {
+          "triangles": 192,
+          "surfaces": 2
+        },
+        "CarbonMillPinion": {
+          "triangles": 156,
+          "surfaces": 1
+        },
+        "Steel": {
+          "triangles": 1980,
+          "surfaces": 4
+        }
+      }
+    }
+  },
+  "geometry": {
+    "checks": [
+      {
+        "asset": "carbon_grinder",
+        "passed": true,
+        "baseline": {
+          "sha256": "5bc2ca3dab6b6d150117a86f3758d3cd27b33425b87f4e6265fa61040c32f04e",
+          "objects": 490
+        },
+        "candidate": {
+          "sha256": "5bc2ca3dab6b6d150117a86f3758d3cd27b33425b87f4e6265fa61040c32f04e",
+          "objects": 490
+        }
+      },
+      {
+        "asset": "carbon_chamber_adapter",
+        "passed": true,
+        "baseline": {
+          "sha256": "3152fbb64c28ab111663cd77df6d6c3e5022510d41187c7dadc44ce5ba4a63b8",
+          "objects": 6
+        },
+        "candidate": {
+          "sha256": "3152fbb64c28ab111663cd77df6d6c3e5022510d41187c7dadc44ce5ba4a63b8",
+          "objects": 6
+        }
+      }
+    ],
+    "scope": "Exact source vertices, faces, transforms and group assignments across all LODs; not a swept all-pairs collision proof."
+  },
+  "runtime": {
+    "budget": {},
+    "budget_status": "measured_only",
+    "device": "Apple M5 Pro",
+    "draw_measurement": "viewport counters after explicit visible/hidden renders",
+    "frame_p50_ms": 8.36,
+    "frame_p95_ms": 8.525,
+    "hidden_draws": 979,
+    "passed": true,
+    "renderer": "gl_compatibility",
+    "samples": 60,
+    "scene_draw_calls_max": 1032,
+    "scene_primitives_max": 9373994.0,
+    "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+    "texture_memory_bytes": 433419061.0,
+    "viewport": [
+      1600,
+      900
+    ],
+    "visible_draw_call_delta": 53,
+    "visible_draws": 1032
+  },
+  "tests": {
+    "carbon_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CARBON_ASSET_TEST: 182 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/preview-g1-v2/carbon_asset_test.log",
+      "passed": true
+    }
+  },
+  "production_surface_gate": {
+    "limit": 8,
+    "actual": {
+      "near": 10,
+      "medium": 10,
+      "far": 10
+    },
+    "passed": false
+  },
+  "author_review": true,
+  "independent_review": false,
+  "agent_tokens": null,
+  "child_agents": [],
+  "image_api_requests": 0
+}

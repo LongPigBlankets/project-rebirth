@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": 6006,
+  "intersections": 0,
+  "first_intersections": [],
+  "target_summary": [],
+  "lods": 3,
+  "scope": "Sampled actual editable triangles: gantry, lift, jaws and payload versus stationary equipment; carriage/lift versus moving bridge structure. Designed guides, gripper, mould mating interfaces and the nonphysical output paint band excluded. Not a continuous or all-pairs collision proof."
+}

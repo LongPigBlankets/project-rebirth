@@ -3,8 +3,12 @@ extends Node3D
 var loader: Node3D
 var grinder: Node3D
 var pinion: Node3D
+var coal_flow:Node3D
+const Flow=preload("res://scripts/carbon_flow_visual.gd")
 func sync_work(progress:float, batches:int, duration:float, workers:int, active:bool) -> void:
-	if not active or workers<1: return
+	if not active or workers<1:
+		if coal_flow!=null:coal_flow.visible=false
+		return
 	if loader==null:
 		loader=find_child("CarbonLoaderCrank",true,false)
 		grinder=find_child("CarbonGrinderCrank",true,false)
@@ -22,3 +26,13 @@ func sync_work(progress:float, batches:int, duration:float, workers:int, active:
 	loader.rotation.x=fposmod(loading*.025,TAU)
 	grinder.rotation.x=fposmod(milling*.025,TAU)
 	pinion.rotation.x=-grinder.rotation.x
+
+	# Only revised assets expose these markers; installed predecessors keep their old behaviour.
+	if coal_flow==null:
+		var surface:=find_child("CoalFlowSurface",true,false) as Node3D
+		var drop:=find_child("CoalDrop",true,false) as Node3D
+		if surface!=null and drop!=null:
+			coal_flow=Flow.new();coal_flow.name="CarbonFlow";add_child(coal_flow)
+			coal_flow.setup(surface.position,drop.position)
+	if coal_flow!=null:
+		coal_flow.sample((float(batches)*cycle+done)*.025,workers>1 or done<cycle*.2,workers>1 or done>=cycle*.2)

@@ -60,15 +60,20 @@ def wheel(b,group,p,r=.26):
     b.cyl('Wood_grip',(x+.11,y,z+r-.04),.027,.20,accent,axis='x',n=10 if b.lod=='near' else 6)
     mark(b,before,group)
 
+VAT_RISE=.85
+LOADER_RISE=1.10
+
 def carbon(b):
     # Raised hopper keeps the grinder above the sealed powder-feed throat.
-    lathe(b,'Riveted_hopper',[(1.99,.24),(2.63,1.00),(3.35,1.00),(3.35,.955),(2.65,.955),(2.01,.20),(1.99,.24)])
-    for y in [2.65,3.32]: lathe(b,'Reinforcing_band',[(y,1.008),(y+.055,1.008)])
-    b.cyl('Coal_fill',(0,3.13,0),.93,.08,dark,n={'near':40,'medium':20,'far':12}[b.lod])
+    lathe(b,'Riveted_hopper',[(1.99,.24),(2.63,1.00),(3.35+VAT_RISE,1.00),(3.35+VAT_RISE,.955),(2.65,.955),(2.01,.20),(1.99,.24)])
+    for y in [2.65,3.32+VAT_RISE]: lathe(b,'Reinforcing_band',[(y,1.008),(y+.055,1.008)])
+    # Shallow drawdown depression, not a flat disc of coal.
+    lathe(b,'Coal_fill',[(3.63,.001),(3.82,.25),(3.95,.72),(3.91,.93)],dark)
     rng=random.Random(926)
     for i in range({'near':70,'medium':28,'far':10}[b.lod]):
-        t=rng.random()*math.tau; r=math.sqrt(rng.random())*.81
-        b.lump('Coal_fragment',(math.cos(t)*r,3.18+rng.uniform(-.015,.055),math.sin(t)*r),(.13,.08,.10))
+        t=rng.random()*math.tau; r=.30+math.sqrt(rng.random())*.36
+        size=rng.uniform(.13,.23)
+        b.lump('Coal_fragment',(math.cos(t)*r,3.94+rng.uniform(-.015,.045),math.sin(t)*r),(size,size*rng.uniform(.75,1.1),size*rng.uniform(.7,1.15)))
     for x in [-.86,.86]:
         for z in [-.80,.80]:
             pedestal(b,'Brick_pier',x,z)
@@ -77,9 +82,9 @@ def carbon(b):
     if b.lod!='far':
         for k in range(8):
             t=k*math.tau/8
-            b.beam('Panel_seam',(1.01*math.cos(t),2.67,1.01*math.sin(t)),(1.01*math.cos(t),3.30,1.01*math.sin(t)),.024)
+            b.beam('Panel_seam',(1.01*math.cos(t),2.67,1.01*math.sin(t)),(1.01*math.cos(t),3.30+VAT_RISE,1.01*math.sin(t)),.024)
             if b.lod=='near':
-                for y in [2.71,2.95,3.22]:
+                for y in [2.71,3.39,4.07]:
                     tube(b,'Panel_rivet',[(1.014*math.cos(t),y,1.014*math.sin(t)),(1.04*math.cos(t),y,1.04*math.sin(t))],.021,.014)
         b.box('Repair_plate',(0,2.91,1.015),(.35,.23,.025))
     # Low loading tray; north edge is still the bulk-input port.
@@ -90,17 +95,18 @@ def carbon(b):
     for x in [-.45,.45]:
         pedestal(b,'Tray_foot',x,-2.68,.18); b.beam('Tray_leg',(x,.22,-2.68),(x,.61,-2.68),.065)
     for i in range({'near':15,'medium':7,'far':3}[b.lod]):
-        b.lump('Tray_coal',(rng.uniform(-.45,.45),.76,rng.uniform(-2.85,-2.25)),(.11,.07,.09))
-    start=Vector((0,.87,-2.12)); end=Vector((0,3.46,-.76)); axis=(end-start).normalized()
+        b.lump('Tray_coal',(rng.uniform(-.40,.40),.79,rng.uniform(-2.78,-2.23)),(.14,.13,.12))
+    start=Vector((0,.87,-2.12)); end=Vector((0,3.46+LOADER_RISE,-.76)); axis=(end-start).normalized()
     tube(b,'Inclined_screw_casing',[tuple(start),tuple(end)],.18,.025)
     for f in [.13,.48,.86]:
         p=start.lerp(end,f); tube(b,'Loader_collar',[tuple(p-axis*.04),tuple(p+axis*.04)],.204,.04)
     # Boxed transfer hood encloses the screw end, with a genuinely open downward
     # discharge into the hopper. Avoid a too-tight self-intersecting tube elbow.
-    b.box('Loader_head_cap',(0,3.67,-.63),(.44,.045,.62))
-    for x in [-.22,.22]: b.box('Loader_head_cheek',(x,3.48,-.63),(.035,.38,.62))
-    b.box('Loader_head_end',(0,3.48,-.32),(.44,.38,.035))
-    b.beam('Loader_trestle',(.38,.05,-1.53),(.20,2.12,-1.48),.065)
+    b.box('Loader_head_cap',(0,3.67+LOADER_RISE,-.63),(.44,.045,.62))
+    for x in [-.22,.22]: b.box('Loader_head_cheek',(x,3.48+LOADER_RISE,-.63),(.035,.38,.62))
+    b.box('Loader_head_end',(0,3.48+LOADER_RISE,-.32),(.44,.38,.035))
+    support_y=start.y+(end.y-start.y)*((-1.48-start.z)/(end.z-start.z))
+    b.beam('Loader_trestle',(.38,.05,-1.53),(.20,support_y,-1.48),.065)
     # Gearbox surrounds the lower axial bearing. Handwheel drives it laterally.
     base=start-axis*.16
     tube(b,'Loader_axial_bearing',[tuple(base-axis*.12),tuple(start)],.12,.04)
@@ -179,6 +185,8 @@ def export_model(name,build,pivots,anchors,bounds,budgets):
         for ob in b.col.objects:
             if any(m==brick for m in ob.data.materials):
                 for uv in ob.data.uv_layers.active.data: uv.uv*=3.33
+        import carbon_finishes
+        carbon_finishes.apply(b,project,a.output,name)
         report[lod]={'triangles':0,'surfaces':0,'parts':len(b.col.objects),'assemblies':{}}
         for group in sorted(set(ob.get('assembly','Steel') for ob in b.col.objects)):
             bpy.ops.object.select_all(action='DESELECT'); copies=[]
@@ -191,7 +199,7 @@ def export_model(name,build,pivots,anchors,bounds,budgets):
             count=len(ob.data.loop_triangles); surfaces=len(ob.data.materials)
             report[lod]['triangles']+=count; report[lod]['surfaces']+=surfaces
             report[lod]['assemblies'][group]={'triangles':count,'surfaces':surfaces}
-            assert all(abs(v.co.x)<=bounds+.001 and abs(v.co.y)<=bounds+.001 and -.001<=v.co.z<4 for v in ob.data.vertices),(name,lod,group)
+            assert all(abs(v.co.x)<=bounds+.001 and abs(v.co.y)<=bounds+.001 and -.001<=v.co.z<(4.8 if name=='carbon_grinder' else 4) for v in ob.data.vertices),(name,lod,group)
             if group!='Steel':
                 parent=next((r for r in runtime if r.name==group),None)
                 if parent is None:
@@ -217,5 +225,5 @@ def export_model(name,build,pivots,anchors,bounds,budgets):
     print('CARBON_COMPLETE',name,json.dumps(report))
 
 export_model('carbon_grinder',carbon,{'CarbonLoaderCrank':(1.03,1.10,-2.19),'CarbonGrinderCrank':(1.80,1.20,0),'CarbonMillPinion':(.74,1.64,0)},
-    {'Port_supply':(0,.8,-3),'Port_carbon':(0,1.2,3),'LoaderGearbox':(.16,.88,-2.19),'GrinderCenter':(0,1.64,0),'PowderFeed':(0,1.2,.39)},3,{'near':16000,'medium':8000,'far':4000})
+    {'Port_supply':(0,.8,-3),'Port_carbon':(0,1.2,3),'LoaderGearbox':(.16,.88,-2.19),'GrinderCenter':(0,1.64,0),'PowderFeed':(0,1.2,.39),'CoalFlowSurface':(0,3.94,0),'CoalDrop':(0,4.36,-.60)},3,{'near':16000,'medium':8000,'far':4000})
 export_model('carbon_chamber_adapter',adapter,{}, {},5,{'near':1500,'medium':1000,'far':500})

@@ -24,6 +24,9 @@ def problems(spec):
             if name not in groups: errors.append('animation names undeclared moving group ' + name)
             if not isinstance(pose, dict): errors.append('animation pose must be an object'); continue
             for channel, value in pose.items():
+                if channel == 'visible':
+                    if not isinstance(value,bool): errors.append('animation visible must be boolean')
+                    continue
                 if channel not in DEFAULTS or not vector(value): errors.append('invalid animation channel ' + channel)
                 elif channel == 'scale' and any(v <= 0 for v in value): errors.append('animation scale must stay positive')
     for key in animation.get('keys', []):
@@ -78,6 +81,11 @@ def sample(spec, phase, state='active', cycles=None):
                 if point[0] >= phase: after = point; break
             t = 0 if after[0] <= before[0] else (phase-before[0])/(after[0]-before[0])
             pose[channel] = [a+(b-a)*t for a,b in zip(before[1],after[1])]
+        # Visibility is a discrete lifecycle event, never an interpolated scale.
+        pose['visible'] = True
+        for key in animation.get('keys', []):
+            if key['phase'] <= phase:
+                pose['visible'] = key.get('groups', {}).get(name, {}).get('visible', pose['visible'])
         for loop in animation.get('loops', []):
             if loop['group'] == name:
                 pose['rot_deg'] = [a+b*cycles for a,b in zip(pose['rot_deg'],loop['rotation_deg'])]

@@ -33,7 +33,7 @@ func _init() -> void:
 					for texture in [material.albedo_texture,material.normal_texture,material.roughness_texture]:
 						if texture!=null: expect(texture.get_image().has_mipmaps(),"Shared texture retains mipmaps")
 		expect(tris<previous and tris<{"near":16000,"medium":8000,"far":4000}[lod],"Total assembly LOD budget"); previous=tris
-		expect(surfaces<=11,"Bounded surfaces")
+		expect(surfaces<=(13 if "--finish-study" in OS.get_cmdline_user_args() else 11),"Bounded surfaces")
 		print("COOLING ",lod,": ",tris," triangles, ",surfaces," surfaces")
 	for sample in range(33):
 		var p:=float(sample)/32

@@ -584,7 +584,7 @@ electrolyser · G3 · TL5 · chemistry · module · footprint 4×3, up to 9.5 m
 
 carbon_feeder · G2 · TL4 · metallurgy · module · footprint 3×3, up to 8.2 m
 
-**Role.** Takes coke, charcoal or graphite in over the north chute and delivers dry, closely sized Pure Carbon out of the south carbon chute at 1.2 m, under nitrogen and without a worker. It is the drop-in replacement for the hand-fed Carbon Source: same footprint, same two ports, several times the rate, and a product clean and dry enough for arc-furnace injection, carbon black and battery anode stock rather than only for carburising a hearth.
+**Role.** Closed electrically powered carbon milling, classification and dry-powder feeding. Same north bulk and south carbon material docks as G1. Pure Carbon is a gameplay name; purity depends on qualified feed, not grinding. Requires replenished nitrogen and electricity.
 
 **Real machine.** A pulverised-fuel preparation and dense-phase injection plant of the 1960s onwards: a roller mill with a dynamic classifier under an inerted bin, a candle filter vent, a transmitter vessel with a dome valve, and a single injection line. References: Raymond Bros. roller-mill practice and the Raymond Bartlett Snow classifier; Mills, 'Pneumatic Conveying Design Guide', dense-phase systems; carbon injection plant on electric arc furnaces (Danieli and Primetals).
 
@@ -598,6 +598,8 @@ carbon_feeder · G2 · TL4 · metallurgy · module · footprint 3×3, up to 8.2 
 |---|---|---|---|---|---|---|
 | `supply` | [1, 0] | north | in | bulk | 0.8 m | ['coke', 'charcoal', 'coal', 'carbon'] |
 | `carbon` | [1, 2] | south | out | carbon | 1.2 m | ['carbon'] |
+| `electricity_in` | [0, 2] | west | in | electricity | 1.05 m | [] |
+| `nitrogen_in` | [2, 0] | north | in | gas | 0.45 m | ['nitrogen'] |
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -622,7 +624,7 @@ carbon_feeder · G2 · TL4 · metallurgy · module · footprint 3×3, up to 8.2 
 
 **Accents.** safety_yellow: the guard over the mill motor coupling, the guard over the system fan's coupling on the filter housing, the rotary feeder drive guard, and a hazard band on the transmitter's dome valve - all 1.5 m clear of the north and south chute mouths; AirBand: pipe colour bands on the transmitter's two-valve air train, the only compressed-gas lines on the module; beacon_green / beacon_amber / beacon_red: the three-lamp stack light on the instrument post
 
-**Moves.** MillTable (the table turns steadily and the three rollers ride on their springs; the coupling under the base spins with it); ClassifierRotor (spins fast and changes speed when the product size is trimmed); DomeValve (swings shut, the vessel pressurises, then the valve opens and the line surges - a slow, repeating cycle rather than a steady flow); SystemFan (the wheel and its guarded coupling turn whenever the mill is running, because they are what carries the product; they stop with it. The reverse jets are a pulse, not a group with a pivot, so the housing's shudder is a state cue rather than a moving part)
+**Moves.** nothing
 
 **States.** idle: table, rotor and system fan all still, dome valve open, no shudder at the filter housing, green lamp lit; running: mill coupling, classifier rotor and the system fan's wheel all turning, a faint haze inside the inspection bezel, the dome valve cycling every few seconds, the filter housing shuddering as the jets fire and the weigh readout climbing; blocked: mill and system fan stopped and the raw bin brimming at its poke door, the dome valve held shut with the transmitter pressure gauge hard over and the red lamp lit - the south chute has nowhere to send the powder
 

@@ -135,8 +135,9 @@ def motion_check(spec, runtime, roots, below_ground=(), edge_tolerance=.02):
                     roots[name].matrix_local=rest[name] @ transform(pose['pos'],pose['rot_deg'],pose['scale'])
                 bpy.context.view_layer.update()
                 for ob in meshes:
+                    to_godot=AXES.inverted() @ ob.matrix_world
                     for vertex in ob.data.vertices:
-                        p=AXES.inverted() @ (ob.matrix_world @ vertex.co).to_4d()
+                        p=to_godot @ vertex.co
                         floor=-edge_tolerance
                         for prefix,ymin,xrange,zrange in below_ground:
                             if (ob.name.startswith(prefix) or (ob.parent and ob.parent.name==prefix)) and xrange[0]<=p.x<=xrange[1] and zrange[0]<=p.z<=zrange[1]: floor=ymin

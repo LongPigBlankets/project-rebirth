@@ -1,0 +1,108 @@
+{
+  "near": {
+    "triangles": 11696,
+    "surfaces": 13,
+    "assemblies": {
+      "Steel": {
+        "triangles": 10788,
+        "surfaces": 5
+      },
+      "CoolingCrank": {
+        "triangles": 332,
+        "surfaces": 1
+      },
+      "PumpCrank": {
+        "triangles": 104,
+        "surfaces": 2
+      },
+      "PumpLink": {
+        "triangles": 28,
+        "surfaces": 1
+      },
+      "PumpPiston": {
+        "triangles": 28,
+        "surfaces": 1
+      },
+      "CoolingBar": {
+        "triangles": 192,
+        "surfaces": 1
+      },
+      "IncomingBar": {
+        "triangles": 192,
+        "surfaces": 1
+      },
+      "CoolingSpray": {
+        "triangles": 32,
+        "surfaces": 1
+      }
+    }
+  },
+  "medium": {
+    "triangles": 4740,
+    "surfaces": 12,
+    "assemblies": {
+      "Steel": {
+        "triangles": 4160,
+        "surfaces": 5
+      },
+      "CoolingCrank": {
+        "triangles": 204,
+        "surfaces": 1
+      },
+      "PumpCrank": {
+        "triangles": 72,
+        "surfaces": 2
+      },
+      "PumpLink": {
+        "triangles": 20,
+        "surfaces": 1
+      },
+      "PumpPiston": {
+        "triangles": 28,
+        "surfaces": 1
+      },
+      "CoolingBar": {
+        "triangles": 128,
+        "surfaces": 1
+      },
+      "IncomingBar": {
+        "triangles": 128,
+        "surfaces": 1
+      }
+    }
+  },
+  "far": {
+    "triangles": 2820,
+    "surfaces": 12,
+    "assemblies": {
+      "Steel": {
+        "triangles": 2400,
+        "surfaces": 5
+      },
+      "CoolingCrank": {
+        "triangles": 188,
+        "surfaces": 1
+      },
+      "PumpCrank": {
+        "triangles": 56,
+        "surfaces": 2
+      },
+      "PumpLink": {
+        "triangles": 20,
+        "surfaces": 1
+      },
+      "PumpPiston": {
+        "triangles": 28,
+        "surfaces": 1
+      },
+      "CoolingBar": {
+        "triangles": 64,
+        "surfaces": 1
+      },
+      "IncomingBar": {
+        "triangles": 64,
+        "surfaces": 1
+      }
+    }
+  }
+}
