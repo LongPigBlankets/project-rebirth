@@ -24,6 +24,8 @@ var bank_noise:=FastNoiseLite.new()
 var bed_noise:=FastNoiseLite.new()
 ## Boulders in the western river's rapids: world x, z, radius and top height.
 var west_boulders:Array[Vector4]=[]
+## The quarter-metre surface over the detailed rapid (rapid_detail.gd), or null.
+var rapid_detail
 ## West of this x (metres) the landscape belongs to the western river and its upland.
 const WEST_SIDE:=-2.0
 ## Smoothed floodplain-river centreline (world x), signed bend curvature and half width
@@ -568,9 +570,12 @@ func _build_water(_model) -> void:
 	_place_west_boulders()
 	_stamp_boulder_wakes()
 	water_field.upload()
+	rapid_detail=null
+	for rapid in RiverCourse.WEST_RAPIDS:
+		if rapid.x in RiverCourse.WEST_DETAILED: rapid_detail=preload("res://scripts/rapid_detail.gd").build(self,rapid)
 	var water := MeshInstance3D.new()
 	water.name = "Water"
-	water.mesh = _water_mesh()
+	water.mesh = _water_mesh(rapid_detail.rect if rapid_detail!=null else Rect2())
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	water_material = ShaderMaterial.new()
 	water_material.shader = preload("res://shaders/river.gdshader")
@@ -581,6 +586,18 @@ func _build_water(_model) -> void:
 	_bind_field(water_material)
 	water.material_override = water_material
 	add_child(water)
+	# The detailed rapid: a finer mesh over its patch, cut out of the main surface.
+	if rapid_detail!=null:
+		var patch := MeshInstance3D.new()
+		patch.name = "WaterDetail"
+		patch.mesh = rapid_detail.mesh(water_field)
+		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		patch.material_override = water_material
+		add_child(patch)
+		var area:Rect2=rapid_detail.rect
+		water_material.set_shader_parameter("water_detail",rapid_detail.texture)
+		water_material.set_shader_parameter("detail_rect",Vector4(area.position.x,area.position.y,area.size.x,area.size.y))
+		water_material.set_shader_parameter("detail_texels",Vector2(rapid_detail.texels))
 
 ## The current from continuity: in each 2 m row of cells a river carries its design
 ## discharge, shared across the row by depth^(2/3) as in Manning's equation, so water
@@ -956,19 +973,39 @@ func _extend_upland() -> void:
 			var h:=RiverCourse.west_upland(x*2.0+1.0,y*2.0+1.0)
 			if h>0.0: terrain_heights[tile]=h
 
-## Boulders strewn across the western river's rapids, some breaking the surface, and
-## fallen rock along the foot of the gorge walls, thickest at the rapids.
+## The western river's tongue at world z: the line of its deepest bed, where the most
+## water runs and a rapid's fast, unbroken water goes over the lip.
+func west_tongue_x(z:float) -> float:
+	var centre:=RiverCourse.west_centre(z)
+	var half:=RiverCourse.west_half_width(z)
+	var best:=centre
+	var lowest:=INF
+	var x:=centre-half*0.8
+	while x<=centre+half*0.8:
+		var bed:=surface_height(x,z)
+		if bed<lowest:
+			lowest=bed
+			best=x
+		x+=0.25
+	return best
+
+## Boulders strewn across the western river's rapids, some breaking the surface, clear
+## of each rapid's tongue, and fallen rock along the foot of the gorge walls, thickest
+## at the rapids.
 func _place_west_boulders() -> void:
 	west_boulders.clear()
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=51207
 	for rapid in RiverCourse.WEST_RAPIDS:
+		var tongue:=west_tongue_x(rapid.x+0.5)
 		for i in range(14):
 			var z:float=rapid.x+rng.randf_range(-1.0,rapid.y+3.0)
 			var half:=RiverCourse.west_half_width(z)
 			var x:=RiverCourse.west_centre(z)+rng.randf_range(-0.85,0.85)*half
 			var radius:=rng.randf_range(0.35,0.95)
 			var top:=RiverCourse.west_level(z)+rng.randf_range(-0.25,0.45)
+			var clear:=1.1+radius
+			if absf(x-tongue)<clear: x=tongue+signf(x-tongue+0.001)*clear
 			west_boulders.append(Vector4(x,z,radius,top))
 	# Every draw is made before any is rejected, so the rapids' boulders above keep
 	# their places whatever the banks do.
@@ -1011,8 +1048,9 @@ func _bind_field(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("field_bound",true)
 
 ## Water surface mesh: 1 m quads over wet cells and a two-cell margin. Vertices sit at the
-## field's level and the shader re-reads it, so level changes need no rebuild.
-func _water_mesh() -> ArrayMesh:
+## field's level and the shader re-reads it, so level changes need no rebuild. Quads
+## inside `hole` are left out: the detailed rapid's own mesh covers them.
+func _water_mesh(hole:=Rect2()) -> ArrayMesh:
 	var levels:PackedFloat32Array=water_field.dilated
 	var size:Vector2i=WaterField.SIZE
 	var vertices:=PackedVector3Array()
@@ -1043,6 +1081,7 @@ func _water_mesh() -> ArrayMesh:
 				ids.append(id)
 		for sy in range(2):
 			for sx in range(2):
+				if hole.has_area() and hole.has_point(WaterField.ORIGIN+Vector2(x*2+sx,y*2+sy)+Vector2(0.5,0.5)): continue
 				var a:=ids[sy*3+sx]
 				indices.append_array([a,ids[sy*3+sx+1],ids[sy*3+sx+4],a,ids[sy*3+sx+4],ids[sy*3+sx+3]])
 	var normals:=PackedVector3Array()

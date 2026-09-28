@@ -74,8 +74,10 @@ static func generate(world) -> Dictionary:
 				var ramp:=deck-STEP*float(k+1)
 				if ramp>float(result.get(tile,0.0)): result[tile]=ramp
 	return result
+## Floodplain water: the main map's river and pond, level with the camp. The western
+## river's last pool lies at the same level but in the annex's gorge.
 static func _floodplain(world,tile:Vector2i) -> bool:
-	return not world.has_method("water_level") or world.water_level(tile)<=RiverCourse.FLOODPLAIN_LEVEL+0.01
+	return tile.x>=0 and (not world.has_method("water_level") or world.water_level(tile)<=RiverCourse.FLOODPLAIN_LEVEL+0.01)
 static func level(heights: Dictionary,tile: Vector2i) -> float:
 	return float(heights.get(tile,0.0))
 static func height_at(heights: Dictionary,point: Vector3) -> float:

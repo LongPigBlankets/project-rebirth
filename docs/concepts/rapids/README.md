@@ -1,8 +1,10 @@
 # Rapids and drop-offs: owner references
 
 Two reference images the owner generated on 28 September 2026 as targets for the
-western river's rapids. Art references, not implemented features. The proposal built
-on them (three models, placed by drop) is in the river study report, round 6.
+western river's rapids. The proposal built on them (three models, placed by drop) is
+in the river study report, round 6. The first model, the boulder rapid, is being
+tried at the exit cascade (z 193 m) as a test piece: see "The detailed rapid" in
+[western-river.md](../../western-river.md).
 
 ![A boulder rapid in a meadow river](reference-rapid.jpg)
 

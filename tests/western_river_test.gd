@@ -127,7 +127,6 @@ func _init() -> void:
 			var expected:float=Elevation.level(w.terrain_heights,tile)
 			expect(height>=expected-0.08 and height<=expected+0.001,"Dry annex tile agrees with simulation elevation: %s %.2f vs %.2f" % [tile,height,expected])
 	var field=terrain.water_field
-	var rapid_cells:=0
 	# Continuity sets the speed: slower through the deep pools, faster down the rapids.
 	var pool_speed:=Vector2.ZERO
 	var rapid_speed:=Vector2.ZERO
@@ -138,12 +137,19 @@ func _init() -> void:
 		expect(absf(field.surface[index]-w.water_level(Vector2i(span.x,y)))<0.01,"Water field carries the western river's level on row %d" % y)
 		var speed:=Vector2(field.vel_x[index],field.vel_z[index]).length()
 		expect(speed>=0.3,"The western river flows on row %d: %.2f m/s" % [y,speed])
-		if RiverCourse.west_rapid(y*2.0+1.0)>0.9:
-			rapid_speed+=Vector2(speed,1.0)
-			if field.turbulence[index]>=0.5: rapid_cells+=1
+		if RiverCourse.west_rapid(y*2.0+1.0)>0.9: rapid_speed+=Vector2(speed,1.0)
 		elif RiverCourse.west_rapid(y*2.0+1.0)<0.05: pool_speed+=Vector2(speed,1.0)
 	expect(rapid_speed.x/rapid_speed.y>pool_speed.x/pool_speed.y*1.3,"Rapids run faster than pools: %.2f against %.2f m/s" % [rapid_speed.x/rapid_speed.y,pool_speed.x/pool_speed.y])
-	expect(rapid_cells>=6,"Rapids churn into whitewater: %d rows" % rapid_cells)
+	# The water falls in drops of at least half a metre, each churning white at its foot.
+	for rapid in RiverCourse.WEST_RAPIDS:
+		expect(rapid.z>=RiverCourse.WEST_MIN_DROP,"The drop at %d m falls at least %.1f m: %.2f" % [rapid.x,RiverCourse.WEST_MIN_DROP,rapid.z])
+		var churn:=0.0
+		for z in [rapid.x+rapid.y-1.0,rapid.x+rapid.y+1.0,rapid.x+rapid.y+3.0]:
+			var index:int=field.index(field.cell_of(Vector2(RiverCourse.west_centre(z),z)))
+			churn=maxf(churn,field.turbulence[index])
+		expect(churn>=0.5,"The drop at %d m churns into whitewater at its foot: %.2f" % [rapid.x,churn])
+	var pool_fall:=RiverCourse.west_level(150.0)-RiverCourse.west_level(160.0)
+	expect(pool_fall>0.0 and pool_fall<0.05,"Pools between the drops are nearly flat: %.3f m over 10 m" % pool_fall)
 	expect(terrain.west_boulders.size()>=40,"Boulders strew the rapids")
 	var model_node:MeshInstance3D=terrain.get_node_or_null("ConcreteBridge")
 	expect(model_node!=null and model_node.mesh!=null and model_node.mesh.get_faces().size()>100,"The concrete bridge is drawn")

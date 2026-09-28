@@ -99,7 +99,7 @@ func _init() -> void:
 	# The floodplain river and pond stay level with the camp; the western river runs in
 	# a gorge cut into the annex's upland (western_river_test.gd).
 	for tile in world.water_tiles:
-		if world.water_level(tile)<=-0.11: expect(Elevation.level(world.terrain_heights,tile)==0,"Water remains at its original level")
+		if tile.x>=0 and world.water_level(tile)<=-0.11: expect(Elevation.level(world.terrain_heights,tile)==0,"Water remains at its original level")
 	var ridge:=Vector3(159,0,37)
 	var hit: Variant=Elevation.raycast(world.terrain_heights,ridge+Vector3.UP*40,Vector3.DOWN)
 	expect(hit!=null and absf(hit.y-4)<0.001,"Ground picking lands on hill, not old y=0 plane")

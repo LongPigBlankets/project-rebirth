@@ -32,11 +32,13 @@ const VIEWS:={
 	"north":{"target":Vector3(50,0,-24),"distance":40.0,"yaw":0.5,"tilt":0.75},
 	"north-apron":{"target":Vector3(50,0,-72),"distance":55.0,"yaw":0.3,"tilt":0.62},
 	"south-apron":{"target":Vector3(60,0,214),"distance":55.0,"yaw":2.9,"tilt":0.62},
-	# The western river in the annex: its gorge, a rapid, a beach, the exit cascade.
+	# The western river in the annex: its gorge, a rapid, a beach, the exit cascade (also
+	# low from downstream, facing the drop).
 	"west-gorge":{"target":Vector3(-80,0,108),"distance":30.0,"yaw":0.9,"tilt":0.72},
 	"west-rapids":{"target":Vector3(-80,0,122),"distance":22.0,"yaw":1.2,"tilt":0.8},
 	"west-beach":{"target":Vector3(-79,0,151),"distance":28.0,"yaw":1.3,"tilt":0.7},
 	"west-cascade":{"target":Vector3(-88,0,197),"distance":30.0,"yaw":1.0,"tilt":0.7},
+	"west-cascade-low":{"target":Vector3(-87,0,196),"distance":18.0,"yaw":0.1,"tilt":0.2},
 	"west-overview":{"target":Vector3(-60,0,150),"distance":110.0,"yaw":0.8,"tilt":0.75},
 	# The concrete bridge from the east bank and from downstream, and the middle cove.
 	"west-bridge":{"target":Vector3(-82,0,110),"distance":34.0,"yaw":1.15,"tilt":0.5},
@@ -116,7 +118,9 @@ func run() -> void:
 		for particles in spray.get_children():
 			particles.speed_scale=0.0
 			particles.restart()
-	if env("RIVER_LOOK_HIDE_WATER","0")=="1": terrain.get_node("Water").visible=false
+	if env("RIVER_LOOK_HIDE_WATER","0")=="1":
+		for label in ["Water","WaterDetail"]:
+			if terrain.get_node_or_null(label)!=null: terrain.get_node(label).visible=false
 	# RIVER_LOOK_FIELD="sediment=0.8;pollutant=0.3;wet_memory=1" fills the water field's
 	# quality arrays everywhere, to preview what a water simulation would show.
 	for pair in env("RIVER_LOOK_FIELD","").split(";",false):

@@ -20,6 +20,11 @@ uniform float interaction_strength : hint_range(0.0, 1.0) = 1.0;
 uniform sampler2D field_a : filter_linear, repeat_disable;
 uniform sampler2D field_b : filter_linear, repeat_disable;
 uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
+// The detailed rapid (rapid_detail.gd): a quarter-metre surface over one patch, with
+// height (m), aeration and current (m/s, x and z). A zero-width rect means none.
+uniform sampler2D water_detail : filter_linear, repeat_disable;
+uniform vec4 detail_rect = vec4(0.0);
+uniform vec2 detail_texels = vec2(1.0);
 
 // Baked by tools/bake_water_textures.py.
 uniform sampler2D water_normal : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -62,6 +67,14 @@ varying vec3 world;
 // Filtered water fraction at 2 m tile corners from world -160 m (terrain_layer.gd).
 vec2 shore_uv(vec2 p) { return ((p + 160.0) * 0.5 + 0.5) / 261.0; }
 vec2 field_uv(vec2 p) { return (p - field_rect.xy) / field_rect.zw; }
+vec2 detail_uv(vec2 p) { return ((p - detail_rect.xy) / 0.25 + 0.5) / detail_texels; }
+// None at the patch's edge and all of it 1.5 m in, so the patch meets the field's
+// surface exactly where the main water mesh stops (rapid_detail.gd weight()).
+float detail_weight(vec2 p) {
+	if (detail_rect.z <= 0.0) return 0.0;
+	vec2 inside = min(p - detail_rect.xy, detail_rect.xy + detail_rect.zw - p);
+	return smoothstep(0.0, 1.5, min(inside.x, inside.y));
+}
 
 float hash(vec2 p) { vec3 a = fract(vec3(p.xyx) * 0.1031); a += dot(a, a.yzx + 33.33); return fract((a.x + a.y) * a.z); }
 float noise(vec2 p) {
@@ -95,6 +108,8 @@ void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	// The surface follows the water field, so a changing level needs no new mesh.
 	float level = textureLod(field_a, field_uv(world.xz), 0.0).r;
+	float detail = detail_weight(world.xz);
+	if (level > -500.0 && detail > 0.0) level = mix(level, textureLod(water_detail, detail_uv(world.xz), 0.0).r, detail);
 	if (level > -500.0) { VERTEX.y += level - world.y; world.y = level; }
 }
 
@@ -118,6 +133,21 @@ void fragment() {
 	vec2 direction = normalize(mix(field.rg * 2.0 - 1.0, local.rg * 2.0 - 1.0, interaction) + vec2(0.0001));
 	float speed = mix(field.b, local.b, interaction);
 	float turbulence = mix(field.a, local.a, interaction);
+	// On the detailed rapid, its own current, aeration and surface slope take over.
+	float detail = detail_weight(p);
+	float detail_aeration = 0.0;
+	vec2 detail_slope = vec2(0.0);
+	if (detail > 0.0) {
+		vec4 d = texture(water_detail, detail_uv(p));
+		float d_speed = length(d.zw);
+		direction = normalize(mix(direction, d_speed > 0.01 ? d.zw / d_speed : direction, detail) + vec2(0.0001));
+		speed = mix(speed, d_speed / 0.8, detail);
+		turbulence = mix(turbulence, d.y, detail);
+		detail_aeration = d.y;
+		float hx = texture(water_detail, detail_uv(p + vec2(0.2, 0.0))).r - texture(water_detail, detail_uv(p - vec2(0.2, 0.0))).r;
+		float hz = texture(water_detail, detail_uv(p + vec2(0.0, 0.2))).r - texture(water_detail, detail_uv(p - vec2(0.0, 0.2))).r;
+		detail_slope = -vec2(hx, hz) / 0.4 * detail;
+	}
 	vec2 velocity = direction * speed * current_speed;
 
 	// Two-phase flow-map advection with a per-area phase offset (no global pulsing).
@@ -136,13 +166,14 @@ void fragment() {
 	// uniform texture; calm patches also read glassier in the reflection.
 	float calm = texture(water_foam, (p - offset_a) / 13.0).b * weight_a + texture(water_foam, (p - offset_b) / 13.0).b * weight_b;
 	float agitation = mix(mix(0.30, 1.0, clamp(speed, 0.0, 1.0)), 0.45, 1.0 - river) * mix(0.35, 1.35, smoothstep(0.25, 0.75, calm)) + turbulence * 1.4;
-	vec2 slope = (mid * 0.74 + fine * 0.22) * ripple_strength * agitation + broad * ripple_strength * 0.35;
+	vec2 slope = (mid * 0.74 + fine * 0.22) * ripple_strength * agitation + broad * ripple_strength * 0.35 + detail_slope;
 	// Whitewater where fast water tumbles down a rapid (turbulence and speed from the
 	// water field): standing waves stay put across the current while aerated streaks
 	// race along it. Slow water, even around rocks, keeps the ordinary foam below.
 	float white = smoothstep(0.35, 0.85, turbulence) * smoothstep(1.3, 2.4, speed);
+	white = mix(white, detail_aeration, detail);
 	float aerated = 0.0;
-	if (white > 0.001) {
+	if (white > 0.001 && detail < 1.0) {
 		vec2 across_dir = vec2(-direction.y, direction.x);
 		float along = dot(p, direction);
 		float across = dot(p, across_dir);
@@ -158,7 +189,30 @@ void fragment() {
 		float crests = smoothstep(0.55, 0.98, crest) * smoothstep(0.2, 0.62, texture(water_foam, vec2(across / 2.2 + 0.53, along / 1.7)).b);
 		aerated = clamp(crests * 0.85 + streaks * 0.55 * (0.4 + 0.6 * crests), 0.0, 1.0) * white;
 		// Crests tilt the surface toward the current and break up the reflection.
-		slope += direction * cos(along * 4.4 + wobble) * 0.45 * white;
+		slope += direction * cos(along * 4.4 + wobble) * 0.45 * white * (1.0 - detail);
+		aerated *= 1.0 - detail;
+	}
+	if (detail > 0.0) {
+		// The detailed rapid's whitewater: bubbly foam wherever its water is aerated,
+		// broken up by the advected lace, and streaks that trail downstream from it with
+		// clear water between them.
+		float lace_a = texture(water_foam, (p - offset_a) / 1.7, 0.4).r;
+		float lace_b = texture(water_foam, (p - offset_b) / 1.7 + vec2(0.31, 0.17), 0.4).r;
+		float bubbles = (lace_a * weight_a + lace_b * weight_b) * renorm * 0.8;
+		float cover = smoothstep(1.0 - detail_aeration - 0.12, 1.0 - detail_aeration + 0.3, bubbles) * smoothstep(0.04, 0.35, detail_aeration);
+		float trail = 0.0;
+		for (int i = 1; i <= 4; i++) {
+			trail = max(trail, texture(water_detail, detail_uv(p - direction * float(i) * 0.9)).g * (1.0 - float(i) * 0.18));
+		}
+		vec2 across_dir = vec2(-direction.y, direction.x);
+		vec2 qa = p - offset_a;
+		vec2 qb = p - offset_b;
+		float sa = texture(water_foam, vec2(dot(qa, across_dir) / 0.9, dot(qa, direction) / 4.5), 0.6).r;
+		float sb = texture(water_foam, vec2(dot(qb, across_dir) / 0.9 + 0.37, dot(qb, direction) / 4.5), 0.6).r;
+		float streak = smoothstep(0.45, 0.8, (sa * weight_a + sb * weight_b) * renorm * 0.8) * smoothstep(0.15, 0.6, trail) * (1.0 - smoothstep(0.3, 0.7, detail_aeration));
+		aerated += max(cover, streak * 0.6) * detail;
+		// Foam lumps catch the light: rougher ripples where the water is white.
+		slope += fine * ripple_strength * 1.6 * cover * detail;
 	}
 	vec3 n = normalize(vec3(slope.x, 1.0, slope.y));
 	vec3 flat_view = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;

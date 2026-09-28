@@ -1,24 +1,40 @@
 # The western river
 
 A steep river runs down the west side of the annex (world x −100…0 m, z 100…200 m).
-It falls 5.24 m across the annex's 100 m, 3° on average, in pools and four rapids,
-and leaves the map at the floodplain level. North of the annex it keeps climbing
-into the hills; south of it, it runs on through its own valley. The course, levels
-and bank heights are pure functions in `scripts/river_course.gd` (`west_*`).
+It falls 5.24 m across the annex's 100 m, 3° on average, in steps: nearly flat pools
+and four drops of 1.1 to 1.4 m. It leaves the map at the floodplain level. North of
+the annex it keeps climbing into the hills the same way; south of it, it runs on
+through its own valley. The course, levels and bank heights are pure functions in
+`scripts/river_course.gd` (`west_*`).
 
 ## Course
 
 - **Width.** 4 to 7 tiles (9 to 13 m), wandering ±5 m around x = −84 m. At least three
   dry tiles stay between it and the annex's west edge.
-- **Level.** 5.12 m where it enters the annex, then pools falling about 3 cm per
-  metre and four rapids (at z 118, 141, 166 and 193 m) dropping 0.6 to 0.9 m over
-  5 to 7 m each. The last rapid ends at the map edge at −0.12 m, the floodplain
-  level. Each water tile's level is in `world.water_surface`.
-- **Banks.** The river runs in a gorge 1.4 to 3.4 m deep. Each rim rises and falls
-  every 15 to 30 m, never faster than half a metre per tile, so the rims stay
-  walkable. On the east side the gorge opens twice onto low gravel beaches
-  (z 146…156 and 176…188 m, 0.2 to 0.7 m above the water) below the second and third
-  rapids.
+- **Level.** 5.12 m where it enters the annex, then pools falling 0.25% (2.5 mm per
+  metre; real pools fall well under 1%) and four drops that take the rest of the
+  fall (`WEST_RAPIDS`):
+
+  | Drop at z (m) | Over (m) | Height (m) | Kind |
+  |---:|---:|---:|---|
+  | 118 | 4.0 | 1.10 | boulder rapid |
+  | 141 | 1.5 | 1.20 | ledge |
+  | 166 | 3.0 | 1.40 | boulder rapid |
+  | 193 | 3.5 | 1.32 | boulder rapid, the exit cascade |
+
+  No drop is under half a metre (`WEST_MIN_DROP`). The last pool reaches the map edge
+  at −0.12 m, the floodplain level. North of the annex the river climbs 3° on
+  average the same way: a drop in the middle of every 20 to 28 m, 1.0 to 1.4 m high,
+  pools between. Each water tile's level is in `world.water_surface`.
+- **Banks.** The banks stand on the valley floor the gorge is cut into
+  (`west_valley_level`), which keeps the river's earlier even profile, so walking
+  heights did not move when the water took to steps. The gorge is therefore
+  shallowest just above each drop and deepest below it: its rims stand about 0.9 to
+  3.3 m over the water, never less than 0.45 m (`WEST_LOW_BANK`) before rounding to
+  the half-metre tiles. Each rim rises and falls every 15 to 30 m, never faster than
+  half a metre per tile, so the rims stay walkable. On the east side the gorge opens
+  twice onto low gravel beaches (z 146…156 and 176…188 m, 0.25 to 0.35 m above the
+  water) below the second and third drops.
 - **Upland.** The annex rises to the gorge's rim: level with the west bank on the
   narrow west strip, and on the east side a 4 m flat rim, then an even slope down to
   the floodplain at x = −24 m. The western high hill still rises from it. Tile
@@ -61,8 +77,10 @@ shortest. They are data for a future water simulation; nothing builds dams yet.
 
 | z (m) | Crest length (m) | Greatest height (m) |
 |---:|---:|---:|
-| 114 | 9.1 | 2.2 |
-| 128 | 9.9 | 1.9 |
+| 114 | 9.1 | 1.8 |
+
+Heights are the lower bank over the water. The site at z 128 m dropped out when the
+pools levelled: the water now stands higher there, just above the ledge at 141 m.
 
 ## Rendering
 
@@ -75,10 +93,11 @@ shortest. They are data for a future water simulation; nothing builds dams yet.
   steep faces. The walls still reach the rim before a dry tile's centre, so every
   dry tile keeps its walking height.
 - The bed: pools of differing depth along a wandering deepest line, a plunge pool
-  about a metre deeper below each rapid, and a shallower tail before the next one.
-  Over most of its bed the river runs 0.25 to 1.8 m deep. Down each rapid a smooth, deeper tongue runs between shallow rock,
-  crossed by ribs of harder rock. Whitewater follows the shallow rock and thins over
-  the tongue.
+  about a metre deeper below each drop, and a shallower tail before the next one.
+  The bed steps down with the water at each drop. Over most of its bed the river
+  runs 0.4 to 1.4 m deep. Down each drop a smooth, deeper tongue runs between shallow
+  rock, crossed by ribs of harder rock; the drop's boulders keep clear of it.
+  Whitewater follows the shallow rock and thins over the tongue.
 - Fallen boulders line the foot of both walls, thickest at the rapids, some breaking
   the surface, with whitewater around them.
 - Under the concrete bridge the banks are kept clear, so both piers stand in open water,
@@ -87,9 +106,10 @@ shortest. They are data for a future water simulation; nothing builds dams yet.
   section (see [water-field.md](water-field.md)).
 - Boulders are strewn across the rapids, some breaking the surface, and the water
   field carries whitewater mixing around and below them and along the banks.
-- The water field holds the sloping level, a current from the local fall (about
-  1.3 m/s over pools, 3 m/s down the rapids) and mixing on the steep reaches, so the
-  same water shaders draw it without any river-specific code.
+- The water field holds the stepped level, the current from continuity (about 1 m/s
+  through the pools, 1.6 m/s at the drops on its 2 m cells) and mixing on the steep
+  reaches, so the same water shaders draw it without any river-specific code.
+- Spray and a low mist rise where each drop lands in the pool below.
 - The annex has a half-metre terrain mesh. Along both rivers beyond the detailed
   squares the terrain ring is refined to 1 m, and every edge between a finer and a
   coarser mesh is stitched, so gorges crossing a mesh edge leave no cracks.
@@ -100,11 +120,51 @@ shortest. They are data for a future water simulation; nothing builds dams yet.
   grime under overhangs, dirt and lichen on top, and dark, mossy staining near the
   water.
 
+## The detailed rapid
+
+The water field's 2 m cells can only tilt the surface down a drop: seen from above,
+that reads as a flat sheet with whitewater painted on. Rapids listed in
+`WEST_DETAILED` (the exit cascade at z 193 m so far, as the test piece) get a
+quarter-metre surface instead (`scripts/rapid_detail.gd`), baked when the terrain
+is built (about 0.25 s):
+
+- **Lip.** The pool draws down about 14 cm to the brink over the last 2.5 m, most
+  over the tongue, the line of the deepest bed (`west_tongue_x`), and slides over
+  the lip glassy.
+- **Face.** The surface steepens toward the foot. Whitewater starts some way down,
+  except in the tongue, which stays a dark, unbroken V.
+- **Foot.** A dip where the water lands, a boil 1.5 m below, and a white band 2 to 4
+  m long across the channel.
+- **Standing waves.** A train about 3.1 m apart (2πv²/g at 2.2 m/s), up to 0.3 m
+  crest to trough, bending back toward the banks and shrinking over 12 m. The
+  first crests break white.
+- **Eddies.** Along both banks below the drop, slack water turns back upstream,
+  with foam lines at their edges.
+- **Boulders.** Water heaps up on the upstream face of each one that stands out of
+  the water (by a third of its speed head) and breaks white round it. Behind it
+  lies a dip, then a V-shaped wake that only fast water raises. A boulder just under
+  the surface pours over into a hole with a white band behind it. The current
+  splits round boulders as in potential flow past a cylinder.
+
+The patch is a small half-float texture (height, aeration, current) over a
+quarter-metre mesh; the main water mesh leaves the patch out. The water shaders of
+every quality blend the patch's surface in over its outer 1.5 m, so it meets the
+field's surface without a seam. High and Medium draw its whitewater as bubbly foam
+wherever the water is aerated, with streaks trailing downstream from it and clear
+water between; Standard does the same more simply, with half the relief's slope so
+its shiny finish does not glare. Gameplay keeps the field's levels. The patch costs
+about 0.1 to 0.25 ms a frame at 3600×2025 on an M5 Pro, measured twice, alternating
+with the build before it.
+
 ## Tests and captures
 
 `tests/western_river_test.gd` covers the course, levels, rapids, banks, drinking,
 bridges (the concrete bridge too), coves, wheels, reachability, terrain agreement,
-the water field and dam sites. `tests/bridge_span_test.gd` covers bridge spans and
-`tests/building_flatten_test.gd` site flattening. `tests/river_look_capture.gd` has
-eight views of the western river: `west-overview`, `west-gorge`, `west-rapids`,
-`west-beach`, `west-cascade`, `west-bridge`, `west-bridge-low` and `west-cove`.
+the water field, the drops and dam sites. `tests/rapid_detail_test.gd` covers the
+detailed rapid: its fall, glassy lip and tongue, white band, standing waves, the
+boulders' pillows, gameplay levels left alone, and the seam with the main surface.
+`tests/bridge_span_test.gd` covers bridge spans and `tests/building_flatten_test.gd`
+site flattening. `tests/river_look_capture.gd` has nine views of the western river:
+`west-overview`, `west-gorge`, `west-rapids`, `west-beach`, `west-cascade`,
+`west-cascade-low` (the exit cascade from low downstream), `west-bridge`,
+`west-bridge-low` and `west-cove`.

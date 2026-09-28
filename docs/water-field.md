@@ -59,7 +59,8 @@ Measured before these rules, the western river's discharge ranged from 0.7 to 24
 along its length and fell to 0.7 m³/s in a 0.1 m deep section just below the bridge.
 With them it stays within sampling noise of the design, 5.4 to 9.0 m³/s from the 5th to
 the 95th percentile of its sections, and the channel under the bridge keeps 0.6 to
-1.1 m of water.
+1.1 m of water. Since the river took to flat pools and drops of at least half a metre
+it carries 5.6 to 9.1 m³/s, about 1 m/s through the pools.
 
 ## What reads it
 
@@ -71,6 +72,19 @@ the 95th percentile of its sections, and the channel under the bridge keeps 0.6 
 - **Ground and debris shaders.** The local water level for the submerged bed, the
   splash line and wet rocks.
 - **Water wheel.** `level_at()` places the wheel's froth and spray at the actual surface.
+
+## Detail over the field
+
+A rapid needs more than 2 m cells can hold. Rapids listed in `RiverCourse.WEST_DETAILED`
+carry a quarter-metre patch (`scripts/rapid_detail.gd`, described in
+[western-river.md](western-river.md)): a half-float texture of surface height,
+aeration and current (m/s) over a rectangle on whole metres, and its own quarter-metre
+mesh. The main water mesh leaves the rectangle out, and every water shader blends the
+patch in over its outer 1.5 m, so the two meet exactly. The patch is presentation
+only, baked from the field, the terrain and the boulders: gameplay and a simulation
+keep reading and writing the field. A simulation that changes a rapid's discharge
+would rebake its patch. On the 5 km map, patches like this would sit in a sparse atlas,
+baked near the camera.
 
 ## Adapting a simulation
 

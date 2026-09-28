@@ -10,11 +10,12 @@ func build() -> void:
 	var mist:=_material(0.07)
 	var index:=0
 	for rapid in RiverCourse.WEST_RAPIDS:
-		var middle:float=rapid.x+rapid.y*0.6
-		var half:=RiverCourse.west_half_width(middle)
-		var at:=Vector3(RiverCourse.west_centre(middle),RiverCourse.west_level(middle),middle)
+		# Where each drop lands in the pool below: spray stays low and near the impact.
+		var landing:float=rapid.x+rapid.y+0.4
+		var half:=RiverCourse.west_half_width(landing)
+		var at:=Vector3(RiverCourse.west_centre(landing),RiverCourse.west_level(landing),landing)
 		# Droplets flung up where the water breaks, falling back within a second.
-		var droplets:=_emitter("Spray%d" % index,at+Vector3(0,0.1,0),Vector3(half*0.75,0.1,rapid.y*0.5+0.5),spray,index*2+1)
+		var droplets:=_emitter("Spray%d" % index,at+Vector3(0,0.1,0),Vector3(half*0.75,0.1,1.2),spray,index*2+1)
 		droplets.amount=220
 		droplets.lifetime=0.85
 		var process:ParticleProcessMaterial=droplets.process_material
@@ -29,7 +30,7 @@ func build() -> void:
 		process.scale_max=0.17
 		add_child(droplets)
 		# A low veil of mist that drifts downstream and thins out.
-		var veil:=_emitter("Mist%d" % index,at+Vector3(0,0.35,2.0),Vector3(half*0.9,0.25,rapid.y*0.5+2.5),mist,index*2+2)
+		var veil:=_emitter("Mist%d" % index,at+Vector3(0,0.35,2.0),Vector3(half*0.9,0.25,3.0),mist,index*2+2)
 		veil.amount=18
 		veil.lifetime=5.5
 		var drift:ParticleProcessMaterial=veil.process_material
