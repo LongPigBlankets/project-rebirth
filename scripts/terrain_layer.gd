@@ -868,6 +868,28 @@ func update_terrain(model) -> void:
 			old.queue_free()
 	_build_hill_shadows()
 	_build_annex_shadows()
+	# Tufts stand on the ground they were built for: rebuild the cells over a levelled site.
+	var grass=get_node_or_null("MeadowTufts")
+	if grass!=null: grass.refresh_area(world)
+
+## Worn ground (WorldState.foot_traffic, one texel per half-metre square): tufts thin out
+## within half a metre of it (meadow.gdshader) and the ground shows bare earth
+## (ground.gdshader, Forward+). Redrawn when the world publishes new wear, hourly at most.
+var wear_texture:ImageTexture
+func update_wear(traffic:PackedByteArray) -> void:
+	var cells:=WorldState.TRAFFIC_CELLS
+	var data:=traffic
+	if data.size()!=cells.x*cells.y:
+		data=PackedByteArray()
+		data.resize(cells.x*cells.y)
+	var image:=Image.create_from_data(cells.x,cells.y,false,Image.FORMAT_R8,data)
+	# Mipmaps let the ground read wear softly (a metre-wide average at its edges).
+	image.generate_mipmaps()
+	if wear_texture==null:
+		wear_texture=ImageTexture.create_from_image(image)
+		ground_material.set_shader_parameter("ground_wear",wear_texture)
+		get_node("MeadowTufts").material_override.set_shader_parameter("ground_wear",wear_texture)
+	else: wear_texture.update(image)
 
 ## Mesh spacing (metres) of the 2 m cell whose corner is (x, z): half a metre in the two
 ## detailed squares, a metre along both rivers beyond them, two metres elsewhere.
@@ -1252,6 +1274,15 @@ func _details(model) -> void:
 	mist.build(water_field,water_material.get_shader_parameter("shore_mask"))
 	add_child(mist)
 	update_clearings(model)
+	update_wear(model.foot_traffic)
+
+## Grass grows to within half a metre of a building's walls, so it has its own mask:
+## four texels per metre over the grass fields (the area meadow.gdshader samples).
+const GRASS_MASK_ORIGIN:=Vector2(-100.0,-50.0)
+const GRASS_MASK_SIZE:=Vector2i(350,250)
+const GRASS_MASK_TEXELS:=4
+## Tufts stand at least this far outside a footprint: their blades reach the walls.
+const GRASS_CLEARANCE:=0.25
 
 func update_clearings(model) -> void:
 	# Includes the western annex, excavation, entrances and work areas. GPU mask
@@ -1261,14 +1292,24 @@ func update_clearings(model) -> void:
 	# The concrete bridge's deck and the coves' paths stay clear of grass and stones.
 	for bridge in model.fixed_bridges: regions.append(bridge.rect.grow(1))
 	for row in RiverCourse.WEST_COVE_ROWS: regions.append(RiverCourse.west_cove_path(row))
+	# Grass: those fixed areas, and each building's footprint plus GRASS_CLEARANCE. Its
+	# doors and work spots keep their grass until settlers wear it away (foot traffic).
+	var grass_areas:Array[Rect2]=[]
+	for region in regions: grass_areas.append(Rect2(Vector2(region.position)*2.0,Vector2(region.size)*2.0))
 	for building in model.buildings:
+		grass_areas.append(Rect2(Vector2(building.tile)*2.0,Vector2(building.footprint())*2.0).grow(GRASS_CLEARANCE))
 		regions.append(Rect2i(building.tile,building.footprint()).grow(1))
 		for tile in building.entry_tiles()+building.work_tiles(): regions.append(Rect2i(tile-Vector2i.ONE,Vector2i(3,3)))
 	_paint_clearings(clearings,regions)
-	# Grass grows beneath deposits/supplies; rocks still leave them readable.
-	grass_clearing_image=clearings.duplicate()
+	if grass_clearing_image==null: grass_clearing_image=Image.create(GRASS_MASK_SIZE.x*GRASS_MASK_TEXELS,GRASS_MASK_SIZE.y*GRASS_MASK_TEXELS,false,Image.FORMAT_R8)
+	grass_clearing_image.fill(Color.BLACK)
+	for area in grass_areas:
+		var a:=Vector2i(((area.position-GRASS_MASK_ORIGIN)*GRASS_MASK_TEXELS).floor())
+		var b:=Vector2i(((area.end-GRASS_MASK_ORIGIN)*GRASS_MASK_TEXELS).ceil())
+		grass_clearing_image.fill_rect(Rect2i(a,b-a),Color.WHITE)
 	if grass_clearing_texture==null: grass_clearing_texture=ImageTexture.create_from_image(grass_clearing_image)
 	else: grass_clearing_texture.update(grass_clearing_image)
+	# Grass grows beneath deposits/supplies; rocks still leave them readable.
 	regions.assign([Rect2i(model.depot-Vector2i(2,2),Vector2i(5,5))])
 	for resource in model.resources:
 		if resource.good!="wood": regions.append(Rect2i(DataSchema.vector2i_value(resource.cell)-Vector2i.ONE,Vector2i(3,3)))

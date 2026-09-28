@@ -127,6 +127,31 @@ func _release(block:Dictionary) -> void:
 	for chunk in block.chunks: chunk.node.queue_free()
 	block.chunks.clear()
 
+## Rebuilds the tufts over an area (metres) whose ground changed, e.g. a levelled site:
+## the field regenerates those cells at the new heights and any drawn cell takes the new
+## buffer.
+func refresh_area(area:Rect2) -> void:
+	var from:=Vector2i((area.position/field.CELL).floor())
+	var to:=Vector2i((area.end/field.CELL).ceil())
+	for cz in range(from.y,to.y):
+		for cx in range(from.x,to.x):
+			var key:=Vector2i(cx,cz)
+			if not field.cells.has(key): continue
+			var old:Dictionary=field.cells[key]
+			field.instance_count-=old.count
+			for i in range(old.count): field.variant_counts[int(old.buffer[i*field.STRIDE+15])]-=1
+			field.cells.erase(key)
+			var record:Dictionary=field.cell(key)
+			total_instances+=record.count-old.count
+			for block in blocks:
+				for chunk in block.chunks:
+					if chunk.key!=key: continue
+					var instances:MultiMesh=chunk.node.multimesh
+					instances.instance_count=record.count
+					if record.count>0: instances.buffer=record.buffer
+					instances.custom_aabb=bounds_for(record.low,record.high)
+					chunk.count=record.count
+
 func all_chunks() -> Array[Dictionary]:
 	var out:Array[Dictionary]=[]
 	for block in blocks: out.append_array(block.chunks)

@@ -13,9 +13,12 @@ render_mode cull_disabled;
 // Global tint over the variants' own colours (grass_library.gd); neutral by default.
 uniform vec3 meadow_tint=vec3(1.0,1.0,1.0);
 uniform float look_saturation : hint_range(0.0,1.0) = 1.0;
-uniform sampler2D building_clearings : filter_linear, repeat_disable;
+// Where buildings stand (terrain_layer.gd: footprints plus a quarter metre, 4 texels/m).
+uniform sampler2D building_clearings : filter_nearest, repeat_disable;
 uniform float motion_time = -1.0;
 uniform vec3 lod_camera_position = vec3(100.0,60.0,160.0);
+// Worn ground (WorldState.foot_traffic via terrain_layer.gd): half-metre squares, 0-1.
+uniform sampler2D ground_wear : hint_default_black, filter_linear, repeat_disable;
 // Water field (terrain_layer.gd): grass the water covered recently stays dark while it dries.
 uniform sampler2D field_a : filter_linear, repeat_disable;
 uniform sampler2D field_b : filter_linear, repeat_disable;
@@ -48,7 +51,22 @@ void vertex() {
 	float edge=min(min(origin.x+100.0,250.0-origin.x),min(origin.z+50.0,200.0-origin.z));
 	edge=min(edge,notch);
 	tuft*=smoothstep(0.0,12.0+sin(origin.x*0.3+origin.z*0.21)*3.0,edge);
-	tuft*=1.0-textureLod(building_clearings,(origin.xz+vec2(100.0,50.0))/vec2(350.0,250.0),0.0).r;
+	tuft*=step(textureLod(building_clearings,(origin.xz+vec2(100.0,50.0))/vec2(350.0,250.0),0.0).r,0.5);
+	// Settlers' paths: light wear flattens and yellows the tufts; near a worn tread
+	// (0.22 m, give or take 0.1 m per tuft) they thin out, lowest ranks first, and those
+	// left at its edge lean out over it.
+	vec2 wear_uv=(origin.xz-vec2(-100.0,-50.0))/vec2(350.0,250.0);
+	float here=textureLod(ground_wear,wear_uv,0.0).r;
+	vec2 reach=vec2(0.22+(fract(INSTANCE_CUSTOM.b*37.0)-0.5)*0.2)/vec2(350.0,250.0);
+	float east=textureLod(ground_wear,wear_uv+vec2(reach.x,0.0),0.0).r;
+	float west=textureLod(ground_wear,wear_uv-vec2(reach.x,0.0),0.0).r;
+	float south=textureLod(ground_wear,wear_uv+vec2(0.0,reach.y),0.0).r;
+	float north=textureLod(ground_wear,wear_uv-vec2(0.0,reach.y),0.0).r;
+	float worn=max(here,max(max(east,west),max(south,north)));
+	tuft*=step(smoothstep(0.34,0.52,max(here,worn*0.9)),INSTANCE_CUSTOM.b);
+	float trample=smoothstep(0.1,0.32,max(here,worn*0.8));
+	vec2 toward=vec2(east-west,south-north);
+	vec2 lean=toward/max(length(toward),1e-3)*smoothstep(0.04,0.25,length(toward))*smoothstep(0.2,0.45,worn);
 	float flooded=0.0;
 	if(field_bound){
 		vec2 field_uv=(origin.xz-field_rect.xy)/field_rect.zw;
@@ -66,13 +84,15 @@ void vertex() {
 	wind+=crosswise*sin(clock*(3.0+g.phase*2.5)+g.phase*6.2832)*(0.012+0.03*gust);
 	float stiffness=g.part==6 ? 0.55 : 1.0;
 	vec3 world_wind=vec3(wind.x,-gust*0.035,wind.y)*g.bend*stiffness;
+	world_wind+=vec3(lean.x,-0.12*length(lean),lean.y)*0.3*g.bend;
 	// Each tuft has its own yaw: express the same world wind in its local axes.
 	local+=vec3(dot(world_wind,normalize(MODEL_MATRIX[0].xyz)),dot(world_wind,normalize(MODEL_MATRIX[1].xyz)),dot(world_wind,normalize(MODEL_MATRIX[2].xyz)));
-	// Sinking: the tuft flattens into the ground rather than shrinking to its middle.
-	local*=vec3(mix(1.0,part_scale,0.5),1.0,mix(1.0,part_scale,0.5))*vec3(1.0,part_scale*tuft,1.0)*step(0.001,part_scale*tuft);
+	// Sinking: the tuft flattens into the ground rather than shrinking to its middle;
+	// trampled tufts stand at about half height.
+	local*=vec3(mix(1.0,part_scale,0.5),1.0,mix(1.0,part_scale,0.5))*vec3(1.0,part_scale*tuft*mix(1.0,0.55,trample),1.0)*step(0.001,part_scale*tuft);
 	VERTEX=local;
 	NORMAL=grass_normal(g);
-	vec3 albedo=grass_albedo(g,INSTANCE_CUSTOM)*meadow_tint*mix(1.0,0.62,flooded);
+	vec3 albedo=grass_albedo(g,INSTANCE_CUSTOM)*meadow_tint*mix(1.0,0.62,flooded)*mix(vec3(1.0),vec3(1.12,1.05,0.78),trample);
 	tuft_color=mix(vec3(dot(albedo,vec3(0.2126,0.7152,0.0722))),albedo,look_saturation);
 	// Blade, dry, stem, head, petal, leaf, rush, bract.
 	float rough[8]=float[](0.55,0.72,0.60,0.75,0.42,0.50,0.45,0.70);

@@ -10,6 +10,10 @@ func _init() -> void: run.call_deferred()
 func check(ok:bool,label:String) -> void:
 	checks+=1
 	if not ok: failures+=1; push_error(label)
+## The grass mask at a world point (terrain_layer.gd: four texels per metre).
+func grass_mask(terrain,at:Vector2) -> float:
+	var p:=Vector2i(((at-terrain.GRASS_MASK_ORIGIN)*terrain.GRASS_MASK_TEXELS).floor())
+	return terrain.grass_clearing_image.get_pixel(p.x,p.y).r
 func run() -> void:
 	root.size=Vector2i(1920,1080)
 	var projection:=Projection.create_perspective(42,16.0/9.0,0.1,600)
@@ -125,11 +129,11 @@ func run() -> void:
 	for deposit in w.resources:
 		var cell:=DataSchema.vector2i_value(deposit.cell)
 		if deposit.good=="wood" or cell.x<0 or cell.x>=100 or cell.y<0 or cell.y>=100: continue
-		if terrain.grass_clearing_image.get_pixel(cell.x+50,cell.y+25).r<0.5:
+		if grass_mask(terrain,Vector2(cell)*2.0+Vector2.ONE)<0.5:
 			grassy_deposits+=1
 			check(terrain.clearing_image.get_pixel(cell.x+50,cell.y+25).r==1,"Deposits keep rocks clear but allow grass underneath")
 	check(grassy_deposits>10,"Grass coverage reaches resource deposits")
-	check(terrain.grass_clearing_image.get_pixel(w.depot.x+50,w.depot.y+25).r==0,"Supplies allow grass beneath them")
+	check(grass_mask(terrain,Vector2(w.depot)*2.0+Vector2.ONE)==0,"Supplies allow grass beneath them")
 	var fixture:=BuildingData.new()
 	fixture.kind="workshop"
 	fixture.tile=Vector2i(-30,75)
@@ -137,7 +141,12 @@ func run() -> void:
 	terrain.update_clearings(w)
 	var mask:Image=terrain.clearing_image
 	check(mask.get_pixel(20,100).r==1,"Buildings clear grass and rocks in the annex")
-	check(terrain.grass_clearing_image.get_pixel(20,100).r==1,"Separate grass mask still clears buildings")
+	check(grass_mask(terrain,Vector2(-60,150)+Vector2.ONE)==1,"Separate grass mask still clears buildings")
+	# Grass grows to within half a metre of the footprint, doors and work spots included.
+	var edge:=Vector2(fixture.tile)*2.0
+	check(grass_mask(terrain,edge-Vector2(0.2,-1.0))==1 and grass_mask(terrain,edge-Vector2(0.4,-1.0))==0,"Grass reaches to within half a metre of a building")
+	for tile in fixture.entry_tiles()+fixture.work_tiles():
+		if not Rect2i(fixture.tile,fixture.footprint()).has_point(tile): check(grass_mask(terrain,Vector2(tile)*2.0+Vector2.ONE)==0,"Doors and work spots keep their grass until it is trodden away")
 	for tile in fixture.entry_tiles()+fixture.work_tiles(): check(mask.get_pixel(tile.x+50,tile.y+25).r==1,"Entry and work areas remain clear")
 	fixture.tile=Vector2i(-20,75)
 	terrain.update_clearings(w)

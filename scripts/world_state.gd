@@ -48,6 +48,30 @@ const FLOODPLAIN_WATER_LEVEL := -0.12
 const FLATTEN_LIMIT := 1.0
 ## Increases whenever buildings reshape the ground, so views know to redraw it.
 var terrain_revision: int = 0
+## Foot traffic: how much settlers have walked each half-metre square of the map, 0-255
+## (a pass across a square adds about four). Worn ground loses its grass and shows bare
+## earth (terrain_layer.gd update_wear); it grows back about 7% a day.
+const TRAFFIC_ORIGIN:=Vector2(-100.0,-50.0)
+const TRAFFIC_CELLS:=Vector2i(700,500)
+const TRAFFIC_CELL:=0.5
+const TRAFFIC_RECOVERY:=0.93
+var foot_traffic:=PackedByteArray()
+## Squares with any wear, so the daily recovery visits only them.
+var worn_cells:=PackedInt32Array()
+## Wear each square took this hour: a square gains at most HOURLY_WEAR an hour, so a crowd
+## waiting at a door cannot wear a disc of bare earth in an afternoon.
+const HOURLY_WEAR:=12
+var hour_wear:=PackedByteArray()
+var hour_cells:=PackedInt32Array()
+## Each walker's current trip length (m), set when a route is planned and not saved.
+## Trips shorter than SHORT_TRIP (shuffling about a door or a queue) wear nothing.
+const SHORT_TRIP:=3.0
+var trip_lengths:={}
+## Bumped at most once a game hour when traffic changed, so the view redraws worn ground.
+var foot_traffic_revision:int=0
+var foot_traffic_changed:=false
+var foot_traffic_hour:int=-1
+var foot_traffic_day:int=-1
 ## Fixed bridges from the map (the concrete bridge over the western gorge): rect (tiles),
 ## deck (walking height, m), kind and condition. Regenerated with the map.
 var fixed_bridges: Array = []
@@ -465,8 +489,13 @@ func command_move(s: SettlerData, tile: Vector2i, clear_job: bool = true) -> boo
 	s.path.clear()
 	# Return to the current tile centre before following a rerouted path. This
 	# prevents cutting through a newly placed footprint from a fractional position.
+	var trip:=0.0
+	var at:=s.position
 	for cell in ids:
 		s.path.append(Definitions.tile_center(cell))
+		trip+=at.distance_to(s.path[-1])
+		at=s.path[-1]
+	trip_lengths[s.id]=trip
 	s.activity = "Walking"
 	return true
 
@@ -880,7 +909,75 @@ func advance(delta: float) -> void:
 			tick_remainder = 0
 			_tick()
 
+func _encode_foot_traffic() -> Variant:
+	if worn_cells.is_empty(): return null
+	return {"cells":[TRAFFIC_CELLS.x,TRAFFIC_CELLS.y],"zstd":Marshalls.raw_to_base64(foot_traffic.compress(FileAccess.COMPRESSION_ZSTD))}
+
+func _decode_foot_traffic(saved:Variant) -> void:
+	foot_traffic=PackedByteArray()
+	worn_cells=PackedInt32Array()
+	if not saved is Dictionary: return
+	var size:=DataSchema.array(saved.get("cells"))
+	if size.size()!=2 or int(size[0])!=TRAFFIC_CELLS.x or int(size[1])!=TRAFFIC_CELLS.y: return
+	var raw:=Marshalls.base64_to_raw(str(saved.get("zstd",""))).decompress(TRAFFIC_CELLS.x*TRAFFIC_CELLS.y,FileAccess.COMPRESSION_ZSTD)
+	if raw.size()!=TRAFFIC_CELLS.x*TRAFFIC_CELLS.y: return
+	foot_traffic=raw
+	for i in range(raw.size()):
+		if raw[i]>0: worn_cells.append(i)
+	foot_traffic_revision+=1
+
+## A settler walked from one point to another: wear the squares along the way.
+func tread(person:SettlerData,from:Vector3,to:Vector3) -> void:
+	if combat.enemies.has(person) or float(trip_lengths.get(person.id,INF))<SHORT_TRIP: return
+	if foot_traffic.is_empty(): foot_traffic.resize(TRAFFIC_CELLS.x*TRAFFIC_CELLS.y)
+	var steps:=maxi(1,ceili(from.distance_to(to)/(TRAFFIC_CELL*0.5)))
+	var last:=-1
+	# Footfalls stray up to about 0.35 m either side of the route, differently for each
+	# settler, so a much-used way wears into a soft path rather than a line.
+	var across:=Vector3(from.z-to.z,0.0,to.x-from.x).normalized()
+	for k in range(1,steps+1):
+		var p:=from.lerp(to,float(k)/steps)
+		var roll:=float(hash(Vector3i(floori(p.x*4.0),floori(p.z*4.0),person.id))%1024)/1023.0
+		p+=across*(roll-0.5)*0.7
+		var c:=Vector2i(((Vector2(p.x,p.z)-TRAFFIC_ORIGIN)/TRAFFIC_CELL).floor())
+		if c.x<0 or c.y<0 or c.x>=TRAFFIC_CELLS.x or c.y>=TRAFFIC_CELLS.y: continue
+		var i:=c.y*TRAFFIC_CELLS.x+c.x
+		if i==last: continue
+		last=i
+		if hour_wear.is_empty(): hour_wear.resize(TRAFFIC_CELLS.x*TRAFFIC_CELLS.y)
+		var this_hour:=hour_wear[i]
+		if this_hour>=HOURLY_WEAR: continue
+		if this_hour==0: hour_cells.append(i)
+		hour_wear[i]=this_hour+1
+		var worn:=foot_traffic[i]
+		if worn==0: worn_cells.append(i)
+		if worn<255: foot_traffic[i]=worn+1
+		foot_traffic_changed=true
+
+## Once a game hour publish changed traffic; once a day let worn grass grow back a little.
+func _update_foot_traffic() -> void:
+	var hour:=floori(elapsed/Definitions.SECONDS_PER_HOUR)
+	if hour!=foot_traffic_hour:
+		for i in hour_cells: hour_wear[i]=0
+		hour_cells=PackedInt32Array()
+	if foot_traffic_changed and hour!=foot_traffic_hour:
+		foot_traffic_changed=false
+		foot_traffic_revision+=1
+	foot_traffic_hour=hour
+	var today:=day_index()
+	if today==foot_traffic_day: return
+	foot_traffic_day=today
+	if worn_cells.is_empty(): return
+	var kept:=PackedInt32Array()
+	for i in worn_cells:
+		var worn:=int(foot_traffic[i]*TRAFFIC_RECOVERY)
+		foot_traffic[i]=worn
+		if worn>0: kept.append(i)
+	worn_cells=kept
+	foot_traffic_changed=true
+
 func _tick() -> void:
+	_update_foot_traffic()
 	practice_jobs.clear()
 	frontier.tick(self)
 	for s in settlers:
@@ -1160,7 +1257,7 @@ func save_to(path: String) -> Error:
 	if file == null:
 		DebugLog.write("ERROR", "save_failed", {"path": path, "error": FileAccess.get_open_error()}, elapsed)
 		return FileAccess.get_open_error()
-	file.store_string(JSON.stringify({"version": DataSchema.VERSION,"cache_seed":cache_seed,"combat":combat.to_dict(),"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled}, "\t"))
+	file.store_string(JSON.stringify({"version": DataSchema.VERSION,"cache_seed":cache_seed,"combat":combat.to_dict(),"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled, "foot_traffic": _encode_foot_traffic()}, "\t"))
 	file.flush()
 	var write_error:=file.get_error()
 	file.close()
@@ -1250,6 +1347,7 @@ static func load_from(path: String) -> WorldState:
 	for cart in state.frontier.carts: state.next_id=maxi(state.next_id,int(cart.id)+1)
 	if not d.has("frontier") and state.settlers.size()>2: state.settlers[2].skills.survival=1
 	state.needs_enabled = d.get("needs_enabled") != false
+	state._decode_foot_traffic(d.get("foot_traffic"))
 	state.terrain_heights=Elevation.decode(d.terrain_heights,state.navigation.region) if d.get("terrain_heights") is Array else Elevation.generate(state)
 	if int(d.version) < 4:
 		state.tick_remainder = 0

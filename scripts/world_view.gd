@@ -12,6 +12,7 @@ var preview: Node3D
 var path_display: MeshInstance3D
 var buildings_root: Node3D
 var sunlight: DirectionalLight3D
+var applied_traffic_revision:int=-1
 var environment_settings: Environment
 var daylight: float = 1.0
 var emissive_materials: Dictionary = {} # material instance id -> [material, authored emission strength]
@@ -498,6 +499,10 @@ func refresh_buildings() -> void:
 	_collect_emissives(buildings_root)
 
 func update_people() -> void:
+	# Paths settlers wear into the meadow (WorldState.foot_traffic).
+	if state.foot_traffic_revision!=applied_traffic_revision:
+		applied_traffic_revision=state.foot_traffic_revision
+		map_layer.get_node("Terrain").update_wear(state.foot_traffic)
 	for b in state.buildings:
 		if building_nodes.has(b.id) and building_nodes[b.id].get_meta("construction",false)!=b.under_construction:
 			refresh_buildings(); break

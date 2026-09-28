@@ -103,8 +103,43 @@ The terrain loads the bakes as two texture arrays and computes where each family
 (`GrassField.family_image`, 2 m texels over the 520 m field) from the same weights that
 pick tuft variants, so a flower or straw patch stays put as tufts fade in over it. The
 ground shader blends the two strongest families and shifts the tile per area so its
-repeat does not show. These replace `grass_color`, `grass_surface` and the far
+repeat does not show. The second family is weighed by how far it stands above the
+third, so the blend changes smoothly wherever the ranking changes. (Weighing it against
+the first alone drew a thin line wherever a third family overtook it.) These replace `grass_color`, `grass_surface` and the far
 `meadow_color` texture, which the game no longer loads (their tools and files remain).
+
+## Buildings and footpaths
+
+Grass grows to within a quarter metre of a building: `terrain_layer.gd` paints each
+footprint, grown by `GRASS_CLEARANCE`, into a clearing mask at four texels a metre, and
+the tuft shader drops tufts on it. Doors, entries and work spots keep their grass; the
+settlers wear it away themselves.
+
+Settlers wear paths by walking (`WorldState.tread`, called from `settler_movement.gd` for
+each step). Wear is a byte per half-metre square over the whole map (`foot_traffic`,
+700 × 500 squares), saved compressed with the settlement.
+
+- Footfalls stray up to 0.35 m either side of the route, differently per settler, so a
+  much-used way becomes a soft path rather than a line along the tile grid.
+- A square gains at most `HOURLY_WEAR` an hour, and trips under `SHORT_TRIP` (3 m, the
+  shuffles about a queue or a door) and side-steps around others wear nothing, so a
+  crowd does not grind a bare pad in an afternoon.
+- Worn ground grows back 7% a day (`TRAFFIC_RECOVERY`); a single passage fades within
+  a month.
+- The view redraws wear at most once a game hour (`foot_traffic_revision`).
+
+What wear looks like:
+
+- Light wear flattens and yellows the tufts.
+- Past about 0.4 the ground (Forward+ only; Compatibility has no sampler left) shows a
+  narrow tread of warm brown earth. It has a ragged edge, frayed over a hand's breadth,
+  and is lighter where most compacted.
+- Tufts within about 0.2 m of the tread thin out, lowest ranks first. Those left at its
+  edge lean out over it.
+- Levelling a site regrows the tufts over it at the new ground height
+  (`grass_batch.gd` `refresh_area`).
+
+`tests/foot_traffic_test.gd` covers this.
 
 ## Cost
 

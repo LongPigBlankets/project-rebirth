@@ -28,6 +28,8 @@ uniform sampler2D field_a : filter_linear, repeat_disable;
 // already uses 13 there, so wet memory is a Forward+ feature.
 #if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 uniform sampler2D field_b : filter_linear, repeat_disable;
+// Worn ground where settlers walk (WorldState.foot_traffic), half-metre squares, 0-1.
+uniform sampler2D ground_wear : hint_default_black, filter_linear_mipmap, repeat_disable;
 #endif
 uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
 uniform bool field_bound = false;
@@ -62,34 +64,46 @@ void fragment() {
 	float patch=noise(world.xz*0.37+vec2(macro*3.0));
 	float meadow_lod=smoothstep(30.0,115.0,distance(CAMERA_POSITION_WORLD,world));
 	vec2 uv=world.xz*0.4;
-	// The meadow's two strongest families here, the first sampled without its repeat
-	// (see untiled(); the surface follows the colour's blend so relief matches).
+	// The meadow's two strongest families here, the second weighed by how far it stands
+	// above the third, so the mix changes smoothly wherever the ranking changes (a
+	// family's share never jumps). Both are sampled the same way, without their repeat
+	// (see untiled()); the surface follows the colour's blend so relief matches.
 	vec4 family=texture(meadow_families,(world.xz-families_rect.xy)/families_rect.zw);
 	float weight[5]=float[](max(0.0,1.0-family.r-family.g-family.b-family.a),family.r,family.g,family.b,family.a);
-	int first=weight[1]>weight[0] ? 1 : 0;
-	int second=1-first;
-	for(int i=2;i<5;i++) {
-		if(weight[i]>weight[first]) { second=first; first=i; }
-		else if(weight[i]>weight[second]) second=i;
+	int first=0;
+	int second=0;
+	float w1=-1.0;
+	float w2=-1.0;
+	float w3=-1.0;
+	for(int i=0;i<5;i++) {
+		float w=weight[i];
+		if(w>w1) { w3=w2; w2=w1; second=first; w1=w; first=i; }
+		else if(w>w2) { w3=w2; w2=w; second=i; }
+		else if(w>w3) w3=w;
 	}
-	float blend_second=smoothstep(0.08,0.5,weight[second]/max(weight[first]+weight[second],1e-4));
+	float blend_second=0.5*smoothstep(0.1,0.5,(w2-w3)/max(w1+w2-2.0*w3,1e-4));
 	vec2 muv=world.xz/meadow_tile;
 	vec2 mdx=wdx/meadow_tile;
 	vec2 mdy=wdy/meadow_tile;
 	float pick=noise(world.xz*0.23+vec2(3.1,8.7))*8.0;
 	float shift=floor(pick);
-	vec2 shift_a=sin(vec2(3.0,7.0)*shift);
-	vec2 shift_b=sin(vec2(3.0,7.0)*(shift+1.0));
-	vec4 grass_a=textureGrad(meadow_colors,vec3(muv+shift_a,float(first)),mdx,mdy);
-	vec4 grass_b=textureGrad(meadow_colors,vec3(muv+shift_b,float(first)),mdx,mdy);
+	vec3 at_a=vec3(muv+sin(vec2(3.0,7.0)*shift),float(first));
+	vec3 at_b=vec3(muv+sin(vec2(3.0,7.0)*(shift+1.0)),float(first));
+	vec4 grass_a=textureGrad(meadow_colors,at_a,mdx,mdy);
+	vec4 grass_b=textureGrad(meadow_colors,at_b,mdx,mdy);
+	vec4 gs_a=textureGrad(meadow_surfaces,at_a,mdx,mdy);
+	vec4 gs_b=textureGrad(meadow_surfaces,at_b,mdx,mdy);
+	if(blend_second>0.001) {
+		at_a.z=float(second);
+		at_b.z=float(second);
+		grass_a=mix(grass_a,textureGrad(meadow_colors,at_a,mdx,mdy),blend_second);
+		grass_b=mix(grass_b,textureGrad(meadow_colors,at_b,mdx,mdy),blend_second);
+		gs_a=mix(gs_a,textureGrad(meadow_surfaces,at_a,mdx,mdy),blend_second);
+		gs_b=mix(gs_b,textureGrad(meadow_surfaces,at_b,mdx,mdy),blend_second);
+	}
 	float seam=smoothstep(0.2,0.8,pick-shift-0.1*dot(grass_a-grass_b,vec4(1.0)));
 	vec4 grass=mix(grass_a,grass_b,seam);
-	vec4 gs=mix(textureGrad(meadow_surfaces,vec3(muv+shift_a,float(first)),mdx,mdy),textureGrad(meadow_surfaces,vec3(muv+shift_b,float(first)),mdx,mdy),seam);
-	if(blend_second>0.01) {
-		vec2 other=muv*0.93+vec2(0.41,0.17);
-		grass=mix(grass,textureGrad(meadow_colors,vec3(other,float(second)),mdx*0.93,mdy*0.93),blend_second);
-		gs=mix(gs,textureGrad(meadow_surfaces,vec3(other,float(second)),mdx*0.93,mdy*0.93),blend_second);
-	}
+	vec4 gs=mix(gs_a,gs_b,seam);
 	vec4 soil=texture(soil_color,uv*0.83);
 	vec4 ss=texture(soil_surface,uv*0.83);
 	float shore=COLOR.r;
@@ -138,22 +152,47 @@ void fragment() {
 	detail=mix(detail,vec4(0.5,0.5,0.92,0.96),meadow_lod*(1.0-blend));
 	float inland=(1.0-gravel)*(1.0-bank_soil)*ground_detail_amount;
 	float ragged=(patch-0.5)*0.16*(1.0-meadow_lod);
-	// Fine detail fades with distance, while restrained material patches persist.
-	float dirt_patch=smoothstep(0.08,0.78,mosaic.r+ragged)*inland*mix(0.74,0.23,meadow_lod);
+	// A few restrained bare patches in the pristine meadow; worn paths are the real dirt.
+	float dirt_patch=smoothstep(0.08,0.78,mosaic.r+ragged)*inland*mix(0.2,0.06,meadow_lod);
 	// Trodden paths (vertex colour green): the coves' ways down to the western river.
 	dirt_patch=max(dirt_patch,COLOR.g*(0.75+0.25*patch));
-	float gravel_patch=smoothstep(0.14,0.84,mosaic.g+ragged)*inland*mix(0.65,0.18,meadow_lod);
+	// Paths settlers wear by walking (wear read at about a metre's blur, which keeps them
+	// off the tile grid). Light wear is trampled grass, flattened and yellowed; a much-used
+	// way is a narrow tread of bare earth with a crisp, ragged edge, lighter where most
+	// compacted and darker along its lip.
+	float trodden=0.0;
+	float trampled=0.0;
+	float tread_core=0.0;
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
+	vec2 wear_uv=(world.xz-vec2(-100.0,-50.0))/vec2(350.0,250.0);
+	float wear=mix(textureLod(ground_wear,wear_uv,0.0).r,textureLod(ground_wear,wear_uv,1.4).r,0.6);
+	float edge_noise=noise(world.xz*6.0)-0.5+(noise(world.xz*17.0)-0.5)*0.4;
+	// A fine grain frays the edge over a hand's breadth, where pixels are small enough.
+	float grain=(noise(world.xz*28.0)-0.5)*0.1*(1.0-smoothstep(0.012,0.03,max(length(wdx),length(wdy))));
+	trodden=smoothstep(0.38,0.46,wear+edge_noise*0.22+grain);
+	trampled=smoothstep(0.12,0.3,wear)*(1.0-trodden);
+	tread_core=smoothstep(0.5,0.75,wear);
+	vegetation*=mix(vec3(1.0),vec3(1.12,1.05,0.78),trampled);
+	color=mix(color,vegetation,(1.0-blend)*trampled);
+	dirt_patch=max(dirt_patch,trodden);
+#endif
+	float gravel_patch=smoothstep(0.14,0.84,mosaic.g+ragged)*inland*mix(0.15,0.05,meadow_lod)*(1.0-trodden);
 	if(dirt_patch>0.001) {
 		vec4 dirt=texture(dirt_color,uv*0.91);
 		vec4 ds=texture(dirt_surface,uv*0.91);
-		color=mix(color,dirt.rgb*vec3(0.74,0.70,0.63),dirt_patch);
-		detail=mix(detail,ds,dirt_patch);
+		// Trodden earth: a muted warm brown (half the clay's colour, its mottling halved),
+		// lighter where compacted, darker at the lip.
+		vec3 earth=mix(vec3(0.118,0.098,0.074),dirt.rgb,0.5);
+		earth=mix(vec3(dot(earth,vec3(0.2126,0.7152,0.0722))),earth,0.6)*vec3(0.88,0.78,0.66)*1.25;
+		earth*=mix(0.85,1.0,smoothstep(0.0,0.6,tread_core+0.4*trodden))*mix(1.0,1.1,tread_core);
+		color=mix(color,mix(dirt.rgb*vec3(0.74,0.70,0.63),earth,trodden),dirt_patch);
+		detail=mix(detail,mix(ds,vec4(ds.rg,0.9,ds.a),trodden),dirt_patch);
 	}
 	color=mix(color,soil.rgb*vec3(0.62,0.64,0.61),gravel_patch);
 	detail=mix(detail,ss,gravel_patch);
 	float slope=1.0-abs(normalize(terrain_normal).y);
 	float rock=max(smoothstep(0.09,0.38,slope),smoothstep(6.0,20.0,world.y)*smoothstep(0.35,0.7,patch));
-	rock=max(rock,smoothstep(0.18,0.85,mosaic.b+ragged)*inland*mix(0.52,0.12,meadow_lod));
+	rock=max(rock,smoothstep(0.18,0.85,mosaic.b+ragged)*inland*mix(0.12,0.04,meadow_lod)*(1.0-trodden));
 	rock*=1.0-bank_soil; // Cut river banks expose earth, not grey cliff rock.
 	rock*=1.0-smoothstep(0.0,0.3,marsh); // The swamp's pools have soft peat banks.
 	if(rock>0.01) {

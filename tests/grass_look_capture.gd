@@ -10,6 +10,8 @@ extends SceneTree
 ##   GRASS_LOOK_FRAMES   frames per timing sample (default 30)
 ##   GRASS_LOOK_JSON     optional path for the timing results
 ##   GRASS_LOOK_SET      one JSON config (as below) applied before capturing
+##   GRASS_LOOK_PLACE    "kind@x,y[,turns];..." finished buildings placed first (tiles)
+##   GRASS_LOOK_RUN      game hours to simulate before capturing (settlers walk, paths wear)
 ##   GRASS_LOOK_CONFIGS  JSON list of grass_batch.gd settings to time against each other,
 ##                       e.g. [{"name":"base"},{"name":"no-shadow","cast_shadow":0}];
 ##                       arrays become Vector2/Vector3 (lod_bands: a list of pairs)
@@ -27,6 +29,9 @@ const VIEWS:={
 	"river-close":{"z":58.0,"distance":14.0,"yaw":0.9,"tilt":0.95},
 	"west-cascade-low":{"target":Vector3(-87,0,196),"distance":18.0,"yaw":0.1,"tilt":0.2},
 	"north-swamp":{"target":Vector3(120,0,-34),"distance":34.0,"yaw":0.45,"tilt":0.62},
+	# Around buildings placed with GRASS_LOOK_PLACE="tent@54,49;storage@61,49;latrine@60,54".
+	"camp-close":{"target":Vector3(116,0,104),"distance":16.0,"yaw":0.55,"tilt":0.62},
+	"camp-mid":{"target":Vector3(116,0,104),"distance":40.0,"yaw":0.4,"tilt":0.85},
 }
 var app
 var terrain
@@ -121,9 +126,25 @@ func run() -> void:
 	root.add_child(app)
 	app.speed=0
 	app.ui.hide()
-	app.simulation._world.elapsed=float(env("GRASS_LOOK_HOUR","10"))*3600.0
+	var world=app.simulation._world
+	world.elapsed=float(env("GRASS_LOOK_HOUR","10"))*3600.0
+	for entry in env("GRASS_LOOK_PLACE","").split(";",false):
+		var parts:=entry.split("@")
+		var at:=parts[1].split(",")
+		var tile:=Vector2i(int(at[0]),int(at[1]))
+		var turns:=int(at[2]) if at.size()>2 else 0
+		if world.place_building(parts[0],tile,turns,true)==null: print("GRASS_LOOK_PLACE failed ",entry," ",world.placement_error(parts[0],tile,turns,-1,true))
 	app.simulation.publish()
 	app._sync_snapshot()
+	if not env("GRASS_LOOK_PLACE","").is_empty(): app.view.refresh_buildings()
+	# GRASS_LOOK_RUN: let the settlement live for a while (paths wear where settlers walk).
+	var hours:=float(env("GRASS_LOOK_RUN","0"))
+	if hours>0.0:
+		var end:float=world.elapsed+hours*3600.0
+		while world.elapsed<end: world.advance(600.0)
+		world.elapsed=float(env("GRASS_LOOK_HOUR","10"))*3600.0+floorf(hours/24.0)*86400.0
+		app.simulation.publish()
+		app._sync_snapshot()
 	app.view.update_lighting(1)
 	# Default graphics settings, with the chosen lighting look.
 	app.shadow_settings=app.ShadowSettings.new()
