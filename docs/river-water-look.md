@@ -1,13 +1,32 @@
 # River water look and Water quality
 
-Graphics → **Water quality** chooses how rivers and the pond are drawn. **High**
-is the default. **Standard** restores the original opaque water
-(`shaders/river.gdshader`) and uses less GPU time. The choice is saved in
-`user://graphics.cfg` under `[water] quality`, next to the shadow and lighting
-preferences, and follows the same staged Apply/Back behaviour. Old configuration
-files without a water entry get High.
+Graphics → **Water quality** chooses how rivers and the pond are drawn:
 
-Both qualities draw the same water surface, shore mask and currents. The surface is a
+- **High** (the default, `shaders/river_hq.gdshader`): clear water over the real
+  riverbed, read from a copy of the frame, with refraction, caustics, reflections of
+  the banks and trees, spray over the rapids and mist on the water.
+- **Medium** (`shaders/river_mid.gdshader`): the same surface, currents, foam,
+  whitewater and optics without copying the frame. The water is a translucent layer
+  blended over the real bed; its depth comes from the water field and the shore
+  profile, the bed is shifted toward the water's colour using the riverbed texture as
+  an estimate, and reflections show the sky only. No refraction, caustics, spray or
+  mist. Its mean water colour is within 3.2 ΔE of High on Forward+ (5.3 at the low
+  reflection view, where High reflects the banks); on Compatibility, which cannot
+  subtract in its 8-bit blend, it is a little greyer (about 7).
+- **Standard** (`shaders/river.gdshader`): the original opaque water. On Forward+ it
+  draws its own fill and sky reflection instead of the engine's sky light, which had
+  turned it cyan; see [renderer-look-match.md](renderer-look-match.md).
+
+The choice is saved in `user://graphics.cfg` under `[water] quality`, next to the
+shadow and lighting preferences, and follows the same staged Apply/Back behaviour.
+Old configuration files without a water entry get High.
+
+Graphics also has **Anti-aliasing** (MSAA 2×, the previous default; TAA; FXAA; off)
+and **Render scale** (native, or FSR 2 at 77, 67 or 50 %), saved under `[display]`.
+TAA and FSR 2 need Forward+; Compatibility keeps MSAA and scales bilinearly. Below
+native scale FSR 2 does the anti-aliasing itself.
+
+All qualities draw the same water surface, shore mask and currents. The surface is a
 mesh over the wet cells of the water field (`scripts/water_field.gd`, contract in
 [water-field.md](water-field.md)), which holds the level, depth and current of every
 2 m cell of the landscape; near the camera the obstacle-aware current field
@@ -150,6 +169,14 @@ python3 tools/bake_water_textures.py
 godot --headless --path . --editor --import --quit
 ```
 
+## Compatibility's texture budget
+
+Compatibility gives a material about 13 texture units after its own shadow and
+reflection units; a shader that declares more fails silently and draws dark grey.
+The ground shader uses exactly 13 there, so its wet-memory input is Forward+ only.
+`tests/water_effects_test.gd` checks the water, ground and meadow shaders against the
+budget.
+
 ## Captures and profiling
 
 `tests/river_look_capture.gd` renders fixed review cameras (boulders, close,
@@ -162,13 +189,14 @@ RIVER_LOOK_QUALITY=high RIVER_LOOK_OUT=high godot --path . --script res://tests/
 RIVER_LOOK_QUALITY=standard RIVER_LOOK_OUT=standard godot --path . --script res://tests/river_look_capture.gd
 ```
 
-`tests/water_quality_bench.gd` profiles the two qualities with everything else
-held equal: one process, one paused scene, default graphics settings, the same
-cameras and water clock. Variants alternate every round, forward then reversed,
-so background load and thermal drift land on every variant equally. It also
-measures a no-water baseline, High without reflections, and a transparency-only
-probe that isolates the fixed cost of any refractive water (the transparent pass
-plus the depth and colour copies). 3D render scales stand in for smaller screens.
+`tests/water_quality_bench.gd` profiles the qualities with everything else held
+equal: one process, one paused scene, default graphics settings, the same cameras
+and water clock. Variants alternate every round, forward then reversed, so
+background load and thermal drift land on every variant equally. It also measures a
+no-water baseline, High without reflections, High without spray and mist, High
+without reeds and lily pads, and a transparency-only probe that isolates the fixed
+cost of any refractive water (the transparent pass plus the depth and colour
+copies). 3D render scales stand in for smaller screens.
 
 ```sh
 WATER_BENCH_JSON=/tmp/water-bench.json godot --path . --script res://tests/water_quality_bench.gd
@@ -188,9 +216,22 @@ touch /tmp/gpu.stop
 
 ### Measured cost
 
-On the Apple M5 Pro (Compatibility, 27 September 2026), Standard costs the same
-as no water within noise. High's extra cost follows render resolution: most of it
-is copying the frame's colour and depth so the water can show what lies beneath,
-then the reflection trace, then the shading. See the round-2 profile in the
-review report for per-view numbers; rerun the bench on other hardware before
-choosing defaults there.
+Forward+ on the Apple M5 Pro, 28 September 2026: medians of four interleaved rounds
+in five views (close, bridge, pond, overview, western rapids), 3600 × 2025 (7.3 MP)
+and half scale (1.8 MP, about 1080p).
+
+| Against | 7.3 MP | 1.8 MP |
+|---|---:|---:|
+| Standard − no water | +0.9 ms | +0.0 ms |
+| Medium − Standard | +1.7 ms | +1.1 ms |
+| High − Standard | +7.5 ms | +2.8 ms |
+| High: copying the frame (probe − no water) | +2.9 ms | +0.7 ms |
+| High: screen-space reflections | +3.0 ms | +0.9 ms |
+| High: spray and mist | +0.7 ms | +0.2 ms |
+| Reeds and lily pads (every quality) | within noise | within noise |
+
+The rapids view is the most expensive for High (+12.1 ms at 7.3 MP, with 2.3 ms of
+spray), the overview the cheapest (+3.7 ms). Medium removes about three quarters of
+High's extra cost. On Compatibility (27 September 2026) Standard cost the same as no
+water and High +2.9 ms at 7.3 MP; see the review report. Rerun the bench on other
+hardware before choosing defaults there.

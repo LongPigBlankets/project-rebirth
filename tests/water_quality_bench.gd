@@ -7,7 +7,9 @@ extends SceneTree
 ## quartiles over rounds. GPU timestamps are not reported on this platform, so
 ## the viewport's CPU render time is recorded separately.
 ##   WATER_BENCH_VIEWS    views from river_look_capture.gd (default: all six)
-##   WATER_BENCH_VARIANTS none,standard,high,high_no_ssr,transparency_only
+##   WATER_BENCH_VARIANTS none,standard,medium,high,high_no_ssr,high_no_fx,transparency_only
+##     (high_no_fx hides the spray and mist High adds; high_no_plants hides reeds and
+##     lily pads, which every quality draws)
 ##   WATER_BENCH_SCALES   3D render scales (default 1.0,0.5,0.3)
 ##   WATER_BENCH_ROUNDS   rounds per view and scale (default 6)
 ##   WATER_BENCH_FRAMES   frames per sample (default 36)
@@ -60,11 +62,14 @@ func shader(code:String) -> Shader:
 func use(variant:String) -> void:
 	var material:ShaderMaterial=terrain.water_material
 	water.visible=variant!="none"
-	# Every variant starts from Standard's ground (no hidden riverbed shading); only
-	# the High variants turn it on, because the High setting does.
-	WaterLook.set_quality(app.view,"high" if variant.begins_with("high") else "standard")
+	for batch in ["RiverReeds","LilyPads","LilyFlowers"]: terrain.get_node(batch).visible=variant!="high_no_plants"
+	# Every variant starts from its setting's ground (riverbed shading with High and
+	# Medium, as the settings do); probes start from Standard.
+	WaterLook.set_quality(app.view,"high" if variant.begins_with("high") else ("medium" if variant=="medium" else "standard"))
+	if variant.begins_with("high"): material.set_shader_parameter("ssr_steps",0 if variant=="high_no_ssr" else 28)
 	match variant:
-		"high","high_no_ssr": material.set_shader_parameter("ssr_steps",0 if variant=="high_no_ssr" else 28)
+		"high_no_fx":
+			for effect in ["RiverSpray","RiverMist"]: terrain.get_node(effect).visible=false
 		"transparency_only": material.shader=shader(TRANSPARENCY_ONLY)
 		"coverage": material.shader=shader(COVERAGE)
 func sample(frames:int) -> Vector2:
@@ -86,7 +91,7 @@ func utilization() -> void:
 	# drawing. Holds alternate like the frame-time rounds.
 	var interval:=1.0/float(env("WATER_BENCH_FPS","20"))
 	var hold:=float(env("WATER_BENCH_HOLD","4"))
-	var variants:=env("WATER_BENCH_VARIANTS","none,standard,high").split(",")
+	var variants:=env("WATER_BENCH_VARIANTS","none,standard,medium,high").split(",")
 	for view_name in env("WATER_BENCH_VIEWS","boulders,bridge,overview").split(","):
 		var v:Dictionary=Capture.VIEWS[view_name]
 		app.camera_target=v.get("target",Vector3(terrain.river_details.center_at(v.get("z",100.0)),0,v.get("z",100.0)))
@@ -131,7 +136,7 @@ func run() -> void:
 	if env("WATER_BENCH_MODE","frametime")=="utilization":
 		await utilization()
 		return
-	var variants:=env("WATER_BENCH_VARIANTS","none,standard,high,high_no_ssr,transparency_only").split(",")
+	var variants:=env("WATER_BENCH_VARIANTS","none,standard,medium,high,high_no_ssr,high_no_fx,transparency_only").split(",")
 	var views:=env("WATER_BENCH_VIEWS","boulders,close,bridge,low-reflect,pond,overview").split(",")
 	var scales:=Array(env("WATER_BENCH_SCALES","1.0,0.5,0.3").split(",")).map(func(s): return float(s))
 	var rounds:=int(env("WATER_BENCH_ROUNDS","6"))

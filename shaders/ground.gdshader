@@ -18,7 +18,11 @@ uniform sampler2D riverbed_surface : filter_linear_mipmap_anisotropic, repeat_en
 uniform bool riverbed_detail = true;
 // Local water surface from the water field (terrain_layer.gd binds it).
 uniform sampler2D field_a : filter_linear, repeat_disable;
+// Compatibility leaves materials about 13 texture units after its own; this shader
+// already uses 13 there, so wet memory is a Forward+ feature.
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 uniform sampler2D field_b : filter_linear, repeat_disable;
+#endif
 uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
 uniform bool field_bound = false;
 varying vec3 world;
@@ -113,8 +117,10 @@ void fragment() {
 	float wet=smoothstep(0.28,0.58,shore)*(1.0-smoothstep(0.35,1.1,above));
 	// Ground the water covered recently stays dark and glossy while it dries (the water
 	// field's wet memory, from a simulation's falling levels or floods).
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 	float memory=field_bound?texture(field_b,(world.xz-field_rect.xy)/field_rect.zw).a:0.0;
 	wet=max(wet,memory*(1.0-smoothstep(0.3,2.5,above)));
+#endif
 	// Splash line: the few centimetres of bank above the water stay darker and glossier.
 	float splash=(1.0-smoothstep(level,level+0.10+0.03*patch,world.y))*(1.0-bed)*river;
 	ALBEDO=color*mix(1.0,0.53,wet)*mix(1.0,0.78,splash);

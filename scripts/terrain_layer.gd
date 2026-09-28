@@ -423,6 +423,7 @@ func _build_water(_model) -> void:
 	water_material.shader = preload("res://shaders/river.gdshader")
 	water_material.set_shader_parameter("shore_mask",ImageTexture.create_from_image(mask))
 	water_material.set_shader_parameter("riverbed_color",material_textures.soil_color)
+	water_material.set_shader_parameter("bed_texture",material_textures.riverbed_color)
 	water_material.set_shader_parameter("channel_centre",channel_texture)
 	_bind_field(water_material)
 	water.material_override = water_material

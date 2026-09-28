@@ -48,8 +48,23 @@ func _init() -> void:
 	expect(high.contains("quality.g") and high.contains("quality.b"),"High water takes silt and pollution from the field")
 	expect(high.contains("white"),"High water draws whitewater on fast, turbulent water")
 	expect(load("res://shaders/river.gdshader").code.contains("quality.g"),"Standard water takes silt and pollution from the field")
-	expect(load("res://shaders/ground.gdshader").code.contains("field_b"),"Banks stay dark while the water field's wet memory fades")
+	var ground:String=load("res://shaders/ground.gdshader").code
+	expect(ground.contains("field_b"),"Banks stay dark while the water field's wet memory fades")
+	# Compatibility gives materials about 13 texture units; more fail silently (black ground).
+	for path in ["res://shaders/ground.gdshader","res://shaders/river_hq.gdshader","res://shaders/river_mid.gdshader","res://shaders/river.gdshader","res://shaders/meadow.gdshader"]:
+		expect(_compatibility_samplers(load(path).code)<=13,"Compatibility can bind every texture of "+path)
 	expect(terrain.get_node("MeadowTufts").material_override.get_shader_parameter("field_bound")==true,"Grass reads the water field")
 	print("water_effects_test: %d checks, %d failures" % [checks,failures])
 	terrain.free()
 	quit(1 if failures else 0)
+
+## Texture uniforms a shader declares outside Forward+-only blocks.
+func _compatibility_samplers(code:String) -> int:
+	var count:=0
+	var skipping:=false
+	for line in code.split("\n"):
+		var text:=line.strip_edges()
+		if text.begins_with("#if CURRENT_RENDERER != RENDERER_COMPATIBILITY"): skipping=true
+		elif text.begins_with("#endif"): skipping=false
+		elif not skipping and text.begins_with("uniform sampler2D"): count+=1
+	return count

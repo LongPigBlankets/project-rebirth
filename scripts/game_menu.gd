@@ -17,6 +17,10 @@ var look_picker: OptionButton
 var pending_look: String = "baseline"
 var water_picker: OptionButton
 var pending_water: String = Shadows.WaterLook.DEFAULT_QUALITY
+var aa_picker: OptionButton
+var pending_aa: String = "msaa"
+var scale_picker: OptionButton
+var pending_scale: float = 1.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -114,7 +118,7 @@ func build_settings() -> void:
 		look_picker.item_selected.connect(func(index:int): pending_look=Shadows.Looks.IDS[index])
 		content.add_child(look_picker)
 		heading(content,"WATER QUALITY",24)
-		var water_note:=heading(content,"High shows the riverbed through clear water, with reflections, caustics and moving foam. Standard restores the original opaque water and uses less GPU time.",16)
+		var water_note:=heading(content,"High shows the riverbed through clear water, with refraction, caustics, reflections of the banks, spray and mist. Medium keeps the clear water and foam at much lower GPU cost. Standard restores the original opaque water.",16)
 		water_note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		water_picker=OptionButton.new()
 		water_picker.name="WaterQuality"
@@ -122,6 +126,21 @@ func build_settings() -> void:
 		for water_label in Shadows.WaterLook.LABELS: water_picker.add_item(water_label)
 		water_picker.item_selected.connect(func(index:int): pending_water=Shadows.WaterLook.QUALITIES[index])
 		content.add_child(water_picker)
+		heading(content,"ANTI-ALIASING AND RENDER SCALE",24)
+		var display_note:=heading(content,"TAA settles shimmering water and foliage; FXAA is the cheapest. Rendering below native size with FSR 2 raises the frame rate and does its own anti-aliasing. TAA and FSR 2 need the Forward+ renderer.",16)
+		display_note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		aa_picker=OptionButton.new()
+		aa_picker.name="AntiAliasing"
+		aa_picker.custom_minimum_size=Vector2(320,44)
+		for aa_label in Shadows.AA_LABELS: aa_picker.add_item(aa_label)
+		aa_picker.item_selected.connect(func(index:int): pending_aa=Shadows.AA_MODES[index])
+		content.add_child(aa_picker)
+		scale_picker=OptionButton.new()
+		scale_picker.name="RenderScale"
+		scale_picker.custom_minimum_size=Vector2(320,44)
+		for scale_label in Shadows.SCALE_LABELS: scale_picker.add_item(scale_label)
+		scale_picker.item_selected.connect(func(index:int): pending_scale=Shadows.RENDER_SCALES[index])
+		content.add_child(scale_picker)
 		heading(content,"SHADOWS",24)
 		heading(content,"Enable individual optimizations. Changes take effect only when you press Apply.",16)
 		for option in Shadows.OPTIONS + Shadows.LIGHTING_OPTIONS:
@@ -174,6 +193,10 @@ func open_settings() -> void:
 	look_picker.select(Shadows.Looks.IDS.find(pending_look))
 	pending_water=preferences.water_quality
 	water_picker.select(Shadows.WaterLook.QUALITIES.find(pending_water))
+	pending_aa=preferences.anti_aliasing
+	aa_picker.select(Shadows.AA_MODES.find(pending_aa))
+	pending_scale=preferences.render_scale
+	scale_picker.select(Shadows.RENDER_SCALES.find(pending_scale))
 	for key in choices:
 		choices[key][0].set_pressed_no_signal(pending[key])
 		choices[key][1].set_pressed_no_signal(not pending[key])
@@ -192,7 +215,7 @@ func escape() -> void:
 	else: close_menu()
 
 func apply_changes() -> void:
-	var error: Error=preferences.commit(pending,pending_look,pending_water)
+	var error: Error=preferences.commit(pending,pending_look,pending_water,pending_aa,pending_scale)
 	if error!=OK:
 		status.text="Could not save settings: "+error_string(error)
 		return

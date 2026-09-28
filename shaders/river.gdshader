@@ -1,10 +1,24 @@
 shader_type spatial;
+// Forward+ lights the water with the full sky radiance, which turned this opaque water
+// cyan; there it draws its own fill and sky reflection instead, fitted to the look it
+// has on Compatibility (docs/renderer-look-match.md).
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 render_mode cull_disabled;
+#else
+render_mode cull_disabled, ambient_light_disabled;
+#endif
 uniform sampler2D shore_mask : filter_linear, repeat_disable;
 uniform sampler2D riverbed_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float motion_time = -1.0;
 uniform sampler2D flow_map : filter_linear, repeat_disable;
 uniform float interaction_strength : hint_range(0.0,1.0) = 1.0;
+// Sky, bound by water_look.gd; used on Forward+ only.
+uniform vec3 sky_zenith : source_color = vec3(0.47, 0.61, 0.69);
+uniform vec3 sky_horizon : source_color = vec3(0.81, 0.84, 0.84);
+uniform float sky_energy = 1.0;
+// Fitted on water pixels against Compatibility captures (baseline and overgrown looks).
+uniform float forward_fill = 0.3;
+uniform float forward_reflection = 0.8;
 // Water field (scripts/water_field.gd): surface, depth and current per 2 m cell over the
 // whole landscape, plus turbulence, sediment, pollutant and wet memory.
 uniform sampler2D field_a : filter_linear, repeat_disable;
@@ -106,4 +120,10 @@ void fragment() {
 	METALLIC=0.12;
 	ROUGHNESS=0.21+bank*0.15+(1.0-fine)*0.06+foam*0.35;
 	SPECULAR=0.65;
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
+	vec3 v=normalize(CAMERA_POSITION_WORLD-world);
+	float fresnel=0.05+0.95*pow(1.0-clamp(dot(n,v),0.0,1.0),5.0);
+	vec3 sky=mix(sky_horizon,sky_zenith,0.35)*sky_energy;
+	EMISSION=ALBEDO*sky*forward_fill+sky_horizon*sky_energy*fresnel*forward_reflection*(1.0-foam);
+#endif
 }

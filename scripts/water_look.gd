@@ -1,11 +1,14 @@
 extends RefCounted
 ## Water quality presentation. High draws the river as a transparent water volume
-## over the real riverbed (shaders/river_hq.gdshader); Standard keeps the original
-## opaque river shader. Presentation only: reads lighting, never simulation state.
-const QUALITIES:=["standard","high"]
-const LABELS:=["Standard","High"]
+## over the real riverbed (shaders/river_hq.gdshader), with refraction, screen-space
+## reflections, spray and mist. Medium keeps its look as a translucent layer without
+## copying the screen (shaders/river_mid.gdshader). Standard keeps the original opaque
+## river shader. Presentation only: reads lighting, never simulation state.
+const QUALITIES:=["standard","medium","high"]
+const LABELS:=["Standard","Medium","High"]
 const DEFAULT_QUALITY:="high"
 const HIGH:=preload("res://shaders/river_hq.gdshader")
+const MEDIUM:=preload("res://shaders/river_mid.gdshader")
 const STANDARD:=preload("res://shaders/river.gdshader")
 ## Loaded only when High is in use, so Standard carries no extra texture memory.
 const TEXTURES:={
@@ -28,21 +31,27 @@ static func validated_quality(id:String) -> String:
 static func is_high(material:ShaderMaterial) -> bool:
 	return material!=null and material.shader==HIGH
 
+## Every water quality draws its own sky reflection from the lighting (Standard only on
+## Forward+, where the engine's sky radiance would turn it cyan).
+static func follows_sky(material:ShaderMaterial) -> bool:
+	return material!=null and material.shader in [HIGH,MEDIUM,STANDARD]
+
 static func set_quality(view,quality:String) -> void:
 	var terrain=view.map_layer.get_node("Terrain")
 	var material:ShaderMaterial=terrain.water_material
-	var high:=validated_quality(quality)=="high"
-	var shader:Shader=HIGH if high else STANDARD
+	var level:=validated_quality(quality)
+	var high:=level=="high"
+	var shader:Shader={"high":HIGH,"medium":MEDIUM,"standard":STANDARD}[level]
 	if material.shader!=shader: material.shader=shader
-	# Ground, hills and outcrops share one material.
-	terrain.get_node("Ground").material_override.set_shader_parameter("riverbed_detail",high)
+	# Ground, hills and outcrops share one material; the bed shows through High and Medium.
+	terrain.get_node("Ground").material_override.set_shader_parameter("riverbed_detail",level!="standard")
 	# Spray and mist belong to High; Standard keeps the original water's cost.
 	for effect in ["RiverSpray","RiverMist"]:
 		var node:Node3D=terrain.get_node_or_null(effect)
 		if node!=null: node.visible=high
-	if high:
-		bind(material,view.lighting)
-		sync_mist(terrain,view.lighting)
+	if level!="standard": bind(material,view.lighting)
+	else: sync_lighting(material,view.lighting)
+	if high: sync_mist(terrain,view.lighting)
 
 static func bind(material:ShaderMaterial,lighting) -> void:
 	for id in TEXTURES: material.set_shader_parameter(id,load(TEXTURES[id]))

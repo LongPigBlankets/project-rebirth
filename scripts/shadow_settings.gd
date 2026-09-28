@@ -17,6 +17,14 @@ const Looks = preload("res://scripts/lighting_looks.gd")
 const WaterLook = preload("res://scripts/water_look.gd")
 var lighting_look: String = "baseline"
 var water_quality: String = WaterLook.DEFAULT_QUALITY
+## Anti-aliasing and 3D render scale. TAA and FSR 2 need Forward+; Compatibility keeps
+## MSAA and scales bilinearly. Below native scale FSR 2 does the anti-aliasing itself.
+const AA_MODES:=["msaa","taa","fxaa","off"]
+const AA_LABELS:=["MSAA 2×","TAA","FXAA","Off"]
+const RENDER_SCALES:=[1.0,0.77,0.67,0.5]
+const SCALE_LABELS:=["Native","FSR 2, 77%","FSR 2, 67%","FSR 2, 50%"]
+var anti_aliasing: String = "msaa"
+var render_scale: float = 1.0
 
 func _init() -> void:
 	for option in OPTIONS: values[option[0]]=false
@@ -27,16 +35,22 @@ func load_preferences() -> void:
 	if config.load(path)!=OK: return
 	lighting_look = Looks.validated(str(config.get_value("lighting", "look", "baseline")))
 	water_quality = WaterLook.validated_quality(str(config.get_value("water", "quality", WaterLook.DEFAULT_QUALITY)))
+	anti_aliasing = _aa(str(config.get_value("display", "anti_aliasing", "msaa")))
+	render_scale = _scale(float(config.get_value("display", "render_scale", 1.0)))
 	for key in values:
 		values[key]=config.get_value("lighting" if key=="contact_shading" else "shadows",key,key=="contact_shading")==true
 
-func commit(draft: Dictionary, look: String = "", water: String = "") -> Error:
+func commit(draft: Dictionary, look: String = "", water: String = "", aa: String = "", scale: float = 0.0) -> Error:
 	var config:=ConfigFile.new()
 	var next: Dictionary={}
 	var next_look := lighting_look if look.is_empty() else Looks.validated(look)
 	var next_water := water_quality if water.is_empty() else WaterLook.validated_quality(water)
+	var next_aa := anti_aliasing if aa.is_empty() else _aa(aa)
+	var next_scale := render_scale if scale<=0.0 else _scale(scale)
 	config.set_value("lighting", "look", next_look)
 	config.set_value("water", "quality", next_water)
+	config.set_value("display", "anti_aliasing", next_aa)
+	config.set_value("display", "render_scale", next_scale)
 	for key in values:
 		next[key]=draft.get(key,values[key])==true
 		config.set_value("lighting" if key=="contact_shading" else "shadows",key,next[key])
@@ -45,12 +59,34 @@ func commit(draft: Dictionary, look: String = "", water: String = "") -> Error:
 		values=next
 		lighting_look=next_look
 		water_quality=next_water
+		anti_aliasing=next_aa
+		render_scale=next_scale
 	return error
+
+static func _aa(id: String) -> String:
+	return id if id in AA_MODES else "msaa"
+
+static func _scale(value: float) -> float:
+	for scale in RENDER_SCALES:
+		if is_equal_approx(scale,value): return scale
+	return 1.0
+
+## Anti-aliasing and render scale on the game's viewport.
+func apply_display(viewport: Viewport) -> void:
+	var forward:=RenderingServer.get_current_rendering_method()!="gl_compatibility"
+	var scaled:=render_scale<1.0
+	viewport.scaling_3d_scale=render_scale
+	viewport.scaling_3d_mode=Viewport.SCALING_3D_MODE_FSR2 if forward and scaled else Viewport.SCALING_3D_MODE_BILINEAR
+	var fsr:=forward and scaled
+	viewport.msaa_3d=Viewport.MSAA_2X if (anti_aliasing=="msaa" or (anti_aliasing=="taa" and not forward)) and not fsr else Viewport.MSAA_DISABLED
+	viewport.use_taa=anti_aliasing=="taa" and forward and not fsr
+	viewport.screen_space_aa=Viewport.SCREEN_SPACE_AA_FXAA if anti_aliasing=="fxaa" and not fsr else Viewport.SCREEN_SPACE_AA_DISABLED
 
 func apply_to(view: WorldView, zoom: float) -> void:
 	view.lighting.set_look(lighting_look)
 	Looks.terrain(view, lighting_look)
 	WaterLook.set_quality(view, water_quality)
+	if view.is_inside_tree(): apply_display(view.get_viewport())
 	view.environment_settings.ssao_enabled=values.contact_shading
 	view.sunlight.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if values.two_cascades else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	RenderingServer.directional_shadow_atlas_set_size(2048 if values.lower_resolution else 4096,true)

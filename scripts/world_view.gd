@@ -283,7 +283,7 @@ func update_lighting(speed: float) -> void:
 	if lighting.revision!=water_lighting_revision:
 		water_lighting_revision=lighting.revision
 		var terrain=map_layer.get_node_or_null("Terrain") if map_layer!=null else null
-		if terrain!=null and WaterLook.is_high(terrain.water_material):
+		if terrain!=null and WaterLook.follows_sky(terrain.water_material):
 			WaterLook.sync_lighting(terrain.water_material,lighting)
 			WaterLook.sync_mist(terrain,lighting)
 

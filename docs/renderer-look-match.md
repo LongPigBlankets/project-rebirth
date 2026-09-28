@@ -23,6 +23,19 @@ meadow and turn nights bright. Two fixes keep the approved looks:
 
 Compatibility applies none of them.
 
+## Standard water on Forward+
+
+The original opaque water (Water quality → Standard) was lit by the engine's sky on
+both renderers. Forward+ reflects the full sky radiance, which turned it cyan: its mean
+water colour was 6.7 ΔE from Compatibility's, with about 1.7 times the chroma. On
+Forward+ it now uses `ambient_light_disabled` and draws its own fill (0.3 of the sky
+colour times its albedo) and a Fresnel-weighted reflection of the horizon colour
+(0.8), bound from the lighting like High's. Fitted on water pixels only, masked by
+captures with the water hidden, over the baseline and overgrown looks at 10:00 in five
+views: the mean water colour is now 5.4 ΔE from Compatibility, slightly greener and
+yellower rather than cyan. Less fill and a bluer or stronger reflection did not do
+better. Compatibility draws Standard exactly as before.
+
 ## How the values were fitted
 
 Reference captures of the baseline and overgrown looks were rendered on Compatibility
