@@ -3,6 +3,7 @@ extends Node3D
 const Elevation=preload("res://scripts/terrain_elevation.gd")
 const WaterField=preload("res://scripts/water_field.gd")
 const RiverCourse=preload("res://scripts/river_course.gd")
+const NorthSwamp=preload("res://scripts/north_swamp.gd")
 var terrain_heights: Dictionary={}
 ## Filtered water mask at 2 m tile corners over the water field's extent: corner (i,j)
 ## sits at MASK_ORIGIN + 2*(i,j) and averages the four tiles that meet there.
@@ -19,6 +20,8 @@ var visual_water: Dictionary={}
 var ridge_noise:=FastNoiseLite.new()
 var hill_noise:=FastNoiseLite.new()
 var bank_noise:=FastNoiseLite.new()
+## Depth and bank variation along both rivers: pools, scours, bars, ledges, shelves.
+var bed_noise:=FastNoiseLite.new()
 ## Boulders in the western river's rapids: world x, z, radius and top height.
 var west_boulders:Array[Vector4]=[]
 ## West of this x (metres) the landscape belongs to the western river and its upland.
@@ -99,6 +102,10 @@ func _init() -> void:
 	bank_noise.frequency=0.085
 	bank_noise.fractal_octaves=3
 	bank_noise.fractal_gain=0.55
+	bed_noise.seed=7717
+	bed_noise.frequency=0.05
+	bed_noise.fractal_octaves=2
+	bed_noise.fractal_gain=0.5
 
 func _baked_texture(id: String) -> ImageTexture:
 	var texture: Texture2D=BAKED[id]
@@ -184,6 +191,11 @@ func surface_height(x: float, z: float) -> float:
 		if outside > 0.0: ground=hills+lerpf(tiles,RiverCourse.west_upland(x,z),smoothstep(0.0,6.0,outside))-0.035
 		return _west_channel(x,z,wet,ground)
 	if wet<=0.18: return ground
+	# Banks standing above the floodplain (the northern cut bank) fall to the water in a
+	# steep earth face that reaches the bank top before a dry tile's centre.
+	if tiles>0.05 and river>0.0:
+		var back:=maxf((0.46-wet)*4.0,_water_distance(x,z))
+		ground=minf(ground,hills-0.035+3.4*pow(minf(back,1.2),1.25))
 	# Outer bends cut steeper banks; only the river's underwater slope is affected.
 	var cut:=cut_bank(x,z) if river>0.0 and wet>0.43 else 0.0
 	var drop:=lerpf(smoothstep(0.40,0.95,wet),smoothstep(0.43,0.76-0.14*cut,wet),river)
@@ -191,23 +203,60 @@ func surface_height(x: float, z: float) -> float:
 	# the navigation tolerance).
 	var lip:=smoothstep(0.18,0.30,wet)*(1.0-smoothstep(0.36,0.46,wet))*river
 	var dips:=maxf(0.0,bank_noise.get_noise_2d(x*2.3+11.0,z*2.3-5.0))*0.06*lip if lip>0.0 else 0.0
-	return ground-drop*0.95-dips-river*channel_depth_offset(x,z,wet)
+	# The pond's middle is uneven: soft holes and shallows away from its gradual shore.
+	var hollow:=0.0
+	if river<1.0 and wet>0.85: hollow=smoothstep(0.85,0.99,wet)*(1.0-river)*(bed_noise.get_noise_2d(x*1.6+900.0,z*1.6)*0.9+0.15)
+	return ground-drop*0.95-dips-river*channel_depth_offset(x,z,wet)-hollow
 
 ## The western river's gorge: rock walls from the upland down to the waterline, gentle
-## gravel on the low east beaches, pools about 1.3 m deep and shallow, rocky rapids.
+## gravel on the low east beaches, pools of varying depth and shallow, rocky rapids.
+## The banks change along the gorge: sheer rock in places, elsewhere a shorter cliff
+## stepped by ledges over an apron of fallen rock that reaches into the water.
 func _west_channel(x: float, z: float, wet: float, ground: float) -> float:
 	if wet<=0.18: return ground
-	var lip:=RiverCourse.west_level(z)+0.12
-	var beach:=RiverCourse.west_beach(z) if x>RiverCourse.west_centre(z) else 0.0
-	# The wall follows the smoothed shoreline, but never cuts into a dry tile's centre:
-	# it also rises at least as fast as the distance from the water tiles.
+	var level:=RiverCourse.west_level(z)
+	var lip:=level+0.12
+	var centre:=RiverCourse.west_centre(z)
+	var side:=1.0 if x>centre else -1.0
+	var beach:=RiverCourse.west_beach(z) if side>0.0 else 0.0
+	# Distance back from the smoothed waterline, never less than from the water tiles.
+	# The wall reaches the rim before a dry tile's centre, so walking heights hold.
 	var distance:=_water_distance(x,z)
-	var wall:=lip+maxf(maxf(0.0,0.46-wet)*lerpf(24.0,3.0,beach),distance*lerpf(4.0,1.2,beach))
-	var rapid:=RiverCourse.west_rapid(z)
-	var depth:=lerpf(1.3,0.55,rapid)+bank_noise.get_noise_2d(x*1.9,z*1.9)*lerpf(0.12,0.3,rapid)
-	# The bed falls away inside the water; in the wet corner beside a cove it stops short
-	# of the dry landing's centre.
-	return minf(ground,wall)-smoothstep(0.43,0.80,wet)*depth*(1.0-smoothstep(0.5,1.0,distance))
+	var back:=maxf((0.46-wet)*4.0,distance)
+	var sheer:=bed_noise.get_noise_1d(z*0.8+side*230.0)*0.5+0.5
+	var rise:=4.8*pow(minf(back,1.2),lerpf(1.0,2.6,smoothstep(0.35,0.75,sheer)))
+	var step:=lerpf(0.55,1.1,bed_noise.get_noise_1d(z*1.3+side*57.0)*0.5+0.5)
+	var phase:=bed_noise.get_noise_1d(z*0.9+side*91.0)*step
+	var r:=(rise+phase)/step
+	rise=maxf(0.0,(floorf(r)+smoothstep(0.6,1.0,r-floorf(r)))*step-phase)
+	var wall:=lip+lerpf(rise,maxf(maxf(0.0,0.46-wet)*3.0,distance*1.2),beach)
+	var bed:=minf(ground,wall)
+	if wet>0.43:
+		# The bed: pools that differ in depth along the river, deepest along a wandering
+		# thalweg and in the plunge pool below each rapid, shallowing toward the next.
+		var across:=(x-centre)/RiverCourse.west_half_width(z)
+		var thalweg:=0.45*bed_noise.get_noise_1d(z*0.7+500.0)
+		var lateral:=clampf(1.0-pow((across-thalweg)/0.95,2.0),0.0,1.0)
+		var rapid:=RiverCourse.west_rapid(z)
+		var pool_depth:=1.3*(0.8+0.55*bed_noise.get_noise_1d(z*0.45+800.0))
+		var depth:=lerpf(pool_depth*(0.55+0.45*lateral),0.55,rapid)
+		depth+=RiverCourse.west_plunge(z)*1.1*lateral-RiverCourse.west_tailout(z)*0.35
+		# Down a rapid a smooth tongue runs along the thalweg between shallow rock,
+		# crossed by ribs of harder rock.
+		depth+=rapid*(0.45*lateral-0.3*(1.0-lateral))
+		depth-=rapid*smoothstep(0.45,0.8,bed_noise.get_noise_1d(z*3.1+side*13.0))*0.35
+		depth+=bank_noise.get_noise_2d(x*1.9,z*1.9)*lerpf(0.12,0.3,rapid)
+		# In the wet corner beside a cove the bed stops short of the dry landing's centre.
+		bed-=smoothstep(0.43,0.80,wet)*depth*(1.0-smoothstep(0.5,1.0,distance))
+	# The apron at the foot of the wall: fallen rock and gravel from just under the water
+	# to 1.4 m above it, flat for up to a metre, then down into the channel. Its height
+	# and reach change every few metres; none on the beaches or at the coves.
+	var shelter:=maxf(beach*2.0,RiverCourse.west_cove_nearby(z) if side>0.0 else 0.0)
+	var height:=lerpf(-0.5,1.4,smoothstep(0.2,0.85,bed_noise.get_noise_1d(z*1.7+side*311.0)*0.5+0.5))
+	height=lerpf(height,-0.6,clampf(shelter,0.0,1.0))
+	var reach:=lerpf(0.0,0.26,bed_noise.get_noise_1d(z*1.1+side*177.0)*0.5+0.5)
+	var apron:=level+height-maxf(0.0,wet-0.46-reach)*6.0+bank_noise.get_noise_2d(x*3.1,z*3.1)*0.15
+	return maxf(bed,minf(apron,ground))
 
 ## Distance (metres) from (x, z) to the nearest water tile, up to 4 m; 0 inside one.
 func _water_distance(x: float, z: float) -> float:
@@ -234,20 +283,36 @@ func grass_reach(x: float, z: float) -> float:
 	var reach := 0.29+0.09*clampf(bank_noise.get_noise_2d(z*0.7+40.0,x*0.7-13.0)*1.6,-0.6,1.0)
 	return lerpf(0.13,reach,river)
 
-## Extra depth below the base channel profile (negative on riffles). Pools form at
-## bends with the thalweg toward the outer bank, riffles between them. Only the
-## channel core (wet > 0.66) moves, so banks, the waterline and navigation stay put.
+## Extra depth below the base channel profile (negative on riffles and bars). Pools
+## form at bends with the thalweg toward the outer bank, and irregularly between them;
+## the thalweg wanders on the straights, pools differ in depth, and scour holes, gravel
+## bars and point bars break the bed up. Only the channel core (wet > 0.66) moves, so
+## banks, the waterline and navigation stay put.
 func channel_depth_offset(x: float, z: float, wet: float) -> float:
 	var core := smoothstep(0.66,0.97,wet)
 	if core <= 0.0: return 0.0
 	var bend := _channel_at(z)
 	if bend.z <= 0.0 or absf(x-bend.x) >= 16.0: return 0.0
-	var pool := clampf(absf(bend.y)*0.85+0.35*(0.5+0.5*sin(z*0.17+1.3))-0.12,0.0,1.0)
+	var pool := clampf(absf(bend.y)*0.85+0.5*(bed_noise.get_noise_1d(z*0.9)+0.3),0.0,1.0)
 	var across := (x-bend.x)/bend.w
-	var outer := -signf(bend.y)*absf(bend.y)*0.5
-	var lateral := clampf(1.0-pow((across-outer)/1.15,2.0),0.0,1.0)
-	# Beyond the playable rows the apron channel keeps its plain profile.
-	return core*bend.z*(POOL_DEPTH*pool*lateral-RIFFLE_RISE*(1.0-pool))
+	var outer := -signf(bend.y)*absf(bend.y)*0.5+0.4*bed_noise.get_noise_1d(z*0.6+300.0)
+	var spread := 1.1+0.35*bed_noise.get_noise_1d(z+71.0)
+	var lateral := clampf(1.0-pow((across-outer)/spread,2.0),0.0,1.0)
+	var deep := POOL_DEPTH*(0.8+0.7*bed_noise.get_noise_1d(z*0.5-150.0))
+	var offset := deep*pool*lateral-RIFFLE_RISE*(1.0-pool)
+	# Whole reaches run deeper or shallower than their neighbours.
+	offset += 0.45*bed_noise.get_noise_1d(z*0.25+42.0)*lateral
+	# Scour holes and gravel bars a few metres across, on a rough bed.
+	var patch := bed_noise.get_noise_2d(x*2.2,z*2.2)
+	offset += smoothstep(0.25,0.6,patch)*0.9*lateral
+	offset -= smoothstep(0.2,0.55,-patch)*0.6*smoothstep(0.72,0.9,wet)
+	offset += bed_noise.get_noise_2d(x*9.0+40.0,z*9.0)*0.08
+	# Point bars: gravel builds out from the inside of each bend, almost to the surface.
+	var inner := smoothstep(0.1,1.0,(across-outer)*signf(bend.y))
+	offset -= inner*smoothstep(0.2,0.8,absf(bend.y))*0.6*smoothstep(0.72,0.9,wet)
+	# Beyond the playable rows the apron channel keeps its plain profile. Bars stop a
+	# few centimetres under the water and pools at about 2.7 m.
+	return core*bend.z*clampf(offset,-0.76,1.85)
 
 func _build_channel(model) -> void:
 	channel_centre.resize(CHANNEL_ROWS)
@@ -398,8 +463,17 @@ func _build_water(_model) -> void:
 		if not water_field.valid(cell): continue
 		var c:=WaterField.cell_centre(cell)
 		var level:float=visual_water[tile]
-		var current:=_stand_in_current(c)
-		water_field.set_water(cell,level,level-surface_height(c.x,c.y),Vector2(current.x,current.y),current.z)
+		var depth:=level-surface_height(c.x,c.y)
+		var current:=_stand_in_current(c,depth)
+		water_field.set_water(cell,level,depth,Vector2(current.x,current.y),current.z)
+	# The backswamp: murky standing water, and boggy ground that stays dark and wet.
+	for y in range(NorthSwamp.RECT.position.y,NorthSwamp.RECT.end.y):
+		for x in range(NorthSwamp.RECT.position.x,NorthSwamp.RECT.end.x):
+			var cell:=WaterField.tile_cell(Vector2i(x,y))
+			var c:=WaterField.cell_centre(cell)
+			var i:int=water_field.index(cell)
+			if water_field.is_wet(cell): water_field.sediment[i]=maxf(water_field.sediment[i],0.7)
+			else: water_field.wet_memory[i]=maxf(water_field.wet_memory[i],NorthSwamp.marsh(c.x,c.y)*0.8)
 	_place_west_boulders()
 	_stamp_boulder_wakes()
 	water_field.upload()
@@ -420,8 +494,8 @@ func _build_water(_model) -> void:
 ## Current (m/s) and riffle chop for the stand-in, matching the base of the local
 ## current field (river_details.gd): down the channel, faster in its core, slower over
 ## pools and broken over riffles; a slow drift on the pond.
-func _stand_in_current(c: Vector2) -> Vector3:
-	if c.x < WEST_SIDE: return _west_current(c)
+func _stand_in_current(c: Vector2, depth:=1.0) -> Vector3:
+	if c.x < WEST_SIDE: return _west_current(c,depth)
 	if c.x >= 100.0:
 		var drift := Vector2(0.25,1.0).normalized()*0.10*STAND_IN_METRES_PER_UNIT
 		return Vector3(drift.x,drift.y,0.0)
@@ -437,13 +511,15 @@ func _stand_in_current(c: Vector2) -> Vector3:
 	return Vector3(velocity.x,velocity.y,clampf(-deeper*0.8,0.0,0.22))
 
 ## The western river: current from the local fall of its surface, 1.3 m/s over pools
-## and 3 m/s down the rapids, with whitewater mixing on the steep reaches.
-func _west_current(c: Vector2) -> Vector3:
+## and 3 m/s down the rapids, with whitewater mixing on the steep reaches: most over
+## shallow rock, least in the deeper tongue.
+func _west_current(c: Vector2, depth:=1.0) -> Vector3:
 	var direction := Vector2((RiverCourse.west_centre(c.y+2.0)-RiverCourse.west_centre(c.y-2.0))/4.0,1.0).normalized()
 	var fall := maxf(0.0,(RiverCourse.west_level(c.y-1.0)-RiverCourse.west_level(c.y+1.0))*0.5)
 	var core := lerpf(0.6,1.0,smoothstep(0.5,0.95,_raw_wetness(c.x,c.y)))
 	var velocity := direction*clampf(0.8+fall*18.0,0.8,3.2)*core
-	return Vector3(velocity.x,velocity.y,clampf(fall*6.0,0.0,0.9)*core)
+	var shallow := 1.0-smoothstep(0.3,1.0,depth)
+	return Vector3(velocity.x,velocity.y,clampf(fall*6.0*(0.5+0.8*shallow),0.0,0.9)*core)
 
 ## The half-metre areas: the map (with its northern and eastern strips) and the annex.
 const MAIN_AREA:=Rect2(0,-50,250,250)
@@ -462,6 +538,7 @@ class DetailArea:
 	var heights:=PackedFloat32Array()
 	var wets:=PackedFloat32Array()
 	var trails:=PackedFloat32Array()
+	var marshes:=PackedFloat32Array()
 	var chunks:={}
 
 	func _init(area:Rect2) -> void:
@@ -471,6 +548,7 @@ class DetailArea:
 		heights.resize(nx*nz)
 		wets.resize(nx*nz)
 		trails.resize(nx*nz)
+		marshes.resize(nx*nz)
 
 	## Samples grid points in `cells` (grid indices) from the terrain's height functions.
 	func sample(terrain,cells:Rect2i,with_wetness:=true) -> void:
@@ -483,6 +561,7 @@ class DetailArea:
 				if with_wetness:
 					wets[j*nx+i]=terrain.wetness(x,z)
 					trails[j*nx+i]=terrain.trail_amount(x,z)
+					marshes[j*nx+i]=NorthSwamp.marsh(x,z)
 
 	## Grid points covering a world rectangle (metres), clamped to the area.
 	func cells_for(world:Rect2) -> Rect2i:
@@ -523,7 +602,7 @@ class DetailArea:
 				var slope_x:=(heights[gj*nx+right]-heights[gj*nx+left])/((right-left)*STEP)
 				var slope_z:=(heights[down*nx+gi]-heights[up*nx+gi])/((down-up)*STEP)
 				normals[j*w+i]=Vector3(-slope_x,1.0,-slope_z).normalized()
-				colors[j*w+i]=Color(wets[k],trails[k],0)
+				colors[j*w+i]=Color(wets[k],trails[k],marshes[k])
 		var indices:=PackedInt32Array()
 		indices.resize((w-1)*(h-1)*6)
 		var n:=0
@@ -731,7 +810,8 @@ func _extend_upland() -> void:
 			var h:=RiverCourse.west_upland(x*2.0+1.0,y*2.0+1.0)
 			if h>0.0: terrain_heights[tile]=h
 
-## Boulders strewn across the western river's rapids, some breaking the surface.
+## Boulders strewn across the western river's rapids, some breaking the surface, and
+## fallen rock along the foot of the gorge walls, thickest at the rapids.
 func _place_west_boulders() -> void:
 	west_boulders.clear()
 	var rng:=RandomNumberGenerator.new()
@@ -744,6 +824,20 @@ func _place_west_boulders() -> void:
 			var radius:=rng.randf_range(0.35,0.95)
 			var top:=RiverCourse.west_level(z)+rng.randf_range(-0.25,0.45)
 			west_boulders.append(Vector4(x,z,radius,top))
+	# Every draw is made before any is rejected, so the rapids' boulders above keep
+	# their places whatever the banks do.
+	var z:=RiverCourse.WEST_FIRST_Z-6.0
+	while z<RiverCourse.WEST_LAST_Z+6.0:
+		var draws:=[rng.randf(),rng.randf(),rng.randf(),rng.randf(),rng.randf()]
+		var rapid:=RiverCourse.west_rapid(z)
+		z+=lerpf(4.5,1.6,rapid)*(0.6+draws[0]*0.8)
+		var side:=-1.0 if draws[1]<0.5 else 1.0
+		if side>0.0 and RiverCourse.west_beach(z)>0.3: continue
+		var edge:=RiverCourse.west_centre(z)+side*RiverCourse.west_half_width(z)
+		var x:=edge-side*lerpf(-0.3,1.2,draws[2])
+		var radius:=lerpf(0.3,0.9,draws[3])*lerpf(1.0,1.35,rapid)
+		var top:=RiverCourse.west_level(z)+lerpf(-0.1,0.7,draws[4])
+		west_boulders.append(Vector4(x,z,radius,top))
 
 ## Whitewater in the water field around and below each rapids boulder.
 func _stamp_boulder_wakes() -> void:

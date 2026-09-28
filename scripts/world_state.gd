@@ -53,6 +53,7 @@ var terrain_revision: int = 0
 var fixed_bridges: Array = []
 var stock: Dictionary = {"wood": 12, "coal": 6, "scrap": 10, "glass": 0, "clay": 8, "berries": 50, "mushrooms": 0, "fish": 0, "hides": 0, "brick": 0, "parts": 0, "water": 20, "hot_water": 0}
 const Elevation=preload("res://scripts/terrain_elevation.gd")
+const NorthSwamp=preload("res://scripts/north_swamp.gd")
 const TerrainNavigation=preload("res://scripts/terrain_navigation.gd")
 var terrain_heights: Dictionary={}
 const Skills=preload("res://scripts/skill_progression.gd")
@@ -312,6 +313,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 			var cell := Vector2i(x, y)
 			if water_tiles.has(cell) and kind not in ["bridge","water_wheel"]:
 				return "Build on dry land."
+			if NorthSwamp.boggy(cell): return "Too boggy to build here."
 			for r in resources:
 				if r.cell == cell and int(r.quantity)>0:
 					return "Clear resources before building here."

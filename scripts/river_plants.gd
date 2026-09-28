@@ -3,6 +3,7 @@ extends RefCounted
 ## floodplain river's slow places (wide reaches and the inside of bends). Visual only;
 ## navigation, fishing and building placement ignore them, and buildings clear them.
 const PLANT_SHADER:=preload("res://shaders/river_plants.gdshader")
+const NorthSwamp=preload("res://scripts/north_swamp.gd")
 
 ## Places the plants and returns their transforms by kind (reeds, pads, flowers).
 static func scatter(terrain,model) -> Dictionary:
@@ -44,6 +45,38 @@ static func scatter(terrain,model) -> Dictionary:
 			var at:=Vector3(p.x,level+0.012,p.y)
 			pads.append(Transform3D(Basis(Vector3.UP,draws[k*4+3]*TAU).scaled(Vector3(radius,1.0,radius)),at))
 			if draws[k*4+2]>0.86: flowers.append(Transform3D(Basis(Vector3.UP,draws[k*4]*TAU).scaled(Vector3.ONE*0.11),at+Vector3(0,0.01,0)))
+	# The backswamp: reed beds around its pools and across the peat near them, lily
+	# pads crowding the pools.
+	for stand in range(420):
+		rng.seed=31013+stand*7717
+		var centre:=Vector2(rng.randf_range(NorthSwamp.CENTRE.x-20.0,NorthSwamp.CENTRE.x+20.0),rng.randf_range(NorthSwamp.CENTRE.y-13.0,NorthSwamp.CENTRE.y+13.0))
+		# Reed beds in patches, with open peat and water between them.
+		if NorthSwamp.marsh(centre.x,centre.y)<0.5 or sin(centre.x*0.41+1.3)*sin(centre.y*0.53-0.7)<-0.15: continue
+		var clumps:=rng.randi_range(2,8)
+		var draws:=PackedFloat32Array()
+		for k in range(clumps*4): draws.append(rng.randf())
+		for k in range(clumps):
+			var p:=centre+Vector2(draws[k*4]-0.5,draws[k*4+1]-0.5)*3.0
+			var wet:float=terrain.wetness(p.x,p.y)
+			if NorthSwamp.marsh(p.x,p.y)<0.35 or wet>0.66 or (wet<0.25 and draws[k*4+2]<0.55) or _covered(terrain,model,p): continue
+			var size:=lerpf(0.8,1.35,draws[k*4+2])
+			reeds.append(Transform3D(Basis(Vector3.UP,draws[k*4+3]*TAU).scaled(Vector3.ONE*size),Vector3(p.x,terrain.surface_height(p.x,p.y),p.y)))
+	for raft in range(240):
+		rng.seed=52361+raft*4933
+		var centre:=Vector2(rng.randf_range(NorthSwamp.CENTRE.x-18.0,NorthSwamp.CENTRE.x+18.0),rng.randf_range(NorthSwamp.CENTRE.y-12.0,NorthSwamp.CENTRE.y+12.0))
+		if terrain.wetness(centre.x,centre.y)<0.7: continue
+		var count:=rng.randi_range(3,10)
+		var draws:=PackedFloat32Array()
+		for k in range(count*4): draws.append(rng.randf())
+		for k in range(count):
+			var p:=centre+Vector2(draws[k*4]-0.5,draws[k*4+1]-0.5)*2.6
+			var level:float=terrain.water_level_at(p.x,p.y)
+			var depth:float=level-terrain.surface_height(p.x,p.y)
+			if depth<0.15 or depth>1.2 or terrain.wetness(p.x,p.y)<0.72 or _covered(terrain,model,p): continue
+			var radius:=lerpf(0.15,0.3,draws[k*4+2])
+			var at:=Vector3(p.x,level+0.012,p.y)
+			pads.append(Transform3D(Basis(Vector3.UP,draws[k*4+3]*TAU).scaled(Vector3(radius,1.0,radius)),at))
+			if draws[k*4+2]>0.9: flowers.append(Transform3D(Basis(Vector3.UP,draws[k*4]*TAU).scaled(Vector3.ONE*0.11),at+Vector3(0,0.01,0)))
 	var material:=ShaderMaterial.new()
 	material.shader=PLANT_SHADER
 	terrain.add_detail_batch("RiverReeds",reed_mesh(7,3),reed_mesh(3,1),material,reeds,140)

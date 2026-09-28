@@ -90,11 +90,15 @@ The channel shape, banks and stones apply at both qualities.
 shading runs only with High; Standard's opaque water would hide it, so the ground
 shader skips it (`riverbed_detail`, set by `water_look.gd`).
 
-- **Pools and riffles.** `terrain_layer.gd` smooths the river centreline from the
-  water tiles and takes its curvature. Bends get pools up to 1.3 m deeper, with the
-  deepest line toward the outer bank; straights between them rise into 0.3 m
-  shallower riffles. Only the channel core (wetness above 0.66) moves. The current
-  field slows in pools and adds a little chop over riffles.
+- **Pools, riffles and bars.** `terrain_layer.gd` smooths the river centreline from
+  the water tiles and takes its curvature. Bends get pools with the deepest line
+  toward the outer bank; elsewhere the deepest line wanders across the channel, and
+  pools come irregularly rather than on a regular beat. Pools differ in depth, whole
+  reaches run deeper or shallower than their neighbours, scour holes a few metres
+  across sink up to 0.9 m further, and gravel bars and point bars rise to a few
+  centimetres under the surface. The water runs 0.1 to about 2.7 m deep. Only the
+  channel core (wetness above 0.66) moves. The current field slows in pools and adds
+  chop over riffles and bars, so whitewater follows the shallows.
 - **Uneven banks.** Noise moves the waterline in and out over a 12 m scale, gravel
   point bars build out from the inside of bends, outer bends cut steeper banks, and
   the bank lip gets small dips (at most 6 cm, inside the navigation tolerance).
@@ -104,9 +108,17 @@ shader skips it (`riverbed_detail`, set by `water_look.gd`).
 - **Riverbed.** `tools/bake_water_textures.py` bakes a 512 px pebble material
   (`assets/terrain/riverbed_*`): black basalt, charcoal, slate, brown, rust,
   sandstone, quartz and greenish stones from gravel to fist size, in a dirt and sand
-  matrix. The ground shader mixes it at two scales sorted by a broad field, with
-  silt settling in patches and in deep pools, and algae on the deeper stones.
-  Deep pools hide the bed through absorption and scattering.
+  matrix. The ground shader lays it out by the water field's current and depth:
+  bare bedrock slabs split by joints where it scours hardest (the western rapids),
+  cobbles in fast water, gravel sorted into patches and streaks along the flow,
+  sand rippled across the current where it slackens, and silt and dark organic mud
+  in still water and deep pools. Stones come at three sizes; up close each is
+  sampled with offsets that change every few metres (`untiled()`), so the texture
+  never visibly repeats. Their colour drifts between warm brown, grey and near-black
+  patches, shallow fast bars are scrubbed pale, and slower water stains stones dark
+  with algae. Deep pools hide the bed through absorption and scattering. The bed
+  costs 0.7 to 1.5 ms more than before at 3600 × 2025 on the M5 Pro (about a
+  quarter of that at 1080p), and nothing on Standard.
 - **Stones.** Bank pebbles are skewed toward small sizes and tinted per instance from
   the same palette (`shaders/bank_stone.gdshader`), darker and glossier near the
   water. Extra clusters sit half-buried along the waterline and in the shallows.

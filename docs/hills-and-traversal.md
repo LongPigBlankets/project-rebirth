@@ -29,6 +29,8 @@ follow the authoritative ground height. Cameras and mouse picking do too.
   "The ground here varies by more than 1 m. Flatten it first." A player flattening
   tool comes later. Bridges are exempt: they span water and rest on the banks.
   Flat hilltops can support suitable buildings.
+- Nothing is built on the northern backswamp's boggy floor: "Too boggy to build
+  here." It is walkable; its pools are water. See [northern-strip.md](northern-strip.md).
 
 ## Implementation and persistence
 

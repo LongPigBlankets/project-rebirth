@@ -37,10 +37,15 @@ func _init() -> void:
 				check(terrain.surface_height(x,z)<old_height-0.1,"River drops more steeply below the dry lip")
 				steep_samples+=1
 	check(steep_samples>10,"Steep-bank profile is sampled along multiple river bends")
+	# The pond keeps its gradual shore; only its middle (wetness above 0.85) is uneven.
+	var hollows:=0
 	for i in range(500,680):
 		var x:=i*0.25
 		var wet:float=terrain.wetness(x,134)
-		check(is_equal_approx(terrain.surface_height(x,134),-smoothstep(0.40,0.95,wet)*0.95-0.035),"Pond retains its gradual shore geometry")
+		var shore:=-smoothstep(0.40,0.95,wet)*0.95-0.035
+		if wet<=0.85: check(is_equal_approx(terrain.surface_height(x,134),shore),"Pond retains its gradual shore geometry")
+		elif absf(terrain.surface_height(x,134)-shore)>0.05: hollows+=1
+	check(hollows>10,"The pond's middle has hollows and shallows: %d samples" % hollows)
 	check(FileAccess.file_exists("res://docs/concepts/sea-shores/reference.png"),"Previous beach-like shore is preserved as a concept")
 	check(FileAccess.file_exists("res://docs/concepts/sea-shores/river.gdshader.txt"),"Sea-shore concept includes the original water shader")
 	var lighting=preload("res://scripts/lighting_controller.gd").new()

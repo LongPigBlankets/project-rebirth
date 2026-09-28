@@ -18,3 +18,8 @@ static func populate(world) -> void:
 	for y in range(-25,0):
 		var span:=preload("res://scripts/river_course.gd").main_span(y)
 		for x in range(span.x,span.y+1): world.water_tiles[Vector2i(x,y)]=true
+	# Standing water in the northern backswamp: pools at the floodplain level.
+	var swamp:=preload("res://scripts/north_swamp.gd")
+	for y in range(swamp.RECT.position.y,swamp.RECT.end.y):
+		for x in range(swamp.RECT.position.x,swamp.RECT.end.x):
+			if swamp.pool(Vector2i(x,y)): world.water_tiles[Vector2i(x,y)]=true

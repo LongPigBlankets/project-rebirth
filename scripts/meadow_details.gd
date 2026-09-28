@@ -7,6 +7,7 @@ const SAMPLES_PER_METRE:int=4
 # Independent stream, preserving the existing rock layout as grass is refined.
 const ROCK_LAYOUT_STATE:int=426870019339230926
 const GroundCover=preload("res://scripts/ground_cover.gd")
+const NorthSwamp=preload("res://scripts/north_swamp.gd")
 static func grass_mesh(detailed:bool,far:bool=false) -> ArrayMesh:
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=78934
@@ -78,6 +79,10 @@ static func grass_positions(terrain,thin_terrain:bool=true) -> Array[Transform3D
 					var wet:float=terrain.wetness(px,pz)
 					# Turf never stops below wetness 0.13, so most candidates skip the lookup.
 					if wet>0.13 and wet>terrain.grass_reach(px,pz): continue
+					# Open peat in the backswamp: sedge grows in tussocks, not a lawn.
+					if z<-10 and x>=90 and x<150:
+						var bog:=NorthSwamp.marsh(px,pz)
+						if bog>0.3 and meadow.get_noise_2d(px*2.0,pz*2.0)<bog*0.7-0.25: continue
 					var fertility:float=clampf(meadow.get_noise_2d(px,pz)*0.5+0.5,0,1)
 					var scale_value:=size_roll*lerpf(0.87,1.03,fertility)
 					# Thinning is deterministic per candidate; rocks use their own stream.

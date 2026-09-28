@@ -2,6 +2,7 @@ extends SceneTree
 ## Spray, mist, reeds, lily pads and the water shaders' field inputs (phase 5 effects).
 const RiverCourse=preload("res://scripts/river_course.gd")
 const Mist=preload("res://scripts/river_mist.gd")
+const NorthSwamp=preload("res://scripts/north_swamp.gd")
 var failures:=0
 var checks:=0
 func expect(ok: bool,label: String) -> void:
@@ -32,15 +33,27 @@ func _init() -> void:
 	var pads=terrain.get_node("LilyPads")
 	expect(reeds.total_instances>=200 and reeds.total_instances<=1500,"A bounded number of reed clumps: %d" % reeds.total_instances)
 	expect(pads.total_instances>=100 and pads.total_instances<=1200,"A bounded number of lily pads: %d" % pads.total_instances)
+	var swamp_reeds:=0
+	var swamp_pads:=0
 	for t in terrain.river_plants.reeds:
 		var wet:float=terrain.wetness(t.origin.x,t.origin.z)
+		# The backswamp's reed beds spread across its peat as well as along its pools.
+		if NorthSwamp.marsh(t.origin.x,t.origin.z)>=0.35:
+			swamp_reeds+=1
+			expect(wet<=0.66,"Swamp reeds stand on peat or in its shallows: %s" % t.origin)
+			continue
 		expect(wet>=0.40 and wet<=0.62,"Reeds grow at the waterline: %s" % t.origin)
 		expect(t.origin.x>=100.0 or t.origin.x<75.0,"Reeds grow by the pond or the floodplain river: %s" % t.origin)
 	for t in terrain.river_plants.pads:
 		var level:float=terrain.water_level_at(t.origin.x,t.origin.z)
 		expect(absf(t.origin.y-level-0.012)<0.005,"Lily pads float on the surface: %s" % t.origin)
 		var depth:float=level-terrain.surface_height(t.origin.x,t.origin.z)
-		expect(depth>=0.3 and depth<=1.2,"Lily pads grow in 0.3-1.2 m of water: %s" % t.origin)
+		var shallowest:=0.3
+		if NorthSwamp.marsh(t.origin.x,t.origin.z)>=0.35:
+			swamp_pads+=1
+			shallowest=0.15
+		expect(depth>=shallowest and depth<=1.2,"Lily pads grow in water %.2f-1.2 m deep: %s" % [shallowest,t.origin])
+	expect(swamp_reeds>=100 and swamp_pads>=20,"The backswamp has reed beds (%d) and lily pads (%d)" % [swamp_reeds,swamp_pads])
 	for t in terrain.river_plants.reeds+terrain.river_plants.pads:
 		expect(not terrain._building_at(w,Vector2i(floori(t.origin.x*0.5),floori(t.origin.z*0.5))),"Plants keep off buildings: %s" % t.origin)
 	# The water shaders read silt, pollution and wet memory from the water field.

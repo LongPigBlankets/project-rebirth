@@ -5,8 +5,9 @@ extends RefCounted
 
 ## Last (east) water column of the floodplain river on tile row y. The east bank keeps
 ## the original course; rows beyond the map continue the same curves into the hills.
+## Across the northern strip the river swings west into a bend (north_bend).
 static func main_right(y:int) -> int:
-	if y<0: return 26-roundi(sin(float(y)*0.12)*1.5)
+	if y<0: return 26-roundi(sin(float(y)*0.12)*1.5-north_bend(y))
 	if y>99: return main_right(99)-roundi(sin((y-99.5)*0.12)*1.5)
 	return 26+roundi(sin(y*0.075)*5)
 
@@ -31,6 +32,8 @@ static func main_span(y:int) -> Vector2i:
 
 static func _main_width(y:float) -> float:
 	var width:=4.5-1.7*sin(y*0.075)+0.8*sin(y*0.23+1.7)
+	# The northern bend widens over its point bar.
+	if y<0.0 and y>-26.0: width+=1.6*pow(sin(PI*(y+26.0)/26.0),2.0)
 	return lerpf(width,4.0,1.0-smoothstep(6.0,13.0,absf(y-50.0)))
 
 ## Centre (world x, metres) of the floodplain river at world z, following the same
@@ -38,10 +41,24 @@ static func _main_width(y:float) -> float:
 static func main_centre(z:float) -> float:
 	var y:=z*0.5-0.5
 	var east:float # east edge of the water, in tiles
-	if y<0.0: east=27.0-sin(y*0.12)*1.5
+	if y<0.0: east=27.0-sin(y*0.12)*1.5+north_bend(y)
 	elif y>99.0: east=main_right(99)+1.0-sin((y-99.5)*0.12)*1.5
 	else: east=27.0+sin(y*0.075)*5.0
 	return east*2.0-main_half_width(z)
+
+## The northern strip's bend (tiles, negative is west): the river leaves the original
+## course below the strip's north edge, swings up to 7 tiles west into a cut bank and
+## returns by the map's original north edge (row 0). 0 outside rows -26..0.
+static func north_bend(y:float) -> float:
+	if y>=0.0 or y<=-26.0: return 0.0
+	var t:=(y+26.0)/26.0
+	return -8.5*pow(sin(PI*t),2.0)*(1.0+0.15*sin(TAU*t))
+
+## Height (m) of the old terrace the bend cuts into on its west (outer) bank: up to
+## 2 m at the apex, in half-metre steps, falling away toward both ends of the bend.
+static func north_cut_bank(y:int) -> float:
+	var swing:=-north_bend(float(y))/8.5
+	return floorf(clampf((swing-0.25)/0.6,0.0,1.0)*4.0+0.0001)*0.5
 
 ## Half the water width (metres) of the floodplain river at world z, without tile steps.
 static func main_half_width(z:float) -> float:
@@ -102,6 +119,21 @@ static func west_rapid(z:float) -> float:
 		amount=maxf(amount,smoothstep(rapid.x-3.0,rapid.x+1.0,z)*(1.0-smoothstep(rapid.x+rapid.y-1.0,rapid.x+rapid.y+4.0,z)))
 	return amount
 
+## 1 in the plunge pool just below a rapid, fading over the next 10 m or so.
+static func west_plunge(z:float) -> float:
+	var amount:=0.0
+	for rapid in WEST_RAPIDS:
+		var end:float=rapid.x+rapid.y
+		amount=maxf(amount,smoothstep(end-2.0,end+1.5,z)*(1.0-smoothstep(end+3.0,end+12.0,z)))
+	return amount
+
+## 1 where a pool shallows into its tail, over the last 8 m before a rapid.
+static func west_tailout(z:float) -> float:
+	var amount:=0.0
+	for rapid in WEST_RAPIDS:
+		amount=maxf(amount,smoothstep(rapid.x-9.0,rapid.x-2.0,z)*(1.0-smoothstep(rapid.x-1.0,rapid.x+1.0,z)))
+	return amount
+
 ## 1 on the gravel beaches of the east bank, 0 along the gorge.
 static func west_beach(z:float) -> float:
 	var amount:=0.0
@@ -109,13 +141,14 @@ static func west_beach(z:float) -> float:
 		amount=maxf(amount,smoothstep(beach.x-14.0,beach.x,z)*(1.0-smoothstep(beach.y,beach.y+14.0,z)))
 	return amount
 
-## Height of each bank above the water: a gorge 2-3.5 m deep whose east side opens
-## onto the beaches.
+## Height of each bank above the water: a gorge 1.6-4 m deep whose east side opens
+## onto the beaches. The rims rise and fall every 15-30 m, never faster than half a
+## metre per tile, so walking along them stays possible.
 static func west_east_freeboard(z:float) -> float:
-	return lerpf(2.6+0.8*sin(z*0.083+0.6),0.45,west_beach(z))
+	return lerpf(2.6+0.8*sin(z*0.083+0.6)+0.35*sin(z*0.23+1.9)+0.2*sin(z*0.41+0.3),0.45,west_beach(z))
 
 static func west_west_freeboard(z:float) -> float:
-	return 2.4+0.6*sin(z*0.11)
+	return 2.4+0.6*sin(z*0.11)+0.3*sin(z*0.27+2.2)+0.15*sin(z*0.47+1.3)
 
 ## Ground height (m) of the western upland at world (x, z), before the river is cut
 ## into it: level with the west bank top on the west side; on the east side a flat rim
@@ -185,6 +218,13 @@ static func west_cove_bay(row:int) -> Vector2i:
 ## The fishing spot: the landing tile upstream of the bay.
 static func west_cove_fishing(row:int) -> Vector2i:
 	return Vector2i(west_span(row-1).y+1,row-1)
+
+## 1 within a few metres of a cove's bay (its row and the rows beside it), fading out.
+static func west_cove_nearby(z:float) -> float:
+	var amount:=0.0
+	for row in WEST_COVE_ROWS:
+		amount=maxf(amount,1.0-smoothstep(3.0,6.0,absf(z-(row*2.0+1.0))))
+	return amount
 
 ## Tiles of a cove's path, from the landing up to where it meets the upland.
 static func west_cove_path(row:int) -> Rect2i:

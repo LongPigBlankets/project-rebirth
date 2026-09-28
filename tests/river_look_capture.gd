@@ -46,6 +46,9 @@ const VIEWS:={
 	# "bridge@28,20;bridge@25,33;bridge@21,41", and the slope where a kiln at (-19,56)
 	# levels its site.
 	"spans":{"target":Vector3(56,0,62),"distance":62.0,"yaw":0.9,"tilt":0.78},
+	# The northern strip: its bend and cut bank, and the backswamp east of it.
+	"north-bend":{"target":Vector3(34,0,-27),"distance":30.0,"yaw":1.35,"tilt":0.55},
+	"north-swamp":{"target":Vector3(120,0,-34),"distance":34.0,"yaw":0.45,"tilt":0.62},
 	"flatten":{"target":Vector3(-35,0,115),"distance":16.0,"yaw":0.0,"tilt":0.2},
 }
 var app

@@ -14,9 +14,11 @@ and bank heights are pure functions in `scripts/river_course.gd` (`west_*`).
   metre and four rapids (at z 118, 141, 166 and 193 m) dropping 0.6 to 0.9 m over
   5 to 7 m each. The last rapid ends at the map edge at −0.12 m, the floodplain
   level. Each water tile's level is in `world.water_surface`.
-- **Banks.** The river runs in a gorge 2 to 3.4 m deep. On the east side the gorge
-  opens twice onto low gravel beaches (z 146…156 and 176…188 m, 0.2 to 0.7 m above
-  the water) below the second and third rapids.
+- **Banks.** The river runs in a gorge 1.4 to 3.4 m deep. Each rim rises and falls
+  every 15 to 30 m, never faster than half a metre per tile, so the rims stay
+  walkable. On the east side the gorge opens twice onto low gravel beaches
+  (z 146…156 and 176…188 m, 0.2 to 0.7 m above the water) below the second and third
+  rapids.
 - **Upland.** The annex rises to the gorge's rim: level with the west bank on the
   narrow west strip, and on the east side a 4 m flat rim, then an even slope down to
   the floodplain at x = −24 m. The western high hill still rises from it. Tile
@@ -24,9 +26,9 @@ and bank heights are pure functions in `scripts/river_course.gd` (`west_*`).
   except a few short edges. Everything in the annex is reachable from the camp, the
   west strip too, over the concrete bridge.
 - **Concrete bridge.** A large concrete road bridge crosses the gorge at rows 53 to
-  55 (z 106 to 112 m, tiles x −45 to −38): a 16 m deck, 6 m wide, at 7.5 m, level
-  with the east rim and a half-metre step up from the west strip, on two piers with
-  cutwaters and two abutments. It is
+  55 (z 106 to 112 m, tiles x −45 to −38): a 16 m deck, 6 m wide, at 8 m, level
+  with the higher rim at its ends; where a bank lies lower, its approach climbs to
+  the deck half a metre per tile. Two piers with cutwaters, two abutments. It is
   a fixed landmark (`world.fixed_bridges`), not a building: nothing can be built on
   it, and its deck is walkable. It records a `condition` (1.0) so it can be damaged
   or broken later; nothing changes it yet.
@@ -59,18 +61,28 @@ shortest. They are data for a future water simulation; nothing builds dams yet.
 
 | z (m) | Crest length (m) | Greatest height (m) |
 |---:|---:|---:|
-| 114 | 9.1 | 2.1 |
-| 128 | 9.9 | 1.8 |
+| 114 | 9.1 | 2.2 |
+| 128 | 9.9 | 1.9 |
 
 ## Rendering
 
 - The terrain cuts the gorge into the upland: rock walls from the rim down to the
-  waterline, dry above the splash zone, gentle gravel slopes at the beaches, pools
-  about 1.3 m deep and shallow rapids with an uneven bed. The walls rise at least as
-  fast as the distance from the water tiles, so every dry tile's centre keeps its
-  walking height.
+  waterline, dry above the splash zone, and gentle gravel slopes at the beaches. The
+  walls change along the gorge: sheer rock in places, elsewhere a shorter cliff
+  stepped by ledges over an apron of fallen rock and gravel, from just under the
+  water to 1.4 m above it, that reaches up to a metre into the channel before
+  dropping away. Bedding shows as wavy layers of lighter and darker stone on the
+  steep faces. The walls still reach the rim before a dry tile's centre, so every
+  dry tile keeps its walking height.
+- The bed: pools of differing depth (0.8 to 1.7 m) along a wandering deepest line, a
+  plunge pool about a metre deeper below each rapid, and a shallower tail before
+  the next one. Down each rapid a smooth, deeper tongue runs between shallow rock,
+  crossed by ribs of harder rock. Whitewater follows the shallow rock and thins over
+  the tongue.
+- Fallen boulders line the foot of both walls, thickest at the rapids, some breaking
+  the surface, with whitewater around them.
 - Boulders are strewn across the rapids, some breaking the surface, and the water
-  field carries whitewater mixing around and below them.
+  field carries whitewater mixing around and below them and along the banks.
 - The water field holds the sloping level, a current from the local fall (about
   1.3 m/s over pools, 3 m/s down the rapids) and mixing on the steep reaches, so the
   same water shaders draw it without any river-specific code.

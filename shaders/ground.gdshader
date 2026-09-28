@@ -32,6 +32,16 @@ float noise(vec2 p) {
 	vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
 	return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
 }
+// A texture without its repeat: a slow noise value picks one of several offsets and
+// two neighbouring picks are blended, so the tile never lines up across the bed.
+// Explicit gradients keep mip selection right across the jump between offsets.
+vec4 untiled(sampler2D s, vec2 uv, float pick, vec2 ddx, vec2 ddy) {
+	float k=pick*8.0;
+	float i=floor(k);
+	vec4 a=textureGrad(s,uv+sin(vec2(3.0,7.0)*i),ddx,ddy);
+	vec4 b=textureGrad(s,uv+sin(vec2(3.0,7.0)*(i+1.0)),ddx,ddy);
+	return mix(a,b,smoothstep(0.2,0.8,k-i-0.1*dot(a-b,vec4(1.0))));
+}
 void vertex() {
 	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	terrain_normal=normalize(MODEL_NORMAL_MATRIX*NORMAL);
@@ -39,6 +49,9 @@ void vertex() {
 void fragment() {
 	// Real per-plot excavation geometry fills this reserved cut-out.
 	if(world.x>=138.0 && world.x<148.0 && world.z>=100.0 && world.z<110.0) { discard; }
+	// Screen-space rate of change of the ground position, taken before any branch.
+	vec2 wdx=dFdx(world.xz);
+	vec2 wdy=dFdy(world.xz);
 	float macro=noise(world.xz*0.047)*0.65+noise(world.xz*0.16)*0.35;
 	float patch=noise(world.xz*0.37+vec2(macro*3.0));
 	float meadow_lod=smoothstep(30.0,115.0,distance(CAMERA_POSITION_WORLD,world));
@@ -71,17 +84,33 @@ void fragment() {
 	float green_shift=(mosaic.a-0.5)*ground_detail_amount*mix(0.36,0.16,meadow_lod);
 	vegetation*=vec3(1.0+green_shift*0.7,1.0+green_shift,1.0+green_shift*0.6);
 	float bank_soil=river*smoothstep(0.20+bank_shift,0.42+bank_shift,shore);
-	// Water surface here: far below the ground away from water, so no bed or splash.
-	float level=field_bound?texture(field_a,(world.xz-field_rect.xy)/field_rect.zw).r:-0.12;
+	// Water here (surface, depth, current): the surface lies far below the ground away
+	// from water, so no bed or splash.
+	vec4 water=field_bound?texture(field_a,(world.xz-field_rect.xy)/field_rect.zw):vec4(-0.12,0.0,0.0,0.0);
+	float level=water.r;
 	// Tall gorge walls show rock, dry above the splash zone; low banks stay earth.
 	float above=world.y-level;
 	float cliff=smoothstep(0.6,1.3,above)*smoothstep(0.2,0.5,1.0-abs(normalize(terrain_normal).y));
 	bank_soil*=1.0-cliff;
 	vec3 sediment=soil.rgb*mix(vec3(1.0),vec3(0.46,0.38,0.30),bank_soil);
+	// Taller cut banks dry out above the splash zone into paler, layered loam.
+	sediment=mix(sediment,soil.rgb*vec3(0.92,0.78,0.60),smoothstep(0.5,1.3,above)*bank_soil*0.7);
 	// Subtle horizontal sediment layers on the steeper bank faces.
 	sediment*=1.0-bank_soil*0.10*(0.5+0.5*sin(world.y*42.0+macro*4.0));
 	vec3 color=mix(vegetation,sediment,blend);
 	vec4 detail=mix(gs,ss,blend);
+	// The backswamp's floor (vertex colour blue): sodden peat between tussocks of
+	// yellowing sedge.
+	float marsh=COLOR.b;
+	// Rotated and warped, so the tussocks never line up with the noise lattice.
+	vec2 tq=mat2(vec2(0.8,0.6),vec2(-0.6,0.8))*world.xz*0.9+vec2(macro*3.0,1.7);
+	float tussock=smoothstep(0.3,0.7,noise(tq+vec2(noise(tq*1.9)*1.2,0.0))*0.7+noise(tq*2.3+vec2(4.1,2.2))*0.3);
+	if(marsh>0.01) {
+		vec3 peat=soil.rgb*vec3(0.40,0.35,0.29);
+		vec3 sedge=vegetation*vec3(1.08,0.98,0.60);
+		color=mix(color,mix(peat,sedge,tussock),marsh*0.85);
+		detail=mix(detail,mix(ss,gs,tussock),marsh*0.7);
+	}
 	detail=mix(detail,vec4(0.5,0.5,0.92,0.96),meadow_lod*(1.0-blend));
 	float inland=(1.0-gravel)*(1.0-bank_soil)*ground_detail_amount;
 	float ragged=(patch-0.5)*0.16*(1.0-meadow_lod);
@@ -102,9 +131,15 @@ void fragment() {
 	float rock=max(smoothstep(0.09,0.38,slope),smoothstep(6.0,20.0,world.y)*smoothstep(0.35,0.7,patch));
 	rock=max(rock,smoothstep(0.18,0.85,mosaic.b+ragged)*inland*mix(0.52,0.12,meadow_lod));
 	rock*=1.0-bank_soil; // Cut river banks expose earth, not grey cliff rock.
+	rock*=1.0-smoothstep(0.0,0.3,marsh); // The swamp's pools have soft peat banks.
 	if(rock>0.01) {
 		vec3 weights=pow(abs(terrain_normal),vec3(4.0)); weights/=max(dot(weights,vec3(1)),0.001);
 		vec3 stone=texture(rock_color,world.zy*0.22).rgb*weights.x+texture(rock_color,world.xz*0.22).rgb*weights.y+texture(rock_color,world.xy*0.22).rgb*weights.z;
+		// Steep faces show the rock's bedding: wavy layers of lighter and darker stone.
+		float layers=noise(vec2(world.y*2.6+noise(world.xz*0.3)*1.6,(world.x+world.z)*0.05));
+		float face=smoothstep(0.35,0.7,slope);
+		stone*=mix(1.0,mix(0.78,1.22,layers),face);
+		stone=mix(stone,stone*vec3(1.22,1.15,1.02),smoothstep(0.64,0.8,layers)*face);
 		color=mix(color,stone*(0.66+macro*0.25),rock);
 		detail=mix(detail,texture(rock_surface,world.xz*0.22),rock);
 	}
@@ -117,6 +152,8 @@ void fragment() {
 		detail=mix(detail,texture(riverbed_surface,buv),bank_gravel);
 	}
 	float wet=smoothstep(0.28,0.58,shore)*(1.0-smoothstep(0.35,1.1,above));
+	// Standing water glistens on the peat between the tussocks.
+	wet=max(wet,marsh*(1.0-tussock)*0.8);
 	// Ground the water covered recently stays dark and glossy while it dries (the water
 	// field's wet memory, from a simulation's falling levels or floods).
 #if CURRENT_RENDERER != RENDERER_COMPATIBILITY
@@ -129,20 +166,72 @@ void fragment() {
 	// Submerged bed below the water surface. Only High water shows it; Standard's
 	// opaque water covers it, so Standard skips this work.
 	if(bed>0.001 && riverbed_detail) {
-		// Mixed pebbles at two sizes, sorted by a broad field: cobbles where the
-		// current is strong, finer gravel elsewhere, silt settling in patches and in
-		// deep pools, and a little algae on the slower, deeper stones.
-		vec2 coarse_uv=world.xz/1.25;
-		vec2 fine_uv=vec2(-world.z,world.x)/0.62+vec2(0.37,0.11);
-		float sorting=smoothstep(0.35,0.65,noise(world.xz*0.19+vec2(macro*2.1,patch)));
-		vec3 pebbles=mix(texture(riverbed_color,fine_uv).rgb,texture(riverbed_color,coarse_uv).rgb,sorting);
+		// The bed follows the current: fast water keeps bare rock and cobbles clean,
+		// moderate water sorts gravel into patches and streaks, slow water drops sand,
+		// and deep, still pools fill with silt. Stones come at three sizes, their mix
+		// and colour changing every few metres, with no visible repeat up close.
 		float below=level-world.y;
-		float silt=clamp(smoothstep(0.60,0.86,noise(world.xz*0.33+vec2(3.7,1.9)))*0.85+smoothstep(1.0,2.0,below)*0.75,0.0,1.0);
-		vec3 bed_color=mix(pebbles,soil.rgb*vec3(0.56,0.50,0.42),silt*0.85);
-		bed_color=mix(bed_color,bed_color*vec3(0.62,0.80,0.50),smoothstep(0.45,0.85,patch)*0.45*smoothstep(0.3,0.9,below));
+		float speed=length(water.ba);
+		vec2 flow=speed>0.02?water.ba/speed:vec2(0.0,1.0);
+		// Position across and along the current, for streaks and ripples.
+		vec2 stream=vec2(dot(world.xz,vec2(flow.y,-flow.x)),dot(world.xz,flow));
+		float streak=noise(vec2(stream.x*1.1,stream.y*0.18));
+		float zone=noise(world.xz*0.19+vec2(macro*2.1,patch));
+		float sorting=smoothstep(0.3,0.7,zone*0.6+streak*0.4);
+		float cobbles=smoothstep(0.45,1.1,speed)*smoothstep(0.35,0.7,macro+patch*0.3-0.15);
+		mat2 turn=mat2(vec2(0.0,1.0),vec2(-1.0,0.0))/0.62;
+		vec2 fine_uv=turn*world.xz+vec2(0.37,0.11);
+		vec2 coarse_uv=world.xz/1.25;
+		// Up close the stones are sampled without their repeat; far off, mipmaps blur
+		// the repeat away and one plain lookup per size does.
+		float near_bed=1.0-smoothstep(35.0,70.0,distance(CAMERA_POSITION_WORLD,world));
+		vec3 pebbles=vec3(0.0);
+		vec4 pebble_surface=vec4(0.0);
+		if(sorting<0.99) {
+			pebbles+=(near_bed>0.01?untiled(riverbed_color,fine_uv,patch,turn*wdx,turn*wdy):textureGrad(riverbed_color,fine_uv,turn*wdx,turn*wdy)).rgb*(1.0-sorting);
+			pebble_surface+=textureGrad(riverbed_surface,fine_uv+sin(vec2(3.0,7.0)*floor(patch*8.0)),turn*wdx,turn*wdy)*(1.0-sorting);
+		}
+		if(sorting>0.01) {
+			pebbles+=(near_bed>0.01?untiled(riverbed_color,coarse_uv,zone,wdx/1.25,wdy/1.25):textureGrad(riverbed_color,coarse_uv,wdx/1.25,wdy/1.25)).rgb*sorting;
+			pebble_surface+=textureGrad(riverbed_surface,coarse_uv+sin(vec2(3.0,7.0)*floor(zone*8.0)),wdx/1.25,wdy/1.25)*sorting;
+		}
+		if(cobbles>0.01) {
+			mat2 large=mat2(vec2(0.62,0.62),vec2(-0.62,0.62))/2.1;
+			vec2 big_uv=large*world.xz+vec2(0.71,0.29);
+			pebbles=mix(pebbles,textureGrad(riverbed_color,big_uv,large*wdx,large*wdy).rgb*0.92,cobbles);
+			pebble_surface=mix(pebble_surface,textureGrad(riverbed_surface,big_uv,large*wdx,large*wdy),cobbles);
+		}
+		// Stone colour drifts between warm brown, grey and near-black basalt patches;
+		// the current scrubs shallow bars clean and pale, slower water stains stones dark.
+		pebbles*=mix(vec3(1.10,0.99,0.84),vec3(0.82,0.88,0.96),smoothstep(0.2,0.8,macro));
+		pebbles*=1.0-0.5*smoothstep(0.6,0.84,patch*0.7+zone*0.3);
+		pebbles*=1.0+0.22*smoothstep(0.7,0.2,below)*smoothstep(0.3,0.8,speed);
+		// Bare bedrock where the current scours hardest: flat slabs split by joints.
+		float slab=smoothstep(1.2,2.4,speed)*smoothstep(0.3,0.6,zone);
+		vec3 bedrock=vec3(0.0);
+		vec4 bedrock_detail=vec4(0.5,0.5,0.9,0.9);
+		if(slab>0.01) {
+			bedrock=textureGrad(rock_color,world.xz*0.16,wdx*0.16,wdy*0.16).rgb*vec3(0.78,0.80,0.82);
+			bedrock*=1.0-0.55*(1.0-smoothstep(0.0,0.045,abs(noise(world.xz*0.85+vec2(1.3,7.1))-0.5)));
+			bedrock_detail=textureGrad(rock_surface,world.xz*0.16,wdx*0.16,wdy*0.16);
+		}
+		// Sand where the current slackens, rippled across it and settling behind stones;
+		// still water (the pond, the swamp's pools) collects silt and dark organic mud.
+		float slack=1.0-smoothstep(0.2,0.55,speed);
+		float still=1.0-smoothstep(0.1,0.22,speed);
+		float sand=clamp(slack*(1.0-still)*smoothstep(0.35,0.65,1.0-zone)*1.2+smoothstep(0.62,0.85,streak)*0.45*(1.0-slab)*(1.0-still),0.0,1.0);
+		vec3 sand_color=soil.rgb*vec3(1.18,1.06,0.84)*(0.93+0.07*sin(stream.y*7.0+patch*3.0));
+		float silt=clamp(smoothstep(0.62,0.86,patch)*0.7*slack+smoothstep(1.0,2.2,below)*0.75*(1.0-smoothstep(0.5,1.2,speed))+marsh*0.8,0.0,1.0);
+		vec3 bed_color=mix(pebbles,bedrock,slab);
+		bed_color=mix(bed_color,sand_color,sand*(1.0-slab)*0.85);
+		bed_color=mix(bed_color,soil.rgb*vec3(0.56,0.50,0.42),silt*0.85);
+		bed_color=mix(bed_color,bed_color*vec3(0.62,0.80,0.50),smoothstep(0.45,0.85,patch)*0.45*smoothstep(0.3,0.9,below)*(1.0-slab));
+		// The swamp's pools lie on soft, dark organic mud.
+		bed_color=mix(bed_color,soil.rgb*vec3(0.30,0.27,0.21)*(0.85+0.3*patch),marsh);
 		ALBEDO=mix(ALBEDO,bed_color*0.80,bed);
-		vec4 pebble_surface=mix(texture(riverbed_surface,fine_uv),texture(riverbed_surface,coarse_uv),sorting);
-		detail=mix(detail,mix(pebble_surface,vec4(0.5,0.5,0.9,0.9),silt*0.85),bed);
+		vec4 bed_detail=mix(pebble_surface,bedrock_detail,slab);
+		bed_detail=mix(bed_detail,vec4(0.5,0.5,0.9,0.9),max(max(silt*0.85,sand*0.6),marsh));
+		detail=mix(detail,bed_detail,bed);
 	}
 	// Linear-luminance-preserving desaturation; shared by all ground LODs.
 	ALBEDO=mix(vec3(dot(ALBEDO,vec3(0.2126,0.7152,0.0722))),ALBEDO,look_saturation);
