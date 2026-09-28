@@ -80,8 +80,9 @@ shortest. They are data for a future water simulation; nothing builds dams yet.
 - In the wet corner where a cove bay meets the river, the bed stops short of the
   landing's centre, so the landing keeps its walking height.
 - The concrete bridge (`scripts/concrete_bridge.gd`, `shaders/concrete.gdshader`) is
-  flat-shaded concrete with formwork bands, rain streaks and patina, darker and
-  mossy near the water.
+  flat-shaded, weathered concrete: blotchy patina, formwork bands, rain streaks,
+  grime under overhangs, dirt and lichen on top, and dark, mossy staining near the
+  water.
 
 ## Tests and captures
 

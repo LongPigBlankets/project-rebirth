@@ -70,6 +70,29 @@ LOOK_FIT_JSON=fit.json LOOK_FIT_OUT=/tmp/fit godot --path . --script res://tests
 python3 tools/renderer_look_score.py fit.json ref-compat-overgrown-10 /tmp/fit
 ```
 
+## Water qualities on both renderers
+
+Every water quality captured on both renderers (10:00, baseline look, seven views:
+close, narrows, bridge, pond, western rapids, low angle, concrete bridge), scored on
+water pixels found by recapturing with the water hidden. The table gives the CIE76
+difference between the two renderers' mean water colour and the lightness shift,
+Compatibility minus Forward+:
+
+| Quality | Mean water colour ΔE | Lightness | Largest view |
+|---|---:|---:|---|
+| Standard | 5.4 | −3.2 to +2.4 | narrows and pond, 6.1 |
+| Medium | 8.4 | −12.3 to −4.0 | low angle, 12.6 |
+| High | 9.4 | −13.0 to −1.8 | low angle, 13.5 |
+
+Both renderers run the same water shaders. On Compatibility, Medium and High water
+comes out darker and more teal-green, most at low angles; Standard is about as bright
+and a little bluer, with a larger sky reflection. For scale, on Forward+ Standard to
+Medium is a 10.2 ΔE step and Medium to High 3.1. The land differs at every quality:
+its mean colour is 5.9 ΔE apart (Compatibility's meadow deeper and cooler green, bare
+patches straw-coloured, tree shadows harder), and whole frames at 64 × 36 differ by
+9.7 to 10.3 ΔE. Nothing corrects Medium and High for Compatibility yet; fitting them
+to Forward+ on water pixels, as Standard was fitted above, is the way to match them.
+
 ## Cost
 
 On the Apple M5 Pro at 3600 × 2025 with High water, Forward+ took 14–39% less frame

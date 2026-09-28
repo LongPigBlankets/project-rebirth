@@ -185,11 +185,15 @@ budget.
 `tests/river_look_capture.gd` renders fixed review cameras (boulders, close,
 bridge, low angle, pond, overview) at a fixed water clock. Environment variables
 select the quality, a preset, the hour, extra motion frames and experimental
-shaders; see the header of the script.
+shaders, and can place finished buildings first (`RIVER_LOOK_PLACE`, used for the
+`spans` and `flatten` views); see the header of the script. Pass
+`--rendering-method gl_compatibility` to capture the fallback renderer.
 
 ```sh
 RIVER_LOOK_QUALITY=high RIVER_LOOK_OUT=high godot --path . --script res://tests/river_look_capture.gd
 RIVER_LOOK_QUALITY=standard RIVER_LOOK_OUT=standard godot --path . --script res://tests/river_look_capture.gd
+RIVER_LOOK_PLACE="bridge@28,20;bridge@25,33;bridge@21,41" RIVER_LOOK_VIEWS=spans RIVER_LOOK_OUT=spans \
+  godot --path . --script res://tests/river_look_capture.gd
 ```
 
 `tests/water_quality_bench.gd` profiles the qualities with everything else held
