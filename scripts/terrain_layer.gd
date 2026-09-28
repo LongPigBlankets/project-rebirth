@@ -97,9 +97,6 @@ const BAKED={
 	"ground_mosaic":preload("res://assets/terrain/ground_mosaic.png"),
 	"dirt_color":preload("res://assets/terrain/dirt_color.png"),
 	"dirt_surface":preload("res://assets/terrain/dirt_surface.png"),
-	"meadow_color":preload("res://assets/terrain/meadow_color.png"),
-	"grass_color":preload("res://assets/terrain/grass_color.png"),
-	"grass_surface":preload("res://assets/terrain/grass_surface.png"),
 	"soil_color":preload("res://assets/terrain/soil_color.png"),
 	"soil_surface":preload("res://assets/terrain/soil_surface.png"),
 	"rock_color":preload("res://assets/terrain/rock_color.png"),
@@ -135,6 +132,27 @@ func _baked_texture(id: String) -> ImageTexture:
 	var baked:=ImageTexture.create_from_image(image)
 	material_textures[id]=baked
 	return baked
+
+## The meadow's ground (tools/bake_meadow_ground.gd): each family's colour and surface bakes as
+## layers of two arrays, and where each family grows, from the tufts' own variant rules.
+const MEADOW_FAMILIES:=["meadow","dry","sward","flowers","rank"]
+const MEADOW_FAMILY_RECT:=Rect2(-160.0,-160.0,520.0,520.0)
+func _bind_meadow(material:ShaderMaterial) -> void:
+	for kind in ["color","surface"]:
+		var layers:Array[Image]=[]
+		for family in MEADOW_FAMILIES:
+			var image:Image=load("res://assets/terrain/meadow_%s_%s.png"%[family,kind]).get_image()
+			if image.is_compressed(): image.decompress()
+			if not image.has_mipmaps(): image.generate_mipmaps()
+			layers.append(image)
+		var array:=Texture2DArray.new()
+		array.create_from_images(layers)
+		material_textures["meadow_"+kind+"s"]=array
+		material.set_shader_parameter("meadow_"+kind+"s",array)
+	var families:=ImageTexture.create_from_image(preload("res://scripts/grass_field.gd").family_image(self,MEADOW_FAMILY_RECT,2.0))
+	material_textures["meadow_families"]=families
+	material.set_shader_parameter("meadow_families",families)
+	material.set_shader_parameter("families_rect",Vector4(MEADOW_FAMILY_RECT.position.x,MEADOW_FAMILY_RECT.position.y,MEADOW_FAMILY_RECT.size.x,MEADOW_FAMILY_RECT.size.y))
 
 ## Bilinear water fraction from the mask, before the bank shaping below.
 func _raw_wetness(x: float, z: float) -> float:
@@ -525,8 +543,9 @@ func build(model) -> void:
 	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ground_material = ShaderMaterial.new()
 	ground_material.shader = preload("res://shaders/ground.gdshader")
-	for id in ["grass_color","grass_surface","meadow_color","soil_color","soil_surface","rock_color","rock_surface","ground_mosaic","dirt_color","dirt_surface","riverbed_color","riverbed_surface"]:
+	for id in ["soil_color","soil_surface","rock_color","rock_surface","ground_mosaic","dirt_color","dirt_surface","riverbed_color","riverbed_surface"]:
 		ground_material.set_shader_parameter(id,_baked_texture(id))
+	_bind_meadow(ground_material)
 	ground.material_override = ground_material
 	add_child(ground)
 	detail_areas.clear()
@@ -1273,8 +1292,9 @@ func _paint_clearings(clearings:Image,regions:Array[Rect2i]) -> void:
 func add_detail_batch(label:String,mesh:Mesh,medium:Mesh,mat:Material,positions:Array[Transform3D],limit:float,far:Mesh=null) -> void:
 	var node:=DetailBatch.new()
 	node.name = label
-	# Sparse stones benefit more from fewer submissions than from grass-sized cells.
-	node.cell_size=12.0 if label=="MeadowTufts" else 24.0
+	# Sparse stones benefit more from fewer submissions than from grass-sized cells
+	# (the meadow has its own batch, grass_batch.gd).
+	node.cell_size=24.0
 	add_child(node)
 	node.build(mesh,medium,mat,positions,limit,far)
 	detail_batches.append(node)

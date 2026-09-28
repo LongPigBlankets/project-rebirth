@@ -1,13 +1,19 @@
 shader_type spatial;
-uniform vec3 meadow_tint=vec3(0.43,0.64,0.56);
+// Global tint over the baked meadow (tools/bake_meadow_ground.gd); neutral by default.
+uniform vec3 meadow_tint=vec3(1.0,1.0,1.0);
 uniform float look_saturation : hint_range(0.0,1.0) = 1.0;
 uniform float ground_detail_amount : hint_range(0.0,1.0) = 1.0;
 uniform sampler2D ground_mosaic : filter_linear_mipmap, repeat_disable;
 uniform sampler2D dirt_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D dirt_surface : filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D grass_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D grass_surface : filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D meadow_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+// The meadow: the game's own tufts baked from above (tools/bake_meadow_ground.gd), one layer per
+// family (meadow, dry, sward, flowers, rank), tiling every meadow_tile metres, and where
+// each family grows (R dry, G sward, B flowers, A rank; grass_field.gd family_image).
+uniform sampler2DArray meadow_colors : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2DArray meadow_surfaces : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D meadow_families : filter_linear, repeat_disable;
+uniform vec4 families_rect = vec4(-160.0,-160.0,520.0,520.0);
+uniform float meadow_tile = 3.0;
 uniform sampler2D soil_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D soil_surface : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rock_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -55,15 +61,35 @@ void fragment() {
 	float macro=noise(world.xz*0.047)*0.65+noise(world.xz*0.16)*0.35;
 	float patch=noise(world.xz*0.37+vec2(macro*3.0));
 	float meadow_lod=smoothstep(30.0,115.0,distance(CAMERA_POSITION_WORLD,world));
-	// Baked blade relief at 2.5m repeat; macro moisture prevents a tiled lawn.
 	vec2 uv=world.xz*0.4;
-	vec4 grass=texture(grass_color,uv);
-	vec4 gs=texture(grass_surface,uv);
-	vec2 rotated=vec2(-uv.y,uv.x)*0.731+vec2(0.37,0.61);
-	grass=mix(grass,texture(grass_color,rotated),0.35);
-	vec4 alternate=texture(grass_surface,rotated);
-	alternate.rg=vec2(alternate.g,1.0-alternate.r);
-	gs=mix(gs,alternate,0.35);
+	// The meadow's two strongest families here, the first sampled without its repeat
+	// (see untiled(); the surface follows the colour's blend so relief matches).
+	vec4 family=texture(meadow_families,(world.xz-families_rect.xy)/families_rect.zw);
+	float weight[5]=float[](max(0.0,1.0-family.r-family.g-family.b-family.a),family.r,family.g,family.b,family.a);
+	int first=weight[1]>weight[0] ? 1 : 0;
+	int second=1-first;
+	for(int i=2;i<5;i++) {
+		if(weight[i]>weight[first]) { second=first; first=i; }
+		else if(weight[i]>weight[second]) second=i;
+	}
+	float blend_second=smoothstep(0.08,0.5,weight[second]/max(weight[first]+weight[second],1e-4));
+	vec2 muv=world.xz/meadow_tile;
+	vec2 mdx=wdx/meadow_tile;
+	vec2 mdy=wdy/meadow_tile;
+	float pick=noise(world.xz*0.23+vec2(3.1,8.7))*8.0;
+	float shift=floor(pick);
+	vec2 shift_a=sin(vec2(3.0,7.0)*shift);
+	vec2 shift_b=sin(vec2(3.0,7.0)*(shift+1.0));
+	vec4 grass_a=textureGrad(meadow_colors,vec3(muv+shift_a,float(first)),mdx,mdy);
+	vec4 grass_b=textureGrad(meadow_colors,vec3(muv+shift_b,float(first)),mdx,mdy);
+	float seam=smoothstep(0.2,0.8,pick-shift-0.1*dot(grass_a-grass_b,vec4(1.0)));
+	vec4 grass=mix(grass_a,grass_b,seam);
+	vec4 gs=mix(textureGrad(meadow_surfaces,vec3(muv+shift_a,float(first)),mdx,mdy),textureGrad(meadow_surfaces,vec3(muv+shift_b,float(first)),mdx,mdy),seam);
+	if(blend_second>0.01) {
+		vec2 other=muv*0.93+vec2(0.41,0.17);
+		grass=mix(grass,textureGrad(meadow_colors,vec3(other,float(second)),mdx*0.93,mdy*0.93),blend_second);
+		gs=mix(gs,textureGrad(meadow_surfaces,vec3(other,float(second)),mdx*0.93,mdy*0.93),blend_second);
+	}
 	vec4 soil=texture(soil_color,uv*0.83);
 	vec4 ss=texture(soil_surface,uv*0.83);
 	float shore=COLOR.r;
@@ -74,14 +100,12 @@ void fragment() {
 	float gravel=smoothstep(mix(0.035,0.28,river)+bank_shift,mix(0.28,0.49,river)+bank_shift,shore+0.03*(patch-0.5));
 	float bare=smoothstep(0.66,0.88,macro+patch*0.10)*0.12*(1.0-meadow_lod);
 	float blend=max(gravel,bare);
-	vec3 vegetation=grass.rgb*mix(vec3(0.78,0.91,0.70),vec3(0.93,0.98,0.80),macro)*(0.96+patch*0.08);
-	// A separate metre-scale meadow pattern replaces subpixel blade detail.
-	// Preserve mipmaps: sharpening distant blades would reintroduce shimmer.
-	vec3 meadow=texture(meadow_color,world.xz/32.0).rgb*vec3(0.86,0.93,0.78);
-	vegetation=mix(vegetation,meadow,meadow_lod)*meadow_tint;
+	// Mild macro moisture keeps wide views from reading as one tile; mipmaps keep the
+	// mean colour of far blades without shimmer.
+	vec3 vegetation=grass.rgb*mix(vec3(0.90,0.95,0.86),vec3(1.05,1.03,0.98),macro)*(0.93+patch*0.12)*meadow_tint;
 	// One baked, domain-warped coverage field; no extra geometry or runtime scatter.
 	vec4 mosaic=texture(ground_mosaic,(world.xz+vec2(160.0))/520.0);
-	float green_shift=(mosaic.a-0.5)*ground_detail_amount*mix(0.36,0.16,meadow_lod);
+	float green_shift=(mosaic.a-0.5)*ground_detail_amount*mix(0.2,0.1,meadow_lod);
 	vegetation*=vec3(1.0+green_shift*0.7,1.0+green_shift,1.0+green_shift*0.6);
 	float bank_soil=river*smoothstep(0.20+bank_shift,0.42+bank_shift,shore);
 	// Water here (surface, depth, current): the surface lies far below the ground away

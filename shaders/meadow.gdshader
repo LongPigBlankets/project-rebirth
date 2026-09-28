@@ -1,64 +1,91 @@
 shader_type spatial;
-uniform vec3 meadow_tint=vec3(0.47,0.66,0.57);
-uniform float look_saturation : hint_range(0.0,1.0) = 1.0;
+// Meadow tufts near the camera (grass_library.gd, grass_field.gd, grass_batch.gd). A
+// template mesh per level of detail carries only vertex numbers; each instance's variant
+// id picks its strips from the atlas. Strips a coarser level drops shrink away across
+// that level's band while the strips it keeps widen to hold the cover, and past
+// vanish_band the tufts sink into the ground, which shows the same grass baked from
+// above (tools/bake_meadow_ground.gd).
+//
+// Grass is mostly vertices: everything that can be is worked out per vertex and passed
+// on in two small varyings.
 render_mode cull_disabled;
+#include "res://shaders/grass_atlas.gdshaderinc"
+// Global tint over the variants' own colours (grass_library.gd); neutral by default.
+uniform vec3 meadow_tint=vec3(1.0,1.0,1.0);
+uniform float look_saturation : hint_range(0.0,1.0) = 1.0;
 uniform sampler2D building_clearings : filter_linear, repeat_disable;
 uniform float motion_time = -1.0;
 uniform vec3 lod_camera_position = vec3(100.0,60.0,160.0);
-uniform vec3 lod_camera_forward = vec3(0.0,-0.7,-0.7);
-uniform float lod_pixel_scale = 1000.0;
 // Water field (terrain_layer.gd): grass the water covered recently stays dark while it dries.
 uniform sampler2D field_a : filter_linear, repeat_disable;
 uniform sampler2D field_b : filter_linear, repeat_disable;
 uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
 uniform bool field_bound = false;
-varying float blade_height;
-varying float flooded;
+uniform vec2 lod1_band = vec2(8.0,11.0);
+uniform vec2 lod2_band = vec2(16.0,20.0);
+uniform vec2 lod3_band = vec2(24.0,28.0);
+uniform vec2 vanish_band = vec2(22.0,30.0);
+// Width factors survivors take on as levels 1, 2 and 3 drop strips (grass_batch.gd).
+uniform vec3 widen = vec3(1.4,1.8,2.0);
+// Albedo (shade, flooding and the look's saturation already applied).
+varying vec3 tuft_color;
+// Roughness, translucency, ambient occlusion.
+varying vec3 surface;
+
 void vertex() {
-	vec3 origin=(MODEL_MATRIX*vec4(0,0,0,1)).xyz;
-	flooded=0.0;
+	GrassVertex g=grass_vertex(int(INSTANCE_CUSTOM.a+0.5),int(UV.y+0.5),int(UV.x+0.5));
+	vec3 origin=MODEL_MATRIX[3].xyz;
+	// Main-camera distance also in shadow passes: a light must not choose other shapes.
+	float dist=distance(lod_camera_position,origin);
+	float level=smoothstep(lod1_band.x,lod1_band.y,dist)+smoothstep(lod2_band.x,lod2_band.y,dist)+smoothstep(lod3_band.x,lod3_band.y,dist);
+	float part_scale=1.0-clamp(level-float(g.keep),0.0,1.0);
+	float wide=mix(1.0,widen.x,clamp(level,0.0,1.0))*mix(1.0,widen.y,clamp(level-1.0,0.0,1.0))*mix(1.0,widen.z,clamp(level-2.0,0.0,1.0));
+	vec3 local=g.position+g.side*g.half_width*g.across*(wide-1.0);
+	// Past vanish_band only the baked ground remains: tufts sink into it.
+	float tuft=1.0-smoothstep(vanish_band.x,vanish_band.y,dist);
+	// Soften the fixed landscape boundary into the hill material (not a camera radius).
+	float notch=length(max(vec2(origin.x,origin.z-100.0),vec2(0.0)));
+	float edge=min(min(origin.x+100.0,250.0-origin.x),min(origin.z+50.0,200.0-origin.z));
+	edge=min(edge,notch);
+	tuft*=smoothstep(0.0,12.0+sin(origin.x*0.3+origin.z*0.21)*3.0,edge);
+	tuft*=1.0-textureLod(building_clearings,(origin.xz+vec2(100.0,50.0))/vec2(350.0,250.0),0.0).r;
+	float flooded=0.0;
 	if(field_bound){
 		vec2 field_uv=(origin.xz-field_rect.xy)/field_rect.zw;
 		flooded=textureLod(field_b,field_uv,0.0).a*(1.0-smoothstep(0.3,2.5,origin.y-textureLod(field_a,field_uv,0.0).r));
 	}
-	// Main-camera parameters also apply during shadow rendering; a light's
-	// projection must not choose a different blade silhouette or culling LOD.
-	float dist=distance(lod_camera_position,origin);
-	float depth=max(0.1,dot(origin-lod_camera_position,lod_camera_forward));
-	float pixels=lod_pixel_scale/depth;
-	float lod=smoothstep(0.6,1.6,pixels);
-	if(COLOR.a>0.75) lod*=1.0-smoothstep(38.0,52.0,dist);
-	else if(COLOR.a>0.25) lod*=1.0-smoothstep(110.0,160.0,dist);
-	// Soften the fixed landscape boundary into the existing hill material.
-	// This is the main meadow + western annex outline, NOT a camera radius.
-	float notch=length(max(vec2(origin.x,origin.z-100.0),vec2(0.0)));
-	float edge=min(min(origin.x+100.0,250.0-origin.x),min(origin.z+50.0,200.0-origin.z));
-	edge=min(edge,notch);
-	lod*=smoothstep(0.0,12.0+sin(origin.x*0.3+origin.z*0.21)*3.0,edge);
-	lod*=1.0-texture(building_clearings,(origin.xz+vec2(100.0,50.0))/vec2(350.0,250.0)).r;
-	blade_height=clamp(VERTEX.y/0.76,0.0,1.0);
+	// Wind: travelling gusts over a prevailing breeze, and each strip's own flutter.
 	float clock=motion_time<0.0 ? TIME : motion_time;
 	vec2 prevailing=normalize(vec2(0.88,0.47));
-	vec2 across=vec2(-prevailing.y,prevailing.x);
+	vec2 crosswise=vec2(-prevailing.y,prevailing.x);
 	float along=dot(origin.xz,prevailing);
-	float phase=along*0.16-clock*1.1+sin(dot(origin.xz,across)*0.05)*0.8;
+	float phase=along*0.16-clock*1.1+sin(dot(origin.xz,crosswise)*0.05)*0.8;
 	float gust=pow(0.5+0.5*sin(phase),2.0);
 	float breeze=0.07+gust*0.17+sin(clock*2.4-along*0.65)*0.02;
-	vec2 wind=prevailing*breeze+across*sin(clock*0.6-along*0.09)*0.025;
-	vec3 world_wind=vec3(wind.x,-gust*0.035,wind.y);
-	// Each tuft has random yaw. Convert the SAME world-space wind back into
-	// its local axes; applying local X made adjacent tufts blow different ways.
-	vec3 local_wind=vec3(dot(world_wind,normalize(MODEL_MATRIX[0].xyz)),dot(world_wind,normalize(MODEL_MATRIX[1].xyz)),dot(world_wind,normalize(MODEL_MATRIX[2].xyz)));
-	VERTEX+=local_wind*blade_height*blade_height;
-	VERTEX*=lod;
+	vec2 wind=prevailing*breeze+crosswise*sin(clock*0.6-along*0.09)*0.025;
+	wind+=crosswise*sin(clock*(3.0+g.phase*2.5)+g.phase*6.2832)*(0.012+0.03*gust);
+	float stiffness=g.part==6 ? 0.55 : 1.0;
+	vec3 world_wind=vec3(wind.x,-gust*0.035,wind.y)*g.bend*stiffness;
+	// Each tuft has its own yaw: express the same world wind in its local axes.
+	local+=vec3(dot(world_wind,normalize(MODEL_MATRIX[0].xyz)),dot(world_wind,normalize(MODEL_MATRIX[1].xyz)),dot(world_wind,normalize(MODEL_MATRIX[2].xyz)));
+	// Sinking: the tuft flattens into the ground rather than shrinking to its middle.
+	local*=vec3(mix(1.0,part_scale,0.5),1.0,mix(1.0,part_scale,0.5))*vec3(1.0,part_scale*tuft,1.0)*step(0.001,part_scale*tuft);
+	VERTEX=local;
+	NORMAL=grass_normal(g);
+	vec3 albedo=grass_albedo(g,INSTANCE_CUSTOM)*meadow_tint*mix(1.0,0.62,flooded);
+	tuft_color=mix(vec3(dot(albedo,vec3(0.2126,0.7152,0.0722))),albedo,look_saturation);
+	// Blade, dry, stem, head, petal, leaf, rush, bract.
+	float rough[8]=float[](0.55,0.72,0.60,0.75,0.42,0.50,0.45,0.70);
+	float glow[8]=float[](0.85,0.35,0.50,0.40,0.60,0.70,0.45,0.20);
+	surface=vec3(mix(rough[g.part],0.5,flooded),glow[g.part]*mix(0.35,1.0,g.occlusion),g.occlusion);
 }
+
 void fragment() {
-	ALBEDO=mix(vec3(0.14,0.19,0.075),vec3(0.34,0.39,0.17),blade_height)*COLOR.rgb*meadow_tint;
-	ALBEDO=mix(vec3(dot(ALBEDO,vec3(0.2126,0.7152,0.0722))),ALBEDO,look_saturation);
-	ALBEDO*=mix(1.0,0.62,flooded);
-	ROUGHNESS=mix(0.95,0.5,flooded);
-	// Bent-grass lighting avoids black paper-like back faces at grazing angles.
-	NORMAL=normalize(mix(NORMAL,(VIEW_MATRIX*vec4(0,1,0,0)).xyz,0.65));
-	BACKLIGHT=vec3(0.045,0.055,0.018)*blade_height;
-	BACKLIGHT=mix(vec3(dot(BACKLIGHT,vec3(0.2126,0.7152,0.0722))),BACKLIGHT,look_saturation);
+	ALBEDO=tuft_color;
+	ROUGHNESS=surface.x;
+	// Waxier strips (smoother) catch more of the sun: 0.5 for petals down to 0.2 for chaff.
+	SPECULAR=mix(0.5,0.2,clamp((surface.x-0.42)/0.33,0.0,1.0));
+	BACKLIGHT=tuft_color*surface.y;
+	AO=surface.z;
+	AO_LIGHT_AFFECT=0.3;
 }

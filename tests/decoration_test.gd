@@ -2,6 +2,8 @@ extends SceneTree
 const Terrain=preload("res://scripts/terrain_layer.gd")
 const Batch=preload("res://scripts/detail_batch.gd")
 const Meadow=preload("res://scripts/meadow_details.gd")
+const Library=preload("res://scripts/grass_library.gd")
+const Field=preload("res://scripts/grass_field.gd")
 var failures:=0
 var checks:=0
 func _init() -> void: run.call_deferred()
@@ -28,14 +30,16 @@ func run() -> void:
 	terrain.build(w)
 	var grass=terrain.get_node("MeadowTufts")
 	var rocks=terrain.get_node("FieldRocks")
-	check(grass.total_instances>220000 and grass.total_instances<290000,"Terrain-aware fields have a bounded instance budget")
+	# Nine spots per square metre, thinned where the ground mosaic shows bare material.
+	check(grass.total_instances>450000 and grass.total_instances<650000,"Terrain-aware fields have a bounded instance budget")
+	check(grass.total_instances==grass.field.instance_count,"The batch draws exactly the field's tufts")
 	check(rocks.total_instances>500 and rocks.total_instances<1600,"Extra rocks have a bounded instance budget")
-	check(grass.full_mesh.get_faces().size()/3==56,"Full field tuft uses 24 blades / 56 triangles")
-	check(grass.medium_mesh.get_faces().size()/3==8,"Medium grass preserves eight blades with 86% fewer triangles")
-	check(grass.far_mesh.get_faces().size()/3==4,"Far fields use four triangles instead of disappearing")
 	# Pinned layout: rocks draw every random value before filtering, so neither grass
 	# density nor a moved shoreline reshuffles the rest of the scatter.
 	check(rocks.total_instances==1069,"Grass density does not reshuffle existing rocks")
+	var used:=0
+	for count in grass.field.variant_counts: used+=1 if count>0 else 0
+	check(used==Library.VARIANTS.size(),"Every variant grows somewhere on the map")
 	var occupied:Dictionary={}
 	var camp_coverage:=0
 	# Validate source transforms; the headless dummy renderer does not support
@@ -45,19 +49,22 @@ func run() -> void:
 		var p:Vector3=transform.origin
 		if Vector2(p.x-100,p.z-100).length()<4: camp_coverage+=1
 		if p.x>=80 and p.x<90 and p.z>=110 and p.z<120:
-			occupied[Vector2i(floori(p.x*2),floori(p.z*2))]=true
-	check(occupied.size()==400,"Dry field has one tuft in every half-metre cell, without noise holes")
-	check(camp_coverage>180,"Starting supplies no longer have a hard-coded bare circle")
-	var near_vertices:PackedVector3Array=grass.full_mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-	var mid_vertices:PackedVector3Array=grass.medium_mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-	check(near_vertices.slice(0,mid_vertices.size())==mid_vertices,"Medium LOD preserves identical surviving blades")
-	var far_vertices:PackedVector3Array=grass.far_mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-	check(mid_vertices.slice(0,far_vertices.size())==far_vertices,"Far LOD preserves identical surviving blades")
-	check(rocks.full_mesh.get_faces().size()/3<=100,"Rock instances remain low-poly")
-	check(grass.full_mesh.get_aabb().size.y>0.5,"Grass is physically taller")
-	check(grass.full_mesh.surface_get_arrays(0)==Meadow.grass_mesh(true).surface_get_arrays(0),"Grass mesh generation is deterministic")
+			occupied[Vector2i(floori(p.x*3),floori(p.z*3))]=true
+	check(occupied.size()==900,"Dry field has one tuft on every third-of-a-metre spot, without noise holes")
+	check(camp_coverage>400,"Starting supplies no longer have a hard-coded bare circle")
+	# Spots are found by rule: a second field builds the same cells, and ids find tufts.
+	var again=Field.new(terrain)
+	var key:Vector2i=grass.field.cells.keys()[40]
+	check(again.cell(key).buffer==grass.field.cell(key).buffer,"Grass placement is deterministic cell by cell")
+	var id:int=grass.field.cell(key).ids[3]
+	check(grass.field.find(id).get("index",-1)==3 and Field.spot_id(Field.spot_of(id).x,Field.spot_of(id).y)==id,"A tuft is found again by its spot id")
+	check(Library.bounds().size.y>0.5,"Grass is physically taller")
 	var annex:=0
+	for cell in grass.field.cells:
+		if cell.x<0: annex+=grass.field.cells[cell].count
+	check(annex>5000,"Western annex receives grass too")
 	for batch in terrain.detail_batches:
+		if batch==grass: continue
 		var counted:=0
 		for chunk in batch.chunks:
 			var node:MultiMeshInstance3D=chunk.node
@@ -65,9 +72,7 @@ func run() -> void:
 			check(node.multimesh.mesh==batch.full_mesh,"Cells share mesh resources")
 			check(node.material_override==batch.material_override,"Cells share material resources")
 			check(node.get_child_count()==0,"Decorations have no bodies or per-instance nodes")
-			if batch==grass and node.position.x<0: annex+=node.multimesh.instance_count
 		check(counted==batch.total_instances,"Partitioning preserves every instance")
-	check(annex>5000,"Western annex receives grass too")
 	var camera:=Camera3D.new()
 	root.add_child(camera)
 	camera.fov=42
@@ -75,47 +80,45 @@ func run() -> void:
 	camera.look_at(Vector3(100,0,100))
 	terrain.update_detail_culling(camera,true)
 	var near_stats:Dictionary=grass.stats()
-	check(near_stats.active_instances>0 and near_stats.active_instances<grass.total_instances*0.30,"Close camera activates less than 30% of grass cells including the safety margin")
-	camera.position=Vector3(100,80,170)
-	camera.look_at(Vector3(100,0,100))
-	terrain.update_detail_culling(camera,true)
-	var medium_count:=0
-	for chunk in grass.chunks:
-		if chunk.node.visible and chunk.lod==1: medium_count+=1
-	check(medium_count>0,"Medium camera switches visible cells to cheap mesh")
-	camera.position=Vector3(100,220,250)
-	camera.look_at(Vector3(100,0,100))
-	terrain.update_detail_culling(camera,true)
-	check(grass.stats().active_chunks>0,"Far zoom retains visible field silhouettes")
-	for chunk in grass.chunks:
-		if chunk.node.visible: check(chunk.lod==2,"Wide overview uses only four-triangle tufts")
-	camera.position=Vector3(100,25,160)
-	camera.look_at(Vector3(100,0,105))
-	terrain.update_detail_culling(camera,true)
-	var distant_visible:=0
-	for chunk in grass.chunks:
-		if chunk.node.visible and camera.position.distance_to(chunk.center)-chunk.radius>105: distant_visible+=1
-	check(distant_visible>0,"Tilted view cone retains visible grass beyond the former 105m circle")
+	check(near_stats.active_instances>0 and near_stats.active_instances<grass.total_instances*0.1,"Close camera draws only the tufts around it")
+	var levels_seen:={}
+	for chunk in grass.all_chunks():
+		check(chunk.node.material_override==grass.material_override,"Grass cells share one material")
+		check(chunk.node.get_child_count()==0,"Grass has no bodies or per-instance nodes")
+		check(chunk.node.multimesh.mesh==Library.template(chunk.lod),"Grass cells draw the shared template of their level")
+		if not chunk.node.visible: continue
+		levels_seen[chunk.lod]=true
+		var nearest:float=maxf(0,camera.global_position.distance_to(chunk.center)-chunk.radius)
+		check(nearest<grass.vanish_band.y,"Tufts are drawn only before they sink into the baked ground")
+		check(chunk.lod==grass.level_for(nearest),"Each cell draws the level its nearest tuft needs")
+	check(levels_seen.size()>=2,"A close view mixes levels of detail")
 	check(grass.material_override.get_shader_parameter("lod_camera_position")==camera.global_position,"Shadow and colour passes share main-camera LOD position")
-	check(grass.material_override.get_shader_parameter("lod_camera_forward")==-camera.global_basis.z,"Shadow and colour passes share the angled view direction")
+	camera.position=Vector3(100,68,160)
+	camera.look_at(Vector3(100,0,100))
+	terrain.update_detail_culling(camera,true)
+	check(grass.stats().active_chunks==0,"Strategy view draws no tufts: the baked ground carries the meadow")
+	check(grass.stats().open_chunks>0,"Cells stay made while their block is within the release range")
 	camera.far=10000
 	camera.position=Vector3(100,4000,4000)
 	camera.look_at(Vector3(100,0,100))
 	terrain.update_detail_culling(camera,true)
-	check(grass.stats().active_chunks==0,"Subpixel grass still stops submitting geometry")
+	check(grass.stats().active_chunks==0 and grass.stats().open_chunks==0,"Far cameras release every cell")
 	camera.far=4000
-	# A camera looking away must not retain stale batches after a fast turn.
+	# A camera looking away must not retain stale cells after a fast turn.
 	camera.position=Vector3(100,20,120)
 	camera.look_at(Vector3(100,20,2000))
 	terrain.update_detail_culling(camera,true)
-	for chunk in grass.chunks:
+	for chunk in grass.all_chunks():
 		if chunk.node.visible:
 			check(Batch.sphere_in_view(camera.global_transform.affine_inverse()*chunk.center,chunk.radius,camera.get_camera_projection(),camera.near,camera.far),"Every retained cell intersects the expanded frustum")
+	camera.position=Vector3(100,14,114)
+	camera.look_at(Vector3(100,0,100))
+	terrain.update_detail_culling(camera,true)
 	grass.cast_shadow=0
-	for chunk in grass.chunks: check(chunk.node.cast_shadow==0,"Small-caster switch reaches every cell")
+	for chunk in grass.all_chunks(): check(chunk.node.cast_shadow==0,"Small-caster switch reaches every cell")
 	grass.cast_shadow=1
-	for chunk in grass.chunks: check(chunk.node.cast_shadow==1,"Small-caster switch is reversible")
-	var first_buffer:MultiMesh=grass.chunks[0].node.multimesh
+	for chunk in grass.all_chunks(): check(chunk.node.cast_shadow==(1 if chunk.lod<=grass.shadow_lod else 0),"Only the nearest level casts grass shadows")
+	var first_buffer:MultiMesh=grass.all_chunks()[0].node.multimesh
 	var clearing_id:=terrain.clearing_texture.get_instance_id()
 	var grass_clearing_id:=terrain.grass_clearing_texture.get_instance_id()
 	var grassy_deposits:=0
@@ -141,7 +144,7 @@ func run() -> void:
 	check(terrain.clearing_image.get_pixel(20,100).r==0,"Relocation restores old decorative area")
 	check(terrain.clearing_texture.get_instance_id()==clearing_id,"Clearings reuse the GPU texture")
 	check(terrain.grass_clearing_texture.get_instance_id()==grass_clearing_id,"Grass clearings reuse their GPU texture")
-	check(grass.chunks[0].node.multimesh==first_buffer,"Structural changes do not rebuild instance buffers")
+	check(grass.all_chunks()[0].node.multimesh==first_buffer,"Structural changes do not rebuild instance buffers")
 	check(rocks.material_override.get_shader_parameter("building_clearings")==terrain.clearing_texture,"Rocks keep deposit clearance mask")
 	check(grass.material_override.get_shader_parameter("building_clearings")==terrain.grass_clearing_texture,"Grass uses its own building-only clearance mask")
 	print("DECORATION_TEST: %d checks, %d failures; grass=%d rocks=%d"%[checks,failures,grass.total_instances,rocks.total_instances])

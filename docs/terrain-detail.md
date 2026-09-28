@@ -1,5 +1,7 @@
 # Terrain detail and zoom filtering
 
+Current grass: [meadow grass](meadow-grass.md) (ten variants, near tufts over a baked
+meadow); the grass sections below describe earlier passes.
 Current art update: [dark pine palette and earth river banks](river-banks.md).
 The previous beach-like shore is preserved as a [future sea-shore concept](concepts/sea-shores/README.md).
 Older measurements below describe their respective passes; the current grass

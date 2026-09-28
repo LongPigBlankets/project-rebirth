@@ -1,0 +1,242 @@
+extends RefCounted
+## Every meadow tuft on the map. Tufts stand on a third-of-a-metre grid of spots; each is
+## found by rule from its spot, so it has a stable id there, and any 6 m cell can be
+## built on its own and in any order (a larger map can build cells as the camera nears
+## them). Built cells are cached as ready-to-draw buffers.
+##
+## Each tuft carries its variant (grass_library.gd), yaw, width, height, a tint and a
+## rank. The variant comes from patchy fields (dry ground, flower patches, grazed turf)
+## and from the water: rush and tussocks crowd the wet margins and the backswamp. Height
+## varies tuft by tuft and by lush and lean patches. The rank orders a cell's tufts so
+## drawing its first n thins it evenly with distance.
+const GroundCover=preload("res://scripts/ground_cover.gd")
+const NorthSwamp=preload("res://scripts/north_swamp.gd")
+const Library=preload("res://scripts/grass_library.gd")
+const CELL:=6.0
+## Spots per metre each way: nine tufts per square metre before bare ground thins them.
+const SPOTS:=3
+## Floats per tuft in a cell buffer: a 3x4 world transform (rows), then the custom data
+## (tint, brightness, rank, variant), as a MultiMesh with custom data stores them.
+const STRIDE:=16
+## Metre squares that carry grass: the main map, the northern and eastern strips and the
+## western annex's southern half.
+const REGIONS:=[Rect2i(-100,0,300,200),Rect2i(0,-50,250,50),Rect2i(200,0,50,200)]
+## Where the settlers start: turf is grazed and trodden short around it.
+const CAMP:=Vector2(100.0,100.0)
+
+var terrain
+## Vector2i cell -> {"buffer":PackedFloat32Array, "ids":PackedInt64Array, "count":int,
+## "low":Vector3, "high":Vector3 (tuft origins' bounds)}, tufts in rank order.
+var cells:Dictionary={}
+var instance_count:=0
+var variant_counts:=PackedInt32Array()
+
+static var _fields:Array[FastNoiseLite]=[]
+
+func _init(owner_terrain) -> void:
+	terrain=owner_terrain
+	variant_counts.resize(Library.VARIANTS.size())
+
+static func _field(seed_value:int,frequency:float) -> FastNoiseLite:
+	var n:=FastNoiseLite.new()
+	n.seed=seed_value
+	n.frequency=frequency
+	return n
+
+## Fertility (the old meadow field), seed patches, flower patches, dry ground, grazing,
+## rush patches, lush and lean patches (height).
+static func fields() -> Array[FastNoiseLite]:
+	if _fields.is_empty():
+		_fields=[_field(901,0.055),_field(4417,0.08),_field(7730,0.12),_field(2209,0.03),_field(6151,0.045),_field(3371,0.09),_field(5813,0.16)]
+	return _fields
+
+## A stable id for the spot (sx, sz) on the third-metre grid.
+static func spot_id(sx:int,sz:int) -> int:
+	return ((sx+(1<<20))<<21)|(sz+(1<<20))
+
+static func spot_of(id:int) -> Vector2i:
+	return Vector2i((id>>21)-(1<<20),(id&((1<<21)-1))-(1<<20))
+
+## A uniform value in [0, 1) for a spot and a purpose (salt), the same on every build.
+static func spot_hash(sx:int,sz:int,salt:int) -> float:
+	var h:int=sx*374761393+sz*668265263+salt*1442695041
+	h=(h^(h>>13))*1274126177
+	h^=h>>16
+	return float(h&0xFFFFFF)/16777216.0
+
+static func in_grass(x:int,z:int) -> bool:
+	if x<0 and z<100: return false
+	for region in REGIONS:
+		if region.has_point(Vector2i(x,z)): return true
+	return false
+
+## Relative weights of the variants around a point; see grass_library.gd for the variants.
+static func variant_weights(x:float,z:float,wet:float,marsh:float,fertility:float) -> PackedFloat32Array:
+	var f:=fields()
+	var seeding:=f[1].get_noise_2d(x,z)*0.5+0.5
+	var flowers:=f[2].get_noise_2d(x,z)*0.5+0.5
+	var dry:=f[3].get_noise_2d(x,z)*0.5+0.5
+	var grazed:=f[4].get_noise_2d(x,z)*0.5+0.5
+	grazed=maxf(grazed,1.0-smoothstep(10.0,28.0,Vector2(x,z).distance_to(CAMP)))
+	var wet_edge:=smoothstep(0.07,0.2,wet)
+	var rushes:=smoothstep(0.35,0.7,f[5].get_noise_2d(x,z)*0.5+0.5)
+	var w:=PackedFloat32Array()
+	w.resize(10)
+	w[0]=1.0
+	w[1]=0.6+0.8*dry
+	w[2]=0.12+1.1*smoothstep(0.6,0.9,fertility)+1.6*wet_edge+2.0*marsh
+	w[3]=1.8*smoothstep(0.55,0.85,dry)*(1.0-wet_edge)
+	w[4]=1.4*smoothstep(0.58,0.85,seeding)
+	w[5]=2.6*smoothstep(0.6,0.82,flowers)*(1.0-0.6*dry)
+	w[6]=2.2*smoothstep(0.6,0.82,1.0-flowers)*smoothstep(0.3,0.65,dry)
+	w[7]=1.6*smoothstep(0.55,0.8,grazed)
+	w[8]=0.08+2.0*smoothstep(0.62,0.88,grazed)
+	w[9]=(5.0*wet_edge+4.0*marsh)*rushes
+	# Grazed turf and wet margins crowd out the tall meadow.
+	var open:=(1.0-smoothstep(0.55,0.85,grazed))
+	for v in [0,1,2,3,4,5,6]: w[v]*=lerpf(0.15,1.0,open)
+	return w
+
+## The ground's meadow families over rect (ground.gdshader, tools/bake_meadow_ground.gd): R dry,
+## G sward, B flowers, A rank, and meadow is the rest. One texel per step metres, from
+## the same weights that choose tuft variants, so the baked ground and the tufts agree.
+static func family_image(terrain,rect:Rect2,step:float) -> Image:
+	var f:=fields()
+	var nx:=int(rect.size.x/step)
+	var nz:=int(rect.size.y/step)
+	var image:=Image.create(nx,nz,false,Image.FORMAT_RGBA8)
+	for iz in range(nz):
+		for ix in range(nx):
+			var x:=rect.position.x+(ix+0.5)*step
+			var z:=rect.position.y+(iz+0.5)*step
+			var wet:float=terrain.wetness(x,z)
+			var marsh:=NorthSwamp.marsh(x,z) if (z<-10.0 and x>=90.0 and x<150.0) else 0.0
+			var w:=variant_weights(x,z,wet,marsh,clampf(f[0].get_noise_2d(x,z)*0.5+0.5,0.0,1.0))
+			var total:=0.0
+			for v in w: total+=v
+			image.set_pixel(ix,iz,Color(w[3]/total,(w[7]+w[8])/total,(w[5]+w[6])/total,(w[2]+w[9])/total))
+	return image
+
+static func pick(weights:PackedFloat32Array,roll:float) -> int:
+	var total:=0.0
+	for w in weights: total+=w
+	var target:=roll*total
+	for v in range(weights.size()):
+		target-=weights[v]
+		if target<0.0: return v
+	return 0
+
+## Every cell that holds grass, built now.
+func build() -> void:
+	for key in cell_keys(): cell(key)
+
+func cell_keys() -> Array[Vector2i]:
+	var keys:Array[Vector2i]=[]
+	var lo:=Vector2i(REGIONS[0].position)
+	var hi:=Vector2i(REGIONS[0].end)
+	for region in REGIONS:
+		lo=Vector2i(mini(lo.x,region.position.x),mini(lo.y,region.position.y))
+		hi=Vector2i(maxi(hi.x,region.end.x),maxi(hi.y,region.end.y))
+	for cz in range(floori(lo.y/CELL),ceili(hi.y/CELL)):
+		for cx in range(floori(lo.x/CELL),ceili(hi.x/CELL)):
+			keys.append(Vector2i(cx,cz))
+	return keys
+
+## The tufts of one cell, built on first use.
+func cell(key:Vector2i) -> Dictionary:
+	if cells.has(key): return cells[key]
+	var record:=_generate(key,true)
+	cells[key]=record
+	instance_count+=record.count
+	for i in range(record.count): variant_counts[int(record.buffer[i*STRIDE+15])]+=1
+	return record
+
+## Builds a cell: tufts in rank order. thin=false keeps tufts bare ground would remove.
+func _generate(key:Vector2i,thin:bool) -> Dictionary:
+	var f:=fields()
+	var x0:=floori(key.x*CELL)
+	var z0:=floori(key.y*CELL)
+	var rows:=PackedFloat32Array()
+	var ids:=PackedInt64Array()
+	var ranks:=PackedFloat32Array()
+	var low:=Vector3(INF,INF,INF)
+	var high:=-low
+	for z in range(z0,z0+int(CELL)):
+		for x in range(x0,x0+int(CELL)):
+			if not in_grass(x,z): continue
+			# Per square metre: the patchy fields that choose variants and heights.
+			var cx:=x+0.5
+			var cz:=z+0.5
+			var fertility:=clampf(f[0].get_noise_2d(cx,cz)*0.5+0.5,0.0,1.0)
+			var metre_wet:float=terrain.wetness(cx,cz)
+			var swamp:=z<-10 and x>=90 and x<150
+			var metre_marsh:=NorthSwamp.marsh(cx,cz) if swamp else 0.0
+			var weights:=variant_weights(cx,cz,metre_wet,metre_marsh,fertility)
+			var dry:=f[3].get_noise_2d(cx,cz)*0.5+0.5
+			var lush:=lerpf(0.86,1.16,clampf(f[6].get_noise_2d(cx,cz)*0.5+0.5,0.0,1.0))*lerpf(0.94,1.05,fertility)
+			for spot in range(SPOTS*SPOTS):
+				var sx:=x*SPOTS+spot%SPOTS
+				var sz:=z*SPOTS+spot/SPOTS
+				var px:=(sx+lerpf(0.1,0.9,spot_hash(sx,sz,1)))/SPOTS
+				var pz:=(sz+lerpf(0.1,0.9,spot_hash(sx,sz,2)))/SPOTS
+				# Turf approaches the river's soil lip; the pond keeps its wider shore.
+				var wet:float=terrain.wetness(px,pz)
+				if wet>0.13 and wet>float(terrain.grass_reach(px,pz)): continue
+				# Open peat in the backswamp: sedge and rush in tussocks, not a lawn.
+				if swamp:
+					var bog:=NorthSwamp.marsh(px,pz)
+					if bog>0.3 and f[0].get_noise_2d(px*2.0,pz*2.0)<bog*0.7-0.25: continue
+				# Bare material patches thin the meadow exactly as the ground mosaic shows them.
+				if thin and GroundCover.rank(sx,sz,11)>=GroundCover.retention(GroundCover.coverage(px,pz),wet,px): continue
+				var variant:=pick(weights,spot_hash(sx,sz,3))
+				var width:=lerpf(0.83,1.10,spot_hash(sx,sz,4))*lerpf(0.87,1.03,fertility)
+				var height:=width*lerpf(0.78,1.28,spot_hash(sx,sz,9))*lush
+				var yaw:=spot_hash(sx,sz,5)*TAU
+				var tint:=clampf((spot_hash(sx,sz,6)-0.5)*1.1+(dry-0.5)*0.9,-1.0,1.0)
+				var ground:float=terrain.surface_height(px,pz)
+				var c:=cos(yaw)
+				var s:=sin(yaw)
+				var rank:=spot_hash(sx,sz,8)
+				# Basis(UP, yaw) scaled (width, height, width), as rows, then the custom data.
+				rows.append_array([c*width,0.0,s*width,px,0.0,height,0.0,ground,-s*width,0.0,c*width,pz,tint,lerpf(0.88,1.12,spot_hash(sx,sz,7)),rank,variant])
+				ids.append(spot_id(sx,sz))
+				ranks.append(rank)
+				var at:=Vector3(px,ground,pz)
+				low=low.min(at)
+				high=high.max(at)
+	var count:=ids.size()
+	# Rank order, so drawing a cell's first n tufts thins it evenly.
+	var order:=range(count)
+	order.sort_custom(func(a,b): return ranks[a]<ranks[b])
+	var buffer:=PackedFloat32Array()
+	buffer.resize(count*STRIDE)
+	var sorted_ids:=PackedInt64Array()
+	sorted_ids.resize(count)
+	for i in range(count):
+		var from:int=order[i]*STRIDE
+		for k in range(STRIDE): buffer[i*STRIDE+k]=rows[from+k]
+		sorted_ids[i]=ids[order[i]]
+	return {"buffer":buffer,"ids":sorted_ids,"count":count,"low":low,"high":high}
+
+## A tuft's transform from a cell buffer.
+static func transform_at(buffer:PackedFloat32Array,i:int) -> Transform3D:
+	var o:=i*STRIDE
+	return Transform3D(Basis(Vector3(buffer[o],buffer[o+4],buffer[o+8]),Vector3(buffer[o+1],buffer[o+5],buffer[o+9]),Vector3(buffer[o+2],buffer[o+6],buffer[o+10])),Vector3(buffer[o+3],buffer[o+7],buffer[o+11]))
+
+## All tuft transforms, thinned by bare ground or not, cell by cell (tests and tools).
+func positions(thin:bool) -> Array[Transform3D]:
+	var out:Array[Transform3D]=[]
+	for key in cell_keys():
+		var record:Dictionary=cell(key) if thin else _generate(key,false)
+		for i in range(record.count): out.append(transform_at(record.buffer,i))
+	return out
+
+## The tuft at a spot id: {cell, index, transform, variant}, or {} if bare ground or
+## water left that spot empty.
+func find(id:int) -> Dictionary:
+	var spot:=spot_of(id)
+	var key:=Vector2i(floori(float(spot.x)/SPOTS/CELL),floori(float(spot.y)/SPOTS/CELL))
+	var record:=cell(key)
+	var index:=Array(record.ids).find(id)
+	if index<0: return {}
+	return {"cell":key,"index":index,"transform":transform_at(record.buffer,index),"variant":int(record.buffer[index*STRIDE+15])}

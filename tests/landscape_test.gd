@@ -25,8 +25,10 @@ func _init() -> void:
 	# The headless dummy renderer does not expose shader uniform defaults.
 	var ground_code:String=terrain.get_node("Ground").material_override.shader.code
 	var grass_code:String=terrain.get_node("MeadowTufts").material_override.shader.code
-	check(ground_code.contains("uniform vec3 meadow_tint=vec3(0.43,0.64,0.56)"),"Approved option 3 ground palette is the default")
-	check(grass_code.contains("uniform vec3 meadow_tint=vec3(0.47,0.66,0.57)"),"Approved option 3 grass palette is the default")
+	# The meadow's colours come from its variants (grass_library.gd) and their bakes; the
+	# tints are neutral by default.
+	check(ground_code.contains("uniform vec3 meadow_tint=vec3(1.0,1.0,1.0)"),"Ground meadow tint is neutral: the bakes carry the palette")
+	check(grass_code.contains("uniform vec3 meadow_tint=vec3(1.0,1.0,1.0)"),"Tuft tint is neutral: the variants carry the palette")
 	var steep_samples:=0
 	for z in [20.0,69.0,102.0,150.0]:
 		for i in range(140,280):
@@ -60,21 +62,42 @@ func _init() -> void:
 	check(is_equal_approx(environment.fog_light_energy,haze),"Daytime haze no longer washes out the dark green palette")
 	light_rig.free()
 	for id in terrain.material_textures:
-		var image: Image=terrain.material_textures[id].get_image()
+		var texture:Texture=terrain.material_textures[id]
+		if id=="meadow_families": continue # a data map, checked below
+		if texture is Texture2DArray:
+			check(texture.get_layers()==terrain.MEADOW_FAMILIES.size() and texture.get_width()==1024,"One 1024 px baked layer per meadow family: "+id)
+			# The headless renderer keeps no layer data; check the bakes the layers come from.
+			for family in terrain.MEADOW_FAMILIES:
+				var baked:Image=load("res://assets/terrain/meadow_%s_%s.png"%[family,id.trim_prefix("meadow_").trim_suffix("s")]).get_image()
+				check(baked.has_mipmaps() and baked.get_mipmap_count()>=10 and baked.get_width()==1024,"Baked meadow layer has all zoom levels: %s %s"%[id,family])
+			continue
+		var image: Image=texture.get_image()
 		check(image.has_mipmaps() and image.get_mipmap_count()>=9,"Baked material has all zoom levels: "+id)
-		check(image.get_width()==(1024 if id=="meadow_color" else 512),"Baked detail resolution: "+id)
-	var meadow: Image=terrain.material_textures.meadow_color.get_image()
-	var darkest:=1.0
-	var brightest:=0.0
-	for y in range(0,1024,8):
-		for x in range(0,1024,8):
-			var value:=meadow.get_pixel(x,y).get_luminance()
-			darkest=minf(darkest,value)
-			brightest=maxf(brightest,value)
-	check(brightest-darkest<0.16,"Far meadow uses restrained contrast instead of dark/light noise islands")
-	check(terrain.get_node("Ground").material_override.get_shader_parameter("meadow_color")!=null,"Terrain binds its dedicated mipmapped far texture")
+		check(image.get_width()==512,"Baked detail resolution: "+id)
+	# The meadow bake: olive grass from above, seamless across its edges.
+	var meadow: Image=load("res://assets/terrain/meadow_meadow_color.png").get_image()
+	meadow.clear_mipmaps()
+	var average:=Color(0,0,0)
+	for y in range(0,1024,16):
+		for x in range(0,1024,16): average+=meadow.get_pixel(x,y)/4096.0
+	check(average.h*360.0>45.0 and average.h*360.0<80.0,"Meadow bake reads as olive grass (hue %.0f)"%(average.h*360.0))
+	var seam:=0.0
+	var inside:=0.0
+	for y in range(0,1024,4):
+		seam+=absf(meadow.get_pixel(1023,y).get_luminance()-meadow.get_pixel(0,y).get_luminance())
+		inside+=absf(meadow.get_pixel(511,y).get_luminance()-meadow.get_pixel(512,y).get_luminance())
+	check(seam<inside*1.5,"Meadow bake tiles without a seam")
+	var families:Image=terrain.material_textures.meadow_families.get_image()
+	var patches:=Vector4.ZERO
+	for y in range(families.get_height()):
+		for x in range(families.get_width()):
+			var c:=families.get_pixel(x,y)
+			patches=Vector4(maxf(patches.x,c.r),maxf(patches.y,c.g),maxf(patches.z,c.b),maxf(patches.w,c.a))
+	check(patches.x>0.2 and patches.y>0.2 and patches.z>0.2 and patches.w>0.2,"Straw, sward, flower and rank patches all appear in the family map")
+	var ground_material:ShaderMaterial=terrain.get_node("Ground").material_override
+	check(ground_material.get_shader_parameter("meadow_colors")!=null and ground_material.get_shader_parameter("meadow_families")!=null,"Terrain binds the baked meadow and where each family grows")
 	check(terrain.surface_height(120,-90)>8,"Outer terrain beyond the new northern border has actual hill relief")
-	check(terrain.get_node("MeadowTufts").material_override is ShaderMaterial,"Geometry grass has distance-based detail fade")
+	check(terrain.get_node("MeadowTufts").material_override is ShaderMaterial,"Tufts sink into the baked ground with distance")
 	check(terrain.get_node("HillOutcrops").total_instances>20,"Hills have physical shadow-casting outcrops")
 	check(terrain.get_node("HillOutcrops").full_mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR][0].r==0,"Hill rock surfaces are dry, not glossy shoreline")
 	var clearing: Image=terrain.clearing_texture.get_image()

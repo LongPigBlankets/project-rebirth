@@ -1,0 +1,174 @@
+extends Node3D
+## Draws the meadow's tufts near the camera (grass_field.gd). Farther out the ground is
+## the same grass baked from above (tools/bake_meadow_ground.gd, ground.gdshader), so tufts are
+## only needed where their shape shows: they sink into the baked ground between 22 and
+## 30 m. Tufts carry their variant id; the shader reads that variant's strips from the
+## atlas (grass_library.gd), so one MultiMesh per 6 m cell draws every variant at once.
+##
+## Cells are grouped in 24 m blocks. A block's cells are made from the field's cached,
+## world-space buffers when the block first comes near and released when it is far
+## again, so only the grass around the camera is on the GPU. Instance buffers are never
+## rebuilt; only visibility and the level-of-detail template change as the camera moves.
+const Library=preload("res://scripts/grass_library.gd")
+const DetailBatch=preload("res://scripts/detail_batch.gd")
+const BLOCK_CELLS:=4
+## A cell switches to level n once its nearest tuft is past the end of band n-1; by then
+## the shader has shrunk away every strip that level drops, so the switch cannot pop.
+const LOD_BANDS:=[Vector2(8.0,11.0),Vector2(16.0,20.0),Vector2(24.0,28.0)]
+## Tufts sink into the baked ground across this band; cells past its end are not drawn.
+const VANISH_BAND:=Vector2(22.0,30.0)
+## As each level's dropped strips shrink away, the strips that stay widen by these factors
+## (levels 1, 2, 3), so a tuft keeps most of its cover with fewer strips.
+const WIDEN:=Vector3(1.4,1.8,2.0)
+## Blocks nearer than OPEN_RANGE make their cells; blocks past RELEASE_RANGE free them.
+const OPEN_RANGE:=45.0
+const RELEASE_RANGE:=80.0
+## Largest tuft scale the field makes (width, height), for culling bounds.
+const MAX_SCALE:=Vector2(1.14,1.85)
+## Only cells at this level or nearer cast shadows: past ~11 m the extra passes cost more
+## than the blades' own shadows show. Grass still receives every shadow (trees, buildings).
+var shadow_lod:=0
+var lod_bands:Array=LOD_BANDS.duplicate()
+var vanish_band:=VANISH_BAND
+var widen:=WIDEN
+var blocks:Array[Dictionary]=[]
+var total_instances:int=0
+var field
+var material_override:ShaderMaterial
+var cast_shadow:int=GeometryInstance3D.SHADOW_CASTING_SETTING_ON:
+	set(value):
+		cast_shadow=value
+		for chunk in all_chunks(): chunk.node.cast_shadow=_shadow_for(chunk)
+
+func _shadow_for(chunk:Dictionary) -> int:
+	return cast_shadow if chunk.lod<=shadow_lod else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+func level_for(distance:float) -> int:
+	var level:=0
+	for band in lod_bands:
+		if distance>=band.y: level+=1
+	return level
+
+## Bounds of every tuft rooted between low and high, at any scale and in any wind.
+static func bounds_for(low:Vector3,high:Vector3) -> AABB:
+	var reach:=Library.bounds()
+	var across:=maxf(maxf(-reach.position.x,reach.end.x),maxf(-reach.position.z,reach.end.z))*MAX_SCALE.x*WIDEN.x+0.35
+	var up:=reach.end.y*MAX_SCALE.y+0.35
+	return AABB(Vector3(low.x-across,low.y-0.1,low.z-across),Vector3(high.x-low.x+2.0*across,high.y-low.y+0.1+up,high.z-low.z+2.0*across))
+
+## Changes level bands, the vanish band, widening or shadows (keys as the variables
+## above) and passes them to the shader; the next update_visibility applies them.
+func configure(settings:Dictionary) -> void:
+	for key in settings:
+		if key=="cast_shadow": cast_shadow=settings[key]
+		else: set(key,settings[key])
+	_sync_material()
+	for chunk in all_chunks(): chunk.lod=-1
+
+func _sync_material() -> void:
+	material_override.set_shader_parameter("lod1_band",lod_bands[0])
+	material_override.set_shader_parameter("lod2_band",lod_bands[1])
+	material_override.set_shader_parameter("lod3_band",lod_bands[2])
+	material_override.set_shader_parameter("vanish_band",vanish_band)
+	material_override.set_shader_parameter("widen",widen)
+
+func build(grass_field,material:ShaderMaterial) -> void:
+	field=grass_field
+	material_override=material
+	material.set_shader_parameter("grass_atlas",Library.atlas())
+	material.set_shader_parameter("variant_first",Library.first_vertices())
+	_sync_material()
+	var grouped:Dictionary={}
+	total_instances=0
+	for key in field.cell_keys():
+		var record:Dictionary=field.cell(key)
+		if record.count==0: continue
+		total_instances+=record.count
+		var block_key:=Vector2i(floori(float(key.x)/BLOCK_CELLS),floori(float(key.y)/BLOCK_CELLS))
+		if not grouped.has(block_key): grouped[block_key]={"key":block_key,"cells":[],"chunks":[],"low":Vector3(INF,INF,INF),"high":Vector3(-INF,-INF,-INF)}
+		var block:Dictionary=grouped[block_key]
+		block.cells.append(key)
+		block.low=block.low.min(record.low)
+		block.high=block.high.max(record.high)
+	for block in grouped.values():
+		var bounds:=bounds_for(block.low,block.high)
+		block.center=bounds.get_center()
+		block.radius=bounds.size.length()*0.5
+		blocks.append(block)
+
+func _node(label:String,record:Dictionary) -> MultiMeshInstance3D:
+	var instances:=MultiMesh.new()
+	instances.transform_format=MultiMesh.TRANSFORM_3D
+	instances.use_custom_data=true
+	instances.mesh=Library.template(0)
+	instances.instance_count=record.count
+	instances.buffer=record.buffer
+	instances.custom_aabb=bounds_for(record.low,record.high)
+	var node:=MultiMeshInstance3D.new()
+	node.name=label
+	node.multimesh=instances
+	node.material_override=material_override
+	node.visible=false
+	add_child(node)
+	return node
+
+## The cells of a block that has come near, made once from the field's buffers.
+func _open(block:Dictionary) -> void:
+	if not block.chunks.is_empty(): return
+	for key in block.cells:
+		var record:Dictionary=field.cell(key)
+		var node:=_node("Cell_%d_%d"%[key.x,key.y],record)
+		var bounds:=node.multimesh.custom_aabb
+		var chunk:={"node":node,"key":key,"center":bounds.get_center(),"radius":bounds.size.length()*0.5,"lod":0,"count":record.count}
+		node.cast_shadow=_shadow_for(chunk)
+		block.chunks.append(chunk)
+
+func _release(block:Dictionary) -> void:
+	for chunk in block.chunks: chunk.node.queue_free()
+	block.chunks.clear()
+
+func all_chunks() -> Array[Dictionary]:
+	var out:Array[Dictionary]=[]
+	for block in blocks: out.append_array(block.chunks)
+	return out
+
+func update_visibility(camera:Camera3D) -> void:
+	var inverse:=camera.global_transform.affine_inverse()
+	var camera_position:=camera.global_position
+	var projection:=camera.get_camera_projection()
+	# Shadow and colour passes must choose the same shapes: they share the main camera.
+	material_override.set_shader_parameter("lod_camera_position",camera_position)
+	for block in blocks:
+		var nearest:float=maxf(0,camera_position.distance_to(block.center)-block.radius)
+		if nearest>RELEASE_RANGE: _release(block)
+		if nearest>=OPEN_RANGE:
+			for chunk in block.chunks: _show(chunk,false)
+			continue
+		_open(block)
+		for chunk in block.chunks:
+			var near:float=maxf(0,camera_position.distance_to(chunk.center)-chunk.radius)
+			var enabled:=near<vanish_band.y and DetailBatch.sphere_in_view(inverse*chunk.center,chunk.radius,projection,camera.near,camera.far)
+			_show(chunk,enabled)
+			if not enabled: continue
+			var lod:=level_for(near)
+			if lod!=chunk.lod:
+				chunk.node.multimesh.mesh=Library.template(lod)
+				chunk.lod=lod
+				chunk.node.cast_shadow=_shadow_for(chunk)
+
+func _show(chunk:Dictionary,enabled:bool) -> void:
+	var node:MultiMeshInstance3D=chunk.node
+	if node.visible!=enabled: node.visible=enabled
+
+func stats() -> Dictionary:
+	var result:Dictionary={"blocks":blocks.size(),"instances":total_instances,"open_chunks":0,"active_chunks":0,"active_instances":0,"triangles":0,"shadow_chunks":0,"levels":[0,0,0,0]}
+	for chunk in all_chunks():
+		result.open_chunks+=1
+		var node:MultiMeshInstance3D=chunk.node
+		if not node.visible: continue
+		result.active_chunks+=1
+		result.active_instances+=chunk.count
+		result.triangles+=chunk.count*Library.triangles(chunk.lod)
+		result.levels[chunk.lod]+=chunk.count
+		if node.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: result.shadow_chunks+=1
+	return result
