@@ -40,6 +40,7 @@ static func restore(world, value: Variant) -> void:
 		var time: float=DataSchema.number(entry[0],-1)
 		var key: PackedStringArray=str(entry[1]).split(":")
 		if key.size()!=2 or time<0 or time<=now-Definitions.DAY_SECONDS or time>now: continue
+		if key[0]=="heat": key[0]="high_heat"
 		valid.append([time,key,DataSchema.number(entry[2]),DataSchema.number(entry[3])])
 	valid.sort_custom(func(a,b): return a[0]<b[0])
 	for entry in valid:

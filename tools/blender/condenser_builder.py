@@ -6,52 +6,34 @@ import sys
 project=sys.argv[sys.argv.index('--project')+1]
 source=Path(project,'tools/blender/exhaust_builder.py').read_text()
 exec(compile(source.split("\nexport_asset('exhaust_tower'")[0],'condenser_shared','exec'))
-from mathutils import noise
+import industrial_finishes
+from pipe_shapes import rounded_path as circular_path
 pipe_metal=mat('Condenser_SatinSteel',(.34,.355,.37),.43,.88)
 tank_metal=mat('Coolant_TankGrey',(.19,.215,.23),.67,.24)
 bands=mat('Cooling_SteelFittings',(.21,.23,.24),.44,.82)
 oxide=mat('Cooling_DarkFittings',(.055,.065,.07),.65,.5)
 iron=mat('Cooling_GreyFrame',(.065,.073,.078),.77,.38)
 
-def finish_maps(material,label,base,roughness,metallic):
-    # Fine rolled-metal grain, not the Retort's coarse hammered copper finish.
-    width=512; colour=[]; orm=[]; normal=[]
-    srgb=lambda v:12.92*v if v<=.0031308 else 1.055*v**(1/2.4)-.055
-    for y in range(width):
-        v=y/width
-        for x in range(width):
-            u=x/width
-            grain=noise.noise(Vector((u*100,v*3,7.3)))
-            cloud=noise.fractal(Vector((u*7,v*7,1.9)),1,2,3)
-            shade=1+.035*grain+.025*cloud
-            colour.extend([srgb(c*shade) for c in base]+[1])
-            orm.extend([1,roughness+.045*grain,metallic,1])
-            normal.extend([.5+.012*grain,.5+.006*cloud,1,1])
-    nodes=material.node_tree.nodes; links=material.node_tree.links; bs=nodes.get('Principled BSDF')
-    for suffix,pixels in [('color',colour),('orm',orm),('normal',normal)]:
-        image=bpy.data.images.new(label+'_'+suffix,width=width,height=width,alpha=True)
-        image.colorspace_settings.name='sRGB' if suffix=='color' else 'Non-Color'
-        image.pixels.foreach_set(pixels); image.pack()
-        tex=nodes.new('ShaderNodeTexImage'); tex.image=image
-        if suffix=='color': links.new(tex.outputs[0],bs.inputs['Base Color'])
-        elif suffix=='orm':
-            split=nodes.new('ShaderNodeSeparateColor'); links.new(tex.outputs[0],split.inputs[0])
-            links.new(split.outputs['Green'],bs.inputs['Roughness']); links.new(split.outputs['Blue'],bs.inputs['Metallic'])
-        else:
-            nm=nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value=.20
-            links.new(tex.outputs[0],nm.inputs['Color']); links.new(nm.outputs[0],bs.inputs['Normal'])
-finish_maps(pipe_metal,'condenser_satin_steel',(.34,.355,.37),.43,.88)
-finish_maps(tank_metal,'coolant_tank_grey',(.19,.215,.23),.67,.24)
+# The legacy utilities have no grade ladder. TL3 here only selects the existing
+# satin/coating finish vocabulary, not a new gameplay research requirement.
+def finish_cooling(b):
+    records=[]
+    roles={'Condenser_SatinSteel':'SatinSteel', 'Coolant_TankGrey':'CoatedCabinet',
+           'Cooling_SteelFittings':'WorkingSteel', 'Cooling_DarkFittings':'ForgedIron',
+           'Cooling_GreyFrame':'ForgedIron', 'Exhaust_Iron':'ForgedIron'}
+    def choose(ob,old):
+        name=roles.get(old.name)
+        records.append({'object':ob.name,'source_material':old.name,'finish':name,
+                        'decision':'assigned' if name else 'retained'})
+        return name
+    changed=industrial_finishes.apply(b.col.objects,project,
+        lambda name:industrial_finishes.material(project,name,'retort','cooling',3),
+        choose,uv_scale=3,weathering_retention=.3)
+    Path(a.output,a.kind+'-surfaces-'+b.lod+'.json').write_text(json.dumps({
+        'asset':a.kind,'lod':b.lod,'changed_faces':changed,'assignments':records},indent=2)+'\n')
 
 def rounded(points, radius=.22, steps=6):
-    out=[points[0]]
-    for i in range(1,len(points)-1):
-        p=Vector(points[i]); before=Vector(points[i-1]); after=Vector(points[i+1])
-        distance=min(radius,(before-p).length*.45,(after-p).length*.45)
-        start=p+(before-p).normalized()*distance; end=p+(after-p).normalized()*distance
-        for j in range(steps+1):
-            t=j/steps; out.append(tuple((1-t)**2*start+2*(1-t)*t*p+t*t*end))
-    out.append(points[-1]); return out
+    return [tuple(p) for p in circular_path(points,radius,steps)]
 
 def pipe(b,name,points,r=.07,m=bands,bend=.23):
     tube(b,name,rounded(points,bend,{'near':7,'medium':4,'far':2}[b.lod]),r,min(.018,r*.2),m)
@@ -64,8 +46,8 @@ def coolant_dock(b,north):
     plate(b,'Dock_support',(0,.25,inner),(.72,.50,.26),iron)
 
 def small_coil(b,points):
-    # Tiny water tubing needs no invisible inner wall. Six sides at close LOD.
-    n={'near':6,'medium':5,'far':4}[b.lod]; verts=[]
+    # Small tubing omits its invisible bore; near LOD has a smoother circular wall.
+    n={'near':8,'medium':6,'far':4}[b.lod]; verts=[]
     for i,point in enumerate(points):
         p=Vector(point)
         tangent=(Vector(points[min(i+1,len(points)-1)])-Vector(points[max(0,i-1)])).normalized()
@@ -83,7 +65,7 @@ def condenser(b):
             b.beam('Rack_upright',(x,.12,z),(x,3.67,z),.07,iron)
         b.beam('Rack_top',(x,3.67,-.65),(x,3.67,.65),.07,iron)
         b.beam('Rack_brace',(x,.20,-.65),(x,3.6,.65),.035,iron)
-    path=[(-3,.45,0),(-2.28,.45,0),(-2.28,.90,0),(1.95,.90,0),
+    path=[(-3,.45,0),(-2.55,.45,0),(-2.10,.90,0),(1.95,.90,0),
           (1.95,1.70,0),(-1.95,1.70,0),(-1.95,2.50,0),(1.95,2.50,0),
           (1.95,3.30,0),(-2.35,3.30,0),(-2.35,3.30,-.85),(-2.35,.45,-.85),(-1.85,.45,-.85)]
     pipe(b,'Continuous_process_coil',path,.255,pipe_metal,.30)
@@ -92,14 +74,17 @@ def condenser(b):
     b.cyl('Blanked_condensate_end',(-1.84,.45,-.85),.29,.065,bands,axis='x')
     # A separate, smaller water circuit wraps the four hot process runs.
     # Helices are swept tubes, not alpha cards; topology reduces at each LOD.
-    samples={'near':90,'medium':50,'far':25}[b.lod]
+    samples={'near':90,'medium':80,'far':48}[b.lod]
+    turns={'near':5,'medium':4,'far':2}[b.lod]
+    # Every LOD's chord stays outside the process tube, including tubing radius.
+    assert .305*math.cos(math.pi*turns/samples)-.037 > .255
     points=[]
     for row in range(4):
         y=.90+row*.80
         helix=[]
         for i in range(samples+1):
             t=i/samples; x=(-1.35+2.70*t) if row%2==0 else (1.35-2.70*t)
-            angle=t*math.tau*5
+            angle=t*math.tau*turns
             helix.append((x,y+.305*math.sin(angle),.305*math.cos(angle)))
         if row==0:
             points=rounded([(-.16,.65,3),(-.16,.65,1.35),(-1.35,.65,1.35),helix[0]],.15,4)
@@ -111,7 +96,7 @@ def condenser(b):
     coolant_dock(b,False)
     for x in [-1.55,1.55]:
         for y in [.90,1.70,2.50,3.30]:
-            b.beam('Pipe_saddle',(x,y-.3,-.65),(x,y-.3,.65),.045,iron)
+            b.beam('Pipe_saddle',(x,y-.2775,-.65),(x,y-.2775,.65),.045,iron)
     if b.lod=='near':
         for i in range(8):
             t=math.tau*i/8
@@ -146,7 +131,15 @@ def coolant_valve(b):
                 t=math.tau*i/20
                 b.lump('Tank_rivet',(1.184*math.cos(t),y,1.184*math.sin(t)),(.022,.022,.022),bands)
 
+def finished(fn):
+    def build(b):
+        fn(b)
+        finish_cooling(b)
+    return build
+
+# Extra coil samples prevent far-LOD tubing cutting into the process pipe.
+COOLING_BUDGET={'near':20000,'medium':10000,'far':5000}
 if a.kind=='condenser':
-    export_asset('condenser',condenser,{'Port_gas_in':(-3,.45,0),'Port_coolant_in':(0,.65,3)})
+    export_asset('condenser',finished(condenser),{'Port_gas_in':(-3,.45,0),'Port_coolant_in':(0,.65,3)},budget=COOLING_BUDGET)
 else:
-    export_asset('coolant_valve',coolant_valve,{'Port_coolant_out':(0,.65,-3),'Valve_control':(-.63,1,-1.37)})
+    export_asset('coolant_valve',finished(coolant_valve),{'Port_coolant_out':(0,.65,-3),'Valve_control':(-.63,1,-1.37)})

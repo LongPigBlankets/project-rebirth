@@ -1,0 +1,78 @@
+{
+  "id": "generator_g4",
+  "name": "Generator G4",
+  "ladder": "generator",
+  "grade": 4,
+  "ladder_note": "Generator G4: Turbogenerator, hydrogen-cooled",
+  "footprint": [
+    4,
+    3
+  ],
+  "height_max": 4.5,
+  "budget": {
+    "near": 16000,
+    "medium": 8000,
+    "far": 4000,
+    "surfaces": 10
+  },
+  "ports": [
+    {
+      "id": "mechanical_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "mechanical",
+      "height": 2.4
+    },
+    {
+      "id": "electricity_out",
+      "offset": [
+        3,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "electricity",
+      "height": 1.05
+    },
+    {
+      "id": "coolant_in",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65
+    }
+  ],
+  "moving_groups": [
+    "DriveRotor"
+  ],
+  "lineup": [
+    {
+      "candidate": "supercritical_turbine",
+      "offset": [
+        -6,
+        0
+      ],
+      "turns": 0
+    },
+    {
+      "kind": "coolant_valve",
+      "offset": [
+        0,
+        3
+      ],
+      "turns": 0
+    }
+  ],
+  "tech_level": 5,
+  "industry": "power",
+  "notes": "Owner request 2026-09-17 (overnight). A hydrogen-cooled 3,000 rpm turbogenerator. mechanical_in is the batch high-speed coupling at 2.4 m, which mates with the steam Supercritical Turbine's mechanical_out. Stage that turbine with --also supercritical_turbine=.asset-image/builds/supercritical_turbine-v3 for the lineup. Cooling water for the hydrogen coolers comes from the south.",
+  "enclosable": true
+}

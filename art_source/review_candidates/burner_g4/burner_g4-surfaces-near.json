@@ -1,0 +1,1857 @@
+{
+  "asset": "burner_g4",
+  "lod": "near",
+  "changed_faces": 2732,
+  "geometry_sha256": "115bf17b74b37ceb2af0b96c586e3f40f7ceae59a76bcacb59bce226acfdba4b",
+  "geometry_preserved": true,
+  "assignments": [
+    {
+      "object": "Combustion_chamber_casing",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Combustion_chamber_lower_casing",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chamber_waist_rail",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chamber_waist_rail.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chamber_end_frame",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chamber_end_frame.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chamber_stiffener_hoop",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chamber_stiffener_hoop.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chamber_stiffener_hoop.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chamber_skid",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Chamber_skid.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Skid_sole_plate",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Skid_sole_plate.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sliding_sole_slot",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Sliding_sole_slot.001",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_band",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_band.001",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_band.002",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_band.003",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_chevron",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_chevron.001",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_heat_out_out_chevron.002",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_duct_mounting_plate",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_duct_skin",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_duct_skin.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_duct_lining",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_duct_lining.001",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_flange",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_outlet_flange.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_duct_skin.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_duct_skin.003",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_duct_lining.002",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_duct_lining.003",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Heat_outlet_flange.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_outlet_flange.003",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_outlet_glow",
+      "group": "Static",
+      "source_token": "Emissive_Ember",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Duct_expansion_joint",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Duct_expansion_joint.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Duct_expansion_joint.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Duct_expansion_joint.003",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Duct_expansion_joint.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Duct_expansion_joint.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Duct_expansion_joint.006",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Duct_expansion_joint.007",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.003",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.006",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.007",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.008",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.009",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.010",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.011",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.012",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.013",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.014",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.015",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.016",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.017",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.018",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Heat_flange_bolt.019",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Duct_stool_leg",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Duct_stool_leg.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Duct_stool_sole",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Burner_quarl_block",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Burner_mounting_plate",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mounting_bolt",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mounting_bolt.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mounting_bolt.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mounting_bolt.003",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mounting_bolt.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mounting_bolt.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Burner_body",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Burner_jacket_collar",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Burner_jacket_collar.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Burner_status_ring",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Burner_rear_plate",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "UV_flame_scanner",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spark_igniter",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oxygen_burner_nozzle",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bursting_disc_holder",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bursting_disc",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gas_main",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_skid_base",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_ball_valve_body",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_ball_valve_flange",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_ball_valve_flange.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_ball_valve_yoke",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_ball_valve_actuator",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_ball_valve_led",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Fuel_filter",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_regulator_dome",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_1_body",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_1_flange",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_1_flange.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_1_yoke",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_1_actuator",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_1_led",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Fuel_bleed_line",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_bleed_valve",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_bleed_vent",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_bleed_vent_screen_cap",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_2_body",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_2_flange",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_2_flange.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_2_yoke",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_2_actuator",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_SSOV_2_led",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Fuel_PT_stub",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_PT_head",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_flow_meter_body",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_flow_meter",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_meter_display",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Fuel_stand_post",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_stand_cradle",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_stand_sole",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_stand_post.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_stand_cradle.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fuel_stand_sole.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oxygen_line",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oxygen_skid_base",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_ball_valve_body",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_ball_valve_flange",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_ball_valve_flange.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_ball_valve_yoke",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_ball_valve_actuator",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_ball_valve_led",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "O2_filter",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_regulator_dome",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_relief_valve",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_relief_vent",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_relief_vent_screen_cap",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_PT_stub",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_PT_head",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_1_body",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_1_flange",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_1_flange.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_1_yoke",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_1_actuator",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_1_led",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "O2_bleed_tee",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_bleed_valve",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_bleed_vent",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_bleed_vent_screen_cap",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_2_body",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_2_flange",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_2_flange.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_2_yoke",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_2_actuator",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_SSOV_2_led",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "O2_coriolis_flanges",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_coriolis_meter",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_meter_display",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "O2_flow_control_valve_body",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_flow_control_valve_flange",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_flow_control_valve_flange.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_flow_control_valve_yoke",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_flow_control_valve_actuator",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_flow_control_valve_led",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "O2_stand_post",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_stand_cradle",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_stand_sole",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_stand_post.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_stand_cradle.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "O2_stand_sole.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Skid_frame_post",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Skid_frame_post.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Skid_frame_post.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Skid_frame_post.003",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Skid_frame_top",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Skid_frame_top.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Skid_frame_top.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Skid_frame_top.003",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Skid_glass_south",
+      "group": "Static",
+      "source_token": "Shared_Glass",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Skid_glass_west",
+      "group": "Static",
+      "source_token": "Shared_Glass",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Skid_LED_strip",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cooling_skid_base",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dry_cooler",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fan_shroud",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fan_guard",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fan_guard_bar",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fan_guard_bar.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fan_guard_bar.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fan_guard_bar.003",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cooler_LED",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cooling_pump",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_motor",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Expansion_tank_stand",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Expansion_tank",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_relief_valve",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cooling_supply",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cooling_return",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cooling_return_tee",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Jacket_hose",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Jacket_hose.001",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cooling_pipe_post",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cooling_pipe_arm",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_pipe",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_offtake_nozzle",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_support_post",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_support_post_base",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_support_post_anchor",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_support_post_anchor.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_support_post_anchor.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_support_post_anchor.003",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_support_brace",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_support_cradle",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_support_cradle.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_support_cradle.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_O2_analyser",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Analyser_probe",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_TC_sheath",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flue_TC_head",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_jacket",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_flange",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_hot_face",
+      "group": "Static",
+      "source_token": "Emissive_Ember",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Viewport_glass",
+      "group": "Static",
+      "source_token": "Shared_Glass",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Viewport_LED_ring",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Viewport_bolt",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_bolt.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_bolt.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_bolt.003",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_bolt.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_bolt.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_water_stub",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_water_stub.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Camera_lance",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flame_camera",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Flame_camera_status",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Camera_air_purge",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_supply",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Viewport_return",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_handle",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.003",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.006",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.007",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.008",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.009",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.010",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.011",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.012",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.013",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.014",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_bolt.015",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_hinge",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Inspection_door_hinge.001",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cabinet_plinth",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Control_cabinet",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "HMI_screen",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "HMI_bezel",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cabinet_LED_strip",
+      "group": "Static",
+      "source_token": "Emissive_LedTeal",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cable_tray_riser",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_tray",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tray_post",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cable_tray_drop",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    }
+  ]
+}

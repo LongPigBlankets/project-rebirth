@@ -8,7 +8,7 @@ G3 (TL4): three-stage integrally geared centrifugal package with intercoolers, f
           silencer, lube console and red receiver (black iron and stainless; mustard on base frame and end covers).
 G4 (TL5): large four-stage integrally geared centrifugal (bull-gear case, horizontal intercoolers, blow-off silencer, HMI).
 Designs: .asset-image/batches/modules-1/compressor_g1|g2|g3|g4/design.md. Godot metres (X east, Y up, Z south).
-All three are static models; the mechanism relations are asserted analytically in check_*().
+All four are static models; the mechanism relations are asserted analytically in check_*().
 """
 from pathlib import Path
 import sys
@@ -732,7 +732,8 @@ def eye(tag):
     st=G3['STAGE'][tag]; return st['x']+st['face']*(st['r1']*.9+.12)
 def volute(b,name,c,R0,R1,r0,r1,leg):
     """Spiral volute in the plane x = c.x; discharge leg rises tangentially from the north side."""
-    c=Vector(c); steps=lod_pick(b,16,10,6); t1=1.5*math.pi; t0=t1-math.tau*.92; path=[]; radii=[]
+    from curved_shapes import segments
+    c=Vector(c); steps=segments(R1+r1,b.lod,lod_pick(b,16,10,6),math.tau*.92); t1=1.5*math.pi; t0=t1-math.tau*.92; path=[]; radii=[]
     for k in range(steps+1):
         f=k/steps; t=t0+(t1-t0)*f; R=R0+(R1-R0)*f
         path.append((c.x,c.y+R*math.cos(t),c.z+R*math.sin(t))); radii.append(r0+(r1-r0)*f)
@@ -1223,4 +1224,10 @@ MARKERS={'compressor_g1':{'Beam_pivot':(G1['XC'],G1['YP'],0),'Blast_valve_wheel'
          'compressor_g2':{'Stop_valve_wheel':(3.62,1.42,G2['ZR']),'Computer_console':(-2.91,1.48,2.05),'Supply_valve_wheel':(.84,.98,2.60)},
          'compressor_g3':{'Stack_light':(-2.75,2.20,2.42),'Isolator_handle':(-2.22,1.36,2.62),'Blowoff_silencer_top':(2.90,4.17,.60)},
          'compressor_g4':{'HMI':(-2.90,1.45,2.19),'Bull_gear_case':(-.90,2.40,0),'Blowoff_silencer_top':(3.60,4.47,1.30)}}
-export_candidate(BUILD[SPEC['id']],{**port_markers(),**MARKERS[SPEC['id']]})
+def finished(b):
+    BUILD[SPEC['id']](b)
+    if SPEC['grade']==1:
+        recolor(b,('Beam','Cylinder_cover'),blue,only=enamel)
+    import compressor_finishes
+    compressor_finishes.apply(b, project, SPEC, a.output)
+export_candidate(finished,{**port_markers(),**MARKERS[SPEC['id']]})

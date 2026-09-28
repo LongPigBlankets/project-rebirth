@@ -21,10 +21,34 @@ static func industry(kind: String) -> String:
 ## is neutral grey, so the tint from the tokens shows the industry's paint_color as written.
 static func paint_accent(material: BaseMaterial3D, industry_name: String) -> void:
 	if material == null: return
+	concrete(material)
 	# Older per-asset shells are not in the tokens; they keep the naming rule they were built under.
 	var known := not Tokens.token_for(material.resource_name).is_empty()
 	if not (Tokens.paintable(material.resource_name) if known else material.resource_name.contains("Blue")): return
 	material.albedo_color = Tokens.paint(industry_name)
+
+## Concrete-only compatibility binding for existing GLBs. Mixed legacy Stone /
+## Refractory slots must first be separated by the component-aware builder.
+static func concrete(material: BaseMaterial3D) -> void:
+	if material == null: return
+	var token:=Tokens.token_for(material.resource_name)
+	if token not in ["Shared_Concrete","Local_FineConcrete"] and material.resource_name not in ["Steelworks_Concrete","Pilot_Steelworks_Concrete","Pipe_FineConcrete"]: return
+	var prefix:="res://assets/materials/industrial/FineConcrete"
+	material.albedo_texture=load(prefix+"_color.png")
+	material.roughness_texture=load(prefix+"_roughness.png")
+	material.normal_texture=load(prefix+"_normal.png")
+	material.albedo_color=Color.WHITE
+	material.vertex_color_use_as_albedo=false
+	material.metallic=0.0
+	material.roughness=1.0
+	material.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
+	material.normal_enabled=true
+	material.normal_scale=.24
+	material.uv1_triplanar=true
+	material.uv1_world_triplanar=true
+	material.uv1_scale=Vector3(.24,.24,.24)
+	material.uv1_offset=Vector3.ZERO
+	material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 
 ## Metallic building surfaces otherwise import at roughness 1.0 and read as matte grey paint.
 ## Token materials say whether they are metal; older per-asset materials fall back to their metallic value.

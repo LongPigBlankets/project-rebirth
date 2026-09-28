@@ -163,7 +163,12 @@ def validate_brief(brief, ctx, siblings):
         problems.append("unknown industry " + str(brief["industry"]))
     if not (1 <= level <= 5):
         problems.append("tech_level out of range")
-    if brief["kind"] == "module" and level < 2:
+    # Explicit primitive first-rung exceptions retain a documented module interface.
+    primitive_exception = (level == 1 and brief.get("grade") == 1
+                           and isinstance(brief.get("primitive_module_exception"), str)
+                           and bool(brief["primitive_module_exception"].strip())
+                           and any("wood" in c.get("materials", []) for c in brief["components"]))
+    if brief["kind"] == "module" and level < 2 and not primitive_exception:
         problems.append("module ladders start at TL2 (brick); TL1 belongs to primitive buildings")
     if brief["kind"] != "slot_section":
         problems += port_problems(brief, ctx)

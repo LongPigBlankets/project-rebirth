@@ -1,0 +1,681 @@
+{
+  "scope": "Six staged finish candidates; no live installation. G2/G3 use an isolated 14-surface study allowance against the unchanged 10-surface production limit.",
+  "assets": [
+    {
+      "id": "compressor_g1",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g1-v2",
+      "sha256": {
+        ".glb": "af23fbc73bb9d36b219d58c56e2503d2f70960b3f7c53547767203fde9c3bbdc",
+        ".blend": "39e5ea56ea57c49764dd3cd59ec820c4f555edfde023151a45a53b039c84d7e9"
+      },
+      "lods": {
+        "near": {
+          "triangles": 9920,
+          "fitting_triangles": 644,
+          "surfaces": 7,
+          "groups": {
+            "Static": 9920
+          },
+          "bounds": {
+            "min": [
+              -4.0,
+              0.0,
+              -2.37
+            ],
+            "max": [
+              4.0,
+              4.301,
+              2.07
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 5816,
+          "fitting_triangles": 396,
+          "surfaces": 6,
+          "groups": {
+            "Static": 5816
+          },
+          "bounds": {
+            "min": [
+              -4.0,
+              0.0,
+              -2.37
+            ],
+            "max": [
+              4.0,
+              4.301,
+              2.07
+            ]
+          }
+        },
+        "far": {
+          "triangles": 1752,
+          "fitting_triangles": 152,
+          "surfaces": 6,
+          "groups": {
+            "Static": 1752
+          },
+          "bounds": {
+            "min": [
+              -4.0,
+              0.0,
+              -2.35
+            ],
+            "max": [
+              4.0,
+              4.301,
+              2.05
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 6.901,
+        "frame_p95_ms": 7.09,
+        "hidden_draws": 1010,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1050,
+        "scene_primitives_max": 8954490.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 468764786.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 40,
+        "visible_draws": 1050
+      },
+      "production_surface_gate": {
+        "production_surface_limit": 10,
+        "actual": {
+          "near": 7,
+          "medium": 6,
+          "far": 6
+        },
+        "passed": true
+      },
+      "source_sha256": "d32efe01b5286e0aa212a071077e6a19a414a8eadb22f4a77f3793ff833012dd",
+      "render": {
+        "glb_sha256": "af23fbc73bb9d36b219d58c56e2503d2f70960b3f7c53547767203fde9c3bbdc",
+        "industry": "chemistry",
+        "camera": [
+          12,
+          "0,0,2"
+        ],
+        "renderer_sha256": "3502c1518deac803faab72d074b07acd84dc7c0a8cc49286aef2e528cfa12840"
+      },
+      "approval": "owner appearance review pending; staged",
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g1-v1",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g1-v2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "compressor_g2",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g2-v2",
+      "sha256": {
+        ".glb": "1f9814fabb5b443a414de6abce76022573d06a4d713375a67f93e6b42edfb1fe",
+        ".blend": "0d5d837c76ba7f260794ff42e463aa720a9f9c27ffbecee6e600f46a78e58710"
+      },
+      "lods": {
+        "near": {
+          "triangles": 13168,
+          "fitting_triangles": 928,
+          "surfaces": 11,
+          "groups": {
+            "Static": 13168
+          },
+          "bounds": {
+            "min": [
+              -3.915,
+              -0.016,
+              -2.75
+            ],
+            "max": [
+              4.0,
+              3.7,
+              3.005
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 6904,
+          "fitting_triangles": 592,
+          "surfaces": 11,
+          "groups": {
+            "Static": 6904
+          },
+          "bounds": {
+            "min": [
+              -3.915,
+              0.0,
+              -2.75
+            ],
+            "max": [
+              4.0,
+              3.7,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 3192,
+          "fitting_triangles": 176,
+          "surfaces": 10,
+          "groups": {
+            "Static": 3192
+          },
+          "bounds": {
+            "min": [
+              -3.915,
+              0.0,
+              -2.75
+            ],
+            "max": [
+              4.0,
+              3.7,
+              3.0
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 6.901,
+        "frame_p95_ms": 6.909,
+        "hidden_draws": 1010,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1070,
+        "scene_primitives_max": 8970730.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 477415523.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 60,
+        "visible_draws": 1070
+      },
+      "production_surface_gate": {
+        "production_surface_limit": 10,
+        "actual": {
+          "near": 11,
+          "medium": 11,
+          "far": 10
+        },
+        "passed": false
+      },
+      "source_sha256": "892278d78069aceaef764013369a58c27b2eba20b5c5c261b70831fd97a447bc",
+      "render": {
+        "glb_sha256": "1f9814fabb5b443a414de6abce76022573d06a4d713375a67f93e6b42edfb1fe",
+        "industry": "chemistry",
+        "camera": [
+          12,
+          "0,0,2"
+        ],
+        "renderer_sha256": "3502c1518deac803faab72d074b07acd84dc7c0a8cc49286aef2e528cfa12840"
+      },
+      "approval": "owner appearance review pending; staged",
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g2-v1",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g2-v2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "compressor_g3",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g3-v3",
+      "sha256": {
+        ".glb": "248d2c49c95c6a194cffa96c629e753dfaa2d27489767d57a7c265071165637b",
+        ".blend": "0cf367eb5af71c4877cd33c915a81c70381a842783e3b5f36def42e76ab3176a"
+      },
+      "lods": {
+        "near": {
+          "triangles": 13150,
+          "fitting_triangles": 928,
+          "surfaces": 14,
+          "groups": {
+            "Static": 13150
+          },
+          "bounds": {
+            "min": [
+              -3.915,
+              0.0,
+              -2.691
+            ],
+            "max": [
+              4.0,
+              4.165,
+              3.005
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 6824,
+          "fitting_triangles": 592,
+          "surfaces": 14,
+          "groups": {
+            "Static": 6824
+          },
+          "bounds": {
+            "min": [
+              -3.915,
+              0.0,
+              -2.691
+            ],
+            "max": [
+              4.0,
+              4.165,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 3024,
+          "fitting_triangles": 176,
+          "surfaces": 12,
+          "groups": {
+            "Static": 3024
+          },
+          "bounds": {
+            "min": [
+              -3.915,
+              0.0,
+              -2.691
+            ],
+            "max": [
+              4.0,
+              4.165,
+              3.0
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 6.9,
+        "frame_p95_ms": 6.916,
+        "hidden_draws": 1010,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1085,
+        "scene_primitives_max": 8969950.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 494192723.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 75,
+        "visible_draws": 1085
+      },
+      "production_surface_gate": {
+        "production_surface_limit": 10,
+        "actual": {
+          "near": 14,
+          "medium": 14,
+          "far": 12
+        },
+        "passed": false
+      },
+      "source_sha256": "f8f2a1742b936c21ace9be14e4e1ffce73d3e66cb0ad47f30d6e5c53c71ab661",
+      "render": {
+        "glb_sha256": "248d2c49c95c6a194cffa96c629e753dfaa2d27489767d57a7c265071165637b",
+        "industry": "chemistry",
+        "camera": [
+          12,
+          "0,0,2"
+        ],
+        "renderer_sha256": "3502c1518deac803faab72d074b07acd84dc7c0a8cc49286aef2e528cfa12840"
+      },
+      "approval": "owner appearance review pending; staged",
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g3-v1",
+          "passed": false
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g3-v2",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g3-v3",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "compressor_g4",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g4-v3",
+      "sha256": {
+        ".glb": "5ae2b9eb5253a348e7e8f94b9940023f69d70e06750728962d212d0640222dee",
+        ".blend": "20057a862edc418de4286269c56defa9f28452dce1923501f9563ec30efbb145"
+      },
+      "lods": {
+        "near": {
+          "triangles": 16992,
+          "fitting_triangles": 928,
+          "surfaces": 10,
+          "groups": {
+            "Static": 16992
+          },
+          "bounds": {
+            "min": [
+              -3.96,
+              0.0,
+              -2.95
+            ],
+            "max": [
+              4.0,
+              4.45,
+              3.005
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 7490,
+          "fitting_triangles": 592,
+          "surfaces": 10,
+          "groups": {
+            "Static": 7490
+          },
+          "bounds": {
+            "min": [
+              -3.95,
+              0.0,
+              -2.95
+            ],
+            "max": [
+              4.0,
+              4.45,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 3144,
+          "fitting_triangles": 176,
+          "surfaces": 10,
+          "groups": {
+            "Static": 3144
+          },
+          "bounds": {
+            "min": [
+              -3.95,
+              0.0,
+              -2.95
+            ],
+            "max": [
+              4.0,
+              4.45,
+              3.0
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 6.9,
+        "frame_p95_ms": 6.91,
+        "hidden_draws": 1010,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1065,
+        "scene_primitives_max": 8989850.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 494979152.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 55,
+        "visible_draws": 1065
+      },
+      "production_surface_gate": {
+        "production_surface_limit": 10,
+        "actual": {
+          "near": 10,
+          "medium": 10,
+          "far": 10
+        },
+        "passed": true
+      },
+      "source_sha256": "b39c744e7e6f8ddc8048068e5b91739ece979da9a31ff18a86bbfac860008b3a",
+      "render": {
+        "glb_sha256": "5ae2b9eb5253a348e7e8f94b9940023f69d70e06750728962d212d0640222dee",
+        "industry": "chemistry",
+        "camera": [
+          12,
+          "0,0,2"
+        ],
+        "renderer_sha256": "3502c1518deac803faab72d074b07acd84dc7c0a8cc49286aef2e528cfa12840"
+      },
+      "approval": "owner appearance review pending; staged",
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g4-v1",
+          "passed": false
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g4-v2",
+          "passed": true
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/compressor_g4-v3",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "condenser",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/condenser-v1",
+      "sha256": {
+        ".glb": "999475319f632aca121bf6bc6a00f470cd8afa68ffa40c03876144969c6194de",
+        ".blend": "58f951e0c5ea609bd5b674032d4f85140d633d6dddbfd68d53c2c0a3b1dbf8e4"
+      },
+      "lods": {
+        "near": {
+          "triangles": 16344,
+          "surfaces": 3
+        },
+        "medium": {
+          "triangles": 8708,
+          "surfaces": 3
+        },
+        "far": {
+          "triangles": 3488,
+          "surfaces": 3
+        }
+      },
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.215,
+        "frame_p95_ms": 9.017,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 994,
+        "scene_primitives_max": 9389966.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 435996809.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 15,
+        "visible_draws": 994
+      },
+      "production_surface_gate": {
+        "passed": true,
+        "production_surface_limit": null
+      },
+      "source_sha256": "9449ac637645d9a0baa062442eec32e8bb57747b5dd866af6db7bf2c1ca2afe2",
+      "render": {
+        "glb_sha256": "999475319f632aca121bf6bc6a00f470cd8afa68ffa40c03876144969c6194de",
+        "industry": "chemistry",
+        "camera": [
+          10,
+          "0,0,1.5"
+        ],
+        "renderer_sha256": "3502c1518deac803faab72d074b07acd84dc7c0a8cc49286aef2e528cfa12840"
+      },
+      "approval": "owner appearance review pending; staged",
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/condenser-v1",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "coolant_valve",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/coolant_valve-v1",
+      "sha256": {
+        ".glb": "e9608a93a8cc6d9b45595d2d0ee3c21f9ec9f2c758b486d9a57080d186792ad1",
+        ".blend": "b50bd1c3131cbf5b87bb09b9bfb5545fd1d887b74af06b39a9dc7f8f4bfebc28"
+      },
+      "lods": {
+        "near": {
+          "triangles": 7536,
+          "surfaces": 3
+        },
+        "medium": {
+          "triangles": 3360,
+          "surfaces": 3
+        },
+        "far": {
+          "triangles": 1632,
+          "surfaces": 3
+        }
+      },
+      "runtime": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 6.897,
+        "frame_p95_ms": 7.527,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 994,
+        "scene_primitives_max": 9351326.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 445433984.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 15,
+        "visible_draws": 994
+      },
+      "production_surface_gate": {
+        "passed": true,
+        "production_surface_limit": null
+      },
+      "source_sha256": "7a1d781ef9cd207bb79e6542cfbce4fd96ab16a11b2e0970a87a331b8b8ef4da",
+      "render": {
+        "glb_sha256": "e9608a93a8cc6d9b45595d2d0ee3c21f9ec9f2c758b486d9a57080d186792ad1",
+        "industry": "chemistry",
+        "camera": [
+          10,
+          "0,0,1.5"
+        ],
+        "renderer_sha256": "3502c1518deac803faab72d074b07acd84dc7c0a8cc49286aef2e528cfa12840"
+      },
+      "approval": "owner appearance review pending; staged",
+      "attempts": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/coolant_valve-v1",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "game_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-compressor-cooling-v2",
+  "reviewer": "primary author; not independent",
+  "agent_tokens": null,
+  "child_agents": [],
+  "image_api_requests": 0,
+  "new_texture_sets": [],
+  "tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 22 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-compressor-cooling-v2/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 612 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-compressor-cooling-v2/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 9 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-compressor-cooling-v2/legibility_test.log",
+      "passed": true
+    },
+    "condenser_modules_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CONDENSER_MODULES_TEST: 132 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-compressor-cooling-v2/condenser_modules_test.log",
+      "passed": true
+    },
+    "power_finish_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "POWER_FINISH_TEST: 280 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-compressor-cooling-v2/power_finish_test.log",
+      "passed": true
+    },
+    "cooling_finish_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "COOLING_FINISH_TEST: 64 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/material-refresh/preview-compressor-cooling-v2/cooling_finish_test.log",
+      "passed": true
+    }
+  }
+}

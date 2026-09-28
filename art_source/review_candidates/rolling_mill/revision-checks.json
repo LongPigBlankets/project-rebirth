@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "lod": "near",
+      "geometry_sha256": "c98d9170b02492731df7b706e1b89247dd87e7adb656171684136302dd267c17",
+      "unchanged_from_g1_v2": true
+    },
+    {
+      "lod": "medium",
+      "geometry_sha256": "b4f73d9dff42ca79f6624ee4fbbc9196cb3c3904994231014c24a4c9507528d4",
+      "unchanged_from_g1_v2": true
+    },
+    {
+      "lod": "far",
+      "geometry_sha256": "0005c98313088895f5842319e5d3f553ff01c610d0cfaa58860da74c1d1fce5b",
+      "unchanged_from_g1_v2": true
+    }
+  ],
+  "scope": "Exact geometry/transform/group hashes match the owner-approved G1 shape; only finishes changed."
+}

@@ -731,6 +731,7 @@ func pickup_capacity(s: SettlerData,pile: Dictionary) -> int:
 func drop_goods(good: String, amount: int, tile: Vector2i, cheat_spawned: bool=false, grade: int=1) -> void:
 	if Definitions.building_only(good): return
 	if amount <= 0 or not Definitions.GOODS.has(good): return
+	if not Definitions.can_transport(good,"settler"): return
 	if not (cheat_spawned or SettlerData.new().can_carry(good) or good in research.goods()): return
 	for pile in ground_goods:
 		if pile.good == good and pile.cell == tile and int(pile.get("grade",1))==grade:
@@ -1153,7 +1154,7 @@ static func load_from(path: String) -> WorldState:
 		if not entry is Dictionary: continue
 		var pile := DataSchema.normalize("ground_good", entry)
 		pile.cell = DataSchema.vector2i_value(pile.cell)
-		if Definitions.GOODS.has(pile.good) and (pile.get("cheat_spawned")==true or SettlerData.new().can_carry(pile.good) or pile.good in state.research.goods()) and pile.quantity >= 0 and state.navigation.region.has_point(pile.cell):
+		if Definitions.can_transport(pile.good,"settler") and (pile.get("cheat_spawned")==true or SettlerData.new().can_carry(pile.good) or pile.good in state.research.goods()) and pile.quantity >= 0 and state.navigation.region.has_point(pile.cell):
 			pile.id = state.ground_goods.size()
 			state.ground_goods.append(pile)
 	for entry in DataSchema.array(d.get("cells")):

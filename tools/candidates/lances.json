@@ -1,5 +1,10 @@
 {
-  "acceptance": {"triangle_multiplier": 1.2, "exclude_port_band_surface": true, "legibility": "report", "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."},
+  "acceptance": {
+    "triangle_multiplier": 1.2,
+    "exclude_port_band_surface": true,
+    "legibility": "report",
+    "reason": "Legacy batch: preserve the previously implicit 20% triangle allowance, port-band surface exclusion and report-only legibility. New families use strict defaults."
+  },
   "family": "lances",
   "builder": "lance_builder.py",
   "factory": "power",
@@ -167,7 +172,13 @@
       "tech_level": 4,
       "industry": "metallurgy",
       "notes": "Owner request 2026-09-17 (overnight). The electrically powered successor: electricity_in added (south). The designer researches what 'electric' credibly means (electric lance manipulator and hoist with automatic positioning, electrically heated or plasma-assisted injection, powder injection vessel with electric controls) and proposes it.",
-      "enclosable": true
+      "enclosable": true,
+      "material_study": {
+        "baseline_surface_budget": 10,
+        "review_surface_budget": 12,
+        "reason": "Preserve instrument faces separately from coated controls and distinguish machined running surfaces from structural iron. Candidate-only material allocation pending owner review or runtime optimization.",
+        "status": "proposed allocation only; production budget unchanged"
+      }
     }
   ]
 }

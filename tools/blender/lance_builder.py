@@ -563,4 +563,9 @@ def reported(fn):
     return run
 
 BUILD={'injection_lance':injection_lance,'electric_injection_lance':electric_injection_lance}
-export_candidate(reported(BUILD[SPEC['id']]),port_markers())
+def finished_module(b):
+    reported(BUILD[SPEC['id']])(b)
+    from metallurgy_finishes import apply
+    apply(b,project,SPEC,'lances',a.output)
+
+export_candidate(finished_module,port_markers())

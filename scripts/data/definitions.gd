@@ -1,6 +1,7 @@
 class_name Definitions
 extends RefCounted
 const RecipeSource = preload("res://scripts/data/recipe_def.gd")
+const Heat = preload("res://scripts/heat_contract.gd")
 const Catalog = preload("res://scripts/data/catalog.gd")
 
 const TILE_SIZE: float = 2.0
@@ -77,7 +78,7 @@ static func recipe_for(type_id: String, recipe_id: String = "") -> Dictionary:
 	if selected.is_empty() and not type.allowed_recipes.is_empty(): selected = str(type.allowed_recipes[0])
 	if selected not in type.allowed_recipes: return DataSchema.placeholder("recipe")
 	var recipe := DataSchema.normalize("recipe",RECIPES.get(selected))
-	return recipe if recipe.building_type in [type_id,type.get("inherits","")] else DataSchema.placeholder("recipe")
+	return recipe if recipe.building_type in [type_id,type.get("inherits","")] and Heat.recipe_errors(recipe.consumes).is_empty() else DataSchema.placeholder("recipe")
 
 static func worker_slots(type_id: String, _recipe_id: String = "") -> int:
 	return int(Catalog.index("buildings").get(type_id,{}).get("worker_slots",0))
@@ -91,6 +92,7 @@ static func grade_name(good: String, grade: int) -> String:
 	return "G%d"%grade
 
 static func can_transport(good: String,method: String) -> bool:
+	if Heat.is_heat(good): return method in Heat.METHODS
 	if good=="steam": return method in ["building_connection","pipe"]
 	return GOODS.has(good) and (not building_only(good) or method=="building_connection")
 
@@ -108,6 +110,8 @@ static func _transport_classes() -> Dictionary:
 	var result := {}
 	for id in ["bulk","liquid","gas","palletized","fragile","hazardous","oversize","heat","carbon","air","exhaust","mechanical","electricity","steam","hot_water"]:
 		result[id] = DataSchema.normalize("transport_class",{"id":id,"name":id.capitalize()})
+	result.heat["allowed_transport"] = Heat.METHODS.duplicate()
+	result.heat["infrastructure"] = {"heat_pipe":{"buildable":Heat.HEAT_PIPE_BUILDABLE}}
 	return result
 
 static func map_region() -> Rect2i:

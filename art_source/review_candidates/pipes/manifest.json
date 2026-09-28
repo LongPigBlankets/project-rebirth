@@ -1,0 +1,4985 @@
+{
+  "contract": {
+    "schema_version": 1,
+    "id": "pipe_g2",
+    "status": "visual candidate; no gameplay placement or chemical-service approval",
+    "grade": 2,
+    "units": "metres; Godot X east, Y up, Z south",
+    "tile_m": 2,
+    "outer_radius_m": 0.09,
+    "bore_radius_m": 0.074,
+    "bend_radius_m": 0.4,
+    "base_centerline_m": 0.65,
+    "elevated_centerlines_m": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "extension_step_m": 0.5,
+    "max_centerline_m": 5,
+    "height_meaning": "Pipe centreline above local ground; saddle and pillar fit below it. Flanges and clamps extend above the centreline.",
+    "band_width_m": 0.27,
+    "band_repeat_m": 1.0,
+    "gas_band_width_m": 0.09,
+    "gas_band_gap_m": 0.09,
+    "port_area": {
+      "column_pitch_m": 0.6,
+      "row_heights_m": [
+        0.65,
+        1.25
+      ],
+      "stub_radius_m": 0.09
+    },
+    "contents_note": "Gameplay identification colours, not literal fluid appearance or an industrial safety standard. Every catalogued gas/liquid has an indicator; G1 material service compatibility is separate.",
+    "indicators": {
+      "water": {
+        "name": "Water",
+        "phase": "liquid",
+        "color": "58B9DC",
+        "pattern": "single"
+      },
+      "hot_water": {
+        "name": "Hot Water",
+        "phase": "liquid",
+        "color": "F09A59",
+        "pattern": "single"
+      },
+      "steam": {
+        "name": "Steam",
+        "phase": "gas",
+        "color": "E8EBED",
+        "pattern": "paired"
+      },
+      "tar": {
+        "name": "Tar",
+        "phase": "liquid",
+        "color": "716879",
+        "pattern": "single"
+      },
+      "coal_gas": {
+        "name": "Coal Gas",
+        "phase": "gas",
+        "color": "53B8A7",
+        "pattern": "paired"
+      },
+      "ammonia_liquor": {
+        "name": "Ammonia Liquor",
+        "phase": "liquid",
+        "color": "C88B42",
+        "pattern": "single"
+      },
+      "black_water": {
+        "name": "Black Water",
+        "phase": "liquid",
+        "color": "8E8864",
+        "pattern": "single"
+      },
+      "light_oil": {
+        "name": "Light Oil",
+        "phase": "liquid",
+        "color": "6EE969",
+        "pattern": "single"
+      },
+      "acid": {
+        "name": "Acid",
+        "phase": "liquid",
+        "color": "B83D66",
+        "pattern": "single"
+      },
+      "chlorine": {
+        "name": "Chlorine",
+        "phase": "gas",
+        "color": "C2D56D",
+        "pattern": "paired"
+      },
+      "fluorine": {
+        "name": "Fluorine",
+        "phase": "gas",
+        "color": "CFD962",
+        "pattern": "paired"
+      },
+      "oxygen": {
+        "name": "Oxygen",
+        "phase": "gas",
+        "color": "8FD4EC",
+        "pattern": "paired"
+      },
+      "nitrogen": {
+        "name": "Nitrogen",
+        "phase": "gas",
+        "color": "A4ACD5",
+        "pattern": "paired"
+      },
+      "air_gas": {
+        "name": "Air Gas",
+        "phase": "gas",
+        "color": "C8715A",
+        "pattern": "paired"
+      },
+      "solvent": {
+        "name": "Solvent",
+        "phase": "liquid",
+        "color": "4854D9",
+        "pattern": "single"
+      },
+      "amine": {
+        "name": "Amine",
+        "phase": "liquid",
+        "color": "ABE985",
+        "pattern": "single"
+      },
+      "fuel_gas": {
+        "name": "Fuel Gas",
+        "phase": "gas",
+        "color": "D6AE55",
+        "pattern": "paired"
+      },
+      "methane": {
+        "name": "Methane",
+        "phase": "gas",
+        "color": "42C3C8",
+        "pattern": "paired"
+      },
+      "ethane": {
+        "name": "Ethane",
+        "phase": "gas",
+        "color": "D9C17C",
+        "pattern": "paired"
+      },
+      "olefins": {
+        "name": "Olefins",
+        "phase": "gas",
+        "color": "A369E9",
+        "pattern": "paired"
+      },
+      "acetylene": {
+        "name": "Acetylene",
+        "phase": "gas",
+        "color": "3DB851",
+        "pattern": "paired"
+      },
+      "hydrogen": {
+        "name": "Hydrogen",
+        "phase": "gas",
+        "color": "EB8DB8",
+        "pattern": "paired"
+      },
+      "carbon_monoxide": {
+        "name": "Carbon Monoxide",
+        "phase": "gas",
+        "color": "6294D9",
+        "pattern": "paired"
+      },
+      "carbon_dioxide": {
+        "name": "Carbon Dioxide",
+        "phase": "gas",
+        "color": "AFB5B5",
+        "pattern": "paired"
+      },
+      "ammonia": {
+        "name": "Ammonia",
+        "phase": "gas",
+        "color": "B769B8",
+        "pattern": "paired"
+      },
+      "phosgene": {
+        "name": "Phosgene",
+        "phase": "gas",
+        "color": "5AC8A8",
+        "pattern": "paired"
+      },
+      "formaldehyde": {
+        "name": "Formaldehyde",
+        "phase": "liquid",
+        "color": "D98448",
+        "pattern": "single"
+      },
+      "naphtha": {
+        "name": "Naphtha",
+        "phase": "liquid",
+        "color": "9185E9",
+        "pattern": "single"
+      },
+      "kerosene": {
+        "name": "Kerosene",
+        "phase": "liquid",
+        "color": "64B853",
+        "pattern": "single"
+      },
+      "diesel": {
+        "name": "Diesel",
+        "phase": "liquid",
+        "color": "C84280",
+        "pattern": "single"
+      },
+      "motor_spirit": {
+        "name": "Motor Spirit",
+        "phase": "liquid",
+        "color": "7CC2D9",
+        "pattern": "single"
+      },
+      "heavy_oil_fraction": {
+        "name": "Heavy Oil Fraction",
+        "phase": "liquid",
+        "color": "E9E369",
+        "pattern": "single"
+      },
+      "vacuum_residue": {
+        "name": "Vacuum Residue",
+        "phase": "liquid",
+        "color": "8E3DB8",
+        "pattern": "single"
+      },
+      "methanol": {
+        "name": "Methanol",
+        "phase": "liquid",
+        "color": "72C892",
+        "pattern": "single"
+      },
+      "ethanol": {
+        "name": "Ethanol",
+        "phase": "liquid",
+        "color": "D96B62",
+        "pattern": "single"
+      },
+      "lubricant": {
+        "name": "Lubricant",
+        "phase": "liquid",
+        "color": "4D6EE9",
+        "pattern": "single"
+      },
+      "sour_water": {
+        "name": "Sour Water",
+        "phase": "liquid",
+        "color": "90B869",
+        "pattern": "single"
+      },
+      "aromatics": {
+        "name": "Aromatics",
+        "phase": "liquid",
+        "color": "C85AB2",
+        "pattern": "single"
+      },
+      "crude_oil": {
+        "name": "Crude Oil",
+        "phase": "liquid",
+        "color": "A78957",
+        "pattern": "single"
+      },
+      "oil_waste": {
+        "name": "Oil Waste",
+        "phase": "liquid",
+        "color": "E9C385",
+        "pattern": "single"
+      },
+      "semiconductor_gases": {
+        "name": "Semiconductor Gases",
+        "phase": "gas",
+        "color": "7453B8",
+        "pattern": "paired"
+      },
+      "ultrapure_water": {
+        "name": "Ultrapure Water",
+        "phase": "liquid",
+        "color": "42C847",
+        "pattern": "single"
+      },
+      "milk": {
+        "name": "Milk",
+        "phase": "liquid",
+        "color": "D97C93",
+        "pattern": "single"
+      },
+      "vinegar": {
+        "name": "Vinegar",
+        "phase": "liquid",
+        "color": "69AFE9",
+        "pattern": "single"
+      },
+      "vegetable_oil": {
+        "name": "Vegetable Oil",
+        "phase": "liquid",
+        "color": "A4B83D",
+        "pattern": "single"
+      },
+      "carbonated_beverage": {
+        "name": "Carbonated Beverage",
+        "phase": "liquid",
+        "color": "BD72C8",
+        "pattern": "single"
+      },
+      "beer": {
+        "name": "Beer",
+        "phase": "liquid",
+        "color": "62D9A6",
+        "pattern": "single"
+      },
+      "wine": {
+        "name": "Wine",
+        "phase": "liquid",
+        "color": "E97A4D",
+        "pattern": "single"
+      }
+    },
+    "scenarios": [
+      "straight",
+      "corner",
+      "tee",
+      "cross",
+      "branching_network",
+      "isolated_crossing",
+      "upward_feed",
+      "pillars_1m",
+      "pillars_2m",
+      "pillars_3m",
+      "pillars_4m",
+      "pillars_5m",
+      "connector_bank",
+      "contents_legend"
+    ],
+    "band_border_m": 0,
+    "clear_span": {
+      "clear_width_m": 5,
+      "minimum_clear_height_m": 4.5,
+      "pipe_centerline_m": 5,
+      "overall_width_m": 6,
+      "support_centres_x_m": [
+        -2.75,
+        2.75
+      ],
+      "note": "End foundations outside the 5 m opening; overhead truss has no intermediate pillars. Vehicle envelope must fit the actual 4.5 m headroom."
+    },
+    "joint_styles": {
+      "tl1_2": "Uneven external weld beads at flange necks; rough forged collars and chunky bolts. Mating faces remain bolted and aligned.",
+      "tl3": "Regular narrow weld, machined neck and gasket land.",
+      "tl4_5": "Precision weld-neck coupling, satin finish, fine regular fasteners and concentric machined lands.",
+      "TL4-5": "Chamfered satin precision flanges; three black ribs at quarter arc-lengths per section; fine fasteners."
+    },
+    "display_modes": [
+      "surface",
+      "elevated",
+      "underground"
+    ],
+    "underground": {
+      "style": "Simplified grey emissive tubes; opaque non-emissive contents bands; grey halo is interrupted at every band.",
+      "radial_segments": 12,
+      "default_depth_m": 1,
+      "gameplay_status": "Visual route representation only; buried placement and excavation rules pending hydraulic integration."
+    },
+    "material_ladder": {
+      "authority": "Owner clarification 2026-09-27; visual module grades, not production-good grades",
+      "G1": {
+        "materials": [
+          "brown clay exterior",
+          "lead inner lining"
+        ],
+        "service": "gravity drainage, no pressure",
+        "joints": [
+          "clay sockets over continuous lead lining"
+        ],
+        "contents_indicator": "Gathered woven ring with a compact tucked knot and integral triangular point on top, directed along flow; no painted bands or long dangling strips",
+        "clay_inner_radius_m": 0.079,
+        "lead_bore_radius_m": 0.074
+      },
+      "G2": {
+        "materials": [
+          "copper pipe bodies",
+          "iron flanges and supports"
+        ],
+        "joints": [
+          "rough iron welds and flanges",
+          "brazed copper sockets"
+        ]
+      },
+      "G3": {
+        "materials": [
+          "machined alloys"
+        ],
+        "joints": [
+          "machined necks and regular welds"
+        ]
+      },
+      "G4+": {
+        "materials": [
+          "precision alloys"
+        ],
+        "joints": [
+          "chamfered flanges",
+          "three evenly spaced external black ribs per section"
+        ]
+      },
+      "catalogue_note": "Piping goods retain G2 steel/thermoplastic, G3 copper, G4 high-temperature alloy. Do not rewrite recipe grades from this visual ladder."
+    },
+    "flow_indicators": {
+      "shape": "ring with triangular point spanning the full upper semicircle; triangle base begins at the two exact side edges",
+      "direction": "authored route start to end; tee west arm is inlet; outgoing arms point away",
+      "integration": "review-assigned flow only; live zero-flow/reversal binding remains pending hydraulic integration",
+      "tip_length_m": 0.18,
+      "arrow_span_degrees": 180,
+      "outline": "none; colour ring and triangular point form one continuous marking"
+    }
+  },
+  "assets": {
+    "straight_050": {
+      "lods": {
+        "near": {
+          "triangles": 4544,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -0.25,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              0.25,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 2688,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -0.25,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              0.25,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 1568,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.25,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              0.25,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -0.25,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            0.25,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Straight",
+          "points": [
+            [
+              -0.25,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              0.25,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "straight_100": {
+      "lods": {
+        "near": {
+          "triangles": 4800,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -0.5,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              0.5,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 2848,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -0.5,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              0.5,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 1664,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.5,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              0.5,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -0.5,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            0.5,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Straight",
+          "points": [
+            [
+              -0.5,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              0.5,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "straight_200": {
+      "lods": {
+        "near": {
+          "triangles": 5696,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 3552,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 2240,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Straight",
+          "points": [
+            [
+              -1.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              1.0,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "corner": {
+      "lods": {
+        "near": {
+          "triangles": 7872,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -1.0,
+              0.5049999952316284
+            ],
+            [
+              0.14499999582767487,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 4432,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -1.0,
+              0.5049999952316284
+            ],
+            [
+              0.14499999582767487,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 2576,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -1.0,
+              -1.0,
+              0.5049999952316284
+            ],
+            [
+              0.14499999582767487,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            0.0,
+            0.6499999761581421,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Swept_elbow",
+          "points": [
+            [
+              -1.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.4000000059604645,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.3651376962661743,
+              0.6499999761581421,
+              0.0015221238136291504
+            ],
+            [
+              -0.3305407166481018,
+              0.6499999761581421,
+              0.006076902151107788
+            ],
+            [
+              -0.29647237062454224,
+              0.6499999761581421,
+              0.013629674911499023
+            ],
+            [
+              -0.26319193840026855,
+              0.6499999761581421,
+              0.024122953414916992
+            ],
+            [
+              -0.2309526950120926,
+              0.6499999761581421,
+              0.03747689723968506
+            ],
+            [
+              -0.20000000298023224,
+              0.6499999761581421,
+              0.053589850664138794
+            ],
+            [
+              -0.17056941986083984,
+              0.6499999761581421,
+              0.07233917713165283
+            ],
+            [
+              -0.14288493990898132,
+              0.6499999761581421,
+              0.09358221292495728
+            ],
+            [
+              -0.11715728044509888,
+              0.6499999761581421,
+              0.11715728044509888
+            ],
+            [
+              -0.09358221292495728,
+              0.6499999761581421,
+              0.1428849697113037
+            ],
+            [
+              -0.07233917713165283,
+              0.6499999761581421,
+              0.17056944966316223
+            ],
+            [
+              -0.053589820861816406,
+              0.6499999761581421,
+              0.20000001788139343
+            ],
+            [
+              -0.03747686743736267,
+              0.6499999761581421,
+              0.23095270991325378
+            ],
+            [
+              -0.024122953414916992,
+              0.6499999761581421,
+              0.26319193840026855
+            ],
+            [
+              -0.013629674911499023,
+              0.6499999761581421,
+              0.2964724004268646
+            ],
+            [
+              -0.0060768723487854,
+              0.6499999761581421,
+              0.3305407464504242
+            ],
+            [
+              -0.0015221238136291504,
+              0.6499999761581421,
+              0.3651377260684967
+            ],
+            [
+              0.0,
+              0.6499999761581421,
+              0.40000003576278687
+            ],
+            [
+              0.0,
+              0.6499999761581421,
+              1.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "tee": {
+      "lods": {
+        "near": {
+          "triangles": 8704,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -1.0,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 5428,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -1.0,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 3428,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -1.0,
+              -1.0,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "(-1, 0, 0)",
+          "position": [
+            -1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "(1, 0, 0)",
+          "position": [
+            1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "(0, 0, 1)",
+          "position": [
+            0.0,
+            0.6499999761581421,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": []
+    },
+    "cross": {
+      "lods": {
+        "near": {
+          "triangles": 11648,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -1.0,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              1.0,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 7264,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -1.0,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              1.0,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 4576,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -1.0,
+              -1.0,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              1.0,
+              0.7949999570846558
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "(-1, 0, 0)",
+          "position": [
+            -1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "(1, 0, 0)",
+          "position": [
+            1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "(0, 0, 1)",
+          "position": [
+            0.0,
+            0.6499999761581421,
+            1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "(0, 0, -1)",
+          "position": [
+            0.0,
+            0.6499999761581421,
+            -1.0
+          ],
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": []
+    },
+    "endcap": {
+      "lods": {
+        "near": {
+          "triangles": 5820,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 3628,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 2284,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1,
+            0.65,
+            0
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "closed": false
+        },
+        {
+          "id": "sealed",
+          "position": [
+            1,
+            0.65,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "closed": true
+        }
+      ],
+      "paths": [
+        {
+          "name": "End_run",
+          "points": [
+            [
+              -1.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              1.0,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "valve": {
+      "lods": {
+        "near": {
+          "triangles": 16492,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.20999999344348907,
+              0.4399999976158142
+            ],
+            [
+              1.0,
+              0.20999999344348907,
+              1.1759999990463257
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 9996,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.20999999344348907,
+              0.4399999976158142
+            ],
+            [
+              1.0,
+              0.20999999344348907,
+              1.1759999990463257
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 5900,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.20999999344348907,
+              0.4399999976158142
+            ],
+            [
+              1.0,
+              0.20999999344348907,
+              1.1759999990463257
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Valve_line",
+          "points": [
+            [
+              -1.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              1.0,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "adapter_upper": {
+      "lods": {
+        "near": {
+          "triangles": 9024,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -0.5,
+              -0.14499999582767487,
+              0.9049999713897705
+            ],
+            [
+              0.5,
+              0.14499999582767487,
+              1.3949999809265137
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 5488,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -0.5,
+              -0.14499999582767487,
+              0.9049999713897705
+            ],
+            [
+              0.5,
+              0.14499999582767487,
+              1.3949999809265137
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 3248,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.5,
+              -0.14499999582767487,
+              0.9049999713897705
+            ],
+            [
+              0.5,
+              0.14499999582767487,
+              1.3949999809265137
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -0.5,
+            1.05,
+            0
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            0.5,
+            1.25,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Exact_upper_row_offset",
+          "points": [
+            [
+              -0.5,
+              1.0499999523162842,
+              0.0
+            ],
+            [
+              -0.3499999940395355,
+              1.0499999523162842,
+              0.0
+            ],
+            [
+              -0.328125,
+              1.050573706626892,
+              0.0
+            ],
+            [
+              -0.3062500059604645,
+              1.05224609375,
+              0.0
+            ],
+            [
+              -0.28437501192092896,
+              1.0549437999725342,
+              0.0
+            ],
+            [
+              -0.26249998807907104,
+              1.05859375,
+              0.0
+            ],
+            [
+              -0.24062499403953552,
+              1.0631225109100342,
+              0.0
+            ],
+            [
+              -0.21875,
+              1.068457007408142,
+              0.0
+            ],
+            [
+              -0.19687500596046448,
+              1.07452392578125,
+              0.0
+            ],
+            [
+              -0.17499999701976776,
+              1.0812499523162842,
+              0.0
+            ],
+            [
+              -0.15312500298023224,
+              1.08856201171875,
+              0.0
+            ],
+            [
+              -0.13124999403953552,
+              1.0963866710662842,
+              0.0
+            ],
+            [
+              -0.109375,
+              1.104650855064392,
+              0.0
+            ],
+            [
+              -0.08749999850988388,
+              1.11328125,
+              0.0
+            ],
+            [
+              -0.06562499701976776,
+              1.1222045421600342,
+              0.0
+            ],
+            [
+              -0.04374999925494194,
+              1.13134765625,
+              0.0
+            ],
+            [
+              -0.02187499962747097,
+              1.1406371593475342,
+              0.0
+            ],
+            [
+              0.0,
+              1.149999976158142,
+              0.0
+            ],
+            [
+              0.02187499962747097,
+              1.15936279296875,
+              0.0
+            ],
+            [
+              0.04374999925494194,
+              1.1686522960662842,
+              0.0
+            ],
+            [
+              0.06562499701976776,
+              1.17779541015625,
+              0.0
+            ],
+            [
+              0.08749999850988388,
+              1.1867187023162842,
+              0.0
+            ],
+            [
+              0.109375,
+              1.195349097251892,
+              0.0
+            ],
+            [
+              0.13124999403953552,
+              1.20361328125,
+              0.0
+            ],
+            [
+              0.15312500298023224,
+              1.2114379405975342,
+              0.0
+            ],
+            [
+              0.17499999701976776,
+              1.21875,
+              0.0
+            ],
+            [
+              0.19687500596046448,
+              1.2254760265350342,
+              0.0
+            ],
+            [
+              0.21875,
+              1.231542944908142,
+              0.0
+            ],
+            [
+              0.24062499403953552,
+              1.23687744140625,
+              0.0
+            ],
+            [
+              0.26249998807907104,
+              1.2414062023162842,
+              0.0
+            ],
+            [
+              0.28437501192092896,
+              1.24505615234375,
+              0.0
+            ],
+            [
+              0.3062500059604645,
+              1.2477538585662842,
+              0.0
+            ],
+            [
+              0.328125,
+              1.249426245689392,
+              0.0
+            ],
+            [
+              0.3499999940395355,
+              1.25,
+              0.0
+            ],
+            [
+              0.5,
+              1.25,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "support_low": {
+      "lods": {
+        "near": {
+          "triangles": 1180,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.49000000953674316,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.49000000953674316,
+              0.6499999761581421
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 444,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.49000000953674316,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.49000000953674316,
+              0.6499999761581421
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 444,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.49000000953674316,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.49000000953674316,
+              0.6499999761581421
+            ]
+          ]
+        }
+      },
+      "ports": [],
+      "paths": []
+    },
+    "bank_rack": {
+      "lods": {
+        "near": {
+          "triangles": 4200,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.8999999761581421,
+              -1.1799999475479126,
+              0.0
+            ],
+            [
+              0.8999999761581421,
+              1.1799999475479126,
+              1.309999942779541
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 1896,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.8999999761581421,
+              -1.1799999475479126,
+              0.0
+            ],
+            [
+              0.8999999761581421,
+              1.1799999475479126,
+              1.309999942779541
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 1896,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.8999999761581421,
+              -1.1799999475479126,
+              0.0
+            ],
+            [
+              0.8999999761581421,
+              1.1799999475479126,
+              1.309999942779541
+            ]
+          ]
+        }
+      },
+      "ports": [],
+      "paths": []
+    },
+    "riser_braces": {
+      "lods": {
+        "near": {
+          "triangles": 560,
+          "surfaces": 2,
+          "bounds_blender": [
+            [
+              -0.1120000034570694,
+              -0.4507998824119568,
+              1.6749999523162842
+            ],
+            [
+              0.8085799217224121,
+              0.4507999122142792,
+              3.5250000953674316
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 368,
+          "surfaces": 2,
+          "bounds_blender": [
+            [
+              -0.1120000034570694,
+              -0.4507998824119568,
+              1.6749999523162842
+            ],
+            [
+              0.8085799217224121,
+              0.4507999122142792,
+              3.5250000953674316
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 240,
+          "surfaces": 2,
+          "bounds_blender": [
+            [
+              -0.1120000034570694,
+              -0.4507998824119568,
+              1.6749999523162842
+            ],
+            [
+              0.8085799217224121,
+              0.4507999122142792,
+              3.5250000953674316
+            ]
+          ]
+        }
+      },
+      "ports": [],
+      "paths": []
+    },
+    "clear_span_5m": {
+      "lods": {
+        "near": {
+          "triangles": 13596,
+          "surfaces": 5,
+          "bounds_blender": [
+            [
+              -3.0,
+              -0.6800000071525574,
+              0.0
+            ],
+            [
+              3.0,
+              0.6800000071525574,
+              5.144999980926514
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 8572,
+          "surfaces": 5,
+          "bounds_blender": [
+            [
+              -3.0,
+              -0.6800000071525574,
+              0.0
+            ],
+            [
+              3.0,
+              0.6800000071525574,
+              5.144999980926514
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 6748,
+          "surfaces": 5,
+          "bounds_blender": [
+            [
+              -3.0,
+              -0.6800000071525574,
+              0.0
+            ],
+            [
+              3.0,
+              0.6800000071525574,
+              5.144999980926514
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -3.0,
+            5.0,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            3.0,
+            5.0,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Vehicle_crossing_pipe",
+          "points": [
+            [
+              -3.0,
+              5.0,
+              0.0
+            ],
+            [
+              3.0,
+              5.0,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "joint_tl2": {
+      "lods": {
+        "near": {
+          "triangles": 10880,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.399999976158142,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.399999976158142,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 6784,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.399999976158142,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.399999976158142,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 4288,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -1.399999976158142,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.399999976158142,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1.4,
+            0.65,
+            0
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            1.4,
+            0.65,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Joint_test_pipe",
+          "points": [
+            [
+              -1.399999976158142,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              0.0,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        },
+        {
+          "name": "Joint_test_pipe",
+          "points": [
+            [
+              0.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              1.399999976158142,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "joint_tl3": {
+      "lods": {
+        "near": {
+          "triangles": 11392,
+          "surfaces": 2,
+          "bounds_blender": [
+            [
+              -1.399999976158142,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.399999976158142,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 7104,
+          "surfaces": 2,
+          "bounds_blender": [
+            [
+              -1.399999976158142,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.399999976158142,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 4480,
+          "surfaces": 2,
+          "bounds_blender": [
+            [
+              -1.399999976158142,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.399999976158142,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1.4,
+            0.65,
+            0
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            1.4,
+            0.65,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Joint_test_pipe",
+          "points": [
+            [
+              -1.399999976158142,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              0.0,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        },
+        {
+          "name": "Joint_test_pipe",
+          "points": [
+            [
+              0.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              1.399999976158142,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "joint_tl5": {
+      "lods": {
+        "near": {
+          "triangles": 22400,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.399999976158142,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.399999976158142,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 11424,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.399999976158142,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.399999976158142,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 5536,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.399999976158142,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.399999976158142,
+              0.14499999582767487,
+              0.7949999570846558
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1.4,
+            0.65,
+            0
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            1.4,
+            0.65,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Joint_test_pipe",
+          "points": [
+            [
+              -1.399999976158142,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              0.0,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        },
+        {
+          "name": "Joint_test_pipe",
+          "points": [
+            [
+              0.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              1.399999976158142,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "grade_g1_clay_lead": {
+      "lods": {
+        "near": {
+          "triangles": 20432,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.699999988079071,
+              -0.12746550142765045,
+              0.5276515483856201
+            ],
+            [
+              0.699999988079071,
+              0.1213873103260994,
+              0.774839460849762
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 12144,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.699999988079071,
+              -0.12746550142765045,
+              0.5281755924224854
+            ],
+            [
+              0.699999988079071,
+              0.1213873103260994,
+              0.774839460849762
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 6304,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.699999988079071,
+              -0.12746550142765045,
+              0.5281755924224854
+            ],
+            [
+              0.699999988079071,
+              0.1213873103260994,
+              0.774839460849762
+            ]
+          ]
+        }
+      },
+      "ports": [],
+      "paths": [
+        {
+          "name": "Lead_lined_bore",
+          "points": [
+            [
+              -0.7,
+              0.65,
+              0
+            ],
+            [
+              0.7,
+              0.65,
+              0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "grade_g2_copper": {
+      "lods": {
+        "near": {
+          "triangles": 2688,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.699999988079071,
+              -0.10499999672174454,
+              0.5449999570846558
+            ],
+            [
+              0.699999988079071,
+              0.10499999672174454,
+              0.7549999952316284
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 1968,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.699999988079071,
+              -0.10499999672174454,
+              0.5449999570846558
+            ],
+            [
+              0.699999988079071,
+              0.10499999672174454,
+              0.7549999952316284
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 1488,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.699999988079071,
+              -0.10499999672174454,
+              0.5449999570846558
+            ],
+            [
+              0.699999988079071,
+              0.10499999672174454,
+              0.7549999952316284
+            ]
+          ]
+        }
+      },
+      "ports": [],
+      "paths": [
+        {
+          "name": "Copper_body",
+          "points": [
+            [
+              -0.699999988079071,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              0.699999988079071,
+              0.6499999761581421,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "riser_1": {
+      "lods": {
+        "near": {
+          "triangles": 11072,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              1.1449999809265137
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 6912,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              1.1449999809265137
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 4256,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              1.1449999809265137
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1,
+            0.65,
+            0
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            1,
+            1,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Low_offset",
+          "points": [
+            [
+              -1.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.699999988079071,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.6650000214576721,
+              0.6506453156471252,
+              0.0
+            ],
+            [
+              -0.6299999952316284,
+              0.6525375247001648,
+              0.0
+            ],
+            [
+              -0.5950000286102295,
+              0.6556109189987183,
+              0.0
+            ],
+            [
+              -0.5600000023841858,
+              0.6597999930381775,
+              0.0
+            ],
+            [
+              -0.5249999761581421,
+              0.6650390625,
+              0.0
+            ],
+            [
+              -0.49000000953674316,
+              0.6712625026702881,
+              0.0
+            ],
+            [
+              -0.45500001311302185,
+              0.678404688835144,
+              0.0
+            ],
+            [
+              -0.41999998688697815,
+              0.6863999962806702,
+              0.0
+            ],
+            [
+              -0.38499999046325684,
+              0.6951828002929688,
+              0.0
+            ],
+            [
+              -0.3499999940395355,
+              0.7046874761581421,
+              0.0
+            ],
+            [
+              -0.3149999976158142,
+              0.7148484587669373,
+              0.0
+            ],
+            [
+              -0.2800000011920929,
+              0.725600004196167,
+              0.0
+            ],
+            [
+              -0.24500000476837158,
+              0.7368765473365784,
+              0.0
+            ],
+            [
+              -0.20999999344348907,
+              0.7486125230789185,
+              0.0
+            ],
+            [
+              -0.17499999701976776,
+              0.7607421875,
+              0.0
+            ],
+            [
+              -0.14000000059604645,
+              0.7731999754905701,
+              0.0
+            ],
+            [
+              -0.10499999672174454,
+              0.7859203219413757,
+              0.0
+            ],
+            [
+              -0.07000000029802322,
+              0.7988374829292297,
+              0.0
+            ],
+            [
+              -0.03500000014901161,
+              0.8118859529495239,
+              0.0
+            ],
+            [
+              0.0,
+              0.824999988079071,
+              0.0
+            ],
+            [
+              0.03500000014901161,
+              0.8381140828132629,
+              0.0
+            ],
+            [
+              0.07000000029802322,
+              0.8511624932289124,
+              0.0
+            ],
+            [
+              0.10499999672174454,
+              0.8640797138214111,
+              0.0
+            ],
+            [
+              0.14000000059604645,
+              0.876800000667572,
+              0.0
+            ],
+            [
+              0.17499999701976776,
+              0.8892577886581421,
+              0.0
+            ],
+            [
+              0.20999999344348907,
+              0.9013875126838684,
+              0.0
+            ],
+            [
+              0.24500000476837158,
+              0.9131234288215637,
+              0.0
+            ],
+            [
+              0.2800000011920929,
+              0.9243999719619751,
+              0.0
+            ],
+            [
+              0.3149999976158142,
+              0.9351515769958496,
+              0.0
+            ],
+            [
+              0.3499999940395355,
+              0.9453125,
+              0.0
+            ],
+            [
+              0.38499999046325684,
+              0.9548171758651733,
+              0.0
+            ],
+            [
+              0.41999998688697815,
+              0.9635999798774719,
+              0.0
+            ],
+            [
+              0.45500001311302185,
+              0.971595287322998,
+              0.0
+            ],
+            [
+              0.49000000953674316,
+              0.978737473487854,
+              0.0
+            ],
+            [
+              0.5249999761581421,
+              0.9849609136581421,
+              0.0
+            ],
+            [
+              0.5600000023841858,
+              0.9901999831199646,
+              0.0
+            ],
+            [
+              0.5950000286102295,
+              0.9943890571594238,
+              0.0
+            ],
+            [
+              0.6299999952316284,
+              0.9974625110626221,
+              0.0
+            ],
+            [
+              0.6650000214576721,
+              0.9993546605110168,
+              0.0
+            ],
+            [
+              0.699999988079071,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "riser_2": {
+      "lods": {
+        "near": {
+          "triangles": 11456,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              2.1449999809265137
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 6336,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              2.1449999809265137
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 3680,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              2.1449999809265137
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            1.0,
+            2.0,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Upright_feed",
+          "points": [
+            [
+              -1.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.4000000059604645,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.3651376962661743,
+              0.6515220403671265,
+              0.0
+            ],
+            [
+              -0.3305407166481018,
+              0.6560768485069275,
+              0.0
+            ],
+            [
+              -0.29647237062454224,
+              0.6636296510696411,
+              0.0
+            ],
+            [
+              -0.26319193840026855,
+              0.6741229295730591,
+              0.0
+            ],
+            [
+              -0.2309526950120926,
+              0.6874768733978271,
+              0.0
+            ],
+            [
+              -0.20000000298023224,
+              0.7035897970199585,
+              0.0
+            ],
+            [
+              -0.17056941986083984,
+              0.7223391532897949,
+              0.0
+            ],
+            [
+              -0.14288493990898132,
+              0.7435821294784546,
+              0.0
+            ],
+            [
+              -0.11715728044509888,
+              0.7671571969985962,
+              0.0
+            ],
+            [
+              -0.09358221292495728,
+              0.7928849458694458,
+              0.0
+            ],
+            [
+              -0.07233917713165283,
+              0.8205693960189819,
+              0.0
+            ],
+            [
+              -0.053589820861816406,
+              0.8499999642372131,
+              0.0
+            ],
+            [
+              -0.03747686743736267,
+              0.8809526562690735,
+              0.0
+            ],
+            [
+              -0.024122953414916992,
+              0.9131919145584106,
+              0.0
+            ],
+            [
+              -0.013629674911499023,
+              0.9464723467826843,
+              0.0
+            ],
+            [
+              -0.0060768723487854,
+              0.9805406928062439,
+              0.0
+            ],
+            [
+              -0.0015221238136291504,
+              1.0151376724243164,
+              0.0
+            ],
+            [
+              0.0,
+              1.0499999523162842,
+              0.0
+            ],
+            [
+              0.0,
+              1.600000023841858,
+              0.0
+            ],
+            [
+              0.0015221238136291504,
+              1.6348623037338257,
+              0.0
+            ],
+            [
+              0.006076902151107788,
+              1.669459342956543,
+              0.0
+            ],
+            [
+              0.013629674911499023,
+              1.7035276889801025,
+              0.0
+            ],
+            [
+              0.024122953414916992,
+              1.7368080615997314,
+              0.0
+            ],
+            [
+              0.03747689723968506,
+              1.7690473794937134,
+              0.0
+            ],
+            [
+              0.053589850664138794,
+              1.8000000715255737,
+              0.0
+            ],
+            [
+              0.07233917713165283,
+              1.8294305801391602,
+              0.0
+            ],
+            [
+              0.09358221292495728,
+              1.8571150302886963,
+              0.0
+            ],
+            [
+              0.11715728044509888,
+              1.882842779159546,
+              0.0
+            ],
+            [
+              0.1428849697113037,
+              1.9064178466796875,
+              0.0
+            ],
+            [
+              0.17056944966316223,
+              1.9276608228683472,
+              0.0
+            ],
+            [
+              0.20000001788139343,
+              1.9464101791381836,
+              0.0
+            ],
+            [
+              0.23095270991325378,
+              1.9625232219696045,
+              0.0
+            ],
+            [
+              0.26319193840026855,
+              1.975877046585083,
+              0.0
+            ],
+            [
+              0.2964724004268646,
+              1.986370325088501,
+              0.0
+            ],
+            [
+              0.3305407464504242,
+              1.9939231872558594,
+              0.0
+            ],
+            [
+              0.3651377260684967,
+              1.9984779357910156,
+              0.0
+            ],
+            [
+              0.40000003576278687,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "riser_3": {
+      "lods": {
+        "near": {
+          "triangles": 12352,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              3.1449999809265137
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 7040,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              3.1449999809265137
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 4256,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              3.1449999809265137
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            1.0,
+            3.0,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Upright_feed",
+          "points": [
+            [
+              -1.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.4000000059604645,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.3651376962661743,
+              0.6515220403671265,
+              0.0
+            ],
+            [
+              -0.3305407166481018,
+              0.6560768485069275,
+              0.0
+            ],
+            [
+              -0.29647237062454224,
+              0.6636296510696411,
+              0.0
+            ],
+            [
+              -0.26319193840026855,
+              0.6741229295730591,
+              0.0
+            ],
+            [
+              -0.2309526950120926,
+              0.6874768733978271,
+              0.0
+            ],
+            [
+              -0.20000000298023224,
+              0.7035897970199585,
+              0.0
+            ],
+            [
+              -0.17056941986083984,
+              0.7223391532897949,
+              0.0
+            ],
+            [
+              -0.14288493990898132,
+              0.7435821294784546,
+              0.0
+            ],
+            [
+              -0.11715728044509888,
+              0.7671571969985962,
+              0.0
+            ],
+            [
+              -0.09358221292495728,
+              0.7928849458694458,
+              0.0
+            ],
+            [
+              -0.07233917713165283,
+              0.8205693960189819,
+              0.0
+            ],
+            [
+              -0.053589820861816406,
+              0.8499999642372131,
+              0.0
+            ],
+            [
+              -0.03747686743736267,
+              0.8809526562690735,
+              0.0
+            ],
+            [
+              -0.024122953414916992,
+              0.9131919145584106,
+              0.0
+            ],
+            [
+              -0.013629674911499023,
+              0.9464723467826843,
+              0.0
+            ],
+            [
+              -0.0060768723487854,
+              0.9805406928062439,
+              0.0
+            ],
+            [
+              -0.0015221238136291504,
+              1.0151376724243164,
+              0.0
+            ],
+            [
+              0.0,
+              1.0499999523162842,
+              0.0
+            ],
+            [
+              0.0,
+              2.5999999046325684,
+              0.0
+            ],
+            [
+              0.0015221238136291504,
+              2.634862184524536,
+              0.0
+            ],
+            [
+              0.006076902151107788,
+              2.669459104537964,
+              0.0
+            ],
+            [
+              0.013629674911499023,
+              2.7035274505615234,
+              0.0
+            ],
+            [
+              0.024122953414916992,
+              2.7368080615997314,
+              0.0
+            ],
+            [
+              0.03747689723968506,
+              2.769047260284424,
+              0.0
+            ],
+            [
+              0.053589850664138794,
+              2.799999952316284,
+              0.0
+            ],
+            [
+              0.07233917713165283,
+              2.82943058013916,
+              0.0
+            ],
+            [
+              0.09358221292495728,
+              2.8571150302886963,
+              0.0
+            ],
+            [
+              0.11715728044509888,
+              2.882842540740967,
+              0.0
+            ],
+            [
+              0.1428849697113037,
+              2.9064176082611084,
+              0.0
+            ],
+            [
+              0.17056944966316223,
+              2.9276607036590576,
+              0.0
+            ],
+            [
+              0.20000001788139343,
+              2.9464101791381836,
+              0.0
+            ],
+            [
+              0.23095270991325378,
+              2.9625229835510254,
+              0.0
+            ],
+            [
+              0.26319193840026855,
+              2.975877046585083,
+              0.0
+            ],
+            [
+              0.2964724004268646,
+              2.986370325088501,
+              0.0
+            ],
+            [
+              0.3305407464504242,
+              2.9939229488372803,
+              0.0
+            ],
+            [
+              0.3651377260684967,
+              2.9984776973724365,
+              0.0
+            ],
+            [
+              0.40000003576278687,
+              3.0,
+              0.0
+            ],
+            [
+              1.0,
+              3.0,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "riser_4": {
+      "lods": {
+        "near": {
+          "triangles": 13248,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              4.144999980926514
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 7744,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              4.144999980926514
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 4832,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              4.144999980926514
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            1.0,
+            4.0,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Upright_feed",
+          "points": [
+            [
+              -1.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.4000000059604645,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.3651376962661743,
+              0.6515220403671265,
+              0.0
+            ],
+            [
+              -0.3305407166481018,
+              0.6560768485069275,
+              0.0
+            ],
+            [
+              -0.29647237062454224,
+              0.6636296510696411,
+              0.0
+            ],
+            [
+              -0.26319193840026855,
+              0.6741229295730591,
+              0.0
+            ],
+            [
+              -0.2309526950120926,
+              0.6874768733978271,
+              0.0
+            ],
+            [
+              -0.20000000298023224,
+              0.7035897970199585,
+              0.0
+            ],
+            [
+              -0.17056941986083984,
+              0.7223391532897949,
+              0.0
+            ],
+            [
+              -0.14288493990898132,
+              0.7435821294784546,
+              0.0
+            ],
+            [
+              -0.11715728044509888,
+              0.7671571969985962,
+              0.0
+            ],
+            [
+              -0.09358221292495728,
+              0.7928849458694458,
+              0.0
+            ],
+            [
+              -0.07233917713165283,
+              0.8205693960189819,
+              0.0
+            ],
+            [
+              -0.053589820861816406,
+              0.8499999642372131,
+              0.0
+            ],
+            [
+              -0.03747686743736267,
+              0.8809526562690735,
+              0.0
+            ],
+            [
+              -0.024122953414916992,
+              0.9131919145584106,
+              0.0
+            ],
+            [
+              -0.013629674911499023,
+              0.9464723467826843,
+              0.0
+            ],
+            [
+              -0.0060768723487854,
+              0.9805406928062439,
+              0.0
+            ],
+            [
+              -0.0015221238136291504,
+              1.0151376724243164,
+              0.0
+            ],
+            [
+              0.0,
+              1.0499999523162842,
+              0.0
+            ],
+            [
+              0.0,
+              3.5999999046325684,
+              0.0
+            ],
+            [
+              0.0015221238136291504,
+              3.634862184524536,
+              0.0
+            ],
+            [
+              0.006076902151107788,
+              3.669459104537964,
+              0.0
+            ],
+            [
+              0.013629674911499023,
+              3.7035274505615234,
+              0.0
+            ],
+            [
+              0.024122953414916992,
+              3.7368080615997314,
+              0.0
+            ],
+            [
+              0.03747689723968506,
+              3.769047260284424,
+              0.0
+            ],
+            [
+              0.053589850664138794,
+              3.799999952316284,
+              0.0
+            ],
+            [
+              0.07233917713165283,
+              3.82943058013916,
+              0.0
+            ],
+            [
+              0.09358221292495728,
+              3.8571150302886963,
+              0.0
+            ],
+            [
+              0.11715728044509888,
+              3.882842540740967,
+              0.0
+            ],
+            [
+              0.1428849697113037,
+              3.9064176082611084,
+              0.0
+            ],
+            [
+              0.17056944966316223,
+              3.9276607036590576,
+              0.0
+            ],
+            [
+              0.20000001788139343,
+              3.9464101791381836,
+              0.0
+            ],
+            [
+              0.23095270991325378,
+              3.9625229835510254,
+              0.0
+            ],
+            [
+              0.26319193840026855,
+              3.975877046585083,
+              0.0
+            ],
+            [
+              0.2964724004268646,
+              3.986370325088501,
+              0.0
+            ],
+            [
+              0.3305407464504242,
+              3.9939229488372803,
+              0.0
+            ],
+            [
+              0.3651377260684967,
+              3.9984776973724365,
+              0.0
+            ],
+            [
+              0.40000003576278687,
+              4.0,
+              0.0
+            ],
+            [
+              1.0,
+              4.0,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "riser_5": {
+      "lods": {
+        "near": {
+          "triangles": 14144,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              5.144999980926514
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 8448,
+          "surfaces": 4,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              5.144999980926514
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 5408,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -1.0,
+              -0.14499999582767487,
+              0.5049999952316284
+            ],
+            [
+              1.0,
+              0.14499999582767487,
+              5.144999980926514
+            ]
+          ]
+        }
+      },
+      "ports": [
+        {
+          "id": "a",
+          "position": [
+            -1.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        },
+        {
+          "id": "b",
+          "position": [
+            1.0,
+            5.0,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "closed": false
+        }
+      ],
+      "paths": [
+        {
+          "name": "Upright_feed",
+          "points": [
+            [
+              -1.0,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.4000000059604645,
+              0.6499999761581421,
+              0.0
+            ],
+            [
+              -0.3651376962661743,
+              0.6515220403671265,
+              0.0
+            ],
+            [
+              -0.3305407166481018,
+              0.6560768485069275,
+              0.0
+            ],
+            [
+              -0.29647237062454224,
+              0.6636296510696411,
+              0.0
+            ],
+            [
+              -0.26319193840026855,
+              0.6741229295730591,
+              0.0
+            ],
+            [
+              -0.2309526950120926,
+              0.6874768733978271,
+              0.0
+            ],
+            [
+              -0.20000000298023224,
+              0.7035897970199585,
+              0.0
+            ],
+            [
+              -0.17056941986083984,
+              0.7223391532897949,
+              0.0
+            ],
+            [
+              -0.14288493990898132,
+              0.7435821294784546,
+              0.0
+            ],
+            [
+              -0.11715728044509888,
+              0.7671571969985962,
+              0.0
+            ],
+            [
+              -0.09358221292495728,
+              0.7928849458694458,
+              0.0
+            ],
+            [
+              -0.07233917713165283,
+              0.8205693960189819,
+              0.0
+            ],
+            [
+              -0.053589820861816406,
+              0.8499999642372131,
+              0.0
+            ],
+            [
+              -0.03747686743736267,
+              0.8809526562690735,
+              0.0
+            ],
+            [
+              -0.024122953414916992,
+              0.9131919145584106,
+              0.0
+            ],
+            [
+              -0.013629674911499023,
+              0.9464723467826843,
+              0.0
+            ],
+            [
+              -0.0060768723487854,
+              0.9805406928062439,
+              0.0
+            ],
+            [
+              -0.0015221238136291504,
+              1.0151376724243164,
+              0.0
+            ],
+            [
+              0.0,
+              1.0499999523162842,
+              0.0
+            ],
+            [
+              0.0,
+              4.599999904632568,
+              0.0
+            ],
+            [
+              0.0015221238136291504,
+              4.634862422943115,
+              0.0
+            ],
+            [
+              0.006076902151107788,
+              4.669459342956543,
+              0.0
+            ],
+            [
+              0.013629674911499023,
+              4.703527450561523,
+              0.0
+            ],
+            [
+              0.024122953414916992,
+              4.736807823181152,
+              0.0
+            ],
+            [
+              0.03747689723968506,
+              4.769047260284424,
+              0.0
+            ],
+            [
+              0.053589850664138794,
+              4.799999713897705,
+              0.0
+            ],
+            [
+              0.07233917713165283,
+              4.82943058013916,
+              0.0
+            ],
+            [
+              0.09358221292495728,
+              4.857114791870117,
+              0.0
+            ],
+            [
+              0.11715728044509888,
+              4.882842540740967,
+              0.0
+            ],
+            [
+              0.1428849697113037,
+              4.9064178466796875,
+              0.0
+            ],
+            [
+              0.17056944966316223,
+              4.927660942077637,
+              0.0
+            ],
+            [
+              0.20000001788139343,
+              4.946410179138184,
+              0.0
+            ],
+            [
+              0.23095270991325378,
+              4.962522983551025,
+              0.0
+            ],
+            [
+              0.26319193840026855,
+              4.975876808166504,
+              0.0
+            ],
+            [
+              0.2964724004268646,
+              4.986370086669922,
+              0.0
+            ],
+            [
+              0.3305407464504242,
+              4.993923187255859,
+              0.0
+            ],
+            [
+              0.3651377260684967,
+              4.998477935791016,
+              0.0
+            ],
+            [
+              0.40000003576278687,
+              5.0,
+              0.0
+            ],
+            [
+              1.0,
+              5.0,
+              0.0
+            ]
+          ],
+          "outer": 0.09,
+          "inner": 0.074
+        }
+      ]
+    },
+    "support_1": {
+      "lods": {
+        "near": {
+          "triangles": 1180,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.49000000953674316,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.49000000953674316,
+              1.0
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 444,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.49000000953674316,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.49000000953674316,
+              1.0
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 444,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.49000000953674316,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.49000000953674316,
+              1.0
+            ]
+          ]
+        }
+      },
+      "ports": [],
+      "paths": []
+    },
+    "support_2": {
+      "lods": {
+        "near": {
+          "triangles": 1204,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.49000000953674316,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.49000000953674316,
+              2.0
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 468,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.49000000953674316,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.49000000953674316,
+              2.0
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 468,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.49000000953674316,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.49000000953674316,
+              2.0
+            ]
+          ]
+        }
+      },
+      "ports": [],
+      "paths": []
+    },
+    "support_3": {
+      "lods": {
+        "near": {
+          "triangles": 1204,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.6200000047683716,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.6200000047683716,
+              3.0
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 468,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.6200000047683716,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.6200000047683716,
+              3.0
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 468,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.6200000047683716,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.6200000047683716,
+              3.0
+            ]
+          ]
+        }
+      },
+      "ports": [],
+      "paths": []
+    },
+    "support_4": {
+      "lods": {
+        "near": {
+          "triangles": 1228,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.6200000047683716,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.6200000047683716,
+              4.0
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 492,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.6200000047683716,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.6200000047683716,
+              4.0
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 492,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.6200000047683716,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.6200000047683716,
+              4.0
+            ]
+          ]
+        }
+      },
+      "ports": [],
+      "paths": []
+    },
+    "support_5": {
+      "lods": {
+        "near": {
+          "triangles": 1252,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.6200000047683716,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.6200000047683716,
+              5.0
+            ]
+          ]
+        },
+        "medium": {
+          "triangles": 516,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.6200000047683716,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.6200000047683716,
+              5.0
+            ]
+          ]
+        },
+        "far": {
+          "triangles": 516,
+          "surfaces": 3,
+          "bounds_blender": [
+            [
+              -0.1899999976158142,
+              -0.6200000047683716,
+              0.0
+            ],
+            [
+              0.1899999976158142,
+              0.6200000047683716,
+              5.0
+            ]
+          ]
+        }
+      },
+      "ports": [],
+      "paths": []
+    },
+    "review_straight_200": {
+      "placements": [
+        [
+          "straight_200",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            -0.72,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            0.72,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ]
+      ],
+      "triangles": 8056
+    },
+    "review_corner": {
+      "placements": [
+        [
+          "corner",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            -0.72,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            0,
+            0,
+            0.72
+          ],
+          90,
+          "water"
+        ]
+      ],
+      "triangles": 10232
+    },
+    "review_tee": {
+      "placements": [
+        [
+          "tee",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            -0.72,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            0,
+            0,
+            0.72
+          ],
+          90,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            0.72,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ]
+      ],
+      "triangles": 12244
+    },
+    "review_cross": {
+      "placements": [
+        [
+          "cross",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            -0.72,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            0,
+            0,
+            0.72
+          ],
+          90,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            0.72,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            0,
+            0,
+            -0.72
+          ],
+          90,
+          "water"
+        ]
+      ],
+      "triangles": 16368
+    },
+    "review_pillars_1": {
+      "placements": [
+        [
+          "straight_200",
+          [
+            -2,
+            0.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            0.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            2,
+            0.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_1",
+          [
+            -2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_1",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_1",
+          [
+            2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ]
+      ],
+      "triangles": 20628
+    },
+    "review_pillars_2": {
+      "placements": [
+        [
+          "straight_200",
+          [
+            -2,
+            1.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            1.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            2,
+            1.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_2",
+          [
+            -2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_2",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_2",
+          [
+            2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ]
+      ],
+      "triangles": 20700
+    },
+    "review_pillars_3": {
+      "placements": [
+        [
+          "straight_200",
+          [
+            -2,
+            2.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            2.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            2,
+            2.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_3",
+          [
+            -2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_3",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_3",
+          [
+            2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ]
+      ],
+      "triangles": 20700
+    },
+    "review_pillars_4": {
+      "placements": [
+        [
+          "straight_200",
+          [
+            -2,
+            3.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            3.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            2,
+            3.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_4",
+          [
+            -2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_4",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_4",
+          [
+            2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ]
+      ],
+      "triangles": 20772
+    },
+    "review_pillars_5": {
+      "placements": [
+        [
+          "straight_200",
+          [
+            -2,
+            4.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            4.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            2,
+            4.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_5",
+          [
+            -2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_5",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_5",
+          [
+            2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ]
+      ],
+      "triangles": 20844
+    },
+    "review_upward_feed": {
+      "placements": [
+        [
+          "riser_5",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "riser_braces",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            -0.8,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_5",
+          [
+            0.8,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            2,
+            4.35,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_5",
+          [
+            2.8,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ]
+      ],
+      "triangles": 24084
+    },
+    "review_branching_network": {
+      "placements": [
+        [
+          "straight_200",
+          [
+            -2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "tee",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "corner",
+          [
+            2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            0,
+            2
+          ],
+          90,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            2,
+            0,
+            2
+          ],
+          90,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            -2,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            0.65,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            0,
+            0,
+            2
+          ],
+          90,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            2,
+            0,
+            2
+          ],
+          90,
+          "water"
+        ]
+      ],
+      "triangles": 38384
+    },
+    "review_isolated_crossing": {
+      "placements": [
+        [
+          "straight_200",
+          [
+            -1,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            1,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            0.35,
+            -1
+          ],
+          90,
+          "oxygen"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            0.35,
+            1
+          ],
+          90,
+          "oxygen"
+        ],
+        [
+          "support_low",
+          [
+            -1.4,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_low",
+          [
+            1.4,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ],
+        [
+          "support_1",
+          [
+            0,
+            0,
+            -1.4
+          ],
+          90,
+          "water"
+        ],
+        [
+          "support_1",
+          [
+            0,
+            0,
+            1.4
+          ],
+          90,
+          "water"
+        ]
+      ],
+      "triangles": 27504
+    },
+    "review_connector_bank": {
+      "placements": [
+        [
+          "straight_200",
+          [
+            0,
+            0,
+            -0.6
+          ],
+          0,
+          "water"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            0.6,
+            -0.6
+          ],
+          0,
+          "oxygen"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "acid"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            0.6,
+            0
+          ],
+          0,
+          "hydrogen"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            0,
+            0.6
+          ],
+          0,
+          "diesel"
+        ],
+        [
+          "straight_200",
+          [
+            0,
+            0.6,
+            0.6
+          ],
+          0,
+          "nitrogen"
+        ],
+        [
+          "bank_rack",
+          [
+            0,
+            0,
+            0
+          ],
+          0,
+          "water"
+        ]
+      ],
+      "triangles": 38376
+    }
+  },
+  "checks": [
+    "tee near bore clear (1, 0, 0)",
+    "tee near bore clear (0, 0, 1)",
+    "tee medium bore clear (1, 0, 0)",
+    "tee medium bore clear (0, 0, 1)",
+    "tee far bore clear (1, 0, 0)",
+    "tee far bore clear (0, 0, 1)",
+    "cross near bore clear (1, 0, 0)",
+    "cross near bore clear (0, 0, 1)",
+    "cross medium bore clear (1, 0, 0)",
+    "cross medium bore clear (0, 0, 1)",
+    "cross far bore clear (1, 0, 0)",
+    "cross far bore clear (0, 0, 1)"
+  ],
+  "builder": "primary assistant; no child agents",
+  "token_usage": null,
+  "approval": "candidate for owner review",
+  "scope": "visuals and geometry; no routed hydraulic simulation or placement",
+  "sources": {
+    "tools/blender/pipe_builder.py": "d5d6e90f25ac233222309dfa7da5ef52871956d75b297cf690e9cc6ae9eed55e",
+    "tools/blender/pipe_shapes.py": "6c9caa4df3265169c5d42afcf5610283884e6e9471c7809f22bf52e85226a802",
+    "tools/blender/industrial_finishes.py": "7b63004c6e6ddbb31b161021d239f54e3a46dcf372aa35eda23b6beefe6513c8",
+    "data/catalog/pipe_visuals.json": "84486b5afa551a3631ce00f9554b4511dba94f81b25739d7137d8ef23c36eafb"
+  },
+  "artifacts": {
+    "valve.glb": "33750452733b3e1b59c035f8be1f6695c231e0b1ad1284610a9dff75d43139e5",
+    "straight_200.glb": "753058314e51de5a0855bbcc14fba96a5fc206322ddcdc28ae168d70da56ce4f",
+    "review_connector_bank.glb": "1d26bfecc83c8b6bc51e8b2779aa649f65658086fd494392bbd6894a95061d7f",
+    "clear_span_5m.glb": "9dfefd057fe7813de47592c0ffba620b7f4c355625a218b424e98f798dbea655",
+    "endcap.glb": "9b5100ad46938246f8229a7d208f83008222406332aafcbd8bea69d05c429cb9",
+    "review_upward_feed.glb": "bf95b9a0dc3f6fbbf7e02a99c8c6ef4881f4070b006e23ec8a5fb12fd6fce0a4",
+    "cross.glb": "3c68026593051f4fca268775b9d2a4365e35cacb0f98e628edca244adf72d377",
+    "adapter_upper.glb": "56156fe9d4a2e8959eb6114e37f0689cd765f49b7435cd0bee6a9b449eb34bc3",
+    "review_straight_200.glb": "12042fbe614e3fc93775a3330804b9b3b9f9fbe1372ac6e9e10394b93d211460",
+    "review_pillars_4.glb": "fc153466b4e276df8b65aea31fd8fd79d511c303fb2d7f1d73d2de084b8b1f89",
+    "review_pillars_5.glb": "52814da0aaac9fb4e9ffa1b959612ce4e78c970e192ae5e4d291e39d951df8ab",
+    "riser_1.glb": "55d7dfb5f4c9d5c7336e06e851dcb18bbd0c907e06cbd68f681e286366df7173",
+    "straight_100.glb": "50a1608c765c5fe0f5c08237a1b553124702aa4ba7ac5b1422ccb256373ef47e",
+    "riser_3.glb": "bdf1cbdea2337819abc4017e025fd790db5250cc9b599b19a554557121f2ea22",
+    "corner.glb": "30cb02ca749e4225d2551b6358f2e4869cfe637788bc80b5b416d4603ae11a51",
+    "riser_2.glb": "e28cf48600c7a4aba1686500d0f20f1e5e8330d581c2c15369791cc042c6dc26",
+    "tee.glb": "5c84ca14b046e545ef05a211cb6b4f711c047018aa2d7927a2b1d4e378c371eb",
+    "pipe_g1_sources.blend": "6e5ed3c03295859248a94340cef8cbb6b5648e5560b212c012aadfa2d4e55bac",
+    "review_cross.glb": "35a491f192855806eeb461c7e3fb0e54cf900c9b069372436b2f74a41fa53757",
+    "review_pillars_2.glb": "82e03b0192a81226beb04ef249aa9f352fc2781ba278e04c049f712963acdee6",
+    "review_pillars_3.glb": "53536a2f4d7828161bf7891d53a8e8256e347d2dc2073ff7d543fb10a48a4b30",
+    "review_corner.glb": "29f97424dabeffacdd089441335f69b69589837063dc07dd4cecf266f6b8166f",
+    "riser_braces.glb": "89d0d84298df177b7992aeaa6e1dc51ef50f54b463136055488d5c77d91a18c5",
+    "riser_5.glb": "d6d90f52e48bbf8bb48c01ba89644bedeee0e027afac409cc19ba46def7d5918",
+    "review_pillars_1.glb": "2dad527aa5b11e1d586784cde0cc2c3ddf361dcf93d9676462a81abff76c1c6e",
+    "riser_4.glb": "57da4f460f2113cac9b70d9d5941da4e14c0f2a30d0eb369d59c94d4bc6b0b36",
+    "joint_tl5.glb": "a9f52d879481be402910d185d06ee38aef8d6e25f2c88b50d456deca504adf69",
+    "review_branching_network.glb": "9028e759c868aef93ed1f097d0dace032b299d21150443365e9c45d9fc900f08",
+    "review_isolated_crossing.glb": "ff46f8e45dbb9381a996303b6749831c8d9da62efd3bc69e1ecd7961356483f2",
+    "joint_tl2.glb": "1807eb29377859bbfcfd7c27267aede6490fd216def505b849de7b356a035050",
+    "joint_tl3.glb": "ea93b3f6ed9be39536b17fb71ef7fb892524ccd4909de906d35e2f116899b39c",
+    "straight_050.glb": "f7d2edf4af52db5ee8b03fc091a29398dca032fb030aee3bd20afb986792b120",
+    "grade_g2_copper.glb": "51275d284da536756d7e531ea2fd4b1402097035c937ba24734c0281563dd6a2",
+    "bank_rack.glb": "59a9b638cf8de817db7af51050761776723c31e23be80d5dc275a262bf537276",
+    "support_2.glb": "363efe9c531f0568909a75c6c921ed1148ef5ae8b4b16ed52ce3631b2a6e2238",
+    "support_3.glb": "a8d0d79b1cbbb5c9e75711e6d1ec7637174fd267d7c8803635a48c3b8440db04",
+    "review_tee.glb": "80ef958c0e4c0921c2360bf64c96654951faf710449a82eb85e1ad4c890f04e7",
+    "support_1.glb": "91151b8b23b83f6fb607ed59d585edae2720c20260990b713b966b79a777b93a",
+    "support_4.glb": "e8a95b87805d067e1b4a6a75f2a5e00fd457977b86a55d6d19a5914f350faa43",
+    "grade_g1_clay_lead.glb": "536daddbe392373f20012b4b11e551230b0845430f73d319ccedf4f00ef5d6ca",
+    "support_low.glb": "c3a978e2a40132ab9c2544308e6613c02507100de7e01bffd950a285522f0e54",
+    "support_5.glb": "d3c1019b3ef58dc18f70b43a0097b96feefc57ab12f90ffbb66bbec495feaf44"
+  }
+}

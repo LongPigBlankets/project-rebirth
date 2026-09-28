@@ -1,0 +1,45 @@
+{
+  "scope": "G1\u2013G4 appearance approved. G4 now has the same centred 50% burgundy housing band, differentiated metal finishes, shared concrete, curved supports and corrected oil/support connections. Existing 8\u00d76m footprint and 2.4m mechanical input retained.",
+  "assets": [
+    {
+      "id": "electric_turbine",
+      "grade": 1,
+      "stage": ".asset-image/generator-finishes/g1-v3",
+      "preview": ".asset-image/generator-finishes/preview-g1-v3",
+      "view": "centre-g1",
+      "notes": "Centred burgundy band over half the curved housing; metal ends and guard spokes. Rear terminal box stays burgundy.",
+      "source": ".asset-image/generator-finishes/g2-study-source-v4"
+    },
+    {
+      "id": "generator_g2",
+      "grade": 2,
+      "stage": ".asset-image/generator-finishes/g2-v4",
+      "preview": ".asset-image/generator-finishes/preview-g2-v4",
+      "source": ".asset-image/generator-finishes/g2-study-source-v4",
+      "view": "centre-g2",
+      "notes": "Centred 50% burgundy band on each dynamo; metal end lips, satin bearings and dark alloy bases."
+    },
+    {
+      "id": "generator_g3",
+      "grade": 3,
+      "stage": ".asset-image/generator-finishes/g3-v2",
+      "preview": ".asset-image/generator-finishes/preview-g3-v2",
+      "source": ".asset-image/generator-finishes/g3-study-source-v2",
+      "view": "centre-g3",
+      "notes": "Centred 50% burgundy housing band; satin metal ends, dark gearbox and sheet-metal cabinets. Existing shape and layout retained."
+    },
+    {
+      "id": "generator_g4",
+      "grade": 4,
+      "stage": ".asset-image/generator-finishes/g4-v2",
+      "preview": ".asset-image/generator-finishes/preview-g4-v2",
+      "source": ".asset-image/generator-finishes/g4-study-source-v2",
+      "view": "finish-g4",
+      "notes": "Centred burgundy band, satin casing and pipework, polished shaft, dark alloy hardware, sheet-metal cabinets and shared concrete. Curved saddles, clear shaft bores and corrected oil connections.",
+      "review_attempt": 2,
+      "prior_stages": [
+        ".asset-image/generator-finishes/g4-v1"
+      ]
+    }
+  ]
+}

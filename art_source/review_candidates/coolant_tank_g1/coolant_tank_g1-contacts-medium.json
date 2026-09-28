@@ -1,0 +1,51 @@
+{
+  "scope": "selected route surface intersections, all authored meshes; tagged dock fittings excluded; not containment or motion certification",
+  "contacts": [
+    {
+      "route": "Water_supply.001",
+      "component": "Tank_bottom.001",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Water_supply.001",
+      "component": "Supply_valve_body.001",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Water_supply.001",
+      "component": "Supply_valve_stem.001",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Water_return.001",
+      "component": "Wooden_stave.040",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Water_return.001",
+      "component": "Wooden_stave.071",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Water_return.001",
+      "component": "Return_pipe_bracket.002",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Water_return.001",
+      "component": "Return_clamp.002",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Water_return.001",
+      "component": "Return_pipe_bracket.003",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Water_return.001",
+      "component": "Return_clamp.003",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    }
+  ],
+  "unexpected": []
+}

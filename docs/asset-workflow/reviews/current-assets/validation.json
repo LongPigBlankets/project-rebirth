@@ -1,0 +1,63 @@
+{
+  "isolated_checkout": true,
+  "asset_tool_tests": 54,
+  "coolant_upgrade_tests": 1,
+  "python_result": "passed",
+  "godot": [
+    {
+      "test": "schema_test",
+      "summary": "SCHEMA_TESTS: 1313 checks, 0 failures",
+      "passed": true
+    },
+    {
+      "test": "catalog_validation_test",
+      "summary": "CATALOG_VALIDATION_TEST: 666 checks, 0 failures",
+      "passed": true
+    },
+    {
+      "test": "port_heights_test",
+      "summary": "PORT_HEIGHTS_TEST: 301 checks, 0 failures",
+      "passed": true
+    },
+    {
+      "test": "heat_goods_test",
+      "summary": "HEAT_GOODS_TEST: 132 checks, 0 failures",
+      "passed": true
+    },
+    {
+      "test": "utilities_spawn_test",
+      "exit": 0,
+      "errors": false,
+      "summary": [
+        "UTILITIES_SPAWN_TEST: 542 checks, 0 failures"
+      ]
+    },
+    {
+      "test": "workforce_test",
+      "exit": 0,
+      "errors": false,
+      "summary": [
+        "WORKFORCE_TEST: 108 checks, 0 failures"
+      ]
+    },
+    {
+      "test": "shared_concrete_test",
+      "exit": 0,
+      "errors": false,
+      "summary": [
+        "SHARED_CONCRETE_TEST: 25 checks, 0 failures"
+      ]
+    },
+    {
+      "test": "pipes/pipe_visual_test",
+      "exit": 0,
+      "errors": false,
+      "summary": [
+        "PIPE_VISUAL_TEST: 1793 checks, 0 failures"
+      ]
+    }
+  ],
+  "blender_finish_guards": "passed: mixed faces, eligibility, world-scale concrete UVs, retained brick faces",
+  "artifact_hashes_verified": 362,
+  "scope_audit": "passed; no river simulation or Forward+ changes"
+}

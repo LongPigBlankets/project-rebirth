@@ -1,0 +1,10 @@
+{
+  "asset": "coolant_tank_g4",
+  "scope": "appearance",
+  "status": "approved",
+  "user_quote": "great, approved. Next check what s still yet to receive the new materials",
+  "recorded_at": "2026-09-27T18:45:39.108682+00:00",
+  "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/coolant-tanks/g4-v8",
+  "glb_sha256": "1bd6f86efb16bf8b9649b53a41320f4cbfc790d97dd2113e9b0184e11d947450",
+  "integration": "not performed; 8\u00d78 m expansion and fluid compatibility remain explicit gameplay conditions"
+}

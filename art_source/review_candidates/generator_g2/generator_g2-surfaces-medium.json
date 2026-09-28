@@ -1,0 +1,1166 @@
+{
+  "lod": "medium",
+  "geometry_preserved": true,
+  "geometry_sha256": "3495ac07f48852a9888b0fb514f37441e264827e01db2e963b4acde4439b4442",
+  "changed_faces": 968,
+  "assignments": [
+    {
+      "object": "Foundation_slab.001",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Shaft_coupling.001",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Line_shaft.001",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_rim.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_hub.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.012",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.013",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.014",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.015",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.016",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.017",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_rim.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_hub.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.018",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.019",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.020",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.021",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.022",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Driving_pulley_spoke.023",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Line_bearing_housing.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Line_bearing_cap.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Line_bearing_oil_cup.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Line_bearing_pedestal.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Line_bearing_sole.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Line_bearing_housing.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Line_bearing_cap.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Line_bearing_oil_cup.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Line_bearing_pedestal.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Line_bearing_sole.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Line_bearing_housing.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Line_bearing_cap.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Line_bearing_oil_cup.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Line_bearing_pedestal.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Line_bearing_sole.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Belt_guard_rail_post.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Belt_guard_rail_post.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Belt_guard_rail_rail.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Belt_guard_rail_rail.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Belt_guard_rail_post.006",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Belt_guard_rail_post.007",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Belt_guard_rail_rail.006",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Belt_guard_rail_rail.007",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bedplate.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Slide_rail.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Slide_rail.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Field_yoke.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Field_yoke.002",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Yoke_end_lip.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Yoke_end_lip.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pole_core.008",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pole_shoe.008",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Field_coil.008",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pole_core.009",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pole_shoe.009",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Field_coil.009",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pole_core.010",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pole_shoe.010",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Field_coil.010",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pole_core.011",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pole_shoe.011",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Field_coil.011",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Yoke_foot.008",
+      "source_token": "Shared_BlueShell",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Yoke_foot.009",
+      "source_token": "Shared_BlueShell",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Yoke_foot.010",
+      "source_token": "Shared_BlueShell",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Yoke_foot.011",
+      "source_token": "Shared_BlueShell",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_housing.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_cap.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_oil_cup.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_bearing_pedestal.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_housing.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_cap.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_oil_cup.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_bearing_pedestal.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Armature_shaft.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Armature_core.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Armature_end_winding.004",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Armature_end_winding.005",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Commutator_risers.002",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Commutator.002",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Commutator_clamp_ring.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_pulley.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_pulley_hub.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_rocker.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rocker_bracket.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rocker_handle.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_holder.016",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_holder.017",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_holder.018",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_holder.019",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Flat_leather_belt.002",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_terminal_box.002",
+      "source_token": "Shared_BlueShell",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Terminal_box_conduit.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_lead.002",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cable_trench_cover.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Panel_riser_cable.004",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Panel_riser_cable.005",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Riser_cleat.002",
+      "source_token": "Local_PaleDielectric",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Riser_cleat_post.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_hinge.004",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_jaw.004",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_blade.004",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_hinge.005",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_jaw.005",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_blade.005",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_handle_bar.002",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_grip.002",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Ammeter_case.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Ammeter_face.002",
+      "source_token": "Local_PaleDielectric",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Voltmeter_case.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Voltmeter_face.002",
+      "source_token": "Local_PaleDielectric",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Field_rheostat_plate.002",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rheostat_arm.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_bedplate.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Slide_rail.006",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Slide_rail.007",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Field_yoke.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Field_yoke.003",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Yoke_end_lip.006",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Yoke_end_lip.007",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pole_core.012",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pole_shoe.012",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Field_coil.012",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pole_core.013",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pole_shoe.013",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Field_coil.013",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pole_core.014",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pole_shoe.014",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Field_coil.014",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pole_core.015",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pole_shoe.015",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Field_coil.015",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Yoke_foot.012",
+      "source_token": "Shared_BlueShell",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Yoke_foot.013",
+      "source_token": "Shared_BlueShell",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Yoke_foot.014",
+      "source_token": "Shared_BlueShell",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Yoke_foot.015",
+      "source_token": "Shared_BlueShell",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_housing.006",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_cap.006",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_oil_cup.006",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_bearing_pedestal.006",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_housing.007",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_cap.007",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_bearing_oil_cup.007",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_bearing_pedestal.007",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_outboard_bearing_housing.001",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_outboard_bearing_cap.001",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dynamo_outboard_bearing_oil_cup.001",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_outboard_bearing_pedestal.001",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Armature_shaft.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Armature_core.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Armature_end_winding.006",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Armature_end_winding.007",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Commutator_risers.003",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Commutator.003",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Commutator_clamp_ring.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_pulley.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_pulley_hub.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_rocker.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rocker_bracket.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rocker_handle.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_holder.020",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_holder.021",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_holder.022",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_holder.023",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Flat_leather_belt.003",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Dynamo_terminal_box.003",
+      "source_token": "Shared_BlueShell",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Terminal_box_conduit.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Brush_lead.003",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cable_trench_cover.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Panel_riser_cable.006",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Panel_riser_cable.007",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Riser_cleat.003",
+      "source_token": "Local_PaleDielectric",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Riser_cleat_post.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_hinge.006",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_jaw.006",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_blade.006",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_hinge.007",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_jaw.007",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_blade.007",
+      "source_token": "Shared_Copper",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_handle_bar.003",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Knife_switch_grip.003",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Ammeter_case.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Ammeter_face.003",
+      "source_token": "Local_PaleDielectric",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Voltmeter_case.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Voltmeter_face.003",
+      "source_token": "Local_PaleDielectric",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Field_rheostat_plate.003",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rheostat_arm.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Slate_panel.001",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Panel_centre_rib.001",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Panel_leg.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Panel_stay.002",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Panel_leg.004",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Panel_leg.005",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Panel_stay.003",
+      "source_token": "Local_WorkingSteel",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    }
+  ]
+}

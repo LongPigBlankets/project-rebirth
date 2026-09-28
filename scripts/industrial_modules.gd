@@ -38,15 +38,23 @@ static func input_pool(world,b) -> Dictionary:
 	for token in pool.keys():
 		if Definitions.building_only(Inventory.good(token)): pool.erase(token)
 	# Never accept remote stock or unrelated buffers for these local utilities.
-	pool.heat=0.0; pool.carbon=0.0
-	if b==null or b.kind!="process_chamber": return pool
+	for heat_good in Definitions.Heat.GOODS: pool[heat_good]=0.0
+	pool.carbon=0.0
+	if b==null: return pool
 	var matches:=port_matches(world,b)
-	for good in ["heat","carbon"]:
-		if not matches.has(good): continue
-		var source=world.get_building(int(matches[good].building))
-		if source!=null and world.usable_building(source) and source.mode=="production":
-			for token in source.inventory_buffers:
-				if Inventory.good(token)==good: pool[token]=source.inventory_buffers[token]
+	var seen: Dictionary={}
+	for port in ports(b):
+		if port.kind not in ["in","two_way"] or port.transport not in ["heat","carbon"]: continue
+		if not matches.has(port.id): continue
+		var source=world.get_building(int(matches[port.id].building))
+		if source==null or not world.usable_building(source) or source.mode!="production": continue
+		for token in source.inventory_buffers:
+			var good: String=Inventory.good(token)
+			var key: String=str(source.id)+":"+token
+			if seen.has(key): continue
+			if (port.transport=="heat" and Definitions.Heat.is_heat(good)) or (port.transport=="carbon" and good=="carbon"):
+				pool[token]=float(pool.get(token,0))+float(source.inventory_buffers[token])
+				seen[key]=true
 	return pool
 static func input_feedback(world,b) -> String:
 	var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
@@ -244,7 +252,7 @@ func supply(world,b) -> void:
 	b.progress=0; b.batches+=1; b.stats.industrial_batch={}
 	DebugLog.write("INFO","production_batch",{"building":b.id,"kind":b.kind,"inputs":batch.inputs,"outputs":recipe.produces},world.elapsed)
 func smelt(world,b) -> void:
-	var heat=connected(world,b,"heat","heat_source")
+	var heat=connected(world,b,"heat")
 	var carbon=connected(world,b,"carbon","carbon_feeder")
 	var vent=connected(world,b,"air","rudimentary_ventilation")
 	var mould=connected(world,b,"molten","casting_mould")
@@ -253,7 +261,7 @@ func smelt(world,b) -> void:
 	if vent==null: b.status="Connect Rudimentary Ventilation to air port"; return
 	if mould==null or connected(world,mould,"casting","cooling")==null: b.status="Connect Casting Mould and Cooling"; return
 	var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
-	if not world.recipe_unlocked(recipe.id): b.status="Research required"; return
+	if recipe.placeholder or not world.recipe_unlocked(recipe.id): b.status="Valid recipe / research required"; return
 	var blockers:=PackedStringArray()
 	# Source staff make utilities, but are not needed to use buffered outputs.
 	for module in [b,vent]:

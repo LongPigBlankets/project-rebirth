@@ -33,6 +33,7 @@ p.add_argument('--label')
 p.add_argument('--views', default='sw,ne,top,south,east')
 p.add_argument('--water', type=float)
 p.add_argument('--ortho-scale', type=float, help='Fixed square-frame metres for an iso ladder row')
+p.add_argument('--iso-direction', choices=['sw','se','ne','nw'], default='sw', help='Compass side for fixed-scale isometric views, including component close-ups')
 p.add_argument('--target', help='Fixed Blender XYZ camera target, comma-separated')
 p.add_argument('--show-ports', action='store_true')
 p.add_argument('--res', default='1400x1000')
@@ -175,7 +176,8 @@ ORTHO = {'south': Vector((0, -1, 0)), 'north': Vector((0, 1, 0)), 'east': Vector
 for view in [v for v in args.views.split(',') if v and v != 'none']:
     if view == 'iso':
         if not args.ortho_scale or args.ortho_scale <= 0: raise SystemExit('iso requires positive --ortho-scale')
-        direction = Vector((-1,-1,1)).normalized()
+        dx,dy = THREE_QUARTER[args.iso_direction]
+        direction = Vector((dx,dy,1)).normalized()
         camera.data.type = 'ORTHO'
         camera.data.ortho_scale = args.ortho_scale
         camera.location = center + direction * (radius * 4 + args.ortho_scale * 2 + 10)

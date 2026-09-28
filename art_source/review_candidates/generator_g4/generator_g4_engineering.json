@@ -1,0 +1,18 @@
+{
+  "id": "generator_g4",
+  "rating_validated": false,
+  "type": "2-pole hydrogen-cooled cylindrical-rotor turbogenerator, brushless exciter (SGen5-2000H class)",
+  "tech_level": 5,
+  "real_class_rating": "~400 MVA / 340 MW at pf .85",
+  "voltage": "20 kV 3-phase 50 Hz",
+  "rpm": 3000,
+  "coupling": "direct to steam turbine, 1:1",
+  "hydrogen_pressure_bar_g": 4,
+  "efficiency": 0.988,
+  "geometry_compressed": true,
+  "shaft_nominal_radial_clearance_m": 0.006,
+  "near_seal_bore_min_radial_clearance_m": 0.00458,
+  "housing_band_fraction": 0.5,
+  "curved_saddles": 2,
+  "review_scope": "Illustrative geometry and materials; sealed housing is not a complete internal electromagnetic model"
+}

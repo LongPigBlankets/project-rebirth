@@ -1,0 +1,101 @@
+{
+  "id": "rolling_mill",
+  "name": "Rolling Mill",
+  "ladder": "rolling_mill",
+  "grade": 1,
+  "ladder_note": "Metal forming, after Casting Mould / Cooling",
+  "footprint": [
+    6,
+    3
+  ],
+  "height_max": 5.0,
+  "budget": {
+    "near": 16000,
+    "medium": 8000,
+    "far": 4000,
+    "surfaces": 8
+  },
+  "ports": [
+    {
+      "id": "mechanical_in",
+      "offset": [
+        3,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "mechanical",
+      "height": 1.05
+    },
+    {
+      "id": "stock_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "hot_cast_steel",
+      "height": 0.8
+    },
+    {
+      "id": "product_out",
+      "offset": [
+        5,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "palletized",
+      "height": 0.8
+    },
+    {
+      "id": "liquid_in",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65
+    }
+  ],
+  "moving_groups": [
+    "InputRotor",
+    "BullGear",
+    "WestTable",
+    "EastTable",
+    "HotStock"
+  ],
+  "notes": "Surfaces sit at the 8 cap: 3 static materials (Power_Iron, Power_Blue, Power_Brick) plus five single-material moving groups. Pivots and phase relations for later animation: .asset-image/batches/modules-1/rolling_mill/design.md section 5 (InputRotor rot Z = -phase; BullGear +phase/3; tables 0 to +-18.8 deg; HotStock is the hot bar). Owner 2026-09-16: add a general liquid pipe inlet (acids and any other substances), not a water-only inlet; south edge tile [1,2] beside the tank, at the 0.65 m liquid height.",
+  "lineup": [
+    {
+      "kind": "piston_chamber",
+      "offset": [
+        2,
+        -3
+      ],
+      "turns": 3
+    },
+    {
+      "kind": "casting_mould",
+      "offset": [
+        -3,
+        0
+      ],
+      "turns": 3
+    },
+    {
+      "kind": "cooling",
+      "offset": [
+        7,
+        0
+      ],
+      "turns": 0
+    }
+  ],
+  "tech_level": 2,
+  "industry": "manufacturing",
+  "enclosable": true
+}

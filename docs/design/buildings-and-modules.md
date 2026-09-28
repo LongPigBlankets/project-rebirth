@@ -85,7 +85,7 @@ Two kinds of slot, and mixing them is the point:
 | **Column** (chassis) | G1 two slots → G2 three → G3 four |
 | **Fractionating Tray** | G1 Bubble cap → G2 Sieve tray → G3 Valve tray → G4 Structured packing |
 | **Contactor** — *media slot decides the product* | G1 Basic Scrubber → G2 Contactor → G3 Tray tower with regeneration → G4 Catalytic Reactor |
-| **Condenser** — *grade set by coolant good, not the module* | Condenser → Electric Condenser. Air → tar; water → tar + liquor; brine; refrigerant → light oils; liquid nitrogen → air separation, hydrogen |
+| **Condenser** | G1 Passive → G2 Electric → **G3 Cryogenic (terminal TL5 rung)**. Operating capability also depends on coolant, feed preparation and pressure. Warm-service bypass preserves compatible lower-temperature duties. Cryogenic condensation supports a separation chain; fractionation and specialised hydrogen liquefaction remain separate process requirements. Same G2→G3 footprint, height ceiling and docks. Owner direction 2026-09-27. |
 | **Separator** (wet, by density) | G1 Hand jig → G2 Pulsating jig → G3 Dense medium (magnetite) → G4 Froth flotation. *Also: Centrifuge* |
 | **Liquid Filter** (wet, by size) | G1 Sand/cloth → G2 Plate-and-frame press → G3 Rotary vacuum drum → G4 Membrane |
 | **Particulate Filter** (dry, gas-borne) | G1 Baffle → G2 Cyclone → G3 Bag house → G4 Electrostatic |
@@ -120,6 +120,9 @@ Two kinds of slot, and mixing them is the point:
 | **Cable** | Cable → High Voltage → Ultra High Voltage |
 | **Pipe** | **Pipe** carries steam, water, hot water, CO₂, CO and waste water only → **Reinforced Pipe** carries every other liquid or gas |
 | **Conveyor** | G1 canvas belt (1x) → G2 rubber + Motor G2 (3x) → G3 (6x) → G4 (12x). *Grade means throughput, nothing else* |
+
+**Pipe module appearance (owner clarification, 2026-09-27):** G1 brown clay outside with a continuous lead lining inside, clay socket joints and gravity drainage only. Its contents identifier is coloured woven cloth tied around the exterior, with a compact knot and tucked ends, not paint; G2 copper only, with iron flanges and supports; G3 and above machined alloys. At TL4–5, chamfer the flanges and put three black external ribs at uniform quarter-length spacing on each section between flanges. Preserve contents bands and connection positions. This supersedes the old asset-roadmap black-iron G1 look. These are **module visual grades**, separate from the Piping production-good grades in `goods-recipes-catalogue.md` / `grades.json`; recipes and Pipe versus Reinforced Pipe compatibility are unchanged. See `data/catalog/pipe_visuals.json` for the candidate appearance contract.
+
 
 *Permanent magnets appear at both ends of the generator ladder, which is historically correct: early magnetos used weak steel magnets and were terrible, dynamos beat them by self-exciting, and neodymium brought them back a century later. **Magnetless** as the final rung is the settlement that cannot get dysprosium and builds wound-rotor machines instead.*
 
@@ -347,3 +350,6 @@ Every building can be set to **production**, **research**, or split. Research mo
 - ~~Cleanroom as a building-wide condition~~ **Resolved**: it is an ordinary graded module acting as a chassis, with lithography as its attachments
 - ~~Public Heating as a district utility~~ **Resolved**: removed. Burners and Boilers run district heating recipes; housing accepts hot water, electricity or piped gas. *Owner, 2026-09-18: a future **District Heating** module may also burn gas directly, producing heating hot water or steam a little less efficiently than a Boiler on a Burner*
 - Should a module's grade be visible in the building's silhouette at far zoom, or only on inspection?
+
+
+**Coolant Tank ladder (owner direction, 2026-09-27):** G1 wooden water tower (TL1) → G2 existing metal tank (TL3; retained ID `coolant_valve`) → G3 vacuum-insulated liquid-nitrogen tank (TL4) → G4 four-container nitrogen bank plus helium Dewar (TL5). G1–G3 retain the 3×3 tile site; G4 expands to 4×4 tiles / 8×8 m by owner exception. Preserve the northwest placement anchor and north tile [1,0] dock at 0.65 m, growing 2 m east/south only if those tiles are free; the ladder reserves 6.8 m headroom. These are storage/delivery appearance grades, not free refrigeration or coolant production. New liquid goods, phase-aware return/recovery, replenishment and recipes remain a separate functional pass. Geometric upgrade compatibility does not establish fluid compatibility.

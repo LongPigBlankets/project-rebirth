@@ -1,0 +1,80 @@
+[
+  {
+    "route": "Nitrogen_supply",
+    "bend": 1,
+    "radius": 0.238,
+    "tube_radius": 0.085
+  },
+  {
+    "route": "Nitrogen_supply",
+    "bend": 2,
+    "radius": 0.238,
+    "tube_radius": 0.085
+  },
+  {
+    "route": "Nitrogen_supply",
+    "bend": 3,
+    "radius": 0.238,
+    "tube_radius": 0.085
+  },
+  {
+    "route": "Nitrogen_supply",
+    "bend": 4,
+    "radius": 0.238,
+    "tube_radius": 0.085
+  },
+  {
+    "route": "Nitrogen_return",
+    "bend": 1,
+    "radius": 0.238,
+    "tube_radius": 0.085
+  },
+  {
+    "route": "Nitrogen_return",
+    "bend": 2,
+    "radius": 0.238,
+    "tube_radius": 0.085
+  },
+  {
+    "route": "Nitrogen_return",
+    "bend": 3,
+    "radius": 0.238,
+    "tube_radius": 0.085
+  },
+  {
+    "route": "Nitrogen_return",
+    "bend": 4,
+    "radius": 0.238,
+    "tube_radius": 0.085
+  },
+  {
+    "route": "Pressure_lower",
+    "bend": 2,
+    "radius": 0.16659999617089508,
+    "tube_radius": 0.048
+  },
+  {
+    "route": "Pressure_upper",
+    "bend": 2,
+    "radius": 0.16659999617089508,
+    "tube_radius": 0.048
+  },
+  {
+    "route": "Pressure_upper",
+    "bend": 3,
+    "radius": 0.18,
+    "tube_radius": 0.048
+  },
+  {
+    "route": "Relief_line",
+    "bend": 1,
+    "radius": 0.18,
+    "tube_radius": 0.043
+  },
+  {
+    "route": "Relief_line",
+    "bend": 2,
+    "radius": 0.18,
+    "tube_radius": 0.043
+  }
+]

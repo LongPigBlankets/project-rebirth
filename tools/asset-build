@@ -89,6 +89,14 @@ def register_candidates(folder=PROJECT / "tools/candidates"):
 
 register_candidates()
 
+# Existing ungraded cooling utilities use the legacy retort factory. Keep their
+# build/preview route explicit rather than inventing a candidate grade ladder.
+for _name in ('condenser', 'coolant_valve'):
+    EXAMPLES[_name] = ('condenser_builder.py', _name, [_name+s for s in ('.glb', '.blend', '_metrics.json')])
+    INSTALLS[_name] = {_name+s: folder+'/'+_name+s for s,folder in
+        [('.glb','assets/buildings/retort'),('.blend','art_source/retort'),('_metrics.json','art_source/retort')]}
+    PREVIEW[_name] = {'kinds': [_name], 'tests': ['condenser_modules_test']}
+
 
 def project_path(relative, project=PROJECT):
     return Path(project) / relative
@@ -176,7 +184,7 @@ def main(argv=None):
         if not args.execute:
             return 0
         output.mkdir(parents=True, exist_ok=False)
-        manifest=asset_provenance.source_manifest(PROJECT,args.example,cmd[cmd.index("--kit")+1],cmd[0])
+        manifest=asset_provenance.source_manifest(PROJECT,args.example,cmd[cmd.index("--kit")+1],cmd[0],builder=cmd[cmd.index('--python')+1])
         event={"asset_id":args.example,"run_id":args.run_id or str(uuid.uuid4()),"stage":"build","actor":"tool","attempt":args.attempt,"source_sha256":manifest["source_sha256"]}
         (output / "source-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
         # Blender helper scripts do not need any OpenAI credential.

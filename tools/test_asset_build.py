@@ -103,6 +103,18 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'height 0.5 is not a gas tier'):
             asset_build.check_spec('burner_g2', broken)
 
+    def test_legacy_builder_dependency_provenance_detects_repairs(self):
+        import asset_provenance
+        builder = self.project / 'tools/blender/condenser_builder.py'
+        helper = self.project / 'tools/blender/exhaust_builder.py'
+        builder.write_text("source = 'tools/blender/exhaust_builder.py'\n")
+        helper.write_text('# original geometry\n')
+        manifest = asset_provenance.source_manifest(self.project, 'condenser', builder=builder)
+        self.assertIn('tools/blender/condenser_builder.py', manifest['sources'])
+        self.assertIn('tools/blender/exhaust_builder.py', manifest['sources'])
+        helper.write_text('# changed geometry\n')
+        self.assertIn('tools/blender/exhaust_builder.py', asset_provenance.verify_sources(manifest, self.project))
+
 
 if __name__ == '__main__':
     unittest.main()

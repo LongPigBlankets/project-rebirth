@@ -1,0 +1,14 @@
+{
+  "near": {
+    "triangles": 8064,
+    "surfaces": 11
+  },
+  "medium": {
+    "triangles": 4444,
+    "surfaces": 11
+  },
+  "far": {
+    "triangles": 3504,
+    "surfaces": 11
+  }
+}

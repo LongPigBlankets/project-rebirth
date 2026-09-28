@@ -1,0 +1,265 @@
+{
+  "asset": "coolant_valve",
+  "lod": "medium",
+  "changed_faces": 1608,
+  "assignments": [
+    {
+      "object": "Tank_foot.004",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg.004",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_foot.005",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg.005",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_foot.006",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg.006",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_foot.007",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg.007",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_tank.001",
+      "source_material": "Coolant_TankGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_seam.003",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_seam.004",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_seam.005",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_lid.001",
+      "source_material": "Coolant_TankGrey",
+      "finish": "CoatedCabinet",
+      "decision": "assigned"
+    },
+    {
+      "object": "Fill_hatch.001",
+      "source_material": "Cooling_DarkFittings",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hatch_handle.001",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sight_glass_tap.002",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sight_glass_tap.003",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tube.001",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick.006",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick.007",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick.008",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick.009",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick.010",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Level_tick.011",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gravity_feed.001",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Return_line.001",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Valve_body.001",
+      "source_material": "Cooling_DarkFittings",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Valve_spindle.001",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.016",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.017",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.018",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.019",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.020",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.021",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.022",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_rim.023",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_spoke.003",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_spoke.004",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_spoke.005",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_control_handwheel_hub.001",
+      "source_material": "Exhaust_Iron",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_dock.002",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Coolant_dock.003",
+      "source_material": "Cooling_SteelFittings",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Dock_support.001",
+      "source_material": "Cooling_GreyFrame",
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    }
+  ]
+}

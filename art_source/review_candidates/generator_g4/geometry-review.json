@@ -1,0 +1,298 @@
+{
+  "checks": [
+    {
+      "check": "near: half the curved casing is category paint",
+      "passed": true
+    },
+    {
+      "check": "near: two curved casing supports",
+      "passed": true
+    },
+    {
+      "check": "near: shaft sweep clears End_shield",
+      "passed": true
+    },
+    {
+      "check": "near: shaft sweep clears End_shield_boss",
+      "passed": true
+    },
+    {
+      "check": "near: shaft sweep clears Shaft_seal_housing",
+      "passed": true
+    },
+    {
+      "check": "near: shaft sweep clears End_shield.001",
+      "passed": true
+    },
+    {
+      "check": "near: shaft sweep clears End_shield_boss.001",
+      "passed": true
+    },
+    {
+      "check": "near: shaft sweep clears Shaft_seal_housing.001",
+      "passed": true
+    },
+    {
+      "check": "medium: half the curved casing is category paint",
+      "passed": true
+    },
+    {
+      "check": "medium: two curved casing supports",
+      "passed": true
+    },
+    {
+      "check": "medium: shaft sweep clears End_shield.002",
+      "passed": true
+    },
+    {
+      "check": "medium: shaft sweep clears End_shield_boss.002",
+      "passed": true
+    },
+    {
+      "check": "medium: shaft sweep clears Shaft_seal_housing.002",
+      "passed": true
+    },
+    {
+      "check": "medium: shaft sweep clears End_shield.003",
+      "passed": true
+    },
+    {
+      "check": "medium: shaft sweep clears End_shield_boss.003",
+      "passed": true
+    },
+    {
+      "check": "medium: shaft sweep clears Shaft_seal_housing.003",
+      "passed": true
+    },
+    {
+      "check": "far: half the curved casing is category paint",
+      "passed": true
+    },
+    {
+      "check": "far: two curved casing supports",
+      "passed": true
+    },
+    {
+      "check": "far: shaft sweep clears End_shield.004",
+      "passed": true
+    },
+    {
+      "check": "far: shaft sweep clears End_shield_boss.004",
+      "passed": true
+    },
+    {
+      "check": "far: shaft sweep clears Shaft_seal_housing.004",
+      "passed": true
+    },
+    {
+      "check": "far: shaft sweep clears End_shield.005",
+      "passed": true
+    },
+    {
+      "check": "far: shaft sweep clears End_shield_boss.005",
+      "passed": true
+    },
+    {
+      "check": "far: shaft sweep clears Shaft_seal_housing.005",
+      "passed": true
+    }
+  ],
+  "contacts": {
+    "scope": "selected route surface intersections, all authored meshes; tagged dock fittings excluded; not containment or motion certification",
+    "contacts": [
+      {
+        "route": "Cooling_water_supply",
+        "component": "Cooler_water_box",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_supply",
+        "component": "Supply_tee_south_box",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_supply",
+        "component": "Water_box_nozzle_flange",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_supply",
+        "component": "Supply_isolation_valve_body",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_supply",
+        "component": "Supply_isolation_valve_end",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_supply",
+        "component": "Supply_isolation_valve_end.001",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_supply",
+        "component": "Coolant_port_flange",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_supply",
+        "component": "Pipe_support_shoe",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_supply",
+        "component": "Pipe_support_shoe.001",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_supply",
+        "component": "Riser_bracket",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_supply",
+        "component": "Riser_bracket.001",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_return",
+        "component": "Cooler_water_box.001",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_return",
+        "component": "Water_box_nozzle_flange.002",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_return",
+        "component": "Return_tee_south_box",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_return",
+        "component": "Return_isolation_valve_body",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_return",
+        "component": "Return_isolation_valve_end",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_return",
+        "component": "Return_isolation_valve_end.001",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_return",
+        "component": "Coolant_port_flange.001",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_return",
+        "component": "Pipe_support_shoe.002",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_return",
+        "component": "Pipe_support_shoe.003",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_return",
+        "component": "Riser_bracket.002",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooling_water_return",
+        "component": "Riser_bracket.003",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Hydrogen_fill_line",
+        "component": "Gas_control_cabinet",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Hydrogen_fill_line",
+        "component": "H2_fill_line_flange",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Hydrogen_fill_line",
+        "component": "H2_fill_isolation_valve_body",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Hydrogen_fill_line",
+        "component": "H2_fill_isolation_valve_end",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Hydrogen_fill_line",
+        "component": "H2_fill_isolation_valve_end.001",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Hydrogen_fill_line",
+        "component": "H2_riser_bracket",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooler_oil_loop",
+        "component": "Seal_oil_pump.001",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooler_oil_loop",
+        "component": "Air_oil_cooler",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooler_oil_return",
+        "component": "Seal_oil_tank",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Cooler_oil_return",
+        "component": "Air_oil_cooler",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Seal_oil_feed_west",
+        "component": "Shaft_seal_housing",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Seal_oil_feed_west",
+        "component": "Seal_oil_tank",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Seal_oil_feed_west",
+        "component": "Seal_oil_inlet_boss",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Seal_oil_feed_east",
+        "component": "Shaft_seal_housing.001",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Seal_oil_feed_east",
+        "component": "Seal_oil_tank",
+        "reason": "Intended nozzle, valve or support connection"
+      },
+      {
+        "route": "Seal_oil_feed_east",
+        "component": "Seal_oil_inlet_boss.001",
+        "reason": "Intended nozzle, valve or support connection"
+      }
+    ],
+    "unexpected": []
+  },
+  "scope": "Selected pipe surface intersections and geometric shaft/bore clearance; not a full internal machine or animation certification",
+  "review_tool_sha256": "6274486f035e51c0285984c79fef0db5ae11c8c01df05c9c115b836a97db48c0"
+}

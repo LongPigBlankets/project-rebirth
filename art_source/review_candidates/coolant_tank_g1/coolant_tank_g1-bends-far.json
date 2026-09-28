@@ -1,0 +1,32 @@
+[
+  {
+    "route": "Water_supply",
+    "bend": 1,
+    "radius": 0.182,
+    "tube_radius": 0.065
+  },
+  {
+    "route": "Water_return",
+    "bend": 1,
+    "radius": 0.182,
+    "tube_radius": 0.065
+  },
+  {
+    "route": "Water_return",
+    "bend": 2,
+    "radius": 0.182,
+    "tube_radius": 0.065
+  },
+  {
+    "route": "Water_return",
+    "bend": 3,
+    "radius": 0.182,
+    "tube_radius": 0.065
+  },
+  {
+    "route": "Water_return",
+    "bend": 4,
+    "radius": 0.182,
+    "tube_radius": 0.065
+  }
+]

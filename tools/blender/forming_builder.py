@@ -33,13 +33,22 @@ def box(b,name,x0,x1,y0,y1,z0,z1,m=None,bevelled=True,tint=None):
 
 def lathe(b,name,centre,axis,profile,m=None,n=None,caps=True):
     """Surface of revolution: profile is [(radius, offset along axis)], with flat steps allowed."""
-    n=n or lod_pick(b,16,10,6); u,v=circle_frame(axis); a_=AXES[axis]; c=Vector(centre); verts=[]
+    n=n or lod_pick(b,16,10,6)
+    if SPEC['id'] in ('rolling_mill','rolling_mill_g2','rolling_mill_g3'):
+        from curved_shapes import segments
+        n=max(n,segments(max(r for r,t in profile),b.lod))
+        n=4*math.ceil(n/4)  # cardinal extrema preserve roll contact and pass heights
+    u,v=circle_frame(axis); a_=AXES[axis]; c=Vector(centre); verts=[]
     for r,t in profile:
         for i in range(n): verts.append(tuple(c+a_*t+(u*math.cos(i*math.tau/n)+v*math.sin(i*math.tau/n))*r))
     k=len(profile)
     faces=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(k-1) for i in range(n)]
     if caps: faces+=[tuple(range(n-1,-1,-1)),tuple((k-1)*n+i for i in range(n))]
-    return surface(b,name,verts,faces,m or iron,False)
+    ob=surface(b,name,verts,faces,m or iron,False)
+    if SPEC['id'] in ('rolling_mill','rolling_mill_g2','rolling_mill_g3'):
+        from curved_shapes import smooth
+        smooth(ob)
+    return ob
 
 def tooth_pattern(detail):
     # Fractions of one tooth pitch: trapezoid teeth (4 points) or a plain zigzag (2 points).
@@ -319,7 +328,7 @@ def water_service(b):
     if b.lod!='far':
         b.cyl('Tank_filler',(tx,2.62,tz),.13,.10,iron,n=lod_pick(b,12,8,6))
     if b.lod!='far':
-        b.beam('Tank_brace',(tx-.30,1.00,tz-.30),(tx+.30,1.66,tz+.30),.05,blue)
+        b.beam('Tank_brace',(tx-.30,1.00,tz+.30),(tx+.30,1.66,tz+.30),.05,blue)
         box(b,'Tank_gauge',tx+.40,tx+.46,1.80,2.50,tz-.03,tz+.03,iron,bevelled=False)
     if b.lod!='far': valve(b,'Water_valve',(tx,1.05,tz),'y',.09,stem='z',stem_length=.24,wheel_r=.20)
     # Inlet from the liquid_in port: bolted flange on the edge, isolating valve, Y-strainer, non-return
@@ -399,6 +408,11 @@ def rolling_mill(b):
     # The bar being rolled: groove A, lower pass, over both guides and onto the east tilting table.
     moving(b,'HotStock',(-.10,.88,-.25),lambda: box(b,'Hot_bar',-1.60,1.40,PASS_LOWER,PASS_LOWER+.16,-.40,-.10,ember,bevelled=False))
     check_rolling_mill(b)
+    import forming_finishes
+    forming_finishes.rolling_g1(b,a.project,a.output)
+    # Existing authored flange and shaft coupling own their bodies; add class marks only.
+    port_fitting(b,'mechanical_in',own_body=True)
+    port_fitting(b,'liquid_in',own_body=True)
 
 def check_rolling_mill(b):
     bpy.context.view_layer.update()
@@ -1145,7 +1159,7 @@ def m2_pits_crane(b):
 
 def m2_shear_bed(b):
     for z in (-.78,.78): box(b,'Shear_housing',3.55,4.05,0,1.95,z-.12,z+.12,blue)
-    box(b,'Shear_crosshead',3.55,4.05,1.75,1.95,-.90,.90,blue)
+    box(b,'Shear_crosshead',3.55,4.05,1.75,1.95,-.66,.66,blue)  # butt against uprights, no coincident painted faces
     box(b,'Shear_bottom_blade',3.72,3.88,.62,.78,-.62,.62,iron,tint=1.3)
     moving(b,'ShearBlade',(3.80,1.20,0),lambda: box(b,'Shear_top_blade',3.70,3.90,1.02,1.42,-.66,.66,iron,tint=1.3))
     box(b,'Shear_crank_case',3.60,4.00,1.95,2.25,-.40,.40,blue)
@@ -1201,6 +1215,14 @@ def rolling_mill_g2(b):
     m2_stand_and_drive(b); m2_tables(b); m2_pits_crane(b); m2_shear_bed(b); m2_pulpit_liquid(b)
     repaint(b,accent=('Stand_housing_post','Stand_housing_cap'))
     check_rolling_mill_g2(b)
+    # Real insulation for cable bundles, separate from their steel trays.
+    for ob in b.col.objects:
+        if ob.type=='MESH' and ob.name.startswith('Cable') and ob.name.split('.')[0].endswith(('_cables','_drop')):
+            ob.data.materials[0]=cable_black
+    import forming_finishes
+    forming_finishes.rolling_g2(b,a.project,a.output)
+    port_fitting(b,'fuel_in',own_body=True)
+    port_fitting(b,'liquid_in',own_body=True)
 
 def check_rolling_mill_g2(b):
     bpy.context.view_layer.update()
@@ -1276,12 +1298,14 @@ def m3_stand_drive(b):
 def m3_coiler_furnaces(b):
     """Electrically heated Steckel coiler furnaces: low drum housings on refractory saddles, a strip slot on
     each side at the pass line, heater terminals on the crown, reel drive through the north end cover."""
+    from forming_shapes import slotted_drum, drum_saddle, drum_segments
     for group,xc in REELS.items():
-        box(b,'Coiler_saddle',xc-.50,xc+.50,0,.40,-.60,.60,refractory)
-        b.cyl('Coiler_drum_housing',(xc,COIL_Y,0),COILER_R,2*COILER_HL,blue,axis='z',n=lod_pick(b,20,14,8))
-        for zc in (-COILER_HL+.04,COILER_HL-.04): b.cyl('Coiler_end_ring',(xc,COIL_Y,zc),COILER_R+.03,.08,blue,axis='z',n=lod_pick(b,20,14,8))
-        tint_object(b.cyl('Coiler_shell_band',(xc,COIL_Y,0),COILER_R+.03,.07,iron,axis='z',n=lod_pick(b,20,14,8)),1.0)
-        for s in (-1,1): tint_object(b.cyl('Coiler_end_cover',(xc,COIL_Y,s*(COILER_HL+.02)),COILER_R-.06,.04,iron,axis='z',n=lod_pick(b,16,10,8)),.75)
+        for z in (-.46,.46):drum_saddle(b,surface,'Coiler_saddle',xc,COIL_Y,z,COILER_R,.20,refractory)
+        slotted_drum(b,surface,'Coiler_drum_housing',(xc,COIL_Y,0),.46,COILER_R,2*COILER_HL,PASS_LOWER+.01,.12,1.18,blue)
+        for zc in (-COILER_HL+.04,COILER_HL-.04):annulus(b,'Coiler_end_ring',(xc,COIL_Y,zc),'z',COILER_R,COILER_R+.03,.08,blue,n=drum_segments(COILER_R+.03,b.lod))
+        slotted_drum(b,surface,'Coiler_shell_band',(xc,COIL_Y,0),COILER_R,COILER_R+.03,.07,PASS_LOWER+.01,.12,1.18,iron)
+        annulus(b,'Coiler_end_cover',(xc,COIL_Y,-COILER_HL-.02),'z',.115,COILER_R-.06,.04,iron,n=drum_segments(COILER_R,b.lod))
+        b.cyl('Coiler_end_cover',(xc,COIL_Y,COILER_HL+.02),COILER_R-.06,.04,iron,axis='z',n=drum_segments(COILER_R,b.lod))
         for side in (-1,1):
             xf=xc+side*(COILER_R-.02)
             x0,x1=(xf,xf+.10) if side>0 else (xf-.10,xf)
@@ -1372,7 +1396,7 @@ def m3_services(b):
     box(b,'HPU_tank',.95,2.10,0,.80,1.45,2.35,blue)
     for x in (1.25,1.80): ac_motor(b,'HPU_motor_pump',(x,.96,1.90),'z',.15,.34,fins=False)
     for x in (1.05,2.00): tint_object(b.cyl('HPU_accumulator',(x,1.30,2.25),.10,1.00,iron,n=lod_pick(b,10,8,6)),1.15)
-    for x,y,z,t in ((1.10,2.30,1.60,1.3),(1.35,2.10,1.72,.8)):
+    for x,y,z,t in ((1.00,2.30,1.60,1.3),(2.05,2.10,1.72,.8)):
         pipe_run(b,'HGC_rack_line',[(x,.80,z),(x,y,z),(M3X+(.05 if y>2.2 else -.05),y,z),(M3X+(.05 if y>2.2 else -.05),y,M3_HZ+.31)],.04,t)
     # Liquid: inlet, treatment skid, supply main to roll sprays, descaler and laminar; flume and sump.
     liquid_inlet(b,-3.0,.65,[(-3.0,.65,2.30),(-3.70,.65,2.30)],r=.07)
@@ -1396,10 +1420,23 @@ def m3_services(b):
 
 def rolling_mill_g3(b):
     m3_stand_drive(b); m3_coiler_furnaces(b); m3_heater_descaler(b); m3_runout_coiler(b); m3_services(b)
+    # Motor mounting feet bridge the original air gaps to their foundations/tank deck.
+    for x in (-2.35,-1.95):
+        for z in (-2.19,-1.71):box(b,'Mill_motor_mount',x-.06,x+.06,.52,.72,z-.055,z+.055,iron)
+    for xc in REELS.values():
+        for dx in (-.16,.16):box(b,'Reel_motor_mount',xc+dx-.05,xc+dx+.05,.59,.75,-1.82,-1.48,iron)
+    box(b,'Downcoiler_motor_bed',4.57,5.33,0,.15,-2.07,-1.33,refractory)
+    for x in (4.77,5.13):box(b,'Downcoiler_motor_mount',x-.05,x+.05,.15,.39,-1.96,-1.44,iron)
+    for z in (-1.35,-1.15):box(b,'HP_pump_motor_mount',-3.86,-3.58,.14,.32,z-.035,z+.035,iron)
+    for x in (1.25,1.80):
+        for dx in (-.10,.10):box(b,'HPU_motor_mount',x+dx-.025,x+dx+.025,.80,.90,1.78,2.02,iron)
     repaint(b,accent=('Stand_housing_post','Coiler_end_ring'),
             cabinets=('Control_house','Induction_inverter','Induction_coil_box','Descaler_hood','HPU_tank'),
             bright=('Backup_chock','Work_chock','Backup_roll','Work_roll'),swap={brick:refractory})
     check_rolling_mill_g3(b)
+    import forming_finishes
+    forming_finishes.rolling_g3(b,a.project,a.output)
+    port_fitting(b,'liquid_in',own_body=True)
 
 def check_rolling_mill_g3(b):
     bpy.context.view_layer.update()

@@ -90,6 +90,7 @@ func validate(goods: Dictionary) -> Array[String]:
 		if not is_finite(entry.qty) or entry.qty < 0: errors.append("%s: invalid quantity" % id)
 	for entry in capital:
 		if entry != null and entry.runs_per_unit <= 0: errors.append("%s: capital must last at least one run" % id)
+	errors.append_array(preload("res://scripts/heat_contract.gd").recipe_errors(consumes))
 	if requires.is_empty(): errors.append("%s: no capability requirements (runs anywhere?)" % id)
 	for entry in requires:
 		if entry == null or entry.capability == &"": errors.append("%s: missing capability" % id)

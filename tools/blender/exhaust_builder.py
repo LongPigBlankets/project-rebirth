@@ -80,7 +80,8 @@ def tower(b):
         if b.lod=='far': omitted+=['Damper_handwheel','Pressure_gauge','Gauge_face','Gauge_takeoff','Door_hinge','Door_handle','Ladder_rung','Ladder_bracket','Drain_valve_body','Coupling']
         for ob in list(b.col.objects):
             if any(ob.name.startswith(prefix) for prefix in omitted): bpy.data.objects.remove(ob,do_unlink=True)
-def export_asset(name,fn,markers):
+def export_asset(name,fn,markers,budget=None):
+    budget=budget or {'near':16000,'medium':8000,'far':4000}
     report={}; runtime=[]; cols=[]
     for lod in ['near','medium','far']:
         random.seed(925); b=Build(lod); cols.append(b.col); fn(b)
@@ -90,7 +91,7 @@ def export_asset(name,fn,markers):
         bpy.context.view_layer.objects.active=copies[0]; bpy.ops.object.join()
         ob=bpy.context.object; ob.name='Steel_'+lod; bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
         ob.data.calc_loop_triangles(); report[lod]={'triangles':len(ob.data.loop_triangles),'surfaces':len(ob.data.materials)}
-        assert report[lod]['triangles']<{'near':16000,'medium':8000,'far':4000}[lod],report
+        assert report[lod]['triangles']<budget[lod],report
         runtime.append(ob)
     for name0,point in markers.items():
         ob=bpy.data.objects.new(name0,None); scene.collection.objects.link(ob); ob.location=xyz(point); runtime.append(ob)

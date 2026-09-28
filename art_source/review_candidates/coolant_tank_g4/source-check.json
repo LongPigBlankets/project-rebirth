@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+  "editable_objects": {
+    "near": 391,
+    "medium": 273,
+    "far": 269
+  },
+  "packed_images": 36
+}

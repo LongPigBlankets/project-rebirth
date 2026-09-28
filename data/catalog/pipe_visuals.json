@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "id": "pipe_g2",
+  "status": "visual candidate; no gameplay placement or chemical-service approval",
+  "grade": 2,
+  "units": "metres; Godot X east, Y up, Z south",
+  "tile_m": 2,
+  "outer_radius_m": 0.09,
+  "bore_radius_m": 0.074,
+  "bend_radius_m": 0.4,
+  "base_centerline_m": 0.65,
+  "elevated_centerlines_m": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "extension_step_m": 0.5,
+  "max_centerline_m": 5,
+  "height_meaning": "Pipe centreline above local ground; saddle and pillar fit below it. Flanges and clamps extend above the centreline.",
+  "band_width_m": 0.27,
+  "band_repeat_m": 1.0,
+  "gas_band_width_m": 0.09,
+  "gas_band_gap_m": 0.09,
+  "port_area": {
+    "column_pitch_m": 0.6,
+    "row_heights_m": [
+      0.65,
+      1.25
+    ],
+    "stub_radius_m": 0.09
+  },
+  "contents_note": "Gameplay identification colours, not literal fluid appearance or an industrial safety standard. Every catalogued gas/liquid has an indicator; G1 material service compatibility is separate.",
+  "indicators": {
+    "water": {
+      "name": "Water",
+      "phase": "liquid",
+      "color": "58B9DC",
+      "pattern": "single"
+    },
+    "hot_water": {
+      "name": "Hot Water",
+      "phase": "liquid",
+      "color": "F09A59",
+      "pattern": "single"
+    },
+    "steam": {
+      "name": "Steam",
+      "phase": "gas",
+      "color": "E8EBED",
+      "pattern": "paired"
+    },
+    "tar": {
+      "name": "Tar",
+      "phase": "liquid",
+      "color": "716879",
+      "pattern": "single"
+    },
+    "coal_gas": {
+      "name": "Coal Gas",
+      "phase": "gas",
+      "color": "53B8A7",
+      "pattern": "paired"
+    },
+    "ammonia_liquor": {
+      "name": "Ammonia Liquor",
+      "phase": "liquid",
+      "color": "C88B42",
+      "pattern": "single"
+    },
+    "black_water": {
+      "name": "Black Water",
+      "phase": "liquid",
+      "color": "8E8864",
+      "pattern": "single"
+    },
+    "light_oil": {
+      "name": "Light Oil",
+      "phase": "liquid",
+      "color": "6EE969",
+      "pattern": "single"
+    },
+    "acid": {
+      "name": "Acid",
+      "phase": "liquid",
+      "color": "B83D66",
+      "pattern": "single"
+    },
+    "chlorine": {
+      "name": "Chlorine",
+      "phase": "gas",
+      "color": "C2D56D",
+      "pattern": "paired"
+    },
+    "fluorine": {
+      "name": "Fluorine",
+      "phase": "gas",
+      "color": "CFD962",
+      "pattern": "paired"
+    },
+    "oxygen": {
+      "name": "Oxygen",
+      "phase": "gas",
+      "color": "8FD4EC",
+      "pattern": "paired"
+    },
+    "nitrogen": {
+      "name": "Nitrogen",
+      "phase": "gas",
+      "color": "A4ACD5",
+      "pattern": "paired"
+    },
+    "air_gas": {
+      "name": "Air Gas",
+      "phase": "gas",
+      "color": "C8715A",
+      "pattern": "paired"
+    },
+    "solvent": {
+      "name": "Solvent",
+      "phase": "liquid",
+      "color": "4854D9",
+      "pattern": "single"
+    },
+    "amine": {
+      "name": "Amine",
+      "phase": "liquid",
+      "color": "ABE985",
+      "pattern": "single"
+    },
+    "fuel_gas": {
+      "name": "Fuel Gas",
+      "phase": "gas",
+      "color": "D6AE55",
+      "pattern": "paired"
+    },
+    "methane": {
+      "name": "Methane",
+      "phase": "gas",
+      "color": "42C3C8",
+      "pattern": "paired"
+    },
+    "ethane": {
+      "name": "Ethane",
+      "phase": "gas",
+      "color": "D9C17C",
+      "pattern": "paired"
+    },
+    "olefins": {
+      "name": "Olefins",
+      "phase": "gas",
+      "color": "A369E9",
+      "pattern": "paired"
+    },
+    "acetylene": {
+      "name": "Acetylene",
+      "phase": "gas",
+      "color": "3DB851",
+      "pattern": "paired"
+    },
+    "hydrogen": {
+      "name": "Hydrogen",
+      "phase": "gas",
+      "color": "EB8DB8",
+      "pattern": "paired"
+    },
+    "carbon_monoxide": {
+      "name": "Carbon Monoxide",
+      "phase": "gas",
+      "color": "6294D9",
+      "pattern": "paired"
+    },
+    "carbon_dioxide": {
+      "name": "Carbon Dioxide",
+      "phase": "gas",
+      "color": "AFB5B5",
+      "pattern": "paired"
+    },
+    "ammonia": {
+      "name": "Ammonia",
+      "phase": "gas",
+      "color": "B769B8",
+      "pattern": "paired"
+    },
+    "phosgene": {
+      "name": "Phosgene",
+      "phase": "gas",
+      "color": "5AC8A8",
+      "pattern": "paired"
+    },
+    "formaldehyde": {
+      "name": "Formaldehyde",
+      "phase": "liquid",
+      "color": "D98448",
+      "pattern": "single"
+    },
+    "naphtha": {
+      "name": "Naphtha",
+      "phase": "liquid",
+      "color": "9185E9",
+      "pattern": "single"
+    },
+    "kerosene": {
+      "name": "Kerosene",
+      "phase": "liquid",
+      "color": "64B853",
+      "pattern": "single"
+    },
+    "diesel": {
+      "name": "Diesel",
+      "phase": "liquid",
+      "color": "C84280",
+      "pattern": "single"
+    },
+    "motor_spirit": {
+      "name": "Motor Spirit",
+      "phase": "liquid",
+      "color": "7CC2D9",
+      "pattern": "single"
+    },
+    "heavy_oil_fraction": {
+      "name": "Heavy Oil Fraction",
+      "phase": "liquid",
+      "color": "E9E369",
+      "pattern": "single"
+    },
+    "vacuum_residue": {
+      "name": "Vacuum Residue",
+      "phase": "liquid",
+      "color": "8E3DB8",
+      "pattern": "single"
+    },
+    "methanol": {
+      "name": "Methanol",
+      "phase": "liquid",
+      "color": "72C892",
+      "pattern": "single"
+    },
+    "ethanol": {
+      "name": "Ethanol",
+      "phase": "liquid",
+      "color": "D96B62",
+      "pattern": "single"
+    },
+    "lubricant": {
+      "name": "Lubricant",
+      "phase": "liquid",
+      "color": "4D6EE9",
+      "pattern": "single"
+    },
+    "sour_water": {
+      "name": "Sour Water",
+      "phase": "liquid",
+      "color": "90B869",
+      "pattern": "single"
+    },
+    "aromatics": {
+      "name": "Aromatics",
+      "phase": "liquid",
+      "color": "C85AB2",
+      "pattern": "single"
+    },
+    "crude_oil": {
+      "name": "Crude Oil",
+      "phase": "liquid",
+      "color": "A78957",
+      "pattern": "single"
+    },
+    "oil_waste": {
+      "name": "Oil Waste",
+      "phase": "liquid",
+      "color": "E9C385",
+      "pattern": "single"
+    },
+    "semiconductor_gases": {
+      "name": "Semiconductor Gases",
+      "phase": "gas",
+      "color": "7453B8",
+      "pattern": "paired"
+    },
+    "ultrapure_water": {
+      "name": "Ultrapure Water",
+      "phase": "liquid",
+      "color": "42C847",
+      "pattern": "single"
+    },
+    "milk": {
+      "name": "Milk",
+      "phase": "liquid",
+      "color": "D97C93",
+      "pattern": "single"
+    },
+    "vinegar": {
+      "name": "Vinegar",
+      "phase": "liquid",
+      "color": "69AFE9",
+      "pattern": "single"
+    },
+    "vegetable_oil": {
+      "name": "Vegetable Oil",
+      "phase": "liquid",
+      "color": "A4B83D",
+      "pattern": "single"
+    },
+    "carbonated_beverage": {
+      "name": "Carbonated Beverage",
+      "phase": "liquid",
+      "color": "BD72C8",
+      "pattern": "single"
+    },
+    "beer": {
+      "name": "Beer",
+      "phase": "liquid",
+      "color": "62D9A6",
+      "pattern": "single"
+    },
+    "wine": {
+      "name": "Wine",
+      "phase": "liquid",
+      "color": "E97A4D",
+      "pattern": "single"
+    }
+  },
+  "scenarios": [
+    "straight",
+    "corner",
+    "tee",
+    "cross",
+    "branching_network",
+    "isolated_crossing",
+    "upward_feed",
+    "pillars_1m",
+    "pillars_2m",
+    "pillars_3m",
+    "pillars_4m",
+    "pillars_5m",
+    "connector_bank",
+    "contents_legend"
+  ],
+  "band_border_m": 0,
+  "clear_span": {
+    "clear_width_m": 5,
+    "minimum_clear_height_m": 4.5,
+    "pipe_centerline_m": 5,
+    "overall_width_m": 6,
+    "support_centres_x_m": [
+      -2.75,
+      2.75
+    ],
+    "note": "End foundations outside the 5 m opening; overhead truss has no intermediate pillars. Vehicle envelope must fit the actual 4.5 m headroom."
+  },
+  "joint_styles": {
+    "tl1_2": "Uneven external weld beads at flange necks; rough forged collars and chunky bolts. Mating faces remain bolted and aligned.",
+    "tl3": "Regular narrow weld, machined neck and gasket land.",
+    "tl4_5": "Precision weld-neck coupling, satin finish, fine regular fasteners and concentric machined lands.",
+    "TL4-5": "Chamfered satin precision flanges; three black ribs at quarter arc-lengths per section; fine fasteners."
+  },
+  "display_modes": [
+    "surface",
+    "elevated",
+    "underground"
+  ],
+  "underground": {
+    "style": "Simplified grey emissive tubes; opaque non-emissive contents bands; grey halo is interrupted at every band.",
+    "radial_segments": 12,
+    "default_depth_m": 1,
+    "gameplay_status": "Visual route representation only; buried placement and excavation rules pending hydraulic integration."
+  },
+  "material_ladder": {
+    "authority": "Owner clarification 2026-09-27; visual module grades, not production-good grades",
+    "G1": {
+      "materials": [
+        "brown clay exterior",
+        "lead inner lining"
+      ],
+      "service": "gravity drainage, no pressure",
+      "joints": [
+        "clay sockets over continuous lead lining"
+      ],
+      "contents_indicator": "Gathered woven ring with a compact tucked knot and integral triangular point on top, directed along flow; no painted bands or long dangling strips",
+      "clay_inner_radius_m": 0.079,
+      "lead_bore_radius_m": 0.074
+    },
+    "G2": {
+      "materials": [
+        "copper pipe bodies",
+        "iron flanges and supports"
+      ],
+      "joints": [
+        "rough iron welds and flanges",
+        "brazed copper sockets"
+      ]
+    },
+    "G3": {
+      "materials": [
+        "machined alloys"
+      ],
+      "joints": [
+        "machined necks and regular welds"
+      ]
+    },
+    "G4+": {
+      "materials": [
+        "precision alloys"
+      ],
+      "joints": [
+        "chamfered flanges",
+        "three evenly spaced external black ribs per section"
+      ]
+    },
+    "catalogue_note": "Piping goods retain G2 steel/thermoplastic, G3 copper, G4 high-temperature alloy. Do not rewrite recipe grades from this visual ladder."
+  },
+  "flow_indicators": {
+    "shape": "ring with triangular point spanning the full upper semicircle; triangle base begins at the two exact side edges",
+    "direction": "authored route start to end; tee west arm is inlet; outgoing arms point away",
+    "integration": "review-assigned flow only; live zero-flow/reversal binding remains pending hydraulic integration",
+    "tip_length_m": 0.18,
+    "arrow_span_degrees": 180,
+    "outline": "none; colour ring and triangular point form one continuous marking"
+  }
+}

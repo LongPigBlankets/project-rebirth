@@ -1,0 +1,286 @@
+{
+  "scope": "selected route surface intersections, all authored meshes; tagged dock fittings excluded; not containment or motion certification",
+  "contacts": [
+    {
+      "route": "Coolant_container_1_feed",
+      "component": "Coolant_container_1",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_1_feed",
+      "component": "Coolant_container_1_valve_body",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_1_feed",
+      "component": "Coolant_container_1_valve_stem",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_1_feed",
+      "component": "Shield_header_-1",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_1_relief",
+      "component": "Coolant_container_1",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_1_relief",
+      "component": "Coolant_container_1_relief_valve",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_2_feed",
+      "component": "Coolant_container_2",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_2_feed",
+      "component": "Coolant_container_2_valve_body",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_2_feed",
+      "component": "Coolant_container_2_valve_stem",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_2_feed",
+      "component": "Shield_header_1",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_2_relief",
+      "component": "Coolant_container_2",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_2_relief",
+      "component": "Coolant_container_2_relief_valve",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_3_feed",
+      "component": "Coolant_container_3",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_3_feed",
+      "component": "Coolant_container_3_valve_body",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_3_feed",
+      "component": "Coolant_container_3_valve_stem",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_3_feed",
+      "component": "Shield_header_-1",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_3_relief",
+      "component": "Coolant_container_3",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_3_relief",
+      "component": "Coolant_container_3_relief_valve",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_4_feed",
+      "component": "Coolant_container_4",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_4_feed",
+      "component": "Coolant_container_4_valve_body",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_4_feed",
+      "component": "Coolant_container_4_valve_stem",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_4_feed",
+      "component": "Shield_header_1",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_4_relief",
+      "component": "Coolant_container_4",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Coolant_container_4_relief",
+      "component": "Coolant_container_4_relief_valve",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_header_-1",
+      "component": "Coolant_container_1_feed",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_header_-1",
+      "component": "Coolant_container_3_feed",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_header_-1",
+      "component": "Shield_header_-1_clamp",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_header_-1",
+      "component": "Shield_header_-1_clamp.001",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_header_-1",
+      "component": "Shield_cross",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_header_1",
+      "component": "Coolant_container_2_feed",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_header_1",
+      "component": "Coolant_container_4_feed",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_header_1",
+      "component": "Shield_header_1_clamp",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_header_1",
+      "component": "Shield_header_1_clamp.001",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_header_1",
+      "component": "Shield_cross",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_header_1",
+      "component": "Shield_branch",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_cross",
+      "component": "Shield_header_-1",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_cross",
+      "component": "Shield_header_1",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_branch",
+      "component": "Helium_dewar",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_branch",
+      "component": "Shield_header_1",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_supply",
+      "component": "Helium_dewar",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_supply",
+      "component": "Supply_valve_body",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_supply",
+      "component": "Supply_valve_stem",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_supply",
+      "component": "Supply_flange",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_return",
+      "component": "Helium_dewar",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_return",
+      "component": "Return_valve_body",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_return",
+      "component": "Return_valve_stem",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_return",
+      "component": "Return_flange",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_vent",
+      "component": "Helium_dewar",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_vent",
+      "component": "Shield_vent_clamp",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Shield_vent",
+      "component": "Shield_vent_clamp.001",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_recovery",
+      "component": "Vacuum_service_head",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_recovery",
+      "component": "Recovery_clamp",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_recovery",
+      "component": "Recovery_clamp.001",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_recovery",
+      "component": "Recovery_block",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_relief",
+      "component": "Vacuum_service_head",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    },
+    {
+      "route": "Helium_relief",
+      "component": "Helium_relief_valve",
+      "reason": "Designed nozzle, branch, inline valve or structural support"
+    }
+  ],
+  "unexpected": []
+}

@@ -1,0 +1,9 @@
+{
+  "limit": 10,
+  "actual": {
+    "near": 9,
+    "medium": 9,
+    "far": 9
+  },
+  "passed": true
+}

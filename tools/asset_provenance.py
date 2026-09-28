@@ -21,7 +21,7 @@ def value_hash(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
 
-def source_manifest(project, asset_id, kit=None, executable=None):
+def source_manifest(project, asset_id, kit=None, executable=None, builder=None):
     project=Path(project)
     sources={}; external_sources={}
     def add(path):
@@ -59,6 +59,27 @@ def source_manifest(project, asset_id, kit=None, executable=None):
                             for name in names:
                                 child=dependency.parent/(name.replace('.', '/')+'.py')
                                 if child.is_file(): pending.append(child)
+    # Legacy routes have no candidate JSON; their builder closure is still part
+    # of the artifact's provenance, including literal exec/read_text dependencies.
+    if builder and family is None:
+        pending=[Path(builder)]; seen=set()
+        while pending:
+            dependency=pending.pop()
+            if dependency in seen: continue
+            seen.add(dependency)
+            if not dependency.is_file(): raise ValueError('Missing builder dependency: '+str(dependency))
+            add(dependency)
+            for node in ast.walk(ast.parse(dependency.read_text())):
+                if isinstance(node,ast.Constant) and isinstance(node.value,str) and node.value.endswith('.py'):
+                    for base in (project/'tools/blender',project/'tools',project):
+                        child=base/node.value
+                        if child.is_file(): pending.append(child); break
+                if isinstance(node,(ast.Import,ast.ImportFrom)):
+                    names=[n.name for n in node.names] if isinstance(node,ast.Import) else [node.module or '']
+                    for name in names:
+                        child=dependency.parent/(name.replace('.', '/')+'.py')
+                        if child.is_file(): pending.append(child)
+        add(project/'data/catalog/buildings.json')
     for path in sorted((project/'docs/asset-workflow/batches/modules-2/briefs').glob('*.json')):
         for row in json.loads(path.read_text()).get('modules',[]):
             if row['id']==asset_id: brief={'file':path.relative_to(project).as_posix(),'file_sha256':digest(path),'scoped_sha256':value_hash(row)}

@@ -1,0 +1,104 @@
+[
+  {
+    "route": "Shield_cross",
+    "bend": 1,
+    "radius": 0.182,
+    "tube_radius": 0.065
+  },
+  {
+    "route": "Shield_cross",
+    "bend": 2,
+    "radius": 0.182,
+    "tube_radius": 0.065
+  },
+  {
+    "route": "Shield_branch",
+    "bend": 1,
+    "radius": 0.18,
+    "tube_radius": 0.055
+  },
+  {
+    "route": "Helium_supply",
+    "bend": 1,
+    "radius": 0.26599999999999996,
+    "tube_radius": 0.095
+  },
+  {
+    "route": "Helium_supply",
+    "bend": 2,
+    "radius": 0.26599999999999996,
+    "tube_radius": 0.095
+  },
+  {
+    "route": "Helium_supply",
+    "bend": 3,
+    "radius": 0.26599999999999996,
+    "tube_radius": 0.095
+  },
+  {
+    "route": "Helium_supply",
+    "bend": 4,
+    "radius": 0.26599999999999996,
+    "tube_radius": 0.095
+  },
+  {
+    "route": "Helium_return",
+    "bend": 1,
+    "radius": 0.2547999830660158,
+    "tube_radius": 0.095
+  },
+  {
+    "route": "Helium_return",
+    "bend": 2,
+    "radius": 0.26599999999999996,
+    "tube_radius": 0.095
+  },
+  {
+    "route": "Helium_return",
+    "bend": 3,
+    "radius": 0.26599999999999996,
+    "tube_radius": 0.095
+  },
+  {
+    "route": "Helium_return",
+    "bend": 4,
+    "radius": 0.22050001502471378,
+    "tube_radius": 0.095
+  },
+  {
+    "route": "Shield_vent",
+    "bend": 1,
+    "radius": 0.18,
+    "tube_radius": 0.035
+  },
+  {
+    "route": "Shield_vent",
+    "bend": 2,
+    "radius": 0.18,
+    "tube_radius": 0.035
+  },
+  {
+    "route": "Helium_recovery",
+    "bend": 1,
+    "radius": 0.18,
+    "tube_radius": 0.06
+  },
+  {
+    "route": "Helium_recovery",
+    "bend": 2,
+    "radius": 0.18,
+    "tube_radius": 0.06
+  },
+  {
+    "route": "Helium_recovery",
+    "bend": 3,
+    "radius": 0.10779989128033536,
+    "tube_radius": 0.06
+  },
+  {
+    "route": "Helium_relief",
+    "bend": 1,
+    "radius": 0.18,
+    "tube_radius": 0.04
+  }
+]
