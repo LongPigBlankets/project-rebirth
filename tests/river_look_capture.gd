@@ -14,6 +14,8 @@ extends SceneTree
 ##   RIVER_LOOK_CLIP    number of 24 fps motion frames to write per view (default 0)
 ##   RIVER_LOOK_PARAMS  "name=value;..." shader overrides, values in Godot var syntax
 ##   RIVER_LOOK_FIELD   "sediment=0.8;..." fills water field arrays (sediment, pollutant, wet_memory)
+##   RIVER_LOOK_PLACE   "kind@x,y[,turns];..." places finished buildings first (bridges of
+##                      different spans, a building on a slope); invalid placements fail
 const WaterLook=preload("res://scripts/water_look.gd")
 const VIEWS:={
 	"boulders":{"z":69.0,"distance":23.0,"yaw":0.5,"tilt":0.7},
@@ -40,6 +42,11 @@ const VIEWS:={
 	"west-bridge":{"target":Vector3(-82,0,110),"distance":34.0,"yaw":1.15,"tilt":0.5},
 	"west-bridge-low":{"target":Vector3(-82,0,108),"distance":30.0,"yaw":0.2,"tilt":0.32},
 	"west-cove":{"target":Vector3(-72,0,133),"distance":22.0,"yaw":1.25,"tilt":0.62},
+	# Floodplain crossings of 6, 8 and 10 m with RIVER_LOOK_PLACE
+	# "bridge@28,20;bridge@25,33;bridge@21,41", and the slope where a kiln at (-19,56)
+	# levels its site.
+	"spans":{"target":Vector3(56,0,62),"distance":62.0,"yaw":0.9,"tilt":0.78},
+	"flatten":{"target":Vector3(-35,0,115),"distance":16.0,"yaw":0.0,"tilt":0.2},
 }
 var app
 func _init() -> void: run.call_deferred()
@@ -63,8 +70,20 @@ func run() -> void:
 	app.speed=0
 	app.ui.hide()
 	app.simulation._world.elapsed=float(env("RIVER_LOOK_HOUR","10"))*3600.0
+	var placing_failed:=0
+	for entry in env("RIVER_LOOK_PLACE","").split(";",false):
+		var parts:=entry.split("@")
+		var at:=parts[1].split(",")
+		var tile:=Vector2i(int(at[0]),int(at[1]))
+		var turns:=int(at[2]) if at.size()>2 else 0
+		var error:String=app.simulation._world.placement_error(parts[0],tile,turns,-1,true)
+		if not error.is_empty() or app.simulation._world.place_building(parts[0],tile,turns,true)==null:
+			print("RIVER_LOOK_PLACE failed ",entry," ",error)
+			placing_failed+=1
 	app.simulation.publish()
 	app._sync_snapshot()
+	# The game redraws buildings (and the ground they levelled) after placing them.
+	if not env("RIVER_LOOK_PLACE","").is_empty(): app.view.refresh_buildings()
 	app.view.update_lighting(1)
 	for key in app.shadow_settings.values: app.shadow_settings.values[key]=true
 	app.shadow_settings.water_quality=env("RIVER_LOOK_QUALITY","high")
@@ -146,5 +165,6 @@ func run() -> void:
 	var errors:=0
 	for entry in DebugLog.recent:
 		if entry.begins_with("ERROR"): errors+=1; print(entry)
+	errors+=placing_failed
 	print("RIVER_LOOK_DONE errors=",errors)
 	quit(errors)

@@ -20,9 +20,9 @@ static func build(terrain, bridge: Dictionary) -> MeshInstance3D:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	# Deck slab, walking surface at deck height.
 	_box(st, Vector3((x0 + x1) * 0.5, deck - DECK_THICKNESS * 0.5, mid_z), Vector3(length, DECK_THICKNESS, width - 0.1))
-	# Parapets with a slightly wider coping.
+	# Parapets, their outer faces 3 cm proud of the slab edge, with a wider coping.
 	for side: float in [-1.0, 1.0]:
-		var z := mid_z + side * (width * 0.5 - 0.2)
+		var z := mid_z + side * (width * 0.5 - 0.11)
 		_box(st, Vector3((x0 + x1) * 0.5, deck + 0.5, z), Vector3(length, 1.0, 0.28))
 		_box(st, Vector3((x0 + x1) * 0.5, deck + 1.04, z), Vector3(length + 0.1, 0.1, 0.4))
 		# Longitudinal beams under the slab.
