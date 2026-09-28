@@ -74,9 +74,9 @@ shortest. They are data for a future water simulation; nothing builds dams yet.
   dropping away. Bedding shows as wavy layers of lighter and darker stone on the
   steep faces. The walls still reach the rim before a dry tile's centre, so every
   dry tile keeps its walking height.
-- The bed: pools of differing depth (0.8 to 1.7 m) along a wandering deepest line, a
-  plunge pool about a metre deeper below each rapid, and a shallower tail before
-  the next one. Down each rapid a smooth, deeper tongue runs between shallow rock,
+- The bed: pools of differing depth along a wandering deepest line, a plunge pool
+  about a metre deeper below each rapid, and a shallower tail before the next one.
+  Over most of its bed the river runs 0.25 to 1.8 m deep. Down each rapid a smooth, deeper tongue runs between shallow rock,
   crossed by ribs of harder rock. Whitewater follows the shallow rock and thins over
   the tongue.
 - Fallen boulders line the foot of both walls, thickest at the rapids, some breaking

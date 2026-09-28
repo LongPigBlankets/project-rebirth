@@ -18,7 +18,7 @@ point bar, and east of it a backswamp. Course and shapes are pure functions in
   onto from the west. The terrain draws a steep earth face from the terrace top to
   the water, paler and layered above the splash zone.
 - **Point bar.** The bed is deepest under the cut bank (over 1.2 m) and rises to a
-  gravel bar a few centimetres under the surface on the inside of the bend.
+  shallow gravel bar on the inside of the bend.
 
 ## The backswamp
 
