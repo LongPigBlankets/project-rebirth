@@ -30,7 +30,12 @@ func footprint() -> Vector2i:
 	var type := DataSchema.normalize("building_type", Definitions.BUILDING_TYPES.get(kind))
 	var size := DataSchema.vector2i_value(type.footprint, Vector2i.ONE)
 	if kind=="furnace" and furnace_layout==1: size=Vector2i(3,3)
+	if kind=="bridge": size=Vector2i(bridge_span()+2,2)
 	return Vector2i(size.y, size.x) if quarter_turns % 2 != 0 else size
+
+## Water tiles a bridge spans (stats.span, 1-5); saves from before flexible spans had 4.
+func bridge_span() -> int:
+	return clampi(int(stats.get("span",4)),1,5)
 
 func world_position() -> Vector3:
 	var center: Vector2 = Vector2(tile) + Vector2(footprint()) * 0.5

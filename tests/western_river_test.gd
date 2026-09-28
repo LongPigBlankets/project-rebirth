@@ -62,7 +62,19 @@ func _init() -> void:
 	bridge.quarter_turns=0
 	var span60:=RiverCourse.west_span(60)
 	bridge.tile=Vector2i(span60.x-1,60)
-	expect(not Bridges.placement_error(w,bridge).is_empty(),"No bridge across the western gorge")
+	bridge.stats.span=Bridges.span_at(w,bridge.tile,0)
+	expect(bridge.stats.span>0 and Bridges.placement_error(w,bridge).contains("floodplain"),"Wooden bridges stay off the western gorge")
+	# The concrete bridge: a fixed landmark joining the west strip to the east upland.
+	expect(w.fixed_bridges.size()==1,"The western gorge has its concrete bridge")
+	var concrete:Dictionary=w.fixed_bridges[0]
+	var over_water:=0
+	for y in range(concrete.rect.position.y,concrete.rect.end.y):
+		for x in range(concrete.rect.position.x,concrete.rect.end.x):
+			var tile:=Vector2i(x,y)
+			if w.water_tiles.has(tile): over_water+=1
+			expect(w.walkable(tile) and is_equal_approx(w.walking_surface_height(Definitions.tile_center(tile)),concrete.deck),"The concrete deck is walkable at its height: %s" % tile)
+	expect(over_water>=12,"The concrete bridge spans the gorge: %d water tiles" % over_water)
+	expect(not w.placement_error("storage",concrete.rect.position+Vector2i(2,0),0,-1,true).is_empty(),"Nothing is built on the concrete bridge")
 	var gorge_wheel=_wheel_site(w,50,70,1.5,99.0)
 	var beach_wheel=_wheel_site(w,70,98,0.0,0.5)
 	expect(gorge_wheel!=null and Power.shore_error(w,gorge_wheel).contains("too high"),"Wheels cannot turn from a high gorge bank")
@@ -81,9 +93,24 @@ func _init() -> void:
 			queue.append(next)
 	var unreached:=0
 	for y in range(50,100):
-		for x in range(RiverCourse.west_span(y).y+1,0):
+		for x in range(-50,0):
 			if w.walkable(Vector2i(x,y)) and not seen.has(Vector2i(x,y)): unreached+=1
-	expect(unreached==0,"Every walkable annex tile east of the river is reachable: %d are not" % unreached)
+	expect(unreached==0,"Every walkable annex tile, the west strip too, is reachable: %d are not" % unreached)
+	# Coves: a path down the bank to a small bay, a landing to drink from, a fishing spot.
+	for row in RiverCourse.WEST_COVE_ROWS:
+		var bay:=RiverCourse.west_cove_bay(row)
+		expect(w.water_tiles.has(bay) and flowing.has(bay) or Power.flowing_cells(w).has(bay),"Cove bay joins the river on row %d" % row)
+		var landing:=bay+Vector2i(1,0)
+		expect(seen.has(landing),"Cove landing is reachable from the camp on row %d" % row)
+		expect(Elevation.level(w.terrain_heights,landing)-w.water_level(bay)<=0.75 and landing in w.river_banks,"Settlers can drink at the cove on row %d" % row)
+		var fishing:=false
+		for r in w.resources:
+			if r.cell==RiverCourse.west_cove_fishing(row) and r.good=="fish" and r.get("site_type","")=="river": fishing=true
+		expect(fishing,"Cove on row %d has a river fishing spot" % row)
+		var path:=RiverCourse.west_cove_path(row)
+		for x in range(path.position.x+1,path.end.x-1):
+			var step:=Elevation.level(w.terrain_heights,Vector2i(x+1,row))-Elevation.level(w.terrain_heights,Vector2i(x,row))
+			expect(step>=0.0 and step<=0.5,"Cove path on row %d climbs in walkable steps" % row)
 	expect(seen.has(w.Frontier.RUIN+Vector2i(0,2)),"The ruin stays reachable")
 	for k in range(3): expect(seen.has(Vector2i(-24+k*2,51)),"Refugees arrive on reachable ground")
 	# Terrain and water field agree with the simulation.
@@ -108,6 +135,8 @@ func _init() -> void:
 		if RiverCourse.west_rapid(y*2.0+1.0)>0.9 and field.turbulence[index]>=0.5: rapid_cells+=1
 	expect(rapid_cells>=6,"Rapids churn into whitewater: %d rows" % rapid_cells)
 	expect(terrain.west_boulders.size()>=40,"Boulders strew the rapids")
+	var model_node:MeshInstance3D=terrain.get_node_or_null("ConcreteBridge")
+	expect(model_node!=null and model_node.mesh!=null and model_node.mesh.get_faces().size()>100,"The concrete bridge is drawn")
 	var sites:=RiverCourse.west_dam_sites()
 	expect(not sites.is_empty(),"Dam sites are recorded for a water simulation")
 	for site in sites: expect(site.y<=14.0 and site.z>=1.8,"Dam site is a narrow, deep gorge: %s" % site)
@@ -119,6 +148,8 @@ func _init() -> void:
 ## edge, where the bank stands between `low` and `high` metres above the water.
 func _wheel_site(w,first:int,last:int,low:float,high:float):
 	for y in range(first,last):
+		# Cove paths bring the bank down to the water; look at the plain bank between them.
+		if RiverCourse.WEST_COVE_ROWS.any(func(row): return absi(y+1-row)<=2): continue
 		var edge:=RiverCourse.west_span(y).y
 		if RiverCourse.west_span(y+1).y!=edge or RiverCourse.west_span(y+2).y!=edge: continue
 		var freeboard:float=Elevation.level(w.terrain_heights,Vector2i(edge+1,y+1))-w.water_level(Vector2i(edge,y+1))

@@ -15,7 +15,10 @@ func _init() -> void:
 	world.create_map()
 	var terrain := Terrain.new()
 	terrain.build(world)
-	check(terrain.get_node("Ground").mesh.get_surface_count()==1,"One continuous indexed terrain mesh")
+	# Half-metre ground in 25 m chunks over the map (10 x 10) and the annex (4 x 4).
+	var chunks:=terrain.get_node("Ground").get_children()
+	check(chunks.size()==116,"Chunked half-metre ground: %d chunks" % chunks.size())
+	for chunk in chunks: check(chunk is MeshInstance3D and chunk.mesh.get_surface_count()==1 and chunk.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,"Ground chunk is one indexed surface kept out of shadow passes")
 	check(terrain.get_node("Water") is MeshInstance3D,"Water is continuous, not tiled boxes")
 	check(terrain.get_node("SurroundingHills").mesh != null,"Terrain relief surrounds the floodplain")
 	check(terrain.get_node("MeadowTufts").total_instances > 1000,"Batched ground vegetation")

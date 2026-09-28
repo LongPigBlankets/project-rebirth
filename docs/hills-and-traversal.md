@@ -22,8 +22,13 @@ follow the authoritative ground height. Cameras and mouse picking do too.
   extra downhill penalty (nor free immunity from ordinary hunger/thirst/rest).
 - Only time actually spent moving uphill gets the extra drain. Waiting, blocked
   movement and time after reaching a destination cost the normal amount.
-- Building footprints and their access apron must be level. No automatic terrain
-  flattening on new construction. Flat hilltops can support suitable buildings.
+- Construction flattens its own site. A building's footprint and its one-tile access
+  ring may vary by at most **1 m**; placing it levels them to the site's median
+  height, on the half-metre lattice. Water tiles are left alone, and ring tiles under
+  trees, resources or other buildings keep their ground. Rougher sites are refused:
+  "The ground here varies by more than 1 m. Flatten it first." A player flattening
+  tool comes later. Bridges are exempt: they span water and rest on the banks.
+  Flat hilltops can support suitable buildings.
 
 ## Implementation and persistence
 
@@ -46,11 +51,14 @@ the edges. Explicit empty height arrays remain flat; malformed/null fields are
 handled safely. Current height data is exposed to the renderer through detached,
 read-only snapshots.
 
-No grass density, culling margin, mipmaps or lighting preset was changed. The
-320,000-triangle central ground remains excluded from shadow passes; a small
-hill-only shadow caster supplies new relief shadows. The annex has its own
-half-metre terrain mesh, stitched crack-free to the coarser surroundings, and its
-upland casts shadows through the same caster. A single height field drives both
+No grass density, culling margin, mipmaps or lighting preset was changed. The whole
+map (250 × 250 m) and the annex (100 × 100 m) are drawn at half-metre resolution
+in 25 m chunks (116 in all), stitched crack-free to the coarser surroundings and
+excluded from shadow passes; a small hill-only shadow caster supplies relief
+shadows, the annex upland's included. Normals come from the whole height grid, so
+chunk edges leave no seams. When construction reshapes the ground,
+`terrain_layer.update_terrain()` resamples the changed tiles and rebuilds only the
+chunks they touch, plus the relief shadow casters (about 20 ms for one building). A single height field drives both
 visuals and navigation. The annex's upland and the western river's gorge are
 described in [western-river.md](western-river.md).
 

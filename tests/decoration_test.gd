@@ -35,7 +35,7 @@ func run() -> void:
 	check(grass.far_mesh.get_faces().size()/3==4,"Far fields use four triangles instead of disappearing")
 	# Pinned layout: rocks draw every random value before filtering, so neither grass
 	# density nor a moved shoreline reshuffles the rest of the scatter.
-	check(rocks.total_instances==1070,"Grass density does not reshuffle existing rocks")
+	check(rocks.total_instances==1069,"Grass density does not reshuffle existing rocks")
 	var occupied:Dictionary={}
 	var camp_coverage:=0
 	# Validate source transforms; the headless dummy renderer does not support

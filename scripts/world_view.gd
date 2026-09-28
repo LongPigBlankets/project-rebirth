@@ -22,6 +22,7 @@ var water_lighting_revision:int=-1
 var selected_access_building:int=-1
 const MapLayer = preload("res://scenes/map_layer.tscn")
 const TreeFactory = preload("res://scripts/tree_factory.gd")
+const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 const IndustrialView = preload("res://scripts/industrial_view.gd")
 const TentFactory = preload("res://scripts/tent_factory.gd")
 const StorageFactory = preload("res://scripts/storage_factory.gd")
@@ -374,6 +375,8 @@ func _set_wheel_river(node: Node3D, visual: Node3D, b) -> void:
 	wheel.set_river(level-node.position.y,wheel.river_downstream(b.quarter_turns,flow))
 
 func refresh_buildings() -> void:
+	# New buildings may have flattened their sites.
+	map_layer.get_node("Terrain").update_terrain(state)
 	map_layer.get_node("Terrain").update_clearings(state)
 	for child in buildings_root.get_children():
 		buildings_root.remove_child(child)
@@ -389,6 +392,7 @@ func refresh_buildings() -> void:
 		node.add_child(visual)
 		var size: Vector2i = Definitions.BUILDINGS[b.kind].size
 		if b.kind=="furnace" and b.furnace_layout==1: size=Vector2i(3,3)
+		if b.kind=="bridge": size=Vector2i(b.bridge_span()+2,2)
 		var width: float = size.x * 2.0 - 0.3
 		var depth: float = size.y * 2.0 - 0.3
 		var color: Color = Definitions.BUILDINGS[b.kind].color
@@ -405,12 +409,15 @@ func refresh_buildings() -> void:
 				"coking_furnace":
 					visual.add_child(preload("res://scripts/power_factory.gd").create(b.kind))
 				"bridge":
-					for i in range(24):
-						box(visual, Vector3(0.43, 0.12, depth), Vector3(-width / 2 + (i + 0.5) * width / 24, 0.2, 0), color.lightened(0.06 if i % 2 == 0 else 0))
+					# Planks every half metre and a post about every 3 m, whatever the span.
+					var planks:=int(round(width/0.5))
+					for i in range(planks):
+						box(visual, Vector3(0.43, 0.12, depth), Vector3(-width / 2 + (i + 0.5) * width / planks, 0.2, 0), color.lightened(0.06 if i % 2 == 0 else 0))
+					var posts:=maxi(3,int(round(width/3.0))+1)
 					for z in [-depth * 0.46, depth * 0.46]:
 						box(visual, Vector3(width, 0.12, 0.12), Vector3(0, 1.05, z), color.darkened(0.15))
-						for x in [-width * 0.46, 0, width * 0.46]:
-							box(visual, Vector3(0.15, 1.6, 0.15), Vector3(x, 0.35, z), color.darkened(0.2))
+						for i in range(posts):
+							box(visual, Vector3(0.15, 1.6, 0.15), Vector3(lerpf(-width * 0.46, width * 0.46, float(i) / (posts - 1)), 0.35, z), color.darkened(0.2))
 				"oven":
 					visual.add_child(preload("res://scripts/oven_factory.gd").create())
 				"campfire":
@@ -667,6 +674,9 @@ func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> v
 	b.kind = kind
 	b.tile = tile
 	b.quarter_turns = rotation
+	if kind == "bridge":
+		var span: int = BridgeLayout.span_at(state, tile, rotation)
+		b.stats.span = span if span > 0 else 4
 	preview.visible = true
 	preview.position = b.world_position()
 	preview.position.y=state.walking_surface_height(preview.position) if kind!="bridge" else 0.0

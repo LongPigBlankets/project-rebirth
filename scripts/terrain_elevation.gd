@@ -37,11 +37,18 @@ static func generate(world) -> Dictionary:
 			var tile:=Vector2i(x,z)
 			# Rounded, not floored: beach banks land 0.2-0.7 m above the water.
 			var h:float=roundf(RiverCourse.west_upland(x*2.0+1.0,z*2.0+1.0)/STEP)*STEP
+			# Coves: paths cut down the bank to a landing just above the water.
+			h=minf(h,RiverCourse.west_cove_height(tile))
 			for building in world.buildings:
 				var pad:=Rect2(Vector2(building.tile)-Vector2.ONE*2,Vector2(building.footprint())+Vector2.ONE*4)
 				var distance:=Vector2(tile).distance_to(Vector2(tile).clamp(pad.position,pad.end))
 				h=minf(h,floorf(distance)*STEP)
 			if h>0: result[tile]=maxf(float(result.get(tile,0)),h)
+	# The concrete bridge's deck is the walking height across its whole footprint.
+	var bridge:=RiverCourse.west_bridge_rect()
+	var deck:=RiverCourse.west_bridge_deck()
+	for z in range(bridge.position.y,bridge.end.y):
+		for x in range(bridge.position.x,bridge.end.x): result[Vector2i(x,z)]=deck
 	return result
 static func _floodplain(world,tile:Vector2i) -> bool:
 	return not world.has_method("water_level") or world.water_level(tile)<=RiverCourse.FLOODPLAIN_LEVEL+0.01

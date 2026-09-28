@@ -36,6 +36,10 @@ const VIEWS:={
 	"west-beach":{"target":Vector3(-79,0,151),"distance":28.0,"yaw":1.3,"tilt":0.7},
 	"west-cascade":{"target":Vector3(-88,0,197),"distance":30.0,"yaw":1.0,"tilt":0.7},
 	"west-overview":{"target":Vector3(-60,0,150),"distance":110.0,"yaw":0.8,"tilt":0.75},
+	# The concrete bridge from the east bank and from downstream, and the middle cove.
+	"west-bridge":{"target":Vector3(-82,0,110),"distance":34.0,"yaw":1.15,"tilt":0.5},
+	"west-bridge-low":{"target":Vector3(-82,0,108),"distance":30.0,"yaw":0.2,"tilt":0.32},
+	"west-cove":{"target":Vector3(-72,0,133),"distance":22.0,"yaw":1.25,"tilt":0.62},
 }
 var app
 func _init() -> void: run.call_deferred()

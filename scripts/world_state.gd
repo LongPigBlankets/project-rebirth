@@ -43,6 +43,14 @@ var water_tiles: Dictionary = {}
 ## for simulated levels; regenerated with the map, like water_tiles.
 var water_surface: Dictionary = {}
 const FLOODPLAIN_WATER_LEVEL := -0.12
+## Buildings flatten their footprint and access ring when the ground there varies by at
+## most this much; rougher ground has to be flattened first.
+const FLATTEN_LIMIT := 1.0
+## Increases whenever buildings reshape the ground, so views know to redraw it.
+var terrain_revision: int = 0
+## Fixed bridges from the map (the concrete bridge over the western gorge): rect (tiles),
+## deck (walking height, m), kind and condition. Regenerated with the map.
+var fixed_bridges: Array = []
 var stock: Dictionary = {"wood": 12, "coal": 6, "scrap": 10, "glass": 0, "clay": 8, "berries": 50, "mushrooms": 0, "fish": 0, "hides": 0, "brick": 0, "parts": 0, "water": 20, "hot_water": 0}
 const Elevation=preload("res://scripts/terrain_elevation.gd")
 const TerrainNavigation=preload("res://scripts/terrain_navigation.gd")
@@ -150,6 +158,8 @@ func rebuild_navigation() -> void:
 	navigation.fill_solid_region(Rect2i(Frontier.RUIN-Vector2i.ONE,Vector2i(3,3)),true)
 	for tile in water_tiles:
 		navigation.set_point_solid(tile, true)
+	for bridge in fixed_bridges:
+		navigation.fill_solid_region(bridge.rect, false)
 	for r in resources:
 		if int(r.quantity) > 0:
 			navigation.set_point_solid(r.cell, true)
@@ -193,6 +203,49 @@ func carried_bottles() -> Vector2i:
 		elif s.carried_good=="bottled_water": count.y+=s.carried_amount
 	return count
 
+## Lowest and highest ground under a footprint and its access ring.
+func _site_range(rect: Rect2i) -> Vector2:
+	var lo:=INF
+	var hi:=-INF
+	for z in range(rect.position.y-1,rect.end.y+1):
+		for x in range(rect.position.x-1,rect.end.x+1):
+			var height: float=Elevation.level(terrain_heights,Vector2i(x,z))
+			lo=minf(lo,height)
+			hi=maxf(hi,height)
+	return Vector2(lo,hi)
+
+## Levels a new building's footprint and access ring at the median of the ground there,
+## on the half-metre lattice. Water, trees and other buildings' ground keep their height.
+func _flatten_site(b: BuildingData) -> void:
+	if b.kind == "bridge": return
+	var rect:=Rect2i(b.tile,b.footprint())
+	var heights:=PackedFloat32Array()
+	for z in range(rect.position.y-1,rect.end.y+1):
+		for x in range(rect.position.x-1,rect.end.x+1):
+			if not water_tiles.has(Vector2i(x,z)): heights.append(Elevation.level(terrain_heights,Vector2i(x,z)))
+	if heights.is_empty(): return
+	heights.sort()
+	var pad:=snappedf(heights[heights.size()/2],Elevation.STEP)
+	var changed:=false
+	for z in range(rect.position.y-1,rect.end.y+1):
+		for x in range(rect.position.x-1,rect.end.x+1):
+			var tile:=Vector2i(x,z)
+			if water_tiles.has(tile) or not navigation.region.has_point(tile): continue
+			if not rect.has_point(tile) and _keeps_ground(tile,b): continue
+			if is_equal_approx(Elevation.level(terrain_heights,tile),pad): continue
+			if pad>0.0: terrain_heights[tile]=pad
+			else: terrain_heights.erase(tile)
+			changed=true
+	if changed: terrain_revision+=1
+
+## Ring tiles a new building must not reshape: trees and other buildings' ground.
+func _keeps_ground(tile: Vector2i, b: BuildingData) -> bool:
+	for r in resources:
+		if r.cell==tile and int(r.quantity)>0: return true
+	for other in buildings:
+		if other!=b and Rect2i(other.tile,other.footprint()).has_point(tile): return true
+	return false
+
 ## Water surface height on a water tile; -1000 on dry land.
 func water_level(tile: Vector2i) -> float:
 	if not water_tiles.has(tile): return -1000.0
@@ -200,6 +253,8 @@ func water_level(tile: Vector2i) -> float:
 
 func walking_surface_height(position: Vector3) -> float:
 	var tile := Definitions.world_tile(position)
+	for bridge in fixed_bridges:
+		if bridge.rect.has_point(tile): return float(bridge.deck)
 	for building in buildings:
 		if building.kind == "bridge" and usable_building(building) and Rect2i(building.tile, building.footprint()).has_point(tile): return 0.27
 	return Elevation.height_at(terrain_heights,position)
@@ -239,17 +294,19 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	candidate.under_construction=ignore_id<0 and not scenario
 	candidate.tile = tile
 	candidate.quarter_turns = rotation
+	# A bridge's length follows the water it spans.
+	if kind == "bridge": candidate.stats.span = BridgeLayout.span_at(self, tile, rotation)
 	var rect := Rect2i(tile, candidate.footprint())
 	if not navigation.region.encloses(rect):
 		return "Keep the footprint inside the map."
 	if rect.intersects(Rect2i(-50,-25,50,75)): return "Keep the footprint inside the western annex."
 	if rect.has_point(depot):
 		return "The communal stockpile must remain accessible."
+	for bridge in fixed_bridges:
+		if rect.intersects(bridge.rect): return "The concrete bridge stands here."
 	if kind!="bridge":
-		var height: float=Elevation.level(terrain_heights,tile)
-		for z in range(rect.position.y-1,rect.end.y+1):
-			for x in range(rect.position.x-1,rect.end.x+1):
-				if not is_equal_approx(height,Elevation.level(terrain_heights,Vector2i(x,z))): return "Buildings need level ground for their footprint and access areas."
+		var site:=_site_range(rect)
+		if site.y-site.x>FLATTEN_LIMIT+0.001: return "The ground here varies by more than 1 m. Flatten it first."
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			var cell := Vector2i(x, y)
@@ -327,7 +384,9 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	b.display_name = Definitions.BUILDINGS[kind].name
 	b.tile = tile
 	b.quarter_turns = rotation
+	if kind == "bridge": b.stats.span = BridgeLayout.span_at(self, tile, rotation)
 	buildings.append(b)
+	_flatten_site(b)
 	if kind=="furnace" and scenario:
 		research.record("furnaces_built",1)
 	rebuild_navigation()
@@ -341,6 +400,8 @@ func relocate_building(b: BuildingData, tile: Vector2i, rotation: int) -> String
 		return error
 	b.tile = tile
 	b.quarter_turns = rotation
+	if b.kind == "bridge": b.stats.span = BridgeLayout.span_at(self, tile, rotation)
+	_flatten_site(b)
 	rebuild_navigation()
 	_replan_paths()
 	for s in settlers:

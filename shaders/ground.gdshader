@@ -87,6 +87,8 @@ void fragment() {
 	float ragged=(patch-0.5)*0.16*(1.0-meadow_lod);
 	// Fine detail fades with distance, while restrained material patches persist.
 	float dirt_patch=smoothstep(0.08,0.78,mosaic.r+ragged)*inland*mix(0.74,0.23,meadow_lod);
+	// Trodden paths (vertex colour green): the coves' ways down to the western river.
+	dirt_patch=max(dirt_patch,COLOR.g*(0.75+0.25*patch));
 	float gravel_patch=smoothstep(0.14,0.84,mosaic.g+ragged)*inland*mix(0.65,0.18,meadow_lod);
 	if(dirt_patch>0.001) {
 		vec4 dirt=texture(dirt_color,uv*0.91);

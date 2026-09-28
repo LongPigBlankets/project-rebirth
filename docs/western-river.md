@@ -21,17 +21,32 @@ and bank heights are pure functions in `scripts/river_course.gd` (`west_*`).
   narrow west strip, and on the east side a 4 m flat rim, then an even slope down to
   the floodplain at x = −24 m. The western high hill still rises from it. Tile
   heights are rounded to the half-metre lattice, so every slope stays walkable
-  except a few short edges, and everything east of the river is reachable from the
-  camp. The west strip beyond the gorge cannot be reached.
+  except a few short edges. Everything in the annex is reachable from the camp, the
+  west strip too, over the concrete bridge.
+- **Concrete bridge.** A large concrete road bridge crosses the gorge at rows 53 to
+  55 (z 106 to 112 m, tiles x −45 to −38): a 16 m deck, 6 m wide, at 7.5 m, level
+  with the east rim and a half-metre step up from the west strip, on two piers with
+  cutwaters and two abutments. It is
+  a fixed landmark (`world.fixed_bridges`), not a building: nothing can be built on
+  it, and its deck is walkable. It records a `condition` (1.0) so it can be damaged
+  or broken later; nothing changes it yet.
+- **Coves.** Three paths lead down the east bank from the upland to the water, on
+  rows 51, 66 and 81 (z 102, 132 and 162 m). Each is three tiles wide and descends
+  in half-metre steps to a landing just above the water beside a one-tile bay. The
+  landing is within drinking reach, and a river fishing spot sits at each bay.
+  The paths are drawn as trodden dirt and kept clear of grass.
 
 ## Rules
 
 - **Drinking.** Settlers drink from banks at most 0.75 m above the water, which on
-  the western river means the beaches (`water_access.gd`, `DRINK_REACH`).
+  the western river means the beaches and the cove landings (`water_access.gd`,
+  `DRINK_REACH`).
 - **Water wheels.** A wheel's bank may stand at most 0.6 m above the water it turns
   in (`power_network.gd`, `WHEEL_REACH`), so wheels go on the beaches. Every tile of
   the western river counts as flowing water.
-- **Bridges** cross only the floodplain river; bridge decks sit at floodplain height.
+- **Bridges.** Wooden bridges span 2 to 10 m of water on the floodplain river and
+  the pond; their decks sit at floodplain height, so they stay off the gorge, which
+  has its concrete bridge.
 - **Hills** still flatten beside the floodplain river and pond, not beside the gorge.
 - The ruined garage moved to tile (−24, 93) and the day-12 refugees arrive at
   (−24…−20, 51), both east of the river.
@@ -62,10 +77,17 @@ shortest. They are data for a future water simulation; nothing builds dams yet.
 - The annex has a half-metre terrain mesh. Along both rivers beyond the detailed
   squares the terrain ring is refined to 1 m, and every edge between a finer and a
   coarser mesh is stitched, so gorges crossing a mesh edge leave no cracks.
+- In the wet corner where a cove bay meets the river, the bed stops short of the
+  landing's centre, so the landing keeps its walking height.
+- The concrete bridge (`scripts/concrete_bridge.gd`, `shaders/concrete.gdshader`) is
+  flat-shaded concrete with formwork bands, rain streaks and patina, darker and
+  mossy near the water.
 
 ## Tests and captures
 
 `tests/western_river_test.gd` covers the course, levels, rapids, banks, drinking,
-bridges, wheels, reachability, terrain agreement, the water field and dam sites.
-`tests/river_look_capture.gd` has five views of it: `west-overview`, `west-gorge`,
-`west-rapids`, `west-beach` and `west-cascade`.
+bridges (the concrete bridge too), coves, wheels, reachability, terrain agreement,
+the water field and dam sites. `tests/bridge_span_test.gd` covers bridge spans and
+`tests/building_flatten_test.gd` site flattening. `tests/river_look_capture.gd` has
+eight views of the western river: `west-overview`, `west-gorge`, `west-rapids`,
+`west-beach`, `west-cascade`, `west-bridge`, `west-bridge-low` and `west-cove`.

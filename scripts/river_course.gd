@@ -148,3 +148,61 @@ static func west_dam_sites() -> Array[Vector3]:
 			best=Vector3.ZERO
 		z+=2.0
 	return sites
+
+## The large concrete bridge across the gorge: the tile rows it covers (its deck is three
+## tiles, 6 m, wide), running from the west strip to the east upland, one bank tile beyond
+## the water at each end. Its deck sits level with the higher bank at its ends. A fixed
+## landmark; damaged and broken states come later.
+const WEST_BRIDGE_FIRST_ROW:=53
+const WEST_BRIDGE_ROWS:=3
+
+static func west_bridge_rect() -> Rect2i:
+	var lo:=999
+	var hi:=-999
+	for y in range(WEST_BRIDGE_FIRST_ROW,WEST_BRIDGE_FIRST_ROW+WEST_BRIDGE_ROWS):
+		var span:=west_span(y)
+		lo=mini(lo,span.x-1)
+		hi=maxi(hi,span.y+1)
+	return Rect2i(lo,WEST_BRIDGE_FIRST_ROW,hi-lo+1,WEST_BRIDGE_ROWS)
+
+static func west_bridge_deck() -> float:
+	var rect:=west_bridge_rect()
+	var deck:=0.0
+	for y in range(rect.position.y,rect.end.y):
+		for x in [rect.position.x,rect.end.x-1]:
+			deck=maxf(deck,roundf(west_upland(x*2.0+1.0,y*2.0+1.0)/0.5)*0.5)
+	return deck
+
+## Coves cut into the east bank, by the tile row of their bay: a path down from the upland
+## at half a metre per tile to a landing just above the water, a small bay, and a fishing
+## spot on the landing upstream of the bay.
+const WEST_COVE_ROWS:=[51,66,81]
+
+## The bay: the first tile east of the river on the cove's row, made water.
+static func west_cove_bay(row:int) -> Vector2i:
+	return Vector2i(west_span(row).y+1,row)
+
+## The fishing spot: the landing tile upstream of the bay.
+static func west_cove_fishing(row:int) -> Vector2i:
+	return Vector2i(west_span(row-1).y+1,row-1)
+
+## Tiles of a cove's path, from the landing up to where it meets the upland.
+static func west_cove_path(row:int) -> Rect2i:
+	var start:=west_span(row).y+1
+	var length:=1
+	while length<16:
+		var tile:=Vector2i(start+length,row)
+		if west_cove_height(tile)>=roundf(west_upland(tile.x*2.0+1.0,tile.y*2.0+1.0)/0.5)*0.5: break
+		length+=1
+	return Rect2i(start,row-1,length+1,3)
+
+## Height (m) of a cove's path at a tile, or INF outside every cove. The path is three
+## tiles wide and meets the upland where it rises above the ground.
+static func west_cove_height(tile:Vector2i) -> float:
+	for row in WEST_COVE_ROWS:
+		if tile.y<row-1 or tile.y>row+1: continue
+		var landing:=west_span(tile.y).y+(2 if tile.y==row else 1)
+		if tile.x<landing: continue
+		var bottom:=ceilf((west_level(row*2.0+1.0)+0.15)/0.5)*0.5
+		return bottom+0.5*(tile.x-landing)
+	return INF

@@ -146,7 +146,7 @@
   },
   {
     "color": "8c6c49",
-    "description": "Cross the river. Both ends must rest on dry banks; R rotates the bridge.",
+    "description": "Cross 2 to 10 m of water. The deck spans the water where you place it and rests on dry bank at both ends; R rotates the bridge.",
     "footprint": [
       6,
       2

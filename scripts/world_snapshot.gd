@@ -29,7 +29,7 @@ func _init(world:WorldState=null,nav=null) -> void:
 		var copy:BuildingData=Record.clone(b)
 		_query.buildings.append(copy)
 		_buildings[b.id]=Record.new(copy)
-	for name in ["stock","resources","ground_goods","caches","events","cells","water_tiles","water_surface","elapsed","depot","pending_seconds","tick_remainder"]:
+	for name in ["stock","resources","ground_goods","caches","events","cells","water_tiles","water_surface","fixed_bridges","terrain_revision","elapsed","depot","pending_seconds","tick_remainder"]:
 		_fields[name]=Record.frozen(_query.get(name))
 	_fields.settlers=Record.frozen(_people.values())
 	_fields.buildings=Record.frozen(_buildings.values())

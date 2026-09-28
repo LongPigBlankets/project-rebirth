@@ -3,6 +3,7 @@ extends RefCounted
 const RiverCourse = preload("res://scripts/river_course.gd")
 static func populate(world) -> void:
 	world.water_surface.clear()
+	world.fixed_bridges.clear()
 	for y in range(100):
 		var span:=RiverCourse.main_span(y)
 		for x in range(span.x, span.y + 1): world.water_tiles[Vector2i(x, y)] = true
@@ -15,6 +16,13 @@ static func populate(world) -> void:
 		for x in range(west.x, west.y + 1):
 			world.water_tiles[Vector2i(x, y)] = true
 			world.water_surface[Vector2i(x, y)] = RiverCourse.west_level(y * 2.0 + 1.0)
+	# Each cove's small bay, below its path down from the upland.
+	for row in RiverCourse.WEST_COVE_ROWS:
+		var bay:=RiverCourse.west_cove_bay(row)
+		world.water_tiles[bay] = true
+		world.water_surface[bay] = RiverCourse.west_level(row * 2.0 + 1.0)
+	# The concrete bridge over the gorge, a fixed landmark.
+	world.fixed_bridges = [{"rect": RiverCourse.west_bridge_rect(), "deck": RiverCourse.west_bridge_deck(), "kind": "concrete", "condition": 1.0}]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 24062026
 	for index in range(90):
@@ -46,6 +54,14 @@ static func populate(world) -> void:
 			var amount:=rng.randi_range(15,30)
 			if tile.x>=0: world._add_resource("wood",tile,amount)
 	preload("res://scripts/map_expansion.gd").populate(world)
+	# Fishing spots at the western river's coves, added last so every earlier resource
+	# keeps its id.
+	for row in RiverCourse.WEST_COVE_ROWS:
+		world._add_resource("fish", RiverCourse.west_cove_fishing(row), 300)
+		var cove_fishing: Dictionary = world.resources[-1]
+		cove_fishing.site_type = "river"
+		cove_fishing.regen_rate = 2.0
+		cove_fishing.capacity = 300.0
 	world.terrain_heights=world.Elevation.generate(world)
 
 ## Where the widened river covers a woodland spot, its tree takes the nearest free spot

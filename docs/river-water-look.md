@@ -75,10 +75,13 @@ The channel shape, banks and stones apply at both qualities.
   (`scripts/river_course.gd`). Its east bank keeps the original course and the west
   bank moves: wide where the channel swings west into its outer bank, narrow at the
   opposite bends, and exactly four tiles around the starting bridge and the river
-  fishing site, so both stay where they were. A bridge now also crosses a three-tile
-  narrows, with the first tile of its deck on the bank; 54 of the 125 rows offer a
-  crossing (97 did at a constant four tiles, 21 would with four-tile crossings only).
-  The wide reach below the bridge has none. No row sticks out past both neighbours, so
+  fishing site, so both stay where they were. Bridges flex to the water they cross,
+  2 to 10 m (1 to 5 tiles), with dry bank under both ends of the deck
+  (`scripts/bridge_layout.gd`): 93 of the 125 rows offer a crossing, 22 of them at
+  6 m, 32 at 8 m and 39 at 10 m. Rows wider than 10 m have none. The deck ends
+  one tile onto the bank at each side, and a bank corner may reach under either
+  end, never the middle. Graded bridges (wood, stone, metal, concrete) with their
+  own spans and loads come later. No row sticks out past both neighbours, so
   the banks have no one-tile notches. Where the wider channel covers a woodland spot
   on the west bank, that tree moves to the nearest free spot west of it; every other
   resource keeps its tile and id. The current runs slower through wide reaches and

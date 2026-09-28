@@ -201,10 +201,13 @@ func _west_channel(x: float, z: float, wet: float, ground: float) -> float:
 	var beach:=RiverCourse.west_beach(z) if x>RiverCourse.west_centre(z) else 0.0
 	# The wall follows the smoothed shoreline, but never cuts into a dry tile's centre:
 	# it also rises at least as fast as the distance from the water tiles.
-	var wall:=lip+maxf(maxf(0.0,0.46-wet)*lerpf(24.0,3.0,beach),_water_distance(x,z)*lerpf(4.0,1.2,beach))
+	var distance:=_water_distance(x,z)
+	var wall:=lip+maxf(maxf(0.0,0.46-wet)*lerpf(24.0,3.0,beach),distance*lerpf(4.0,1.2,beach))
 	var rapid:=RiverCourse.west_rapid(z)
 	var depth:=lerpf(1.3,0.55,rapid)+bank_noise.get_noise_2d(x*1.9,z*1.9)*lerpf(0.12,0.3,rapid)
-	return minf(ground,wall)-smoothstep(0.43,0.80,wet)*depth
+	# The bed falls away inside the water; in the wet corner beside a cove it stops short
+	# of the dry landing's centre.
+	return minf(ground,wall)-smoothstep(0.43,0.80,wet)*depth*(1.0-smoothstep(0.5,1.0,distance))
 
 ## Distance (metres) from (x, z) to the nearest water tile, up to 4 m; 0 inside one.
 func _water_distance(x: float, z: float) -> float:
@@ -358,39 +361,24 @@ func build(model) -> void:
 	_build_channel(model)
 	_collect_visual_water(model)
 	_build_mask()
+	# Half-metre ground over the map and the annex, in chunks under one node that owns
+	# the shared material; coarser outer hills in a separate ring mesh. The dense ground
+	# stays out of shadow passes; coarse casters below keep the relief's shadows.
 	var ground := MeshInstance3D.new()
 	ground.name = "Ground"
-	# Keep the dense ground out of shadow passes; a coarse hill-only caster below
-	# preserves the new relief's shadows without resubmitting 320,000 triangles.
 	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	# Half-metre channel sampling, coarser outer hills in a separate ring mesh.
-	for z in range(401):
-		for x in range(401):
-			var px := x*0.5
-			var pz := z*0.5
-			surface.set_color(Color(wetness(px,pz),0,0))
-			surface.add_vertex(Vector3(px,_square_height(px,pz,MAIN_SQUARE),pz))
-	for z in range(400):
-		for x in range(400):
-			var i := z*401+x
-			for index in [i,i+1,i+402,i,i+402,i+401]: surface.add_index(index)
-	surface.generate_normals()
-	ground.mesh = surface.commit()
-	var annex := MeshInstance3D.new()
-	annex.name = "AnnexGround"
-	annex.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	annex.mesh = _grid_mesh(ANNEX_SQUARE,201,0.5)
-	var ground_material := ShaderMaterial.new()
+	ground_material = ShaderMaterial.new()
 	ground_material.shader = preload("res://shaders/ground.gdshader")
 	for id in ["grass_color","grass_surface","meadow_color","soil_color","soil_surface","rock_color","rock_surface","ground_mosaic","dirt_color","dirt_surface","riverbed_color","riverbed_surface"]:
 		ground_material.set_shader_parameter(id,_baked_texture(id))
 	ground.material_override = ground_material
 	add_child(ground)
-	# The western river's gorge needs the same half-metre detail as the floodplain.
-	annex.material_override = ground_material
-	add_child(annex)
+	detail_areas.clear()
+	for area_rect in [MAIN_AREA,ANNEX_SQUARE]:
+		var area:=DetailArea.new(area_rect)
+		area.sample(self,Rect2i(0,0,area.nx,area.nz))
+		detail_areas.append(area)
+		for c in area.chunk_coords(Rect2i(0,0,area.nx,area.nz)): _show_chunk(area,c)
 	_build_hill_shadows()
 	_build_annex_shadows()
 	var backdrop := MeshInstance3D.new()
@@ -457,15 +445,174 @@ func _west_current(c: Vector2) -> Vector3:
 	var velocity := direction*clampf(0.8+fall*18.0,0.8,3.2)*core
 	return Vector3(velocity.x,velocity.y,clampf(fall*6.0,0.0,0.9)*core)
 
-## The two half-metre squares: the floodplain map and the western annex.
-const MAIN_SQUARE:=Rect2(0,0,200,200)
+## The half-metre areas: the map (with its northern and eastern strips) and the annex.
+const MAIN_AREA:=Rect2(0,-50,250,250)
 const ANNEX_SQUARE:=Rect2(-100,100,100,100)
+var ground_material:ShaderMaterial
+var detail_areas:Array=[]
+
+## A half-metre height and wetness grid over one area, drawn as 25 m chunks. Normals
+## come from the whole grid, so chunks meet without seams and one can be rebuilt alone.
+class DetailArea:
+	const STEP:=0.5
+	const CHUNK:=50
+	var rect:Rect2
+	var nx:int
+	var nz:int
+	var heights:=PackedFloat32Array()
+	var wets:=PackedFloat32Array()
+	var trails:=PackedFloat32Array()
+	var chunks:={}
+
+	func _init(area:Rect2) -> void:
+		rect=area
+		nx=roundi(rect.size.x/STEP)+1
+		nz=roundi(rect.size.y/STEP)+1
+		heights.resize(nx*nz)
+		wets.resize(nx*nz)
+		trails.resize(nx*nz)
+
+	## Samples grid points in `cells` (grid indices) from the terrain's height functions.
+	func sample(terrain,cells:Rect2i,with_wetness:=true) -> void:
+		var area:=cells.intersection(Rect2i(0,0,nx,nz))
+		for j in range(area.position.y,area.end.y):
+			var z:=rect.position.y+j*STEP
+			for i in range(area.position.x,area.end.x):
+				var x:=rect.position.x+i*STEP
+				heights[j*nx+i]=terrain._square_height(x,z,rect)
+				if with_wetness:
+					wets[j*nx+i]=terrain.wetness(x,z)
+					trails[j*nx+i]=terrain.trail_amount(x,z)
+
+	## Grid points covering a world rectangle (metres), clamped to the area.
+	func cells_for(world:Rect2) -> Rect2i:
+		var lo:=Vector2i(floori((world.position.x-rect.position.x)/STEP),floori((world.position.y-rect.position.y)/STEP))
+		var hi:=Vector2i(ceili((world.end.x-rect.position.x)/STEP),ceili((world.end.y-rect.position.y)/STEP))
+		return Rect2i(lo,hi-lo+Vector2i.ONE).intersection(Rect2i(0,0,nx,nz))
+
+	func chunk_coords(cells:Rect2i) -> Array[Vector2i]:
+		var coords:Array[Vector2i]=[]
+		var last:=Vector2i(ceili((nx-1)/float(CHUNK))-1,ceili((nz-1)/float(CHUNK))-1)
+		# Normals reach one grid point past a change, which may sit on a chunk's edge.
+		for cz in range(clampi(floori((cells.position.y-2)/float(CHUNK)),0,last.y),clampi(floori((cells.end.y)/float(CHUNK)),0,last.y)+1):
+			for cx in range(clampi(floori((cells.position.x-2)/float(CHUNK)),0,last.x),clampi(floori((cells.end.x)/float(CHUNK)),0,last.x)+1):
+				coords.append(Vector2i(cx,cz))
+		return coords
+
+	func mesh(c:Vector2i) -> ArrayMesh:
+		var i0:=c.x*CHUNK
+		var j0:=c.y*CHUNK
+		var w:=mini(i0+CHUNK,nx-1)-i0+1
+		var h:=mini(j0+CHUNK,nz-1)-j0+1
+		var vertices:=PackedVector3Array()
+		vertices.resize(w*h)
+		var normals:=PackedVector3Array()
+		normals.resize(w*h)
+		var colors:=PackedColorArray()
+		colors.resize(w*h)
+		for j in range(h):
+			var gj:=j0+j
+			var up:=maxi(gj-1,0)
+			var down:=mini(gj+1,nz-1)
+			for i in range(w):
+				var gi:=i0+i
+				var left:=maxi(gi-1,0)
+				var right:=mini(gi+1,nx-1)
+				var k:=gj*nx+gi
+				vertices[j*w+i]=Vector3(rect.position.x+gi*STEP,heights[k],rect.position.y+gj*STEP)
+				var slope_x:=(heights[gj*nx+right]-heights[gj*nx+left])/((right-left)*STEP)
+				var slope_z:=(heights[down*nx+gi]-heights[up*nx+gi])/((down-up)*STEP)
+				normals[j*w+i]=Vector3(-slope_x,1.0,-slope_z).normalized()
+				colors[j*w+i]=Color(wets[k],trails[k],0)
+		var indices:=PackedInt32Array()
+		indices.resize((w-1)*(h-1)*6)
+		var n:=0
+		for j in range(h-1):
+			for i in range(w-1):
+				var a:=j*w+i
+				indices[n]=a
+				indices[n+1]=a+1
+				indices[n+2]=a+w+1
+				indices[n+3]=a
+				indices[n+4]=a+w+1
+				indices[n+5]=a+w
+				n+=6
+		var arrays:=[]
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX]=vertices
+		arrays[Mesh.ARRAY_NORMAL]=normals
+		arrays[Mesh.ARRAY_COLOR]=colors
+		arrays[Mesh.ARRAY_INDEX]=indices
+		var result:=ArrayMesh.new()
+		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		return result
+
+func _show_chunk(area,c:Vector2i) -> void:
+	var node:MeshInstance3D=area.chunks.get(c)
+	if node==null:
+		node=MeshInstance3D.new()
+		node.name="Chunk_%d_%d_%d" % [detail_areas.find(area),c.x,c.y]
+		node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.material_override=ground_material
+		get_node("Ground").add_child(node)
+		area.chunks[c]=node
+	node.mesh=area.mesh(c)
+
+## Trodden paths (1) that the ground draws as packed dirt: the coves' paths down to the
+## western river, soft at their edges. Stored in the ground's vertex colour (green).
+func trail_amount(x: float, z: float) -> float:
+	if x>=0.0: return 0.0
+	if trail_boxes.is_empty():
+		for row in RiverCourse.WEST_COVE_ROWS:
+			var path:=RiverCourse.west_cove_path(row)
+			trail_boxes.append(Rect2(Vector2(path.position.x*2.0,path.position.y*2.0+1.2),Vector2(path.size.x*2.0,path.size.y*2.0-2.4)))
+	var amount:=0.0
+	for box in trail_boxes:
+		var outside:=maxf(maxf(box.position.x-x,x-box.end.x),maxf(box.position.y-z,z-box.end.y))
+		if outside<0.4: amount=maxf(amount,1.0-smoothstep(-0.6,0.4,outside))
+	return amount
+var trail_boxes:Array[Rect2]=[]
+
+## Brings the ground up to date with the world's heights (a building flattening its
+## site): resamples the changed patch and rebuilds only the chunks it touches.
+func update_terrain(model) -> void:
+	var changed:=Rect2i()
+	var found:=false
+	for tile in model.terrain_heights:
+		if not is_equal_approx(float(terrain_heights.get(tile,0.0)),float(model.terrain_heights[tile])):
+			changed=Rect2i(tile,Vector2i.ONE) if not found else changed.expand(tile).expand(tile+Vector2i.ONE)
+			found=true
+	for tile in terrain_heights.keys():
+		if Definitions.on_map(tile) and not model.terrain_heights.has(tile) and float(terrain_heights[tile])!=0.0:
+			changed=Rect2i(tile,Vector2i.ONE) if not found else changed.expand(tile).expand(tile+Vector2i.ONE)
+			found=true
+	if not found: return
+	for y in range(changed.position.y,changed.end.y):
+		for x in range(changed.position.x,changed.end.x):
+			var tile:=Vector2i(x,y)
+			if not Definitions.on_map(tile): continue
+			if model.terrain_heights.has(tile): terrain_heights[tile]=model.terrain_heights[tile]
+			else: terrain_heights.erase(tile)
+	# A tile's height reaches the neighbouring tile centres, so resample two metres around.
+	var world:=Rect2(Vector2(changed.position)*2.0-Vector2(2,2),Vector2(changed.size)*2.0+Vector2(4,4))
+	for area in detail_areas:
+		var cells:Rect2i=area.cells_for(world)
+		if cells.size.x<=0 or cells.size.y<=0: continue
+		area.sample(self,cells,false)
+		for c in area.chunk_coords(cells): _show_chunk(area,c)
+	for caster in ["PlayableHillShadows","AnnexShadows"]:
+		var old:=get_node_or_null(caster)
+		if old!=null:
+			remove_child(old)
+			old.queue_free()
+	_build_hill_shadows()
+	_build_annex_shadows()
 
 ## Mesh spacing (metres) of the 2 m cell whose corner is (x, z): half a metre in the two
 ## detailed squares, a metre along both rivers beyond them, two metres elsewhere.
 func _cell_step(x: float, z: float) -> float:
 	var centre := Vector2(x+1.0,z+1.0)
-	if MAIN_SQUARE.has_point(centre) or ANNEX_SQUARE.has_point(centre): return 0.5
+	if MAIN_AREA.has_point(centre) or ANNEX_SQUARE.has_point(centre): return 0.5
 	if centre.x < WEST_SIDE:
 		if absf(centre.x-RiverCourse.west_centre(centre.y)) < RiverCourse.west_half_width(centre.y)+10.0: return 1.0
 	elif absf(centre.x-RiverCourse.main_centre(centre.y)) < RiverCourse.main_half_width(centre.y)+10.0: return 1.0
@@ -486,8 +633,8 @@ func _ring_mesh() -> ArrayMesh:
 		var z:=RING_ORIGIN+j*2.0
 		for i in range(n):
 			var x:=RING_ORIGIN+i*2.0
-			# Points inside the detailed squares belong to no ring cell.
-			if (x>0.0 and x<200.0 and z>0.0 and z<200.0) or (x>-100.0 and x<=0.0 and z>100.0 and z<200.0): continue
+			# Points inside the detailed areas belong to no ring cell.
+			if (x>0.0 and x<250.0 and z>-50.0 and z<200.0) or (x>-100.0 and x<=0.0 and z>100.0 and z<200.0): continue
 			heights[j*n+i]=surface_height(x,z)
 			wets[j*n+i]=wetness(x,z)
 	var steps:=PackedFloat32Array()
@@ -687,22 +834,6 @@ func _level_between(levels: PackedFloat32Array, pw: Vector2) -> float:
 		weight+=w
 	return total/weight if weight>0.0001 else WaterField.FLAT_LEVEL
 
-## A detailed square of terrain with `count`×`count` vertices spaced `step` metres.
-func _grid_mesh(square: Rect2, count: int, step: float) -> ArrayMesh:
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for z in range(count):
-		for x in range(count):
-			var p := square.position+Vector2(x,z)*step
-			surface.set_color(Color(wetness(p.x,p.y),0,0))
-			surface.add_vertex(Vector3(p.x,_square_height(p.x,p.y,square),p.y))
-	for z in range(count-1):
-		for x in range(count-1):
-			var i := z*count+x
-			for index in [i,i+1,i+count+1,i,i+count+1,i+count]: surface.add_index(index)
-	surface.generate_normals()
-	return surface.commit()
-
 ## The annex's upland and gorge cast shadows through a 2 m caster, as they did when the
 ## coarse ring drew the annex; the half-metre annex mesh stays out of shadow passes.
 func _build_annex_shadows() -> void:
@@ -810,10 +941,11 @@ func _details(model) -> void:
 	rock_arrays[Mesh.ARRAY_COLOR]=dry_colors
 	var outcrop_mesh:=ArrayMesh.new()
 	outcrop_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,rock_arrays)
-	add_detail_batch("HillOutcrops",outcrop_mesh,null,get_node("Ground").material_override,positions,600)
+	add_detail_batch("HillOutcrops",outcrop_mesh,null,ground_material,positions,600)
 	river_details=preload("res://scripts/river_details.gd").new()
 	river_details.build(self,model)
 	river_plants=preload("res://scripts/river_plants.gd").scatter(self,model)
+	for bridge in model.fixed_bridges: add_child(preload("res://scripts/concrete_bridge.gd").build(self,bridge))
 	# Spray over the rapids and mist on the water, drawn only with High water.
 	var spray=preload("res://scripts/river_spray.gd").new()
 	spray.build()
@@ -828,6 +960,9 @@ func update_clearings(model) -> void:
 	# updates only on structural changes, never in simulation/movement hot loops.
 	var clearings:=Image.create(175,125,false,Image.FORMAT_R8)
 	var regions:Array[Rect2i]=[Rect2i(68,49,7,7),Rect2i(model.Frontier.RUIN-Vector2i(3,3),Vector2i(7,7))]
+	# The concrete bridge's deck and the coves' paths stay clear of grass and stones.
+	for bridge in model.fixed_bridges: regions.append(bridge.rect.grow(1))
+	for row in RiverCourse.WEST_COVE_ROWS: regions.append(RiverCourse.west_cove_path(row))
 	for building in model.buildings:
 		regions.append(Rect2i(building.tile,building.footprint()).grow(1))
 		for tile in building.entry_tiles()+building.work_tiles(): regions.append(Rect2i(tile-Vector2i.ONE,Vector2i(3,3)))
