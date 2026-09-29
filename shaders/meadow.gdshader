@@ -10,6 +10,7 @@ shader_type spatial;
 // on in two small varyings.
 render_mode cull_disabled;
 #include "res://shaders/grass_atlas.gdshaderinc"
+#include "res://shaders/meadow_variation.gdshaderinc"
 // Global tint over the variants' own colours (grass_library.gd); neutral by default.
 uniform vec3 meadow_tint=vec3(1.0,1.0,1.0);
 uniform float look_saturation : hint_range(0.0,1.0) = 1.0;
@@ -27,7 +28,10 @@ uniform bool field_bound = false;
 uniform vec2 lod1_band = vec2(8.0,11.0);
 uniform vec2 lod2_band = vec2(16.0,20.0);
 uniform vec2 lod3_band = vec2(24.0,28.0);
-uniform vec2 vanish_band = vec2(22.0,30.0);
+uniform vec2 vanish_band = vec2(44.0,56.0);
+// Tufts carry on past the map's edge over the apron (grass_field.gd): full to x metres
+// outside it, gone by y.
+uniform vec2 apron = vec2(28.0,40.0);
 // Width factors survivors take on as levels 1, 2 and 3 drop strips (grass_batch.gd).
 uniform vec3 widen = vec3(1.4,1.8,2.0);
 // Albedo (shade, flooding and the look's saturation already applied).
@@ -46,11 +50,16 @@ void vertex() {
 	vec3 local=g.position+g.side*g.half_width*g.across*(wide-1.0);
 	// Past vanish_band only the baked ground remains: tufts sink into it.
 	float tuft=1.0-smoothstep(vanish_band.x,vanish_band.y,dist);
-	// Soften the fixed landscape boundary into the hill material (not a camera radius).
-	float notch=length(max(vec2(origin.x,origin.z-100.0),vec2(0.0)));
-	float edge=min(min(origin.x+100.0,250.0-origin.x),min(origin.z+50.0,200.0-origin.z));
-	edge=min(edge,notch);
-	tuft*=smoothstep(0.0,12.0+sin(origin.x*0.3+origin.z*0.21)*3.0,edge);
+	// Past the map's edge the tufts thin out over the last metres of the apron
+	// (grass_field.gd outside_map: the main square and the western annex).
+	vec2 main_d=abs(origin.xz-vec2(125.0,75.0))-vec2(125.0);
+	vec2 annex_d=abs(origin.xz-vec2(-50.0,150.0))-vec2(50.0);
+	float outside=min(length(max(main_d,vec2(0.0)))+min(max(main_d.x,main_d.y),0.0),length(max(annex_d,vec2(0.0)))+min(max(annex_d.x,annex_d.y),0.0));
+	tuft*=1.0-smoothstep(apron.x+sin(origin.x*0.3+origin.z*0.21)*4.0,apron.y,outside);
+	// No turf where the ground shows bare rock high on the hills (ground.gdshader).
+	float macro=meadow_macro(origin.xz);
+	float patch=meadow_patch(origin.xz,macro);
+	tuft*=1.0-smoothstep(0.25,0.55,meadow_high_rock(origin.y,patch));
 	tuft*=step(textureLod(building_clearings,(origin.xz+vec2(100.0,50.0))/vec2(350.0,250.0),0.0).r,0.5);
 	// Settlers' paths: light wear flattens and yellows the tufts; near a worn tread
 	// (0.22 m, give or take 0.1 m per tuft) they thin out, lowest ranks first, and those
@@ -92,7 +101,8 @@ void vertex() {
 	local*=vec3(mix(1.0,part_scale,0.5),1.0,mix(1.0,part_scale,0.5))*vec3(1.0,part_scale*tuft*mix(1.0,0.55,trample),1.0)*step(0.001,part_scale*tuft);
 	VERTEX=local;
 	NORMAL=grass_normal(g);
-	vec3 albedo=grass_albedo(g,INSTANCE_CUSTOM)*meadow_tint*mix(1.0,0.62,flooded)*mix(vec3(1.0),vec3(1.12,1.05,0.78),trample);
+	// The same variation over the land as the ground beneath (meadow_variation.gdshaderinc).
+	vec3 albedo=grass_albedo(g,INSTANCE_CUSTOM)*meadow_variation(origin.xz,macro,patch)*meadow_tint*mix(1.0,0.62,flooded)*mix(vec3(1.0),vec3(1.12,1.05,0.78),trample);
 	tuft_color=mix(vec3(dot(albedo,vec3(0.2126,0.7152,0.0722))),albedo,look_saturation);
 	// Blade, dry, stem, head, petal, leaf, rush, bract.
 	float rough[8]=float[](0.55,0.72,0.60,0.75,0.42,0.50,0.45,0.70);

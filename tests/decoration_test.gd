@@ -67,6 +67,24 @@ func run() -> void:
 	for cell in grass.field.cells:
 		if cell.x<0: annex+=grass.field.cells[cell].count
 	check(annex>5000,"Western annex receives grass too")
+	# The apron: tufts carry on past the map's edge, built only when the camera comes near.
+	check(is_equal_approx(Field.outside_map(125.0,-50.0),0.0) and is_equal_approx(Field.outside_map(-50.0,210.0),10.0) and Field.outside_map(-50.0,50.0)>0.0 and Field.outside_map(100.0,100.0)<0.0,"The map's shape: the main square and the western annex")
+	var apron:Array[Vector2i]=grass.field.apron_keys()
+	var built_before:int=grass.total_instances
+	check(apron.size()>500 and not grass.field.cells.has(apron[0]),"Apron cells wait until the camera comes near")
+	# The river's east bank below the cascade (the river itself, at x -87, is water).
+	var cascade:=Vector2i(floori(-76.0/Field.CELL),floori(208.0/Field.CELL))
+	check(cascade in apron,"The western cascade's southern bank lies in the apron")
+	var edge_camera:=Camera3D.new()
+	root.add_child(edge_camera)
+	edge_camera.global_position=Vector3(-76.0,6.0,216.0)
+	edge_camera.look_at(Vector3(-76.0,0.0,196.0))
+	for i in range(200):
+		grass.update_visibility(edge_camera)
+		if not grass.building: break
+	check(grass.field.cells.has(cascade) and grass.field.cell(cascade).count>50,"Tufts grow on the apron by the cascade once the camera is near")
+	check(grass.total_instances>built_before and grass.total_instances==grass.field.instance_count,"Built apron tufts are counted")
+	edge_camera.free()
 	for batch in terrain.detail_batches:
 		if batch==grass: continue
 		var counted:=0

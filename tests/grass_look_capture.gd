@@ -3,7 +3,7 @@ extends SceneTree
 ## grass changes can be compared like for like. Environment variables (all optional):
 ##   GRASS_LOOK_OUT      output folder under res://test-results/grass-look/ (default current)
 ##   GRASS_LOOK_VIEWS    comma-separated view names (default: all)
-##   GRASS_LOOK_LIGHTING lighting look id from lighting_looks.gd (default baseline)
+##   GRASS_LOOK_LIGHTING lighting look id from lighting_looks.gd (default: the game's)
 ##   GRASS_LOOK_HOUR     hour of day (default 10)
 ##   GRASS_LOOK_TIMING   "1" times each view with the grass shown and hidden, alternating
 ##   GRASS_LOOK_SUBJECT  what timing shows and hides: "grass" (default) or "trees" (every
@@ -94,6 +94,11 @@ func _aim(view_name:String) -> void:
 	app.yaw=v.yaw
 	app.tilt=v.tilt
 	app._update_camera()
+	# Grass past the map's edge is built over a few frames once the camera comes near.
+	var grass=terrain.get_node("MeadowTufts")
+	for i in range(400):
+		await process_frame
+		if i>2 and not grass.building: break
 func _sample(frames:int) -> float:
 	for i in range(4): await process_frame; RenderingServer.force_draw(false)
 	var start:=Time.get_ticks_usec()
@@ -211,7 +216,7 @@ func run() -> void:
 	app.view.update_lighting(1)
 	# Default graphics settings, with the chosen lighting look.
 	app.shadow_settings=app.ShadowSettings.new()
-	app.shadow_settings.lighting_look=env("GRASS_LOOK_LIGHTING","baseline")
+	app.shadow_settings.lighting_look=env("GRASS_LOOK_LIGHTING",load("res://scripts/lighting_looks.gd").DEFAULT)
 	app.shadow_settings.apply_to(app.view,30)
 	app.view.update_lighting(1)
 	terrain=app.view.map_layer.get_node("Terrain")
@@ -235,7 +240,7 @@ func run() -> void:
 	var results:Array=[]
 	print("GRASS_LOOK_SETUP renderer=",RenderingServer.get_current_rendering_method()," adapter=",RenderingServer.get_video_adapter_name()," frame=",root.get_texture().get_image().get_size())
 	for view_name in env("GRASS_LOOK_VIEWS",",".join(VIEWS.keys())).split(","):
-		_aim(view_name)
+		await _aim(view_name)
 		for i in range(6): await process_frame
 		RenderingServer.force_draw(false)
 		root.get_texture().get_image().save_png(out+"/"+view_name+".png")

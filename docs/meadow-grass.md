@@ -55,7 +55,7 @@ it keeps widen (×1.4, ×1.8, ×2.0), so switching template never pops.
 | 0 | 64 | 448 | the camera to 8–11 m |
 | 1 | 32 | 224 | to 16–20 m |
 | 2 | 12 | 36 | to 24–28 m |
-| 3 | 4 | 4 | until the tufts sink into the ground at 22–30 m |
+| 3 | 4 | 4 | until the tufts sink into the ground at 44–56 m |
 
 `tests/grass_library_test.gd` checks budgets, ordering, nesting and the atlas.
 
@@ -73,16 +73,33 @@ fields for dry ground, seeding, flower patches and grazing (turf is grazed short
 the camp), and the water: tussocks and rush crowd wet margins and the backswamp. Height
 varies tuft by tuft (×0.78–1.28) and with lush and lean patches (×0.86–1.16).
 
-The map holds about 561,000 tufts in 2,537 cells; the field builds in about 2.9 s at
-load (1.9 s before the density doubled). A larger map should build cells as the camera
-nears them (the batch already only opens cells near the camera) or keep the buffers on
-disk.
+The map holds about 597,000 tufts in 2,137 cells, built in about 3.4 s at load.
+
+**The apron.** Tufts also grow up to 40 m past the map's edge (`GrassField.APRON`), so
+a camera at the edge looking in (the western cascade sits at the map's southern edge)
+still has grass beneath it. The shader thins them out over the last 12 m.
+
+- The apron's cells are about as much ground again as the map, and are rarely seen, so
+  they are built only when the camera comes near: two per frame at most
+  (`grass_batch.gd` `BUILDS_PER_FRAME`, a millisecond or two each). Their blocks' culling
+  bounds come from the ground's heights until then.
+- Out there the turf thins on steep ground, from about 30 degrees and gone by 45, where
+  the ground shows rock.
+- The tuft shader also sinks tufts where the ground shows bare rock high on the hills.
+  It uses the same noise as the ground, from `shaders/meadow_variation.gdshaderinc`.
+- A larger map could build all its cells this way.
 
 ## Drawing
 
-Cells are grouped in 24 m blocks. When a block comes within 45 m its cells are made from
-the cached buffers (one MultiMesh each, custom data = tint, brightness, rank, variant);
-past 80 m they are freed, so only the grass around the camera is on the GPU. Each cell
+Cells are grouped in 24 m blocks. When a block comes within 15 m of the tufts' reach (71 m)
+its cells are made from the cached buffers (one MultiMesh each, custom data = tint,
+brightness, rank, variant); 35 m further out they are freed, so only the grass around the
+camera is on the GPU.
+
+**Reach.** Tufts reach 44–56 m from the camera (`VANISH_BAND`). At the focus zoom (35 m)
+the meadow under the camera is all tufts, and at the closest zoom (14 m) the whole
+ground in view is. From the opening camera (90 m) the ground is all baked meadow: its
+nearest ground is about 65 m away. Each cell
 uses the template of the level its nearest tuft needs. Only level-0 cells cast shadows;
 all grass receives them. The shader works everything out per vertex (level shrink and
 widening, sinking, clearings, flooding, wind, colour) and passes on two small varyings.
@@ -111,8 +128,20 @@ godot --path . --script res://tools/bake_meadow_ground.gd
 The terrain loads the bakes as two texture arrays and computes where each family grows
 (`GrassField.family_image`, 2 m texels over the 520 m field) from the same weights that
 pick tuft variants, so a flower or straw patch stays put as tufts fade in over it. The
-ground shader blends the two strongest families and shifts the tile per area so its
-repeat does not show. The second family is weighed by how far it stands above the
+ground shader blends the two strongest families.
+
+**No repeat.** Each patch of about 2 m takes the 3 m tile at its own offset and quarter
+turn; any quarter turn is as true as another in a bake seen from straight above, and
+its normals turn back with it. Neighbouring patches blend at their seams. From the
+strategy camera the tile's own pattern no longer shows as a regular mottle.
+
+**Variation.** Both the ground and the tufts over it take the same colour variation
+(`meadow_variation.gdshaderinc`), so they agree where the tufts sink:
+- broad swaths of about 50 m, lusher and darker green in the hollows, drier and paler
+  on the rises;
+- moisture at 20 m and 6 m;
+- clumps of a metre or so, some greener, some yellower;
+- the few-metre patch noise. The second family is weighed by how far it stands above the
 third, so the blend changes smoothly wherever the ranking changes. (Weighing it against
 the first alone drew a thin line wherever a third family overtook it.) These replace `grass_color`, `grass_surface` and the far
 `meadow_color` texture, which the game no longer loads (their tools and files remain).
@@ -154,7 +183,8 @@ Beyond the tufts:
 - The far meadow's "flowers" family is baked from all eight flowering variants.
 - `GrassField.family_image` also writes a **bloom map**: each 2 m texel's mean flower
   colour, and the share of its tufts in flower.
-- Past 18–30 m the ground shader (Forward+) draws only drifts, not single sprigs, and
+- Where the tufts sink (their `VANISH_BAND`, passed to the ground as `tuft_vanish`),
+  the ground shader (Forward+) draws only drifts, not single sprigs, and
   only where the meadow grows (not on the hills beyond). One fleck of colour falls in
   each 11 cm cell that holds a flower. Where pixels grow larger than the flecks, they
   blend into a faint tint (at most 16%) that keeps the petals' own hue, rather than
@@ -201,13 +231,20 @@ interleaved rounds with the grass shown and hidden, both versions measured back 
 with compiled pipelines under the same background load (`tests/grass_look_capture.gd`,
 `GRASS_LOOK_TIMING=1`):
 
-| View | Old grass | Now |
-|---|---:|---:|
-| Close meadow (14 m) | +3.7 ms | +13.3 ms |
-| Low close view | +5.6 ms | +12.6 ms |
-| Mid (35 m) | +8.0 ms | +1.0 ms |
-| Strategy (90 m, the opening camera) | +7.3 ms | 0 |
-| Overview (180 m) | +6.8 ms | 0 |
+| View | Old grass | Tufts to 30 m | Tufts to 56 m (now) |
+|---|---:|---:|---:|
+| Close meadow (14 m) | +3.7 ms | +13.3 ms | +24.2 ms* |
+| Low close view | +5.6 ms | +12.6 ms | |
+| Mid (35 m) | +8.0 ms | +0.8 ms | +3.3 ms |
+| Camp (40 m) | | +0.1 ms | +2.8 ms |
+| Western cascade, low | | +3.2 ms | +6.0 ms |
+| Strategy (90 m, the opening camera) | +7.3 ms | 0 | 0 |
+| Overview (180 m) | +6.8 ms | 0 | 0 |
+
+\* The last two columns were measured back to back in one later run, in which the close
+view costs +23.6 ms for tufts to 30 m. The GPU was more loaded by other programs than
+in the first measurement, so compare within a column pair, not across runs. Reaching
+56 m costs about 2.5 ms in the mid views.
 
 Close views cost more: thin blades fill the screen with small triangles, and their
 lighting is about half the cost. Levers, in order of effect: the level bands

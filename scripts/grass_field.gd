@@ -21,6 +21,10 @@ const STRIDE:=16
 ## Metre squares that carry grass: the main map, the northern and eastern strips and the
 ## western annex's southern half.
 const REGIONS:=[Rect2i(-100,0,300,200),Rect2i(0,-50,250,50),Rect2i(200,0,50,200)]
+## The tufts carry on this far past the map's edge (metres), thinning out over the last
+## APRON_FADE, so a camera at the edge looking in still has grass under it.
+const APRON:=40.0
+const APRON_FADE:=12.0
 ## Where the settlers start: turf is grazed and trodden short around it.
 const CAMP:=Vector2(100.0,100.0)
 
@@ -77,10 +81,16 @@ static func spot_hash(sx:int,sz:int,salt:int) -> float:
 	return float(h&0xFFFFFF)/16777216.0
 
 static func in_grass(x:int,z:int) -> bool:
-	if x<0 and z<100: return false
-	for region in REGIONS:
-		if region.has_point(Vector2i(x,z)): return true
-	return false
+	return outside_map(x+0.5,z+0.5)<APRON
+
+## How far a point lies outside the map (metres; negative inside): the main square and
+## the western annex (REGIONS). meadow.gdshader draws the same shape.
+static func outside_map(x:float,z:float) -> float:
+	return minf(_box_distance(Vector2(x,z),Vector2(125.0,75.0),Vector2(125.0,125.0)),_box_distance(Vector2(x,z),Vector2(-50.0,150.0),Vector2(50.0,50.0)))
+
+static func _box_distance(p:Vector2,centre:Vector2,half:Vector2) -> float:
+	var d:=(p-centre).abs()-half
+	return Vector2(maxf(d.x,0.0),maxf(d.y,0.0)).length()+minf(maxf(d.x,d.y),0.0)
 
 ## Relative weights of the variants around a point; see grass_library.gd for the variants.
 static func variant_weights(x:float,z:float,wet:float,marsh:float,fertility:float) -> PackedFloat32Array:
@@ -157,8 +167,9 @@ static func family_image(terrain,rect:Rect2,step:float,bloom:Image=null) -> Imag
 				flowering+=w[v]
 				hue+=BLOOMS[v]*w[v]
 			image.set_pixel(ix,iz,Color(w[3]/total,(w[7]+w[8])/total,flowering/total,(w[2]+w[9])/total))
-			# Flowers only show where the meadow's tufts grow (not on the hills beyond).
-			if bloom!=null and flowering>0.0 and in_grass(floori(x),floori(z)): bloom.set_pixel(ix,iz,Color(hue.r/flowering,hue.g/flowering,hue.b/flowering,flowering/total))
+			# Far flowers only show on the map's meadow, not on the hills beyond (whose
+			# apron has tufts, and flowers among them, only near the camera).
+			if bloom!=null and flowering>0.0 and outside_map(x,z)<0.0: bloom.set_pixel(ix,iz,Color(hue.r/flowering,hue.g/flowering,hue.b/flowering,flowering/total))
 	return image
 
 static func pick(weights:PackedFloat32Array,roll:float) -> int:
@@ -174,16 +185,42 @@ static func pick(weights:PackedFloat32Array,roll:float) -> int:
 func build() -> void:
 	for key in cell_keys(): cell(key)
 
+## Lowest and highest ground over a cell not yet built (for culling bounds), from a few
+## samples, a little generous.
+func cell_extent(key:Vector2i) -> Array[Vector3]:
+	var low:=Vector3(key.x*CELL,INF,key.y*CELL)
+	var high:=Vector3((key.x+1)*CELL,-INF,(key.y+1)*CELL)
+	for j in range(4):
+		for i in range(4):
+			var h:float=terrain.surface_height((key.x+i/3.0)*CELL,(key.y+j/3.0)*CELL)
+			low.y=minf(low.y,h-0.5)
+			high.y=maxf(high.y,h+0.5)
+	return [low,high]
+
+## The cells of the map itself (and those straddling its edge), built with the terrain.
 func cell_keys() -> Array[Vector2i]:
+	return _keys(false)
+
+## The apron's cells beyond the map's edge, built only when the camera comes near
+## (grass_batch.gd): about as much ground again as the map, rarely seen.
+func apron_keys() -> Array[Vector2i]:
+	return _keys(true)
+
+func _keys(apron:bool) -> Array[Vector2i]:
 	var keys:Array[Vector2i]=[]
 	var lo:=Vector2i(REGIONS[0].position)
 	var hi:=Vector2i(REGIONS[0].end)
 	for region in REGIONS:
 		lo=Vector2i(mini(lo.x,region.position.x),mini(lo.y,region.position.y))
 		hi=Vector2i(maxi(hi.x,region.end.x),maxi(hi.y,region.end.y))
+	lo-=Vector2i(int(APRON),int(APRON))
+	hi+=Vector2i(int(APRON),int(APRON))
 	for cz in range(floori(lo.y/CELL),ceili(hi.y/CELL)):
 		for cx in range(floori(lo.x/CELL),ceili(hi.x/CELL)):
-			keys.append(Vector2i(cx,cz))
+			var outside:=outside_map((cx+0.5)*CELL,(cz+0.5)*CELL)
+			# Cells wholly beyond the apron hold nothing.
+			if outside>APRON+CELL: continue
+			if (outside>CELL*0.75)==apron: keys.append(Vector2i(cx,cz))
 	return keys
 
 ## The tufts of one cell, built on first use.
@@ -218,6 +255,13 @@ func _generate(key:Vector2i,thin:bool) -> Dictionary:
 			var weights:=variant_weights(cx,cz,metre_wet,metre_marsh,fertility)
 			var dry:=f[3].get_noise_2d(cx,cz)*0.5+0.5
 			var lush:=lerpf(0.86,1.16,clampf(f[6].get_noise_2d(cx,cz)*0.5+0.5,0.0,1.0))*lerpf(0.94,1.05,fertility)
+			# Steep ground is rock (ground.gdshader shows rock from about 30 degrees): the
+			# meadow thins out on it, gone by about 45 degrees. Only the hills beyond the map
+			# are steep enough to matter (the map's own slopes are gentle, its gorge walls wet).
+			var bare_slope:=0.0
+			if outside_map(cx,cz)>0.0:
+				var steep:=Vector2(terrain.surface_height(cx+0.5,cz)-terrain.surface_height(cx-0.5,cz),terrain.surface_height(cx,cz+0.5)-terrain.surface_height(cx,cz-0.5)).length()
+				bare_slope=smoothstep(0.55,0.95,steep)
 			for spot in range(SPOTS*SPOTS):
 				var sx:=x*SPOTS+spot%SPOTS
 				var sz:=z*SPOTS+spot/SPOTS
@@ -232,6 +276,7 @@ func _generate(key:Vector2i,thin:bool) -> Dictionary:
 					if bog>0.3 and f[0].get_noise_2d(px*2.0,pz*2.0)<bog*0.7-0.25: continue
 				# Bare material patches thin the meadow exactly as the ground mosaic shows them.
 				if thin and GroundCover.rank(sx,sz,11)>=GroundCover.retention(GroundCover.coverage(px,pz),wet,px): continue
+				if bare_slope>0.0 and spot_hash(sx,sz,12)<bare_slope: continue
 				var variant:=pick(weights,spot_hash(sx,sz,3))
 				var width:=lerpf(0.83,1.10,spot_hash(sx,sz,4))*lerpf(0.87,1.03,fertility)
 				var height:=width*lerpf(0.78,1.28,spot_hash(sx,sz,9))*lush

@@ -33,19 +33,25 @@ uniform sampler2D ground_wear : hint_default_black, filter_linear_mipmap, repeat
 // Wild flowers over the meadow families' rect (grass_field.gd family_image): their mean
 // colour, and in alpha the share of tufts in flower.
 uniform sampler2D meadow_bloom : hint_default_transparent, filter_linear, repeat_disable;
+// Where the tufts sink into this ground (grass_batch.gd): the far flowers take over there.
+uniform vec2 tuft_vanish = vec2(44.0,56.0);
 #endif
 uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
 uniform bool field_bound = false;
 varying vec3 world;
 varying vec3 terrain_normal;
-float hash(vec2 p) { vec3 a=fract(vec3(p.xyx)*0.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
-float noise(vec2 p) {
-	vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
-	return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
-}
+#include "res://shaders/meadow_variation.gdshaderinc"
 // A texture without its repeat: a slow noise value picks one of several offsets and
 // two neighbouring picks are blended, so the tile never lines up across the bed.
 // Explicit gradients keep mip selection right across the jump between offsets.
+// A quarter turn by a pick's whole number (0 to 3 quarters).
+mat2 quarter_turn(float k) {
+	float q=mod(k,4.0);
+	if(q<0.5) return mat2(vec2(1.0,0.0),vec2(0.0,1.0));
+	if(q<1.5) return mat2(vec2(0.0,1.0),vec2(-1.0,0.0));
+	if(q<2.5) return mat2(vec2(-1.0,0.0),vec2(0.0,-1.0));
+	return mat2(vec2(0.0,-1.0),vec2(1.0,0.0));
+}
 vec4 untiled(sampler2D s, vec2 uv, float pick, vec2 ddx, vec2 ddy) {
 	float k=pick*8.0;
 	float i=floor(k);
@@ -63,9 +69,10 @@ void fragment() {
 	// Screen-space rate of change of the ground position, taken before any branch.
 	vec2 wdx=dFdx(world.xz);
 	vec2 wdy=dFdy(world.xz);
-	float macro=noise(world.xz*0.047)*0.65+noise(world.xz*0.16)*0.35;
-	float patch=noise(world.xz*0.37+vec2(macro*3.0));
-	float meadow_lod=smoothstep(30.0,115.0,distance(CAMERA_POSITION_WORLD,world));
+	float macro=meadow_macro(world.xz);
+	float patch=meadow_patch(world.xz,macro);
+	float view_distance=distance(CAMERA_POSITION_WORLD,world);
+	float meadow_lod=smoothstep(30.0,115.0,view_distance);
 	vec2 uv=world.xz*0.4;
 	// The meadow's two strongest families here, the second weighed by how far it stands
 	// above the third, so the mix changes smoothly wherever the ranking changes (a
@@ -88,22 +95,34 @@ void fragment() {
 	vec2 muv=world.xz/meadow_tile;
 	vec2 mdx=wdx/meadow_tile;
 	vec2 mdy=wdy/meadow_tile;
-	float pick=noise(world.xz*0.23+vec2(3.1,8.7))*8.0;
+	// Each patch of about 2 m takes the tile at its own offset and quarter turn (the bake
+	// is seen from straight above, so any quarter turn is as true as another), and
+	// neighbouring patches blend at their seams: from afar no period shows.
+	float pick=noise(world.xz*0.45+vec2(3.1,8.7))*8.0;
 	float shift=floor(pick);
-	vec3 at_a=vec3(muv+sin(vec2(3.0,7.0)*shift),float(first));
-	vec3 at_b=vec3(muv+sin(vec2(3.0,7.0)*(shift+1.0)),float(first));
-	vec4 grass_a=textureGrad(meadow_colors,at_a,mdx,mdy);
-	vec4 grass_b=textureGrad(meadow_colors,at_b,mdx,mdy);
-	vec4 gs_a=textureGrad(meadow_surfaces,at_a,mdx,mdy);
-	vec4 gs_b=textureGrad(meadow_surfaces,at_b,mdx,mdy);
+	mat2 turn_a=quarter_turn(shift);
+	mat2 turn_b=quarter_turn(shift+1.0);
+	vec3 at_a=vec3(turn_a*muv+sin(vec2(3.0,7.0)*shift),float(first));
+	vec3 at_b=vec3(turn_b*muv+sin(vec2(3.0,7.0)*(shift+1.0)),float(first));
+	vec2 adx=turn_a*mdx;
+	vec2 ady=turn_a*mdy;
+	vec2 bdx=turn_b*mdx;
+	vec2 bdy=turn_b*mdy;
+	vec4 grass_a=textureGrad(meadow_colors,at_a,adx,ady);
+	vec4 grass_b=textureGrad(meadow_colors,at_b,bdx,bdy);
+	vec4 gs_a=textureGrad(meadow_surfaces,at_a,adx,ady);
+	vec4 gs_b=textureGrad(meadow_surfaces,at_b,bdx,bdy);
 	if(blend_second>0.001) {
 		at_a.z=float(second);
 		at_b.z=float(second);
-		grass_a=mix(grass_a,textureGrad(meadow_colors,at_a,mdx,mdy),blend_second);
-		grass_b=mix(grass_b,textureGrad(meadow_colors,at_b,mdx,mdy),blend_second);
-		gs_a=mix(gs_a,textureGrad(meadow_surfaces,at_a,mdx,mdy),blend_second);
-		gs_b=mix(gs_b,textureGrad(meadow_surfaces,at_b,mdx,mdy),blend_second);
+		grass_a=mix(grass_a,textureGrad(meadow_colors,at_a,adx,ady),blend_second);
+		grass_b=mix(grass_b,textureGrad(meadow_colors,at_b,bdx,bdy),blend_second);
+		gs_a=mix(gs_a,textureGrad(meadow_surfaces,at_a,adx,ady),blend_second);
+		gs_b=mix(gs_b,textureGrad(meadow_surfaces,at_b,bdx,bdy),blend_second);
 	}
+	// The surface's normal (x, z in red and green) turns back with its sample.
+	gs_a.rg=(transpose(turn_a)*(gs_a.rg*2.0-1.0))*0.5+0.5;
+	gs_b.rg=(transpose(turn_b)*(gs_b.rg*2.0-1.0))*0.5+0.5;
 	float seam=smoothstep(0.2,0.8,pick-shift-0.1*dot(grass_a-grass_b,vec4(1.0)));
 	vec4 grass=mix(grass_a,grass_b,seam);
 	vec4 gs=mix(gs_a,gs_b,seam);
@@ -119,7 +138,7 @@ void fragment() {
 	float blend=max(gravel,bare);
 	// Mild macro moisture keeps wide views from reading as one tile; mipmaps keep the
 	// mean colour of far blades without shimmer.
-	vec3 vegetation=grass.rgb*mix(vec3(0.90,0.95,0.86),vec3(1.05,1.03,0.98),macro)*(0.93+patch*0.12)*meadow_tint;
+	vec3 vegetation=grass.rgb*meadow_variation(world.xz,macro,patch)*meadow_tint;
 	// One baked, domain-warped coverage field; no extra geometry or runtime scatter.
 	vec4 mosaic=texture(ground_mosaic,(world.xz+vec2(160.0))/520.0);
 	float green_shift=(mosaic.a-0.5)*ground_detail_amount*mix(0.2,0.1,meadow_lod);
@@ -141,8 +160,7 @@ void fragment() {
 		float footprint=max(length(wdx),length(wdy));
 		float coverage=bloom.a*0.12;
 		float flowers=mix(fleck,coverage,smoothstep(0.03,0.1,footprint))*drift;
-		float away=distance(CAMERA_POSITION_WORLD,world);
-		vegetation=mix(vegetation,bloom.rgb*meadow_tint,flowers*smoothstep(18.0,30.0,away));
+		vegetation=mix(vegetation,bloom.rgb*meadow_tint,flowers*smoothstep(tuft_vanish.x-4.0,tuft_vanish.y,view_distance));
 	}
 #endif
 	float bank_soil=river*smoothstep(0.20+bank_shift,0.42+bank_shift,shore);
@@ -215,7 +233,7 @@ void fragment() {
 	color=mix(color,soil.rgb*vec3(0.62,0.64,0.61),gravel_patch);
 	detail=mix(detail,ss,gravel_patch);
 	float slope=1.0-abs(normalize(terrain_normal).y);
-	float rock=max(smoothstep(0.09,0.38,slope),smoothstep(6.0,20.0,world.y)*smoothstep(0.35,0.7,patch));
+	float rock=max(smoothstep(0.09,0.38,slope),meadow_high_rock(world.y,patch));
 	rock=max(rock,smoothstep(0.18,0.85,mosaic.b+ragged)*inland*mix(0.12,0.04,meadow_lod)*(1.0-trodden));
 	rock*=1.0-bank_soil; // Cut river banks expose earth, not grey cliff rock.
 	rock*=1.0-smoothstep(0.0,0.3,marsh); // The swamp's pools have soft peat banks.
