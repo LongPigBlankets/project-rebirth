@@ -72,7 +72,11 @@ func run() -> void:
 
 func _pass(which:int) -> Image:
 	material.set_shader_parameter("bake_pass",which)
-	for i in range(4): await RenderingServer.frame_post_draw
+	# Draw the frames here rather than wait for the display's: macOS stops drawing a window
+	# other windows cover, and the bake would wait for ever.
+	for i in range(4):
+		await process_frame
+		RenderingServer.force_draw(false)
 	var image:=viewport.get_texture().get_image()
 	image.convert(Image.FORMAT_RGBA8)
 	image.resize(TILE,TILE,Image.INTERPOLATE_LANCZOS)

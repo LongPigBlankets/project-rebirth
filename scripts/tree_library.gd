@@ -33,8 +33,8 @@ const SPECIES:=[
 	{"height":Vector2(11,15),"bole":0.32,"radius":0.019,"crown":"narrow","width":0.2,"branches":18,"angle":48.0,"droop":0.55,"forks":1,"fork":1.0,"clusters":170,"card":1.0,"cards":5},
 	{"height":Vector2(12,16),"bole":0.38,"radius":0.03,"crown":"vase","width":0.42,"branches":12,"angle":30.0,"droop":0.3,"forks":3,"fork":0.36,"clusters":220,"card":1.2,"cards":5},
 	{"height":Vector2(15,20),"bole":0.14,"radius":0.022,"crown":"column","width":0.1,"branches":26,"angle":20.0,"droop":0.02,"forks":1,"fork":1.0,"clusters":200,"card":1.05,"cards":5},
-	{"height":Vector2(13,18),"bole":0.07,"radius":0.024,"crown":"spire","width":0.26,"branches":130,"angle":100.0,"droop":0.35,"forks":1,"fork":1.0,"clusters":0,"card":1.3,"cards":6,"whorl":5},
-	{"height":Vector2(12,16),"bole":0.09,"radius":0.023,"crown":"cone","width":0.23,"branches":120,"angle":88.0,"droop":0.05,"forks":1,"fork":1.0,"clusters":0,"card":1.35,"cards":6,"whorl":5},
+	{"height":Vector2(13,18),"bole":0.07,"radius":0.024,"crown":"spire","width":0.28,"branches":150,"angle":100.0,"droop":0.35,"forks":1,"fork":1.0,"clusters":0,"card":1.3,"cards":7,"whorl":5},
+	{"height":Vector2(12,16),"bole":0.25,"radius":0.023,"crown":"cone","width":0.3,"branches":170,"angle":94.0,"droop":0.05,"forks":1,"fork":1.0,"clusters":0,"card":1.35,"cards":8,"whorl":6},
 ]
 
 static var _plans:={}
@@ -53,7 +53,9 @@ static func envelope(shape:String,t:float) -> float:
 		"narrow": return pow(sin(PI*(t*0.95+0.05)),1.1)
 		"vase": return lerpf(0.35,1.0,smoothstep(0.0,0.75,t))*sqrt(maxf(0.0,1.0-pow(maxf(t-0.7,0.0)/0.3,2.0)))
 		"column": return pow(sin(PI*minf(t*0.9+0.08,1.0)),0.5)
-		"cone": return pow(1.0-t,0.9)
+		# A straight cone whose lowest whorls are a little shorter, so the crown's foot is
+		# rounded rather than a flat skirt.
+		"cone": return (1.0-t)*lerpf(0.72,1.0,smoothstep(0.0,0.14,t))
 		"spire": return pow(1.0-t,1.3)
 	return 1.0
 
@@ -184,6 +186,16 @@ static func plan(species:int,variant:int,form:int) -> Dictionary:
 		var d:=(out*sin(angle)+Vector3.UP*cos(angle)).normalized()
 		var from_axis:=Vector2(at.x,at.z).length()
 		var reach:=maxf(envelope(p.crown,along)*width*(1.0 if conifer else 0.8)-from_axis*0.6,0.4)
+		# A conifer's fronds grow with the room at their height (long in the skirt, short
+		# near the point) and its branch stops short of the outline by about their length,
+		# so the fronds, not the branch tips, draw the cone.
+		var frond:=0.0
+		# The fir's upper crown is a quarter bushier: longer fronds, and more of them.
+		var top_boost:=lerpf(1.0,1.25,smoothstep(0.4,0.85,along)) if species==FIR else 1.0
+		if conifer:
+			var room:=envelope(p.crown,along)*width
+			frond=clampf(room*0.45+0.3,0.35,float(p.card)*1.1)*top_boost
+			reach=maxf(room-from_axis*0.6-frond*0.8,0.15)
 		var length:=reach/maxf(sin(angle),0.35)*rng.randf_range(0.8,1.05)
 		# Steep limbs stop at the crown's top.
 		length=minf(length,maxf(height*1.02-at.y,0.6)/maxf(cos(angle),0.2))
@@ -214,14 +226,14 @@ static func plan(species:int,variant:int,form:int) -> Dictionary:
 				lines.append(clipped_sub[0])
 		if conifer:
 			# Shoots all along the branch, turned every way about it; spruce's hang a little.
-			var n:=int(p.cards)
+			var n:=roundi(float(p.cards)*top_boost)
 			var about:=_frame(d)
 			for c in range(n):
 				var s:=lerpf(0.1,1.0,float(c)/(n-1))
 				var roll:=rng.randf_range(-PI,PI)
 				var side:Vector3=about[0]*cos(roll)+about[1]*sin(roll)
 				var shoot:=(_along_dir(limb,s)+side*0.4+Vector3.DOWN*(0.6 if species==SPRUCE else 0.05)).normalized()
-				cards.append(_card(_along(limb,s),shoot,float(p.card)*lerpf(0.8,1.25,clampf(length/3.0,0.0,1.0))*rng.randf_range(0.85,1.1),species,true,rng))
+				cards.append(_card(_along(limb,s),shoot,frond*rng.randf_range(0.85,1.1),species,true,rng))
 	# Broadleaf crowns: leaf clusters fill the crown's outline, thickest toward its
 	# surface, each on a twig from the nearest limb.
 	var clusters:=int(float(p.clusters)*(0.75 if stand else 1.0))
@@ -440,6 +452,35 @@ static func _tube(st:SurfaceTool,points:PackedVector3Array,radii:PackedFloat32Ar
 				st.set_uv2(v[3])
 				st.add_vertex(v[0])
 
+## Where a point sits in its tree's crown, for shading: how far out (0 at the core, 1 at
+## 1.2 times the outline) and which way the crown's surface faces there. Broadleaf crowns
+## are taken as their ellipsoid. A conifer's is a cone, widest at its foot: as an
+## ellipsoid, its skirt would face the ground and the middle of its cone count as deep
+## inside, and the whole tree would draw nearly black.
+static func _crown_shell(p:Vector3,tree_plan:Dictionary) -> Array:
+	var species:=int(tree_plan.species)
+	if species!=SPRUCE and species!=FIR:
+		var rel:=(p-Vector3(tree_plan.centre))/Vector3(tree_plan.radii)
+		return [clampf(rel.length(),0.0,1.2)/1.2,(rel/Vector3(tree_plan.radii)).normalized()]
+	var shape:String=SPECIES[species].crown
+	var width:float=tree_plan.width
+	var bole:float=tree_plan.bole
+	var span:=maxf(float(tree_plan.height)-bole,0.5)
+	var t:=clampf((p.y-bole)/span,0.0,1.0)
+	var room:=maxf(envelope(shape,t)*width,0.3)
+	# The outline's slope (metres of radius per metre of height; negative, as it narrows).
+	var lo:=maxf(t-0.03,0.0)
+	var hi:=minf(t+0.03,1.0)
+	var slope:=(envelope(shape,hi)-envelope(shape,lo))*width/((hi-lo)*span)
+	var across:=Vector2(p.x,p.z)
+	var d:=across.length()
+	var out:=Vector3(across.x,0.0,across.y)/d if d>0.01 else Vector3.ZERO
+	# Surface of revolution d = r(y): its outward normal is (x/d, -r'(y), z/d). Under the
+	# lowest whorl the skirt's underside faces down.
+	var normal:=(out-Vector3.UP*slope).normalized() if d>0.01 else Vector3.UP
+	if p.y<bole: normal=normal.lerp(Vector3.DOWN,smoothstep(bole,bole-1.0,p.y)*0.6).normalized()
+	return [clampf(d/room,0.0,1.2)/1.2,normal]
+
 ## A leaf card: the spray's stem at the card's bottom edge sits at the twig. Its vertex
 ## normals lean out from the crown's centre, and CUSTOM0 carries the card's own face (so
 ## the leaf shader can tilt each leaf by the atlas normal) and, in w, the species plus the
@@ -455,11 +496,15 @@ static func _emit_card(st:SurfaceTool,card:Array,scale:float,tree_plan:Dictionar
 	var cell:=Vector2(tile%ATLAS_COLUMNS,tile/ATLAS_COLUMNS)/Vector2(ATLAS_COLUMNS,ATLAS_ROWS)
 	var span:=Vector2(1.0/ATLAS_COLUMNS,1.0/ATLAS_ROWS)
 	var centre:Vector3=tree_plan.centre
-	var radii:Vector3=tree_plan.radii
 	var height:float=tree_plan.height
 	var h:=size*0.5
-	# The far level's larger cards sit a little further in, keeping the crown's outline.
+	# The far level's larger cards sit a little further in, keeping the crown's outline. A
+	# conifer's instead keeps its tip where the near card's is and grows back along the
+	# branch: its crown is a dense shell of fronds, and far cards reaching past the near
+	# ones would shade the whole sunlit shell (the far level casts every tree's shadow).
+	var conifer:=int(tree_plan.species)==SPRUCE or int(tree_plan.species)==FIR
 	var start:=at-toward*size*0.08+(centre-at).normalized()*(scale-1.0)*float(card[3])*0.5
+	if conifer: start=at-toward*(float(card[3])*0.08+(size-float(card[3])))
 	# Near cards fold down their middle (wings 22 degrees below the spine), so no view sees
 	# a card wholly edge-on; far ones stay flat (the fold is lost at that size).
 	var fold:=0.38 if scale<=1.0 else 0.0
@@ -471,12 +516,13 @@ static func _emit_card(st:SurfaceTool,card:Array,scale:float,tree_plan:Dictionar
 	var across:=h*cos(fold)
 	var below:=h*sin(fold)
 	var offsets:=[Vector2(-across,below),Vector2.ZERO,Vector2(across,below),Vector2(across,below),Vector2.ZERO,Vector2(-across,below)]
-	for index in [0,4,1,0,5,4,1,3,2,1,4,3]:
+	# A folded card is two quads either side of its spine; a flat one needs only one.
+	for index in ([0,4,1,0,5,4,1,3,2,1,4,3] if fold>0.0 else [0,3,2,0,5,3]):
 		var corner:Array=corners[index]
 		var p:Vector3=corner[0]
-		var rel:=(p-centre)/radii
-		var outer:=clampf(rel.length(),0.0,1.2)/1.2
-		var crown:=(rel/radii).normalized()
+		var shell:=_crown_shell(p,tree_plan)
+		var outer:float=shell[0]
+		var crown:Vector3=shell[1]
 		st.set_color(Color(tint.r,tint.g,tint.b,outer))
 		st.set_normal((facing*0.25+crown*0.75).normalized())
 		st.set_tangent(Plane(right,-1.0))

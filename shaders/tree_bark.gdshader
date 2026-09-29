@@ -157,12 +157,13 @@ void fragment() {
 		dark_bark=vec3(0.04,0.022,0.015);
 		depth=0.008;
 	} else {
-		// Fir: smooth silver-grey with resin blisters, cracking only at the foot.
+		// Fir: smooth grey with resin blisters, cracking only at the foot (lighter, it read
+		// as a birch's once the lowest quarter of the trunk stood bare).
 		float blister=smoothstep(0.75,0.85,1.0-plates(0.05,0.05,0.3).x);
 		float foot=smoothstep(3.0,0.5,height)*(1.0-limb);
 		h=0.85+blister*0.15-foot*(1.0-smoothstep(0.02,0.2,plates(0.08,0.2,1.2).y))*0.6;
-		light_bark=vec3(0.262,0.254,0.216);
-		dark_bark=vec3(0.06,0.056,0.047);
+		light_bark=vec3(0.15,0.142,0.12);
+		dark_bark=vec3(0.05,0.045,0.036);
 		depth=0.005+foot*0.012;
 		rough=0.8;
 	}

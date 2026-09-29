@@ -15,8 +15,8 @@ through the same factory.
 | Birch | 11–15 | narrow, twigs weeping | white with lenticels and dark marks, black fissured foot | water's edge, uplands, woods |
 | Elm | 12–16 | vase on three leaders | brown, deep corky ridges | meadow, water's edge, woods |
 | Poplar | 15–20 | tall column | grey-green with dark diamonds, furrowed foot | water's edge |
-| Spruce | 13–18 | cone, branches sweeping down, tips up | small reddish scales | uplands, woods |
-| Fir | 12–16 | cone, flatter tiers | smooth silver-grey, resin blisters | uplands, woods |
+| Spruce | 13–18 | spire, branches sweeping down, tips up | small reddish scales | uplands, woods |
+| Fir | 12–16 | bushy cone, wide at its foot, on a bare trunk for the lowest quarter | smooth grey, resin blisters | uplands, woods |
 
 A tree **grown in the open** (fewer than two other trees within 5 m) spreads its crown to
 its species' full width. One **grown in a stand** is 10% taller, with a crown 60% as wide
@@ -53,16 +53,32 @@ meshes build in under half a second.
      surface. Each is five cards on a short twig from the nearest limb; scaffolds are
      clipped at the crown's surface. A cluster more than 1.8 m from any limb shows no
      twig, because long straight twigs read as wires.
-   - *Conifers*: 120–130 branches in whorls of five (the fir's in clean tiers), six
-     frond cards along each, turned every way about the branch. Spruce fronds hang.
-     The leader stops short of the top, under a small upright leading shoot.
+   - *Conifers*: branches in whorls, frond cards all along each, turned every way about
+     the branch. The fronds grow with the room at their height: long in the skirt,
+     short toward the point. Each branch stops short of the outline by about a frond's
+     length, so the fronds, not the branch tips, draw the cone.
+     - Fir: 170 branches in whorls of six, eight fronds each, a quarter more (and a
+       quarter longer) in the upper crown. Its crown is a straight cone from a quarter
+       of its height, the lowest whorls a little shorter so the foot is rounded, not a
+       flat skirt.
+     - Spruce: 150 branches in whorls of five, seven fronds each, hanging. Its spire
+       keeps branches low on the trunk.
+     - The leader stops short of the top, under a small upright leading shoot.
    - Near cards fold 22° down their spine, so none is ever seen wholly edge-on.
    - Broadleaf cards face mostly up and out, so they look full from the strategy
      camera; the leaf shader turns them toward a lower viewer (below).
 
 Leaf cards show sprays from the leaf atlas. Their normals lean out from the crown's
-centre, so a crown shades as one soft mass. The atlas normal adds each leaf's own tilt.
+surface, so a crown shades as one soft mass. The atlas normal adds each leaf's own tilt.
 A card's colour alpha records how far out it sits, and inner cards are shaded.
+- A broadleaf crown is taken as its ellipsoid for this.
+- A conifer's is its cone (`TreeLibrary._crown_shell`). As an ellipsoid, its skirt
+  faced the ground and the middle of its cone counted as deep inside, so the whole tree
+  drew nearly black.
+- The far level's larger conifer cards keep their tips where the near cards' tips are
+  and grow back along the branch. Reaching past the near cards, they had shaded the
+  whole sunlit shell, since the far level casts every tree's shadow.
+- A flat far card is one quad; a folded near card is two.
 
 ### Leaf atlas
 
@@ -75,13 +91,21 @@ tiles.
 - **Broadleaf spray**: a stem with 13 side twigs, each with two sub-twigs. They
   carry leaves 5–8 cm long in the game, of the species' outline: oak lobed, maple with
   five lobes, birch toothed and ovate, elm oval and serrated, poplar a rounded delta.
-- **Conifer spray**: a frond of 13 side shoots. Spruce has needles all round; fir's
-  lie flat either side.
+- **Conifer spray**: a frond of 22 side shoots, each with three sub-shoots, dense with
+  needles 2.5–4 cm long in the game. Spruce has needles all round; fir's lie flat either
+  side. Each shoot is darker toward its base and lighter at its tip, where this year's
+  growth is. The twigs are dark and thin, hidden under the needles.
+  - Earlier sprays read as ferns: 13 widely spaced shoots of 6 cm needles. Their twigs
+    were as light as the needles, and each needle's pale midrib (a highlight line on a
+    broad leaf) made it half grey.
 
 About one leaf in twelve shows its paler underside. Leaf colours are linear albedo,
-near the meadow grass's; needles are darker.
+near the meadow grass's; needles are about half as bright as broad leaves, as real
+ones are.
 
-The bake needs a display. **Re-import afterwards** (`godot --headless --editor
+The bake needs a display, and draws its own frames (macOS stops drawing a window other
+windows cover, and waiting for the display's frames hung the bake). **Re-import
+afterwards** (`godot --headless --editor
 --import`): the game reads the imported copy, so an un-imported bake has no effect.
 
 ```sh
@@ -134,7 +158,7 @@ godot --path . --script res://tools/bake_leaves.gd
     odd crack across.
   - Birch: white with lenticels and black diamond marks, fissured at the foot.
   - Poplar: grey-green with dark diamonds.
-  - Spruce: scales. Fir: smooth with resin blisters.
+  - Spruce: scales. Fir: smooth grey with resin blisters.
   - Relief comes from the pattern's height through screen-space derivatives. Fine
     detail averages out with distance rather than aliasing.
   - Lichen grows on the broadleaves' older bark and moss at the foot.
@@ -191,6 +215,13 @@ The cost is overdraw: the far level's half of the cards at 1.4× cover nearly th
 near level's area. A third of the cards at 1.5× would cut it by about a quarter, at
 the price of coarser crowns from above.
 
+The bushier conifers (about twice the fir's fronds) cost nothing: drawing each flat far
+card as one quad instead of two halved the far level's card triangles for every
+species. Timed back to back with the trees before them (all trees shown and hidden,
+under heavy load from other programs, so compare within a row): the conifers seen side
+on +2.7 ms (was +2.7), the western woods +8.3 (was +9.5), the northern woods +3.4 (was
++4.6), the strategy view +4.7 (was +6.6).
+
 To time trees, run `tests/grass_look_capture.gd` with `GRASS_LOOK_TIMING=1` and
 `GRASS_LOOK_SUBJECT=trees`. Configs can switch tree shadows, the far level, the near
 range, dithering and leaf lighting.
@@ -209,7 +240,8 @@ range, dithering and leaf lighting.
 - `tests/grass_look_capture.gd` with `GRASS_LOOK_TREES=gallery` plants every species,
   open and in a stand, at x 140–224 m, z 74 and 90. The `trees-row`,
   `trees-row-back`, `trees-top` and `trees-close` views frame them. `trees-side`,
-  `trees-side-birch` and `trees-side-far` see the crowns at eye level, and `orbit-0` to
+  `trees-side-birch` and `trees-side-far` see the crowns at eye level, `conifers-side`,
+  `conifers-far` and `conifers-top` the fir and spruce, and `orbit-0` to
   `orbit-7` walk round the maple and birch. `woods-west` and `woods-north` look at the
   real woods. `GRASS_LOOK_LEAF_TURN=0` shows the cards unturned.
 - `tests/tree_library_test.gd` also checks that each leaf corner, taken back by its
