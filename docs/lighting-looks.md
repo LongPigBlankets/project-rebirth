@@ -166,6 +166,44 @@ Each fix was tried alone and measured before it was kept.
 - **Contrast.** The S-curve is a little firmer (0.16, was 0.12). The owner's references
   run much wider from dark to light.
 
+**Grass in shadow read as lit.** The same playtester found the grass lit
+inconsistently: some patches too bright for the shadows round them. Traced in the
+`low-south` view at 17:30, when the sun is 14° up and nearly due west:
+- **Where the shadows come from.** Each caster group was switched off in turn, still
+  drawn but casting no shadow, and differenced against the full frame (see below).
+  - Trees shade 52% of the frame on their own: the tree row west of the camera throws
+    shadows about 45 m long across the whole foreground.
+  - Bushes shade 7%.
+  - Grass blades shade 7%, only within about 11 m, where the nearest level casts.
+  - Stones, outcrops and the hills' relief casters shade nothing here.
+  - A plan view (`low-south-plan`) shows the tree row's shadow band on the ground.
+  - Grass shadows at every level (`shadow_lod` 3) change the brightness by under 1%.
+  - The whole foreground lies in the first, sharpest shadow cascade; its edge runs along
+    the tree line about 30 m out (`debug_draw` `pssm_splits`).
+- **Why grass there looked lit.**
+  - In the trees' shadow, the ground kept 37% of its sunlit brightness, but the grass
+    over it kept 51%. 15% of those grass pixels were as bright as full sun.
+  - With the sun switched off, a grass probe with no specular showed that about a third
+    of the shaded grass's light (two fifths of what the sky gave it) was reflected sky,
+    which a sun shadow cannot block.
+  - Reflections read the sky's lighting map, drawn two to three times as bright as the
+    sky on screen to lift the fill (`light_boost`; three near sunset). Blades mirrored
+    that sky in full at a grazing view.
+  - The bright streaks in the foreground were partly real gaps between the crowns'
+    shadows and partly this sheen.
+- **Fix.** Grass now mirrors the sky half as much (`meadow.gdshader` `SPECULAR`
+  0.25–0.1, was 0.5–0.2). Shaded grass keeps 44% of its sunlit brightness. At 10:00 the
+  meadow is about 4–5% darker overall and its highlights are unchanged.
+- **Also worth doing.** Directly under a crown, both the sky fill and its reflections
+  should drop, because the crown hides most of the sky. Grass's AO carries both (with AO
+  at 0 and the sun off, grass goes nearly black), so a baked canopy map fed into AO could
+  do it cheaply. It would not have helped here: this shade is open, far from the crowns.
+
+The harness drives these tests (`GRASS_LOOK_ENV`): `no_cast` (drawn but casting no
+shadow), `sun_shadows`, `sun_energy` (0 leaves the sky light only), `debug_draw`
+(`pssm_splits`, `lighting`, `ssao`, `unshaded`). `GRASS_LOOK_SET` also takes
+`tree_near_shadow`.
+
 Kept as they were: golden-hour timing and colour (see above), and the fill's strength.
 Fill at 1.05 instead of 1.5 only dulled the day.
 

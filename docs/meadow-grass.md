@@ -159,6 +159,10 @@ nearly all baked meadow: its nearest ground is about 65 m away. Each cell
 uses the template of the level its nearest tuft needs. Only level-0 cells cast shadows;
 all grass receives them. The shader works everything out per vertex (level shrink and
 widening, sinking, clearings, flooding, wind, colour) and passes on two small varyings.
+Blades mirror the sky at half what a waxy leaf's reflectance would give (`SPECULAR`
+0.25–0.1). The sky's lighting map, which reflections read too, is drawn two to three
+times as bright as the sky on screen, and at full strength grass in a tree's shadow read as lit
+from a low camera (`docs/lighting-looks.md`).
 
 ## Baked ground
 

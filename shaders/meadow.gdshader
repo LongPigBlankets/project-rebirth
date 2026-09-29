@@ -165,8 +165,13 @@ void vertex() {
 void fragment() {
 	ALBEDO=tuft_color;
 	ROUGHNESS=surface.x;
-	// Waxier strips (smoother) catch more of the sun: 0.5 for petals down to 0.2 for chaff.
-	SPECULAR=mix(0.5,0.2,clamp((surface.x-0.42)/0.33,0.0,1.0));
+	// Waxier strips (smoother) catch more of the sun: 0.25 for petals down to 0.1 for
+	// chaff. Half what a waxy leaf's own reflectance would give: the sky's lighting map,
+	// which reflections read too, is drawn two to three times as bright as the sky on
+	// screen (to lift the fill in shade), and blades mirrored it in full at a grazing view,
+	// so from a low camera grass in a tree's shadow kept half its sunlit brightness and
+	// read as lit.
+	SPECULAR=mix(0.25,0.1,clamp((surface.x-0.42)/0.33,0.0,1.0));
 	BACKLIGHT=surface.y>0.0 ? tuft_color*surface.y : vec3(max(tuft_color.r,max(tuft_color.g,tuft_color.b))*-surface.y);
 	AO=surface.z;
 	AO_LIGHT_AFFECT=0.3;

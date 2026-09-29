@@ -20,7 +20,11 @@ extends SceneTree
 ##   GRASS_LOOK_RUN      game hours to simulate before capturing (settlers walk, paths wear)
 ##   GRASS_LOOK_ENV      JSON of environment switches applied after the look, e.g.
 ##                       {"ssao":false,"ssil":false,"msaa":0,"taa":true,"soft_shadows":4,
-##                       "sun_shadows":false,"hide":["RiverMist"]} (hide: terrain children)
+##                       "sun_shadows":false,"hide":["RiverMist"]} (hide: terrain children),
+##                       "no_cast":["Bushes"] (terrain children still drawn, casting no
+##                       shadow; shadow-only casters are hidden), "sun_energy":0 (sky light
+##                       only), "debug_draw":
+##                       "pssm_splits" (or "lighting", "ssao", "unshaded": Godot's views)
 ##   GRASS_LOOK_SEASON   "autumn,leaf_fall" for the broadleaves (tree_library.gd set_season)
 ##   GRASS_LOOK_LEAF_TURN radians leaf cards may turn toward the viewer (0: as grown)
 ##   GRASS_LOOK_LIGHT    JSON of lighting_controller.gd variables to try, e.g.
@@ -108,6 +112,9 @@ const VIEWS:={
 	# east along the camp, and along a river bank.
 	"low-south":{"target":Vector3(150,0,176),"distance":20.0,"yaw":3.14,"tilt":0.14},
 	"low-east":{"target":Vector3(215,0,100),"distance":18.0,"yaw":-1.57,"tilt":0.12},
+	# The low-south view's ground seen from above (up is south, as in that view): its
+	# camera stands at z 156, the ground in its frame runs from about z 164 to the hills.
+	"low-south-plan":{"target":Vector3(150,0,188),"distance":62.0,"yaw":3.14,"tilt":1.5},
 	# Eye height in the open meadow, looking at distant hills along clear sightlines: west
 	# to the western upland (the map's edge 155 m off), and north-west from the annex's
 	# corner (130 m off).
@@ -217,6 +224,10 @@ func _tree_state(config:Dictionary) -> void:
 		var shade:=tree.get_node_or_null("Shade") as MeshInstance3D
 		if far==null or shade==null: continue
 		shade.visible=config.get("tree_shade",true)
+		# tree_near_shadow: the full near mesh casts instead of the far one (diagnostics).
+		if config.get("tree_near_shadow",false):
+			shade.visible=false
+			tree.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		var all_far:bool=config.get("tree_far",false)
 		var reach:float=config.get("tree_range",45.0)
 		tree.visibility_range_end=0.01 if all_far else reach
@@ -333,9 +344,16 @@ func run() -> void:
 		if switches.has("taa"): root.use_taa=bool(switches.taa)
 		if switches.has("soft_shadows"): RenderingServer.directional_soft_shadow_filter_set_quality(int(switches.soft_shadows))
 		if switches.has("sun_shadows"): app.view.sunlight.shadow_enabled=bool(switches.sun_shadows)
+		if switches.has("sun_energy"): app.view.sunlight.light_energy=float(switches.sun_energy)
 		for label in switches.get("hide",[]):
 			var node:=terrain.get_node_or_null(str(label)) as Node3D
 			if node!=null: node.visible=false
+		for label in switches.get("no_cast",[]):
+			var node:Node=terrain.get_node_or_null(str(label))
+			if node is GeometryInstance3D and (node as GeometryInstance3D).cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY: (node as Node3D).visible=false
+			elif node!=null and "cast_shadow" in node: node.set("cast_shadow",GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+		var debug_views:={"pssm_splits":Viewport.DEBUG_DRAW_PSSM_SPLITS,"lighting":Viewport.DEBUG_DRAW_LIGHTING,"ssao":Viewport.DEBUG_DRAW_SSAO,"unshaded":Viewport.DEBUG_DRAW_UNSHADED}
+		if switches.has("debug_draw"): root.debug_draw=debug_views[str(switches.debug_draw)]
 	_freeze()
 	var grass=terrain.get_node("MeadowTufts")
 	# GRASS_LOOK_SET: one JSON config (as in GRASS_LOOK_CONFIGS) applied before capturing.
@@ -343,7 +361,7 @@ func run() -> void:
 		var chosen:Dictionary=JSON.parse_string(env("GRASS_LOOK_SET",""))
 		_configure(grass,chosen)
 		# Tree settings (as GRASS_LOOK_SUBJECT=trees takes them) apply too.
-		for key in ["tree_shade","tree_far","tree_range","tree_fade","leaf_unshaded","leaf_turn"]:
+		for key in ["tree_shade","tree_far","tree_range","tree_fade","leaf_unshaded","leaf_turn","tree_near_shadow"]:
 			if chosen.has(key):
 				_tree_state(chosen)
 				break
