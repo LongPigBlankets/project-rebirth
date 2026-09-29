@@ -1,0 +1,163 @@
+# Trees
+
+The valley grows seven species: oak, maple, birch, elm, poplar, spruce and fir. Every
+wood resource is one tree. `scripts/tree_library.gd` grows the meshes by rule;
+`scripts/tree_factory.gd` picks a species for each site and places it.
+`world_view.gd` asks the factory for each wood resource; picking and shadow settings go
+through the same factory.
+
+## Species
+
+| Species | Height (m) | Crown | Bark | Where it grows |
+|---|---|---|---|---|
+| Oak | 10–14 | broad dome on three leaders | grey-brown, deep cracks between tall plates, lichen | meadow, woods |
+| Maple | 10–13 | oval on two leaders | grey, shallow fissures between long plates | meadow, woods |
+| Birch | 11–15 | narrow, twigs weeping | white with lenticels and dark marks, black fissured foot | water's edge, uplands, woods |
+| Elm | 12–16 | vase on three leaders | brown, deep corky ridges | meadow, water's edge, woods |
+| Poplar | 15–20 | tall column | grey-green with dark diamonds, furrowed foot | water's edge |
+| Spruce | 13–18 | cone, branches sweeping down, tips up | small reddish scales | uplands, woods |
+| Fir | 12–16 | cone, flatter tiers | smooth silver-grey, resin blisters | uplands, woods |
+
+A tree **grown in the open** (fewer than two other trees within 5 m) spreads its crown to
+its species' full width. One **grown in a stand** is 10% taller, with a crown 60% as wide
+starting higher up. Each species has three variants. A tree's id picks its variant,
+turn and size (0.88–1.14×).
+
+**Sites** (`TreeFactory.site`):
+
+- **By water**, within 9 m of a water tile: poplar, birch and elm, with some maple and
+  oak.
+- **Uplands**, ground 2.5 m or higher: spruce, fir and birch, with some oak.
+- **Woods** (a stand): oak and maple, then elm, birch, spruce and fir.
+- **Open meadow**: oak and maple, then elm, birch and a few poplars.
+
+One species leads each patch of about 12 m (its weight ×4), so woods grow in groves
+rather than salt and pepper. The start map has 306 trees: 104 oak, 74 maple, 34 birch,
+39 elm, 16 poplar, 23 spruce and 16 fir. 200 of them grow in stands.
+
+## How a tree is grown
+
+`TreeLibrary.plan(species, variant, form)` lays out the structure. `tree(…, level)`
+draws it into a mesh with two surfaces, bark and leaves. Both are cached, and all 84
+meshes build in under half a second.
+
+1. **Roots and trunk.** Five root flares enter the ground. The trunk is gently sinuous
+   and tapers from a flared base. Oak, maple and elm fork into leaders at 36–48% of
+   their height.
+2. **Scaffold branches.** They leave the trunk or leaders at the species' angle and
+   reach toward the crown's outline (`envelope()`: dome, oval, narrow, vase, column or
+   cone). Broadleaf scaffolds each carry two secondary branches. Steep limbs stop at
+   the crown's top.
+3. **Leaves.**
+   - *Broadleaves*: 170–240 leaf clusters fill the outline, thickest toward its
+     surface. Each is five cards on a short twig from the nearest limb; scaffolds are
+     clipped at the crown's surface. A cluster more than 1.8 m from any limb shows no
+     twig, because long straight twigs read as wires.
+   - *Conifers*: 120–130 branches in whorls of five (the fir's in clean tiers), six
+     frond cards along each, turned every way about the branch. Spruce fronds hang.
+     The leader stops short of the top, under a small upright leading shoot.
+   - Near cards fold 22° down their spine, so none is ever seen wholly edge-on.
+
+Leaf cards show sprays from the leaf atlas. Their normals lean out from the crown's
+centre, so a crown shades as one soft mass. The atlas normal adds each leaf's own tilt.
+A card's colour alpha records how far out it sits, and inner cards are shaded.
+
+### Leaf atlas
+
+`tools/bake_leaves.gd` renders each species' sprays (`scripts/leaf_shapes.gd`) straight
+down into `assets/trees/leaf_atlas_color.png` (colour, coverage in alpha) and
+`leaf_atlas_normal.png`. There are two sprays per species, in 512 px tiles.
+
+- **Broadleaf spray**: a stem with 13 side twigs, each with two sub-twigs. They
+  carry leaves 5–8 cm long in the game, of the species' outline: oak lobed, maple with
+  five lobes, birch toothed and ovate, elm oval and serrated, poplar a rounded delta.
+- **Conifer spray**: a frond of 13 side shoots. Spruce has needles all round; fir's
+  lie flat either side.
+
+About one leaf in twelve shows its paler underside. Leaf colours are linear albedo,
+near the meadow grass's; needles are darker.
+
+The bake needs a display. **Re-import afterwards** (`godot --headless --editor
+--import`): the game reads the imported copy, so an un-imported bake has no effect.
+
+```sh
+godot --path . --script res://tools/bake_leaves.gd
+```
+
+### Shaders
+
+- **`shaders/tree_leaves.gdshader`**:
+  - Alpha-scissored cards. Coverage is kept up in the mipmaps, so far crowns stay full.
+  - Cards seen edge-on fade out rather than drawing as dark lines.
+  - Near the camera, a dither thins cards out: broadleaf cards between 3 and 1.5 m,
+    conifer fronds between 5 and 3 m.
+  - Leaves transmit light as albedo squared, scaled up, so a backlit leaf glows
+    yellow-green instead of going white under the tone curve; needles transmit a
+    third as much.
+  - A waxy sheen shows on upper faces only, and little at a graze, where it would
+    frost the crown's top.
+  - Inner leaves are shaded and a little warmer.
+  - Each tree gets its own shade of its species' green.
+  - Crowns lean with the gusts, and each card flutters on its own. `motion_time` pins
+    the sway for captures.
+- **`shaders/tree_bark.gdshader`**: bark is drawn on each limb's own cylinder. The
+  pattern count around a limb is a whole number set by its base radius, so it wraps
+  without a seam and spreads as the limb tapers.
+  - Oak, elm and maple: rounded ridges between meandering vertical fissures, with the
+    odd crack across.
+  - Birch: white with lenticels and black diamond marks, fissured at the foot.
+  - Poplar: grey-green with dark diamonds.
+  - Spruce: scales. Fir: smooth with resin blisters.
+  - Relief comes from the pattern's height through screen-space derivatives. Fine
+    detail averages out with distance rather than aliasing.
+  - Lichen grows on the broadleaves' older bark and moss at the foot.
+  - The trunk's foot swells into five buttresses.
+
+## Levels of detail and cost
+
+- **Near level**: every twig and card, up to about 11,000 triangles.
+- **Far level**: no twigs, half the cards at 1.4×, branches as three-point tubes, up to
+  about 3,500 triangles. It takes over at 45 m (`TreeFactory.FAR_RANGE`), with an 8 m
+  margin against flicker.
+- **The switch is not dithered.** A dithered crossfade shaded every layer of leaves and
+  cost a wood five times as much.
+- **Shadows** always come from the far level, through a shadow-only child ("Shade").
+  With low shadow settings (`tree_proxies`), the crown ellipsoid from
+  `TreeLibrary.proxy` casts instead.
+- **Picking** uses the same proxy, the trunk plus the crown as an ellipsoid.
+
+Cost of all trees at 3600×2025 under the Pristine look. Trees were shown and hidden
+alternately within one run; the old trees were timed the same way, back to back with
+an earlier version of the new ones, on a GPU shared with other programs, so compare
+columns rather than absolute numbers:
+
+| View | Old trees | New trees |
+|---|---:|---:|
+| Opening strategy view (90 m) | +9.9 ms | +5.9 ms |
+| Woods by the river (60 m) | +17.4 ms | +7.6 ms |
+| Meadow, 35 m | +1.3 ms | +3.5 ms |
+| Camp, 40 m | +1.7 ms | +2.7 ms |
+
+The cost is overdraw: the far level's half of the cards at 1.4× cover nearly the
+near level's area. A third of the cards at 1.5× would cut it by about a quarter, at
+the price of coarser crowns from above.
+
+To time trees, run `tests/grass_look_capture.gd` with `GRASS_LOOK_TIMING=1` and
+`GRASS_LOOK_SUBJECT=trees`. Configs can switch tree shadows, the far level, the near
+range, dithering and leaf lighting.
+
+## Checks
+
+- `tests/tree_library_test.gd` checks that every species, variant, form and level:
+  - builds with both surfaces;
+  - stays within its triangle budget;
+  - stands its height;
+  - finds its proxy.
+
+  It also checks that the factory draws the chosen species, levels hand over at one
+  distance, shadows come from the light level, and species spread over the real map by
+  site.
+- `tests/grass_look_capture.gd` with `GRASS_LOOK_TREES=gallery` plants every species,
+  open and in a stand, at x 140–224 m, z 74 and 90. The `trees-row`,
+  `trees-row-back`, `trees-top` and `trees-close` views frame them. `woods-west` and
+  `woods-north` look at the real woods.

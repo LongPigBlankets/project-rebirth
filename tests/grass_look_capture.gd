@@ -6,12 +6,23 @@ extends SceneTree
 ##   GRASS_LOOK_LIGHTING lighting look id from lighting_looks.gd (default baseline)
 ##   GRASS_LOOK_HOUR     hour of day (default 10)
 ##   GRASS_LOOK_TIMING   "1" times each view with the grass shown and hidden, alternating
+##   GRASS_LOOK_SUBJECT  what timing shows and hides: "grass" (default) or "trees" (every
+##                       resource visual, nearly all of them trees). With trees, a config may
+##                       set "tree_shade":false (no tree shadows), "tree_far":true (far
+##                       meshes at every distance), "tree_range" (metres), "tree_fade":true
+##                       (dither between levels) or "leaf_unshaded":true
 ##   GRASS_LOOK_ROUNDS   timing rounds per view (default 6)
 ##   GRASS_LOOK_FRAMES   frames per timing sample (default 30)
 ##   GRASS_LOOK_JSON     optional path for the timing results
 ##   GRASS_LOOK_SET      one JSON config (as below) applied before capturing
 ##   GRASS_LOOK_PLACE    "kind@x,y[,turns];..." finished buildings placed first (tiles)
 ##   GRASS_LOOK_RUN      game hours to simulate before capturing (settlers walk, paths wear)
+##   GRASS_LOOK_ENV      JSON of environment switches applied after the look, e.g.
+##                       {"ssao":false,"ssil":false,"msaa":0,"taa":true,"soft_shadows":4,
+##                       "sun_shadows":false}
+##   GRASS_LOOK_TREES    "gallery": a row of every tree species grown in the open (z 74,
+##                       oak at x 140 to fir at x 224) and a row grown in a stand behind
+##                       it (z 90), for the trees-* views
 ##   GRASS_LOOK_CONFIGS  JSON list of grass_batch.gd settings to time against each other,
 ##                       e.g. [{"name":"base"},{"name":"no-shadow","cast_shadow":0}];
 ##                       arrays become Vector2/Vector3 (lod_bands: a list of pairs)
@@ -32,6 +43,21 @@ const VIEWS:={
 	# Around buildings placed with GRASS_LOOK_PLACE="tent@54,49;storage@61,49;latrine@60,54".
 	"camp-close":{"target":Vector3(116,0,104),"distance":16.0,"yaw":0.55,"tilt":0.62},
 	"camp-mid":{"target":Vector3(116,0,104),"distance":40.0,"yaw":0.4,"tilt":0.85},
+	# Trees: the GRASS_LOOK_TREES gallery, then real woods.
+	"trees-row":{"target":Vector3(182,6,82),"distance":62.0,"yaw":3.26,"tilt":0.16},
+	"trees-row-back":{"target":Vector3(182,6,82),"distance":62.0,"yaw":0.12,"tilt":0.16},
+	"trees-top":{"target":Vector3(182,0,82),"distance":70.0,"yaw":0.4,"tilt":0.9},
+	"trees-close":{"target":Vector3(147,5,74),"distance":26.0,"yaw":3.0,"tilt":0.2},
+	"woods-west":{"target":Vector3(24,0,110),"distance":60.0,"yaw":1.1,"tilt":0.55},
+	"woods-north":{"target":Vector3(229,0,-26),"distance":60.0,"yaw":0.4,"tilt":0.7},
+	# Wild flower drifts (grass_field.gd), each at its strongest in the open meadow.
+	"flowers-daisy":{"target":Vector3(188,0,20),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-campion":{"target":Vector3(112,0,80),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-harebell":{"target":Vector3(180,0,22),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-yarrow":{"target":Vector3(76,0,122),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-trefoil":{"target":Vector3(134,0,92),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-poppy":{"target":Vector3(140,0,114),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-wide":{"target":Vector3(120,0,100),"distance":30.0,"yaw":0.9,"tilt":0.35},
 }
 var app
 var terrain
@@ -44,13 +70,13 @@ func env(key:String,fallback:String) -> String:
 func _freeze() -> void:
 	terrain.water_material.set_shader_parameter("motion_time",12.0)
 	terrain.get_node("MeadowTufts").material_override.set_shader_parameter("motion_time",5.0)
-	var foliage:=load("res://shaders/foliage.gdshader")
+	var foliage:=[load("res://shaders/foliage.gdshader"),load("res://shaders/tree_leaves.gdshader")]
 	for child in app.view.find_children("*","MeshInstance3D",true,false):
 		var mesh:Mesh=child.mesh
 		if mesh==null: continue
 		for i in range(mesh.get_surface_count()):
 			var material:=mesh.surface_get_material(i)
-			if material is ShaderMaterial and material.shader==foliage: material.set_shader_parameter("motion_time",5.0)
+			if material is ShaderMaterial and material.shader in foliage: material.set_shader_parameter("motion_time",5.0)
 	for label in ["RiverReeds","LilyPads","LilyFlowers"]:
 		var batch=terrain.get_node_or_null(label)
 		if batch!=null: batch.material_override.set_shader_parameter("motion_time",5.0)
@@ -105,6 +131,31 @@ func _configure(grass,config:Dictionary) -> void:
 			settings[name]=value
 	if grass.has_method("configure"): grass.call("configure",settings)
 	terrain.update_detail_culling(app.view.get_viewport().get_camera_3d(),true)
+## Tree settings a timing state asks for (GRASS_LOOK_SUBJECT=trees).
+var leaf_shader:Shader
+func _tree_state(config:Dictionary) -> void:
+	var library:=load("res://scripts/tree_library.gd")
+	var leaves:ShaderMaterial=library.materials()[1]
+	if leaf_shader==null: leaf_shader=leaves.shader
+	if config.get("leaf_unshaded",false):
+		var flat:=Shader.new()
+		flat.code=leaf_shader.code.replace("render_mode cull_disabled","render_mode cull_disabled, unshaded")
+		leaves.shader=flat
+	else: leaves.shader=leaf_shader
+	for node in app.view.map_layer.get_node("Deposits").get_children():
+		if node.get_child_count()==0 or not node.get_child(0) is MeshInstance3D: continue
+		var tree:MeshInstance3D=node.get_child(0)
+		var far:=tree.get_node_or_null("Far") as MeshInstance3D
+		var shade:=tree.get_node_or_null("Shade") as MeshInstance3D
+		if far==null or shade==null: continue
+		shade.visible=config.get("tree_shade",true)
+		var all_far:bool=config.get("tree_far",false)
+		var reach:float=config.get("tree_range",45.0)
+		tree.visibility_range_end=0.01 if all_far else reach
+		far.visibility_range_begin=0.0 if all_far else reach
+		var fade:=GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF if config.get("tree_fade",false) else GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+		tree.visibility_range_fade_mode=fade
+		far.visibility_range_fade_mode=fade
 ## Render scale and anti-aliasing a timing state asks for (defaults: native, MSAA 2x).
 func _view_state(config:Dictionary) -> void:
 	root.scaling_3d_scale=float(config.get("render_scale",1.0))
@@ -145,6 +196,18 @@ func run() -> void:
 		world.elapsed=float(env("GRASS_LOOK_HOUR","10"))*3600.0+floorf(hours/24.0)*86400.0
 		app.simulation.publish()
 		app._sync_snapshot()
+	if env("GRASS_LOOK_TREES","")=="gallery":
+		var factory:=load("res://scripts/tree_factory.gd")
+		var deposits:Node3D=app.view.map_layer.get_node("Deposits")
+		for form in range(2):
+			for species in range(7):
+				var at:=Vector3(140.0+14.0*species+7.0*form,0.0,74.0+16.0*form)
+				at.y=app.view.state.walking_surface_height(at)
+				var tree:MeshInstance3D=factory.create(900+species,species,form)
+				tree.rotation.y=0.0
+				tree.scale=Vector3.ONE
+				tree.position=at
+				deposits.add_child(tree)
 	app.view.update_lighting(1)
 	# Default graphics settings, with the chosen lighting look.
 	app.shadow_settings=app.ShadowSettings.new()
@@ -152,6 +215,15 @@ func run() -> void:
 	app.shadow_settings.apply_to(app.view,30)
 	app.view.update_lighting(1)
 	terrain=app.view.map_layer.get_node("Terrain")
+	if not env("GRASS_LOOK_ENV","").is_empty():
+		var switches:Dictionary=JSON.parse_string(env("GRASS_LOOK_ENV",""))
+		var environment:Environment=app.view.environment_settings
+		if switches.has("ssao"): environment.ssao_enabled=bool(switches.ssao)
+		if switches.has("ssil"): environment.ssil_enabled=bool(switches.ssil)
+		if switches.has("msaa"): root.msaa_3d=int(switches.msaa)
+		if switches.has("taa"): root.use_taa=bool(switches.taa)
+		if switches.has("soft_shadows"): RenderingServer.directional_soft_shadow_filter_set_quality(int(switches.soft_shadows))
+		if switches.has("sun_shadows"): app.view.sunlight.shadow_enabled=bool(switches.sun_shadows)
 	_freeze()
 	var grass=terrain.get_node("MeadowTufts")
 	# GRASS_LOOK_SET: one JSON config (as in GRASS_LOOK_CONFIGS) applied before capturing.
@@ -167,6 +239,7 @@ func run() -> void:
 		var stats:Dictionary=grass.stats()
 		var line:="GRASS_LOOK view=%s active_instances=%d triangles=%d levels=%s"%[view_name,stats.active_instances,stats.triangles,str(stats.get("levels",[]))]
 		if timing:
+			var subject:Node3D=grass if env("GRASS_LOOK_SUBJECT","grass")=="grass" else app.view.map_layer.get_node("Deposits")
 			var configs:Array=JSON.parse_string(env("GRASS_LOOK_CONFIGS","[{\"name\":\"base\"}]"))
 			var baseline:={}
 			for config in configs:
@@ -178,24 +251,26 @@ func run() -> void:
 			states.append({"name":"off"})
 			for state in states:
 				if state.name=="off" or state.get("hide",false):
-					grass.visible=false
+					subject.visible=false
 					_view_state(state)
 				else:
-					grass.visible=true
-					_configure(grass,state)
+					subject.visible=true
+					if subject==grass: _configure(grass,state)
+					else: _tree_state(state)
 				await _sample(int(env("GRASS_LOOK_WARMUP","40"))) # compile and warm every state
 			for r in range(int(env("GRASS_LOOK_ROUNDS","6"))):
 				var order:=states.duplicate()
 				if r%2==1: order.reverse()
 				for state in order:
 					if state.name=="off" or state.get("hide",false):
-						grass.visible=false
+						subject.visible=false
 						_view_state(state)
 					else:
-						grass.visible=true
-						_configure(grass,state)
+						subject.visible=true
+						if subject==grass: _configure(grass,state)
+						else: _tree_state(state)
 					samples[state.name].append(await _sample(int(env("GRASS_LOOK_FRAMES","30"))))
-			grass.visible=true
+			subject.visible=true
 			if grass.has_method("configure"): grass.call("configure",baseline)
 			terrain.update_detail_culling(app.view.get_viewport().get_camera_3d(),true)
 			# Other programs sharing the GPU only ever add time: the fastest sample is the

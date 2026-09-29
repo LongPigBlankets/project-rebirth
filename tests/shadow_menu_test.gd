@@ -107,7 +107,8 @@ func run() -> void:
 		if resource.good=="wood":
 			tree=app.view.resource_nodes[resource.id].get_child(0)
 			break
-	expect(tree.cast_shadow==0 and tree.get_node("ShadowProxy").visible and tree.get_node("ShadowProxy").cast_shadow==3,"Detailed tree replaced only in shadow rendering")
+	# Trees cast through a shadow-only "Shade" child (tree_factory.gd), which the proxy replaces.
+	expect(tree.cast_shadow==0 and not tree.get_node("Shade").visible and tree.get_node("ShadowProxy").visible and tree.get_node("ShadowProxy").cast_shadow==3,"Detailed tree replaced only in shadow rendering")
 	expect(tree.visible,"Detailed visible tree remains")
 	app.shadow_settings.update_distance(app.view,14)
 	expect(app.view.sunlight.directional_shadow_max_distance==65,"Adaptive range shortens close views")
@@ -142,7 +143,7 @@ func run() -> void:
 		if resource.good=="wood":
 			tree=app.view.resource_nodes[resource.id].get_child(0)
 			break
-	expect(tree.cast_shadow==1 and not tree.get_node("ShadowProxy").visible,"Detailed tree casting restored without double shadows")
+	expect(tree.get_node("Shade").visible and not tree.get_node("ShadowProxy").visible,"Detailed tree casting restored without double shadows")
 	escape()
 	expect(not menu.visible and app.speed==5 and not app.camera_controller.input_blocked,"Closing restores previous simulation speed")
 	app.speed=0

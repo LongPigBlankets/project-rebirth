@@ -319,7 +319,8 @@ func _resource_visual(r: Dictionary) -> Node3D:
 	map_layer.get_node("Deposits").add_child(node)
 	var color: Color = Definitions.RESOURCE_TYPES[r.good].color
 	if r.good == "wood":
-		var tree = TreeFactory.create(int(r.id))
+		var site:=TreeFactory.site(state,r)
+		var tree = TreeFactory.create(int(r.id),site.x,site.y)
 		node.add_child(tree)
 		# Picking follows actual branches/leaves, not an invisible box hiding neighbours.
 		var body = StaticBody3D.new()

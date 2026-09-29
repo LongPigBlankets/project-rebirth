@@ -109,18 +109,25 @@ func _init() -> void:
 			var height: float = terrain.surface_height(x*2+1,z*2+1)
 			var expected: float=world.Elevation.level(world.terrain_heights,tile)
 			check(height >= expected-0.08 and height <= expected+0.001,"Dry navigation tile agrees with simulation elevation: %s" % tile)
-	for variant in range(6):
-		var tree := Trees.create(variant)
+	# Trees (tree_library.gd): every species full height with bark and leaf cards; the
+	# leaves' atlas is summer green; the same species and variant share one mesh.
+	for seed_id in range(7):
+		var tree := Trees.create(seed_id)
 		check(tree.mesh.get_surface_count()==2,"Separate bark and foliage surfaces")
-		check(tree.mesh.get_aabb().size.y>5.0,"Full-height tree geometry")
-		check(tree.mesh.surface_get_array_len(1)>20000,"Individual folded leaf geometry")
-		var greens:PackedColorArray=tree.mesh.surface_get_arrays(1)[Mesh.ARRAY_COLOR]
-		for i in range(0,greens.size(),1000):
-			check(greens[i].g>=greens[i].r and greens[i].g>=greens[i].b,"Default tree variants remain green, never autumn red/orange")
-		var repeated := Trees.create(variant+6)
+		check(tree.mesh.get_aabb().size.y>8.0,"Full-height tree geometry")
+		check(tree.mesh.surface_get_array_len(1)>2400,"Hundreds of leaf cards")
+		var repeated := Trees.create(seed_id+21)
 		check(tree.mesh == repeated.mesh,"Variants reuse cached mesh memory")
 		repeated.free()
 		tree.free()
+	var leaves:Image=load("res://assets/trees/leaf_atlas_color.png").get_image()
+	leaves.decompress()
+	var leaf_sum:=Color(0,0,0,0)
+	for y in range(0,leaves.get_height(),8):
+		for x in range(0,leaves.get_width(),8):
+			var c:=leaves.get_pixel(x,y)
+			if c.a>0.5: leaf_sum+=c
+	check(leaf_sum.g>=leaf_sum.r and leaf_sum.g>=leaf_sum.b,"Default tree leaves remain green, never autumn red/orange")
 	var bridge: BuildingData = world.buildings[0]
 	check(world.walking_surface_height(bridge.world_position())>0.2,"Bridge walking surface unaffected")
 	terrain.free()

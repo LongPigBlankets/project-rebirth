@@ -15,6 +15,7 @@ var path: String="user://graphics.cfg"
 var proxy_mesh: ArrayMesh
 const Looks = preload("res://scripts/lighting_looks.gd")
 const WaterLook = preload("res://scripts/water_look.gd")
+const TreeLibrary = preload("res://scripts/tree_library.gd")
 var lighting_look: String = "baseline"
 var water_quality: String = WaterLook.DEFAULT_QUALITY
 ## Anti-aliasing and 3D render scale. TAA and FSR 2 need Forward+; Compatibility keeps
@@ -101,10 +102,14 @@ func apply_to(view: WorldView, zoom: float) -> void:
 		if proxy==null and values.tree_proxies:
 			proxy=MeshInstance3D.new()
 			proxy.name="ShadowProxy"
-			proxy.mesh=_proxy()
+			var own:=TreeLibrary.proxy_for(tree.mesh)
+			proxy.mesh=own if own!=null else _proxy()
 			proxy.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 			tree.add_child(proxy)
-		tree.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if values.tree_proxies else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		# Trees from tree_factory.gd cast through their "Shade" child; older ones themselves.
+		var shade:=tree.get_node_or_null("Shade") as MeshInstance3D
+		if shade!=null: shade.visible=not values.tree_proxies
+		else: tree.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if values.tree_proxies else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		if proxy!=null: proxy.visible=values.tree_proxies
 	update_distance(view,zoom)
 
