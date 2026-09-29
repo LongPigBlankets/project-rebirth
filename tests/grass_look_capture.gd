@@ -19,7 +19,7 @@ extends SceneTree
 ##   GRASS_LOOK_RUN      game hours to simulate before capturing (settlers walk, paths wear)
 ##   GRASS_LOOK_ENV      JSON of environment switches applied after the look, e.g.
 ##                       {"ssao":false,"ssil":false,"msaa":0,"taa":true,"soft_shadows":4,
-##                       "sun_shadows":false}
+##                       "sun_shadows":false,"hide":["RiverMist"]} (hide: terrain children)
 ##   GRASS_LOOK_TREES    "gallery": a row of every tree species grown in the open (z 74,
 ##                       oak at x 140 to fir at x 224) and a row grown in a stand behind
 ##                       it (z 90), for the trees-* views
@@ -51,13 +51,13 @@ const VIEWS:={
 	"woods-west":{"target":Vector3(24,0,110),"distance":60.0,"yaw":1.1,"tilt":0.55},
 	"woods-north":{"target":Vector3(229,0,-26),"distance":60.0,"yaw":0.4,"tilt":0.7},
 	# Wild flower drifts (grass_field.gd), each at its strongest in the open meadow.
-	"flowers-daisy":{"target":Vector3(188,0,20),"distance":9.0,"yaw":0.5,"tilt":0.5},
-	"flowers-campion":{"target":Vector3(112,0,80),"distance":9.0,"yaw":0.5,"tilt":0.5},
-	"flowers-harebell":{"target":Vector3(180,0,22),"distance":9.0,"yaw":0.5,"tilt":0.5},
-	"flowers-yarrow":{"target":Vector3(76,0,122),"distance":9.0,"yaw":0.5,"tilt":0.5},
-	"flowers-trefoil":{"target":Vector3(134,0,92),"distance":9.0,"yaw":0.5,"tilt":0.5},
-	"flowers-poppy":{"target":Vector3(140,0,114),"distance":9.0,"yaw":0.5,"tilt":0.5},
-	"flowers-wide":{"target":Vector3(120,0,100),"distance":30.0,"yaw":0.9,"tilt":0.35},
+	"flowers-daisy":{"target":Vector3(196,0,168),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-campion":{"target":Vector3(78,0,104),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-harebell":{"target":Vector3(180,0,84),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-yarrow":{"target":Vector3(172,0,74),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-trefoil":{"target":Vector3(82,0,98),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-poppy":{"target":Vector3(72,0,106),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-wide":{"target":Vector3(76,0,104),"distance":30.0,"yaw":0.9,"tilt":0.35},
 }
 var app
 var terrain
@@ -224,6 +224,9 @@ func run() -> void:
 		if switches.has("taa"): root.use_taa=bool(switches.taa)
 		if switches.has("soft_shadows"): RenderingServer.directional_soft_shadow_filter_set_quality(int(switches.soft_shadows))
 		if switches.has("sun_shadows"): app.view.sunlight.shadow_enabled=bool(switches.sun_shadows)
+		for label in switches.get("hide",[]):
+			var node:=terrain.get_node_or_null(str(label)) as Node3D
+			if node!=null: node.visible=false
 	_freeze()
 	var grass=terrain.get_node("MeadowTufts")
 	# GRASS_LOOK_SET: one JSON config (as in GRASS_LOOK_CONFIGS) applied before capturing.

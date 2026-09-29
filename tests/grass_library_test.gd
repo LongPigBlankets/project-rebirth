@@ -1,5 +1,6 @@
 extends SceneTree
-## Grass variants: budgets per level, levels nest, the atlas matches the strips.
+## Grass and wild flower variants: budgets per level, levels nest, the atlas matches the
+## strips.
 const Library=preload("res://scripts/grass_library.gd")
 var checks:=0
 var failures:=0
@@ -9,7 +10,7 @@ func check(ok:bool,label:String) -> void:
 	if not ok: failures+=1; push_error(label)
 func run() -> void:
 	var started:=Time.get_ticks_usec()
-	check(Library.VARIANTS.size()>=2 and Library.VARIANTS.size()<=10,"Up to ten variants")
+	check(Library.GRASSES==10 and Library.VARIANTS.size()<=16,"Ten grasses, then wild flowers (up to sixteen variants in all)")
 	for variant in range(Library.VARIANTS.size()):
 		var info:Dictionary=Library.VARIANTS[variant]
 		check(info.id==variant,"Variant ids are their index")

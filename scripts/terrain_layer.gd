@@ -149,9 +149,14 @@ func _bind_meadow(material:ShaderMaterial) -> void:
 		array.create_from_images(layers)
 		material_textures["meadow_"+kind+"s"]=array
 		material.set_shader_parameter("meadow_"+kind+"s",array)
-	var families:=ImageTexture.create_from_image(preload("res://scripts/grass_field.gd").family_image(self,MEADOW_FAMILY_RECT,2.0))
+	var bloom_image:=Image.new()
+	var families:=ImageTexture.create_from_image(preload("res://scripts/grass_field.gd").family_image(self,MEADOW_FAMILY_RECT,2.0,bloom_image))
 	material_textures["meadow_families"]=families
 	material.set_shader_parameter("meadow_families",families)
+	# Wild flowers past the tufts (Forward+ only: Compatibility has no sampler to spare).
+	var bloom:=ImageTexture.create_from_image(bloom_image)
+	material_textures["meadow_bloom"]=bloom
+	material.set_shader_parameter("meadow_bloom",bloom)
 	material.set_shader_parameter("families_rect",Vector4(MEADOW_FAMILY_RECT.position.x,MEADOW_FAMILY_RECT.position.y,MEADOW_FAMILY_RECT.size.x,MEADOW_FAMILY_RECT.size.y))
 
 ## Bilinear water fraction from the mask, before the bank shaping below.

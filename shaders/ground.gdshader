@@ -30,6 +30,9 @@ uniform sampler2D field_a : filter_linear, repeat_disable;
 uniform sampler2D field_b : filter_linear, repeat_disable;
 // Worn ground where settlers walk (WorldState.foot_traffic), half-metre squares, 0-1.
 uniform sampler2D ground_wear : hint_default_black, filter_linear_mipmap, repeat_disable;
+// Wild flowers over the meadow families' rect (grass_field.gd family_image): their mean
+// colour, and in alpha the share of tufts in flower.
+uniform sampler2D meadow_bloom : hint_default_transparent, filter_linear, repeat_disable;
 #endif
 uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
 uniform bool field_bound = false;
@@ -121,6 +124,27 @@ void fragment() {
 	vec4 mosaic=texture(ground_mosaic,(world.xz+vec2(160.0))/520.0);
 	float green_shift=(mosaic.a-0.5)*ground_detail_amount*mix(0.2,0.1,meadow_lod);
 	vegetation*=vec3(1.0+green_shift*0.7,1.0+green_shift,1.0+green_shift*0.6);
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
+	// Wild flowers where the tufts end: a fleck of colour in each 11 cm cell that holds a
+	// flower, as many as the share of tufts in flower; where pixels grow larger than the
+	// flecks they average into a tint.
+	// Only drifts show from afar (single sprigs among the grass are lost at that range).
+	// Up to where pixels outgrow them, a drift is small flecks of petal colour covering
+	// about the share of the view flowers cover among the tufts (a few percent); beyond,
+	// the flecks average into the same coverage of petal colour over the grass.
+	vec4 bloom=texture(meadow_bloom,(world.xz-families_rect.xy)/families_rect.zw);
+	float drift=smoothstep(0.12,0.4,bloom.a);
+	if(drift>0.001) {
+		vec2 fleck_cell=floor(world.xz*9.0);
+		vec2 fleck_at=fract(world.xz*9.0)-vec2(hash(fleck_cell+vec2(7.1,0.0)),hash(fleck_cell+vec2(0.0,3.7)))*0.5-0.25;
+		float fleck=step(hash(fleck_cell),bloom.a*1.1)*(1.0-smoothstep(0.14,0.2,length(fleck_at)));
+		float footprint=max(length(wdx),length(wdy));
+		float coverage=bloom.a*0.12;
+		float flowers=mix(fleck,coverage,smoothstep(0.03,0.1,footprint))*drift;
+		float away=distance(CAMERA_POSITION_WORLD,world);
+		vegetation=mix(vegetation,bloom.rgb*meadow_tint,flowers*smoothstep(18.0,30.0,away));
+	}
+#endif
 	float bank_soil=river*smoothstep(0.20+bank_shift,0.42+bank_shift,shore);
 	// Water here (surface, depth, current): the surface lies far below the ground away
 	// from water, so no bed or splash.

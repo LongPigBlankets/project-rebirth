@@ -48,6 +48,18 @@ static func _field(seed_value:int,frequency:float) -> FastNoiseLite:
 static func fields() -> Array[FastNoiseLite]:
 	if _fields.is_empty():
 		_fields=[_field(901,0.055),_field(4417,0.08),_field(7730,0.12),_field(2209,0.03),_field(6151,0.045),_field(3371,0.09),_field(5813,0.16)]
+		# Where each wild flower gathers in drifts (grass_library.gd variants 10-15):
+		# warped fractal noise, so drifts come in many sizes and ragged shapes rather
+		# than even dots; and one broad field that leaves some stretches without drifts.
+		for k in range(6):
+			var drift:=_field(8111+k*977,0.07)
+			drift.fractal_type=FastNoiseLite.FRACTAL_FBM
+			drift.fractal_octaves=3
+			drift.domain_warp_enabled=true
+			drift.domain_warp_amplitude=18.0
+			drift.domain_warp_frequency=0.02
+			_fields.append(drift)
+		_fields.append(_field(3917,0.012))
 	return _fields
 
 ## A stable id for the spot (sx, sz) on the third-metre grid.
@@ -81,7 +93,7 @@ static func variant_weights(x:float,z:float,wet:float,marsh:float,fertility:floa
 	var wet_edge:=smoothstep(0.07,0.2,wet)
 	var rushes:=smoothstep(0.35,0.7,f[5].get_noise_2d(x,z)*0.5+0.5)
 	var w:=PackedFloat32Array()
-	w.resize(10)
+	w.resize(16)
 	w[0]=1.0
 	w[1]=0.6+0.8*dry
 	w[2]=0.12+1.1*smoothstep(0.6,0.9,fertility)+1.6*wet_edge+2.0*marsh
@@ -95,16 +107,41 @@ static func variant_weights(x:float,z:float,wet:float,marsh:float,fertility:floa
 	# Grazed turf and wet margins crowd out the tall meadow.
 	var open:=(1.0-smoothstep(0.55,0.85,grazed))
 	for v in [0,1,2,3,4,5,6]: w[v]*=lerpf(0.15,1.0,open)
+	# Wild flowers: single sprigs wherever they suit, and drifts where their own field
+	# peaks, each in its habitat. Grass stays the rest.
+	var dry_ground:=smoothstep(0.4,0.75,dry)
+	var suits:=[
+		(1.0-wet_edge)*lerpf(0.15,1.0,open),                                  # oxeye daisy
+		smoothstep(0.45,0.8,fertility)*(1.0-0.5*wet_edge)*lerpf(0.15,1.0,open), # red campion
+		dry_ground*(1.0-0.5*fertility)*(1.0-wet_edge),                        # harebell
+		maxf(dry_ground,smoothstep(0.5,0.8,grazed))*(1.0-wet_edge),            # yarrow
+		lerpf(0.3,1.5,smoothstep(0.4,0.8,grazed))*(1.0-wet_edge),              # bird's-foot trefoil
+		smoothstep(0.3,0.7,dry)*(1.0-wet_edge)*lerpf(0.15,1.0,open),           # poppy
+	]
+	# Drift peaks per flower, and how strongly each fills its drift (the smaller or paler
+	# flowers need denser drifts to read).
+	var drift_peaks:=[0.68,0.63,0.63,0.65,0.66,0.65]
+	var drift_fill:=[20.0,30.0,30.0,20.0,28.0,20.0]
+	var country:=smoothstep(0.45,0.68,f[13].get_noise_2d(x,z)*0.5+0.5)
+	for k in range(6):
+		var drift:=smoothstep(float(drift_peaks[k]),float(drift_peaks[k])+0.1,f[7+k].get_noise_2d(x,z)*0.5+0.5)*country
+		w[10+k]=(0.012+drift*float(drift_fill[k]))*float(suits[k])*(1.0-marsh)
 	return w
+
+## Flowering variants and the colour their flowers give a stretch of meadow seen from afar.
+const BLOOMS:={5:Library.C_BUTTERCUP,6:Library.C_KNAPWEED,10:Library.C_DAISY,11:Library.C_CAMPION,12:Library.C_HAREBELL,13:Library.C_YARROW,14:Library.C_TREFOIL,15:Library.C_POPPY}
 
 ## The ground's meadow families over rect (ground.gdshader, tools/bake_meadow_ground.gd): R dry,
 ## G sward, B flowers, A rank, and meadow is the rest. One texel per step metres, from
 ## the same weights that choose tuft variants, so the baked ground and the tufts agree.
-static func family_image(terrain,rect:Rect2,step:float) -> Image:
+## A bloom image, if given, gets the flowers' mean colour (linear) and, in alpha, the share
+## of tufts in flower: the ground draws them as flecks where the tufts end.
+static func family_image(terrain,rect:Rect2,step:float,bloom:Image=null) -> Image:
 	var f:=fields()
 	var nx:=int(rect.size.x/step)
 	var nz:=int(rect.size.y/step)
 	var image:=Image.create(nx,nz,false,Image.FORMAT_RGBA8)
+	if bloom!=null: bloom.copy_from(Image.create(nx,nz,false,Image.FORMAT_RGBA8))
 	for iz in range(nz):
 		for ix in range(nx):
 			var x:=rect.position.x+(ix+0.5)*step
@@ -114,7 +151,14 @@ static func family_image(terrain,rect:Rect2,step:float) -> Image:
 			var w:=variant_weights(x,z,wet,marsh,clampf(f[0].get_noise_2d(x,z)*0.5+0.5,0.0,1.0))
 			var total:=0.0
 			for v in w: total+=v
-			image.set_pixel(ix,iz,Color(w[3]/total,(w[7]+w[8])/total,(w[5]+w[6])/total,(w[2]+w[9])/total))
+			var flowering:=0.0
+			var hue:=Color(0,0,0,0)
+			for v in BLOOMS:
+				flowering+=w[v]
+				hue+=BLOOMS[v]*w[v]
+			image.set_pixel(ix,iz,Color(w[3]/total,(w[7]+w[8])/total,flowering/total,(w[2]+w[9])/total))
+			# Flowers only show where the meadow's tufts grow (not on the hills beyond).
+			if bloom!=null and flowering>0.0 and in_grass(floori(x),floori(z)): bloom.set_pixel(ix,iz,Color(hue.r/flowering,hue.g/flowering,hue.b/flowering,flowering/total))
 	return image
 
 static func pick(weights:PackedFloat32Array,roll:float) -> int:

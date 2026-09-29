@@ -63,7 +63,7 @@ func _init() -> void:
 	light_rig.free()
 	for id in terrain.material_textures:
 		var texture:Texture=terrain.material_textures[id]
-		if id=="meadow_families": continue # a data map, checked below
+		if id=="meadow_families" or id=="meadow_bloom": continue # data maps, checked below
 		if texture is Texture2DArray:
 			check(texture.get_layers()==terrain.MEADOW_FAMILIES.size() and texture.get_width()==1024,"One 1024 px baked layer per meadow family: "+id)
 			# The headless renderer keeps no layer data; check the bakes the layers come from.

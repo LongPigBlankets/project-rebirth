@@ -3,7 +3,7 @@
 // block (block 0 serves levels 0 and 1, block 1 level 2, block 2 level 3). Shared by
 // meadow.gdshader (the game) and grass_bake.gdshader (tools/bake_meadow_ground.gd).
 uniform sampler2D grass_atlas : filter_nearest, repeat_disable;
-uniform int variant_first[30];
+uniform int variant_first[48];
 
 struct GrassVertex {
 	vec3 position; // tuft space, metres
@@ -20,7 +20,7 @@ struct GrassVertex {
 };
 
 GrassVertex grass_vertex(int variant, int block, int index) {
-	int texel=(variant_first[clamp(variant,0,9)*3+block]+index)*4;
+	int texel=(variant_first[clamp(variant,0,15)*3+block]+index)*4;
 	ivec2 at=ivec2(texel%4096,texel/4096);
 	vec4 t0=texelFetch(grass_atlas,at,0);
 	vec4 t1=texelFetch(grass_atlas,at+ivec2(1,0),0);

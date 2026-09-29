@@ -22,7 +22,16 @@ const VARIANTS:=[
 	{"id":7,"name":"clover_sward","label":"Clover sward"},
 	{"id":8,"name":"short_sward","label":"Short sward with plantain"},
 	{"id":9,"name":"rush","label":"Soft rush"},
+	# Wild flowers in grass (grass_field.gd grows them in patches and single sprigs).
+	{"id":10,"name":"oxeye_daisy","label":"Oxeye daisies"},
+	{"id":11,"name":"red_campion","label":"Red campion"},
+	{"id":12,"name":"harebell","label":"Harebells"},
+	{"id":13,"name":"yarrow","label":"Yarrow"},
+	{"id":14,"name":"birdsfoot_trefoil","label":"Bird's-foot trefoil"},
+	{"id":15,"name":"poppy","label":"Field poppies"},
 ]
+## The grass itself is the first ten variants; the rest are wild flowers.
+const GRASSES:=10
 const LOD_COUNT:=4
 ## Strips per tuft and segments per strip at each level.
 const STRIPS:=[64,32,12,4]
@@ -63,6 +72,17 @@ const C_PLANTAIN_HEAD:=Color(0.120,0.090,0.050)
 const C_RUSH:=Color(0.055,0.095,0.030)
 const C_RUSH_TIP:=Color(0.110,0.160,0.050)
 const C_RUSH_FLOWER:=Color(0.180,0.120,0.060)
+const C_DAISY:=Color(0.760,0.750,0.700)
+const C_DAISY_DISC:=Color(0.750,0.470,0.020)
+const C_CAMPION:=Color(0.620,0.100,0.280)
+const C_CALYX:=Color(0.180,0.090,0.070)
+const C_HAREBELL:=Color(0.340,0.280,0.800)
+const C_YARROW:=Color(0.700,0.680,0.610)
+const C_FERN_LEAF:=Color(0.060,0.110,0.035)
+const C_TREFOIL:=Color(0.850,0.520,0.020)
+const C_POPPY:=Color(0.780,0.018,0.030)
+const C_POPPY_EYE:=Color(0.030,0.020,0.030)
+const C_BUD:=Color(0.090,0.140,0.050)
 
 ## One strip: a ribbon along a spine, sampled finely here and re-sampled per level.
 class Strip:
@@ -527,4 +547,67 @@ static func _build(variant:int) -> Array:
 				var h:=Vector3(host.side[11].x,0.6,host.side[11].z).normalized()
 				var s:=_strip(HEAD,2 if k<1 else (1 if k<2 else 0),at,h,h.cross(Vector3.UP),0.028,0.0,0.3,0.0,0.009,P_SPINDLE,C_RUSH_FLOWER.darkened(0.2),C_RUSH_FLOWER,0.8,0.05,0.2,rng)
 				out.append(_riding(s,host.bend[11]))
+		10: # Oxeye daisies: white rays round a yellow disc, on tall stems above the grass.
+			_patch(out,rng,[2,2,5,6],r,Vector2(0.15,0.4),Vector2(0.15,0.9),Vector2(0.3,1.2),Vector2(0.006,0.009),_green_palette(0.06,0.15),0.3,1.0)
+			_basal_leaves(out,rng,2,Vector2(0.06,0.09),0.012,P_OVATE)
+			for k in range(4):
+				var stem:=_stem(out,rng,maxi(3-k,0),_golden(k,rng)*0.12,rng.randf_range(0.34,0.6),rng.randf_range(0.05,0.3),0.0022,C_GREEN,C_GREEN_TIP)
+				var frame:=_tip_frame(stem)
+				var face:Vector3=frame[1].lerp(Vector3.UP,0.6).normalized()
+				_flower(out,rng,[[3,2,2,1,1,0,0],[2,1,1,1,0,0,0],[1,1,0,0,0,0,0],[1,0,0,0,0,0,0]][k],frame[0],face,7,rng.randf_range(0.03,0.045),0.011,rng.randf_range(1.3,1.45),C_DAISY,frame[2])
+				_spindle_head(out,rng,[1 if k==0 else 0,0],stem,0.012,0.011,C_DAISY_DISC.darkened(0.25),C_DAISY_DISC,HEAD,0.0)
+		11: # Red campion: five notched pink-magenta petals above a dark calyx.
+			_patch(out,rng,[1,2,4,4],r,Vector2(0.15,0.42),Vector2(0.15,0.9),Vector2(0.3,1.2),Vector2(0.006,0.009),_green_palette(0.05,0.12),0.3,1.0)
+			_basal_leaves(out,rng,2,Vector2(0.07,0.11),0.014,P_OVATE)
+			for k in range(5):
+				var stem:=_stem(out,rng,maxi(3-k,0),_golden(k,rng)*0.12,rng.randf_range(0.4,0.62),rng.randf_range(0.05,0.35),0.0024,C_DARK,C_CALYX.lerp(C_DARK,0.5))
+				_spindle_head(out,rng,[1 if k==0 else 0,0],stem,0.016,0.0055,C_CALYX.darkened(0.2),C_CALYX,BRACT,0.0)
+				var frame:=_tip_frame(stem)
+				_flower(out,rng,[[3,2,1,1,0],[2,1,1,0,0],[1,1,0,0,0],[1,0,0,0,0],[0,0,0,0,0]][k],frame[0]+frame[1]*0.012,frame[1].lerp(Vector3.UP,0.4).normalized(),5,rng.randf_range(0.022,0.027),0.013,rng.randf_range(1.1,1.3),C_CAMPION,frame[2])
+		12: # Harebells: pale blue bells nodding from wiry stems in fine grass.
+			_patch(out,rng,[2,3,8,12],r,Vector2(0.13,0.36),Vector2(0.15,0.9),Vector2(0.3,1.2),Vector2(0.005,0.008),_green_palette(0.1,0.2),0.3,1.0)
+			_thatch(out,rng,2,r)
+			for k in range(4):
+				var stem:=_stem(out,rng,maxi(3-k,0),_golden(k,rng)*0.11,rng.randf_range(0.22,0.38),rng.randf_range(0.1,0.4),0.0012,C_GREEN,C_GREEN_TIP)
+				var frame:=_tip_frame(stem)
+				var tip_axis:Vector3=frame[1]
+				var out_dir:=Vector3(tip_axis.x,0,tip_axis.z)
+				var hang:=(out_dir.normalized()*0.4+Vector3.DOWN).normalized() if out_dir.length()>0.01 else Vector3.DOWN
+				_flower(out,rng,[[3,2,1,1,0],[2,1,1,0,0],[1,1,0,0,0],[0,0,0,0,0]][k],frame[0],hang,5,rng.randf_range(0.019,0.026),0.0085,rng.randf_range(1.05,1.25),C_HAREBELL,frame[2])
+		13: # Yarrow: flat off-white heads over feathery leaves.
+			_patch(out,rng,[2,3,8,10],r,Vector2(0.14,0.38),Vector2(0.15,0.9),Vector2(0.3,1.2),Vector2(0.006,0.009),_green_palette(0.12,0.2),0.3,1.0)
+			for k in range(4):
+				var h:=_golden(k+4,rng)
+				out.append(_strip(LEAF,0,h*0.04,Vector3.UP,h,rng.randf_range(0.1,0.15),rng.randf_range(0.5,0.9),0.4,0.2,0.0045,P_LEAF,_jitter(C_FERN_LEAF,rng,0.1),_jitter(C_FERN_LEAF.lightened(0.2),rng,0.1),0.6,0.1,0.5,rng))
+			for k in range(3):
+				var stem:=_stem(out,rng,3-k,_golden(k,rng)*0.1,rng.randf_range(0.32,0.52),rng.randf_range(0.05,0.3),0.0024,C_GREEN,C_GREEN.lerp(C_STRAW,0.3))
+				var frame:=_tip_frame(stem)
+				_flower(out,rng,[[3,2,1,1,1,0,0],[2,1,1,1,0,0,0],[1,1,0,0,0,0,0]][k],frame[0],Vector3.UP,7,rng.randf_range(0.028,0.034),0.018,rng.randf_range(1.4,1.52),C_YARROW,frame[2])
+		14: # Bird's-foot trefoil: low sprawl of small yellow pea-flowers in short turf.
+			_patch(out,rng,[2,4,8,12],r+0.02,Vector2(0.07,0.2),Vector2(0.2,0.9),Vector2(0.3,1.0),Vector2(0.005,0.0075),_green_palette(0.05,0.12),0.4,0.7)
+			for k in range(4):
+				var h:=_golden(k+6,rng)
+				out.append(_strip(LEAF,0,h*0.06,Vector3.UP,h,rng.randf_range(0.04,0.07),rng.randf_range(1.0,1.3),0.2,0.0,0.007,P_LEAFLET,_jitter(C_CLOVER,rng,0.12),_jitter(C_CLOVER.lightened(0.12),rng,0.12),0.7,0.06,0.3,rng))
+			for k in range(4):
+				var stem:=_stem(out,rng,[3,2,1,1][k],_golden(k,rng)*0.13,rng.randf_range(0.16,0.24),rng.randf_range(0.2,0.5),0.0016,C_CLOVER,C_CLOVER)
+				var frame:=_tip_frame(stem)
+				_flower(out,rng,[[3,2,1,0],[2,1,0,0],[1,1,0,0],[1,0,0,0]][k],frame[0],frame[1].lerp(Vector3.UP,0.5).normalized(),4,rng.randf_range(0.017,0.02),0.011,rng.randf_range(0.6,0.9),C_TREFOIL,frame[2])
+		15: # Field poppies: wide scarlet cups with dark eyes, and a nodding bud.
+			_patch(out,rng,[2,3,6,8],r,Vector2(0.15,0.4),Vector2(0.15,0.9),Vector2(0.3,1.2),Vector2(0.006,0.009),_green_palette(0.1,0.2),0.3,1.0)
+			_thatch(out,rng,3,r)
+			_sward(out,rng,3,[],0.08,r+0.03,Vector2(0.05,0.12),_green_palette(0.08,0.12))
+			_basal_leaves(out,rng,2,Vector2(0.07,0.1),0.012,P_LEAF)
+			for k in range(3):
+				var stem:=_stem(out,rng,3-k,_golden(k,rng)*0.12,rng.randf_range(0.34,0.6),rng.randf_range(0.05,0.3),0.0022,C_GREEN,C_GREEN_TIP)
+				var frame:=_tip_frame(stem)
+				_flower(out,rng,[[3,2,1,1],[2,1,1,0],[1,1,0,0]][k],frame[0],frame[1].lerp(Vector3.UP,0.6).normalized(),4,rng.randf_range(0.045,0.065),0.036,rng.randf_range(0.75,0.95),C_POPPY,frame[2])
+				_spindle_head(out,rng,[1 if k==0 else 0,0],stem,0.012,0.008,C_POPPY_EYE,C_POPPY_EYE.lightened(0.1),HEAD,0.0)
+			var bud:=_stem(out,rng,1,_golden(2,rng)*0.1,rng.randf_range(0.28,0.42),rng.randf_range(0.2,0.5),0.002,C_GREEN,C_GREEN_TIP)
+			_spindle_head(out,rng,[1,0],bud,0.02,0.008,C_BUD,C_BUD.lightened(0.15),BRACT,0.9)
 	return out
+
+## Leaves at a flower's foot, lying out low from the centre.
+static func _basal_leaves(out:Array,rng:RandomNumberGenerator,count:int,length:Vector2,half_width:float,profile:int) -> void:
+	for k in range(count):
+		var h:=_golden(k+3,rng)
+		out.append(_strip(LEAF,0,h*0.04,Vector3.UP,h,rng.randf_range(length.x,length.y),rng.randf_range(0.9,1.25),0.3,rng.randf_range(-0.4,0.4),half_width,profile,_jitter(C_DARK,rng,0.1),_jitter(C_DARK_TIP,rng,0.1),0.6,0.08,0.4,rng))
