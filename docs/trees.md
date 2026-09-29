@@ -57,6 +57,8 @@ meshes build in under half a second.
      frond cards along each, turned every way about the branch. Spruce fronds hang.
      The leader stops short of the top, under a small upright leading shoot.
    - Near cards fold 22° down their spine, so none is ever seen wholly edge-on.
+   - Broadleaf cards face mostly up and out, so they look full from the strategy
+     camera; the leaf shader turns them toward a lower viewer (below).
 
 Leaf cards show sprays from the leaf atlas. Their normals lean out from the crown's
 centre, so a crown shades as one soft mass. The atlas normal adds each leaf's own tilt.
@@ -90,7 +92,25 @@ godot --path . --script res://tools/bake_leaves.gd
 
 - **`shaders/tree_leaves.gdshader`**:
   - Alpha-scissored cards. Coverage is kept up in the mipmaps, so far crowns stay full.
-  - Cards seen edge-on fade out rather than drawing as dark lines.
+  - **Broadleaf cards turn toward the viewer.** A card is a flat image of a whole spray
+    about a metre long. Cards face mostly up, so from eye level many were seen nearly
+    edge-on, as boards with straight edges. Each broadleaf card now turns about its own
+    spine toward the camera, by up to 60° (`turn_to_view`), and less as the camera
+    looks along the spine.
+    - The twig end stays in place, and the leaf normals turn with the card.
+    - Each corner's place off the spine is in `CUSTOM1`: across it along the tangent,
+      and below it along the face.
+    - Conifer fronds keep their shelves: their flat tiers are how firs and spruces look.
+    - In the shadow pass the cards turn toward the sun instead, so shadows do not move
+      as the camera does.
+    - Orbiting a tree, turned crowns change less from frame to frame than flat ones,
+      since fewer cards pass edge-on and fade (`orbit-0`…`orbit-7` views).
+    - It costs nothing measurable.
+  - Crossed cards were tried as the alternative: a twin per card, turned 90° about its
+    spine. They removed the boards too, but doubled the leaves drawn. The trees' GPU
+    time rose 1.3–1.9×: +2.4 to +3.4 ms from the strategy camera and over the woods. The
+    crowns also turned heavy and dark, and conifers became solid black cones.
+  - Cards still seen nearly edge-on fade out rather than drawing as dark lines.
   - Near the camera, a dither thins cards out: broadleaf cards between 3 and 1.5 m,
     conifer fronds between 5 and 3 m.
   - Leaves transmit light as albedo squared, scaled up, so a backlit leaf glows
@@ -188,5 +208,9 @@ range, dithering and leaf lighting.
   site.
 - `tests/grass_look_capture.gd` with `GRASS_LOOK_TREES=gallery` plants every species,
   open and in a stand, at x 140–224 m, z 74 and 90. The `trees-row`,
-  `trees-row-back`, `trees-top` and `trees-close` views frame them. `woods-west` and
-  `woods-north` look at the real woods.
+  `trees-row-back`, `trees-top` and `trees-close` views frame them. `trees-side`,
+  `trees-side-birch` and `trees-side-far` see the crowns at eye level, and `orbit-0` to
+  `orbit-7` walk round the maple and birch. `woods-west` and `woods-north` look at the
+  real woods. `GRASS_LOOK_LEAF_TURN=0` shows the cards unturned.
+- `tests/tree_library_test.gd` also checks that each leaf corner, taken back by its
+  `CUSTOM1` offsets, lands on its card's spine.

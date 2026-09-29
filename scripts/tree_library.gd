@@ -390,6 +390,7 @@ static func _draw(tree_plan:Dictionary,level:int) -> ArrayMesh:
 	var leaves:=SurfaceTool.new()
 	leaves.begin(Mesh.PRIMITIVE_TRIANGLES)
 	leaves.set_custom_format(0,SurfaceTool.CUSTOM_RGBA_FLOAT)
+	leaves.set_custom_format(1,SurfaceTool.CUSTOM_RG_FLOAT)
 	var cards:Array=tree_plan.cards
 	for i in range(cards.size()):
 		if level>0 and i%2!=0: continue
@@ -465,6 +466,11 @@ static func _emit_card(st:SurfaceTool,card:Array,scale:float,tree_plan:Dictionar
 	var wing:=right*h*cos(fold)
 	var drop:=-facing*h*sin(fold)
 	var corners:=[[start-wing+drop,Vector2(0,1)],[start,Vector2(0.5,1)],[start+wing+drop,Vector2(1,1)],[start+wing+drop+toward*size,Vector2(1,0)],[start+toward*size,Vector2(0.5,0)],[start-wing+drop+toward*size,Vector2(0,0)]]
+	# Each corner's place off the spine (across it along right, below it along the face),
+	# so the leaf shader can turn the card about its spine toward the viewer (CUSTOM1).
+	var across:=h*cos(fold)
+	var below:=h*sin(fold)
+	var offsets:=[Vector2(-across,below),Vector2.ZERO,Vector2(across,below),Vector2(across,below),Vector2.ZERO,Vector2(-across,below)]
 	for index in [0,4,1,0,5,4,1,3,2,1,4,3]:
 		var corner:Array=corners[index]
 		var p:Vector3=corner[0]
@@ -476,6 +482,8 @@ static func _emit_card(st:SurfaceTool,card:Array,scale:float,tree_plan:Dictionar
 		st.set_tangent(Plane(right,-1.0))
 		# The card's face, and its species plus its cluster's random number (for autumn).
 		st.set_custom(0,Color(facing.x,facing.y,facing.z,float(tree_plan.species)+clampf(float(card[6]),0.0,0.98)))
+		var offset:Vector2=offsets[index]
+		st.set_custom(1,Color(offset.x,offset.y,0.0,0.0))
 		st.set_uv(cell+Vector2(corner[1])*span)
 		st.set_uv2(Vector2(fposmod(at.x*3.1+at.z*1.7,1.0),maxf(p.y,0.0)/height))
 		st.add_vertex(p)

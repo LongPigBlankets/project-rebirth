@@ -10,7 +10,8 @@ extends SceneTree
 ##                       resource visual, nearly all of them trees). With trees, a config may
 ##                       set "tree_shade":false (no tree shadows), "tree_far":true (far
 ##                       meshes at every distance), "tree_range" (metres), "tree_fade":true
-##                       (dither between levels) or "leaf_unshaded":true
+##                       (dither between levels), "leaf_unshaded":true or "leaf_turn"
+##                       (radians leaf cards may turn toward the viewer; 0 for none)
 ##   GRASS_LOOK_ROUNDS   timing rounds per view (default 6)
 ##   GRASS_LOOK_FRAMES   frames per timing sample (default 30)
 ##   GRASS_LOOK_JSON     optional path for the timing results
@@ -21,6 +22,7 @@ extends SceneTree
 ##                       {"ssao":false,"ssil":false,"msaa":0,"taa":true,"soft_shadows":4,
 ##                       "sun_shadows":false,"hide":["RiverMist"]} (hide: terrain children)
 ##   GRASS_LOOK_SEASON   "autumn,leaf_fall" for the broadleaves (tree_library.gd set_season)
+##   GRASS_LOOK_LEAF_TURN radians leaf cards may turn toward the viewer (0: as grown)
 ##   GRASS_LOOK_TREES    "gallery": a row of every tree species grown in the open (z 74,
 ##                       oak at x 140 to fir at x 224) and a row grown in a stand behind
 ##                       it (z 90), for the trees-* views
@@ -49,6 +51,20 @@ const VIEWS:={
 	"trees-row-back":{"target":Vector3(182,6,82),"distance":62.0,"yaw":0.12,"tilt":0.16},
 	"trees-top":{"target":Vector3(182,0,82),"distance":70.0,"yaw":0.4,"tilt":0.9},
 	"trees-close":{"target":Vector3(147,5,74),"distance":26.0,"yaw":3.0,"tilt":0.2},
+	# Crowns side on, at eye level: the oak and maple (near level), then the whole open row
+	# from past the far level's range.
+	"trees-side":{"target":Vector3(147,0,74),"distance":22.0,"yaw":3.14,"tilt":0.0,"look":6.0},
+	"trees-side-birch":{"target":Vector3(175,0,74),"distance":22.0,"yaw":3.14,"tilt":0.0,"look":6.0},
+	"trees-side-far":{"target":Vector3(182,0,74),"distance":70.0,"yaw":3.14,"tilt":0.0,"look":6.0},
+	# A slow orbit round the maple and elm at eye level (does anything swim as it turns?).
+	"orbit-0":{"target":Vector3(161,0,74),"distance":24.0,"yaw":2.84,"tilt":0.0,"look":6.0},
+	"orbit-1":{"target":Vector3(161,0,74),"distance":24.0,"yaw":2.94,"tilt":0.0,"look":6.0},
+	"orbit-2":{"target":Vector3(161,0,74),"distance":24.0,"yaw":3.04,"tilt":0.0,"look":6.0},
+	"orbit-3":{"target":Vector3(161,0,74),"distance":24.0,"yaw":3.14,"tilt":0.0,"look":6.0},
+	"orbit-4":{"target":Vector3(161,0,74),"distance":24.0,"yaw":3.24,"tilt":0.0,"look":6.0},
+	"orbit-5":{"target":Vector3(161,0,74),"distance":24.0,"yaw":3.34,"tilt":0.0,"look":6.0},
+	"orbit-6":{"target":Vector3(161,0,74),"distance":24.0,"yaw":3.44,"tilt":0.0,"look":6.0},
+	"orbit-7":{"target":Vector3(161,0,74),"distance":24.0,"yaw":3.54,"tilt":0.0,"look":6.0},
 	"woods-west":{"target":Vector3(24,0,110),"distance":60.0,"yaw":1.1,"tilt":0.55},
 	"woods-north":{"target":Vector3(229,0,-26),"distance":60.0,"yaw":0.4,"tilt":0.7},
 	# Wild flower drifts (grass_field.gd), each at its strongest in the open meadow.
@@ -104,6 +120,9 @@ func _freeze() -> void:
 			particles.restart()
 func _aim(view_name:String) -> void:
 	var v:Dictionary=VIEWS[view_name]
+	# "look": metres above the ground the camera aims at (the rig aims at the ground).
+	var look:float=v.get("look",0.0)
+	app.camera_controller.height_sampler=func(point:Vector3) -> float: return app.state.walking_surface_height(point)+look
 	app.camera_target=v.get("target",Vector3(terrain.river_details.center_at(v.get("z",100.0)),0,v.get("z",100.0)))
 	app.distance=v.distance
 	app.yaw=v.yaw
@@ -162,9 +181,13 @@ func _tree_state(config:Dictionary) -> void:
 		flat.code=leaf_shader.code.replace("render_mode cull_disabled","render_mode cull_disabled, unshaded")
 		leaves.shader=flat
 	else: leaves.shader=leaf_shader
+	if config.has("leaf_turn"): leaves.set_shader_parameter("turn_to_view",float(config.leaf_turn))
 	for node in app.view.map_layer.get_node("Deposits").get_children():
-		if node.get_child_count()==0 or not node.get_child(0) is MeshInstance3D: continue
-		var tree:MeshInstance3D=node.get_child(0)
+		# Resource trees sit under their resource's node; gallery trees stand alone.
+		var tree:MeshInstance3D=node as MeshInstance3D if node.get_node_or_null("Far")!=null else null
+		if tree==null:
+			if node.get_child_count()==0 or not node.get_child(0) is MeshInstance3D: continue
+			tree=node.get_child(0)
 		var far:=tree.get_node_or_null("Far") as MeshInstance3D
 		var shade:=tree.get_node_or_null("Shade") as MeshInstance3D
 		if far==null or shade==null: continue
@@ -195,6 +218,8 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(out)
 	app=load("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
+	# How far leaf cards turn toward the viewer (radians; 0 leaves them as grown).
+	if not env("GRASS_LOOK_LEAF_TURN","").is_empty(): load("res://scripts/tree_library.gd").materials()[1].set_shader_parameter("turn_to_view",float(env("GRASS_LOOK_LEAF_TURN","0")))
 	app.speed=0
 	app.ui.hide()
 	var world=app.simulation._world

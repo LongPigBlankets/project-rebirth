@@ -28,6 +28,10 @@ uniform vec2 near_fade_needles = vec2(3.0,5.0);
 // keep their needles.
 uniform float autumn : hint_range(0.0,1.0) = 0.0;
 uniform float leaf_fall : hint_range(0.0,1.0) = 0.0;
+// Each card turns about its own spine toward the camera, by at most this angle (radians),
+// so no card is seen near edge-on; less as the camera looks along the spine. CUSTOM1 is
+// the vertex's place off the spine: across it (along TANGENT) and below it (along -face).
+uniform float turn_to_view = 1.05;
 varying vec3 crown_normal;
 varying vec3 card_face;
 varying vec3 card_right;
@@ -57,6 +61,27 @@ vec3 autumn_late(float kind) {
 }
 
 void vertex() {
+	vec3 face=CUSTOM0.xyz;
+	vec3 right=TANGENT;
+	// Broadleaves only: conifer fronds are flat shelves, and their tiers are the point.
+	if(turn_to_view>0.0 && CUSTOM0.w<4.5) {
+		vec3 spine_dir=normalize(cross(face,right));
+		vec3 spine=VERTEX-right*CUSTOM1.x+face*CUSTOM1.y;
+		vec3 eye=(inverse(MODEL_MATRIX)*vec4(CAMERA_POSITION_WORLD,1.0)).xyz-spine;
+		vec3 across_eye=eye-spine_dir*dot(eye,spine_dir);
+		float off_axis=length(across_eye)/max(length(eye),1e-4);
+		if(off_axis>1e-3) {
+			// Turn the face, or its back if that is nearer, toward the eye.
+			vec3 target=normalize(across_eye)*(dot(across_eye,face)<0.0 ? -1.0 : 1.0);
+			float angle=atan(dot(cross(face,target),spine_dir),dot(face,target));
+			angle=clamp(angle,-turn_to_view,turn_to_view)*smoothstep(0.2,0.5,off_axis);
+			vec3 turned=face*cos(angle)+cross(spine_dir,face)*sin(angle);
+			right=right*cos(angle)+cross(spine_dir,right)*sin(angle);
+			NORMAL=normalize(NORMAL+(turned-face)*0.3);
+			face=turned;
+			VERTEX=spine+right*CUSTOM1.x-face*CUSTOM1.y;
+		}
+	}
 	float clock=motion_time<0.0 ? TIME : motion_time;
 	vec3 origin=MODEL_MATRIX[3].xyz;
 	float h=UV2.y;
@@ -69,9 +94,9 @@ void vertex() {
 	mat3 model=mat3(MODEL_MATRIX);
 	VERTEX+=transpose(model)*sway/dot(model[0],model[0]);
 	crown_normal=(MODELVIEW_MATRIX*vec4(NORMAL,0.0)).xyz;
-	card_face=(MODELVIEW_MATRIX*vec4(CUSTOM0.xyz,0.0)).xyz;
-	card_right=(MODELVIEW_MATRIX*vec4(TANGENT,0.0)).xyz;
-	card_down=(MODELVIEW_MATRIX*vec4(cross(TANGENT,CUSTOM0.xyz),0.0)).xyz;
+	card_face=(MODELVIEW_MATRIX*vec4(face,0.0)).xyz;
+	card_right=(MODELVIEW_MATRIX*vec4(right,0.0)).xyz;
+	card_down=(MODELVIEW_MATRIX*vec4(cross(right,face),0.0)).xyz;
 	card_info=COLOR;
 	species=floor(CUSTOM0.w+0.001);
 	cluster=fract(CUSTOM0.w);

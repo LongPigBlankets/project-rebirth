@@ -40,6 +40,33 @@ func run() -> void:
 				check(stand_width<open_width,"%s %d grows narrower in a stand"%[Library.NAMES[species],variant])
 	print("TREE_LIBRARY built 84 meshes in %d ms; most triangles near %d, far %d"%[Time.get_ticks_msec()-started,most[0],most[1]])
 	check(Library.tree(0,0)==Library.tree(0,0),"Meshes are cached")
+	# Leaf cards carry each corner's place off the card's spine (CUSTOM1), so the leaf shader
+	# can turn the card about its spine toward the viewer: every corner, taken back by it,
+	# lands on the spine's line.
+	for species in [Library.MAPLE,Library.FIR]:
+		for level in range(Library.LEVELS):
+			var arrays:=Library.tree(species,0,Library.OPEN,level).surface_get_arrays(1)
+			var verts:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+			var tangents:PackedFloat32Array=arrays[Mesh.ARRAY_TANGENT]
+			var faces:PackedFloat32Array=arrays[Mesh.ARRAY_CUSTOM0]
+			var offsets:PackedFloat32Array=arrays[Mesh.ARRAY_CUSTOM1]
+			var index:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+			var worst:=0.0
+			var off_spine:=0
+			for t in range(0,index.size(),3):
+				var spine:Array[Vector3]=[]
+				var along:=Vector3.ZERO
+				for k in range(3):
+					var i:=index[t+k]
+					var right:=Vector3(tangents[i*4],tangents[i*4+1],tangents[i*4+2])
+					var face:=Vector3(faces[i*4],faces[i*4+1],faces[i*4+2])
+					spine.append(verts[i]-right*offsets[i*2]+face*offsets[i*2+1])
+					along=face.cross(right).normalized()
+					if absf(offsets[i*2])>0.01: off_spine+=1
+				for k in [1,2]:
+					var gap:=spine[k]-spine[0]
+					worst=maxf(worst,(gap-along*gap.dot(along)).length())
+			check(offsets.size()==verts.size()*2 and off_spine>0 and worst<0.002,"%s level %d leaf corners lie off their spine as CUSTOM1 says (worst %.4f m)"%[Library.NAMES[species],level,worst])
 	var tree:=Factory.create(17,Library.BIRCH,Library.STAND)
 	check(tree.mesh==Library.tree(Library.BIRCH,posmod(17*7+3,Library.VARIANTS),Library.STAND,0),"The factory draws the chosen species and form")
 	var far:=tree.get_node("Far") as MeshInstance3D
