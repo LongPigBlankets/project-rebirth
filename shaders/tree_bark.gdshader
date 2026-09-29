@@ -14,6 +14,8 @@ varying float around;
 varying float species;
 varying float limb;
 varying float height;
+// Default lighting, with the clouds' shadows on the sun (sunlight.gdshaderinc).
+#include "res://shaders/sunlight.gdshaderinc"
 
 float hash1(vec2 p) {
 	return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);
@@ -66,6 +68,7 @@ void vertex() {
 	species=COLOR.r*8.0;
 	limb=COLOR.g;
 	height=VERTEX.y;
+	sun_clouds=cloud_transmittance((MODEL_MATRIX*vec4(VERTEX,1.0)).xyz);
 }
 
 float grain(float width,float tall) {
@@ -88,6 +91,7 @@ vec2 plates(float width,float tall,float warp) {
 }
 
 void fragment() {
+	sun_specular=0.5;
 	int kind=int(species+0.5);
 	// Relief fades out where pixels grow larger than it.
 	float fade=1.0-smoothstep(15.0,50.0,-VERTEX.z);

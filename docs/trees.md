@@ -171,6 +171,20 @@ godot --path . --script res://tools/bake_leaves.gd
   - Lichen grows on the broadleaves' older bark and moss at the foot.
   - The trunk's foot swells into five buttresses.
 
+### Shade under the crowns
+
+A crown hides much of the sky from the ground under it. `scripts/canopy_map.gd` keeps a
+map of how much sky the crowns leave open over the valley, one texel a metre, and the
+ground, grass and stones take it as ambient occlusion (`shaders/canopy.gdshaderinc`).
+- Each crown is a disc of its width at the height of its underside (`crown_of`: 30% of
+  the way up the crown of a broadleaf, 15% for a conifer), 0.8 dense for a broadleaf
+  and 0.9 for a conifer. It hides the disc's view factor times that density.
+- Under an oak's trunk about half the sky stays open. The deepest wood keeps 0.12.
+- `world_view.gd` stamps the woods' trees at load and takes a felled tree's crown out
+  again as the tree goes, rewriting only the texels it touched.
+- The trees and their shadows are unchanged; the lighting side is in
+  `docs/lighting-looks.md`. Bushes are not in the map.
+
 ### Seasons
 
 `TreeLibrary.set_season(autumn, leaf_fall)` sets two uniforms on the shared leaf

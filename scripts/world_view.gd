@@ -23,6 +23,10 @@ var water_lighting_revision:int=-1
 var selected_access_building:int=-1
 const MapLayer = preload("res://scenes/map_layer.tscn")
 const TreeFactory = preload("res://scripts/tree_factory.gd")
+const CanopyMap = preload("res://scripts/canopy_map.gd")
+const CloudShade = preload("res://scripts/cloud_shade.gd")
+## How much sky the tree crowns leave open over the ground (canopy_map.gd).
+var canopy: CanopyMap
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 const IndustrialView = preload("res://scripts/industrial_view.gd")
 const TentFactory = preload("res://scripts/tent_factory.gd")
@@ -31,6 +35,17 @@ var map_layer: Node3D
 var seen_caches: Dictionary={}
 var frontier_view: Node3D
 var defence_view: Node3D
+
+# Meshes with standard materials take the clouds' shadows from an overlay pass
+# (cloud_shade.gd), given as they enter the world, once their materials are set.
+func _enter_tree() -> void:
+	if not get_tree().node_added.is_connected(_node_added): get_tree().node_added.connect(_node_added)
+
+func _exit_tree() -> void:
+	if get_tree().node_added.is_connected(_node_added): get_tree().node_added.disconnect(_node_added)
+
+func _node_added(node: Node) -> void:
+	if node is MeshInstance3D and is_ancestor_of(node): CloudShade.cover_mesh.call_deferred(node)
 
 func material(color: Color, unshaded: bool = false) -> StandardMaterial3D:
 	var m = StandardMaterial3D.new()
@@ -114,6 +129,11 @@ func build(model:WorldSnapshot) -> void:
 	for r in state.resources:
 		var node = _resource_visual(r)
 		resource_nodes[r.id] = node
+	canopy = CanopyMap.new()
+	for r in state.resources:
+		if r.good == "wood": canopy.set_crown(r.id, CanopyMap.crown_of(resource_nodes[r.id].get_child(0)), resource_nodes[r.id].visible)
+	canopy.refresh()
+	map_layer.get_node("Terrain").set_canopy(canopy.texture)
 	for pile in state.ground_goods:
 		_add_ground_goods(pile)
 	for s in state.settlers:
@@ -280,7 +300,9 @@ func _settler_rig(node: Node3D, color: Color) -> void:
 		foot.name = "Foot"
 
 func update_lighting(speed: float) -> void:
+	lighting.game_hours=state.elapsed/Definitions.SECONDS_PER_HOUR
 	daylight=lighting.update(state.hour_of_day(),speed)
+	CloudShade.set_enabled(lighting.cloud_layer.w>0.0)
 	_apply_look_response()
 	if lighting.revision!=water_lighting_revision:
 		water_lighting_revision=lighting.revision
@@ -555,6 +577,10 @@ func update_people() -> void:
 		if deposit_node.get_meta("available",false)==available: continue
 		deposit_node.set_meta("available",available)
 		deposit_node.visible = available
+		# A felled tree opens the sky over the ground again (and a regrown one closes it).
+		if r.good == "wood" and canopy != null:
+			var changed: Rect2i = canopy.set_crown(r.id, CanopyMap.crown_of(deposit_node.get_child(0)), available)
+			if changed.has_area(): canopy.refresh(changed)
 		for body in deposit_node.find_children("*","StaticBody3D",true,false):
 			body.collision_layer=1 if deposit_node.visible else 0
 	for pile in state.ground_goods:

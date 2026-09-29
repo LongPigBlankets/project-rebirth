@@ -11,6 +11,13 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "res://shaders/grass_atlas.gdshaderinc"
 #include "res://shaders/meadow_variation.gdshaderinc"
+// Default lighting, with the clouds' shadows on the sun and the sky's sheen that sun
+// shadows take away; the crowns' shade over the ground.
+#define SUNLIGHT_SHEEN
+#include "res://shaders/sunlight.gdshaderinc"
+#include "res://shaders/canopy.gdshaderinc"
+// The sky the crowns leave open over the tuft.
+varying float grass_canopy;
 // Global tint over the variants' own colours (grass_library.gd); neutral by default.
 uniform vec3 meadow_tint=vec3(1.0,1.0,1.0);
 uniform float look_saturation : hint_range(0.0,1.0) = 1.0;
@@ -147,6 +154,10 @@ void vertex() {
 	// trampled tufts stand at about half height.
 	local*=vec3(mix(1.0,part_scale,0.5),1.0,mix(1.0,part_scale,0.5))*vec3(1.0,part_scale*tuft*mix(1.0,0.55,trample)*lift,1.0)*step(0.001,part_scale*tuft);
 	VERTEX=local;
+	// A cloud's shadow is tens of metres across, a crown's shade metres: the tuft's origin
+	// says both for the tuft.
+	sun_clouds=cloud_transmittance(origin);
+	grass_canopy=canopy_sky(origin.xz);
 	NORMAL=grass_normal(g);
 	// The same variation over the land as the ground beneath (meadow_variation.gdshaderinc).
 	vec3 albedo=grass_albedo(g,INSTANCE_CUSTOM)*meadow_variation(origin.xz,macro,patch)*meadow_tint*mix(1.0,0.62,flooded)*mix(vec3(1.0),vec3(1.12,1.05,0.78),trample);
@@ -171,8 +182,19 @@ void fragment() {
 	// screen (to lift the fill in shade), and blades mirrored it in full at a grazing view,
 	// so from a low camera grass in a tree's shadow kept half its sunlit brightness and
 	// read as lit.
-	SPECULAR=mix(0.25,0.1,clamp((surface.x-0.42)/0.33,0.0,1.0));
+	float spec=mix(0.25,0.1,clamp((surface.x-0.42)/0.33,0.0,1.0));
+	sun_specular=spec;
+	// Of the sky's reflection, a fifth is Godot's, everywhere (SPECULAR sets its f90, as
+	// 8 * SPECULAR^2 through Filament's specular occlusion); the other four fifths are a
+	// sheen that sun shadows take away and the crowns overhead dim (sunlight.gdshaderinc).
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	SPECULAR=spec;
+#else
+	SPECULAR=spec*0.4472;
+	sheen_f90=min(8.0*spec*spec,1.0)*0.8;
+	sheen_sky=grass_canopy;
+#endif
 	BACKLIGHT=surface.y>0.0 ? tuft_color*surface.y : vec3(max(tuft_color.r,max(tuft_color.g,tuft_color.b))*-surface.y);
-	AO=surface.z;
-	AO_LIGHT_AFFECT=0.3;
+	AO=surface.z*grass_canopy;
+	AO_LIGHT_AFFECT=canopy_light_affect(surface.z,grass_canopy,0.3);
 }

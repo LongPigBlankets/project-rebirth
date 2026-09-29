@@ -53,6 +53,37 @@ var golden_saturation_peak:=1.18
 ## How saturated the day sky looks, as a multiple of its designed colours; the light it
 ## gives keeps them (pristine_sky.gdshader seen_saturation).
 var sky_saturation:=1.5
+## And how far its hue turns toward blue, as seen (radians).
+var sky_hue:=0.09
+## Fair-weather clouds (clouds.gdshaderinc; the Pristine look): the share of the sky they
+## cover, how much of the sun a cloud holds back from the ground under it, the layer's
+## altitude, metres per repeat of its noise (clouds are about a tenth of it across), and
+## how far the wind carries them in a game hour. At 1x a game hour plays in six seconds,
+## so real winds aloft would race the shadows across the valley: these drift a cloud's
+## shadow across it in about half a minute. They drift with the grass's prevailing wind.
+var cloud_cover:=0.26
+var cloud_shadow:=0.75
+var cloud_altitude:=1100.0
+var cloud_scale:=6000.0
+var cloud_drift:=50.0
+const CLOUD_WIND:=Vector2(0.88,0.47)
+## Game hours since the start (world_view.gd sets it before each update): the clouds' clock.
+var game_hours:=12.0
+var cloud_noise:ImageTexture
+var cloud_histogram:=PackedInt32Array()
+## The threshold last worked out, and the cover it was for (cloud_threshold()).
+var _threshold:=1.0
+var _threshold_cover:=-1.0
+## The sky's radiance in reflections at a graze (linear), for the grass's sheen.
+var reflected_sky:=Vector3.ZERO
+## What the shaders were last given: how far the wind has carried the clouds, the cloud
+## layer and the grass's sheen.
+var cloud_offset:=Vector2.ZERO
+var cloud_layer:=Vector4.ZERO
+var sky_sheen:=Vector3.ZERO
+var cloud_fill:=0.2
+## The lighting sky's mean luminance over the upper half (linear), for cloud_fill.
+var sky_fill:=0.0
 
 func set_look(id: String) -> void:
 	id = Looks.validated(id)
@@ -82,6 +113,7 @@ func configure(settings:Environment,light:DirectionalLight3D) -> void:
 	pristine_sky=ShaderMaterial.new()
 	pristine_sky.shader=preload("res://shaders/pristine_sky.gdshader")
 	settings.sky=sky
+	_make_cloud_noise()
 	settings.background_mode=Environment.BG_COLOR
 	settings.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
 	settings.ambient_light_source=Environment.AMBIENT_SOURCE_SKY
@@ -112,6 +144,10 @@ static func bump(hour:float,start:float,peak:float,end:float) -> float:
 	return smoothstep(start,peak,hour)*(1.0-smoothstep(peak,end,hour))
 
 func update(hour:float,speed:float) -> float:
+	# The wind moves the clouds with game time, also at speeds that hold the light steady.
+	var drift:=-CLOUD_WIND.normalized()*cloud_drift*game_hours
+	cloud_offset=Vector2(fposmod(drift.x,cloud_scale),fposmod(drift.y,cloud_scale))
+	RenderingServer.global_shader_parameter_set("cloud_offset",cloud_offset)
 	if speed==0: return daylight
 	if speed not in Definitions.DAY_NIGHT_SPEEDS: hour=12.0 # fast-forward holds steady noon light
 	if hour==last_hour: return daylight
@@ -182,7 +218,83 @@ func update(hour:float,speed:float) -> float:
 	sun.shadow_normal_bias=2.0
 	if photographic: _apply_photographic(hour,day,night,dawn,dusk)
 	_match_renderer(night,photographic)
+	_publish_sky(photographic,day)
 	return daylight
+
+## The cloud layer's noise (clouds.gdshaderinc), seamless: red, cumulus a few hundred
+## metres across; green, the fields and clear spells that gather them, kilometres wide.
+## Also the histogram of the density they make, so a share of cloud cover gives the density
+## threshold.
+func _make_cloud_noise() -> void:
+	var cumulus:=FastNoiseLite.new()
+	cumulus.seed=31337
+	cumulus.noise_type=FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	cumulus.frequency=0.0146
+	cumulus.fractal_type=FastNoiseLite.FRACTAL_FBM
+	cumulus.fractal_octaves=4
+	var fields:=FastNoiseLite.new()
+	fields.seed=7121
+	fields.noise_type=FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	fields.frequency=0.0045
+	fields.fractal_type=FastNoiseLite.FRACTAL_FBM
+	fields.fractal_octaves=2
+	var r:=cumulus.get_seamless_image(512,512,false,false,0.1,true)
+	var g:=fields.get_seamless_image(512,512,false,false,0.1,true)
+	r.convert(Image.FORMAT_L8)
+	g.convert(Image.FORMAT_L8)
+	var rd:=r.get_data()
+	var gd:=g.get_data()
+	var data:=PackedByteArray()
+	data.resize(rd.size()*2)
+	cloud_histogram.resize(256)
+	cloud_histogram.fill(0)
+	for i in range(rd.size()):
+		data[i*2]=rd[i]
+		data[i*2+1]=gd[i]
+		if i%3==0: cloud_histogram[clampi(int(float(rd[i])*(0.7+0.6*float(gd[i])/255.0)),0,255)]+=1
+	var image:=Image.create_from_data(512,512,false,Image.FORMAT_RG8,data)
+	image.generate_mipmaps()
+	cloud_noise=ImageTexture.create_from_image(image)
+	RenderingServer.global_shader_parameter_set("cloud_noise",cloud_noise)
+
+## The cloud density above which the sky is cloud, for a share of it covered.
+func cloud_threshold(cover:float) -> float:
+	var total:=0
+	for n in cloud_histogram: total+=n
+	if total==0 or cover<=0.0: return 1.0
+	var above:=0
+	for v in range(255,-1,-1):
+		above+=cloud_histogram[v]
+		if above>=cover*total: return float(v)/255.0
+	return 0.0
+
+## What the land's shaders read from the sky (shader globals): the cloud layer and the
+## sun it shades, and the sky's reflection for the grass's sheen as a share of the sun's
+## light (sunlight.gdshaderinc). Clouds and their shadows come with the Pristine look only
+## (its sky draws them).
+func _publish_sky(photographic:bool,day:float) -> void:
+	var toward:=sun.basis.z.normalized()
+	RenderingServer.global_shader_parameter_set("cloud_sun",toward)
+	var clouds:=photographic and cloud_cover>0.0
+	if cloud_cover!=_threshold_cover:
+		_threshold_cover=cloud_cover
+		_threshold=cloud_threshold(cloud_cover)
+	cloud_layer=Vector4(cloud_altitude,cloud_scale,_threshold if clouds else 1.0,cloud_shadow*day if clouds else 0.0)
+	RenderingServer.global_shader_parameter_set("cloud_layer",cloud_layer)
+	var sky:=reflected_sky
+	if not photographic:
+		var h:=sky_material.sky_horizon_color.srgb_to_linear()*sky_material.sky_energy_multiplier
+		sky=Vector3(h.r,h.g,h.b)
+	var s:=sun.light_color.srgb_to_linear()*sun.light_energy*PI
+	sky_sheen=Vector3.ZERO
+	if sun.light_energy>0.001: sky_sheen=Vector3(sky.x/maxf(s.r,1e-3),sky.y/maxf(s.g,1e-3),sky.z/maxf(s.b,1e-3))*day
+	RenderingServer.global_shader_parameter_set("sky_sheen",sky_sheen)
+	# The sky's fill on a face as a share of the sun's light on a face turned to it, for the
+	# cloud shadows of standard materials (cloud_shade.gdshader). Only the Pristine look has
+	# clouds; its sky's lighting pass is the fill.
+	var sun_luminance:=(s.r*0.2126+s.g*0.7152+s.b*0.0722)/PI
+	if photographic and sun_luminance>1e-3: cloud_fill=sky_fill/sun_luminance
+	RenderingServer.global_shader_parameter_set("cloud_fill",cloud_fill)
 
 ## Solar elevation and azimuth (radians; azimuth from south, positive west) at an hour.
 static func sun_path(hour:float) -> Vector2:
@@ -226,6 +338,7 @@ func _apply_photographic(hour:float,day:float,night:float,dawn:float,dusk:float)
 	var zenith:=Color("2a5aa8").lerp(Color("2d60b2"),high).lerp(Color("4a5a92"),dusk*0.5).lerp(Color("1a2c55"),night)
 	var horizon:=Color("9dbad8").lerp(Color("a6c2de"),high).lerp(Color("f0c49a"),(dawn+dusk)*0.7).lerp(Color("3a4e70"),night)
 	pristine_sky.set_shader_parameter("seen_saturation",lerpf(1.0,sky_saturation,day))
+	pristine_sky.set_shader_parameter("seen_hue",sky_hue*day)
 	pristine_sky.set_shader_parameter("zenith",zenith)
 	pristine_sky.set_shader_parameter("horizon",horizon)
 	pristine_sky.set_shader_parameter("glow_color",Color("ffb070").lerp(Color("ff7a4a"),dusk))
@@ -237,9 +350,8 @@ func _apply_photographic(hour:float,day:float,night:float,dawn:float,dusk:float)
 	# for a low sun, so the sky stays about eight to ten times the grass.
 	var sky_energy:=lerpf(1.0,0.7,day)/lerpf(1.0,1.6,dim)
 	pristine_sky.set_shader_parameter("energy",sky_energy)
-	pristine_sky.set_shader_parameter("cloud_cover",0.32)
-	pristine_sky.set_shader_parameter("cloud_time",hour*60.0)
-	pristine_sky.set_shader_parameter("cloud_lit",Color("fffaf2").lerp(Color("ffc890"),low*0.7).lerp(Color("5a6a8a"),night))
+	# Cream in the afternoon, orange only as the sun sets.
+	pristine_sky.set_shader_parameter("cloud_lit",Color("fffaf2").lerp(Color("fff0d8"),gold*0.6).lerp(Color("ffb880"),red*0.8).lerp(Color("5a6a8a"),night))
 	pristine_sky.set_shader_parameter("cloud_shade",Color("8f9cb0").lerp(Color("a07a78"),dusk*0.6).lerp(Color("141c2c"),night))
 	pristine_sky.set_shader_parameter("stars",smoothstep(0.6,1.0,night))
 	# Water reflections read the procedural sky's colours: keep them the same sky.
@@ -253,7 +365,16 @@ func _apply_photographic(hour:float,day:float,night:float,dawn:float,dusk:float)
 	environment.ambient_light_sky_contribution=lerpf(environment.ambient_light_sky_contribution,1.0,day)
 	# At night the sky is drawn brighter than the light it gives (a navy sky over moonlit
 	# ground), so the moonlit fill stays as the look set it.
-	pristine_sky.set_shader_parameter("light_boost",lerpf(0.3,fill/sky_energy,day))
+	var light_boost:=lerpf(0.3,fill/sky_energy,day)
+	pristine_sky.set_shader_parameter("light_boost",light_boost)
+	# The sky a blade mirrors at a graze: the lighting sky just above the horizon (its haze
+	# lifts it a fifth; its lighting pass keeps 70% of its colour).
+	var h:=horizon.srgb_to_linear()
+	var grey:=h.r*0.2126+h.g*0.7152+h.b*0.0722
+	reflected_sky=Vector3(lerpf(grey,h.r,0.7),lerpf(grey,h.g,0.7),lerpf(grey,h.b,0.7))*1.19*sky_energy*light_boost
+	# The fill a face gets: the lighting sky between its zenith and its hazy horizon.
+	var z:=zenith.srgb_to_linear()
+	sky_fill=(z.r*0.2126+z.g*0.7152+z.b*0.0722+grey*1.19)*0.5*sky_energy*light_boost
 	# Water reflects and is lit by the procedural sky's colours at its energy (water_look.gd):
 	# match the fill the land gets.
 	sky_material.sky_energy_multiplier=lerpf(sky_material.sky_energy_multiplier,1.35,day)

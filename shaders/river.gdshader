@@ -30,6 +30,8 @@ uniform sampler2D water_detail : filter_linear, repeat_disable;
 uniform vec4 detail_rect = vec4(0.0);
 uniform vec2 detail_texels = vec2(1.0);
 varying vec3 world;
+// Default lighting, with the clouds' shadows on the sun (sunlight.gdshaderinc).
+#include "res://shaders/sunlight.gdshaderinc"
 // Filtered water fraction at 2 m tile corners from world -160 m (terrain_layer.gd).
 vec2 shore_uv(vec2 p) { return ((p+160.0)*0.5+0.5)/261.0; }
 vec2 field_uv(vec2 p) { return (p-field_rect.xy)/field_rect.zw; }
@@ -59,6 +61,7 @@ float waves(vec2 p,float fine,float turbulence,vec2 offset_a,vec2 offset_b,float
 }
 void vertex() {
 	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
+	sun_clouds=cloud_transmittance(world);
 	// The surface follows the water field, so a changing level needs no new mesh.
 	float level=textureLod(field_a,field_uv(world.xz),0.0).r;
 	float detail=detail_weight(world.xz);
@@ -166,6 +169,7 @@ void fragment() {
 	METALLIC=0.12;
 	ROUGHNESS=0.21+bank*0.15+(1.0-fine)*0.06+foam*0.35+detail_aeration*detail*0.3;
 	SPECULAR=0.65;
+	sun_specular=0.65;
 #if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 	vec3 v=normalize(CAMERA_POSITION_WORLD-world);
 	float fresnel=0.05+0.95*pow(1.0-clamp(dot(n,v),0.0,1.0),5.0);

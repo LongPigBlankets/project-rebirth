@@ -3,6 +3,8 @@ shader_type spatial;
 // patina, rain streaks down vertical faces, and dark, mossy staining near the water.
 uniform float water_level = 0.0;
 varying vec3 world;
+// Default lighting, with the clouds' shadows on the sun (sunlight.gdshaderinc).
+#include "res://shaders/sunlight.gdshaderinc"
 
 float hash(vec2 p) { vec3 a = fract(vec3(p.xyx) * 0.1031); a += dot(a, a.yzx + 33.33); return fract((a.x + a.y) * a.z); }
 float noise(vec2 p) {
@@ -10,7 +12,10 @@ float noise(vec2 p) {
 	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
 }
 
-void vertex() { world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void vertex() {
+	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	sun_clouds = cloud_transmittance(world);
+}
 
 void fragment() {
 	vec3 n = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
@@ -34,4 +39,5 @@ void fragment() {
 	ALBEDO = color;
 	ROUGHNESS = mix(0.92, 0.55, damp);
 	SPECULAR = 0.3;
+	sun_specular = 0.3;
 }

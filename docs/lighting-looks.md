@@ -94,11 +94,13 @@ and flat colour sky of Overgrown). Written in `LightingController._apply_photogr
 - **Sky (`shaders/pristine_sky.gdshader`).**
   - Blue overhead and still blue low down, pale only in the last few degrees.
   - A warm glow around the sun at dawn and dusk.
-  - By day it is drawn 1.5 times as saturated as its designed colours
-    (`sky_saturation`, the shader's `seen_saturation`), about 0.26–0.36 in HSV: a clear
-    summer sky. The light it gives keeps the designed colours. A bluer fill turned
-    shade on grass teal again.
-  - Drifting fair-weather clouds (32%).
+  - By day it is drawn deeper and bluer than its designed colours: 1.5 times as
+    saturated low down, easing to 1.05 overhead (`sky_saturation`, the shader's
+    `seen_saturation`), with its hue turned 0.09 radians toward blue (`sky_hue`,
+    `seen_hue`). The light it gives keeps the designed colours. A bluer fill turned
+    shade on grass teal again. See Clouds and a bluer sky, below.
+  - Fair-weather cumulus over about a quarter of the sky, whose shadows drift across
+    the valley.
   - A navy night with stars.
   - Below the horizon, the sunlit meadow's warm olive, which lights the undersides
     of crowns and the shaded side of trunks.
@@ -194,8 +196,8 @@ inconsistently: some patches too bright for the shadows round them. Traced in th
 - **Fix.** Grass now mirrors the sky half as much (`meadow.gdshader` `SPECULAR`
   0.25–0.1, was 0.5–0.2). Shaded grass keeps 44% of its sunlit brightness. At 10:00 the
   meadow is about 4–5% darker overall and its highlights are unchanged.
-- **Also worth doing.** Directly under a crown, both the sky fill and its reflections
-  should drop, because the crown hides most of the sky. Grass's AO carries both (with AO
+- **Also worth doing** (done since; see below). Directly under a crown, both the sky
+  fill and its reflections should drop, because the crown hides most of the sky. Grass's AO carries both (with AO
   at 0 and the sun off, grass goes nearly black), so a baked canopy map fed into AO could
   do it cheaply. It would not have helped here: this shade is open, far from the crowns.
 
@@ -208,8 +210,8 @@ Kept as they were: golden-hour timing and colour (see above), and the fill's str
 Fill at 1.05 instead of 1.5 only dulled the day.
 
 Not changed here, and worth doing next:
-- Cloud shadows. The sky has 32% fair-weather cloud, but the ground never falls under
-  it. Drifting cloud shadow is among the strongest cues of a real landscape from above.
+- Cloud shadows (done since; see below). The sky has 32% fair-weather cloud, but the
+  ground never falls under it. Drifting cloud shadow is among the strongest cues of a real landscape from above.
 - Water at golden hour turns a saturated royal blue (hue 197) from the strategy camera,
   where the river bed should still show through (the water shader's balance of
   reflection and bed light).
@@ -231,6 +233,129 @@ that showed as stripes along the contours. Two changes fix it:
   itself, and walking height, keep the tile steps.
 - The 2 m relief shadow casters sit 0.15 m under the ground (`CASTER_SINK`, was
   0.015 m), below the half-metre ground between their samples.
+
+### Clouds and a bluer sky, shade under crowns (2026-09-30)
+
+The owner asked for four things: shade under the tree crowns, a bluer and more
+realistic sky, clouds with shadows, and less sky light reflected in sun shadows.
+
+**Shade under crowns** (`scripts/canopy_map.gd`, `shaders/canopy.gdshaderinc`).
+- A crown hides much of the sky from the ground under it, so the sky's fill and its
+  reflections should drop there. Sun shadows cannot do this; they only take away the
+  sun.
+- A map over the valley, one texel a metre, holds the share of sky the crowns leave
+  open. Each crown hides the view factor of a disc (the crown's radius, at its
+  underside) seen from the ground, times the crown's density: 0.8 for a broadleaf, 0.9
+  for a conifer.
+  - Under an oak's trunk about half the sky stays open (0.47). A crown's radius out,
+    about three quarters stays open; past 2.6 radii, all of it.
+  - Crowns in a wood hide the sky independently, so their shares multiply. The deepest
+    wood keeps 0.12, for light bounced down from the crowns.
+  - Each texel keeps the sum of the logs of the sky each crown leaves. So a felled tree's
+    crown comes out exactly, and only the texels it touched are rewritten.
+- The ground, the grass and the stones take the map as ambient occlusion, which in
+  Godot dims both the fill and the reflections. AO also dims direct light a little
+  (`AO_LIGHT_AFFECT`). That is corrected so it carries only a surface's own occlusion,
+  and a sunfleck through a gap stays as bright as open sun.
+- Building the map for the valley's 306 trees takes 15 ms at load; refreshing all of it
+  takes 3 ms. 11.8% of the map is less than 0.7 open.
+- From the opening camera at 17:30, a sixth of the frame (16.7%) is darker by more than
+  4 levels in 255, all of it under and around trees.
+
+**Sky colour.**
+- Photographs of clear summer skies measure an HSV saturation of about 0.29 near the
+  horizon, 0.50 halfway up and 0.61 high, at a hue of 212–216°.
+- The sky was drawn 1.5 times as saturated everywhere. Overhead that made it too
+  saturated and azure (0.95, hue 205°), and low down it stayed pale.
+- Now it is 1.5 times as saturated low down, easing to 1.05 overhead, and its hue is
+  turned 0.09 radians toward blue. At 13:00 it measures 0.27 at 5° up, 0.39 at 15°,
+  0.48 at 28°, 0.54 at 40° and 0.66 at 64°, at a hue of 212–217°.
+
+**Clouds** (`shaders/clouds.gdshaderinc`, `pristine_sky.gdshader`).
+- One layer of fair-weather cumulus, 1,100 m up. The sky draws it, and every lit
+  surface takes its shadow from the same layer, so a shadow falls where its cloud is.
+- Its noise is made at start (`_make_cloud_noise`) and repeats every 6 km:
+  - red makes cumulus a few hundred metres across;
+  - green gathers them into fields and clear spells kilometres wide.
+- `cloud_cover` (0.26) is the share of the sky covered; a histogram of the noise turns
+  it into a density threshold.
+- The sky is drawn as seen from one fixed point in the valley (`cloud_eye`). The camera
+  moves little against clouds a kilometre up, and a sky that followed it would have to
+  redraw its lighting at every move.
+- Overhead, two finer octaves make the heaps lumpy. They fade with distance, where they
+  would shimmer, and far clouds thin into the haze near the horizon.
+- A cloud is lit where it thins toward the sun and grey-blue where it thickens, and its
+  thin edges glow. It is cream in the afternoon and takes the sun's orange only near
+  sunrise and sunset.
+- The old clouds, drawn on a dome around the camera, never shaded the land. Their noise
+  made a rippled mackerel sky, and they turned orange by 17:30.
+
+**Cloud shadows** (`shaders/sunlight.gdshaderinc`, `shaders/cloud_shade.gdshader`).
+- The land's shaders draw the sun through their own `light()`: a copy of Godot 4.6's
+  own lighting (Lambert diffuse, backlight, Schlick-GGX specular). With the clouds off
+  it matches the built-in light to within one level in 255. The sun is held back where
+  a cloud shades the surface.
+  - This covers the ground, the grass and flowers, the stones, trees and bushes, the
+    bank stones, the river's plants and debris, the concrete and the water.
+  - Each vertex follows the sun up to the layer and reads the cloud there.
+- Buildings, settlers, carts and goods use Godot's standard materials, which cannot
+  take a custom light. A pass drawn over them (`material_overlay`, `cloud_shade.gd`)
+  scales what they drew by the share of their light the cloud leaves.
+  - A face's light is the sky's fill plus the sun, as much of it as the face's angle and
+    its shadow let through (from Godot's own light pass). The cloud holds back only the
+    sun's part.
+  - The fill is the lighting sky's mean luminance against the sun's (`cloud_fill`):
+    0.26 of the sun at midday, 0.63 at 17:30.
+  - Out of cloud the pass scales by exactly 1. It is taken off entirely by night and
+    under looks without clouds.
+  - It skips unlit, see-through, cut-out and glowing materials.
+  - With a cloud over the camp at 13:00, the meadow keeps about a third of its
+    brightness, and the trucks and settlers about half. Their open faces see more of the
+    sky than grass does.
+- A cloud holds back 75% of the sun (`cloud_shadow`). The sky still lights the ground
+  under it, so a cloud's shadow is lighter than a tree's.
+- As the sun sinks from 9° to 3° above the horizon, the shadows fade out. The sun is
+  weak there, and the shadows would stretch for kilometres.
+- The wind carries the clouds 50 m per game hour, along the grass's prevailing wind.
+  At 1× that is about 8 m/s on screen, a real breeze aloft. A real wind in game time
+  would sweep a shadow across the valley in well under a second.
+- No cloud shadows fall by night, or under the other looks.
+- The Compatibility renderer draws none of this: no clouds, no canopy map, and Godot's
+  own light, with the grass's whole sky reflection. There the ground already binds 16
+  textures, as many as a material can, and one more (the canopy map) turned it dark
+  grey. A global texture (the cloud noise) unbound the water's own and turned it black.
+  Compatibility frames match `961cf31` exactly.
+
+**Sky reflected in shade** (`SUNLIGHT_SHEEN`, `meadow.gdshader`).
+- After `961cf31`, shaded grass still kept 0.44 of its sunlit brightness, where the
+  ground under it keeps 0.36 (`low-south`, 17:30, clouds off). Most of the gap was sky
+  reflected at a graze, which Godot draws whatever the sun's shadow.
+- Now four fifths of the grass's sky reflection is drawn in its `light()` as a sheen,
+  which the sun's shadow takes away. The last fifth stays with Godot's reflection, so
+  shade keeps a trace of the sky.
+  - The sheen's strength follows Karis's analytic environment BRDF. `sky_sheen` gives
+    the sky's brightness near the horizon as a share of the sun's light
+    (`reflected_sky`).
+  - Crowns overhead dim it (the canopy map). Clouds do not: under a cloud the sky is
+    still open.
+- Shaded grass now keeps 0.38 of its sunlit brightness, against the ground's 0.36.
+  Sunlit grass is within 2.4% of before, and the opening camera's frame within 0.2%.
+
+**Cost**, against `961cf31`, at 1920×1080 on the M5 Pro:
+- Timed at 13:00 in two alternating runs of each build, taking the fastest of six
+  samples. Frames without the grass took 17.7 ms from the opening camera, 15.4 ms at
+  35 m, 13.2 ms low in the meadow and 21.0 ms over the woods.
+- The new light costs 0.3 to 0.9 ms from the opening camera and at 35 m, and nothing
+  measurable low in the meadow or over the woods.
+- The grass costs 0.3 ms more at 35 m and 0.6 ms more low in the meadow, out of about
+  2.5 and 14 ms.
+- The overlay on standard materials costs nothing measurable with the starting camp
+  under a cloud (20 settlers, two trucks, the supplies). Runs with and without it differ
+  by less than the half millisecond between runs.
+
+`GRASS_LOOK_LIGHT` moves the clouds (`cloud_drift`, `cloud_cover`, `cloud_shadow`), and
+`GRASS_LOOK_ENV` takes `cloud_overlay`. `tests/sky_shading_test.gd` checks the canopy
+map, the cloud cover and drift, day-only shadows and which meshes take the overlay.
 
 ## Reproduce the comparison
 

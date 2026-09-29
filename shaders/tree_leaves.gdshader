@@ -49,6 +49,8 @@ varying float cluster;
 varying float tree_random;
 // Each tree's own shade of its species' green.
 varying vec3 tree_tint;
+// Default lighting, with the clouds' shadows on the sun (sunlight.gdshaderinc).
+#include "res://shaders/sunlight.gdshaderinc"
 
 // Autumn colours (linear albedo): a first and a second hue each species turns to.
 vec3 autumn_early(float kind) {
@@ -114,6 +116,7 @@ void vertex() {
 	vec3 hue=mix(vec3(0.93,0.97,1.06),vec3(1.07,1.03,0.9),which);
 	vec3 broad_hue=mix(vec3(0.92,0.97,1.07),vec3(1.08,1.03,0.87),which);
 	tree_tint=mix(broad_hue*mix(0.87,1.1,fract(which*7.13)),hue*mix(0.9,1.08,fract(which*7.13)),needles);
+	sun_clouds=cloud_transmittance((MODEL_MATRIX*vec4(VERTEX,1.0)).xyz);
 }
 
 void fragment() {
@@ -166,6 +169,7 @@ void fragment() {
 	// leaves, so a strong sheen would whiten whole sprays at once.
 	ROUGHNESS=mix(0.55,0.75,needles);
 	SPECULAR=FRONT_FACING ? mix(0.04,0.22,smoothstep(0.1,0.6,abs(dot(NORMAL,VIEW))))*mix(1.0,0.4,needles) : 0.0;
+	sun_specular=SPECULAR;
 	// Transmitted light, its brightest channel held under 0.35 so autumn's bright
 	// yellows glow gold without burning out.
 	vec3 through=ALBEDO*ALBEDO*vec3(12.6,11.2,8.4);

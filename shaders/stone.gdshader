@@ -26,6 +26,10 @@ varying vec3 world_normal;
 varying vec3 tone;
 varying vec4 shape;
 varying float seed;
+// Default lighting, with the clouds' shadows on the sun; the crowns' shade over the ground.
+#include "res://shaders/sunlight.gdshaderinc"
+#include "res://shaders/canopy.gdshaderinc"
+varying float stone_canopy;
 
 float hash(vec2 p) { vec3 a=fract(vec3(p.xyx)*0.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
 float noise(vec2 p) {
@@ -52,6 +56,8 @@ void vertex() {
 	tone=pick<0.35 ? vec3(0.17,0.165,0.155) : pick<0.55 ? vec3(0.22,0.215,0.2) : pick<0.78 ? vec3(0.2,0.18,0.15) : pick<1.0-basalt_share ? vec3(0.21,0.16,0.11) : vec3(0.11,0.105,0.1);
 	tone*=0.85+0.3*hash(origin.xz*7.7);
 	shape=COLOR;
+	sun_clouds=cloud_transmittance(world);
+	stone_canopy=canopy_sky(origin.xz);
 }
 
 void fragment() {
@@ -98,6 +104,8 @@ void fragment() {
 	ALBEDO=stone;
 	ROUGHNESS=mix(mix(0.88,0.96,mossy),0.35,wet);
 	SPECULAR=mix(mix(0.25,0.12,mossy),0.55,wet);
-	AO=mix(1.0,0.72,sunken);
-	AO_LIGHT_AFFECT=0.2;
+	sun_specular=SPECULAR;
+	float own=mix(1.0,0.72,sunken);
+	AO=own*stone_canopy;
+	AO_LIGHT_AFFECT=canopy_light_affect(own,stone_canopy,0.2);
 }

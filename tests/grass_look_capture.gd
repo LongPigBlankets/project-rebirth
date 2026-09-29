@@ -23,7 +23,8 @@ extends SceneTree
 ##                       "sun_shadows":false,"hide":["RiverMist"]} (hide: terrain children),
 ##                       "no_cast":["Bushes"] (terrain children still drawn, casting no
 ##                       shadow; shadow-only casters are hidden), "sun_energy":0 (sky light
-##                       only), "debug_draw":
+##                       only), "cloud_overlay":false (standard materials take no cloud
+##                       shadows, cloud_shade.gd), "debug_draw":
 ##                       "pssm_splits" (or "lighting", "ssao", "unshaded": Godot's views)
 ##   GRASS_LOOK_SEASON   "autumn,leaf_fall" for the broadleaves (tree_library.gd set_season)
 ##   GRASS_LOOK_LEAF_TURN radians leaf cards may turn toward the viewer (0: as grown)
@@ -115,6 +116,10 @@ const VIEWS:={
 	# The low-south view's ground seen from above (up is south, as in that view): its
 	# camera stands at z 156, the ground in its frame runs from about z 164 to the hills.
 	"low-south-plan":{"target":Vector3(150,0,188),"distance":62.0,"yaw":3.14,"tilt":1.5},
+	# The sky from the meadow, looking north: from the horizon to about 42 degrees up, and
+	# from 25 to 67 degrees.
+	"sky-up":{"target":Vector3(150,0,140),"distance":30.0,"yaw":0.0,"tilt":-0.37,"look":30.0},
+	"sky-high":{"target":Vector3(150,0,140),"distance":30.0,"yaw":0.0,"tilt":-0.8,"look":30.0},
 	# Eye height in the open meadow, looking at distant hills along clear sightlines: west
 	# to the western upland (the map's edge 155 m off), and north-west from the annex's
 	# corner (130 m off).
@@ -152,10 +157,12 @@ func _freeze() -> void:
 			particles.restart()
 func _aim(view_name:String) -> void:
 	var v:Dictionary=VIEWS[view_name]
-	# "look": metres above the ground the camera aims at (the rig aims at the ground).
+	# "look": metres above the ground the camera aims at (the rig aims at the ground). Only
+	# the aim is raised: the camera itself keeps clear of the ground only, so it can look up.
 	var look:float=v.get("look",0.0)
-	app.camera_controller.height_sampler=func(point:Vector3) -> float: return app.state.walking_surface_height(point)+look
-	app.camera_target=v.get("target",Vector3(terrain.river_details.center_at(v.get("z",100.0)),0,v.get("z",100.0)))
+	var aim:Vector3=v.get("target",Vector3(terrain.river_details.center_at(v.get("z",100.0)),0,v.get("z",100.0)))
+	app.camera_controller.height_sampler=func(point:Vector3) -> float: return app.state.walking_surface_height(point)+(look if Vector2(point.x-aim.x,point.z-aim.z).length()<0.5 else 0.0)
+	app.camera_target=aim
 	app.distance=v.distance
 	app.yaw=v.yaw
 	app.tilt=v.tilt
@@ -307,6 +314,9 @@ func run() -> void:
 				tree.scale=Vector3.ONE
 				tree.position=at
 				deposits.add_child(tree)
+				# Gallery trees shade the ground as the valley's do (canopy_map.gd).
+				app.view.canopy.set_crown(tree.get_instance_id(),app.view.CanopyMap.crown_of(tree),true)
+	if env("GRASS_LOOK_TREES","")=="gallery": app.view.canopy.refresh()
 	app.view.update_lighting(1)
 	# Default graphics settings, with the chosen lighting look.
 	app.shadow_settings=app.ShadowSettings.new()
@@ -345,6 +355,10 @@ func run() -> void:
 		if switches.has("soft_shadows"): RenderingServer.directional_soft_shadow_filter_set_quality(int(switches.soft_shadows))
 		if switches.has("sun_shadows"): app.view.sunlight.shadow_enabled=bool(switches.sun_shadows)
 		if switches.has("sun_energy"): app.view.sunlight.light_energy=float(switches.sun_energy)
+		if switches.has("cloud_overlay"):
+			var shade:=load("res://scripts/cloud_shade.gd")
+			shade.allowed=bool(switches.cloud_overlay)
+			shade.set_enabled(shade.allowed)
 		for label in switches.get("hide",[]):
 			var node:=terrain.get_node_or_null(str(label)) as Node3D
 			if node!=null: node.visible=false

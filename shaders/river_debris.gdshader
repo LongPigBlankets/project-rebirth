@@ -8,6 +8,8 @@ uniform bool field_bound = false;
 varying vec3 world;
 varying vec3 local;
 varying vec3 world_normal;
+// Default lighting, with the clouds' shadows on the sun (sunlight.gdshaderinc).
+#include "res://shaders/sunlight.gdshaderinc"
 void vertex() {
 	vec3 origin=MODEL_MATRIX[3].xyz;
 	float keep=1.0-texture(building_clearings,(origin.xz+vec2(100.0,50.0))/vec2(350.0,250.0)).r;
@@ -16,6 +18,7 @@ void vertex() {
 	local=VERTEX;
 	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	world_normal=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+	sun_clouds=cloud_transmittance(world);
 }
 void fragment() {
 	vec3 color;
@@ -33,4 +36,5 @@ void fragment() {
 	ALBEDO=color*mix(1.0,0.52,wet);
 	ROUGHNESS=mix(0.92,0.34,wet);
 	SPECULAR=mix(0.2,0.55,wet);
+	sun_specular=SPECULAR;
 }

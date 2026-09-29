@@ -65,6 +65,9 @@ uniform float ssr_strength : hint_range(0.0, 1.0) = 1.0;
 uniform int debug_view = 0;
 
 varying vec3 world;
+// The clouds' shadows on the sun (clouds.gdshaderinc).
+#include "res://shaders/clouds.gdshaderinc"
+varying float water_clouds;
 
 // Filtered water fraction at 2 m tile corners from world -160 m (terrain_layer.gd).
 vec2 shore_uv(vec2 p) { return ((p + 160.0) * 0.5 + 0.5) / 261.0; }
@@ -151,6 +154,7 @@ vec4 trace_reflection(vec3 origin, vec3 dir, mat4 proj, mat4 inv_proj, int steps
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	water_clouds = cloud_transmittance(world);
 	// The surface follows the water field, so a changing level needs no new mesh.
 	float level = textureLod(field_a, field_uv(world.xz), 0.0).r;
 	float detail = detail_weight(world.xz);
@@ -378,10 +382,11 @@ void fragment() {
 }
 
 void light() {
+	float water_lit = ATTENUATION * (LIGHT_IS_DIRECTIONAL ? water_clouds : 1.0);
 	// Diffuse light for the water volume and foam (shadowed by ATTENUATION), plus a
 	// GGX glint with water's Fresnel so shadows remove highlights, not the colour.
 	float n_dot_l = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
-	DIFFUSE_LIGHT += n_dot_l * ATTENUATION * LIGHT_COLOR / PI;
+	DIFFUSE_LIGHT += n_dot_l * water_lit * LIGHT_COLOR / PI;
 	vec3 h = normalize(VIEW + LIGHT);
 	float n_dot_h = clamp(dot(NORMAL, h), 0.0, 1.0);
 	float n_dot_v = clamp(dot(NORMAL, VIEW), 0.001, 1.0);
@@ -392,5 +397,5 @@ void light() {
 	float k = a * 0.5;
 	float visibility = 1.0 / ((n_dot_l * (1.0 - k) + k) * (n_dot_v * (1.0 - k) + k));
 	float f = 0.02 + 0.98 * pow(1.0 - clamp(dot(VIEW, h), 0.0, 1.0), 5.0);
-	SPECULAR_LIGHT += distribution * visibility * f * 0.25 * n_dot_l * ATTENUATION * LIGHT_COLOR * SPECULAR_AMOUNT;
+	SPECULAR_LIGHT += distribution * visibility * f * 0.25 * n_dot_l * water_lit * LIGHT_COLOR * SPECULAR_AMOUNT;
 }

@@ -45,6 +45,9 @@ uniform bool field_bound = false;
 varying vec3 world;
 varying vec3 terrain_normal;
 #include "res://shaders/meadow_variation.gdshaderinc"
+// Default lighting, with the clouds' shadows on the sun; the crowns' shade over the ground.
+#include "res://shaders/sunlight.gdshaderinc"
+#include "res://shaders/canopy.gdshaderinc"
 // A texture without its repeat: a slow noise value picks one of several offsets and
 // two neighbouring picks are blended, so the tile never lines up across the bed.
 // Explicit gradients keep mip selection right across the jump between offsets.
@@ -66,6 +69,7 @@ vec4 untiled(sampler2D s, vec2 uv, float pick, vec2 ddx, vec2 ddy) {
 void vertex() {
 	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	terrain_normal=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+	sun_clouds=cloud_transmittance(world);
 }
 void fragment() {
 	// Real per-plot excavation geometry fills this reserved cut-out.
@@ -407,8 +411,9 @@ void fragment() {
 	// Linear-luminance-preserving desaturation; shared by all ground LODs.
 	ALBEDO=mix(vec3(dot(ALBEDO,vec3(0.2126,0.7152,0.0722))),ALBEDO,look_saturation);
 	ROUGHNESS=mix(detail.b,0.36,wet);
-	AO=detail.a;
+	AO=detail.a*canopy_sky(world.xz);
 	SPECULAR=mix(0.25,0.55,wet);
+	sun_specular=SPECULAR;
 	// Mipmaps preserve mean colour; fade relief before subpixel sparkle.
 	float relief=1.0-smoothstep(40.0,135.0,distance(CAMERA_POSITION_WORLD,world));
 	vec2 gradient=(detail.rg*2.0-1.0)*relief*0.65;

@@ -1435,6 +1435,15 @@ func update_clearings(model) -> void:
 			get_node(label).material_override.set_shader_parameter("building_clearings",clearing_texture)
 		river_details.update_clearings(clearings)
 
+## The sky the tree crowns leave open (canopy_map.gd) for the ground, the grass and the
+## stones (shaders/canopy.gdshaderinc).
+func set_canopy(texture:Texture2D) -> void:
+	ground_material.set_shader_parameter("canopy_open",texture)
+	get_node("MeadowTufts").material_override.set_shader_parameter("canopy_open",texture)
+	for batch in detail_batches:
+		var material=batch.material_override
+		if material is ShaderMaterial and material.shader.code.contains("canopy.gdshaderinc"): material.set_shader_parameter("canopy_open",texture)
+
 func _paint_clearings(clearings:Image,regions:Array[Rect2i]) -> void:
 	for region in regions:
 		for z in range(maxi(-25,region.position.y),mini(100,region.end.y)):

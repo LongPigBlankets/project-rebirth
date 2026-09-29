@@ -8,6 +8,8 @@ uniform sampler2D building_clearings : filter_nearest, repeat_disable;
 uniform float motion_time = -1.0;
 varying vec3 part;
 varying float variety;
+// Default lighting, with the clouds' shadows on the sun (sunlight.gdshaderinc).
+#include "res://shaders/sunlight.gdshaderinc"
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
@@ -25,9 +27,11 @@ void vertex() {
 		VERTEX.z += sway * 0.55 * bend;
 	}
 	VERTEX *= keep;
+	sun_clouds=cloud_transmittance((MODEL_MATRIX*vec4(VERTEX,1.0)).xyz);
 }
 
 void fragment() {
+	sun_specular=0.5;
 	vec3 color;
 	float roughness = 0.75;
 	if (part.b > 0.95) {

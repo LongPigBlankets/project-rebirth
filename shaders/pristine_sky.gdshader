@@ -1,9 +1,8 @@
 shader_type sky;
 // The "Pristine" look's sky (lighting_controller.gd): deep blue overhead, pale and hazy at
-// the mountains, the sun's disc and glow, and slow fair-weather clouds. Its colours come
-// from the lighting controller, so dawn, dusk and moonlit night follow the day. The sky
-// also lights the scene (ambient and reflections), so it changes only when the
-// controller updates it (cloud_time), not every frame.
+// the mountains, the sun's disc and glow, and fair-weather clouds on a layer a kilometre
+// up (clouds.gdshaderinc), the same layer whose shadows cross the land. Its colours come
+// from the lighting controller, so dawn, dusk and moonlit night follow the day.
 render_mode use_quarter_res_pass;
 uniform vec3 zenith : source_color = vec3(0.24,0.43,0.72);
 uniform vec3 horizon : source_color = vec3(0.71,0.80,0.86);
@@ -15,8 +14,9 @@ uniform float energy = 1.0;
 uniform float sun_size = 0.9995; // cosine of the disc's angular radius
 uniform float sun_strength = 22.0;
 uniform float haze = 0.55; // brightening toward the horizon, most around the sun
-uniform float cloud_cover = 0.42;
-uniform float cloud_time = 0.0;
+// The clouds are drawn as seen from the valley: the camera moves little against clouds a
+// kilometre up, and a sky that followed it would redraw its lighting at every move.
+uniform vec3 cloud_eye = vec3(100.0, 0.0, 100.0);
 uniform vec3 cloud_lit : source_color = vec3(1.0,0.98,0.95);
 uniform vec3 cloud_shade : source_color = vec3(0.58,0.64,0.73);
 uniform float stars = 0.0;
@@ -27,18 +27,13 @@ uniform float light_boost = 1.0;
 // How saturated the sky looks, apart from the light it gives: the fill keeps the designed
 // colours (a deeper blue fill would turn shade on green grass teal).
 uniform float seen_saturation = 1.0;
+// And turned this far (radians) round the grey axis toward blue, as seen: the designed
+// colours lean cyan.
+uniform float seen_hue = 0.0;
+#define CLOUD_SKY
+#include "res://shaders/clouds.gdshaderinc"
 
 float hash(vec2 p) { vec3 a=fract(vec3(p.xyx)*0.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
-float noise(vec2 p) {
-	vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
-	return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
-}
-float fbm(vec2 p) {
-	float v=0.0; float a=0.5;
-	for(int i=0;i<5;i++) { v+=a*noise(p); p=p*2.03+vec2(1.7,9.2); a*=0.5; }
-	return v;
-}
-
 void sky() {
 	vec3 dir=EYEDIR;
 	float up=dir.y;
@@ -51,16 +46,30 @@ void sky() {
 	color+=horizon*haze*pow(1.0-h,6.0)*0.35;
 	color+=mix(horizon,glow_color,glow_amount)*haze*pow(to_sun,8.0)*0.55;
 	color=mix(color,glow_color,glow_amount*pow(1.0-h,3.0)*(0.35+0.65*pow(to_sun,2.0)));
-	// Fair-weather clouds on a flattened dome, sunlit on top and grey-blue beneath.
-	if(up>0.0) {
-		vec2 uv=dir.xz/(up+0.12)*1.6+vec2(cloud_time*0.006,cloud_time*0.0025);
-		float shape=fbm(uv);
-		float cover=smoothstep(1.0-cloud_cover,1.0-cloud_cover+0.28,shape);
-		float thick=fbm(uv*1.7+vec2(3.3,1.1));
-		vec3 cloud=mix(cloud_shade,cloud_lit,smoothstep(0.35,0.8,thick)*0.7+0.3*to_sun);
-		cloud=mix(cloud,glow_color*1.2,glow_amount*0.6);
-		cover*=smoothstep(0.0,0.12,up);
-		color=mix(color,cloud*(0.55+0.45*h)*mix(1.0,1.6,pow(to_sun,4.0)),cover*0.92);
+	// Fair-weather clouds: the layer where this ray meets it. Sunlit where a cloud thins
+	// toward the sun, grey-blue where it thickens (a step toward the sun across the
+	// layer), with darker middles; fine detail overhead, fading with distance (it would
+	// shimmer); far clouds thin into the haze at the horizon.
+	float clouded=0.0;
+	if(up>0.0 && cloud_layer.z<0.999) {
+		float reach=(cloud_layer.x-cloud_eye.y)/max(up,0.02);
+		vec2 p=cloud_eye.xz+dir.xz*reach;
+		vec2 uv=(p+cloud_offset)/cloud_layer.y;
+		float near=1.0-smoothstep(2500.0,9000.0,reach);
+		// Two finer octaves overhead make the heaps lumpy.
+		float d=cloud_mix(texture(cloud_noise,uv).rg)+((texture(cloud_noise,uv*3.7+vec2(0.37,0.61)).r-0.5)*0.22+(texture(cloud_noise,uv*9.3+vec2(0.71,0.13)).r-0.5)*0.1)*near;
+		float edge=mix(0.24,0.06,near);
+		clouded=smoothstep(cloud_layer.z-edge*0.5,cloud_layer.z+edge*0.5,d)*smoothstep(0.015,0.14,up);
+		vec2 toward_sun=normalize(sun.xz+vec2(1e-5))*140.0;
+		float d_sun=cloud_mix(texture(cloud_noise,(p+toward_sun+cloud_offset)/cloud_layer.y).rg);
+		float lit=clamp(0.6+(d-d_sun)*4.0,0.0,1.0);
+		// Thin cloud lets the sun through and glows at its edges; thick middles are grey.
+		float thick=smoothstep(cloud_layer.z,cloud_layer.z+0.3,d);
+		vec3 cloud=mix(cloud_shade,cloud_lit,clamp(lit*(1.0-0.5*thick)+0.35*(1.0-thick)+0.25*pow(to_sun,4.0),0.0,1.0));
+		cloud*=mix(1.0,0.85,thick*thick);
+		// Only near sunrise and sunset do clouds catch the sun's glow.
+		cloud=mix(cloud,glow_color*1.2,clamp(glow_amount-0.4,0.0,0.6));
+		color=mix(color,cloud*(0.75+0.3*h)*mix(1.0,1.5,pow(to_sun,6.0)),clouded*0.96);
 	}
 	// Below the horizon: the valley's far ground, seen only past the hills.
 	color=mix(color,ground_color,smoothstep(0.0,-0.08,up));
@@ -73,11 +82,18 @@ void sky() {
 	if(stars>0.0 && up>0.0) {
 		vec2 cell=floor(dir.xz/(up+0.2)*220.0);
 		float star=step(0.9975,hash(cell));
-		color+=vec3(star*stars*smoothstep(0.05,0.3,up));
+		color+=vec3(star*stars*smoothstep(0.05,0.3,up)*(1.0-clouded));
 	}
 	// The light the sky gives is less blue than it looks: open shade under a clear sky
 	// otherwise turns cyan.
 	if(AT_CUBEMAP_PASS) color=mix(vec3(dot(color,vec3(0.2126,0.7152,0.0722))),color,0.7);
-	else color=max(mix(vec3(dot(color,vec3(0.2126,0.7152,0.0722))),color,seen_saturation),vec3(0.0));
+	else {
+		// Seen, the sky is deeper than the light it gives, most low down (the designed
+		// colours are pale there); overhead a clear sky is blue, not azure.
+		float deepen=mix(seen_saturation,mix(1.0,seen_saturation,0.1),smoothstep(0.1,0.8,h));
+		color=max(mix(vec3(dot(color,vec3(0.2126,0.7152,0.0722))),color,deepen),vec3(0.0));
+		vec3 grey_axis=vec3(0.57735);
+		color=max(color*cos(seen_hue)+cross(grey_axis,color)*sin(seen_hue)+grey_axis*dot(grey_axis,color)*(1.0-cos(seen_hue)),vec3(0.0));
+	}
 	COLOR=color*energy*(AT_CUBEMAP_PASS ? light_boost : 1.0);
 }

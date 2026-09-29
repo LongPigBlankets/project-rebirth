@@ -5,6 +5,8 @@ uniform sampler2D rock_color : source_color, filter_linear_mipmap_anisotropic, r
 varying vec3 world;
 varying vec3 world_normal;
 varying vec3 tint;
+// Default lighting, with the clouds' shadows on the sun (sunlight.gdshaderinc).
+#include "res://shaders/sunlight.gdshaderinc"
 float hash(vec2 p) { vec3 a = fract(vec3(p.xyx) * 0.1031); a += dot(a, a.yzx + 33.33); return fract((a.x + a.y) * a.z); }
 void vertex() {
 	vec3 origin = MODEL_MATRIX[3].xyz;
@@ -16,8 +18,10 @@ void vertex() {
 	tint *= shade * 0.8;
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
+	sun_clouds = cloud_transmittance(world);
 }
 void fragment() {
+	sun_specular = 0.5;
 	vec3 weights = pow(abs(world_normal), vec3(4.0));
 	weights /= max(dot(weights, vec3(1.0)), 0.001);
 	vec3 rock = texture(rock_color, world.zy * 2.1).rgb * weights.x + texture(rock_color, world.xz * 2.1).rgb * weights.y + texture(rock_color, world.xy * 2.1).rgb * weights.z;

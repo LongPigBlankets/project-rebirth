@@ -163,6 +163,12 @@ Blades mirror the sky at half what a waxy leaf's reflectance would give (`SPECUL
 0.25–0.1). The sky's lighting map, which reflections read too, is drawn two to three
 times as bright as the sky on screen, and at full strength grass in a tree's shadow read as lit
 from a low camera (`docs/lighting-looks.md`).
+- Four fifths of that reflection is drawn in the shader's own light as a sheen
+  (`SUNLIGHT_SHEEN`, `shaders/sunlight.gdshaderinc`), so a sun shadow takes it away.
+  Godot's reflection keeps the last fifth.
+- Crowns overhead take both the sky's fill and its reflection: the tufts read the
+  canopy map (`canopy_sky`) at their root, as AO.
+- Cloud shadows hold back the sun on the tufts, read per vertex at the tuft's root.
 
 ## Baked ground
 
