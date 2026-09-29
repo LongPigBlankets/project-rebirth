@@ -56,6 +56,10 @@ const VIEWS:={
 	"trees-side":{"target":Vector3(147,0,74),"distance":22.0,"yaw":3.14,"tilt":0.0,"look":6.0},
 	"trees-side-birch":{"target":Vector3(175,0,74),"distance":22.0,"yaw":3.14,"tilt":0.0,"look":6.0},
 	"trees-side-far":{"target":Vector3(182,0,74),"distance":70.0,"yaw":3.14,"tilt":0.0,"look":6.0},
+	# The conifers at eye level: the open fir and spruce, near and from past the far level's range.
+	"conifers-side":{"target":Vector3(217,0,74),"distance":26.0,"yaw":3.14,"tilt":0.0,"look":6.0},
+	"conifers-far":{"target":Vector3(217,0,82),"distance":60.0,"yaw":3.14,"tilt":0.0,"look":6.0},
+	"conifers-top":{"target":Vector3(220,0,82),"distance":45.0,"yaw":2.6,"tilt":0.9},
 	# A slow orbit round the maple and elm at eye level (does anything swim as it turns?).
 	"orbit-0":{"target":Vector3(161,0,74),"distance":24.0,"yaw":2.84,"tilt":0.0,"look":6.0},
 	"orbit-1":{"target":Vector3(161,0,74),"distance":24.0,"yaw":2.94,"tilt":0.0,"look":6.0},
@@ -88,6 +92,11 @@ const VIEWS:={
 	# east along the camp, and along a river bank.
 	"low-south":{"target":Vector3(150,0,176),"distance":20.0,"yaw":3.14,"tilt":0.14},
 	"low-east":{"target":Vector3(215,0,100),"distance":18.0,"yaw":-1.57,"tilt":0.12},
+	# Eye height in the open meadow, looking at distant hills along clear sightlines: west
+	# to the western upland (the map's edge 155 m off), and north-west from the annex's
+	# corner (130 m off).
+	"hill-far":{"target":Vector3(142,0,0),"distance":8.0,"yaw":1.57,"tilt":0.02,"look":1.7},
+	"hill-far-nw":{"target":Vector3(-15.7,0,184.3),"distance":8.0,"yaw":0.785,"tilt":0.02,"look":1.7},
 	"bank-low":{"z":120.0,"distance":12.0,"yaw":1.3,"tilt":0.25},
 }
 var app
@@ -218,6 +227,9 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(out)
 	app=load("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
+	# The rig pans and turns on the physical W/A/S/D/Q/E keys every frame: typing elsewhere
+	# while a capture window has focus would move the camera.
+	app.camera_controller.input_blocked=true
 	# How far leaf cards turn toward the viewer (radians; 0 leaves them as grown).
 	if not env("GRASS_LOOK_LEAF_TURN","").is_empty(): load("res://scripts/tree_library.gd").materials()[1].set_shader_parameter("turn_to_view",float(env("GRASS_LOOK_LEAF_TURN","0")))
 	app.speed=0
@@ -278,7 +290,14 @@ func run() -> void:
 	_freeze()
 	var grass=terrain.get_node("MeadowTufts")
 	# GRASS_LOOK_SET: one JSON config (as in GRASS_LOOK_CONFIGS) applied before capturing.
-	if not env("GRASS_LOOK_SET","").is_empty(): _configure(grass,JSON.parse_string(env("GRASS_LOOK_SET","")))
+	if not env("GRASS_LOOK_SET","").is_empty():
+		var chosen:Dictionary=JSON.parse_string(env("GRASS_LOOK_SET",""))
+		_configure(grass,chosen)
+		# Tree settings (as GRASS_LOOK_SUBJECT=trees takes them) apply too.
+		for key in ["tree_shade","tree_far","tree_range","tree_fade","leaf_unshaded","leaf_turn"]:
+			if chosen.has(key):
+				_tree_state(chosen)
+				break
 	var timing:=env("GRASS_LOOK_TIMING","0")=="1"
 	var results:Array=[]
 	print("GRASS_LOOK_SETUP renderer=",RenderingServer.get_current_rendering_method()," adapter=",RenderingServer.get_video_adapter_name()," frame=",root.get_texture().get_image().get_size())
