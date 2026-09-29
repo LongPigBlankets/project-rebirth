@@ -1278,7 +1278,7 @@ func _details(model) -> void:
 		var wet := wetness(x,z)
 		if wet<0.08 or wet>0.68 or _building_at(model,Vector2i(x/2,z/2)): continue
 		if x<75 and (wet<0.32 or i%4!=0): continue
-		positions.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(size,size*0.48,size*0.8)),Vector3(x,surface_height(x,z)+size*0.22,z)))
+		positions.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(size,size*0.4,size*0.8)),Vector3(x,surface_height(x,z)+size*0.05,z)))
 	# Waterline clusters from their own random stream, so the outcrop layout below
 	# (which continues the shared stream) is unchanged.
 	var shore_rng := RandomNumberGenerator.new()
@@ -1298,27 +1298,31 @@ func _details(model) -> void:
 			if wet<0.38 or wet>0.80 or _building_at(model,Vector2i(floori(px/2),floori(pz/2))): continue
 			# Half-buried: stones sit in the bed rather than on it.
 			positions.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(size,size*flat,size*long)),Vector3(px,surface_height(px,pz)+size*flat*0.05,pz)))
-	add_detail_batch("BankPebbles",preload("res://scripts/meadow_details.gd").rock_mesh(),null,stone_mat,positions,100)
+	var pebble:=preload("res://scripts/rock_library.gd").levels(preload("res://scripts/rock_library.gd").SLAB,0,preload("res://scripts/rock_library.gd").PEBBLE)
+	add_detail_batch("BankPebbles",pebble[0],pebble[1],stone_mat,positions,100)
 	# Larger fractured outcrops break the smooth hillside silhouette and cast shadows.
 	positions.clear()
 	for i in range(1100):
 		var x:=rng.randf_range(-90,290)
 		var z:=rng.randf_range(-90,290)
-		var radius:=rng.randf_range(0.5,1.8)
+		# Bedrock breaking through: two to four times the old boulders, half buried.
+		var radius:=rng.randf_range(0.5,1.8)*2.6
 		var basis:=Basis.from_euler(Vector3(rng.randf()*0.4,rng.randf()*TAU,rng.randf()*0.3))
 		if Definitions.on_map(Vector2i(floori(x/2.0),floori(z/2.0))): continue
 		var height:=surface_height(x,z)
 		if height<7 or wetness(x,z)>0.1: continue
 		if ridge_noise.get_noise_2d(x,z)<0.1: continue
-		positions.append(Transform3D(basis.scaled(Vector3(radius,radius*0.65,radius*1.3)),Vector3(x,height-radius*0.25,z)))
-	var rock_arrays:=stone.surface_get_arrays(0)
-	var dry_colors:=PackedColorArray()
-	dry_colors.resize(rock_arrays[Mesh.ARRAY_VERTEX].size())
-	dry_colors.fill(Color(0,0,0,1)) # Red is shoreline wetness, not a colour tint.
-	rock_arrays[Mesh.ARRAY_COLOR]=dry_colors
-	var outcrop_mesh:=ArrayMesh.new()
-	outcrop_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,rock_arrays)
-	add_detail_batch("HillOutcrops",outcrop_mesh,null,ground_material,positions,600)
+		positions.append(Transform3D(basis.scaled(Vector3(radius,radius*0.5,radius*1.3)),Vector3(x,height-radius*0.3,z)))
+	# Weathered blocks and fractured slabs, lichen-crusted: dry hill rock.
+	var outcrop_mat:=ShaderMaterial.new()
+	outcrop_mat.shader=preload("res://shaders/stone.gdshader")
+	outcrop_mat.set_shader_parameter("rock_color",material_textures.rock_color)
+	outcrop_mat.set_shader_parameter("lichen_amount",1.4)
+	outcrop_mat.set_shader_parameter("moss_amount",0.6)
+	outcrop_mat.set_shader_parameter("fade_start",560.0)
+	outcrop_mat.set_shader_parameter("fade_end",600.0)
+	var Rocks:=preload("res://scripts/rock_library.gd")
+	preload("res://scripts/meadow_details.gd").add_stones(self,"HillOutcrops",positions,outcrop_mat,Rocks.LARGE,600,[Rocks.BLOCK,Rocks.FRACTURED],true)
 	river_details=preload("res://scripts/river_details.gd").new()
 	river_details.build(self,model)
 	river_plants=preload("res://scripts/river_plants.gd").scatter(self,model)
@@ -1340,6 +1344,8 @@ const GRASS_MASK_SIZE:=Vector2i(350,250)
 const GRASS_MASK_TEXELS:=4
 ## Tufts stand at least this far outside a footprint: their blades reach the walls.
 const GRASS_CLEARANCE:=0.25
+## Field stones' footprints (x, z, radius; meadow_details.gd), kept clear of tufts.
+var stone_footprints:Array[Vector3]=[]
 
 func update_clearings(model) -> void:
 	# Includes the western annex, excavation, entrances and work areas. GPU mask
@@ -1364,6 +1370,14 @@ func update_clearings(model) -> void:
 		var a:=Vector2i(((area.position-GRASS_MASK_ORIGIN)*GRASS_MASK_TEXELS).floor())
 		var b:=Vector2i(((area.end-GRASS_MASK_ORIGIN)*GRASS_MASK_TEXELS).ceil())
 		grass_clearing_image.fill_rect(Rect2i(a,b-a),Color.WHITE)
+	# Field stones: no tuft grows out of a stone (tufts beside it lean over it).
+	for stone in stone_footprints:
+		var centre:=(Vector2(stone.x,stone.y)-GRASS_MASK_ORIGIN)*GRASS_MASK_TEXELS
+		var r:=stone.z*0.8*GRASS_MASK_TEXELS
+		for ty in range(floori(centre.y-r),ceili(centre.y+r)+1):
+			for tx in range(floori(centre.x-r),ceili(centre.x+r)+1):
+				if tx<0 or ty<0 or tx>=grass_clearing_image.get_width() or ty>=grass_clearing_image.get_height(): continue
+				if Vector2(tx+0.5,ty+0.5).distance_to(centre)<=r: grass_clearing_image.set_pixel(tx,ty,Color.WHITE)
 	if grass_clearing_texture==null: grass_clearing_texture=ImageTexture.create_from_image(grass_clearing_image)
 	else: grass_clearing_texture.update(grass_clearing_image)
 	# Grass grows beneath deposits/supplies; rocks still leave them readable.

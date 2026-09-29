@@ -99,7 +99,7 @@ func _init() -> void:
 	check(terrain.surface_height(120,-90)>8,"Outer terrain beyond the new northern border has actual hill relief")
 	check(terrain.get_node("MeadowTufts").material_override is ShaderMaterial,"Tufts sink into the baked ground with distance")
 	check(terrain.get_node("HillOutcrops").total_instances>20,"Hills have physical shadow-casting outcrops")
-	check(terrain.get_node("HillOutcrops").full_mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR][0].r==0,"Hill rock surfaces are dry, not glossy shoreline")
+	check(not terrain.get_node("HillOutcrops").material_override.get_shader_parameter("field_bound"),"Hill rock surfaces are dry, not glossy shoreline")
 	var clearing: Image=terrain.clearing_texture.get_image()
 	check(clearing.get_pixel(world.buildings[0].tile.x+50,world.buildings[0].tile.y+25).r==1,"Placed buildings suppress grass")
 	for z in range(100):

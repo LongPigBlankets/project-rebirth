@@ -70,10 +70,15 @@ func run() -> void:
 		var batch=terrain.get_node(label)
 		check(batch.stats().active_chunks==0,"Distant "+label+" submit no draws")
 		check(batch.material_override.get_shader_parameter("building_clearings")==terrain.clearing_texture,"Debris shares gameplay clearance mask")
-		check(batch.full_mesh.get_faces().size()/3<300,"Each debris instance uses a small mesh")
-		for chunk in batch.chunks:
-			check(chunk.node.get_child_count()==0,"No per-obstacle physics bodies or processing nodes")
-			check(chunk.node.multimesh.mesh==batch.full_mesh,"Chunks share obstacle geometry")
-			check(chunk.node.material_override==batch.material_override,"Chunks share obstacle material")
+		# Boulders are rock_library.gd stones: fine near the camera, coarser with distance.
+		var budget:=1500 if label=="RiverBoulders" else 300
+		check(batch.full_mesh.get_faces().size()/3<budget,"Each debris instance uses a small mesh")
+		# A stone layer (stone_batch.gd) is a batch per shape: chunks share their batch's mesh.
+		var parts:Array=batch.batches if "batches" in batch else [batch]
+		for part in parts:
+			for chunk in part.chunks:
+				check(chunk.node.get_child_count()==0,"No per-obstacle physics bodies or processing nodes")
+				check(chunk.node.multimesh.mesh==part.full_mesh or chunk.node.multimesh.mesh==part.medium_mesh,"Chunks share obstacle geometry")
+				check(chunk.node.material_override==batch.material_override,"Chunks share obstacle material")
 	print("RIVER_DETAIL_TEST: %d checks, %d failures; obstacles=%d deflected=%d slowed=%d foam=%d"%[checks,failures,detail.obstacles.size(),deflected,slowed,turbulent])
 	quit(failures)

@@ -222,20 +222,49 @@ void fragment() {
 	if(rock>0.01) {
 		vec3 weights=pow(abs(terrain_normal),vec3(4.0)); weights/=max(dot(weights,vec3(1)),0.001);
 		vec3 stone=texture(rock_color,world.zy*0.22).rgb*weights.x+texture(rock_color,world.xz*0.22).rgb*weights.y+texture(rock_color,world.xy*0.22).rgb*weights.z;
-		// Steep faces show the rock's bedding: wavy layers of lighter and darker stone.
-		float layers=noise(vec2(world.y*2.6+noise(world.xz*0.3)*1.6,(world.x+world.z)*0.05));
 		float face=smoothstep(0.35,0.7,slope);
-		stone*=mix(1.0,mix(0.78,1.22,layers),face);
-		stone=mix(stone,stone*vec3(1.22,1.15,1.02),smoothstep(0.64,0.8,layers)*face);
-		color=mix(color,stone*(0.66+macro*0.25),rock);
+		// Steep faces are bedded rock: courses 0.25-0.8 m thick between dark bedding
+		// planes, split into blocks by vertical joints, each block its own tone, dark
+		// streaks where water runs down, lichen and moss on the ledges. The texture keeps
+		// only its grain there (it read as a pale mottle).
+		// Courses meander and swell (bedding is never ruled), each weathered back under the
+		// one above so its top lies in shadow; joints are sparse, wander, and cross only
+		// some courses.
+		vec2 along=vec2(world.x+world.z,world.x-world.z)*0.7071;
+		float course_y=world.y*1.5+noise(vec2(along.x*0.045,world.y*0.2))*2.2+noise(vec2(along.x*0.35,world.y*0.9))*0.35;
+		float course=floor(course_y);
+		float in_course=fract(course_y);
+		float bedding=(1.0-smoothstep(0.0,0.05,in_course))*mix(0.4,1.0,noise(vec2(along.x*0.6,course)));
+		float undercut=mix(0.62,1.0,smoothstep(0.55,1.0,1.0-in_course));
+		float joint_x=along.x*(0.28+0.22*hash(vec2(course,3.0)))+hash(vec2(course,7.0))*5.0;
+		float in_block=fract(joint_x+(noise(vec2(world.y*2.0,along.x*0.4))-0.5)*0.35);
+		float joint=(1.0-smoothstep(0.0,0.03,in_block))*step(0.45,hash(vec2(course,floor(joint_x))));
+		float block_tone=hash(vec2(course,floor(joint_x)));
+		vec3 bedrock=mix(vec3(0.13,0.125,0.11),vec3(0.2,0.18,0.15),block_tone)*mix(0.85,1.15,dot(stone,vec3(0.333))/0.42)*mix(0.9,1.1,noise(vec2(along.x*0.3,course)));
+		float streak=smoothstep(0.55,0.8,noise(vec2(along.x*2.2,world.y*0.25)))*0.35;
+		bedrock*=(1.0-streak)*undercut*mix(1.0,0.4,max(bedding,joint));
+		float ledge=smoothstep(0.55,0.9,1.0-slope)*face;
+		bedrock=mix(bedrock,vec3(0.07,0.11,0.035),ledge*smoothstep(0.4,0.7,noise(world.xz*1.7))*0.8);
+		// Lichen in small crusts on the face (drawn on the face's own plane, not smeared
+		// along it).
+		bedrock=mix(bedrock,vec3(0.3,0.32,0.25),(1.0-ledge)*smoothstep(0.66,0.74,noise(vec2(along.x,world.y)*5.0))*0.35);
+		stone*=mix(1.0,mix(0.78,1.22,noise(vec2(world.y*2.6,along.x*0.05))),face);
+		vec3 rock_colour=mix(stone*(0.66+macro*0.25),bedrock,face);
+		color=mix(color,rock_colour,rock);
 		detail=mix(detail,texture(rock_surface,world.xz*0.22),rock);
+		detail.b=mix(detail.b,0.94,rock*face);
 	}
 	float bed=smoothstep(level-0.01,level-0.30,world.y);
 	// Gravel spills onto the exposed bank in patches.
 	float bank_gravel=bank_soil*smoothstep(0.50,0.80,noise(world.xz*0.21+vec2(macro*2.3,4.1)))*(1.0-bed);
 	if(bank_gravel>0.001) {
 		vec2 buv=world.xz/1.25;
-		color=mix(color,texture(riverbed_color,buv).rgb*vec3(1.04,1.02,0.97),bank_gravel);
+		// River stones are mostly greys and browns: the texture's colours are softened.
+		// On steep banks the gravel lies on the face, not smeared down it.
+		vec2 face_uv=vec2((world.x+world.z)*0.7071,world.y)/1.25;
+		vec3 gravel_colour=mix(texture(riverbed_color,buv).rgb,texture(riverbed_color,face_uv).rgb,smoothstep(0.35,0.6,slope));
+		gravel_colour=mix(vec3(dot(gravel_colour,vec3(0.2126,0.7152,0.0722))),gravel_colour,0.55)*vec3(0.98,0.95,0.9);
+		color=mix(color,gravel_colour,bank_gravel);
 		detail=mix(detail,texture(riverbed_surface,buv),bank_gravel);
 	}
 	float wet=smoothstep(0.28,0.58,shore)*(1.0-smoothstep(0.35,1.1,above));

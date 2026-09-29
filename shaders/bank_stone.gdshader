@@ -10,9 +10,10 @@ void vertex() {
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	float h = hash(origin.xz * 3.17);
 	float shade = 0.85 + 0.3 * hash(origin.zx * 5.9);
-	tint = h < 0.18 ? vec3(0.22) : h < 0.34 ? vec3(0.42, 0.42, 0.40) : h < 0.52 ? vec3(0.63, 0.64, 0.61)
-		: h < 0.70 ? vec3(0.58, 0.47, 0.37) : h < 0.82 ? vec3(0.40, 0.32, 0.25) : h < 0.91 ? vec3(0.70, 0.58, 0.44) : vec3(0.86, 0.80, 0.68);
-	tint *= shade;
+	tint = h < 0.18 ? vec3(0.22) : h < 0.34 ? vec3(0.42, 0.42, 0.40) : h < 0.52 ? vec3(0.55, 0.56, 0.53)
+		: h < 0.70 ? vec3(0.52, 0.43, 0.34) : h < 0.82 ? vec3(0.40, 0.32, 0.25) : h < 0.91 ? vec3(0.6, 0.5, 0.39) : vec3(0.66, 0.61, 0.52);
+	// River stones are mostly mid to dark greys and browns.
+	tint *= shade * 0.8;
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
