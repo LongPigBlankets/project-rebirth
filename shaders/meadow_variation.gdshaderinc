@@ -25,7 +25,9 @@ vec3 meadow_variation(vec2 xz,float macro,float patch) {
 	vec3 clumps=mix(vec3(0.95,0.99,0.93),vec3(1.05,1.01,0.94),clump);
 	return wide*moist*clumps*(0.91+patch*0.16);
 }
-// Bare rock breaking the turf high on the hills (ground.gdshader's height-driven rock).
+// Bare rock breaking the turf high on the hills (ground.gdshader's height-driven rock):
+// the odd rocky patch toward the crests. (It once took half of every hill above 20 m, and
+// from the meadow the hills read as bald.)
 float meadow_high_rock(float height,float patch) {
-	return smoothstep(6.0,20.0,height)*smoothstep(0.35,0.7,patch);
+	return smoothstep(14.0,30.0,height)*smoothstep(0.62,0.85,patch);
 }

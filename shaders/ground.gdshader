@@ -2,6 +2,10 @@ shader_type spatial;
 // Global tint over the baked meadow (tools/bake_meadow_ground.gd); neutral by default.
 uniform vec3 meadow_tint=vec3(1.0,1.0,1.0);
 uniform float look_saturation : hint_range(0.0,1.0) = 1.0;
+// Far meadow seen from a low camera: how strongly its clumps and tussocks mottle it (0 for
+// none), and how low the camera is (grass_batch.gd: 1 near the ground, 0 from 40 m up).
+uniform float far_mottle = 1.0;
+uniform float low_camera = 0.0;
 uniform float ground_detail_amount : hint_range(0.0,1.0) = 1.0;
 uniform sampler2D ground_mosaic : filter_linear_mipmap, repeat_disable;
 uniform sampler2D dirt_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -148,6 +152,25 @@ void fragment() {
 	vec4 mosaic=texture(ground_mosaic,(world.xz+vec2(160.0))/520.0);
 	float green_shift=(mosaic.a-0.5)*ground_detail_amount*mix(0.2,0.1,meadow_lod);
 	vegetation*=vec3(1.0+green_shift*0.7,1.0+green_shift,1.0+green_shift*0.6);
+	// Far off and seen low, a meadow is clumps and tussocks, their shaded sides between
+	// them: the tufts that show that near the camera are gone, and the bake's own texture
+	// has averaged away. Each scale of mottling fades where pixels grow larger than its
+	// clumps, so none shimmers.
+	{
+		float away=smoothstep(60.0,140.0,view_distance);
+		float amount=far_mottle*low_camera*away;
+		if(amount>0.001) {
+			float footprint=max(length(wdx),length(wdy));
+			float coarse=noise(world.xz*0.55+vec2(2.1,7.7));
+			float fine=noise(world.xz*1.6+vec2(9.2,1.3));
+			float fine_seen=1.0-smoothstep(0.2,0.45,footprint);
+			float coarse_seen=1.0-smoothstep(0.6,1.4,footprint);
+			float tussock=mix(0.5,coarse,coarse_seen)*0.55+mix(0.5,fine,fine_seen)*0.45;
+			// Troughs darker and a little bluer-green in their shade; crowns a touch lighter.
+			vec3 shade=mix(vec3(0.62,0.7,0.66),vec3(1.06,1.05,1.0),smoothstep(0.2,0.8,tussock));
+			vegetation*=mix(vec3(1.0),shade,amount);
+		}
+	}
 #if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 	// Wild flowers where the tufts end: a fleck of colour in each 11 cm cell that holds a
 	// flower, as many as the share of tufts in flower; where pixels grow larger than the
@@ -240,7 +263,14 @@ void fragment() {
 	color=mix(color,soil.rgb*vec3(0.62,0.64,0.61),gravel_patch);
 	detail=mix(detail,ss,gravel_patch);
 	float slope=1.0-abs(normalize(terrain_normal).y);
-	float rock=max(smoothstep(0.09,0.38,slope),meadow_high_rock(world.y,patch));
+	// On the hills beyond the map, turf holds slopes a hill pasture holds (rock from about
+	// 37 degrees, bare by 57); in the valley, rock shows from 25 degrees, as on the gorge
+	// walls and cut banks. (meadow.gdshader's outside_map, the same shape.)
+	vec2 main_d=abs(world.xz-vec2(125.0,75.0))-vec2(125.0);
+	vec2 annex_d=abs(world.xz-vec2(-50.0,150.0))-vec2(50.0);
+	float outside=min(length(max(main_d,vec2(0.0)))+min(max(main_d.x,main_d.y),0.0),length(max(annex_d,vec2(0.0)))+min(max(annex_d.x,annex_d.y),0.0));
+	float hills=smoothstep(0.0,20.0,outside);
+	float rock=max(smoothstep(mix(0.09,0.2,hills),mix(0.38,0.45,hills),slope),meadow_high_rock(world.y,patch));
 	rock=max(rock,smoothstep(0.18,0.85,mosaic.b+ragged)*inland*mix(0.12,0.04,meadow_lod)*(1.0-trodden));
 	rock*=1.0-bank_soil; // Cut river banks expose earth, not grey cliff rock.
 	rock*=1.0-smoothstep(0.0,0.3,marsh); // The swamp's pools have soft peat banks.

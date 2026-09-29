@@ -126,6 +126,11 @@ func build(grass_field,material:ShaderMaterial) -> void:
 		var bounds:=bounds_for(block.low,block.high)
 		block.center=bounds.get_center()
 		block.radius=bounds.size.length()*0.5
+		# How far up the hills its furthest cell reaches: the block opens as far out as
+		# that cell's tufts can be seen.
+		var most:=0.0
+		for key in block.cells: most=maxf(most,_uphill(key))
+		block.uphill=most
 		blocks.append(block)
 
 func _add_to_block(grouped:Dictionary,key:Vector2i,low:Vector3,high:Vector3) -> void:
@@ -246,14 +251,19 @@ func update_visibility(camera:Camera3D) -> void:
 		thinning_now=thinning
 		material_override.set_shader_parameter("apron_reach",reach_now)
 		material_override.set_shader_parameter("hill_thinning",thinning_now)
+		# The far meadow's mottling, which stands in for tufts too far off to draw.
+		if field!=null and field.terrain!=null and field.terrain.get("ground_material")!=null:
+			field.terrain.ground_material.set_shader_parameter("low_camera",low)
 	_builds_left=BUILDS_PER_FRAME
 	building=false
 	# Nearest blocks first, so cells still to be built appear from the camera outward.
 	var near_blocks:=[]
 	for block in blocks:
 		var nearest:float=maxf(0,camera_position.distance_to(block.center)-block.radius)
-		if nearest>release_range: _release(block)
-		if nearest>=open_range:
+		# Blocks up the hills open further out for a low camera, as their tufts reach.
+		var stretch:=lerpf(1.0,reach_now,float(block.get("uphill",0.0)))
+		if nearest>release_range*stretch: _release(block)
+		if nearest>=open_range*stretch:
 			for chunk in block.chunks: _show(chunk,false)
 			continue
 		near_blocks.append([nearest,block])

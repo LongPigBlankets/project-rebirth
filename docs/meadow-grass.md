@@ -101,10 +101,13 @@ would no longer draw are not made at all.
   level).
 - The hills' foot wanders up to 14 m out from the map's edge and they climb gently at
   first (`terrain_layer.gd` `surface_height`), so no straight crease marks the border.
-- Out there the turf thins on steep ground, from about 30 degrees and gone by 45, where
-  the ground shows rock.
-- The tuft shader also sinks tufts where the ground shows bare rock high on the hills.
-  It uses the same noise as the ground, from `shaders/meadow_variation.gdshaderinc`.
+- Out there the turf holds slopes a hill pasture holds. The ground shows rock on the
+  hills from about 37 degrees, bare by 57 (in the valley from 25 degrees, as on the gorge
+  walls and cut banks). The tufts thin out from 37 degrees and are gone by 52.
+- Bare rock breaks the turf only in the odd patch toward the crests: 14–30 m up, where
+  the patch noise is highest. It once took half of every hill above 20 m, and from the
+  meadow the hills read as bald. The tuft shader sinks tufts there too, with the same
+  noise as the ground (`shaders/meadow_variation.gdshaderinc` `meadow_high_rock`).
 - A larger map could build all its cells this way.
 
 ## Drawing
@@ -127,7 +130,9 @@ up a hillside sees the meadow grow sparser into the baked ground rather than sto
   hillside facing the camera, where only two or three do and the baked ground shows
   between them. For a camera low over the ground (under 15 m, easing off by 40 m),
   three things carry the tufts up the hills:
-  - The band reaches 1.6× as far past the map's edge (`APRON_REACH`: to 176 m).
+  - The band reaches 1.6× as far past the map's edge (`APRON_REACH`: to 176 m), and
+    the blocks of cells up the hills open that much further out too. (At first only
+    the shader reached further, and blocks past 125 m never opened.)
   - Far fewer thin out there. The share kept falls as (1 − u)^0.6 rather than cubically
     (`HILL_THINNING`), so at 120 m about 60% of the tufts remain rather than 8%.
   - Past 35–60 m, tufts on a slope that faces the camera grow 1.8× broader and 0.8×
@@ -135,6 +140,15 @@ up a hillside sees the meadow grow sparser into the baked ground rather than sto
     their slope from their sheared base.
 
   From high above, the hills are seen from above and the baked ground serves.
+- **Beyond the tufts.** Past about 150 m a far tuft's blades are narrower than a pixel,
+  so tufts cannot make a distant hill look dense; its ground has to. For a low camera
+  (`low_camera`, set by the batch), the far meadow from 60 m to 140 m takes on mottling
+  of clumps and tussocks, the shaded troughs between them darker and a little bluer
+  (`ground.gdshader` `far_mottle`). This stands in for the tufts' own shading. Each scale
+  of it fades where pixels grow coarser than its clumps, so it never shimmers. Tried
+  and dropped: turning the far meadow toward its colour as seen from the side. That
+  colour, baked, is a quarter to a half brighter than seen from above, since from the
+  side the sunlit upper blades hide the dark canopy, and it made the hills paler.
 - The ground's far flowers come in as the tufts go, by the same curve (`tuft_vanish`).
 - Past the band's start, tufts widen a little (up to ×1.35), so the fewer cover as
   much.
@@ -320,6 +334,7 @@ timed back to back the same way (fastest and median samples):
 | Mid (35 m) | +0.5 ms, +0.9 ms |
 | Low, south and east (`low-south`, `low-east`) | +0.4–0.8 ms, then +0.3–1.4 ms for the denser hills |
 | Western cascade, low | +0.3–1.1 ms, then +0.2–0.4 ms for the denser hills |
+| Distant hills from eye height (`hill-far`, `hill-far-nw`) | hill reach and far mottling within noise (±0.4 ms) |
 
 The strategy camera now draws about 8,000 far tufts at the coarsest level (1.3% of the
 meadow). The stretch up the hills alone is within noise.

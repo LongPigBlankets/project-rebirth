@@ -296,9 +296,10 @@ func _generate(key:Vector2i,thin:bool) -> Dictionary:
 			var weights:=variant_weights(cx,cz,metre_wet,metre_marsh,fertility)
 			var dry:=f[3].get_noise_2d(cx,cz)*0.5+0.5
 			var lush:=lerpf(0.86,1.16,clampf(f[6].get_noise_2d(cx,cz)*0.5+0.5,0.0,1.0))*lerpf(0.94,1.05,fertility)
-			# Steep ground is rock (ground.gdshader shows rock from about 30 degrees): the
-			# meadow thins out on it, gone by about 45 degrees. Only the hills beyond the map
-			# are steep enough to matter (the map's own slopes are gentle, its gorge walls wet).
+			# Steep ground is rock (ground.gdshader shows rock on the hills from about 37
+			# degrees, bare by 57): the meadow thins out on it from 37 degrees, gone by 52.
+			# Only the hills beyond the map are steep enough to matter (the map's own slopes
+			# are gentle, its gorge walls wet).
 			# The metre's slope (rise per metre, x and z) also shears each tuft's base onto the
 			# ground below. Only outside the map: inside it the ground is near flat and the
 			# tufts stand level.
@@ -309,7 +310,7 @@ func _generate(key:Vector2i,thin:bool) -> Dictionary:
 			if metre_out>0.0:
 				gx=float(terrain.surface_height(cx+0.5,cz))-float(terrain.surface_height(cx-0.5,cz))
 				gz=float(terrain.surface_height(cx,cz+0.5))-float(terrain.surface_height(cx,cz-0.5))
-				bare_slope=smoothstep(0.55,0.95,Vector2(gx,gz).length())
+				bare_slope=smoothstep(0.75,1.3,Vector2(gx,gz).length())
 			for spot in range(SPOTS*SPOTS):
 				var sx:=x*SPOTS+spot%SPOTS
 				var sz:=z*SPOTS+spot/SPOTS
