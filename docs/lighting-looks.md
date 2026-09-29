@@ -16,6 +16,7 @@ the frozen sun position. Existing shadow switches remain independent.
 | Balanced daylight | AgX | 0.86 | 1.12 | 1.10 | 0.82 |
 | Soft, muted daylight | AgX | 0.72 | 1.22 | 1.16 | 0.68 |
 | Overgrown day, moonlit night | AgX + colour cubes | day 0.90 | day 1.25 · night 0.62 | day 1.00 · night 0.92 | day 0.92 · night 0.84 |
+| Pristine: photographic day, moonlit night | AgX + colour cubes | see below | sky light | ×1.25 by day, up to ×1.8 as the sun sinks | day 1.0 |
 
 Daytime fill/exposure multipliers ease back to 1 at night. The chosen colour curve
 still applies at night. Moon energy, paused lighting and fixed noon at faster
@@ -68,6 +69,78 @@ Implementation: `scripts/lighting_looks.gd`, `scripts/lighting_controller.gd`,
 `scripts/shadow_settings.gd`, `scripts/game_menu.gd`, and the two terrain/grass
 shaders. Presets always recompute from the baseline rather than accumulating
 multipliers, so repeated switching is reversible.
+
+## Pristine: photographic day, moonlit night (2026-09-29)
+
+Made for the photorealism pass (Forward+; Compatibility falls back to the moonlit night
+and flat colour sky of Overgrown). Written in `LightingController._apply_photographic`.
+
+- **Sun on a real path.** The sun follows the arc at about 50° north in late spring:
+  - it rises east-north-east at 05:00;
+  - it stands about 52° high in the south at noon;
+  - it sets west-north-west at 19:00.
+
+  Shadows run long and cross the valley at morning and evening (`sun_path()`).
+- **Sun colour and intensity.** Energy is 2.3 at height. The colour is about 5,500 K
+  high and 3,000 K once the sun is a dozen degrees up; it reddens only in the last few
+  degrees.
+- **Sun shadows.** The sun's angular size is 0.3°, a little under the true 0.53°: at
+  the shadow map's resolution, the true size blurred leaf flecks away. The high
+  soft-shadow filter is used, because the default one stippled leaves in each other's
+  penumbra. Normal bias rises from 2 to 4 for a low sun.
+- **Sky (`shaders/pristine_sky.gdshader`).**
+  - Blue overhead and still blue low down, pale only in the last few degrees.
+  - A warm glow around the sun at dawn and dusk.
+  - Drifting fair-weather clouds (32%).
+  - A navy night with stars.
+  - Below the horizon, the sunlit meadow's warm olive, which lights the undersides
+    of crowns and the shaded side of trunks.
+- **Fill comes from the sky's lighting cubemap, not `ambient_light_energy`**, which
+  Godot ignores when the sky contributes fully.
+  - The sky is drawn at 0.7 by day, since AgX bleaches a bright sky.
+  - Its cubemap pass is drawn brighter (`light_boost`, 1.5 by day) and 30% less blue,
+    so open shade sits two to three stops under the sun without turning cyan.
+  - At night the visible sky is brighter than the light it gives, so the moonlit fill
+    stays Overgrown's.
+- **Bounce light:** SSIL at intensity 0.8, radius 3 m.
+- **Aerial perspective.** Depth fog begins at 300 m and ends at 2.5 km, with aerial
+  perspective 0.8, so the far hills and mountains fade into the sky's colour. Sun
+  scatter is 0.3, rising to 0.5 at golden hour. (Godot resets fog density whenever the
+  fog mode is set, so the controller sets the mode first and only when it changes.)
+- **Golden hour.**
+  - Exposure opens up to ×1.8 as the sun sinks and the sky is drawn dimmer to match,
+    so the sky stays about six times the grass.
+  - Saturation rises to ×1.18.
+  - The water's sky colours take the land's fill (`sky_energy_multiplier` 1.35), so
+    foam and water do not go dark before the land does.
+- **Grade.**
+  - Colour cube `assets/looks/lut_pristine.png` (`tools/make_look_luts.py`): an
+    S-curve (contrast 0.12), shadows toward neutral blue rather than teal, sunlit
+    highlights warm, and yellow-greens turned 5° toward green.
+  - Saturation ×1.12.
+  - The contrast adjustment stays at 1: it pivots on mid-grey and clipped the shade to
+    black.
+  - Dusk steps through `lut_dusk_pristine_{25,50,75}` into the moonlight cube, and the
+    night is Overgrown's.
+
+Measured on the review captures (CIELAB L\*, median and 5th percentile):
+
+| View | 07:00 | 10:00 | 17:48 | 22:00 |
+|---|---|---|---|---|
+| Meadow, 14 m | 32 / 11 | 51 / 17 | 33 / 14 | 9 |
+| Opening camera, 90 m | 31 / 12 | 56 / 13 | 28 / 12 | 12 |
+| Woods and river, 60 m | 41 / 10 | 51 / 8 | 21 / 7 | 11 |
+| Cascade, low | 50 / 21 | 62 / 33 | 31 / 19 | 14 |
+
+**Terrain shading for a low sun.** Tile heights come in half-metre steps, interpolated
+across each 2 m tile, so a hillside is a run of ramps and ledges. Under a grazing sun
+that showed as stripes along the contours. Two changes fix it:
+
+- The ground's normals are now taken from the tile relief smoothed over about two
+  tiles (`terrain_layer.gd` `smooth_levels`, `DetailArea.shading`). The surface
+  itself, and walking height, keep the tile steps.
+- The 2 m relief shadow casters sit 0.15 m under the ground (`CASTER_SINK`, was
+  0.015 m), below the half-metre ground between their samples.
 
 ## Reproduce the comparison
 

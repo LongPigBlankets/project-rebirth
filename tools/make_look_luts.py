@@ -61,6 +61,15 @@ def grade_day(L, a, b, p):
     wh = smoothstep(0.55, 0.85, L)
     a += p['shadow'][0] * ws + p['high'][0] * wh
     b += p['shadow'][1] * ws + p['high'][1] * wh
+    # Optionally turn yellow-greens a few degrees toward green (a sunlit meadow otherwise
+    # reads as straw under a warm sun).
+    turn = p.get('green_turn', 0.0)
+    if turn:
+        C = math.hypot(a, b)
+        h = math.degrees(math.atan2(b, a)) % 360
+        w = smoothstep(85, 105, h) * (1 - smoothstep(135, 155, h)) * smoothstep(0.02, 0.05, C)
+        r = math.radians(turn * w)
+        a, b = a * math.cos(r) - b * math.sin(r), a * math.sin(r) + b * math.cos(r)
     return L, a, b
 
 def warm_weight(L, a, b):
@@ -100,12 +109,16 @@ DAY = {
     'hearth':    dict(contrast=0.05, lift=0.00, chroma=ramp(0.96, 1.00, 0.04, 0.12), shadow=(-0.006, -0.030), high=(0.010, 0.026)),
     # 6. Second pass, owner feedback: overgrown and hearth combined for the day.
     'reclaimed': dict(contrast=0.05, lift=0.01, chroma=ramp(0.92, 1.00, 0.04, 0.12), shadow=(-0.013, -0.018), high=(0.011, 0.028)),
+    # 7. Pristine (photorealism pass): a photographic curve. Shadows cool toward neutral
+    # blue (not teal), sunlit highlights warm; muted greys stay muted while flowers and
+    # water keep their hue; yellow-greens turn 5 degrees toward green.
+    'pristine':  dict(contrast=0.12, lift=0.00, chroma=ramp(0.97, 1.06, 0.03, 0.12), shadow=(0.003, -0.012), high=(0.004, 0.010), green_turn=5.0),
 }
 NIGHT = {
     # Second pass: darker, bluer moonlight; fires and lit warm surfaces stay warm and saturated.
     'moonlight': dict(contrast=0.06, cool_chroma=0.60, warm_chroma=1.08, cool_shadow=(-0.006, -0.040), cool_mid=(-0.004, -0.020), cool_high=(-0.004, -0.014), warm_high=(0.012, 0.030)),
 }
-DUSK = [(day, 'moonlight', t) for day in ('overgrown', 'reclaimed') for t in (0.25, 0.50, 0.75)]
+DUSK = [(day, 'moonlight', t) for day in ('overgrown', 'reclaimed', 'pristine') for t in (0.25, 0.50, 0.75)]
 
 def cube(fn):
     img = Image.new('RGB', (N * N, N)); px = img.load()

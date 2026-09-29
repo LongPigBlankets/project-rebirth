@@ -32,11 +32,26 @@ var hearth_boost:=1.0
 var hearth_range:=1.0
 var emissive_boost:=1.0
 var cubes:Dictionary={}
+## Extra saturation as a photographic sun sinks (golden light, not grey).
+var golden_saturation:=1.0
+## The Pristine look's sky (shaders/pristine_sky.gdshader). sky_material stays the source
+## other systems read (water reflections copy its colours), kept in step with it.
+var sky:Sky
+var pristine_sky:ShaderMaterial
+## The Pristine sun crosses an inclined arc, as at about 50° north in late spring: rising
+## in the east-north-east at 05:00, about 52° high in the south at noon, setting in the
+## west-north-west at 19:00. East is +x, south is +z.
+const LATITUDE:=50.0
+const DECLINATION:=12.25
 
 func set_look(id: String) -> void:
 	id = Looks.validated(id)
 	if id == look_id: return
 	look_id = id
+	# Photographic looks take the sun's soft shadows at high quality: at the default
+	# (low) sampling, leaves in each other's penumbra show a stipple of noise.
+	var photographic:bool=Looks.PRESETS[look_id].get("photographic",false)
+	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH if photographic else RenderingServer.SHADOW_QUALITY_SOFT_LOW)
 	var hour := last_hour if last_hour >= 0 else 12.0
 	last_hour = -1.0
 	# Applying a look while paused must update immediately at the frozen time.
@@ -52,8 +67,10 @@ func configure(settings:Environment,light:DirectionalLight3D) -> void:
 	moon.light_specular=0.25
 	sun.get_parent().add_child(moon)
 	sky_material=ProceduralSkyMaterial.new()
-	var sky:=Sky.new()
+	sky=Sky.new()
 	sky.sky_material=sky_material
+	pristine_sky=ShaderMaterial.new()
+	pristine_sky.shader=preload("res://shaders/pristine_sky.gdshader")
 	settings.sky=sky
 	settings.background_mode=Environment.BG_COLOR
 	settings.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
@@ -116,6 +133,11 @@ func update(hour:float,speed:float) -> float:
 	environment.ambient_light_energy=lerpf(1.05,0.58,day)
 	environment.ambient_light_color=Color("8e9fba").lerp(Color("d2dfe5"),day).lerp(Color("e3b7a4"),(dawn+dusk)*0.35)
 	environment.background_color=Color("263449").lerp(Color("99adb6"),day).lerp(Color("b99c94"),dawn*0.45).lerp(Color("b8806f"),dusk*0.35)
+	# Godot resets fog density whenever the fog mode is set, so the mode comes first and
+	# only changes when the look does.
+	var depth_fog:bool=Looks.PRESETS[look_id].get("photographic",false) and forward_renderer
+	var fog_mode:=Environment.FOG_MODE_DEPTH if depth_fog else Environment.FOG_MODE_EXPONENTIAL
+	if environment.fog_mode!=fog_mode: environment.fog_mode=fog_mode
 	environment.fog_density=0.0004
 	environment.fog_light_color=Color("354259").lerp(Color("a6b6bc"),day).lerp(Color("dcae98"),dawn*0.6).lerp(Color("d9927a"),dusk*0.5)
 	environment.fog_light_energy=lerpf(0.35,0.4,day)
@@ -139,23 +161,127 @@ func update(hour:float,speed:float) -> float:
 	environment.tonemap_exposure *= lerpf(1.0, float(look.exposure), day)
 	terrain_saturation=float(look.saturation)
 	if look.has("day") and look.has("night"): _apply_day_night(look.day,look.night,night,clampf(dawn+dusk,0.0,1.0))
-	_match_renderer(night)
+	var photographic:bool=look.get("photographic",false) and forward_renderer
+	golden_saturation=1.0
+	sky.sky_material=pristine_sky if photographic else sky_material
+	environment.background_mode=Environment.BG_SKY if photographic else Environment.BG_COLOR
+	environment.ssil_enabled=photographic
+	environment.fog_aerial_perspective=0.0
+	environment.fog_sun_scatter=0.0
+	sun.light_angular_distance=0.0
+	sun.shadow_normal_bias=2.0
+	if photographic: _apply_photographic(hour,day,night,dawn,dusk)
+	_match_renderer(night,photographic)
 	return daylight
 
+## Solar elevation and azimuth (radians; azimuth from south, positive west) at an hour.
+static func sun_path(hour:float) -> Vector2:
+	var phi:=deg_to_rad(LATITUDE)
+	var delta:=deg_to_rad(DECLINATION)
+	# Sunrise at 05:00 and sunset at 19:00 put the hour angle at ±105° there.
+	var h:=(hour-12.0)/7.0*deg_to_rad(105.0)
+	var elevation:=asin(sin(phi)*sin(delta)+cos(phi)*cos(delta)*cos(h))
+	var azimuth:=atan2(sin(h),cos(h)*sin(phi)-tan(delta)*cos(phi))
+	return Vector2(elevation,azimuth)
+
+## Photographic daylight: a strong sun against a blue sky's fill, bounce light (SSIL),
+## a soft-edged sun (PCSS), haze that deepens toward the mountains and blooms only on
+## real highlights (glints on water, wet stone, polished metal). Night is the look's
+## moonlit grade, which _apply_day_night has already set.
+func _apply_photographic(hour:float,day:float,night:float,dawn:float,dusk:float) -> void:
+	var path:=sun_path(clampf(hour,DAWN_START-0.5,DUSK_END+0.5))
+	var e:=path.x
+	var toward:=Vector3(-cos(e)*sin(path.y),sin(e),cos(e)*cos(path.y))
+	sun.basis=Basis.looking_at(-toward,Vector3.UP if absf(toward.y)<0.99 else Vector3.BACK)
+	var high:=smoothstep(-0.03,0.45,sin(e))
+	var low:=1.0-smoothstep(0.08,0.5,sin(e))
+	# A low sun lights the ground at a graze: the eye (and a photographer) opens up as it
+	# sinks. dim: 0 once the sun is a third of the way up, 1 at the horizon.
+	var dim:=(1.0-smoothstep(0.05,0.55,sin(e)))*day
+	sun.light_energy=lerpf(0.0,2.3,high)*day
+	# About 5,500 K high, 3,000 K once the sun is a dozen degrees up; only the last few
+	# degrees above the horizon redden.
+	var red:=1.0-smoothstep(0.0,0.12,sin(e))
+	var gold:=1.0-smoothstep(0.2,0.55,sin(e))
+	var warm:=Color("fff6ea").lerp(Color("ffcf99"),low).lerp(Color("ffc27a"),gold)
+	sun.light_color=warm.lerp(Color("ffc39a"),dawn*0.6).lerp(Color("ff9a62"),red*maxf(dusk,dawn))
+	# A sun disc's true size (0.53 degrees) blurs shadows more than it should at the
+	# shadow map's resolution: a little smaller keeps leaf flecks crisp.
+	sun.light_angular_distance=0.3
+	# A grazing sun needs more normal bias, or distant slopes band with shadow acne.
+	sun.shadow_normal_bias=lerpf(2.0,4.0,low)
+	daylight=day*lerpf(0.35,1.0,high)
+	# The sky: blue overhead and still blue low down, pale only in the last few degrees,
+	# warm around the sun at dawn and dusk; a deep navy by night.
+	var zenith:=Color("2a5aa8").lerp(Color("2d60b2"),high).lerp(Color("4a5a92"),dusk*0.5).lerp(Color("1a2c55"),night)
+	var horizon:=Color("9dbad8").lerp(Color("a6c2de"),high).lerp(Color("f0c49a"),(dawn+dusk)*0.7).lerp(Color("3a4e70"),night)
+	pristine_sky.set_shader_parameter("zenith",zenith)
+	pristine_sky.set_shader_parameter("horizon",horizon)
+	pristine_sky.set_shader_parameter("glow_color",Color("ffb070").lerp(Color("ff7a4a"),dusk))
+	pristine_sky.set_shader_parameter("glow_amount",clampf(low*0.6+dawn+dusk,0.0,1.0)*day)
+	# Below the horizon the sky map is the sunlit meadow: its warm olive bounce lights the
+	# undersides of crowns and the shaded side of trunks.
+	pristine_sky.set_shader_parameter("ground_color",Color("7a7550").lerp(Color("141a18"),night))
+	# AgX bleaches a bright sky: by day it is drawn at 0.7, lower still as exposure opens up
+	# for a low sun, so the sky stays about eight to ten times the grass.
+	var sky_energy:=lerpf(1.0,0.7,day)/lerpf(1.0,1.6,dim)
+	pristine_sky.set_shader_parameter("energy",sky_energy)
+	pristine_sky.set_shader_parameter("cloud_cover",0.32)
+	pristine_sky.set_shader_parameter("cloud_time",hour*60.0)
+	pristine_sky.set_shader_parameter("cloud_lit",Color("fffaf2").lerp(Color("ffc890"),low*0.7).lerp(Color("5a6a8a"),night))
+	pristine_sky.set_shader_parameter("cloud_shade",Color("8f9cb0").lerp(Color("a07a78"),dusk*0.6).lerp(Color("141c2c"),night))
+	pristine_sky.set_shader_parameter("stars",smoothstep(0.6,1.0,night))
+	# Water reflections read the procedural sky's colours: keep them the same sky.
+	sky_material.sky_top_color=zenith
+	sky_material.sky_horizon_color=horizon
+	# Fill from the sky: open shade two to three stops under the sun, not black (a clear
+	# sky gives about a fifth of the light on open ground). By day all fill comes from the
+	# sky (ambient_light_energy then has no effect), so it is set by drawing the sky's
+	# lighting cubemap brighter than the sky looks: 1.5 times the sky's own colours.
+	environment.ambient_light_source=Environment.AMBIENT_SOURCE_SKY
+	environment.ambient_light_sky_contribution=lerpf(environment.ambient_light_sky_contribution,1.0,day)
+	# At night the sky is drawn brighter than the light it gives (a navy sky over moonlit
+	# ground), so the moonlit fill stays as the look set it.
+	pristine_sky.set_shader_parameter("light_boost",lerpf(0.3,1.5/sky_energy,day))
+	# Water reflects and is lit by the procedural sky's colours at its energy (water_look.gd):
+	# match the fill the land gets.
+	sky_material.sky_energy_multiplier=lerpf(sky_material.sky_energy_multiplier,1.35,day)
+	environment.ssil_radius=3.0
+	environment.ssil_intensity=lerpf(0.4,0.8,day)
+	environment.ssil_sharpness=0.9
+	# Aerial perspective: clear air over the valley, the far hills and mountains fading
+	# into the sky's colour from about 300 m; the haze glows toward the sun.
+	environment.fog_depth_begin=300.0
+	environment.fog_depth_end=2500.0
+	environment.fog_depth_curve=1.3
+	environment.fog_light_color=horizon
+	environment.fog_light_energy=lerpf(environment.fog_light_energy,1.0,day)
+	environment.fog_density=lerpf(environment.fog_density,0.4,day)
+	environment.fog_aerial_perspective=0.8*day
+	environment.fog_sun_scatter=lerpf(0.3,0.5,dim)*day
+	environment.fog_sky_affect=0.15
+	environment.tonemap_mode=Environment.TONE_MAPPER_AGX
+	environment.tonemap_exposure*=lerpf(1.0,1.25,day)*lerpf(1.0,1.8,dim)
+	golden_saturation=lerpf(1.0,1.18,dim)
+
 ## Applied last, on top of whichever look is active, so every look transfers to Forward+.
-func _match_renderer(night:float) -> void:
+## The photographic look was made on Forward+ by day, so only its night is corrected.
+func _match_renderer(night:float,photographic:bool=false) -> void:
 	environment.adjustment_saturation=1.0
 	environment.adjustment_contrast=1.0
 	if not forward_renderer: return
 	var fix:={}
-	for key in FORWARD_DAY: fix[key]=lerpf(float(FORWARD_DAY[key]),float(FORWARD_NIGHT[key]),night)
+	# AgX flattens colour; the photographic day restores some. Its contrast comes from the
+	# colour cube's S-curve: this adjustment pivots on mid-grey and would clip the shade.
+	var day_fix:={"ambient":1.0,"exposure":1.0,"saturation":1.12,"contrast":1.0,"sun":1.0,"sky":1.0,"fog_light":1.0}
+	for key in FORWARD_DAY: fix[key]=lerpf(float(day_fix[key]) if photographic else float(FORWARD_DAY[key]),float(FORWARD_NIGHT[key]),night)
 	environment.ambient_light_energy*=fix.ambient
 	environment.tonemap_exposure*=fix.exposure
 	environment.ambient_light_sky_contribution=clampf(environment.ambient_light_sky_contribution*fix.sky,0.0,1.0)
 	sun.light_energy*=fix.sun
 	environment.fog_light_energy*=fix.fog_light
 	environment.adjustment_enabled=true
-	environment.adjustment_saturation=fix.saturation
+	environment.adjustment_saturation=fix.saturation*(golden_saturation if photographic else 1.0)
 	environment.adjustment_contrast=fix.contrast
 
 func _tint(base:Color,target:String,weight:float) -> Color:

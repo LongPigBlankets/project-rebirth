@@ -47,7 +47,7 @@ func run() -> void:
 	var panel:=ColorRect.new(); panel.color=Color(0.025,0.035,0.03,0.91); panel.size=Vector2(1920,82); overlay.add_child(panel)
 	var caption:=Label.new(); caption.position=Vector2(28,12); caption.add_theme_font_size_override("font_size",24); panel.add_child(caption)
 	var detail:=Label.new(); detail.position=Vector2(28,45); detail.add_theme_font_size_override("font_size",17); panel.add_child(detail)
-	var details:PackedStringArray=["Existing ACES lighting · existing greens", "AgX colour response only · unchanged sun, sky and greens", "AgX · sun −14% · sky fill +12% · greens 18% less saturated", "AgX · sun −28% · sky fill +22% · greens 32% less saturated", "AgX · overgrown grade by day · moonlit grade by night · stepped dusk cubes"]
+	var details:PackedStringArray=["Existing ACES lighting · existing greens", "AgX colour response only · unchanged sun, sky and greens", "AgX · sun −14% · sky fill +12% · greens 18% less saturated", "AgX · sun −28% · sky fill +22% · greens 32% less saturated", "AgX · overgrown grade by day · moonlit grade by night · stepped dusk cubes", "AgX · inclined sun path · sky shader, depth haze, bounce light · moonlit night"]
 	for index in range(Looks.IDS.size()):
 		var id:String=Looks.IDS[index]
 		select_look(id)

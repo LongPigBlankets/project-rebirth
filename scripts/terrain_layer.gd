@@ -530,6 +530,7 @@ static func _bank_profile(d: float) -> float:
 func build(model) -> void:
 	terrain_heights=model.terrain_heights.duplicate()
 	_extend_upland()
+	_build_smooth_levels()
 	_build_channel(model)
 	_collect_visual_water(model)
 	_build_mask()
@@ -718,6 +719,11 @@ class DetailArea:
 	var nx:int
 	var nz:int
 	var heights:=PackedFloat32Array()
+	## For shading only: how far a smoothed tile relief stands above the tiles' own
+	## (terraced) relief here. Normals are taken from heights plus this, so a slope built
+	## of half-metre tile steps shades as the smooth hill it stands for; the ground itself
+	## (and walking height) keeps the tile steps.
+	var shading:=PackedFloat32Array()
 	var wets:=PackedFloat32Array()
 	var trails:=PackedFloat32Array()
 	var marshes:=PackedFloat32Array()
@@ -728,6 +734,7 @@ class DetailArea:
 		nx=roundi(rect.size.x/STEP)+1
 		nz=roundi(rect.size.y/STEP)+1
 		heights.resize(nx*nz)
+		shading.resize(nx*nz)
 		wets.resize(nx*nz)
 		trails.resize(nx*nz)
 		marshes.resize(nx*nz)
@@ -740,6 +747,7 @@ class DetailArea:
 			for i in range(area.position.x,area.end.x):
 				var x:=rect.position.x+i*STEP
 				heights[j*nx+i]=terrain._square_height(x,z,rect)
+				shading[j*nx+i]=terrain.smooth_tile_offset(x,z)
 				if with_wetness:
 					wets[j*nx+i]=terrain.wetness(x,z)
 					trails[j*nx+i]=terrain.trail_amount(x,z)
@@ -781,8 +789,8 @@ class DetailArea:
 				var right:=mini(gi+1,nx-1)
 				var k:=gj*nx+gi
 				vertices[j*w+i]=Vector3(rect.position.x+gi*STEP,heights[k],rect.position.y+gj*STEP)
-				var slope_x:=(heights[gj*nx+right]-heights[gj*nx+left])/((right-left)*STEP)
-				var slope_z:=(heights[down*nx+gi]-heights[up*nx+gi])/((down-up)*STEP)
+				var slope_x:=(heights[gj*nx+right]+shading[gj*nx+right]-heights[gj*nx+left]-shading[gj*nx+left])/((right-left)*STEP)
+				var slope_z:=(heights[down*nx+gi]+shading[down*nx+gi]-heights[up*nx+gi]-shading[up*nx+gi])/((down-up)*STEP)
 				normals[j*w+i]=Vector3(-slope_x,1.0,-slope_z).normalized()
 				colors[j*w+i]=Color(wets[k],trails[k],marshes[k])
 		var indices:=PackedInt32Array()
@@ -836,6 +844,42 @@ var trail_boxes:Array[Rect2]=[]
 
 ## Brings the ground up to date with the world's heights (a building flattening its
 ## site): resamples the changed patch and rebuilds only the chunks it touches.
+## Tile levels smoothed over about two tiles (a Gaussian), for shading: see
+## DetailArea.shading. Built for every tile that has a height, and its neighbours.
+var smooth_levels:={}
+const SMOOTH_REACH:=2
+const SMOOTH_SIGMA:=1.1
+
+func _smooth_levels_around(tiles:Rect2i) -> void:
+	var zone:=tiles.grow(SMOOTH_REACH)
+	for y in range(zone.position.y,zone.end.y):
+		for x in range(zone.position.x,zone.end.x):
+			var total:=0.0
+			var weight:=0.0
+			for dy in range(-SMOOTH_REACH,SMOOTH_REACH+1):
+				for dx in range(-SMOOTH_REACH,SMOOTH_REACH+1):
+					var w:=exp(-float(dx*dx+dy*dy)/(2.0*SMOOTH_SIGMA*SMOOTH_SIGMA))
+					total+=w*float(terrain_heights.get(Vector2i(x+dx,y+dy),0.0))
+					weight+=w
+			var value:=total/weight
+			if absf(value)>0.0001: smooth_levels[Vector2i(x,y)]=value
+			else: smooth_levels.erase(Vector2i(x,y))
+
+func _build_smooth_levels() -> void:
+	smooth_levels.clear()
+	if terrain_heights.is_empty(): return
+	var bounds:=Rect2i()
+	var first:=true
+	for tile in terrain_heights:
+		bounds=Rect2i(tile,Vector2i.ONE) if first else bounds.expand(tile).expand(tile+Vector2i.ONE)
+		first=false
+	_smooth_levels_around(bounds)
+
+## The smoothed tile relief minus the tiles' own at a point (metres; 0 away from tiles).
+func smooth_tile_offset(x:float,z:float) -> float:
+	if smooth_levels.is_empty() and terrain_heights.is_empty(): return 0.0
+	return Elevation.height_at(smooth_levels,Vector3(x,0,z))-Elevation.height_at(terrain_heights,Vector3(x,0,z))
+
 func update_terrain(model) -> void:
 	var changed:=Rect2i()
 	var found:=false
@@ -854,8 +898,11 @@ func update_terrain(model) -> void:
 			if not Definitions.on_map(tile): continue
 			if model.terrain_heights.has(tile): terrain_heights[tile]=model.terrain_heights[tile]
 			else: terrain_heights.erase(tile)
-	# A tile's height reaches the neighbouring tile centres, so resample two metres around.
-	var world:=Rect2(Vector2(changed.position)*2.0-Vector2(2,2),Vector2(changed.size)*2.0+Vector2(4,4))
+	_smooth_levels_around(changed)
+	# A tile's height reaches the neighbouring tile centres, and its smoothed shading a
+	# few tiles further, so resample around it.
+	var reach:=2.0+SMOOTH_REACH*2.0
+	var world:=Rect2(Vector2(changed.position)*2.0-Vector2(reach,reach),Vector2(changed.size)*2.0+Vector2(reach,reach)*2.0)
 	for area in detail_areas:
 		var cells:Rect2i=area.cells_for(world)
 		if cells.size.x<=0 or cells.size.y<=0: continue
@@ -1154,13 +1201,18 @@ func _level_between(levels: PackedFloat32Array, pw: Vector2) -> float:
 		weight+=w
 	return total/weight if weight>0.0001 else WaterField.FLAT_LEVEL
 
+## How far the 2 m relief casters sit below the ground they stand for. The half-metre
+## ground dips up to about a decimetre below a 2 m facet between its samples; a caster
+## any higher striped the slopes with its own shadow along the contours under a low sun.
+const CASTER_SINK:=0.15
+
 ## The annex's upland and gorge cast shadows through a 2 m caster, as they did when the
 ## coarse ring drew the annex; the half-metre annex mesh stays out of shadow passes.
 func _build_annex_shadows() -> void:
 	var heights:=PackedFloat32Array()
 	heights.resize(51*51)
 	for j in range(51):
-		for i in range(51): heights[j*51+i]=surface_height(ANNEX_SQUARE.position.x+i*2.0,ANNEX_SQUARE.position.y+j*2.0)-0.015
+		for i in range(51): heights[j*51+i]=surface_height(ANNEX_SQUARE.position.x+i*2.0,ANNEX_SQUARE.position.y+j*2.0)-CASTER_SINK
 	var surface:=SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for j in range(50):
@@ -1187,7 +1239,7 @@ func _build_hill_shadows() -> void:
 	for tile in cells:
 		for offset in [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.ONE,Vector2i.ZERO,Vector2i.ONE,Vector2i.DOWN]:
 			var point:=Vector2(tile+offset)*2.0+Vector2.ONE
-			surface.add_vertex(Vector3(point.x,surface_height(point.x,point.y)-0.015,point.y))
+			surface.add_vertex(Vector3(point.x,surface_height(point.x,point.y)-CASTER_SINK,point.y))
 	surface.generate_normals()
 	var caster:=MeshInstance3D.new()
 	caster.name="PlayableHillShadows"
