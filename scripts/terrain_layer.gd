@@ -85,7 +85,9 @@ func _process(_delta:float) -> void:
 func update_detail_culling(camera:Camera3D,force:bool=false) -> void:
 	var projection:=camera.get_camera_projection()
 	var viewport_size:=camera.get_viewport().get_visible_rect().size
-	if not force and detail_camera_initialized and last_detail_camera==camera.global_transform and last_detail_projection==projection and last_detail_viewport==viewport_size: return
+	# A still camera skips the update, unless cells near it are still being built (the
+	# grass past the map's edge is built a few cells a frame).
+	if not force and detail_camera_initialized and last_detail_camera==camera.global_transform and last_detail_projection==projection and last_detail_viewport==viewport_size and not _details_building(): return
 	var started:=Time.get_ticks_usec()
 	last_detail_camera=camera.global_transform
 	last_detail_projection=projection
@@ -93,6 +95,11 @@ func update_detail_culling(camera:Camera3D,force:bool=false) -> void:
 	detail_camera_initialized=true
 	for batch in detail_batches: batch.update_visibility(camera)
 	last_cull_usec=Time.get_ticks_usec()-started
+
+func _details_building() -> bool:
+	for batch in detail_batches:
+		if batch.get("building")==true: return true
+	return false
 const BAKED={
 	"ground_mosaic":preload("res://assets/terrain/ground_mosaic.png"),
 	"dirt_color":preload("res://assets/terrain/dirt_color.png"),
@@ -222,7 +229,11 @@ func surface_height(x: float, z: float) -> float:
 		var warp:=hill_noise.get_noise_2d(x,z)*11.0
 		var ridge:=ridge_noise.get_noise_2d(x+warp,z-warp)*0.5+0.5
 		var broad:=hill_noise.get_noise_2d(x+130,z-75)*0.5+0.5
-		hills = smoothstep(0.0,45.0,outside)*(3.0+ridge*10.0+broad*8.0)*valley
+		# The hills' foot wanders up to 14 m out from the map's edge and they climb gently
+		# at first, so no straight crease marks the border (the western upland keeps its
+		# own shape).
+		var foot:=0.0 if west else (hill_noise.get_noise_2d(x*1.4+57.0,z*1.4-31.0)*0.5+0.5)*14.0
+		hills = smoothstep(foot,foot+(45.0 if west else 50.0),outside)*(3.0+ridge*10.0+broad*8.0)*valley
 	# Hold the dry lip at walking height, then cut more sharply into the river.
 	# Keep the pond's gradual shore and all navigation/water tiles unchanged.
 	var river:=1.0-smoothstep(75.0,100.0,x)
@@ -1307,12 +1318,31 @@ func _details(model) -> void:
 		var z:=rng.randf_range(-90,290)
 		# Bedrock breaking through: two to four times the old boulders, half buried.
 		var radius:=rng.randf_range(0.5,1.8)*2.6
-		var basis:=Basis.from_euler(Vector3(rng.randf()*0.4,rng.randf()*TAU,rng.randf()*0.3))
+		var lean:=Vector3(rng.randf()-0.5,0.0,rng.randf()-0.5)*0.3
+		var yaw:=rng.randf()*TAU
 		if Definitions.on_map(Vector2i(floori(x/2.0),floori(z/2.0))): continue
 		var height:=surface_height(x,z)
 		if height<7 or wetness(x,z)>0.1: continue
 		if ridge_noise.get_noise_2d(x,z)<0.1: continue
-		positions.append(Transform3D(basis.scaled(Vector3(radius,radius*0.5,radius*1.3)),Vector3(x,height-radius*0.3,z)))
+		# Laid along the hillside (its slope across the rock's own width) and sunk along it,
+		# so the rim beds into the ground all round instead of standing clear downhill.
+		var d:=radius*0.8
+		var up:=Vector3(surface_height(x-d,z)-surface_height(x+d,z),2.0*d,surface_height(x,z-d)-surface_height(x,z+d)).normalized()
+		up=(up+lean).normalized()
+		var turn:=Basis(Quaternion(Vector3.UP,up))*Basis(Vector3.UP,yaw)
+		var origin:=Vector3(x,height,z)-up*radius*0.32
+		# Where the ground falls away under the rim (a crest, a knoll), sink it further,
+		# until the rock's widest girth is under the turf all round; where that would bury
+		# all but a sliver of its crown (a sharp crest), no outcrop.
+		var girth:=origin+up*radius*0.08
+		var deeper:=0.0
+		for k in range(8):
+			var a:=k*TAU/8.0
+			var rim:=girth+turn*Vector3(cos(a)*radius,0.0,sin(a)*radius*1.15)
+			deeper=maxf(deeper,rim.y-surface_height(rim.x,rim.z)+radius*0.08)
+		if deeper>radius*0.2: continue
+		origin.y-=deeper
+		positions.append(Transform3D(turn*Basis.from_scale(Vector3(radius,radius*0.55,radius*1.15)),origin))
 	# Weathered blocks and fractured slabs, lichen-crusted: dry hill rock.
 	var outcrop_mat:=ShaderMaterial.new()
 	outcrop_mat.shader=preload("res://shaders/stone.gdshader")
@@ -1321,6 +1351,7 @@ func _details(model) -> void:
 	outcrop_mat.set_shader_parameter("moss_amount",0.6)
 	outcrop_mat.set_shader_parameter("fade_start",560.0)
 	outcrop_mat.set_shader_parameter("fade_end",600.0)
+	outcrop_mat.set_shader_parameter("basalt_share",0.0)
 	var Rocks:=preload("res://scripts/rock_library.gd")
 	preload("res://scripts/meadow_details.gd").add_stones(self,"HillOutcrops",positions,outcrop_mat,Rocks.LARGE,600,[Rocks.BLOCK,Rocks.FRACTURED],true)
 	river_details=preload("res://scripts/river_details.gd").new()

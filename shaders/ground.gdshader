@@ -33,8 +33,8 @@ uniform sampler2D ground_wear : hint_default_black, filter_linear_mipmap, repeat
 // Wild flowers over the meadow families' rect (grass_field.gd family_image): their mean
 // colour, and in alpha the share of tufts in flower.
 uniform sampler2D meadow_bloom : hint_default_transparent, filter_linear, repeat_disable;
-// Where the tufts sink into this ground (grass_batch.gd): the far flowers take over there.
-uniform vec2 tuft_vanish = vec2(44.0,56.0);
+// Where the tufts thin out into this ground (grass_batch.gd): the far flowers take over.
+uniform vec2 tuft_vanish = vec2(44.0,110.0);
 #endif
 uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
 uniform bool field_bound = false;
@@ -165,7 +165,9 @@ void fragment() {
 		float footprint=max(length(wdx),length(wdy));
 		float coverage=bloom.a*0.12;
 		float flowers=mix(fleck,coverage,smoothstep(0.03,0.1,footprint))*drift;
-		vegetation=mix(vegetation,bloom.rgb*meadow_tint,flowers*smoothstep(tuft_vanish.x-4.0,tuft_vanish.y,view_distance));
+		// As the tufts thin out with distance (grass_batch.gd), the ground's flowers take over.
+		float thinned=1.0-pow(1.0-clamp((view_distance-tuft_vanish.x)/(tuft_vanish.y-tuft_vanish.x),0.0,1.0),3.0);
+		vegetation=mix(vegetation,bloom.rgb*meadow_tint,flowers*thinned);
 	}
 #endif
 	float bank_soil=river*smoothstep(0.20+bank_shift,0.42+bank_shift,shore);

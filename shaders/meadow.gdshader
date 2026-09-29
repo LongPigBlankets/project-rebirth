@@ -28,10 +28,15 @@ uniform bool field_bound = false;
 uniform vec2 lod1_band = vec2(8.0,11.0);
 uniform vec2 lod2_band = vec2(16.0,20.0);
 uniform vec2 lod3_band = vec2(24.0,28.0);
-uniform vec2 vanish_band = vec2(44.0,56.0);
-// Tufts carry on past the map's edge over the apron (grass_field.gd): full to x metres
-// outside it, gone by y.
-uniform vec2 apron = vec2(28.0,40.0);
+// Far off the tufts thin out one by one: all are drawn to x metres from the camera, and
+// the share drawn falls cubically to none at y (grass_batch.gd VANISH_BAND).
+uniform vec2 vanish_band = vec2(44.0,110.0);
+// Tufts carry on past the map's edge over the apron (grass_field.gd), all of them to x
+// metres outside it, thinning the same way to none at y.
+uniform vec2 apron = vec2(55.0,90.0);
+// For a low camera the vanish band reaches this much further up the hills past the edge
+// (grass_batch.gd APRON_REACH): a slope facing the camera needs its tufts further out.
+uniform float apron_reach = 1.0;
 // Width factors survivors take on as levels 1, 2 and 3 drop strips (grass_batch.gd).
 uniform vec3 widen = vec3(1.4,1.8,2.0);
 // Albedo (shade, flooding and the look's saturation already applied).
@@ -47,20 +52,55 @@ void vertex() {
 	float level=smoothstep(lod1_band.x,lod1_band.y,dist)+smoothstep(lod2_band.x,lod2_band.y,dist)+smoothstep(lod3_band.x,lod3_band.y,dist);
 	float part_scale=1.0-clamp(level-float(g.keep),0.0,1.0);
 	float wide=mix(1.0,widen.x,clamp(level,0.0,1.0))*mix(1.0,widen.y,clamp(level-1.0,0.0,1.0))*mix(1.0,widen.z,clamp(level-2.0,0.0,1.0));
+	// The few tufts left far off are a little broader, so the thinning does not read.
+	wide*=mix(1.0,1.35,smoothstep(vanish_band.x,vanish_band.y,dist));
+	// Far tufts are a few spikes, enough where the ground is seen at a graze (many stand
+	// in each line of sight) but not on a hillside facing the camera, where the baked
+	// ground would show between them: there they grow broader and a little taller. The
+	// slope comes from the tuft's own base (grass_field.gd shears it onto the ground).
+	vec3 ground_up=normalize(cross(MODEL_MATRIX[2].xyz,MODEL_MATRIX[0].xyz));
+	float facing=dot(ground_up,normalize(lod_camera_position-origin));
+	float hillside=smoothstep(0.12,0.35,length(ground_up.xz))*smoothstep(0.06,0.3,facing)*smoothstep(35.0,60.0,dist);
+	wide*=1.0+1.6*hillside;
+	float lift=1.0+0.25*hillside;
 	vec3 local=g.position+g.side*g.half_width*g.across*(wide-1.0);
-	// Past vanish_band only the baked ground remains: tufts sink into it.
-	float tuft=1.0-smoothstep(vanish_band.x,vanish_band.y,dist);
-	// Past the map's edge the tufts thin out over the last metres of the apron
-	// (grass_field.gd outside_map: the main square and the western annex).
+	// Stems are round: a flat strip seen edge-on would vanish and leave its flower
+	// floating, so a stem turns its width to the main camera (lod_camera_position, so
+	// its shadow matches).
+	if(g.part==2) {
+		vec3 across_view=cross(vec3(0.0,1.0,0.0),lod_camera_position-origin);
+		vec3 side_local=normalize(transpose(mat3(MODEL_MATRIX))*across_view+vec3(1e-5,0.0,0.0));
+		local=g.position-g.side*g.half_width*g.across+side_local*g.half_width*g.across*wide;
+	}
+	// How far outside the map (grass_field.gd outside_map: the main square and the
+	// western annex).
 	vec2 main_d=abs(origin.xz-vec2(125.0,75.0))-vec2(125.0);
 	vec2 annex_d=abs(origin.xz-vec2(-50.0,150.0))-vec2(50.0);
 	float outside=min(length(max(main_d,vec2(0.0)))+min(max(main_d.x,main_d.y),0.0),length(max(annex_d,vec2(0.0)))+min(max(annex_d.x,annex_d.y),0.0));
-	tuft*=1.0-smoothstep(apron.x+sin(origin.x*0.3+origin.z*0.21)*4.0,apron.y,outside);
+	// Far off, each tuft sinks into the baked ground at its own distance: the lowest ranks
+	// (first in a cell's buffer) reach furthest, so no line shows where the tufts end.
+	float rank=INSTANCE_CUSTOM.b;
+	float thin_rank=1.0-pow(rank,1.0/3.0);
+	float far_end=vanish_band.y*mix(1.0,apron_reach,smoothstep(0.0,20.0,outside));
+	float reach_far=mix(vanish_band.x,far_end,thin_rank);
+	float tuft=1.0-smoothstep(reach_far-4.0,reach_far,dist);
+	// Past the map's edge the tufts thin out the same way over the apron.
+	float reach_out=mix(apron.x,apron.y,thin_rank);
+	tuft*=1.0-smoothstep(reach_out-3.0,reach_out,outside);
 	// No turf where the ground shows bare rock high on the hills (ground.gdshader).
 	float macro=meadow_macro(origin.xz);
 	float patch=meadow_patch(origin.xz,macro);
 	tuft*=1.0-smoothstep(0.25,0.55,meadow_high_rock(origin.y,patch));
-	tuft*=step(textureLod(building_clearings,(origin.xz+vec2(100.0,50.0))/vec2(350.0,250.0),0.0).r,0.5);
+	vec2 clear_uv=(origin.xz+vec2(100.0,50.0))/vec2(350.0,250.0);
+	tuft*=step(textureLod(building_clearings,clear_uv,0.0).r,0.5);
+	// Flowers on stems above the grass (willowherb, wild carrot, ragwort, hawkbit) keep
+	// 45 cm clear of stones and buildings: their heads would otherwise stand over the rock.
+	int variant=int(INSTANCE_CUSTOM.a+0.5);
+	if(variant>=16 && variant<=19) {
+		vec2 r=vec2(0.45)/vec2(350.0,250.0);
+		float near_stone=max(max(textureLod(building_clearings,clear_uv+vec2(r.x,0.0),0.0).r,textureLod(building_clearings,clear_uv-vec2(r.x,0.0),0.0).r),max(textureLod(building_clearings,clear_uv+vec2(0.0,r.y),0.0).r,textureLod(building_clearings,clear_uv-vec2(0.0,r.y),0.0).r));
+		tuft*=step(near_stone,0.5);
+	}
 	// Settlers' paths: light wear flattens and yellows the tufts; near a worn tread
 	// (0.22 m, give or take 0.1 m per tuft) they thin out, lowest ranks first, and those
 	// left at its edge lean out over it.
@@ -98,7 +138,7 @@ void vertex() {
 	local+=vec3(dot(world_wind,normalize(MODEL_MATRIX[0].xyz)),dot(world_wind,normalize(MODEL_MATRIX[1].xyz)),dot(world_wind,normalize(MODEL_MATRIX[2].xyz)));
 	// Sinking: the tuft flattens into the ground rather than shrinking to its middle;
 	// trampled tufts stand at about half height.
-	local*=vec3(mix(1.0,part_scale,0.5),1.0,mix(1.0,part_scale,0.5))*vec3(1.0,part_scale*tuft*mix(1.0,0.55,trample),1.0)*step(0.001,part_scale*tuft);
+	local*=vec3(mix(1.0,part_scale,0.5),1.0,mix(1.0,part_scale,0.5))*vec3(1.0,part_scale*tuft*mix(1.0,0.55,trample)*lift,1.0)*step(0.001,part_scale*tuft);
 	VERTEX=local;
 	NORMAL=grass_normal(g);
 	// The same variation over the land as the ground beneath (meadow_variation.gdshaderinc).

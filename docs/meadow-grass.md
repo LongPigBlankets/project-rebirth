@@ -59,7 +59,7 @@ it keeps widen (×1.4, ×1.8, ×2.0), so switching template never pops.
 | 0 | 64 | 448 | the camera to 8–11 m |
 | 1 | 32 | 224 | to 16–20 m |
 | 2 | 12 | 36 | to 24–28 m |
-| 3 | 4 | 4 | until the tufts sink into the ground at 44–56 m |
+| 3 | 4 | 4 | until the tufts thin out, from 44 m to 110 m |
 
 `tests/grass_library_test.gd` checks budgets, ordering, nesting and the atlas.
 
@@ -77,16 +77,30 @@ fields for dry ground, seeding, flower patches and grazing (turf is grazed short
 the camp), and the water: tussocks and rush crowd wet margins and the backswamp. Height
 varies tuft by tuft (×0.78–1.28) and with lush and lean patches (×0.86–1.16).
 
-The map holds about 597,000 tufts in 2,137 cells, built in about 3.4 s at load.
+The map holds about 597,000 tufts in 2,137 cells, built in about 3.8 s at load.
 
-**The apron.** Tufts also grow up to 40 m past the map's edge (`GrassField.APRON`), so
-a camera at the edge looking in (the western cascade sits at the map's southern edge)
-still has grass beneath it. The shader thins them out over the last 12 m.
+**Banks.** The turf stops where the river's soil lip begins (`terrain.grass_reach`), but
+past it the bank carries the odd tuft: tussock, rush and straw
+(`GrassField.BANK_WEIGHTS`), at most 18% of spots (`BANK_SHARE`) and fewer toward the
+water, none past wetness 0.5 (`BANK_REACH`, well above the waterline) and none on faces
+steeper than about 37 degrees.
+
+**The apron.** Tufts also grow up to 90 m past the map's edge (`GrassField.APRON`), so
+a camera at the edge looking in (the western cascade sits at the map's southern edge),
+or low and looking out, still has grass reaching away from it and up the hills. Over
+the last 35 m they thin out by rank, as with distance (below), and spots the shader
+would no longer draw are not made at all.
 
 - The apron's cells are about as much ground again as the map, and are rarely seen, so
   they are built only when the camera comes near: two per frame at most
-  (`grass_batch.gd` `BUILDS_PER_FRAME`, a millisecond or two each). Their blocks' culling
+  (`grass_batch.gd` `BUILDS_PER_FRAME`, a millisecond or two each), nearest first, and
+  on until all are built even while the camera stands still. Their blocks' culling
   bounds come from the ground's heights until then.
+- Out there each tuft's base is sheared onto its ground's slope, so on the hills no blade
+  floats on the downhill side (inside the map the ground is near flat and tufts stand
+  level).
+- The hills' foot wanders up to 14 m out from the map's edge and they climb gently at
+  first (`terrain_layer.gd` `surface_height`), so no straight crease marks the border.
 - Out there the turf thins on steep ground, from about 30 degrees and gone by 45, where
   the ground shows rock.
 - The tuft shader also sinks tufts where the ground shows bare rock high on the hills.
@@ -95,15 +109,36 @@ still has grass beneath it. The shader thins them out over the last 12 m.
 
 ## Drawing
 
-Cells are grouped in 24 m blocks. When a block comes within 15 m of the tufts' reach (71 m)
-its cells are made from the cached buffers (one MultiMesh each, custom data = tint,
-brightness, rank, variant); 35 m further out they are freed, so only the grass around the
-camera is on the GPU.
+Cells are grouped in 24 m blocks. When a block comes within 15 m of the tufts' reach
+(125 m) its cells are made from the cached buffers (one MultiMesh each, custom data =
+tint, brightness, rank, variant); 35 m further out they are freed, so only the grass
+around the camera is on the GPU. The nearest blocks are made first.
 
-**Reach.** Tufts reach 44–56 m from the camera (`VANISH_BAND`). At the focus zoom (35 m)
-the meadow under the camera is all tufts, and at the closest zoom (14 m) the whole
-ground in view is. From the opening camera (90 m) the ground is all baked meadow: its
-nearest ground is about 65 m away. Each cell
+**Reach.** The tufts do not end at a line. From 44 m to 110 m from the camera
+(`VANISH_BAND`) they thin out by rank: the share kept at a fraction u of the way is
+(1 − u)³, so most are gone by 70 m and the last few reach 110 m, and each thins by
+flattening into the ground over its last 4 m. A low camera looking along the valley or
+up a hillside sees the meadow grow sparser into the baked ground rather than stop.
+- Each cell draws only its ranks still in reach at its nearest point
+  (`visible_instance_count`, tufts are stored in rank order), so thinned tufts cost
+  nothing to draw.
+- **Up the hills.** Far tufts are four spikes each. That is enough where the ground is
+  seen at a graze, since dozens stand in each line of sight. It is not enough on a
+  hillside facing the camera, where only two or three do and the baked ground shows
+  between them. Two things carry the tufts up the hills:
+  - For a camera low over the ground (under 15 m, easing off by 40 m) the band reaches
+    1.6× as far past the map's edge (`APRON_REACH`: to 176 m).
+  - Past 35–60 m, tufts on a slope that faces the camera grow up to 2.6× broader and
+    1.25× taller. They know their slope from their sheared base.
+
+  From high above, the hills are seen from above and the baked ground serves.
+- The ground's far flowers come in as the tufts go, by the same curve (`tuft_vanish`).
+- Past the band's start, tufts widen a little (up to ×1.35), so the fewer cover as
+  much.
+
+At the focus zoom (35 m) the meadow under the camera is all tufts, and at the closest
+zoom (14 m) the whole ground in view is. From the opening camera (90 m) the ground is
+nearly all baked meadow: its nearest ground is about 65 m away. Each cell
 uses the template of the level its nearest tuft needs. Only level-0 cells cast shadows;
 all grass receives them. The shader works everything out per vertex (level shrink and
 widening, sinking, clearings, flooding, wind, colour) and passes on two small varyings.
@@ -272,6 +307,19 @@ with compiled pipelines under the same background load (`tests/grass_look_captur
 view costs +23.6 ms for tufts to 30 m. The GPU was more loaded by other programs than
 in the first measurement, so compare within a column pair, not across runs. Reaching
 56 m costs about 2.5 ms in the mid views.
+
+Thinning out to 110 m (176 m up the hills for a low camera) instead of ending at 56 m,
+timed back to back the same way (fastest and median samples):
+
+| View | Thinning to 110 m, the hills and their fill (now) |
+|---|---:|
+| Opening strategy view (90 m) | +0.4 ms, +0.3 ms |
+| Mid (35 m) | +0.5 ms, +0.9 ms |
+| Low, south and east (`low-south`, `low-east`) | +0.4–0.8 ms |
+| Western cascade, low | +0.3–1.1 ms |
+
+The strategy camera now draws about 8,000 far tufts at the coarsest level (1.3% of the
+meadow). The stretch up the hills alone is within noise.
 
 Close views cost more: thin blades fill the screen with small triangles, and their
 lighting is about half the cost. Levers, in order of effect: the level bands

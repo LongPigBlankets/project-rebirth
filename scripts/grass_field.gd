@@ -21,10 +21,26 @@ const STRIDE:=16
 ## Metre squares that carry grass: the main map, the northern and eastern strips and the
 ## western annex's southern half.
 const REGIONS:=[Rect2i(-100,0,300,200),Rect2i(0,-50,250,50),Rect2i(200,0,50,200)]
-## The tufts carry on this far past the map's edge (metres), thinning out over the last
-## APRON_FADE, so a camera at the edge looking in still has grass under it.
-const APRON:=40.0
-const APRON_FADE:=12.0
+## The tufts carry on this far past the map's edge (metres), up the hills, thinning out
+## one by one over the last APRON_FADE (the share kept falls cubically, highest ranks
+## first), so neither a camera at the edge nor one looking out sees the grass end.
+const APRON:=90.0
+const APRON_FADE:=35.0
+
+## Past the turf's reach, banks carry this share of tufts at most (thinning to none at
+## wetness BANK_REACH), of these variants (grass_library.gd ids): rush, tussock, dry straw
+## and fine grass.
+const BANK_SHARE:=0.18
+const BANK_REACH:=0.5
+static var BANK_WEIGHTS:=PackedFloat32Array([1.0,0.0,3.0,1.5,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0])
+
+## The share of tufts kept at a point of a thinning band (0 at its start, 1 at its end),
+## and whether a tuft of a rank is among them (meadow.gdshader draws the same).
+static func kept_share(u:float) -> float:
+	return pow(1.0-clampf(u,0.0,1.0),3.0)
+
+static func keeps(rank:float,u:float) -> bool:
+	return rank<kept_share(u)
 ## Where the settlers start: turf is grazed and trodden short around it.
 const CAMP:=Vector2(100.0,100.0)
 
@@ -282,18 +298,36 @@ func _generate(key:Vector2i,thin:bool) -> Dictionary:
 			# Steep ground is rock (ground.gdshader shows rock from about 30 degrees): the
 			# meadow thins out on it, gone by about 45 degrees. Only the hills beyond the map
 			# are steep enough to matter (the map's own slopes are gentle, its gorge walls wet).
+			# The metre's slope (rise per metre, x and z) also shears each tuft's base onto the
+			# ground below. Only outside the map: inside it the ground is near flat and the
+			# tufts stand level.
 			var bare_slope:=0.0
-			if outside_map(cx,cz)>0.0:
-				var steep:=Vector2(terrain.surface_height(cx+0.5,cz)-terrain.surface_height(cx-0.5,cz),terrain.surface_height(cx,cz+0.5)-terrain.surface_height(cx,cz-0.5)).length()
-				bare_slope=smoothstep(0.55,0.95,steep)
+			var gx:=0.0
+			var gz:=0.0
+			var metre_out:=outside_map(cx,cz)
+			if metre_out>0.0:
+				gx=float(terrain.surface_height(cx+0.5,cz))-float(terrain.surface_height(cx-0.5,cz))
+				gz=float(terrain.surface_height(cx,cz+0.5))-float(terrain.surface_height(cx,cz-0.5))
+				bare_slope=smoothstep(0.55,0.95,Vector2(gx,gz).length())
 			for spot in range(SPOTS*SPOTS):
 				var sx:=x*SPOTS+spot%SPOTS
 				var sz:=z*SPOTS+spot/SPOTS
 				var px:=(sx+lerpf(0.1,0.9,spot_hash(sx,sz,1)))/SPOTS
 				var pz:=(sz+lerpf(0.1,0.9,spot_hash(sx,sz,2)))/SPOTS
-				# Turf approaches the river's soil lip; the pond keeps its wider shore.
+				# Turf approaches the river's soil lip; the pond keeps its wider shore. Past the
+				# turf's reach the bank carries the odd tuft (rush, tussock, straw), fewer down
+				# toward the water (none past wetness 0.5, well above it) and none on steep faces.
 				var wet:float=terrain.wetness(px,pz)
-				if wet>0.13 and wet>float(terrain.grass_reach(px,pz)): continue
+				var bank:=false
+				if wet>0.13:
+					var reach:=maxf(float(terrain.grass_reach(px,pz)),0.13)
+					if wet>reach:
+						if wet>=BANK_REACH: continue
+						var down:=(wet-reach)/(BANK_REACH-reach)
+						if spot_hash(sx,sz,13)>=BANK_SHARE*pow(1.0-down,1.5): continue
+						var across:=Vector2(terrain.surface_height(px+0.4,pz)-terrain.surface_height(px-0.4,pz),terrain.surface_height(px,pz+0.4)-terrain.surface_height(px,pz-0.4)).length()/0.8
+						if across>0.75: continue
+						bank=true
 				# Open peat in the backswamp: sedge and rush in tussocks, not a lawn.
 				if swamp:
 					var bog:=NorthSwamp.marsh(px,pz)
@@ -301,7 +335,11 @@ func _generate(key:Vector2i,thin:bool) -> Dictionary:
 				# Bare material patches thin the meadow exactly as the ground mosaic shows them.
 				if thin and GroundCover.rank(sx,sz,11)>=GroundCover.retention(GroundCover.coverage(px,pz),wet,px): continue
 				if bare_slope>0.0 and spot_hash(sx,sz,12)<bare_slope: continue
-				var variant:=pick(weights,spot_hash(sx,sz,3))
+				# Far out on the apron only the tufts the shader still draws are made (judged from
+				# the metre's distance less half its diagonal, so none it draws is left out).
+				var out:=metre_out-0.75
+				if out>APRON-APRON_FADE and not keeps(spot_hash(sx,sz,8),(out-(APRON-APRON_FADE))/APRON_FADE): continue
+				var variant:=pick(BANK_WEIGHTS if bank else weights,spot_hash(sx,sz,3))
 				var width:=lerpf(0.83,1.10,spot_hash(sx,sz,4))*lerpf(0.87,1.03,fertility)
 				var height:=width*lerpf(0.78,1.28,spot_hash(sx,sz,9))*lush
 				var yaw:=spot_hash(sx,sz,5)*TAU
@@ -310,8 +348,9 @@ func _generate(key:Vector2i,thin:bool) -> Dictionary:
 				var c:=cos(yaw)
 				var s:=sin(yaw)
 				var rank:=spot_hash(sx,sz,8)
-				# Basis(UP, yaw) scaled (width, height, width), as rows, then the custom data.
-				rows.append_array([c*width,0.0,s*width,px,0.0,height,0.0,ground,-s*width,0.0,c*width,pz,tint,lerpf(0.88,1.12,spot_hash(sx,sz,7)),rank,variant])
+				# Basis(UP, yaw) scaled (width, height, width), its base sheared onto the slope
+				# (the x and z axes rise with the ground), as rows, then the custom data.
+				rows.append_array([c*width,0.0,s*width,px,width*(gx*c-gz*s),height,width*(gx*s+gz*c),ground,-s*width,0.0,c*width,pz,tint,lerpf(0.88,1.12,spot_hash(sx,sz,7)),rank,variant])
 				ids.append(spot_id(sx,sz))
 				ranks.append(rank)
 				var at:=Vector3(px,ground,pz)

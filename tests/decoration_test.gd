@@ -111,14 +111,19 @@ func run() -> void:
 		if not chunk.node.visible: continue
 		levels_seen[chunk.lod]=true
 		var nearest:float=maxf(0,camera.global_position.distance_to(chunk.center)-chunk.radius)
-		check(nearest<grass.vanish_band.y,"Tufts are drawn only before they sink into the baked ground")
+		check(nearest<grass.far_reach(chunk),"Tufts are drawn only before they sink into the baked ground")
 		check(chunk.lod==grass.level_for(nearest),"Each cell draws the level its nearest tuft needs")
 	check(levels_seen.size()>=2,"A close view mixes levels of detail")
 	check(grass.material_override.get_shader_parameter("lod_camera_position")==camera.global_position,"Shadow and colour passes share main-camera LOD position")
 	camera.position=Vector3(100,68,160)
 	camera.look_at(Vector3(100,0,100))
 	terrain.update_detail_culling(camera,true)
-	check(grass.stats().active_chunks==0,"Strategy view draws no tufts: the baked ground carries the meadow")
+	# From the opening camera the nearest ground is past where tufts start thinning: only the
+	# last few, at the coarsest level, reach it, and the baked ground carries the meadow.
+	var far_stats:Dictionary=grass.stats()
+	print("STRATEGY_TUFTS drawn=%d of %d"%[far_stats.active_instances,grass.total_instances])
+	check(far_stats.levels[0]+far_stats.levels[1]+far_stats.levels[2]==0,"Strategy view draws tufts only at the coarsest level")
+	check(far_stats.active_instances<grass.total_instances*0.05,"Strategy view draws only a thin scatter of far tufts")
 	check(grass.stats().open_chunks>0,"Cells stay made while their block is within the release range")
 	camera.far=10000
 	camera.position=Vector3(100,4000,4000)

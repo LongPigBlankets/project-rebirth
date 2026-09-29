@@ -19,6 +19,8 @@ uniform float lichen_amount = 1.0;
 uniform float moss_amount = 1.0;
 uniform float fade_start = 180.0;
 uniform float fade_end = 220.0;
+// Share of the stones in dark basalt (the rest granite, pale and warm grey, sandstone).
+uniform float basalt_share = 0.1;
 varying vec3 world;
 varying vec3 world_normal;
 varying vec3 tone;
@@ -47,7 +49,7 @@ void vertex() {
 	seed=hash(origin.xz*1.37);
 	// Grey granite, pale grey, warm grey, brown sandstone, dark basalt (linear albedo).
 	float pick=hash(origin.zx*3.1);
-	tone=pick<0.35 ? vec3(0.17,0.165,0.155) : pick<0.55 ? vec3(0.22,0.215,0.2) : pick<0.78 ? vec3(0.2,0.18,0.15) : pick<0.9 ? vec3(0.21,0.16,0.11) : vec3(0.11,0.105,0.1);
+	tone=pick<0.35 ? vec3(0.17,0.165,0.155) : pick<0.55 ? vec3(0.22,0.215,0.2) : pick<0.78 ? vec3(0.2,0.18,0.15) : pick<1.0-basalt_share ? vec3(0.21,0.16,0.11) : vec3(0.11,0.105,0.1);
 	tone*=0.85+0.3*hash(origin.xz*7.7);
 	shape=COLOR;
 }

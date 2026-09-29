@@ -39,14 +39,23 @@ grain value and its height up the stone.
 ## Placement
 
 Placement is unchanged from the old sphere stones, and the layouts keep their random
-streams, so no stone moved:
+streams, so no stone moved (the hill outcrops have since been bedded differently, below):
 
 - 1,069 meadow stones in small clusters (`meadow_details.gd`). A placement's flatness
   picks the shape: flat ones become slabs, tall ones blocks, the rest round or
   fractured. Tufts are cleared inside each stone's footprint, so grass meets the
   stone and leans over it rather than growing through it (`terrain_layer.gd`
   `stone_footprints`).
-- Hill outcrops outside the map: blocks and fractured rock.
+- Hill outcrops outside the map: blocks and fractured rock, none of it dark basalt (the
+  stone shader's `basalt_share`, 10% elsewhere; a dark slab read as a hole in the
+  ridge). Each lies along the hillside (the slope across its own width, with a small
+  random lean) and is sunk along it by a third of its radius, then further wherever the
+  ground falls away under its rim (a crest, a knoll), until its widest girth is under
+  the turf all round. Where that would bury all but a sliver of its crown (a sharp
+  crest), there is no outcrop. Earlier they stood level and only a third sunk, so on a slope the
+  downhill rim stood clear of the ground; they are also less drawn out than they were
+  (1.15 times as long as wide, not 1.3), since a long thin one read as a plank on the
+  skyline.
 - Rapids and bank boulders in the western river.
 - Bank pebbles.
 

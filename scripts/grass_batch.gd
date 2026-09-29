@@ -1,9 +1,9 @@
 extends Node3D
 ## Draws the meadow's tufts near the camera (grass_field.gd). Farther out the ground is
 ## the same grass baked from above (tools/bake_meadow_ground.gd, ground.gdshader), so tufts are
-## only needed where their shape shows: they sink into the baked ground between 44 and
-## 56 m, so at the usual zooms (the focus view is 35 m out) the meadow under the camera is
-## tufts. Tufts carry their variant id; the shader reads that variant's strips from the
+## only needed where their shape shows. All of them are drawn to 44 m from the camera;
+## beyond, they thin out one by one (the share drawn falls cubically to none at 110 m), so
+## a low camera looking far ahead sees no line where the tufts end. Tufts carry their variant id; the shader reads that variant's strips from the
 ## atlas (grass_library.gd), so one MultiMesh per 6 m cell draws every variant at once.
 ##
 ## Cells are grouped in 24 m blocks. A block's cells are made from the field's cached,
@@ -16,8 +16,15 @@ const BLOCK_CELLS:=4
 ## A cell switches to level n once its nearest tuft is past the end of band n-1; by then
 ## the shader has shrunk away every strip that level drops, so the switch cannot pop.
 const LOD_BANDS:=[Vector2(8.0,11.0),Vector2(16.0,20.0),Vector2(24.0,28.0)]
-## Tufts sink into the baked ground across this band; cells past its end are not drawn.
-const VANISH_BAND:=Vector2(44.0,56.0)
+## Tufts thin out across this band (grass_field.gd kept_share); cells past its end are not
+## drawn, and a cell draws only as many of its first (lowest-rank) tufts as are kept at
+## its nearest point.
+const VANISH_BAND:=Vector2(44.0,110.0)
+## Up the hills past the map's edge, seen from a low camera, the band reaches this much
+## further: a slope facing the camera shows the ground between its tufts, where flat
+## meadow seen at a graze hides it, so it needs its tufts further out to read as grass.
+## A camera high above sees the hills from above, where the baked ground serves.
+const APRON_REACH:=1.6
 ## As each level's dropped strips shrink away, the strips that stay widen by these factors
 ## (levels 1, 2, 3), so a tuft keeps most of its cover with fewer strips.
 const WIDEN:=Vector3(1.4,1.8,2.0)
@@ -32,6 +39,9 @@ const MAX_SCALE:=Vector2(1.14,1.85)
 var shadow_lod:=0
 var lod_bands:Array=LOD_BANDS.duplicate()
 var vanish_band:=VANISH_BAND
+var apron_reach:=APRON_REACH
+## This frame's stretch of the band over the hills (1 for a high camera).
+var reach_now:=1.0
 var widen:=WIDEN
 var blocks:Array[Dictionary]=[]
 var total_instances:int=0
@@ -56,7 +66,8 @@ static func bounds_for(low:Vector3,high:Vector3) -> AABB:
 	var reach:=Library.bounds()
 	var across:=maxf(maxf(-reach.position.x,reach.end.x),maxf(-reach.position.z,reach.end.z))*MAX_SCALE.x*WIDEN.x+0.35
 	var up:=reach.end.y*MAX_SCALE.y+0.35
-	return AABB(Vector3(low.x-across,low.y-0.1,low.z-across),Vector3(high.x-low.x+2.0*across,high.y-low.y+0.1+up,high.z-low.z+2.0*across))
+	# Tufts on slopes lean their base with the ground: the downhill edge dips below the origin.
+	return AABB(Vector3(low.x-across,low.y-0.45,low.z-across),Vector3(high.x-low.x+2.0*across,high.y-low.y+0.45+up,high.z-low.z+2.0*across))
 
 ## Changes level bands, the vanish band, widening or shadows (keys as the variables
 ## above) and passes them to the shader; the next update_visibility applies them.
@@ -73,7 +84,8 @@ func _sync_material() -> void:
 	material_override.set_shader_parameter("lod3_band",lod_bands[2])
 	material_override.set_shader_parameter("vanish_band",vanish_band)
 	material_override.set_shader_parameter("widen",widen)
-	material_override.set_shader_parameter("apron",Vector2(field.APRON-field.APRON_FADE,field.APRON) if field!=null else Vector2(28.0,40.0))
+	material_override.set_shader_parameter("apron",Vector2(field.APRON-field.APRON_FADE,field.APRON) if field!=null else Vector2(55.0,90.0))
+	material_override.set_shader_parameter("apron_reach",reach_now)
 	# The ground's far flowers take over where the tufts sink.
 	if field!=null and field.terrain!=null and field.terrain.get("ground_material")!=null:
 		field.terrain.ground_material.set_shader_parameter("tuft_vanish",vanish_band)
@@ -91,10 +103,12 @@ func build(grass_field,material:ShaderMaterial) -> void:
 		if record.count==0: continue
 		total_instances+=record.count
 		_add_to_block(grouped,key,record.low,record.high)
-	# The apron's cells are built when first needed; their bounds come from the ground.
+	# The apron's cells are built when first needed, and dropped again when the camera
+	# leaves; until built, their bounds come from the ground.
 	for key in field.apron_keys():
 		var extent:Array[Vector3]=field.cell_extent(key)
 		_add_to_block(grouped,key,extent[0],extent[1])
+		apron_cells[key]=true
 	for block in grouped.values():
 		var bounds:=bounds_for(block.low,block.high)
 		block.center=bounds.get_center()
@@ -129,6 +143,8 @@ func _node(label:String,record:Dictionary) -> MultiMeshInstance3D:
 ## the map's edge spreads the work instead of stalling one frame.
 const BUILDS_PER_FRAME:=2
 var _builds_left:=BUILDS_PER_FRAME
+## The apron's cells (grass_field.gd apron_keys).
+var apron_cells:={}
 ## True while cells near the camera still wait to be built.
 var building:=false
 
@@ -147,15 +163,25 @@ func _open(block:Dictionary) -> bool:
 		if record.count==0: continue
 		var node:=_node("Cell_%d_%d"%[key.x,key.y],record)
 		var bounds:=node.multimesh.custom_aabb
-		var chunk:={"node":node,"key":key,"center":bounds.get_center(),"radius":bounds.size.length()*0.5,"lod":0,"count":record.count}
+		var chunk:={"node":node,"key":key,"center":bounds.get_center(),"radius":bounds.size.length()*0.5,"lod":0,"count":record.count,"uphill":_uphill(key)}
 		node.cast_shadow=_shadow_for(chunk)
 		block.chunks.append(chunk)
 	return true
 
 func _release(block:Dictionary) -> void:
+	if block.chunks.is_empty() and block.opened.is_empty(): return
 	for chunk in block.chunks: chunk.node.queue_free()
 	block.chunks.clear()
 	block.opened.clear()
+	# The apron's built cells are dropped too (rebuilt if the camera returns), so wandering
+	# along the edges does not pile up tufts.
+	for key in block.cells:
+		if not apron_cells.has(key) or not field.cells.has(key): continue
+		var record:Dictionary=field.cells[key]
+		field.instance_count-=record.count
+		for i in range(record.count): field.variant_counts[int(record.buffer[i*field.STRIDE+15])]-=1
+		total_instances-=record.count
+		field.cells.erase(key)
 
 ## Rebuilds the tufts over an area (metres) whose ground changed, e.g. a levelled site:
 ## the field regenerates those cells at the new heights and any drawn cell takes the new
@@ -181,6 +207,8 @@ func refresh_area(area:Rect2) -> void:
 					if record.count>0: instances.buffer=record.buffer
 					instances.custom_aabb=bounds_for(record.low,record.high)
 					chunk.count=record.count
+					instances.visible_instance_count=-1
+					chunk.drawn=record.count
 
 func all_chunks() -> Array[Dictionary]:
 	var out:Array[Dictionary]=[]
@@ -195,18 +223,31 @@ func update_visibility(camera:Camera3D) -> void:
 	material_override.set_shader_parameter("lod_camera_position",camera_position)
 	var open_range:=maxf(OPEN_RANGE,vanish_band.y+15.0)
 	var release_range:=maxf(RELEASE_RANGE,open_range+35.0)
+	# The band stretches over the hills only for a camera low over the ground.
+	var height:float=camera_position.y-(float(field.terrain.surface_height(camera_position.x,camera_position.z)) if field!=null and field.terrain!=null else 0.0)
+	var reach:=lerpf(apron_reach,1.0,smoothstep(15.0,40.0,height))
+	if not is_equal_approx(reach,reach_now):
+		reach_now=reach
+		material_override.set_shader_parameter("apron_reach",reach_now)
 	_builds_left=BUILDS_PER_FRAME
 	building=false
+	# Nearest blocks first, so cells still to be built appear from the camera outward.
+	var near_blocks:=[]
 	for block in blocks:
 		var nearest:float=maxf(0,camera_position.distance_to(block.center)-block.radius)
 		if nearest>release_range: _release(block)
 		if nearest>=open_range:
 			for chunk in block.chunks: _show(chunk,false)
 			continue
+		near_blocks.append([nearest,block])
+	near_blocks.sort_custom(func(a,b): return a[0]<b[0])
+	for entry in near_blocks:
+		var block:Dictionary=entry[1]
 		if not _open(block): building=true
 		for chunk in block.chunks:
 			var near:float=maxf(0,camera_position.distance_to(chunk.center)-chunk.radius)
-			var enabled:=near<vanish_band.y and DetailBatch.sphere_in_view(inverse*chunk.center,chunk.radius,projection,camera.near,camera.far)
+			var far:=far_reach(chunk)
+			var enabled:=near<far and DetailBatch.sphere_in_view(inverse*chunk.center,chunk.radius,projection,camera.near,camera.far)
 			_show(chunk,enabled)
 			if not enabled: continue
 			var lod:=level_for(near)
@@ -214,6 +255,25 @@ func update_visibility(camera:Camera3D) -> void:
 				chunk.node.multimesh.mesh=Library.template(lod)
 				chunk.lod=lod
 				chunk.node.cast_shadow=_shadow_for(chunk)
+			# Only the tufts still kept at the cell's nearest point are submitted.
+			var share:float=field.kept_share((near-vanish_band.x)/(far-vanish_band.x))
+			var drawn:int=chunk.count if share>=1.0 else mini(chunk.count,ceili(chunk.count*share)+4)
+			if drawn!=chunk.get("drawn",chunk.count):
+				chunk.node.multimesh.visible_instance_count=drawn
+				chunk.drawn=drawn
+
+## Where a cell's tufts are all gone: the vanish band's end, stretched over the hills.
+func far_reach(chunk:Dictionary) -> float:
+	return vanish_band.y*lerpf(1.0,reach_now,float(chunk.get("uphill",0.0)))
+
+## How far up the hills past the map's edge a cell reaches, 0 to 1 (its outermost corner,
+## so the stretch is never less than any of its tufts take in meadow.gdshader).
+func _uphill(key:Vector2i) -> float:
+	var most:=-INF
+	for corner in [Vector2(0,0),Vector2(1,0),Vector2(0,1),Vector2(1,1)]:
+		var at:Vector2=(Vector2(key)+corner)*field.CELL
+		most=maxf(most,field.outside_map(at.x,at.y))
+	return smoothstep(0.0,20.0,most)
 
 func _show(chunk:Dictionary,enabled:bool) -> void:
 	var node:MultiMeshInstance3D=chunk.node
@@ -226,8 +286,10 @@ func stats() -> Dictionary:
 		var node:MultiMeshInstance3D=chunk.node
 		if not node.visible: continue
 		result.active_chunks+=1
-		result.active_instances+=chunk.count
-		result.triangles+=chunk.count*Library.triangles(chunk.lod)
-		result.levels[chunk.lod]+=chunk.count
+		# Drawn tufts: far cells draw only the ranks still in reach.
+		var drawn:int=chunk.get("drawn",chunk.count)
+		result.active_instances+=drawn
+		result.triangles+=drawn*Library.triangles(chunk.lod)
+		result.levels[chunk.lod]+=drawn
 		if node.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: result.shadow_chunks+=1
 	return result
