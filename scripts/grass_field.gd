@@ -64,6 +64,15 @@ static func fields() -> Array[FastNoiseLite]:
 			drift.domain_warp_frequency=0.02
 			_fields.append(drift)
 		_fields.append(_field(3917,0.012))
+		# Drifts of the tall and yellow flowers (variants 16-19), made the same way.
+		for k in range(4):
+			var drift:=_field(12203+k*761,0.06)
+			drift.fractal_type=FastNoiseLite.FRACTAL_FBM
+			drift.fractal_octaves=3
+			drift.domain_warp_enabled=true
+			drift.domain_warp_amplitude=18.0
+			drift.domain_warp_frequency=0.02
+			_fields.append(drift)
 	return _fields
 
 ## A stable id for the spot (sx, sz) on the third-metre grid.
@@ -103,7 +112,7 @@ static func variant_weights(x:float,z:float,wet:float,marsh:float,fertility:floa
 	var wet_edge:=smoothstep(0.07,0.2,wet)
 	var rushes:=smoothstep(0.35,0.7,f[5].get_noise_2d(x,z)*0.5+0.5)
 	var w:=PackedFloat32Array()
-	w.resize(16)
+	w.resize(20)
 	w[0]=1.0
 	w[1]=0.6+0.8*dry
 	w[2]=0.12+1.1*smoothstep(0.6,0.9,fertility)+1.6*wet_edge+2.0*marsh
@@ -136,10 +145,25 @@ static func variant_weights(x:float,z:float,wet:float,marsh:float,fertility:floa
 	for k in range(6):
 		var drift:=smoothstep(float(drift_peaks[k]),float(drift_peaks[k])+0.1,f[7+k].get_noise_2d(x,z)*0.5+0.5)*country
 		w[10+k]=(0.012+drift*float(drift_fill[k]))*float(suits[k])*(1.0-marsh)
+	# Tall flowers in drifts: willowherb on drier margins, wild carrot on fertile open
+	# meadow. Yellow ones scattered: ragwort on dry or grazed ground, the odd drift of it;
+	# hawkbit singly almost anywhere in the open.
+	var tall_suits:=[
+		lerpf(0.4,1.0,dry_ground)*(1.0-wet_edge)*lerpf(0.15,1.0,open),                        # willowherb
+		lerpf(0.3,1.0,smoothstep(0.35,0.75,fertility))*(1.0-wet_edge)*lerpf(0.15,1.0,open),   # wild carrot
+		maxf(dry_ground,smoothstep(0.5,0.8,grazed))*(1.0-wet_edge),                            # ragwort
+		(1.0-0.7*wet_edge),                                                                    # hawkbit
+	]
+	var tall_peaks:=[0.7,0.68,0.7,0.76]
+	var tall_fill:=[14.0,16.0,14.0,4.0]
+	var tall_sprig:=[0.004,0.006,0.035,0.09]
+	for k in range(4):
+		var drift:=smoothstep(float(tall_peaks[k]),float(tall_peaks[k])+0.1,f[14+k].get_noise_2d(x,z)*0.5+0.5)*country
+		w[16+k]=(float(tall_sprig[k])+drift*float(tall_fill[k]))*float(tall_suits[k])*(1.0-marsh)
 	return w
 
 ## Flowering variants and the colour their flowers give a stretch of meadow seen from afar.
-const BLOOMS:={5:Library.C_BUTTERCUP,6:Library.C_KNAPWEED,10:Library.C_DAISY,11:Library.C_CAMPION,12:Library.C_HAREBELL,13:Library.C_YARROW,14:Library.C_TREFOIL,15:Library.C_POPPY}
+const BLOOMS:={5:Library.C_BUTTERCUP,6:Library.C_KNAPWEED,10:Library.C_DAISY,11:Library.C_CAMPION,12:Library.C_HAREBELL,13:Library.C_YARROW,14:Library.C_TREFOIL,15:Library.C_POPPY,16:Library.C_WILLOWHERB,17:Library.C_UMBEL,18:Library.C_RAGWORT,19:Library.C_HAWKBIT}
 
 ## The ground's meadow families over rect (ground.gdshader, tools/bake_meadow_ground.gd): R dry,
 ## G sward, B flowers, A rank, and meadow is the rest. One texel per step metres, from

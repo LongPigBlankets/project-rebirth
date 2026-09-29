@@ -107,7 +107,12 @@ void vertex() {
 	// Blade, dry, stem, head, petal, leaf, rush, bract.
 	float rough[8]=float[](0.55,0.72,0.60,0.75,0.42,0.50,0.45,0.70);
 	float glow[8]=float[](0.85,0.35,0.50,0.40,0.60,0.70,0.45,0.20);
-	surface=vec3(mix(rough[g.part],0.5,flooded),glow[g.part]*mix(0.35,1.0,g.occlusion),g.occlusion);
+	// Light through a strip reaches the eye multiplied by its albedo again, so a coloured
+	// backlight squares the hue: right for blades (a deeper green), wrong for flowers
+	// (squared yellow is orange-red). Petals, heads and bracts pass it neutral, marked by
+	// a negative glow.
+	float neutral=(g.part==3||g.part==4||g.part==7) ? -1.0 : 1.0;
+	surface=vec3(mix(rough[g.part],0.5,flooded),glow[g.part]*mix(0.35,1.0,g.occlusion)*neutral,g.occlusion);
 }
 
 void fragment() {
@@ -115,7 +120,7 @@ void fragment() {
 	ROUGHNESS=surface.x;
 	// Waxier strips (smoother) catch more of the sun: 0.5 for petals down to 0.2 for chaff.
 	SPECULAR=mix(0.5,0.2,clamp((surface.x-0.42)/0.33,0.0,1.0));
-	BACKLIGHT=tuft_color*surface.y;
+	BACKLIGHT=surface.y>0.0 ? tuft_color*surface.y : vec3(max(tuft_color.r,max(tuft_color.g,tuft_color.b))*-surface.y);
 	AO=surface.z;
 	AO_LIGHT_AFFECT=0.3;
 }

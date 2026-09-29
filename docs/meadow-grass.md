@@ -7,7 +7,7 @@ the camera, and farther out the ground is the same grass baked from above.
 
 | Piece | File | Job |
 |---|---|---|
-| Variants | `scripts/grass_library.gd` | Ten kinds of tuft built from strips, four levels of detail, one atlas texture |
+| Variants | `scripts/grass_library.gd` | Twenty kinds of tuft (ten grasses, ten wild flowers) built from strips, four levels of detail, one atlas texture |
 | Spots | `scripts/grass_field.gd` | Every tuft on the map: stable id, variant, size, tint; cached per 6 m cell |
 | Drawing | `scripts/grass_batch.gd`, `shaders/meadow.gdshader` | Tufts near the camera, one draw per cell for all variants |
 | Baked ground | `tools/bake_meadow_ground.gd`, `shaders/grass_bake.gdshader`, `shaders/ground.gdshader` | The meadow at every distance, from the tufts themselves |
@@ -38,8 +38,12 @@ by id) and built once.
 | 13 | `yarrow` | Flat off-white heads over feathery leaves |
 | 14 | `birdsfoot_trefoil` | A low sprawl of small yellow pea-flowers |
 | 15 | `poppy` | Wide scarlet cups with dark eyes, and a nodding bud |
+| 16 | `willowherb` | Rosebay willowherb: metre-high spikes of small magenta flowers, dark buds at the tip |
+| 17 | `wild_carrot` | Flat, lacy white umbels on tall stems over feathery leaves |
+| 18 | `ragwort` | Flat-topped clusters, a hand across, of small golden daisies |
+| 19 | `hawkbit` | Single yellow heads on thin, wiry stems over a rosette |
 
-The first ten are the grasses (`GrassLibrary.GRASSES`); 10–15 are wild flowers, each
+The first ten are the grasses (`GrassLibrary.GRASSES`); 10–19 are wild flowers, each
 a small patch of grass carrying its flowers (see [Wild flowers](#wild-flowers)).
 
 Every variant has the same strip layout at each level, so one template mesh per level
@@ -148,7 +152,7 @@ the first alone drew a thin line wherever a third family overtook it.) These rep
 
 ## Wild flowers
 
-Six wild flowers grow as tuft variants, chosen per spot like the grasses
+Ten wild flowers grow as tuft variants, chosen per spot like the grasses
 (`GrassField.variant_weights`):
 
 - **Sprigs**: a small weight (0.012) wherever a flower suits the ground.
@@ -165,25 +169,48 @@ Each flower has a habitat:
 - Harebell likes dry, poor ground.
 - Yarrow grows on dry or grazed ground.
 - Trefoil favours short turf.
+- **Tall flowers** stand above the grass, most in drifts of their own:
+  - willowherb, 0.8–1.1 m, on drier margins of the open meadow;
+  - wild carrot, 0.6–0.95 m, on fertile open meadow;
+  - ragwort, 0.6–0.95 m, on dry or grazed ground, as the odd plant and now and then a
+    drift.
+- **Hawkbit** is the scattered yellow: single plants almost anywhere in the open (a
+  sprig weight of 0.09, against 0.012 for the other small flowers), with only sparse
+  drifts.
 - None grows at wet margins or in the swamp.
 
-Over the map about 11% of tufts are these flowers (1.4–2.5% each), and 15% flower
-counting buttercups and knapweed, most of them in drifts. Every flower keeps one petal
-to the farthest level, so a sprig still shows as a fleck of colour until the tufts sink
-away.
+Over the map about 20% of tufts are these flowers (0.9–2.9% each), and 24% flower
+counting buttercups and knapweed, most of them in drifts (hawkbit, the scattered
+yellow, aside). Every flower keeps one petal to the farthest level, so a sprig still
+shows as a fleck of colour until the tufts thin out.
 
 The flowers' shapes:
 
 - Harebells hang as bells.
 - Campion stands 40–60 cm high.
 - Daisy and poppy heads vary in size by about a quarter.
+- Willowherb grows as a stand of stems with little grass between them. Each stem
+  carries five magenta flowers up its last 30 cm, each on its own side and facing out,
+  under a spindle of dark buds, with narrow leaves up the stem.
+- Ragwort crowds six golden heads, each about 4 cm across, into a flat top a hand
+  across, the outer ones tipped outward so a corymb shows faces from the side; a drift
+  reads as yellow.
+- The flowers on stems above the grass (willowherb, wild carrot, ragwort, hawkbit)
+  keep 45 cm clear of stones and buildings: their heads would otherwise stand over the
+  rock.
+- Petals, heads and bracts pass sunlight without deepening their hue. The engine
+  multiplies light through a strip by its albedo again, which deepens a blade's green
+  as it should but would turn a backlit yellow petal orange-red.
 
 Beyond the tufts:
 
-- The far meadow's "flowers" family is baked from all eight flowering variants.
+- The far meadow's "flowers" family is baked from all twelve flowering variants. Near
+  the camera, where the tufts show every petal and the ground between them is seen, it
+  gives way to plain meadow (the bake mixes every flower, so it would put blurred
+  poppies under a drift of ragwort), fading back in from 12 m to 28 m.
 - `GrassField.family_image` also writes a **bloom map**: each 2 m texel's mean flower
   colour, and the share of its tufts in flower.
-- Where the tufts sink (their `VANISH_BAND`, passed to the ground as `tuft_vanish`),
+- As the tufts thin out (their `VANISH_BAND`, passed to the ground as `tuft_vanish`),
   the ground shader (Forward+) draws only drifts, not single sprigs, and
   only where the meadow grows (not on the hills beyond). One fleck of colour falls in
   each 11 cm cell that holds a flower. Where pixels grow larger than the flecks, they

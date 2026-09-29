@@ -52,13 +52,27 @@ const VIEWS:={
 	"woods-west":{"target":Vector3(24,0,110),"distance":60.0,"yaw":1.1,"tilt":0.55},
 	"woods-north":{"target":Vector3(229,0,-26),"distance":60.0,"yaw":0.4,"tilt":0.7},
 	# Wild flower drifts (grass_field.gd), each at its strongest in the open meadow.
-	"flowers-daisy":{"target":Vector3(196,0,168),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"flowers-daisy":{"target":Vector3(88,0,116),"distance":9.0,"yaw":0.5,"tilt":0.5},
 	"flowers-campion":{"target":Vector3(78,0,104),"distance":9.0,"yaw":0.5,"tilt":0.5},
 	"flowers-harebell":{"target":Vector3(180,0,84),"distance":9.0,"yaw":0.5,"tilt":0.5},
 	"flowers-yarrow":{"target":Vector3(172,0,74),"distance":9.0,"yaw":0.5,"tilt":0.5},
 	"flowers-trefoil":{"target":Vector3(82,0,98),"distance":9.0,"yaw":0.5,"tilt":0.5},
 	"flowers-poppy":{"target":Vector3(72,0,106),"distance":9.0,"yaw":0.5,"tilt":0.5},
 	"flowers-wide":{"target":Vector3(76,0,104),"distance":30.0,"yaw":0.9,"tilt":0.35},
+	"flowers-willowherb":{"target":Vector3(160,0,104),"distance":9.0,"yaw":0.5,"tilt":0.35},
+	"flowers-carrot":{"target":Vector3(84,0,116),"distance":9.0,"yaw":2.0,"tilt":0.4},
+	"flowers-ragwort":{"target":Vector3(184,0,78),"distance":9.0,"yaw":0.5,"tilt":0.4},
+	"flowers-hawkbit":{"target":Vector3(148,0,20),"distance":9.0,"yaw":0.5,"tilt":0.5},
+	"ragwort-close":{"target":Vector3(183,0,81),"distance":3.5,"yaw":0.5,"tilt":0.5},
+	"hawkbit-close":{"target":Vector3(151,0,23),"distance":3.5,"yaw":0.5,"tilt":0.5},
+	# The tall flowers from the side, at eye height.
+	"ragwort-low":{"target":Vector3(183,0.6,81),"distance":6.0,"yaw":0.5,"tilt":0.12},
+	"willowherb-low":{"target":Vector3(160,0.6,104),"distance":6.0,"yaw":0.5,"tilt":0.12},
+	# Low cameras looking far across the meadow: south over the map's edge to the hills,
+	# east along the camp, and along a river bank.
+	"low-south":{"target":Vector3(150,0,176),"distance":20.0,"yaw":3.14,"tilt":0.14},
+	"low-east":{"target":Vector3(215,0,100),"distance":18.0,"yaw":-1.57,"tilt":0.12},
+	"bank-low":{"z":120.0,"distance":12.0,"yaw":1.3,"tilt":0.25},
 }
 var app
 var terrain

@@ -10,7 +10,7 @@ func check(ok:bool,label:String) -> void:
 	if not ok: failures+=1; push_error(label)
 func run() -> void:
 	var started:=Time.get_ticks_usec()
-	check(Library.GRASSES==10 and Library.VARIANTS.size()<=16,"Ten grasses, then wild flowers (up to sixteen variants in all)")
+	check(Library.GRASSES==10 and Library.VARIANTS.size()<=20,"Ten grasses, then wild flowers (up to twenty variants in all)")
 	for variant in range(Library.VARIANTS.size()):
 		var info:Dictionary=Library.VARIANTS[variant]
 		check(info.id==variant,"Variant ids are their index")

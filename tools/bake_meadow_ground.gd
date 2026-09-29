@@ -9,6 +9,7 @@ extends SceneTree
 ## weighted by the same variant rules that place the tufts (grass_field.gd), so a patch
 ## of flowers or straw stays put as the camera zooms. Needs a display:
 ##   godot --path . --script res://tools/bake_meadow_ground.gd
+## MEADOW_FAMILIES=flowers (comma-separated) bakes only the families named.
 const Library=preload("res://scripts/grass_library.gd")
 const DEST:="res://assets/terrain/"
 ## Metres per repeat, texels per repeat, and the supersampled render size.
@@ -24,7 +25,7 @@ const FAMILIES:=[
 	{"name":"meadow","mix":{0:0.45,1:0.35,4:0.12,2:0.08},"tint":0.0},
 	{"name":"dry","mix":{3:0.55,1:0.35,0:0.10},"tint":0.35},
 	{"name":"sward","mix":{8:0.55,7:0.40,0:0.05},"tint":-0.15,"density":7},
-	{"name":"flowers","mix":{5:0.16,6:0.1,10:0.14,11:0.06,12:0.05,13:0.06,14:0.04,15:0.05,0:0.21,1:0.13},"tint":0.0},
+	{"name":"flowers","mix":{5:0.14,6:0.08,10:0.12,11:0.05,12:0.04,13:0.05,14:0.04,15:0.05,16:0.05,17:0.05,18:0.04,19:0.04,0:0.18,1:0.07},"tint":0.0},
 	{"name":"rank","mix":{2:0.5,9:0.3,0:0.2},"tint":-0.2},
 ]
 var viewport:SubViewport
@@ -72,7 +73,10 @@ func run() -> void:
 	tufts.material_override=grass
 	viewport.add_child(tufts)
 	DirAccess.make_dir_recursive_absolute(DEST)
+	# MEADOW_FAMILIES=flowers,dry bakes only those families and leaves the rest as they are.
+	var only:=OS.get_environment("MEADOW_FAMILIES").split(",",false)
 	for family in FAMILIES:
+		if not only.is_empty() and not only.has(family.name): continue
 		tufts.multimesh=_tile(family)
 		var albedo:=await _pass(0)
 		var surface:=await _pass(1)

@@ -79,6 +79,11 @@ void fragment() {
 	// family's share never jumps). Both are sampled the same way, without their repeat
 	// (see untiled()); the surface follows the colour's blend so relief matches.
 	vec4 family=texture(meadow_families,(world.xz-families_rect.xy)/families_rect.zw);
+	// Near the camera, where tufts show every petal and the ground between them is seen,
+	// they carry the flowers themselves: the flowers family (baked from a mix of every
+	// flower, so poppies under a drift of ragwort) gives way to plain meadow there, and
+	// returns as the tufts keep only a petal or two a flower (grass_batch.gd LOD_BANDS).
+	family.b*=smoothstep(12.0,28.0,view_distance);
 	float weight[5]=float[](max(0.0,1.0-family.r-family.g-family.b-family.a),family.r,family.g,family.b,family.a);
 	int first=0;
 	int second=0;

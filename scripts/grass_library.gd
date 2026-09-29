@@ -29,6 +29,11 @@ const VARIANTS:=[
 	{"id":13,"name":"yarrow","label":"Yarrow"},
 	{"id":14,"name":"birdsfoot_trefoil","label":"Bird's-foot trefoil"},
 	{"id":15,"name":"poppy","label":"Field poppies"},
+	# Tall flowers standing above the grass, and yellow ones scattered through it.
+	{"id":16,"name":"willowherb","label":"Rosebay willowherb"},
+	{"id":17,"name":"wild_carrot","label":"Wild carrot"},
+	{"id":18,"name":"ragwort","label":"Ragwort"},
+	{"id":19,"name":"hawkbit","label":"Autumn hawkbit"},
 ]
 ## The grass itself is the first ten variants; the rest are wild flowers.
 const GRASSES:=10
@@ -83,6 +88,10 @@ const C_TREFOIL:=Color(0.850,0.520,0.020)
 const C_POPPY:=Color(0.780,0.018,0.030)
 const C_POPPY_EYE:=Color(0.030,0.020,0.030)
 const C_BUD:=Color(0.090,0.140,0.050)
+const C_WILLOWHERB:=Color(0.540,0.050,0.280)
+const C_UMBEL:=Color(0.780,0.770,0.720)
+const C_RAGWORT:=Color(0.820,0.580,0.020)
+const C_HAWKBIT:=Color(0.850,0.600,0.020)
 
 ## One strip: a ribbon along a spine, sampled finely here and re-sampled per level.
 class Strip:
@@ -604,6 +613,61 @@ static func _build(variant:int) -> Array:
 				_spindle_head(out,rng,[1 if k==0 else 0,0],stem,0.012,0.008,C_POPPY_EYE,C_POPPY_EYE.lightened(0.1),HEAD,0.0)
 			var bud:=_stem(out,rng,1,_golden(2,rng)*0.1,rng.randf_range(0.28,0.42),rng.randf_range(0.2,0.5),0.002,C_GREEN,C_GREEN_TIP)
 			_spindle_head(out,rng,[1,0],bud,0.02,0.008,C_BUD,C_BUD.lightened(0.15),BRACT,0.9)
+		16: # Rosebay willowherb: a stand of tall stems, little grass between them. The top of
+			# each is a spike of magenta flowers, each on its own side of the stem and facing
+			# out, dark buds above them, narrow leaves up the stem. (Three petals a flower: at
+			# a few pixels it is a dot either way, and the strips go to a denser spike.)
+			_patch(out,rng,[1,1,1,1],r,Vector2(0.15,0.4),Vector2(0.15,0.9),Vector2(0.3,1.2),Vector2(0.006,0.009),_green_palette(0.08,0.15),0.3,1.0)
+			# Levels kept, by stem and flower (lowest first): the open flowers low on the spike
+			# last longest, so far off a drift is still magenta points on stalks.
+			var spikes:=[[[3,2,1],[3,2,1],[2,1,1],[1,1,0],[1,0,0]],[[2,2,1],[2,1,1],[1,1,0],[1,0,0],[0,0,0]],[[1,1,1],[1,0,0],[1,0,0],[0,0,0],[0,0,0]]]
+			for k in range(3):
+				var stem:=_stem(out,rng,[3,2,1][k],_golden(k,rng)*0.1,rng.randf_range(0.8,1.1),rng.randf_range(0.02,0.1),0.004,C_GREEN,C_GREEN.lerp(C_WILLOWHERB,0.4))
+				var frame:=_tip_frame(stem)
+				var axis:Vector3=frame[1]
+				var side:=axis.cross(Vector3.RIGHT if absf(axis.x)<0.9 else Vector3.FORWARD).normalized()
+				var turn:=rng.randf()*TAU
+				for f in range(5):
+					var out_dir:=side.rotated(axis,turn+f*2.39996)
+					var at:Vector3=frame[0]-axis*(0.3-f*0.05)+out_dir*0.015
+					var tone:=C_WILLOWHERB.lerp(C_WILLOWHERB.darkened(0.2),float(f)/4.0)*rng.randf_range(0.9,1.1)
+					_flower(out,rng,spikes[k][f],at,(axis*0.55+out_dir*0.8).normalized(),3,rng.randf_range(0.017,0.021)*lerpf(1.0,0.75,float(f)/4.0),0.011,rng.randf_range(0.8,1.15),tone,frame[2])
+				_spindle_head(out,rng,[0,0],stem,0.07,0.006,C_WILLOWHERB.darkened(0.55),C_WILLOWHERB.darkened(0.3),BRACT,0.1)
+				for l in range(2):
+					var h:=_golden(k*2+l+7,rng)
+					out.append(_strip(LEAF,0,stem.spine[3+l*3],h.lerp(Vector3.UP,0.35).normalized(),h,rng.randf_range(0.1,0.14),rng.randf_range(0.6,1.0),0.4,0.2,0.007,P_LEAF,_jitter(C_DARK,rng,0.1),_jitter(C_DARK_TIP,rng,0.1),0.6,0.1,0.5,rng))
+		17: # Wild carrot: flat, lacy white umbels on tall stems over feathery leaves.
+			_patch(out,rng,[1,2,5,6],r,Vector2(0.15,0.4),Vector2(0.15,0.9),Vector2(0.3,1.2),Vector2(0.006,0.009),_green_palette(0.06,0.15),0.3,1.0)
+			var umbels:=[[3,2,1,1,0,0,0,0,0],[2,1,1,0,0,0,0,0,0],[1,1,0,0,0,0,0,0,0]]
+			for k in range(3):
+				var stem:=_stem(out,rng,[3,2,1][k],_golden(k,rng)*0.1,rng.randf_range(0.6,0.95),rng.randf_range(0.05,0.25),0.0028,C_GREEN,C_GREEN_TIP)
+				var frame:=_tip_frame(stem)
+				_flower(out,rng,umbels[k],frame[0],Vector3.UP,9,rng.randf_range(0.03,0.042),0.02,rng.randf_range(1.45,1.55),C_UMBEL,frame[2])
+			for k in range(4):
+				var h:=_golden(k+4,rng)
+				out.append(_strip(LEAF,0,h*0.04,Vector3.UP,h,rng.randf_range(0.12,0.18),rng.randf_range(0.5,0.9),0.5,0.2,0.005,P_LEAF,_jitter(C_FERN_LEAF,rng,0.1),_jitter(C_FERN_LEAF.lightened(0.2),rng,0.1),0.6,0.1,0.5,rng))
+		18: # Ragwort: flat-topped clusters, a hand across, of small golden daisies on stiff stems.
+			_patch(out,rng,[1,2,3,4],r,Vector2(0.15,0.4),Vector2(0.15,0.9),Vector2(0.3,1.2),Vector2(0.006,0.009),_green_palette(0.1,0.18),0.3,1.0)
+			var heads:=[[[3,3,1,1],[2,2,1,0],[2,1,1,0],[1,1,0,0],[1,1,0,0],[1,0,0,0]],[[2,2,1,0],[1,1,0,0],[1,0,0,0],[1,0,0,0],[0,0,0,0],[0,0,0,0]]]
+			for k in range(2):
+				var stem:=_stem(out,rng,[3,2][k],_golden(k,rng)*0.1,rng.randf_range(0.6,0.95),rng.randf_range(0.03,0.2),0.0045,C_DARK,C_GREEN)
+				var frame:=_tip_frame(stem)
+				var turn:=rng.randf()*TAU
+				for h in range(6):
+					var a:=turn+h*2.39996
+					var spread:=Vector3(cos(a),0.0,sin(a))
+					var off:=spread*0.055*sqrt((h+0.5)/6.0)+Vector3(0.0,rng.randf_range(-0.015,0.01),0.0)
+					# The outer heads tip outward, so from the side a corymb shows faces, not edges.
+					var face:=Vector3.UP.lerp(spread,rng.randf_range(0.15,0.4)*sqrt((h+0.5)/6.0)*2.0).normalized()
+					_flower(out,rng,heads[k][h],frame[0]+off,face,4,rng.randf_range(0.017,0.02),0.009,rng.randf_range(1.3,1.45),C_RAGWORT*rng.randf_range(0.92,1.06),frame[2])
+			_basal_leaves(out,rng,2,Vector2(0.07,0.1),0.012,P_LEAF)
+		19: # Autumn hawkbit: single yellow heads on thin, wiry stems, a rosette below.
+			_patch(out,rng,[2,3,8,10],r,Vector2(0.14,0.38),Vector2(0.15,0.9),Vector2(0.3,1.2),Vector2(0.005,0.008),_green_palette(0.08,0.15),0.3,1.0)
+			_basal_leaves(out,rng,3,Vector2(0.05,0.08),0.01,P_LEAF)
+			for k in range(2):
+				var stem:=_stem(out,rng,[3,1][k],_golden(k,rng)*0.12,rng.randf_range(0.25,0.45),rng.randf_range(0.1,0.4),0.0018,C_DARK,C_GREEN)
+				var frame:=_tip_frame(stem)
+				_flower(out,rng,[[3,2,1,1,0,0,0,0,0,0],[1,1,0,0,0,0,0,0,0,0]][k],frame[0],frame[1].lerp(Vector3.UP,0.6).normalized(),10,rng.randf_range(0.014,0.017),0.0035,rng.randf_range(1.3,1.45),C_HAWKBIT,frame[2])
 	return out
 
 ## Leaves at a flower's foot, lying out low from the centre.
