@@ -43,6 +43,16 @@ var pristine_sky:ShaderMaterial
 ## west-north-west at 19:00. East is +x, south is +z.
 const LATITUDE:=50.0
 const DECLINATION:=12.25
+## Photographic day: the sky's fill as a multiple of its own colours, the sine of the
+## sun's elevation over which its light turns gold, extra saturation by day and as the
+## sun sinks. (Variables, so review captures can try others: GRASS_LOOK_LIGHT.)
+var fill:=1.5
+var gold_band:=Vector2(0.2,0.55)
+var day_saturation:=1.12
+var golden_saturation_peak:=1.18
+## How saturated the day sky looks, as a multiple of its designed colours; the light it
+## gives keeps them (pristine_sky.gdshader seen_saturation).
+var sky_saturation:=1.5
 
 func set_look(id: String) -> void:
 	id = Looks.validated(id)
@@ -202,7 +212,7 @@ func _apply_photographic(hour:float,day:float,night:float,dawn:float,dusk:float)
 	# About 5,500 K high, 3,000 K once the sun is a dozen degrees up; only the last few
 	# degrees above the horizon redden.
 	var red:=1.0-smoothstep(0.0,0.12,sin(e))
-	var gold:=1.0-smoothstep(0.2,0.55,sin(e))
+	var gold:=1.0-smoothstep(gold_band.x,gold_band.y,sin(e))
 	var warm:=Color("fff6ea").lerp(Color("ffcf99"),low).lerp(Color("ffc27a"),gold)
 	sun.light_color=warm.lerp(Color("ffc39a"),dawn*0.6).lerp(Color("ff9a62"),red*maxf(dusk,dawn))
 	# A sun disc's true size (0.53 degrees) blurs shadows more than it should at the
@@ -215,6 +225,7 @@ func _apply_photographic(hour:float,day:float,night:float,dawn:float,dusk:float)
 	# warm around the sun at dawn and dusk; a deep navy by night.
 	var zenith:=Color("2a5aa8").lerp(Color("2d60b2"),high).lerp(Color("4a5a92"),dusk*0.5).lerp(Color("1a2c55"),night)
 	var horizon:=Color("9dbad8").lerp(Color("a6c2de"),high).lerp(Color("f0c49a"),(dawn+dusk)*0.7).lerp(Color("3a4e70"),night)
+	pristine_sky.set_shader_parameter("seen_saturation",lerpf(1.0,sky_saturation,day))
 	pristine_sky.set_shader_parameter("zenith",zenith)
 	pristine_sky.set_shader_parameter("horizon",horizon)
 	pristine_sky.set_shader_parameter("glow_color",Color("ffb070").lerp(Color("ff7a4a"),dusk))
@@ -242,7 +253,7 @@ func _apply_photographic(hour:float,day:float,night:float,dawn:float,dusk:float)
 	environment.ambient_light_sky_contribution=lerpf(environment.ambient_light_sky_contribution,1.0,day)
 	# At night the sky is drawn brighter than the light it gives (a navy sky over moonlit
 	# ground), so the moonlit fill stays as the look set it.
-	pristine_sky.set_shader_parameter("light_boost",lerpf(0.3,1.5/sky_energy,day))
+	pristine_sky.set_shader_parameter("light_boost",lerpf(0.3,fill/sky_energy,day))
 	# Water reflects and is lit by the procedural sky's colours at its energy (water_look.gd):
 	# match the fill the land gets.
 	sky_material.sky_energy_multiplier=lerpf(sky_material.sky_energy_multiplier,1.35,day)
@@ -262,7 +273,7 @@ func _apply_photographic(hour:float,day:float,night:float,dawn:float,dusk:float)
 	environment.fog_sky_affect=0.15
 	environment.tonemap_mode=Environment.TONE_MAPPER_AGX
 	environment.tonemap_exposure*=lerpf(1.0,1.25,day)*lerpf(1.0,1.8,dim)
-	golden_saturation=lerpf(1.0,1.18,dim)
+	golden_saturation=lerpf(1.0,golden_saturation_peak,dim)
 
 ## Applied last, on top of whichever look is active, so every look transfers to Forward+.
 ## The photographic look was made on Forward+ by day, so only its night is corrected.
@@ -273,7 +284,7 @@ func _match_renderer(night:float,photographic:bool=false) -> void:
 	var fix:={}
 	# AgX flattens colour; the photographic day restores some. Its contrast comes from the
 	# colour cube's S-curve: this adjustment pivots on mid-grey and would clip the shade.
-	var day_fix:={"ambient":1.0,"exposure":1.0,"saturation":1.12,"contrast":1.0,"sun":1.0,"sky":1.0,"fog_light":1.0}
+	var day_fix:={"ambient":1.0,"exposure":1.0,"saturation":day_saturation,"contrast":1.0,"sun":1.0,"sky":1.0,"fog_light":1.0}
 	for key in FORWARD_DAY: fix[key]=lerpf(float(day_fix[key]) if photographic else float(FORWARD_DAY[key]),float(FORWARD_NIGHT[key]),night)
 	environment.ambient_light_energy*=fix.ambient
 	environment.tonemap_exposure*=fix.exposure

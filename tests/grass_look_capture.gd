@@ -23,6 +23,12 @@ extends SceneTree
 ##                       "sun_shadows":false,"hide":["RiverMist"]} (hide: terrain children)
 ##   GRASS_LOOK_SEASON   "autumn,leaf_fall" for the broadleaves (tree_library.gd set_season)
 ##   GRASS_LOOK_LEAF_TURN radians leaf cards may turn toward the viewer (0: as grown)
+##   GRASS_LOOK_LIGHT    JSON of lighting_controller.gd variables to try, e.g.
+##                       {"fill":1.2,"gold_band":[0.1,0.42]} (arrays become vectors)
+##   GRASS_LOOK_LEAF     JSON of leaf material uniforms to try, e.g. {"translucency":0.5}
+##   GRASS_LOOK_BARK     JSON of bark material uniforms to try
+##   GRASS_LOOK_GROUND   JSON of ground material uniforms to try
+##   GRASS_LOOK_CUBE     a colour cube (assets/looks/lut_<name>.png) for the look's day
 ##   GRASS_LOOK_BUSHES   "gallery": every bush kind's three variants in a row, a row per
 ##                       kind (x 181 to 189; squat at z -30, waist-high at -8, wispy at
 ##                       14, open meadow clear of trees), the planted bushes hidden, for
@@ -295,6 +301,24 @@ func run() -> void:
 	app.shadow_settings=app.ShadowSettings.new()
 	app.shadow_settings.lighting_look=env("GRASS_LOOK_LIGHTING",load("res://scripts/lighting_looks.gd").DEFAULT)
 	app.shadow_settings.apply_to(app.view,30)
+	# Lighting and foliage trials (GRASS_LOOK_LIGHT, GRASS_LOOK_LEAF, GRASS_LOOK_BARK).
+	if not env("GRASS_LOOK_LIGHT","").is_empty():
+		var knobs:Dictionary=JSON.parse_string(env("GRASS_LOOK_LIGHT",""))
+		for key in knobs: app.view.lighting.set(key,_setting(knobs[key]))
+		app.view.lighting.last_hour=-1.0
+	# GRASS_LOOK_CUBE=name: the look's day colour cube from assets/looks/lut_<name>.png.
+	if not env("GRASS_LOOK_CUBE","").is_empty():
+		app.view.lighting.cubes["pristine"]=load("res://assets/looks/lut_%s.png"%env("GRASS_LOOK_CUBE",""))
+		app.view.lighting.last_hour=-1.0
+	# GRASS_LOOK_GROUND: JSON of ground material uniforms to try.
+	if not env("GRASS_LOOK_GROUND","").is_empty():
+		var ground_uniforms:Dictionary=JSON.parse_string(env("GRASS_LOOK_GROUND",""))
+		for key in ground_uniforms: app.view.map_layer.get_node("Terrain").ground_material.set_shader_parameter(key,_setting(ground_uniforms[key]))
+	for pair in [["GRASS_LOOK_LEAF",1],["GRASS_LOOK_BARK",0]]:
+		if env(pair[0],"").is_empty(): continue
+		var uniforms:Dictionary=JSON.parse_string(env(pair[0],""))
+		var material:ShaderMaterial=load("res://scripts/tree_library.gd").materials()[pair[1]]
+		for key in uniforms: material.set_shader_parameter(key,_setting(uniforms[key]))
 	app.view.update_lighting(1)
 	terrain=app.view.map_layer.get_node("Terrain")
 	if not env("GRASS_LOOK_SEASON","").is_empty():

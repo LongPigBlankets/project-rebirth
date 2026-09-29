@@ -109,10 +109,11 @@ DAY = {
     'hearth':    dict(contrast=0.05, lift=0.00, chroma=ramp(0.96, 1.00, 0.04, 0.12), shadow=(-0.006, -0.030), high=(0.010, 0.026)),
     # 6. Second pass, owner feedback: overgrown and hearth combined for the day.
     'reclaimed': dict(contrast=0.05, lift=0.01, chroma=ramp(0.92, 1.00, 0.04, 0.12), shadow=(-0.013, -0.018), high=(0.011, 0.028)),
-    # 7. Pristine (photorealism pass): a photographic curve. Shadows cool toward neutral
-    # blue (not teal), sunlit highlights warm; muted greys stay muted while flowers and
-    # water keep their hue; yellow-greens turn 5 degrees toward green.
-    'pristine':  dict(contrast=0.12, lift=0.00, chroma=ramp(0.97, 1.06, 0.03, 0.12), shadow=(0.003, -0.012), high=(0.004, 0.010), green_turn=5.0),
+    # 7. Pristine (photorealism pass): a photographic curve. Shadows stay olive: pushed
+    # blue, the sky's blue fill on green grass read teal and stones in shade lavender (a
+    # CG tell). Sunlit highlights warm; muted greys stay muted while flowers and water keep
+    # their hue; yellow-greens turn 5 degrees toward green.
+    'pristine':  dict(contrast=0.16, lift=0.00, chroma=ramp(0.97, 1.06, 0.03, 0.12), shadow=(0.0, 0.006), high=(0.004, 0.010), green_turn=5.0),
 }
 NIGHT = {
     # Second pass: darker, bluer moonlight; fires and lit warm surfaces stay warm and saturated.

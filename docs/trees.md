@@ -139,11 +139,17 @@ godot --path . --script res://tools/bake_leaves.gd
   - Near the camera, a dither thins cards out: broadleaf cards between 3 and 1.5 m,
     conifer fronds between 5 and 3 m.
   - Leaves transmit light as albedo squared, scaled up, so a backlit leaf glows
-    yellow-green instead of going white under the tone curve; needles transmit a
-    third as much.
+    yellow-green instead of going white under the tone curve. The shader's
+    `translucency` is 0.45 (it was 1, which lit crowns from inside), and needles
+    transmit a third as much.
   - A waxy sheen shows on upper faces only, and little at a graze, where it would
     frost the crown's top.
-  - Inner leaves are shaded and a little warmer.
+  - Inner leaves are shaded and a little warmer. Their shade dims the sun as well as
+    the sky (`inner_shade` 0.65), since in a real crown they lie in the outer leaves'
+    shadow, finer than the shadow map resolves.
+  - Broadleaf greens are a little deeper and less lime than the atlas
+    (`broadleaf_tint`), so from above a wood is darker than the meadow round it.
+    Conifers keep theirs.
   - Greens vary at three scales, all within the species' own range:
     - each tree, a little yellower or bluer, lighter or darker (broadleaves about
       ±8% in hue and ±11% in brightness; firs and spruces keep a narrower range);

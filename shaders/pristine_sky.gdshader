@@ -24,6 +24,9 @@ uniform float stars = 0.0;
 // is drawn light_boost times brighter, so the fill it gives is set apart from how bright
 // it looks (AgX bleaches a sky drawn as bright as the light it gives).
 uniform float light_boost = 1.0;
+// How saturated the sky looks, apart from the light it gives: the fill keeps the designed
+// colours (a deeper blue fill would turn shade on green grass teal).
+uniform float seen_saturation = 1.0;
 
 float hash(vec2 p) { vec3 a=fract(vec3(p.xyx)*0.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
 float noise(vec2 p) {
@@ -75,5 +78,6 @@ void sky() {
 	// The light the sky gives is less blue than it looks: open shade under a clear sky
 	// otherwise turns cyan.
 	if(AT_CUBEMAP_PASS) color=mix(vec3(dot(color,vec3(0.2126,0.7152,0.0722))),color,0.7);
+	else color=max(mix(vec3(dot(color,vec3(0.2126,0.7152,0.0722))),color,seen_saturation),vec3(0.0));
 	COLOR=color*energy*(AT_CUBEMAP_PASS ? light_boost : 1.0);
 }

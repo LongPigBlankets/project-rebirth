@@ -83,8 +83,10 @@ and flat colour sky of Overgrown). Written in `LightingController._apply_photogr
 
   Shadows run long and cross the valley at morning and evening (`sun_path()`).
 - **Sun colour and intensity.** Energy is 2.3 at height. The colour is about 5,500 K
-  high and 3,000 K once the sun is a dozen degrees up; it reddens only in the last few
-  degrees.
+  high, about 4,800 K at 16:30 (24° up) and 3,000 K once the sun is a dozen degrees up;
+  it reddens only in the last few degrees. That is close to real sunlight at those
+  heights, so golden light comes from about 17:00. (Delaying it made mid-afternoon
+  look cold.)
 - **Sun shadows.** The sun's angular size is 0.3°, a little under the true 0.53°: at
   the shadow map's resolution, the true size blurred leaf flecks away. The high
   soft-shadow filter is used, because the default one stippled leaves in each other's
@@ -92,6 +94,10 @@ and flat colour sky of Overgrown). Written in `LightingController._apply_photogr
 - **Sky (`shaders/pristine_sky.gdshader`).**
   - Blue overhead and still blue low down, pale only in the last few degrees.
   - A warm glow around the sun at dawn and dusk.
+  - By day it is drawn 1.5 times as saturated as its designed colours
+    (`sky_saturation`, the shader's `seen_saturation`), about 0.26–0.36 in HSV: a clear
+    summer sky. The light it gives keeps the designed colours. A bluer fill turned
+    shade on grass teal again.
   - Drifting fair-weather clouds (32%).
   - A navy night with stars.
   - Below the horizon, the sunlit meadow's warm olive, which lights the undersides
@@ -116,8 +122,8 @@ and flat colour sky of Overgrown). Written in `LightingController._apply_photogr
     foam and water do not go dark before the land does.
 - **Grade.**
   - Colour cube `assets/looks/lut_pristine.png` (`tools/make_look_luts.py`): an
-    S-curve (contrast 0.12), shadows toward neutral blue rather than teal, sunlit
-    highlights warm, and yellow-greens turned 5° toward green.
+    S-curve (contrast 0.16), shadows kept olive, sunlit highlights warm, and
+    yellow-greens turned 5° toward green.
   - Saturation ×1.12.
   - The contrast adjustment stays at 1: it pivots on mid-grey and clipped the shade to
     black.
@@ -132,6 +138,51 @@ Measured on the review captures (CIELAB L\*, median and 5th percentile):
 | Opening camera, 90 m | 31 / 12 | 56 / 13 | 28 / 12 | 12 |
 | Woods and river, 60 m | 41 / 10 | 51 / 8 | 21 / 7 | 11 |
 | Cascade, low | 50 / 21 | 62 / 33 | 31 / 19 | 14 |
+
+### Towards realism (2026-09-29)
+
+An early playtester called the look an uncanny valley: too realistic to read as
+stylised, not realistic enough to read as real. Measured against the owner's photo
+references and known photographic values, three colour and lighting tells stood out.
+Each fix was tried alone and measured before it was kept.
+
+- **Teal shade.** Grass in tree shade came out teal: hue 137, against an olive-green of
+  about 80–100 in photographs. Stones in shade looked lavender. The cube pushed shadows
+  blue (OKLab b −0.012), and on green grass under the sky's blue fill that read teal.
+  Shadows now stay olive (b +0.006): hue 100. Neutral shadows gave 111. More bounce
+  light (SSIL 0.8 to 1.3) changed nothing measurable.
+- **Lime crowns.** Seen from above, sunlit crowns were as bright as the sunlit meadow
+  and a saturated lime. From the air a real wood is darker than the fields round it,
+  about half to two thirds as bright. Three leaf shader settings fix this
+  (`tree_leaves.gdshader`); from the opening camera at 10:00 a crown now measures 0.45
+  of the sunlit meadow's brightness, down from 0.67:
+  - Light through the leaves at 0.45 (was 1): the glow lit crowns from inside.
+  - Inner leaves in the outer ones' shade dim the sun too (`inner_shade` 0.65, was 0.3),
+    finer than the shadow map resolves.
+  - Broadleaf greens a little deeper and less lime (`broadleaf_tint` 0.84, 0.8, 0.98).
+    Conifers keep theirs.
+- **Milky sky.** The day sky measured an HSV saturation of 0.18, where a clear summer
+  sky in photographs is 0.25–0.45. See Sky, above.
+- **Contrast.** The S-curve is a little firmer (0.16, was 0.12). The owner's references
+  run much wider from dark to light.
+
+Kept as they were: golden-hour timing and colour (see above), and the fill's strength.
+Fill at 1.05 instead of 1.5 only dulled the day.
+
+Not changed here, and worth doing next:
+- Cloud shadows. The sky has 32% fair-weather cloud, but the ground never falls under
+  it. Drifting cloud shadow is among the strongest cues of a real landscape from above.
+- Water at golden hour turns a saturated royal blue (hue 197) from the strategy camera,
+  where the river bed should still show through (the water shader's balance of
+  reflection and bed light).
+- Part of the uncanny feel is not lighting at all: blocky settlers and vehicles on
+  photographic ground.
+
+Trials run in the capture harness without editing code:
+- `GRASS_LOOK_LIGHT` sets controller variables (`fill`, `gold_band`, `day_saturation`,
+  `golden_saturation_peak`, `sky_saturation`).
+- `GRASS_LOOK_LEAF`, `GRASS_LOOK_BARK` and `GRASS_LOOK_GROUND` set material uniforms.
+- `GRASS_LOOK_CUBE` swaps the day colour cube for `assets/looks/lut_<name>.png`.
 
 **Terrain shading for a low sun.** Tile heights come in half-metre steps, interpolated
 across each 2 m tile, so a hillside is a run of ramps and ledges. Under a grazing sun

@@ -13,11 +13,17 @@ uniform sampler2D leaf_normal : filter_linear_mipmap_anisotropic, repeat_disable
 // Fixed sway time for review captures; negative follows the engine clock.
 uniform float motion_time = -1.0;
 uniform vec3 leaf_tint = vec3(1.0);
+// Broadleaves' greens a little deeper and less lime than the atlas (conifers keep theirs):
+// from above a real wood is darker than the meadow round it, not a brighter yellow-green.
+uniform vec3 broadleaf_tint = vec3(0.84,0.8,0.98);
 // How much light passes through a leaf: a sunlit leaf seen from beneath glows a clear
 // yellow-green. Transmission filters through the leaf twice over (albedo squared, scaled
 // back up), so it stays saturated under the tone curve's highlight shoulder instead of
 // going white. Needles pass far less than broad leaves.
-uniform float translucency = 1.0;
+uniform float translucency = 0.45;
+// How much of the crown's inner shade (card_info.a) dims the sun as well as the sky: the
+// inner leaves of a real crown lie in the outer ones' shadow, finer than the shadow map.
+uniform float inner_shade = 0.65;
 // Near the camera, cards and limbs fade out (a view from inside a crown is a smear);
 // conifer fronds, broad and flat, fade from further out.
 uniform vec2 near_fade = vec2(1.5,3.0);
@@ -141,7 +147,7 @@ void fragment() {
 	NORMAL=normalize(mix(n,normalize(crown_normal),0.6));
 	// A touch warmer than the atlas, the inner leaves warmer still: under a blue sky the
 	// shaded side of a crown otherwise drifts teal against the olive grass.
-	vec3 green=leaf.rgb*card_info.rgb*tree_tint*leaf_tint*vec3(1.06,1.0,0.82)*mix(vec3(1.1,1.0,0.8),vec3(1.0),card_info.a);
+	vec3 green=leaf.rgb*card_info.rgb*tree_tint*leaf_tint*mix(broadleaf_tint,vec3(1.0),needles)*vec3(1.06,1.0,0.82)*mix(vec3(1.1,1.0,0.8),vec3(1.0),card_info.a);
 	vec3 albedo=green;
 	if(autumn>0.0) {
 		// Each leaf turns at its own moment, some trees and clusters earlier than others,
@@ -167,5 +173,5 @@ void fragment() {
 	BACKLIGHT=through*translucency*mix(1.0,0.32,needles)*mix(0.6,1.0,card_info.a);
 	// Inner leaves see less sky; the whole crown a third less than open ground.
 	AO=mix(0.25,0.75,card_info.a);
-	AO_LIGHT_AFFECT=0.3;
+	AO_LIGHT_AFFECT=inner_shade;
 }
