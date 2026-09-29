@@ -40,6 +40,27 @@ func run() -> void:
 				check(stand_width<open_width,"%s %d grows narrower in a stand"%[Library.NAMES[species],variant])
 	print("TREE_LIBRARY built 84 meshes in %d ms; most triangles near %d, far %d"%[Time.get_ticks_msec()-started,most[0],most[1]])
 	check(Library.tree(0,0)==Library.tree(0,0),"Meshes are cached")
+	# Bushes (bush_library.gd), drawn by the tree library: squat mounds wider than tall,
+	# waist-high shrubs, thin wispy fountains; bark and leaves, light meshes, leaves that
+	# sway a little.
+	var Bushes=preload("res://scripts/bush_library.gd")
+	for kind in range(Bushes.COUNT):
+		for variant in range(Bushes.VARIANTS):
+			var bush_plan:Dictionary=Bushes.plan(kind,variant)
+			var label:="%s bush %d"%[Bushes.NAMES[kind],variant]
+			for level in range(2):
+				var mesh:=Bushes.mesh(kind,variant,level)
+				var wood:=triangles(mesh,0)
+				var leaves:=triangles(mesh,1)
+				check(mesh.get_surface_count()==2 and wood>20 and leaves>20,label+" level %d has stems and leaves"%level)
+				check(wood+leaves<=[2500,400][level],label+" level %d within budget (%d triangles)"%[level,wood+leaves])
+			var box:=Bushes.mesh(kind,variant,0).get_aabb()
+			var tall:float=bush_plan.height
+			match kind:
+				Bushes.SQUAT: check(tall<1.0 and box.size.x>tall*1.8,label+" is squat (%.2f m high, %.2f m across)"%[tall,box.size.x])
+				Bushes.WAIST: check(tall>=0.9 and tall<=1.4,label+" stands about waist high (%.2f m)"%tall)
+				Bushes.WISPY: check(bush_plan.cards.size()<60 and float(bush_plan.base_radius)<0.01,label+" is thin and wispy (%d cards)"%bush_plan.cards.size())
+			check(float(bush_plan.sway_height)>tall*2.0,label+" sways a little, its leaves staying on their stems")
 	# Leaf cards carry each corner's place off the card's spine (CUSTOM1), so the leaf shader
 	# can turn the card about its spine toward the viewer: every corner, taken back by it,
 	# lands on the spine's line.

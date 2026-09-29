@@ -179,5 +179,65 @@ func run() -> void:
 	check(grass.all_chunks()[0].node.multimesh==first_buffer,"Structural changes do not rebuild instance buffers")
 	check(rocks.material_override.get_shader_parameter("building_clearings")==terrain.clearing_texture,"Rocks keep deposit clearance mask")
 	check(grass.material_override.get_shader_parameter("building_clearings")==terrain.grass_clearing_texture,"Grass uses its own building-only clearance mask")
+	# Bushes (bush_layer.gd): three kinds in clumps and drifts, clear of the camp, water and
+	# trunks, hidden where a building takes the ground, no grass up through them.
+	var bush_layer=terrain.get_node("Bushes")
+	var Bushes=preload("res://scripts/bush_library.gd")
+	var kinds:=[0,0,0]
+	var trunks:Array[Vector2]=[]
+	for resource in w.resources:
+		if resource.good!="wood": continue
+		var c:=Definitions.tile_center(DataSchema.vector2i_value(resource.cell))
+		trunks.append(Vector2(c.x,c.z))
+	var placed_well:=true
+	var points:Array[Vector2]=[]
+	for bush in bush_layer.bushes:
+		kinds[bush.kind]+=1
+		var o:Vector3=bush.transform.origin
+		var at:=Vector2(o.x,o.z)
+		points.append(at)
+		if at.distance_to(Field.CAMP)<bush_layer.CAMP_CLEAR or float(terrain.wetness(at.x,at.y))>0.3: placed_well=false
+		for t in trunks:
+			if t.distance_to(at)<2.99: placed_well=false
+	check(bush_layer.bushes.size()>300 and bush_layer.bushes.size()<1500,"Bushes grow across the valley (%d)"%bush_layer.bushes.size())
+	check(kinds[Bushes.WISPY]>0 and kinds[Bushes.WISPY]*2<kinds[Bushes.SQUAT] and kinds[Bushes.WISPY]*2<kinds[Bushes.WAIST],"Squat and waist-high bushes, and a few wispy ones (%s)"%str(kinds))
+	check(placed_well,"Bushes keep clear of the camp, the water and the trees' trunks")
+	# Clumped: evenly spread at this density, about a fifth would have a neighbour within
+	# 3.5 m.
+	var close:=0
+	for i in range(points.size()):
+		for j in range(points.size()):
+			if i!=j and points[i].distance_to(points[j])<3.5:
+				close+=1
+				break
+	check(close>points.size()*0.45,"Bushes grow in clumps and drifts, not spread evenly (%d of %d have a neighbour within 3.5 m)"%[close,points.size()])
+	var instanced:=0
+	for batch in bush_layer.batches: instanced+=batch.total_instances
+	check(instanced==bush_layer.bushes.size(),"Every bush is drawn by its kind's batch")
+	# A standing bush in the map: no grass at its core. Clearing its ground hides it.
+	var inside:Dictionary={}
+	for bush in bush_layer.bushes:
+		var o:Vector3=bush.transform.origin
+		if Field.outside_map(o.x,o.z)<-10.0 and o.x>0.0:
+			inside=bush
+			break
+	check(not inside.is_empty() and grass_mask(terrain,Vector2(inside.transform.origin.x,inside.transform.origin.z))>0.5,"No grass grows up through a bush")
+	var cleared:Image=terrain.clearing_image.duplicate()
+	var o:Vector3=inside.transform.origin
+	cleared.set_pixel(floori(o.x/2.0)+50,floori(o.z/2.0)+25,Color.WHITE)
+	var cores:Array[Vector3]=bush_layer.update_clearings(cleared)
+	var standing:=0
+	var slots_fit:=true
+	for bush in bush_layer.bushes:
+		if not bush.hidden: standing+=1
+		if bush.slot>=bush.cell.multimesh.instance_count: slots_fit=false
+	check(slots_fit,"Every bush has its own slot in its cell")
+	check(bush_layer.bushes[inside.index].hidden and standing==cores.size(),"A bush gives way where a building clears its ground")
+	var still:=true
+	for core in cores:
+		if Vector2(core.x,core.y).distance_to(Vector2(o.x,o.z))<0.01: still=false
+	check(still,"A hidden bush clears no grass")
+	terrain.update_clearings(w)
+	check(grass_mask(terrain,Vector2(o.x,o.z))>0.5,"The bush stands again when its ground is free")
 	print("DECORATION_TEST: %d checks, %d failures; grass=%d rocks=%d"%[checks,failures,grass.total_instances,rocks.total_instances])
 	quit(failures)

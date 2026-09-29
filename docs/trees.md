@@ -4,7 +4,8 @@ The valley grows seven species: oak, maple, birch, elm, poplar, spruce and fir. 
 wood resource is one tree. `scripts/tree_library.gd` grows the meshes by rule;
 `scripts/tree_factory.gd` picks a species for each site and places it.
 `world_view.gd` asks the factory for each wood resource; picking and shadow settings go
-through the same factory.
+through the same factory. The library also draws the valley's bushes (see
+[Bushes](#bushes)).
 
 ## Species
 
@@ -226,6 +227,53 @@ To time trees, run `tests/grass_look_capture.gd` with `GRASS_LOOK_TIMING=1` and
 `GRASS_LOOK_SUBJECT=trees`. Configs can switch tree shadows, the far level, the near
 range, dithering and leaf lighting.
 
+## Bushes
+
+About 740 bushes grow over the map and the hills' first 30 m. They are decoration only:
+no bodies, no effect on paths or building. They come in three kinds, each with three
+variants (`scripts/bush_library.gd`):
+
+| Kind | Height (m) | Across (m) | Form | Leaves |
+|---|---|---|---|---|
+| Squat | 0.6–0.95 | 1.5–2.3 | a low, dense mound, 7–10 stems leaning well out | oak's lobed leaves, like hawthorn |
+| Waist-high | 1.0–1.35 | 1.2–1.7 | a rounded shrub, 6–9 stems | elm's oval leaves, like hazel |
+| Wispy | 1.5–2.1 | 1.4–2.0 | a loose fountain of 6–9 thin whips arching over, small leaves sparse along them | birch's small leaves on dark (elm) bark, like willow regrowth |
+
+A bush is grown as a small tree without a trunk. Its stems leave a small root crown, each
+leaning to its own side and arching over, with side shoots into the crown. Leaf clusters
+sit on short twigs from the nearest stem. The tree library draws them with the trees'
+bark and leaf materials, so bushes share the trees' shading, seasons, wind and leaf
+cards that turn toward the viewer.
+- The leaf shader sways cards by the square of their height share, sized for trees (a
+  tenth of a metre at a crown's top), and stems do not sway. A bush measures that share
+  against three times its height (`sway_height`), so its leaves move a centimetre or so
+  and stay on their stems.
+- Near level: 790–1,860 triangles. Far level (from 52 m): 110–220.
+
+**Where they grow** (`scripts/bush_layer.gd`): a candidate spot every 4 m, jittered.
+Each spot may start a clump:
+- in drifts, where a broad, warped noise field peaks;
+- in a ring 3–13 m from the trees, so woods and lone trees gather an understorey at
+  their edge;
+- as the odd one out in the open (a 1.2% chance).
+
+A clump is one to four bushes within 3 m, the first the largest; bushes may touch, never
+stand inside one another. A slow noise field picks squat or waist-high, so neighbours
+tend to match. Wispy ones favour the water's edge and wood edges, and are about a tenth
+of all.
+
+Bushes keep off water, the swamp, slopes over about 29°, the camp (28 m), trunks (3 m) and
+other resources (2.5 m). Where a building, its doors or work spots, or a bridge takes the
+ground, a bush gives way (drawn at zero scale) and returns if the ground is freed
+(`update_clearings`, called with the terrain's own). Grass does not grow up through a
+standing bush: the half of its crown's radius nearest the stems joins the grass
+clearing mask, like a field stone, and tufts at its rim lean over it.
+
+Planting takes about 50 ms at load, a clearing update about 1 ms. Drawn as detail
+batches by kind and variant in 24 m cells, to 320 m. They cost about 1 ms of GPU time
+from the strategy and overview cameras, which see them all, and nothing measurable in
+the close and low views, where they hide grass behind them.
+
 ## Checks
 
 - `tests/tree_library_test.gd` checks that every species, variant, form and level:
@@ -245,4 +293,17 @@ range, dithering and leaf lighting.
   `orbit-7` walk round the maple and birch. `woods-west` and `woods-north` look at the
   real woods. `GRASS_LOOK_LEAF_TURN=0` shows the cards unturned.
 - `tests/tree_library_test.gd` also checks that each leaf corner, taken back by its
-  `CUSTOM1` offsets, lands on its card's spine.
+  `CUSTOM1` offsets, lands on its card's spine. It also checks every bush: stems and
+  leaves at both levels within budget, squat ones wider than tall, waist-high ones
+  0.9–1.4 m, wispy ones thin and sparse, and leaves that sway only a little.
+- `tests/decoration_test.gd` checks the planted bushes:
+  - count and mix (a few wispy);
+  - clear of the camp, water and trunks;
+  - clumped, not spread evenly;
+  - one slot each in their kind's batch;
+  - no grass through them;
+  - giving way to a cleared tile and standing again.
+- `GRASS_LOOK_BUSHES=gallery` plants each kind's three variants in a row on clear
+  meadow (x 181–189; squat at z −30, waist-high at −8, wispy at 14) and hides the
+  planted ones. Views: `bushes-squat`, `bushes-waist`, `bushes-wispy` and
+  `bushes-top`. `GRASS_LOOK_SUBJECT=bushes` times them.

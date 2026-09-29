@@ -381,7 +381,8 @@ static func _card(at:Vector3,reach:Vector3,size:float,species:int,conifer:bool,r
 static func _draw(tree_plan:Dictionary,level:int) -> ArrayMesh:
 	var wood:=SurfaceTool.new()
 	wood.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var bark:=float(tree_plan.species)/8.0
+	# A plan may wear another species' bark (bush_library.gd's wispy whips).
+	var bark:=float(tree_plan.get("bark",tree_plan.species))/8.0
 	for limb in tree_plan.limbs:
 		var order:int=limb[2]
 		if level>0 and order==2: continue
@@ -531,7 +532,7 @@ static func _emit_card(st:SurfaceTool,card:Array,scale:float,tree_plan:Dictionar
 		var offset:Vector2=offsets[index]
 		st.set_custom(1,Color(offset.x,offset.y,0.0,0.0))
 		st.set_uv(cell+Vector2(corner[1])*span)
-		st.set_uv2(Vector2(fposmod(at.x*3.1+at.z*1.7,1.0),maxf(p.y,0.0)/height))
+		st.set_uv2(Vector2(fposmod(at.x*3.1+at.z*1.7,1.0),maxf(p.y,0.0)/float(tree_plan.get("sway_height",height))))
 		st.add_vertex(p)
 
 static func _proxy(tree_plan:Dictionary) -> ArrayMesh:

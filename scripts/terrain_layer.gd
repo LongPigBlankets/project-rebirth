@@ -1357,6 +1357,11 @@ func _details(model) -> void:
 	river_details=preload("res://scripts/river_details.gd").new()
 	river_details.build(self,model)
 	river_plants=preload("res://scripts/river_plants.gd").scatter(self,model)
+	# Bushes, in drifts, clumps and round the woods (bush_layer.gd).
+	var bushes=preload("res://scripts/bush_layer.gd").new()
+	bushes.name="Bushes"
+	add_child(bushes)
+	bushes.plant(self,model)
 	for bridge in model.fixed_bridges: add_child(preload("res://scripts/concrete_bridge.gd").build(self,bridge))
 	# Spray over the rapids and mist on the water, drawn only with High water.
 	var spray=preload("res://scripts/river_spray.gd").new()
@@ -1395,14 +1400,18 @@ func update_clearings(model) -> void:
 		regions.append(Rect2i(building.tile,building.footprint()).grow(1))
 		for tile in building.entry_tiles()+building.work_tiles(): regions.append(Rect2i(tile-Vector2i.ONE,Vector2i(3,3)))
 	_paint_clearings(clearings,regions)
+	# Bushes give way where the ground is cleared (bush_layer.gd); under the rest, no grass.
+	var bushes=get_node_or_null("Bushes")
+	var bush_cores:Array[Vector3]=bushes.update_clearings(clearings) if bushes!=null else ([] as Array[Vector3])
 	if grass_clearing_image==null: grass_clearing_image=Image.create(GRASS_MASK_SIZE.x*GRASS_MASK_TEXELS,GRASS_MASK_SIZE.y*GRASS_MASK_TEXELS,false,Image.FORMAT_R8)
 	grass_clearing_image.fill(Color.BLACK)
 	for area in grass_areas:
 		var a:=Vector2i(((area.position-GRASS_MASK_ORIGIN)*GRASS_MASK_TEXELS).floor())
 		var b:=Vector2i(((area.end-GRASS_MASK_ORIGIN)*GRASS_MASK_TEXELS).ceil())
 		grass_clearing_image.fill_rect(Rect2i(a,b-a),Color.WHITE)
-	# Field stones: no tuft grows out of a stone (tufts beside it lean over it).
-	for stone in stone_footprints:
+	# Field stones and bushes: no tuft grows out of a stone or up through a bush (tufts
+	# beside them lean over them).
+	for stone in stone_footprints+bush_cores:
 		var centre:=(Vector2(stone.x,stone.y)-GRASS_MASK_ORIGIN)*GRASS_MASK_TEXELS
 		var r:=stone.z*0.8*GRASS_MASK_TEXELS
 		for ty in range(floori(centre.y-r),ceili(centre.y+r)+1):

@@ -45,7 +45,7 @@ streams, so no stone moved (the hill outcrops have since been bedded differently
   picks the shape: flat ones become slabs, tall ones blocks, the rest round or
   fractured. Tufts are cleared inside each stone's footprint, so grass meets the
   stone and leans over it rather than growing through it (`terrain_layer.gd`
-  `stone_footprints`).
+  `stone_footprints`; bushes add their cores to the same mask, see `docs/trees.md`).
 - Hill outcrops outside the map: blocks and fractured rock, none of it dark basalt (the
   stone shader's `basalt_share`, 10% elsewhere; a dark slab read as a hole in the
   ridge). Each lies along the hillside (the slope across its own width, with a small

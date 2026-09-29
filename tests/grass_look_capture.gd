@@ -6,7 +6,7 @@ extends SceneTree
 ##   GRASS_LOOK_LIGHTING lighting look id from lighting_looks.gd (default: the game's)
 ##   GRASS_LOOK_HOUR     hour of day (default 10)
 ##   GRASS_LOOK_TIMING   "1" times each view with the grass shown and hidden, alternating
-##   GRASS_LOOK_SUBJECT  what timing shows and hides: "grass" (default) or "trees" (every
+##   GRASS_LOOK_SUBJECT  what timing shows and hides: "grass" (default), "bushes" or "trees" (every
 ##                       resource visual, nearly all of them trees). With trees, a config may
 ##                       set "tree_shade":false (no tree shadows), "tree_far":true (far
 ##                       meshes at every distance), "tree_range" (metres), "tree_fade":true
@@ -23,6 +23,10 @@ extends SceneTree
 ##                       "sun_shadows":false,"hide":["RiverMist"]} (hide: terrain children)
 ##   GRASS_LOOK_SEASON   "autumn,leaf_fall" for the broadleaves (tree_library.gd set_season)
 ##   GRASS_LOOK_LEAF_TURN radians leaf cards may turn toward the viewer (0: as grown)
+##   GRASS_LOOK_BUSHES   "gallery": every bush kind's three variants in a row, a row per
+##                       kind (x 181 to 189; squat at z -30, waist-high at -8, wispy at
+##                       14, open meadow clear of trees), the planted bushes hidden, for
+##                       the bushes-* views
 ##   GRASS_LOOK_TREES    "gallery": a row of every tree species grown in the open (z 74,
 ##                       oak at x 140 to fir at x 224) and a row grown in a stand behind
 ##                       it (z 90), for the trees-* views
@@ -60,6 +64,12 @@ const VIEWS:={
 	"conifers-side":{"target":Vector3(217,0,74),"distance":26.0,"yaw":3.14,"tilt":0.0,"look":6.0},
 	"conifers-far":{"target":Vector3(217,0,82),"distance":60.0,"yaw":3.14,"tilt":0.0,"look":6.0},
 	"conifers-top":{"target":Vector3(220,0,82),"distance":45.0,"yaw":2.6,"tilt":0.9},
+	# The bush gallery (GRASS_LOOK_BUSHES=gallery): each kind's row at eye height, and all
+	# three rows from above.
+	"bushes-squat":{"target":Vector3(185,0,-30),"distance":7.5,"yaw":3.14,"tilt":0.06,"look":0.45},
+	"bushes-waist":{"target":Vector3(185,0,-8),"distance":7.5,"yaw":3.14,"tilt":0.06,"look":0.7},
+	"bushes-wispy":{"target":Vector3(185,0,14),"distance":8.5,"yaw":3.14,"tilt":0.06,"look":1.1},
+	"bushes-top":{"target":Vector3(185,0,-8),"distance":42.0,"yaw":2.9,"tilt":0.95},
 	# A slow orbit round the maple and elm at eye level (does anything swim as it turns?).
 	"orbit-0":{"target":Vector3(161,0,74),"distance":24.0,"yaw":2.84,"tilt":0.0,"look":6.0},
 	"orbit-1":{"target":Vector3(161,0,74),"distance":24.0,"yaw":2.94,"tilt":0.0,"look":6.0},
@@ -253,6 +263,21 @@ func run() -> void:
 		world.elapsed=float(env("GRASS_LOOK_HOUR","10"))*3600.0+floorf(hours/24.0)*86400.0
 		app.simulation.publish()
 		app._sync_snapshot()
+	if env("GRASS_LOOK_BUSHES","")=="gallery":
+		var bush_library:=load("res://scripts/bush_library.gd")
+		var holder:=Node3D.new()
+		holder.name="BushGallery"
+		app.view.map_layer.add_child(holder)
+		for i in range(9):
+			var bush:=MeshInstance3D.new()
+			bush.mesh=bush_library.mesh(i/3,i%3,0)
+			var at:=Vector3(181.0+4.0*(i%3),0.0,-30.0+22.0*(i/3))
+			at.y=app.view.state.walking_surface_height(at)-0.03
+			bush.position=at
+			bush.rotation.y=float(i)*1.3
+			holder.add_child(bush)
+		var planted=app.view.map_layer.get_node("Terrain").get_node_or_null("Bushes")
+		if planted!=null: planted.visible=false
 	if env("GRASS_LOOK_TREES","")=="gallery":
 		var factory:=load("res://scripts/tree_factory.gd")
 		var deposits:Node3D=app.view.map_layer.get_node("Deposits")
@@ -309,7 +334,8 @@ func run() -> void:
 		var stats:Dictionary=grass.stats()
 		var line:="GRASS_LOOK view=%s active_instances=%d triangles=%d levels=%s"%[view_name,stats.active_instances,stats.triangles,str(stats.get("levels",[]))]
 		if timing:
-			var subject:Node3D=grass if env("GRASS_LOOK_SUBJECT","grass")=="grass" else app.view.map_layer.get_node("Deposits")
+			var subject_name:=env("GRASS_LOOK_SUBJECT","grass")
+			var subject:Node3D=grass if subject_name=="grass" else (terrain.get_node("Bushes") if subject_name=="bushes" else app.view.map_layer.get_node("Deposits"))
 			var configs:Array=JSON.parse_string(env("GRASS_LOOK_CONFIGS","[{\"name\":\"base\"}]"))
 			var baseline:={}
 			for config in configs:
