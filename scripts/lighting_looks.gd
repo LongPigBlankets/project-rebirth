@@ -23,8 +23,13 @@ const PRESETS = {
 		"night": {"lut":"moonlight","exposure":0.92,"ambient":0.62,"ambient_color":"3f5f9e","moon":1.4,"moon_color":"9fbcff","fog_density":0.0008,"fog_color":"1c2c4a","background":"101a2e","glow":[1.4,1.35,0.16,0.55],"hearth":2.6,"hearth_range":1.8,"emissive":2.4,"saturation":0.84}},
 }
 
+## The look a new or unknown preference gets. DEFAULT_VERSION counts changes of the
+## default: preferences saved under an older one switch to the new default once.
+const DEFAULT := "pristine"
+const DEFAULT_VERSION := 2
+
 static func validated(id: String) -> String:
-	return id if PRESETS.has(id) else "baseline"
+	return id if PRESETS.has(id) else DEFAULT
 
 static func terrain(view, id: String) -> void:
 	var saturation: float = PRESETS[validated(id)].saturation

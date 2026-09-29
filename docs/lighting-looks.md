@@ -4,9 +4,10 @@ Open **Esc → Settings → Graphics → Lighting Look**, select a preset, and p
 **Apply**. Selecting **Original (baseline)** restores the existing lighting and
 grass/ground saturation. **Back/Esc** discards an unapplied selection.
 
-The default remains Original. Existing `graphics.cfg` files without a look keep
-the original appearance. The choice is stored in `[lighting] look` in the graphics
-preferences, not in settlement saves. Applying while paused updates the look at
+The default is **Pristine** (owner's choice, 2026-09-29). Preferences saved before it
+became the default switch to it once (`[lighting] look_default` below
+`LightingLooks.DEFAULT_VERSION`); a look chosen after that stays. The choice is stored in
+`[lighting] look` in the graphics preferences, not in settlement saves. Applying while paused updates the look at
 the frozen sun position. Existing shadow switches remain independent.
 
 | Preset | Colour curve | Sun multiplier | Daytime fill multiplier | Daytime exposure multiplier | Grass/ground saturation |
