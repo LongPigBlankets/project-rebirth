@@ -66,7 +66,9 @@ A card's colour alpha records how far out it sits, and inner cards are shaded.
 
 `tools/bake_leaves.gd` renders each species' sprays (`scripts/leaf_shapes.gd`) straight
 down into `assets/trees/leaf_atlas_color.png` (colour, coverage in alpha) and
-`leaf_atlas_normal.png`. There are two sprays per species, in 512 px tiles.
+`leaf_atlas_normal.png` (normal x and z in red and green, each leaf's own random number
+in blue, 0 on twigs; coverage in alpha). There are two sprays per species, in 512 px
+tiles.
 
 - **Broadleaf spray**: a stem with 13 side twigs, each with two sub-twigs. They
   carry leaves 5–8 cm long in the game, of the species' outline: oak lobed, maple with
@@ -97,7 +99,12 @@ godot --path . --script res://tools/bake_leaves.gd
   - A waxy sheen shows on upper faces only, and little at a graze, where it would
     frost the crown's top.
   - Inner leaves are shaded and a little warmer.
-  - Each tree gets its own shade of its species' green.
+  - Greens vary at three scales, all within the species' own range:
+    - each tree, a little yellower or bluer, lighter or darker (broadleaves about
+      ±8% in hue and ±11% in brightness; firs and spruces keep a narrower range);
+    - each cluster of cards on a broadleaf branch (`TreeLibrary._cluster_shade`):
+      some younger and yellower, some older and darker, a few a touch bluer;
+    - each leaf, from the atlas.
   - Crowns lean with the gusts, and each card flutters on its own. `motion_time` pins
     the sway for captures.
 - **`shaders/tree_bark.gdshader`**: bark is drawn on each limb's own cylinder. The
@@ -113,6 +120,25 @@ godot --path . --script res://tools/bake_leaves.gd
   - Lichen grows on the broadleaves' older bark and moss at the foot.
   - The trunk's foot swells into five buttresses.
 
+### Seasons
+
+`TreeLibrary.set_season(autumn, leaf_fall)` sets two uniforms on the shared leaf
+material, so every tree, near or far, and its shadow follow at once. Nothing in the
+game calls it yet: it is ready for a calendar.
+
+- `autumn` (0 summer to 1): each broadleaf leaf turns at its own moment (starting
+  between 0.1 and 0.7, all turned by 0.85), some trees and clusters earlier than
+  others, to one of its species' two hues. Oak turns dull gold to russet, maple orange-red to red, birch golden yellow,
+  elm yellow to ochre, poplar yellow to amber. The atlas's light and shade carry over,
+  and past 0.85 the leaves brown.
+- `leaf_fall` (0 to 1): the leaves then drop one by one, in their own order, until
+  only branches and twigs remain. Their shadows thin with them, since the
+  shadow-only child draws with the same material.
+- Firs and spruces keep their needles and colour throughout.
+
+`GRASS_LOOK_SEASON=autumn,leaf_fall` sets it for captures. For example, `0.4,0` is
+early autumn, `0.75,0` its peak, `1,0.5` half fallen and `1,1` bare.
+
 ## Levels of detail and cost
 
 - **Near level**: every twig and card, up to about 11,000 triangles.
@@ -125,6 +151,9 @@ godot --path . --script res://tools/bake_leaves.gd
   With low shadow settings (`tree_proxies`), the crown ellipsoid from
   `TreeLibrary.proxy` casts instead.
 - **Picking** uses the same proxy, the trunk plus the crown as an ellipsoid.
+- The proxy ellipsoid does not know the season: with `tree_proxies` on, a bare tree
+  would still cast a full crown's shadow. Wiring seasons to the calendar should shrink
+  or hide it with `leaf_fall`.
 
 Cost of all trees at 3600×2025 under the Pristine look. Trees were shown and hidden
 alternately within one run; the old trees were timed the same way, back to back with

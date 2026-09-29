@@ -20,6 +20,7 @@ extends SceneTree
 ##   GRASS_LOOK_ENV      JSON of environment switches applied after the look, e.g.
 ##                       {"ssao":false,"ssil":false,"msaa":0,"taa":true,"soft_shadows":4,
 ##                       "sun_shadows":false,"hide":["RiverMist"]} (hide: terrain children)
+##   GRASS_LOOK_SEASON   "autumn,leaf_fall" for the broadleaves (tree_library.gd set_season)
 ##   GRASS_LOOK_TREES    "gallery": a row of every tree species grown in the open (z 74,
 ##                       oak at x 140 to fir at x 224) and a row grown in a stand behind
 ##                       it (z 90), for the trees-* views
@@ -220,6 +221,9 @@ func run() -> void:
 	app.shadow_settings.apply_to(app.view,30)
 	app.view.update_lighting(1)
 	terrain=app.view.map_layer.get_node("Terrain")
+	if not env("GRASS_LOOK_SEASON","").is_empty():
+		var season:=env("GRASS_LOOK_SEASON","").split(",")
+		load("res://scripts/tree_library.gd").set_season(float(season[0]),float(season[1]) if season.size()>1 else 0.0)
 	if not env("GRASS_LOOK_ENV","").is_empty():
 		var switches:Dictionary=JSON.parse_string(env("GRASS_LOOK_ENV",""))
 		var environment:Environment=app.view.environment_settings

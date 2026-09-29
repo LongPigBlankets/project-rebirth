@@ -52,7 +52,10 @@ static func leaf_size(species:int) -> float:
 ## One leaf lying mostly flat: a fan of triangles around its midrib, cupped a little so
 ## its normals vary; colour runs from base to tip and a pale midrib down the middle.
 static var _layer:=0
+## Vertex colour alpha carries the leaf's own random number (0.1-1; twigs 0), which the
+## bake stores so each leaf can turn and fall on its own through the seasons.
 static func leaf(st:SurfaceTool,base:Vector3,dir:Vector3,length:float,species:int,tint:Color,tip:Color,rng:RandomNumberGenerator,width_scale:float=1.0) -> void:
+	var leaf_id:=rng.randf_range(0.1,1.0)
 	# Each leaf lies a hair above the last, so overlapping leaves never fight for depth.
 	_layer+=1
 	base.y+=float(_layer%400)*0.0012
@@ -78,7 +81,9 @@ static func leaf(st:SurfaceTool,base:Vector3,dir:Vector3,length:float,species:in
 			for k in range(3):
 				var p:Vector3=tri[k]
 				var mid:=p.distance_to(base+dir*dir.dot(p-base))<0.002*length
-				st.set_color((ca if k==0 else cb).lightened(0.18 if mid else 0.0).darkened(0.0 if mid else 0.06))
+				var c:=(ca if k==0 else cb).lightened(0.18 if mid else 0.0).darkened(0.0 if mid else 0.06)
+				c.a=leaf_id
+				st.set_color(c)
 				st.set_normal((up+(p-(base+dir*dir.dot(p-base))).normalized()*0.35).normalized())
 				st.add_vertex(p)
 
@@ -87,7 +92,7 @@ static func twig(st:SurfaceTool,a:Vector3,b:Vector3,width:float,color:Color) -> 
 	var dir:=(b-a).normalized()
 	var side:=Vector3.UP.cross(dir).normalized()*width*0.5
 	for p in [a-side,a+side,b+side,a-side,b+side,b-side]:
-		st.set_color(color)
+		st.set_color(Color(color.r,color.g,color.b,0.0))
 		st.set_normal(Vector3.UP)
 		st.add_vertex(p+Vector3(0,-0.002,0))
 

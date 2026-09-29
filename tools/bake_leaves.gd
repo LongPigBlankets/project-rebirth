@@ -2,7 +2,7 @@ extends SceneTree
 ## Bakes the trees' leaf atlas from leaf sprays (scripts/leaf_shapes.gd): each species'
 ## sprays are rendered straight down with a transparent background and written as tiles
 ## of assets/trees/leaf_atlas_color.png (colour, coverage in alpha) and
-## leaf_atlas_normal.png (normal x and z, up, coverage). tree_library.gd's leaf cards
+## leaf_atlas_normal.png (normal x and z, each leaf's own random number, coverage). tree_library.gd's leaf cards
 ## index the atlas by species and variant. Needs a display:
 ##   godot --path . --script res://tools/bake_leaves.gd
 const Leaves=preload("res://scripts/leaf_shapes.gd")
@@ -59,7 +59,7 @@ func run() -> void:
 				for x in range(TILE):
 					var n:=normal.get_pixel(x,y)
 					var a:=colour.get_pixel(x,y).a
-					normal.set_pixel(x,y,Color(n.r,n.g,n.b,a) if a>0.0 else Color(0.5,0.5,1.0,0.0))
+					normal.set_pixel(x,y,Color(n.r,n.g,n.b,a) if a>0.0 else Color(0.5,0.5,0.0,0.0))
 			color_atlas.blit_rect(colour,Rect2i(Vector2i.ZERO,Vector2i(TILE,TILE)),at)
 			normal_atlas.blit_rect(normal,Rect2i(Vector2i.ZERO,Vector2i(TILE,TILE)),at)
 			print("BAKED_LEAVES ",Leaves.NAMES[species]," ",variant)

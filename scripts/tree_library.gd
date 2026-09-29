@@ -57,6 +57,14 @@ static func envelope(shape:String,t:float) -> float:
 		"spire": return pow(1.0-t,1.3)
 	return 1.0
 
+## Season of the broadleaves (conifers keep their needles): autumn 0 (summer green) to 1
+## (every leaf turned: yellow, russet, red for maple), leaf_fall 0 (all leaves on) to 1
+## (bare). Each tree, cluster and leaf turns and falls at its own moment.
+static func set_season(autumn:float,leaf_fall:float) -> void:
+	var leaves:ShaderMaterial=materials()[1]
+	leaves.set_shader_parameter("autumn",clampf(autumn,0.0,1.0))
+	leaves.set_shader_parameter("leaf_fall",clampf(leaf_fall,0.0,1.0))
+
 ## The bark and leaf materials all trees share.
 static func materials() -> Array[ShaderMaterial]:
 	if _bark==null:
@@ -244,9 +252,11 @@ static func plan(species:int,variant:int,form:int) -> Dictionary:
 			var tr:=clampf(0.008+0.006*gap,0.008,0.025)
 			limbs.append([twig,PackedFloat32Array([tr,tr*0.55,tr*0.2]),2])
 		var hang:=(out+Vector3.DOWN*0.8).normalized() if species==BIRCH else out
+		var shade:=_cluster_shade(rng)
+		var cluster:=rng.randf()
 		for c in range(int(p.cards)):
 			var at:=pos+Vector3(rng.randf_range(-0.35,0.35),rng.randf_range(-0.25,0.25),rng.randf_range(-0.35,0.35))
-			cards.append(_card(at,hang,float(p.card)*rng.randf_range(0.8,1.15),species,false,rng))
+			cards.append(_card(at,hang,float(p.card)*rng.randf_range(0.8,1.15),species,false,rng,shade,cluster))
 		made+=1
 	# Forking crowns: each leader's tip ends in leaves.
 	if not excurrent:
@@ -254,9 +264,11 @@ static func plan(species:int,variant:int,form:int) -> Dictionary:
 			var line:PackedVector3Array=leader[0]
 			for s in [0.85,1.0]:
 				var tip:=_along(line,s)
+				var shade:=_cluster_shade(rng)
+				var cluster:=rng.randf()
 				for c in range(int(p.cards)):
 					var at:=tip+Vector3(rng.randf_range(-0.4,0.4),rng.randf_range(-0.2,0.4),rng.randf_range(-0.4,0.4))
-					cards.append(_card(at,(_along_dir(line,s)+Vector3(rng.randf_range(-0.5,0.5),0,rng.randf_range(-0.5,0.5))).normalized(),float(p.card)*rng.randf_range(0.8,1.1),species,false,rng))
+					cards.append(_card(at,(_along_dir(line,s)+Vector3(rng.randf_range(-0.5,0.5),0,rng.randf_range(-0.5,0.5))).normalized(),float(p.card)*rng.randf_range(0.8,1.1),species,false,rng,shade,cluster))
 	# Excurrent crowns end in a leader tip of cards, the leader clothed to its very top.
 	if excurrent:
 		var tip:=_along(trunk,1.0)
@@ -270,7 +282,7 @@ static func plan(species:int,variant:int,form:int) -> Dictionary:
 			# The leading shoot: two small upright cards, crossed, reaching the full height.
 			for c in range(2):
 				var face:=Vector3(cos(c*PI*0.5+0.4),0,sin(c*PI*0.5+0.4))
-				cards.append([tip+Vector3(0,0.2,0),face,Vector3.UP,0.55,species*SPRAYS+c%SPRAYS,Color(1,1,1)])
+				cards.append([tip+Vector3(0,0.2,0),face,Vector3.UP,0.55,species*SPRAYS+c%SPRAYS,Color(1,1,1),rng.randf()])
 	var result:={"species":species,"height":height,"bole":bole,"width":width,"base_radius":base_radius,"centre":centre,"radii":radii,"limbs":limbs,"cards":cards}
 	_plans[key]=result
 	return result
@@ -329,9 +341,18 @@ static func _limb(start:Vector3,dir:Vector3,length:float,bend_dir:Vector3,bend:f
 		points.append(p)
 	return points
 
+## A broadleaf cluster's own shade, within a narrow range around the species' green:
+## some younger and yellower, some older and darker, a few a touch bluer.
+static func _cluster_shade(rng:RandomNumberGenerator) -> Color:
+	var young:=Color(1.07,1.05,0.86)
+	var old:=Color(0.9,0.95,1.02)
+	return young.lerp(old,rng.randf())*rng.randf_range(0.9,1.08)
+
 ## A leaf card's layout: stem at `at`, reaching roughly along `reach`, its face turned
-## mostly up and out (conifer shoots lie flatter, like shelves).
-static func _card(at:Vector3,reach:Vector3,size:float,species:int,conifer:bool,rng:RandomNumberGenerator) -> Array:
+## mostly up and out (conifer shoots lie flatter, like shelves). Broadleaf cards take
+## their cluster's shade (with a little of their own) and its random number, which the
+## leaf shader uses to time the cluster's turning in autumn; conifer cards vary alone.
+static func _card(at:Vector3,reach:Vector3,size:float,species:int,conifer:bool,rng:RandomNumberGenerator,shade:=Color(1,1,1),cluster:=-1.0) -> Array:
 	var out:=Vector3(reach.x,0,reach.z).normalized() if Vector2(reach.x,reach.z).length()>0.05 else Vector3(1,0,0)
 	var jitter:=Vector3(rng.randf_range(-0.5,0.5),0,rng.randf_range(-0.5,0.5))
 	var up:=rng.randf_range(0.25,1.2) if conifer else rng.randf_range(0.25,1.0)
@@ -342,7 +363,8 @@ static func _card(at:Vector3,reach:Vector3,size:float,species:int,conifer:bool,r
 	if toward.length()<0.05: toward=_frame(facing)[0]
 	var tile:=species*SPRAYS+rng.randi()%SPRAYS
 	var tint:=Color(rng.randf_range(0.88,1.1),rng.randf_range(0.9,1.08),rng.randf_range(0.85,1.08))
-	return [at,facing,toward.normalized(),size,tile,tint]
+	if not conifer: tint=shade*Color(rng.randf_range(0.96,1.04),rng.randf_range(0.97,1.03),rng.randf_range(0.95,1.04))
+	return [at,facing,toward.normalized(),size,tile,tint,cluster if cluster>=0.0 else rng.randf()]
 
 static func _draw(tree_plan:Dictionary,level:int) -> ArrayMesh:
 	var wood:=SurfaceTool.new()
@@ -367,7 +389,7 @@ static func _draw(tree_plan:Dictionary,level:int) -> ArrayMesh:
 	var mesh:=wood.commit()
 	var leaves:=SurfaceTool.new()
 	leaves.begin(Mesh.PRIMITIVE_TRIANGLES)
-	leaves.set_custom_format(0,SurfaceTool.CUSTOM_RGB_FLOAT)
+	leaves.set_custom_format(0,SurfaceTool.CUSTOM_RGBA_FLOAT)
 	var cards:Array=tree_plan.cards
 	for i in range(cards.size()):
 		if level>0 and i%2!=0: continue
@@ -418,8 +440,9 @@ static func _tube(st:SurfaceTool,points:PackedVector3Array,radii:PackedFloat32Ar
 				st.add_vertex(v[0])
 
 ## A leaf card: the spray's stem at the card's bottom edge sits at the twig. Its vertex
-## normals lean out from the crown's centre, and CUSTOM0 carries the card's own face so
-## the leaf shader can tilt each leaf by the atlas normal.
+## normals lean out from the crown's centre, and CUSTOM0 carries the card's own face (so
+## the leaf shader can tilt each leaf by the atlas normal) and, in w, the species plus the
+## cluster's random number.
 static func _emit_card(st:SurfaceTool,card:Array,scale:float,tree_plan:Dictionary) -> void:
 	var at:Vector3=card[0]
 	var facing:Vector3=card[1]
@@ -451,7 +474,8 @@ static func _emit_card(st:SurfaceTool,card:Array,scale:float,tree_plan:Dictionar
 		st.set_color(Color(tint.r,tint.g,tint.b,outer))
 		st.set_normal((facing*0.25+crown*0.75).normalized())
 		st.set_tangent(Plane(right,-1.0))
-		st.set_custom(0,Color(facing.x,facing.y,facing.z))
+		# The card's face, and its species plus its cluster's random number (for autumn).
+		st.set_custom(0,Color(facing.x,facing.y,facing.z,float(tree_plan.species)+clampf(float(card[6]),0.0,0.98)))
 		st.set_uv(cell+Vector2(corner[1])*span)
 		st.set_uv2(Vector2(fposmod(at.x*3.1+at.z*1.7,1.0),maxf(p.y,0.0)/height))
 		st.add_vertex(p)
