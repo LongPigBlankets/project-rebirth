@@ -35,9 +35,10 @@ const BANK_REACH:=0.5
 static var BANK_WEIGHTS:=PackedFloat32Array([1.0,0.0,3.0,1.5,0.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0])
 
 ## The share of tufts kept at a point of a thinning band (0 at its start, 1 at its end),
-## and whether a tuft of a rank is among them (meadow.gdshader draws the same).
-static func kept_share(u:float) -> float:
-	return pow(1.0-clampf(u,0.0,1.0),3.0)
+## and whether a tuft of a rank is among them (meadow.gdshader draws the same). The share
+## falls as (1 - u) to a power: cubic, unless the band thins more gently (up the hills).
+static func kept_share(u:float,power:=3.0) -> float:
+	return pow(1.0-clampf(u,0.0,1.0),power)
 
 static func keeps(rank:float,u:float) -> bool:
 	return rank<kept_share(u)

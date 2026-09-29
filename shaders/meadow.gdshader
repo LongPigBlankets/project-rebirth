@@ -37,6 +37,11 @@ uniform vec2 apron = vec2(55.0,90.0);
 // For a low camera the vanish band reaches this much further up the hills past the edge
 // (grass_batch.gd APRON_REACH): a slope facing the camera needs its tufts further out.
 uniform float apron_reach = 1.0;
+// ... and thins out more gently there: the share kept falls as (1 - u) to this power
+// rather than cubically (grass_batch.gd HILL_THINNING).
+uniform float hill_thinning = 3.0;
+// Far tufts on a hillside facing the camera: extra width and height (grass_batch.gd).
+uniform vec2 hill_fill = vec2(0.8,-0.2);
 // Width factors survivors take on as levels 1, 2 and 3 drop strips (grass_batch.gd).
 uniform vec3 widen = vec3(1.4,1.8,2.0);
 // Albedo (shade, flooding and the look's saturation already applied).
@@ -56,13 +61,14 @@ void vertex() {
 	wide*=mix(1.0,1.35,smoothstep(vanish_band.x,vanish_band.y,dist));
 	// Far tufts are a few spikes, enough where the ground is seen at a graze (many stand
 	// in each line of sight) but not on a hillside facing the camera, where the baked
-	// ground would show between them: there they grow broader and a little taller. The
-	// slope comes from the tuft's own base (grass_field.gd shears it onto the ground).
+	// ground would show between them: there many more are kept (hill_thinning), broader
+	// and a little shorter, so they read as turf. The slope comes from the tuft's own base
+	// (grass_field.gd shears it onto the ground).
 	vec3 ground_up=normalize(cross(MODEL_MATRIX[2].xyz,MODEL_MATRIX[0].xyz));
 	float facing=dot(ground_up,normalize(lod_camera_position-origin));
 	float hillside=smoothstep(0.12,0.35,length(ground_up.xz))*smoothstep(0.06,0.3,facing)*smoothstep(35.0,60.0,dist);
-	wide*=1.0+1.6*hillside;
-	float lift=1.0+0.25*hillside;
+	wide*=1.0+hill_fill.x*hillside;
+	float lift=1.0+hill_fill.y*hillside;
 	vec3 local=g.position+g.side*g.half_width*g.across*(wide-1.0);
 	// Stems are round: a flat strip seen edge-on would vanish and leave its flower
 	// floating, so a stem turns its width to the main camera (lod_camera_position, so
@@ -81,8 +87,9 @@ void vertex() {
 	// (first in a cell's buffer) reach furthest, so no line shows where the tufts end.
 	float rank=INSTANCE_CUSTOM.b;
 	float thin_rank=1.0-pow(rank,1.0/3.0);
-	float far_end=vanish_band.y*mix(1.0,apron_reach,smoothstep(0.0,20.0,outside));
-	float reach_far=mix(vanish_band.x,far_end,thin_rank);
+	float uphill=smoothstep(0.0,20.0,outside);
+	float far_end=vanish_band.y*mix(1.0,apron_reach,uphill);
+	float reach_far=mix(vanish_band.x,far_end,1.0-pow(rank,1.0/mix(3.0,hill_thinning,uphill)));
 	float tuft=1.0-smoothstep(reach_far-4.0,reach_far,dist);
 	// Past the map's edge the tufts thin out the same way over the apron.
 	float reach_out=mix(apron.x,apron.y,thin_rank);

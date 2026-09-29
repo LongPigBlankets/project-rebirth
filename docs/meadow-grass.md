@@ -125,11 +125,14 @@ up a hillside sees the meadow grow sparser into the baked ground rather than sto
 - **Up the hills.** Far tufts are four spikes each. That is enough where the ground is
   seen at a graze, since dozens stand in each line of sight. It is not enough on a
   hillside facing the camera, where only two or three do and the baked ground shows
-  between them. Two things carry the tufts up the hills:
-  - For a camera low over the ground (under 15 m, easing off by 40 m) the band reaches
-    1.6× as far past the map's edge (`APRON_REACH`: to 176 m).
-  - Past 35–60 m, tufts on a slope that faces the camera grow up to 2.6× broader and
-    1.25× taller. They know their slope from their sheared base.
+  between them. For a camera low over the ground (under 15 m, easing off by 40 m),
+  three things carry the tufts up the hills:
+  - The band reaches 1.6× as far past the map's edge (`APRON_REACH`: to 176 m).
+  - Far fewer thin out there. The share kept falls as (1 − u)^0.6 rather than cubically
+    (`HILL_THINNING`), so at 120 m about 60% of the tufts remain rather than 8%.
+  - Past 35–60 m, tufts on a slope that faces the camera grow 1.8× broader and 0.8×
+    as tall (`HILL_FILL`), so the many read as turf rather than stubble. They know
+    their slope from their sheared base.
 
   From high above, the hills are seen from above and the baked ground serves.
 - The ground's far flowers come in as the tufts go, by the same curve (`tuft_vanish`).
@@ -315,8 +318,8 @@ timed back to back the same way (fastest and median samples):
 |---|---:|
 | Opening strategy view (90 m) | +0.4 ms, +0.3 ms |
 | Mid (35 m) | +0.5 ms, +0.9 ms |
-| Low, south and east (`low-south`, `low-east`) | +0.4–0.8 ms |
-| Western cascade, low | +0.3–1.1 ms |
+| Low, south and east (`low-south`, `low-east`) | +0.4–0.8 ms, then +0.3–1.4 ms for the denser hills |
+| Western cascade, low | +0.3–1.1 ms, then +0.2–0.4 ms for the denser hills |
 
 The strategy camera now draws about 8,000 far tufts at the coarsest level (1.3% of the
 meadow). The stretch up the hills alone is within noise.

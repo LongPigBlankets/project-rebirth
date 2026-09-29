@@ -25,6 +25,13 @@ const VANISH_BAND:=Vector2(44.0,110.0)
 ## meadow seen at a graze hides it, so it needs its tufts further out to read as grass.
 ## A camera high above sees the hills from above, where the baked ground serves.
 const APRON_REACH:=1.6
+## And up there far fewer thin out: the share kept falls as (1 - u)^HILL_THINNING across
+## the band rather than cubically (at 120 m about 60% of tufts rather than 8%), so a
+## hillside reads as sward, not a sprinkle.
+const HILL_THINNING:=0.6
+## Far tufts on a hillside facing the camera change width and height by these (x, y):
+## 1.8 times as wide and 0.8 times as tall, so the many read as turf, not stubble.
+const HILL_FILL:=Vector2(0.8,-0.2)
 ## As each level's dropped strips shrink away, the strips that stay widen by these factors
 ## (levels 1, 2, 3), so a tuft keeps most of its cover with fewer strips.
 const WIDEN:=Vector3(1.4,1.8,2.0)
@@ -40,6 +47,10 @@ var shadow_lod:=0
 var lod_bands:Array=LOD_BANDS.duplicate()
 var vanish_band:=VANISH_BAND
 var apron_reach:=APRON_REACH
+var hill_thinning:=HILL_THINNING
+var hill_fill:=HILL_FILL
+## This frame's thinning power over the hills (3, the meadow's, for a high camera).
+var thinning_now:=3.0
 ## This frame's stretch of the band over the hills (1 for a high camera).
 var reach_now:=1.0
 var widen:=WIDEN
@@ -86,6 +97,8 @@ func _sync_material() -> void:
 	material_override.set_shader_parameter("widen",widen)
 	material_override.set_shader_parameter("apron",Vector2(field.APRON-field.APRON_FADE,field.APRON) if field!=null else Vector2(55.0,90.0))
 	material_override.set_shader_parameter("apron_reach",reach_now)
+	material_override.set_shader_parameter("hill_thinning",thinning_now)
+	material_override.set_shader_parameter("hill_fill",hill_fill)
 	# The ground's far flowers take over where the tufts sink.
 	if field!=null and field.terrain!=null and field.terrain.get("ground_material")!=null:
 		field.terrain.ground_material.set_shader_parameter("tuft_vanish",vanish_band)
@@ -225,10 +238,14 @@ func update_visibility(camera:Camera3D) -> void:
 	var release_range:=maxf(RELEASE_RANGE,open_range+35.0)
 	# The band stretches over the hills only for a camera low over the ground.
 	var height:float=camera_position.y-(float(field.terrain.surface_height(camera_position.x,camera_position.z)) if field!=null and field.terrain!=null else 0.0)
-	var reach:=lerpf(apron_reach,1.0,smoothstep(15.0,40.0,height))
-	if not is_equal_approx(reach,reach_now):
+	var low:=1.0-smoothstep(15.0,40.0,height)
+	var reach:=lerpf(1.0,apron_reach,low)
+	var thinning:=lerpf(3.0,hill_thinning,low)
+	if not is_equal_approx(reach,reach_now) or not is_equal_approx(thinning,thinning_now):
 		reach_now=reach
+		thinning_now=thinning
 		material_override.set_shader_parameter("apron_reach",reach_now)
+		material_override.set_shader_parameter("hill_thinning",thinning_now)
 	_builds_left=BUILDS_PER_FRAME
 	building=false
 	# Nearest blocks first, so cells still to be built appear from the camera outward.
@@ -256,7 +273,7 @@ func update_visibility(camera:Camera3D) -> void:
 				chunk.lod=lod
 				chunk.node.cast_shadow=_shadow_for(chunk)
 			# Only the tufts still kept at the cell's nearest point are submitted.
-			var share:float=field.kept_share((near-vanish_band.x)/(far-vanish_band.x))
+			var share:float=field.kept_share((near-vanish_band.x)/(far-vanish_band.x),lerpf(3.0,thinning_now,float(chunk.get("uphill",0.0))))
 			var drawn:int=chunk.count if share>=1.0 else mini(chunk.count,ceili(chunk.count*share)+4)
 			if drawn!=chunk.get("drawn",chunk.count):
 				chunk.node.multimesh.visible_instance_count=drawn
