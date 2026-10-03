@@ -5,6 +5,8 @@ extends SceneTree
 ##   GRASS_LOOK_VIEWS    comma-separated view names (default: all)
 ##   GRASS_LOOK_LIGHTING lighting look id from lighting_looks.gd (default: the game's)
 ##   GRASS_LOOK_HOUR     hour of day (default 10)
+##   GRASS_LOOK_DAY      day of the game, from 0 (the weather follows it: lighting_controller.gd
+##                       weather; 0 and 1 are sunny, 2 has scattered cloud, 3 is cloudy)
 ##   GRASS_LOOK_TIMING   "1" times each view with the grass shown and hidden, alternating
 ##   GRASS_LOOK_SUBJECT  what timing shows and hides: "grass" (default), "bushes" or "trees" (every
 ##                       resource visual, nearly all of them trees). With trees, a config may
@@ -29,7 +31,8 @@ extends SceneTree
 ##   GRASS_LOOK_SEASON   "autumn,leaf_fall" for the broadleaves (tree_library.gd set_season)
 ##   GRASS_LOOK_LEAF_TURN radians leaf cards may turn toward the viewer (0: as grown)
 ##   GRASS_LOOK_LIGHT    JSON of lighting_controller.gd variables to try, e.g.
-##                       {"fill":1.2,"gold_band":[0.1,0.42]} (arrays become vectors)
+##                       {"fill":1.2,"gold_band":[0.1,0.42]} (arrays of two or three become
+##                       vectors); {"weather":[0.7]} gives every day the same cloud cover
 ##   GRASS_LOOK_LEAF     JSON of leaf material uniforms to try, e.g. {"translucency":0.5}
 ##   GRASS_LOOK_BARK     JSON of bark material uniforms to try
 ##   GRASS_LOOK_GROUND   JSON of ground material uniforms to try
@@ -269,7 +272,8 @@ func run() -> void:
 	app.speed=0
 	app.ui.hide()
 	var world=app.simulation._world
-	world.elapsed=float(env("GRASS_LOOK_HOUR","10"))*3600.0
+	var start_day:=float(env("GRASS_LOOK_DAY","0"))*86400.0
+	world.elapsed=start_day+float(env("GRASS_LOOK_HOUR","10"))*3600.0
 	for entry in env("GRASS_LOOK_PLACE","").split(";",false):
 		var parts:=entry.split("@")
 		var at:=parts[1].split(",")
@@ -284,7 +288,7 @@ func run() -> void:
 	if hours>0.0:
 		var end:float=world.elapsed+hours*3600.0
 		while world.elapsed<end: world.advance(600.0)
-		world.elapsed=float(env("GRASS_LOOK_HOUR","10"))*3600.0+floorf(hours/24.0)*86400.0
+		world.elapsed=start_day+float(env("GRASS_LOOK_HOUR","10"))*3600.0+floorf(hours/24.0)*86400.0
 		app.simulation.publish()
 		app._sync_snapshot()
 	if env("GRASS_LOOK_BUSHES","")=="gallery":

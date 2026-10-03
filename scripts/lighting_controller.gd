@@ -55,14 +55,23 @@ var golden_saturation_peak:=1.18
 var sky_saturation:=1.5
 ## And how far its hue turns toward blue, as seen (radians).
 var sky_hue:=0.09
-## Fair-weather clouds (clouds.gdshaderinc; the Pristine look): the share of the sky they
-## cover, how much of the sun a cloud holds back from the ground under it, the layer's
+## The weather (the Pristine look's clouds): the share of the sky the clouds cover on each
+## day of a repeating cycle, the game's day 1 first. The owner's cycle: two sunny days, a
+## day of scattered cloud, then a cloudy day. Give one value for the same weather every
+## day. Each day's weather turns into the next's over the night (WEATHER_TURN, hours from
+## the day's start), while the sky is dark and the clouds cast no shadows.
+var weather:Array=[0.0,0.0,0.3,0.7]
+const WEATHER_TURN:=Vector2(22.0,26.0)
+## Fair-weather clouds (clouds.gdshaderinc): the share of the sky they cover now (from the
+## weather), how much of the sun a cloud holds back from the ground under it, the layer's
 ## altitude, metres per repeat of its noise (clouds are about a tenth of it across), and
 ## how far the wind carries them in a game hour. At 1x a game hour plays in six seconds,
 ## so real winds aloft would race the shadows across the valley: these drift a cloud's
 ## shadow across it in about half a minute. They drift with the grass's prevailing wind.
-var cloud_cover:=0.26
+var cloud_cover:=0.0
 var cloud_shadow:=0.75
+## On a cloudy day the clouds are thicker: greyer, and holding back this much of the sun.
+var cloud_shadow_thick:=0.85
 var cloud_altitude:=1100.0
 var cloud_scale:=6000.0
 var cloud_drift:=50.0
@@ -71,7 +80,10 @@ const CLOUD_WIND:=Vector2(0.88,0.47)
 var game_hours:=12.0
 var cloud_noise:ImageTexture
 var cloud_histogram:=PackedInt32Array()
-## The threshold last worked out, and the cover it was for (cloud_threshold()).
+## How many samples of the noise reach each density or more, densest first (index i holds
+## density 255 - i), for cloud_threshold().
+var cloud_reach:=PackedInt32Array()
+## The threshold last worked out, and the cover it was for.
 var _threshold:=1.0
 var _threshold_cover:=-1.0
 ## The sky's radiance in reflections at a graze (linear), for the grass's sheen.
@@ -82,8 +94,14 @@ var cloud_offset:=Vector2.ZERO
 var cloud_layer:=Vector4.ZERO
 var sky_sheen:=Vector3.ZERO
 var cloud_fill:=0.2
-## The lighting sky's mean luminance over the upper half (linear), for cloud_fill.
+## The lighting sky's mean luminance over the upper half under a clear sky (linear), for
+## cloud_fill.
 var sky_fill:=0.0
+## The light as last worked out, for the clouds (_publish_clouds()): whether the look has
+## them, the day's weight, and the sun's luminance on a face turned to it.
+var _clouds_look:=false
+var _clouds_day:=0.0
+var _sun_luminance:=0.0
 
 func set_look(id: String) -> void:
 	id = Looks.validated(id)
@@ -144,10 +162,15 @@ static func bump(hour:float,start:float,peak:float,end:float) -> float:
 	return smoothstep(start,peak,hour)*(1.0-smoothstep(peak,end,hour))
 
 func update(hour:float,speed:float) -> float:
-	# The wind moves the clouds with game time, also at speeds that hold the light steady.
+	# The wind moves the clouds and the weather changes with game time, also at speeds that
+	# hold the light steady.
 	var drift:=-CLOUD_WIND.normalized()*cloud_drift*game_hours
 	cloud_offset=Vector2(fposmod(drift.x,cloud_scale),fposmod(drift.y,cloud_scale))
 	RenderingServer.global_shader_parameter_set("cloud_offset",cloud_offset)
+	var cover:=weather_cover(game_hours)
+	if cover!=cloud_cover:
+		cloud_cover=cover
+		_publish_clouds()
 	if speed==0: return daylight
 	if speed not in Definitions.DAY_NIGHT_SPEEDS: hour=12.0 # fast-forward holds steady noon light
 	if hour==last_hour: return daylight
@@ -252,6 +275,11 @@ func _make_cloud_noise() -> void:
 		data[i*2]=rd[i]
 		data[i*2+1]=gd[i]
 		if i%3==0: cloud_histogram[clampi(int(float(rd[i])*(0.7+0.6*float(gd[i])/255.0)),0,255)]+=1
+	cloud_reach.resize(256)
+	var reached:=0
+	for v in range(255,-1,-1):
+		reached+=cloud_histogram[v]
+		cloud_reach[255-v]=reached
 	var image:=Image.create_from_data(512,512,false,Image.FORMAT_RG8,data)
 	image.generate_mipmaps()
 	cloud_noise=ImageTexture.create_from_image(image)
@@ -259,14 +287,23 @@ func _make_cloud_noise() -> void:
 
 ## The cloud density above which the sky is cloud, for a share of it covered.
 func cloud_threshold(cover:float) -> float:
-	var total:=0
-	for n in cloud_histogram: total+=n
-	if total==0 or cover<=0.0: return 1.0
-	var above:=0
-	for v in range(255,-1,-1):
-		above+=cloud_histogram[v]
-		if above>=cover*total: return float(v)/255.0
-	return 0.0
+	if cloud_reach.is_empty() or cover<=0.0: return 1.0
+	# The densest density whose samples, with all denser ones, make up the share.
+	var i:=cloud_reach.bsearch(ceili(cover*cloud_reach[255]),true)
+	return float(255-mini(i,255))/255.0
+
+## The share of the sky the clouds cover at a game time (hours since the start): the day's
+## weather, turning into the next day's over the night.
+func weather_cover(hours:float) -> float:
+	if weather.is_empty(): return 0.0
+	var day:=floori(hours/24.0)
+	var into:=hours-float(day)*24.0
+	var today:=float(weather[posmod(day,weather.size())])
+	if into>=WEATHER_TURN.x:
+		return lerpf(today,float(weather[posmod(day+1,weather.size())]),smoothstep(WEATHER_TURN.x,WEATHER_TURN.y,into))
+	if into<WEATHER_TURN.y-24.0:
+		return lerpf(float(weather[posmod(day-1,weather.size())]),today,smoothstep(WEATHER_TURN.x-24.0,WEATHER_TURN.y-24.0,into))
+	return today
 
 ## What the land's shaders read from the sky (shader globals): the cloud layer and the
 ## sun it shades, and the sky's reflection for the grass's sheen as a share of the sun's
@@ -275,12 +312,6 @@ func cloud_threshold(cover:float) -> float:
 func _publish_sky(photographic:bool,day:float) -> void:
 	var toward:=sun.basis.z.normalized()
 	RenderingServer.global_shader_parameter_set("cloud_sun",toward)
-	var clouds:=photographic and cloud_cover>0.0
-	if cloud_cover!=_threshold_cover:
-		_threshold_cover=cloud_cover
-		_threshold=cloud_threshold(cloud_cover)
-	cloud_layer=Vector4(cloud_altitude,cloud_scale,_threshold if clouds else 1.0,cloud_shadow*day if clouds else 0.0)
-	RenderingServer.global_shader_parameter_set("cloud_layer",cloud_layer)
 	var sky:=reflected_sky
 	if not photographic:
 		var h:=sky_material.sky_horizon_color.srgb_to_linear()*sky_material.sky_energy_multiplier
@@ -289,11 +320,27 @@ func _publish_sky(photographic:bool,day:float) -> void:
 	sky_sheen=Vector3.ZERO
 	if sun.light_energy>0.001: sky_sheen=Vector3(sky.x/maxf(s.r,1e-3),sky.y/maxf(s.g,1e-3),sky.z/maxf(s.b,1e-3))*day
 	RenderingServer.global_shader_parameter_set("sky_sheen",sky_sheen)
-	# The sky's fill on a face as a share of the sun's light on a face turned to it, for the
-	# cloud shadows of standard materials (cloud_shade.gdshader). Only the Pristine look has
-	# clouds; its sky's lighting pass is the fill.
-	var sun_luminance:=(s.r*0.2126+s.g*0.7152+s.b*0.0722)/PI
-	if photographic and sun_luminance>1e-3: cloud_fill=sky_fill/sun_luminance
+	_clouds_look=photographic
+	_clouds_day=day
+	_sun_luminance=(s.r*0.2126+s.g*0.7152+s.b*0.0722)/PI
+	_publish_clouds()
+
+## The cloud layer for the shaders (clouds.gdshaderinc), at the cover the weather gives, and
+## the sky's fill for the cloud shadows of standard materials (cloud_shade.gdshader).
+func _publish_clouds() -> void:
+	var clouds:=_clouds_look and cloud_cover>0.0
+	if cloud_cover!=_threshold_cover:
+		_threshold_cover=cloud_cover
+		_threshold=cloud_threshold(cloud_cover)
+	# Scattered fair-weather cloud below a third of the sky, a cloudy day's thick cloud
+	# from three quarters.
+	var overcast:=smoothstep(0.3,0.75,cloud_cover)
+	if pristine_sky!=null: pristine_sky.set_shader_parameter("overcast",overcast)
+	cloud_layer=Vector4(cloud_altitude,cloud_scale,_threshold if clouds else 1.0,lerpf(cloud_shadow,cloud_shadow_thick,overcast)*_clouds_day if clouds else 0.0)
+	RenderingServer.global_shader_parameter_set("cloud_layer",cloud_layer)
+	# The fill on a face as a share of the sun's light on a face turned to it: the lighting
+	# sky, its clouds about twice as bright as the clear sky they hide.
+	if _clouds_look and _sun_luminance>1e-3: cloud_fill=sky_fill*(1.0+cloud_cover)/_sun_luminance
 	RenderingServer.global_shader_parameter_set("cloud_fill",cloud_fill)
 
 ## Solar elevation and azimuth (radians; azimuth from south, positive west) at an hour.

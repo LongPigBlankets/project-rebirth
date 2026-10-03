@@ -1,8 +1,8 @@
 extends SceneTree
 ## The sky's shading of the ground: the canopy map (tree crowns hide part of the sky over
-## the ground under them, canopy_map.gd), the cloud layer (its share of cover, and its
-## shadows by day only, lighting_controller.gd) and the pass that takes those shadows to
-## standard materials (cloud_shade.gd).
+## the ground under them, canopy_map.gd), the cloud layer (its share of cover, the weather's
+## four-day cycle, and its shadows by day only, lighting_controller.gd) and the pass that
+## takes those shadows to standard materials (cloud_shade.gd).
 const CanopyMap=preload("res://scripts/canopy_map.gd")
 const Trees=preload("res://scripts/tree_library.gd")
 const TreeFactory=preload("res://scripts/tree_factory.gd")
@@ -92,7 +92,7 @@ func cloud_checks() -> void:
 	var image:=lighting.cloud_noise.get_image()
 	image.clear_mipmaps()
 	var data:=image.get_data()
-	for cover in [0.1,0.26,0.5]:
+	for cover in [0.1,0.3,0.5,0.7]:
 		var threshold:=lighting.cloud_threshold(cover)
 		var above:=0
 		for i in range(0,data.size(),2):
@@ -100,16 +100,50 @@ func cloud_checks() -> void:
 		var share:=float(above)/float(data.size()/2)
 		check(absf(share-cover)<0.015,"A cloud cover of %.2f makes %.3f of the sky cloud"%[cover,share])
 	check(is_equal_approx(lighting.cloud_threshold(0.0),1.0),"No cover, no cloud")
+	# The weather: two sunny days, a day of scattered cloud, a cloudy day, again and again.
+	var noon:=[]
+	for day in range(9): noon.append(lighting.weather_cover(day*24.0+12.0))
+	check(noon[0]==0.0 and noon[1]==0.0 and noon[4]==0.0 and noon[5]==0.0 and noon[8]==0.0,"Days 1, 2, 5, 6 and 9 are sunny")
+	check(noon[2]>0.2 and noon[2]<0.4 and noon[6]==noon[2],"Days 3 and 7 have scattered cloud (%.2f)"%noon[2])
+	check(noon[3]>0.6 and noon[3]<0.8 and noon[7]==noon[3],"Days 4 and 8 are cloudy (%.2f)"%noon[3])
+	check(lighting.weather_cover(2*24.0+21.9)==noon[2] and lighting.weather_cover(3*24.0+2.0)==noon[3],"Each day keeps its weather from 02:00 to 22:00")
+	check(is_equal_approx(lighting.weather_cover(3*24.0),(noon[2]+noon[3])*0.5),"At midnight the weather is halfway to the next day's")
+	var jump:=0.0
+	var last:=lighting.weather_cover(40.0)
+	for step in range(1,129):
+		var cover:=lighting.weather_cover(40.0+step*0.25)
+		jump=maxf(jump,absf(cover-last))
+		last=cover
+	check(jump<0.05,"The weather turns gradually over the night (largest step %.3f in a quarter hour)"%jump)
 	lighting.set_look("pristine")
+	lighting.game_hours=2*24.0+13.0
 	lighting.last_hour=-1.0
 	lighting.update(13.0,1)
 	check(is_equal_approx(lighting.cloud_layer.w,lighting.cloud_shadow) and lighting.cloud_layer.z<1.0,"Clouds cast their shadows by day")
 	check(lighting.sky_sheen.y>0.0 and lighting.sky_sheen.y<1.0,"Grass mirrors a share of the sky by day (%.3f of the sun)"%lighting.sky_sheen.y)
-	check(lighting.cloud_fill>0.1 and lighting.cloud_fill<0.5,"At midday the sky's fill is a tenth to a half of the sun's light (%.2f)"%lighting.cloud_fill)
+	check(lighting.cloud_fill>0.1 and lighting.cloud_fill<0.6,"At midday the sky's fill is a tenth to over half of the sun's light (%.2f)"%lighting.cloud_fill)
+	var scattered:=lighting.cloud_layer
+	var scattered_fill:=lighting.cloud_fill
+	lighting.game_hours=3*24.0+13.0
+	lighting.update(13.0,1)
+	check(lighting.cloud_layer.z<scattered.z and lighting.cloud_fill>scattered_fill,"A cloudy day has more cloud, and more of the light comes from the sky")
+	lighting.game_hours=13.0
+	lighting.update(13.0,1)
+	check(is_zero_approx(lighting.cloud_layer.w) and is_equal_approx(lighting.cloud_layer.z,1.0),"A sunny day has no clouds or cloud shadows")
+	# Fast-forward holds the light at noon, but the weather still changes.
+	lighting.game_hours=24.0+12.0
+	lighting.update(12.0,5)
+	lighting.game_hours=2*24.0+12.0
+	lighting.update(12.0,5)
+	check(is_equal_approx(lighting.cloud_layer.z,scattered.z),"At 5x the weather still turns (threshold %.2f)"%lighting.cloud_layer.z)
+	lighting.game_hours=2*24.0+23.0
 	lighting.last_hour=-1.0
 	lighting.update(23.0,1)
 	check(is_zero_approx(lighting.cloud_layer.w) and lighting.sky_sheen==Vector3.ZERO,"No cloud shadows or sheen by night")
+	lighting.weather=[0.5]
+	check(lighting.weather_cover(12.0)==0.5 and lighting.weather_cover(99.0)==0.5,"One value gives every day the same weather")
 	lighting.set_look("overgrown")
+	lighting.game_hours=2*24.0+13.0
 	lighting.last_hour=-1.0
 	lighting.update(13.0,1)
 	check(is_zero_approx(lighting.cloud_layer.w),"Looks without a cloudy sky cast no cloud shadows")

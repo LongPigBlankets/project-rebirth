@@ -99,8 +99,8 @@ and flat colour sky of Overgrown). Written in `LightingController._apply_photogr
     `seen_saturation`), with its hue turned 0.09 radians toward blue (`sky_hue`,
     `seen_hue`). The light it gives keeps the designed colours. A bluer fill turned
     shade on grass teal again. See Clouds and a bluer sky, below.
-  - Fair-weather cumulus over about a quarter of the sky, whose shadows drift across
-    the valley.
+  - Clouds whose shadows drift across the valley, with the weather turning over a
+    four-day cycle: two sunny days, a day of scattered cloud, then a cloudy day.
   - A navy night with stars.
   - Below the horizon, the sunlit meadow's warm olive, which lights the undersides
     of crowns and the shaded side of trunks.
@@ -277,8 +277,8 @@ realistic sky, clouds with shadows, and less sky light reflected in sun shadows.
 - Its noise is made at start (`_make_cloud_noise`) and repeats every 6 km:
   - red makes cumulus a few hundred metres across;
   - green gathers them into fields and clear spells kilometres wide.
-- `cloud_cover` (0.26) is the share of the sky covered; a histogram of the noise turns
-  it into a density threshold.
+- `cloud_cover` is the share of the sky covered, from the weather (below); a histogram
+  of the noise turns it into a density threshold.
 - The sky is drawn as seen from one fixed point in the valley (`cloud_eye`). The camera
   moves little against clouds a kilometre up, and a sky that followed it would have to
   redraw its lighting at every move.
@@ -320,11 +320,33 @@ realistic sky, clouds with shadows, and less sky light reflected in sun shadows.
   At 1× that is about 8 m/s on screen, a real breeze aloft. A real wind in game time
   would sweep a shadow across the valley in well under a second.
 - No cloud shadows fall by night, or under the other looks.
-- The Compatibility renderer draws none of this: no clouds, no canopy map, and Godot's
-  own light, with the grass's whole sky reflection. There the ground already binds 16
-  textures, as many as a material can, and one more (the canopy map) turned it dark
-  grey. A global texture (the cloud noise) unbound the water's own and turned it black.
-  Compatibility frames match `961cf31` exactly.
+- The game targets PC, Mac and Linux on Forward+; the Compatibility renderer is not
+  supported (owner, 2026-10-03). It still draws without any of this (no clouds, no
+  canopy map, Godot's own light): there the ground already binds 16 textures, as many as
+  a material can, and the canopy map turned it dark grey. A global texture (the cloud
+  noise) unbound the water's own and turned it black.
+
+**Weather** (`weather` in `lighting_controller.gd`, the owner's cycle, 2026-10-03).
+- The weather turns over four days, from the game's day 1:
+
+  | Day of the cycle | Weather | Share of sky covered |
+  |---|---|---:|
+  | 1 and 2 | sunny | 0 |
+  | 3 | scattered cloud | 30% |
+  | 4 | cloudy | 70% |
+
+- Each day's weather turns into the next's over the night, from 22:00 to 02:00, while
+  the sky is dark and the clouds cast no shadows. Clouds grow or melt away; nothing
+  pops. Fast-forward holds the light at noon, but the weather still turns.
+- Thicker cloud is greyer, and holds back more of the sun: 75% under scattered cloud,
+  rising to 85% on a cloudy day (`cloud_shadow`, `cloud_shadow_thick`). At 13:00 on
+  the cloudy day of the first cycle, four fifths of the opening view lies in cloud
+  shadow and the frame has 41% of a sunny day's brightness. The ground, the building
+  plot and the supplies keep about 0.41 of it, the settlers and trucks 0.33 to 0.37.
+- The sun's disc hides behind cloud.
+- More cloud lifts the sky's fill (the clouds are about twice as bright as the clear sky
+  they hide), and `cloud_fill` follows it for the standard materials' cloud shadows.
+- The weather follows the game's clock alone, so a loaded game has the same weather.
 
 **Sky reflected in shade** (`SUNLIGHT_SHEEN`, `meadow.gdshader`).
 - After `961cf31`, shaded grass still kept 0.44 of its sunlit brightness, where the
@@ -353,9 +375,12 @@ realistic sky, clouds with shadows, and less sky light reflected in sun shadows.
   under a cloud (20 settlers, two trucks, the supplies). Runs with and without it differ
   by less than the half millisecond between runs.
 
-`GRASS_LOOK_LIGHT` moves the clouds (`cloud_drift`, `cloud_cover`, `cloud_shadow`), and
+`GRASS_LOOK_DAY` picks the day, and with it the weather (0 is sunny, 2 has scattered
+cloud, 3 is cloudy). `GRASS_LOOK_LIGHT` sets the weather (`{"weather":[0.7]}` for the
+same every day) and moves the clouds (`cloud_drift`, `cloud_shadow`), and
 `GRASS_LOOK_ENV` takes `cloud_overlay`. `tests/sky_shading_test.gd` checks the canopy
-map, the cloud cover and drift, day-only shadows and which meshes take the overlay.
+map, the cloud cover, the weather's cycle and night-time turns, drift, day-only shadows
+and which meshes take the overlay.
 
 ## Reproduce the comparison
 

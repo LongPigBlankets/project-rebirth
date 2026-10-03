@@ -19,6 +19,8 @@ uniform float haze = 0.55; // brightening toward the horizon, most around the su
 uniform vec3 cloud_eye = vec3(100.0, 0.0, 100.0);
 uniform vec3 cloud_lit : source_color = vec3(1.0,0.98,0.95);
 uniform vec3 cloud_shade : source_color = vec3(0.58,0.64,0.73);
+// How far toward a cloudy day's thick grey cloud the sky has turned (0 to 1).
+uniform float overcast = 0.0;
 uniform float stars = 0.0;
 // The sky lights the scene through its cubemap (ambient light and reflections): there it
 // is drawn light_boost times brighter, so the fill it gives is set apart from how bright
@@ -66,17 +68,17 @@ void sky() {
 		// Thin cloud lets the sun through and glows at its edges; thick middles are grey.
 		float thick=smoothstep(cloud_layer.z,cloud_layer.z+0.3,d);
 		vec3 cloud=mix(cloud_shade,cloud_lit,clamp(lit*(1.0-0.5*thick)+0.35*(1.0-thick)+0.25*pow(to_sun,4.0),0.0,1.0));
-		cloud*=mix(1.0,0.85,thick*thick);
+		cloud*=mix(1.0,0.85-0.15*overcast,thick*thick)*mix(1.0,0.85,overcast);
 		// Only near sunrise and sunset do clouds catch the sun's glow.
 		cloud=mix(cloud,glow_color*1.2,clamp(glow_amount-0.4,0.0,0.6));
 		color=mix(color,cloud*(0.75+0.3*h)*mix(1.0,1.5,pow(to_sun,6.0)),clouded*0.96);
 	}
 	// Below the horizon: the valley's far ground, seen only past the hills.
 	color=mix(color,ground_color,smoothstep(0.0,-0.08,up));
-	// The sun itself, soft-edged, with a bright aureole.
+	// The sun itself, soft-edged, with a bright aureole, hidden behind cloud.
 	if(LIGHT0_ENABLED && !AT_CUBEMAP_PASS) {
 		float disc=smoothstep(sun_size,sun_size+0.0002,dot(dir,sun));
-		color+=LIGHT0_COLOR*disc*sun_strength*smoothstep(-0.02,0.02,sun.y);
+		color+=LIGHT0_COLOR*disc*sun_strength*smoothstep(-0.02,0.02,sun.y)*(1.0-clouded);
 	}
 	// A few stars on moonlit nights.
 	if(stars>0.0 && up>0.0) {
