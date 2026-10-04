@@ -1,13 +1,16 @@
 extends SceneTree
 ## The sky's shading of the ground: the canopy map (tree crowns hide part of the sky over
-## the ground under them, canopy_map.gd), the cloud layer (its share of cover, the weather's
-## four-day cycle, and its shadows by day only, lighting_controller.gd) and the pass that
-## takes those shadows to standard materials (cloud_shade.gd).
+## the ground under them, canopy_map.gd), the weather (weather.gd: the five-day cloud cycle
+## and the weekly rain), the cloud layer (its share of cover and its shadows by day only,
+## lighting_controller.gd) and the pass that takes those shadows to standard materials
+## (cloud_shade.gd).
 const CanopyMap=preload("res://scripts/canopy_map.gd")
 const Trees=preload("res://scripts/tree_library.gd")
 const TreeFactory=preload("res://scripts/tree_factory.gd")
 const Lighting=preload("res://scripts/lighting_controller.gd")
+const Weather=preload("res://scripts/weather.gd")
 const CloudShade=preload("res://scripts/cloud_shade.gd")
+const RainView=preload("res://scripts/rain_view.gd")
 var checks:=0
 var failures:=0
 func _init() -> void: run.call_deferred()
@@ -25,6 +28,7 @@ func run() -> void:
 	canopy_checks()
 	cloud_checks()
 	overlay_checks()
+	await rain_checks()
 	print("SKY_SHADING_TEST: %d checks, %d failures"%[checks,failures])
 	quit(1 if failures else 0)
 
@@ -100,22 +104,71 @@ func cloud_checks() -> void:
 		var share:=float(above)/float(data.size()/2)
 		check(absf(share-cover)<0.015,"A cloud cover of %.2f makes %.3f of the sky cloud"%[cover,share])
 	check(is_equal_approx(lighting.cloud_threshold(0.0),1.0),"No cover, no cloud")
-	# The weather: two sunny days, a day of scattered cloud, a cloudy day, again and again.
+	# The cloud: two sunny days, scattered cloud, a cloudy day, a day of full cloud, again.
 	var noon:=[]
-	for day in range(9): noon.append(lighting.weather_cover(day*24.0+12.0))
-	check(noon[0]==0.0 and noon[1]==0.0 and noon[4]==0.0 and noon[5]==0.0 and noon[8]==0.0,"Days 1, 2, 5, 6 and 9 are sunny")
-	check(noon[2]>0.2 and noon[2]<0.4 and noon[6]==noon[2],"Days 3 and 7 have scattered cloud (%.2f)"%noon[2])
-	check(noon[3]>0.6 and noon[3]<0.8 and noon[7]==noon[3],"Days 4 and 8 are cloudy (%.2f)"%noon[3])
-	check(lighting.weather_cover(2*24.0+21.9)==noon[2] and lighting.weather_cover(3*24.0+2.0)==noon[3],"Each day keeps its weather from 02:00 to 22:00")
-	check(is_equal_approx(lighting.weather_cover(3*24.0),(noon[2]+noon[3])*0.5),"At midnight the weather is halfway to the next day's")
+	for day in range(11): noon.append(Weather.cycle_cover(day*24.0+12.0))
+	check(noon[0]==0.0 and noon[1]==0.0 and noon[5]==0.0 and noon[6]==0.0 and noon[10]==0.0,"Days 1, 2, 6, 7 and 11 are sunny")
+	check(noon[2]>0.2 and noon[2]<0.4 and noon[7]==noon[2],"Days 3 and 8 have scattered cloud (%.2f)"%noon[2])
+	check(noon[3]>0.6 and noon[3]<0.8 and noon[8]==noon[3],"Days 4 and 9 are cloudy (%.2f)"%noon[3])
+	check(noon[4]==1.0 and noon[9]==1.0,"Days 5 and 10 have full cloud")
+	check(Weather.cycle_cover(2*24.0+21.9)==noon[2] and Weather.cycle_cover(3*24.0+2.0)==noon[3],"Each day keeps its cloud from 02:00 to 22:00")
+	check(is_equal_approx(Weather.cycle_cover(3*24.0),(noon[2]+noon[3])*0.5),"At midnight the cloud is halfway to the next day's")
 	var jump:=0.0
-	var last:=lighting.weather_cover(40.0)
-	for step in range(1,129):
-		var cover:=lighting.weather_cover(40.0+step*0.25)
+	var last:=Weather.cycle_cover(40.0)
+	for step in range(1,385):
+		var cover:=Weather.cycle_cover(40.0+step*0.25)
 		jump=maxf(jump,absf(cover-last))
 		last=cover
-	check(jump<0.05,"The weather turns gradually over the night (largest step %.3f in a quarter hour)"%jump)
+	# Even full cloud to clear sky takes the four hours of the night's turn.
+	check(jump<0.1,"The cloud turns gradually over the night (largest step %.3f in a quarter hour)"%jump)
+	# Rain: one spell a week, its day and hours picked by the game's seed.
+	var spells_ok:=true
+	var weeks_ok:=true
+	var gaps:=[]
+	var last_rain:=-1
+	for seed in [0,1,7,123456,4000000000]:
+		for week in range(30):
+			var rainy:=[]
+			for day in range(week*7,week*7+7):
+				var spell:=Weather.spell(day,seed)
+				if spell.y<=0.0: continue
+				rainy.append(day)
+				spells_ok=spells_ok and spell.x>=7.0 and spell.x<=15.0 and spell.y>=3.0 and spell.y<=7.0 and spell.x+spell.y<=22.0 and spell.z>=0.6 and spell.z<=1.0
+			weeks_ok=weeks_ok and rainy.size()==1 and (week>0 or rainy[0]>=2)
+			if seed==0 and not rainy.is_empty():
+				if last_rain>=0: gaps.append(rainy[0]-last_rain)
+				last_rain=rainy[0]
+	check(weeks_ok,"Every week has one day of rain, never the first two days")
+	check(spells_ok,"Rain falls by day: starting 07:00 to 15:00, three to seven hours, ending by 22:00")
+	var mean:=0.0
+	for gap in gaps: mean+=float(gap)
+	mean/=float(gaps.size())
+	check(absf(mean-7.0)<0.5 and gaps.min()<7 and gaps.max()>7,"About every seventh day, at random (gaps %d to %d days, mean %.1f)"%[gaps.min(),gaps.max(),mean])
+	var differ:=false
+	for week in range(10):
+		for day in range(week*7,week*7+7):
+			if (Weather.spell(day,1).y>0.0)!=(Weather.spell(day,2).y>0.0): differ=true
+	check(differ,"Games with other seeds rain on other days")
+	var rain_day:=-1
+	for day in range(7):
+		if Weather.spell(day,5).y>0.0: rain_day=day
+	var spell:=Weather.spell(rain_day,5)
+	var begin:=rain_day*24.0+spell.x
+	var finish:=begin+spell.y
+	check(Weather.rain(begin-0.1,5)==0.0 and Weather.rain(finish+0.1,5)==0.0 and is_equal_approx(Weather.rain((begin+finish)*0.5,5),spell.z),"It rains only over the spell, at the spell's strength")
+	check(is_equal_approx(Weather.front((begin+finish)*0.5,5),1.0) and Weather.front(begin-Weather.FRONT_HOURS-0.1,5)==0.0 and Weather.front(finish+Weather.FRONT_HOURS+0.1,5)==0.0,"Cloud covers the sky over the spell, building three hours ahead and clearing three after")
+	check(Weather.cover((begin+finish)*0.5,5)==1.0,"While it rains the sky is full of cloud")
+	check(Weather.wetness(begin-0.1,5)==0.0 and is_equal_approx(Weather.wetness(begin+Weather.SOAK_HOURS+0.1,5),1.0) and Weather.wetness(finish+Weather.DRY_HOURS+0.1,5)==0.0 and Weather.wetness(finish+Weather.DRY_HOURS*0.5,5)>0.2,"Rain soaks the ground within an hour, and it dries over six")
+	var wet_jump:=0.0
+	var wet_last:=Weather.wetness(begin-1.0,5)
+	for step in range(1,80):
+		var wet:=Weather.wetness(begin-1.0+step*0.25,5)
+		wet_jump=maxf(wet_jump,absf(wet-wet_last))
+		wet_last=wet
+	check(wet_jump<0.3,"The ground wets and dries gradually (largest step %.2f in a quarter hour)"%wet_jump)
 	lighting.set_look("pristine")
+	# The cycle's cloud alone: held dry.
+	lighting.rain_override=0.0
 	lighting.game_hours=2*24.0+13.0
 	lighting.last_hour=-1.0
 	lighting.update(13.0,1)
@@ -141,12 +194,34 @@ func cloud_checks() -> void:
 	lighting.update(23.0,1)
 	check(is_zero_approx(lighting.cloud_layer.w) and lighting.sky_sheen==Vector3.ZERO,"No cloud shadows or sheen by night")
 	lighting.weather=[0.5]
-	check(lighting.weather_cover(12.0)==0.5 and lighting.weather_cover(99.0)==0.5,"One value gives every day the same weather")
+	check(Weather.cycle_cover(12.0,lighting.weather)==0.5 and Weather.cycle_cover(99.0,lighting.weather)==0.5,"One value gives every day the same cloud")
+	lighting.weather=Weather.CYCLE.duplicate()
+	# Captures can force rain, or keep a day dry.
+	lighting.rain_override=1.0
+	lighting.game_hours=13.0
+	lighting.last_hour=-1.0
+	lighting.update(13.0,1)
+	check(lighting.cloud_cover==1.0 and lighting.rain_amount==1.0 and lighting.wetness==1.0 and lighting.rain_shown()==1.0,"Forced rain brings full cloud and wet ground")
+	check(is_equal_approx(lighting.cloud_layer.w,lighting.cloud_shadow_full),"Under full cloud the sun casts almost no shadow")
+	lighting.rain_override=0.0
+	lighting.game_hours=rain_day*24.0+13.0
+	lighting.weather_seed=5
+	lighting.update(13.0,1)
+	check(lighting.rain_amount==0.0 and lighting.wetness==0.0,"Held dry, a day of rain stays dry")
+	lighting.rain_override=-1.0
+	lighting.game_hours=(begin+finish)*0.5
+	lighting.update(13.0,1)
+	check(is_equal_approx(lighting.rain_amount,spell.z) and lighting.cloud_cover==1.0,"Following the weather, the spell rains")
+	lighting.weather_seed=0
 	lighting.set_look("overgrown")
 	lighting.game_hours=2*24.0+13.0
 	lighting.last_hour=-1.0
 	lighting.update(13.0,1)
 	check(is_zero_approx(lighting.cloud_layer.w),"Looks without a cloudy sky cast no cloud shadows")
+	lighting.rain_override=1.0
+	lighting.update(13.0,1)
+	check(lighting.rain_shown()==0.0,"Nor does rain fall in them")
+	lighting.rain_override=-1.0
 	# The wind carries the clouds with game time, downwind, wrapping round the noise's repeat.
 	lighting.game_hours=10.0
 	lighting.update(13.0,1)
@@ -219,3 +294,37 @@ func overlay_checks() -> void:
 	CloudShade.set_enabled(false)
 	CloudShade.set_enabled(true)
 	check(CloudShade.covered.is_empty(),"Freed meshes leave the list")
+
+func rain_checks() -> void:
+	var camera:=Camera3D.new()
+	camera.fov=42.0
+	root.add_child(camera)
+	camera.make_current()
+	camera.global_position=Vector3(100.0,60.0,160.0)
+	camera.look_at(Vector3(100.0,0.0,99.0))
+	var rain:=RainView.new()
+	root.add_child(rain)
+	await process_frame
+	check(rain.sheets.size()==RainView.DISTANCES.size(),"Rain falls on %d sheets"%rain.sheets.size())
+	var shaded:=true
+	for sheet in rain.sheets: shaded=shaded and sheet.material_override is ShaderMaterial and (sheet.material_override as ShaderMaterial).shader==RainView.SHADER and sheet.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	check(shaded,"Each sheet draws the rain shader and casts no shadow")
+	rain.amount=0.0
+	rain._process(0.0)
+	check(not rain.visible,"Dry, no sheet is drawn")
+	rain.amount=0.7
+	rain._process(0.0)
+	check(rain.visible,"In rain the sheets are drawn")
+	var placed:=true
+	var covering:=true
+	var forward:=-camera.global_transform.basis.z
+	var spread:=2.0*tan(deg_to_rad(camera.fov)*0.5)
+	for i in range(rain.sheets.size()):
+		var sheet:=rain.sheets[i]
+		var distance:float=RainView.DISTANCES[i]
+		placed=placed and sheet.global_position.distance_to(camera.global_position+forward*distance)<0.01
+		covering=covering and sheet.global_transform.basis.y.length()>=distance*spread and absf(sheet.global_transform.basis.z.normalized().dot(-forward))>0.999
+	check(placed,"The sheets hang in front of the camera, nearest first")
+	check(covering,"Each sheet faces the camera and fills the view at its distance")
+	rain.queue_free()
+	camera.queue_free()

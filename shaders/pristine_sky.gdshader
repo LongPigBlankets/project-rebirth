@@ -19,8 +19,11 @@ uniform float haze = 0.55; // brightening toward the horizon, most around the su
 uniform vec3 cloud_eye = vec3(100.0, 0.0, 100.0);
 uniform vec3 cloud_lit : source_color = vec3(1.0,0.98,0.95);
 uniform vec3 cloud_shade : source_color = vec3(0.58,0.64,0.73);
-// How far toward a cloudy day's thick grey cloud the sky has turned (0 to 1).
+// How far toward a cloudy day's thick grey cloud the sky has turned (0 to 1), toward a
+// day of full cloud's even grey deck, and how hard it rains under it.
 uniform float overcast = 0.0;
+uniform float deck = 0.0;
+uniform float rain = 0.0;
 uniform float stars = 0.0;
 // The sky lights the scene through its cubemap (ambient light and reflections): there it
 // is drawn light_boost times brighter, so the fill it gives is set apart from how bright
@@ -48,6 +51,8 @@ void sky() {
 	color+=horizon*haze*pow(1.0-h,6.0)*0.35;
 	color+=mix(horizon,glow_color,glow_amount)*haze*pow(to_sun,8.0)*0.55;
 	color=mix(color,glow_color,glow_amount*pow(1.0-h,3.0)*(0.35+0.65*pow(to_sun,2.0)));
+	// Under a deck of cloud no blue shows, even at the horizon: the haze there is grey.
+	color=mix(color,vec3(dot(color,vec3(0.2126,0.7152,0.0722))),deck*0.85);
 	// Fair-weather clouds: the layer where this ray meets it. Sunlit where a cloud thins
 	// toward the sun, grey-blue where it thickens (a step toward the sun across the
 	// layer), with darker middles; fine detail overhead, fading with distance (it would
@@ -61,7 +66,7 @@ void sky() {
 		// Two finer octaves overhead make the heaps lumpy.
 		float d=cloud_mix(texture(cloud_noise,uv).rg)+((texture(cloud_noise,uv*3.7+vec2(0.37,0.61)).r-0.5)*0.22+(texture(cloud_noise,uv*9.3+vec2(0.71,0.13)).r-0.5)*0.1)*near;
 		float edge=mix(0.24,0.06,near);
-		clouded=smoothstep(cloud_layer.z-edge*0.5,cloud_layer.z+edge*0.5,d)*smoothstep(0.015,0.14,up);
+		clouded=smoothstep(cloud_layer.z-edge*0.5,cloud_layer.z+edge*0.5,d)*mix(smoothstep(0.015,0.14,up),1.0,deck);
 		vec2 toward_sun=normalize(sun.xz+vec2(1e-5))*140.0;
 		float d_sun=cloud_mix(texture(cloud_noise,(p+toward_sun+cloud_offset)/cloud_layer.y).rg);
 		float lit=clamp(0.6+(d-d_sun)*4.0,0.0,1.0);
@@ -69,8 +74,14 @@ void sky() {
 		float thick=smoothstep(cloud_layer.z,cloud_layer.z+0.3,d);
 		vec3 cloud=mix(cloud_shade,cloud_lit,clamp(lit*(1.0-0.5*thick)+0.35*(1.0-thick)+0.25*pow(to_sun,4.0),0.0,1.0));
 		cloud*=mix(1.0,0.85-0.15*overcast,thick*thick)*mix(1.0,0.85,overcast);
-		// Only near sunrise and sunset do clouds catch the sun's glow.
-		cloud=mix(cloud,glow_color*1.2,clamp(glow_amount-0.4,0.0,0.6));
+		// A deck of full cloud is an even grey, its heaps faint; rain cloud is darker.
+		vec3 even=mix(cloud_shade,cloud_lit,0.6);
+		even=mix(vec3(dot(even,vec3(0.2126,0.7152,0.0722))),even,0.25)*0.82;
+		cloud=mix(cloud,mix(vec3(dot(cloud,vec3(0.2126,0.7152,0.0722))),cloud,0.4),deck*0.7);
+		cloud=mix(cloud,even,deck*0.55)*mix(1.0,0.62,rain);
+		// Only near sunrise and sunset do clouds catch the sun's glow; a deck of full cloud
+		// hides the sun from its own underside.
+		cloud=mix(cloud,glow_color*1.2,clamp(glow_amount-0.4,0.0,0.6)*(1.0-deck));
 		color=mix(color,cloud*(0.75+0.3*h)*mix(1.0,1.5,pow(to_sun,6.0)),clouded*0.96);
 	}
 	// Below the horizon: the valley's far ground, seen only past the hills.

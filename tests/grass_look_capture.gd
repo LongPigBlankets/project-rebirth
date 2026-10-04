@@ -5,8 +5,11 @@ extends SceneTree
 ##   GRASS_LOOK_VIEWS    comma-separated view names (default: all)
 ##   GRASS_LOOK_LIGHTING lighting look id from lighting_looks.gd (default: the game's)
 ##   GRASS_LOOK_HOUR     hour of day (default 10)
-##   GRASS_LOOK_DAY      day of the game, from 0 (the weather follows it: lighting_controller.gd
-##                       weather; 0 and 1 are sunny, 2 has scattered cloud, 3 is cloudy)
+##   GRASS_LOOK_DAY      day of the game, from 0 (the cloud follows it: weather.gd; 0 and 1
+##                       are sunny, 2 has scattered cloud, 3 is cloudy, 4 has full cloud)
+##   GRASS_LOOK_RAIN     rain: a number from 0 (the default, dry) to 1 forces that much, with
+##                       full cloud and wet ground; "weather" follows the seed's rain spells
+##   GRASS_LOOK_WEATHER_SEED the seed that picks the rain spells (default 0)
 ##   GRASS_LOOK_TIMING   "1" times each view with the grass shown and hidden, alternating
 ##   GRASS_LOOK_SUBJECT  what timing shows and hides: "grass" (default), "bushes" or "trees" (every
 ##                       resource visual, nearly all of them trees). With trees, a config may
@@ -139,6 +142,7 @@ func env(key:String,fallback:String) -> String:
 	return fallback if value.is_empty() else value
 ## Every clock that moves the picture is pinned, so two runs of the same code match.
 func _freeze() -> void:
+	app.view.rain_view.freeze(3.0)
 	terrain.water_material.set_shader_parameter("motion_time",12.0)
 	terrain.get_node("MeadowTufts").material_override.set_shader_parameter("motion_time",5.0)
 	var foliage:=[load("res://shaders/foliage.gdshader"),load("res://shaders/tree_leaves.gdshader")]
@@ -326,6 +330,10 @@ func run() -> void:
 	app.shadow_settings=app.ShadowSettings.new()
 	app.shadow_settings.lighting_look=env("GRASS_LOOK_LIGHTING",load("res://scripts/lighting_looks.gd").DEFAULT)
 	app.shadow_settings.apply_to(app.view,30)
+	# The weather: a fixed seed, and dry unless GRASS_LOOK_RAIN asks for rain.
+	app.view.lighting.weather_seed=int(env("GRASS_LOOK_WEATHER_SEED","0"))
+	app.view.lighting.rain_override=-1.0 if env("GRASS_LOOK_RAIN","0")=="weather" else float(env("GRASS_LOOK_RAIN","0"))
+	app.view.lighting.last_hour=-1.0
 	# Lighting and foliage trials (GRASS_LOOK_LIGHT, GRASS_LOOK_LEAF, GRASS_LOOK_BARK).
 	if not env("GRASS_LOOK_LIGHT","").is_empty():
 		var knobs:Dictionary=JSON.parse_string(env("GRASS_LOOK_LIGHT",""))

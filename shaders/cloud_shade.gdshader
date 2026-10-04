@@ -23,13 +23,14 @@ void fragment() {
 	ALBEDO = vec3(0.0);
 	SPECULAR = 0.0;
 	ROUGHNESS = 1.0;
-	EMISSION = vec3(1.0);
+	// Wet with rain, a surface is darker (weather.gd).
+	EMISSION = vec3(1.0 - 0.22 * rain_wetness);
 }
 
 void light() {
 	// The sun alone (the moon shares the sky at dusk).
 	if (LIGHT_IS_DIRECTIONAL && shade_clouds < 1.0 && dot(LIGHT, normalize(shade_sun)) > 0.999) {
 		float sun = ATTENUATION * max(dot(NORMAL, LIGHT), 0.0);
-		SPECULAR_LIGHT -= vec3((1.0 - shade_clouds) * sun / (sun + max(cloud_fill, 0.02)));
+		SPECULAR_LIGHT -= vec3((1.0 - shade_clouds) * sun / (sun + max(cloud_fill, 0.02)) * (1.0 - 0.22 * rain_wetness));
 	}
 }

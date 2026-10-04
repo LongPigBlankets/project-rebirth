@@ -163,12 +163,13 @@ void fragment() {
 		hue=mix(hue,vec3(0.16,0.09,0.04)*detail,smoothstep(0.85,1.0,autumn)*0.7);
 		albedo=mix(green,hue,turned);
 	}
-	ALBEDO=albedo;
+	// Wet leaves are a little darker and glossier (weather.gd).
+	ALBEDO=albedo*mix(1.0,0.88,rain_wetness);
 	// A waxy sheen on the upper faces only (from below, a leaf glows but does not shine),
 	// little at a graze, and duller on needles: a card's normals are smoother than its
 	// leaves, so a strong sheen would whiten whole sprays at once.
 	ROUGHNESS=mix(0.55,0.75,needles);
-	SPECULAR=FRONT_FACING ? mix(0.04,0.22,smoothstep(0.1,0.6,abs(dot(NORMAL,VIEW))))*mix(1.0,0.4,needles) : 0.0;
+	SPECULAR=FRONT_FACING ? mix(0.04,0.22,smoothstep(0.1,0.6,abs(dot(NORMAL,VIEW))))*mix(1.0,0.4,needles)*mix(1.0,1.6,rain_wetness) : 0.0;
 	sun_specular=SPECULAR;
 	// Transmitted light, its brightest channel held under 0.35 so autumn's bright
 	// yellows glow gold without burning out.

@@ -195,14 +195,15 @@ void fragment() {
 	float det=dot(dpx,r1);
 	vec3 grad=sign(det)*(dFdx(relief)*r1+dFdy(relief)*r2);
 	NORMAL=normalize(abs(det)*NORMAL-grad);
-	ALBEDO=bark;
+	// Rain darkens bark (weather.gd).
+	ALBEDO=bark*mix(1.0,0.65,rain_wetness);
 	// Conifer limbs fade with their fronds (tree_leaves.gdshader), from further out.
 	vec2 fade_band=kind>=5 && limb>0.25 ? vec2(3.0,5.0) : near_fade;
 	float near=smoothstep(fade_band.x,fade_band.y,-VERTEX.z);
 	float dither=fract(52.9829189*fract(dot(FRAGCOORD.xy,vec2(0.06711056,0.00583715))));
 	ALPHA=step(1.0-near,dither);
 	ALPHA_SCISSOR_THRESHOLD=0.5;
-	ROUGHNESS=mix(rough,0.7,moss);
+	ROUGHNESS=mix(rough,0.7,moss)*mix(1.0,0.75,rain_wetness);
 	AO=mix(0.35,1.0,h);
 	AO_LIGHT_AFFECT=0.4;
 }

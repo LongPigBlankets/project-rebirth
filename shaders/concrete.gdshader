@@ -34,7 +34,7 @@ void fragment() {
 	float lichen = smoothstep(0.6, 0.85, noise(face * 0.7 + 3.0)) * step(0.7, n.y);
 	color = mix(color, vec3(0.25, 0.26, 0.19), lichen * 0.45);
 	// Wet, dark and mossy toward the water.
-	float damp = 1.0 - smoothstep(water_level + 0.15, water_level + 1.6, world.y);
+	float damp = max(1.0 - smoothstep(water_level + 0.15, water_level + 1.6, world.y), rain_wetness * 0.6);
 	color = mix(color, color * vec3(0.46, 0.55, 0.42), damp * (0.55 + 0.45 * noise(face * 2.1)));
 	ALBEDO = color;
 	ROUGHNESS = mix(0.92, 0.55, damp);

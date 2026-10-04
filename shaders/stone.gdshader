@@ -75,6 +75,8 @@ void fragment() {
 	// Only stones with the water field bound (river boulders) know where the water is.
 	float level=field_bound?texture(field_a,(world.xz-field_rect.xy)/field_rect.zw).r:-100.0;
 	float wet=field_bound?1.0-smoothstep(level+0.02,level+0.1,world.y):0.0;
+	// Rain wets every stone (weather.gd).
+	wet=max(wet,rain_wetness*0.8);
 	float dry_ground=field_bound?1.0-smoothstep(level+0.2,level+0.45,world.y):0.0;
 	// Lichen: small rosettes (1 to 8 cm) clustered on the faces open to the sky, a
 	// little paler and greener than the stone; rare orange ones.

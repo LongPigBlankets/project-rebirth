@@ -57,3 +57,11 @@ cloud_fill={
 "type": "float",
 "value": 0.2
 }
+rain_wetness={
+"type": "float",
+"value": 0.0
+}
+rain_amount={
+"type": "float",
+"value": 0.0
+}

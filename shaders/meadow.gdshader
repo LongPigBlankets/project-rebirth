@@ -174,15 +174,16 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO=tuft_color;
-	ROUGHNESS=surface.x;
+	// Wet with rain, blades are darker and glossier (weather.gd).
+	ALBEDO=tuft_color*mix(1.0,0.8,rain_wetness);
+	ROUGHNESS=surface.x*mix(1.0,0.8,rain_wetness);
 	// Waxier strips (smoother) catch more of the sun: 0.25 for petals down to 0.1 for
 	// chaff. Half what a waxy leaf's own reflectance would give: the sky's lighting map,
 	// which reflections read too, is drawn two to three times as bright as the sky on
 	// screen (to lift the fill in shade), and blades mirrored it in full at a grazing view,
 	// so from a low camera grass in a tree's shadow kept half its sunlit brightness and
 	// read as lit.
-	float spec=mix(0.25,0.1,clamp((surface.x-0.42)/0.33,0.0,1.0));
+	float spec=mix(0.25,0.1,clamp((surface.x-0.42)/0.33,0.0,1.0))*mix(1.0,1.25,rain_wetness);
 	sun_specular=spec;
 	// Of the sky's reflection, a fifth is Godot's, everywhere (SPECULAR sets its f90, as
 	// 8 * SPECULAR^2 through Filament's specular occlusion); the other four fifths are a

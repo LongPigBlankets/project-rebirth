@@ -26,7 +26,7 @@ void fragment() {
 	weights /= max(dot(weights, vec3(1.0)), 0.001);
 	vec3 rock = texture(rock_color, world.zy * 2.1).rgb * weights.x + texture(rock_color, world.xz * 2.1).rgb * weights.y + texture(rock_color, world.xy * 2.1).rgb * weights.z;
 	float grain = dot(rock, vec3(0.333)) / 0.42;
-	float wet = 1.0 - smoothstep(-0.14, 0.06, world.y);
+	float wet = max(1.0 - smoothstep(-0.14, 0.06, world.y), rain_wetness * 0.8);
 	ALBEDO = tint * mix(0.78, 1.18, clamp(grain * 0.5, 0.0, 1.0)) * 0.55 * mix(1.0, 0.55, wet);
 	ROUGHNESS = mix(0.86, 0.34, wet);
 	SPECULAR = mix(0.25, 0.55, wet);

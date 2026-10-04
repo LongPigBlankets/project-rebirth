@@ -7,6 +7,7 @@ var sky_material:ProceduralSkyMaterial
 var daylight:=1.0
 var last_hour:float=-1.0
 const Looks = preload("res://scripts/lighting_looks.gd")
+const Weather = preload("res://scripts/weather.gd")
 var look_id: String = "baseline"
 ## Increments whenever update() recomputes, so dependants re-sync only on change.
 var revision: int = 0
@@ -55,13 +56,21 @@ var golden_saturation_peak:=1.18
 var sky_saturation:=1.5
 ## And how far its hue turns toward blue, as seen (radians).
 var sky_hue:=0.09
-## The weather (the Pristine look's clouds): the share of the sky the clouds cover on each
-## day of a repeating cycle, the game's day 1 first. The owner's cycle: two sunny days, a
-## day of scattered cloud, then a cloudy day. Give one value for the same weather every
-## day. Each day's weather turns into the next's over the night (WEATHER_TURN, hours from
-## the day's start), while the sky is dark and the clouds cast no shadows.
-var weather:Array=[0.0,0.0,0.3,0.7]
-const WEATHER_TURN:=Vector2(22.0,26.0)
+## The weather (weather.gd; the Pristine look's clouds and rain): the share of the sky the
+## clouds cover on each day of the cycle (one value for the same every day), and the game's
+## seed, which picks the days and hours of rain (world_view.gd sets it).
+var weather:Array=Weather.CYCLE.duplicate()
+var weather_seed:=0
+## Captures: 0 or more forces that much rain, with full cloud and wet ground at the same
+## strength; 0 keeps every day dry (only the cycle's cloud). Below 0 the weather rules.
+var rain_override:=-1.0
+## The weather now: how hard it rains and how wet the ground is (0 to 1).
+var rain_amount:=0.0
+var wetness:=0.0
+
+## How hard rain falls on screen: only the Pristine look's sky has the weather.
+func rain_shown() -> float:
+	return rain_amount if _clouds_look else 0.0
 ## Fair-weather clouds (clouds.gdshaderinc): the share of the sky they cover now (from the
 ## weather), how much of the sun a cloud holds back from the ground under it, the layer's
 ## altitude, metres per repeat of its noise (clouds are about a tenth of it across), and
@@ -70,8 +79,10 @@ const WEATHER_TURN:=Vector2(22.0,26.0)
 ## shadow across it in about half a minute. They drift with the grass's prevailing wind.
 var cloud_cover:=0.0
 var cloud_shadow:=0.75
-## On a cloudy day the clouds are thicker: greyer, and holding back this much of the sun.
+## On a cloudy day the clouds are thicker: greyer, and holding back this much of the sun;
+## a day of full cloud is a grey deck that lets through only a little of it.
 var cloud_shadow_thick:=0.85
+var cloud_shadow_full:=0.93
 var cloud_altitude:=1100.0
 var cloud_scale:=6000.0
 var cloud_drift:=50.0
@@ -102,6 +113,11 @@ var sky_fill:=0.0
 var _clouds_look:=false
 var _clouds_day:=0.0
 var _sun_luminance:=0.0
+## The sky a blade mirrors, as a share of the sun's light, under a clear sky.
+var _clear_sheen:=Vector3.ZERO
+## The look's fog colour and sun scatter before the weather greys and dims them.
+var _fog_colour:=Color.WHITE
+var _fog_scatter:=0.0
 
 func set_look(id: String) -> void:
 	id = Looks.validated(id)
@@ -167,9 +183,13 @@ func update(hour:float,speed:float) -> float:
 	var drift:=-CLOUD_WIND.normalized()*cloud_drift*game_hours
 	cloud_offset=Vector2(fposmod(drift.x,cloud_scale),fposmod(drift.y,cloud_scale))
 	RenderingServer.global_shader_parameter_set("cloud_offset",cloud_offset)
-	var cover:=weather_cover(game_hours)
-	if cover!=cloud_cover:
+	var cover:=Weather.cover(game_hours,weather_seed,weather) if rain_override<0.0 else maxf(Weather.cycle_cover(game_hours,weather),rain_override)
+	var rain:=Weather.rain(game_hours,weather_seed) if rain_override<0.0 else rain_override
+	var wet:=Weather.wetness(game_hours,weather_seed) if rain_override<0.0 else rain_override
+	if cover!=cloud_cover or rain!=rain_amount or wet!=wetness:
 		cloud_cover=cover
+		rain_amount=rain
+		wetness=wet
 		_publish_clouds()
 	if speed==0: return daylight
 	if speed not in Definitions.DAY_NIGHT_SPEEDS: hour=12.0 # fast-forward holds steady noon light
@@ -292,19 +312,6 @@ func cloud_threshold(cover:float) -> float:
 	var i:=cloud_reach.bsearch(ceili(cover*cloud_reach[255]),true)
 	return float(255-mini(i,255))/255.0
 
-## The share of the sky the clouds cover at a game time (hours since the start): the day's
-## weather, turning into the next day's over the night.
-func weather_cover(hours:float) -> float:
-	if weather.is_empty(): return 0.0
-	var day:=floori(hours/24.0)
-	var into:=hours-float(day)*24.0
-	var today:=float(weather[posmod(day,weather.size())])
-	if into>=WEATHER_TURN.x:
-		return lerpf(today,float(weather[posmod(day+1,weather.size())]),smoothstep(WEATHER_TURN.x,WEATHER_TURN.y,into))
-	if into<WEATHER_TURN.y-24.0:
-		return lerpf(float(weather[posmod(day-1,weather.size())]),today,smoothstep(WEATHER_TURN.x-24.0,WEATHER_TURN.y-24.0,into))
-	return today
-
 ## What the land's shaders read from the sky (shader globals): the cloud layer and the
 ## sun it shades, and the sky's reflection for the grass's sheen as a share of the sun's
 ## light (sunlight.gdshaderinc). Clouds and their shadows come with the Pristine look only
@@ -317,9 +324,8 @@ func _publish_sky(photographic:bool,day:float) -> void:
 		var h:=sky_material.sky_horizon_color.srgb_to_linear()*sky_material.sky_energy_multiplier
 		sky=Vector3(h.r,h.g,h.b)
 	var s:=sun.light_color.srgb_to_linear()*sun.light_energy*PI
-	sky_sheen=Vector3.ZERO
-	if sun.light_energy>0.001: sky_sheen=Vector3(sky.x/maxf(s.r,1e-3),sky.y/maxf(s.g,1e-3),sky.z/maxf(s.b,1e-3))*day
-	RenderingServer.global_shader_parameter_set("sky_sheen",sky_sheen)
+	_clear_sheen=Vector3.ZERO
+	if sun.light_energy>0.001: _clear_sheen=Vector3(sky.x/maxf(s.r,1e-3),sky.y/maxf(s.g,1e-3),sky.z/maxf(s.b,1e-3))*day
 	_clouds_look=photographic
 	_clouds_day=day
 	_sun_luminance=(s.r*0.2126+s.g*0.7152+s.b*0.0722)/PI
@@ -333,11 +339,32 @@ func _publish_clouds() -> void:
 		_threshold_cover=cloud_cover
 		_threshold=cloud_threshold(cloud_cover)
 	# Scattered fair-weather cloud below a third of the sky, a cloudy day's thick cloud
-	# from three quarters.
+	# from three quarters, and a grey deck of full cloud from four fifths.
 	var overcast:=smoothstep(0.3,0.75,cloud_cover)
-	if pristine_sky!=null: pristine_sky.set_shader_parameter("overcast",overcast)
-	cloud_layer=Vector4(cloud_altitude,cloud_scale,_threshold if clouds else 1.0,lerpf(cloud_shadow,cloud_shadow_thick,overcast)*_clouds_day if clouds else 0.0)
+	var deck:=smoothstep(0.8,1.0,cloud_cover)
+	if pristine_sky!=null:
+		pristine_sky.set_shader_parameter("overcast",overcast)
+		pristine_sky.set_shader_parameter("deck",deck)
+		pristine_sky.set_shader_parameter("rain",rain_amount)
+	var shadow:=lerpf(lerpf(cloud_shadow,cloud_shadow_thick,overcast),cloud_shadow_full,deck)
+	cloud_layer=Vector4(cloud_altitude,cloud_scale,_threshold if clouds else 1.0,shadow*_clouds_day if clouds else 0.0)
 	RenderingServer.global_shader_parameter_set("cloud_layer",cloud_layer)
+	# Under cloud a blade mirrors the clouds' grey, darker in rain.
+	var grey_sheen:=_clear_sheen.dot(Vector3(0.2126,0.7152,0.0722))
+	sky_sheen=_clear_sheen.lerp(Vector3(grey_sheen,grey_sheen,grey_sheen),minf(cloud_cover*1.25,1.0) if _clouds_look else 0.0)*(1.0-0.38*rain_amount if _clouds_look else 1.0)
+	RenderingServer.global_shader_parameter_set("sky_sheen",sky_sheen)
+	# Rain wets the land (its shaders darken and gloss it) and only falls with the clouds.
+	RenderingServer.global_shader_parameter_set("rain_wetness",wetness if _clouds_look else 0.0)
+	RenderingServer.global_shader_parameter_set("rain_amount",rain_amount if _clouds_look else 0.0)
+	if _clouds_look:
+		# Rain thickens the air: the far hills fade into grey within about a kilometre.
+		# Under a deck of cloud the sun no longer brightens the haze.
+		var haze:=maxf(0.3*deck,rain_amount)
+		environment.fog_depth_begin=lerpf(300.0,150.0,haze)
+		environment.fog_depth_end=lerpf(2500.0,1100.0,haze)
+		var grey:=_fog_colour.get_luminance()
+		environment.fog_light_color=_fog_colour.lerp(Color(grey,grey,grey),maxf(deck*0.6,rain_amount*0.8))
+		environment.fog_sun_scatter=_fog_scatter*(1.0-deck)
 	# The fill on a face as a share of the sun's light on a face turned to it: the lighting
 	# sky, its clouds about twice as bright as the clear sky they hide.
 	if _clouds_look and _sun_luminance>1e-3: cloud_fill=sky_fill*(1.0+cloud_cover)/_sun_luminance
@@ -434,10 +461,12 @@ func _apply_photographic(hour:float,day:float,night:float,dawn:float,dusk:float)
 	environment.fog_depth_end=2500.0
 	environment.fog_depth_curve=1.3
 	environment.fog_light_color=horizon
+	_fog_colour=horizon
 	environment.fog_light_energy=lerpf(environment.fog_light_energy,1.0,day)
 	environment.fog_density=lerpf(environment.fog_density,0.4,day)
 	environment.fog_aerial_perspective=0.8*day
 	environment.fog_sun_scatter=lerpf(0.3,0.5,dim)*day
+	_fog_scatter=environment.fog_sun_scatter
 	environment.fog_sky_affect=0.15
 	environment.tonemap_mode=Environment.TONE_MAPPER_AGX
 	environment.tonemap_exposure*=lerpf(1.0,1.25,day)*lerpf(1.0,1.8,dim)

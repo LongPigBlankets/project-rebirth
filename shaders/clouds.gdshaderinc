@@ -22,6 +22,9 @@ global uniform vec4 cloud_layer;
 global uniform vec2 cloud_offset;
 // Toward the sun (world, unit).
 global uniform vec3 cloud_sun;
+// How wet rain has left the land, and how hard it rains (0 to 1; weather.gd).
+global uniform float rain_wetness;
+global uniform float rain_amount;
 
 // Cloud density from a sample of the noise.
 float cloud_mix(vec2 noise) {

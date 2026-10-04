@@ -57,15 +57,17 @@ void light() {
 	// fill). In a tree's shadow most of what a blade would mirror is hidden by the trees,
 	// the tufts round it and the ground, so here part of the reflection is drawn as a
 	// sheen that the sun's shadow takes away (the surface's SPECULAR keeps the rest).
-	// Clouds do not take it: under a cloud the sky is still open. Karis's analytic
-	// environment BRDF gives its grazing term.
+	// Clouds do not take it: under a cloud the sky is still open, and the sun's shadow,
+	// with the sun dimmed, no longer marks where the sky is hidden, so the sheen follows it
+	// only as far as the sun shines. Karis's analytic environment BRDF gives its grazing
+	// term.
 	if (LIGHT_IS_DIRECTIONAL) {
 		vec4 sl_r = ROUGHNESS * vec4(-1.0, -0.0275, -0.572, 0.022) + vec4(1.0, 0.0425, 1.04, -0.04);
 		float sl_a004 = min(sl_r.x * sl_r.x, exp2(-9.28 * sl_cNdotV)) * sl_r.x + sl_r.y;
 		float sl_grazing = max(1.04 * sl_a004 + sl_r.w, 0.0);
 		float sl_facing = -1.04 * sl_a004 + sl_r.z;
 		// f90 at a graze, and f0 (a fiftieth of f90 below its cap) at every angle.
-		SPECULAR_LIGHT += LIGHT_COLOR * sky_sheen * (sl_grazing + 0.02 * sl_facing) * sheen_f90 * sheen_sky * ATTENUATION;
+		SPECULAR_LIGHT += LIGHT_COLOR * sky_sheen * (sl_grazing + 0.02 * sl_facing) * sheen_f90 * sheen_sky * mix(1.0, ATTENUATION, sun_clouds);
 	}
 #endif
 }

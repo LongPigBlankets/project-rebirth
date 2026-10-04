@@ -99,8 +99,9 @@ and flat colour sky of Overgrown). Written in `LightingController._apply_photogr
     `seen_saturation`), with its hue turned 0.09 radians toward blue (`sky_hue`,
     `seen_hue`). The light it gives keeps the designed colours. A bluer fill turned
     shade on grass teal again. See Clouds and a bluer sky, below.
-  - Clouds whose shadows drift across the valley, with the weather turning over a
-    four-day cycle: two sunny days, a day of scattered cloud, then a cloudy day.
+  - Clouds whose shadows drift across the valley, turning over a five-day cycle (two
+    sunny days, scattered cloud, a cloudy day, a day of full cloud), and a spell of rain
+    once a week.
   - A navy night with stars.
   - Below the horizon, the sunlit meadow's warm olive, which lights the undersides
     of crowns and the shaded side of trunks.
@@ -326,27 +327,63 @@ realistic sky, clouds with shadows, and less sky light reflected in sun shadows.
   a material can, and the canopy map turned it dark grey. A global texture (the cloud
   noise) unbound the water's own and turned it black.
 
-**Weather** (`weather` in `lighting_controller.gd`, the owner's cycle, 2026-10-03).
-- The weather turns over four days, from the game's day 1:
+**Weather** (`scripts/weather.gd`; the owner's cycle, 2026-10-03, with full cloud and
+rain added 2026-10-04).
+- The cloud turns over five days, from the game's day 1:
 
   | Day of the cycle | Weather | Share of sky covered |
   |---|---|---:|
   | 1 and 2 | sunny | 0 |
   | 3 | scattered cloud | 30% |
   | 4 | cloudy | 70% |
+  | 5 | full cloud | 100% |
 
-- Each day's weather turns into the next's over the night, from 22:00 to 02:00, while
+- Each day's cloud turns into the next day's over the night, from 22:00 to 02:00, while
   the sky is dark and the clouds cast no shadows. Clouds grow or melt away; nothing
   pops. Fast-forward holds the light at noon, but the weather still turns.
 - Thicker cloud is greyer, and holds back more of the sun: 75% under scattered cloud,
-  rising to 85% on a cloudy day (`cloud_shadow`, `cloud_shadow_thick`). At 13:00 on
-  the cloudy day of the first cycle, four fifths of the opening view lies in cloud
-  shadow and the frame has 41% of a sunny day's brightness. The ground, the building
-  plot and the supplies keep about 0.41 of it, the settlers and trucks 0.33 to 0.37.
+  85% on a cloudy day and 93% under full cloud (`cloud_shadow`, `cloud_shadow_thick`,
+  `cloud_shadow_full`). At 13:00 on the cloudy day of the first cycle, four fifths of the
+  opening view lies in cloud shadow and the frame has 41% of a sunny day's brightness.
+  The ground, the building plot and the supplies keep about 0.41 of it, the settlers and
+  trucks 0.33 to 0.37.
+- Full cloud is an even grey deck (`deck` in `pristine_sky.gdshader`): no blue even at
+  the horizon, its heaps faint, no sunset colour on its underside. The light is flat and
+  shadowless, and the haze no longer glows toward the sun.
 - The sun's disc hides behind cloud.
 - More cloud lifts the sky's fill (the clouds are about twice as bright as the clear sky
   they hide), and `cloud_fill` follows it for the standard materials' cloud shadows.
-- The weather follows the game's clock alone, so a loaded game has the same weather.
+- **Rain** falls once a week (the owner's "random rain, every 7th day"). The game's seed
+  (`cache_seed`, saved with the game) picks the day of each week and the spell's hours:
+  - it starts between 07:00 and 15:00 and lasts three to seven hours, at 60% to full
+    strength, so it falls by day;
+  - the first two days of a game stay dry;
+  - with seed 0 (the captures' default) it rains on days 3, 11, 21 and 27 of the first
+    four weeks.
+
+  Cloud builds over three hours before a spell and clears over three after it. Rain
+  sets in and eases off over half an hour.
+- While it rains:
+  - Streaks about a pixel wide fall on five sheets hung in front of the camera, from
+    2.5 m to 72 m out (`rain_view.gd`, `rain.gdshader`). Each drop comes and goes at
+    random, at its own brightness. The pattern hangs in the world, so near streaks sweep
+    past and far ones drift as the camera moves. Looking down, the fall runs into the
+    view, so streaks shorten.
+  - The rain cloud is darker, and the haze closes in: the fog runs from 150 m to 1.1 km
+    instead of 300 m to 2.5 km, and turns grey.
+  - Rain costs 0.4 to 0.6 ms a frame at 3600×2025 (about 0.1 to 0.2 ms at 1080p), timed
+    against a dry run back to back. Most of each sheet lies between the streaks and is
+    discarded before blending; drawn whole, the sheets cost 1 to 2 ms.
+- Rain soaks the land within an hour, and it dries over six hours after (`rain_wetness`,
+  a shader global). Wet ground, stones, banks and concrete darken and gloss as the
+  river's wet margins do. Grass darkens a fifth and glosses a little, bark darkens a
+  third, and leaves darken a little and shine more. Buildings, settlers and carts darken
+  through their cloud overlay.
+- The grass's sky sheen follows the sun's shadow only as far as the sun shines. Under
+  full cloud a tree's sun shadow drew a sharp line between olive and silver grass. Under
+  cloud the sheen mirrors grey, darker in rain.
+- The weather follows the game's clock and seed alone, so a loaded game has the same
+  weather. It is presentation only for now; nothing in the simulation reads it.
 
 **Sky reflected in shade** (`SUNLIGHT_SHEEN`, `meadow.gdshader`).
 - After `961cf31`, shaded grass still kept 0.44 of its sunlit brightness, where the
@@ -375,12 +412,15 @@ realistic sky, clouds with shadows, and less sky light reflected in sun shadows.
   under a cloud (20 settlers, two trucks, the supplies). Runs with and without it differ
   by less than the half millisecond between runs.
 
-`GRASS_LOOK_DAY` picks the day, and with it the weather (0 is sunny, 2 has scattered
-cloud, 3 is cloudy). `GRASS_LOOK_LIGHT` sets the weather (`{"weather":[0.7]}` for the
-same every day) and moves the clouds (`cloud_drift`, `cloud_shadow`), and
-`GRASS_LOOK_ENV` takes `cloud_overlay`. `tests/sky_shading_test.gd` checks the canopy
-map, the cloud cover, the weather's cycle and night-time turns, drift, day-only shadows
-and which meshes take the overlay.
+`GRASS_LOOK_DAY` picks the day, and with it the cloud (0 is sunny, 2 has scattered cloud,
+3 is cloudy, 4 has full cloud). Captures are dry unless `GRASS_LOOK_RAIN` asks for rain
+(a strength from 0 to 1, or `weather` for the seed's spells; `GRASS_LOOK_WEATHER_SEED`
+picks the seed, 0 by default). `GRASS_LOOK_LIGHT` sets the cloud cycle
+(`{"weather":[0.7]}` for the same every day) and moves the clouds (`cloud_drift`,
+`cloud_shadow`), and `GRASS_LOOK_ENV` takes `cloud_overlay`. `tests/sky_shading_test.gd`
+checks the canopy map, the cloud cover, the cycle and its night-time turns, the weekly
+rain (one spell a week, by day, never on the first two days, about every seventh day),
+soaking and drying, drift, day-only shadows and which meshes take the overlay.
 
 ## Reproduce the comparison
 

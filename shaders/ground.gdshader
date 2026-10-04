@@ -335,6 +335,8 @@ void fragment() {
 	float memory=field_bound?texture(field_b,(world.xz-field_rect.xy)/field_rect.zw).a:0.0;
 	wet=max(wet,memory*(1.0-smoothstep(0.3,2.5,above)));
 #endif
+	// Rain darkens and glosses the ground while it lasts and as it dries (weather.gd).
+	wet=max(wet,rain_wetness*0.7);
 	// Splash line: the few centimetres of bank above the water stay darker and glossier.
 	float splash=(1.0-smoothstep(level,level+0.10+0.03*patch,world.y))*(1.0-bed)*river;
 	ALBEDO=color*mix(1.0,0.53,wet)*mix(1.0,0.78,splash);

@@ -25,6 +25,9 @@ const MapLayer = preload("res://scenes/map_layer.tscn")
 const TreeFactory = preload("res://scripts/tree_factory.gd")
 const CanopyMap = preload("res://scripts/canopy_map.gd")
 const CloudShade = preload("res://scripts/cloud_shade.gd")
+const RainView = preload("res://scripts/rain_view.gd")
+## Falling rain in front of the camera (rain_view.gd).
+var rain_view: Node3D
 ## How much sky the tree crowns leave open over the ground (canopy_map.gd).
 var canopy: CanopyMap
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
@@ -122,7 +125,11 @@ func build(model:WorldSnapshot) -> void:
 	sunlight.shadow_normal_bias = 1.0
 	sunlight.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	add_child(sunlight)
+	lighting.weather_seed=state.weather_seed()
 	lighting.configure(settings,sunlight)
+	rain_view = RainView.new()
+	rain_view.name = "Rain"
+	add_child(rain_view)
 	map_layer = MapLayer.instantiate()
 	add_child(map_layer)
 	map_layer.get_node("Terrain").build(state)
@@ -302,7 +309,9 @@ func _settler_rig(node: Node3D, color: Color) -> void:
 func update_lighting(speed: float) -> void:
 	lighting.game_hours=state.elapsed/Definitions.SECONDS_PER_HOUR
 	daylight=lighting.update(state.hour_of_day(),speed)
-	CloudShade.set_enabled(lighting.cloud_layer.w>0.0)
+	CloudShade.set_enabled(lighting.cloud_layer.w>0.0 or lighting.wetness>0.0)
+	rain_view.amount=lighting.rain_shown()
+	rain_view.light=daylight
 	_apply_look_response()
 	if lighting.revision!=water_lighting_revision:
 		water_lighting_revision=lighting.revision
