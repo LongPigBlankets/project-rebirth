@@ -59,6 +59,11 @@ var sky_hue:=0.09
 ## How much bluer, and less pale toward the horizon, the sky is drawn on a clear day (0 to
 ## 1, pristine_sky.gdshader horizon_blue); cloud greys it as before.
 var horizon_blue:=1.0
+## And how much more again as the last cloud clears. The sky between scattered clouds is
+## the same blue, but clouds hide the palest band at the horizon and their white makes the
+## blue read deeper; a cloudless sky shows the whole pale fade, so it is drawn deeper to
+## read the same.
+var clear_blue:=0.6
 ## The weather (weather.gd; the Pristine look's clouds and rain): the share of the sky the
 ## clouds cover on each day of the cycle (one value for the same every day), and the game's
 ## seed, which picks the days and hours of rain (world_view.gd sets it).
@@ -349,7 +354,7 @@ func _publish_clouds() -> void:
 		pristine_sky.set_shader_parameter("overcast",overcast)
 		pristine_sky.set_shader_parameter("deck",deck)
 		pristine_sky.set_shader_parameter("rain",rain_amount)
-		pristine_sky.set_shader_parameter("horizon_blue",horizon_blue*(1.0-deck)*_clouds_day)
+		pristine_sky.set_shader_parameter("horizon_blue",horizon_blue*(1.0+clear_blue*(1.0-smoothstep(0.0,0.3,cloud_cover)))*(1.0-deck)*_clouds_day)
 	var shadow:=lerpf(lerpf(cloud_shadow,cloud_shadow_thick,overcast),cloud_shadow_full,deck)
 	cloud_layer=Vector4(cloud_altitude,cloud_scale,_threshold if clouds else 1.0,shadow*_clouds_day if clouds else 0.0)
 	RenderingServer.global_shader_parameter_set("cloud_layer",cloud_layer)

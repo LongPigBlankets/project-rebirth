@@ -24,7 +24,7 @@ uniform vec3 cloud_shade : source_color = vec3(0.58,0.64,0.73);
 uniform float overcast = 0.0;
 uniform float deck = 0.0;
 uniform float rain = 0.0;
-// How much bluer the low sky is drawn on a clear day (0 to 1), as seen only.
+// How much bluer the low sky is drawn on a clear day (0 to 2), as seen only.
 uniform float horizon_blue = 0.0;
 uniform float stars = 0.0;
 // The sky lights the scene through its cubemap (ambient light and reflections): there it
@@ -53,7 +53,7 @@ void sky() {
 	float blue=AT_CUBEMAP_PASS ? 0.0 : horizon_blue;
 	vec3 color=mix(horizon,zenith,pow(h+blue*0.16*(1.0-h)*(1.0-h),0.45));
 	// Mie haze: the air brightens toward the horizon and most of all around the sun.
-	color+=horizon*haze*pow(1.0-h,6.0)*0.35*(1.0-0.85*blue);
+	color+=horizon*haze*pow(1.0-h,6.0)*0.35*max(1.0-0.85*blue,0.0);
 	color+=mix(horizon,glow_color,glow_amount)*haze*pow(to_sun,8.0)*0.55;
 	color=mix(color,glow_color,glow_amount*pow(1.0-h,3.0)*(0.35+0.65*pow(to_sun,2.0)));
 	// Under a deck of cloud no blue shows, even at the horizon: the haze there is grey.

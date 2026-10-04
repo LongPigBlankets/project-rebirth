@@ -277,6 +277,15 @@ realistic sky, clouds with shadows, and less sky light reflected in sun shadows.
   - Near the horizon looking up, saturation rises from 0.24 to 0.37; just above the
     hills it rises from 0.34 to 0.43, at the same brightness.
   - The light the sky gives keeps its colours, so shade does not turn teal.
+- Why did the clear sky still read paler than the gaps between scattered clouds? It
+  was the same blue: the gaps measure within 1–2 levels in 255 of the clear sky at
+  every elevation. But clouds hide the palest band at the horizon, and their white makes
+  the blue between them read deeper; a cloudless sky shows the whole pale fade. So as the
+  last cloud clears the low sky deepens further (`clear_blue`, 0.6 more):
+  - looking up, saturation runs 0.44 at the horizon to 0.57 overhead (it was 0.37 to
+    0.56);
+  - at golden hour and dusk the warm band at the horizon and the glow round the sun
+    stay, and the upper sky turns a touch more lavender.
 
 **Clouds** (`shaders/clouds.gdshaderinc`, `pristine_sky.gdshader`).
 - One layer of fair-weather cumulus, 1,100 m up. The sky draws it, and every lit
