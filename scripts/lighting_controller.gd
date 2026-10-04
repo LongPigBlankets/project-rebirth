@@ -56,6 +56,9 @@ var golden_saturation_peak:=1.18
 var sky_saturation:=1.5
 ## And how far its hue turns toward blue, as seen (radians).
 var sky_hue:=0.09
+## How much bluer, and less pale toward the horizon, the sky is drawn on a clear day (0 to
+## 1, pristine_sky.gdshader horizon_blue); cloud greys it as before.
+var horizon_blue:=1.0
 ## The weather (weather.gd; the Pristine look's clouds and rain): the share of the sky the
 ## clouds cover on each day of the cycle (one value for the same every day), and the game's
 ## seed, which picks the days and hours of rain (world_view.gd sets it).
@@ -346,6 +349,7 @@ func _publish_clouds() -> void:
 		pristine_sky.set_shader_parameter("overcast",overcast)
 		pristine_sky.set_shader_parameter("deck",deck)
 		pristine_sky.set_shader_parameter("rain",rain_amount)
+		pristine_sky.set_shader_parameter("horizon_blue",horizon_blue*(1.0-deck)*_clouds_day)
 	var shadow:=lerpf(lerpf(cloud_shadow,cloud_shadow_thick,overcast),cloud_shadow_full,deck)
 	cloud_layer=Vector4(cloud_altitude,cloud_scale,_threshold if clouds else 1.0,shadow*_clouds_day if clouds else 0.0)
 	RenderingServer.global_shader_parameter_set("cloud_layer",cloud_layer)

@@ -271,6 +271,12 @@ realistic sky, clouds with shadows, and less sky light reflected in sun shadows.
 - Now it is 1.5 times as saturated low down, easing to 1.05 overhead, and its hue is
   turned 0.09 radians toward blue. At 13:00 it measures 0.27 at 5° up, 0.39 at 15°,
   0.48 at 28°, 0.54 at 40° and 0.66 at 64°, at a hue of 212–217°.
+- The owner then asked for a bluer clear sky with less pale white toward the horizon
+  (2026-10-04). Seen on a clear day, the low sky is now drawn as if a little higher,
+  with less of the pale haze (`horizon_blue`, fading as cloud closes in and by night).
+  - Near the horizon looking up, saturation rises from 0.24 to 0.37; just above the
+    hills it rises from 0.34 to 0.43, at the same brightness.
+  - The light the sky gives keeps its colours, so shade does not turn teal.
 
 **Clouds** (`shaders/clouds.gdshaderinc`, `pristine_sky.gdshader`).
 - One layer of fair-weather cumulus, 1,100 m up. The sky draws it, and every lit
@@ -285,6 +291,16 @@ realistic sky, clouds with shadows, and less sky light reflected in sun shadows.
   redraw its lighting at every move.
 - Overhead, two finer octaves make the heaps lumpy. They fade with distance, where they
   would shimmer, and far clouds thin into the haze near the horizon.
+- Looking up, the clouds have more texture (the owner, 2026-10-04):
+  - Two more octaves, in the sky as seen only, raise billows a few metres across and
+    fray the edges. The lighting sky needs none of them.
+  - A short step toward the sun (30 m, and 8 m for the finest billows) finds which way
+    each billow faces. Its sunward side is lit and its folds shaded, mostly in thick
+    cloud and a little in thin.
+  - Each octave fades before its billows shrink under about ten pixels, at any
+    resolution, so low and far cloud does not speckle.
+  - Cloud overhead was smooth and soft before; it is now lumpy, like cumulus seen from
+    below.
 - A cloud is lit where it thins toward the sun and grey-blue where it thickens, and its
   thin edges glow. It is cream in the afternoon and takes the sun's orange only near
   sunrise and sunset.

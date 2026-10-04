@@ -24,6 +24,8 @@ uniform vec3 cloud_shade : source_color = vec3(0.58,0.64,0.73);
 uniform float overcast = 0.0;
 uniform float deck = 0.0;
 uniform float rain = 0.0;
+// How much bluer the low sky is drawn on a clear day (0 to 1), as seen only.
+uniform float horizon_blue = 0.0;
 uniform float stars = 0.0;
 // The sky lights the scene through its cubemap (ambient light and reflections): there it
 // is drawn light_boost times brighter, so the fill it gives is set apart from how bright
@@ -45,10 +47,13 @@ void sky() {
 	vec3 sun=LIGHT0_ENABLED ? LIGHT0_DIRECTION : vec3(0.0,1.0,0.0);
 	float to_sun=max(dot(dir,sun),0.0);
 	// Rayleigh-like gradient: blue overhead, pale and bright in the lowest few degrees.
+	// Seen on a clear day, the low sky is drawn as if a little higher, with less of the
+	// pale haze: bluer down to the hills. The light the sky gives keeps its colours.
 	float h=clamp(up,0.0,1.0);
-	vec3 color=mix(horizon,zenith,pow(h,0.45));
+	float blue=AT_CUBEMAP_PASS ? 0.0 : horizon_blue;
+	vec3 color=mix(horizon,zenith,pow(h+blue*0.16*(1.0-h)*(1.0-h),0.45));
 	// Mie haze: the air brightens toward the horizon and most of all around the sun.
-	color+=horizon*haze*pow(1.0-h,6.0)*0.35;
+	color+=horizon*haze*pow(1.0-h,6.0)*0.35*(1.0-0.85*blue);
 	color+=mix(horizon,glow_color,glow_amount)*haze*pow(to_sun,8.0)*0.55;
 	color=mix(color,glow_color,glow_amount*pow(1.0-h,3.0)*(0.35+0.65*pow(to_sun,2.0)));
 	// Under a deck of cloud no blue shows, even at the horizon: the haze there is grey.
@@ -63,17 +68,47 @@ void sky() {
 		vec2 p=cloud_eye.xz+dir.xz*reach;
 		vec2 uv=(p+cloud_offset)/cloud_layer.y;
 		float near=1.0-smoothstep(2500.0,9000.0,reach);
-		// Two finer octaves overhead make the heaps lumpy.
-		float d=cloud_mix(texture(cloud_noise,uv).rg)+((texture(cloud_noise,uv*3.7+vec2(0.37,0.61)).r-0.5)*0.22+(texture(cloud_noise,uv*9.3+vec2(0.71,0.13)).r-0.5)*0.1)*near;
+		// Finer octaves overhead make the heaps lumpy; as seen, two more raise billows a few
+		// metres across and fray the edges (the lighting sky needs none of it).
+		float n1=texture(cloud_noise,uv*3.7+vec2(0.37,0.61)).r-0.5;
+		float n2=texture(cloud_noise,uv*9.3+vec2(0.71,0.13)).r-0.5;
+		float fine=0.0;
+		float n3=0.0;
+		// How many of the noise's features (about 68 texels across) a pixel spans: an
+		// octave's billows fade before they shrink under about ten pixels, where they would
+		// only speckle (far, or seen at a slant).
+		float per_px=length(fwidth(uv))*512.0/68.0;
+		float keep2=1.0-smoothstep(0.04,0.12,per_px*9.3);
+		float keep3=1.0-smoothstep(0.04,0.12,per_px*23.0);
+		if(!AT_CUBEMAP_PASS) {
+			n3=texture(cloud_noise,uv*23.0+vec2(0.19,0.83)).r-0.5;
+			fine=(n3*0.05+(texture(cloud_noise,uv*51.0+vec2(0.53,0.29)).r-0.5)*0.025)*keep3;
+		}
+		float d=cloud_mix(texture(cloud_noise,uv).rg)+(n1*0.22+n2*0.1+fine)*near;
 		float edge=mix(0.24,0.06,near);
 		clouded=smoothstep(cloud_layer.z-edge*0.5,cloud_layer.z+edge*0.5,d)*mix(smoothstep(0.015,0.14,up),1.0,deck);
 		vec2 toward_sun=normalize(sun.xz+vec2(1e-5))*140.0;
 		float d_sun=cloud_mix(texture(cloud_noise,(p+toward_sun+cloud_offset)/cloud_layer.y).rg);
 		float lit=clamp(0.6+(d-d_sun)*4.0,0.0,1.0);
+		// As seen, a short step toward the sun finds which way each billow faces: its sunward
+		// side is lit and its folds shaded, and a little of it shows even in thin, bright
+		// cloud.
+		float billow=0.0;
+		if(!AT_CUBEMAP_PASS) {
+			vec2 toward=normalize(sun.xz+vec2(1e-5))/cloud_layer.y;
+			float n1s=texture(cloud_noise,(uv+toward*30.0)*3.7+vec2(0.37,0.61)).r-0.5;
+			float n2s=texture(cloud_noise,(uv+toward*30.0)*9.3+vec2(0.71,0.13)).r-0.5;
+			// The finest billows step a few metres, across their own size.
+			float n3s=texture(cloud_noise,(uv+toward*8.0)*23.0+vec2(0.19,0.83)).r-0.5;
+			billow=((n1-n1s)*0.22+(n2-n2s)*0.1*keep2+(n3-n3s)*0.07*keep3)*near;
+			lit=clamp(lit+billow*14.0,0.0,1.0);
+		}
 		// Thin cloud lets the sun through and glows at its edges; thick middles are grey.
 		float thick=smoothstep(cloud_layer.z,cloud_layer.z+0.3,d);
 		vec3 cloud=mix(cloud_shade,cloud_lit,clamp(lit*(1.0-0.5*thick)+0.35*(1.0-thick)+0.25*pow(to_sun,4.0),0.0,1.0));
-		cloud*=mix(1.0,0.85-0.15*overcast,thick*thick)*mix(1.0,0.85,overcast);
+		// Billows shade softly: the light eases off rather than flattening at a limit.
+		float shade=billow*6.0;
+		cloud*=mix(1.0,0.85-0.15*overcast,thick*thick)*mix(1.0,0.85,overcast)*(1.0+0.12*shade/(1.0+abs(shade)));
 		// A deck of full cloud is an even grey, its heaps faint; rain cloud is darker.
 		vec3 even=mix(cloud_shade,cloud_lit,0.6);
 		even=mix(vec3(dot(even,vec3(0.2126,0.7152,0.0722))),even,0.25)*0.82;
