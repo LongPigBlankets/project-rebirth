@@ -310,6 +310,30 @@ realistic sky, clouds with shadows, and less sky light reflected in sun shadows.
     resolution, so low and far cloud does not speckle.
   - Cloud overhead was smooth and soft before; it is now lumpy, like cumulus seen from
     below.
+- The owner found the clouds then fine but a little thin (2026-10-05). As seen (the
+  lighting sky and the light it gives are unchanged):
+  - The sky's own boost (deeper and bluer, `seen_sky`) is applied to the sky behind the
+    clouds, no longer to the clouds. It had turned a cloud's grey shade blue, up to 1.5
+    times as saturated near the horizon, so thick cloud read as sky showing through thin
+    cloud. Their shade is also a more neutral grey (`cloud_shade`, 45% toward its grey).
+  - Cores are solid (they let 4% of the sky through before), and thick middles are darker
+    (0.76 of the edges' brightness, was 0.85): a cumulus base is grey under its bright
+    edges.
+  - Edges are as crisp as the pixels allow: soft only where a pixel spans many billows
+    (`fwidth`), not by distance.
+  - Low clouds stay solid down to the last degree or two and fade into the haze instead
+    of thinning out from 8° up.
+  - Seen low, a heap shows its side: where the cloud ends a little nearer the eye (its
+    flat base, lowest on screen) it is darker and greyer, and where it ends a little
+    beyond (its top) brighter.
+  - A clear sky is unchanged: it captures the same to the level in 255.
+  - Tried and dropped:
+    - Clouds marched as volumes (flat bases, rounded tops, depth, curved with the
+      earth). They had depth, but their shapes came from the smooth heaps alone (the
+      fine octaves, raised as tall as the heaps, stood up as spires), and the owner found
+      them weird for the lack of detail.
+    - Folding the middle octave into rounded lobes, which drew a crackle of grey creases
+      inside the clouds.
 - A cloud is lit where it thins toward the sun and grey-blue where it thickens, and its
   thin edges glow. It is cream in the afternoon and takes the sun's orange only near
   sunrise and sunset.

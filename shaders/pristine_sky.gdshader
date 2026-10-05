@@ -41,6 +41,17 @@ uniform float seen_hue = 0.0;
 #include "res://shaders/clouds.gdshaderinc"
 
 float hash(vec2 p) { vec3 a=fract(vec3(p.xyx)*0.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
+
+// The sky as seen: deeper than the light it gives, most low down (the designed colours are
+// pale there), and turned toward blue; overhead a clear sky is blue, not azure. Only the
+// sky: deepened with it, a cloud's grey shade turned blue and read as sky through thin cloud.
+vec3 seen_sky(vec3 c,float h) {
+	float deepen=mix(seen_saturation,mix(1.0,seen_saturation,0.1),smoothstep(0.1,0.8,h));
+	c=max(mix(vec3(dot(c,vec3(0.2126,0.7152,0.0722))),c,deepen),vec3(0.0));
+	vec3 grey_axis=vec3(0.57735);
+	return max(c*cos(seen_hue)+cross(grey_axis,c)*sin(seen_hue)+grey_axis*dot(grey_axis,c)*(1.0-cos(seen_hue)),vec3(0.0));
+}
+
 void sky() {
 	vec3 dir=EYEDIR;
 	float up=dir.y;
@@ -63,6 +74,9 @@ void sky() {
 	// layer), with darker middles; fine detail overhead, fading with distance (it would
 	// shimmer); far clouds thin into the haze at the horizon.
 	float clouded=0.0;
+	vec3 cloud_seen=vec3(0.0);
+	// As seen, a cloud's shade is a more neutral grey than the light it gives.
+	vec3 shade_tone=AT_CUBEMAP_PASS ? cloud_shade : mix(vec3(dot(cloud_shade,vec3(0.2126,0.7152,0.0722))),cloud_shade,0.55);
 	if(up>0.0 && cloud_layer.z<0.999) {
 		float reach=(cloud_layer.x-cloud_eye.y)/max(up,0.02);
 		vec2 p=cloud_eye.xz+dir.xz*reach;
@@ -85,8 +99,13 @@ void sky() {
 			fine=(n3*0.05+(texture(cloud_noise,uv*51.0+vec2(0.53,0.29)).r-0.5)*0.025)*keep3;
 		}
 		float d=cloud_mix(texture(cloud_noise,uv).rg)+(n1*0.22+n2*0.1+fine)*near;
-		float edge=mix(0.24,0.06,near);
-		clouded=smoothstep(cloud_layer.z-edge*0.5,cloud_layer.z+edge*0.5,d)*mix(smoothstep(0.015,0.14,up),1.0,deck);
+		// As seen, cumulus have defined edges, as crisp as the pixels allow (soft only where a
+		// pixel spans many billows), and low clouds stay solid down to the last degree or two,
+		// fading into the haze instead (below). The lighting sky keeps its soft edges and
+		// thins its low clouds out, so the light it gives does not change.
+		float edge=AT_CUBEMAP_PASS ? mix(0.24,0.06,near) : max(mix(0.12,0.05,near),fwidth(d)*1.5);
+		float low=AT_CUBEMAP_PASS ? smoothstep(0.015,0.14,up) : smoothstep(0.003,0.025,up);
+		clouded=smoothstep(cloud_layer.z-edge*0.5,cloud_layer.z+edge*0.5,d)*mix(low,1.0,deck);
 		vec2 toward_sun=normalize(sun.xz+vec2(1e-5))*140.0;
 		float d_sun=cloud_mix(texture(cloud_noise,(p+toward_sun+cloud_offset)/cloud_layer.y).rg);
 		float lit=clamp(0.6+(d-d_sun)*4.0,0.0,1.0);
@@ -105,10 +124,22 @@ void sky() {
 		}
 		// Thin cloud lets the sun through and glows at its edges; thick middles are grey.
 		float thick=smoothstep(cloud_layer.z,cloud_layer.z+0.3,d);
-		vec3 cloud=mix(cloud_shade,cloud_lit,clamp(lit*(1.0-0.5*thick)+0.35*(1.0-thick)+0.25*pow(to_sun,4.0),0.0,1.0));
+		vec3 cloud=mix(shade_tone,cloud_lit,clamp(lit*(1.0-0.5*thick)+0.35*(1.0-thick)+0.25*pow(to_sun,4.0),0.0,1.0));
 		// Billows shade softly: the light eases off rather than flattening at a limit.
 		float shade=billow*6.0;
-		cloud*=mix(1.0,0.85-0.15*overcast,thick*thick)*mix(1.0,0.85,overcast)*(1.0+0.12*shade/(1.0+abs(shade)));
+		// As seen, thick middles are darker (a cumulus base is grey under its bright edges).
+		cloud*=mix(1.0,(AT_CUBEMAP_PASS ? 0.85 : 0.76)-0.15*overcast,thick*thick)*mix(1.0,0.85,overcast)*(1.0+0.12*shade/(1.0+abs(shade)));
+		// Seen low, a heap shows its side: its flat base is the edge nearer the eye (lowest on
+		// screen) and its top the edge beyond. So where the cloud ends a little nearer it is
+		// darker and bluer, and where it ends a little beyond it is brighter. Overhead there is
+		// no side to see.
+		if(!AT_CUBEMAP_PASS) {
+			vec2 along=normalize(dir.xz+vec2(1e-5))*160.0;
+			float d_nearer=cloud_mix(texture(cloud_noise,(p-along+cloud_offset)/cloud_layer.y).rg);
+			float d_beyond=cloud_mix(texture(cloud_noise,(p+along+cloud_offset)/cloud_layer.y).rg);
+			float side=clamp((d_beyond-d_nearer)*3.0,-1.0,1.0)*(1.0-smoothstep(0.25,0.7,up));
+			cloud=mix(cloud,shade_tone*0.85,0.45*max(side,0.0))*(1.0+0.15*max(-side,0.0));
+		}
 		// A deck of full cloud is an even grey, its heaps faint; rain cloud is darker.
 		vec3 even=mix(cloud_shade,cloud_lit,0.6);
 		even=mix(vec3(dot(even,vec3(0.2126,0.7152,0.0722))),even,0.25)*0.82;
@@ -117,31 +148,30 @@ void sky() {
 		// Only near sunrise and sunset do clouds catch the sun's glow; a deck of full cloud
 		// hides the sun from its own underside.
 		cloud=mix(cloud,glow_color*1.2,clamp(glow_amount-0.4,0.0,0.6)*(1.0-deck));
-		color=mix(color,cloud*(0.75+0.3*h)*mix(1.0,1.5,pow(to_sun,6.0)),clouded*0.96);
+		cloud_seen=cloud*(0.75+0.3*h)*mix(1.0,1.5,pow(to_sun,6.0));
+		// Far clouds take on the colour of the air between, paler toward the horizon, but stay
+		// solid.
+		if(!AT_CUBEMAP_PASS) cloud_seen=mix(cloud_seen,seen_sky(color,h),(1.0-exp(-reach/28000.0))*0.65);
 	}
 	// Below the horizon: the valley's far ground, seen only past the hills.
 	color=mix(color,ground_color,smoothstep(0.0,-0.08,up));
-	// The sun itself, soft-edged, with a bright aureole, hidden behind cloud.
+	// The sun itself, soft-edged, with a bright aureole, hidden behind cloud (laid over it
+	// below).
 	if(LIGHT0_ENABLED && !AT_CUBEMAP_PASS) {
 		float disc=smoothstep(sun_size,sun_size+0.0002,dot(dir,sun));
-		color+=LIGHT0_COLOR*disc*sun_strength*smoothstep(-0.02,0.02,sun.y)*(1.0-clouded);
+		color+=LIGHT0_COLOR*disc*sun_strength*smoothstep(-0.02,0.02,sun.y);
 	}
 	// A few stars on moonlit nights.
 	if(stars>0.0 && up>0.0) {
 		vec2 cell=floor(dir.xz/(up+0.2)*220.0);
 		float star=step(0.9975,hash(cell));
-		color+=vec3(star*stars*smoothstep(0.05,0.3,up)*(1.0-clouded));
+		color+=vec3(star*stars*smoothstep(0.05,0.3,up));
 	}
 	// The light the sky gives is less blue than it looks: open shade under a clear sky
-	// otherwise turns cyan.
-	if(AT_CUBEMAP_PASS) color=mix(vec3(dot(color,vec3(0.2126,0.7152,0.0722))),color,0.7);
-	else {
-		// Seen, the sky is deeper than the light it gives, most low down (the designed
-		// colours are pale there); overhead a clear sky is blue, not azure.
-		float deepen=mix(seen_saturation,mix(1.0,seen_saturation,0.1),smoothstep(0.1,0.8,h));
-		color=max(mix(vec3(dot(color,vec3(0.2126,0.7152,0.0722))),color,deepen),vec3(0.0));
-		vec3 grey_axis=vec3(0.57735);
-		color=max(color*cos(seen_hue)+cross(grey_axis,color)*sin(seen_hue)+grey_axis*dot(grey_axis,color)*(1.0-cos(seen_hue)),vec3(0.0));
-	}
+	// otherwise turns cyan. As seen, the sky is deepened before the clouds go over it.
+	if(AT_CUBEMAP_PASS) {
+		color=mix(color,cloud_seen,clouded*0.96);
+		color=mix(vec3(dot(color,vec3(0.2126,0.7152,0.0722))),color,0.7);
+	} else color=mix(seen_sky(color,h),cloud_seen,clouded);
 	COLOR=color*energy*(AT_CUBEMAP_PASS ? light_boost : 1.0);
 }
