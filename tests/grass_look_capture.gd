@@ -132,6 +132,9 @@ const VIEWS:={
 	"hill-far":{"target":Vector3(142,0,0),"distance":8.0,"yaw":1.57,"tilt":0.02,"look":1.7},
 	"hill-far-nw":{"target":Vector3(-15.7,0,184.3),"distance":8.0,"yaw":0.785,"tilt":0.02,"look":1.7},
 	"bank-low":{"z":120.0,"distance":12.0,"yaw":1.3,"tilt":0.25},
+	# Toward the setting sun (west-north-west at 18:30) at eye height, through the western
+	# woods' edge: backlit crowns, the sun's glow and any rays.
+	"sunset-woods":{"target":Vector3(24,0,110),"distance":45.0,"yaw":1.33,"tilt":0.02,"look":7.0},
 }
 var app
 var terrain

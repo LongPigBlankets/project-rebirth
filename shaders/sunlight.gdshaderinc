@@ -51,6 +51,15 @@ void light() {
 		vec3 sl_F = sl_f0 + (sl_f90 - sl_f0) * sun_schlick(sl_cLdotH);
 		SPECULAR_LIGHT += sl_cNdotL * sl_D * sl_F * sl_G * LIGHT_COLOR * sl_attenuation * SPECULAR_AMOUNT;
 	}
+#ifdef SUNLIGHT_FORWARD
+	// Looking toward the sun through thin leaves and blades, the light they let through comes
+	// mostly forward: sunlit ones glow, at the rims of backlit crowns and tufts above all
+	// (inner ones lie in the outer ones' shadow). SUNLIGHT_FORWARD sets how strongly.
+	if (LIGHT_IS_DIRECTIONAL) {
+		float sl_forward = pow(clamp(dot(-VIEW, LIGHT), 0.0, 1.0), 8.0);
+		DIFFUSE_LIGHT += LIGHT_COLOR * BACKLIGHT * sl_forward * sl_attenuation * SUNLIGHT_FORWARD;
+	}
+#endif
 #ifdef SUNLIGHT_SHEEN
 	// The sky mirrored at a graze. Godot draws a sky reflection wherever the sky is, shadow
 	// or not, from its lighting sky (drawn brighter than the sky on screen to lift the

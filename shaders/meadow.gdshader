@@ -14,6 +14,7 @@ render_mode cull_disabled;
 // Default lighting, with the clouds' shadows on the sun and the sky's sheen that sun
 // shadows take away; the crowns' shade over the ground.
 #define SUNLIGHT_SHEEN
+#define SUNLIGHT_FORWARD 1.2
 #include "res://shaders/sunlight.gdshaderinc"
 #include "res://shaders/canopy.gdshaderinc"
 // The sky the crowns leave open over the tuft.

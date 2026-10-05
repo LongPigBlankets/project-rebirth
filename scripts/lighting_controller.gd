@@ -426,6 +426,16 @@ func _apply_photographic(hour:float,day:float,night:float,dawn:float,dusk:float)
 	pristine_sky.set_shader_parameter("horizon",horizon)
 	pristine_sky.set_shader_parameter("glow_color",Color("ffb070").lerp(Color("ff7a4a"),dusk))
 	pristine_sky.set_shader_parameter("glow_amount",clampf(low*0.6+dawn+dusk,0.0,1.0)*day)
+	# Round a low sun (about 20 degrees up until it sets), as seen: its glare, rays through
+	# gaps in the clouds, clouds lit from the side and below, and from a few degrees up the
+	# earth's shadow and the Belt of Venus opposite it. The glow (bloom) blooms more round it.
+	var setting:=(1.0-smoothstep(0.03,0.34,sin(e)))*smoothstep(-0.03,0.0,sin(e))
+	pristine_sky.set_shader_parameter("sun_glare",setting)
+	pristine_sky.set_shader_parameter("sun_rays",setting)
+	pristine_sky.set_shader_parameter("cloud_sunset",(1.0-smoothstep(0.06,0.3,sin(e)))*smoothstep(-0.05,0.0,sin(e)))
+	pristine_sky.set_shader_parameter("venus_belt",1.0-smoothstep(0.02,0.12,sin(e)))
+	environment.glow_intensity=lerpf(environment.glow_intensity,0.55,setting*day)
+	environment.glow_hdr_threshold=lerpf(environment.glow_hdr_threshold,1.0,setting*day)
 	# Below the horizon the sky map is the sunlit meadow: its warm olive bounce lights the
 	# undersides of crowns and the shaded side of trunks.
 	pristine_sky.set_shader_parameter("ground_color",Color("7a7550").lerp(Color("141a18"),night))

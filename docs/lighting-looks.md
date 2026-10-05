@@ -471,6 +471,50 @@ checks the canopy map, the cloud cover, the cycle and its night-time turns, the 
 rain (one spell a week, by day, never on the first two days, about every seventh day),
 soaking and drying, drift, day-only shadows and which meshes take the overlay.
 
+### Sunset round the sun (2026-10-05)
+
+The owner found the sunset bland. It was a flat salmon gradient, with a small pale disc,
+evenly tinted clouds and dark tree silhouettes. Added, as seen (the light the sky gives
+is unchanged), from the sun about 20° up until it sets (`setting` in
+`_apply_photographic`):
+- **The sun:** near the horizon its disc reddens and dims, with a darker limb. Round it,
+  an aureole hugs the disc and a wider warm glow spreads (`sun_glare`). The glow (bloom)
+  is stronger (intensity 0.55, threshold 1.0). As it sets behind the western hills, an
+  orange glow stands on the horizon where there was flat pink.
+- **Clouds** (`cloud_sunset`): the low sun lights them from the side and below.
+  - Away from it their undersides glow orange on its side of the sky and pink beyond,
+    against the blue-violet sky: the strongest change.
+  - Within about 25° of it they are backlit: dark grey-violet bodies with their thin,
+    sun-facing edges lined with gold. (Lining every thin edge drew white outlines round
+    brown blobs.)
+- **Rays** (`sun_rays`): each view ray is followed through the haze under the clouds,
+  densest near the ground, to see whether the clouds shade each point from the sun (the
+  test that casts their shadows on the land). The sky's glow, and the haze in front of
+  the clouds, take the shafts. They show only when a cloud's edge crosses the sun: a
+  first try that only asked whether cloud lay between a point of the sky and the sun
+  drew nothing.
+- **Opposite the sun** (`venus_belt`): the earth's shadow rises as a dusky blue band,
+  with a pink band (the Belt of Venus) above it. The eastern hills hide most of it.
+- **Backlit leaves and grass** (`SUNLIGHT_FORWARD` in `sunlight.gdshaderinc`): looking
+  toward the sun through them, the light they let through comes forward, so sunlit ones
+  glow, at the rims of crowns and tufts above all. Grass facing the setting sun is
+  about 10% brighter. Leaves are set at 2, grass at 1.2. It holds all day, but only a
+  view toward the sun shows it, so midday frames are unchanged.
+- **Cost:** a 16-sample loop over sky pixels near the sun, at sunset only, and a few
+  instructions per leaf and blade. The GPU timings in this session varied up to twofold
+  between identical runs and could not resolve the cost; in comparable runs the
+  eye-height views matched within a millisecond.
+- **Views:** `sunset-woods` looks toward the setting sun at eye height through the
+  western woods' edge.
+
+Not done, and worth trying next:
+- Light shafts through the trees (Godot's volumetric fog, forward scattering, at golden
+  hour only). It would cost about a millisecond and haze the whole frame.
+- Holding the low sun's light to the horizon. Today the sun's light falls to about 4% of
+  noon by 18:36, while it is still 4° up, so the land turns dusky purple half an hour
+  before sunset. Real low sun stays golden until it touches the horizon. This would
+  change the approved dusk timing.
+
 ## Reproduce the comparison
 
 ```sh

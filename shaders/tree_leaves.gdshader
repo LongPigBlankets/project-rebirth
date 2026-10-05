@@ -49,7 +49,9 @@ varying float cluster;
 varying float tree_random;
 // Each tree's own shade of its species' green.
 varying vec3 tree_tint;
-// Default lighting, with the clouds' shadows on the sun (sunlight.gdshaderinc).
+// Default lighting, with the clouds' shadows on the sun, and leaves glowing when backlit
+// (sunlight.gdshaderinc).
+#define SUNLIGHT_FORWARD 2.0
 #include "res://shaders/sunlight.gdshaderinc"
 
 // Autumn colours (linear albedo): a first and a second hue each species turns to.
