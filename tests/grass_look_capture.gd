@@ -22,6 +22,9 @@ extends SceneTree
 ##   GRASS_LOOK_JSON     optional path for the timing results
 ##   GRASS_LOOK_SET      one JSON config (as below) applied before capturing
 ##   GRASS_LOOK_PLACE    "kind@x,y[,turns];..." finished buildings placed first (tiles)
+##   GRASS_LOOK_STEEL_MILL "1" builds the steel mill cheat's roofed mill (cheats.gd); the
+##                       "mill-*" views aim at its hall
+##   GRASS_LOOK_ROOFS    "hidden" cuts every hall away (main.gd's H)
 ##   GRASS_LOOK_RUN      game hours to simulate before capturing (settlers walk, paths wear)
 ##   GRASS_LOOK_ENV      JSON of environment switches applied after the look, e.g.
 ##                       {"ssao":false,"ssil":false,"msaa":0,"taa":true,"soft_shadows":4,
@@ -135,7 +138,18 @@ const VIEWS:={
 	# Toward the setting sun (west-north-west at 18:30) at eye height, through the western
 	# woods' edge: backlit crowns, the sun's glow and any rays.
 	"sunset-woods":{"target":Vector3(24,0,110),"distance":45.0,"yaw":1.33,"tilt":0.02,"look":7.0},
+	# The steel mill (GRASS_LOOK_STEEL_MILL): "mill" is the aim from its hall's middle. From
+	# the south-east, where the ventilation and the exhaust chimneys stand outside the east
+	# wall; from the game's camera; at eye height from the east; at the east door; and
+	# from the north-west.
+	"mill-mid":{"mill":Vector3(2,0,0),"distance":50.0,"yaw":0.75,"tilt":0.48},
+	"mill-strategy":{"mill":Vector3(0,0,0),"distance":90.0,"yaw":0.3,"tilt":0.85},
+	"mill-low":{"mill":Vector3(6,0,2),"distance":34.0,"yaw":1.25,"tilt":0.1,"look":4.0},
+	"mill-door":{"mill":Vector3(9,0,4),"distance":11.0,"yaw":1.2,"tilt":0.2,"look":1.8},
+	"mill-north":{"mill":Vector3(0,0,-6),"distance":44.0,"yaw":3.75,"tilt":0.42},
 }
+## The middle of the steel mill's hall (GRASS_LOOK_STEEL_MILL), on the ground.
+var mill_centre:=Vector3(81,0,67)
 var app
 var terrain
 var probe_shaders:={}
@@ -171,6 +185,7 @@ func _aim(view_name:String) -> void:
 	# the aim is raised: the camera itself keeps clear of the ground only, so it can look up.
 	var look:float=v.get("look",0.0)
 	var aim:Vector3=v.get("target",Vector3(terrain.river_details.center_at(v.get("z",100.0)),0,v.get("z",100.0)))
+	if v.has("mill"): aim=mill_centre+v.mill
 	app.camera_controller.height_sampler=func(point:Vector3) -> float: return app.state.walking_surface_height(point)+(look if Vector2(point.x-aim.x,point.z-aim.z).length()<0.5 else 0.0)
 	app.camera_target=aim
 	app.distance=v.distance
@@ -287,9 +302,17 @@ func run() -> void:
 		var tile:=Vector2i(int(at[0]),int(at[1]))
 		var turns:=int(at[2]) if at.size()>2 else 0
 		if world.place_building(parts[0],tile,turns,true)==null: print("GRASS_LOOK_PLACE failed ",entry," ",world.placement_error(parts[0],tile,turns,-1,true))
+	if env("GRASS_LOOK_STEEL_MILL","")=="1":
+		world.research.cheat_unlock_all=true
+		world.apply_research()
+		print("GRASS_LOOK_STEEL_MILL ",load("res://scripts/cheats.gd").execute(world,"steel mill"))
+		if not world.enclosures.is_empty():
+			var hall:Rect2i=load("res://scripts/enclosures.gd").rect(world.enclosures[-1])
+			mill_centre=Vector3(hall.position.x+hall.size.x*0.5,0,hall.position.y+hall.size.y*0.5)*2.0
 	app.simulation.publish()
 	app._sync_snapshot()
-	if not env("GRASS_LOOK_PLACE","").is_empty(): app.view.refresh_buildings()
+	if not env("GRASS_LOOK_PLACE","").is_empty() or env("GRASS_LOOK_STEEL_MILL","")=="1": app.view.refresh_buildings()
+	if env("GRASS_LOOK_ROOFS","")=="hidden": app._set_roofs(false)
 	# GRASS_LOOK_RUN: let the settlement live for a while (paths wear where settlers walk).
 	var hours:=float(env("GRASS_LOOK_RUN","0"))
 	if hours>0.0:

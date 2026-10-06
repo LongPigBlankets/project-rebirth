@@ -10,7 +10,8 @@ func settle() -> void:
 	for i in range(8): await process_frame
 func run() -> void:
 	var groups:=Menu.grouped_buildings()
-	expect(groups.keys()==["housing","storage","amenities","extraction","production","transport","defence"],"Seven sections including Defence")
+	expect(groups.keys()==["housing","storage","amenities","extraction","production","structures","transport","defence"],"Eight sections including Structures and Defence")
+	expect(groups.structures.is_empty(),"Structures holds halls, not buildings")
 	expect(groups.housing==["tent"],"Housing contains only tent")
 	expect(groups.storage==["storage"],"Storage contains only storage")
 	expect(groups.amenities==["campfire","oven","medical_station","latrine"],"Amenities includes medical care and sanitation")
@@ -44,6 +45,12 @@ func run() -> void:
 	app.build_kind=""
 	RenderingServer.force_draw(false)
 	root.get_texture().get_image().save_png("/private/tmp/rebirth-build-menu-amenities.png")
+	menu.sections.structures.header.pressed.emit(); await settle()
+	expect(menu.sections.structures.content.visible and menu.sections.structures.count==1 and menu.enclosure_buttons.has("steel_hall"),"Structures offers the steel hall")
+	menu.enclosure_buttons.steel_hall.pressed.emit()
+	expect(app.enclosure_kind=="steel_hall" and app.build_kind.is_empty(),"The hall button starts drawing a hall")
+	app._cancel_build()
+	expect(app.enclosure_kind.is_empty(),"Cancelling stops drawing it")
 	menu.sections.transport.header.pressed.emit(); await settle()
 	expect(menu.sections.transport.content.visible and menu.sections.transport.count==0,"Empty Transport section can be opened")
 	menu.sections.transport.header.pressed.emit(); await settle()

@@ -84,6 +84,10 @@ const Skills=preload("res://scripts/skill_progression.gd")
 var practice_jobs: Dictionary={}
 var navigation: TerrainNavigation = TerrainNavigation.new()
 var navigation_revision:=0
+const Enclosures=preload("res://scripts/enclosures.gd")
+## Player-built halls (enclosures.gd): id, kind, name, rect [x, y, w, h], doors, paid.
+var enclosures: Array=[]
+var enclosure_revision:=0
 var movement_index=preload("res://scripts/settler_spatial_index.gd").new()
 var movement_index_active:=false
 var elapsed: float = 0.0
@@ -176,6 +180,7 @@ func rebuild_navigation() -> void:
 	Water.rebuild_banks(self)
 	navigation.update()
 	navigation.configure(terrain_heights)
+	navigation.set_walls(Enclosures.wall_edges(self))
 	# update() does not clear points unless dirty; explicitly clear occupied cells.
 	navigation.fill_solid_region(navigation.region, false)
 	navigation.fill_solid_region(Rect2i(-50,-25,50,75),true)
@@ -192,6 +197,7 @@ func rebuild_navigation() -> void:
 		var open_bridge: bool = building.kind == "bridge" and usable_building(building)
 		navigation.fill_solid_region(Rect2i(building.tile, building.footprint()), not open_bridge and building.kind!="trap" and building.hp>0)
 		if building.kind == "bridge": building.stats.navigation_open = open_bridge
+	Enclosures.apply_stands(self)
 
 func walkable(tile: Vector2i) -> bool:
 	return navigation.is_in_boundsv(tile) and not navigation.is_point_solid(tile)
@@ -285,7 +291,7 @@ func walking_surface_height(position: Vector3) -> float:
 	return Elevation.height_at(terrain_heights,position)
 
 func terrain_edge_allowed(a: Vector2i,b: Vector2i) -> bool:
-	return Elevation.edge_allowed(terrain_heights,a,b)
+	return Elevation.edge_allowed(terrain_heights,a,b) and not navigation.crosses_wall(a,b)
 
 func get_building(id: int) -> BuildingData:
 	for b in buildings:
@@ -329,6 +335,8 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 		return "The communal stockpile must remain accessible."
 	for bridge in fixed_bridges:
 		if rect.intersects(bridge.rect): return "The concrete bridge stands here."
+	var hall_error:=Enclosures.building_error(self,kind,rect,candidate)
+	if not hall_error.is_empty(): return hall_error
 	if kind!="bridge":
 		var site:=_site_range(rect)
 		if site.y-site.x>FLATTEN_LIMIT+0.001: return "The ground here varies by more than 1 m. Flatten it first."
@@ -419,6 +427,42 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	_replan_paths()
 	DebugLog.write("INFO", "building_placed", b.to_dict(), elapsed)
 	return b
+
+## Why a hall of this kind cannot enclose these tiles, or "" (enclosures.gd).
+func enclosure_error(kind: String, rect: Rect2i, scenario: bool=false) -> String:
+	return Enclosures.error(self,kind,rect,-1,scenario)
+
+## Builds a hall round a rectangle of tiles: paid for at once from storage and carried
+## loads (scenario: free), standing at once. Returns its id, or -1.
+func build_enclosure(kind: String, rect: Rect2i, scenario: bool=false) -> int:
+	var error:=enclosure_error(kind,rect,scenario)
+	if not error.is_empty():
+		DebugLog.write("WARN","enclosure_rejected",{"kind":kind,"rect":str(rect),"reason":error},elapsed)
+		return -1
+	if not scenario and not Construction.pay_for(self,Enclosures.cost(kind,rect)): return -1
+	var hall:={"id":next_id,"kind":kind,"name":str(Enclosures.kit(kind).get("name","Hall")),
+		"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"doors":Enclosures.choose_doors(self,rect),"paid":not scenario}
+	next_id+=1
+	enclosures.append(hall)
+	enclosure_revision+=1
+	rebuild_navigation()
+	_replan_paths()
+	DebugLog.write("INFO","enclosure_built",hall,elapsed)
+	return int(hall.id)
+
+## Takes a hall down, returning what it cost to storage.
+func remove_enclosure(id: int) -> bool:
+	for i in range(enclosures.size()):
+		var hall: Dictionary=enclosures[i]
+		if int(hall.id)!=id: continue
+		if hall.get("paid",false): Construction.refund(self,Enclosures.cost(hall.kind,Enclosures.rect(hall)))
+		enclosures.remove_at(i)
+		enclosure_revision+=1
+		rebuild_navigation()
+		_replan_paths()
+		DebugLog.write("INFO","enclosure_removed",{"id":id},elapsed)
+		return true
+	return false
 
 func relocate_building(b: BuildingData, tile: Vector2i, rotation: int) -> String:
 	var error := placement_error(b.kind, tile, rotation, b.id)
@@ -1257,7 +1301,7 @@ func save_to(path: String) -> Error:
 	if file == null:
 		DebugLog.write("ERROR", "save_failed", {"path": path, "error": FileAccess.get_open_error()}, elapsed)
 		return FileAccess.get_open_error()
-	file.store_string(JSON.stringify({"version": DataSchema.VERSION,"cache_seed":cache_seed,"combat":combat.to_dict(),"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled, "foot_traffic": _encode_foot_traffic()}, "\t"))
+	file.store_string(JSON.stringify({"version": DataSchema.VERSION,"cache_seed":cache_seed,"combat":combat.to_dict(),"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled, "foot_traffic": _encode_foot_traffic(), "enclosures": enclosures}, "\t"))
 	file.flush()
 	var write_error:=file.get_error()
 	file.close()
@@ -1345,6 +1389,9 @@ static func load_from(path: String) -> WorldState:
 	for person in state.settlers: state.next_id = maxi(state.next_id, person.id + 1)
 	for building in state.buildings: state.next_id = maxi(state.next_id, building.id + 1)
 	for cart in state.frontier.carts: state.next_id=maxi(state.next_id,int(cart.id)+1)
+	# Halls (saves before them have none).
+	state.enclosures=Enclosures.restore(d.get("enclosures"))
+	for hall in state.enclosures: state.next_id=maxi(state.next_id,int(hall.id)+1)
 	if not d.has("frontier") and state.settlers.size()>2: state.settlers[2].skills.survival=1
 	state.needs_enabled = d.get("needs_enabled") != false
 	state._decode_foot_traffic(d.get("foot_traffic"))

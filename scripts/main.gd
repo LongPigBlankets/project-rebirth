@@ -74,6 +74,13 @@ var selected_id: int = -1
 var build_kind: String = ""
 var build_rotation: int = 0
 var last_preview: String = ""
+const Enclosures = preload("res://scripts/enclosures.gd")
+## Drawing a hall (enclosures.gd): its kind, and the corner tile the drag began on.
+var enclosure_kind: String = ""
+var enclosure_anchor: Variant = null
+## Whether halls keep their roofs (H). While roofs are hidden, every hall is cut away.
+var roofs_shown: bool = true
+var roofs_toggle: Button
 var ui: Control
 var inspector: VBoxContainer
 var roster: Accordion
@@ -132,7 +139,9 @@ func _ready() -> void:
 	ui.add_child(debug_terminal)
 	debug_terminal.closed.connect(_close_terminal)
 	debug_terminal.command_entered.connect(func(command: String) -> void:
+		var count: int = state.buildings.size()
 		debug_terminal.append_line(_command("cheat",{"command":command}).message)
+		if state.buildings.size() != count: view.refresh_buildings()
 		research_panel.refresh())
 	game_menu.resumed.connect(func() -> void:
 		speed=menu_previous_speed
@@ -173,6 +182,7 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_update_preview()
+	_update_halls()
 	ui_timer += delta
 	if ui_timer >= 0.2:
 		ui_timer = 0
@@ -300,17 +310,24 @@ func _unhandled_input(event: InputEvent) -> void:
 	if game_menu.visible: return
 	if goods_graph.visible or research_panel.visible: return
 	camera_controller.handle_input(event)
+	if event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT and enclosure_anchor != null:
+		_finish_enclosure(event.position)
 	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
 				if event.meta_pressed or event.ctrl_pressed:
 					_context_order(event.position, event.shift_pressed)
+				elif not enclosure_kind.is_empty():
+					var corner: Variant = _ground_point(event.position)
+					if corner != null:
+						enclosure_anchor = Definitions.world_tile(corner)
+						last_preview = ""
 				elif not build_kind.is_empty():
 					_place_at(event.position)
 				else:
 					_pick(event.position)
 			MOUSE_BUTTON_RIGHT:
-				if not build_kind.is_empty():
+				if not build_kind.is_empty() or not enclosure_kind.is_empty():
 					_cancel_build()
 				else:
 					_context_order(event.position, event.shift_pressed)
@@ -320,13 +337,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
 			KEY_ESCAPE:
 				if log_panel.visible: log_panel.hide()
-				elif not build_kind.is_empty(): _cancel_build()
+				elif not build_kind.is_empty() or not enclosure_kind.is_empty(): _cancel_build()
 				else: _set_build_panel(false)
 			KEY_B: _set_build_panel(not build_panel.visible)
 			KEY_R:
 				if not build_kind.is_empty(): build_rotation = (build_rotation + 1) % 4
 			KEY_SPACE: _toggle_pause()
 			KEY_F: _focus_selected()
+			KEY_H: _set_roofs(not roofs_shown)
 			KEY_F5: _save()
 			KEY_F9: _load()
 
@@ -457,6 +475,12 @@ func _select(kind: String, id: int) -> void:
 			var b = state.get_building(id)
 			view.select_at(b.world_position(), Vector2(b.footprint()) * 2)
 			_show_building(b)
+		"enclosure":
+			var hall: Dictionary = Enclosures.get_hall(state, id)
+			if hall.is_empty(): return
+			var r: Rect2i = Enclosures.rect(hall)
+			view.select_at(_hall_centre(r), Vector2(r.size) * Definitions.TILE_SIZE)
+			_show_enclosure(hall)
 		"resource":
 			var r: Dictionary = state.resources[id]
 			view.select_at(Definitions.tile_center(r.cell), Vector2(2, 2))
@@ -478,6 +502,9 @@ func _selected_settler() :
 	return null
 
 func _update_preview() -> void:
+	if not enclosure_kind.is_empty():
+		_update_enclosure_preview(get_viewport().get_mouse_position())
+		return
 	if build_kind.is_empty():
 		view.preview.visible = false
 		return
@@ -508,6 +535,8 @@ func _place_at(screen: Vector2) -> void:
 
 func _cancel_build() -> void:
 	build_kind = ""
+	enclosure_kind = ""
+	enclosure_anchor = null
 	last_preview = ""
 	view.preview.visible = false
 	if build_hint != null:
@@ -515,6 +544,8 @@ func _cancel_build() -> void:
 
 func _begin_build(kind: String) -> void:
 	view.show_access_markers()
+	enclosure_kind = ""
+	enclosure_anchor = null
 	build_kind = kind
 	build_rotation = 0
 	last_preview = ""
@@ -524,6 +555,8 @@ func _focus_selected() -> void:
 	var s = _selected_settler()
 	if s != null:
 		camera_target = s.position
+	elif selected_kind == "enclosure" and not Enclosures.get_hall(state, selected_id).is_empty():
+		camera_target = _hall_centre(Enclosures.rect(Enclosures.get_hall(state, selected_id)))
 	elif selected_kind == "building":
 		camera_target = state.get_building(selected_id).world_position()
 	elif selected_kind == "resource":
@@ -531,6 +564,118 @@ func _focus_selected() -> void:
 	elif selected_kind == "ground_good":
 		camera_target = Definitions.tile_center(state.ground_goods[selected_id].cell)
 	distance = 35
+
+## Starts drawing a hall of this kind: press on one corner, drag to the other, release.
+func _begin_enclosure(kind: String) -> void:
+	view.show_access_markers()
+	build_kind = ""
+	enclosure_kind = kind
+	enclosure_anchor = null
+	last_preview = ""
+	message("Drag a rectangle round what the %s should shelter. Tall chimneys and towers stay outside its walls." % str(Enclosures.kit(kind).get("name", "hall")).to_lower())
+
+static func _drag_rect(a: Vector2i, b: Vector2i) -> Rect2i:
+	return Rect2i(Vector2i(mini(a.x, b.x), mini(a.y, b.y)), Vector2i(absi(a.x - b.x) + 1, absi(a.y - b.y) + 1))
+
+func _hall_centre(r: Rect2i) -> Vector3:
+	return Vector3(r.position.x + r.size.x * 0.5, 0, r.position.y + r.size.y * 0.5) * Definitions.TILE_SIZE
+
+## The hall being drawn, its far corner under the pointer at `screen`.
+func _update_enclosure_preview(screen: Vector2) -> void:
+	var point: Variant = _ground_point(screen)
+	if point == null: return
+	var tile: Vector2i = Definitions.world_tile(point)
+	var kit: Dictionary = Enclosures.kit(enclosure_kind)
+	if enclosure_anchor == null:
+		var hover: String = "hover:%s" % tile
+		if hover == last_preview: return
+		last_preview = hover
+		view.show_enclosure_preview(Rect2i(tile, Vector2i.ONE), [], [], true)
+		build_hint.text = "%s · press on a corner and drag to the opposite one · right-click cancels" % kit.get("name", "Hall")
+		return
+	var r: Rect2i = _drag_rect(enclosure_anchor, tile)
+	var error: String = state.enclosure_error(enclosure_kind, r)
+	var key: String = "%s:%s:%s" % [enclosure_kind, r, error]
+	if key == last_preview: return
+	last_preview = key
+	var doors: Array = []
+	for d in Enclosures.choose_doors(state, r): doors.append([Vector2i(d[0], d[1]), Vector2i(d[2], d[3])])
+	view.show_enclosure_preview(r, doors, Enclosures.openings(state, r), error.is_empty())
+	var cost: String = preload("res://scripts/construction.gd").describe(Enclosures.cost(enclosure_kind, r))
+	build_hint.text = "%s · %d × %d tiles · %d doors · %s · release to build" % [kit.get("name", "Hall"), r.size.x, r.size.y, doors.size(), cost] if error.is_empty() else "%d × %d tiles · %s" % [r.size.x, r.size.y, error]
+
+func _finish_enclosure(screen: Vector2) -> void:
+	var anchor: Variant = enclosure_anchor
+	enclosure_anchor = null
+	last_preview = ""
+	var point: Variant = _ground_point(screen)
+	if point == null or anchor == null or enclosure_kind.is_empty(): return
+	var r: Rect2i = _drag_rect(anchor, Definitions.world_tile(point))
+	var result: Dictionary = _command("build_enclosure", {"kind": enclosure_kind, "rect": [r.position.x, r.position.y, r.size.x, r.size.y]})
+	if not result.ok:
+		DebugLog.write("WARN", "enclosure_rejected", {"kind": enclosure_kind, "rect": str(r), "reason": result.message}, state.elapsed)
+		message(result.message if not result.message.is_empty() else "The hall could not be built here.")
+		return
+	view.refresh_buildings()
+	var hall: Dictionary = Enclosures.get_hall(state, int(result.id))
+	message("%s raised: %d × %d tiles, %d doors. Its roof lifts away while it or anything inside is selected; H hides every roof." % [hall.name, r.size.x, r.size.y, hall.doors.size()])
+	_select("enclosure", int(result.id))
+
+func _show_enclosure(hall: Dictionary) -> void:
+	_clear_inspector()
+	var r: Rect2i = Enclosures.rect(hall)
+	var kit: Dictionary = Enclosures.kit(hall.kind)
+	_label(inspector, "HALL  /  %03d" % int(hall.id), 13, GOLD)
+	_label(inspector, str(hall.name), 20)
+	_paragraph(inspector, str(kit.get("description", "")), CREAM)
+	_paragraph(inspector, "%d × %d tiles (%d × %d m) · %d doors · eaves %.1f m" % [r.size.x, r.size.y, r.size.x * 2, r.size.y * 2, hall.doors.size(), float(kit.get("eave_height", 5.6))])
+	var sheltered := PackedStringArray()
+	for b in state.buildings:
+		if Enclosures.holder(state, b) == int(hall.id): sheltered.append(b.display_name)
+	_paragraph(inspector, "Shelters: " + (", ".join(sheltered) if not sheltered.is_empty() else "nothing yet"))
+	var through := PackedStringArray()
+	for o in Enclosures.openings(state, r): through.append(str(o.transport).capitalize())
+	if not through.is_empty(): _paragraph(inspector, "Openings in the walls for: " + ", ".join(through))
+	var cost: String = preload("res://scripts/construction.gd").describe(Enclosures.cost(hall.kind, r))
+	_paragraph(inspector, "Cost: " + cost + (" · refunded in full when taken down" if hall.get("paid", false) else " · raised free, so nothing is refunded"))
+	_paragraph(inspector, "Its roof lifts away while it, or anything inside, is selected. H hides every roof.")
+	_button(inspector, "Focus on hall · F", _focus_selected)
+	_button(inspector, "Take down", func() -> void:
+		var result: Dictionary = _command("remove_enclosure", {"id": int(hall.id)})
+		if not result.ok:
+			message("This hall is already gone.")
+			return
+		view.refresh_buildings()
+		message("%s taken down." % hall.name + (" Its materials are back in storage." if hall.get("paid", false) else ""))
+		selected_kind = ""
+		selected_id = -1
+		view.selection.visible = false
+		_show_overview())
+
+## Shows or hides every hall's roof (H).
+func _set_roofs(shown: bool) -> void:
+	roofs_shown = shown
+	if roofs_toggle != null: roofs_toggle.text = "Hide roofs · H" if shown else "Show roofs · H"
+
+## Cuts away the halls the player is working in: the one selected, the one holding the
+## selected building or settler, and all of them while placing or while roofs are hidden.
+func _update_halls() -> void:
+	if view == null or view.enclosure_view == null or state == null: return
+	var open: Dictionary = {}
+	if not roofs_shown or not build_kind.is_empty() or not enclosure_kind.is_empty():
+		for hall in state.enclosures: open[int(hall.id)] = true
+	else:
+		var inside: int = -1
+		match selected_kind:
+			"enclosure": inside = selected_id
+			"building":
+				var b = state.get_building(selected_id)
+				if b != null: inside = Enclosures.holder(state, b)
+			"settler":
+				var s = _selected_settler()
+				if s != null: inside = Enclosures.hall_at(state, Definitions.world_tile(s.position))
+		if inside >= 0: open[inside] = true
+	view.enclosure_view.set_open(open)
 
 func _toggle_pause() -> void:
 	if speed > 0:
@@ -730,6 +875,8 @@ func _create_ui() -> void:
 	_button(actions,"Terminal · F12",_toggle_terminal)
 	_button(actions, "Goods Graph · G", func() -> void: _toggle_overlay("goods"))
 	_button(actions, "Research · T", func() -> void: _toggle_overlay("research"))
+	roofs_toggle = _button(actions, "Hide roofs · H", func() -> void: _set_roofs(not roofs_shown))
+	roofs_toggle.tooltip_text = "Hide every hall's roof and cut its walls down to the plinth, to see and work inside."
 	for button in actions.get_children():
 		if not button is Button: continue
 		for state_name in ["normal","hover","pressed"]:

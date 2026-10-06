@@ -49,6 +49,16 @@ Plus one **chevron plate** below the band: a 3-triangle iron plate painted in th
 
 ## 8.4 Modular walls and roofs
 
+**Status (2026-10-06): a first cut is in the game; see `docs/enclosures.md`.** It
+differs from the design below: the player drags a rectangle (no edge loops, no
+flood fill, no wall kit pieces); the game places one door per side; there is one
+kit, a TL4-style steel hall (brick plinth, box-profile cladding, low-pitch steel
+roof with a ridge vent), generated at runtime; anything taller than its eaves
+less 0.4 m stays outside rather than piercing the roof; port openings are sized
+by class and banded in the class colour; the cutaway hides the roof and cuts the
+walls to the plinth (see 8.7, question 3). Lighting inside, shelter, snow and
+pollution are not built.
+
 Owner rule (2026-09-17): only the Workshop, housing and storage have roofs; every other module is open to the sky because "modular industry walls and roofs come later as separate pieces"; equipment keeps its own tops. Nothing exists in code: the warmth rule counts a settler as indoors when at a workplace or resting building (`scripts/world_state.gd:523-525`), tents are entered (`inside_building`), and no wall, roof or enclosure record exists in the schema. The following design fixes what the module pipeline must carry now so the enclosure system does not force a rebuild later.
 
 **Placement model.** The player draws a closed loop of wall pieces on tile edges (a new `edges` layer, 0.3 m thick, so walls do not consume module tiles), including door and gate pieces. The game flood-fills the interior, stores an `Enclosure {id, edge_loop, tiles, roof_type, height_class, contents}`, assigns `enclosure_id` to every building whose footprint lies inside, and generates the roof over the tile set. Walls use the linear-kit mechanics from document 05 (mask-derived variants: straight, corner, T-junction where two enclosures share a wall, door, gate, window, port opening, chimney ring, eave and parapet).
@@ -85,6 +95,6 @@ Owner rule (2026-09-17): only the Workshop, housing and storage have roofs; ever
 
 1. Direction cue: male/female fittings plus chevrons, or chevrons alone (cheaper, less physical)?
 2. ~~Whether mechanical ports move from gold to bronze now~~ **Owner, 2026-09-18: mechanical transmission is red, and heat pipes are orange** (so heat can never be red). The exact red is still to be chosen: it has to stay apart from the deep signal-red accent, which is capped at 1 % of a model, and from the dark-red power paint that most shaft-driven machines wear. The live pad colour stays gold until that red is picked (`proposed_color` in `style_tokens.json`).
-3. Roof cutaway policy: fade on selection only, hide above a tilt threshold, or a persistent toggle.
+3. Roof cutaway policy: fade on selection only, hide above a tilt threshold, or a persistent toggle. *Built for now (2026-10-06): a hall is cut away while it, or a building or settler inside it, is selected and while anything is being placed, and a persistent toggle (H) cuts every hall away; no fade, since a faded roof still veils the colours inside.*
 4. Whether enclosed heat and pollution are simulated per enclosure at the same time as the visuals or later.
 5. Height classes: two (≤ 4.5 m, ≤ 8 m) or three, which decides whether the 7.5 m converter chambers can ever be enclosed.

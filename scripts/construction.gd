@@ -38,21 +38,30 @@ static func available(world) -> Dictionary:
 		if s.carried_amount>0: world.Inventory.add(inventory,s.carried_good,s.carried_amount,s.carried_grade)
 	return inventory
 static func plan(world,kind: String) -> Dictionary:
+	return plan_for(world,cost(kind))
+## The same for any bill of materials (good -> quantity), such as a hall's (enclosures.gd).
+static func plan_for(world,amounts: Dictionary) -> Dictionary:
 	var entries: Array=[]
-	for good in cost(kind): entries.append({"good":good,"qty":cost(kind)[good],"min_grade":1})
+	for good in amounts: entries.append({"good":good,"qty":amounts[good],"min_grade":1})
 	return world.Inventory.plan(available(world),entries)
 static func description(kind: String) -> String:
+	return describe(cost(kind))
+static func describe(amounts: Dictionary) -> String:
 	var parts:=PackedStringArray()
-	for good in cost(kind): parts.append("%d %s"%[cost(kind)[good],Definitions.GOODS[good].name])
+	for good in amounts: parts.append("%d %s"%[amounts[good],Definitions.GOODS[good].name])
 	return " + ".join(parts) if not parts.is_empty() else "No materials"
 static func shortage(world,kind: String) -> String:
+	return shortage_for(world,cost(kind))
+static func shortage_for(world,amounts: Dictionary) -> String:
 	var inventory:=available(world); var missing:=PackedStringArray()
-	for good in cost(kind):
+	for good in amounts:
 		var amount: float=world.Inventory.quantity(inventory,good)
-		if amount<cost(kind)[good]: missing.append("%s %.0f/%d"%[Definitions.GOODS[good].name,amount,cost(kind)[good]])
+		if amount<amounts[good]: missing.append("%s %.0f/%d"%[Definitions.GOODS[good].name,amount,amounts[good]])
 	return "Need construction materials: "+", ".join(missing)+" (Storage or carried loads)." if not missing.is_empty() else ""
 static func pay(world,kind: String) -> bool:
-	var selected:=plan(world,kind)
+	return pay_for(world,cost(kind))
+static func pay_for(world,amounts: Dictionary) -> bool:
+	var selected:=plan_for(world,amounts)
 	if not selected.ok: return false
 	for token in selected.items:
 		var left:=int(selected.items[token]); var stored:=mini(left,int(maxf(0,DataSchema.number(world.stock.get(token)))))
@@ -64,3 +73,7 @@ static func pay(world,kind: String) -> bool:
 			if s.carried_amount==0: s.cheat_cargo=false
 		world.GoodsAccounting.record(world,world.Inventory.good(token),0,selected.items[token],world.Inventory.grade(token))
 	return true
+## Returns a bill of materials to storage, as grade-1 goods (a hall taken down). Not
+## recorded as production: research milestones count goods made, not goods returned.
+static func refund(world,amounts: Dictionary) -> void:
+	for good in amounts: world.Inventory.add(world.stock,good,int(amounts[good]),1)

@@ -38,6 +38,14 @@
     "include_remaining": true
   },
   {
+    "id": "structures",
+    "name": "Structures",
+    "buildings": [],
+    "enclosures": [
+      "steel_hall"
+    ]
+  },
+  {
     "id": "transport",
     "name": "Transport",
     "buildings": []
