@@ -24,6 +24,7 @@ func publish() -> void:
 		_navigation.update()
 		_navigation.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 		_navigation.configure(_world.terrain_heights)
+		_navigation.set_walls(_world.navigation.walls)
 		var region: Rect2i=_navigation.region
 		for y in range(region.position.y,region.end.y):
 			for x in range(region.position.x,region.end.x):
@@ -111,6 +112,24 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			var created:=_world.place_building(str(a.get("kind","")),DataSchema.vector2i_value(a.get("tile")),int(a.get("rotation",0)))
 			ok=created!=null
 			if ok: id=created.id
+		"build_enclosure":
+			var r:=DataSchema.array(a.get("rect"))
+			if r.size()==4:
+				var rect:=Rect2i(int(r[0]),int(r[1]),int(r[2]),int(r[3]))
+				message=_world.enclosure_error(str(a.get("kind","")),rect)
+				id=_world.build_enclosure(str(a.get("kind","")),rect)
+				ok=id>=0
+			else: message="A hall needs a rectangle of tiles."
+		"remove_enclosure":
+			ok=_world.remove_enclosure(int(a.get("id",-1)))
+		"place_poster":
+			var side:=DataSchema.array(a.get("side"))
+			if side.size()==2:
+				message=_world.place_poster(int(a.get("hall",-1)),{"face":str(a.get("face","")),"side":[int(side[0]),int(side[1])],"at":int(a.get("at",-1))})
+				ok=message.is_empty()
+			else: message="A poster needs a wall or a slope to face."
+		"remove_poster":
+			ok=_world.remove_poster(int(a.get("hall",-1)),int(a.get("index",-1)))
 		"recipe":
 			if b!=null: ok=_world.set_recipe(b,str(a.get("recipe","")))
 		"edit_settler":

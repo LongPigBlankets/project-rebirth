@@ -38,6 +38,13 @@ var map_layer: Node3D
 var seen_caches: Dictionary={}
 var frontier_view: Node3D
 var defence_view: Node3D
+## The halls (enclosure_view.gd), rebuilt when one is built or taken down.
+var enclosure_view: Node3D
+var applied_enclosure_revision:=-1
+## Whether trees are drawn (the view menu, main.gd). Hidden, a tree takes its shade and its
+## picking with it; felling and regrowth still follow the simulation underneath.
+var trees_shown:=true
+const Enclosures = preload("res://scripts/enclosures.gd")
 
 # Meshes with standard materials take the clouds' shadows from an overlay pass
 # (cloud_shade.gd), given as they enter the world, once their materials are set.
@@ -148,6 +155,8 @@ func build(model:WorldSnapshot) -> void:
 	buildings_root = Node3D.new()
 	buildings_root.name = "Buildings"
 	add_child(buildings_root)
+	enclosure_view = preload("res://scripts/enclosure_view.gd").new()
+	add_child(enclosure_view)
 	refresh_buildings()
 	frontier_view=preload("res://scripts/frontier_view.gd").new()
 	add_child(frontier_view)
@@ -478,20 +487,7 @@ func refresh_buildings() -> void:
 				"storage":
 					visual.add_child(StorageFactory.create())
 		var footprint = b.footprint()
-		var hit_height: float = 0.3 if b.kind == "bridge" else 4.3 if b.kind == "tent" else 9.0 if b.kind=="furnace" and b.furnace_layout!=1 else 8.0 if b.kind in ["exhaust_tower","furnace"] else 12.0 if b.kind == "exhaust_chimneys" else 4.0
-		if b.kind in ["water_wheel","coking_furnace"]: hit_height=5.3
-		if b.kind=="retort": hit_height=5.0
-		if b.kind=="brick_retort": hit_height=6.0
-		if b.kind=="alloy_retort": hit_height=7.5
-		if b.kind=="burner_g1": hit_height=4.5
-		if b.kind in ["burner_g2","burner_g4"]: hit_height=3.6
-		if b.kind=="burner_g3": hit_height=3.9
-		if b.kind=="process_chamber_g2": hit_height=7.0
-		if b.kind in ["process_chamber_g3","process_chamber_g4"]: hit_height=7.5
-		if b.kind=="injection_lance": hit_height=3.4
-		if b.kind=="electric_injection_lance": hit_height=4.5
-		var routed_height:float=preload("res://scripts/module_routes.gd").hit_height(b.kind)
-		if routed_height>0.0: hit_height=routed_height
+		var hit_height: float = preload("res://scripts/building_height.gd").of(b.kind,b.furnace_layout)
 		_collider(node, Vector3(footprint.x * 2, hit_height, footprint.y * 2), Vector3(0, hit_height * 0.5, 0), "building", b.id)
 		var markers=Node3D.new()
 		markers.name="AccessMarkers"
@@ -529,12 +525,16 @@ func refresh_buildings() -> void:
 			meter.position.y=4.1
 			node.add_child(meter)
 	_collect_emissives(buildings_root)
+	# The halls: their openings follow the ports of the buildings inside.
+	applied_enclosure_revision=state.enclosure_revision
+	enclosure_view.refresh(state)
 
 func update_people() -> void:
 	# Paths settlers wear into the meadow (WorldState.foot_traffic).
 	if state.foot_traffic_revision!=applied_traffic_revision:
 		applied_traffic_revision=state.foot_traffic_revision
 		map_layer.get_node("Terrain").update_wear(state.foot_traffic)
+	if state.enclosure_revision!=applied_enclosure_revision: refresh_buildings()
 	for b in state.buildings:
 		if building_nodes.has(b.id) and building_nodes[b.id].get_meta("construction",false)!=b.under_construction:
 			refresh_buildings(); break
@@ -588,10 +588,10 @@ func update_people() -> void:
 		deposit_node.visible = available
 		# A felled tree opens the sky over the ground again (and a regrown one closes it).
 		if r.good == "wood" and canopy != null:
-			var changed: Rect2i = canopy.set_crown(r.id, CanopyMap.crown_of(deposit_node.get_child(0)), available)
+			var changed: Rect2i = canopy.set_crown(r.id, CanopyMap.crown_of(deposit_node.get_child(0)), available and trees_shown)
 			if changed.has_area(): canopy.refresh(changed)
 		for body in deposit_node.find_children("*","StaticBody3D",true,false):
-			body.collision_layer=1 if deposit_node.visible else 0
+			body.collision_layer=1 if deposit_node.visible and (r.good!="wood" or trees_shown) else 0
 	for pile in state.ground_goods:
 		if ground_good_nodes.has(pile.id) and ground_good_nodes[pile.id].get_meta("quantity",-1)!=int(pile.quantity):
 			var old: Node3D = ground_good_nodes[pile.id]
@@ -732,6 +732,66 @@ func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> v
 	for stand in b.work_tiles():
 		var marker=box(preview,Vector3(1.1,0.035,1.1),Definitions.tile_center(stand)-preview.position+Vector3(0,state.walking_surface_height(Definitions.tile_center(stand))+0.04,0),Color("6daab8") if valid else color)
 		marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+## Shows or hides every tree, with its shade on the ground and its picking.
+func set_trees_shown(shown: bool) -> void:
+	if shown==trees_shown: return
+	trees_shown=shown
+	var changed:=Rect2i()
+	for r in state.resources:
+		if r.good!="wood" or not resource_nodes.has(r.id): continue
+		var node: Node3D=resource_nodes[r.id]
+		var tree: MeshInstance3D=node.get_child(0)
+		tree.visible=shown
+		var available: bool=node.get_meta("available",false)
+		for body in node.find_children("*","StaticBody3D",true,false): body.collision_layer=1 if available and shown else 0
+		var area: Rect2i=canopy.set_crown(r.id,CanopyMap.crown_of(tree),available and shown)
+		if area.has_area(): changed=area if not changed.has_area() else changed.merge(area)
+	if changed.has_area(): canopy.refresh(changed)
+
+## A hall being drawn: low translucent walls on its outline, its doors marked in gold
+## level with the ground, and a band of each port's class colour where one would pass
+## through a wall.
+func show_enclosure_preview(r: Rect2i, doors: Array, openings: Array, valid: bool) -> void:
+	for child in preview.get_children():
+		preview.remove_child(child)
+		child.queue_free()
+	preview.visible = true
+	preview.position = Vector3.ZERO
+	var color = Color("a2d2ac") if valid else Color("e88f7d")
+	var marked: Dictionary = {}
+	for d in doors: marked[Enclosures.edge_key(d[0], d[0] + d[1])] = "door"
+	for o in openings: marked[Enclosures.edge_key(o.tile, o.tile + o.direction)] = o
+	for edge in Enclosures.outline(r):
+		var tile: Vector2i = edge[0]
+		var out: Vector2i = edge[1]
+		var centre: Vector3 = Definitions.tile_center(tile) + Vector3(out.x, 0, out.y)
+		var ground: float = state.walking_surface_height(centre)
+		var along: Vector3 = Vector3(2.0, 0, 0.22) if out.y != 0 else Vector3(0.22, 0, 2.0)
+		var mark: Variant = marked.get(Enclosures.edge_key(tile, tile + out))
+		var piece: MeshInstance3D
+		if mark is String:
+			piece = box(preview, along + Vector3.UP * 0.06, centre + Vector3.UP * (ground + 0.04), Color("f4d99a"))
+		else:
+			piece = box(preview, along + Vector3.UP * 1.2, centre + Vector3.UP * (ground + 0.6), color)
+			piece.transparency = 0.45
+			if mark is Dictionary:
+				var band = box(preview, along * 1.02 + Vector3.UP * 0.5, centre + Vector3.UP * (ground + float(mark.height)), preload("res://scripts/style_tokens.gd").port_color(str(mark.transport)))
+				band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+## A poster about to be hung: a translucent board where it would go.
+func show_poster_preview(xform: Transform3D, valid: bool) -> void:
+	for child in preview.get_children():
+		preview.remove_child(child)
+		child.queue_free()
+	preview.visible = true
+	preview.position = Vector3.ZERO
+	var size: float = Enclosures.POSTER_SIZE
+	var board := box(preview, Vector3(size, size, 0.12), Vector3.ZERO, Color("a2d2ac") if valid else Color("e88f7d"))
+	board.transform = xform
+	board.transparency = 0.35
+	board.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func show_path(s) -> void:
 	if s == null or s.path.is_empty():

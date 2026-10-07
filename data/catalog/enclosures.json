@@ -1,0 +1,18 @@
+[
+  {
+    "id": "steel_hall",
+    "name": "Steel hall",
+    "description": "A steel-framed hall: a brick plinth, corrugated cladding between exposed steel columns, and a low-pitched roof with a raised ridge vent. Drag a rectangle round the buildings it shelters. Doors open in each side; ducts, pipes and conveyors pass through the walls where ports meet them.",
+    "research": "steelmaking",
+    "wall_cost": {"brick": 1.0, "iron": 0.5},
+    "roof_cost": {"iron": 0.25},
+    "eave_height": 5.6,
+    "plinth_height": 1.2,
+    "door_height": 3.4,
+    "bay_tiles": 3,
+    "pitch_degrees": 12,
+    "min_side": 3,
+    "max_side": 24,
+    "max_ground_variation": 1.5
+  }
+]
