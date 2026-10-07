@@ -41,6 +41,9 @@ var defence_view: Node3D
 ## The halls (enclosure_view.gd), rebuilt when one is built or taken down.
 var enclosure_view: Node3D
 var applied_enclosure_revision:=-1
+## Whether trees are drawn (the view menu, main.gd). Hidden, a tree takes its shade and its
+## picking with it; felling and regrowth still follow the simulation underneath.
+var trees_shown:=true
 const Enclosures = preload("res://scripts/enclosures.gd")
 
 # Meshes with standard materials take the clouds' shadows from an overlay pass
@@ -585,10 +588,10 @@ func update_people() -> void:
 		deposit_node.visible = available
 		# A felled tree opens the sky over the ground again (and a regrown one closes it).
 		if r.good == "wood" and canopy != null:
-			var changed: Rect2i = canopy.set_crown(r.id, CanopyMap.crown_of(deposit_node.get_child(0)), available)
+			var changed: Rect2i = canopy.set_crown(r.id, CanopyMap.crown_of(deposit_node.get_child(0)), available and trees_shown)
 			if changed.has_area(): canopy.refresh(changed)
 		for body in deposit_node.find_children("*","StaticBody3D",true,false):
-			body.collision_layer=1 if deposit_node.visible else 0
+			body.collision_layer=1 if deposit_node.visible and (r.good!="wood" or trees_shown) else 0
 	for pile in state.ground_goods:
 		if ground_good_nodes.has(pile.id) and ground_good_nodes[pile.id].get_meta("quantity",-1)!=int(pile.quantity):
 			var old: Node3D = ground_good_nodes[pile.id]
@@ -729,6 +732,22 @@ func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> v
 	for stand in b.work_tiles():
 		var marker=box(preview,Vector3(1.1,0.035,1.1),Definitions.tile_center(stand)-preview.position+Vector3(0,state.walking_surface_height(Definitions.tile_center(stand))+0.04,0),Color("6daab8") if valid else color)
 		marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+## Shows or hides every tree, with its shade on the ground and its picking.
+func set_trees_shown(shown: bool) -> void:
+	if shown==trees_shown: return
+	trees_shown=shown
+	var changed:=Rect2i()
+	for r in state.resources:
+		if r.good!="wood" or not resource_nodes.has(r.id): continue
+		var node: Node3D=resource_nodes[r.id]
+		var tree: MeshInstance3D=node.get_child(0)
+		tree.visible=shown
+		var available: bool=node.get_meta("available",false)
+		for body in node.find_children("*","StaticBody3D",true,false): body.collision_layer=1 if available and shown else 0
+		var area: Rect2i=canopy.set_crown(r.id,CanopyMap.crown_of(tree),available and shown)
+		if area.has_area(): changed=area if not changed.has_area() else changed.merge(area)
+	if changed.has_area(): canopy.refresh(changed)
 
 ## A hall being drawn: low translucent walls on its outline, its doors marked in gold
 ## level with the ground, and a band of each port's class colour where one would pass

@@ -24,7 +24,9 @@ extends SceneTree
 ##   GRASS_LOOK_PLACE    "kind@x,y[,turns];..." finished buildings placed first (tiles)
 ##   GRASS_LOOK_STEEL_MILL "1" builds the steel mill cheat's roofed mill (cheats.gd); the
 ##                       "mill-*" views aim at its hall
-##   GRASS_LOOK_ROOFS    "hidden" cuts every hall away (main.gd's H)
+##   GRASS_LOOK_ROOFS    "hidden" cuts every hall away (the view menu's Show roofs, or H)
+##   GRASS_LOOK_TREES_SHOWN "0" hides every tree (the view menu's Show trees)
+##   GRASS_LOOK_UI       "1" keeps the game's interface on screen, with the view menu open
 ##   GRASS_LOOK_RUN      game hours to simulate before capturing (settlers walk, paths wear)
 ##   GRASS_LOOK_ENV      JSON of environment switches applied after the look, e.g.
 ##                       {"ssao":false,"ssil":false,"msaa":0,"taa":true,"soft_shadows":4,
@@ -147,6 +149,8 @@ const VIEWS:={
 	"mill-low":{"mill":Vector3(6,0,2),"distance":34.0,"yaw":1.25,"tilt":0.1,"look":4.0},
 	"mill-door":{"mill":Vector3(9,0,4),"distance":11.0,"yaw":1.2,"tilt":0.2,"look":1.8},
 	"mill-north":{"mill":Vector3(0,0,-6),"distance":44.0,"yaw":3.75,"tilt":0.42},
+	# The mid view drawn clear of the interface's left panel (GRASS_LOOK_UI).
+	"mill-ui":{"mill":Vector3(-7,0,7),"distance":60.0,"yaw":0.75,"tilt":0.5},
 }
 ## The middle of the steel mill's hall (GRASS_LOOK_STEEL_MILL), on the ground.
 var mill_centre:=Vector3(81,0,67)
@@ -292,7 +296,7 @@ func run() -> void:
 	# How far leaf cards turn toward the viewer (radians; 0 leaves them as grown).
 	if not env("GRASS_LOOK_LEAF_TURN","").is_empty(): load("res://scripts/tree_library.gd").materials()[1].set_shader_parameter("turn_to_view",float(env("GRASS_LOOK_LEAF_TURN","0")))
 	app.speed=0
-	app.ui.hide()
+	if env("GRASS_LOOK_UI","")!="1": app.ui.hide()
 	var world=app.simulation._world
 	var start_day:=float(env("GRASS_LOOK_DAY","0"))*86400.0
 	world.elapsed=start_day+float(env("GRASS_LOOK_HOUR","10"))*3600.0
@@ -313,6 +317,8 @@ func run() -> void:
 	app._sync_snapshot()
 	if not env("GRASS_LOOK_PLACE","").is_empty() or env("GRASS_LOOK_STEEL_MILL","")=="1": app.view.refresh_buildings()
 	if env("GRASS_LOOK_ROOFS","")=="hidden": app._set_roofs(false)
+	if env("GRASS_LOOK_TREES_SHOWN","")=="0": app._set_trees(false)
+	if env("GRASS_LOOK_UI","")=="1": app.view_menu.set_open(true)
 	# GRASS_LOOK_RUN: let the settlement live for a while (paths wear where settlers walk).
 	var hours:=float(env("GRASS_LOOK_RUN","0"))
 	if hours>0.0:

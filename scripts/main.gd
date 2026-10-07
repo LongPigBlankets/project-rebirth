@@ -78,9 +78,11 @@ const Enclosures = preload("res://scripts/enclosures.gd")
 ## Drawing a hall (enclosures.gd): its kind, and the corner tile the drag began on.
 var enclosure_kind: String = ""
 var enclosure_anchor: Variant = null
-## Whether halls keep their roofs (H). While roofs are hidden, every hall is cut away.
+## What the world shows (the view menu, the eye at the bottom left): halls keep their
+## roofs (H toggles it; while roofs are hidden, every hall is cut away), and trees.
 var roofs_shown: bool = true
-var roofs_toggle: Button
+var trees_shown: bool = true
+var view_menu: PanelContainer
 var ui: Control
 var inspector: VBoxContainer
 var roster: Accordion
@@ -167,6 +169,7 @@ func _create_view() -> void:
 	add_child(view)
 	view.build(state)
 	shadow_settings.apply_to(view,distance)
+	view.set_trees_shown(trees_shown)
 
 func _physics_process(delta: float) -> void:
 	if speed > 0:
@@ -218,6 +221,10 @@ func _input(event: InputEvent) -> void:
 			food_popup.hide()
 			get_viewport().set_input_as_handled()
 			return
+		if view_menu!=null and view_menu.visible:
+			view_menu.set_open(false)
+			get_viewport().set_input_as_handled()
+			return
 		if save_panel.visible:
 			if save_panel.confirmation.visible: save_panel.confirmation.hide()
 			else: save_panel.hide(); game_menu.menu_panel.show()
@@ -228,6 +235,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if game_menu.visible:
 		return
+	if view_menu!=null and view_menu.visible and event is InputEventMouseButton and event.pressed:
+		view_menu.close_unless_on(ui.get_global_mouse_position())
 	if food_popup!=null and food_popup.visible:
 		if event is InputEventMouseButton and event.pressed:
 			var point=ui.get_global_mouse_position()
@@ -618,7 +627,7 @@ func _finish_enclosure(screen: Vector2) -> void:
 		return
 	view.refresh_buildings()
 	var hall: Dictionary = Enclosures.get_hall(state, int(result.id))
-	message("%s raised: %d × %d tiles, %d doors. Its roof lifts away while it or anything inside is selected; H hides every roof." % [hall.name, r.size.x, r.size.y, hall.doors.size()])
+	message("%s raised: %d × %d tiles, %d doors. Its roof lifts away while it or anything inside is selected; Show roofs in the view menu (or H) opens every hall." % [hall.name, r.size.x, r.size.y, hall.doors.size()])
 	_select("enclosure", int(result.id))
 
 func _show_enclosure(hall: Dictionary) -> void:
@@ -638,7 +647,7 @@ func _show_enclosure(hall: Dictionary) -> void:
 	if not through.is_empty(): _paragraph(inspector, "Openings in the walls for: " + ", ".join(through))
 	var cost: String = preload("res://scripts/construction.gd").describe(Enclosures.cost(hall.kind, r))
 	_paragraph(inspector, "Cost: " + cost + (" · refunded in full when taken down" if hall.get("paid", false) else " · raised free, so nothing is refunded"))
-	_paragraph(inspector, "Its roof lifts away while it, or anything inside, is selected. H hides every roof.")
+	_paragraph(inspector, "Its roof lifts away while it, or anything inside, is selected. Untick Show roofs in the view menu (the eye, bottom left), or press H, to open every hall.")
 	_button(inspector, "Focus on hall · F", _focus_selected)
 	_button(inspector, "Take down", func() -> void:
 		var result: Dictionary = _command("remove_enclosure", {"id": int(hall.id)})
@@ -652,10 +661,16 @@ func _show_enclosure(hall: Dictionary) -> void:
 		view.selection.visible = false
 		_show_overview())
 
-## Shows or hides every hall's roof (H).
+## Shows or hides every hall's roof (the view menu's Show roofs, or H).
 func _set_roofs(shown: bool) -> void:
 	roofs_shown = shown
-	if roofs_toggle != null: roofs_toggle.text = "Hide roofs · H" if shown else "Show roofs · H"
+	if view_menu != null: view_menu.roofs.set_pressed_no_signal(shown)
+
+## Shows or hides every tree (the view menu's Show trees).
+func _set_trees(shown: bool) -> void:
+	trees_shown = shown
+	if view_menu != null: view_menu.trees.set_pressed_no_signal(shown)
+	if is_instance_valid(view): view.set_trees_shown(shown)
 
 ## Cuts away the halls the player is working in: the one selected, the one holding the
 ## selected building or settler, and all of them while placing or while roofs are hidden.
@@ -875,8 +890,11 @@ func _create_ui() -> void:
 	_button(actions,"Terminal · F12",_toggle_terminal)
 	_button(actions, "Goods Graph · G", func() -> void: _toggle_overlay("goods"))
 	_button(actions, "Research · T", func() -> void: _toggle_overlay("research"))
-	roofs_toggle = _button(actions, "Hide roofs · H", func() -> void: _set_roofs(not roofs_shown))
-	roofs_toggle.tooltip_text = "Hide every hall's roof and cut its walls down to the plinth, to see and work inside."
+	view_menu = preload("res://scripts/view_menu.gd").new()
+	ui.add_child(view_menu)
+	view_menu.populate(self, actions)
+	view_menu.roofs_toggled.connect(_set_roofs)
+	view_menu.trees_toggled.connect(_set_trees)
 	for button in actions.get_children():
 		if not button is Button: continue
 		for state_name in ["normal","hover","pressed"]:

@@ -87,7 +87,12 @@ works in it:
 
 - while the hall is selected, or a building or a settler inside it is;
 - while placing a building or drawing a hall (every hall);
-- while roofs are hidden: **H**, or **Hide roofs** in the bottom bar.
+- while **Show roofs** is unticked in the view menu (the eye at the left end of the
+  bottom bar), which **H** toggles too.
+
+The view menu's other box, **Show trees**, hides every tree, with the shade it casts
+and its picking, to see the ground and the halls beneath; felling and regrowth go on
+underneath. Both boxes start ticked.
 
 Clicking a closed hall selects the hall (its inspector lists what it shelters,
 its size, doors, openings and cost). Once it is open, what stands inside can be

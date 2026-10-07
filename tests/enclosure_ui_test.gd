@@ -1,9 +1,11 @@
 extends SceneTree
 ## Halls in the game (main.gd, enclosure_view.gd): choosing the steel hall in the build
 ## menu, dragging its rectangle with the mouse over the preview, the hall standing,
-## selected and cut away, closing when deselected, H hiding every roof, picking it by its
-## roof, and taking it down from its inspector, which refunds it. A drag too small is
-## refused with a reason.
+## selected and cut away, closing when deselected, picking it by its roof, and taking it
+## down from its inspector, which refunds it. A drag too small is refused with a reason.
+## The view menu (view_menu.gd): the eye in the bottom left corner opens Show roofs and
+## Show trees, both ticked; unticking them cuts every hall away (as H does, which the box
+## follows) and hides every tree with its shade and picking; a click elsewhere closes it.
 const Enclosures=preload("res://scripts/enclosures.gd")
 var checks:=0
 var failures:=0
@@ -87,12 +89,7 @@ func run() -> void:
 	app.selected_id=-1
 	await settle()
 	expect(not app.view.enclosure_view.is_open(id) and app.view.enclosure_view.halls[id].roof.visible,"Deselected, its roof is back")
-	app._set_roofs(false)
-	await settle()
-	expect(app.view.enclosure_view.is_open(id) and "Show roofs" in app.roofs_toggle.text,"H hides every roof")
-	app._set_roofs(true)
-	await settle()
-	expect(not app.view.enclosure_view.is_open(id),"And shows them again")
+	await view_menu_checks(app,id)
 	# Clicking its roof picks the hall.
 	app._pick(screen_of(app,Vector2i(r.position.x+r.size.x/2,r.position.y+r.size.y/2)))
 	expect(app.selected_kind=="enclosure" and app.selected_id==id,"Clicking the roof selects the hall (%s %d)"%[app.selected_kind,app.selected_id])
@@ -106,6 +103,63 @@ func run() -> void:
 		expect(world.enclosures.is_empty() and app.view.enclosure_view.halls.is_empty(),"Taken down, it is gone")
 		expect(is_equal_approx(world.stock.brick,brick) and is_equal_approx(world.stock.iron,iron),"And refunded in full")
 	finish(app)
+func view_menu_checks(app,id:int) -> void:
+	var menu=app.view_menu
+	var eye:Button=menu.button
+	var screen:Rect2=app.ui.get_global_rect()
+	var corner:Rect2=eye.get_global_rect()
+	expect(corner.position.x<screen.size.x*0.1 and corner.end.y>screen.size.y*0.9 and eye.icon!=null,"The eye sits in the bottom left corner (%s of %s)"%[corner,screen.size])
+	eye.button_pressed=true
+	await settle()
+	expect(menu.visible and menu.roofs.text=="Show roofs" and menu.trees.text=="Show trees" and menu.roofs.button_pressed and menu.trees.button_pressed,"The eye opens Show roofs and Show trees, both ticked")
+	expect(menu.get_global_rect().end.y<=corner.position.y and menu.get_global_rect().position.y>=0.0,"Above the eye (%s)"%menu.get_global_rect())
+	menu.roofs.button_pressed=false
+	await settle()
+	expect(app.view.enclosure_view.is_open(id) and not app.roofs_shown,"Unticking Show roofs cuts every hall away")
+	menu.roofs.button_pressed=true
+	await settle()
+	expect(not app.view.enclosure_view.is_open(id),"Ticking it puts the roofs back")
+	var h:=InputEventKey.new()
+	h.pressed=true
+	h.keycode=KEY_H
+	h.physical_keycode=KEY_H
+	app._unhandled_input(h)
+	await settle()
+	expect(app.view.enclosure_view.is_open(id) and not menu.roofs.button_pressed,"H does the same, and the box follows")
+	app._unhandled_input(h)
+	await settle()
+	expect(not app.view.enclosure_view.is_open(id) and menu.roofs.button_pressed,"H again puts them back")
+	# Show trees.
+	var shade:int=app.view.canopy.crowns.size()
+	menu.trees.button_pressed=false
+	await settle()
+	var trees:=0
+	var shown:=0
+	var pickable:=0
+	for r in app.state.resources:
+		if r.good!="wood": continue
+		trees+=1
+		var node:Node3D=app.view.resource_nodes[r.id]
+		if node.get_child(0).visible: shown+=1
+		for body in node.find_children("*","StaticBody3D",true,false):
+			if body.collision_layer!=0: pickable+=1
+	expect(trees>0 and shown==0 and pickable==0 and app.view.canopy.crowns.is_empty(),"Unticking Show trees hides all %d trees, their shade and their picking (%d shown, %d pickable, %d crowns)"%[trees,shown,pickable,app.view.canopy.crowns.size()])
+	menu.trees.button_pressed=true
+	await settle()
+	shown=0
+	pickable=0
+	var standing:=0
+	for r in app.state.resources:
+		if r.good!="wood": continue
+		var node:Node3D=app.view.resource_nodes[r.id]
+		if node.get_meta("available",false): standing+=1
+		if node.get_child(0).visible: shown+=1
+		for body in node.find_children("*","StaticBody3D",true,false):
+			if body.collision_layer!=0: pickable+=1
+	expect(shown==trees and pickable==standing and app.view.canopy.crowns.size()==shade,"Ticking it brings them back (%d shown, %d pickable of %d standing, %d of %d crowns)"%[shown,pickable,standing,app.view.canopy.crowns.size(),shade])
+	menu.close_unless_on(screen.get_center())
+	expect(not menu.visible and not eye.button_pressed,"A click elsewhere closes the menu")
+
 func finish(app) -> void:
 	print("ENCLOSURE_UI_TEST: %d checks, %d failures"%[checks,failures])
 	app.queue_free()

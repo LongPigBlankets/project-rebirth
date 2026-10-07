@@ -9,6 +9,7 @@ Implemented components:
 - `scenes/camera_rig.tscn` and `scripts/camera_controller.gd`: camera ownership, orbit state, keyboard movement, mouse and trackpad navigation. Main forwards unhandled camera events and exposes compatibility properties for selection/focus callers. The rig owns its update loop.
 - `scripts/map_generator.gd`: deterministic terrain/deposit layout; WorldState retains navigation and simulation ownership.
 - `scenes/map_layer.tscn` and `scripts/terrain_layer.gd`: a map root with separate Terrain and Deposits children. Ground, Foundation and Water live under Terrain. Buildings and people remain separate dynamic entities.
+- `scripts/view_menu.gd`: the view menu, an eye at the left end of the bottom bar opening tickboxes for what the world shows (Show roofs, Show trees; both start ticked). It owns its button, icon and when it is open, and emits a signal per box; main applies them (halls cut away through `enclosure_view.gd`, trees through `WorldView.set_trees_shown`), and H toggles Show roofs as well.
 - `scripts/goods_graph.gd`: whole-goods overview and focused producing recipes/consumers, derived from Definitions. Opening it blocks world camera input.
 - `scripts/research.gd` and `scripts/research_panel.gd`: persistent extraction milestones and a separate panel. Chopping 20 wood unlocks coal recovery; mining 10 coal unlocks clay recovery. Recovery permits three-unit carrying of the newly learned material. Starting inventory and deliveries do not increment research progress. Older saves without extraction counters start at zero.
 
