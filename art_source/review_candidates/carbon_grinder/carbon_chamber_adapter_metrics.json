@@ -1,0 +1,35 @@
+{
+  "near": {
+    "triangles": 448,
+    "surfaces": 1,
+    "parts": 2,
+    "assemblies": {
+      "Steel": {
+        "triangles": 448,
+        "surfaces": 1
+      }
+    }
+  },
+  "medium": {
+    "triangles": 256,
+    "surfaces": 1,
+    "parts": 2,
+    "assemblies": {
+      "Steel": {
+        "triangles": 256,
+        "surfaces": 1
+      }
+    }
+  },
+  "far": {
+    "triangles": 128,
+    "surfaces": 1,
+    "parts": 2,
+    "assemblies": {
+      "Steel": {
+        "triangles": 128,
+        "surfaces": 1
+      }
+    }
+  }
+}

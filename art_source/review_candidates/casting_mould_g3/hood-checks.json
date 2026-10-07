@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "checks": 45,
+  "failures": [],
+  "scope": "All LODs: service landing/ladder versus canopy, duct versus canopy panels, fan bracket versus casing; nine take-off and three discharge opening rays per LOD. Intended seams/fittings excluded. Not ventilation performance or all-pairs certification."
+}

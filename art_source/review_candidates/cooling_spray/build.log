@@ -1,0 +1,55 @@
+casting_shared:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+18:28:49 | INFO: Starting glTF 2.0 export
+18:28:49 | INFO: Extracting primitive: Solid_ingot.010
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Solid_ingot.006
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Solid_ingot.002
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Manual_crank_rim.056
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Manual_crank_rim.040
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Manual_crank_rim.016
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Spray_fan.016
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Solid_ingot.011
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Solid_ingot.007
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Solid_ingot.003
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Pump_eccentric.005
+18:28:49 | INFO: Primitives created: 2
+18:28:49 | INFO: Extracting primitive: Pump_eccentric.003
+18:28:49 | INFO: Primitives created: 2
+18:28:49 | INFO: Extracting primitive: Pump_eccentric.001
+18:28:49 | INFO: Primitives created: 2
+18:28:49 | INFO: Extracting primitive: Connecting_rod.005
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Connecting_rod.003
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Connecting_rod.001
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Piston_rod.005
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Piston_rod.003
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Piston_rod.001
+18:28:49 | INFO: Primitives created: 1
+18:28:49 | INFO: Extracting primitive: Long_chassis.010
+18:28:49 | INFO: Primitives created: 5
+18:28:49 | INFO: Extracting primitive: Long_chassis.006
+18:28:49 | INFO: Primitives created: 5
+18:28:49 | INFO: Extracting primitive: Long_chassis.002
+18:28:49 | INFO: Primitives created: 5
+18:28:49 | INFO: Finished glTF 2.0 export in 0.09570598602294922 s
+
+Info: Saved as "cooling_spray.blend"
+COOLING_COMPLETE {"near": {"triangles": 11696, "surfaces": 13, "assemblies": {"Steel": {"triangles": 10788, "surfaces": 5}, "CoolingCrank": {"triangles": 332, "surfaces": 1}, "PumpCrank": {"triangles": 104, "surfaces": 2}, "PumpLink": {"triangles": 28, "surfaces": 1}, "PumpPiston": {"triangles": 28, "surfaces": 1}, "CoolingBar": {"triangles": 192, "surfaces": 1}, "IncomingBar": {"triangles": 192, "surfaces": 1}, "CoolingSpray": {"triangles": 32, "surfaces": 1}}}, "medium": {"triangles": 4740, "surfaces": 12, "assemblies": {"Steel": {"triangles": 4160, "surfaces": 5}, "CoolingCrank": {"triangles": 204, "surfaces": 1}, "PumpCrank": {"triangles": 72, "surfaces": 2}, "PumpLink": {"triangles": 20, "surfaces": 1}, "PumpPiston": {"triangles": 28, "surfaces": 1}, "CoolingBar": {"triangles": 128, "surfaces": 1}, "IncomingBar": {"triangles": 128, "surfaces": 1}}}, "far": {"triangles": 2820, "surfaces": 12, "assemblies": {"Steel": {"triangles": 2400, "surfaces": 5}, "CoolingCrank": {"triangles": 188, "surfaces": 1}, "PumpCrank": {"triangles": 56, "surfaces": 2}, "PumpLink": {"triangles": 20, "surfaces": 1}, "PumpPiston": {"triangles": 28, "surfaces": 1}, "CoolingBar": {"triangles": 64, "surfaces": 1}, "IncomingBar": {"triangles": 64, "surfaces": 1}}}}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

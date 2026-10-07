@@ -1,0 +1,646 @@
+{
+  "asset": "carbon_feeder_g2",
+  "approval": "G1 and G2 v14 appearance approved by owner 2026-09-28; not installed",
+  "glb_sha256": "45d1187ee9d94fedc27f52ec611863312e0895620ed70788fa251c00324ed6b6",
+  "blend_sha256": "4157d06631380b177007dc7f3eb91eb86b46f10a9f71c5ed7e18abd545e6795b",
+  "source_sha256": "f3035c971218630842aac0cfd48ed875ddd5ed18ea3404186a7404647e43baf7",
+  "tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 22 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/preview-g2-v3/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 188 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/preview-g2-v3/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 3 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/preview-g2-v3/legibility_test.log",
+      "passed": true
+    },
+    "carbon_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CARBON_ASSET_TEST: 430 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/preview-g2-v3/carbon_asset_test.log",
+      "passed": true
+    },
+    "ladder_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LADDER_TEST: 12 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/preview-g2-v3/ladder_test.log",
+      "passed": true
+    }
+  },
+  "apertures": {
+    "passed": true,
+    "checks": [
+      {
+        "lod": "near",
+        "opening": "bulk intake",
+        "x": -0.2,
+        "y": 0.64,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "bulk intake",
+        "x": -0.2,
+        "y": 0.7,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "bulk intake",
+        "x": -0.2,
+        "y": 0.76,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "bulk intake",
+        "x": 0,
+        "y": 0.64,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "bulk intake",
+        "x": 0,
+        "y": 0.7,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "bulk intake",
+        "x": 0,
+        "y": 0.76,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "bulk intake",
+        "x": 0.2,
+        "y": 0.64,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "bulk intake",
+        "x": 0.2,
+        "y": 0.7,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "bulk intake",
+        "x": 0.2,
+        "y": 0.76,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "carbon outlet",
+        "x": -0.045,
+        "y": 1.245,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "carbon outlet",
+        "x": -0.045,
+        "y": 1.29,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "carbon outlet",
+        "x": -0.045,
+        "y": 1.335,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "carbon outlet",
+        "x": 0,
+        "y": 1.245,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "carbon outlet",
+        "x": 0,
+        "y": 1.29,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "carbon outlet",
+        "x": 0,
+        "y": 1.335,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "carbon outlet",
+        "x": 0.045,
+        "y": 1.245,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "carbon outlet",
+        "x": 0.045,
+        "y": 1.29,
+        "clear": true
+      },
+      {
+        "lod": "near",
+        "opening": "carbon outlet",
+        "x": 0.045,
+        "y": 1.335,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "bulk intake",
+        "x": -0.2,
+        "y": 0.64,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "bulk intake",
+        "x": -0.2,
+        "y": 0.7,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "bulk intake",
+        "x": -0.2,
+        "y": 0.76,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "bulk intake",
+        "x": 0,
+        "y": 0.64,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "bulk intake",
+        "x": 0,
+        "y": 0.7,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "bulk intake",
+        "x": 0,
+        "y": 0.76,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "bulk intake",
+        "x": 0.2,
+        "y": 0.64,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "bulk intake",
+        "x": 0.2,
+        "y": 0.7,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "bulk intake",
+        "x": 0.2,
+        "y": 0.76,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "carbon outlet",
+        "x": -0.045,
+        "y": 1.245,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "carbon outlet",
+        "x": -0.045,
+        "y": 1.29,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "carbon outlet",
+        "x": -0.045,
+        "y": 1.335,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "carbon outlet",
+        "x": 0,
+        "y": 1.245,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "carbon outlet",
+        "x": 0,
+        "y": 1.29,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "carbon outlet",
+        "x": 0,
+        "y": 1.335,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "carbon outlet",
+        "x": 0.045,
+        "y": 1.245,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "carbon outlet",
+        "x": 0.045,
+        "y": 1.29,
+        "clear": true
+      },
+      {
+        "lod": "medium",
+        "opening": "carbon outlet",
+        "x": 0.045,
+        "y": 1.335,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "bulk intake",
+        "x": -0.2,
+        "y": 0.64,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "bulk intake",
+        "x": -0.2,
+        "y": 0.7,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "bulk intake",
+        "x": -0.2,
+        "y": 0.76,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "bulk intake",
+        "x": 0,
+        "y": 0.64,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "bulk intake",
+        "x": 0,
+        "y": 0.7,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "bulk intake",
+        "x": 0,
+        "y": 0.76,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "bulk intake",
+        "x": 0.2,
+        "y": 0.64,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "bulk intake",
+        "x": 0.2,
+        "y": 0.7,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "bulk intake",
+        "x": 0.2,
+        "y": 0.76,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "carbon outlet",
+        "x": -0.045,
+        "y": 1.245,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "carbon outlet",
+        "x": -0.045,
+        "y": 1.29,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "carbon outlet",
+        "x": -0.045,
+        "y": 1.335,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "carbon outlet",
+        "x": 0,
+        "y": 1.245,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "carbon outlet",
+        "x": 0,
+        "y": 1.29,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "carbon outlet",
+        "x": 0,
+        "y": 1.335,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "carbon outlet",
+        "x": 0.045,
+        "y": 1.245,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "carbon outlet",
+        "x": 0.045,
+        "y": 1.29,
+        "clear": true
+      },
+      {
+        "lod": "far",
+        "opening": "carbon outlet",
+        "x": 0.045,
+        "y": 1.335,
+        "clear": true
+      }
+    ],
+    "scope": "54 ray probes through receiving mouth and covered outlet, all three exported LODs; not a particle transport or all-pairs collision proof"
+  },
+  "runtime": {
+    "budget": {
+      "visible_draw_call_delta": 70.0
+    },
+    "budget_status": "passed",
+    "device": "Apple M5 Pro",
+    "draw_measurement": "viewport counters after explicit visible/hidden renders",
+    "frame_p50_ms": 7.939,
+    "frame_p95_ms": 10.959,
+    "hidden_draws": 979,
+    "passed": true,
+    "renderer": "gl_compatibility",
+    "samples": 60,
+    "scene_draw_calls_max": 1044,
+    "scene_primitives_max": 9464686.0,
+    "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+    "texture_memory_bytes": 452031268.0,
+    "viewport": [
+      1600,
+      900
+    ],
+    "visible_draw_call_delta": 65,
+    "visible_draws": 1044
+  },
+  "lods": {
+    "near": {
+      "triangles": 26968,
+      "fitting_triangles": 620,
+      "surfaces": 13,
+      "groups": {
+        "Static": 26968
+      },
+      "bounds": {
+        "min": [
+          -2.915,
+          0.0,
+          -3.005
+        ],
+        "max": [
+          2.9,
+          7.91,
+          3.0
+        ]
+      }
+    },
+    "medium": {
+      "triangles": 15002,
+      "fitting_triangles": 468,
+      "surfaces": 13,
+      "groups": {
+        "Static": 15002
+      },
+      "bounds": {
+        "min": [
+          -2.915,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          2.9,
+          7.91,
+          3.0
+        ]
+      }
+    },
+    "far": {
+      "triangles": 10800,
+      "fitting_triangles": 184,
+      "surfaces": 13,
+      "groups": {
+        "Static": 10800
+      },
+      "bounds": {
+        "min": [
+          -2.915,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          2.9,
+          7.91,
+          3.0
+        ]
+      }
+    }
+  },
+  "coverage": {
+    "classes": {
+      "base.masonry": "000055",
+      "accent.cable_black": "0000aa",
+      "base.stainless": "0000ff",
+      "paint": "005500",
+      "accent.safety_yellow": "005555",
+      "base.iron": "0055aa",
+      "port_band": "0055ff",
+      "accent.stack_light": "00aa00"
+    },
+    "views": {
+      "sw": {
+        "pixels": 304438,
+        "unclassified": 0,
+        "shares": {
+          "accent.cable_black": 0.0115,
+          "accent.safety_yellow": 0.029,
+          "accent.stack_light": 0.0032,
+          "base.iron": 0.0348,
+          "base.masonry": 0.2955,
+          "base.stainless": 0.5006,
+          "paint": 0.1222,
+          "port_band": 0.0031
+        }
+      },
+      "ne": {
+        "pixels": 319260,
+        "unclassified": 0,
+        "shares": {
+          "accent.cable_black": 0.0096,
+          "accent.safety_yellow": 0.0082,
+          "base.iron": 0.0294,
+          "base.masonry": 0.2649,
+          "base.stainless": 0.5859,
+          "paint": 0.0956,
+          "port_band": 0.0065
+        }
+      },
+      "strategy": {
+        "pixels": 57485,
+        "unclassified": 0,
+        "shares": {
+          "accent.cable_black": 0.0095,
+          "accent.safety_yellow": 0.0252,
+          "accent.stack_light": 0.0016,
+          "base.iron": 0.0273,
+          "base.masonry": 0.2523,
+          "base.stainless": 0.5542,
+          "paint": 0.128,
+          "port_band": 0.0018
+        }
+      }
+    },
+    "summary": {
+      "paint": 0.1089,
+      "accent": 0.0307,
+      "signal_red": 0.0,
+      "port_band": 0.0048,
+      "emissive": 0.0,
+      "unknown": 0.0,
+      "strategy_paint": 0.128,
+      "strategy_accent": 0.0363,
+      "dominant_accents": [],
+      "overrides": {},
+      "port_band_expected": 0.0024,
+      "port_band_min": 0.0012
+    },
+    "problems": []
+  },
+  "attempts": [
+    {
+      "path": ".asset-image/carbon-finishes/g2-v1",
+      "passed": false
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v10",
+      "passed": true
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v11",
+      "passed": false
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v12",
+      "passed": false
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v13",
+      "passed": false
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v14",
+      "passed": true
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v2",
+      "passed": false
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v3",
+      "passed": false
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v4",
+      "passed": false
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v5",
+      "passed": false
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v6",
+      "passed": false
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v7",
+      "passed": true
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v8",
+      "passed": false
+    },
+    {
+      "path": ".asset-image/carbon-finishes/g2-v9",
+      "passed": true
+    }
+  ],
+  "agent_tokens": null,
+  "child_agents": [],
+  "independent_review": false,
+  "image_api_requests": 0
+}

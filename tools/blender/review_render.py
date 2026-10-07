@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 p = argparse.ArgumentParser()
 p.add_argument('--glb', action='append', required=True)
@@ -36,6 +36,7 @@ p.add_argument('--ortho-scale', type=float, help='Fixed square-frame metres for 
 p.add_argument('--iso-direction', choices=['sw','se','ne','nw'], default='sw', help='Compass side for fixed-scale isometric views, including component close-ups')
 p.add_argument('--target', help='Fixed Blender XYZ camera target, comma-separated')
 p.add_argument('--show-ports', action='store_true')
+p.add_argument('--pose-json', help='Optional named local Godot transforms/visibility sampled from the actual runtime model')
 p.add_argument('--res', default='1400x1000')
 p.add_argument('--coverage', action='store_true')
 p.add_argument('--finish-environment', action='store_true', help='Shared directional industrial reflection rig for material and sprite reviews')
@@ -66,6 +67,15 @@ for path in args.glb:
         if ob.type == 'MESH' and (ob.name.endswith('_medium') or ob.name.endswith('_far') or '_medium.' in ob.name or '_far.' in ob.name):
             ob.hide_render = True
             ob.hide_viewport = True
+    if args.pose_json:
+        poses=json.loads(Path(args.pose_json).read_text())
+        basis=Matrix(((1,0,0,0),(0,0,-1,0),(0,1,0,0),(0,0,0,1)))
+        for ob in added:
+            pose=poses.get(ob.name)
+            if pose is None:continue
+            ob.matrix_local=basis @ Matrix(pose['matrix']) @ basis.inverted()
+            if not pose['visible']:
+                for child in [ob]+list(ob.children_recursive):child.hide_render=True
     bpy.context.view_layer.update()
     meshes = [ob for ob in added if ob.type == 'MESH' and not ob.hide_render]
     mlo = Vector((1e9, 1e9, 1e9))

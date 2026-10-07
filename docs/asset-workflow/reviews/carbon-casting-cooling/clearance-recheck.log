@@ -1,0 +1,5 @@
+00:00.489  blend            | Read blend: "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/cooling-pr/art_source/review_candidates/cooling_g2/cooling_g2.blend"
+COOLING_G2_CLEARANCE {"passed": true, "checks": 7560, "intersections": 0, "first_intersections": [], "target_summary": [], "lods": 3, "scope": "All-LOD sampled actual meshes: gantry/crab/ropes/block/basket/load versus stationary equipment; crab/block/ropes versus bridge; basket versus agitators. Bath immersion and designed bearing/rack/roller contact excluded. Not continuous or all-pairs certification."}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

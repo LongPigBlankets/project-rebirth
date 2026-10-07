@@ -1,0 +1,136 @@
+casting_shared:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+casting_shared:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+AUTHORING_TRIANGLES {"near": 27048, "medium": 12288, "far": 9688}
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+19:38:20 | INFO: Starting glTF 2.0 export
+19:38:20 | INFO: Extracting primitive: Gantry_crossbeam_flange.020
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 3
+19:38:20 | INFO: Extracting primitive: Gantry_crossbeam_flange.012
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 3
+19:38:20 | INFO: Extracting primitive: Gantry_crossbeam_flange.004
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 3
+19:38:20 | INFO: Extracting primitive: Hoist_block.005
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 3
+19:38:20 | INFO: Extracting primitive: Hoist_block.003
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 3
+19:38:20 | INFO: Extracting primitive: Hoist_block.001
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 3
+19:38:20 | INFO: Extracting primitive: Hoist_crab.005
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 4
+19:38:20 | INFO: Extracting primitive: Hoist_crab.003
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 4
+19:38:20 | INFO: Extracting primitive: Hoist_crab.001
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 4
+19:38:20 | INFO: Extracting primitive: Hoist_fall.020
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Hoist_fall.012
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Hoist_fall.004
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Oil_prop_shaft.015
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Oil_prop_shaft.009
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Oil_prop_shaft.003
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Oil_prop_shaft.016
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Oil_prop_shaft.010
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Oil_prop_shaft.004
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Oil_prop_shaft.017
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Oil_prop_shaft.011
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Oil_prop_shaft.005
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Polymer_prop_shaft.005
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Polymer_prop_shaft.003
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Polymer_prop_shaft.001
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Load_ring.011
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Load_ring.007
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Load_ring.003
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Load_ring.010
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Load_ring.006
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Load_ring.002
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Basket_base_edge.010
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Basket_base_edge.006
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Basket_base_edge.002
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 2
+19:38:20 | INFO: Extracting primitive: Rack_wash_fan.060
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Rack_wash_fan.036
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Rack_wash_fan.012
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 1
+19:38:20 | INFO: Extracting primitive: Bund_slab.010
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 17
+19:38:20 | INFO: Extracting primitive: Bund_slab.006
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 17
+19:38:20 | INFO: Extracting primitive: Bund_slab.002
+19:38:20 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:38:20 | INFO: Primitives created: 17
+19:38:20 | INFO: Finished glTF 2.0 export in 0.1935880184173584 s
+
+Info: Saved as "cooling_g2.blend"
+CANDIDATE_ASSET_COMPLETE cooling_g2 {"near": {"triangles": 27048, "surfaces": 41}, "medium": {"triangles": 12288, "surfaces": 41}, "far": {"triangles": 9688, "surfaces": 41}}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

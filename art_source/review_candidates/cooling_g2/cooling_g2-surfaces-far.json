@@ -1,0 +1,2950 @@
+{
+  "lod": "far",
+  "geometry_preserved": true,
+  "geometry_sha256": "a500e4e5d9c6afcb18234bc6d6e92502cf0312eab84117342d30f3acfd3e9b3a",
+  "retained_surfaces_preserved": true,
+  "retained_surfaces_sha256": "21803099ba9d0e4243c3b720fe27771ef2f3c3d3c73c3a81adb579a705b840d8",
+  "changed_faces": 2952,
+  "assignments": [
+    {
+      "object": "Bund_slab.004",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bund_slab.005",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bund_north.002",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bund_south.002",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bund_divider.002",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bund_east_mid.002",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_pit_curb.008",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_pit_curb.009",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_pit_curb.010",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_pit_curb.011",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_pit_curb.008",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_pit_curb.009",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_pit_curb.010",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_pit_curb.011",
+      "group": "Static",
+      "source_token": "Shared_Concrete",
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_floor.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_wall.004",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_wall.005",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_end.004",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_end.005",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_rim.008",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_rim.009",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_rim.010",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_rim.011",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_liquid.002",
+      "group": "Static",
+      "source_token": "Local_QuenchOil",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Oil_stiffener.012",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_stiffener.013",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_stiffener.014",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_stiffener.015",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_stiffener.016",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_stiffener.017",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_floor.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_wall.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_wall.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_end.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_end.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_rim.008",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_rim.009",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_rim.010",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_rim.011",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_liquid.002",
+      "group": "Static",
+      "source_token": "Local_QuenchPolymer",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_stiffener.012",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_stiffener.013",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_stiffener.014",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_stiffener.015",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_stiffener.016",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_stiffener.017",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_bridge_edge.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_bridge_edge.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_bridge_end.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_bridge_end.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_bridge_bar.032",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_bridge_bar.033",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_bridge_bar.034",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_bridge_bar.035",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_bridge_post.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_bridge_post.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_motor.006",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_gear.006",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_shaft.006",
+      "group": "OilProp0",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_hub.006",
+      "group": "OilProp0",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_blade.018",
+      "group": "OilProp0",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_blade.019",
+      "group": "OilProp0",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_blade.020",
+      "group": "OilProp0",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_draft_tube.006",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_motor.007",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_gear.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_shaft.007",
+      "group": "OilProp1",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_hub.007",
+      "group": "OilProp1",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_blade.021",
+      "group": "OilProp1",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_blade.022",
+      "group": "OilProp1",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_blade.023",
+      "group": "OilProp1",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_draft_tube.007",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_motor.008",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_agitator_gear.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_shaft.008",
+      "group": "OilProp2",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_hub.008",
+      "group": "OilProp2",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_blade.024",
+      "group": "OilProp2",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_blade.025",
+      "group": "OilProp2",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_prop_blade.026",
+      "group": "OilProp2",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_draft_tube.008",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_drive_bridge.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_drive_flange.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_drive.002",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_prop_shaft.002",
+      "group": "PolyProp",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_prop.002",
+      "group": "PolyProp",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_motor_cable.002",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_sample.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_sample_handle.002",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Charge_frame.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_leg.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_leg_base.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_leg.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_leg_base.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_frame.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_leg.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_leg_base.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_leg.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_leg_base.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_roller.014",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_roller.015",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_roller.016",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_roller.017",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Charge_roller.018",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_frame.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_leg.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_leg_base.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_leg.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_leg_base.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_frame.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_leg.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_leg_base.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_leg.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_leg_base.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_roller.014",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_roller.015",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_roller.016",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_roller.017",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Exit_roller.018",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_column.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_column_base.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_column.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_column_base.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_runway_flange.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_runway_flange.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_runway_web.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_Z_guide.004",
+      "group": "Static",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_column.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_column_base.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_column.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_column_base.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_runway_flange.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_runway_flange.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_runway_web.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_Z_guide.005",
+      "group": "Static",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_crossbeam_flange.008",
+      "group": "GantryBridge",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_crossbeam_flange.009",
+      "group": "GantryBridge",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_crossbeam_web.004",
+      "group": "GantryBridge",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_X_guide.004",
+      "group": "GantryBridge",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_crossbeam_flange.010",
+      "group": "GantryBridge",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_crossbeam_flange.011",
+      "group": "GantryBridge",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_crossbeam_web.005",
+      "group": "GantryBridge",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_X_guide.005",
+      "group": "GantryBridge",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_truck.004",
+      "group": "GantryBridge",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Gantry_truck.005",
+      "group": "GantryBridge",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_crab.002",
+      "group": "HoistCrab",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_drum.002",
+      "group": "HoistCrab",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_drum_mount.004",
+      "group": "HoistCrab",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_drum_mount.005",
+      "group": "HoistCrab",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_motor.002",
+      "group": "HoistCrab",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_coupling.002",
+      "group": "HoistCrab",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_fairlead.008",
+      "group": "HoistCrab",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_fairlead.009",
+      "group": "HoistCrab",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_fairlead.010",
+      "group": "HoistCrab",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_fairlead.011",
+      "group": "HoistCrab",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Hoist_fall.008",
+      "group": "HoistRopes",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Hoist_fall.009",
+      "group": "HoistRopes",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Hoist_fall.010",
+      "group": "HoistRopes",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Hoist_fall.011",
+      "group": "HoistRopes",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Hoist_block.002",
+      "group": "HoistBlock",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Hoist_hazard.006",
+      "group": "HoistBlock",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Hoist_hazard.007",
+      "group": "HoistBlock",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Hoist_hazard.008",
+      "group": "HoistBlock",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Hoist_pin.002",
+      "group": "HoistBlock",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_base_edge.004",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_base_edge.005",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_base_end.004",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_base_end.005",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_base_bar.010",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_base_bar.011",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_base_bar.012",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_base_bar.013",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_corner.008",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_sling.008",
+      "group": "QuenchBasket",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_corner.009",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_sling.009",
+      "group": "QuenchBasket",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_side.008",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_side.009",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_corner.010",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_sling.010",
+      "group": "QuenchBasket",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_corner.011",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_sling.011",
+      "group": "QuenchBasket",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_side.010",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_side.011",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_end.004",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_end.005",
+      "group": "QuenchBasket",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basket_lifting_eye.002",
+      "group": "QuenchBasket",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Load_ring.004",
+      "group": "HotLoad",
+      "source_token": "Emissive_Ember",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Load_ring.005",
+      "group": "CooledLoad",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_leg.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_leg_base.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_leg.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_leg_base.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_leg.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_leg_base.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_leg.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_leg_base.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_edge.012",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_edge.013",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_end.012",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_end.013",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.048",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.049",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.050",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.051",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_edge.014",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_edge.015",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_end.014",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_end.015",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.052",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.053",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.054",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.055",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_edge.016",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_edge.017",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_end.016",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_end.017",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.056",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.057",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.058",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_rack_bar.059",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_pan.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_collection_pot.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Drip_line.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "PortFitting_casting_in_band.002",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_casting_in_chevron.012",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_casting_in_chevron.013",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_steel_out_band.002",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_steel_out_chevron.012",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_steel_out_chevron.013",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_tray.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_splash_side.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_splash_side.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_splash_back.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_tray_lip.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_drain.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_pump_foot.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_pump_pedestal.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_pump.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_motor.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_suction.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_supply.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_manifold.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_manifold_support.008",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_bracket.008",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_manifold_support.009",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_bracket.009",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_nozzle.012",
+      "group": "Static",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_nozzle.013",
+      "group": "Static",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_nozzle.014",
+      "group": "Static",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_manifold.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_manifold_support.010",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_bracket.010",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_manifold_support.011",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_bracket.011",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_nozzle.015",
+      "group": "Static",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_nozzle.016",
+      "group": "Static",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_nozzle.017",
+      "group": "Static",
+      "source_token": "Local_PolishedMetal",
+      "finish": "PolishedMetal",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_fill_cap.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rack_wash_fan.024",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_fan.025",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_fan.026",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_fan.027",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_fan.028",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_fan.029",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_fan.030",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_fan.031",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_fan.032",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_fan.033",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_fan.034",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Rack_wash_fan.035",
+      "group": "RackSpray",
+      "source_token": "Shared_Stainless",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Oil_cooler_foot.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_cooler_frame.004",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_cooler_frame.005",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_cooler_plate.021",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_cooler_plate.022",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_cooler_plate.023",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_cooler_plate.024",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_cooler_plate.025",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_cooler_tie.008",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_cooler_tie.009",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_cooler_tie.010",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_cooler_tie.011",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_pump_motor.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_pump_volute.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_pump_support.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_temperature_siphon.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_temperature_case.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_temperature_face.002",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_cooler_foot.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_cooler_frame.004",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_cooler_frame.005",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_cooler_plate.021",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_cooler_plate.022",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_cooler_plate.023",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_cooler_plate.024",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_cooler_plate.025",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_cooler_tie.008",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_cooler_tie.009",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_cooler_tie.010",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_cooler_tie.011",
+      "group": "Static",
+      "source_token": "Local_WorkingSteel",
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_pump_motor.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_pump_volute.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_pump_support.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_temperature_siphon.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_temperature_case.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_temperature_face.002",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Service_water_supply.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Service_water_branch.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Service_water_return.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Service_water_return_branch.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_circuit_out.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_circuit_return.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_circuit_out.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_circuit_return.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Control_cabinet.002",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "SheetGrey",
+      "decision": "assigned"
+    },
+    {
+      "object": "Control_header.002",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bath_controller_siphon.006",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bath_controller_case.006",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bath_controller_face.006",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bath_controller_siphon.007",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bath_controller_case.007",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bath_controller_face.007",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bath_controller_siphon.008",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bath_controller_case.008",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Bath_controller_face.008",
+      "group": "Static",
+      "source_token": "Shared_Refractory",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Recorder_window.002",
+      "group": "Static",
+      "source_token": "Shared_Soot",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Control_switch.004",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Control_switch.005",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Status_pole.002",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Status_lamp.006",
+      "group": "Static",
+      "source_token": "Emissive_BeaconGreen",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Status_lamp.007",
+      "group": "Static",
+      "source_token": "Emissive_BeaconAmber",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Status_lamp.008",
+      "group": "Static",
+      "source_token": "Emissive_BeaconRed",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Control_trunk.002",
+      "group": "Static",
+      "source_token": "Accent_CableBlack",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Oil_hood_back.002",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "SheetGrey",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_hood_top.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_hood_lower.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_hood_end.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_hood_end.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_hood_back.002",
+      "group": "Static",
+      "source_token": "Accent_CabinetGrey",
+      "finish": "SheetGrey",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_hood_top.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_hood_lower.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_hood_end.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_hood_end.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Oil_extract_branch.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Polymer_extract_branch.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stack_support.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stack_support_base.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stack_support.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stack_support_base.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Extraction_fan.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mist_stack.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mist_stack_painted.002",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mist_eliminator.002",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stack_flange.010",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stack_flange.011",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stack_flange.012",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stack_flange.013",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stack_flange.014",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Open_stack.002",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cowl_spacer.004",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cowl_spacer.005",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Rain_cowl.002",
+      "group": "Static",
+      "source_token": "Shared_BlueShell",
+      "finish": "CleanEnamel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Mist_drain.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Condensate_pot.002",
+      "group": "Static",
+      "source_token": "Shared_Stainless",
+      "finish": "SatinSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Service_platform_edge.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Service_platform_edge.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Service_platform_end.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Service_platform_end.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Service_platform_bar.007",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Service_platform_bar.008",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Service_platform_bar.009",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Service_platform_bar.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Platform_leg.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Platform_leg_base.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Platform_leg.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Platform_leg_base.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stair_tread.010",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stair_nosing.010",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stair_tread.011",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stair_nosing.011",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stair_tread.012",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stair_nosing.012",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stair_tread.013",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stair_nosing.013",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stair_tread.014",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stair_nosing.014",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stair_stringer.004",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Stair_stringer.005",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "Platform_guard_bar.004",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Platform_guard_bar.005",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Platform_guard_post.004",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Platform_guard_post.005",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Platform_guard_toe.002",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_east_guard_bar.004",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_east_guard_bar.005",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_east_guard_post.004",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_east_guard_post.005",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_east_guard_toe.002",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_guard_bar.004",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_guard_bar.005",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_guard_post.004",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_guard_post.005",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Polymer_guard_toe.002",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bund_south_guard_bar.004",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bund_south_guard_bar.005",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bund_south_guard_post.004",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bund_south_guard_post.005",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bund_south_guard_toe.002",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stair_handrail.004",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stair_handrail_post.008",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stair_handrail_post.009",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stair_handrail.005",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stair_handrail_post.010",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Stair_handrail_post.011",
+      "group": "Static",
+      "source_token": "Accent_SafetyYellow",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_coolant_in_in_band.002",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_coolant_in_in_body",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "PortFitting_coolant_in_in_chevron.006",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_coolant_return_out_band.002",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "PortFitting_coolant_return_out_body",
+      "group": "Static",
+      "source_token": "Shared_Iron",
+      "finish": "DarkAlloy",
+      "decision": "assigned"
+    },
+    {
+      "object": "PortFitting_coolant_return_out_chevron.006",
+      "group": "Static",
+      "source_token": "Port_Band",
+      "finish": null,
+      "decision": "retained"
+    }
+  ]
+}

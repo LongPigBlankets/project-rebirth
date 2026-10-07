@@ -58,6 +58,25 @@ PREVIEW = {
 }
 
 
+INSTALLS['casting'] = {'casting_press'+suffix:folder+'/casting_press'+suffix for suffix,folder in [('.glb','assets/buildings/steelworks/casting'),('.blend','art_source/steelworks/casting'),('_metrics.json','art_source/steelworks/casting')]}
+PREVIEW['casting'] = {'kinds':['casting_mould'], 'tests':['casting_asset_test']}
+
+# Existing G1 spray station, with unchanged gameplay and articulation.
+EXAMPLES['cooling'] = ('cooling_builder.py', 'cooling', ['cooling_spray'+s for s in ('.glb','.blend','_metrics.json')])
+INSTALLS['cooling'] = {'cooling_spray'+s:folder+'/cooling_spray'+s for s,folder in [('.glb','assets/buildings/steelworks/cooling'),('.blend','art_source/steelworks/cooling'),('_metrics.json','art_source/steelworks/cooling')]}
+PREVIEW['cooling'] = {'kinds':['cooling'], 'tests':['cooling_asset_test','cooling_production_test']}
+
+# Legacy carbon route keeps both the authored grinder and its compatible inlet adapter.
+_CARBON_NAMES = ('carbon_grinder', 'carbon_chamber_adapter')
+EXAMPLES['carbon'] = ('carbon_builder.py', 'carbon_feeder',
+    [name+suffix for name in _CARBON_NAMES for suffix in ('.glb','.blend','_metrics.json')])
+INSTALLS['carbon'] = {name+suffix:folder+'/'+name+suffix for name in _CARBON_NAMES
+    for suffix,folder in [('.glb','assets/buildings/steelworks/carbon'),
+                          ('.blend','art_source/steelworks/carbon'),
+                          ('_metrics.json','art_source/steelworks/carbon')]}
+PREVIEW['carbon'] = {'kinds':['carbon_feeder'], 'tests':['carbon_asset_test']}
+
+
 def register_candidates(folder=PROJECT / "tools/candidates"):
     """Candidate assets not yet in the game catalog: one route per spec entry in tools/candidates/*.json.
 

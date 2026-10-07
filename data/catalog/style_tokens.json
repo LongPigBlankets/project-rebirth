@@ -831,7 +831,10 @@
         "condensers",
         "coolant_tanks",
         "generators",
-        "forming"
+        "forming",
+        "carbon_sources",
+        "casting",
+        "casting_precision"
       ],
       "coverage": "base.iron",
       "tech_levels": [
@@ -873,7 +876,8 @@
         "mechanical_transmission",
         "cooling",
         "condensers",
-        "coolant_tanks"
+        "coolant_tanks",
+        "carbon_sources"
       ],
       "coverage": "accent.cabinet_grey",
       "tech_levels": [
@@ -947,7 +951,9 @@
         "mechanical_transmission",
         "cooling",
         "condensers",
-        "coolant_tanks"
+        "coolant_tanks",
+        "carbon_sources",
+        "casting"
       ],
       "coverage": "base.iron",
       "tech_levels": [
@@ -989,7 +995,11 @@
         "steam_engine",
         "mechanical_transmission",
         "condensers",
-        "coolant_tanks"
+        "coolant_tanks",
+        "carbon_sources",
+        "casting",
+        "casting_precision",
+        "cooling"
       ],
       "coverage": "base.masonry",
       "tech_levels": [
@@ -1032,7 +1042,9 @@
         "mechanical_transmission",
         "cooling",
         "condensers",
-        "coolant_tanks"
+        "coolant_tanks",
+        "carbon_sources",
+        "casting_precision"
       ],
       "coverage": "base.stainless",
       "tech_levels": [
@@ -1073,7 +1085,10 @@
         "steam_engine",
         "mechanical_transmission",
         "condensers",
-        "coolant_tanks"
+        "coolant_tanks",
+        "carbon_sources",
+        "casting_precision",
+        "cooling"
       ],
       "coverage": "base.stainless",
       "tech_levels": [
@@ -1114,7 +1129,10 @@
         "steam_engine",
         "mechanical_transmission",
         "condensers",
-        "coolant_tanks"
+        "coolant_tanks",
+        "carbon_sources",
+        "casting_precision",
+        "cooling"
       ],
       "coverage": "base.stainless",
       "tech_levels": [
@@ -1155,7 +1173,10 @@
         "steam_engine",
         "mechanical_transmission",
         "condensers",
-        "coolant_tanks"
+        "coolant_tanks",
+        "carbon_sources",
+        "casting_precision",
+        "cooling"
       ],
       "coverage": "base.stainless",
       "tech_levels": [
@@ -1196,7 +1217,10 @@
         "steam_engine",
         "mechanical_transmission",
         "condensers",
-        "coolant_tanks"
+        "coolant_tanks",
+        "carbon_sources",
+        "casting_precision",
+        "cooling"
       ],
       "coverage": "paint",
       "tech_levels": [
@@ -1226,7 +1250,8 @@
         "compressors",
         "gas_storage",
         "machine_tool",
-        "particulate_filter"
+        "particulate_filter",
+        "casting_precision"
       ],
       "coverage": "accent.pipe_band",
       "tech_levels": [
@@ -1697,6 +1722,52 @@
       "preserve_finish": true,
       "label": "Pale electrical ceramic / vitreous enamel",
       "role": "Smooth nonmetallic porcelain cable cleats and vitreous-enamel dial faces; no concrete texture"
+    },
+    "Local_QuenchOil": {
+      "name": "QuenchOil",
+      "families": [
+        "cooling"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.045,
+        0.03,
+        0.016
+      ],
+      "roughness": 0.25,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Opaque quench-oil free surface; no pollution claim",
+      "role": "Opaque quench-oil free surface; no pollution claim"
+    },
+    "Local_QuenchPolymer": {
+      "name": "QuenchPolymer",
+      "families": [
+        "cooling"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.1,
+        0.19,
+        0.19
+      ],
+      "roughness": 0.22,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Opaque aqueous polymer free surface",
+      "role": "Opaque aqueous polymer free surface"
     }
   },
   "metal_polish": {

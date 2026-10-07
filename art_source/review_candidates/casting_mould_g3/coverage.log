@@ -1,0 +1,47 @@
+18:18:59 | INFO: Data are loaded, start creating Blender stuff
+18:18:59 | INFO: Blender create Mesh node Gantry_crossbeam_flange.020
+18:18:59 | INFO: Blender create Mesh node Gantry_crossbeam_flange.012
+18:18:59 | INFO: Blender create Mesh node Gantry_crossbeam_flange.004
+18:18:59 | INFO: Blender create Mesh node Extractor_lift_rod.005
+18:18:59 | INFO: Blender create Mesh node Extractor_lift_rod.003
+18:18:59 | INFO: Blender create Mesh node Extractor_lift_rod.001
+18:18:59 | INFO: Blender create Mesh node Gantry_carriage.005
+18:18:59 | INFO: Blender create Mesh node Gantry_carriage.003
+18:18:59 | INFO: Blender create Mesh node Gantry_carriage.001
+18:18:59 | INFO: Blender create Mesh node Hot_precision_casting.005
+18:18:59 | INFO: Blender create Mesh node Hot_precision_casting.003
+18:18:59 | INFO: Blender create Mesh node Hot_precision_casting.001
+18:18:59 | INFO: Blender create Mesh node Precision_cell_moving_insert.010
+18:18:59 | INFO: Blender create Mesh node Precision_cell_moving_insert.006
+18:18:59 | INFO: Blender create Mesh node Precision_cell_moving_insert.002
+18:18:59 | INFO: Blender create Mesh node Precision_cell_moving_insert.011
+18:18:59 | INFO: Blender create Mesh node Precision_cell_moving_insert.007
+18:18:59 | INFO: Blender create Mesh node Precision_cell_moving_insert.003
+18:18:59 | INFO: Blender create Mesh node Shared_concrete_base.005
+18:18:59 | INFO: Blender create Mesh node Shared_concrete_base.003
+18:18:59 | INFO: Blender create Mesh node Shared_concrete_base.001
+18:18:59 | INFO: Blender create Mesh node Stopper_ceramic_rod.010
+18:18:59 | INFO: Blender create Mesh node Stopper_ceramic_rod.006
+18:18:59 | INFO: Blender create Mesh node Stopper_ceramic_rod.002
+18:18:59 | INFO: Blender create Mesh node Stopper_ceramic_rod.011
+18:18:59 | INFO: Blender create Mesh node Stopper_ceramic_rod.007
+18:18:59 | INFO: Blender create Mesh node Stopper_ceramic_rod.003
+18:18:59 | INFO: glTF import finished in 0.08s
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:99: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m.use_nodes and TOKENS.token_for_name(m.name) == 'Port_Band':
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:133: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:167: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:294: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:00.758  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g3/v6/coverage/casting_mould_g3-coverage-sw.png'
+00:01.066  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g3/v6/coverage/casting_mould_g3-coverage-ne.png'
+00:01.376  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g3/v6/coverage/casting_mould_g3-coverage-strategy.png'
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g3/v6/coverage/casting_mould_g3-coverage-sw.png
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g3/v6/coverage/casting_mould_g3-coverage-ne.png
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-g3/v6/coverage/casting_mould_g3-coverage-strategy.png
+COVERAGE casting_mould_g3 {"paint": 0.2004, "accent": 0.0418, "signal_red": 0.0, "port_band": 0.0046, "emissive": 0.0053, "unknown": 0.0, "strategy_paint": 0.2425, "strategy_accent": 0.0314, "dominant_accents": [], "overrides": {}, "port_band_expected": 0.0019, "port_band_min": 0.001}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

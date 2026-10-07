@@ -1,0 +1,530 @@
+{
+  "asset": "casting_mould",
+  "motion_pacing": {
+    "old_transfer_fraction": 0.08333333333333333,
+    "new_transfer_fraction": 0.48,
+    "duration_multiplier": 5.76,
+    "total_recipe_duration_changed": false
+  },
+  "approval": "Finishes approved 2026-09-28; crane/frame clearance repair pending review; not installed",
+  "glb_sha256": "751a1a1949939b3d06ff54df5430d7283feca7ba295e57e3d24741a73c9e0457",
+  "blend_sha256": "d390d320b154c539b3f0cd5601b667c3ad153b0e6b51f26c0e265394a7287177",
+  "source_sha256": "7d79afa0c7bc6621ef8dbec601a389388a7b2279e74ee7526b8cc5eb09bf5af2",
+  "supplemental_source_hashes": {
+    "tests/casting_finish_capture.gd": "02408d347db64fc491c602bcec2feaf12cc2365e6031e3c16e76e6d51190d502",
+    "tests/casting_asset_test.gd": "003732284bfecd6e9dbc13f856e5115271d6f2c3788f5d139d17eff0b1376369",
+    "tests/steel_render_test.gd": "53eca1433d11ae56567314f3fd1713e724667fb360f231575134e12d11d43f4e",
+    "scripts/casting_model.gd": "98e054a37b9e72651ff7123a7bba4fa7314358961f8821ec523d3037b40bfd57",
+    "tests/casting_clearance_capture.gd": "682736169a004e1af80df927688d8ecfb4cc3f5854f77e0294de77a631d3a060",
+    "tools/check_casting_motion_clearance.py": "2a00d33d3f21f2c33eed3fc9a33abfc66af2988d83866f6f296e5adec2e401ef",
+    "tools/preview_casting_finishes.py": "ea582aca32694cff99f80573a4a1e2d850be7b9645b3412124934c18c9304093",
+    "tools/package_casting_finish_review.py": "bb3e1003325777f4dc57a436a579443cca70e471aa5e13852d24633a55a534a1",
+    "docs/asset-workflow/reviews/casting-finishes/scoped-contract.json": "87317e1189b126a109ce638e7b9f7cf2ceea599c5d58d7e4bde6fb219e2861ea",
+    "assets/materials/industrial/FineConcrete_roughness.png.import": "5d1c201e9e94982ccfbd69ae393b5493d8e55654f97f01ae5a877787c8d5b90f"
+  },
+  "motion_clearance": {
+    "passed": true,
+    "checks": 43011,
+    "runtime_poses": 1803,
+    "lods": 3,
+    "intersection_samples": 0,
+    "first_intersections": [],
+    "minimum_sampled_chain_vertex_gap_m": 0.36952149868011475,
+    "glb_sha256": "751a1a1949939b3d06ff54df5430d7283feca7ba295e57e3d24741a73c9e0457",
+    "scope": "Actual exported mesh triangles at 601 progress samples per slot, all 3 slots and LODs. Chain versus fixed machinery/press; grab and billet versus elevated machinery/press. Excludes intended low mould/roller contact; no continuous swept-volume claim."
+  },
+  "previous_collision_regression": {
+    "passed": false,
+    "checks": 40905,
+    "runtime_poses": 1803,
+    "lods": 3,
+    "intersection_samples": 162,
+    "first_intersections": [
+      {
+        "lod": "near",
+        "slot": 0,
+        "progress": 0.515,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 38
+      },
+      {
+        "lod": "near",
+        "slot": 0,
+        "progress": 0.516666666666667,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 96
+      },
+      {
+        "lod": "near",
+        "slot": 0,
+        "progress": 0.518333333333333,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 50
+      },
+      {
+        "lod": "near",
+        "slot": 0,
+        "progress": 0.691666666666667,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 72
+      },
+      {
+        "lod": "near",
+        "slot": 0,
+        "progress": 0.693333333333333,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 64
+      },
+      {
+        "lod": "near",
+        "slot": 0,
+        "progress": 0.695,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 130
+      },
+      {
+        "lod": "near",
+        "slot": 0,
+        "progress": 0.696666666666667,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 134
+      },
+      {
+        "lod": "near",
+        "slot": 0,
+        "progress": 0.698333333333333,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 22
+      },
+      {
+        "lod": "near",
+        "slot": 1,
+        "progress": 0.515,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 38
+      },
+      {
+        "lod": "near",
+        "slot": 1,
+        "progress": 0.516666666666667,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 96
+      },
+      {
+        "lod": "near",
+        "slot": 1,
+        "progress": 0.518333333333333,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 50
+      },
+      {
+        "lod": "near",
+        "slot": 1,
+        "progress": 0.691666666666667,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 72
+      },
+      {
+        "lod": "near",
+        "slot": 1,
+        "progress": 0.693333333333333,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 66
+      },
+      {
+        "lod": "near",
+        "slot": 1,
+        "progress": 0.695,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 126
+      },
+      {
+        "lod": "near",
+        "slot": 1,
+        "progress": 0.696666666666667,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 134
+      },
+      {
+        "lod": "near",
+        "slot": 1,
+        "progress": 0.698333333333333,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 22
+      },
+      {
+        "lod": "near",
+        "slot": 2,
+        "progress": 0.515,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 36
+      },
+      {
+        "lod": "near",
+        "slot": 2,
+        "progress": 0.516666666666667,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 90
+      },
+      {
+        "lod": "near",
+        "slot": 2,
+        "progress": 0.518333333333333,
+        "mover": "CraneChain",
+        "target": "Steel",
+        "triangle_pairs": 54
+      },
+      {
+        "lod": "near",
+        "slot": 2,
+        "progress": 0.521666666666667,
+        "mover": "CraneGrab",
+        "target": "PressRam",
+        "triangle_pairs": 8
+      },
+      {
+        "lod": "near",
+        "slot": 2,
+        "progress": 0.523333333333333,
+        "mover": "CraneGrab",
+        "target": "PressRam",
+        "triangle_pairs": 8
+      },
+      {
+        "lod": "near",
+        "slot": 2,
+        "progress": 0.525,
+        "mover": "CraneGrab",
+        "target": "PressRam",
+        "triangle_pairs": 12
+      },
+      {
+        "lod": "near",
+        "slot": 2,
+        "progress": 0.526666666666667,
+        "mover": "CraneGrab",
+        "target": "PressRam",
+        "triangle_pairs": 23
+      },
+      {
+        "lod": "near",
+        "slot": 2,
+        "progress": 0.528333333333333,
+        "mover": "CraneGrab",
+        "target": "PressCarriage",
+        "triangle_pairs": 8
+      }
+    ],
+    "minimum_sampled_chain_vertex_gap_m": 7.624375575687736e-05,
+    "glb_sha256": "8d5d80f9426136248a2a26b2cb834de27a12d52417d80e12363dc0e7b93c341f",
+    "scope": "Actual exported mesh triangles at 601 progress samples per slot, all 3 slots and LODs. Chain versus fixed machinery/press; grab and billet versus elevated machinery/press. Excludes intended low mould/roller contact; no continuous swept-volume claim."
+  },
+  "tests": {
+    "casting_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CASTING_ASSET_TEST: 1117 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/casting-finishes/preview-v7/casting_asset_test.log",
+      "passed": true
+    }
+  },
+  "production_surface_gate": {
+    "limit": 18,
+    "actual": {
+      "near": 22,
+      "medium": 22,
+      "far": 22
+    },
+    "passed": false
+  },
+  "runtime": {
+    "budget": {},
+    "budget_status": "measured_only",
+    "device": "Apple M5 Pro",
+    "draw_measurement": "viewport counters after explicit visible/hidden renders",
+    "frame_p50_ms": 8.0,
+    "frame_p95_ms": 8.274,
+    "hidden_draws": 979,
+    "passed": true,
+    "renderer": "gl_compatibility",
+    "samples": 60,
+    "scene_draw_calls_max": 1067,
+    "scene_primitives_max": 9383144.0,
+    "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+    "texture_memory_bytes": 443642668.0,
+    "viewport": [
+      1600,
+      900
+    ],
+    "visible_draw_call_delta": 88,
+    "visible_draws": 1067
+  },
+  "motion": {
+    "fps": 24,
+    "frames": 288,
+    "glb": "751a1a1949939b3d06ff54df5430d7283feca7ba295e57e3d24741a73c9e0457",
+    "isolated_scene_max_draws": 42,
+    "scope": "Real factory model, three slots sampled from production poses. Cooling disconnected, so hot bar remains on output rollers. No gameplay simulation advanced."
+  },
+  "lods": {
+    "near": {
+      "triangles": 11668,
+      "surfaces": 22,
+      "assemblies": {
+        "Steel": {
+          "triangles": 8112,
+          "surfaces": 6
+        },
+        "PressCarriage": {
+          "triangles": 740,
+          "surfaces": 2
+        },
+        "PressRam": {
+          "triangles": 856,
+          "surfaces": 2
+        },
+        "CastingFill": {
+          "triangles": 192,
+          "surfaces": 1
+        },
+        "CastingStream": {
+          "triangles": 80,
+          "surfaces": 1
+        },
+        "CastingBath": {
+          "triangles": 236,
+          "surfaces": 1
+        },
+        "CastingBar": {
+          "triangles": 192,
+          "surfaces": 1
+        },
+        "OutputBar": {
+          "triangles": 192,
+          "surfaces": 1
+        },
+        "CraneYaw": {
+          "triangles": 236,
+          "surfaces": 1
+        },
+        "CraneTrolley": {
+          "triangles": 192,
+          "surfaces": 1
+        },
+        "CraneChain": {
+          "triangles": 268,
+          "surfaces": 1
+        },
+        "CraneGrab": {
+          "triangles": 108,
+          "surfaces": 1
+        },
+        "Stopper0": {
+          "triangles": 88,
+          "surfaces": 1
+        },
+        "Stopper1": {
+          "triangles": 88,
+          "surfaces": 1
+        },
+        "Stopper2": {
+          "triangles": 88,
+          "surfaces": 1
+        }
+      }
+    },
+    "medium": {
+      "triangles": 5660,
+      "surfaces": 22,
+      "assemblies": {
+        "Steel": {
+          "triangles": 3976,
+          "surfaces": 6
+        },
+        "PressCarriage": {
+          "triangles": 420,
+          "surfaces": 2
+        },
+        "PressRam": {
+          "triangles": 240,
+          "surfaces": 2
+        },
+        "CastingFill": {
+          "triangles": 128,
+          "surfaces": 1
+        },
+        "CastingStream": {
+          "triangles": 32,
+          "surfaces": 1
+        },
+        "CastingBath": {
+          "triangles": 140,
+          "surfaces": 1
+        },
+        "CastingBar": {
+          "triangles": 128,
+          "surfaces": 1
+        },
+        "OutputBar": {
+          "triangles": 128,
+          "surfaces": 1
+        },
+        "CraneYaw": {
+          "triangles": 92,
+          "surfaces": 1
+        },
+        "CraneTrolley": {
+          "triangles": 96,
+          "surfaces": 1
+        },
+        "CraneChain": {
+          "triangles": 20,
+          "surfaces": 1
+        },
+        "CraneGrab": {
+          "triangles": 92,
+          "surfaces": 1
+        },
+        "Stopper0": {
+          "triangles": 56,
+          "surfaces": 1
+        },
+        "Stopper1": {
+          "triangles": 56,
+          "surfaces": 1
+        },
+        "Stopper2": {
+          "triangles": 56,
+          "surfaces": 1
+        }
+      }
+    },
+    "far": {
+      "triangles": 3976,
+      "surfaces": 22,
+      "assemblies": {
+        "Steel": {
+          "triangles": 2756,
+          "surfaces": 6
+        },
+        "PressCarriage": {
+          "triangles": 404,
+          "surfaces": 2
+        },
+        "PressRam": {
+          "triangles": 64,
+          "surfaces": 2
+        },
+        "CastingFill": {
+          "triangles": 64,
+          "surfaces": 1
+        },
+        "CastingStream": {
+          "triangles": 32,
+          "surfaces": 1
+        },
+        "CastingBath": {
+          "triangles": 76,
+          "surfaces": 1
+        },
+        "CastingBar": {
+          "triangles": 64,
+          "surfaces": 1
+        },
+        "OutputBar": {
+          "triangles": 64,
+          "surfaces": 1
+        },
+        "CraneYaw": {
+          "triangles": 76,
+          "surfaces": 1
+        },
+        "CraneTrolley": {
+          "triangles": 96,
+          "surfaces": 1
+        },
+        "CraneChain": {
+          "triangles": 20,
+          "surfaces": 1
+        },
+        "CraneGrab": {
+          "triangles": 92,
+          "surfaces": 1
+        },
+        "Stopper0": {
+          "triangles": 56,
+          "surfaces": 1
+        },
+        "Stopper1": {
+          "triangles": 56,
+          "surfaces": 1
+        },
+        "Stopper2": {
+          "triangles": 56,
+          "surfaces": 1
+        }
+      }
+    }
+  },
+  "agent_tokens": null,
+  "child_agents": [],
+  "independent_review": false,
+  "image_api_requests": 0,
+  "attempts": {
+    "builds": [
+      "g1-v1",
+      "g1-v2",
+      "g1-v3",
+      "g1-v4: raised hoist, billet lift conflict exposed",
+      "g1-v5: widened rails, right grab/crosshead conflict exposed",
+      "g1-v6: narrowed open grab, clearance passed"
+    ],
+    "previews": [
+      "preview-v1: missing casting route mapping",
+      "preview-v2: 3 concrete roughness mipmap failures",
+      "preview-v3: passed",
+      "preview-v4: slower motion passed",
+      "preview-v5: basic tests passed, new mesh test found billet contact",
+      "preview-v6: basic tests passed, new mesh test found grab contact",
+      "preview-v7: basic and mesh tests passed"
+    ],
+    "integration": [
+      "first attempt: screenshot directory absent; motion assertions passed",
+      "second attempt: output directory created; all 91 checks passed"
+    ]
+  },
+  "render_notes": "Primary comparison uses Godot factory finishes, noon lighting and identical camera/pose. Blender exports are secondary geometry/material previews: legacy blue paint is tinted by the game at runtime.",
+  "review_artifact_hashes": {
+    "before/godot-pour.png": "be1375b9dc42eba4e396fb02a742bc668ecf3388a9a39018745e3746ac7316b3",
+    "before/casting_press-iso.png": "9ca61d814e0bd8de1a7a12671e4c7823c9fab4e602c0a1c5de54921b42dbb688",
+    "before/casting_press-ne.png": "3cc1b50f636aadb49521f02bc32e81d50f51657c6a453586dd5b29a4ec6021c8",
+    "g1-v6/godot-strategy.png": "ffed8a49a561240661eb08ac870d913f2cc27f24433bcf8a328400412112249c",
+    "g1-v6/pour.png": "253635ca41b05841ff809659de2f5d0d9eff1a19b8f472ddb6a94ef6abbe909d",
+    "g1-v6/godot-ne.png": "82022ad878cb5018379e7d9bcf5d5fa55bea813ce684b7a36448be1ca4c8b0b8",
+    "g1-v6/transfer.png": "e0918b957c4d3b644352adaf50c59e930964c401f08228d0a4984d0bac58c587",
+    "g1-v6/animation.mp4": "99e8c8a84a5fad6b7ca1177b247b4fe92e727242ab3ee2f85b541b54594aeeaa",
+    "g1-v6/casting_press-iso.png": "ca8f780f011fd4ac9f7d550e37b1cfd80fabd38862383906a9849e6e80d00055",
+    "g1-v6/casting_press-ne.png": "56c595bc83c2c473c74ad799530c8affa236ebe6ac36d61585c382ac26efc756",
+    "g1-v6/godot-sw.png": "62c2a43672bd580788a393e316f44698a2ed76e617e1fe4249d11dea2b1086f5",
+    "g1-v6/release.png": "c50fb9f241d85c4c5b58bd8a6db1271313713dea7bd1853adea84fe6f41116b4",
+    "g1-v6/press.png": "41c22d6d92bda1f71b3bbaf493ebd7593292bf82f6e23c751ed74cab8d8a47cc"
+  }
+}

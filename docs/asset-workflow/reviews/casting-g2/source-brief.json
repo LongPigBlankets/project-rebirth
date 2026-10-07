@@ -1,0 +1,236 @@
+{
+  "id": "casting_mould_g2",
+  "name": "Casting Mould G2 \u00b7 Precision casting mould",
+  "family": "mechanical_power",
+  "ladder": "casting_mould",
+  "grade": 2,
+  "tech_level": 4,
+  "industry": "metallurgy",
+  "kind": "module",
+  "role": "Takes molten metal from a Process Chamber or a melting Burner on its north face and turns it into shaped castings that leave hot on the south face for a Cooling module. G1 pours open sand or chill blocks and makes ingots; G2 pours into dressed metal dies through a filtered tundish and makes near-net parts, which is what the Vessel, Moving Parts, Insulator and Fastener recipes need before a Machine Tool ever touches them.",
+  "real_world": "A gravity permanent-mould (die) carousel of about 1960-1985 with a heated pouring tundish: an indexing turntable of six book-moulds on tilt cradles, a stopper-rod tundish with a ceramic foam filter, air-blast die cooling and a spray-dress station. References: ASM Handbook Vol. 15 'Casting', permanent-mould and tilt-pour practice; Foseco 'Foundryman's Handbook' for tundish, stopper rod and filter sizing; GF and Fata Aluminium gravity die-casting carousel machine drawings.",
+  "efficiency_story": "An open sand mould is used once, takes its heat away in the sand, and gives a casting with a rough skin, a generous machining allowance and whatever the runner picked up on the way in. A steel die takes the heat out fast and repeatably, so the grain is finer and the part comes out to size; the ceramic foam filter in the tundish stops the slag and dross that make the scrap in G1; and the die is used again the moment the spray has dressed it, so metal per part, fuel per part and the machining that follows all fall together. The carousel is what makes that pay: six dies on the turntable means one is being poured while the others cool, so the module's output is set by solidification, not by the pour.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 5.8,
+  "ports": [
+    {
+      "id": "molten",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "molten_steel",
+      "height": 0.8,
+      "carries": [
+        "molten_steel",
+        "molten_hematite"
+      ]
+    },
+    {
+      "id": "casting",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "hot_cast_steel",
+      "height": 0.8,
+      "carries": [
+        "hot_cast_steel"
+      ]
+    }
+  ],
+  "hero": "The die carousel: a 2.6 m diameter indexing turntable in the centre of the pad carrying six book-moulds on tilt cradles, deck at 0.25 m, dies standing 0.25-1.15 m, set so the south-west camera looks straight into the open die at the ejection station.",
+  "tall_element": "The fume stack: the hood's 0.45 m duct rising on the north-east from the hood crown at 3.6 m to a cowl at 5.8 m, its painted collar the module's far-zoom cue.",
+  "components": [
+    {
+      "name": "Plinth and spill pit",
+      "function": "a hard, drained floor under a machine that will one day spill metal",
+      "form": "concrete raft 5.6 x 5.6 x 0.35 m with a refractory-lined spill pit 1.2 x 0.8 x 0.3 m under the tundish and the pour station and a sand-filled runout channel to the west edge",
+      "materials": [
+        "concrete",
+        "refractory"
+      ],
+      "place": "whole footprint less a 0.2 m margin; pit under the north-centre, between the tundish stool and the carousel rim"
+    },
+    {
+      "name": "Pouring launder and tundish",
+      "function": "receives the molten stream from the north port, holds a head of metal, skims it and meters it through a filter into the die \u2014 and does all of it downhill, because 0.8 m is the whole head the port gives",
+      "form": "a 1.2 m refractory launder falling from the port mouth at 0.80 m to a notched receiving end at 0.66 m; a refractory-lined tundish 0.9 x 0.7 m in plan with 0.28 m of working depth, rim at 0.66 m and floor at 0.38 m, on a braced steel stool 0.0-0.38 m; a ceramic foam filter box and a stopper-rod nozzle in the tundish floor with the nozzle mouth at 0.32 m, standing 60 mm over the pouring basin of whichever die is rolled over at the pour station; the stopper rod carried up a post beside the tundish to a rack-and-lever gear with its hand lever at 1.20 m, and a gas preheat torch clipped to the lid. The whole chain falls: port 0.80 m, launder 0.66 m, metal level 0.60 m, nozzle 0.32 m, die basin 0.26 m, and the close coupling removes the free fall of metal the filter exists to avoid",
+      "materials": [
+        "refractory",
+        "iron",
+        "ember"
+      ],
+      "place": "north-centre; launder from tile [1,0] falling south to the tundish, tundish and stool 0.0-0.66 m, stopper gear post to 1.35 m",
+      "connects_to": [
+        "molten",
+        "Die carousel"
+      ]
+    },
+    {
+      "name": "Die carousel",
+      "function": "the hero: six permanent dies on an indexing turntable, clamped and tilted so each one pours, solidifies, opens and is dressed in turn",
+      "form": "2.6 m diameter turntable on a centre column and a ring rail, deck at 0.25 m, six cast book-moulds 0.7 x 0.5 x 0.9 m standing 0.25-1.15 m in tilt cradles whose tilt pins sit at 0.32 m, level with a pouring basin bolted to the foot of each die's parting face; toggle clamps and a hydraulic cylinder on every cradle, an annular guard ring 0.4 m deep round the deck edge at 0.25-0.65 m, index drive under the deck",
+      "materials": [
+        "iron"
+      ],
+      "place": "centre of the pad, deck 0.25 m, dies to 1.15 m, guard ring 0.25-0.65 m",
+      "connects_to": [
+        "Pouring launder and tundish",
+        "Die service station: spray, preheat and cooling",
+        "Extraction arm and degating station"
+      ]
+    },
+    {
+      "name": "Die service station: spray, preheat and cooling",
+      "function": "dresses the die face, brings a cold die up before its first pour and blows the heat out of it; one station round the deck, and the step that sets how fast the carousel may turn",
+      "form": "a pivot post east of the deck carrying two swing arms \u2014 a spray bar 0.9 m long with six nozzles fed from a dressing reservoir 0.5 m across with a level glass at 1.0 m, and a 0.4 m preheat burner head with a hand valve train and a sight port \u2014 and a 0.3 m compressed-air header with light-blue identification bands running round the north-east of the deck to the die-cooling jets",
+      "materials": [
+        "iron",
+        "stainless",
+        "AirBand",
+        "refractory",
+        "ember"
+      ],
+      "place": "east of the carousel, post 0.25-1.6 m, both arms sweeping in over the deck at 0.6-1.2 m, header ring at 1.2 m",
+      "connects_to": [
+        "Die carousel"
+      ]
+    },
+    {
+      "name": "Extraction arm and degating station",
+      "function": "lifts the solidified casting out of the opened die and breaks the gate off it",
+      "form": "a two-axis extraction arm 1.4 m long with a tong head on a pedestal, and beside it a small hydraulic gate press 0.8 x 0.6 x 1.2 m with a scrap chute to a bin under the deck; a hazard-striped guard panel on the operator side",
+      "materials": [
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "south-east of the carousel, pedestal 0.0-1.8 m so the tong head reaches into a die standing 0.25-1.15 m, press deck at 0.9 m",
+      "connects_to": [
+        "Die carousel",
+        "Cooling conveyor"
+      ]
+    },
+    {
+      "name": "Cooling conveyor",
+      "function": "carries the hot casting to the south port at the class height",
+      "form": "a 1.8 m slat conveyor 0.8 m wide with a deck at 0.8 m, a stop bar and a painted roller at the port end, and a wire guard along its west side",
+      "materials": [
+        "iron"
+      ],
+      "place": "from the degating station south to the middle of the south edge, deck at 0.8 m",
+      "connects_to": [
+        "Extraction arm and degating station",
+        "casting"
+      ]
+    },
+    {
+      "name": "Fume hood and stack",
+      "function": "takes the pour smoke and spray mist up and out so it does not hang over the carousel; with the machine dropped to the ground this is also the module's only high surface, so it carries the paint",
+      "form": "a 2.2 x 1.6 m sheet hood at a 30-degree slope on four hanger rods, mouth at 3.2 m and crown at 3.6 m over the pouring and spray stations, its whole sloping top face painted, gathering into a 0.45 m duct on the north-east with a balancing damper, a painted collar 0.8 m deep and a cowl at 5.8 m",
+      "materials": [
+        "iron",
+        "blue"
+      ],
+      "place": "over the north half of the carousel; duct over tile [2,0] rising 3.6-5.8 m"
+    },
+    {
+      "name": "Control panel and stack light",
+      "function": "the index timer, the die temperatures and the pour signal",
+      "form": "a grey panel 0.9 x 0.5 x 1.9 m with dial controllers, a hand/auto index selector and a gland plate, black cables in a floor trunk to the index drive and the hydraulic set, and a three-lamp stack light on a 0.7 m post on its top",
+      "materials": [
+        "cabinet_grey",
+        "cable_black",
+        "beacon_green",
+        "beacon_amber",
+        "beacon_red"
+      ],
+      "place": "south-west corner, facing south-west"
+    },
+    {
+      "name": "Guard fence and stair",
+      "function": "keeps a walker out of the swing of the carousel and gives access to the hood damper and gutter, which are now the only things above head height",
+      "form": "a yellow post-and-mesh fence 1.1 m high round the west and north of the deck with one interlocked gate, and a ladder with a hoop to a 1.2 x 0.8 m platform at 3.2 m beside the hood duct; the tundish, stopper lever and filter box are all reached from the ground",
+      "materials": [
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "west and north of the carousel; platform beside the hood duct over tile [2,0]"
+    }
+  ],
+  "circuits": [
+    "molten (north, 0.8 m launder) -> Pouring launder and tundish, the launder falling from the port mouth at 0.80 m to the receiving end at 0.66 m -> stopper rod and ceramic foam filter in the tundish floor -> the nozzle at 0.32 m -> the pouring basin at 0.26 m on the die rolled over at the pour station, which then rights itself so the metal rises into the cavity. Docks a Process Chamber molten out (0.8 m molten_steel) standing to the north.",
+    "Die carousel index -> solidification stations -> die opens at the south-east -> Extraction arm and degating station -> Cooling conveyor -> casting (south, 0.8 m painted roller) into a Cooling module casting in (0.8 m hot_cast_steel); the broken gates drop down the scrap chute into a bin under the deck for the player to clear.",
+    "Die service, inside the module: the Die service station: spray, preheat and cooling dresses and blasts each empty die as it comes round and brings a cold one up before its first pour; pour smoke and spray mist go up the Fume hood and stack and out at 5.8 m (no exhaust port)."
+  ],
+  "paint": {
+    "painted": "the sloping top face of the fume hood at 3.2-3.6 m and the 0.8 m collar of its duct above it \u2014 the module's highest large surface and, with the machine dropped to the ground, the only one either camera reads at distance",
+    "plain": "plinth, launder and tundish refractory, stool, dies, carousel guard ring (now at 0.25-0.65 m, below the waist), spray and preheat gear, extraction arm, conveyor and fence stay concrete, refractory and steel"
+  },
+  "accents": [
+    "safety_yellow: the hazard-striped guard panel at the degating press and the post-and-mesh fence with its interlocked gate on the west and north, all more than 1 m from either port",
+    "cable_black: the floor trunk from the control panel to the index drive under the deck and to the hydraulic set",
+    "beacon_green / beacon_amber / beacon_red: the three-lamp stack light on the control panel",
+    "ember: the metal stream at the launder lip, the filled die mouth and the preheat burner flame"
+  ],
+  "moving_groups": [
+    {
+      "name": "CarouselDeck",
+      "pivot": "centre column of the turntable at the pad centre",
+      "motion": "indexes one sixth of a turn at a time, pausing at each station"
+    },
+    {
+      "name": "TiltCradles",
+      "pivot": "the tilt pin on each of the six cradles at 0.32 m",
+      "motion": "the die at the pour station rolls over about 60 degrees to bring its basin under the tundish nozzle, then rights itself as the metal runs in"
+    },
+    {
+      "name": "StopperRod",
+      "pivot": "rack-and-lever gear on the post beside the tundish at 1.20 m",
+      "motion": "lifts about 40 mm to open the nozzle and drops to close it between dies"
+    },
+    {
+      "name": "ExtractionArm",
+      "pivot": "base of the extraction pedestal at 0.9 m",
+      "motion": "swings in over the opened die, closes the tongs, lifts and swings out to the gate press"
+    },
+    {
+      "name": "SprayBar",
+      "pivot": "spray post at 1.0 m",
+      "motion": "swings into the empty die and back out while it sprays"
+    }
+  ],
+  "state_cues": {
+    "idle": "carousel still, stopper rod down, dies dark and closed, spray bar parked outside the deck, green lamp only",
+    "running": "carousel indexing, a short bright stream from the tundish nozzle into the basin of a die rolled over at the pour station, glow fading round the ring station by station, spray mist at the east and a shimmer at the stack head, amber lamp lit",
+    "blocked": "carousel stopped with an open die still glowing, stopper rod held down, a finished casting sitting on the conveyor at the south port and the red lamp lit"
+  },
+  "differs_from_previous": [
+    "hero scale: a 1.2 m row of open chill blocks in a sand bed becomes a 2.6 m indexing carousel carrying six clamped dies on tilt cradles, under a 2.2 x 1.6 m fume hood",
+    "material era moves from TL2 brick, sand bed and bare cast iron to TL4 painted fabricated steel, stainless spray gear, a hydraulic set and a grey control panel",
+    "accent count goes from none to four: yellow fence and press guard, black cable trunking, a three-lamp stack light and the ember glow at three separate places",
+    "the module gains four moving groups where G1 had only a hand-tipped mould, and the silhouette rises from 2.4 m to a 5.8 m stack over a machine that all sits below waist height"
+  ],
+  "capital_components": [
+    "moving_parts",
+    "frame",
+    "hydraulic_equipment",
+    "motor",
+    "piping",
+    "brick",
+    "electrical_components"
+  ],
+  "slot_form": "",
+  "open_questions": [
+    "Permanent dies or investment shells? A gravity die carousel is the right machine for Vessel, Moving Parts and Fastener, but true precision casting (turbine blades, High-Temperature Alloy parts) is investment, which needs a shell autoclave and a burnout kiln and would not fit a 3x3. If the owner wants investment at this rung, G2 should be a 4x3 and the carousel becomes a shell-mould pouring line.",
+    "The dies are a consumable. Should the module carry a visible die store (a rack of spare book-moulds on the west side) and a Tool input in its recipe, the way the Machine Tool ladder consumes Tool?",
+    "The pour smoke leaves through a 5.8 m stack of its own rather than an exhaust port. Casting Mould G1 has no exhaust either, so adding one here would be a contract change for the whole ladder."
+  ]
+}

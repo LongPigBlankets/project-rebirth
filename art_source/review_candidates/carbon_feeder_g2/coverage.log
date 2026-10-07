@@ -1,0 +1,23 @@
+14:38:56 | INFO: Data are loaded, start creating Blender stuff
+14:38:56 | INFO: Blender create Mesh node Concrete_slab.005
+14:38:56 | INFO: Blender create Mesh node Concrete_slab.003
+14:38:56 | INFO: Blender create Mesh node Concrete_slab.001
+14:38:56 | INFO: glTF import finished in 0.10s
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:89: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m.use_nodes and TOKENS.token_for_name(m.name) == 'Port_Band':
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:123: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:157: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:284: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:00.616  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/g2-v14/coverage/carbon_feeder_g2-coverage-sw.png'
+00:00.971  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/g2-v14/coverage/carbon_feeder_g2-coverage-ne.png'
+00:01.319  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/g2-v14/coverage/carbon_feeder_g2-coverage-strategy.png'
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/g2-v14/coverage/carbon_feeder_g2-coverage-sw.png
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/g2-v14/coverage/carbon_feeder_g2-coverage-ne.png
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/carbon-finishes/g2-v14/coverage/carbon_feeder_g2-coverage-strategy.png
+COVERAGE carbon_feeder_g2 {"paint": 0.1089, "accent": 0.0307, "signal_red": 0.0, "port_band": 0.0048, "emissive": 0.0, "unknown": 0.0, "strategy_paint": 0.128, "strategy_accent": 0.0363, "dominant_accents": [], "overrides": {}, "port_band_expected": 0.0024, "port_band_min": 0.0012}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

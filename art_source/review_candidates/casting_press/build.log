@@ -1,0 +1,101 @@
+casting_shared:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+16:20:50 | INFO: Starting glTF 2.0 export
+16:20:50 | INFO: Extracting primitive: Pressed_hot_bar.010
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Pressed_hot_bar.006
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Pressed_hot_bar.002
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Tundish_melt.005
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Tundish_melt.003
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Tundish_melt.001
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Rising_liquid.005
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Rising_liquid.003
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Rising_liquid.001
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Falling_stream.005
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Falling_stream.003
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Falling_stream.001
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Load_chain.005
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Load_chain.003
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Load_chain.001
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Tong_pin.005
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Tong_pin.003
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Tong_pin.001
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Hoist_trolley.005
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Hoist_trolley.003
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Hoist_trolley.001
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Jib_I_beam.005
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Jib_I_beam.003
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Jib_I_beam.001
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Pressed_hot_bar.011
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Pressed_hot_bar.007
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Pressed_hot_bar.003
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Sliding_crosshead.005
+16:20:50 | INFO: Primitives created: 2
+16:20:50 | INFO: Extracting primitive: Sliding_crosshead.003
+16:20:50 | INFO: Primitives created: 2
+16:20:50 | INFO: Extracting primitive: Sliding_crosshead.001
+16:20:50 | INFO: Primitives created: 2
+16:20:50 | INFO: Extracting primitive: Full_length_press_platen.005
+16:20:50 | INFO: Primitives created: 2
+16:20:50 | INFO: Extracting primitive: Full_length_press_platen.003
+16:20:50 | INFO: Primitives created: 2
+16:20:50 | INFO: Extracting primitive: Full_length_press_platen.001
+16:20:50 | INFO: Primitives created: 2
+16:20:50 | INFO: Extracting primitive: Foundation_foot.065
+16:20:50 | INFO: Primitives created: 6
+16:20:50 | INFO: Extracting primitive: Foundation_foot.039
+16:20:50 | INFO: Primitives created: 6
+16:20:50 | INFO: Extracting primitive: Foundation_foot.013
+16:20:50 | INFO: Primitives created: 6
+16:20:50 | INFO: Extracting primitive: Ceramic_stopper.015
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Ceramic_stopper.009
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Ceramic_stopper.003
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Ceramic_stopper.016
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Ceramic_stopper.010
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Ceramic_stopper.004
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Ceramic_stopper.017
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Ceramic_stopper.011
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Extracting primitive: Ceramic_stopper.005
+16:20:50 | INFO: Primitives created: 1
+16:20:50 | INFO: Finished glTF 2.0 export in 0.14942121505737305 s
+
+Info: Saved as "casting_press.blend"
+CASTING_COMPLETE {"near": {"triangles": 11668, "surfaces": 22, "assemblies": {"Steel": {"triangles": 8112, "surfaces": 6}, "PressCarriage": {"triangles": 740, "surfaces": 2}, "PressRam": {"triangles": 856, "surfaces": 2}, "CastingFill": {"triangles": 192, "surfaces": 1}, "CastingStream": {"triangles": 80, "surfaces": 1}, "CastingBath": {"triangles": 236, "surfaces": 1}, "CastingBar": {"triangles": 192, "surfaces": 1}, "OutputBar": {"triangles": 192, "surfaces": 1}, "CraneYaw": {"triangles": 236, "surfaces": 1}, "CraneTrolley": {"triangles": 192, "surfaces": 1}, "CraneChain": {"triangles": 268, "surfaces": 1}, "CraneGrab": {"triangles": 108, "surfaces": 1}, "Stopper0": {"triangles": 88, "surfaces": 1}, "Stopper1": {"triangles": 88, "surfaces": 1}, "Stopper2": {"triangles": 88, "surfaces": 1}}}, "medium": {"triangles": 5660, "surfaces": 22, "assemblies": {"Steel": {"triangles": 3976, "surfaces": 6}, "PressCarriage": {"triangles": 420, "surfaces": 2}, "PressRam": {"triangles": 240, "surfaces": 2}, "CastingFill": {"triangles": 128, "surfaces": 1}, "CastingStream": {"triangles": 32, "surfaces": 1}, "CastingBath": {"triangles": 140, "surfaces": 1}, "CastingBar": {"triangles": 128, "surfaces": 1}, "OutputBar": {"triangles": 128, "surfaces": 1}, "CraneYaw": {"triangles": 92, "surfaces": 1}, "CraneTrolley": {"triangles": 96, "surfaces": 1}, "CraneChain": {"triangles": 20, "surfaces": 1}, "CraneGrab": {"triangles": 92, "surfaces": 1}, "Stopper0": {"triangles": 56, "surfaces": 1}, "Stopper1": {"triangles": 56, "surfaces": 1}, "Stopper2": {"triangles": 56, "surfaces": 1}}}, "far": {"triangles": 3976, "surfaces": 22, "assemblies": {"Steel": {"triangles": 2756, "surfaces": 6}, "PressCarriage": {"triangles": 404, "surfaces": 2}, "PressRam": {"triangles": 64, "surfaces": 2}, "CastingFill": {"triangles": 64, "surfaces": 1}, "CastingStream": {"triangles": 32, "surfaces": 1}, "CastingBath": {"triangles": 76, "surfaces": 1}, "CastingBar": {"triangles": 64, "surfaces": 1}, "OutputBar": {"triangles": 64, "surfaces": 1}, "CraneYaw": {"triangles": 76, "surfaces": 1}, "CraneTrolley": {"triangles": 96, "surfaces": 1}, "CraneChain": {"triangles": 20, "surfaces": 1}, "CraneGrab": {"triangles": 92, "surfaces": 1}, "Stopper0": {"triangles": 56, "surfaces": 1}, "Stopper1": {"triangles": 56, "surfaces": 1}, "Stopper2": {"triangles": 56, "surfaces": 1}}}}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

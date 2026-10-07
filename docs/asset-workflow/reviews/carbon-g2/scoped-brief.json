@@ -1,0 +1,265 @@
+{
+  "source": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+  "sha256": "06ff304f7d7fa877913f7b34d884694d823ef913f32975a1ddc3e0eea619dae9",
+  "asset": {
+    "id": "carbon_feeder_g2",
+    "name": "Carbon Source G2 \u00b7 Pure carbon source",
+    "family": "thermal_chemical",
+    "ladder": "carbon_feeder",
+    "grade": 2,
+    "tech_level": 4,
+    "industry": "metallurgy",
+    "kind": "module",
+    "role": "Closed electrically powered carbon milling, classification and dry-powder feeding. Same north bulk and south carbon material docks as G1. Pure Carbon is a gameplay name; purity depends on qualified feed, not grinding. Requires replenished nitrogen and electricity.",
+    "real_world": "A pulverised-fuel preparation and dense-phase injection plant of the 1960s onwards: a roller mill with a dynamic classifier under an inerted bin, a candle filter vent, a transmitter vessel with a dome valve, and a single injection line. References: Raymond Bros. roller-mill practice and the Raymond Bartlett Snow classifier; Mills, 'Pneumatic Conveying Design Guide', dense-phase systems; carbon injection plant on electric arc furnaces (Danieli and Primetals).",
+    "efficiency_story": "G1 is a man with a rake, a crusher and a barrow: the product is whatever size the crusher happened to give, it carries whatever moisture the yard had, and half of it is dust that blows away before it reaches the furnace. A roller mill with a classifier returns anything oversize to the table, so the size band is narrow and nothing is wasted as grit; a heated sweep dries the charge on the way through; and dense-phase conveying pushes plugs of dry powder down one line at low velocity, so the powder does not abrade the pipe and does not need an air stream ten times its own volume. The visible payoff is that the whole plant is closed: no open heap, no dust cloud and no worker.",
+    "footprint": [
+      3,
+      3
+    ],
+    "height_max": 8.2,
+    "ports": [
+      {
+        "id": "supply",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "bulk",
+        "height": 0.8,
+        "carries": [
+          "coke",
+          "charcoal",
+          "coal",
+          "carbon"
+        ]
+      },
+      {
+        "id": "carbon",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "carbon",
+        "height": 1.2,
+        "carries": [
+          "carbon"
+        ]
+      },
+      {
+        "id": "electricity_in",
+        "offset": [
+          0,
+          2
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "electricity",
+        "height": 1.05,
+        "carries": []
+      },
+      {
+        "id": "nitrogen_in",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "nitrogen"
+        ]
+      }
+    ],
+    "hero": "The roller mill: a 1.8 m diameter machine body with a domed classifier cone above it standing in the middle of the pad on a stiffened base, its three spring-loaded rollers under an inspection door, body 1.2-3.4 m and the classifier crown at 4.6 m.",
+    "tall_element": "The vent filter housing: a 1.2 m square candle-filter box with a reverse-jet air receiver on top, on legs over the product silo, crown at 8.2 m - the far-zoom cue and the reason there is no dust cloud.",
+    "components": [
+      {
+        "name": "Plinth and mill base",
+        "function": "carries the mill and holds it still; a roller mill that moves grinds unevenly",
+        "form": "concrete slab 5.6 x 5.6 x 0.4 m with a stiffened steel mill base 2.2 m square on anti-vibration pads and a grouted pocket for the drive",
+        "materials": [
+          "concrete",
+          "iron"
+        ],
+        "place": "whole footprint less a 0.2 m margin, slab to 0.4 m, base 0.4-1.2 m"
+      },
+      {
+        "name": "Raw bin and rotary feeder",
+        "function": "takes the north chute and meters the charge onto the mill table at a steady rate",
+        "form": "a bin 1.6 m square and 2.2 m tall with a sloped outlet, a level probe and a poke door, fed from the north chute mouth at 0.8 m, with a 0.3 m rotary star feeder and a small geared drive under it",
+        "materials": [
+          "iron",
+          "MachinePaint",
+          "safety_yellow"
+        ],
+        "place": "north-west, 0.4-2.6 m",
+        "connects_to": [
+          "supply",
+          "Roller mill and classifier"
+        ]
+      },
+      {
+        "name": "Roller mill and classifier",
+        "function": "the hero: grinds and sizes in one machine, returning oversize to the table so the band is narrow",
+        "form": "1.8 m machine body with three spring-loaded rollers on a rotating table, a bolted inspection door with a viewing bezel, a domed dynamic classifier cone 1.4 m across above it with a variable-speed rotor, and a 75 kW flanged motor and bevel gearbox under the base with a yellow-guarded coupling. The mill grinds but does not deliver: everything that leaves the classifier leaves in the sweep gas, which is the only carrier in the plant",
+        "materials": [
+          "blue",
+          "iron",
+          "MachinePaint",
+          "safety_yellow"
+        ],
+        "place": "centre, body 1.2-3.4 m, classifier 3.4-4.6 m",
+        "connects_to": [
+          "Raw bin and rotary feeder",
+          "Sweep heater and duct"
+        ]
+      },
+      {
+        "name": "Sweep heater and duct",
+        "function": "the carrier: an air-swept mill has no other way to move its product, and the same stream dries the charge on the way through",
+        "form": "a 0.5 m lagged sweep duct entering the mill body under the table, rising through the classifier and carrying the fines on to the vent filter housing, with a finned electric heater block 0.6 m long in the inlet leg, a recycle damper with a position indicator that returns part of the clean gas from the filter fan's discharge to the mill inlet - so the circuit is closed, stays under the nitrogen blanket and stays dry - and a temperature pocket at the classifier outlet",
+        "materials": [
+          "iron",
+          "Lagging",
+          "MachinePaint"
+        ],
+        "place": "east flank of the mill, inlet leg 0.6-1.4 m, riser and outlet 1.4-5.2 m to the filter housing",
+        "connects_to": [
+          "Roller mill and classifier",
+          "Vent filter housing"
+        ]
+      },
+      {
+        "name": "Product silo",
+        "function": "holds the finished powder and weighs it, so the module can report what it has",
+        "form": "a welded silo 2.0 m across and 2.8 m tall with a 60 degree cone, three load-cell feet, four fluidising pads on the cone, a painted top band and an inerting nozzle. Because it has to weigh what is in it, nothing rigid is bolted to it: the cone outlet meets the transmitter through a 0.25 m flexible sleeve with a clamp band at each end, and the fluidising, inerting and vent lines all cross to it through short braided flexible hoses on brackets, so the load cells see the silo and its powder and nothing else",
+        "materials": [
+          "blue",
+          "iron",
+          "MachinePaint"
+        ],
+        "place": "south-east, 1.0-4.4 m",
+        "connects_to": [
+          "Vent filter housing",
+          "Dense-phase transmitter"
+        ]
+      },
+      {
+        "name": "Vent filter housing",
+        "function": "the product collector and the tall element: the mill's sweep gas gives up its powder here, which is both how the silo is filled and why nothing is lost as dust",
+        "form": "1.2 m square candle-filter box with sixteen elements and a hinged access lid, taking the sweep duct from the classifier and every vent in the plant; on top a reverse-jet air receiver 0.5 m across with its jet valves, and on the clean outlet the plant's system fan - a 0.9 m centrifugal with a flanged motor and a yellow-guarded coupling, the largest drive on the module after the mill, which is what draws the whole sweep circuit. It stands on four legs over the silo with a dust return leg through a rotary airlock into the cone, and a recycle branch off the fan discharge back to the mill inlet; crown at 8.2 m",
+        "materials": [
+          "iron",
+          "MachinePaint",
+          "Lagging",
+          "safety_yellow"
+        ],
+        "place": "over the product silo, 4.4-8.2 m; fan on the clean outlet at 6.6 m",
+        "connects_to": [
+          "Sweep heater and duct",
+          "Product silo"
+        ]
+      },
+      {
+        "name": "Dense-phase transmitter",
+        "function": "pushes plugs of dry powder down one line at low velocity instead of blowing it in an air stream",
+        "form": "a pressure vessel 0.7 m across and 1.1 m tall on its own legs under the silo cone, hung off the cone's flexible sleeve rather than bolted to it, with a 0.25 m dome valve, a vent valve, a pressure gauge at 1.3 m and a two-valve air train from the nitrogen panel on braided hoses",
+        "materials": [
+          "iron",
+          "MachinePaint",
+          "AirBand"
+        ],
+        "place": "under the silo cone, 0.4-1.6 m",
+        "connects_to": [
+          "Product silo",
+          "Injection line and chute"
+        ]
+      },
+      {
+        "name": "Injection line and chute",
+        "function": "carries the powder to the south port at the carbon tier, in the same place as G1's chute",
+        "form": "a 0.08 m line with two long-radius bends and a wear-back at each, rising to a 0.5 m surge pot, then a short covered chute falling to the carbon chute mouth at 1.2 m on the south centre tile with a lip and a port pad",
+        "materials": [
+          "iron",
+          "MachinePaint",
+          "port_band"
+        ],
+        "place": "from the transmitter south, line 0.9-2.0 m, chute mouth at 1.2 m",
+        "connects_to": [
+          "Dense-phase transmitter",
+          "carbon"
+        ]
+      },
+      {
+        "name": "Nitrogen panel and instrument post",
+        "function": "keeps an inert blanket on a plant full of dry carbon dust, and shows the two things an operator would check",
+        "form": "a rack of two 0.25 m bottles with a two-stage regulator panel, a relief valve and lines to the silo and transmitter that cross to them on braided flexible hoses, so nothing rigid tethers the weighed silo, and beside it a 2.2 m post with a weigh readout plate, a mill-load indicator and a three-lamp stack light at the head",
+        "materials": [
+          "iron",
+          "cabinet_grey",
+          "safety_yellow",
+          "beacon_green",
+          "beacon_amber",
+          "beacon_red"
+        ],
+        "place": "west edge, panel 0.4-2.0 m, post 0.4-2.2 m, facing the south-west camera"
+      }
+    ],
+    "circuits": [
+      "supply (north, 0.8 m bulk chute) -> Raw bin and rotary feeder -> mill table. Same tile, class and height as the installed Carbon Source, so whatever fed one feeds this. The partner it waits on is a future Dry Storage or Crusher module: the installed storage and crusher buildings carry no ports at all.",
+      "Product, the way an air-swept mill actually runs: mill table and rollers grind -> classifier returns oversize to the table and passes fines into the sweep gas -> Sweep heater and duct -> Vent filter housing, which is the product collector, not just a vent -> candles -> reverse jets knock the powder off -> dust return leg and rotary airlock -> Product silo cone. The system fan on the filter's clean outlet is what pulls the whole circuit, and part of its discharge is recycled to the mill inlet through the sweep damper. Without that fan the mill has no carrier and the silo is fed by nothing.",
+      "Product silo -> fluidising pads -> Dense-phase transmitter -> dome valve -> Injection line and chute -> carbon (south centre tile, 1.2 m chute mouth). Same tile, class and height as the installed Carbon Source, so a Process Chamber, Injection Lance or Furnace G2 docked on the south is unaffected.",
+      "Dust: the raw bin, silo and transmitter vents all join the same filter housing, and everything it catches goes down the return leg into the silo cone - nothing leaves the module as dust, and nothing is lost, because the collector and the vent are the same vessel.",
+      "Inerting: the Nitrogen panel and instrument post feeds the silo nozzle and the transmitter air train, so the whole powder side runs under blanket."
+    ],
+    "paint": {
+      "painted": "the classifier cone and dome on the Roller mill and classifier, and the top band and roof plate of the Product silo - about 16 % of what the cameras see, all above 2.8 m, in the metallurgy muted blue",
+      "plain": "plinth, mill body, raw bin, sweep duct, transmitter, injection line, filter housing legs, nitrogen panel and instrument post stay machine grey and dark iron"
+    },
+    "accents": [
+      "safety_yellow: the guard over the mill motor coupling, the guard over the system fan's coupling on the filter housing, the rotary feeder drive guard, and a hazard band on the transmitter's dome valve - all 1.5 m clear of the north and south chute mouths",
+      "AirBand: pipe colour bands on the transmitter's two-valve air train, the only compressed-gas lines on the module",
+      "beacon_green / beacon_amber / beacon_red: the three-lamp stack light on the instrument post"
+    ],
+    "moving_groups": [],
+    "state_cues": {
+      "idle": "table, rotor and system fan all still, dome valve open, no shudder at the filter housing, green lamp lit",
+      "running": "mill coupling, classifier rotor and the system fan's wheel all turning, a faint haze inside the inspection bezel, the dome valve cycling every few seconds, the filter housing shuddering as the jets fire and the weigh readout climbing",
+      "blocked": "mill and system fan stopped and the raw bin brimming at its poke door, the dome valve held shut with the transmitter pressure gauge hard over and the red lamp lit - the south chute has nowhere to send the powder"
+    },
+    "differs_from_previous": [
+      "hero scale and silhouette change: an open crushing floor with a barrow and a hand-raked heap becomes a closed 1.8 m roller mill under a classifier cone with a silo beside it, and the tall element goes from nothing to an 8.2 m filter housing",
+      "material era moves from a brick and dark-iron shed with a hand crusher to TL4 painted steel, machine-grey drives, lagged ducting, a bottle rack and safety-yellow guards",
+      "the module loses its worker: G1 needs one (and runs 25 % faster with two) where G2 shows a rotary feeder, a dome valve and a reverse-jet filter doing the same work, with a stack light instead of a person as the state cue"
+    ],
+    "capital_components": [
+      "motor",
+      "frame",
+      "vessel",
+      "piping",
+      "moving_parts",
+      "filter_media",
+      "electrical_components"
+    ],
+    "open_questions": [
+      "The catalogue grades Pure Carbon G1 to G4 while the goods list has one ungraded carbon. Should this module's output declare a grade (so needle coke in gives graphite-grade powder out and charcoal gives G1), or does the recipe alone decide and the module stay grade-blind?",
+      "Dry carbon dust under nitrogen is a real explosion case, and the module shows the blanket and the relief valve. If the game has no such hazard, the bottle rack is decoration and could be cut - is the inerting worth its parts?",
+      "G1 needs a worker and G2 needs none, which is the labour curve going straight to zero one grade early. Should G2 still want one operator, with the drop to zero saved for a later rung?"
+    ],
+    "motion": "static",
+    "implementation_notes": [
+      "2026-09-28: Owner requested G2 appearance build after approving G1. Preserve both material docks and 6x6 m footprint; add electricity and nitrogen utility sockets explicitly. Requires 8.2 m headroom.",
+      "Low bulk mouth feeds powered enclosed bucket elevator, raw bin and metering feeder; no passive uphill transport.",
+      "Enclosed mill, classifier, fan and valves represented by static external casings. Mechanical motion and state animation require separate runtime work; no fake rotating shells.",
+      "Qualified carbon feed is required for high-purity applications; milling does not remove ash. Ambient south receiver has a separate collector vent and airlock after internal pressure conveying.",
+      "Filter is independently supported; weighed silo connections include flexible sleeves. Replacement filters require maintenance access equipment."
+    ]
+  }
+}

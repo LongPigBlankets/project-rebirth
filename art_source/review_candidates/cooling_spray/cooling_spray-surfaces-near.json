@@ -1,0 +1,2271 @@
+{
+  "lod": "near",
+  "geometry_preserved": true,
+  "geometry_sha256": "511358583faf38fc33f8f11cf52d9122c08c23da85b23de284eeb2c5517c9bdd",
+  "retained_surfaces_preserved": true,
+  "retained_surfaces_sha256": "8c2baf486defc07808ee222cb03950374716c01d2f6633573397c597500c56de",
+  "changed_faces": 4023,
+  "assignments": [
+    {
+      "object": "Long_chassis",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foot",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg_base",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foot.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg_base.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foot.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg_base.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foot.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg_base.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Diagonal_leg_brace",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Diagonal_leg_brace.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Long_chassis.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foot.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg_base.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.008",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.009",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foot.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg_base.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.010",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.011",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foot.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg_base.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.012",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.013",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Foot.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg_base.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Leg.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.014",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Anchor.015",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Diagonal_leg_brace.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Diagonal_leg_brace.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Below_roller_cross_tie",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Below_roller_cross_tie.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Below_roller_cross_tie.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Below_roller_cross_tie.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.008",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.008",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.009",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.009",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.010",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.010",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.011",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.011",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.012",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.012",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.013",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.013",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.014",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.014",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.015",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.015",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.008",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.016",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.016",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.017",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.017",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.009",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.018",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.018",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.019",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.019",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.010",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.020",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.020",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.021",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.021",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.011",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.022",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.022",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.023",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.023",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.012",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.024",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.024",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.025",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.025",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.013",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.026",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.026",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.027",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.027",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.014",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.028",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.028",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.029",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.029",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.015",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.030",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.030",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.031",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.031",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.016",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.032",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.032",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.033",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.033",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.017",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.034",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.034",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.035",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.035",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.018",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.036",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.036",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.037",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.037",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.019",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.038",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.038",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.039",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.039",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.020",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.040",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.040",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.041",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.041",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.021",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.042",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.042",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.043",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.043",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller.022",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.044",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.044",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Roller_bearing.045",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Bearing_shoe.045",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Splash_guard",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Guard_fastener",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Guard_fastener.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Guard_fastener.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Splash_guard.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Guard_fastener.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Guard_fastener.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Guard_fastener.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Catch_basin_bottom",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basin_edge",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basin_edge.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basin_end",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Basin_end.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Runoff_drain",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Runoff_drain.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Runoff_drain_joint",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Sump_floor",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Sump_wall",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Sump_wall.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Sump_end",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Sump_end.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Sump_water",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Strainer_bar",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Strainer_bar.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Strainer_bar.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Strainer_bar.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_foot",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_support",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_foot.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "FineConcrete",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_leg.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_support.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_platform",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Supply_tank",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Tank_rolled_rim",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_rolled_rim.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Refill_cap",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cap_handle_leg",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cap_handle_leg.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cap_handle",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_gearbox",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Drive_guard",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cross_drive_shaft",
+      "group": "Static",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Cross_shaft_bearing",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Cross_shaft_bearing.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Manual_crank_rim",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.001",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.002",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.003",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.004",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.005",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.006",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.007",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.008",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.009",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.010",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.011",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.012",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.013",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.014",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_rim.015",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_spoke",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_spoke.001",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_spoke.002",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_hub",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Manual_crank_grip",
+      "group": "CoolingCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_eccentric",
+      "group": "PumpCrank",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Eccentric_pin",
+      "group": "PumpCrank",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Connecting_rod",
+      "group": "PumpLink",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Piston_rod",
+      "group": "PumpPiston",
+      "source_token": null,
+      "finish": "WorkingSteel",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_cylinder",
+      "group": "Static",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Pump_end_cap",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_end_cap.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_mount",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_to_pump",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_to_pump.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_to_pump.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_to_pump_joint",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Tank_to_pump_joint.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_delivery",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_delivery.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_delivery.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_delivery.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_delivery_joint",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_delivery_joint.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Pump_delivery_joint.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.008",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.009",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.010",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.011",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.012",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.013",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.014",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_rim.015",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_spoke",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_spoke.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_spoke.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_hub",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Water_flow_valve_grip",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Valve_body",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch_joint",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch_joint.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch_joint.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch_joint.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch.008",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch.009",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch_joint.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch_joint.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch_joint.006",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Spray_arch_joint.007",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Top_manifold",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Down_nozzle",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Down_nozzle.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Down_nozzle.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Top_manifold.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Down_nozzle.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Down_nozzle.004",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Down_nozzle.005",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Side_manifold",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Side_nozzle",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Side_nozzle.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Side_manifold.001",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Side_nozzle.002",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Side_nozzle.003",
+      "group": "Static",
+      "source_token": null,
+      "finish": "ForgedIron",
+      "decision": "assigned"
+    },
+    {
+      "object": "Solid_ingot",
+      "group": "CoolingBar",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Solid_ingot.001",
+      "group": "IncomingBar",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.001",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.002",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.003",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.004",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.005",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.006",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.007",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.008",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.009",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.010",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.011",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.012",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.013",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.014",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    },
+    {
+      "object": "Spray_fan.015",
+      "group": "CoolingSpray",
+      "source_token": null,
+      "finish": null,
+      "decision": "retained"
+    }
+  ]
+}

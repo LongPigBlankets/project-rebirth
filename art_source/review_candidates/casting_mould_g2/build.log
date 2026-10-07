@@ -1,0 +1,139 @@
+casting_shared:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+casting_shared:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+AUTHORING_TRIANGLES {"near": 22452, "medium": 13268, "far": 9612}
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+17:22:54 | INFO: Starting glTF 2.0 export
+17:22:54 | INFO: Extracting primitive: Carousel_deck.005
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 5
+17:22:54 | INFO: Extracting primitive: Carousel_deck.003
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 5
+17:22:54 | INFO: Extracting primitive: Carousel_deck.001
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 5
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.030
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.018
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.006
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.031
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.019
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.007
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.032
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.020
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.008
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.033
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.021
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.009
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.034
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.022
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.010
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.035
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.023
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Mould_precision_insert_moving.011
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Extractor_lift_rod.005
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Extractor_lift_rod.003
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Extractor_lift_rod.001
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Extractor_head.005
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Extractor_head.003
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Extractor_head.001
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 2
+17:22:54 | INFO: Extracting primitive: Hot_precision_housing.005
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 1
+17:22:54 | INFO: Extracting primitive: Hot_precision_housing.003
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 1
+17:22:54 | INFO: Extracting primitive: Hot_precision_housing.001
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 1
+17:22:54 | INFO: Extracting primitive: Spray_arm.005
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 1
+17:22:54 | INFO: Extracting primitive: Spray_arm.003
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 1
+17:22:54 | INFO: Extracting primitive: Spray_arm.001
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 1
+17:22:54 | INFO: Extracting primitive: Shared_concrete_base.005
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 16
+17:22:54 | INFO: Extracting primitive: Shared_concrete_base.003
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 16
+17:22:54 | INFO: Extracting primitive: Shared_concrete_base.001
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 16
+17:22:54 | INFO: Extracting primitive: Ceramic_stopper.005
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 1
+17:22:54 | INFO: Extracting primitive: Ceramic_stopper.003
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 1
+17:22:54 | INFO: Extracting primitive: Ceramic_stopper.001
+17:22:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+17:22:54 | INFO: Primitives created: 1
+17:22:54 | INFO: Finished glTF 2.0 export in 0.20865488052368164 s
+
+Info: Saved as "casting_mould_g2.blend"
+CANDIDATE_ASSET_COMPLETE casting_mould_g2 {"near": {"triangles": 22452, "surfaces": 40}, "medium": {"triangles": 13268, "surfaces": 40}, "far": {"triangles": 9612, "surfaces": 40}}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

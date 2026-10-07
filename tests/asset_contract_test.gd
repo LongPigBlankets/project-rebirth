@@ -40,5 +40,12 @@ func _init() -> void:
 	expect(Assembly.mount(host,host_spec,part,part_spec,"tool").is_empty(),"attachment mounted")
 	expect((part.transform*origin.transform).is_equal_approx(Transform3D.IDENTITY),"mount and socket align")
 	expect(not Assembly.validate(host,host_spec,part,part_spec,"tool").is_empty(),"occupied socket refused")
+	var lifecycle:=part_spec.duplicate(true)
+	lifecycle.animation.keys=[{"phase":0.0,"groups":{"Rotor":{"visible":true}}},{"phase":.4,"groups":{"Rotor":{"visible":false}}},{"phase":.7,"groups":{"Rotor":{"visible":true}}}]
+	driver.spec=lifecycle
+	for sample_phase in [.399,.4,.699,.7,.2]:
+		driver.sync(sample_phase,"active")
+		expect(rotor.visible==(sample_phase<.4 or sample_phase>=.7),"Visibility is discrete and supports replay")
+		expect(rotor.scale.is_equal_approx(Vector3.ONE),"Lifecycle does not shrink payload")
 	host.free()
 	print("ASSET_CONTRACT_TEST: %d checks, %d failures"%[checks,failures]);quit(1 if failures else 0)

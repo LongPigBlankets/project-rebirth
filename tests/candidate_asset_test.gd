@@ -133,6 +133,15 @@ func check_contract(c:Dictionary,model:Node3D,metrics:Dictionary) -> void:
 		expect(driver!=null and metrics.get("motion_check",{}).get("status")=="passed","Animated asset has a pose driver and passing Blender sweep: "+str(c.id))
 		phases=metrics.get("motion_check",{}).get("phases",[])
 		expect(phases.size()>=33,"Motion sweep sampled across the full cycle")
+	# Pose.sync changes transforms/visibility, not mesh vertices or below-ground rules.
+	# Retain every state/phase assertion, but reuse exact mesh-transform results.
+	# This avoids rechecking the static tank geometry thousands of times.
+	var bounds_meshes:Array=[]
+	for mesh in model.find_children("*","MeshInstance3D",true,false):
+		var rules:Array=[]
+		for rule in c.get("below_ground",[]):
+			if str(mesh.name).begins_with(str(rule[0])) or str(mesh.get_parent().name)==str(rule[0]): rules.append(rule)
+		bounds_meshes.append({"node":mesh,"vertices":mesh.mesh.get_faces(),"rules":rules,"results":{}})
 	for state in ["active","idle","blocked","disabled","construction"]:
 		for phase in phases:
 			if driver!=null: driver.sync(float(phase),state)
@@ -141,14 +150,18 @@ func check_contract(c:Dictionary,model:Node3D,metrics:Dictionary) -> void:
 				expect(errors.is_empty(),"Mounted clearance at %.3f %s: %s"%[float(phase),state,str(errors)])
 			if driver==null: continue
 			var inside:=true
-			for mesh in model.find_children("*","MeshInstance3D",true,false):
-				var t:=model_transform(mesh,model)
-				for vertex in mesh.mesh.get_faces():
-					var point:Vector3=t*vertex
-					var floor_y:=-.03
-					for rule in c.get("below_ground",[]):
-						if (str(mesh.name).begins_with(str(rule[0])) or str(mesh.get_parent().name)==str(rule[0])) and point.x>=float(rule[2][0]) and point.x<=float(rule[2][1]) and point.z>=float(rule[3][0]) and point.z<=float(rule[3][1]): floor_y=float(rule[1])
-					if absf(point.x)>float(c.footprint[0])+.03 or absf(point.z)>float(c.footprint[1])+.03 or point.y<floor_y or point.y>float(c.height_max)+.03: inside=false; break
+			for entry in bounds_meshes:
+				var t:=model_transform(entry.node,model)
+				if not entry.results.has(t):
+					var mesh_inside:=true
+					for vertex in entry.vertices:
+						var point:Vector3=t*vertex
+						var floor_y:=-.03
+						for rule in entry.rules:
+							if point.x>=float(rule[2][0]) and point.x<=float(rule[2][1]) and point.z>=float(rule[3][0]) and point.z<=float(rule[3][1]): floor_y=float(rule[1])
+						if absf(point.x)>float(c.footprint[0])+.03 or absf(point.z)>float(c.footprint[1])+.03 or point.y<floor_y or point.y>float(c.height_max)+.03: mesh_inside=false; break
+					entry.results[t]=mesh_inside
+				inside=inside and bool(entry.results[t])
 				expect(inside,"Imported motion bounds at %.3f %s: %s"%[float(phase),state,str(c.id)])
 	if host!=null: host.free()
 func check_style(c:Dictionary,model:Node3D,used:Dictionary) -> void:

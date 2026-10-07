@@ -1,0 +1,1067 @@
+{
+  "family": "cooling",
+  "builder": "cooling_quench_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/metalworks",
+  "source_dir": "art_source/metalworks",
+  "candidates": [
+    {
+      "id": "cooling_g2",
+      "name": "Controlled Quench Cooling Station",
+      "ladder": "cooling",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "metallurgy",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 5.6,
+      "ports": [
+        {
+          "id": "casting",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "hot_cast_steel",
+          "height": 0.8,
+          "carries": [
+            "hot_cast_steel"
+          ]
+        },
+        {
+          "id": "steel",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "steel",
+            "steel_parts"
+          ]
+        },
+        {
+          "id": "coolant_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water"
+          ]
+        },
+        {
+          "id": "coolant_return",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water"
+          ]
+        }
+      ],
+      "motion": "animated",
+      "enclosable": false,
+      "moving_groups": [
+        "GantryBridge",
+        "HoistCrab",
+        "HoistBlock",
+        "HoistRopes",
+        "QuenchBasket",
+        "HotLoad",
+        "CooledLoad",
+        "OilProp0",
+        "OilProp1",
+        "OilProp2",
+        "PolyProp",
+        "RackSpray"
+      ],
+      "budget": {
+        "near": 48000,
+        "medium": 27000,
+        "far": 15000,
+        "surfaces": 48
+      },
+      "tall_elements": [
+        {
+          "name": "Mist stack",
+          "x": 2.57,
+          "z": -2.05,
+          "radius": 0.35,
+          "height": 5.55
+        }
+      ],
+      "hero": {
+        "objects": [
+          "Oil_",
+          "Polymer_",
+          "Gantry_"
+        ],
+        "reason": "Two distinct baths and a full transfer gantry replace the manual spray cooler."
+      },
+      "below_ground": [
+        [
+          "Static",
+          -0.68,
+          [
+            -1.8,
+            1.9
+          ],
+          [
+            -1.8,
+            1.25
+          ]
+        ],
+        [
+          "OilProp0",
+          -0.55,
+          [
+            -1.8,
+            1.9
+          ],
+          [
+            -1.8,
+            1.25
+          ]
+        ],
+        [
+          "OilProp1",
+          -0.55,
+          [
+            -1.8,
+            1.9
+          ],
+          [
+            -1.8,
+            1.25
+          ]
+        ],
+        [
+          "OilProp2",
+          -0.55,
+          [
+            -1.8,
+            1.9
+          ],
+          [
+            -1.8,
+            1.25
+          ]
+        ],
+        [
+          "PolyProp",
+          -0.55,
+          [
+            -1.8,
+            1.9
+          ],
+          [
+            -1.8,
+            1.25
+          ]
+        ],
+        [
+          "Oil_",
+          -0.68,
+          [
+            -1.8,
+            1.9
+          ],
+          [
+            -1.8,
+            1.25
+          ]
+        ],
+        [
+          "Polymer_",
+          -0.68,
+          [
+            -1.8,
+            1.9
+          ],
+          [
+            -1.8,
+            1.25
+          ]
+        ]
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "notes": "Staged TL4 visual candidate. Product docks preserved; new west supply/return water service. Independent oil/polymer circuits. Pit excavation and 5.6m headroom require upgrade checks; no recipe or fluid simulation installed. Oil path animated; polymer bath is alternate process provision.",
+      "animation": {
+        "driver": "recipe_progress",
+        "keys": [
+          {
+            "phase": 0,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0.0
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  -0.75,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  1.8333333333333333,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "HotLoad": {
+                "visible": true
+              },
+              "CooledLoad": {
+                "visible": false
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.08,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  0.0
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  0.83,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  0.07777777777777778,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  0,
+                  1.58,
+                  0.0
+                ]
+              },
+              "HotLoad": {
+                "visible": true
+              },
+              "CooledLoad": {
+                "visible": false
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.17,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  2.3000000000000003
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  -0.65,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  0.83,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  0.07777777777777778,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  -0.65,
+                  1.58,
+                  2.3000000000000003
+                ]
+              },
+              "HotLoad": {
+                "visible": true
+              },
+              "CooledLoad": {
+                "visible": false
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.25,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  2.3000000000000003
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  -0.65,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  -1.32,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  2.466666666666667,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  -0.65,
+                  -0.57,
+                  2.3000000000000003
+                ]
+              },
+              "HotLoad": {
+                "visible": true
+              },
+              "CooledLoad": {
+                "visible": false
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.31,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  2.3000000000000003
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  -0.65,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  -1.32,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  2.466666666666667,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  -0.65,
+                  -0.57,
+                  2.3000000000000003
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.38,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  2.3000000000000003
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  -0.65,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  -1.32,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  2.466666666666667,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  -0.65,
+                  -0.57,
+                  2.3000000000000003
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.46,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  2.3000000000000003
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  -0.65,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  0.83,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  0.07777777777777778,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  -0.65,
+                  1.58,
+                  2.3000000000000003
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.58,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  3.6
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  1.25,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  0.83,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  0.07777777777777778,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  1.25,
+                  1.58,
+                  3.6
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.63,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  3.6
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  1.25,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  0.18999999999999995,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  0.7888888888888889,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  1.25,
+                  0.94,
+                  3.6
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.65,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  3.6
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  1.25,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  0.18999999999999995,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  0.7888888888888889,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  1.25,
+                  0.94,
+                  3.6
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": true
+              }
+            }
+          },
+          {
+            "phase": 0.76,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  3.6
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  1.25,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  0.18999999999999995,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  0.7888888888888889,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  1.25,
+                  0.94,
+                  3.6
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.79,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  3.6
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  1.25,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  0.18999999999999995,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  0.7888888888888889,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  1.25,
+                  0.94,
+                  3.6
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.84,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  3.6
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  1.25,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  0.83,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  0.07777777777777778,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  1.25,
+                  1.58,
+                  3.6
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.9,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  4.65
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  0.83,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  0.07777777777777778,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  0,
+                  1.58,
+                  4.65
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 0.96,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  4.65
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  -0.75,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  1.8333333333333333,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  0,
+                  0.0,
+                  4.65
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          },
+          {
+            "phase": 1,
+            "groups": {
+              "GantryBridge": {
+                "pos": [
+                  0,
+                  0,
+                  4.65
+                ]
+              },
+              "HoistCrab": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "HoistBlock": {
+                "pos": [
+                  0,
+                  0.5500000000000003,
+                  0
+                ]
+              },
+              "HoistRopes": {
+                "scale": [
+                  1,
+                  0.3888888888888885,
+                  1
+                ]
+              },
+              "QuenchBasket": {
+                "pos": [
+                  0,
+                  0.0,
+                  4.65
+                ]
+              },
+              "HotLoad": {
+                "visible": false
+              },
+              "CooledLoad": {
+                "visible": true
+              },
+              "RackSpray": {
+                "visible": false
+              }
+            }
+          }
+        ],
+        "loops": [
+          {
+            "group": "OilProp0",
+            "rotation_deg": [
+              0,
+              1440,
+              0
+            ]
+          },
+          {
+            "group": "OilProp1",
+            "rotation_deg": [
+              0,
+              1440,
+              0
+            ]
+          },
+          {
+            "group": "OilProp2",
+            "rotation_deg": [
+              0,
+              1440,
+              0
+            ]
+          },
+          {
+            "group": "PolyProp",
+            "rotation_deg": [
+              0,
+              1440,
+              0
+            ]
+          }
+        ],
+        "states": {
+          "idle": {
+            "RackSpray": {
+              "visible": false
+            }
+          },
+          "blocked": {
+            "RackSpray": {
+              "visible": false
+            }
+          },
+          "disabled": {
+            "RackSpray": {
+              "visible": false
+            }
+          },
+          "construction": {
+            "RackSpray": {
+              "visible": false
+            }
+          }
+        },
+        "clearance_waiver": "Scoped actual mesh tests distinguish fitted bearings, rope/hook contacts, baskets and bath immersion from collisions. No generic all-pairs AABB claim."
+      },
+      "slot_form": "",
+      "accent_objects": [
+        "Bund_south_guard",
+        "Platform_guard",
+        "Hoist_hazard",
+        "Status",
+        "Polymer_guard"
+      ],
+      "spray_groups": [
+        "RackSpray"
+      ]
+    }
+  ]
+}

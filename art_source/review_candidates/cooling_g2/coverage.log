@@ -1,0 +1,59 @@
+19:38:21 | INFO: Data are loaded, start creating Blender stuff
+19:38:21 | INFO: Blender create Mesh node Gantry_crossbeam_flange.020
+19:38:21 | INFO: Blender create Mesh node Gantry_crossbeam_flange.012
+19:38:21 | INFO: Blender create Mesh node Gantry_crossbeam_flange.004
+19:38:21 | INFO: Blender create Mesh node Hoist_block.005
+19:38:21 | INFO: Blender create Mesh node Hoist_block.003
+19:38:21 | INFO: Blender create Mesh node Hoist_block.001
+19:38:21 | INFO: Blender create Mesh node Hoist_crab.005
+19:38:21 | INFO: Blender create Mesh node Hoist_crab.003
+19:38:21 | INFO: Blender create Mesh node Hoist_crab.001
+19:38:21 | INFO: Blender create Mesh node Hoist_fall.020
+19:38:21 | INFO: Blender create Mesh node Hoist_fall.012
+19:38:21 | INFO: Blender create Mesh node Hoist_fall.004
+19:38:21 | INFO: Blender create Mesh node Oil_prop_shaft.015
+19:38:21 | INFO: Blender create Mesh node Oil_prop_shaft.009
+19:38:21 | INFO: Blender create Mesh node Oil_prop_shaft.003
+19:38:21 | INFO: Blender create Mesh node Oil_prop_shaft.016
+19:38:21 | INFO: Blender create Mesh node Oil_prop_shaft.010
+19:38:21 | INFO: Blender create Mesh node Oil_prop_shaft.004
+19:38:21 | INFO: Blender create Mesh node Oil_prop_shaft.017
+19:38:21 | INFO: Blender create Mesh node Oil_prop_shaft.011
+19:38:21 | INFO: Blender create Mesh node Oil_prop_shaft.005
+19:38:21 | INFO: Blender create Mesh node Polymer_prop_shaft.005
+19:38:21 | INFO: Blender create Mesh node Polymer_prop_shaft.003
+19:38:21 | INFO: Blender create Mesh node Polymer_prop_shaft.001
+19:38:21 | INFO: Blender create Mesh node Load_ring.011
+19:38:21 | INFO: Blender create Mesh node Load_ring.007
+19:38:21 | INFO: Blender create Mesh node Load_ring.003
+19:38:21 | INFO: Blender create Mesh node Load_ring.010
+19:38:21 | INFO: Blender create Mesh node Load_ring.006
+19:38:21 | INFO: Blender create Mesh node Load_ring.002
+19:38:21 | INFO: Blender create Mesh node Basket_base_edge.010
+19:38:21 | INFO: Blender create Mesh node Basket_base_edge.006
+19:38:21 | INFO: Blender create Mesh node Basket_base_edge.002
+19:38:21 | INFO: Blender create Mesh node Rack_wash_fan.060
+19:38:21 | INFO: Blender create Mesh node Rack_wash_fan.036
+19:38:21 | INFO: Blender create Mesh node Rack_wash_fan.012
+19:38:21 | INFO: Blender create Mesh node Bund_slab.010
+19:38:21 | INFO: Blender create Mesh node Bund_slab.006
+19:38:21 | INFO: Blender create Mesh node Bund_slab.002
+19:38:21 | INFO: glTF import finished in 0.10s
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:99: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m.use_nodes and TOKENS.token_for_name(m.name) == 'Port_Band':
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:133: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:167: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:294: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:00.656  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/cooling-g2/v7/coverage/cooling_g2-coverage-sw.png'
+00:00.921  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/cooling-g2/v7/coverage/cooling_g2-coverage-ne.png'
+00:01.183  render           | Saved: '/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/cooling-g2/v7/coverage/cooling_g2-coverage-strategy.png'
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/cooling-g2/v7/coverage/cooling_g2-coverage-sw.png
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/cooling-g2/v7/coverage/cooling_g2-coverage-ne.png
+COVERAGE_RENDER /Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/cooling-g2/v7/coverage/cooling_g2-coverage-strategy.png
+COVERAGE cooling_g2 {"paint": 0.1212, "accent": 0.0338, "signal_red": 0.0, "port_band": 0.0098, "emissive": 0.0062, "unknown": 0.0, "strategy_paint": 0.1238, "strategy_accent": 0.0323, "dominant_accents": [], "overrides": {}, "port_band_expected": 0.0047, "port_band_min": 0.0024}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

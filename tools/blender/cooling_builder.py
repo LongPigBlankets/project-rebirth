@@ -123,6 +123,8 @@ def build(b):
 report={}; runtime=[]; cols=[]
 for lod in ['near','medium','far']:
     random.seed(914); b=Build(lod); cols.append(b.col); build(b)
+    from cooling_finishes import apply as apply_cooling_finishes
+    apply_cooling_finishes(b,project,a.output)
     report[lod]={'triangles':0,'surfaces':0,'assemblies':{}}
     for group in ['Steel']+list(PIVOTS):
         originals=[o for o in b.col.objects if o.get('assembly','Steel')==group]

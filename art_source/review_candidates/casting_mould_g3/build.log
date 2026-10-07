@@ -1,0 +1,103 @@
+casting_shared:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+casting_shared:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+Warning: No mesh data to join
+AUTHORING_TRIANGLES {"near": 18724, "medium": 10196, "far": 7964}
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+18:18:58 | INFO: Starting glTF 2.0 export
+18:18:58 | INFO: Extracting primitive: Gantry_crossbeam_flange.020
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 5
+18:18:58 | INFO: Extracting primitive: Gantry_crossbeam_flange.012
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 5
+18:18:58 | INFO: Extracting primitive: Gantry_crossbeam_flange.004
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 5
+18:18:58 | INFO: Extracting primitive: Extractor_lift_rod.005
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 2
+18:18:58 | INFO: Extracting primitive: Extractor_lift_rod.003
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 2
+18:18:58 | INFO: Extracting primitive: Extractor_lift_rod.001
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 2
+18:18:58 | INFO: Extracting primitive: Gantry_carriage.005
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 4
+18:18:58 | INFO: Extracting primitive: Gantry_carriage.003
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 4
+18:18:58 | INFO: Extracting primitive: Gantry_carriage.001
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 4
+18:18:58 | INFO: Extracting primitive: Hot_precision_casting.005
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 1
+18:18:58 | INFO: Extracting primitive: Hot_precision_casting.003
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 1
+18:18:58 | INFO: Extracting primitive: Hot_precision_casting.001
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 1
+18:18:58 | INFO: Extracting primitive: Precision_cell_moving_insert.010
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 3
+18:18:58 | INFO: Extracting primitive: Precision_cell_moving_insert.006
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 3
+18:18:58 | INFO: Extracting primitive: Precision_cell_moving_insert.002
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 3
+18:18:58 | INFO: Extracting primitive: Precision_cell_moving_insert.011
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 3
+18:18:58 | INFO: Extracting primitive: Precision_cell_moving_insert.007
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 3
+18:18:58 | INFO: Extracting primitive: Precision_cell_moving_insert.003
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 3
+18:18:58 | INFO: Extracting primitive: Shared_concrete_base.005
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 13
+18:18:58 | INFO: Extracting primitive: Shared_concrete_base.003
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 13
+18:18:58 | INFO: Extracting primitive: Shared_concrete_base.001
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 13
+18:18:58 | INFO: Extracting primitive: Stopper_ceramic_rod.010
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 1
+18:18:58 | INFO: Extracting primitive: Stopper_ceramic_rod.006
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 1
+18:18:58 | INFO: Extracting primitive: Stopper_ceramic_rod.002
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 1
+18:18:58 | INFO: Extracting primitive: Stopper_ceramic_rod.011
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 1
+18:18:58 | INFO: Extracting primitive: Stopper_ceramic_rod.007
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 1
+18:18:58 | INFO: Extracting primitive: Stopper_ceramic_rod.003
+18:18:58 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+18:18:58 | INFO: Primitives created: 1
+18:18:58 | INFO: Finished glTF 2.0 export in 0.21625804901123047 s
+
+Info: Saved as "casting_mould_g3.blend"
+CANDIDATE_ASSET_COMPLETE casting_mould_g3 {"near": {"triangles": 18724, "surfaces": 33}, "medium": {"triangles": 10196, "surfaces": 33}, "far": {"triangles": 7964, "surfaces": 33}}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

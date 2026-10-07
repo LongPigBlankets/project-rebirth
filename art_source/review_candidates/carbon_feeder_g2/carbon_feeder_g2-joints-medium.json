@@ -1,0 +1,38 @@
+[
+  {
+    "neck": "Lift_discharge_socket",
+    "equipment": "Elevator_head",
+    "line": "Elevator_discharge",
+    "shell_contact": true
+  },
+  {
+    "neck": "Bin_inlet_socket",
+    "equipment": "Raw_bin",
+    "line": "Elevator_discharge",
+    "shell_contact": true
+  },
+  {
+    "neck": "Feeder_outlet_socket",
+    "equipment": "Raw_rotary_feeder",
+    "line": "Raw_feed",
+    "shell_contact": true
+  },
+  {
+    "neck": "Mill_feed_socket",
+    "equipment": "Mill_body",
+    "line": "Raw_feed",
+    "shell_contact": true
+  },
+  {
+    "neck": "Classifier_socket",
+    "equipment": "Classifier",
+    "line": "Fines_duct",
+    "shell_contact": true
+  },
+  {
+    "neck": "Filter_inlet_socket",
+    "equipment": "Filter_housing",
+    "line": "Fines_duct",
+    "shell_contact": true
+  }
+]

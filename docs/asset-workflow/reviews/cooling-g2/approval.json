@@ -1,0 +1,11 @@
+{
+  "asset": "cooling_g2",
+  "grade": 2,
+  "scope": "appearance and reviewed rack-spray animation",
+  "status": "approved",
+  "user_quote": "great, approved. Next create a PR with this stuff",
+  "recorded_at": "2026-09-28T18:46:50.896999+00:00",
+  "glb_sha256": "f0a0ccd0eeecf65bc609be4bc6a57d22925cd07ccb94cc78df30c030bfaa0fbe",
+  "blend_sha256": "9c63ab7ee21dfd647b94bb1aa3eec474885d8b8d156fd820871259872273fecf",
+  "integration": "Not promoted; approval does not waive production or utility integration gates."
+}

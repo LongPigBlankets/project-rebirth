@@ -1,0 +1,8 @@
+{
+  "scripts/casting_model.gd": "ab90cfb73bc2bb678e91aa4809228a42a4368ecfa63948bcac0ec3459b0f1a32",
+  "scripts/casting_legacy_model.gd": "489fce42a3e2b4f0816e9e1af4bbee353c802d831c561487521180576451c173",
+  "scripts/steel_factory.gd": "9b9465e9e1baaa3b716f3cf786ad24cc7aeaeaa4daae48b18d28e9a93800f3a0",
+  "tests/casting_asset_test.gd": "e88c0605aacc4d9f22b9b4065555470bee92a06ece6f94c7bd0e7bc0d4fdd368",
+  "assets/materials/industrial/FineConcrete_roughness.png.import": "5d1c201e9e94982ccfbd69ae393b5493d8e55654f97f01ae5a877787c8d5b90f",
+  "tools/check_carbon_casting_cooling.py": "ef349f81864106b0e7d7f03ee0a09f1489897a5fcb5c4f36e5b6405497f07f51"
+}

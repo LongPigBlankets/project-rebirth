@@ -1,0 +1,678 @@
+{
+  "checks": [
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier.001"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier.002"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier.003"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier.004"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier.005"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier.006"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier.007"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier.008"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier.009"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier.010"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Brick_pier.011"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Grinder_body"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Grinder_body.001"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Grinder_body.002"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Grinder_control_foot"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Grinder_control_foot.001"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Grinder_control_foot.002"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg.001"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg.002"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg.003"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg.004"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg.005"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg.006"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg.007"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg.008"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg.009"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg.010"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Iron_leg.011"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Mill_brick_foot"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Mill_brick_foot.001"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Mill_brick_foot.002"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Mill_brick_foot.003"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Mill_brick_foot.004"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Mill_brick_foot.005"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Pipe_support"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Pipe_support.001"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Pipe_support.002"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Powder_round_coupling"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Powder_round_coupling.001"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Powder_round_coupling.002"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Powder_screw_barrel"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Powder_screw_barrel.001"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Powder_screw_barrel.002"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Tray_floor"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Tray_floor.001"
+    },
+    {
+      "passed": true,
+      "check": "Unchanged lower assembly: Tray_floor.002"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_far_editable: rim raised exactly 0.85m"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_far_editable: throat datum unchanged"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_far_editable: 4.8m source envelope"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.098: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.099: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.100: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.101: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.102: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.103: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.104: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.105: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.106: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.107: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_far_editable: raised loader still contacts its trestle"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_medium_editable: rim raised exactly 0.85m"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_medium_editable: throat datum unchanged"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_medium_editable: 4.8m source envelope"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.070: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.071: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.072: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.073: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.074: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.075: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.076: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.077: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.078: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.079: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.080: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.081: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.082: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.083: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.084: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.085: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.086: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.087: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.088: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.089: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.090: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.091: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.092: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.093: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.094: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.095: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.096: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.097: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_medium_editable: raised loader still contacts its trestle"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_near_editable: rim raised exactly 0.85m"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_near_editable: throat datum unchanged"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_near_editable: 4.8m source envelope"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.001: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.002: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.003: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.004: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.005: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.006: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.007: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.008: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.009: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.010: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.011: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.012: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.013: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.014: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.015: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.016: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.017: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.018: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.019: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.020: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.021: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.022: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.023: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.024: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.025: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.026: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.027: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.028: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.029: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.030: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.031: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.032: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.033: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.034: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.035: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.036: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.037: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.038: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.039: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.040: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.041: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.042: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.043: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.044: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.045: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.046: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.047: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.048: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.049: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.050: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.051: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.052: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.053: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.054: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.055: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.056: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.057: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.058: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.059: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.060: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.061: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.062: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.063: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.064: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.065: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.066: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.067: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.068: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "Coal_fragment.069: coal clear of vat wall"
+    },
+    {
+      "passed": true,
+      "check": "carbon_feeder_near_editable: raised loader still contacts its trestle"
+    }
+  ],
+  "passed": true,
+  "scope": "Selected unchanged lower assemblies, vat extension, static coal radial containment and loader support intersection; not an all-pairs collision certification."
+}

@@ -1,0 +1,22 @@
+casting_shared:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+casting_shared:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+AUTHORING_TRIANGLES {"near": 26968, "medium": 15002, "far": 10800}
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+14:38:54 | INFO: Starting glTF 2.0 export
+14:38:54 | INFO: Extracting primitive: Concrete_slab.005
+14:38:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+14:38:54 | INFO: Primitives created: 13
+14:38:54 | INFO: Extracting primitive: Concrete_slab.003
+14:38:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+14:38:54 | INFO: Primitives created: 13
+14:38:54 | INFO: Extracting primitive: Concrete_slab.001
+14:38:54 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+14:38:54 | INFO: Primitives created: 13
+14:38:54 | INFO: Finished glTF 2.0 export in 0.19672298431396484 s
+
+Info: Saved as "carbon_feeder_g2.blend"
+CANDIDATE_ASSET_COMPLETE carbon_feeder_g2 {"near": {"triangles": 26968, "surfaces": 13}, "medium": {"triangles": 15002, "surfaces": 13}, "far": {"triangles": 10800, "surfaces": 13}}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

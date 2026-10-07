@@ -1,0 +1,243 @@
+{
+  "asset": "cooling_spray",
+  "building": "cooling",
+  "grade": 1,
+  "finish_tech_level": 2,
+  "approval": "Pending owner appearance review; not installed",
+  "glb_sha256": "7165bb77e4c32b02ada90a019fc3982266f34480514a409f6a68ba0879017a44",
+  "blend_sha256": "c3ddbd145a7d245f8f2f3fb5588d2c5d1d92b3ecf06f03a3a3ad8f6d3eacb0d1",
+  "source_sha256": "c70e007faf9f126c608e47a5cba20903854ccf898113817bc3e4e2e70dafebb8",
+  "supplemental_source_hashes": {
+    "tools/blender/cooling_builder.py": "eb1a2a7598493116d45d4104a41f4c1f5b303fd12809950bf591e2611abfbc2a",
+    "tools/blender/cooling_finishes.py": "9578962095729b34d91b4e8eed0b67d0daffd822dc545a2b8205239e38b6af4f",
+    "tools/preview_cooling_finishes.py": "a81f10f9c4cbef1b1b79ca92a78a2aa3853ed4a1f20684f08acff47baa714582",
+    "tools/package_cooling_finish_review.py": "254da2aba1214697ac1c301a93bd2314971138d8dd7208492236bdeeb1e1e10a",
+    "tests/cooling_finish_capture.gd": "7941a7d97d6cd0b5abcecfb7bce69331ef1c7f94f3ecfdc5453364d93dffdc8b",
+    "tests/cooling_asset_test.gd": "da0b75ec66bfad4fb00297950922fa88246b7f86bcd6b80baf6c491f15f77122",
+    "tests/cooling_material_test.gd": "cd3c45f6be05d4aff1434a9386da2d8d17b333edec0897a2cf93c371fbfa6dad",
+    "tests/cooling_production_test.gd": "44af51fe31cb996447d0b1cf56f47c8c6f63292b79e155a8e44234f37b4fa35c",
+    "docs/asset-workflow/reviews/cooling-finishes/ENGINEERING.md": "21448d42f46e0b4fcbf476374c22f2815c72a9b8eddcb7c4b26ac71791b1897a",
+    "docs/asset-workflow/reviews/cooling-finishes/scoped-contract.json": "8549396c8619be8360385fa16571bf6065574af5127e6a9093a6c3543fcd9e2d"
+  },
+  "before_glb_sha256": "0990ae8f66a8c20ac224475c1ad18509ba892814b8b9282f765e20f7ee3eb3b3",
+  "lods": {
+    "near": {
+      "triangles": 11696,
+      "surfaces": 13,
+      "assemblies": {
+        "Steel": {
+          "triangles": 10788,
+          "surfaces": 5
+        },
+        "CoolingCrank": {
+          "triangles": 332,
+          "surfaces": 1
+        },
+        "PumpCrank": {
+          "triangles": 104,
+          "surfaces": 2
+        },
+        "PumpLink": {
+          "triangles": 28,
+          "surfaces": 1
+        },
+        "PumpPiston": {
+          "triangles": 28,
+          "surfaces": 1
+        },
+        "CoolingBar": {
+          "triangles": 192,
+          "surfaces": 1
+        },
+        "IncomingBar": {
+          "triangles": 192,
+          "surfaces": 1
+        },
+        "CoolingSpray": {
+          "triangles": 32,
+          "surfaces": 1
+        }
+      }
+    },
+    "medium": {
+      "triangles": 4740,
+      "surfaces": 12,
+      "assemblies": {
+        "Steel": {
+          "triangles": 4160,
+          "surfaces": 5
+        },
+        "CoolingCrank": {
+          "triangles": 204,
+          "surfaces": 1
+        },
+        "PumpCrank": {
+          "triangles": 72,
+          "surfaces": 2
+        },
+        "PumpLink": {
+          "triangles": 20,
+          "surfaces": 1
+        },
+        "PumpPiston": {
+          "triangles": 28,
+          "surfaces": 1
+        },
+        "CoolingBar": {
+          "triangles": 128,
+          "surfaces": 1
+        },
+        "IncomingBar": {
+          "triangles": 128,
+          "surfaces": 1
+        }
+      }
+    },
+    "far": {
+      "triangles": 2820,
+      "surfaces": 12,
+      "assemblies": {
+        "Steel": {
+          "triangles": 2400,
+          "surfaces": 5
+        },
+        "CoolingCrank": {
+          "triangles": 188,
+          "surfaces": 1
+        },
+        "PumpCrank": {
+          "triangles": 56,
+          "surfaces": 2
+        },
+        "PumpLink": {
+          "triangles": 20,
+          "surfaces": 1
+        },
+        "PumpPiston": {
+          "triangles": 28,
+          "surfaces": 1
+        },
+        "CoolingBar": {
+          "triangles": 64,
+          "surfaces": 1
+        },
+        "IncomingBar": {
+          "triangles": 64,
+          "surfaces": 1
+        }
+      }
+    }
+  },
+  "finish_guards": {
+    "near": {
+      "geometry_preserved": true,
+      "geometry_sha256": "511358583faf38fc33f8f11cf52d9122c08c23da85b23de284eeb2c5517c9bdd",
+      "retained_surfaces_preserved": true,
+      "retained_surfaces_sha256": "8c2baf486defc07808ee222cb03950374716c01d2f6633573397c597500c56de",
+      "changed_faces": 4023
+    },
+    "medium": {
+      "geometry_preserved": true,
+      "geometry_sha256": "a904b72a36a8a3e509b09dcd1492a110ba4ae9c2a1eab6ca2bf008a70136bb8b",
+      "retained_surfaces_preserved": true,
+      "retained_surfaces_sha256": "e59978e97d07e1c083ef3e28d4d7c86f3571ce089674d514e2845acdc5d8754e",
+      "changed_faces": 1312
+    },
+    "far": {
+      "geometry_preserved": true,
+      "geometry_sha256": "5593cc350567046500cf39c68c629ab1021f4ead0ca7bcfc1a4ff5900df0b6a9",
+      "retained_surfaces_preserved": true,
+      "retained_surfaces_sha256": "96533f3cf9195c2b10410c06d181842d40484eb514abe5b54425858c657e7908",
+      "changed_faces": 1012
+    }
+  },
+  "production_surface_gate": {
+    "limit": 11,
+    "actual": {
+      "near": 13,
+      "medium": 12,
+      "far": 12
+    },
+    "passed": false
+  },
+  "tests": {
+    "cooling_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "COOLING_ASSET_TEST: 284 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/cooling-finishes/preview-v2/cooling_asset_test.log",
+      "passed": true
+    },
+    "cooling_production_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "COOLING_PRODUCTION_TEST: 31 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/cooling-finishes/preview-v2/cooling_production_test.log",
+      "passed": true
+    },
+    "cooling_material_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "COOLING_MATERIAL_TEST: 30 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/cooling-finishes/preview-v2/cooling_material_test.log",
+      "passed": true
+    }
+  },
+  "runtime": {
+    "budget": {},
+    "budget_status": "measured_only",
+    "device": "Apple M5 Pro",
+    "draw_measurement": "viewport counters after explicit visible/hidden renders",
+    "frame_p50_ms": 8.258,
+    "frame_p95_ms": 8.675,
+    "hidden_draws": 979,
+    "passed": true,
+    "renderer": "gl_compatibility",
+    "samples": 60,
+    "scene_draw_calls_max": 1032,
+    "scene_primitives_max": 9386064.0,
+    "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+    "texture_memory_bytes": 443118382.0,
+    "viewport": [
+      1600,
+      900
+    ],
+    "visible_draw_call_delta": 53,
+    "visible_draws": 1032
+  },
+  "motion": {
+    "fps": 24,
+    "frames": 240,
+    "glb_sha256": "7165bb77e4c32b02ada90a019fc3982266f34480514a409f6a68ba0879017a44",
+    "max_draws": 25,
+    "scope": "Actual existing cooling poses and spray shader; illustrative ten-second playback, unchanged recipes and gameplay."
+  },
+  "agent_tokens": null,
+  "independent_review": false,
+  "child_agents": [],
+  "image_api_requests": 0,
+  "attempts": [
+    "One finish build; no geometry or motion edits",
+    "Preview setup: corrected test-list argument type",
+    "Preview v1: material test incorrectly expected a scalar roughness instead of mapped roughness",
+    "Preview v2: checks effective mapped roughness"
+  ],
+  "limitations": [
+    "Appearance study permits 13 surfaces; production cap remains 11. Optimization or explicit budget decision required before promotion.",
+    "Author review only; no all-pairs or continuous collision certification.",
+    "The ten-second clip samples existing poses; gameplay recipe duration and water accounting remain unchanged."
+  ],
+  "review_artifact_hashes": {
+    "before.png": "224284e17519d644deb528640ca9da3ae68cda07e496e960b55f6d5094693529",
+    "cooling_spray-ne.png": "9d51a83838447e51410f1adfbba15490e44d18a0e4c4897c9baa9837834cae5e",
+    "godot-strategy.png": "3a1eacd06c1c9587a5bd956003ee7af3096bc50825c8e770feaf540a1e6bbfa7",
+    "cooled.png": "05762d1ed50a07dc90c2ce510b8a37be19752afe06542c64be9ea39dc7aadd47",
+    "dry.png": "b1f138be29231e3e36b8ed3b882b83b2fed49c671127230a9bbac345dd9eb327",
+    "godot-ne.png": "74f0d7651cdd4bcf053371e2d3f0973bc4f6e008b289881ea85e56628727b273",
+    "animation.mp4": "427e299591e730fd0c09c38954ff67396f601fd083924ecef3034cb78eb0e19c",
+    "cooling_spray-iso.png": "2c02c928323e44b4fbc8f0a238ec535872cd96ed900c03a51fda2215c126399c",
+    "godot-sw.png": "6c91e10c551fa57ca348011f04a601015c89d31b14a92f85402f0b83a5f1d491",
+    "iso.png": "f6adb9c1c59b9d90f3c5fae1d34dbe30dab019ddc2aba4d37f64c7b5465c2f74",
+    "cooling_spray-top.png": "197e4d39672628cbf5b7f1d6522e0b7f1e01822e99100c702ab53bdfdf40a5d4"
+  }
+}

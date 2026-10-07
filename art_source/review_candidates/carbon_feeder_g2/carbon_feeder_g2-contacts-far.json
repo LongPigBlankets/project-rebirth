@@ -1,0 +1,246 @@
+{
+  "scope": "selected route surface intersections, all authored meshes; tagged dock fittings excluded; not containment or motion certification",
+  "contacts": [
+    {
+      "route": "Elevator_discharge.002",
+      "component": "Elevator_head.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Elevator_discharge.002",
+      "component": "Lift_discharge_socket_neck.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Elevator_discharge.002",
+      "component": "Lift_discharge_socket_flange.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Elevator_discharge.002",
+      "component": "Bin_inlet_socket_neck.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Elevator_discharge.002",
+      "component": "Bin_inlet_socket_flange.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Elevator_discharge.002",
+      "component": "Raw_bin.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Raw_feed.002",
+      "component": "Mill_body.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Raw_feed.002",
+      "component": "Raw_rotary_feeder.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Raw_feed.002",
+      "component": "Feeder_outlet_socket_neck.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Raw_feed.002",
+      "component": "Feeder_outlet_socket_flange.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Raw_feed.002",
+      "component": "Mill_feed_socket_neck.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Raw_feed.002",
+      "component": "Mill_feed_socket_flange.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Fines_duct.002",
+      "component": "Classifier.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Fines_duct.002",
+      "component": "Filter_housing.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Fines_duct.002",
+      "component": "Classifier_socket_neck.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Fines_duct.002",
+      "component": "Classifier_socket_flange.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Fines_duct.002",
+      "component": "Filter_inlet_socket_neck.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Fines_duct.002",
+      "component": "Filter_inlet_socket_flange.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Fines_duct.002",
+      "component": "Fines_support.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Sweep_recycle.002",
+      "component": "Mill_base.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Sweep_recycle.002",
+      "component": "Mill_body.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Sweep_recycle.002",
+      "component": "Mill_joint.006",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Sweep_recycle.002",
+      "component": "System_fan.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Sweep_recycle.002",
+      "component": "Sweep_heater.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Sweep_recycle.002",
+      "component": "Sweep_support.004",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Sweep_recycle.002",
+      "component": "Sweep_support.005",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Injection_line.002",
+      "component": "Transmitter.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Injection_line.002",
+      "component": "Outlet_receiver.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Receiver_vent.002",
+      "component": "Filter_housing.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Receiver_vent.002",
+      "component": "Outlet_receiver.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Receiver_vent.002",
+      "component": "Vent_support.004",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Receiver_vent.002",
+      "component": "Vent_support.005",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Nitrogen_supply.002",
+      "component": "Regulator.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Blanket_header.002",
+      "component": "Pulse_receiver.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Blanket_header.002",
+      "component": "Regulator.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Blanket_header.002",
+      "component": "Transmitter_gas.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Blanket_header.002",
+      "component": "Silo_blanket.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Blanket_header.002",
+      "component": "Nitrogen_support.008",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Blanket_header.002",
+      "component": "Nitrogen_support.009",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Blanket_header.002",
+      "component": "Nitrogen_support.010",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Blanket_header.002",
+      "component": "Nitrogen_support_post.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Blanket_header.002",
+      "component": "Nitrogen_support.011",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Transmitter_gas.002",
+      "component": "Transmitter.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Transmitter_gas.002",
+      "component": "Blanket_header.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Silo_blanket.002",
+      "component": "Product_silo.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Silo_blanket.002",
+      "component": "Silo_seam.005",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Silo_blanket.002",
+      "component": "Blanket_header.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    },
+    {
+      "route": "Power_conduit.002",
+      "component": "Control_cabinet.002",
+      "reason": "Designed nozzle, branch, sleeve or support contact"
+    }
+  ],
+  "unexpected": []
+}

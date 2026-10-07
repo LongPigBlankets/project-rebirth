@@ -47,7 +47,7 @@ static func create(kind:String,compact_furnace:bool=false) -> Node3D:
 	if kind=="process_chamber" and model.find_child("ChamberLid",true,false)!=null:
 		model.set_script(load("res://scripts/process_chamber_model.gd"))
 	if kind=="casting_mould" and model.find_child("CastingRig",true,false)!=null:
-		model.set_script(load("res://scripts/casting_model.gd"))
+		preload("res://scripts/casting_model.gd").bind(model)
 	if kind=="cooling" and model.find_child("CoolingRig",true,false)!=null:
 		model.set_script(load("res://scripts/cooling_model.gd"))
 	if kind=="process_chamber" and model.find_child("CarbonRoundInlet",true,false)==null and "--carbon-source-legacy" not in OS.get_cmdline_user_args():

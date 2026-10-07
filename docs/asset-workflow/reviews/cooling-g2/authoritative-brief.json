@@ -1,0 +1,325 @@
+{
+  "id": "cooling_g2",
+  "name": "Cooling G2 \u00b7 Controlled quench cell",
+  "family": "mechanical_power",
+  "ladder": "cooling",
+  "grade": 2,
+  "tech_level": 4,
+  "industry": "metallurgy",
+  "kind": "module",
+  "role": "Takes hot castings from a Casting Mould on its north face and hands finished, handleable steel south on a conveyor. Where G1 simply lets the heat go, G2 controls the cooling rate: an oil or polymer quench for hardening, a still-air rack for parts that must not crack. It is what lets the Foundry compound (Burner + Casting Mould + Crusher + Cooling) make tool-grade and durable-alloy parts instead of merely solid ones.",
+  "real_world": "A post-war quench-and-temper bay of about 1950-1980: a rectangular quench tank with propeller agitators and a draft tube, a second polymer tank, a monorail hoist with a basket grab, a quenchant cooler and a canopy hood over both tanks. References: ASM Handbook Vol. 4 'Heat Treating', quenchant selection and agitation practice; E. F. Houghton & Co. quench-oil system handbooks for tank sizing, oil-to-load ratio and cooler duty; Ipsen and Surface Combustion integral-quench line drawings.",
+  "efficiency_story": "G1 is the active manual spray-and-roller station, not an unmoving air rack. G2 adds independently controlled oil/polymer bath provision, heat-removal circuits, hoist handling and a still-air/drip rack. Quench severity is material- and process-dependent; this visual candidate does not promise hardening for every casting or a faster production recipe.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 5.6,
+  "ports": [
+    {
+      "id": "casting",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "hot_cast_steel",
+      "height": 0.8,
+      "carries": [
+        "hot_cast_steel"
+      ]
+    },
+    {
+      "id": "steel",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "steel",
+        "steel_parts"
+      ]
+    },
+    {
+      "id": "coolant_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water"
+      ]
+    },
+    {
+      "id": "coolant_return",
+      "offset": [
+        0,
+        2
+      ],
+      "direction": "west",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water"
+      ]
+    }
+  ],
+  "hero": "Recessed blue oil bath with three independently driven agitators and an open basket well, alongside a separate satin-lined polymer bath.",
+  "tall_element": "Rim extraction with a supported east fan, mist separator and rain cowl below 5.6m.",
+  "components": [
+    {
+      "name": "Bund slab and kerb",
+      "function": "holds the whole liquid charge if a tank ever fails and drains wash-down away from the walkway",
+      "form": "concrete slab 5.6 x 5.6 x 0.3 m with a 0.35 m kerb round both tanks and a fall to a sump grating at the south-east",
+      "materials": [
+        "concrete"
+      ],
+      "place": "whole footprint less a 0.2 m margin; kerb enclosing the western two thirds"
+    },
+    {
+      "name": "Oil quench tank and agitator bridge",
+      "function": "the fast-cooling bath and the three propellers that make its agitation even; the painted body of the module",
+      "form": "1.6\u00d72.4m tank from -0.6 to 1.2m, stiffened rim and three independent west-edge shaft drives with individual draft tubes; central/east basket well stays open.",
+      "materials": [
+        "blue",
+        "iron",
+        "cable_black"
+      ],
+      "place": "west half, long axis north-south, rim at 1.2 m, tank base at -0.6 m in the bund",
+      "connects_to": [
+        "Charge station and gantry hoist",
+        "Quenchant cooler and coolant line",
+        "Side-draught hoods and vent stack"
+      ]
+    },
+    {
+      "name": "Polymer quench tank",
+      "function": "the second quench severity, not decoration: a polymer-solution bath whose cooling rate sits between oil and water, for thin sections and the alloys oil would crack, with the concentration cock that sets that rate",
+      "form": "Stainless-lined 1.2\u00d71.6m tank, 1.4m deep, rim 1.1m; individually driven top-entry agitator on a rim-supported bracket and a sampling valve.",
+      "materials": [
+        "stainless",
+        "iron"
+      ],
+      "place": "north-east of the oil tank, rim at 1.1 m",
+      "connects_to": [
+        "Charge station and gantry hoist",
+        "Quenchant cooler and coolant line"
+      ]
+    },
+    {
+      "name": "Charge station and gantry hoist",
+      "function": "receives the hot casting from the north port and lifts it into a tank and out onto the drip rack; the module's one big motion, and the reason the lift is a gantry and not a monorail \u2014 the oil tank, the polymer tank and the drip rack stand at three different east-west positions and one beam with one degree of freedom cannot reach them",
+      "form": "North 0.8m charge rollers; 5.3m runways at 3.35m, 4.16m cross-beam and trolley, rope falls and hook block with a 0.68\u00d70.8m basket. Full-size load moves clear of rims before horizontal travel.",
+      "materials": [
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "charge table on the north edge centred on tile [1,0], deck at 0.8 m; runways down the east and west sides of the bund at 3.4 m, legs standing at the four corners of the bund clear of all three port tiles and of the exit conveyor",
+      "connects_to": [
+        "casting",
+        "Oil quench tank and agitator bridge",
+        "Polymer quench tank",
+        "Drip rack and exit conveyor"
+      ]
+    },
+    {
+      "name": "Drip rack and exit conveyor",
+      "function": "the slow path, the drain-off station and the way out: quenched loads drip, unquenched ones simply cool, then both go south",
+      "form": "Three gridded shelves at 0.54, 1.1 and 1.7m; hoist-accessible upper shelf, separate collection pot, south rollers at 0.8m.",
+      "materials": [
+        "iron"
+      ],
+      "place": "rack on the east over tile [2,1] 0.3-1.9 m; conveyor running south to the middle of the south edge at 0.8 m",
+      "connects_to": [
+        "Charge station and gantry hoist",
+        "steel"
+      ]
+    },
+    {
+      "name": "Quenchant cooler and coolant line",
+      "function": "takes the heat the load gave up out of the oil, so the charge lasts and the bath stays in its temperature window",
+      "form": "Two distinct plate packs and circulating pumps on the west strip. Separate oil/polymer wetted circuits; common service-water supply at west [0,1] and return at west [0,2], both 0.65m.",
+      "materials": [
+        "iron",
+        "stainless",
+        "AirBand"
+      ],
+      "place": "in the 1.1 m strip between the oil tank bund and the west edge, 0.4-1.6 m",
+      "connects_to": [
+        "coolant_in",
+        "Oil quench tank and agitator bridge",
+        "Polymer quench tank"
+      ]
+    },
+    {
+      "name": "Side-draught hoods and vent stack",
+      "function": "collects the oil mist and steam the quench throws off at the tank rims, under the lifting path instead of across it, and takes it up through a mist eliminator so nothing dangles and nothing rains back down",
+      "form": "two sheet side-draught hoods, one 2.4 x 0.6 m along the oil tank's east rim and one 1.6 x 0.5 m along the polymer tank's north rim, each with a slotted face, a balancing damper and a drip gutter returning to its own tank; a 0.5 m collecting duct along the east kerb with a small induced-draught fan at 2.4 m, then a 0.7 m mesh mist-eliminator head and a cowl at 5.6 m, the duct and head painted above 3.8 m",
+      "materials": [
+        "iron",
+        "blue"
+      ],
+      "place": "hood faces standing on the tank rims at 1.0-1.7 m, wholly below the gantry runways at 3.4 m so the chains and the grab never pass through them; collecting duct along the east kerb, stack over tile [2,0] rising 2.0-5.6 m"
+    },
+    {
+      "name": "Temperature panel and stack light",
+      "function": "the bath temperatures and the load timer, the numbers the operator watches",
+      "form": "steel panel 0.8 x 0.9 m at 1.5 m with three dial controllers and a chart recorder, black cables leaving into a floor trunk, and a three-lamp stack light on a 0.7 m post on its top",
+      "materials": [
+        "cabinet_grey",
+        "cable_black",
+        "beacon_green",
+        "beacon_amber",
+        "beacon_red"
+      ],
+      "place": "south-west corner, facing south-west"
+    },
+    {
+      "name": "Guard rail and stair",
+      "function": "keeps a walker out of a 1.8 m deep oil tank and gives access to the agitator bridge",
+      "form": "Five steel treads with yellow nosings, sloped handrails, 1.43m service platform and guards protecting exposed oil/polymer edges.",
+      "materials": [
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "north and west of the bund, the west run stopping 1.2 m short of the coolant port face; platform on the north side of the oil tank"
+    },
+    {
+      "name": "Rack spray wash",
+      "function": "Post-quench wash makes the rack pause a useful processing stage; independent recirculation keeps oily wash water out of the quench baths and service-water return.",
+      "form": "Six inward/downward side nozzles on two supported manifolds; upper-shelf catch tray, three low splash shields, drain, sump, pump and manual fill cap. Open top leaves the hoist loading field clear.",
+      "materials": [
+        "stainless",
+        "iron"
+      ],
+      "place": "Drip rack upper shelf, centred x=1.25m z=1.25m; nozzles at 2.18m, sump and pump south of rack, within the unchanged 6\u00d76m site."
+    }
+  ],
+  "circuits": [
+    "casting (north, 0.8 m roller end) -> the charge table of the Charge station and gantry hoist -> basket grab -> Oil quench tank and agitator bridge or Polymer quench tank (or straight to the rack for the slow path) -> Drip rack and exit conveyor -> steel (south, 0.8 m painted roller). Docks a Casting Mould casting out (0.8 m hot_cast_steel) on the north and a conveyor or Dry Storage on the south.",
+    "Service water: west coolant_in -> two independently isolated plate packs -> west coolant_return. Oil: oil tank -> oil pump/plate pack -> same tank. Polymer: polymer tank -> separate polymer pump/plate pack -> same tank. No common quenchant header.",
+    "Mist and steam: the oil tank's east rim and the polymer tank's north rim -> Side-draught hoods and vent stack -> collecting duct -> induced-draught fan -> mist-eliminator head -> open air at 5.6 m. There is no exhaust port; condensate drains back down each hood's own gutter into its own tank.",
+    "Rack wash: manually filled independent sump -> pump -> supported side manifolds -> six nozzles -> seated casting and catch tray -> drain -> same sump. No return to oil/polymer or clean coolant service. Wash treatment and waste accounting deferred."
+  ],
+  "paint": {
+    "painted": "the upper 0.6 m of the oil quench tank shell with its stiffened rim, and the vent stack's duct and mist-eliminator head above 3.8 m \u2014 one surface at working height for the near cameras and one at the top of the silhouette for the strategy view",
+    "plain": "bund, polymer tank, gantry runways and legs, rack, cooler, hoods, conveyor and rails stay concrete, stainless and steel"
+  },
+  "accents": [
+    "safety_yellow: the bund guard rail and kick plate on the north and west, stopping 1.2 m short of the west coolant port face, the stair nosings, and the hazard stripes on the hoist chain block",
+    "cable_black: the tray from the temperature panel along the agitator bridge to the three gearmotors and down to the circulating pumps",
+    "beacon_green / beacon_amber / beacon_red: the three-lamp stack light above the temperature panel"
+  ],
+  "moving_groups": [
+    {
+      "name": "GantryBridge",
+      "pivot": "See scoped quench candidate",
+      "motion": "Deterministic recipe-progress pose; stopped progress holds pose."
+    },
+    {
+      "name": "HoistCrab",
+      "pivot": "See scoped quench candidate",
+      "motion": "Deterministic recipe-progress pose; stopped progress holds pose."
+    },
+    {
+      "name": "HoistBlock",
+      "pivot": "See scoped quench candidate",
+      "motion": "Deterministic recipe-progress pose; stopped progress holds pose."
+    },
+    {
+      "name": "HoistRopes",
+      "pivot": "See scoped quench candidate",
+      "motion": "Deterministic recipe-progress pose; stopped progress holds pose."
+    },
+    {
+      "name": "QuenchBasket",
+      "pivot": "See scoped quench candidate",
+      "motion": "Deterministic recipe-progress pose; stopped progress holds pose."
+    },
+    {
+      "name": "HotLoad",
+      "pivot": "See scoped quench candidate",
+      "motion": "Deterministic recipe-progress pose; stopped progress holds pose."
+    },
+    {
+      "name": "CooledLoad",
+      "pivot": "See scoped quench candidate",
+      "motion": "Deterministic recipe-progress pose; stopped progress holds pose."
+    },
+    {
+      "name": "OilProp0",
+      "pivot": "See scoped quench candidate",
+      "motion": "Deterministic recipe-progress pose; stopped progress holds pose."
+    },
+    {
+      "name": "OilProp1",
+      "pivot": "See scoped quench candidate",
+      "motion": "Deterministic recipe-progress pose; stopped progress holds pose."
+    },
+    {
+      "name": "OilProp2",
+      "pivot": "See scoped quench candidate",
+      "motion": "Deterministic recipe-progress pose; stopped progress holds pose."
+    },
+    {
+      "name": "PolyProp",
+      "pivot": "See scoped quench candidate",
+      "motion": "Deterministic recipe-progress pose; stopped progress holds pose."
+    },
+    {
+      "name": "RackSpray",
+      "pivot": "Stationary side-nozzle water fans",
+      "motion": "Visible only with the basket seated at the rack, active phase 0.65\u20130.76. Off in all stopped/construction states; shader driven by saved progress."
+    }
+  ],
+  "state_cues": {
+    "idle": "Parked or retained saved pose; no wall-clock motion.",
+    "running": "Basket lifts, immerses, dwells, then seats on the rack for a timed spray wash; spray stops before lifting to the outlet. Separate agitator shafts turn. Hot/cold load cue switches while submerged; no thermal/fluid simulation.",
+    "blocked": "Saved progress holds all articulation. Status lights are visual equipment in this candidate, not connected fault signals."
+  },
+  "differs_from_previous": [
+    "Manual spray cooler becomes two contained, independently cooled quench baths with a spray-wash/drip rack.",
+    "TL4 shared concrete, clean metallurgy-blue tank/stack, satin wet hardware, dark gantry and worked contact surfaces.",
+    "Cartesian hoist, independent agitator axes and full-size basket; product docks stay fixed.",
+    "Separate west supply/return service, pit excavation and taller headroom require an explicit upgrade check."
+  ],
+  "capital_components": [
+    "vessel",
+    "motor",
+    "frame",
+    "piping",
+    "moving_parts",
+    "electrical_components"
+  ],
+  "slot_form": "",
+  "contract_delta": {
+    "added": [
+      "coolant_in",
+      "coolant_return"
+    ],
+    "reason": "Preserve the two 0.8m north/south product docks. Add separate west supply [0,1] and return [0,2] water ports at 0.65m; a single inlet cannot also be a closed-loop return. Oil and polymer keep independent wetted circuits and plate packs. Existing site also requires pit excavation and 5.6m headroom validation before upgrade."
+  },
+  "open_questions": [
+    "Before integration: implement coolant service validation, excavation/headroom upgrade gates and closed water return.",
+    "Choose recipe-driven oil/polymer/air routing and cleaning between incompatible quench media.",
+    "Set actual thermal dwell, yields, ventilation and safety/utility accounting; illustrative animation is not a process model."
+  ],
+  "implementation_notes": [
+    "Two separate plate packs and media circuits; runoff collected in a dedicated pot rather than returning polymer into oil.",
+    "Basket lift is clear of the west agitator bridge and rim extraction; no overhead canopy blocks the lift.",
+    "Oil handling path animated. Polymer tank and multi-level rack are process provisions; recipe selection and thermal simulation deferred.",
+    "Widened cross-travel span to 4.16m between 3.98m runway centres, within the original 6m site.",
+    "Pit and containment capacity are visual geometry, not a certified bund design or implemented terrain excavation.",
+    "Owner revision: rack pause includes a contained post-quench wash with separate sump, supported nozzles and progress-driven spray; no overhead pipe crosses the hook/basket path."
+  ]
+}
