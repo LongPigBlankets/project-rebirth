@@ -15,32 +15,29 @@ const TILE:=2.0
 enum {BRICK, CLADDING, STEEL, SHUTTER, LOUVRE, BAND, DARK, ROOF, CONCRETE, INNER, HAZARD}
 const THICK:=0.22
 const OVERHANG:=0.45
+const Enclosures=preload("res://scripts/enclosures.gd")
+## How far a wall poster's board stands out from the wall's outline (clear of the columns'
+## flanges), and its paint.
+const MOUNT:=THICK*0.5+0.45
+const POSTER_PAINT:=Color("ddd5bf")
 
-## Built meshes: walls (with the floor, the frame and the gables) and roof (with the ridge
-## vent); the height the walls are cut down to when cut away (just over the plinth); the
-## eaves, the top of the ridge vent and the highest ground under the hall.
+## Built meshes: walls (with the floor, the frame, the gables and the wall posters' boards)
+## and roof (with the ridge vent and the roof posters' boards); the height the walls are
+## cut down to when cut away (just over the plinth); the eaves, the top of the ridge vent
+## and the highest ground under the hall; the hall's frame (frame()); and where each poster
+## hangs (its face and transform, for its lettering).
 static func build(hall: Dictionary, kit: Dictionary, openings: Array, ground: Callable) -> Dictionary:
-	var r: Rect2i=preload("res://scripts/enclosures.gd").rect(hall)
-	var doors: Array=preload("res://scripts/enclosures.gd").doors(hall)
+	var f:=frame(hall,kit,ground)
+	var r: Rect2i=f.r
+	var doors: Array=Enclosures.doors(hall)
 	var walls:=SurfaceTool.new()
 	walls.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var roof:=SurfaceTool.new()
 	roof.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var x0:=r.position.x*TILE
-	var z0:=r.position.y*TILE
-	var x1:=r.end.x*TILE
-	var z1:=r.end.y*TILE
-	# The ground under the hall: the eaves and the plinth course stand level above its
-	# highest point.
-	var top_ground:=-INF
-	for y in range(r.position.y,r.end.y+1):
-		for x in range(r.position.x,r.end.x+1):
-			top_ground=maxf(top_ground,float(ground.call(Vector3(x*TILE,0,y*TILE))))
-	var eave:=top_ground+float(kit.get("eave_height",5.6))
-	var plinth:=top_ground+float(kit.get("plinth_height",1.2))
-	var door_height:=float(kit.get("door_height",3.4))
-	var bay:=int(kit.get("bay_tiles",3))
-	var pitch:=deg_to_rad(float(kit.get("pitch_degrees",12)))
+	var x0: float=f.x0
+	var z0: float=f.z0
+	var x1: float=f.x1
+	var z1: float=f.z1
 	_floor(walls,r,ground)
 	# Doors and openings by edge.
 	var holes:={}
@@ -52,18 +49,118 @@ static func build(hall: Dictionary, kit: Dictionary, openings: Array, ground: Ca
 		{"start":Vector3(x1,0,z1),"along":Vector3.LEFT,"out":Vector3.BACK,"tiles":r.size.x,"first":Vector2i(r.end.x-1,r.end.y-1),"step":Vector2i.LEFT,"dir":Vector2i.DOWN},
 		{"start":Vector3(x0,0,z1),"along":Vector3.FORWARD,"out":Vector3.LEFT,"tiles":r.size.y,"first":Vector2i(r.position.x,r.end.y-1),"step":Vector2i.UP,"dir":Vector2i.LEFT},
 	]
-	for side in sides: _wall(walls,side,holes,ground,plinth,eave,door_height,bay)
-	# Ridge along the longer side.
+	for side in sides: _wall(walls,side,holes,ground,f.plinth,f.eave,f.door_height,f.bay)
+	_gables(walls,x0,z0,x1,z1,f.along_x,f.eave,f.ridge)
+	_roof(roof,x0,z0,x1,z1,f.along_x,f.eave,f.pitch,f.ridge)
+	_monitor(roof,x0,z0,x1,z1,f.along_x,f.length,f.span,f.ridge,f.pitch,f.bay)
+	_gutters(walls,x0,z0,x1,z1,f.along_x,f.eave,f.pitch,ground)
+	var posters:=[]
+	for poster in hall.get("posters",[]):
+		var xform:=poster_transform(f,poster)
+		_poster(walls if poster.face=="wall" else roof,xform,poster.face=="wall")
+		posters.append({"face":str(poster.face),"xform":xform})
+	return {"walls":walls.commit(),"roof":roof.commit(),"cut":float(f.plinth)+0.05,"eave":f.eave,"ridge":float(f.ridge)+0.9,"top_ground":f.top_ground,"frame":f,"posters":posters}
+
+## The measures a hall is built to: its rectangle and corners (metres), the highest ground
+## under it, over which the eaves and the plinth course stand level, its door height and
+## bay, and its roof: the ridge along the longer side (x or z) at `centre` across it, from
+## a0 to a1 along it, its pitch, half span and slope length to the wall line.
+static func frame(hall: Dictionary, kit: Dictionary, ground: Callable) -> Dictionary:
+	var r: Rect2i=Enclosures.rect(hall)
+	var x0:=r.position.x*TILE
+	var z0:=r.position.y*TILE
+	var x1:=r.end.x*TILE
+	var z1:=r.end.y*TILE
+	var top_ground:=-INF
+	for y in range(r.position.y,r.end.y+1):
+		for x in range(r.position.x,r.end.x+1):
+			top_ground=maxf(top_ground,float(ground.call(Vector3(x*TILE,0,y*TILE))))
+	var eave:=top_ground+float(kit.get("eave_height",5.6))
+	var pitch:=deg_to_rad(float(kit.get("pitch_degrees",12)))
 	var along_x:=r.size.x>=r.size.y
-	var length:=(x1-x0) if along_x else (z1-z0)
 	var span:=(z1-z0) if along_x else (x1-x0)
-	var rise:=span*0.5*tan(pitch)
-	var ridge:=eave+rise
-	_gables(walls,x0,z0,x1,z1,along_x,eave,ridge)
-	_roof(roof,x0,z0,x1,z1,along_x,eave,pitch,ridge)
-	_monitor(roof,x0,z0,x1,z1,along_x,length,span,ridge,pitch,bay)
-	_gutters(walls,x0,z0,x1,z1,along_x,eave,pitch,ground)
-	return {"walls":walls.commit(),"roof":roof.commit(),"cut":plinth+0.05,"eave":eave,"ridge":ridge+0.9,"top_ground":top_ground}
+	return {"r":r,"x0":x0,"z0":z0,"x1":x1,"z1":z1,"top_ground":top_ground,"eave":eave,
+		"plinth":top_ground+float(kit.get("plinth_height",1.2)),"door_height":float(kit.get("door_height",3.4)),"bay":int(kit.get("bay_tiles",3)),
+		"pitch":pitch,"along_x":along_x,"length":(x1-x0) if along_x else (z1-z0),"span":span,"half":span*0.5,
+		"ridge":eave+span*0.5*tan(pitch),"slope":span*0.5/cos(pitch),"centre":(z0+z1)*0.5 if along_x else (x0+x1)*0.5,
+		"a0":x0 if along_x else z0,"a1":x1 if along_x else z1,"tiles_along":r.size.x if along_x else r.size.y}
+
+## Where a poster hangs (enclosures.gd): its centre, and its basis with x along it (as read
+## from outside), y up it and z out of it. A wall poster stands off the cladding on
+## brackets, clear of the columns; a roof poster lies on its slope, low toward the eaves.
+static func poster_transform(f: Dictionary, poster: Dictionary) -> Transform3D:
+	var side:=Vector2i(int(poster.side[0]),int(poster.side[1]))
+	var at:=int(poster.at)
+	var r: Rect2i=f.r
+	var size:=Enclosures.POSTER_SIZE
+	if poster.face=="wall":
+		var out:=Vector3(side.x,0,side.y)
+		var y:=float(f.top_ground)+Enclosures.POSTER_BOTTOM+size*0.5
+		var centre: Vector3=Vector3((r.position.x+at)*TILE+size*0.5,y,f.z0 if side.y<0 else f.z1) if side.y!=0 else Vector3(f.x0 if side.x<0 else f.x1,y,(r.position.y+at)*TILE+size*0.5)
+		return Transform3D(Basis(Vector3.UP.cross(out),Vector3.UP,out),centre+out*MOUNT)
+	var s:=float(side.y if f.along_x else side.x)
+	var pitch: float=f.pitch
+	var a:=((r.position.x if f.along_x else r.position.y)+at)*TILE+size*0.5
+	var d:=float(f.slope)-Enclosures.POSTER_EAVE_GAP-size*0.5
+	var centre:=_ridge_point(f.along_x,a,s*d*cos(pitch),float(f.ridge)+0.06-d*sin(pitch)+0.07,f.centre)
+	var normal:=_ridge_point(f.along_x,0.0,s*sin(pitch),cos(pitch),0.0).normalized()
+	var up:=_ridge_point(f.along_x,0.0,-s*cos(pitch),sin(pitch),0.0).normalized()
+	return Transform3D(Basis(up.cross(normal),up,normal),centre)
+
+## The poster slot that a ray (from the camera) meets first on a hall, on the outer face of
+## a wall below the eaves or on a slope of its roof: {face, side, at, distance}, the slot's
+## two tiles centred near the point it meets; {} if it misses the hall.
+static func poster_hit(f: Dictionary, origin: Vector3, ray: Vector3) -> Dictionary:
+	var best:={}
+	var r: Rect2i=f.r
+	for side in [Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT]:
+		var out:=Vector3(side.x,0,side.y)
+		var facing:=ray.dot(out)
+		if facing>-1e-4: continue
+		var face: Vector3=(Vector3(0,0,f.z0 if side.y<0 else f.z1) if side.y!=0 else Vector3(f.x0 if side.x<0 else f.x1,0,0))+out*THICK*0.5
+		var t:=(face-origin).dot(out)/facing
+		var p:=origin+ray*t
+		var u: float=(p.x-float(f.x0)) if side.y!=0 else (p.z-float(f.z0))
+		var count:=r.size.x if side.y!=0 else r.size.y
+		if t<=0.0 or u<0.0 or u>count*TILE or p.y<float(f.top_ground)-1.0 or p.y>float(f.eave): continue
+		if best.is_empty() or t<float(best.distance): best={"face":"wall","side":[side.x,side.y],"at":clampi(floori(u/TILE-0.5),0,count-2),"distance":t}
+	for s in [-1,1]:
+		var normal:=_ridge_point(f.along_x,0.0,s*sin(f.pitch),cos(f.pitch),0.0).normalized()
+		var facing:=ray.dot(normal)
+		if facing>-1e-4: continue
+		var t:=(_ridge_point(f.along_x,0.0,0.0,float(f.ridge)+0.06,f.centre)-origin).dot(normal)/facing
+		var p:=origin+ray*t
+		var a: float=p.x if f.along_x else p.z
+		var b: float=(p.z if f.along_x else p.x)-float(f.centre)
+		if t<=0.0 or b*s<0.0 or absf(b)>float(f.half)+OVERHANG or a<float(f.a0) or a>float(f.a1): continue
+		if best.is_empty() or t<float(best.distance):
+			var side: Vector2i=Vector2i(0,s) if f.along_x else Vector2i(s,0)
+			best={"face":"roof","side":[side.x,side.y],"at":clampi(floori((a-float(f.a0))/TILE-0.5),0,int(f.tiles_along)-2),"distance":t}
+	return best
+
+## A poster's board, 4 m square: a pale painted panel in a frame painted like the hall's
+## steel, and on a wall the four brackets that hold it off the cladding.
+static func _poster(st: SurfaceTool, xform: Transform3D, on_wall: bool) -> void:
+	var h:=Enclosures.POSTER_SIZE*0.5
+	_oriented_box(st,xform,Vector3(-h,-h,-0.03),Vector3(h,h,0.03),_colour(BAND,POSTER_PAINT))
+	var steel:=_colour(STEEL)
+	var w:=0.1
+	_oriented_box(st,xform,Vector3(-h,h-w,0.03),Vector3(h,h,0.06),steel)
+	_oriented_box(st,xform,Vector3(-h,-h,0.03),Vector3(h,-h+w,0.06),steel)
+	_oriented_box(st,xform,Vector3(-h,-h+w,0.03),Vector3(-h+w,h-w,0.06),steel)
+	_oriented_box(st,xform,Vector3(h-w,-h+w,0.03),Vector3(h,h-w,0.06),steel)
+	if on_wall:
+		for x in [-h+0.4,h-0.4]:
+			for y in [-h+0.4,h-0.4]: _oriented_box(st,xform,Vector3(x-0.05,y-0.05,-(MOUNT-THICK*0.5)),Vector3(x+0.05,y+0.05,-0.03),steel)
+
+## A box in a transform's frame (lo and hi in its local coordinates).
+static func _oriented_box(st: SurfaceTool, xform: Transform3D, lo: Vector3, hi: Vector3, colour: Color) -> void:
+	var c:=[]
+	for k in range(8): c.append(xform*Vector3(hi.x if (k&1)!=0 else lo.x,hi.y if (k&2)!=0 else lo.y,hi.z if (k&4)!=0 else lo.z))
+	var faces:=[[0,2,3,1,Vector3.FORWARD],[4,5,7,6,Vector3.BACK],[0,4,6,2,Vector3.LEFT],[1,3,7,5,Vector3.RIGHT],[2,6,7,3,Vector3.UP],[0,1,5,4,Vector3.DOWN]]
+	for face in faces:
+		var n: Vector3=(xform.basis*face[4]).normalized()
+		_quad(st,c[face[0]],c[face[1]],c[face[2]],c[face[3]],Vector2(0,0),Vector2(1,0),Vector2(1,1),Vector2(0,1),n,colour)
 
 static func _edge_id(tile: Vector2i, direction: Vector2i) -> Vector4i:
 	return Vector4i(tile.x,tile.y,direction.x,direction.y)

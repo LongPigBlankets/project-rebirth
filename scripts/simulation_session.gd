@@ -122,6 +122,14 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			else: message="A hall needs a rectangle of tiles."
 		"remove_enclosure":
 			ok=_world.remove_enclosure(int(a.get("id",-1)))
+		"place_poster":
+			var side:=DataSchema.array(a.get("side"))
+			if side.size()==2:
+				message=_world.place_poster(int(a.get("hall",-1)),{"face":str(a.get("face","")),"side":[int(side[0]),int(side[1])],"at":int(a.get("at",-1))})
+				ok=message.is_empty()
+			else: message="A poster needs a wall or a slope to face."
+		"remove_poster":
+			ok=_world.remove_poster(int(a.get("hall",-1)),int(a.get("index",-1)))
 		"recipe":
 			if b!=null: ok=_world.set_recipe(b,str(a.get("recipe","")))
 		"edit_settler":

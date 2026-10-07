@@ -6,6 +6,8 @@ extends SceneTree
 ## The view menu (view_menu.gd): the eye in the bottom left corner opens Show roofs and
 ## Show trees, both ticked; unticking them cuts every hall away (as H does, which the box
 ## follows) and hides every tree with its shade and picking; a click elsewhere closes it.
+## Posters: the Structures section's Poster, pointed at the hall's south wall, hung with a
+## click, listed in the hall's inspector and removed from there.
 const Enclosures=preload("res://scripts/enclosures.gd")
 var checks:=0
 var failures:=0
@@ -90,6 +92,7 @@ func run() -> void:
 	await settle()
 	expect(not app.view.enclosure_view.is_open(id) and app.view.enclosure_view.halls[id].roof.visible,"Deselected, its roof is back")
 	await view_menu_checks(app,id)
+	await poster_checks(app,id)
 	# Clicking its roof picks the hall.
 	app._pick(screen_of(app,Vector2i(r.position.x+r.size.x/2,r.position.y+r.size.y/2)))
 	expect(app.selected_kind=="enclosure" and app.selected_id==id,"Clicking the roof selects the hall (%s %d)"%[app.selected_kind,app.selected_id])
@@ -159,6 +162,38 @@ func view_menu_checks(app,id:int) -> void:
 	expect(shown==trees and pickable==standing and app.view.canopy.crowns.size()==shade,"Ticking it brings them back (%d shown, %d pickable of %d standing, %d of %d crowns)"%[shown,pickable,standing,app.view.canopy.crowns.size(),shade])
 	menu.close_unless_on(screen.get_center())
 	expect(not menu.visible and not eye.button_pressed,"A click elsewhere closes the menu")
+
+func poster_checks(app,id:int) -> void:
+	var world=app.simulation._world
+	var Builder=preload("res://scripts/enclosure_builder.gd")
+	app._set_build_panel(true)
+	app.build_panel.get_node("BuildCatalogue").poster_button.pressed.emit()
+	expect(app.poster_tool,"The Poster button starts hanging a poster")
+	await settle()
+	expect(not app.view.enclosure_view.is_open(id),"The halls stay closed while a poster is aimed")
+	var spot:Transform3D=Builder.poster_transform(app.view.enclosure_view.halls[id].frame,{"face":"wall","side":[0,1],"at":0})
+	var on_wall:=app.camera.unproject_position(spot.origin-spot.basis.z*(Builder.MOUNT-Builder.THICK*0.5)) as Vector2
+	app._update_poster_preview(on_wall)
+	expect(app.view.preview.visible and "south wall" in app.build_hint.text and "click to hang it" in app.build_hint.text,"Pointing at the south wall shows where it would hang: "+app.build_hint.text)
+	var press:=InputEventMouseButton.new()
+	press.button_index=MOUSE_BUTTON_LEFT
+	press.pressed=true
+	press.position=on_wall
+	app._unhandled_input(press)
+	var hall:Dictionary=Enclosures.get_hall(world,id)
+	expect(hall.posters.size()==1 and hall.posters[0].face=="wall" and str(hall.posters[0].side)==str([0,1]) and hall.posters[0].at==0,"Clicking hangs it there (%s)"%str(hall.posters))
+	expect(not app.poster_tool and app.selected_kind=="enclosure" and app.selected_id==id,"Then the hall is selected")
+	await settle()
+	var remove:Button=null
+	for button in app.inspector.find_children("*","Button",true,false):
+		if button.text=="Remove poster": remove=button
+	expect(remove!=null,"Its inspector lists the poster")
+	if remove!=null:
+		remove.pressed.emit()
+		expect(Enclosures.get_hall(world,id).posters.is_empty(),"And removes it")
+	app.selected_kind=""
+	app.selected_id=-1
+	await settle()
 
 func finish(app) -> void:
 	print("ENCLOSURE_UI_TEST: %d checks, %d failures"%[checks,failures])

@@ -52,6 +52,7 @@ func get_building(id:int): return _buildings.get(id)
 func get_settler(id:int): return _people.get(id)
 func day_index() -> int: return _query.day_index()
 func enclosure_error(kind:String,rect:Rect2i) -> String: return _query.enclosure_error(kind,rect)
+func poster_error(hall_id:int,poster:Dictionary) -> String: return _query.poster_error(hall_id,poster)
 ## The game's seed, which picks its days of rain (weather.gd).
 func weather_seed() -> int: return _query.cache_seed
 func hour_of_day() -> float: return _query.hour_of_day()

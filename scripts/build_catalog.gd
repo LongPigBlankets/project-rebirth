@@ -5,8 +5,9 @@ extends VBoxContainer
 const Catalog=preload("res://scripts/data/catalog.gd")
 var sections: Dictionary={}
 var place_buttons: Dictionary={}
-## Hall kit -> its button.
+## Hall kit -> its button, and the poster's button (a section with "posters": true).
 var enclosure_buttons: Dictionary={}
+var poster_button: Button
 var active_section: String=""
 var building_scroll: ScrollContainer
 var category_scroll: ScrollContainer
@@ -102,7 +103,8 @@ func populate(ui) -> void:
 		var kits: Array=[]
 		for kind in section.get("enclosures",[]):
 			if not preload("res://scripts/enclosures.gd").kit(str(kind)).is_empty(): kits.append(str(kind))
-		sections[id]={"header":header,"content":content,"title":section.name,"count":groups[id].size()+kits.size()}
+		var posters: bool=section.get("posters",false)==true
+		sections[id]={"header":header,"content":content,"title":section.name,"count":groups[id].size()+kits.size()+(1 if posters else 0)}
 		header.pressed.connect(toggle_section.bind(id))
 		for kind in kits:
 			var kit: Dictionary=preload("res://scripts/enclosures.gd").kit(kind)
@@ -112,7 +114,13 @@ func populate(ui) -> void:
 			raise.pressed.connect(ui._begin_enclosure.bind(kind))
 			content.add_child(raise)
 			enclosure_buttons[kind]=raise
-		if groups[id].is_empty() and kits.is_empty():
+		if posters:
+			poster_button=compact_button("Poster")
+			poster_button.name="Poster"
+			poster_button.tooltip_text="Poster\nA 2 × 2-tile board for a hall's roof or one of its walls, showing what the hall makes (Iron, Steel…).\nFree · point at a hall and click to hang it · right-click cancels"
+			poster_button.pressed.connect(ui._begin_poster)
+			content.add_child(poster_button)
+		if groups[id].is_empty() and kits.is_empty() and not posters:
 			var empty: Label=ui._label(content,"No transport buildings yet.",14,ui.MUTED)
 			empty.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		for kind in groups[id]:

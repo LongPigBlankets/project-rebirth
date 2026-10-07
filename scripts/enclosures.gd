@@ -9,7 +9,11 @@ extends RefCounted
 ## - Where a building's port meets a wall, the wall opens for the duct, pipe, chute or
 ##   conveyor; ports still connect as they always have, tile to tile.
 ## Each hall is a dictionary in WorldState.enclosures: id, kind, name, rect [x, y, w, h]
-## (tiles), doors [[x, y, dx, dy], ...] (the tile inside and the way out), paid.
+## (tiles), doors [[x, y, dx, dy], ...] (the tile inside and the way out), paid, and
+## posters [{face, side, at}, ...]: 2 × 2-tile boards on a wall or the roof that show what
+## the hall makes (products()). A wall poster's side is the wall's way out and `at` the
+## first of its two tiles along that wall; a roof poster's side is the way its slope faces
+## and `at` the first of its two tiles along the ridge.
 const Catalog=preload("res://scripts/data/catalog.gd")
 const Industry=preload("res://scripts/industrial_modules.gd")
 const BuildingHeight=preload("res://scripts/building_height.gd")
@@ -18,6 +22,13 @@ const Elevation=preload("res://scripts/terrain_elevation.gd")
 const NorthSwamp=preload("res://scripts/north_swamp.gd")
 const Frontier=preload("res://scripts/frontier.gd")
 const SIDES:=[Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT]
+## A poster: two tiles wide and as tall (metres), hung clear of the plinth.
+const POSTER_TILES:=2
+const POSTER_SIZE:=4.0
+## Where a wall poster's lower edge hangs above the hall's highest ground, and how far up
+## a roof poster's lower edge sits from the wall line (metres).
+const POSTER_BOTTOM:=1.15
+const POSTER_EAVE_GAP:=0.3
 ## The western annex, which no hall may enter (WorldState keeps it solid).
 const ANNEX:=Rect2i(-50,-25,50,75)
 
@@ -221,6 +232,93 @@ static func building_error(world, kind: String, footprint: Rect2i, b=null) -> St
 		if near<mini(2,b.worker_capacity()): return "Its workers would have to stand beyond a hall's wall."
 	return ""
 
+## A hall's roof in plan: whether its ridge runs along x, its pitch, the tiles along the
+## ridge, its half span and the length of each slope from the ridge to the wall line
+## (metres), the tiles along the ridge that the ridge vent covers (none on a hall shorter
+## than three bays: enclosure_builder.gd) and how far down the slope the vent reaches.
+static func roof_plan(kind: String, r: Rect2i) -> Dictionary:
+	var k:=kit(kind)
+	var along_x:=r.size.x>=r.size.y
+	var pitch:=deg_to_rad(float(k.get("pitch_degrees",12)))
+	var tiles:=r.size.x if along_x else r.size.y
+	var half:=(r.size.y if along_x else r.size.x)*Definitions.TILE_SIZE*0.5
+	var bay:=int(k.get("bay_tiles",3))
+	return {"along_x":along_x,"pitch":pitch,"tiles":tiles,"half":half,"slope":half/cos(pitch),
+		"vent":Vector2i(bay,tiles-bay) if tiles>=bay*3 else Vector2i.ZERO,"vent_reach":(clampf(half*0.24,1.0,2.0)+0.35)/cos(pitch)+0.1}
+
+## What a hall makes: the main product (its current recipe's first output) of each building
+## inside, less what the buildings inside use up themselves, as goods ids.
+static func products(world, hall: Dictionary) -> Array[String]:
+	var made: Array[String]=[]
+	var used:={}
+	for b in world.buildings:
+		if holder(world,b)!=int(hall.id): continue
+		var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
+		for need in recipe.consumes: used[str(need.good)]=true
+		if not recipe.produces.is_empty() and not str(recipe.produces[0].good) in made: made.append(str(recipe.produces[0].good))
+	var result: Array[String]=[]
+	for good in made:
+		if not used.has(good): result.append(good)
+	return result
+
+## A poster's words: the names of what the hall makes, one to a line (three at most).
+static func poster_text(world, hall: Dictionary) -> String:
+	var lines:=PackedStringArray()
+	for good in products(world,hall):
+		if lines.size()<3: lines.append(str(Definitions.GOODS.get(good,{}).get("name",good)).to_upper())
+	return "\n".join(lines)
+
+## Where a poster hangs, in words ("east wall", "roof, south slope").
+static func poster_place(poster: Dictionary) -> String:
+	var side:=Vector2i(int(poster.side[0]),int(poster.side[1]))
+	var direction: String={Vector2i.UP:"north",Vector2i.RIGHT:"east",Vector2i.DOWN:"south",Vector2i.LEFT:"west"}.get(side,"?")
+	return "%s wall"%direction if poster.face=="wall" else "roof, %s slope"%direction
+
+## Why a poster cannot hang here, or "": on a wall, two tiles clear of doors, of the
+## openings ports pass through and of buildings standing against the wall outside; on the
+## roof, on a slope long enough and clear of the ridge vent; never over another poster.
+static func poster_error(world, hall: Dictionary, poster: Dictionary) -> String:
+	var r:=rect(hall)
+	var side:=Vector2i(int(poster.side[0]),int(poster.side[1]))
+	var at:=int(poster.at)
+	if poster.face=="wall":
+		if not side in SIDES: return "Choose one of the hall's walls."
+		var tiles:=side_tiles(r,side)
+		if at<0 or at+POSTER_TILES>tiles.size(): return "A poster needs two tiles of wall."
+		if float(kit(hall.kind).get("eave_height",5.6))<POSTER_BOTTOM+POSTER_SIZE+0.25: return "The walls are too low for a poster."
+		var blocked:={}
+		for d in doors(hall): blocked[edge_key(d[0],d[0]+d[1])]="door"
+		for o in openings(world,r): blocked[edge_key(o.tile,o.tile+o.direction)]="opening"
+		for i in range(at,at+POSTER_TILES):
+			var what: String=blocked.get(edge_key(tiles[i],tiles[i]+side),"")
+			if what=="door": return "Keep the doorway clear."
+			if what=="opening": return "A duct or conveyor passes through the wall here."
+			for b in world.buildings:
+				if building_rect(b).has_point(tiles[i]+side): return "%s stands against the wall here."%b.display_name
+	elif poster.face=="roof":
+		var plan:=roof_plan(hall.kind,r)
+		if not side in ([Vector2i.UP,Vector2i.DOWN] if plan.along_x else [Vector2i.LEFT,Vector2i.RIGHT]): return "Choose one of the roof's slopes."
+		if at<0 or at+POSTER_TILES>int(plan.tiles): return "A poster needs two tiles of roof."
+		var top:=float(plan.slope)-POSTER_EAVE_GAP-POSTER_SIZE
+		if top<0.3: return "The roof is too small for a poster."
+		var vent: Vector2i=plan.vent
+		if vent!=Vector2i.ZERO and at<vent.y and at+POSTER_TILES>vent.x and top<float(plan.vent_reach): return "The ridge vent is in the way."
+	else: return "A poster hangs on a wall or the roof."
+	for other in hall.get("posters",[]):
+		if other.face==poster.face and Vector2i(int(other.side[0]),int(other.side[1]))==side and absi(int(other.at)-at)<POSTER_TILES: return "Another poster hangs there."
+	return ""
+
+## Where a poster could hang on one wall or slope (its first tiles), nearest the middle
+## first.
+static func poster_slots(world, hall: Dictionary, face: String, side: Vector2i) -> Array[int]:
+	var count:=side_tiles(rect(hall),side).size() if face=="wall" else int(roof_plan(hall.kind,rect(hall)).tiles)
+	var result: Array[int]=[]
+	for at in range(count-POSTER_TILES+1):
+		if poster_error(world,hall,{"face":face,"side":[side.x,side.y],"at":at}).is_empty(): result.append(at)
+	var middle:=(count-POSTER_TILES)*0.5
+	result.sort_custom(func(a: int,b: int) -> bool: return absf(a-middle)<absf(b-middle))
+	return result
+
 static func restore(value: Variant) -> Array:
 	var result:=[]
 	for entry in DataSchema.array(value):
@@ -233,5 +331,10 @@ static func restore(value: Variant) -> Array:
 		for d in DataSchema.array(entry.get("doors")):
 			var door:=DataSchema.array(d)
 			if door.size()==4: e.doors.append([int(DataSchema.number(door[0])),int(DataSchema.number(door[1])),int(DataSchema.number(door[2])),int(DataSchema.number(door[3]))])
+		e.posters=[]
+		for p in DataSchema.array(entry.get("posters")):
+			if not p is Dictionary or not str(p.get("face","")) in ["wall","roof"]: continue
+			var side:=DataSchema.array(p.get("side"))
+			if side.size()==2: e.posters.append({"face":str(p.face),"side":[int(DataSchema.number(side[0])),int(DataSchema.number(side[1]))],"at":int(DataSchema.number(p.get("at")))})
 		result.append(e)
 	return result

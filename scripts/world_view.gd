@@ -780,6 +780,19 @@ func show_enclosure_preview(r: Rect2i, doors: Array, openings: Array, valid: boo
 				band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
+## A poster about to be hung: a translucent board where it would go.
+func show_poster_preview(xform: Transform3D, valid: bool) -> void:
+	for child in preview.get_children():
+		preview.remove_child(child)
+		child.queue_free()
+	preview.visible = true
+	preview.position = Vector3.ZERO
+	var size: float = Enclosures.POSTER_SIZE
+	var board := box(preview, Vector3(size, size, 0.12), Vector3.ZERO, Color("a2d2ac") if valid else Color("e88f7d"))
+	board.transform = xform
+	board.transparency = 0.35
+	board.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
 func show_path(s) -> void:
 	if s == null or s.path.is_empty():
 		path_display.mesh = null

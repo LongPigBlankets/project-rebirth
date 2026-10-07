@@ -98,6 +98,32 @@ Clicking a closed hall selects the hall (its inspector lists what it shelters,
 its size, doors, openings and cost). Once it is open, what stands inside can be
 clicked; the plinth still picks the hall.
 
+## Posters
+
+A poster is a 2 × 2-tile board (4 m square) for a hall's roof or one of its
+walls. It names what the hall makes: each building's main product (its current
+recipe's first output), less what the buildings inside use up, up to three to a
+board. The steel mill's posters read STEEL, since its heat, carbon, molten and hot
+cast steel are all used inside.
+
+**Build (B) → Structures → Poster**, then point at a hall: a board shows where
+it would hang, green or red (the bottom bar gives the reason), and a click hangs
+it there. While you're aiming, the halls stay closed. Posters are free; the
+hall's inspector lists them, each with **Remove poster**, and offers **Hang a
+poster**.
+
+- On a wall, the board stands on brackets 0.45 m off the cladding, clear of the
+  columns, from 1.15 to 5.15 m above the hall's highest ground. It needs two
+  tiles of wall clear of doors, of the openings ports pass through, and of
+  buildings standing against the wall outside (the steel mill's chimneys and
+  ventilation).
+- On the roof, it lies on a slope, its lower edge 0.3 m in from the wall line.
+  The slope must be long enough (a hall at least five tiles across the ridge)
+  and the poster clear of the ridge vent.
+- Posters never overlap. Their words follow the hall: they change as buildings
+  come, go or change recipe. Cut away, a wall poster goes with its wall, and a
+  roof poster with the roof.
+
 ## The steel mill
 
 The terminal cheat `steel mill` (F12) builds the documented steelworks
@@ -114,27 +140,36 @@ nearest clear, dry, level ground within 40 tiles. The mill still needs workers.
 - `data/catalog/enclosures.json`: hall kinds (name, description, research, cost
   per wall edge and per tile, eaves, plinth and door heights, bay, pitch, side
   limits, ground variation).
-- `scripts/enclosures.gd`: rules, doors, openings, wall edges, stands, cost.
+- `scripts/enclosures.gd`: rules, doors, openings, wall edges, stands, cost;
+  posters' rules and slots (`poster_error`, `poster_slots`), the roof in plan
+  (`roof_plan`), and what a hall makes (`products`, `poster_text`).
 - `WorldState.enclosures` (saved): `{id, kind, name, rect [x, y, w, h], doors
-  [[x, y, dx, dy], ...], paid}`; `build_enclosure`, `remove_enclosure`,
-  `enclosure_error`; commands `build_enclosure` and `remove_enclosure`; the
+  [[x, y, dx, dy], ...], paid, posters [{face: wall|roof, side [dx, dy], at},
+  ...]}` (a wall poster's side is the wall's way out and `at` its first tile along
+  the wall; a roof poster's side is the way its slope faces and `at` its first
+  tile along the ridge); `build_enclosure`, `remove_enclosure`,
+  `enclosure_error`, `place_poster`, `remove_poster`, `poster_error`; commands
+  `build_enclosure`, `remove_enclosure`, `place_poster` and `remove_poster`; the
   snapshot carries `enclosures` and `enclosure_revision`.
 - Walls in navigation: `terrain_graph.gd` (`_filter_neighbor`) and
   `terrain_navigation.gd` (`set_walls`, `crosses_wall`); every step is checked
   by `WorldState.terrain_edge_allowed`.
 - `scripts/building_height.gd`: building heights, shared by picking and the
   roof's clearance.
-- View: `enclosure_view.gd` (in `world_view.gd`), the drag tool, inspector and
-  roof toggle in `main.gd`, the Structures section in `build_menu.json` and
-  `build_catalog.gd`.
+- View: `enclosure_view.gd` (in `world_view.gd`; posters' lettering is raised
+  `TextMesh` lettering), `enclosure_builder.gd` (the hall's `frame`, posters'
+  boards, `poster_transform` and `poster_hit`, the slot a ray from the camera
+  meets), the drag and poster tools, inspector and roof toggle in `main.gd`, the
+  Structures section in `build_menu.json` and `build_catalog.gd`.
 
 Tests: `enclosure_test.gd` (rules, doors, openings, navigation, stands, cost and
-refund, commands, snapshot, save and load, the cheat, meshes and view),
+refund, commands, snapshot, save and load, the cheat, meshes and view, posters),
 `enclosure_ui_test.gd` (headless, in the game: the menu, dragging a hall, the
-cutaway, H, picking by the roof, taking it down) and `build_menu_render_test.gd`
-(the Structures section). Captures:
+cutaway, H, picking by the roof, hanging and removing a poster, taking the hall
+down) and `build_menu_render_test.gd` (the Structures section). Captures:
 `GRASS_LOOK_STEEL_MILL=1` with the `mill-*` views in `grass_look_capture.gd`;
-`GRASS_LOOK_ROOFS=hidden` cuts the halls away.
+`GRASS_LOOK_POSTERS=1` hangs the mill's posters, and `GRASS_LOOK_ROOFS=hidden`
+cuts the halls away.
 
 ## Not yet
 

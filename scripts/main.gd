@@ -78,6 +78,8 @@ const Enclosures = preload("res://scripts/enclosures.gd")
 ## Drawing a hall (enclosures.gd): its kind, and the corner tile the drag began on.
 var enclosure_kind: String = ""
 var enclosure_anchor: Variant = null
+## Hanging a poster on a hall: the halls stay closed while it is chosen.
+var poster_tool: bool = false
 ## What the world shows (the view menu, the eye at the bottom left): halls keep their
 ## roofs (H toggles it; while roofs are hidden, every hall is cut away), and trees.
 var roofs_shown: bool = true
@@ -326,6 +328,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			MOUSE_BUTTON_LEFT:
 				if event.meta_pressed or event.ctrl_pressed:
 					_context_order(event.position, event.shift_pressed)
+				elif poster_tool:
+					_place_poster(event.position)
 				elif not enclosure_kind.is_empty():
 					var corner: Variant = _ground_point(event.position)
 					if corner != null:
@@ -336,7 +340,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				else:
 					_pick(event.position)
 			MOUSE_BUTTON_RIGHT:
-				if not build_kind.is_empty() or not enclosure_kind.is_empty():
+				if not build_kind.is_empty() or not enclosure_kind.is_empty() or poster_tool:
 					_cancel_build()
 				else:
 					_context_order(event.position, event.shift_pressed)
@@ -346,7 +350,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
 			KEY_ESCAPE:
 				if log_panel.visible: log_panel.hide()
-				elif not build_kind.is_empty() or not enclosure_kind.is_empty(): _cancel_build()
+				elif not build_kind.is_empty() or not enclosure_kind.is_empty() or poster_tool: _cancel_build()
 				else: _set_build_panel(false)
 			KEY_B: _set_build_panel(not build_panel.visible)
 			KEY_R:
@@ -511,6 +515,9 @@ func _selected_settler() :
 	return null
 
 func _update_preview() -> void:
+	if poster_tool:
+		_update_poster_preview(get_viewport().get_mouse_position())
+		return
 	if not enclosure_kind.is_empty():
 		_update_enclosure_preview(get_viewport().get_mouse_position())
 		return
@@ -546,6 +553,7 @@ func _cancel_build() -> void:
 	build_kind = ""
 	enclosure_kind = ""
 	enclosure_anchor = null
+	poster_tool = false
 	last_preview = ""
 	view.preview.visible = false
 	if build_hint != null:
@@ -555,6 +563,7 @@ func _begin_build(kind: String) -> void:
 	view.show_access_markers()
 	enclosure_kind = ""
 	enclosure_anchor = null
+	poster_tool = false
 	build_kind = kind
 	build_rotation = 0
 	last_preview = ""
@@ -578,6 +587,7 @@ func _focus_selected() -> void:
 func _begin_enclosure(kind: String) -> void:
 	view.show_access_markers()
 	build_kind = ""
+	poster_tool = false
 	enclosure_kind = kind
 	enclosure_anchor = null
 	last_preview = ""
@@ -648,6 +658,19 @@ func _show_enclosure(hall: Dictionary) -> void:
 	var cost: String = preload("res://scripts/construction.gd").describe(Enclosures.cost(hall.kind, r))
 	_paragraph(inspector, "Cost: " + cost + (" · refunded in full when taken down" if hall.get("paid", false) else " · raised free, so nothing is refunded"))
 	_paragraph(inspector, "Its roof lifts away while it, or anything inside, is selected. Untick Show roofs in the view menu (the eye, bottom left), or press H, to open every hall.")
+	_label(inspector, "POSTERS", 13, GOLD)
+	var text: String = Enclosures.poster_text(state, hall).replace("\n", " · ")
+	var posters: Array = hall.get("posters", [])
+	if posters.is_empty(): _paragraph(inspector, "None yet. A poster is a 2 × 2-tile board for the roof or a wall that shows what the hall makes.")
+	for i in range(posters.size()):
+		var row := _row(inspector)
+		var place := _label(row, "%s · %s" % [Enclosures.poster_place(posters[i]).capitalize(), text if not text.is_empty() else "nothing made yet"], 13)
+		place.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_button(row, "Remove poster", func() -> void:
+			if _command("remove_poster", {"hall": int(hall.id), "index": i}).ok:
+				view.refresh_buildings()
+				_show_enclosure(Enclosures.get_hall(state, int(hall.id))))
+	_button(inspector, "Hang a poster", _begin_poster)
 	_button(inspector, "Focus on hall · F", _focus_selected)
 	_button(inspector, "Take down", func() -> void:
 		var result: Dictionary = _command("remove_enclosure", {"id": int(hall.id)})
@@ -660,6 +683,59 @@ func _show_enclosure(hall: Dictionary) -> void:
 		selected_id = -1
 		view.selection.visible = false
 		_show_overview())
+
+## Starts hanging a poster: point at a hall's roof or wall, click to hang it there.
+func _begin_poster() -> void:
+	view.show_access_markers()
+	build_kind = ""
+	enclosure_kind = ""
+	enclosure_anchor = null
+	poster_tool = true
+	last_preview = ""
+	message("Point at a hall's roof or one of its walls and click to hang a poster there. It shows what the hall makes.")
+
+## The poster slot under the pointer: the nearest hall face it meets, as {hall, face, side,
+## at, frame}; {} over no hall.
+func _poster_at(screen: Vector2) -> Dictionary:
+	var origin: Vector3 = camera.project_ray_origin(screen)
+	var ray: Vector3 = camera.project_ray_normal(screen)
+	var best: Dictionary = {}
+	for id in view.enclosure_view.halls:
+		var frame: Dictionary = view.enclosure_view.halls[id].frame
+		var hit: Dictionary = preload("res://scripts/enclosure_builder.gd").poster_hit(frame, origin, ray)
+		if not hit.is_empty() and (best.is_empty() or hit.distance < best.distance):
+			best = hit
+			best.hall = int(id)
+			best.frame = frame
+	return best
+
+func _update_poster_preview(screen: Vector2) -> void:
+	var hit: Dictionary = _poster_at(screen)
+	if hit.is_empty():
+		if last_preview != "none":
+			last_preview = "none"
+			view.preview.visible = false
+			build_hint.text = "Poster · point at a hall's roof or wall · right-click cancels"
+		return
+	var poster: Dictionary = {"face": hit.face, "side": hit.side, "at": hit.at}
+	var error: String = state.poster_error(hit.hall, poster)
+	var key: String = "poster:%d:%s:%s" % [hit.hall, str(poster), error]
+	if key == last_preview: return
+	last_preview = key
+	view.show_poster_preview(preload("res://scripts/enclosure_builder.gd").poster_transform(hit.frame, poster), error.is_empty())
+	var text: String = Enclosures.poster_text(state, Enclosures.get_hall(state, hit.hall)).replace("\n", " · ")
+	build_hint.text = "Poster on the %s · shows %s · click to hang it" % [Enclosures.poster_place(poster), text if not text.is_empty() else "nothing yet"] if error.is_empty() else error
+
+func _place_poster(screen: Vector2) -> void:
+	var hit: Dictionary = _poster_at(screen)
+	if hit.is_empty(): return
+	var result: Dictionary = _command("place_poster", {"hall": hit.hall, "face": hit.face, "side": hit.side, "at": hit.at})
+	if not result.ok:
+		message(result.message)
+		return
+	view.refresh_buildings()
+	message("Poster hung on the %s." % Enclosures.poster_place({"face": hit.face, "side": hit.side}))
+	_select("enclosure", hit.hall)
 
 ## Shows or hides every hall's roof (the view menu's Show roofs, or H).
 func _set_roofs(shown: bool) -> void:
@@ -677,7 +753,8 @@ func _set_trees(shown: bool) -> void:
 func _update_halls() -> void:
 	if view == null or view.enclosure_view == null or state == null: return
 	var open: Dictionary = {}
-	if not roofs_shown or not build_kind.is_empty() or not enclosure_kind.is_empty():
+	if poster_tool: pass
+	elif not roofs_shown or not build_kind.is_empty() or not enclosure_kind.is_empty():
 		for hall in state.enclosures: open[int(hall.id)] = true
 	else:
 		var inside: int = -1

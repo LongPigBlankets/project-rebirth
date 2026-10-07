@@ -4,7 +4,8 @@ extends SceneTree
 ## exhaust chimneys left outside. Checks placement rules, doors, the openings ports pass
 ## through, walls in navigation and in each step, work stands cut off by walls, cost and
 ## refund, commands, the snapshot, save and load, the "steel mill" cheat, the hall's
-## meshes (enclosure_builder.gd) and its view (enclosure_view.gd).
+## meshes (enclosure_builder.gd) and its view (enclosure_view.gd), and posters: where they
+## may hang, what they show (STEEL for the mill), and their boards and lettering.
 const Enclosures=preload("res://scripts/enclosures.gd")
 var checks:=0
 var failures:=0
@@ -36,6 +37,7 @@ func run() -> void:
 	cheat_checks()
 	builder_checks()
 	await view_checks()
+	await poster_checks()
 	print("ENCLOSURE_TEST: %d checks, %d failures"%[checks,failures])
 	quit(1 if failures else 0)
 
@@ -213,3 +215,64 @@ func view_checks() -> void:
 	await process_frame
 	check(view.halls.is_empty() and not is_instance_valid(node),"Taken down, it leaves the world")
 	view.queue_free()
+
+func poster_checks() -> void:
+	var w:=steelworks()
+	var id:=w.build_enclosure("steel_hall",HALL,true)
+	var hall:=Enclosures.get_hall(w,id)
+	check(Enclosures.products(w,hall)==["steel"] and Enclosures.poster_text(w,hall)=="STEEL","The steel mill makes steel: the heat, carbon, molten and hot cast steel stay inside (%s)"%str(Enclosures.products(w,hall)))
+	var wall:=func(side: Vector2i,at: int) -> Dictionary: return {"face":"wall","side":[side.x,side.y],"at":at}
+	var roof:=func(side: Vector2i,at: int) -> Dictionary: return {"face":"roof","side":[side.x,side.y],"at":at}
+	# The east wall: its door at tile 9 along it, the air duct at 6, the chimneys outside 2 to 4.
+	check("doorway" in w.poster_error(id,wall.call(Vector2i.RIGHT,8)),"Not over a door")
+	check("duct" in w.poster_error(id,wall.call(Vector2i.RIGHT,6)),"Not over a duct passing through")
+	check("stands against" in w.poster_error(id,wall.call(Vector2i.RIGHT,4)),"Not behind the ventilation")
+	check("stands against" in w.poster_error(id,wall.call(Vector2i.RIGHT,2)),"Not behind the exhaust chimneys")
+	check(w.poster_error(id,wall.call(Vector2i.RIGHT,0)).is_empty() and w.poster_error(id,wall.call(Vector2i.DOWN,1)).is_empty(),"Clear wall takes a poster")
+	check("two tiles" in w.poster_error(id,wall.call(Vector2i.DOWN,8)),"Two tiles of wall are needed")
+	# The roof's ridge runs north to south: its slopes face east and west.
+	check(w.poster_error(id,roof.call(Vector2i.RIGHT,6)).is_empty(),"The east slope takes a poster over the ridge vent's bays")
+	check("slopes" in w.poster_error(id,roof.call(Vector2i.UP,6)),"Only on a slope")
+	var slots:=Enclosures.poster_slots(w,hall,"wall",Vector2i.DOWN)
+	var sorted_slots:=slots.duplicate()
+	sorted_slots.sort()
+	check(sorted_slots==[0,1,2,7] and slots[0]==2 and slots[1]==1,"The south wall's slots, nearest the middle first (%s)"%str(slots))
+	var session:=SimulationSession.new(w)
+	check(session.submit("place_poster",{"hall":id,"face":"roof","side":[1,0],"at":6}).ok,"Hung on the roof")
+	var refused:=session.submit("place_poster",{"hall":id,"face":"roof","side":[1,0],"at":7})
+	check(not refused.ok and "Another poster" in refused.message,"Not over another: "+refused.message)
+	check(session.submit("place_poster",{"hall":id,"face":"wall","side":[0,1],"at":1}).ok,"And on the south wall")
+	check(hall.posters.size()==2,"The hall carries both")
+	var small:=WorldState.new()
+	small.research.cheat_unlock_all=true
+	var little:=small.build_enclosure("steel_hall",Rect2i(36,26,5,3),true)
+	check(little>=0 and "too small" in small.poster_error(little,roof.call(Vector2i.UP,0)),"A narrow hall's roof is too small for one")
+	# Saved and loaded.
+	var file:="user://enclosure_poster_save.json"
+	w.save_to(file)
+	var loaded:=WorldState.load_from(file)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(file))
+	check(loaded!=null and str(loaded.enclosures[0].posters)==str(hall.posters),"Posters load with their hall")
+	# Boards in the meshes, and the slot a ray meets.
+	var Builder=load("res://scripts/enclosure_builder.gd")
+	var built:Dictionary=Builder.build(hall,Enclosures.kit("steel_hall"),Enclosures.openings(w,HALL),func(point: Vector3) -> float: return w.walking_surface_height(point))
+	check(built.posters.size()==2 and (built.walls as ArrayMesh).get_aabb().end.z>=HALL.end.y*2.0+Builder.MOUNT,"The south wall's board stands off the wall (%s)"%(built.walls as ArrayMesh).get_aabb())
+	for poster in hall.posters:
+		var spot:Transform3D=Builder.poster_transform(built.frame,poster)
+		var hit:Dictionary=Builder.poster_hit(built.frame,spot.origin+spot.basis.z*30.0,-spot.basis.z)
+		check(hit.get("face")==poster.face and str(hit.get("side"))==str(poster.side) and hit.get("at")==poster.at,"A ray at the %s finds its slot (%s)"%[Enclosures.poster_place(poster),str(hit)])
+	# Lettering: on the roof with the roof, on the wall put away while the hall is open.
+	var view=load("res://scripts/enclosure_view.gd").new()
+	root.add_child(view)
+	session.publish()
+	view.refresh(session.snapshot)
+	var letters: Array=view.halls[id].node.find_children("Lettering","MeshInstance3D",true,false)
+	check(letters.size()==2 and letters.all(func(node): return (node.mesh as TextMesh).text=="STEEL"),"Both posters read STEEL (%d)"%letters.size())
+	check(view.halls[id].roof.find_children("Lettering","MeshInstance3D",true,false).size()==1 and view.halls[id].signs.get_child_count()==1,"One with the roof, one on the wall")
+	var lettering:TextMesh=letters[0].mesh
+	var size:=lettering.get_aabb().size
+	check(size.x<=3.31 and size.y<=2.91 and size.x>2.0,"The word fills the board inside its frame (%.2f × %.2f m)"%[size.x,size.y])
+	view.set_open({id:true})
+	check(not view.halls[id].signs.visible,"Cut away, the wall's lettering goes with the wall")
+	view.queue_free()
+	await process_frame

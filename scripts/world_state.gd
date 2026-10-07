@@ -441,7 +441,7 @@ func build_enclosure(kind: String, rect: Rect2i, scenario: bool=false) -> int:
 		return -1
 	if not scenario and not Construction.pay_for(self,Enclosures.cost(kind,rect)): return -1
 	var hall:={"id":next_id,"kind":kind,"name":str(Enclosures.kit(kind).get("name","Hall")),
-		"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"doors":Enclosures.choose_doors(self,rect),"paid":not scenario}
+		"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"doors":Enclosures.choose_doors(self,rect),"paid":not scenario,"posters":[]}
 	next_id+=1
 	enclosures.append(hall)
 	enclosure_revision+=1
@@ -463,6 +463,32 @@ func remove_enclosure(id: int) -> bool:
 		DebugLog.write("INFO","enclosure_removed",{"id":id},elapsed)
 		return true
 	return false
+
+## Why a poster cannot hang on this hall there, or "" (enclosures.gd).
+func poster_error(hall_id: int, poster: Dictionary) -> String:
+	var hall:=Enclosures.get_hall(self,hall_id)
+	if hall.is_empty(): return "That hall is gone."
+	return Enclosures.poster_error(self,hall,poster)
+
+## Hangs a poster on a hall: free, and up at once. Returns why it cannot, or "".
+func place_poster(hall_id: int, poster: Dictionary) -> String:
+	var error:=poster_error(hall_id,poster)
+	if not error.is_empty(): return error
+	var hall:=Enclosures.get_hall(self,hall_id)
+	var entry:={"face":str(poster.face),"side":[int(poster.side[0]),int(poster.side[1])],"at":int(poster.at)}
+	if not hall.has("posters"): hall.posters=[]
+	hall.posters.append(entry)
+	enclosure_revision+=1
+	DebugLog.write("INFO","poster_placed",{"hall":hall_id,"poster":entry},elapsed)
+	return ""
+
+func remove_poster(hall_id: int, index: int) -> bool:
+	var hall:=Enclosures.get_hall(self,hall_id)
+	if hall.is_empty() or index<0 or index>=hall.get("posters",[]).size(): return false
+	hall.posters.remove_at(index)
+	enclosure_revision+=1
+	DebugLog.write("INFO","poster_removed",{"hall":hall_id,"index":index},elapsed)
+	return true
 
 func relocate_building(b: BuildingData, tile: Vector2i, rotation: int) -> String:
 	var error := placement_error(b.kind, tile, rotation, b.id)

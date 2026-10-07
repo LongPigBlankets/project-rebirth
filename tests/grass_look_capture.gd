@@ -24,6 +24,7 @@ extends SceneTree
 ##   GRASS_LOOK_PLACE    "kind@x,y[,turns];..." finished buildings placed first (tiles)
 ##   GRASS_LOOK_STEEL_MILL "1" builds the steel mill cheat's roofed mill (cheats.gd); the
 ##                       "mill-*" views aim at its hall
+##   GRASS_LOOK_POSTERS  "1" hangs posters on the steel mill: its east roof slope and south wall
 ##   GRASS_LOOK_ROOFS    "hidden" cuts every hall away (the view menu's Show roofs, or H)
 ##   GRASS_LOOK_TREES_SHOWN "0" hides every tree (the view menu's Show trees)
 ##   GRASS_LOOK_UI       "1" keeps the game's interface on screen, with the view menu open
@@ -149,6 +150,8 @@ const VIEWS:={
 	"mill-low":{"mill":Vector3(6,0,2),"distance":34.0,"yaw":1.25,"tilt":0.1,"look":4.0},
 	"mill-door":{"mill":Vector3(9,0,4),"distance":11.0,"yaw":1.2,"tilt":0.2,"look":1.8},
 	"mill-north":{"mill":Vector3(0,0,-6),"distance":44.0,"yaw":3.75,"tilt":0.42},
+	# The south wall's poster from the south, closer.
+	"mill-south":{"mill":Vector3(2,0,15),"distance":24.0,"yaw":0.45,"tilt":0.22,"look":3.0},
 	# The mid view drawn clear of the interface's left panel (GRASS_LOOK_UI).
 	"mill-ui":{"mill":Vector3(-7,0,7),"distance":60.0,"yaw":0.75,"tilt":0.5},
 }
@@ -311,8 +314,13 @@ func run() -> void:
 		world.apply_research()
 		print("GRASS_LOOK_STEEL_MILL ",load("res://scripts/cheats.gd").execute(world,"steel mill"))
 		if not world.enclosures.is_empty():
-			var hall:Rect2i=load("res://scripts/enclosures.gd").rect(world.enclosures[-1])
+			var Enclosures:=load("res://scripts/enclosures.gd")
+			var hall:Rect2i=Enclosures.rect(world.enclosures[-1])
 			mill_centre=Vector3(hall.position.x+hall.size.x*0.5,0,hall.position.y+hall.size.y*0.5)*2.0
+			if env("GRASS_LOOK_POSTERS","")=="1":
+				for place in [["roof",Vector2i.RIGHT],["wall",Vector2i.DOWN]]:
+					var slots:Array=Enclosures.poster_slots(world,world.enclosures[-1],place[0],place[1])
+					if not slots.is_empty(): print("GRASS_LOOK_POSTER ",place[0]," at ",slots[0]," ",world.place_poster(int(world.enclosures[-1].id),{"face":place[0],"side":[place[1].x,place[1].y],"at":slots[0]}))
 	app.simulation.publish()
 	app._sync_snapshot()
 	if not env("GRASS_LOOK_PLACE","").is_empty() or env("GRASS_LOOK_STEEL_MILL","")=="1": app.view.refresh_buildings()

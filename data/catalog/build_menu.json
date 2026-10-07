@@ -43,7 +43,8 @@
     "buildings": [],
     "enclosures": [
       "steel_hall"
-    ]
+    ],
+    "posters": true
   },
   {
     "id": "transport",
