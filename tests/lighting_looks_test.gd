@@ -47,7 +47,7 @@ func run() -> void:
 	var panel:=ColorRect.new(); panel.color=Color(0.025,0.035,0.03,0.91); panel.size=Vector2(1920,82); overlay.add_child(panel)
 	var caption:=Label.new(); caption.position=Vector2(28,12); caption.add_theme_font_size_override("font_size",24); panel.add_child(caption)
 	var detail:=Label.new(); detail.position=Vector2(28,45); detail.add_theme_font_size_override("font_size",17); panel.add_child(detail)
-	var details:PackedStringArray=["Existing ACES lighting · existing greens", "AgX colour response only · unchanged sun, sky and greens", "AgX · sun −14% · sky fill +12% · greens 18% less saturated", "AgX · sun −28% · sky fill +22% · greens 32% less saturated", "AgX · overgrown grade by day · moonlit grade by night · stepped dusk cubes"]
+	var details:PackedStringArray=["Existing ACES lighting · existing greens", "AgX colour response only · unchanged sun, sky and greens", "AgX · sun −14% · sky fill +12% · greens 18% less saturated", "AgX · sun −28% · sky fill +22% · greens 32% less saturated", "AgX · overgrown grade by day · moonlit grade by night · stepped dusk cubes", "AgX · inclined sun path · sky shader, depth haze, bounce light · moonlit night"]
 	for index in range(Looks.IDS.size()):
 		var id:String=Looks.IDS[index]
 		select_look(id)
@@ -84,11 +84,19 @@ func run() -> void:
 	expect(app.shadow_settings.lighting_look=="balanced","Apply switches look")
 	var loaded:=Preferences.new(); loaded.path=app.shadow_settings.path; loaded.load_preferences()
 	expect(loaded.lighting_look=="balanced","Look saved in graphics config only")
-	# Legacy preferences must retain the original appearance, not silently opt in.
+	# Pristine is the default: preferences without a look get it, and preferences saved
+	# before it became the default switch to it once; a look chosen since stays.
 	var legacy:=ConfigFile.new(); legacy.set_value("shadows","two_cascades",true)
 	legacy.save(output+"/legacy.cfg")
 	var old:=Preferences.new(); old.path=output+"/legacy.cfg"; old.load_preferences()
-	expect(old.lighting_look=="baseline" and old.values.two_cascades,"Legacy graphics settings keep baseline")
+	expect(old.lighting_look=="pristine" and old.values.two_cascades,"Graphics settings without a look get the default look")
+	var earlier:=ConfigFile.new(); earlier.set_value("lighting","look","overgrown")
+	earlier.save(output+"/earlier.cfg")
+	var before:=Preferences.new(); before.path=output+"/earlier.cfg"; before.load_preferences()
+	expect(before.lighting_look=="pristine","A look saved before the new default switches to it once")
+	before.commit({},"overgrown")
+	var chosen:=Preferences.new(); chosen.path=output+"/earlier.cfg"; chosen.load_preferences()
+	expect(chosen.lighting_look=="overgrown","A look chosen since the new default stays")
 	select_look("baseline")
 	for hour in [0.0,6.0,9.0,12.0,18.0,23.0]:
 		app.view.lighting.last_hour=-1
@@ -99,7 +107,7 @@ func run() -> void:
 			expect((app.view.sunlight.light_energy>0)==(hour>5 and hour<19),"Sun schedule is the same under every look")
 		app.view.lighting.set_look("baseline")
 		expect(sample()==baseline,"Baseline restores at every time of day")
-	expect(Looks.validated("unknown")=="baseline","Unknown preferences fall back safely")
+	expect(Looks.validated("unknown")==Looks.DEFAULT,"Unknown preferences fall back to the default look")
 	# The day-and-night look: overgrown cube by day, moonlight cube by night, stepped cubes across dusk, boosted fires at night.
 	app.view.lighting.set_look("overgrown")
 	var env:Environment=app.view.environment_settings

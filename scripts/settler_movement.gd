@@ -116,6 +116,7 @@ static func advance(world, delta: float) -> void:
 			var direction: Vector3 = (goal-s.position).normalized()
 			var next: Vector3 = s.position+direction*budget
 			var neighbours:=nearby(world,s.position,detection_radius(s.walking_speed(),world.movement_index.max_speed))
+			var shuffled:=false
 			if not clear_move(world,s,next,neighbours):
 				if s.avoidance_retry<=0:
 					s.avoidance_retry=20.0
@@ -145,6 +146,7 @@ static func advance(world, delta: float) -> void:
 					if clear_move(world,s,trial,neighbours):
 						next = trial
 						moved = true
+						shuffled = true
 						break
 				if not moved: continue
 			# Guard cell boundaries on diagonal side steps too.
@@ -155,6 +157,8 @@ static func advance(world, delta: float) -> void:
 			var previous:Vector3=s.position
 			s.position = next
 			world.movement_index.moved(s,previous)
+			# Side-steps around others in a crowd do not wear the ground.
+			if not shuffled: world.tread(s,previous,next)
 			if s.driving: world.Carts.record_travel(world,s,travelled)
 			if s.position.distance_to(goal)<0.00001: s.path.remove_at(0)
 		remaining -= step

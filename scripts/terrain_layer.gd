@@ -85,7 +85,9 @@ func _process(_delta:float) -> void:
 func update_detail_culling(camera:Camera3D,force:bool=false) -> void:
 	var projection:=camera.get_camera_projection()
 	var viewport_size:=camera.get_viewport().get_visible_rect().size
-	if not force and detail_camera_initialized and last_detail_camera==camera.global_transform and last_detail_projection==projection and last_detail_viewport==viewport_size: return
+	# A still camera skips the update, unless cells near it are still being built (the
+	# grass past the map's edge is built a few cells a frame).
+	if not force and detail_camera_initialized and last_detail_camera==camera.global_transform and last_detail_projection==projection and last_detail_viewport==viewport_size and not _details_building(): return
 	var started:=Time.get_ticks_usec()
 	last_detail_camera=camera.global_transform
 	last_detail_projection=projection
@@ -93,13 +95,15 @@ func update_detail_culling(camera:Camera3D,force:bool=false) -> void:
 	detail_camera_initialized=true
 	for batch in detail_batches: batch.update_visibility(camera)
 	last_cull_usec=Time.get_ticks_usec()-started
+
+func _details_building() -> bool:
+	for batch in detail_batches:
+		if batch.get("building")==true: return true
+	return false
 const BAKED={
 	"ground_mosaic":preload("res://assets/terrain/ground_mosaic.png"),
 	"dirt_color":preload("res://assets/terrain/dirt_color.png"),
 	"dirt_surface":preload("res://assets/terrain/dirt_surface.png"),
-	"meadow_color":preload("res://assets/terrain/meadow_color.png"),
-	"grass_color":preload("res://assets/terrain/grass_color.png"),
-	"grass_surface":preload("res://assets/terrain/grass_surface.png"),
 	"soil_color":preload("res://assets/terrain/soil_color.png"),
 	"soil_surface":preload("res://assets/terrain/soil_surface.png"),
 	"rock_color":preload("res://assets/terrain/rock_color.png"),
@@ -135,6 +139,32 @@ func _baked_texture(id: String) -> ImageTexture:
 	var baked:=ImageTexture.create_from_image(image)
 	material_textures[id]=baked
 	return baked
+
+## The meadow's ground (tools/bake_meadow_ground.gd): each family's colour and surface bakes as
+## layers of two arrays, and where each family grows, from the tufts' own variant rules.
+const MEADOW_FAMILIES:=["meadow","dry","sward","flowers","rank"]
+const MEADOW_FAMILY_RECT:=Rect2(-160.0,-160.0,520.0,520.0)
+func _bind_meadow(material:ShaderMaterial) -> void:
+	for kind in ["color","surface"]:
+		var layers:Array[Image]=[]
+		for family in MEADOW_FAMILIES:
+			var image:Image=load("res://assets/terrain/meadow_%s_%s.png"%[family,kind]).get_image()
+			if image.is_compressed(): image.decompress()
+			if not image.has_mipmaps(): image.generate_mipmaps()
+			layers.append(image)
+		var array:=Texture2DArray.new()
+		array.create_from_images(layers)
+		material_textures["meadow_"+kind+"s"]=array
+		material.set_shader_parameter("meadow_"+kind+"s",array)
+	var bloom_image:=Image.new()
+	var families:=ImageTexture.create_from_image(preload("res://scripts/grass_field.gd").family_image(self,MEADOW_FAMILY_RECT,2.0,bloom_image))
+	material_textures["meadow_families"]=families
+	material.set_shader_parameter("meadow_families",families)
+	# Wild flowers past the tufts (Forward+ only: Compatibility has no sampler to spare).
+	var bloom:=ImageTexture.create_from_image(bloom_image)
+	material_textures["meadow_bloom"]=bloom
+	material.set_shader_parameter("meadow_bloom",bloom)
+	material.set_shader_parameter("families_rect",Vector4(MEADOW_FAMILY_RECT.position.x,MEADOW_FAMILY_RECT.position.y,MEADOW_FAMILY_RECT.size.x,MEADOW_FAMILY_RECT.size.y))
 
 ## Bilinear water fraction from the mask, before the bank shaping below.
 func _raw_wetness(x: float, z: float) -> float:
@@ -199,7 +229,11 @@ func surface_height(x: float, z: float) -> float:
 		var warp:=hill_noise.get_noise_2d(x,z)*11.0
 		var ridge:=ridge_noise.get_noise_2d(x+warp,z-warp)*0.5+0.5
 		var broad:=hill_noise.get_noise_2d(x+130,z-75)*0.5+0.5
-		hills = smoothstep(0.0,45.0,outside)*(3.0+ridge*10.0+broad*8.0)*valley
+		# The hills' foot wanders up to 14 m out from the map's edge and they climb gently
+		# at first, so no straight crease marks the border (the western upland keeps its
+		# own shape).
+		var foot:=0.0 if west else (hill_noise.get_noise_2d(x*1.4+57.0,z*1.4-31.0)*0.5+0.5)*14.0
+		hills = smoothstep(foot,foot+(45.0 if west else 50.0),outside)*(3.0+ridge*10.0+broad*8.0)*valley
 	# Hold the dry lip at walking height, then cut more sharply into the river.
 	# Keep the pond's gradual shore and all navigation/water tiles unchanged.
 	var river:=1.0-smoothstep(75.0,100.0,x)
@@ -512,6 +546,7 @@ static func _bank_profile(d: float) -> float:
 func build(model) -> void:
 	terrain_heights=model.terrain_heights.duplicate()
 	_extend_upland()
+	_build_smooth_levels()
 	_build_channel(model)
 	_collect_visual_water(model)
 	_build_mask()
@@ -525,8 +560,9 @@ func build(model) -> void:
 	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ground_material = ShaderMaterial.new()
 	ground_material.shader = preload("res://shaders/ground.gdshader")
-	for id in ["grass_color","grass_surface","meadow_color","soil_color","soil_surface","rock_color","rock_surface","ground_mosaic","dirt_color","dirt_surface","riverbed_color","riverbed_surface"]:
+	for id in ["soil_color","soil_surface","rock_color","rock_surface","ground_mosaic","dirt_color","dirt_surface","riverbed_color","riverbed_surface"]:
 		ground_material.set_shader_parameter(id,_baked_texture(id))
+	_bind_meadow(ground_material)
 	ground.material_override = ground_material
 	add_child(ground)
 	detail_areas.clear()
@@ -699,6 +735,11 @@ class DetailArea:
 	var nx:int
 	var nz:int
 	var heights:=PackedFloat32Array()
+	## For shading only: how far a smoothed tile relief stands above the tiles' own
+	## (terraced) relief here. Normals are taken from heights plus this, so a slope built
+	## of half-metre tile steps shades as the smooth hill it stands for; the ground itself
+	## (and walking height) keeps the tile steps.
+	var shading:=PackedFloat32Array()
 	var wets:=PackedFloat32Array()
 	var trails:=PackedFloat32Array()
 	var marshes:=PackedFloat32Array()
@@ -709,6 +750,7 @@ class DetailArea:
 		nx=roundi(rect.size.x/STEP)+1
 		nz=roundi(rect.size.y/STEP)+1
 		heights.resize(nx*nz)
+		shading.resize(nx*nz)
 		wets.resize(nx*nz)
 		trails.resize(nx*nz)
 		marshes.resize(nx*nz)
@@ -721,6 +763,7 @@ class DetailArea:
 			for i in range(area.position.x,area.end.x):
 				var x:=rect.position.x+i*STEP
 				heights[j*nx+i]=terrain._square_height(x,z,rect)
+				shading[j*nx+i]=terrain.smooth_tile_offset(x,z)
 				if with_wetness:
 					wets[j*nx+i]=terrain.wetness(x,z)
 					trails[j*nx+i]=terrain.trail_amount(x,z)
@@ -762,8 +805,8 @@ class DetailArea:
 				var right:=mini(gi+1,nx-1)
 				var k:=gj*nx+gi
 				vertices[j*w+i]=Vector3(rect.position.x+gi*STEP,heights[k],rect.position.y+gj*STEP)
-				var slope_x:=(heights[gj*nx+right]-heights[gj*nx+left])/((right-left)*STEP)
-				var slope_z:=(heights[down*nx+gi]-heights[up*nx+gi])/((down-up)*STEP)
+				var slope_x:=(heights[gj*nx+right]+shading[gj*nx+right]-heights[gj*nx+left]-shading[gj*nx+left])/((right-left)*STEP)
+				var slope_z:=(heights[down*nx+gi]+shading[down*nx+gi]-heights[up*nx+gi]-shading[up*nx+gi])/((down-up)*STEP)
 				normals[j*w+i]=Vector3(-slope_x,1.0,-slope_z).normalized()
 				colors[j*w+i]=Color(wets[k],trails[k],marshes[k])
 		var indices:=PackedInt32Array()
@@ -817,6 +860,42 @@ var trail_boxes:Array[Rect2]=[]
 
 ## Brings the ground up to date with the world's heights (a building flattening its
 ## site): resamples the changed patch and rebuilds only the chunks it touches.
+## Tile levels smoothed over about two tiles (a Gaussian), for shading: see
+## DetailArea.shading. Built for every tile that has a height, and its neighbours.
+var smooth_levels:={}
+const SMOOTH_REACH:=2
+const SMOOTH_SIGMA:=1.1
+
+func _smooth_levels_around(tiles:Rect2i) -> void:
+	var zone:=tiles.grow(SMOOTH_REACH)
+	for y in range(zone.position.y,zone.end.y):
+		for x in range(zone.position.x,zone.end.x):
+			var total:=0.0
+			var weight:=0.0
+			for dy in range(-SMOOTH_REACH,SMOOTH_REACH+1):
+				for dx in range(-SMOOTH_REACH,SMOOTH_REACH+1):
+					var w:=exp(-float(dx*dx+dy*dy)/(2.0*SMOOTH_SIGMA*SMOOTH_SIGMA))
+					total+=w*float(terrain_heights.get(Vector2i(x+dx,y+dy),0.0))
+					weight+=w
+			var value:=total/weight
+			if absf(value)>0.0001: smooth_levels[Vector2i(x,y)]=value
+			else: smooth_levels.erase(Vector2i(x,y))
+
+func _build_smooth_levels() -> void:
+	smooth_levels.clear()
+	if terrain_heights.is_empty(): return
+	var bounds:=Rect2i()
+	var first:=true
+	for tile in terrain_heights:
+		bounds=Rect2i(tile,Vector2i.ONE) if first else bounds.expand(tile).expand(tile+Vector2i.ONE)
+		first=false
+	_smooth_levels_around(bounds)
+
+## The smoothed tile relief minus the tiles' own at a point (metres; 0 away from tiles).
+func smooth_tile_offset(x:float,z:float) -> float:
+	if smooth_levels.is_empty() and terrain_heights.is_empty(): return 0.0
+	return Elevation.height_at(smooth_levels,Vector3(x,0,z))-Elevation.height_at(terrain_heights,Vector3(x,0,z))
+
 func update_terrain(model) -> void:
 	var changed:=Rect2i()
 	var found:=false
@@ -835,8 +914,11 @@ func update_terrain(model) -> void:
 			if not Definitions.on_map(tile): continue
 			if model.terrain_heights.has(tile): terrain_heights[tile]=model.terrain_heights[tile]
 			else: terrain_heights.erase(tile)
-	# A tile's height reaches the neighbouring tile centres, so resample two metres around.
-	var world:=Rect2(Vector2(changed.position)*2.0-Vector2(2,2),Vector2(changed.size)*2.0+Vector2(4,4))
+	_smooth_levels_around(changed)
+	# A tile's height reaches the neighbouring tile centres, and its smoothed shading a
+	# few tiles further, so resample around it.
+	var reach:=2.0+SMOOTH_REACH*2.0
+	var world:=Rect2(Vector2(changed.position)*2.0-Vector2(reach,reach),Vector2(changed.size)*2.0+Vector2(reach,reach)*2.0)
 	for area in detail_areas:
 		var cells:Rect2i=area.cells_for(world)
 		if cells.size.x<=0 or cells.size.y<=0: continue
@@ -849,6 +931,28 @@ func update_terrain(model) -> void:
 			old.queue_free()
 	_build_hill_shadows()
 	_build_annex_shadows()
+	# Tufts stand on the ground they were built for: rebuild the cells over a levelled site.
+	var grass=get_node_or_null("MeadowTufts")
+	if grass!=null: grass.refresh_area(world)
+
+## Worn ground (WorldState.foot_traffic, one texel per half-metre square): tufts thin out
+## within half a metre of it (meadow.gdshader) and the ground shows bare earth
+## (ground.gdshader, Forward+). Redrawn when the world publishes new wear, hourly at most.
+var wear_texture:ImageTexture
+func update_wear(traffic:PackedByteArray) -> void:
+	var cells:=WorldState.TRAFFIC_CELLS
+	var data:=traffic
+	if data.size()!=cells.x*cells.y:
+		data=PackedByteArray()
+		data.resize(cells.x*cells.y)
+	var image:=Image.create_from_data(cells.x,cells.y,false,Image.FORMAT_R8,data)
+	# Mipmaps let the ground read wear softly (a metre-wide average at its edges).
+	image.generate_mipmaps()
+	if wear_texture==null:
+		wear_texture=ImageTexture.create_from_image(image)
+		ground_material.set_shader_parameter("ground_wear",wear_texture)
+		get_node("MeadowTufts").material_override.set_shader_parameter("ground_wear",wear_texture)
+	else: wear_texture.update(image)
 
 ## Mesh spacing (metres) of the 2 m cell whose corner is (x, z): half a metre in the two
 ## detailed squares, a metre along both rivers beyond them, two metres elsewhere.
@@ -1113,13 +1217,18 @@ func _level_between(levels: PackedFloat32Array, pw: Vector2) -> float:
 		weight+=w
 	return total/weight if weight>0.0001 else WaterField.FLAT_LEVEL
 
+## How far the 2 m relief casters sit below the ground they stand for. The half-metre
+## ground dips up to about a decimetre below a 2 m facet between its samples; a caster
+## any higher striped the slopes with its own shadow along the contours under a low sun.
+const CASTER_SINK:=0.15
+
 ## The annex's upland and gorge cast shadows through a 2 m caster, as they did when the
 ## coarse ring drew the annex; the half-metre annex mesh stays out of shadow passes.
 func _build_annex_shadows() -> void:
 	var heights:=PackedFloat32Array()
 	heights.resize(51*51)
 	for j in range(51):
-		for i in range(51): heights[j*51+i]=surface_height(ANNEX_SQUARE.position.x+i*2.0,ANNEX_SQUARE.position.y+j*2.0)-0.015
+		for i in range(51): heights[j*51+i]=surface_height(ANNEX_SQUARE.position.x+i*2.0,ANNEX_SQUARE.position.y+j*2.0)-CASTER_SINK
 	var surface:=SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for j in range(50):
@@ -1146,7 +1255,7 @@ func _build_hill_shadows() -> void:
 	for tile in cells:
 		for offset in [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.ONE,Vector2i.ZERO,Vector2i.ONE,Vector2i.DOWN]:
 			var point:=Vector2(tile+offset)*2.0+Vector2.ONE
-			surface.add_vertex(Vector3(point.x,surface_height(point.x,point.y)-0.015,point.y))
+			surface.add_vertex(Vector3(point.x,surface_height(point.x,point.y)-CASTER_SINK,point.y))
 	surface.generate_normals()
 	var caster:=MeshInstance3D.new()
 	caster.name="PlayableHillShadows"
@@ -1180,7 +1289,7 @@ func _details(model) -> void:
 		var wet := wetness(x,z)
 		if wet<0.08 or wet>0.68 or _building_at(model,Vector2i(x/2,z/2)): continue
 		if x<75 and (wet<0.32 or i%4!=0): continue
-		positions.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(size,size*0.48,size*0.8)),Vector3(x,surface_height(x,z)+size*0.22,z)))
+		positions.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(size,size*0.4,size*0.8)),Vector3(x,surface_height(x,z)+size*0.05,z)))
 	# Waterline clusters from their own random stream, so the outcrop layout below
 	# (which continues the shared stream) is unchanged.
 	var shore_rng := RandomNumberGenerator.new()
@@ -1200,30 +1309,59 @@ func _details(model) -> void:
 			if wet<0.38 or wet>0.80 or _building_at(model,Vector2i(floori(px/2),floori(pz/2))): continue
 			# Half-buried: stones sit in the bed rather than on it.
 			positions.append(Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3(size,size*flat,size*long)),Vector3(px,surface_height(px,pz)+size*flat*0.05,pz)))
-	add_detail_batch("BankPebbles",preload("res://scripts/meadow_details.gd").rock_mesh(),null,stone_mat,positions,100)
+	var pebble:=preload("res://scripts/rock_library.gd").levels(preload("res://scripts/rock_library.gd").SLAB,0,preload("res://scripts/rock_library.gd").PEBBLE)
+	add_detail_batch("BankPebbles",pebble[0],pebble[1],stone_mat,positions,100)
 	# Larger fractured outcrops break the smooth hillside silhouette and cast shadows.
 	positions.clear()
 	for i in range(1100):
 		var x:=rng.randf_range(-90,290)
 		var z:=rng.randf_range(-90,290)
-		var radius:=rng.randf_range(0.5,1.8)
-		var basis:=Basis.from_euler(Vector3(rng.randf()*0.4,rng.randf()*TAU,rng.randf()*0.3))
+		# Bedrock breaking through: two to four times the old boulders, half buried.
+		var radius:=rng.randf_range(0.5,1.8)*2.6
+		var lean:=Vector3(rng.randf()-0.5,0.0,rng.randf()-0.5)*0.3
+		var yaw:=rng.randf()*TAU
 		if Definitions.on_map(Vector2i(floori(x/2.0),floori(z/2.0))): continue
 		var height:=surface_height(x,z)
 		if height<7 or wetness(x,z)>0.1: continue
 		if ridge_noise.get_noise_2d(x,z)<0.1: continue
-		positions.append(Transform3D(basis.scaled(Vector3(radius,radius*0.65,radius*1.3)),Vector3(x,height-radius*0.25,z)))
-	var rock_arrays:=stone.surface_get_arrays(0)
-	var dry_colors:=PackedColorArray()
-	dry_colors.resize(rock_arrays[Mesh.ARRAY_VERTEX].size())
-	dry_colors.fill(Color(0,0,0,1)) # Red is shoreline wetness, not a colour tint.
-	rock_arrays[Mesh.ARRAY_COLOR]=dry_colors
-	var outcrop_mesh:=ArrayMesh.new()
-	outcrop_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,rock_arrays)
-	add_detail_batch("HillOutcrops",outcrop_mesh,null,ground_material,positions,600)
+		# Laid along the hillside (its slope across the rock's own width) and sunk along it,
+		# so the rim beds into the ground all round instead of standing clear downhill.
+		var d:=radius*0.8
+		var up:=Vector3(surface_height(x-d,z)-surface_height(x+d,z),2.0*d,surface_height(x,z-d)-surface_height(x,z+d)).normalized()
+		up=(up+lean).normalized()
+		var turn:=Basis(Quaternion(Vector3.UP,up))*Basis(Vector3.UP,yaw)
+		var origin:=Vector3(x,height,z)-up*radius*0.32
+		# Where the ground falls away under the rim (a crest, a knoll), sink it further,
+		# until the rock's widest girth is under the turf all round; where that would bury
+		# all but a sliver of its crown (a sharp crest), no outcrop.
+		var girth:=origin+up*radius*0.08
+		var deeper:=0.0
+		for k in range(8):
+			var a:=k*TAU/8.0
+			var rim:=girth+turn*Vector3(cos(a)*radius,0.0,sin(a)*radius*1.15)
+			deeper=maxf(deeper,rim.y-surface_height(rim.x,rim.z)+radius*0.08)
+		if deeper>radius*0.2: continue
+		origin.y-=deeper
+		positions.append(Transform3D(turn*Basis.from_scale(Vector3(radius,radius*0.55,radius*1.15)),origin))
+	# Weathered blocks and fractured slabs, lichen-crusted: dry hill rock.
+	var outcrop_mat:=ShaderMaterial.new()
+	outcrop_mat.shader=preload("res://shaders/stone.gdshader")
+	outcrop_mat.set_shader_parameter("rock_color",material_textures.rock_color)
+	outcrop_mat.set_shader_parameter("lichen_amount",1.4)
+	outcrop_mat.set_shader_parameter("moss_amount",0.6)
+	outcrop_mat.set_shader_parameter("fade_start",560.0)
+	outcrop_mat.set_shader_parameter("fade_end",600.0)
+	outcrop_mat.set_shader_parameter("basalt_share",0.0)
+	var Rocks:=preload("res://scripts/rock_library.gd")
+	preload("res://scripts/meadow_details.gd").add_stones(self,"HillOutcrops",positions,outcrop_mat,Rocks.LARGE,600,[Rocks.BLOCK,Rocks.FRACTURED],true)
 	river_details=preload("res://scripts/river_details.gd").new()
 	river_details.build(self,model)
 	river_plants=preload("res://scripts/river_plants.gd").scatter(self,model)
+	# Bushes, in drifts, clumps and round the woods (bush_layer.gd).
+	var bushes=preload("res://scripts/bush_layer.gd").new()
+	bushes.name="Bushes"
+	add_child(bushes)
+	bushes.plant(self,model)
 	for bridge in model.fixed_bridges: add_child(preload("res://scripts/concrete_bridge.gd").build(self,bridge))
 	# Spray over the rapids and mist on the water, drawn only with High water.
 	var spray=preload("res://scripts/river_spray.gd").new()
@@ -1233,6 +1371,17 @@ func _details(model) -> void:
 	mist.build(water_field,water_material.get_shader_parameter("shore_mask"))
 	add_child(mist)
 	update_clearings(model)
+	update_wear(model.foot_traffic)
+
+## Grass grows to within half a metre of a building's walls, so it has its own mask:
+## four texels per metre over the grass fields (the area meadow.gdshader samples).
+const GRASS_MASK_ORIGIN:=Vector2(-100.0,-50.0)
+const GRASS_MASK_SIZE:=Vector2i(350,250)
+const GRASS_MASK_TEXELS:=4
+## Tufts stand at least this far outside a footprint: their blades reach the walls.
+const GRASS_CLEARANCE:=0.25
+## Field stones' footprints (x, z, radius; meadow_details.gd), kept clear of tufts.
+var stone_footprints:Array[Vector3]=[]
 
 func update_clearings(model) -> void:
 	# Includes the western annex, excavation, entrances and work areas. GPU mask
@@ -1242,14 +1391,36 @@ func update_clearings(model) -> void:
 	# The concrete bridge's deck and the coves' paths stay clear of grass and stones.
 	for bridge in model.fixed_bridges: regions.append(bridge.rect.grow(1))
 	for row in RiverCourse.WEST_COVE_ROWS: regions.append(RiverCourse.west_cove_path(row))
+	# Grass: those fixed areas, and each building's footprint plus GRASS_CLEARANCE. Its
+	# doors and work spots keep their grass until settlers wear it away (foot traffic).
+	var grass_areas:Array[Rect2]=[]
+	for region in regions: grass_areas.append(Rect2(Vector2(region.position)*2.0,Vector2(region.size)*2.0))
 	for building in model.buildings:
+		grass_areas.append(Rect2(Vector2(building.tile)*2.0,Vector2(building.footprint())*2.0).grow(GRASS_CLEARANCE))
 		regions.append(Rect2i(building.tile,building.footprint()).grow(1))
 		for tile in building.entry_tiles()+building.work_tiles(): regions.append(Rect2i(tile-Vector2i.ONE,Vector2i(3,3)))
 	_paint_clearings(clearings,regions)
-	# Grass grows beneath deposits/supplies; rocks still leave them readable.
-	grass_clearing_image=clearings.duplicate()
+	# Bushes give way where the ground is cleared (bush_layer.gd); under the rest, no grass.
+	var bushes=get_node_or_null("Bushes")
+	var bush_cores:Array[Vector3]=bushes.update_clearings(clearings) if bushes!=null else ([] as Array[Vector3])
+	if grass_clearing_image==null: grass_clearing_image=Image.create(GRASS_MASK_SIZE.x*GRASS_MASK_TEXELS,GRASS_MASK_SIZE.y*GRASS_MASK_TEXELS,false,Image.FORMAT_R8)
+	grass_clearing_image.fill(Color.BLACK)
+	for area in grass_areas:
+		var a:=Vector2i(((area.position-GRASS_MASK_ORIGIN)*GRASS_MASK_TEXELS).floor())
+		var b:=Vector2i(((area.end-GRASS_MASK_ORIGIN)*GRASS_MASK_TEXELS).ceil())
+		grass_clearing_image.fill_rect(Rect2i(a,b-a),Color.WHITE)
+	# Field stones and bushes: no tuft grows out of a stone or up through a bush (tufts
+	# beside them lean over them).
+	for stone in stone_footprints+bush_cores:
+		var centre:=(Vector2(stone.x,stone.y)-GRASS_MASK_ORIGIN)*GRASS_MASK_TEXELS
+		var r:=stone.z*0.8*GRASS_MASK_TEXELS
+		for ty in range(floori(centre.y-r),ceili(centre.y+r)+1):
+			for tx in range(floori(centre.x-r),ceili(centre.x+r)+1):
+				if tx<0 or ty<0 or tx>=grass_clearing_image.get_width() or ty>=grass_clearing_image.get_height(): continue
+				if Vector2(tx+0.5,ty+0.5).distance_to(centre)<=r: grass_clearing_image.set_pixel(tx,ty,Color.WHITE)
 	if grass_clearing_texture==null: grass_clearing_texture=ImageTexture.create_from_image(grass_clearing_image)
 	else: grass_clearing_texture.update(grass_clearing_image)
+	# Grass grows beneath deposits/supplies; rocks still leave them readable.
 	regions.assign([Rect2i(model.depot-Vector2i(2,2),Vector2i(5,5))])
 	for resource in model.resources:
 		if resource.good!="wood": regions.append(Rect2i(DataSchema.vector2i_value(resource.cell)-Vector2i.ONE,Vector2i(3,3)))
@@ -1264,6 +1435,15 @@ func update_clearings(model) -> void:
 			get_node(label).material_override.set_shader_parameter("building_clearings",clearing_texture)
 		river_details.update_clearings(clearings)
 
+## The sky the tree crowns leave open (canopy_map.gd) for the ground, the grass and the
+## stones (shaders/canopy.gdshaderinc).
+func set_canopy(texture:Texture2D) -> void:
+	ground_material.set_shader_parameter("canopy_open",texture)
+	get_node("MeadowTufts").material_override.set_shader_parameter("canopy_open",texture)
+	for batch in detail_batches:
+		var material=batch.material_override
+		if material is ShaderMaterial and material.shader.code.contains("canopy.gdshaderinc"): material.set_shader_parameter("canopy_open",texture)
+
 func _paint_clearings(clearings:Image,regions:Array[Rect2i]) -> void:
 	for region in regions:
 		for z in range(maxi(-25,region.position.y),mini(100,region.end.y)):
@@ -1273,8 +1453,9 @@ func _paint_clearings(clearings:Image,regions:Array[Rect2i]) -> void:
 func add_detail_batch(label:String,mesh:Mesh,medium:Mesh,mat:Material,positions:Array[Transform3D],limit:float,far:Mesh=null) -> void:
 	var node:=DetailBatch.new()
 	node.name = label
-	# Sparse stones benefit more from fewer submissions than from grass-sized cells.
-	node.cell_size=12.0 if label=="MeadowTufts" else 24.0
+	# Sparse stones benefit more from fewer submissions than from grass-sized cells
+	# (the meadow has its own batch, grass_batch.gd).
+	node.cell_size=24.0
 	add_child(node)
 	node.build(mesh,medium,mat,positions,limit,far)
 	detail_batches.append(node)

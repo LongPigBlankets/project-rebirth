@@ -15,7 +15,8 @@ var path: String="user://graphics.cfg"
 var proxy_mesh: ArrayMesh
 const Looks = preload("res://scripts/lighting_looks.gd")
 const WaterLook = preload("res://scripts/water_look.gd")
-var lighting_look: String = "baseline"
+const TreeLibrary = preload("res://scripts/tree_library.gd")
+var lighting_look: String = Looks.DEFAULT
 var water_quality: String = WaterLook.DEFAULT_QUALITY
 ## Anti-aliasing and 3D render scale. TAA and FSR 2 need Forward+; Compatibility keeps
 ## MSAA and scales bilinearly. Below native scale FSR 2 does the anti-aliasing itself.
@@ -33,7 +34,10 @@ func _init() -> void:
 func load_preferences() -> void:
 	var config:=ConfigFile.new()
 	if config.load(path)!=OK: return
-	lighting_look = Looks.validated(str(config.get_value("lighting", "look", "baseline")))
+	lighting_look = Looks.validated(str(config.get_value("lighting", "look", Looks.DEFAULT)))
+	# Preferences saved before the default look last changed take the new default once;
+	# a look chosen since (saved with the current version) stays.
+	if int(config.get_value("lighting", "look_default", 1)) < Looks.DEFAULT_VERSION: lighting_look = Looks.DEFAULT
 	water_quality = WaterLook.validated_quality(str(config.get_value("water", "quality", WaterLook.DEFAULT_QUALITY)))
 	anti_aliasing = _aa(str(config.get_value("display", "anti_aliasing", "msaa")))
 	render_scale = _scale(float(config.get_value("display", "render_scale", 1.0)))
@@ -48,6 +52,7 @@ func commit(draft: Dictionary, look: String = "", water: String = "", aa: String
 	var next_aa := anti_aliasing if aa.is_empty() else _aa(aa)
 	var next_scale := render_scale if scale<=0.0 else _scale(scale)
 	config.set_value("lighting", "look", next_look)
+	config.set_value("lighting", "look_default", Looks.DEFAULT_VERSION)
 	config.set_value("water", "quality", next_water)
 	config.set_value("display", "anti_aliasing", next_aa)
 	config.set_value("display", "render_scale", next_scale)
@@ -101,10 +106,14 @@ func apply_to(view: WorldView, zoom: float) -> void:
 		if proxy==null and values.tree_proxies:
 			proxy=MeshInstance3D.new()
 			proxy.name="ShadowProxy"
-			proxy.mesh=_proxy()
+			var own:=TreeLibrary.proxy_for(tree.mesh)
+			proxy.mesh=own if own!=null else _proxy()
 			proxy.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 			tree.add_child(proxy)
-		tree.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if values.tree_proxies else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		# Trees from tree_factory.gd cast through their "Shade" child; older ones themselves.
+		var shade:=tree.get_node_or_null("Shade") as MeshInstance3D
+		if shade!=null: shade.visible=not values.tree_proxies
+		else: tree.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if values.tree_proxies else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		if proxy!=null: proxy.visible=values.tree_proxies
 	update_distance(view,zoom)
 

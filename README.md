@@ -20,24 +20,13 @@ whole-patch digging. Recipe buildings show a progress bar; settler skills appear
 directly beneath the name in the inspector. Bottle totals distinguish Storage
 from carried bottles, so automatic filling/equipment does not look like lost output.
 
-The meadow now blends close-up grass into a separate 1024px seamless, low-contrast
-material across 30–115m camera distance. Its coherent grass lay covers a 32m repeat;
-inland noise no longer creates large grey dirt islands. Shore gravel, wetness and
-hill rock remain distinct. All terrain textures retain full mipmaps and anisotropic
-filtering. Rebuild the new material with `--headless --script tools/bake_meadow.gd`.
-
-### Meadow detail
-
-The meadow now has continuous fields of wind-blown mesh grass and textured rocks,
-including in the western annex. Grass uses 12m spatial batches; sparse rocks use
-24m batches. Culling retains a 20% viewport margin beyond every camera edge, with
-eight-triangle medium grass and four-triangle distant grass. The tilted view
-cone retains visible fields; only subpixel grass fades away, without the old
-105m cutoff. Buildings, entrances and work areas stay clear, but grass now grows
-beneath deposits and starting supplies. All ground mipmaps stay.
-Near-field blade density is about six times the initial scattered-grass pass;
-world-space wind carries coherent rolling gusts across randomly rotated tufts.
-See [terrain detail and performance measurements](docs/terrain-detail.md).
+The meadow is photographic grass in ten variants (fine and mixed meadow, tussocks,
+straw, seed heads, buttercups, knapweed, clover and short sward, rush), nine tufts per
+square metre, each with a stable id on a third-of-a-metre grid. Tufts are drawn near
+the camera in four levels of detail; farther out the ground is the same grass baked
+from above, in five families blended where the tuft variants grow. Rebuild the bakes
+with `--path . --script res://tools/bake_meadow_ground.gd` (needs a display). See
+[meadow grass](docs/meadow-grass.md).
 
 River banks now include wet boulder bars, fallen branches and small driftwood
 jams. A baked local-current map redirects the animated surface around them,

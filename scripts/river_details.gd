@@ -66,13 +66,18 @@ func build(owner,model) -> void:
 	for boulder in terrain.west_boulders:
 		var ground:float=terrain.surface_height(boulder.x,boulder.y)
 		var tall:float=maxf((boulder.w-ground)/1.8,boulder.z*0.6)
-		var centre:float=boulder.w-1.25*tall
+		# The stone's crown stands a little under the boulder's top as the flow sees it.
+		var centre:float=boulder.w-1.1*tall
 		rocks.append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(boulder.z,tall,boulder.z*0.85)),Vector3(boulder.x,centre,boulder.y)))
+	# Water-worn boulders: mossy, dark and glossy where the water reaches.
 	var rock_mat:=ShaderMaterial.new()
-	rock_mat.shader=preload("res://shaders/river_debris.gdshader")
+	rock_mat.shader=preload("res://shaders/stone.gdshader")
 	rock_mat.set_shader_parameter("rock_color",terrain.material_textures.rock_color)
+	rock_mat.set_shader_parameter("lichen_amount",0.4)
+	rock_mat.set_shader_parameter("moss_amount",0.8)
 	terrain._bind_field(rock_mat)
-	terrain.add_detail_batch("RiverBoulders",preload("res://scripts/meadow_details.gd").rock_mesh(),null,rock_mat,rocks,220)
+	var Rocks:=preload("res://scripts/rock_library.gd")
+	preload("res://scripts/meadow_details.gd").add_stones(terrain,"RiverBoulders",rocks,rock_mat,Rocks.LARGE,220,[Rocks.BOULDER],true)
 	var wood_mat:=ShaderMaterial.new()
 	wood_mat.shader=preload("res://shaders/river_debris.gdshader")
 	wood_mat.set_shader_parameter("wood",true)
