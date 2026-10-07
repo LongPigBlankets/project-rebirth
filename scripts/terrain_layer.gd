@@ -1395,6 +1395,12 @@ func update_clearings(model) -> void:
 	# doors and work spots keep their grass until settlers wear it away (foot traffic).
 	var grass_areas:Array[Rect2]=[]
 	for region in regions: grass_areas.append(Rect2(Vector2(region.position)*2.0,Vector2(region.size)*2.0))
+	# A hall's floor (enclosures.gd): no grass, flowers or stones inside its walls.
+	for hall in model.enclosures:
+		var r: Array=hall.rect
+		var floor_rect:=Rect2i(int(r[0]),int(r[1]),int(r[2]),int(r[3]))
+		regions.append(floor_rect)
+		grass_areas.append(Rect2(Vector2(floor_rect.position)*2.0,Vector2(floor_rect.size)*2.0).grow(GRASS_CLEARANCE))
 	for building in model.buildings:
 		grass_areas.append(Rect2(Vector2(building.tile)*2.0,Vector2(building.footprint())*2.0).grow(GRASS_CLEARANCE))
 		regions.append(Rect2i(building.tile,building.footprint()).grow(1))

@@ -1,8 +1,13 @@
 extends VBoxContainer
-## Presentation-only build catalogue. Section order and membership live in JSON.
+## Presentation-only build catalogue. Section order and membership live in JSON: each
+## section lists its buildings, and may list hall kits (data/catalog/enclosures.json) as
+## "enclosures", drawn by dragging a rectangle (main.gd).
 const Catalog=preload("res://scripts/data/catalog.gd")
 var sections: Dictionary={}
 var place_buttons: Dictionary={}
+## Hall kit -> its button, and the poster's button (a section with "posters": true).
+var enclosure_buttons: Dictionary={}
+var poster_button: Button
 var active_section: String=""
 var building_scroll: ScrollContainer
 var category_scroll: ScrollContainer
@@ -24,6 +29,12 @@ static func grouped_buildings() -> Dictionary:
 		for kind in Definitions.BUILDINGS:
 			if not assigned.has(kind) and Definitions.BUILDING_TYPES[kind].get("placeable",true): result[fallback].append(kind)
 	return result
+## Amounts of goods, fractions kept ("1 Brick + 0.5 Iron").
+static func rates(amounts: Dictionary) -> String:
+	var parts:=PackedStringArray()
+	for good in amounts:
+		if Definitions.GOODS.has(good): parts.append("%s %s"%[str(snappedf(float(amounts[good]),0.01)),Definitions.GOODS[good].name])
+	return " + ".join(parts)
 func compact_button(text: String) -> Button:
 	var button:=Button.new()
 	button.text=text
@@ -89,9 +100,27 @@ func populate(ui) -> void:
 		content.name=id.capitalize()+"Buildings"
 		content.add_theme_constant_override("separation",6)
 		building_row.add_child(content)
-		sections[id]={"header":header,"content":content,"title":section.name,"count":groups[id].size()}
+		var kits: Array=[]
+		for kind in section.get("enclosures",[]):
+			if not preload("res://scripts/enclosures.gd").kit(str(kind)).is_empty(): kits.append(str(kind))
+		var posters: bool=section.get("posters",false)==true
+		sections[id]={"header":header,"content":content,"title":section.name,"count":groups[id].size()+kits.size()+(1 if posters else 0)}
 		header.pressed.connect(toggle_section.bind(id))
-		if groups[id].is_empty():
+		for kind in kits:
+			var kit: Dictionary=preload("res://scripts/enclosures.gd").kit(kind)
+			var raise:=compact_button(str(kit.get("name",kind)))
+			raise.name=kind
+			raise.tooltip_text="%s\n%s\nCost: %s per 2 m of wall, %s per roofed tile (a 6 × 6 hall: %s), from Storage and carried loads\nDrag a rectangle %d to %d tiles a side · right-click cancels"%[kit.get("name",kind),kit.get("description",""),rates(kit.get("wall_cost",{})),rates(kit.get("roof_cost",{})),preload("res://scripts/construction.gd").describe(preload("res://scripts/enclosures.gd").cost(kind,Rect2i(0,0,6,6))),int(kit.get("min_side",3)),int(kit.get("max_side",24))]
+			raise.pressed.connect(ui._begin_enclosure.bind(kind))
+			content.add_child(raise)
+			enclosure_buttons[kind]=raise
+		if posters:
+			poster_button=compact_button("Poster")
+			poster_button.name="Poster"
+			poster_button.tooltip_text="Poster\nA 2 × 2-tile board for a hall's roof or one of its walls, showing what the hall makes (Iron, Steel…).\nFree · point at a hall and click to hang it · right-click cancels"
+			poster_button.pressed.connect(ui._begin_poster)
+			content.add_child(poster_button)
+		if groups[id].is_empty() and kits.is_empty() and not posters:
 			var empty: Label=ui._label(content,"No transport buildings yet.",14,ui.MUTED)
 			empty.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		for kind in groups[id]:

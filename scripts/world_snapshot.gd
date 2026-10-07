@@ -29,7 +29,7 @@ func _init(world:WorldState=null,nav=null) -> void:
 		var copy:BuildingData=Record.clone(b)
 		_query.buildings.append(copy)
 		_buildings[b.id]=Record.new(copy)
-	for name in ["stock","resources","ground_goods","caches","events","cells","water_tiles","water_surface","fixed_bridges","terrain_revision","elapsed","depot","pending_seconds","tick_remainder","foot_traffic","foot_traffic_revision"]:
+	for name in ["stock","resources","ground_goods","caches","events","cells","water_tiles","water_surface","fixed_bridges","terrain_revision","elapsed","depot","pending_seconds","tick_remainder","foot_traffic","foot_traffic_revision","enclosures","enclosure_revision"]:
 		_fields[name]=Record.frozen(_query.get(name))
 	_fields.settlers=Record.frozen(_people.values())
 	_fields.buildings=Record.frozen(_buildings.values())
@@ -51,6 +51,8 @@ func _set(name:StringName,_value:Variant) -> bool: return _fields.has(name)
 func get_building(id:int): return _buildings.get(id)
 func get_settler(id:int): return _people.get(id)
 func day_index() -> int: return _query.day_index()
+func enclosure_error(kind:String,rect:Rect2i) -> String: return _query.enclosure_error(kind,rect)
+func poster_error(hall_id:int,poster:Dictionary) -> String: return _query.poster_error(hall_id,poster)
 ## The game's seed, which picks its days of rain (weather.gd).
 func weather_seed() -> int: return _query.cache_seed
 func hour_of_day() -> float: return _query.hour_of_day()

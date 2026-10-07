@@ -22,6 +22,9 @@ var status: String = "Unstaffed"
 var under_construction: bool=false # Missing in older saves means already built.
 var construction_progress: float=0.0
 var furnace_layout: int=2 # 1: saved compact 3x3; 2: new long 6x3 furnace.
+## Work stands on the far side of a hall's wall from the building, which its staff cannot
+## use (enclosures.gd sets them whenever navigation is rebuilt; not saved).
+var walled_out: Array = []
 
 func worker_capacity() -> int:
 	return 2 if under_construction else Definitions.worker_slots(kind,current_recipe)
@@ -72,9 +75,20 @@ func entry_tiles() -> Array[Vector2i]:
 		return entries
 	return [entry,entry-side,entry+side]
 
+## The stands the building's workers use: every stand round it less those a hall's wall
+## cuts off (all of them if, wrongly, none were left).
 func work_tiles() -> Array[Vector2i]:
+	var all:=stands()
+	if walled_out.is_empty(): return all
+	var open: Array[Vector2i]=[]
+	for t in all:
+		if t not in walled_out: open.append(t)
+	return open if not open.is_empty() else all
+
+## Every stand round the building, whichever side of a wall it lies.
+func stands() -> Array[Vector2i]:
 	if Definitions.BUILDING_TYPES[kind].get("module",false):
-		var stands: Array[Vector2i]=[]
+		var around: Array[Vector2i]=[]
 		var size:=footprint()
 		var port_access: Array[Vector2i]=[]
 		for p in preload("res://scripts/industrial_modules.gd").ports(self): port_access.append(p.cell+p.direction)
@@ -83,12 +97,12 @@ func work_tiles() -> Array[Vector2i]:
 		for x in range(size.x):
 			for y in [-1,size.y]:
 				var point:=tile+Vector2i(x,y)
-				if point not in port_access: stands.append(point)
+				if point not in port_access: around.append(point)
 		for y in range(size.y):
 			for x in [-1,size.x]:
 				var point:=tile+Vector2i(x,y)
-				if point not in port_access: stands.append(point)
-		return stands
+				if point not in port_access: around.append(point)
+		return around
 	var result: Array[Vector2i]=[]
 	var size:=footprint()
 	# Work stands wrap around the work area; the entry apron remains clear.
