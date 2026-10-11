@@ -1,0 +1,10 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "evidence": "very good. approved. Next do mechanical G1",
+  "stage": ".asset-image/chemical-g2/v7",
+  "artifact_hashes": {
+    "workshop_room_chemical_g2.blend": "cc9d950772ee58d6af49f2fdd90e150297ce962ba4f2a2c5747e26eedf829530",
+    "workshop_room_chemical_g2.glb": "c031b6261766c7c47def1eedc95299499707b0385ec58c7358134c2f1935858f"
+  }
+}

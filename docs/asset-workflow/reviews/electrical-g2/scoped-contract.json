@@ -1,0 +1,73 @@
+{
+  "id": "workshop_room_electrical_g2",
+  "name": "Electrical Room G2",
+  "grade": 2,
+  "tech_level": 4,
+  "kind": "attachment",
+  "industry": "power",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 3.6,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "east_north",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 24000,
+    "medium": 16000,
+    "far": 10000,
+    "surfaces": 28
+  },
+  "design": {
+    "shell": "Approved Mechanical G2 steel portal/panel/rooflight design reused as shared helper. Electrical G1 foundation and stairs kept exactly. Open left service side.",
+    "hero": "Three steel cubicles: visible isolated transformer inspection bay, electronic instrument rack, enclosed switching/distribution cabinet. Clean burgundy doors, neutral enamel, dark alloy and satin steel.",
+    "bench": "Supported coil-test fixture with continuous toroidal copper winding, instrument stack, reachable workstation and drawers. Static stopped inspection pose.",
+    "roof_equipment": "Low sealed distribution trunk with cover seams, cooling fins, twin covered cooling fans, supported conduit drop through bored roof deck. Clear of skylight and inside original 3.6m envelope.",
+    "interfaces": "Same 4x4m footprint, .30m floor, 1.6x2.15m workshop doorway and 1.06m through aisle. No new external services.",
+    "materials": "Existing concrete, satin steel, polished metal, sheet grey, dark alloy, neutral/clean enamel, copper, cable and porcelain. No new finish or brick/wood.",
+    "animation": "Static TestCoil group and stopped fan blades. Named groups are not evidence of operational animation.",
+    "opposite_wall": "Owner revision: three separately clipped black cables on opposite/right wall, feeding a recessed sheet-metal junction cabinet bearing a large yellow triangle and black lightning bolt. No footprint growth."
+  },
+  "overrides": [
+    "Owner-confirmed separate electrical chain: G1 TL2\u20133, G2 TL4\u20135.",
+    "Direct geometry build using approved room vocabulary; no image request.",
+    "Service inspection configuration. No energized exposed transformer, test voltages, circuit simulation or game integration claimed."
+  ],
+  "sources": [
+    {
+      "url": "https://www.hioki.com/us-en/products/electrical-safety-testers/impulse/id_6727",
+      "use": "Modern winding tester, waveform display and connection to a winding under test; no specifications adopted."
+    },
+    {
+      "url": "https://www.se.com/in/en/download/document/JYT1900900/",
+      "use": "Separated switchboard compartments, busbars, cable connections and structural mounting."
+    }
+  ],
+  "supported_tech_levels": [
+    4,
+    5
+  ],
+  "base_source": ".asset-image/electrical-g1/v7/workshop_room_electrical.blend",
+  "base_source_sha256": "320e8e31a1967795f70b0e32fddf8bb8aff329f4b8e18989a9966d5b8409082a"
+}

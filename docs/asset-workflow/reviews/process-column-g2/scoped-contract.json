@@ -1,0 +1,211 @@
+{
+  "id": "process_column_g2",
+  "name": "Process Column G2",
+  "family": "process_column",
+  "grade": 2,
+  "tech_level": 4,
+  "tech_level_range": [
+    4,
+    4
+  ],
+  "industry": "chemistry",
+  "kind": "module",
+  "footprint": [
+    6,
+    6
+  ],
+  "height_max": 18.75,
+  "ports": [],
+  "port_areas": [],
+  "base_source": ".asset-image/process-column-g1/v12/process_column_g1.blend",
+  "base_source_sha256": "4d20dd83858b665a12ad01f6ae21cb618c7e2e9e413d9e34b7223c5f5b1e7707",
+  "budget": {
+    "near": 300000,
+    "medium": 180000,
+    "far": 100000,
+    "surfaces": 40
+  },
+  "sockets": [
+    {
+      "id": "stage_1",
+      "interface": "column/process-section-v2-8m",
+      "position": [
+        0,
+        1,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "clearance": {
+        "min": [
+          -4.12,
+          0,
+          -4.12
+        ],
+        "max": [
+          4.12,
+          4,
+          4.12
+        ]
+      }
+    },
+    {
+      "id": "stage_2",
+      "interface": "column/process-section-v2-8m",
+      "position": [
+        0,
+        6,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "clearance": {
+        "min": [
+          -4.12,
+          0,
+          -4.12
+        ],
+        "max": [
+          4.12,
+          4,
+          4.12
+        ]
+      }
+    },
+    {
+      "id": "stage_3",
+      "interface": "column/process-section-v2-8m",
+      "position": [
+        0,
+        11,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "clearance": {
+        "min": [
+          -4.12,
+          0,
+          -4.12
+        ],
+        "max": [
+          4.12,
+          4,
+          4.12
+        ]
+      }
+    }
+  ],
+  "column": {
+    "diameter_m": 8,
+    "permanent_base_height_m": 1,
+    "module_height_m": 4,
+    "intermediary_height_m": 1,
+    "slot_pitch_m": 5,
+    "floor_size_m": [
+      12,
+      12
+    ],
+    "filled_height_m": 18.75,
+    "empty_height_m": 15,
+    "section_interface": "column/process-section-v2-8m",
+    "slot_count": 3,
+    "frame_height_m": 15,
+    "dome_allowance_m": 3.75,
+    "dome_owner": "column chassis; fitted only in filled preset",
+    "dome_shell_rise_m": 3.5,
+    "receiver": {
+      "center_xz_m": [
+        5.35,
+        2.4
+      ],
+      "diameter_m": 1.1,
+      "top_m": 2.605,
+      "pipe_outer_diameter_m": 0.32,
+      "liquid_stub_m": [
+        5.75,
+        0.46,
+        1.45
+      ],
+      "gas_stub_m": [
+        5.75,
+        2.1,
+        1.4
+      ],
+      "ownership": "Receiver and lower support rack are chassis-owned; overhead/downpipe and upper mast leave with dome in empty review state.",
+      "semantics": "Visual receiver with liquid drain and gas takeoff; fluid behaviour and operating port declarations remain pending."
+    },
+    "variants": {
+      "filled": {
+        "process_slots": [
+          "stage_1",
+          "stage_2",
+          "stage_3"
+        ],
+        "bypass_slots": []
+      },
+      "empty": {
+        "process_slots": [],
+        "bypass_slots": []
+      }
+    },
+    "green_band_height_m": 1.2
+  },
+  "design": {
+    "scope": "G2 TL4 filled three-slot and empty chassis review, adapted from approved G1. Third slot at 11\u201315m with a 10\u201311m pipe bay; dome/upper supports move up 5m.",
+    "materials": "Shared fine concrete base; cleaner coated structural steel, satin-steel braces, clean chemistry-green girder flanges and polished working pipework. Plain module wrappers keep their existing appearance. Owner revision 4 October: generic wrapper green bands rise 1.2m instead of 0.4m, using shared clean enamel; regenerate the matching standalone visual section.",
+    "module_semantics": "Generic external enclosure only; internal process modules and capacity remain undefined. No uniformly scaled copies of approved fractionating assets.",
+    "empty": "15m open chassis with permanent filled base, receiver, lower rack, stairs and two intermediary pipe bays. Dome, downpipe and upper supports removed.",
+    "limits": "Review asset only. Three v2-8m sockets. Original G1 service-bank and receiver outlet positions preserved; one additional capped service riser is visual, not a functioning recipe port."
+  },
+  "ladder_plan": [
+    {
+      "grade": 1,
+      "slots": 2,
+      "height_m": 13.75,
+      "slot_bottoms_m": [
+        1,
+        6
+      ],
+      "frame_height_m": 10
+    },
+    {
+      "grade": 2,
+      "slots": 3,
+      "height_m": 18.75,
+      "slot_bottoms_m": [
+        1,
+        6,
+        11
+      ],
+      "frame_height_m": 15
+    },
+    {
+      "grade": 3,
+      "slots": 4,
+      "height_m": 23.75,
+      "slot_bottoms_m": [
+        1,
+        6,
+        11,
+        16
+      ],
+      "frame_height_m": 20
+    }
+  ],
+  "overrides": [
+    "Owner geometric ladder: 8m diameter, frame heights 10/15/20m for 2/3/4 slots; rounded dome/vent adds 3.75m.",
+    "G2 uses TL4 from the batch brief; previous small-diameter dimensions and detailed process internals are superseded by owner generic cylinders.",
+    "Same proposed 12x12m floor, first two slot datums and existing external stub locations as G1. Third slot begins at 11m.",
+    "G2 uses shared concrete and modern chassis finishes; process wrappers remain generic and interchangeable. Gameplay/recipe port semantics remain deferred."
+  ]
+}

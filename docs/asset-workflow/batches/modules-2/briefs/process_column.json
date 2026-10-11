@@ -219,6 +219,7 @@
     },
     {
       "id": "fractionating_tray_g1",
+      "authoritative_override": "Current mounted G1 is governed by docs/asset-workflow/reviews/fractionating-tray-g1/scoped-contract.json and ENGINEERING.md: 2.4m barrel, 2.6m flange-to-flange height, measured mounted envelope instead of the undersized 1\u00d71 ground-tile placeholder, separate tray downcomers and preserved east side draw. The stack fixture demonstrates mechanical mounting only; host collector/distributor, animation and game integration remain pending.",
       "name": "Fractionating Tray G1 · Bubble cap",
       "family": "process_column",
       "ladder": "fractionating_tray",

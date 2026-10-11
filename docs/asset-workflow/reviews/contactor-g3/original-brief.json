@@ -1,0 +1,315 @@
+{
+  "id": "contactor_g3",
+  "name": "Contactor G3 \u00b7 Tray tower with regeneration",
+  "family": "process_column",
+  "ladder": "contactor",
+  "grade": 3,
+  "tech_level": 4,
+  "industry": "chemistry",
+  "kind": "module",
+  "role": "An absorber and a stripper working as a pair, so the media is recovered instead of thrown away. Rich liquor from the tall tower is heated and boiled clean in the short one, the lean liquor goes back, and what the media had absorbed comes off with the spent stream. This is amine treating, ammonia recovery and acid-gas removal, and it is where the Contactor starts costing fuel.",
+  "real_world": "A post-war amine or ammonia treating unit of the 1950s and 60s: trayed absorber, trayed regenerator with a reboiler, lean-rich cross exchanger, two circulating pumps, all on one structure. References: Kohl and Nielsen, 'Gas Purification' (5th ed.), amine absorber and regenerator design; Maddox, 'Gas Conditioning and Processing', volume 4; Girbotol process plant arrangements as built by Girdler in the 1950s.",
+  "efficiency_story": "G2 sends its loaded liquor away and buys fresh, so the media is a running cost that rises with everything the plant cleans. G3 boils the absorbed load back out of the liquor in a second tower and returns the liquor lean, so the media becomes capital and only the absorbed material leaves. The lean-rich cross exchanger is what makes that affordable: hot lean liquor going back preheats cold rich liquor coming in, recovering most of the regeneration heat, so the fired reboiler only has to supply the difference. Trays replace random packing in both towers, which gives a defined number of contacting stages instead of a bed whose performance drifts as it fouls.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 10.4,
+  "ports": [
+    {
+      "id": "gas_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "carbon_dioxide",
+        "air_gas"
+      ]
+    },
+    {
+      "id": "gas_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "hydrogen",
+        "nitrogen"
+      ]
+    },
+    {
+      "id": "media_in",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "amine",
+        "water",
+        "alkali",
+        "solvent"
+      ]
+    },
+    {
+      "id": "spent_out",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "sour_water",
+        "ammonia_liquor",
+        "oil_waste",
+        "acid"
+      ]
+    },
+    {
+      "id": "heat_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "heat",
+      "height": 1.05,
+      "carries": [
+        "heat"
+      ]
+    }
+  ],
+  "hero": "The pair of towers: a 1.5 m diameter absorber 8.0 m tall standing south-east, where both cameras see its full height, and a 1.2 m diameter regenerator 5.2 m tall standing north-west over its own reboiler, both clad, both with a painted top band, joined across the diagonal of the pad by the lean-rich exchanger and the two pump skids so that the loop reads at a glance.",
+  "tall_element": "The absorber with its overhead knock-out and vent stack at 10.4 m, carrying an amber stack light on a bracket at 9.8 m.",
+  "components": [
+    {
+      "name": "Slab, bund and structure",
+      "function": "carries both towers and the exchanger, and contains any spill of media",
+      "form": "concrete slab 5.6 x 5.6 x 0.5 m with a 0.2 m kerbed bund and a grated sump at the south-east; on it a welded structure of four 0.2 m columns carrying the absorber skirt at the south-east and a two-column saddle bay for the regenerator and its reboiler across the north-west and north-centre",
+      "materials": [
+        "concrete",
+        "iron"
+      ],
+      "place": "whole footprint less a 0.2 m margin, 0 to 0.5 m; structure 0.5 to 2.0 m",
+      "connects_to": [
+        "Absorber tower",
+        "Regenerator tower",
+        "Reboiler and heat throat"
+      ]
+    },
+    {
+      "name": "Absorber tower",
+      "function": "the contacting tower: rich liquor goes down, clean gas goes up",
+      "form": "welded cylinder 1.5 m diameter x 8.0 m clad over 50 mm insulation, with fourteen sieve decks at 0.45 m spacing on welded rings, two 0.5 m davit manways at 2.6 m and 6.8 m, a chimney-tray collector at the base, a spring relief valve on a 0.2 m nozzle in the top head with its tailpipe turned up and away over the vent stack, and a painted top band 0.8 m deep",
+      "materials": [
+        "iron",
+        "stainless",
+        "blue"
+      ],
+      "place": "south-east quadrant, 2.0 to 10.0 m",
+      "connects_to": [
+        "Slab, bund and structure",
+        "Gas bends and knock-out",
+        "Lean-rich exchanger",
+        "Rich and lean pump skids"
+      ]
+    },
+    {
+      "name": "Regenerator tower",
+      "function": "boils the absorbed load back out of the liquor so the media can be used again",
+      "form": "welded cylinder 1.2 m diameter x 5.2 m clad over 60 mm insulation, with eight valve decks at 0.4 m spacing, a 0.5 m davit manway at 2.4 m, an overhead vapour nozzle to the spent line, a spring relief valve on a 0.2 m nozzle beside it with an upturned tailpipe, a bottom sump with a level bridle, and a painted top band 0.8 m deep",
+      "materials": [
+        "iron",
+        "stainless",
+        "blue"
+      ],
+      "place": "north-west quadrant, 2.0 to 7.2 m",
+      "connects_to": [
+        "Slab, bund and structure",
+        "Reboiler and heat throat",
+        "Lean-rich exchanger",
+        "Media make-up and spent draw"
+      ]
+    },
+    {
+      "name": "Reboiler and heat throat",
+      "function": "supplies the fuel cost of regeneration; the port that makes G3 a heat consumer, and it stands at its own throat instead of across the pad from it",
+      "form": "horizontal kettle 0.8 m diameter x 2.2 m on a saddle frame in the north-centre bay, its axis east-west so the 0.5 m square refractory throat faces north at 1.05 m on the centre tile with nothing between the throat and the edge; a 0.3 m boil-up return rising 1.4 m west into the regenerator sump, a 0.2 m draw leg back from it, 80 mm lagging under cladding and a yellow hazard band on the saddle at 2.4 m",
+      "materials": [
+        "iron",
+        "refractory",
+        "Lagging",
+        "safety_yellow"
+      ],
+      "place": "north-centre bay, immediately east of the regenerator and hard against the north edge, 0.6 to 2.6 m, axis east-west",
+      "connects_to": [
+        "heat_in",
+        "Regenerator tower",
+        "Slab, bund and structure"
+      ]
+    },
+    {
+      "name": "Lean-rich exchanger",
+      "function": "moves heat from the hot lean liquor going back into the cold rich liquor coming in, so the reboiler only supplies the difference",
+      "form": "a shell-and-tube exchanger 0.5 m diameter x 2.6 m lying across the diagonal of the pad on two saddles, with bolted channel covers at both ends, four flanged nozzles and a painted service band at each",
+      "materials": [
+        "stainless",
+        "AirBand"
+      ],
+      "place": "centre, axis north-west to south-east between the two towers, 1.5 to 2.0 m",
+      "connects_to": [
+        "Absorber tower",
+        "Regenerator tower",
+        "Rich and lean pump skids"
+      ]
+    },
+    {
+      "name": "Rich and lean pump skids",
+      "function": "moves rich liquor up to the regenerator and lean liquor back up to the absorber",
+      "form": "two 0.6 m motor-driven centrifugal pumps on a common 2.4 x 1.0 m welded bedplate with yellow coupling guards, the rich pump taking the absorber sump through the exchanger to the regenerator's fourth deck at 4.4 m, the lean pump taking the regenerator sump through the exchanger to the absorber's top deck at 8.6 m",
+      "materials": [
+        "iron",
+        "stainless",
+        "safety_yellow"
+      ],
+      "place": "centre-south of the pad between the two towers, bedplate 0.5 to 0.65 m, motor tops 1.4 m",
+      "connects_to": [
+        "Absorber tower",
+        "Regenerator tower",
+        "Lean-rich exchanger"
+      ]
+    },
+    {
+      "name": "Gas bends and knock-out",
+      "function": "brings sour gas in low on the west, takes treated gas out on the east and drops the carry-over first",
+      "form": "a 0.35 m inlet from the west flange at 0.45 m running along the west and south edges to a tangential entry into the absorber at 2.6 m; a 0.35 m outlet from the absorber top at 9.6 m into a 0.9 m diameter x 1.2 m knock-out drum with a mesh pad and a drain leg, then down the east face on four brackets to the east flange at 0.45 m, with a control valve at 1.3 m and a 0.15 m vent stack rising to 10.4 m carrying an amber stack light at 9.8 m; the drum shell is painted with the tower bands",
+      "materials": [
+        "iron",
+        "stainless",
+        "blue",
+        "beacon_amber"
+      ],
+      "place": "west and south edges 0.45 to 2.6 m; absorber top and east face 0.45 to 10.4 m",
+      "connects_to": [
+        "gas_in",
+        "Absorber tower",
+        "gas_out"
+      ]
+    },
+    {
+      "name": "Media make-up and spent draw",
+      "function": "tops the inventory up from the south port and takes the regenerated-off load out at the north port",
+      "form": "a 0.1 m make-up line from the south flange at 0.65 m along the south edge to the lean pump suction with a control valve and a strainer; a 0.1 m spent line from the regenerator overhead and its sump drain, joined at a 0.4 m diameter x 0.8 m seal drum with a sight glass, to the north flange at 0.65 m one tile west of the throat",
+      "materials": [
+        "stainless",
+        "signal_red"
+      ],
+      "place": "south edge at 0.65 to 1.0 m; north-west corner beside the regenerator, seal drum at 0.6 to 1.4 m",
+      "connects_to": [
+        "media_in",
+        "Regenerator tower",
+        "spent_out",
+        "Rich and lean pump skids"
+      ]
+    },
+    {
+      "name": "Stair, platforms and instrument cabinet",
+      "function": "reaches three manways and both tower tops, and gathers the readings at ground level, all clear of the north-centre reboiler bay",
+      "form": "a welded stair 0.9 m wide with landings at 2.8 m, 5.4 m and 8.2 m serving both towers, safety-yellow handrails and toe-plates, a grated bridge between the two tower platforms at 5.4 m, and a grey cabinet 0.9 x 0.4 x 1.2 m on legs at 0.9 m with indicating gauges, a chart and impulse tubing to both towers and the reboiler",
+      "materials": [
+        "iron",
+        "safety_yellow",
+        "cabinet_grey"
+      ],
+      "place": "centre-west, rising between the two towers and clear of the north edge and the throat tile, 0 to 9.0 m; cabinet on the south face at the south-west, turned to the camera",
+      "connects_to": [
+        "Absorber tower",
+        "Regenerator tower"
+      ]
+    }
+  ],
+  "circuits": [
+    "gas_in (west [0,1], 0.45 m gas) -> inlet bend along the west and south edges -> tangential entry to the Absorber tower at 2.6 m -> up through fourteen sieve decks against the falling lean liquor -> absorber top at 9.6 m -> knock-out drum -> east downcomer -> control valve -> gas_out (east [2,1], 0.45 m). A pipe run brings sour gas from a Retort or Reactor outlet and carries treated gas on to the installed Condenser gas_in (west [0,1], 0.45 m).",
+    "heat_in (north [1,0], 1.05 m square throat) -> Reboiler and heat throat firing chamber, which stands in the north-centre bay directly behind its own throat -> 0.3 m boil-up return rising 1.4 m west into the Regenerator tower sump. A Burner stands against the north edge, rotated so its heat_out faces south, and the heat passes by touching.",
+    "media_in (south [1,2], 0.65 m liquid) -> make-up line along the south edge -> strainer and control valve -> lean pump suction, where fresh media joins the circulating inventory.",
+    "Absorber sump (rich liquor) -> rich pump -> Lean-rich exchanger tube side -> Regenerator tower fourth deck at 4.4 m -> down the valve decks against the boil-up -> regenerator sump (lean liquor) -> lean pump -> Lean-rich exchanger shell side -> Absorber tower top deck at 8.6 m. The loop that makes the media capital rather than a consumable.",
+    "Regenerator overhead vapour and sump drain -> seal drum with sight glass -> spent_out (north [0,0], 0.65 m), carrying off whatever the media absorbed."
+  ],
+  "paint": {
+    "painted": "the top 0.8 m band of both towers and the whole knock-out drum shell on the absorber top - two bands at different heights plus the drum between them, which is how the player tells a G3 pair from a single G2 tower at distance, and enough painted area above 7 m to clear the TL4 floor rather than sitting on it",
+    "plain": "the clad barrels of both towers, the structure, exchanger, both pump skids, the reboiler, the gas bends, the stair and the slab stay cladding, bare steel and concrete"
+  },
+  "accents": [
+    "safety_yellow: handrails and toe-plates on the stair, all three landings and the bridge, the two pump coupling guards and the hazard band on the reboiler saddle at 2.4 m - all above 2.4 m or on the north face, never within 1 m of a port",
+    "beacon_amber: the stack light on the absorber vent stack bracket at 9.8 m",
+    "signal_red: the band on the spent seal drum sight glass marking the level at which regeneration has to stop",
+    "AirBand: painted service bands at the four exchanger nozzles and along the rich and lean lines, so the hot and cold sides of the loop read differently"
+  ],
+  "moving_groups": [
+    {
+      "name": "RichPump",
+      "pivot": "rich pump shaft on the common bedplate at 0.65 m",
+      "motion": "turns whenever the absorber is loaded"
+    },
+    {
+      "name": "LeanPump",
+      "pivot": "lean pump shaft on the common bedplate at 0.65 m",
+      "motion": "turns whenever the regenerator is boiling, a beat behind the rich pump on start-up"
+    },
+    {
+      "name": "GasControlValve",
+      "pivot": "actuator stem on the outlet bend at 1.3 m",
+      "motion": "strokes with the treated-gas rate"
+    }
+  ],
+  "state_cues": {
+    "idle": "both pumps still, throat dark, stack light off, seal-drum glass dry, both towers cold",
+    "running": "both pumps turning, ember glow at the north throat and shimmer above the reboiler cladding, liquor visible in the seal-drum glass, amber light steady, the lean line visibly hotter than the rich line at the exchanger",
+    "blocked": "seal-drum glass into its red band, rich pump stopped, throat damped to a dull glow, amber stack light flashing"
+  },
+  "differs_from_previous": [
+    "hero doubles: one 1.8 m tower becomes a pair on opposite corners of the pad - a 1.5 m x 8.0 m trayed absorber at the south-east and a 1.2 m x 5.2 m trayed regenerator at the north-west over its own reboiler, with an exchanger and two pumps on the diagonal between them - and overall height goes from 8.6 m to 10.4 m",
+    "material era moves from riveted steel with stoneware rings and one belt-driven pump (TL3) to welded clad steel with sieve and valve decks, two close-coupled pump sets and a shell-and-tube exchanger (TL4)",
+    "accent count rises from two to four and the module gains a port: a heat throat on the north face, which is what regeneration costs"
+  ],
+  "capital_components": [
+    "vessel",
+    "piping",
+    "frame",
+    "motor",
+    "moving_parts",
+    "insulation"
+  ],
+  "slot_form": "A 2.4 m section holding eight trayed decks: a clad shell with a vertical row of eight shallow bands, a davit manway on the north-west, twin lean and rich nozzles on the east collar joined by a short jacketed cross-over so the section reads as a loop rather than a single pass, and a red-banded sight glass at the sump. A slotted G3 shows the absorber only, and loses the regenerator, the reboiler, both pump skids and the lean-rich exchanger; the chassis supplies the circulation, the sump and the heat, because the Column's own reboiler and pumparound are the same services under other names. The section is the same grade in a slot as it is standing alone - what it cannot do in a slot is regenerate, because regeneration needs a second vessel and a slot holds one.",
+  "accent_waivers": [],
+  "contract_delta": {
+    "adds": [
+      "heat_in (north face of tile [1,0], heat, 1.05 m)"
+    ],
+    "reason": "regeneration restores the media at a fuel cost, so from G3 the module has to consume heat. The throat goes on the north-centre tile because the reboiler that uses it stands in the north-centre bay, directly behind it: a throat must be at its own firebox, and a module rotates, so the compass face costs nothing. The tile is free on G1 and G2, so nothing existing moves."
+  },
+  "open_questions": [
+    "heat_in on [1,0] and spent_out on [0,0] are two tiles apart on the same north edge, and heat is the one connection that needs a neighbour standing against the module. A 3x3 Burner docked on the throat covers all three north tiles, including the one spent_out's pipe run would have to leave from. Ruling 2 says the Contactor contract is workable and this brief does not change it, but the owner should say whether a port whose facing tile is covered by a touching neighbour is still usable - it decides whether any module may put a pipe port on its heat edge.",
+    "Regeneration emits what the media absorbed, and the module has one spent_out carrying the drained liquor. Under the corrected area rule a second gas outlet would bank with gas_out into a single out area on the east rather than needing a new edge, so the cost of giving the acid gas its own way out is now one stub. The owner only has to decide whether the emitted load is a good at all."
+  ]
+}

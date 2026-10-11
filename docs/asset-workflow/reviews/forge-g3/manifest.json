@@ -1,0 +1,1004 @@
+{
+  "asset_id": "workshop_room_forge_g3",
+  "grade": 3,
+  "supported_tech_levels": [
+    5
+  ],
+  "status": "staged appearance review; not game installed",
+  "source_hashes": {
+    "tools/blender/vaulted_rooflight.py": "c0f99ac72ada11002bcaaf91b1f2691cc4d279c10c2487d7c01e4611e12d9a7f",
+    "tools/blender/modern_workshop_builder.py": "345b81b09ba666bd07779ab0369db1d4407049e22a56532c01f8677417891090",
+    "tools/blender/advanced_workshop_builder.py": "5323b3a0fc2d0d00d6867eebaf4220655d8988274af09b3ffb54eeb64827ac9e",
+    "tools/blender/forge_g3_builder.py": "d3cb7764838082ab80035ebbcec2a497f4c525eeff15995d90065e97b645d4d9",
+    "tools/blender/forge_extraction.py": "fba65f4417175e5ccd90ee51580c4c98d9e984bca5bb58ba7fa63a910be235cf",
+    "tools/blender/forge_chimney.py": "1807407d483e4a33596e9878e9a25aa1ca1e0f5073145bf1173cab4f272ec6c2",
+    "tools/blender/fabricated_ducts.py": "9d1d08374d7b5af6108cea0c37e62787fec10cb597d4e96e94471260483c7889",
+    "tools/blender/workshop_mesh.py": "e44e5644b8550ea67f58fcfd50f0fd589a10e176ec1701b6f974669bb8d41fee",
+    "tools/blender/pipe_shapes.py": "795cce750db1b348d3ccd1bd59a41cd80236eb2ae95a0a9a376c86d649a1e9bf",
+    "tools/blender/curved_shapes.py": "48f64f84b77b3e1d92ea447043dd3a9143583ec6f06cac07c3db0ff3bf8d72a8",
+    "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+    "tools/blender/contract_checks.py": "98e4e69336500338d360ee996aac136ac505451ec16c860e740b91fbbce32427",
+    "tools/blender/tokens.py": "bec826b983b85f85232b94f4c0eb866df8be9adad97cd6dc37713afa190ba670",
+    "tools/asset_contract.py": "6039f63360c06b2ac36e9410c5ec919971ccb9102952f9f53270436615071811",
+    "tools/asset_provenance.py": "04db7ea09b8fcc7e9b7264727dd338e4281099886ed0f7de2624553d23282e55",
+    "tools/package_forge_g3_review.py": "ec097ca5b422f4568cecf725221f7a63ff41c75448e2ef94a7d3e4a045791dd8",
+    "tests/forge_g3_review.gd": "7ad24417172fd38bab64e78f66e0361a903a0541992c7610e4f8790cd2b0cf1b",
+    "scripts/workshop_factory.gd": "0076cf5956f56f8ca1059762f1ffd2e5afa5c287a0fd889c5d9d4dbd87318a63",
+    "scripts/module_assembly.gd": "1ca16542af9ea11a48a723de960f0449088b18272c6987c209bf945eccc89d83",
+    "scripts/workshop_attachment_visual.gd": "5a993147086c796e010d86b4f89345788a579c6a62d6fc4516a46754b8399ec4",
+    "scripts/asset_contract.gd": "425435a837a662fa01220992f5ae8bad3c6ac1af699e726dba5edc04c0518226",
+    "scripts/building_finish.gd": "8d6bcc25df4d683012624a58a59947cfab36149b9d96b6573e549e8e9c0d14df",
+    "scripts/lighting_controller.gd": "d7e15e72ff9893cd83b9a0bd377aca33bd53d02791ccce01a7672fc1128119eb",
+    "data/catalog/style_tokens.json": "09cc1b92bd2e1b4bbe20e32ccc1aaf2b7d07f33499aafd45b32a81819bc3f97e",
+    "data/catalog/workshop_room_ladders.json": "2b537c8386b6be24ea83ef6ce96f278482dd2108ad024b9af23e1d5d3d875472",
+    "data/catalog/workshop_attachment_contracts.json": "afbd9cc77d826b29d671f06e7247c46f9510c0cf82affa26b6511a173aa809af",
+    ".asset-image/forge-g2/v9/workshop_room_forge_g2.blend": "d258e5fae1a5c4b6f8b33f02ee1a5837e2190e7dc3be2f941b5a414f72b3f6ee",
+    "docs/asset-workflow/reviews/forge-g1/approval.json": "557340ef6db54d170d5eb78636d15746d006ad43bdb379d78abe415f77ef8eef",
+    "docs/asset-workflow/reviews/forge-g2/approval.json": "b0a474a19c37795951fe4513c74a7ddd6ee1f8a2033da9b467f7793bb7073f17",
+    "docs/asset-workflow/reviews/forge-g3/scoped-contract.json": "07d3fa6fbcee4284f45b40a12010bd011961ddc4fe0d5f51a4a68158b94a6caf",
+    "docs/asset-workflow/reviews/forge-g3/ENGINEERING.md": "763a91bf7622df403ab635b53664588b4cbda4b1e4d06e7b2e0e2ebee56630bd",
+    "assets/materials/industrial/FineConcrete_color.png": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+    "assets/materials/industrial/SheetGrey_color.png": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb",
+    "assets/materials/industrial/DarkAlloy_color.png": "3ddf5e4feeedd5222f4708ca9867781b091df875c1980446e6cc2fb66742453d",
+    "assets/materials/industrial/CoatedCabinet_color.png": "bc9c8fc2a512caf569e34fc4d1f84589aa8ccf37fe7b894e82dea775fe9d6efe",
+    "assets/materials/industrial/ReclaimedSheet_roughness.png": "c91f5aec17510ce8d4313fe1b95f3c3b0b9aa9395fd6e71588b3afb3aa9a9634",
+    "assets/materials/industrial/DarkAlloy_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+    "assets/materials/industrial/PolishedMetal_roughness.png": "c62861c10b946867bdae71088ec518aacc59b3c022617b358863b0fc53d2475b",
+    "assets/materials/industrial/SheetGrey_roughness.png": "0245229b96b7426fce645538da2521c74fe9b1a2d0386b76ff0b0d61338d2fcb",
+    "assets/materials/industrial/SatinSteel_color.png": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84",
+    "assets/materials/industrial/ForgedIron_roughness.png": "4d8fb7d0cb92dd9cd72e023fa2038edd57da8316fdae8e1c82acd71908cedeb3",
+    "assets/materials/industrial/SatinSteel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/WorkingSteel_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+    "assets/materials/industrial/SheetGrey_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/AbrasiveStone_color.png": "9fd4231bf0a76ccf3d660a578059abde5e8399a2cb2fa5ada36d8c71cdcc5768",
+    "assets/materials/industrial/CoatedCabinet_roughness.png": "ebc4966d4c5177bb57501d24b1d5b5bd8dfe4a3b8418bef559d65ccf4b1f97fe",
+    "assets/materials/industrial/CleanEnamel_roughness.png": "c594bb329e6e17b7953f49de52b6be12a21c0f568e4f25a81bf39dfc4351ba28",
+    "assets/materials/industrial/ForgedIron_normal.png": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844",
+    "assets/materials/industrial/SatinSteel_roughness.png": "d00842cbfeab8769461d4525b3ca50b6b4b68bc66d16f926e012d1acd16d2a8d",
+    "assets/materials/industrial/FineConcrete_normal.png": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+    "assets/materials/industrial/CleanEnamel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/PolishedMetal_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+    "assets/materials/industrial/AbrasiveStone_roughness.png": "aa4f5dab52d3800aae786cace502172275148967036e22db78e3a1908168d916",
+    "assets/materials/industrial/FineConcrete_roughness.png": "5b73d72d64696f633030c0adc9fd632f4c41f32da107707b684a2fd0244415a2",
+    "assets/materials/industrial/CoatedCabinet_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/PolishedMetal_color.png": "baf1006288712b1093901f1c6b35786fda604997a01325d95d80989d1658fd44",
+    "assets/materials/industrial/ForgedIron_color.png": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425",
+    "assets/materials/industrial/InsulationLagging_roughness.png": "a2131745d0d26b2438ab0cd42d7f22be258352ee2e182ae73ecb002f0d0f083c",
+    "assets/materials/industrial/WorkingSteel_roughness.png": "28e53d84aedc46d35ee031e507de33793f15b67a0c3fa24be43c9e2ae7151045",
+    "assets/materials/industrial/ReclaimedSheet_normal.png": "b3f92e3d6f77380b59bd53c6bc559a53f722e575f2486381d118fe7007f7aaee",
+    "assets/materials/industrial/InsulationLagging_color.png": "fc8b11697acddab4d5756b5ac3e973fe64b1212040dc2bd9a8e1eeea842bb81b",
+    "assets/materials/industrial/ReclaimedSheet_color.png": "6a08b149e7bb1c4ad6ad20f4f8b9337717958108eddd5fd2015b21739ce9b62a",
+    "assets/materials/industrial/DarkAlloy_roughness.png": "f156ba78fa5ac510829f834f980068f1d4c49127963e517a7d72421505580b47",
+    "assets/materials/industrial/reflection_clouds.png": "3c5b5773891da979d527b266d3836ef615e1daffacec24e8842669b1bb2c2cf2",
+    "assets/materials/industrial/InsulationLagging_normal.png": "76ae35984218162bc5bd8f0bdb229867e1b67a734535bb3eeb7623adb54757c4",
+    "assets/materials/industrial/AbrasiveStone_normal.png": "1ef84ffd1a9ec0e9b787849b9179d7545b02169ab28dc17059c4bf8e022cfad9",
+    "assets/materials/industrial/WorkingSteel_color.png": "24aa89cd9cddd76eda1ea3001c00bb28843aa7c0c2a9c6fa71af69b9a2785394",
+    "assets/materials/industrial/CleanEnamel_color.png": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc",
+    "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a",
+    "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f",
+    "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d"
+  },
+  "host_hashes": {
+    ".asset-image/workshop-g2/v3/workshop.glb": "e10ec0c2f3fdffa506053378915e99cdf24271027e9c638fb194c8b0cf9b1d17",
+    ".asset-image/workshop-g3/v4/modern_workshop.glb": "7f3ce1ff7bd6a09d776c3f02d1347cbd6e68f89404ebef8f5f30809fe39a9c3e",
+    ".asset-image/workshop-g4/v4/advanced_workshop_g4.glb": "689775f8e8a668d212b46d9ec337bf1004b77176ec4e98871da9f10414f163df"
+  },
+  "tool_versions": {
+    "blender": {
+      "version": "Blender 5.2.0 LTS",
+      "executable_sha256": "60ba7a9b6743f7acf101274361fa76409e382ae07cd2007ce07dea30f6b129f2"
+    },
+    "godot": {
+      "version": "4.6.2.stable.official.71f334935",
+      "executable_sha256": "e6b5cfdc226ffb7ec4f4950b0b12ddba4f040624724cff1acce9ae1241cf0034"
+    }
+  },
+  "artifact_hashes": {
+    "workshop_room_forge_g3.blend": "9c7a85d0d3f73925c71875e2d39a902ec69fe181b5323993b357ca508eafc2bb",
+    "workshop_room_forge_g3.glb": "6cc6736f92eb4f465c5a2e2e9c96219b391ba2fa7b7a0afe99d258b05f6d53d5",
+    "metrics.json": "b74feab3bf4350a218238691a3ed349ed2f35ba70e6f3008c9009e798b12e6d4",
+    "geometry-checks.json": "b6058be65d557eb797aaa86ec67634492b98989d9b67ae694327e2dac99f1ff2",
+    "retained-surfaces.json": "33f0b9dc482ae776417a38f1d4d5693c3ad6321cd804684c1c47e801e150df8b"
+  },
+  "render_hashes": {
+    "skylight.png": "7918bb79b655dcd9f5ebf3a2dd95f5e2b4d10807dc0bed6962f10a420a12cbbb",
+    "door-collar.png": "fc5ba837282dfe5f47caea4919e45917646594af219f1470d5f0864b15379084",
+    "chimney.png": "2c7090cee19a8298d3aab28caacbeb30e7aaae1a4ec4b87d381da56b178ac5dd",
+    "mounted-cutaway.png": "6cbb673b90a2063b734c4231b08e7cd178e853207fb8f79fcc5560cd851b1c8d",
+    "cutaway.png": "769b5ae8e9bcddbc67e6856f2a0e085443321bb530c99f3f24dcd5c7d6e89fe1",
+    "g2.png": "c7399dc06db2a1033ad49a752f19b422d8af5a062c26d4ca943c87c6354661d5",
+    "hearth.png": "c8fb245a0dfe0c20b65ccdc2f1e5c76a91e8372096e19c686ba5083282abf871",
+    "g1.png": "78043b6f108fba764d2465231936dc203a9cc8a230ba5c2fc5b9545d68dcc91b",
+    "blower.png": "76742b0a2063774754452fa72804b513028c6500fea6f74a189418064c16cce0",
+    "furnace.png": "41396062fb8c226073aaf4a8b64eeb74c860c6670f70781446367d80cb0be123",
+    "rear.png": "13d647e7a6787c7e821580eea037e50a34bf03e2e9c63d8e2f266fee076ffd59",
+    "roof-ducts-rear.png": "0bc6cddd00386e4a4c30789eb5f836f5558471ff7221e40258b43885a413b137",
+    "roof-ducts.png": "314b1a07b78014c76918fdc3aa4a9cb068d215e62f4217db358265e76beacbb9",
+    "g2-cutaway.png": "316c0a9f368107e0bb4edca3a709d96c4c857a8f41f75c3866b5dd447bd6f366",
+    "g1-cutaway.png": "b66193729b642d8d8f478d38324f2836c771ec0e51200a30d2a20f54d0618462",
+    "mounted-g4.png": "a7d60ea3598b104297c31246072b3b246224a122f8f74d37349c731e15385337",
+    "press.png": "4b6066f43738b4070e4e6112df6f9769e635d6bada8af19be546e811cc3750c4",
+    "mounted-g2.png": "c3b3a08a86e884067f7a91050c0db1b65bf57374878be64cf07ad515b2354ec6",
+    "mounted-g3.png": "434fe396d052e79cac689823f55eb34031e10ef97b5719d182db95a957ef423a",
+    "standalone.png": "6904e488277a5c59dc3b0730f5c733277fbc5028002549ba3fb990af925707de"
+  },
+  "metrics": {
+    "near": {
+      "triangles": 18066,
+      "surfaces": 30,
+      "parts": 406
+    },
+    "medium": {
+      "triangles": 14938,
+      "surfaces": 30,
+      "parts": 406
+    },
+    "far": {
+      "triangles": 12046,
+      "surfaces": 29,
+      "parts": 329
+    }
+  },
+  "geometry": {
+    "passed": true,
+    "lods": {
+      "near": {
+        "checks": 12876,
+        "failures": [],
+        "extraction_routes": [
+          {
+            "source": "furnace",
+            "roof_center": [
+              -0.92,
+              3.0970999999999997,
+              2.33
+            ],
+            "radius": 0.115,
+            "header_port": [
+              -0.55,
+              4.4,
+              3.25
+            ],
+            "centerline": [
+              [
+                -0.9200000166893005,
+                2.25,
+                2.3299999237060547
+              ],
+              [
+                -0.9200000166893005,
+                3.525331735610962,
+                2.3299999237060547
+              ],
+              [
+                -0.9189355969429016,
+                3.555410623550415,
+                2.332646608352661
+              ],
+              [
+                -0.915780246257782,
+                3.5844168663024902,
+                2.3404922485351562
+              ],
+              [
+                -0.9106464385986328,
+                3.611316204071045,
+                2.353257417678833
+              ],
+              [
+                -0.9037173390388489,
+                3.6351494789123535,
+                2.3704864978790283
+              ],
+              [
+                -0.8952399492263794,
+                3.655066728591919,
+                2.3915653228759766
+              ],
+              [
+                -0.8855166435241699,
+                3.6703577041625977,
+                2.4157423973083496
+              ],
+              [
+                -0.8748940825462341,
+                3.6804771423339844,
+                2.442155122756958
+              ],
+              [
+                -0.5951059460639954,
+                3.8695228099823,
+                3.1378448009490967
+              ],
+              [
+                -0.5844833850860596,
+                3.8796422481536865,
+                3.164257764816284
+              ],
+              [
+                -0.5747600793838501,
+                3.8949332237243652,
+                3.188434600830078
+              ],
+              [
+                -0.5662826895713806,
+                3.9148504734039307,
+                3.2095134258270264
+              ],
+              [
+                -0.5593535900115967,
+                3.9386837482452393,
+                3.2267425060272217
+              ],
+              [
+                -0.5542198419570923,
+                3.965583086013794,
+                3.2395076751708984
+              ],
+              [
+                -0.5510644912719727,
+                3.994589328765869,
+                3.2473533153533936
+              ],
+              [
+                -0.550000011920929,
+                4.024668216705322,
+                3.25
+              ],
+              [
+                -0.550000011920929,
+                4.400000095367432,
+                3.25
+              ]
+            ]
+          },
+          {
+            "source": "press",
+            "roof_center": [
+              1.6,
+              3.0749999999999997,
+              2.5
+            ],
+            "radius": 0.1,
+            "header_port": [
+              0.4,
+              4.4,
+              3.25
+            ],
+            "centerline": [
+              [
+                1.600000023841858,
+                2.200000047683716,
+                2.5
+              ],
+              [
+                1.600000023841858,
+                3.530954360961914,
+                2.5
+              ],
+              [
+                1.597001075744629,
+                3.5617871284484863,
+                2.5
+              ],
+              [
+                1.5881167650222778,
+                3.5914642810821533,
+                2.5
+              ],
+              [
+                1.57368004322052,
+                3.618872880935669,
+                2.5
+              ],
+              [
+                1.5542320013046265,
+                3.6429858207702637,
+                2.5
+              ],
+              [
+                1.5305019617080688,
+                3.6628990173339844,
+                2.5
+              ],
+              [
+                1.503379225730896,
+                3.677866220474243,
+                2.5
+              ],
+              [
+                1.4738805294036865,
+                3.687325954437256,
+                2.5
+              ],
+              [
+                0.5563716888427734,
+                3.8861196041107178,
+                2.5
+              ],
+              [
+                0.5215756893157959,
+                3.8936586380004883,
+                2.504011631011963
+              ],
+              [
+                0.48852455615997314,
+                3.900819778442383,
+                2.5158450603485107
+              ],
+              [
+                0.45887553691864014,
+                3.9072437286376953,
+                2.534907102584839
+              ],
+              [
+                0.43411535024642944,
+                3.9126083850860596,
+                2.56024169921875
+              ],
+              [
+                0.4154856204986572,
+                3.916644811630249,
+                2.59057879447937
+              ],
+              [
+                0.4039205312728882,
+                3.9191505908966064,
+                2.624396800994873
+              ],
+              [
+                0.3999999761581421,
+                3.9200000762939453,
+                2.6600000858306885
+              ],
+              [
+                0.4000000059604645,
+                3.919999837875366,
+                3.0899999141693115
+              ],
+              [
+                0.4000000059604645,
+                3.924011468887329,
+                3.125603199005127
+              ],
+              [
+                0.4000000059604645,
+                3.935844898223877,
+                3.15942120552063
+              ],
+              [
+                0.4000000059604645,
+                3.954906940460205,
+                3.18975830078125
+              ],
+              [
+                0.4000000059604645,
+                3.980241537094116,
+                3.215092897415161
+              ],
+              [
+                0.4000000059604645,
+                4.010578632354736,
+                3.2341549396514893
+              ],
+              [
+                0.4000000059604645,
+                4.04439640045166,
+                3.245988368988037
+              ],
+              [
+                0.4000000059604645,
+                4.079999923706055,
+                3.25
+              ],
+              [
+                0.4000000059604645,
+                4.400000095367432,
+                3.25
+              ]
+            ]
+          },
+          {
+            "source": "quench",
+            "roof_center": [
+              1.55,
+              2.9579999999999997,
+              3.4
+            ],
+            "radius": 0.1,
+            "header_port": [
+              1.55,
+              4.4,
+              3.25
+            ],
+            "centerline": [
+              [
+                1.5499999523162842,
+                1.75,
+                3.4000000953674316
+              ],
+              [
+                1.5499999523162842,
+                3.7443604469299316,
+                3.4000000953674316
+              ],
+              [
+                1.5499999523162842,
+                3.754373073577881,
+                3.399686336517334
+              ],
+              [
+                1.5499999523162842,
+                3.7643463611602783,
+                3.398746967315674
+              ],
+              [
+                1.5499999523162842,
+                3.7742414474487305,
+                3.3971850872039795
+              ],
+              [
+                1.5499999523162842,
+                3.7840192317962646,
+                3.3950071334838867
+              ],
+              [
+                1.5499999523162842,
+                3.7936415672302246,
+                3.392221450805664
+              ],
+              [
+                1.5499999523162842,
+                3.8030707836151123,
+                3.3888392448425293
+              ],
+              [
+                1.5499999523162842,
+                3.812269926071167,
+                3.384873390197754
+              ],
+              [
+                1.5499999523162842,
+                4.067729949951172,
+                3.2651267051696777
+              ],
+              [
+                1.5499999523162842,
+                4.076929092407227,
+                3.2611608505249023
+              ],
+              [
+                1.5499999523162842,
+                4.086358070373535,
+                3.2577786445617676
+              ],
+              [
+                1.5499999523162842,
+                4.095980644226074,
+                3.254992961883545
+              ],
+              [
+                1.5499999523162842,
+                4.1057586669921875,
+                3.252815008163452
+              ],
+              [
+                1.5499999523162842,
+                4.1156535148620605,
+                3.251253128051758
+              ],
+              [
+                1.5499999523162842,
+                4.125626564025879,
+                3.2503137588500977
+              ],
+              [
+                1.5499999523162842,
+                4.135639190673828,
+                3.25
+              ],
+              [
+                1.5499999523162842,
+                4.400000095367432,
+                3.25
+              ]
+            ]
+          }
+        ],
+        "scope": "Three-source duct/roof/header connectivity; brick exclusion, plot/stack/aisle, equipment/guards/door/roof and hoses, furnace and chimney openings; static pose only"
+      },
+      "medium": {
+        "checks": 12561,
+        "failures": [],
+        "extraction_routes": [
+          {
+            "source": "furnace",
+            "roof_center": [
+              -0.92,
+              3.0970999999999997,
+              2.33
+            ],
+            "radius": 0.115,
+            "header_port": [
+              -0.55,
+              4.4,
+              3.25
+            ],
+            "centerline": [
+              [
+                -0.9200000166893005,
+                2.25,
+                2.3299999237060547
+              ],
+              [
+                -0.9200000166893005,
+                3.525331735610962,
+                2.3299999237060547
+              ],
+              [
+                -0.9167602062225342,
+                3.5773234367370605,
+                2.3380556106567383
+              ],
+              [
+                -0.9073922634124756,
+                3.6236722469329834,
+                2.361348867416382
+              ],
+              [
+                -0.8929130434989929,
+                3.6593475341796875,
+                2.3973512649536133
+              ],
+              [
+                -0.8748940825462341,
+                3.6804771423339844,
+                2.442155122756958
+              ],
+              [
+                -0.5951059460639954,
+                3.8695228099823,
+                3.1378448009490967
+              ],
+              [
+                -0.5770869851112366,
+                3.8906524181365967,
+                3.1826486587524414
+              ],
+              [
+                -0.5626077651977539,
+                3.926327705383301,
+                3.218651056289673
+              ],
+              [
+                -0.5532398819923401,
+                3.9726765155792236,
+                3.2419443130493164
+              ],
+              [
+                -0.550000011920929,
+                4.024668216705322,
+                3.25
+              ],
+              [
+                -0.550000011920929,
+                4.400000095367432,
+                3.25
+              ]
+            ]
+          },
+          {
+            "source": "press",
+            "roof_center": [
+              1.6,
+              3.0749999999999997,
+              2.5
+            ],
+            "radius": 0.1,
+            "header_port": [
+              0.4,
+              4.4,
+              3.25
+            ],
+            "centerline": [
+              [
+                1.600000023841858,
+                2.200000047683716,
+                2.5
+              ],
+              [
+                1.600000023841858,
+                3.530954360961914,
+                2.5
+              ],
+              [
+                1.5908750295639038,
+                3.5842151641845703,
+                2.5
+              ],
+              [
+                1.564540982246399,
+                3.6314010620117188,
+                2.5
+              ],
+              [
+                1.5240014791488647,
+                3.6671297550201416,
+                2.5
+              ],
+              [
+                1.4738805294036865,
+                3.687325954437256,
+                2.5
+              ],
+              [
+                0.5563716888427734,
+                3.8861196041107178,
+                2.5
+              ],
+              [
+                0.49653083086013794,
+                3.89908504486084,
+                2.512179374694824
+              ],
+              [
+                0.44580018520355225,
+                3.910076856613159,
+                2.546863079071045
+              ],
+              [
+                0.4119030833244324,
+                3.9174211025238037,
+                2.5987708568573
+              ],
+              [
+                0.3999999761581421,
+                3.9200000762939453,
+                2.6600000858306885
+              ],
+              [
+                0.4000000059604645,
+                3.919999837875366,
+                3.0899999141693115
+              ],
+              [
+                0.4000000059604645,
+                3.9321792125701904,
+                3.1512293815612793
+              ],
+              [
+                0.4000000059604645,
+                3.966862916946411,
+                3.203136920928955
+              ],
+              [
+                0.4000000059604645,
+                4.018770694732666,
+                3.237820625305176
+              ],
+              [
+                0.4000000059604645,
+                4.079999923706055,
+                3.25
+              ],
+              [
+                0.4000000059604645,
+                4.400000095367432,
+                3.25
+              ]
+            ]
+          },
+          {
+            "source": "quench",
+            "roof_center": [
+              1.55,
+              2.9579999999999997,
+              3.4
+            ],
+            "radius": 0.1,
+            "header_port": [
+              1.55,
+              4.4,
+              3.25
+            ],
+            "centerline": [
+              [
+                1.5499999523162842,
+                1.75,
+                3.4000000953674316
+              ],
+              [
+                1.5499999523162842,
+                3.7443604469299316,
+                3.4000000953674316
+              ],
+              [
+                1.5499999523162842,
+                3.7618589401245117,
+                3.3990402221679688
+              ],
+              [
+                1.5499999523162842,
+                3.7791473865509033,
+                3.396172523498535
+              ],
+              [
+                1.5499999523162842,
+                3.796018600463867,
+                3.3914313316345215
+              ],
+              [
+                1.5499999523162842,
+                3.812269926071167,
+                3.384873390197754
+              ],
+              [
+                1.5499999523162842,
+                4.067729949951172,
+                3.2651267051696777
+              ],
+              [
+                1.5499999523162842,
+                4.083981513977051,
+                3.25856876373291
+              ],
+              [
+                1.5499999523162842,
+                4.1008524894714355,
+                3.2538275718688965
+              ],
+              [
+                1.5499999523162842,
+                4.118141174316406,
+                3.250959873199463
+              ],
+              [
+                1.5499999523162842,
+                4.135639190673828,
+                3.25
+              ],
+              [
+                1.5499999523162842,
+                4.400000095367432,
+                3.25
+              ]
+            ]
+          }
+        ],
+        "scope": "Three-source duct/roof/header connectivity; brick exclusion, plot/stack/aisle, equipment/guards/door/roof and hoses, furnace and chimney openings; static pose only"
+      },
+      "far": {
+        "checks": 10364,
+        "failures": [],
+        "extraction_routes": [
+          {
+            "source": "furnace",
+            "roof_center": [
+              -0.92,
+              3.0970999999999997,
+              2.33
+            ],
+            "radius": 0.115,
+            "header_port": [
+              -0.55,
+              4.4,
+              3.25
+            ],
+            "centerline": [
+              [
+                -0.9200000166893005,
+                2.25,
+                2.3299999237060547
+              ],
+              [
+                -0.9200000166893005,
+                3.525331735610962,
+                2.3299999237060547
+              ],
+              [
+                -0.9073922634124756,
+                3.6236722469329834,
+                2.361348867416382
+              ],
+              [
+                -0.8748940825462341,
+                3.6804771423339844,
+                2.442155122756958
+              ],
+              [
+                -0.5951059460639954,
+                3.8695228099823,
+                3.1378448009490967
+              ],
+              [
+                -0.5626077651977539,
+                3.926327705383301,
+                3.218651056289673
+              ],
+              [
+                -0.550000011920929,
+                4.024668216705322,
+                3.25
+              ],
+              [
+                -0.550000011920929,
+                4.400000095367432,
+                3.25
+              ]
+            ]
+          },
+          {
+            "source": "press",
+            "roof_center": [
+              1.6,
+              3.0749999999999997,
+              2.5
+            ],
+            "radius": 0.1,
+            "header_port": [
+              0.4,
+              4.4,
+              3.25
+            ],
+            "centerline": [
+              [
+                1.600000023841858,
+                2.200000047683716,
+                2.5
+              ],
+              [
+                1.600000023841858,
+                3.530954360961914,
+                2.5
+              ],
+              [
+                1.564540982246399,
+                3.6314010620117188,
+                2.5
+              ],
+              [
+                1.4738805294036865,
+                3.687325954437256,
+                2.5
+              ],
+              [
+                0.5563716888427734,
+                3.8861196041107178,
+                2.5
+              ],
+              [
+                0.44580018520355225,
+                3.910076856613159,
+                2.546863079071045
+              ],
+              [
+                0.3999999761581421,
+                3.9200000762939453,
+                2.6600000858306885
+              ],
+              [
+                0.4000000059604645,
+                3.919999837875366,
+                3.0899999141693115
+              ],
+              [
+                0.4000000059604645,
+                3.966862916946411,
+                3.203136920928955
+              ],
+              [
+                0.4000000059604645,
+                4.079999923706055,
+                3.25
+              ],
+              [
+                0.4000000059604645,
+                4.400000095367432,
+                3.25
+              ]
+            ]
+          },
+          {
+            "source": "quench",
+            "roof_center": [
+              1.55,
+              2.9579999999999997,
+              3.4
+            ],
+            "radius": 0.1,
+            "header_port": [
+              1.55,
+              4.4,
+              3.25
+            ],
+            "centerline": [
+              [
+                1.5499999523162842,
+                1.75,
+                3.4000000953674316
+              ],
+              [
+                1.5499999523162842,
+                3.7443604469299316,
+                3.4000000953674316
+              ],
+              [
+                1.5499999523162842,
+                3.7791473865509033,
+                3.396172523498535
+              ],
+              [
+                1.5499999523162842,
+                3.812269926071167,
+                3.384873390197754
+              ],
+              [
+                1.5499999523162842,
+                4.067729949951172,
+                3.2651267051696777
+              ],
+              [
+                1.5499999523162842,
+                4.1008524894714355,
+                3.2538275718688965
+              ],
+              [
+                1.5499999523162842,
+                4.135639190673828,
+                3.25
+              ],
+              [
+                1.5499999523162842,
+                4.400000095367432,
+                3.25
+              ]
+            ]
+          }
+        ],
+        "scope": "Three-source duct/roof/header connectivity; brick exclusion, plot/stack/aisle, equipment/guards/door/roof and hoses, furnace and chimney openings; static pose only"
+      }
+    }
+  },
+  "retained_surfaces": {
+    "near": {
+      "protected_objects": 16,
+      "geometry_uv_weathering_material_hash": "5b3546f2207dd91e9551dcc6576d403e32ffde13671ef19b85192c4ed1c34083",
+      "unchanged": true,
+      "brick_materials": 0
+    },
+    "medium": {
+      "protected_objects": 16,
+      "geometry_uv_weathering_material_hash": "b12d8b1bef8a33d041618fa2b42404a6d466ea0b4c7a40c65e9649d2135bba64",
+      "unchanged": true,
+      "brick_materials": 0
+    },
+    "far": {
+      "protected_objects": 16,
+      "geometry_uv_weathering_material_hash": "5edfb4259e3ce0d8f84384233bda1523cfbec2208482108361559fa221038f4b",
+      "unchanged": true,
+      "brick_materials": 0
+    }
+  },
+  "review": {
+    "checks": 199,
+    "failures": [],
+    "passed": true,
+    "runtime": {
+      "global_draw_calls": [
+        62,
+        2
+      ],
+      "scene_frame_p50_ms": 3.55,
+      "scene_frame_p95_ms": 14.473,
+      "scope": "Static Compatibility scene, includes scene/vsync; not isolated GPU cost",
+      "viewport_draw_calls": [
+        62,
+        2
+      ],
+      "visible_draw_call_delta": 60
+    }
+  },
+  "animation": "Static articulated geometry only",
+  "reviewer": "Parent author, not independent; no child agents",
+  "usage_note": "Unavailable token telemetry is recorded as null."
+}

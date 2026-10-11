@@ -1,0 +1,122 @@
+{
+  "id": "liquid_filter_g1",
+  "name": "Liquid Filter G1 \u00b7 Sand and cloth",
+  "family": "liquid_filters",
+  "ladder": "liquid_filter",
+  "grade": 1,
+  "tech_level": 2,
+  "industry": "chemistry",
+  "kind": "module",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 4.2,
+  "ports": [
+    {
+      "id": "slurry_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water",
+        "sour_water",
+        "water"
+      ]
+    },
+    {
+      "id": "filtrate_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "acid"
+      ]
+    },
+    {
+      "id": "cake_out",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "spoil",
+        "new:filter_cake"
+      ]
+    }
+  ],
+  "footprint_metres": [
+    6,
+    6
+  ],
+  "port_areas": [],
+  "budget": {
+    "near": 100000,
+    "medium": 65000,
+    "far": 35000,
+    "surfaces": 45
+  },
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+  "design": {
+    "scope": "Standalone static TL2 sand-and-cloth liquid filter; column uses existing generic enclosure. No automatic game promotion.",
+    "tank_inner_metres": [
+      3.5,
+      2.4
+    ],
+    "hydraulics": {
+      "bed_surface": 2.2,
+      "supernatant": 2.6,
+      "bag_feed": 2.15,
+      "bag_bottom": 1.02,
+      "collector_level": 0.84,
+      "outlet": 0.65
+    },
+    "materials": "Shared brick and workshop timber, forged iron, brass, existing pipe cloth weave, mineral media. No paint or concrete pad.",
+    "maintenance": "Drain and isolate before skimming; rake is parked above the water. Sand is manually shovelled into the southern spent-media chute.",
+    "motion": "Named PumpLever and SkimmingRake groups with pivots, static only."
+  },
+  "overrides": [
+    "Fit the original 6x6m plot by reducing the filter tank interior to 3.5x2.4m and putting bags on the south face, still discharging east.",
+    "Elevate the filter bed so its 2.60m supernatant can feed bags at 2.15m without an unmentioned second pump.",
+    "Brick supports and timber sleepers replace the old concrete slab at TL2.",
+    "Four tall head-box piers occupy sealed cutouts in the bed; their load is carried to the ground.",
+    "Waste is skimmed sand and fines removed during maintenance, not continuous cake production. Hand transfer bridges the isolated filter bed and waste chute.",
+    "Only waterlike suspended-solids service is represented; acid, oil, potable-water efficacy and biological suitability are not certified by this asset."
+  ],
+  "sources": [
+    {
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101A4N3.txt",
+      "use": "Sand/gravel/underdrain order; drain below media before scraping; schematic water-service basis only."
+    }
+  ],
+  "hero": {
+    "objects": [
+      "Tank_",
+      "Head_box_",
+      "Hanging_filter_bag"
+    ],
+    "measure": "height"
+  },
+  "accent_objects": [
+    "Bag_throat_clamp",
+    "Bag_distribution",
+    "Gauge_brass_scale",
+    "Pump_rod"
+  ]
+}

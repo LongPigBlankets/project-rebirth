@@ -1,0 +1,29 @@
+# Forge Room G3 — TL5
+
+This is the third and final Forge attachment grade. It occupies the same 4×4m independent plot, 0.30m floor, 1.6×2.15m doorway and workshop/room-door-v1 mount as approved G1 and G2. The chimney stays in the same location and reaches the same 8.4m absolute height. G3 receives its own explicitly named ForgeStack allowance on all 16 compatible workshop bays; arbitrary rooms cannot use that allowance. Technology gating and gameplay installation remain separate from this appearance review.
+
+There is no brick geometry or assigned brick material at any LOD. Low masonry walls are replaced with framed sheet panels. Steel legs and bearing plates carry the upper frame directly to the common concrete raft. The low rear panels and doorway stay clear of the host collar. Neutral shared SheetGrey and SatinSteel dominate; metallurgy blue is limited to machine covers and identification strips. Existing concrete maps are reused on the foundations.
+
+The reheat chamber is electrically heated. Its former gas burners and supply hardware are removed. Cast ceramic plugs and service caps close the former roof penetrations. Heating elements sit on ceramic supports inside the chamber. A raised insulated door slides in guides outside the loading mouth, with two actuator rods and connected clevises. The door is shown in its parked-open pose, so the loading opening and hot stock remain readable. The lining uses the existing Shared_Refractory finish as cast ceramic insulation; it is not an exterior brick wall or concrete texture.
+
+The hydraulic forging press gains side guards, optical sensor columns, an electronic valve actuator and an operator console. Its structural frame, crown opening, guided ram, working die gap and hydraulic supply/return remain real geometry. The anvil and quench trough remain manual finishing stations within the compact cell. This is a controlled workshop machine, not a fully automated production line or a rated safety installation.
+
+Three separate extraction pickups serve the furnace chamber, a local press hood and a quench hood. Smooth hollow ducts pass through three actual roof openings with sloped flashing plates and raised collars. Above the roof, the ducts turn into a shared horizontal header, whose side connection enters a wider collector on the stack. Duct and collector junctions are bored through the skins; the pipes do not stop at opaque caps. The original direct furnace-to-stack duct is removed.
+
+The header rests on a steel portal and support arms tied into the room frame. The collector and main chimney remain on the existing independent footing. The collector has bolted flanges, formed transitions, an inspection cover and an externally mounted damper actuator. The upper flue and rain cap retain the same 8.4m limit. All geometry remains inside the existing room and named stack clearance; no footprint exception was needed.
+
+This is a compact visual interpretation of a common process-fume extraction system. It is not a filtration/pollution-removal module, and no working fan, airflow rate, damper motion, heat recovery or fluid simulation is claimed. The wider chamber is a collector with service access, not a storage tank or a scrubber. Existing static door and press limitations remain.
+
+Extra hollow ducts, collars and collector detailing increase the measured mesh cost. The scoped LOD ceilings are now 30k/22k/14k triangles with 32 surfaces. Actual counts and draw-call measurements are reported, rather than treating the ceilings as the runtime cost.
+
+Manufacturer references guide mechanism choices, not exact replicas:
+
+- [Nabertherm electrically heated forging chambers](https://nabertherm.com/en/products/industrie/thermprozesstechnik/prozesse-unter-luft/chamber-furnaces-bogie-hearth-furnaces-3): electric heating on ceramic supports, forging/preheat use and lifting doors.
+- [Plymovent central extraction systems](https://www.plymovent.com/en/products/tev-50hz): multiple local extraction points feeding a common system; a mechanism reference, not a rated installation.
+- [Schuler press modernization](https://service.schulergroup.com/us/solutions/modernization/index.html): control upgrades for hydraulic and servo presses. No pressure, force or productivity rating is assigned to this game geometry.
+
+Checks cover no-brick materials at every LOD, plot and named stack bounds, the central aisle, door/roof/equipment separation, guard and hydraulic-line clearances, loading and chimney openings, every roof/header connection, sampled duct centreline continuity, hood/equipment separation and branch-to-branch clearances, all declared sockets through four rotations, occupied-slot rejection and G1-to-G3 mount preservation. The original foundation, anvil and quench geometry/material/UV/weathering signatures are retained. The author also inspects isometric, cutaway, equipment and mounted views. These are scoped geometry checks, not proof of an operating cycle.
+
+PressRam and FurnaceDoor are separate groups. No animation clip, swept-motion approval, electric consumption, new recipe, research unlock or playable placement is included. Actual LOD counts and scene measurements appear in REVIEW.md. This pass uses no child agents; unavailable token telemetry is recorded as null.
+
+The rear roof now has an Advanced Workshop-style barrel rooflight beside the shared workshop wall (Z=0). It uses the established Workshop_Monitor_Glass finish, curved glazing, metal ribs, end panes and raised weather curbs. A real 2.80×0.84m aperture removes roof sheet and standing seams beneath the glazing. Side trimmers span the retained purlins at Z=0.30 and 1.50m. The extraction penetrations remain farther forward. Scoped checks test the opening and rooflight clearance from machinery, lights and extraction; the mounted G4 view checks the visual relationship with the host rooflights.

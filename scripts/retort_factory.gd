@@ -5,7 +5,7 @@ const RETORTS=["retort", "brick_retort", "alloy_retort"]
 const MAPS={"Retort_Brick":"steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick","Retort_Stone":"steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory","Retort_Fittings":"steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron"}
 static var materials:Dictionary={}
 static func create(kind:String="retort") -> Node3D:
-	var routed:bool=kind not in SUPPORTED and preload("res://scripts/module_routes.gd").factory(kind)=="retort"
+	var routed:bool=preload("res://scripts/module_routes.gd").factory(kind)=="retort"
 	if kind not in SUPPORTED and not routed: return null
 	var asset:String="copper_retort" if kind=="retort" else kind
 	var path:String=preload("res://scripts/module_routes.gd").asset(kind) if routed else "res://assets/buildings/retort/"+asset+".glb"
@@ -39,6 +39,7 @@ static func configure(node:Node,paint_industry:String="chemistry") -> void:
 		if str(node.name).ends_with("_near"): node.visibility_range_end=40
 		if str(node.name).ends_with("_medium"): node.visibility_range_begin=40; node.visibility_range_end=100
 		if str(node.name).ends_with("_far"): node.visibility_range_begin=100
-		node.visibility_range_begin_margin=2 if node.visibility_range_begin>0 else 0
-		node.visibility_range_end_margin=2 if node.visibility_range_end>0 else 0
+		# Separate LOD meshes must not have independent hysteresis dead zones.
+		node.visibility_range_begin_margin=0
+		node.visibility_range_end_margin=0
 	for child in node.get_children(): configure(child,paint_industry)

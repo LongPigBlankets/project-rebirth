@@ -1,0 +1,82 @@
+{
+  "id": "workshop_room_chemical",
+  "name": "Chemical Room G1",
+  "grade": 1,
+  "tech_level": 2,
+  "supported_tech_levels": [
+    2,
+    3
+  ],
+  "technology_status": "Owner confirmed G1 TL2\u20133 and G2 TL4\u20135 on 2026-09-29.",
+  "kind": "attachment",
+  "industry": "chemistry",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 9.2,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "east_north",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 28000,
+    "medium": 18000,
+    "far": 10000,
+    "surfaces": 26
+  },
+  "base_source": ".asset-image/forge-g1/v4/workshop_room_forge.blend",
+  "base_source_sha256": "574831bc4365e9019cfcd9a291929ae95e1cb10f3a7ecba1dc96761468b0a4ef",
+  "design": {
+    "shell": "Timber-boarded laboratory annex with shared concrete curb, dark iron straps and symmetrical gabled dark-metal roof. Same 4x4m plot, .30m floor, 1.6x2.15m doorway and central aisle.",
+    "hero": "Glazed fume cabinet with shallow flat extraction top, timber lower drawers and cold-chemistry titration stand; no furnace, hearth, burner or heated retort.",
+    "bench": "Slate-topped timber cabinet bench with drawers, beam balance, reagent bottles and supported glass apparatus.",
+    "storage": "Former carboy rack bay replaced by exposed full-height fabricated metal tank. Small reagent bottles remain on bench shelf.",
+    "water": "Small hand-filled gravity header tank, continuous brass supply to a tap, hollow lead-lined sink and trap draining to a covered removable receiver; no imaginary host service or pipe port.",
+    "exhaust": "Slender dark iron extraction vent replaces the masonry chimney; open bore and roof flashing, within the existing 9.2m clearance allowance. Visual ventilation route only, not chemical compatibility or airflow certification.",
+    "animation": "Static rest pose only. FumeSash is a separate geometry group; no working sash or chemistry animation.",
+    "materials": "Existing shared timber, concrete, forged iron, working steel and brass. New scoped slate, lead and reagent glass finishes represent actual distinct components.",
+    "transparency": "One thin translucent sash pane permits inspection of the hood apparatus. All reagent bottles and external glazing remain opaque; no nested glass transparency.",
+    "masonry": "No brick geometry or assigned brick materials in any LOD. Cast concrete curbs use the same FineConcrete finish as the raft.",
+    "side_tank": "Full-height fabricated metal vessel at local -X, toward workshop front (+Z) when mounted east_north. Recessed side bay exposes curved shell without changing 4x4m footprint. Independent concrete pad, iron supports/hoops, formed ends, top hatch and closed service valve. Real roof cutout and flashing. Contents unspecified; no gameplay port invented."
+  },
+  "overrides": [
+    "Current 4x4m metre plot, .30m floor and shared doorway supersede legacy 4.4m slab and 2.2m door.",
+    "No external storage/catchpit encroachment. Everything fits in the reserved plot.",
+    "Room grade does not reskin to host grade; collar remains host-owned.",
+    "No unverified gas, water or electricity connections to host; cold bench work and self-contained water.",
+    "No G2 geometry or research gates introduced during first-grade review.",
+    "Owner revision: no furnace; less brick, more timber/dark iron and roof silhouette distinct from Forge.",
+    "Owner: no bricks at all. Remaining brick plinth replaced by cast concrete curb.",
+    "Owner requested a full-height metal tank projecting from the side toward the workshop front. Side wall is recessed in former rack bay; external plot stays unchanged."
+  ],
+  "sources": [
+    {
+      "url": "https://blog.sciencemuseum.org.uk/9893-2/",
+      "use": "Historical chemistry-laboratory benches, central aisle, bottle racks and fume cupboards."
+    },
+    {
+      "url": "https://m.labconco.com/product/basic-laboratory-hoods",
+      "use": "Sash, baffle and exhaust connection arrangement; modern mechanism reference only, not historical style or certification."
+    }
+  ]
+}

@@ -44,7 +44,7 @@ import asset_ladder
 
 DEFAULT_GODOT = "/Users/crisu/Desktop/Godot.app/Contents/MacOS/Godot"
 CATALOG = "data/catalog/buildings.json"
-CATALOG_FIELDS = ("industry", "ladder", "grade", "tech_level", "footprint", "ports", "port_areas", "kind", "mount", "sockets", "slot_form", "motion", "moving_groups", "animation", "placeable")
+CATALOG_FIELDS = ("industry", "ladder", "grade", "tech_level", "footprint", "ports", "port_areas", "kind", "mount", "sockets", "slot_form", "motion", "moving_groups", "animation", "spray_groups", "placeable")
 REQUIRED_PREVIEW_TESTS = ("candidate_asset_test", "legibility_test")
 FACTORY_SCRIPTS = {"power": "scripts/power_factory.gd", "retort": "scripts/retort_factory.gd", "workshop": "scripts/workshop_factory.gd"}
 TESTS = ["style_tokens_test", "schema_test", "catalog_validation_test", "port_heights_test"]

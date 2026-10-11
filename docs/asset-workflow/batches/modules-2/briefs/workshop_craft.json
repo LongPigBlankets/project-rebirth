@@ -61,11 +61,11 @@
     },
     {
       "id": "workshop_room_forge",
-      "name": "Forge Room G1 · Metallurgy room",
+      "name": "Forge Room G1 · TL2",
       "family": "workshop_craft",
       "ladder": "workshop_room_forge",
       "grade": 1,
-      "tech_level": 3,
+      "tech_level": 2,
       "industry": "metallurgy",
       "kind": "attachment",
       "role": "The metallurgy room of the Workshop, and the first rung of its own ladder: research at this hearth pays the knowledge cost of metallurgy modules, so it is what unlocks the Burner, Process Chamber and Injection Lance ladders (docs/asset-workflow/promotion-rules.md §1). At G1 it pays for TL1-TL2 rungs; G2-G4 are the rungs of this ladder still to be written. It bolts to the chassis's west_south bay, 4.0 m of wall with a doorway through it, so the room stands west of the shop with its open front, chimney, quench trough and coal bunker toward the south-west camera. It is built to the chassis it stands on: timber posts, plank cladding and a 3.2 m wall plate at the Rudimentary Workshop; brick to a sill band with reclaimed sheeting above and a 4.0 m plate at the Workshop; steel corner posts with brick infill to 3.0 m, sheeting above and a 5.4 m plate at the Advanced Workshop. The hearth, chimney, trough and bunker do not change.",
@@ -103,7 +103,10 @@
         "Does building the Forge retire the Crude Smithy, with the smithy's recipes moving into the room, or do both stand and the smithy keep its own slower recipe? The Forge is plainly the same work done better.",
         "Room grade is written in as the room's own rung rather than the chassis rung it stands on (workshop_g3, open question 2). Forge Room G1 therefore pays knowledge for TL1-TL2 metallurgy modules only, and the Burner, Process Chamber and Injection Lance rungs above TL2 wait for G2-G4 of this ladder, which nobody has written. Confirm that reading.",
         "DESIGN-RULES §5 allows roofs on housing, storage and workshop buildings only. Every room in this set carries a sheeted mono-pitch roof; they are parts of the Workshop and take its exception with it. Stated once here for the whole room set."
-      ]
+      ],
+      "supported_tech_levels": [2],
+      "authoritative_scoped_brief": "docs/asset-workflow/reviews/forge-g1/scoped-contract.json",
+      "authoritative_override": "Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved."
     },
     {
       "id": "workshop_room_chemical",
@@ -149,7 +152,8 @@
         "The flue adjacency is answered by fixing the bays: the Forge takes west_south and the Chemical Room east_north, diagonally across the chassis, so the 9.6 m hearth chimney cannot rob the 9.2 m fume stack. The stack also stands beside the monitor's patent-glazed east cheek, but it discharges at 9.2 m against a monitor ridge of 7.4 m and ventilator caps of 8.1 m, so the plume clears the glazing rather than drawing past it. Confirm the fixed bay map in workshop_g3, or both questions come back.",
         "The carboys and the catchpit imply the room holds a real stock of Acid, Alkali and Solvent. May a room hold goods, or is everything it uses drawn from the settlement's stores at the moment of use?",
         "The bench burns spirit because the chassis has no gas main, only air and water. If a town-gas or cylinder supply is ever added to the Workshop, the spirit lamps become three bench taps and burners and the room gains its first real flame."
-      ]
+      ],
+      "authoritative_override": "Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved."
     },
     {
       "id": "workshop_room_tools",
@@ -194,15 +198,16 @@
       "open_questions": [
         "The crib issues tools over a counter, which implies the room holds a stock of Tools the settlement draws from. Is a room allowed to hold goods, or does the crib read as pure decoration on a research space?",
         "The Tools Room is the manufacturing room and the Workshop chassis is itself a manufacturing building. Does the chassis already count as a grade-1 manufacturing room, making this room grade 2 of the same ladder rather than its first rung? The chassis paint has been moved up to the gable heads and the monitor so the two are at least told apart by where the orange sits."
-      ]
+      ],
+      "authoritative_override": "Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved."
     },
     {
       "id": "workshop_room_electrical",
-      "name": "Power Room G2 · Electrical test room",
+      "name": "Electrical Room G1 · TL2–3",
       "family": "workshop_craft",
-      "ladder": "workshop_room_power",
-      "grade": 2,
-      "tech_level": 3,
+      "ladder": "workshop_room_electrical",
+      "grade": 1,
+      "tech_level": 2,
       "industry": "power",
       "kind": "attachment",
       "role": "The power room of the Workshop at its second rung: the same 2x2 bay, the same empty contract and the same rope brake, restocked for electrical work. Research at this bench pays the knowledge cost of power modules, so it is what unlocks the Generator, Transmission, Compressor and turbine ladders (docs/asset-workflow/promotion-rules.md §1), and at G2 it pays for TL3 rungs as well as the TL1-TL2 rungs G1 covers. It bolts to the chassis's north_west bay, the same bay G1 stands on, with the belt slot in the chassis wall blanked off because this rung takes no mechanical power. It is built to the chassis it stands on: timber posts and plank cladding with a 3.2 m wall plate at the Rudimentary Workshop; brick to a sill band with reclaimed sheeting above and a 4.0 m plate at the Workshop; steel corner posts with brick infill to 3.0 m, sheeting above and a 5.4 m plate at the Advanced Workshop. The pole, the transformer and the test bench do not change.",
@@ -243,15 +248,17 @@
         "The dangling end is gone: nothing is strung to the pin insulators and the transformer is fed by the game's invisible supply, so the pole shows a cross-arm with bare porcelain and a conduit drop. Confirm that reads as intended, or allow one short scenic span to a second pole just outside the footprint.",
         "Electrical and mechanical are folded into one Power Room ladder, G1 drives and G2 electrical, because promotion-rules.md §1 gives each industry one room. That is what makes this rung G2 rather than a seventh room; confirm the fold (workshop_g3, open question 1).",
         "G2 keeps G1's bedplate, rope brake and water tank rather than replacing them. Is a room rung allowed to carry a part of the rung below forward as visible geometry, or must every rung be modelled clean?"
-      ]
+      ],
+      "supported_tech_levels": [2, 3],
+      "authoritative_override": "Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved."
     },
     {
       "id": "workshop_room_mechanical",
-      "name": "Power Room G1 · Drives and test room",
+      "name": "Mechanical Room G1 · TL2–3",
       "family": "workshop_craft",
-      "ladder": "workshop_room_power",
+      "ladder": "workshop_room_mechanical",
       "grade": 1,
-      "tech_level": 3,
+      "tech_level": 2,
       "industry": "power",
       "kind": "attachment",
       "role": "The power room of the Workshop at its first rung: research at this test stand pays the knowledge cost of power modules, so it is what unlocks the Steam, Hydro, Transmission and Gas Turbine ladders (docs/asset-workflow/promotion-rules.md §1). Power has one room, not two: this is G1, drives and measurement, and the electrical test room is G2 of the same ladder. It bolts to the chassis's north_west bay, one of the only two bays the shop's line shaft reaches, so the room stands north of the shop and takes its drive through the belt slot in the chassis wall. It is built to the chassis it stands on: timber posts and plank cladding with a 3.2 m wall plate at the Rudimentary Workshop; brick to a sill band with reclaimed sheeting above and a 4.0 m plate at the Workshop; steel corner posts with brick infill to 3.0 m, sheeting above and a 5.4 m plate at the Advanced Workshop. The belt through the wall and the test stand do not change.",
@@ -289,15 +296,17 @@
         "The stand is brake-only: it is driven from the shop's own shaft and measures what a drive gives, because the chassis carries air and water but no fuel, steam or gas a test engine could burn. Should a later rung of this ladder add a fired test engine once the Workshop has a gas or steam supply, or is proving drives against the shaft the whole of what this room does?",
         "Electrical and mechanical are folded into one Power Room ladder, G1 here and G2 in the electrical test room, because promotion-rules.md §1 gives each industry one room. Confirm that fold, or split them again and rewrite §1 (workshop_g3, open question 1).",
         "The room must stand on north_west or north_east because the line shaft runs only along the north gable wall, inside the strip the crane's end-stop keeps clear. That settles this brief's old question against free bay placement: a belt-taking room cannot go anywhere the crane traverses with a slung load."
-      ]
+      ],
+      "supported_tech_levels": [2, 3],
+      "authoritative_override": "Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved."
     },
     {
       "id": "workshop_room_computer",
-      "name": "Computer Room G1 · Machine room",
+      "name": "Computer Room G1 · TL3",
       "family": "workshop_craft",
       "ladder": "workshop_room_computer",
       "grade": 1,
-      "tech_level": 5,
+      "tech_level": 3,
       "industry": "civic",
       "kind": "attachment",
       "role": "The civic room of the Workshop, and the first rung of its own ladder: research done on these machines pays the knowledge cost of civic modules (docs/asset-workflow/promotion-rules.md §1 gives each industry one room, and this is the one for civic), which is why it carries civic limewash. Room grade is the room's own rung and not the chassis rung it stands on (workshop_g3, open question 2), so G1 pays for TL1-TL2 civic modules and the TL3-TL5 rungs wait for G2 and above. It is also the room the owner has named, so computers are allowed here and nowhere else in this batch. It bolts to the chassis's west_north bay, where the west apron gives the condensers open ground for their air. On a Rudimentary Workshop or Workshop chassis it is the same sealed box with the older wall material and plate height; only at the Advanced Workshop does it sit flush under a 5.4 m eaves. The sealed door, the condenser deck and the tray do not change.",
@@ -335,11 +344,13 @@
         "This room is TL5 on a chassis that is TL4 at its best rung. Is a room allowed to exceed the chassis technology level, or must the Advanced Workshop be the gate for both rungs of this ladder?",
         "Should the Computer Room require the Power Room to be fitted first? It is the only room whose supply quality matters and the battery cabinet is there because of it, but the two rooms are now on opposite corners of the chassis (west_north and north_west) rather than side by side.",
         "The room is civic because §1 gives each industry one room and nothing else in the set is civic. If the owner would rather it gate manufacturing - chips, boards and computers are manufacturing goods - then civic loses its room, the paint goes orange and the Tools Room loses its unique colour."
-      ]
+      ],
+      "supported_tech_levels": [3],
+      "authoritative_override": "Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved."
     },
     {
       "id": "workshop_room_hpc",
-      "name": "Computer Room G2 · HPC hall",
+      "name": "HPC Room G2 · TL5",
       "family": "workshop_craft",
       "ladder": "workshop_room_computer",
       "grade": 2,
@@ -385,7 +396,9 @@
       "open_questions": [
         "Both rungs of this ladder stand on the same west_north bay. Can a room ladder be upgraded in place, so G2 replaces G1's plant on the bay it already occupies, or must the player clear the bay and rebuild? The shell, door, window and tray are identical, which argues for upgrade in place.",
         "This rung is TL5 on a chassis that is TL4 at its best rung, the same question G1 raises. If the Advanced Workshop must gate both, the civic ladder starts two technology levels above every other room in the set."
-      ]
+      ],
+      "supported_tech_levels": [5],
+      "authoritative_override": "Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved."
     },
     {
       "id": "smithy",
@@ -543,5 +556,6 @@
         "The plant carries exactly one hand pump, for the boiled wort up to the worm and the wash up to the still. Every other movement falls. Pure gravity cannot be had: the last vessel's outlet has to finish above a port at 0.65 m, and stacking mash tun, copper, cooler, fermenters and racking square above that inside 7.6 m leaves the copper's fire chamber underground. Confirm the pump, or raise the ladder's height allowance and drop it at a later rung."
       ]
     }
-  ]
+  ],
+  "workshop_attachment_override": {"authoritative_ladders": "data/catalog/workshop_room_ladders.json", "date": "2026-09-29", "note": "Owner ruling supersedes room grade/TL and merger proposals in legacy prose. Workers use scoped review contracts; the old dimensions and host assumptions are not authoritative."}
 }

@@ -21,7 +21,7 @@ func run() -> void:
 	expect(c.elevated_centerlines_m==[1.0,2.0,3.0,4.0,5.0],"Five supported elevation tiers")
 	var data:=V.contract();data.indicators.clear();expect(not V.contract().indicators.is_empty(),"Caller cannot mutate shared contract")
 	var build:="build-v15"
-	var asset_dir:="res://art_source/review_candidates/pipes"
+	var asset_dir:="res://assets/pipes/reviewed"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--build="):
 			build=arg.trim_prefix("--build=")

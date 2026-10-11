@@ -1,0 +1,304 @@
+{
+  "id": "separator_g2",
+  "name": "Separator G2 \u00b7 Pulsating jig",
+  "family": "separators",
+  "ladder": "separator",
+  "grade": 2,
+  "tech_level": 3,
+  "industry": "metallurgy",
+  "kind": "module",
+  "role": "The same density split as G1, driven by a machine instead of an arm: air pulses a water column under a fixed screen, the bed stratifies continuously, a refuse elevator lifts the heavy fraction clear and the washed light fraction runs off the end weir. Feed is elevated from the north chute and water comes in on the west; both dressed streams leave east on one two-lane chute bank and black water south. The ladder's rule holds: concentrate_out carries the valuable stream and tailings_out the waste, so on an ore feed the elevator's heavy discharge takes the concentrate lane and on a coal feed the weir's floats do, swapped by the diverter in the bank. The backbone of the washery once a settlement has a motor to spare.",
+  "real_world": "A Baum air-pulsated coal washer of the type Fritz Baum patented in 1892 and built across the Ruhr and South Wales to about 1940: twin cells with the air chamber down one side, a rotary air valve on a motor drive, a fixed screen deck, float-controlled refuse gates and a bucket elevator for the reject. References: Baum's washer as described in the Colliery Guardian coal-preparation series; Harz plunger jig practice; Taggart, Handbook of Mineral Dressing, chapters on jigging and hutch control.",
+  "efficiency_story": "A man on a beam gives an uneven stroke and stops to draw the hutch. The rotary air valve gives the same pulse every time and never tires, so the bed keeps its layers and the cut holds where the operator set it; the float gate draws the refuse continuously instead of in batches, so the machine no longer loses a bedful every time someone opens a gate. Two cells in series let the first take the heaviest reject and the second polish what is left, which is what lifts recovery well past the hand jig on the same water.",
+  "footprint": [
+    4,
+    3
+  ],
+  "height_max": 6.6,
+  "ports": [
+    {
+      "id": "feed_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "hematite",
+        "coal",
+        "sand"
+      ]
+    },
+    {
+      "id": "water_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water"
+      ]
+    },
+    {
+      "id": "black_water_out",
+      "offset": [
+        0,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water"
+      ]
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "product_area",
+      "kind": "out",
+      "area": "chute",
+      "offset": [
+        3,
+        1
+      ],
+      "direction": "east",
+      "connections": [
+        {
+          "id": "concentrate_out",
+          "transport_class": "bulk",
+          "carries": [
+            "hematite",
+            "coal",
+            "tin"
+          ]
+        },
+        {
+          "id": "tailings_out",
+          "transport_class": "bulk",
+          "carries": [
+            "spoil"
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "One welded steel jig body 5.2 m long, 2.2 m wide and 2.6 m deep filling the middle of the pad, split into two cells with the air chamber running along its north side, the upper third painted and the riveted lower body plain, screen decks at 1.9 m under hinged hoods.",
+  "tall_element": "The feed elevator and distributor box on their braced steel trestle: a boarded steel box 1.6 x 1.4 m whose lid stands at 6.4 m above the north-west corner with the elevator's cased head beside it at 6.6 m, and the air valve's vent pipe rising alongside.",
+  "components": [
+    {
+      "name": "Plinth, sumps and slime cone",
+      "function": "carries the jig body and both elevator boots, collects the wash-down, and drops the coarsest slime out of it before the water leaves",
+      "form": "concrete raft 7.6 x 5.6 x 0.35 m with two recessed sumps 0.8 x 0.8 x 0.5 m, a 0.15 m kerb on the south and west edges and a fall to the south-west; a 0.9 m diameter steel cone 1.8 m deep on three legs set in a pit at the south-west corner with its rim below sump level, a tangential inlet, an overflow launder around the rim at 1.5 m and a sludge valve whose draw is barrowed to the refuse elevator boot, so both sumps drain to it by gravity and nothing has to be pumped out of a recess",
+      "materials": [
+        "concrete",
+        "iron"
+      ],
+      "place": "whole footprint less a 0.2 m margin; cone in the south-west pit, rim at 1.5 m, sump inverts falling to it",
+      "connects_to": [
+        "Jig body and screen decks",
+        "Refuse elevator and chute bank",
+        "black_water_out"
+      ]
+    },
+    {
+      "name": "Jig body and screen decks",
+      "function": "the hero: holds the water, the two cells and the air chamber that pulses them, and carries the beds the separation happens on",
+      "form": "welded and riveted steel body 5.2 x 2.2 x 2.6 m on four plate legs, U-section in plan with the air chamber 0.9 m wide down the north side, two bolted access doors and a division plate between the cells; two punched-plate decks 2.2 x 1.9 m at 1.9 m in bolted frames, each under a hinged painted hood with a 0.5 m inspection door",
+      "materials": [
+        "iron",
+        "blue"
+      ],
+      "place": "centre, long axis east-west, body 0.35-2.95 m with the painted band above 2.1 m, hood crowns at 2.6 m",
+      "connects_to": [
+        "Air valve, blower and drive",
+        "Hutch cones and float gates",
+        "Product weir and drain screen"
+      ]
+    },
+    {
+      "name": "Air valve, blower and drive",
+      "function": "the drive: a fan makes low-pressure air and a rotary valve chops it into the pulse by opening the air chamber alternately to the blower and to the vent",
+      "form": "0.6 m centrifugal fan with a 0.4 m motor on a bedplate and a mesh weather inlet facing north, a 0.3 m duct up to a 0.45 m cast rotary valve on a stub shaft, a 0.5 m ribbed motor with a belt under a mesh guard, a 0.25 m vent stack, and a black cable on cleats to a cast junction box at 1.2 m",
+      "materials": [
+        "iron",
+        "cable_black"
+      ],
+      "place": "north side, fan 0.35-1.4 m on the plinth, valve on a bracket at 3.0-3.8 m, vent stack to 5.2 m",
+      "connects_to": [
+        "Jig body and screen decks"
+      ]
+    },
+    {
+      "name": "Feed distributor box and trestle",
+      "function": "takes the elevator discharge, spreads it across the full width of the first cell and keeps the bed level",
+      "form": "braced steel trestle of 0.15 m channel, 5.6 m tall, carrying a boarded steel box 1.6 x 1.4 x 0.8 m with a sloping lip plate, two adjustable tongue gates and an open feed side under the elevator spout; lid at 6.4 m",
+      "materials": [
+        "iron",
+        "blue"
+      ],
+      "place": "north-west, box 5.6-6.4 m, discharge lip over the first cell at 5.4 m",
+      "connects_to": [
+        "Feed elevator",
+        "Jig body and screen decks"
+      ]
+    },
+    {
+      "name": "Water header and valves",
+      "function": "sets hutch water to each cell independently, which is how the cut is tuned",
+      "form": "0.125 m pipe from the west port at 0.65 m rising to 2.6 m, two gate valves with handwheels at 1.2 m, a brass pressure gauge on a bracket and two branch pipes into the hutches",
+      "materials": [
+        "iron",
+        "brass"
+      ],
+      "place": "west edge then east along the south side of the body, 0.65-2.6 m",
+      "connects_to": [
+        "water_in",
+        "Hutch cones and float gates"
+      ]
+    },
+    {
+      "name": "Hutch cones and float gates",
+      "function": "hold the heavy reject under each deck and draw it continuously at the rate the float sets",
+      "form": "two conical hutches 1.9 m across narrowing to a 0.3 m mouth at 0.8 m, each with a copper float on a rod, a linkage to a counterweighted gate and a scale plate showing the set point",
+      "materials": [
+        "iron",
+        "copper"
+      ],
+      "place": "under each deck, 0.8-1.9 m, floats and scale plates facing south",
+      "connects_to": [
+        "Jig body and screen decks",
+        "Refuse elevator and chute bank"
+      ]
+    },
+    {
+      "name": "Refuse elevator and chute bank",
+      "function": "lifts the drawn heavy fraction out of the water, drains it on the way up, and carries the two-lane chute bank both dressed streams leave by, with the diverter that decides which lane is the product",
+      "form": "perforated-bucket chain elevator in a 0.7 m casing, boot in the south sump, head sprocket at 4.6 m with a small geared motor and a mesh guard, a drain apron back to the sump; then a two-lane chute bank with bolted wear liners, lanes 0.6 m wide and 0.9 m apart falling at 42 degrees to the east edge, the upper lane mouth at 1.4 m fed from the elevator head and the lower at 0.8 m fed from the product weir, and a cast diverter flap on a quadrant lever at 1.2 m that swaps the two",
+      "materials": [
+        "iron",
+        "cable_black"
+      ],
+      "place": "south side, casing 0-4.6 m, chute bank running east to the middle tile of the east edge",
+      "connects_to": [
+        "Hutch cones and float gates",
+        "Product weir and drain screen",
+        "product_area"
+      ]
+    },
+    {
+      "name": "Product weir and drain screen",
+      "function": "the washed light fraction leaves over the end of the second cell and loses its water on a short screen before the chute bank",
+      "form": "adjustable weir plate 2.2 m wide at 2.05 m, then a fixed drain screen 1.6 x 1.2 m at 30 degrees over a drip pan, into a 0.6 m launder to the lower lane of the chute bank at 1.4 m",
+      "materials": [
+        "iron"
+      ],
+      "place": "east end of the body, 1.2-2.05 m",
+      "connects_to": [
+        "Jig body and screen decks",
+        "Refuse elevator and chute bank"
+      ]
+    },
+    {
+      "name": "Control board and platform",
+      "function": "the switch and the two numbers an operator sets: air pressure and float position, reached from a proper platform",
+      "form": "grey cabinet 0.6 x 0.9 m at 1.4 m with a lever switch and a brass air gauge, on a post beside an open-grid platform 3.6 x 0.9 m at 2.8 m with a plain handrail and a nine-tread stair",
+      "materials": [
+        "iron",
+        "cabinet_grey",
+        "brass",
+        "cable_black"
+      ],
+      "place": "south side of the body, platform 2.8 m, stair rising east to west"
+    },
+    {
+      "name": "Feed elevator",
+      "function": "lifts the chute feed from the port mouth to the distributor box, because the box stands five metres above the feed port",
+      "form": "welded steel elevator casing 0.6 x 0.7 m with a bucket chain, a boot with a clean-out door and a hand-cleared grid at the feed port mouth, a head sprocket at 6.4 m with a 0.4 m geared motor, a mesh guard and a discharge spout into the open side of the distributor box, and a black cable on cleats down to the cast junction box",
+      "materials": [
+        "iron",
+        "cable_black"
+      ],
+      "place": "north-west, boot 0-0.9 m under the feed port, casing rising against the trestle to a cased head at 6.6 m",
+      "connects_to": [
+        "feed_in",
+        "Feed distributor box and trestle"
+      ]
+    }
+  ],
+  "circuits": [
+    "feed_in (north, 0.8 m bulk chute) -> Feed elevator boot -> bucket chain -> head spout at 6.4 m -> Feed distributor box and trestle -> tongue gates -> lip plate -> first cell of the Jig body and screen decks. Docks a Crusher crushed_out (south, bulk 0.8 m) standing directly north, the first half of the Washery pairing.",
+    "water_in (west, 0.65 m) -> Water header and valves -> two branches -> Hutch cones and float gates, rising through the screen decks as hutch water.",
+    "Air valve, blower and drive -> air chamber on the north side of the Jig body and screen decks -> pulse through both decks; the valve's other port vents to its stack.",
+    "Jig body and screen decks: the heavy fraction works through the decks -> Hutch cones and float gates -> Refuse elevator and chute bank -> upper lane -> product_area.concentrate_out on an ore feed, or product_area.tailings_out on a coal feed.",
+    "Jig body and screen decks: the washed light fraction rides to the east end -> Product weir and drain screen -> lower lane of the chute bank -> product_area.tailings_out on an ore feed, or product_area.concentrate_out on a coal feed, where the floats are the clean coal. The diverter flap is the only part that moves between the two recipes.",
+    "Overflow launder, drip pans and both sumps -> gravity fall to the slime cone in the Plinth, sumps and slime cone -> rim launder -> black_water_out (south, 0.65 m); the cone's sludge valve is drawn into the refuse elevator boot. A Liquid Filter takes that water on its own feed area, the second half of the Washery pairing."
+  ],
+  "paint": {
+    "painted": "the top band of the jig body above 2.1 m, both hinged deck hoods and the feed distributor box: the upper surfaces the strategy camera looks down on, about a fifth of what is seen",
+    "plain": "legs, air chamber, hutches, elevator casing, chutes, settling cone, platform and plinth stay dark steel and concrete"
+  },
+  "accents": [
+    "cable_black: the air-valve motor cable on cleats down to the cast junction box, and the branch to the blower and elevator motors",
+    "brass: the air pressure gauge on the control board and the water pressure gauge on the header",
+    "copper: the two hutch floats on their rods, the moving part an operator watches"
+  ],
+  "moving_groups": [
+    {
+      "name": "AirValve",
+      "pivot": "rotary valve stub shaft at 3.4 m on the north side",
+      "motion": "turns steadily at about one revolution a second, and the vent stack puffs in time with it"
+    },
+    {
+      "name": "RefuseElevator",
+      "pivot": "head sprocket at 4.6 m",
+      "motion": "bucket chain climbs continuously, tipping into the tailings chute at the top"
+    },
+    {
+      "name": "FloatGates",
+      "pivot": "float rod fulcrum on each hutch at 1.6 m",
+      "motion": "the copper floats rise and fall a few centimetres as the reject bed thickens, easing the counterweighted gates open and shut"
+    },
+    {
+      "name": "FeedElevator",
+      "pivot": "head sprocket at 6.4 m over the distributor box",
+      "motion": "bucket chain climbs continuously while the module is fed, tipping into the open side of the box"
+    },
+    {
+      "name": "DiverterFlap",
+      "pivot": "quadrant shaft on the chute bank at 1.2 m",
+      "motion": "swung over when the recipe changes, so the elevator discharge and the weir launder trade lanes"
+    }
+  ],
+  "state_cues": {
+    "idle": "valve and both elevators still, water flat under the open hoods, floats sitting low",
+    "running": "valve turning, vent puffing, the bed visibly pulsing under the hood doors, the feed elevator climbing on the trestle and the refuse elevator climbing with wet reject, a steady stream over the product weir",
+    "blocked": "elevators stopped with full buckets at their heads, floats up hard against their stops, and the cone overflowing at the rim launder"
+  },
+  "differs_from_previous": [
+    "hero changes from two 1.5 m hand tubs to one 5.2 m welded twin-cell jig body with an air chamber: hero volume roughly triples and height goes 4.6 m to 6.6 m",
+    "material era moves from timber trestle, brick bay and riveted tubs (TL2) to welded and painted steel with four electric drives and cast junction boxes (TL3)",
+    "accent count goes from one (brass cocks) to three (cable, brass gauges, copper floats), and the module gains industry paint, which G1 has none of",
+    "the drive changes from a man on a lever beam to a rotary air valve, so the silhouette gains a vent stack and a distributor trestle, and the hand-cranked feed elevator becomes a motor-driven one twice its height"
+  ],
+  "capital_components": [
+    "frame",
+    "motor",
+    "moving_parts",
+    "piping",
+    "sheet"
+  ],
+  "slot_form": "A 2.4 m section with a conical hutch bottom and a float gate showing on the south face, a bolted air-chamber blister running up the north side of the section to a small rotary valve and vent stub at the flange, one hinged deck inspection door facing east and a black cable on cleats down the outside to the chassis base.",
+  "open_questions": [
+    "The jig needs low-pressure air and makes it with an on-board blower, since air is not one of this module's connections. If a settlement already has a Compressor, should a jig be allowed to take air from it, at a lower build cost? Air and water would then be two inlets of one pipe class and would bank into one area on the west edge.",
+    "Magnetite, reagents and other media arrive at G3 and G4 with no connection to carry them. Confirm the rule that media and reagents are hand-charged on the pad rather than piped, or the whole ladder needs a media connection banked with the feed chute and the contract changes at G3."
+  ]
+}

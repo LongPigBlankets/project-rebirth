@@ -1,0 +1,162 @@
+{
+  "id": "separator_g4",
+  "name": "Separator G4 \u00b7 Froth flotation and pressure filtration",
+  "family": "separators",
+  "grade": 4,
+  "tech_level": 5,
+  "kind": "module",
+  "industry": "metallurgy",
+  "footprint": [
+    4,
+    5
+  ],
+  "height_max": 9.6,
+  "ports": [
+    {
+      "id": "feed_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "hematite",
+        "coal",
+        "sand"
+      ]
+    },
+    {
+      "id": "water_in",
+      "offset": [
+        0,
+        3
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water"
+      ]
+    },
+    {
+      "id": "black_water_out",
+      "offset": [
+        0,
+        4
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water"
+      ]
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "product_area",
+      "kind": "out",
+      "area": "chute",
+      "offset": [
+        3,
+        3
+      ],
+      "direction": "east",
+      "connections": [
+        {
+          "id": "concentrate_out",
+          "transport_class": "bulk",
+          "carries": [
+            "hematite",
+            "coal",
+            "tin"
+          ]
+        },
+        {
+          "id": "tailings_out",
+          "transport_class": "bulk",
+          "carries": [
+            "spoil"
+          ]
+        }
+      ]
+    }
+  ],
+  "footprint_metres": [
+    8,
+    10
+  ],
+  "budget": {
+    "near": 100000,
+    "medium": 65000,
+    "far": 40000,
+    "surfaces": 55
+  },
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+  "previous_artifact": ".asset-image/separator-g3/v5/separator_g3.glb",
+  "first_artifact": ".asset-image/separator-g1/v7/separator_g1.glb",
+  "design": {
+    "scope": "Standalone static G4 TL5, flotation plus two batch filter presses; working process animation and game placement integration pending.",
+    "mechanism": "Conditioning tower gravity-feeds four stepped mechanical flotation cells. Froth concentrate and residual tailings each have separate receivers, pressure pumps and recessed-chamber filter presses. Cake conveyors retain the legacy two bulk chutes. Filtrates collect into the wastewater receiver.",
+    "materials": "Shared concrete, satin steel, dark alloy, polished rods, grey sheet cabinets, clean metallurgy-blue enamel, restrained teal control lights, yellow access guards.",
+    "interfaces": "8\u00d710m plot. Outputs and side water inlet fixed in world space relative to G3; north feed moves 4m north. Connector bank remains .9m spacing and .8m high.",
+    "access": "Fixed ladder to north-side cell walkway and conditioning landing. Ground-level operating controls. Maintenance envelope is a visual staging approximation, not certified design."
+  },
+  "overrides": [
+    "Owner authorises two grid tiles (4m) extra length, unchanged 8m width.",
+    "Retain bulk concentrate instead of obsolete slurry pipe; twin pressure-filter lines also dewater fine tailings.",
+    "North growth preserves all outputs on real external edges; feed relocates explicitly. No unsupported recessed port contract.",
+    "Original 9.6m reagent mast is integrated into the conditioning tower, not a free-standing decorative height proxy."
+  ],
+  "sources": [
+    {
+      "url": "https://www.metso.com/insights/blog/mining-and-metals/general-guide-to-concentrate-filtration/",
+      "use": "Pressure filtration of flotation concentrates."
+    },
+    {
+      "url": "https://www.mclanahan.com/products/filter-presses",
+      "use": "Fine-slurry batch filtration into cake and filtrate."
+    }
+  ],
+  "second_artifact": ".asset-image/separator-g2/v4/separator_g2.glb",
+  "upgrade": {
+    "previous": "separator_g3",
+    "growth_tiles": [
+      0,
+      2
+    ],
+    "growth_direction": "north",
+    "centre_translation_m": [
+      0,
+      0,
+      -2
+    ],
+    "placement_origin_tile_delta_unrotated": [
+      0,
+      -2
+    ],
+    "preserved_endpoints": [
+      "water_in",
+      "black_water_out",
+      "product_area__concentrate_out",
+      "product_area__tailings_out"
+    ],
+    "relocated_endpoints": {
+      "feed_in": {
+        "world_delta_m": [
+          0,
+          0,
+          -4
+        ],
+        "reason": "New north plot edge; owner prioritised existing outputs."
+      }
+    },
+    "occupancy": "Two additional northern tile rows must be free. Existing northern feed must be extended/reconnected; do not auto-upgrade across occupied tiles. Gameplay placement enforcement remains pending."
+  }
+}

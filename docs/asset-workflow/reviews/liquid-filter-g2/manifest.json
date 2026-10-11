@@ -1,0 +1,168 @@
+{
+  "asset_id": "liquid_filter_g2",
+  "grade": 2,
+  "tech_level": 3,
+  "status": "standalone appearance candidate; not approved or game installed",
+  "source_hashes": {
+    ".asset-image/liquid-filter-g1/v4/liquid_filter_g1.blend": "489842bae13cb20b9516efff777d3c783640283d2989e63c52b5c2147e8eaaa8",
+    ".asset-image/liquid-filter-g1/v4/liquid_filter_g1.glb": "e62d1a12d81adeaff71ec05840cca0ebc1cc844cb1dfe07ee6adda0a307ca8c2",
+    "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_color.png": "96f6593aedbfedfc91c4f395ec30c4204227183ce059b14ed13c92c7dceb89c1",
+    "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_normal.png": "cfe6358fe51b399cfe52dba9a72069e31a2df04b5067e128e5e5de2006c1a15d",
+    "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d",
+    "assets/buildings/storage/timber_storage_Storage_Timber_Color.png": "135d93dd4cc1fa004ce80464a80064e624341fa866385c79399750dc6a70f485",
+    "assets/buildings/storage/timber_storage_Storage_Timber_Normal.png": "291f311b7c477e9d00752eeea43d3625a9a6650400830306d4a352176c17ea6b",
+    "assets/buildings/storage/timber_storage_Storage_Timber_Roughness.png": "80bd474dfbbb54f0f00eab5be7e98381a1f519b142ebc2c16fd361f207be387e",
+    "assets/materials/industrial/AbrasiveStone_color.png": "9fd4231bf0a76ccf3d660a578059abde5e8399a2cb2fa5ada36d8c71cdcc5768",
+    "assets/materials/industrial/AbrasiveStone_normal.png": "1ef84ffd1a9ec0e9b787849b9179d7545b02169ab28dc17059c4bf8e022cfad9",
+    "assets/materials/industrial/AbrasiveStone_roughness.png": "aa4f5dab52d3800aae786cace502172275148967036e22db78e3a1908168d916",
+    "assets/materials/industrial/CleanEnamel_color.png": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc",
+    "assets/materials/industrial/CleanEnamel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/CleanEnamel_roughness.png": "c594bb329e6e17b7953f49de52b6be12a21c0f568e4f25a81bf39dfc4351ba28",
+    "assets/materials/industrial/CoatedCabinet_color.png": "bc9c8fc2a512caf569e34fc4d1f84589aa8ccf37fe7b894e82dea775fe9d6efe",
+    "assets/materials/industrial/CoatedCabinet_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/CoatedCabinet_roughness.png": "ebc4966d4c5177bb57501d24b1d5b5bd8dfe4a3b8418bef559d65ccf4b1f97fe",
+    "assets/materials/industrial/DarkAlloy_color.png": "3ddf5e4feeedd5222f4708ca9867781b091df875c1980446e6cc2fb66742453d",
+    "assets/materials/industrial/DarkAlloy_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+    "assets/materials/industrial/DarkAlloy_roughness.png": "f156ba78fa5ac510829f834f980068f1d4c49127963e517a7d72421505580b47",
+    "assets/materials/industrial/FineConcrete_color.png": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+    "assets/materials/industrial/FineConcrete_normal.png": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+    "assets/materials/industrial/FineConcrete_roughness.png": "5b73d72d64696f633030c0adc9fd632f4c41f32da107707b684a2fd0244415a2",
+    "assets/materials/industrial/ForgedIron_color.png": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425",
+    "assets/materials/industrial/ForgedIron_normal.png": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844",
+    "assets/materials/industrial/ForgedIron_roughness.png": "4d8fb7d0cb92dd9cd72e023fa2038edd57da8316fdae8e1c82acd71908cedeb3",
+    "assets/materials/industrial/InsulationLagging_color.png": "fc8b11697acddab4d5756b5ac3e973fe64b1212040dc2bd9a8e1eeea842bb81b",
+    "assets/materials/industrial/InsulationLagging_normal.png": "76ae35984218162bc5bd8f0bdb229867e1b67a734535bb3eeb7623adb54757c4",
+    "assets/materials/industrial/InsulationLagging_roughness.png": "a2131745d0d26b2438ab0cd42d7f22be258352ee2e182ae73ecb002f0d0f083c",
+    "assets/materials/industrial/PolishedMetal_color.png": "baf1006288712b1093901f1c6b35786fda604997a01325d95d80989d1658fd44",
+    "assets/materials/industrial/PolishedMetal_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+    "assets/materials/industrial/PolishedMetal_roughness.png": "c62861c10b946867bdae71088ec518aacc59b3c022617b358863b0fc53d2475b",
+    "assets/materials/industrial/ReclaimedSheet_color.png": "6a08b149e7bb1c4ad6ad20f4f8b9337717958108eddd5fd2015b21739ce9b62a",
+    "assets/materials/industrial/ReclaimedSheet_normal.png": "b3f92e3d6f77380b59bd53c6bc559a53f722e575f2486381d118fe7007f7aaee",
+    "assets/materials/industrial/ReclaimedSheet_roughness.png": "c91f5aec17510ce8d4313fe1b95f3c3b0b9aa9395fd6e71588b3afb3aa9a9634",
+    "assets/materials/industrial/SatinSteel_color.png": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84",
+    "assets/materials/industrial/SatinSteel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/SatinSteel_roughness.png": "d00842cbfeab8769461d4525b3ca50b6b4b68bc66d16f926e012d1acd16d2a8d",
+    "assets/materials/industrial/SheetGrey_color.png": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb",
+    "assets/materials/industrial/SheetGrey_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/SheetGrey_roughness.png": "0245229b96b7426fce645538da2521c74fe9b1a2d0386b76ff0b0d61338d2fcb",
+    "assets/materials/industrial/WorkingSteel_color.png": "24aa89cd9cddd76eda1ea3001c00bb28843aa7c0c2a9c6fa71af69b9a2785394",
+    "assets/materials/industrial/WorkingSteel_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+    "assets/materials/industrial/WorkingSteel_roughness.png": "28e53d84aedc46d35ee031e507de33793f15b67a0c3fa24be43c9e2ae7151045",
+    "assets/materials/industrial/reflection_clouds.png": "3c5b5773891da979d527b266d3836ef615e1daffacec24e8842669b1bb2c2cf2",
+    "assets/materials/pipes/ClothWeave.png": "98f1ac33e155a73994c252ecab6c8990114fa03da37426c91230782f798da913",
+    "data/catalog/style_tokens.json": "bb4dd4a83a6feaa3eb6cb6af6a0047e032c2e42b8b6623243d3ebe1c7338622e",
+    "docs/asset-workflow/reviews/liquid-filter-g1/approval.json": "d8724ca4ae9ee81cab64bb3ef603db2a3cbe5bfacc73b25ec8089b3173cd5888",
+    "docs/asset-workflow/reviews/liquid-filter-g2/ENGINEERING.md": "96fcbb9e1347f92580622be0650b2472d6f9e00880370d44319bd028f09ca517",
+    "docs/asset-workflow/reviews/liquid-filter-g2/original-brief.json": "683fdbe02eb2ec29a71bb1fe8458d8d2d40a536cd0da6b7977735037eeda268e",
+    "docs/asset-workflow/reviews/liquid-filter-g2/scoped-contract.json": "466f400840183e06ca666f78065535d6ac0015863b3d8b00d123db884f788e04",
+    "docs/asset-workflow/reviews/liquid-filter-g2/usage.jsonl": "3cfbe47e28ae9e35e578aa2b8878a4c5022f1ddc3231f9fa1b44bc4ac344c331",
+    "scripts/asset_contract.gd": "425435a837a662fa01220992f5ae8bad3c6ac1af699e726dba5edc04c0518226",
+    "scripts/building_finish.gd": "8d6bcc25df4d683012624a58a59947cfab36149b9d96b6573e549e8e9c0d14df",
+    "scripts/lighting_controller.gd": "d7e15e72ff9893cd83b9a0bd377aca33bd53d02791ccce01a7672fc1128119eb",
+    "scripts/style_tokens.gd": "add1aa7ced8c7e20b217f56357dfd6e272820ed37f31392369423bbedad12e3f",
+    "scripts/workshop_factory.gd": "0076cf5956f56f8ca1059762f1ffd2e5afa5c287a0fd889c5d9d4dbd87318a63",
+    "tests/liquid_filter_g2_review.gd": "52254f6e969f5078bb2055e9ef3d4a9bca55d9e6242d36e648e19786c4d486bc",
+    "tools/asset_contract.py": "6039f63360c06b2ac36e9410c5ec919971ccb9102952f9f53270436615071811",
+    "tools/asset_motion.py": "1990851ea3bbe827cd845333a6ddd03e469d5e020b79cc88ef969902204eba7c",
+    "tools/asset_provenance.py": "04db7ea09b8fcc7e9b7264727dd338e4281099886ed0f7de2624553d23282e55",
+    "tools/blender/access_guards.py": "da1f2b71d759ef3fb6b7ced2366dd165fad4404f64d8f41064032e0ae60e52da",
+    "tools/blender/contract_checks.py": "98e4e69336500338d360ee996aac136ac505451ec16c860e740b91fbbce32427",
+    "tools/blender/curved_shapes.py": "48f64f84b77b3e1d92ea447043dd3a9143583ec6f06cac07c3db0ff3bf8d72a8",
+    "tools/blender/fabricated_ducts.py": "7eb7fa826a6528cdfeb88ca36c2d201f053c6551390fe392d412b662e13545a8",
+    "tools/blender/forge_extraction.py": "fba65f4417175e5ccd90ee51580c4c98d9e984bca5bb58ba7fa63a910be235cf",
+    "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+    "tools/blender/liquid_filter_g2_builder.py": "e423988eb18754221c5d2b5c42796c5da7cd4512358e7ce9d41927c7ebea8c94",
+    "tools/blender/masonry_uv.py": "77cd9edc79513c94327d89ea3ffe64cc423a04f363c9dcb26922ac9ec78c6cd2",
+    "tools/blender/mechanical_shapes.py": "f31c6ddf1f78579ec712e040b4ee90c6531e36bf3bf898f808a0a3cbd31c36cb",
+    "tools/blender/pipe_shapes.py": "795cce750db1b348d3ccd1bd59a41cd80236eb2ae95a0a9a376c86d649a1e9bf",
+    "tools/blender/reflection_environment.py": "aa4a5bcf79ea6ee99fcdd369bedf8b98f79350fd440baaeffb0dde879332cdf4",
+    "tools/blender/review_render.py": "2e8264300f164715d07570a0d69935fdc59d4de05c9345de130f16bae73f401d",
+    "tools/blender/separation_shapes.py": "2b70516e90076b95267f30044c5b4b30c1a0892290b829f3ccd4a1b2e677f732",
+    "tools/blender/shared_materials.py": "9e6dccff48c43137ec6ba26f6331836ca34c8edc9b92a9219b58eaab43a23adf",
+    "tools/blender/tokens.py": "bec826b983b85f85232b94f4c0eb866df8be9adad97cd6dc37713afa190ba670",
+    "tools/blender/vessel_heads.py": "62bcf62d58cf4d9bca8e743eed9dff42e55596c37979b0f1ad8233925296a283",
+    "tools/blender/workshop_mesh.py": "5ef0c6245d2bc043724fe3c03e7755ecce445b2f2bf7df52b7a4d7015d484eb4",
+    "tools/package_liquid_filter_g2_review.py": "4d9cb7df6832574e961afd346f0449a7386f6f892cd5c7df4eeccb755c9726a0"
+  },
+  "tool_versions": {
+    "blender": {
+      "version": "Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)",
+      "executable_sha256": "60ba7a9b6743f7acf101274361fa76409e382ae07cd2007ce07dea30f6b129f2"
+    },
+    "godot": {
+      "version": "4.6.2.stable.official.71f334935",
+      "executable_sha256": "e6b5cfdc226ffb7ec4f4950b0b12ddba4f040624724cff1acce9ae1241cf0034"
+    }
+  },
+  "artifact_hashes": {
+    "liquid_filter_g2.blend": "dd4851d9ea1f6cc890f8f444fc7861da37f83ed92757068712ab7565b48aebba",
+    "liquid_filter_g2.glb": "e6df82dc9c1cfaf4c136e90591b2d21e996c547a911403da4ae03b9b8676e958",
+    "metrics.json": "7d7b428b0d33a87ed6a1c545adc6e8a7bdb892dfffb28a526d1dc4bfe8bb3ac5",
+    "geometry-checks.json": "2708279bd3527659591b92dcd605ca0d94cba6ee82c84c1ffd4179b03cfda19d",
+    "endpoints.json": "4e867ef8a83fecf3b48a578016f8b0472bf499579d7ebc786618123c0d096397"
+  },
+  "render_hashes": {
+    "lod-medium.png": "f4c542850b73ddb7a1cf60300d4366e88665ba15a1ee5ae684b0b9cdf6b676b4",
+    "pump.png": "bd6fb072a6cda0791173cb356f41be3c75ccdde947f531388167915fd5768278",
+    "screw.png": "726920d889da598c4ebfe83f1cd68238726c5faeca47907eb18a4f312a6fb6e5",
+    "plates.png": "bc212a7242c49d121616a734145214032dd25b850853944a9e7261f10b8a28d8",
+    "bottle.png": "f919384168e9e456ed4f1d448a2f1bf73e1b627b4f11e61ac0a71fe42a5cf0e5",
+    "cake-route.png": "accd9b0e60f993551374859afbc2934759582f4ba45220468b000ab1398bacf9",
+    "g1-comparison.png": "e3db4a73d38e9b7e9cab9214b6d4d793ef0ae029216ce0afa2800273af31f484",
+    "top.png": "3af9248f311715d1d654993f1f6cf989a9bd4547ede01c360ff6055103a4327f",
+    "reverse.png": "67899cc969148505e52da90928cc2e44817b4611a57ce653725a69319b7e9d0b",
+    "iso.png": "58477b8ec9713e5f7557e340e621d2a31ac4cf4c30174e77940a773a6301bca2",
+    "lod-far.png": "00eb7eeac743f9710b045c56a7ec03f15b5873cdf510c57b965d5022bb47a58c",
+    "blender-liquid_filter_g2-iso.png": "7bff63704aab9396d425a477f226d9be148744f3869b0be69e27af393eb1d61f",
+    "blender-liquid_filter_g2-top.png": "a60c644e15d5425d981d54e67afa0f47af8de82026507de65b2240393b31e47f",
+    "blender-liquid_filter_g2-ne.png": "8b0554a26368f23cf130d5fa38834dfb4d4738c6300e7bf508e05f0d56a142bc"
+  },
+  "metrics": {
+    "near": {
+      "triangles": 65694,
+      "surfaces": 50
+    },
+    "medium": {
+      "triangles": 36976,
+      "surfaces": 50
+    },
+    "far": {
+      "triangles": 25592,
+      "surfaces": 50
+    }
+  },
+  "geometry": {
+    "passed": true,
+    "lods": {
+      "near": {
+        "checks": 755,
+        "failures": [],
+        "scope": "All-LOD envelope/UV/weathering, actual deck support for generated guards, targeted pipe/structure mesh overlap, twelve plates plus twelve frames. Static rest pose, no stroke or hydraulic validation."
+      },
+      "medium": {
+        "checks": 704,
+        "failures": [],
+        "scope": "All-LOD envelope/UV/weathering, actual deck support for generated guards, targeted pipe/structure mesh overlap, twelve plates plus twelve frames. Static rest pose, no stroke or hydraulic validation."
+      },
+      "far": {
+        "checks": 703,
+        "failures": [],
+        "scope": "All-LOD envelope/UV/weathering, actual deck support for generated guards, targeted pipe/structure mesh overlap, twelve plates plus twelve frames. Static rest pose, no stroke or hydraulic validation."
+      }
+    }
+  },
+  "review": {
+    "checks": 89,
+    "failures": [],
+    "passed": true,
+    "runtime": {
+      "scene_frame_p50_ms": 6.896,
+      "scene_frame_p95_ms": 7.596,
+      "scope": "Compatibility scene including scene/vsync; not isolated GPU cost",
+      "visible_draw_call_delta": 96
+    }
+  },
+  "animation": "Static rest pose; named screw, follower and tray groups are not operating animation",
+  "reviewer": "Parent author; no independent reviewer or child agents",
+  "usage_note": "Unavailable token telemetry is null, not zero."
+}

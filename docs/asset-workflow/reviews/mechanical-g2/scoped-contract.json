@@ -1,0 +1,71 @@
+{
+  "id": "workshop_room_mechanical_g2",
+  "name": "Mechanical Room G2",
+  "grade": 2,
+  "tech_level": 4,
+  "kind": "attachment",
+  "industry": "power",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 3.6,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "east_north",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 24000,
+    "medium": 16000,
+    "far": 10000,
+    "surfaces": 28
+  },
+  "design": {
+    "shell": "Open test-rig side, modern steel portal frame, neutral insulated wall panels and low roof with barrel rooflight. No brick or timber. Same 3.6m height envelope.",
+    "hero": "Motor-driven spur-gear cartridge with supported parallel shafts; smaller upper gear drives separate regenerative load machine. Removable front cover parked in stopped service pose.",
+    "bench": "Steel drawer cabinets, fitting vice, surface plate and digital height gauge, spare gear cover and control terminal.",
+    "interfaces": "Approved G1 foundation and recessed steps unchanged. Same 4x4m plot, .30m floor, 1.6x2.15m host doorway, 1.06m centre aisle. No undeclared external services.",
+    "materials": "Existing fine concrete, satin steel, polished shafts, dark alloy, rough sheet metal, clean burgundy enamel and neutral enamel. New surfaces receive clean weathering; foundation geometry/UV/weathering unchanged.",
+    "animation": "Static DriveGear and LoadGear groups; no operating animation or game power simulation. Show stopped maintenance configuration, not an unguarded running machine."
+  },
+  "overrides": [
+    "Owner-confirmed Mechanical G2 TL4\u20135; electrical room remains a separate chain.",
+    "Direct geometry build continuing the approved G1; no paid concept request.",
+    "New machinery is a compact visual interpretation, not a rated industrial product. No fluid or electrical connection gameplay claimed."
+  ],
+  "sources": [
+    {
+      "url": "https://www.magtrol.com/wp-content/uploads/tsp_brochure_EN.pdf",
+      "use": "Motor/load test bed, inline shaft alignment, welded frame and electronic instruments; no manufacturer dimensions or performance adopted."
+    },
+    {
+      "url": "https://www.magtrol.com/product-category/motor-test-equipment/accessories/",
+      "use": "Supported fixtures and removable coupling guards; gear cover removed only in stopped service review."
+    }
+  ],
+  "supported_tech_levels": [
+    4,
+    5
+  ],
+  "base_source": ".asset-image/mechanical-g1/v5/workshop_room_mechanical.blend",
+  "base_source_sha256": "a69fd896cda7363bb5aefd7414559b2399516f28f808bd5064b23af4635587f6"
+}

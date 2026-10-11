@@ -1,0 +1,10 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "evidence": "cool, approved. next do G2",
+  "stage": ".asset-image/computing-g1/v4",
+  "artifact_hashes": {
+    "workshop_room_computer.blend": "de8cddd9f89e381446d89ea0c248e4ebd9ba8f8a3c5c40186bef64e8662c0c81",
+    "workshop_room_computer.glb": "0fa385c06e3b99ccd263ab88f0d77a19f13d280dd8c39c832c0e5d90735368b3"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "separator_g3",
+  "name": "Separator G3 \u00b7 Dense medium with magnetite",
+  "family": "separators",
+  "grade": 3,
+  "tech_level": 4,
+  "kind": "module",
+  "industry": "metallurgy",
+  "footprint": [
+    4,
+    3
+  ],
+  "height_max": 8.4,
+  "ports": [
+    {
+      "id": "feed_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "hematite",
+        "coal",
+        "sand"
+      ]
+    },
+    {
+      "id": "water_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water"
+      ]
+    },
+    {
+      "id": "black_water_out",
+      "offset": [
+        0,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water"
+      ]
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "product_area",
+      "kind": "out",
+      "area": "chute",
+      "offset": [
+        3,
+        1
+      ],
+      "direction": "east",
+      "connections": [
+        {
+          "id": "concentrate_out",
+          "transport_class": "bulk",
+          "carries": [
+            "hematite",
+            "coal",
+            "tin"
+          ]
+        },
+        {
+          "id": "tailings_out",
+          "transport_class": "bulk",
+          "carries": [
+            "spoil"
+          ]
+        }
+      ]
+    }
+  ],
+  "footprint_metres": [
+    8,
+    6
+  ],
+  "budget": {
+    "near": 80000,
+    "medium": 55000,
+    "far": 32000,
+    "surfaces": 46
+  },
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+  "previous_artifact": ".asset-image/separator-g2/v4/separator_g2.glb",
+  "first_artifact": ".asset-image/separator-g1/v7/separator_g1.glb",
+  "design": {
+    "scope": "Standalone G3 at TL4; fixed ore configuration, static rest pose. Animation, coal route switching and column slot variant remain pending.",
+    "mechanism": "Pump-fed tilted dense-medium cyclone; high desliming sieve and conditioning hopper; separate sloped drain/rinse screens; correct/dilute medium receivers, wet magnetic drum and magnetite recovery.",
+    "gravity": "Feed elevator discharge is above the sieve, which is above the conditioning hopper. The hopper drains to a mixing receiver, whose slurry pump pressurises the cyclone. Explicit pumps handle upward recovery legs.",
+    "interfaces": "Retain all five G1/G2 endpoints and area metadata. East bank is .8m high and .9m spacing.",
+    "presentation": "Owner says connections need not be prominent. Future player overlay: blue for inputs, orange for outputs; not baked into materials or implemented here.",
+    "materials": "Shared concrete, satin steel, dark alloy, polished wear surfaces, grey cabinets, clean metallurgy blue enamel; TL4 yellow guards and rails, black cables."
+  },
+  "overrides": [
+    "Pump-fed compact circuit replaces inconsistent constant-head tower/sieve levels in the old brief.",
+    "Above-ground receivers avoid an unmodelled below-ground foundation and enable visible drainage.",
+    "Fixed ore routing; no decorative single flap claiming to swap two streams.",
+    "Use fixed ladders and two landings within the plot; no infeasible tall short stair."
+  ],
+  "sources": [
+    {
+      "url": "https://www.multotec.com/public/uploads/files/media_files/file_89a6663e3c2393f5078c948123ee1432.pdf",
+      "use": "Pump-fed cyclone circuit, desliming, drain/rinse and magnetic recovery."
+    },
+    {
+      "url": "https://www.bondquip.com/densemediumseparationplants",
+      "use": "Separate sinks/floats screens and supporting pump/magnetic recovery equipment."
+    }
+  ]
+}

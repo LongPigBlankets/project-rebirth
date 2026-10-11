@@ -1,0 +1,122 @@
+{
+  "id": "liquid_filter_g4",
+  "name": "Liquid Filter G4 \u00b7 Membrane",
+  "family": "liquid_filters",
+  "ladder": "liquid_filter",
+  "grade": 4,
+  "tech_level": 5,
+  "industry": "chemistry",
+  "kind": "module",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 8.0,
+  "ports": [
+    {
+      "id": "slurry_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water",
+        "sour_water",
+        "water"
+      ]
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "filtrate_area",
+      "kind": "out",
+      "area": "pipe",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "connections": [
+        {
+          "id": "filtrate_out",
+          "transport_class": "liquid",
+          "carries": [
+            "water",
+            "ultrapure_water",
+            "acid"
+          ],
+          "slot": 1
+        },
+        {
+          "id": "brine_out",
+          "transport_class": "liquid",
+          "carries": [
+            "new:brine",
+            "industrial_salt",
+            "acid"
+          ],
+          "slot": 4
+        }
+      ]
+    }
+  ],
+  "footprint_metres": [
+    6,
+    6
+  ],
+  "budget": {
+    "near": 220000,
+    "medium": 135000,
+    "far": 85000,
+    "surfaces": 90
+  },
+  "base_source": ".asset-image/liquid-filter-g3/v8/liquid_filter_g3.blend",
+  "base_source_sha256": "c2f0f6d8d95a9766863b4714258b97ffe4185a9f167b2ed464bdb9c530ccad14",
+  "hero": {
+    "objects": [
+      "Membrane_"
+    ],
+    "growth_axis": "y"
+  },
+  "accent_objects": [
+    "Safety_",
+    "Control_",
+    "Header_"
+  ],
+  "design": {
+    "scope": "Standalone static TL5 membrane skid; process-column slot form, animation and gameplay integration remain separate.",
+    "mechanism": "Eighteen 0.22m diameter, 1.2m long white composite pressure vessels, three tiers of six. Stainless rack, staged headers, separate permeate takeoffs, cartridge prefilters, high-pressure pump, hydraulic recovery turbocharger, reject tank and isolated CIP skid.",
+    "flow": "Prefilters -> high-pressure feed pump -> booster -> three stages of six vessels in parallel. Separate permeate manifold and concentrate recovery -> break tank. Maintenance CIP feed/return isolated from production.",
+    "materials": "Existing shared chemistry green clean enamel, satin/working steel, dark iron, sheet metal and fine concrete; new white composite finish for polymer pressure-vessel shells."
+  },
+  "overrides": [
+    "Explicit bank slots 1 and 4 retain the G3 filtrate physical location (3,0.65,0), with new concentrate above (3,1.25,0). Marker ID changes to area-derived identity; upgrade migration is pending.",
+    "South cake connection retired per brief; gameplay must warn/block incompatible chute upgrades before integration.",
+    "CIP skid moved south-west to preserve the north 1.3m element withdrawal corridor.",
+    "Use 12 stair treads and a 2.45m north gallery instead of seven excessive risers and a platform above the top caps. Lower caps serviced from the clear floor below; gallery serves middle and upper tiers.",
+    "Recovery is a coaxial hydraulic turbocharger with separate turbine and booster wet ends, avoiding a long exposed shaft across the module. Reject never mixes into feed.",
+    "Parallel vessels within each tier; three tiers staged in series. Cartridge prefilters are not a complete treatment plant for raw black water.",
+    "No claim that RO alone makes ultrapure water, or that all listed liquids are compatible with one membrane chemistry.",
+    "Static author review only; no working animation, hydraulic calculations, code certification or worker-navigation validation.",
+    "Prefilters placed below rack between vessel centre lines; west stair kept free.",
+    "Six hinged gallery gates shown closed; element withdrawal clearance tested with their leaves open/removed. No gate animation implemented."
+  ],
+  "sources": [
+    {
+      "url": "https://www.dupont.com/water/technologies/reverse-osmosis-ro.html",
+      "use": "Permeate/concentrate distinction."
+    },
+    {
+      "url": "https://www.dupont.com/content/dam/water/amer/us/en/water/public/documents/en/RO-NF-FilmTec-Manual-45-D01504-en.pdf",
+      "use": "RO vessel layout, pretreatment and isolated cleaning circuits."
+    },
+    {
+      "url": "https://energyrecovery.com/turbochargers/",
+      "use": "Coaxial turbine/pump hydraulic energy recovery."
+    }
+  ]
+}

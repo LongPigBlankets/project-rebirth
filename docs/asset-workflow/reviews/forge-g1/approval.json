@@ -1,0 +1,10 @@
+{
+  "asset_id": "workshop_room_forge",
+  "grade": 1,
+  "status": "appearance approved; staged, not game installed",
+  "basis": "Owner: good stuff, move on to G2",
+  "artifact_hashes": {
+    "workshop_room_forge.glb": "b113f4d4f68c5895b1c96e739ac6827cb52984cc43f1d0c546fae60c281bc347",
+    "workshop_room_forge.blend": "574831bc4365e9019cfcd9a291929ae95e1cb10f3a7ecba1dc96761468b0a4ef"
+  }
+}

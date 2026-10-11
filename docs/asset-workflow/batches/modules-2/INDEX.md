@@ -96,10 +96,10 @@
 | Liquid Reactor G1 · Hydroprocessing with recycle | liquid_reactor | 1 | 5 | chemistry | 3×3 | 1 | 2 | 7 | 10 | [process_column.md](briefs/process_column.md) |
 | Condenser G2 · Electric condenser | condenser | 2 | 4 | chemistry | 3×3 | 5 | 0 | 5 | 10 | [separation.md](briefs/separation.md) |
 | Condenser G3 · Cryogenic condenser | condenser | 3 | 5 | chemistry | 3×3 | 5 | 0 | 5 | 8 | [separation.md](briefs/separation.md) |
-| Separator G1 · Hand jig | separator | 1 | 2 | metallurgy | 4×3 | 3 | 1 | 5 | 10 | [separation.md](briefs/separation.md) |
+| Separator G1 · Hand jig | separator | 1 | 1 | metallurgy | 4×3 | 3 | 1 | 5 | 10 | [separation.md](briefs/separation.md) |
 | Separator G2 · Pulsating jig | separator | 2 | 3 | metallurgy | 4×3 | 3 | 1 | 5 | 10 | [separation.md](briefs/separation.md) |
 | Separator G3 · Dense medium with magnetite | separator | 3 | 4 | metallurgy | 4×3 | 3 | 1 | 5 | 10 | [separation.md](briefs/separation.md) |
-| Separator G4 · Froth flotation | separator | 4 | 5 | metallurgy | 4×3 | 3 | 1 | 5 | 10 | [separation.md](briefs/separation.md) |
+| Separator G4 · Froth flotation | separator | 4 | 5 | metallurgy | 4×5 | 3 | 1 | 5 | 10 | [separation.md](briefs/separation.md) |
 | Liquid Filter G1 · Sand and cloth | liquid_filter | 1 | 2 | chemistry | 3×3 | 3 | 0 | 3 | 9 | [separation.md](briefs/separation.md) |
 | Liquid Filter G2 · Plate-and-frame press | liquid_filter | 2 | 3 | chemistry | 3×3 | 3 | 0 | 3 | 9 | [separation.md](briefs/separation.md) |
 | Liquid Filter G3 · Rotary vacuum drum | liquid_filter | 3 | 4 | chemistry | 3×3 | 3 | 0 | 3 | 9 | [separation.md](briefs/separation.md) |
@@ -120,13 +120,13 @@
 | Electrolyser G3 · Molten-salt smelting cell | electrolyser | 3 | 5 | chemistry | 4×3 | 4 | 0 | 4 | 9 | [thermal_chemical.md](briefs/thermal_chemical.md) |
 | Carbon Source G2 · Pure carbon source | carbon_feeder | 2 | 4 | metallurgy | 3×3 | 4 | 0 | 4 | 9 | [thermal_chemical.md](briefs/thermal_chemical.md) |
 | Workshop G3 · Advanced workshop | workshop | 3 | 4 | manufacturing | 4×4 | 0 | 0 | 0 | 8 | [workshop_craft.md](briefs/workshop_craft.md) |
-| Forge Room G1 · Metallurgy room | workshop_room_forge | 1 | 3 | metallurgy | 2×2 | 0 | 0 | 0 | 5 | [workshop_craft.md](briefs/workshop_craft.md) |
+| Forge Room G1 · TL2 | workshop_room_forge | 1 | 2 | metallurgy | 2×2 | 0 | 0 | 0 | 5 | [workshop_craft.md](briefs/workshop_craft.md) |
 | Chemical Room G1 · Chemistry room | workshop_room_chemical | 1 | 3 | chemistry | 2×2 | 0 | 0 | 0 | 6 | [workshop_craft.md](briefs/workshop_craft.md) |
 | Tools Room G1 · Manufacturing room | workshop_room_tools | 1 | 3 | manufacturing | 2×2 | 0 | 0 | 0 | 6 | [workshop_craft.md](briefs/workshop_craft.md) |
-| Power Room G2 · Electrical test room | workshop_room_power | 2 | 3 | power | 2×2 | 0 | 0 | 0 | 5 | [workshop_craft.md](briefs/workshop_craft.md) |
-| Power Room G1 · Drives and test room | workshop_room_power | 1 | 3 | power | 2×2 | 0 | 0 | 0 | 5 | [workshop_craft.md](briefs/workshop_craft.md) |
-| Computer Room G1 · Machine room | workshop_room_computer | 1 | 5 | civic | 2×2 | 0 | 0 | 0 | 6 | [workshop_craft.md](briefs/workshop_craft.md) |
-| Computer Room G2 · HPC hall | workshop_room_computer | 2 | 5 | civic | 2×2 | 0 | 0 | 0 | 6 | [workshop_craft.md](briefs/workshop_craft.md) |
+| Electrical Room G1 · TL2–3 | workshop_room_electrical | 1 | 2 | power | 2×2 | 0 | 0 | 0 | 5 | [workshop_craft.md](briefs/workshop_craft.md) |
+| Mechanical Room G1 · TL2–3 | workshop_room_mechanical | 1 | 2 | power | 2×2 | 0 | 0 | 0 | 5 | [workshop_craft.md](briefs/workshop_craft.md) |
+| Computer Room G1 · TL3 | workshop_room_computer | 1 | 3 | civic | 2×2 | 0 | 0 | 0 | 6 | [workshop_craft.md](briefs/workshop_craft.md) |
+| HPC Room G2 · TL5 | workshop_room_computer | 2 | 5 | civic | 2×2 | 0 | 0 | 0 | 6 | [workshop_craft.md](briefs/workshop_craft.md) |
 | Smithy G1 · Crude smithy and anvil | smithy | 1 | 1 | manufacturing | 2×2 | 0 | 0 | 0 | 6 | [workshop_craft.md](briefs/workshop_craft.md) |
 | Digester G1 · Floating-bell anaerobic digester | digester | 1 | 2 | agriculture | 3×3 | 3 | 0 | 3 | 8 | [workshop_craft.md](briefs/workshop_craft.md) |
 | Brewery G1 · Tower brewery and pot still | brewery | 1 | 2 | agriculture | 4×3 | 4 | 0 | 4 | 8 | [workshop_craft.md](briefs/workshop_craft.md) |

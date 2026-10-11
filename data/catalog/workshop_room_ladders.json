@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "status": "Owner-confirmed grade structure; asset/game integration tracked separately",
+  "date": "2026-09-29",
+  "chains": {
+    "forge": {
+      "name": "Forge",
+      "industry": "metallurgy",
+      "grades": [
+        {
+          "grade": 1,
+          "tech_levels": [
+            2
+          ],
+          "name": "Forge",
+          "asset_id": "workshop_room_forge",
+          "review": "docs/asset-workflow/reviews/forge-g1/approval.json"
+        },
+        {
+          "grade": 2,
+          "tech_levels": [
+            3,
+            4
+          ],
+          "name": "Forge",
+          "asset_id": "workshop_room_forge_g2",
+          "review": "docs/asset-workflow/reviews/forge-g2/approval.json"
+        },
+        {
+          "grade": 3,
+          "tech_levels": [
+            5
+          ],
+          "name": "Forge",
+          "asset_id": "workshop_room_forge_g3",
+          "review": "docs/asset-workflow/reviews/forge-g3/approval.json"
+        }
+      ]
+    },
+    "mechanical": {
+      "name": "Mechanical Room",
+      "industry": "power",
+      "grades": [
+        {
+          "grade": 1,
+          "tech_levels": [
+            2,
+            3
+          ],
+          "name": "Mechanical Room",
+          "asset_id": "workshop_room_mechanical",
+          "review": "docs/asset-workflow/reviews/mechanical-g1/scoped-contract.json",
+          "approval": "docs/asset-workflow/reviews/mechanical-g1/approval.json"
+        },
+        {
+          "grade": 2,
+          "tech_levels": [
+            4,
+            5
+          ],
+          "name": "Mechanical Room",
+          "asset_id": "workshop_room_mechanical_g2",
+          "review": "docs/asset-workflow/reviews/mechanical-g2/scoped-contract.json",
+          "approval": "docs/asset-workflow/reviews/mechanical-g2/approval.json"
+        }
+      ]
+    },
+    "electrical": {
+      "name": "Electrical Room",
+      "industry": "power",
+      "grades": [
+        {
+          "grade": 1,
+          "tech_levels": [
+            2,
+            3
+          ],
+          "name": "Electrical Room",
+          "asset_id": "workshop_room_electrical",
+          "review": "docs/asset-workflow/reviews/electrical-g1/scoped-contract.json",
+          "approval": "docs/asset-workflow/reviews/electrical-g1/approval.json"
+        },
+        {
+          "grade": 2,
+          "tech_levels": [
+            4,
+            5
+          ],
+          "name": "Electrical Room",
+          "asset_id": "workshop_room_electrical_g2",
+          "review": "docs/asset-workflow/reviews/electrical-g2/scoped-contract.json",
+          "approval": "docs/asset-workflow/reviews/electrical-g2/approval.json"
+        }
+      ]
+    },
+    "computer": {
+      "name": "Computer Room \u2192 HPC",
+      "industry": "civic",
+      "grades": [
+        {
+          "grade": 1,
+          "tech_levels": [
+            3
+          ],
+          "name": "Computer Room",
+          "asset_id": "workshop_room_computer",
+          "review": "docs/asset-workflow/reviews/computing-g1/scoped-contract.json",
+          "approval": "docs/asset-workflow/reviews/computing-g1/approval.json"
+        },
+        {
+          "grade": 2,
+          "tech_levels": [
+            5
+          ],
+          "name": "HPC Room",
+          "asset_id": "workshop_room_hpc",
+          "review": "docs/asset-workflow/reviews/computing-g2/scoped-contract.json",
+          "approval": "docs/asset-workflow/reviews/computing-g2/approval.json"
+        }
+      ]
+    },
+    "chemical": {
+      "name": "Chemical Room",
+      "industry": "chemistry",
+      "grades": [
+        {
+          "grade": 1,
+          "tech_levels": [
+            2,
+            3
+          ],
+          "name": "Chemical Room",
+          "asset_id": "workshop_room_chemical",
+          "review": "docs/asset-workflow/reviews/chemical-g1/scoped-contract.json",
+          "approval": "docs/asset-workflow/reviews/chemical-g1/approval.json"
+        },
+        {
+          "grade": 2,
+          "tech_levels": [
+            4,
+            5
+          ],
+          "name": "Chemical Room",
+          "asset_id": "workshop_room_chemical_g2",
+          "review": "docs/asset-workflow/reviews/chemical-g2/scoped-contract.json",
+          "approval": "docs/asset-workflow/reviews/chemical-g2/approval.json"
+        }
+      ]
+    },
+    "tools": {
+      "name": "Tools Room",
+      "industry": "manufacturing",
+      "grades": [
+        {
+          "grade": 1,
+          "tech_levels": [
+            1,
+            2
+          ],
+          "name": "Tools Room",
+          "asset_id": "workshop_room_tools",
+          "review": "docs/asset-workflow/reviews/tools-g1/scoped-contract.json",
+          "approval": "docs/asset-workflow/reviews/tools-g1/approval.json"
+        },
+        {
+          "grade": 2,
+          "tech_levels": [
+            3,
+            4
+          ],
+          "name": "Tools Room",
+          "asset_id": "workshop_room_tools_g2",
+          "review": "docs/asset-workflow/reviews/tools-g2/scoped-contract.json",
+          "approval": "docs/asset-workflow/reviews/tools-g2/approval.json"
+        }
+      ]
+    }
+  },
+  "other_room_types": {},
+  "rules": [
+    "Mechanical and Electrical are separate room families, not upgrades of one another.",
+    "Computer and HPC occupy one upgrade chain.",
+    "Only Forge has three grades.",
+    "Room grade is independent of workshop chassis grade.",
+    "Four room slots on G2; six on G3/G4. Generic sockets do not impose an industry-to-wall mapping.",
+    "Each room uses an independently supported 4x4m plot; rooms may be upgraded in place subject to declared envelope."
+  ],
+  "research_note": "The old global room_grade 1/2/3/4 mapping cannot describe these chains; an explicit per-chain research capability mapping is required before gameplay integration."
+}

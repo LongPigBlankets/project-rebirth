@@ -1,0 +1,33 @@
+{
+  "asset_id": "rudimentary_workshop",
+  "game_id": "workshop",
+  "grade": 1,
+  "tech_level": 1,
+  "scope": "G1 materials and localized grinder/tool-rack coherence fixes",
+  "footprint_metres": [
+    8,
+    8
+  ],
+  "height_max": 4,
+  "entrance": "south (+Z)",
+  "worker_slots": 4,
+  "ports": [],
+  "moving_groups": [],
+  "retained": [
+    "timber structure and shared timber maps",
+    "brick footings",
+    "8x8 footprint and south entrance",
+    "all worker reservations and gameplay"
+  ],
+  "changed_surfaces": [
+    "Workshop_Iron -> ForgedIron",
+    "Workshop_Reclaimed_Roof -> ReclaimedSheet",
+    "Grinding_stone only -> AbrasiveStone"
+  ],
+  "surface_gate": {
+    "production": 4,
+    "appearance_study": 5,
+    "reason": "Distinct nonmetallic abrasive wheel no longer shares fired-brick material; production gate unchanged"
+  },
+  "geometry": "Same footprint/roof/benches. Smooth grinding-wheel surface, supported axle bearings, cross tie/feet and grounded tool-rack posts. Material-pass guard preserves all geometry; retained timber/brick UVs remain unchanged."
+}

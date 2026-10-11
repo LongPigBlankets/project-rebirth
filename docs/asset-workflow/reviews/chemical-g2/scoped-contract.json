@@ -1,0 +1,76 @@
+{
+  "id": "workshop_room_chemical_g2",
+  "name": "Chemical Room G2",
+  "grade": 2,
+  "tech_level": 4,
+  "supported_tech_levels": [
+    4,
+    5
+  ],
+  "technology_status": "Owner confirmed G1 TL2\u20133 and G2 TL4\u20135 on 2026-09-29.",
+  "kind": "attachment",
+  "industry": "chemistry",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 6.0,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "east_north",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 30000,
+    "medium": 20000,
+    "far": 12000,
+    "surfaces": 40
+  },
+  "base_source": ".asset-image/chemical-g1/v11/workshop_room_chemical.blend",
+  "base_source_sha256": "29e630238f63cd2ce8390c9906455628cfd9b0cfedf66bf969b9a011c801cc18",
+  "design": {
+    "shell": "Steel frame, grey insulated panels, chemistry green lower panels, ribbon windows, low roof with raised curved rooflight. No timber or brick.",
+    "hero": "Full-height polished side tank, precision flanges and accessible instrumentation; retained bay toward workshop entrance.",
+    "equipment": "Modern fume hood and modular chromatograph-inspired analytical stack, electronic balance and workstation.",
+    "water": "Same contained header/sink/waste arrangement, now stainless rather than lead; no invented live utility connections.",
+    "exhaust": "Open extraction route retained and shortened to 5.8m with roof braces. Static visual only; powered fan and airflow not simulated.",
+    "animation": "Static equipment; separate sash retained.",
+    "materials": "Shared concrete, satin steel, polished metal, dark alloy, rough sheet grey, clean enamel and chemistry green. One translucent sash; all other glazing opaque.",
+    "exterior": "Recessed upper side-wall service trains with continuous curved tubing, isolation wheels, gauges and identification bands; flask signs on both sides, tank level gauge. Neutral contents: no invented recipe or active supply.",
+    "external_access": "Separate front doorway and two 0.15m-rise steps, recessed entirely inside the 4x4m plot. Centre aisle now terminates at the closed door at Z3.53; host-facing mount/door unchanged. Scoped notch in concrete raft supports the stair opening."
+  },
+  "overrides": [
+    "Preserve G1 plot, host mount and doorway, tank location; central aisle terminates at new exterior door. Concrete raft altered only by the recessed stair notch.",
+    "No new gameplay ports, recipes or utility supply invented.",
+    "No brick or timber. Material replacements intentionally affect changed surfaces only.",
+    "G2 fits ordinary 6m component clearance; it does not borrow G1 tall vent allowance."
+  ],
+  "sources": [
+    {
+      "url": "https://m.labconco.com/product/basic-laboratory-hoods",
+      "use": "Sash, adjustable baffle and exhaust relationship."
+    },
+    {
+      "url": "https://www.agilent.com/en/product/liquid-chromatography/hplc-systems/analytical-hplc-systems/1260-lc-system",
+      "use": "Modular pump/sampler/detector instrument stack and solvent tray; visual reference, no analytical performance claim."
+    }
+  ]
+}

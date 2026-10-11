@@ -123,7 +123,7 @@ condenser · G3 · TL5 · chemistry · module · footprint 3×3, up to 6.8 m
 
 ## Separator G1 · Hand jig (`separator_g1`)
 
-separator · G1 · TL2 · metallurgy · module · footprint 4×3, up to 4.6 m
+separator · G1 · TL1 · metallurgy · module · footprint 4×3, up to 4.6 m
 
 **Role.** The first wet dressing step: crushed ore or coal is lifted into the feed hopper, water is worked up through a sieve until the heavy grains sink and the light ones ride off, and the module sends both dressed streams east on one two-lane chute bank and dirty water south. The ladder's rule holds on every rung: concentrate_out carries the valuable stream and tailings_out the waste, which on a dense feed (ore) is the heavy fraction and on a light feed (coal) is the floats, so a hand diverter in the chute bank swaps the two lanes with the recipe. Completes the washery with a Crusher and a Liquid Filter, and is the module behind the early alluvial tin and hand-sorted scrap recipes.
 
@@ -134,6 +134,8 @@ separator · G1 · TL2 · metallurgy · module · footprint 4×3, up to 4.6 m
 **Hero.** Two riveted iron jig tubs 1.5 m square and 1.5 m deep standing side by side across the middle of the floor, rims at 1.6 m, each with a punched-plate sieve basket showing inside and a lever beam reaching west over the walkway.
 
 **Tall element.** The feed elevator head over the hopper on its timber trestle: squared posts carrying a boarded hopper with the elevator's cased head and hand gear above it at 4.4 m over the north edge, the one thing visible above the dressing floor from a distance.
+
+**Authoritative override.** Current standalone geometry is governed by docs/asset-workflow/reviews/separator-g1/scoped-contract.json and ENGINEERING.md. These override legacy component placements below. Both east product connections are on the shared 0.8m row; animation and process-column slot forms remain pending. Owner revision: G1 supports TL1–2 with isolated stone footings and no concrete pad.
 
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
@@ -152,7 +154,7 @@ separator · G1 · TL2 · metallurgy · module · footprint 4×3, up to 4.6 m
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
-| Dressing floor and walkway | carries the tubs, drains every spill to the settling box instead of into the ground, and keeps the jigger out of the wash | concrete slab 7.6 x 5.6 x 0.25 m falling 1 in 80 to the south-west with a 0.12 m kerb on the south and west edges and an open gutter; a planked walkway 0.9 m wide at 0.55 m on timber sleepers along the north and west sides with a three-tread stair and a plain timber rail | concrete, wood | whole footprint less a 0.2 m margin; walkway north and west, 0.55 m |
+| Stone footings and timber walkway | supports the raised jig frame and operating walkway without a continuous concrete pad; process drainage remains in closed pipes to the settling box | isolated stone footings beneath the timber-frame iron shoes and platform posts; planked west operating platform at 1.8m with a south stair, a ground-level first step and timber handrails; no concrete slab or concrete settler floor | stone, wood, iron | individual support positions within the unchanged 8x6m plot; raised west platform and south stair |
 | Feed hopper and trestle | holds a shift of crushed feed at the top of the elevator and lets the jigger draw it into either tub | timber trestle of 0.22 m squared posts 3.4 m tall, braced, carrying a boarded hopper 2.2 x 1.8 m tapering to two 0.35 m mouths with wooden slide gates on iron runners; open top with a boarded apron under the elevator spout, top rail at 4.2 m | wood, iron | north side over both tubs, hopper 2.9-4.2 m, mouths at 2.9 m |
 | Jig tubs | the hero: hold the water column the pulse works in and separate the bed by density | two riveted iron tubs 1.5 m square and 1.5 m deep, open topped, with a 0.1 m overflow lip on the south side and a fixed launder mouth at the south-east corner of each | iron | centre, side by side east-west with a 0.5 m gap, 0.1-1.6 m |
 | Sieve baskets and ragging bed | carry the working bed and give it the upward pulse; the coarse shot is what fine heavy grains work down through | two punched-plate baskets 1.35 m square in riveted angle frames on four corner slides, stroke 0.12 m, each carrying a 0.1 m bed of coarse iron shot and hard gravel behind a 0.12 m angle rim, dark and wet | iron, dark | inside the tubs, plate at 0.85 m rising to 0.97 m at the top of the stroke, bed 0.85-0.95 m |
@@ -170,7 +172,7 @@ separator · G1 · TL2 · metallurgy · module · footprint 4×3, up to 4.6 m
 - Jig tubs: the light fraction rides over the south lip -> launder of the Product and tailings chute bank -> fixed drain deck (underflow piped to the Settling box) -> diverter board -> product_area.tailings_out on an ore feed, or product_area.concentrate_out on a coal feed. The two lanes are 0.9 m apart on the same east tile, so the diverter is the only thing that changes between the two recipes.
 - Floor washings, the launder drip and the drain-deck underflow -> Dressing floor and walkway gutter -> Settling box -> weir -> black_water_out (south, 0.65 m). A Liquid Filter takes that water on its own feed area, the second half of the Washery pairing; the two modules are rotated to face each other, which DECISIONS.md section 2 allows.
 
-**Paint.** painted: ; plain: everything: timber trestle and walkway, riveted iron tubs, brick bay and settling box, concrete floor; none_reason: TL2 allows at most a tenth paint and a hand dressing floor of this era carried none; the industry colour arrives with the powered jig at G2, which is part of how the two rungs read apart.
+**Paint.** painted: ; plain: everything: timber trestle and walkway, riveted iron tubs, brick bay and settling box, isolated stone footings; none_reason: Owner-approved TL1–2 appearance uses unpainted timber, iron, brick and stone; category paint arrives with powered G2.
 
 **Accents.** brass: the two plug cocks with lever handles and the pressure gauge on the water header, at hand height on the north side where the jigger sets the water
 
@@ -201,6 +203,8 @@ separator · G2 · TL3 · metallurgy · module · footprint 4×3, up to 6.6 m
 **Hero.** One welded steel jig body 5.2 m long, 2.2 m wide and 2.6 m deep filling the middle of the pad, split into two cells with the air chamber running along its north side, the upper third painted and the riveted lower body plain, screen decks at 1.9 m under hinged hoods.
 
 **Tall element.** The feed elevator and distributor box on their braced steel trestle: a boarded steel box 1.6 x 1.4 m whose lid stands at 6.4 m above the north-west corner with the elevator's cased head beside it at 6.6 m, and the air valve's vent pipe rising alongside.
+
+**Authoritative override.** Current standalone geometry is governed by docs/asset-workflow/reviews/separator-g2/scoped-contract.json and ENGINEERING.md. These override legacy component placements below. Both east product connections are on the shared 0.8m row; animation and process-column slot forms remain pending.
 
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
@@ -268,6 +272,8 @@ separator · G3 · TL4 · metallurgy · module · footprint 4×3, up to 8.4 m
 
 **Tall element.** The constant-head mixing box on the medium tower: a painted steel box 1.8 x 1.4 m with an overflow weir back to the sump, lid at 8.4 m on the north-west corner, the tallest thing in any washery.
 
+**Authoritative override.** Current standalone G3 is governed by docs/asset-workflow/reviews/separator-g3/scoped-contract.json and ENGINEERING.md: corrected downhill feed-preparation heights, pump-fed cyclone, above-ground medium receivers, fixed ore routing, two product docks at 0.8m. Static review only; animation, coal route switching and column form remain pending. Connections may remain understated; blue input/orange output glow is planned as a later player overlay.
+
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
 | `feed_in` | [1, 0] | north | in | bulk | 0.8 m | ['hematite', 'coal', 'sand'] |
@@ -323,71 +329,72 @@ separator · G3 · TL4 · metallurgy · module · footprint 4×3, up to 8.4 m
 
 ## Separator G4 · Froth flotation (`separator_g4`)
 
-separator · G4 · TL5 · metallurgy · module · footprint 4×3, up to 9.6 m
+separator · G4 · TL5 · metallurgy · module · footprint 4×5, up to 9.6 m
 
-**Role.** Separates by surface chemistry rather than by weight: reagents make the wanted mineral water-repellent, air is beaten into the pulp and the wanted grains ride the bubbles into a froth that overflows the cell lips. The only rung that recovers particles finer than a dense-medium cyclone can touch, so it is what graphite, fine sulphides and the last recoverable coal come off. Feed is elevated from the north chute and water comes in on the west, as on every rung; the drained tailings leave east on the chute, but the froth concentrate is sub-0.1 mm and leaves the south pipe area as a thickened slurry, because nothing on a pad this size can turn it into a chute cake without losing the fines it exists to recover. The ladder's rule still holds: concentrate carries the valuable stream, which here is whatever the collector floats, and a reverse-flotation recipe that floats the gangue simply trades which of the two outlets carries the product.
+**Role.** Separates fine feed using froth flotation, then pressure-filters both concentrate and tailings into cake. The owner-approved 8×10m plot retains both G3 bulk product docks and the wastewater outlet. The west water inlet stays fixed; north growth relocates feed by 4m. No solid good is sent through a new slurry pipe.
 
-**Real machine.** A bank of four mechanical flotation cells in the Denver Sub-A line that ran from the 1930s onward, modernised to the stainless tank cells of the 1990s: rotor and stator in a draft tube, air down the standpipe, adjustable froth weirs and dart-valve level control, with a reagent dosing skid alongside. References: the Denver Equipment Company handbook on Sub-A cells; Outokumpu and Metso TankCell practice; Wills, Mineral Processing Technology, flotation chapters on reagents, cell hydrodynamics and froth transport.
+**Real machine.** Mechanical flotation cells with reagent conditioning, forced air and skimmers, followed by separate recessed-chamber filter presses. Game-scale arrangement informed by Metso concentrate-filtration guidance and McLanahan filter-press mechanisms; see the scoped engineering notes. Filter presses operate in batches.
 
-**Why it is better than the rung below.** Every rung below sorts by how a grain falls, and below about a tenth of a millimetre nothing falls usefully: fines go out with the water and are lost. Flotation ignores weight altogether, so those fines are recovered at high yield, and the reagent choice decides which mineral floats, which means one machine can pull a specific mineral out of a mixed feed instead of only splitting heavy from light. The cost is chemistry: reagents are consumed, the pulp must be conditioned first, and a mis-set dose floats the wrong thing. Automatic level control and on-line sampling are what keep the dose honest without a crew watching every lip.
+**Why it is better than the rung below.** Flotation extends separation into fine feed where gravity circuits become less effective, subject to mineralogy and reagent selection. It adds conditioning, aeration and filtration costs. Recovery, reagent consumption and throughput are future recipe/balance decisions, not inferred from the visual geometry.
 
-**Hero.** A bank of four stainless flotation cells in a row east to west across the middle of the pad, each tank 1.4 m square and 2.0 m deep stepped down 0.15 m from its neighbour, lips at 2.6-2.15 m, with froth visibly standing over every lip and four drive pedestals on the deck above them.
+**Hero.** Four stepped open flotation cells, four rotor drives and two prominent horizontal filter-press plate packs with hydraulic rams and cake conveyors.
 
-**Tall element.** The sampling and reagent mast at the north-east: a 0.5 m stainless column carrying the on-line sampler head, the reagent header and a teal light band, topped by a slim beacon at 9.6 m.
+**Tall element.** Conditioning tower with supported sampling mast and beacon, maximum 9.6m. The mast shares the tower load path.
+
+**Authoritative override.** Current standalone G4 is governed by docs/asset-workflow/reviews/separator-g4/scoped-contract.json and ENGINEERING.md: 8×10m plot (4×5 tiles), northward expansion by two tiles, retained bulk product bank and wastewater outlet; west water inlet fixed, feed inlet 4m farther north. Twin pressure filters replace the obsolete concentrate-slurry dock. Static appearance review; animation and game upgrade placement remain pending. Original pre-expansion brief is archived beside the scoped contract.
 
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
 | `feed_in` | [1, 0] | north | in | bulk | 0.8 m | ['hematite', 'coal', 'sand'] |
-| `water_in` | [0, 1] | west | in | liquid | 0.65 m | ['water'] |
-| `tailings_out` | [3, 1] | east | out | bulk | 0.8 m | ['spoil'] |
+| `water_in` | [0, 3] | west | in | liquid | 0.65 m | ['water'] |
+| `black_water_out` | [0, 4] | south | out | liquid | 0.65 m | ['black_water'] |
 
 **Connector areas.** Each stub is routed independently; slots are row-major and remain stable.
 
 | Area / connection | Tile | Edge | Kind | Class | Slot | Height | Carries |
 |---|---|---|---|---|---|---|---|
-| `liquid_out_area.concentrate_slurry_out` | [0, 2] | south | out | liquid | row 0, column 0 | 0.65 m | ['hematite', 'coal', 'tin'] |
-| `liquid_out_area.black_water_out` | [0, 2] | south | out | liquid | row 0, column 1 | 0.65 m | ['black_water'] |
+| `product_area.concentrate_out` | [3, 3] | east | out | bulk | row 0, column 0 | 0.8 m | ['hematite', 'coal', 'tin'] |
+| `product_area.tailings_out` | [3, 3] | east | out | bulk | row 0, column 1 | 0.8 m | ['spoil'] |
 
 **Slot form.** A 2.4 m stainless section with a glass level window and a froth lip launder wrapped round the outside just under the top flange, a light grey drive pedestal on the section lid with a teal strip at its base, a dart-valve actuator and position scale on the east face, and a small reagent injection quill with a sight tube beside the manway.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
-| Plinth and bund | carries the cell bank and keeps reagent and pulp spills inside the module | concrete raft 7.6 x 5.6 x 0.4 m with a 0.2 m kerb all round, a chequer-plate walkway trench and a fall to a grated collection sump at the south-west corner that drains to the thickener, not to the pipe stubs | concrete | whole footprint less a 0.15 m margin. Plan check across the raft: a 1.0 m west strip for the stair, 5.6 m of cell bank (four 1.4 m cells) and a 1.0 m east strip for the froth collecting box; a 1.6 m north strip carrying the conditioning tank, the feed elevator, the blower and the reagent rack, and a 1.6 m south strip carrying the tailings screen and the concentrate thickener. North to south that is 1.4 m of cell plus two 0.5 m froth launders and two 1.6 m strips, which is the full 5.6 m; both walkways are carried at 2.9 m on cantilever brackets off the cell skirt and stand on nothing. |
-| Cell bank | the hero: four stirred cells in series, each giving the pulp another chance to float | four stainless tanks 1.4 x 1.4 x 2.0 m on a common stainless-clad skirt with cantilever brackets for the walkways, stepped 0.15 m down from west to east, each with a bolted draft tube, an adjustable froth weir and a glass level window, painted crown band around the top 0.35 m of each tank | stainless, blue, glass | centre, in a row east-west over 5.6 m, tanks 0.6-2.6 m falling to 2.15 m at the east end |
-| Rotor drives and deck | turns the rotor in each cell, which shears the air into bubbles and keeps the sand in suspension | four 0.5 m drive pedestals with light grey casings and finned motors on a stainless deck 5.6 x 1.0 m at 3.2 m, guarded shaft covers, a teal strip light along the deck edge and cables in a tray to the cabinet | CasingGrey, stainless, led_teal, cable_black, safety_yellow | over the cell bank, deck at 3.2 m, pedestals 3.2-3.9 m |
-| Air blower and standpipes | supplies the air the rotors shear; each cell gets its own measured flow | 0.7 m blower with an acoustic cover on the plinth, a 0.25 m stainless header along the north side of the bank with four branch standpipes, each with a flow indicator and a hand valve at 1.4 m | stainless, CasingGrey, AirBand | north strip, blower 0.4-1.6 m west of the reagent rack, header at 2.9 m, standpipes down into each draft tube |
-| Feed mixer and conditioning tank | lifts the chute feed off the port mouth, wets it with water from the west port, then mixes it with the reagents and gives them the minutes they need before the first cell sees them | stainless bucket elevator in a 0.6 x 0.6 m casing with a boot and clean-out door at the feed port mouth and a head at 4.0 m, discharging into a mixing box 1.0 x 0.8 m at 3.6 m with a four-nozzle spray ring and a lined downcomer, into a stainless tank 1.5 m diameter and 2.4 m tall with a painted top band, a top-entry agitator on a grey pedestal, a baffle set, a level window and an overflow launder to the first cell | stainless, blue, CasingGrey, glass | north-west of the bank in the north strip, elevator boot 0.4-1.0 m under the feed port and casing to 4.0 m, tank 0.6-3.0 m with its overflow at 2.8 m |
-| Reagent dosing skid and sampling mast | the tall element: meters collector and frother into the conditioner at a set rate, and carries an on-line sampler that cuts a slice of concentrate and tailings on a timer | bunded stainless rack 2.0 x 1.0 m with two 0.6 m drums with sight tubes, two metering pumps with stroke dials, a drip tray, a lockable grey cabinet front and yellow hazard edging on the bund kerb; above it a 0.5 m stainless column to 9.0 m with the reagent header at 2.2 m, a sampler head and two sample tubes at 4.0 m, a teal light band up the north face and a slim beacon at 9.6 m | stainless, cabinet_grey, safety_yellow, glass, led_teal, beacon_green, beacon_red | north-east corner of the north strip, rack 0.4-1.9 m with dials at 1.2 m, mast 0.4-9.6 m |
-| Froth launders and concentrate thickener | catch the froth off every lip, run it east, and thicken it to a pumpable concentrate slurry, because a froth of sub-0.1 mm grains cannot be dewatered to a chute cake without losing the fines the rung exists to recover | stainless launders 0.5 m wide on both sides of the bank falling east at 3 degrees from 2.5 m with a slow scraper paddle over each lip and a wash-water spray bar above; a collecting box 0.8 x 0.8 m at the east end feeding a 1.2 m stainless thickener 2.4 m deep with a slow rake, a rim overflow launder at 2.0 m returning clear water to the Thickener cone and water return, a glass level window, and a small progressing-cavity underflow pump with a guarded coupling and a density loop feeding the concentrate stub at 1.25 m | stainless, glass, safety_yellow, cable_black | launders north and south of the cell bank at 2.15-2.5 m, collecting box in the 1.0 m east strip, thickener in the south strip at the south-east corner 0.2-2.4 m with its pump at 0.4 m |
-| Level dart valves and tailings screen | hold the pulp level in each cell exactly at the lip, which decides how much froth carries over, then drain the last cell's underflow and send the solids down the south chute | four stainless dart valves in their seats with small actuators in light grey casings on brackets and position scales; a stainless vibrating screen 2.0 x 1.2 m at 15 degrees with a grey hood on rubber mounts, a drain pan to the Thickener cone and water return, and a chute to the east tailings port at 0.8 m | stainless, CasingGrey, cable_black | darts between and at the east end of the cells with actuators at 2.8 m; screen in the south strip 1.6-2.4 m, chute running east to the middle tile of the east edge |
-| Thickener cone and water return | clears the drained water enough to leave, and returns the clear top water to the wash sprays instead of wasting it | 1.2 m stainless cone 2.4 m deep on three legs with a rim overflow launder at 2.0 m, a small return pump, a sight glass, and a sludge valve whose draw is run onto the tailings screen so the settled solids leave with the tailings | stainless, glass | south-west corner of the south strip, 0.2-2.4 m |
-| Walkway, stair and control cabinet | access along both froth launders and to the dart valves, and the one panel the plant is set from | stainless-grid walkway 5.6 x 0.9 m at 2.9 m on both sides of the bank, carried on cantilever brackets off the cell skirt with tubular rails and a yellow kick plate, a 45-degree stair of ten treads in the west strip running north-south, and a light grey cabinet 1.0 x 1.6 m at 1.5 m with a teal edge strip and a level dial per cell | stainless, CasingGrey, safety_yellow, led_teal, cable_black | north and south of the cell bank, stair in the 1.0 m west strip, cabinet on the west end wall facing the south-west camera |
+| Shared concrete raft | supports the plant with bored sleeves for low slurry transfer pipes | 8×10m plot, 7.6×9.6m raft, northward two-tile extension | shared concrete | ground |
+| Flotation cell bank | four sequential aerated cells and froth overflow lips | 1.38×1.5m cells, lips 3.50m stepping down .13m eastward | satin steel, clean blue enamel | centre |
+| Rotor drives and skimmers | agitate suspension and skim froth to launders | four vertical shafts, stator crowns, motor bridges and crosswise skimmers | steel, dark alloy, polished metal | above and inside cells |
+| Air blower and header | supplies individual air branches | acoustic cabinet with louvres and supported header | grey sheet, steel | north-east |
+| Feed elevator and conditioning tank | lifts, wets and conditions feed above first cell | 7.18m elevator, open cone vessel from 3.75m to 6.43m, agitator and frame | steel, blue enamel | north-west |
+| Reagent skid and sampling mast | meters hand-charged reagents and supports sample probe | two drums and metering pumps, distinct tubing, tower-mounted mast | steel, grey sheet, teal status lenses | north |
+| Launders and slurry receivers | collects froth separately from last-cell tailings | two side launders with bridged lips, separate conical receivers and pressure pumps | steel | cell ends and sides |
+| Twin pressure filters and cake conveyors | dewaters both streams while retaining bulk output docks | two plate packs, sliding ears on rails, hydraulic rams, filtrate taps, powered belts and fixed east chutes | steel, grey sheet, dark gaskets, polished rods, blue heads | southern two bays |
+| Water and filtrate circuit | feeds conditioner/wash bars and collects press filtrate | separate collector pans and wastewater receiver; no new external output | steel | perimeter and under slab |
+| Access and control | operator access and process indication | fixed ladders at landing edges, grated walkways, yellow guards and cabinet | steel, grey sheet, yellow guards, teal readouts | west access and south cabinet |
 
 **Paths.**
-- feed_in (north, 0.8 m bulk chute) -> elevator boot and casing of the Feed mixer and conditioning tank -> head at 4.0 m -> mixing box at 3.6 m, wetted at the spray ring by a branch of water_in. Docks a Crusher crushed_out (south, bulk 0.8 m) standing directly north, the first half of the Washery pairing.
-- water_in (west, 0.65 m) -> spray ring on the mixing box, wash-water spray bar over the Froth launders and concentrate thickener, and make-up to the Thickener cone and water return.
-- Reagent dosing skid and sampling mast -> reagent header -> Feed mixer and conditioning tank, where collector and frother meet the pulp.
-- Feed mixer and conditioning tank overflow -> Cell bank cell 1 -> cells 2, 3 and 4 in series through the Level dart valves and tailings screen. Air blower and standpipes feed each draft tube; the Rotor drives and deck shear that air into bubbles.
-- Cell bank froth over every lip -> Froth launders and concentrate thickener -> collecting box -> thickener -> underflow pump -> liquid_out_area.concentrate_slurry_out (south, upper stub). On a reverse-flotation recipe the froth is the gangue, so that stub carries the waste and the drained cell product takes the chute instead.
-- Cell bank last-cell underflow -> Level dart valves and tailings screen -> chute -> tailings_out (east, 0.8 m bulk chute).
-- Thickener rim overflow, the screen drain pan and all bund drainage -> Thickener cone and water return -> rim launder -> liquid_out_area.black_water_out (south, lower stub); the return pump sends clear top water back to the wash sprays and the sludge valve draws onto the tailings screen. A Liquid Filter takes the black water on its own feed area, the second half of the Washery pairing.
+- New north feed_in -> elevator -> conditioner -> gravity line below walkway -> first flotation cell.
+- West water_in -> conditioner and cell wash bars. Hand-charged reagent drums -> metering pumps -> separate conditioner nozzles.
+- Blower -> air header -> four stators; suspension passes through submerged inter-cell apertures.
+- Froth -> twin launders -> concentrate receiver -> pressure pump -> first press -> cake belt -> product_area.concentrate_out.
+- Last-cell underflow -> control valve -> tailings receiver -> pressure pump -> second press -> cake belt -> product_area.tailings_out.
+- Both press filtrate collectors -> wastewater receiver -> original black_water_out.
 
 **Paint.** painted: the crown band around the top of all four cell tanks and the top band of the conditioning tank: a narrow high stripe on the two tallest vessels, about a tenth of the visible area, which keeps the stainless reading as stainless; plain: tank bodies, skirt, deck, launders, thickeners, screen, mast, walkways and plinth stay stainless, light grey casing and concrete
 
 **Accents.** led_teal: the strip light along the drive deck edge, the band up the north face of the mast and the edge strip on the control cabinet; safety_yellow: the walkway kick plates, the thickener pump coupling guard and the hazard edging on the reagent bund, all more than a metre from any port; cable_black: motor and actuator cables in a tray from the deck down the west end wall to the cabinet; AirBand: colour bands on the air header and the four branch standpipes; beacon_green and beacon_red: the slim beacon at the top of the mast
 
-**Moves.** Rotors (turn continuously; the pulp surface boils and the froth bed thickens over each lip); FrothPaddles (slow paddles sweep froth off the lips into the launders a few times a minute); DartValves (each dart rises and falls a few centimetres as its cell level drifts, hunting slowly around the set point); FeedElevator (bucket chain climbs continuously while the module is fed, tipping into the spray ring); ConcentrateThickenerRake (turns very slowly, dragging the settled concentrate to the apex where the underflow pump takes it); Sampler (a cutter sweeps across the two sample tubes on a timer, every few minutes)
+**Moves.** FeedElevator (bucket-chain circulation; named rest geometry only, animation pending); RotorDrives (four independent rotor rotations; named rest geometry only, animation pending); Scrapers (skimmer rotation; named rest geometry only, animation pending); FilterPlates (batch opening and closing; named rest geometry only, animation pending); CakeConveyors (cake transfer after release; named rest geometry only, animation pending)
 
 **States.** idle: rotors and paddles still, pulp surfaces flat and below the lips, the thickener rake stopped, teal strips dim, beacon dark; running: all four surfaces boiling, a standing froth bed carrying over every lip into the launders, paddles sweeping, the thickener rake turning and its underflow pump running a dark slurry into the south stub, teal strips lit and the beacon green; blocked: rotors stopped, froth collapsed to a flat grey surface, the thickener standing full to its rim launder, a heap at the east chute lane and the beacon red
 
-**Differs from the rung below.** hero changes from one lined cyclone high on a tower to four stainless cells in a row at working height: the silhouette goes from a thin tower to a long stepped bank with a deck over it, and the tall element moves to a slim mast at 9.6 m; material era moves from post-war painted steel with rubber-lined pumps (TL4) to stainless tanks, light grey drive casings, glass level windows and teal light bands (TL5); accent count goes from four to five, with teal light replacing the stack light as the running cue, and the paint shrinks to a narrow crown band instead of whole hoods and boxes; gains a reagent circuit and automatic level control: a dosing skid, a conditioning tank and four dart valves, none of which exist on any rung below; is the first rung whose product leaves wet: the concentrate goes out the south pipe area as a thickened slurry instead of down the chute
+**Differs from the rung below.** Uses flotation and pressure filtration instead of dense-medium cyclone and magnetic recovery.; Two new northern tile rows allow dewatering while retaining all output connections.; Four rotor drives and twin plate packs broaden the silhouette; 9.6m supported sampling mast.; Clean shared metal finishes, limited blue enamel, electronic status indicators.
 
 **Capital components.** vessel, motor, moving_parts, piping, frame, electrical_components
 
 **Open questions.**
-- Flotation reagents (collector and frother) have no good in the catalogue. Map them onto Solvent and an existing chemical, or add a Flotation Reagent good so the machine has a real running cost to match its recovery?
-- concentrate_slurry_out carries hematite, coal and tin as a liquid connection, which is the first time a solid good travels as a slurry in this batch. Confirm that a good may ride a pipe stub this way, or the catalogue needs slurry goods and the recipe table follows.
-- The diverter that swaps product and waste on G1-G3 is a chute flap. On this rung the swap is between a pipe stub and a chute port, so a reverse-flotation recipe changes which kind of run carries the product. Confirm that a recipe may do that, or reverse flotation belongs to a separate rung.
+- Flotation reagent goods, recipes, storage and running costs remain undefined; drums represent hand charging only.
+- Batch filtration animation, buffering, throughput and recipe-dependent reverse-flotation routing remain pending.
+- Game upgrade placement must check the extra northern rows and require reconnecting the relocated north feed; source geometry tests do not implement this.
 
 ## Liquid Filter G1 · Sand and cloth (`liquid_filter_g1`)
 

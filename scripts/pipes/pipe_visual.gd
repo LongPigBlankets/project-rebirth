@@ -63,3 +63,12 @@ static func load_candidate(path:String,lod:String="near") -> Node3D:
 			preload("res://scripts/building_finish.gd").concrete(material)
 	set_lod(root,lod)
 	return root
+
+static func create(piece:String,good:String="water",lod:String="near") -> Node3D:
+	var catalog:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog/pipe_assets.json"))
+	for entry in catalog.assets:
+		if str(entry.id)==piece:
+			var model:=load_candidate(ProjectSettings.globalize_path(entry.asset),lod)
+			if model!=null and not set_contents(model,good):model.free();return null
+			return model
+	return null

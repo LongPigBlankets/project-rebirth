@@ -1,0 +1,128 @@
+{
+  "id": "separator_g2",
+  "name": "Separator G2 \u00b7 Pulsating jig",
+  "family": "separators",
+  "grade": 2,
+  "tech_level": 3,
+  "kind": "module",
+  "industry": "metallurgy",
+  "footprint": [
+    4,
+    3
+  ],
+  "height_max": 6.6,
+  "ports": [
+    {
+      "id": "feed_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "hematite",
+        "coal",
+        "sand"
+      ]
+    },
+    {
+      "id": "water_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water"
+      ]
+    },
+    {
+      "id": "black_water_out",
+      "offset": [
+        0,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water"
+      ]
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "product_area",
+      "kind": "out",
+      "area": "chute",
+      "offset": [
+        3,
+        1
+      ],
+      "direction": "east",
+      "connections": [
+        {
+          "id": "concentrate_out",
+          "transport_class": "bulk",
+          "carries": [
+            "hematite",
+            "coal",
+            "tin"
+          ]
+        },
+        {
+          "id": "tailings_out",
+          "transport_class": "bulk",
+          "carries": [
+            "spoil"
+          ]
+        }
+      ]
+    }
+  ],
+  "footprint_metres": [
+    8,
+    6
+  ],
+  "budget": {
+    "near": 65000,
+    "medium": 42000,
+    "far": 22000,
+    "surfaces": 42
+  },
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+  "previous_artifact": ".asset-image/separator-g1/v7/separator_g1.glb",
+  "design": {
+    "scope": "Standalone G2 at TL3; ore configuration at rest. Working animation, recipe-swapping routing and process-column slot form pending.",
+    "mechanism": "Side-air-chamber twin-cell Baum-style jig, powered feed and reject elevators, fixed screens, float gates, local blower and rotary air valve.",
+    "interfaces": "Exactly G1 five marker positions and identities; shared east bank at y=.8m with .9m spacing.",
+    "gravity": "Hutch discharge falls to a low enclosed drag collector feeding the reject elevator. The elevator lifts solids for a steep east chute. Light fraction leaves through a draining screen. Drip pans drain to a low receiver and visible small transfer pump feeds an above-ground slime cone; its overflow descends to the south port.",
+    "materials": "Shared concrete base at TL3, satin steel, dark alloy, grey sheet, clean muted metallurgy-blue enamel. Brass gauges, copper floats, black cables.",
+    "access": "South operating deck at1.8m with eight-step stair; controls within standing reach.",
+    "foundation": "G1 alone loses concrete per owner; G2 remains an industrial concrete raft."
+  },
+  "overrides": [
+    "Use explicit transfer pump instead of impossible below-grade gravity drainage into a higher cone rim.",
+    "Keep both product mouths on the shared bank lower row.",
+    "Show fixed ore routing. Two-stream recipe swap is future variant, not a decorative diverter pretending to swap routes.",
+    "Replace 2.8m nine-tread stair in the old brief with a1.8m eight-step access stair."
+  ],
+  "sources": [
+    {
+      "url": "https://patents.google.com/patent/CN213792168U/en",
+      "use": "Side air chamber U-shaped water path and fixed screen principle."
+    },
+    {
+      "url": "https://www.mbecoalandmineral.in/batacjig.php",
+      "use": "Manufacturer distinguishes traditional side-pulsated Baum layout from later underpulsated BATAC systems."
+    }
+  ]
+}

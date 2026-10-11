@@ -1,0 +1,140 @@
+{
+  "id": "fractionating_tray_g2",
+  "name": "Fractionating Tray G2 \u00b7 Sieve tray",
+  "family": "process_column",
+  "ladder": "fractionating_tray",
+  "grade": 2,
+  "tech_level": 4,
+  "industry": "chemistry",
+  "kind": "slot_section",
+  "role": "The same slot, more stages. A sieve deck is a perforated plate with no caps, so it is thin enough to stand five decks in the section where bubble caps stood three, and cheap enough to make the tower a commodity rather than a set of castings. This is the standard section for a working refinery column.",
+  "real_world": "A welded sieve-tray section of the 1950s and 60s: perforated decks on welded support rings, bolted manway with a davit, insulated and clad shell, external downcomer with gauge glasses. References: Kister, 'Distillation Design' (1992), sieve tray hydraulics and weeping; Van Winkle, 'Distillation' (1967), perforated plate design; Shell and BP refinery tower internals standards of the 1960s.",
+  "efficiency_story": "A bubble cap is a casting, a riser and a slotted skirt on every hole; a sieve deck is a plate with holes punched in it. Losing the caps removes most of the metal and most of the pressure drop, so the deck spacing can fall from 0.75 m to 0.5 m and five stages fit in the same 2.6 m section - two-thirds more separation in the same shell, with less resistance for the reboiler to push against. The price is turndown: below about half rate the liquid weeps through the holes instead of standing on the deck, which is why the section carries a weep-warning glass at the bottom deck.",
+  "footprint": [
+    1,
+    1
+  ],
+  "height_max": 2.6,
+  "ports": [],
+  "hero": "The section shell: a 2.4 m welded cylinder 2.6 m tall clad over 50 mm insulation to 2.6 m outside diameter, its top 0.7 m painted, with five shallow cladding bands at the deck lines and a davit manway on the north-west.",
+  "tall_element": "The davit post beside the manway: a 1.4 m yellow-banded post standing proud of the cladding on the north-west, the one thing on the section that breaks its cylinder.",
+  "components": [
+    {
+      "name": "Section shell, cladding and paint collar",
+      "function": "the pressure boundary, its insulation, the section's band of tower colour, and the plate and tappings that tell the chassis what is inside",
+      "form": "welded cylinder 2.4 m diameter x 2.6 m of 12 mm plate with a flanged joint at each end, 50 mm mineral insulation under a sheet cladding to 2.6 m outside diameter, five shallow raised bands at the deck lines, and the top 0.7 m of cladding painted; on the south-west face at 1.5 m a stamped plate 0.25 x 0.15 m reading the deck count, hole area and design rate, with two 0.05 m thermowells and a 0.025 m pressure tapping through the cladding beside it under a painted service band, tubing dropped to the chassis rack at the lower flange",
+      "materials": [
+        "iron",
+        "stainless",
+        "blue",
+        "AirBand"
+      ],
+      "place": "the whole section, 0 to 2.6 m in section coordinates; plate and tappings on the south-west at 1.5 m, facing the south-west camera",
+      "connects_to": [
+        "Sieve decks and segmental downcomers",
+        "Davit manway",
+        "Downcomer standpipes and gauge glasses"
+      ]
+    },
+    {
+      "name": "Sieve decks and segmental downcomers",
+      "function": "the five contacting stages, each delivering its liquid onto the deck below instead of past it",
+      "form": "five perforated decks of 3 mm stainless plate at 0.5 m spacing on welded support rings, each with about 4,200 holes of 12 mm on a 35 mm triangular pitch - about 11 per cent of the deck open - a 60 mm outlet weir and a bolted removable centre panel; each deck has its own segmental downcomer, a plate chord 0.55 m across welded off the shell wall and alternating side deck by deck, ending 40 mm above the deck below inside that deck's 60 mm inlet seal pan; only the lowest deck's downcomer takes a 0.1 m seal leg through the bottom flange into the section below",
+      "materials": [
+        "stainless"
+      ],
+      "place": "inside the shell at 0.25 m, 0.75 m, 1.25 m, 1.75 m and 2.25 m; downcomers alternating north-east and south-west",
+      "connects_to": [
+        "Section shell, cladding and paint collar",
+        "Downcomer standpipes and gauge glasses",
+        "Side-draw pan and nozzle"
+      ]
+    },
+    {
+      "name": "Downcomer standpipes and gauge glasses",
+      "function": "shows the level on each stage separately and marks the deck that weeps first",
+      "form": "five welded standpipes 0.12 m bore and 0.4 m tall, each tapped off its own deck's downcomer and blanked at the top, with a 0.15 m gauge glass in a stainless frame and the deck number stamped on it; the bottom deck's glass carries a red weep-warning band, because that is the deck a sieve section loses first when the rate falls",
+      "materials": [
+        "stainless",
+        "signal_red"
+      ],
+      "place": "outside the cladding, alternating north-east and south-west at 0.30 m, 0.80 m, 1.30 m, 1.80 m and 2.30 m",
+      "connects_to": [
+        "Sieve decks and segmental downcomers",
+        "Section shell, cladding and paint collar"
+      ]
+    },
+    {
+      "name": "Davit manway",
+      "function": "the way in to lift decks out; the section's silhouette break",
+      "form": "0.6 m manway with a raised-face cover on a 1.4 m davit post, sixteen swing bolts, and a yellow hazard band around the post and the cover rim",
+      "materials": [
+        "stainless",
+        "safety_yellow"
+      ],
+      "place": "north-west face at 1.30 m, post rising to 2.5 m, turned to the chassis stair landing",
+      "connects_to": [
+        "Section shell, cladding and paint collar",
+        "Sieve decks and segmental downcomers"
+      ]
+    },
+    {
+      "name": "Side-draw pan and nozzle",
+      "function": "collects the cut off the bottom deck and hands it to the chassis side-draw manifold",
+      "form": "a 0.6 m half-moon draw pan under the bottom deck feeding a 0.15 m flanged nozzle through the shell and cladding, with an internal 0.1 m standpipe setting the pan level and a thermowell beside the nozzle",
+      "materials": [
+        "stainless"
+      ],
+      "place": "east face at 0.30 m, pan inside the shell at 0.20 to 0.30 m",
+      "connects_to": [
+        "Sieve decks and segmental downcomers",
+        "Section shell, cladding and paint collar"
+      ]
+    }
+  ],
+  "circuits": [
+    "No edge ports: the section is bolted between two flanged joints. Vapour enters through the bottom flange, jets up through the perforations of the five Sieve decks and leaves through the top flange; liquid enters over the top flange, crosses the top deck, falls down that deck's segmental downcomer into the inlet seal pan of the deck below and crosses it the other way, and so on down all five, only the lowest downcomer taking its seal leg through the bottom flange into the section below; the cut collected on the bottom deck leaves through the Side-draw pan and nozzle into the chassis Side-draw manifold and so to that slot's stub in the chassis out area. People reach the section by the chassis stair landing and the Davit manway and read each stage at its own standpipe glass; the thermowell and pressure tubing drop to the chassis instrument rack at the lower flange."
+  ],
+  "paint": {
+    "painted": "the top 0.7 m of the cladding, above the highest deck band - the section's band of tower colour",
+    "plain": "the lower two-thirds of the cladding, the five downcomer standpipes, davit, draw nozzle and deck bands stay bare sheet and stainless"
+  },
+  "accents": [
+    "safety_yellow: the hazard band around the davit post and the manway cover rim on the north-west, well clear of the side-draw nozzle (TL4 cue)",
+    "signal_red: the weep-warning band on the bottom deck's standpipe glass, the one reading that says the tower is running too slowly to separate",
+    "AirBand: the painted service band on the thermowell and pressure tubing where it leaves the cladding"
+  ],
+  "moving_groups": [
+    {
+      "name": "ManwayDavit",
+      "pivot": "the davit socket on the north-west at 1.30 m",
+      "motion": "swings the cover clear of the opening and back; parked closed in play"
+    },
+    {
+      "name": "DowncomerLevel",
+      "pivot": "the liquid surface in each of the five downcomer standpipes",
+      "motion": "rises and falls in its own gauge glass with the tower rate, the bottom deck's glass emptying first as the rate drops"
+    }
+  ],
+  "state_cues": {
+    "idle": "all five gauge glasses dry, cladding cold, weep glass dark",
+    "running": "liquid standing in all five glasses and visibly moving, cladding warm to a faint shimmer at the painted collar",
+    "blocked": "glasses full to the top and still; at low rate instead the weep-warning glass at the bottom deck runs empty while the ones above stay full"
+  },
+  "differs_from_previous": [
+    "hero changes count and construction: three cast-cap decks at 0.75 m spacing become five perforated decks at 0.5 m, so the visible band count on the shell goes from three to five, the downcomer standpipe zig-zag gains two rungs, and the internals seen through the manway change from a field of cast caps to a punched plate",
+    "material era moves from a riveted iron shell with brass sight-glass frames (TL3) to a welded shell with mineral insulation, sheet cladding and stainless decks (TL4); the section gains a diameter, from 2.4 m bare to 2.6 m clad",
+    "accent count goes from two (cable, brass) to three (yellow davit band, red weep glass, painted service band) and the black cable disappears with the mercury thermometers"
+  ],
+  "capital_components": [
+    "vessel",
+    "sheet",
+    "fastener",
+    "insulation"
+  ],
+  "slot_form": "",
+  "accent_waivers": [],
+  "open_questions": [
+    "A sieve section separates better than a bubble-cap section but only above about half rate: below it the decks weep and G2 is worse than G1, which is a straight regression against `docs/design/buildings-and-modules.md` section 1, 'every module grade improves every recipe it runs'. Either the rule admits a rung that is better only inside a rate band, or G2 must not be allowed to be worse than G1 at any rate and the weeping is decoration. Nothing in the recipe rules currently makes a module worse when it is run slowly, so the ladder reads as a clean improvement today and the brief's own physics says it is not."
+  ]
+}

@@ -35,6 +35,9 @@ def source_manifest(project, asset_id, kit=None, executable=None, builder=None):
     for folder,pattern in [('tools','asset*'),('scripts','*.gd'),('data/catalog','style_tokens.json'),('assets','*.png'),('assets','*.jpg'),('assets','*.webp')]:
         for path in (project/folder).rglob(pattern): add(path)
     for name in ('tools/validate_specs.py','tools/new_module_entry.py','tools/component_briefs.py'): add(project/name)
+    if asset_id=='workshops':
+        add(project/'data/catalog/workshop_attachment_contracts.json')
+        add(project/'docs/asset-workflow/reviews/workshop-g2/scoped-contract.json')
     family=None; brief=None; candidate_hash=None
     for path in sorted((project/'tools/candidates').glob('*.json')):
         data=json.loads(path.read_text())

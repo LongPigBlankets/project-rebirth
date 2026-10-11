@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-05",
+  "authorization": "Owner requested enclosure concepts; prior explicit preference for built-in OpenAI image generation",
+  "images": [
+    {
+      "sheet": "walls",
+      "tool": "image_gen.imagegen",
+      "model_version": null,
+      "tokens": null,
+      "billed_cost": null,
+      "reference_images": [],
+      "prompt": "docs/asset-workflow/concepts/modular-enclosures/walls-prompt.txt",
+      "prompt_sha256": "fd7d0d0657ecd4ff4d2bf5ccf943aeeeadf2608f9f07dd27932824e2b504dcb5",
+      "image": "output/imagegen/enclosure-walls-g1-g4-v1.png",
+      "image_sha256": "da0e97f86dfb79062b4dcd38b191bb3cd870eaf920b48827377f6dd4c3b975ef",
+      "status": "concept for owner review, not production geometry"
+    },
+    {
+      "sheet": "roofs",
+      "tool": "image_gen.imagegen",
+      "model_version": null,
+      "tokens": null,
+      "billed_cost": null,
+      "reference_images": [],
+      "prompt": "docs/asset-workflow/concepts/modular-enclosures/roofs-prompt.txt",
+      "prompt_sha256": "0812d43c11c84112b9fcf1e567695f14810a5b55e04b8dda20af11244402de5a",
+      "image": "output/imagegen/enclosure-roofs-g1-g3-v1.png",
+      "image_sha256": "41b09e33822be9ab46de7315d616654c5a4215d1f169545d1bb80c2890a08837",
+      "status": "concept for owner review, not production geometry"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "id": "separator_g1",
+  "name": "Separator G1 \u00b7 Hand jig",
+  "family": "separators",
+  "ladder": "separator",
+  "grade": 1,
+  "tech_level": 2,
+  "industry": "metallurgy",
+  "kind": "module",
+  "role": "The first wet dressing step: crushed ore or coal is lifted into the feed hopper, water is worked up through a sieve until the heavy grains sink and the light ones ride off, and the module sends both dressed streams east on one two-lane chute bank and dirty water south. The ladder's rule holds on every rung: concentrate_out carries the valuable stream and tailings_out the waste, which on a dense feed (ore) is the heavy fraction and on a light feed (coal) is the floats, so a hand diverter in the chute bank swaps the two lanes with the recipe. Completes the washery with a Crusher and a Liquid Filter, and is the module behind the early alluvial tin and hand-sorted scrap recipes.",
+  "real_world": "A Harz hand jig (Setzsieb) on a Cornish dressing floor, about 1820-1860: two iron tubs, a punched-plate sieve basket on corner slides, a ragging bed of coarse shot, and a man on a lever beam giving the pulse. References: Agricola, De Re Metallica, book VIII, on jigging sieves and dressing floors; Cornish tin dressing practice at Botallack and the Camborne floors; Taggart, Handbook of Mineral Dressing, on hand and fixed-sieve jigging.",
+  "efficiency_story": "Against hand sorting and panning, which is what a settlement does before this exists, the jig separates by density on a bed rather than grain by grain. The pulse lifts the whole bed and lets it settle in order, so one man moves tonnes instead of kilogrammes, and the tailings leave as a stream rather than a pile someone must carry. It wastes water and loses fines over the lip: the pulse is uneven because it comes from an arm, and every stroke that is too hard throws good material out with the waste.",
+  "footprint": [
+    4,
+    3
+  ],
+  "height_max": 4.6,
+  "ports": [
+    {
+      "id": "feed_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "hematite",
+        "coal",
+        "sand"
+      ]
+    },
+    {
+      "id": "water_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water"
+      ]
+    },
+    {
+      "id": "black_water_out",
+      "offset": [
+        0,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water"
+      ]
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "product_area",
+      "kind": "out",
+      "area": "chute",
+      "offset": [
+        3,
+        1
+      ],
+      "direction": "east",
+      "connections": [
+        {
+          "id": "concentrate_out",
+          "transport_class": "bulk",
+          "carries": [
+            "hematite",
+            "coal",
+            "tin"
+          ]
+        },
+        {
+          "id": "tailings_out",
+          "transport_class": "bulk",
+          "carries": [
+            "spoil"
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "Two riveted iron jig tubs 1.5 m square and 1.5 m deep standing side by side across the middle of the floor, rims at 1.6 m, each with a punched-plate sieve basket showing inside and a lever beam reaching west over the walkway.",
+  "tall_element": "The feed elevator head over the hopper on its timber trestle: squared posts carrying a boarded hopper with the elevator's cased head and hand gear above it at 4.4 m over the north edge, the one thing visible above the dressing floor from a distance.",
+  "components": [
+    {
+      "name": "Dressing floor and walkway",
+      "function": "carries the tubs, drains every spill to the settling box instead of into the ground, and keeps the jigger out of the wash",
+      "form": "concrete slab 7.6 x 5.6 x 0.25 m falling 1 in 80 to the south-west with a 0.12 m kerb on the south and west edges and an open gutter; a planked walkway 0.9 m wide at 0.55 m on timber sleepers along the north and west sides with a three-tread stair and a plain timber rail",
+      "materials": [
+        "concrete",
+        "wood"
+      ],
+      "place": "whole footprint less a 0.2 m margin; walkway north and west, 0.55 m",
+      "connects_to": [
+        "Settling box"
+      ]
+    },
+    {
+      "name": "Feed hopper and trestle",
+      "function": "holds a shift of crushed feed at the top of the elevator and lets the jigger draw it into either tub",
+      "form": "timber trestle of 0.22 m squared posts 3.4 m tall, braced, carrying a boarded hopper 2.2 x 1.8 m tapering to two 0.35 m mouths with wooden slide gates on iron runners; open top with a boarded apron under the elevator spout, top rail at 4.2 m",
+      "materials": [
+        "wood",
+        "iron"
+      ],
+      "place": "north side over both tubs, hopper 2.9-4.2 m, mouths at 2.9 m",
+      "connects_to": [
+        "Feed elevator",
+        "Jig tubs"
+      ]
+    },
+    {
+      "name": "Jig tubs",
+      "function": "the hero: hold the water column the pulse works in and separate the bed by density",
+      "form": "two riveted iron tubs 1.5 m square and 1.5 m deep, open topped, with a 0.1 m overflow lip on the south side and a fixed launder mouth at the south-east corner of each",
+      "materials": [
+        "iron"
+      ],
+      "place": "centre, side by side east-west with a 0.5 m gap, 0.1-1.6 m",
+      "connects_to": [
+        "Sieve baskets and ragging bed",
+        "Hutches and draw gates",
+        "Product and tailings chute bank"
+      ]
+    },
+    {
+      "name": "Sieve baskets and ragging bed",
+      "function": "carry the working bed and give it the upward pulse; the coarse shot is what fine heavy grains work down through",
+      "form": "two punched-plate baskets 1.35 m square in riveted angle frames on four corner slides, stroke 0.12 m, each carrying a 0.1 m bed of coarse iron shot and hard gravel behind a 0.12 m angle rim, dark and wet",
+      "materials": [
+        "iron",
+        "dark"
+      ],
+      "place": "inside the tubs, plate at 0.85 m rising to 0.97 m at the top of the stroke, bed 0.85-0.95 m"
+    },
+    {
+      "name": "Hand levers",
+      "function": "the drive: a man on the beam gives the stroke and can feel the bed through it",
+      "form": "two cranked ash beams 2.4 m long on cast-iron fulcrum posts 2.0 m tall, the beam dropping past the tub rim on a shallow crank so the iron link rods fall clear of the 1.6 m rim to the basket yokes, shaped handles at 1.2 m",
+      "materials": [
+        "wood",
+        "iron"
+      ],
+      "place": "west of each tub, handles facing the south-west camera, handle sweep 1.0-1.5 m"
+    },
+    {
+      "name": "Water header and cocks",
+      "function": "brings hutch water to both tubs and lets the jigger set each one by hand",
+      "form": "0.1 m iron pipe from the west port at 0.65 m rising to 2.4 m on two posts, running east along the north side, with two brass plug cocks with lever handles at 1.3 m, a brass pressure gauge on a bracket, and a swan neck dipping into each tub",
+      "materials": [
+        "iron",
+        "brass"
+      ],
+      "place": "west edge then east along the north side, 0.65-2.4 m",
+      "connects_to": [
+        "water_in",
+        "Jig tubs"
+      ]
+    },
+    {
+      "name": "Hutches and draw gates",
+      "function": "collect the heavy fraction under each sieve and let it be drawn without stopping the jig",
+      "form": "two hoppered compartments 1.5 x 1.5 m narrowing to a 0.3 m mouth, each with a hand slide gate on a rack and pinion with a wheel at 1.0 m",
+      "materials": [
+        "iron"
+      ],
+      "place": "under each tub, 0.1-0.85 m",
+      "connects_to": [
+        "Jig tubs",
+        "Product and tailings chute bank"
+      ]
+    },
+    {
+      "name": "Product and tailings chute bank",
+      "function": "holds both dressed streams long enough to drain and sends them to the two lanes of the east chute bank, with the diverter board that decides which lane is the product",
+      "form": "brick-walled draining bay 1.6 x 1.0 x 0.6 m with a hinged iron plate gate and a drain slot for the hutch draw; an open boarded launder 0.45 m wide with an iron lip from the tub lips, ending on a fixed drain deck 1.0 x 0.8 m of punched plate over a boarded catch box whose underflow pipe runs to the settling box; then a two-lane boarded chute bank, lanes 0.5 m wide and 0.9 m apart falling at 38 degrees to the east edge, the upper lane mouth at 1.4 m and the lower at 0.8 m, with a hinged diverter board on an iron quadrant at 1.1 m that swaps which stream feeds which lane",
+      "materials": [
+        "brick",
+        "wood",
+        "iron"
+      ],
+      "place": "east end between the tubs and the east edge, bay and launder 0-1.4 m, bank on the middle tile of the east edge",
+      "connects_to": [
+        "Hutches and draw gates",
+        "Jig tubs",
+        "Settling box",
+        "product_area"
+      ]
+    },
+    {
+      "name": "Settling box",
+      "function": "drops the slimes out of the floor washings so the water leaving is dirty, not solid",
+      "form": "brick and timber box 1.8 x 1.2 x 1.0 m with three staggered baffle boards, a weir plate at 0.75 m, and a sludge door at the bottom that is dug out by hand onto the draining bay, so the slimes leave with the tailings lane and not through the black-water port",
+      "materials": [
+        "brick",
+        "wood"
+      ],
+      "place": "south-west corner, 0-1.0 m, weir facing the south port",
+      "connects_to": [
+        "Dressing floor and walkway",
+        "Product and tailings chute bank",
+        "black_water_out"
+      ]
+    },
+    {
+      "name": "Feed elevator",
+      "function": "lifts the chute feed from the port mouth to the top of the hopper, because a chute cannot carry it up the trestle by itself",
+      "form": "boarded elevator casing 0.5 x 0.6 m on two timber posts with a chain of twelve riveted iron buckets 0.25 m wide, a boot with a clean-out door at the feed port mouth, a head sprocket at 4.2 m with a discharge spout over the hopper apron, and a hand crank with a cast gear wheel and a pawl ratchet at 1.1 m",
+      "materials": [
+        "wood",
+        "iron"
+      ],
+      "place": "north edge beside the trestle, boot 0.4-0.9 m under the feed port, casing rising to a cased head at 4.4 m",
+      "connects_to": [
+        "feed_in",
+        "Feed hopper and trestle"
+      ]
+    }
+  ],
+  "circuits": [
+    "feed_in (north, 0.8 m bulk chute) -> Feed elevator boot -> bucket chain -> head spout at 4.2 m -> Feed hopper and trestle -> two slide gates -> onto the Sieve baskets and ragging bed in each of the Jig tubs. Docks a Crusher crushed_out (south, bulk 0.8 m) standing directly north, the first half of the Washery pairing.",
+    "water_in (west, 0.65 m) -> Water header and cocks -> two brass plug cocks -> swan necks -> Jig tubs, as hutch water rising through the Sieve baskets and ragging bed.",
+    "Jig tubs: the heavy fraction works down through the Sieve baskets and ragging bed -> Hutches and draw gates -> draining bay of the Product and tailings chute bank -> diverter board -> product_area.concentrate_out on an ore feed, or product_area.tailings_out on a coal feed, where the floats are the clean product.",
+    "Jig tubs: the light fraction rides over the south lip -> launder of the Product and tailings chute bank -> fixed drain deck (underflow piped to the Settling box) -> diverter board -> product_area.tailings_out on an ore feed, or product_area.concentrate_out on a coal feed. The two lanes are 0.9 m apart on the same east tile, so the diverter is the only thing that changes between the two recipes.",
+    "Floor washings, the launder drip and the drain-deck underflow -> Dressing floor and walkway gutter -> Settling box -> weir -> black_water_out (south, 0.65 m). A Liquid Filter takes that water on its own feed area, the second half of the Washery pairing; the two modules are rotated to face each other, which DECISIONS.md section 2 allows."
+  ],
+  "paint": {
+    "painted": "",
+    "plain": "everything: timber trestle and walkway, riveted iron tubs, brick bay and settling box, concrete floor",
+    "none_reason": "TL2 allows at most a tenth paint and a hand dressing floor of this era carried none; the industry colour arrives with the powered jig at G2, which is part of how the two rungs read apart."
+  },
+  "accents": [
+    "brass: the two plug cocks with lever handles and the pressure gauge on the water header, at hand height on the north side where the jigger sets the water"
+  ],
+  "moving_groups": [
+    {
+      "name": "LeverBeams",
+      "pivot": "cast-iron fulcrum posts at 2.0 m, one per tub",
+      "motion": "each cranked beam rocks about 20 degrees at roughly one stroke a second while a jigger is working it, the handle sweeping 1.0-1.5 m"
+    },
+    {
+      "name": "SieveBaskets",
+      "pivot": "four corner slides in each tub",
+      "motion": "the basket rises and falls 0.12 m with its lever, and the bed visibly lifts and settles with it"
+    },
+    {
+      "name": "DrawGates",
+      "pivot": "rack and pinion shaft at 1.0 m under each tub",
+      "motion": "a gate is wound open for a few seconds when the hutch is drawn, then wound shut"
+    },
+    {
+      "name": "FeedElevator",
+      "pivot": "head sprocket at 4.2 m in the elevator head",
+      "motion": "the bucket chain climbs while the hand crank is turned, tipping feed into the hopper apron; the pawl holds it when the crank is let go"
+    },
+    {
+      "name": "DiverterBoard",
+      "pivot": "quadrant shaft on the chute bank at 1.1 m",
+      "motion": "swung over by hand when the recipe changes, so the hutch draw and the lip overflow trade lanes"
+    }
+  ],
+  "state_cues": {
+    "idle": "beams down and still, water flat in both tubs, the hopper gates shut, the elevator buckets hanging and both chute lanes dry",
+    "running": "beams rocking, the bed lifting and settling, the elevator chain climbing in spells as the hopper is filled, a steady overflow down the launder and a wet drain trail from the draining bay",
+    "blocked": "beams parked, the tubs brimmed over their lips onto the floor, and a heap standing at the upper chute lane where the port has nowhere to take it"
+  },
+  "differs_from_previous": [],
+  "capital_components": [
+    "frame",
+    "moving_parts",
+    "piping",
+    "sheet"
+  ],
+  "slot_form": "A 2.4 m section with a conical hutch bottom, a bolted draw valve and a short chute stub on the outside, one punched-plate sieve deck showing through a hinged inspection door on the east face, a swan-neck hutch-water pipe clipped down the outside to the chassis base and a plain lever beam parked against the section, which is the cue that this rung is worked by hand.",
+  "open_questions": [
+    "A hand jig as a column slot section is a stretch: nobody stands on a tower landing rocking a beam. Should the Separator ladder start its slot form at G2 (the powered jig), leaving G1 stand-alone only?",
+    "Concentrate and tailings are now two lanes of one chute bank, 0.9 m apart on one tile, and the bands on both stubs are the same bulk colour. Is a lane marking wanted (a painted upper lip, a cast letter) so product reads apart from waste at the strategy camera, across every separation module?",
+    "The diverter board is set with the recipe, not by the player drawing a run: an ore recipe sends the hutch draw to the concentrate lane and a coal recipe sends the floats there. Confirm that a recipe may set a moving part's position this way, as the Process Column sets a slotted section's recipe on the chassis.",
+    "Feed is listed as ore or coal. If washed coal and dressed ore ever need different concentrate goods rather than the same id at a higher grade, this connection's carries list has to be split and the recipe table follows."
+  ]
+}

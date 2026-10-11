@@ -1,0 +1,684 @@
+{
+  "authorization": "Owner: install everything we have so far and test assembling chains on the map",
+  "assets": [
+    {
+      "id": "carbon_grinder",
+      "source_sha256": "692b4b7c530b982cef5ff80b6a1935fc7057d1b30f1ba5dccffc4e6f3a81f447",
+      "review": "docs/asset-workflow/reviews/carbon-finishes/manifest.json",
+      "filename": "carbon_grinder.glb",
+      "source": ".asset-image/carbon-finishes/g1-v6/carbon_grinder.glb"
+    },
+    {
+      "id": "carbon_feeder_g2",
+      "source_sha256": "45d1187ee9d94fedc27f52ec611863312e0895620ed70788fa251c00324ed6b6",
+      "review": "docs/asset-workflow/reviews/carbon-g2/manifest.json",
+      "filename": "carbon_feeder_g2.glb",
+      "source": ".asset-image/carbon-finishes/g2-v14/carbon_feeder_g2.glb"
+    },
+    {
+      "id": "casting_mould",
+      "source": ".asset-image/casting-finishes/g1-v5/casting_press.glb",
+      "source_sha256": "751a1a1949939b3d06ff54df5430d7283feca7ba295e57e3d24741a73c9e0457",
+      "review": "docs/asset-workflow/reviews/casting-finishes/manifest.json",
+      "filename": "casting_press.glb"
+    },
+    {
+      "id": "casting_mould_g2",
+      "source_sha256": "2acc8b08ff2e4be3fc3d60f6019d0eb2365b7736664329064d42a8cedf1c2666",
+      "review": "docs/asset-workflow/reviews/casting-g2/manifest.json",
+      "filename": "casting_mould_g2.glb",
+      "source": ".asset-image/casting-g2/v14/casting_mould_g2.glb"
+    },
+    {
+      "id": "casting_mould_g3",
+      "source_sha256": "1c4fb7c8abebe533b8da0bb19b6aa0fdd327cbb0ae6eedd69b7674fd4d8121eb",
+      "review": "docs/asset-workflow/reviews/casting-g3/manifest.json",
+      "filename": "casting_mould_g3.glb",
+      "source": ".asset-image/casting-g3/v6/casting_mould_g3.glb"
+    },
+    {
+      "id": "workshop_room_chemical",
+      "source_sha256": "b6a9783bab4984e3ee152122258574c30c01818acdbb588217749d118405cbe4",
+      "review": "docs/asset-workflow/reviews/chemical-g1/manifest.json",
+      "filename": "workshop_room_chemical.glb",
+      "source": ".asset-image/chemical-g1/v11/workshop_room_chemical.glb"
+    },
+    {
+      "id": "workshop_room_chemical_g2",
+      "source_sha256": "c031b6261766c7c47def1eedc95299499707b0385ec58c7358134c2f1935858f",
+      "review": "docs/asset-workflow/reviews/chemical-g2/manifest.json",
+      "filename": "workshop_room_chemical_g2.glb",
+      "source": ".asset-image/chemical-g2/v7/workshop_room_chemical_g2.glb"
+    },
+    {
+      "id": "compressor_g1",
+      "source_sha256": "af23fbc73bb9d36b219d58c56e2503d2f70960b3f7c53547767203fde9c3bbdc",
+      "review": "docs/asset-workflow/reviews/compressor-cooling-finishes/manifest.json",
+      "filename": "compressor_g1.glb",
+      "source": ".asset-image/material-refresh/compressor_g1-v2/compressor_g1.glb"
+    },
+    {
+      "id": "compressor_g2",
+      "source_sha256": "1f9814fabb5b443a414de6abce76022573d06a4d713375a67f93e6b42edfb1fe",
+      "review": "docs/asset-workflow/reviews/compressor-cooling-finishes/manifest.json",
+      "filename": "compressor_g2.glb",
+      "source": ".asset-image/material-refresh/compressor_g2-v2/compressor_g2.glb"
+    },
+    {
+      "id": "compressor_g3",
+      "source_sha256": "248d2c49c95c6a194cffa96c629e753dfaa2d27489767d57a7c265071165637b",
+      "review": "docs/asset-workflow/reviews/compressor-cooling-finishes/manifest.json",
+      "filename": "compressor_g3.glb",
+      "source": ".asset-image/material-refresh/compressor_g3-v3/compressor_g3.glb"
+    },
+    {
+      "id": "compressor_g4",
+      "source_sha256": "5ae2b9eb5253a348e7e8f94b9940023f69d70e06750728962d212d0640222dee",
+      "review": "docs/asset-workflow/reviews/compressor-cooling-finishes/manifest.json",
+      "filename": "compressor_g4.glb",
+      "source": ".asset-image/material-refresh/compressor_g4-v3/compressor_g4.glb"
+    },
+    {
+      "id": "condenser",
+      "source_sha256": "999475319f632aca121bf6bc6a00f470cd8afa68ffa40c03876144969c6194de",
+      "review": "docs/asset-workflow/reviews/condenser-g3/manifest.json",
+      "filename": "condenser.glb",
+      "source": ".asset-image/material-refresh/condenser-v1/condenser.glb"
+    },
+    {
+      "id": "coolant_valve",
+      "source_sha256": "e9608a93a8cc6d9b45595d2d0ee3c21f9ec9f2c758b486d9a57080d186792ad1",
+      "review": "docs/asset-workflow/reviews/coolant-tanks/manifest.json",
+      "filename": "coolant_valve.glb",
+      "source": ".asset-image/material-refresh/coolant_valve-v1/coolant_valve.glb"
+    },
+    {
+      "id": "workshop_room_computer",
+      "source_sha256": "0fa385c06e3b99ccd263ab88f0d77a19f13d280dd8c39c832c0e5d90735368b3",
+      "review": "docs/asset-workflow/reviews/computing-g1/manifest.json",
+      "filename": "workshop_room_computer.glb",
+      "source": ".asset-image/computing-g1/v4/workshop_room_computer.glb"
+    },
+    {
+      "id": "workshop_room_hpc",
+      "source_sha256": "de7ee62d7045c9be7aba452bf32699345ab242ad23a2600f5d8c92f4264a7e1d",
+      "review": "docs/asset-workflow/reviews/computing-g2/manifest.json",
+      "filename": "workshop_room_hpc.glb",
+      "source": ".asset-image/computing-g2/v6/workshop_room_hpc.glb"
+    },
+    {
+      "id": "condenser_g2",
+      "source_sha256": "b9acf5efba1718c2a7f3d5a88542843f883b1f83dbaaf7a6ecf7338bfbc70256",
+      "review": "docs/asset-workflow/reviews/condenser-g3/manifest.json",
+      "filename": "condenser_g2.glb",
+      "source": ".asset-image/condenser-g2/v11/condenser_g2.glb"
+    },
+    {
+      "id": "condenser_g3",
+      "source_sha256": "7b3ec45233b9a394d816b790bf8a15d2a0f5e9f4162949414c27c7725cba8aed",
+      "review": "docs/asset-workflow/reviews/condenser-g3/manifest.json",
+      "filename": "condenser_g3.glb",
+      "source": ".asset-image/condenser-g3/v8/condenser_g3.glb"
+    },
+    {
+      "id": "contactor_g1",
+      "source_sha256": "09461b16b66aa0a21771d42d5f0428e6d0fc311bf5c07713a7e1cbab368f70db",
+      "review": "docs/asset-workflow/reviews/contactor-guardrails/manifest.json",
+      "filename": "contactor_g1.glb",
+      "source": ".asset-image/contactor-g1/rails-v2/contactor_g1.glb"
+    },
+    {
+      "id": "contactor_g2",
+      "source_sha256": "b8b15e4f296c195bcf40dbfc09461f62b313b890af0c225731343c9347f627ff",
+      "review": "docs/asset-workflow/reviews/contactor-guardrails/manifest.json",
+      "filename": "contactor_g2.glb",
+      "source": ".asset-image/contactor-g2/rails-v2/contactor_g2.glb"
+    },
+    {
+      "id": "contactor_g3",
+      "source_sha256": "389b821b5e202bd74f2f169cad5dfcb31171a1e37d4d7fc74cf864fde61197d9",
+      "review": "docs/asset-workflow/reviews/contactor-guardrails/manifest.json",
+      "filename": "contactor_g3.glb",
+      "source": ".asset-image/contactor-g3/rails-v2/contactor_g3.glb"
+    },
+    {
+      "id": "contactor_g4",
+      "source_sha256": "2b29c3ff2e0e50800bab4920de9622bd0ec9016dbcd113f082ab09c8ffb3cca7",
+      "review": "docs/asset-workflow/reviews/contactor-guardrails/manifest.json",
+      "filename": "contactor_g4.glb",
+      "source": ".asset-image/contactor-g4/rails-v2/contactor_g4.glb"
+    },
+    {
+      "id": "coolant_tank_g1",
+      "source_sha256": "cfd6453ee1e57206f6bc1b132aa24f415c402ed3f14b91caf7c24e7fee65ee35",
+      "review": "docs/asset-workflow/reviews/coolant-tanks/manifest.json",
+      "filename": "coolant_tank_g1.glb",
+      "source": ".asset-image/coolant-tanks/g1-v3/coolant_tank_g1.glb"
+    },
+    {
+      "id": "coolant_tank_g3",
+      "source_sha256": "1674e61bd2fceb9ea5933f4c3f53328c723d0880ad3caea97170e9fa4b53257b",
+      "review": "docs/asset-workflow/reviews/coolant-tanks/manifest.json",
+      "filename": "coolant_tank_g3.glb",
+      "source": ".asset-image/coolant-tanks/g3-v3/coolant_tank_g3.glb"
+    },
+    {
+      "id": "coolant_tank_g4",
+      "source_sha256": "1bd6f86efb16bf8b9649b53a41320f4cbfc790d97dd2113e9b0184e11d947450",
+      "review": "docs/asset-workflow/reviews/coolant-tanks/manifest.json",
+      "filename": "coolant_tank_g4.glb",
+      "source": ".asset-image/coolant-tanks/g4-v8/coolant_tank_g4.glb"
+    },
+    {
+      "id": "cooling_spray",
+      "source_sha256": "7165bb77e4c32b02ada90a019fc3982266f34480514a409f6a68ba0879017a44",
+      "review": "docs/asset-workflow/reviews/cooling-finishes/manifest.json",
+      "filename": "cooling_spray.glb",
+      "source": ".asset-image/cooling-finishes/g1-v1/cooling_spray.glb"
+    },
+    {
+      "id": "cooling_g2",
+      "source_sha256": "f0a0ccd0eeecf65bc609be4bc6a57d22925cd07ccb94cc78df30c030bfaa0fbe",
+      "review": "docs/asset-workflow/reviews/cooling-g2/manifest.json",
+      "filename": "cooling_g2.glb",
+      "source": ".asset-image/cooling-g2/v7/cooling_g2.glb"
+    },
+    {
+      "id": "workshop_room_electrical",
+      "source_sha256": "69d270f7b6de8c773b0b576ba7dfdd84d1b6d61675e0af1c3896398cb155c809",
+      "review": "docs/asset-workflow/reviews/electrical-g1/manifest.json",
+      "filename": "workshop_room_electrical.glb",
+      "source": ".asset-image/electrical-g1/v7/workshop_room_electrical.glb"
+    },
+    {
+      "id": "workshop_room_electrical_g2",
+      "source_sha256": "ef54b5da9b877e2dba0d52e5a9054b5dce922055c15532cfee3f3b9bfd4528e1",
+      "review": "docs/asset-workflow/reviews/electrical-g2/manifest.json",
+      "filename": "workshop_room_electrical_g2.glb",
+      "source": ".asset-image/electrical-g2/v8/workshop_room_electrical_g2.glb"
+    },
+    {
+      "id": "workshop_room_forge",
+      "source_sha256": "b113f4d4f68c5895b1c96e739ac6827cb52984cc43f1d0c546fae60c281bc347",
+      "review": "docs/asset-workflow/reviews/forge-g1/manifest.json",
+      "filename": "workshop_room_forge.glb",
+      "source": ".asset-image/forge-g1/v4/workshop_room_forge.glb"
+    },
+    {
+      "id": "workshop_room_forge_g2",
+      "source_sha256": "35dd649b429633b1bd7c2447807ee0535aff92ed54b03bbc76fa40680d130fd2",
+      "review": "docs/asset-workflow/reviews/forge-g2/manifest.json",
+      "filename": "workshop_room_forge_g2.glb",
+      "source": ".asset-image/forge-g2/v9/workshop_room_forge_g2.glb"
+    },
+    {
+      "id": "workshop_room_forge_g3",
+      "source_sha256": "6cc6736f92eb4f465c5a2e2e9c96219b391ba2fa7b7a0afe99d258b05f6d53d5",
+      "review": "docs/asset-workflow/reviews/forge-g3/manifest.json",
+      "filename": "workshop_room_forge_g3.glb",
+      "source": ".asset-image/forge-g3/v8/workshop_room_forge_g3.glb"
+    },
+    {
+      "id": "fractionating_tray_g1",
+      "source_sha256": "388354e1d29294e8a38930538bb30be018e769b0909ed94d74baf2b7bad8e69e",
+      "review": "docs/asset-workflow/reviews/fractionating-tray-g1/manifest.json",
+      "filename": "fractionating_tray_g1.glb",
+      "source": ".asset-image/fractionating-tray-g1/v4/fractionating_tray_g1.glb"
+    },
+    {
+      "id": "fractionating_tray_g2",
+      "source_sha256": "549a2987d7aa4836ab9ea7cb9ee9aaf74f7d7c1c1937967c2f4c2da64f99c5a5",
+      "review": "docs/asset-workflow/reviews/fractionating-tray-g2/manifest.json",
+      "filename": "fractionating_tray_g2.glb",
+      "source": ".asset-image/fractionating-tray-g2/v6/fractionating_tray_g2.glb"
+    },
+    {
+      "id": "fractionating_tray_g3",
+      "source_sha256": "c2b351f471c2d1c84f21b89380cc1fd84244fa78b3503b94b8e6d9f4ad33310e",
+      "review": "docs/asset-workflow/reviews/fractionating-tray-g3/manifest.json",
+      "filename": "fractionating_tray_g3.glb",
+      "source": ".asset-image/fractionating-tray-g3/v4/fractionating_tray_g3.glb"
+    },
+    {
+      "id": "fractionating_tray_g4",
+      "source_sha256": "a35b225f9f781bccb804fdd8e061b60baeddbce0dde49f7591d82f1050d38e97",
+      "review": "docs/asset-workflow/reviews/fractionating-tray-g4/manifest.json",
+      "filename": "fractionating_tray_g4.glb",
+      "source": ".asset-image/fractionating-tray-g4/v5/fractionating_tray_g4.glb"
+    },
+    {
+      "id": "liquid_filter_g1",
+      "source_sha256": "e62d1a12d81adeaff71ec05840cca0ebc1cc844cb1dfe07ee6adda0a307ca8c2",
+      "review": "docs/asset-workflow/reviews/liquid-filter-g1/manifest.json",
+      "filename": "liquid_filter_g1.glb",
+      "source": ".asset-image/liquid-filter-g1/v4/liquid_filter_g1.glb"
+    },
+    {
+      "id": "liquid_filter_g2",
+      "source_sha256": "e6df82dc9c1cfaf4c136e90591b2d21e996c547a911403da4ae03b9b8676e958",
+      "review": "docs/asset-workflow/reviews/liquid-filter-g2/manifest.json",
+      "filename": "liquid_filter_g2.glb",
+      "source": ".asset-image/liquid-filter-g2/v6/liquid_filter_g2.glb"
+    },
+    {
+      "id": "liquid_filter_g3",
+      "source_sha256": "9776577b27fa33ea53e6ab613732dec09e66ad40adec62fe7225667024ce66a2",
+      "review": "docs/asset-workflow/reviews/liquid-filter-g3/manifest.json",
+      "filename": "liquid_filter_g3.glb",
+      "source": ".asset-image/liquid-filter-g3/v8/liquid_filter_g3.glb"
+    },
+    {
+      "id": "liquid_filter_g4",
+      "source_sha256": "0c1189632ca7f712b239107eb9fa827527bfd0e67d73c5763d79a97da8755ef3",
+      "review": "docs/asset-workflow/reviews/liquid-filter-g4/manifest.json",
+      "filename": "liquid_filter_g4.glb",
+      "source": ".asset-image/liquid-filter-g4/v5/liquid_filter_g4.glb"
+    },
+    {
+      "id": "workshop_room_mechanical",
+      "source_sha256": "53d4a09111aefb7a7b30a3fa3fabaf0dfe99864c9678163bf82efcc5970152d4",
+      "review": "docs/asset-workflow/reviews/mechanical-g1/manifest.json",
+      "filename": "workshop_room_mechanical.glb",
+      "source": ".asset-image/mechanical-g1/v5/workshop_room_mechanical.glb"
+    },
+    {
+      "id": "workshop_room_mechanical_g2",
+      "source_sha256": "0c72a5b3764d50cdd3451c79c8680da4d90781540da231fa9e36b94b680802a7",
+      "review": "docs/asset-workflow/reviews/mechanical-g2/manifest.json",
+      "filename": "workshop_room_mechanical_g2.glb",
+      "source": ".asset-image/mechanical-g2/v4/workshop_room_mechanical_g2.glb"
+    },
+    {
+      "id": "process_chamber_g2",
+      "source_sha256": "631a5295b659944457494aba1aabfa032a3768846c477606ef9ca847fe7215d4",
+      "review": "docs/asset-workflow/reviews/metallurgy-finishes/manifest.json",
+      "filename": "process_chamber_g2.glb",
+      "source": ".asset-image/material-refresh/process_chamber_g2-v10/process_chamber_g2.glb"
+    },
+    {
+      "id": "process_chamber_g3",
+      "source_sha256": "a5dda15fac8bae3d160229774391ccaaf3674403dd25622d26b236b728c35221",
+      "review": "docs/asset-workflow/reviews/metallurgy-finishes/manifest.json",
+      "filename": "process_chamber_g3.glb",
+      "source": ".asset-image/material-refresh/process_chamber_g3-v4/process_chamber_g3.glb"
+    },
+    {
+      "id": "process_chamber_g4",
+      "source_sha256": "cea688308249a4dca34e6fdd2a2bbededb33e5987b76d88b88474624445c5072",
+      "review": "docs/asset-workflow/reviews/metallurgy-finishes/manifest.json",
+      "filename": "process_chamber_g4.glb",
+      "source": ".asset-image/material-refresh/process_chamber_g4-v2/process_chamber_g4.glb"
+    },
+    {
+      "id": "burner_g1",
+      "source_sha256": "2ba9b243d4caa47cd47010e3bfb67b1aae60cf2595d3044dab37739fe8b26e7d",
+      "review": "docs/asset-workflow/reviews/metallurgy-finishes/manifest.json",
+      "filename": "burner_g1.glb",
+      "source": ".asset-image/material-refresh/burner_g1-v3/burner_g1.glb"
+    },
+    {
+      "id": "burner_g2",
+      "source_sha256": "cea5db7f896f2422375bc10cff65e44c7923fedf44a768c7e69b6ee5505f28e5",
+      "review": "docs/asset-workflow/reviews/metallurgy-finishes/manifest.json",
+      "filename": "burner_g2.glb",
+      "source": ".asset-image/material-refresh/burner_g2-v2/burner_g2.glb"
+    },
+    {
+      "id": "burner_g3",
+      "source_sha256": "7c76536b80d3ccfca930e9b2abda201978b8b6a37729e8b89e477133d3475111",
+      "review": "docs/asset-workflow/reviews/metallurgy-finishes/manifest.json",
+      "filename": "burner_g3.glb",
+      "source": ".asset-image/material-refresh/burner_g3-v2/burner_g3.glb"
+    },
+    {
+      "id": "burner_g4",
+      "source_sha256": "802e9e6cb416376832d8544869203572118081e439ea0524d3cc9f8f7f2063b3",
+      "review": "docs/asset-workflow/reviews/metallurgy-finishes/manifest.json",
+      "filename": "burner_g4.glb",
+      "source": ".asset-image/material-refresh/burner_g4-v1/burner_g4.glb"
+    },
+    {
+      "id": "injection_lance",
+      "source_sha256": "950d106e150c417e82b22a0448093b7edd86e1688dba567bd655561b8b7445f4",
+      "review": "docs/asset-workflow/reviews/metallurgy-finishes/manifest.json",
+      "filename": "injection_lance.glb",
+      "source": ".asset-image/material-refresh/injection_lance-v1/injection_lance.glb"
+    },
+    {
+      "id": "electric_injection_lance",
+      "source_sha256": "3aeb043c8def3f15dfa83a150bf11feb1758b07f95b06364ddd641e87ee38c2d",
+      "review": "docs/asset-workflow/reviews/metallurgy-finishes/manifest.json",
+      "filename": "electric_injection_lance.glb",
+      "source": ".asset-image/material-refresh/electric_injection_lance-v2/electric_injection_lance.glb"
+    },
+    {
+      "id": "process_column_g1_filled",
+      "source_sha256": "0a011f721bdd98d2d92e23b1ee90cb2331c6228de8b7a7167350f6d5e3579f8e",
+      "review": "docs/asset-workflow/reviews/process-column-g1/manifest.json",
+      "filename": "process_column_g1_filled.glb",
+      "source": ".asset-image/process-column-g1/v12/process_column_g1_filled.glb"
+    },
+    {
+      "id": "process_column_g1_empty",
+      "source_sha256": "9f008149da35ac4a5a15d9a56080f2160ec03b6402adc55c7f000717b7e8c667",
+      "review": "docs/asset-workflow/reviews/process-column-g1/manifest.json",
+      "filename": "process_column_g1_empty.glb",
+      "source": ".asset-image/process-column-g1/v12/process_column_g1_empty.glb"
+    },
+    {
+      "id": "process_column_g1_bottom_only",
+      "source_sha256": "cb65902f216d338cf68b90137bd1d63bde4ea7b2ca1758c7c6a2d0de7ef21b76",
+      "review": "docs/asset-workflow/reviews/process-column-g1/manifest.json",
+      "filename": "process_column_g1_bottom_only.glb",
+      "source": ".asset-image/process-column-g1/v12/process_column_g1_bottom_only.glb"
+    },
+    {
+      "id": "process_column_g1_top_only",
+      "source_sha256": "9f897b41fc9fecde47167d1847fe965dc034d5724b79e2bad116b9196b571deb",
+      "review": "docs/asset-workflow/reviews/process-column-g1/manifest.json",
+      "filename": "process_column_g1_top_only.glb",
+      "source": ".asset-image/process-column-g1/v12/process_column_g1_top_only.glb"
+    },
+    {
+      "id": "process_column_bypass_v2",
+      "source_sha256": "15f2f136bda98f768cd454cca07440c4b4ae56b126597a2313dca5dfe3c26e98",
+      "review": "docs/asset-workflow/reviews/process-column-g1/manifest.json",
+      "filename": "process_column_bypass_v2.glb",
+      "source": ".asset-image/process-column-g1/v12/process_column_bypass_v2.glb"
+    },
+    {
+      "id": "process_column_g2_filled",
+      "source_sha256": "b51ad62c91fc17bafa5a58a766c0f4b221fa2d4ddbddde8e8aaab4ff98cef0eb",
+      "review": "docs/asset-workflow/reviews/process-column-g2/manifest.json",
+      "filename": "process_column_g2_filled.glb",
+      "source": ".asset-image/process-column-g2/v6/process_column_g2_filled.glb"
+    },
+    {
+      "id": "process_column_g2_empty",
+      "source_sha256": "a8a9ba8b69c8c32efc5b0d9a2aa46d57d1de52f6599368e5cd4c9abd3d79a2eb",
+      "review": "docs/asset-workflow/reviews/process-column-g2/manifest.json",
+      "filename": "process_column_g2_empty.glb",
+      "source": ".asset-image/process-column-g2/v6/process_column_g2_empty.glb"
+    },
+    {
+      "id": "process_column_g3_filled",
+      "source_sha256": "f6f193fe74fb0a396a4fb3d4c89af1750dda3aa0422ced81aed54f77c5ca7f16",
+      "review": "docs/asset-workflow/reviews/process-column-g3/manifest.json",
+      "filename": "process_column_g3_filled.glb",
+      "source": ".asset-image/process-column-g3/v7/process_column_g3_filled.glb"
+    },
+    {
+      "id": "process_column_g3_empty",
+      "source_sha256": "16dec848927d1da97a6311f9f214f0ba4a516ec0944bf632e78dbbd9c2020e25",
+      "review": "docs/asset-workflow/reviews/process-column-g3/manifest.json",
+      "filename": "process_column_g3_empty.glb",
+      "source": ".asset-image/process-column-g3/v7/process_column_g3_empty.glb"
+    },
+    {
+      "id": "separator_g1",
+      "source_sha256": "4f0714ddbd49942bf2d012c1960bfe2beb87405b7b714f0ff1dfb0fb823950fb",
+      "review": "docs/asset-workflow/reviews/separator-g1/manifest.json",
+      "filename": "separator_g1.glb",
+      "source": ".asset-image/separator-g1/v7/separator_g1.glb"
+    },
+    {
+      "id": "separator_g2",
+      "source_sha256": "29b9217a4513694e2f7e32b651d2bcbdf34bd490a311a2ef6a30982f7124247b",
+      "review": "docs/asset-workflow/reviews/separator-g2/manifest.json",
+      "filename": "separator_g2.glb",
+      "source": ".asset-image/separator-g2/v4/separator_g2.glb"
+    },
+    {
+      "id": "separator_g3",
+      "source_sha256": "2e9936ff1bc60167412b76e64b5a00de36b21ad0ca2e04182ecffbad1dc42650",
+      "review": "docs/asset-workflow/reviews/separator-g3/manifest.json",
+      "filename": "separator_g3.glb",
+      "source": ".asset-image/separator-g3/v5/separator_g3.glb"
+    },
+    {
+      "id": "separator_g4",
+      "source_sha256": "773286ac3b7a809c7225388b299d3c1321287aef49f2baa48b129d3b57a13112",
+      "review": "docs/asset-workflow/reviews/separator-g4/manifest.json",
+      "filename": "separator_g4.glb",
+      "source": ".asset-image/separator-g4/v6/separator_g4.glb"
+    },
+    {
+      "id": "workshop_room_tools",
+      "source_sha256": "dfd9f71fefcf42c33ae7992cf0e3bd9b84adce15f2844cb4053118635a005d54",
+      "review": "docs/asset-workflow/reviews/tools-g1/manifest.json",
+      "filename": "workshop_room_tools.glb",
+      "source": ".asset-image/tools-g1/v5/workshop_room_tools.glb"
+    },
+    {
+      "id": "workshop_room_tools_g2",
+      "source_sha256": "d349e6e6eebd30ca7774157f76b3fabac769a8cd92df8229ed5db3b3555a08c2",
+      "review": "docs/asset-workflow/reviews/tools-g2/manifest.json",
+      "filename": "workshop_room_tools_g2.glb",
+      "source": ".asset-image/tools-g2/v4/workshop_room_tools_g2.glb"
+    },
+    {
+      "id": "rudimentary_workshop",
+      "source_sha256": "00eb37802f99385056e3db6bf63ec0a14fb1f612606f3dc9ddf478b7b72ff08b",
+      "review": "docs/asset-workflow/reviews/workshop-finishes/manifest.json",
+      "filename": "rudimentary_workshop.glb",
+      "source": ".asset-image/workshop-finishes/g1-v2/rudimentary_workshop.glb"
+    },
+    {
+      "id": "workshop",
+      "source_sha256": "e10ec0c2f3fdffa506053378915e99cdf24271027e9c638fb194c8b0cf9b1d17",
+      "review": "docs/asset-workflow/reviews/workshop-g2/manifest.json",
+      "filename": "workshop.glb",
+      "source": ".asset-image/workshop-g2/v3/workshop.glb"
+    },
+    {
+      "id": "modern_workshop",
+      "source_sha256": "7f3ce1ff7bd6a09d776c3f02d1347cbd6e68f89404ebef8f5f30809fe39a9c3e",
+      "review": "docs/asset-workflow/reviews/workshop-g3/manifest.json",
+      "filename": "modern_workshop.glb",
+      "source": ".asset-image/workshop-g3/v4/modern_workshop.glb"
+    },
+    {
+      "id": "advanced_workshop_g4",
+      "source_sha256": "689775f8e8a668d212b46d9ec337bf1004b77176ec4e98871da9f10414f163df",
+      "review": "docs/asset-workflow/reviews/workshop-g4/manifest.json",
+      "filename": "advanced_workshop_g4.glb",
+      "source": ".asset-image/workshop-g4/v4/advanced_workshop_g4.glb"
+    },
+    {
+      "id": "electric_turbine",
+      "source_sha256": "f98077043ccdfd01018f7f11239685ce4dbfd46b58c7a23064c4fb47f4c92074",
+      "review": "docs/asset-workflow/reviews/generator-finishes/manifest-current.json",
+      "filename": "electric_turbine.glb",
+      "source": ".asset-image/generator-finishes/g1-v3/electric_turbine.glb"
+    },
+    {
+      "id": "generator_g2",
+      "source_sha256": "c84468702c2f66b483016b829c9fd0ead2f24e9ca1cb99e4fa9042b721eb1f20",
+      "review": "docs/asset-workflow/reviews/generator-finishes/manifest-current.json",
+      "filename": "generator_g2.glb",
+      "source": ".asset-image/generator-finishes/g2-v4/generator_g2.glb"
+    },
+    {
+      "id": "generator_g3",
+      "source_sha256": "6ab7e0d0967cd86a6f0174c7c8444312e6a467759ce33faf048e24d1091949d6",
+      "review": "docs/asset-workflow/reviews/generator-finishes/manifest-current.json",
+      "filename": "generator_g3.glb",
+      "source": ".asset-image/generator-finishes/g3-v2/generator_g3.glb"
+    },
+    {
+      "id": "generator_g4",
+      "source_sha256": "fc754814df06bfd8c89413bc962334beee9d73e11f2519822bfc626aad69ded3",
+      "review": "docs/asset-workflow/reviews/generator-finishes/manifest-current.json",
+      "filename": "generator_g4.glb",
+      "source": ".asset-image/generator-finishes/g4-v2/generator_g4.glb"
+    },
+    {
+      "id": "rolling_mill",
+      "source_sha256": "28d9db1469d21384c6c20ee76c79a8c2609d62de9ebcfa98edda8f4cfb9f5e07",
+      "review": "docs/asset-workflow/reviews/rolling-mill-finishes/manifest-current.json",
+      "filename": "rolling_mill.glb",
+      "source": ".asset-image/rolling-mill-finishes/g1-v3/rolling_mill.glb"
+    },
+    {
+      "id": "rolling_mill_g2",
+      "source_sha256": "7edf8615a5ec97d8cc217a0f2e959c0ef15f86fcf11defcadd2dfd9bb90fc260",
+      "review": "docs/asset-workflow/reviews/rolling-mill-finishes/manifest-current.json",
+      "filename": "rolling_mill_g2.glb",
+      "source": ".asset-image/rolling-mill-finishes/g2-v3/rolling_mill_g2.glb"
+    },
+    {
+      "id": "rolling_mill_g3",
+      "source_sha256": "768dc6216a849e17b15bb6046c942181de2e58e07229dd6958a5455038f52c9e",
+      "review": "docs/asset-workflow/reviews/rolling-mill-finishes/manifest-current.json",
+      "filename": "rolling_mill_g3.glb",
+      "source": ".asset-image/rolling-mill-finishes/g3-v7/rolling_mill_g3.glb"
+    },
+    {
+      "id": "machine_tool_g1",
+      "source": ".asset-image/dark-iron-retort/accepted-builds/machine_tool_g1/machine_tool_g1.glb",
+      "source_sha256": "816811ef6e3f31a5429a93330d18671b4dc242fced3446952418a3eb4fb6a25a",
+      "review": "docs/asset-workflow/reviews/dark-iron-retort/provenance.json",
+      "filename": "machine_tool_g1.glb"
+    },
+    {
+      "id": "machine_tool_g2",
+      "source": ".asset-image/finishes/builds/g2-02/machine_tool_g2.glb",
+      "source_sha256": "4c2620944940aea120c8f832ad2d7aa4cf21c915326f163c086d082d1845e888",
+      "review": "docs/asset-workflow/reviews/machine-tool-shared-finishes/provenance.json",
+      "filename": "machine_tool_g2.glb"
+    },
+    {
+      "id": "machine_tool_g3",
+      "source": ".asset-image/finishes/builds/g3-02/machine_tool_g3.glb",
+      "source_sha256": "fb4d2dfa51fab4dabf755638f0a5a1c9780e507e368f5e53a1e80e8007bee0bb",
+      "review": "docs/asset-workflow/reviews/machine-tool-shared-finishes/provenance.json",
+      "filename": "machine_tool_g3.glb"
+    },
+    {
+      "id": "machine_tool_g4",
+      "source": ".asset-image/finishes/builds/g4-02/machine_tool_g4.glb",
+      "source_sha256": "177409a73d95f613d057623f43aa1605a67b9e0eddc209a31ec92f2aa8ebe68a",
+      "review": "docs/asset-workflow/reviews/machine-tool-shared-finishes/provenance.json",
+      "filename": "machine_tool_g4.glb"
+    },
+    {
+      "id": "copper_retort",
+      "source": ".asset-image/dark-iron-retort/accepted-builds/retort/copper_retort.glb",
+      "source_sha256": "9d88a44184fb0ba487203e2d132b8b580d940190fa8c367da730f0d1a2d009d0",
+      "review": "docs/asset-workflow/reviews/dark-iron-retort/provenance.json",
+      "filename": "copper_retort.glb"
+    },
+    {
+      "id": "brick_retort",
+      "source": ".asset-image/dark-iron-retort/accepted-builds/brick_retort/brick_retort.glb",
+      "source_sha256": "f0d7ea8b5378ce90fae718b8c3003d7f1ae69d4a43e8f2d4b8aeda4eaefa5da5",
+      "review": "docs/asset-workflow/reviews/dark-iron-retort/provenance.json",
+      "filename": "brick_retort.glb"
+    },
+    {
+      "id": "alloy_retort",
+      "source": ".asset-image/dark-iron-retort/accepted-builds/alloy_retort/alloy_retort.glb",
+      "source_sha256": "2a95e2633f8a9a140e637b2a245403cb023d3d294c9f9ed975edca5d308039ef",
+      "review": "docs/asset-workflow/reviews/dark-iron-retort/provenance.json",
+      "filename": "alloy_retort.glb"
+    },
+    {
+      "id": "piston_chamber",
+      "source": ".asset-image/dark-iron-retort/accepted-builds/shafts/piston_chamber.glb",
+      "source_sha256": "8c23f8e60b9333ccbef5d8a7bf9a98da297ee26c4fe97706b853f6491c0dcf62",
+      "review": "docs/asset-workflow/reviews/dark-iron-retort/provenance.json",
+      "filename": "piston_chamber.glb"
+    },
+    {
+      "id": "shaft_corner",
+      "source": ".asset-image/dark-iron-retort/accepted-builds/shafts/shaft_corner.glb",
+      "source_sha256": "95156f01ee48999152c7e646b24506b275cc562e7a720999ebba1f354cbecb08",
+      "review": "docs/asset-workflow/reviews/dark-iron-retort/provenance.json",
+      "filename": "shaft_corner.glb"
+    },
+    {
+      "id": "shaft_tee",
+      "source": ".asset-image/dark-iron-retort/accepted-builds/shafts/shaft_tee.glb",
+      "source_sha256": "f0be6257839d995bc8ca0c81319f9fc2d69d1ffb1ed5ad82392aeab50515f381",
+      "review": "docs/asset-workflow/reviews/dark-iron-retort/provenance.json",
+      "filename": "shaft_tee.glb"
+    },
+    {
+      "id": "shaft_cross",
+      "source": ".asset-image/dark-iron-retort/accepted-builds/shafts/shaft_cross.glb",
+      "source_sha256": "7bf5742535dfc68c5db2bbbc80e2ed9611b304073a87051054415a1509d81ffc",
+      "review": "docs/asset-workflow/reviews/dark-iron-retort/provenance.json",
+      "filename": "shaft_cross.glb"
+    },
+    {
+      "id": "steam_engine",
+      "source": ".asset-image/dark-iron-retort/accepted-builds/steam_engine/steam_engine.glb",
+      "source_sha256": "fe57a998191b4665a3258ecb76aefe489b04767153bdebfaadfecee99f07742c",
+      "review": "docs/asset-workflow/reviews/dark-iron-retort/provenance.json",
+      "filename": "steam_engine.glb"
+    },
+    {
+      "id": "steam_turbine",
+      "source": ".asset-image/dark-iron-retort/accepted-builds/steam_turbine/steam_turbine.glb",
+      "source_sha256": "cba0750e7f0f5af3bbe34204330011829e2418f0e39902c7bae1901df5963e3b",
+      "review": "docs/asset-workflow/reviews/dark-iron-retort/provenance.json",
+      "filename": "steam_turbine.glb"
+    },
+    {
+      "id": "supercritical_turbine",
+      "source": ".asset-image/dark-iron-retort/accepted-builds/supercritical_turbine/supercritical_turbine.glb",
+      "source_sha256": "5297dcff2c2f030374d95daf1daf7faa5fe086e5f9015c89e64dab5919dccab9",
+      "review": "docs/asset-workflow/reviews/dark-iron-retort/provenance.json",
+      "filename": "supercritical_turbine.glb"
+    },
+    {
+      "id": "supercritical_co2_turbine",
+      "source": ".asset-image/radial-curves/build-01/supercritical_co2_turbine.glb",
+      "filename": "supercritical_co2_turbine.glb",
+      "source_sha256": "f33dcc97428a2e99d4e99915a9dca17eb96847e778c53a3dd65021c0a0c6349e",
+      "review": "docs/asset-workflow/reviews/radial-curves/preview-report.json"
+    },
+    {
+      "id": "process_column_g1_section",
+      "source": ".asset-image/process-column-g1/v12/process_column_section_v2.glb",
+      "source_sha256": "0d1afacb2d177875c3fef96c5fac86bb2892f26bf8bd07a35b6d2d9ee45cbb50",
+      "review": "docs/asset-workflow/reviews/process-column-g1/manifest.json",
+      "filename": "process_column_section_v2.glb"
+    },
+    {
+      "id": "process_column_g2_section",
+      "source": ".asset-image/process-column-g2/v6/process_column_section_v2.glb",
+      "source_sha256": "bd3076583a962072f8455ec85c8c0fd11ddb04eec31660b530323a7eb3e8cb53",
+      "review": "docs/asset-workflow/reviews/process-column-g2/manifest.json",
+      "filename": "process_column_section_v2.glb"
+    },
+    {
+      "id": "process_column_g3_section",
+      "source": ".asset-image/process-column-g3/v7/process_column_section_v2.glb",
+      "source_sha256": "edadd44ffde361e83c74c4b81a7c3ae49a29ecf104382302c113e700f9c75f15",
+      "review": "docs/asset-workflow/reviews/process-column-g3/manifest.json",
+      "filename": "process_column_section_v2.glb"
+    },
+    {
+      "id": "water_wheel",
+      "source": ".asset-image/water-wheel-g1/build-05/water_wheel.glb",
+      "filename": "water_wheel.glb",
+      "source_sha256": "a12d1ec2a149aa08fa2d5e3f1991728826cec53928391e7ad5289688b03d70f8",
+      "review": "docs/asset-workflow/reviews/water-wheel-g1/preview-report.json"
+    },
+    {
+      "id": "hydro_turbine",
+      "source": ".asset-image/hydro-g2/build-05/hydro_turbine.glb",
+      "filename": "hydro_turbine.glb",
+      "source_sha256": "0286734f3a161a5b2f3c46b65e01c4ccd8f0e4760fa84ef8b9ede7c3cb0226ef",
+      "review": "docs/asset-workflow/reviews/hydro-g2/preview-report.json"
+    },
+    {
+      "id": "kaplan_turbine",
+      "source": ".asset-image/hydro-g3-kaplan/build-14/kaplan_turbine.glb",
+      "filename": "kaplan_turbine.glb",
+      "source_sha256": "6fdf3a25747e647f231e24b330998fcf3e97b3a79afff6e98dd7fc782ffa9cfb",
+      "review": "docs/asset-workflow/reviews/hydro-g3-kaplan/preview-report.json"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "contactor_g4",
+  "name": "Contactor G4 \u00b7 Catalytic reactor",
+  "family": "process_column",
+  "grade": 4,
+  "tech_level": 5,
+  "industry": "chemistry",
+  "kind": "module",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 11.8,
+  "ports": [
+    {
+      "id": "gas_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "fuel_gas",
+        "coal_gas",
+        "carbon_dioxide",
+        "methanol"
+      ]
+    },
+    {
+      "id": "gas_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "olefins",
+        "fuel_gas",
+        "hydrogen",
+        "carbon_dioxide"
+      ]
+    },
+    {
+      "id": "media_in",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "solvent",
+        "amine",
+        "acid"
+      ]
+    },
+    {
+      "id": "spent_out",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "sour_water",
+        "sulfur",
+        "oil_waste",
+        "acid"
+      ]
+    },
+    {
+      "id": "heat_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "heat",
+      "height": 1.05,
+      "carries": [
+        "medium_heat"
+      ]
+    }
+  ],
+  "footprint_metres": [
+    6,
+    6
+  ],
+  "port_areas": [],
+  "budget": {
+    "near": 230000,
+    "medium": 150000,
+    "far": 95000,
+    "surfaces": 72
+  },
+  "base_source": ".asset-image/contactor-g3/v5/contactor_g3.blend",
+  "base_source_sha256": "10c191bd56b9c2e62b2decd1ace58aa7001bf1d1eb2a84ede948a5e64c4ccca7",
+  "design": {
+    "scope": "Standalone TL5 two-bed gas converter, explicitly authorised after discussion of overlap with the reactor ladder. Existing five G3 port IDs and positions are preserved.",
+    "mechanism": "Downflow fixed catalyst beds, interbed liquid-quench representation, feed-effluent exchanger, heat-fed preheater, knock-out and capped maintenance nozzle.",
+    "materials": "Shared clean chemistry-green enamel, satin cladding, working steel, polished fittings, dark alloy, FineConcrete, teal LEDs, glass and yellow rails. Catalyst ceramic has a simple neutral nonmetallic material.",
+    "limits": "Static appearance only. Not a universal validated chemistry flowsheet or working animation. No live catalogue change."
+  },
+  "overrides": [
+    "Shared0.35m slab with local gas pipe recesses preserves0.45m legacy gas connectors.",
+    "Shell centre(1,-0.6), barrel2.4\u201310.3m, formed head to10.8m, top access/davit within11.8m.",
+    "Seven compact stair flights serve landings4.19,7.39,10.59m. Front windows at4.95 and7.91m are accessible from those landings.",
+    "Catalyst beds3.2\u20135.2 and6.4\u20138.0m use a bulk proxy and enlarged surface granules, not millions of literal4mm extrudates.",
+    "Heat inlet uses current medium_heat good; suitability and quantities are recipe dependent.",
+    "G4 media_in changes duty to quench/startup wash; port name retained for save/upgrade compatibility. Catalyst is not routed through a liquid port.",
+    "Viewing windows and teal bed illumination are game readability concessions, not pressure-vessel certification.",
+    "Internal solid catalyst charge is maintained offline; spent_out remains condensate-only. Generic column slot visuals remain separate."
+  ],
+  "sources": [
+    {
+      "url": "https://www.topsoe.com/conventional-fuels/reactor-internals-overview",
+      "use": "Inlet distribution, catalyst supports, quench mixing and outlet collection."
+    },
+    {
+      "url": "https://www.topsoe.com/solutions/technologies/equipment-and-spare-parts/collect-mix-distribute-system",
+      "use": "Mixing and redistribution between catalyst beds; source describes gas quench, not validation of this brief liquid-quench recipe."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "liquid_filter_g2",
+  "name": "Liquid Filter G2 \u00b7 Plate-and-frame press",
+  "family": "liquid_filters",
+  "ladder": "liquid_filter",
+  "grade": 2,
+  "tech_level": 3,
+  "industry": "chemistry",
+  "kind": "module",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 5.4,
+  "ports": [
+    {
+      "id": "slurry_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water",
+        "sour_water",
+        "water"
+      ]
+    },
+    {
+      "id": "filtrate_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "acid"
+      ]
+    },
+    {
+      "id": "cake_out",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "spoil",
+        "new:filter_cake"
+      ]
+    }
+  ],
+  "footprint_metres": [
+    6,
+    6
+  ],
+  "port_areas": [],
+  "budget": {
+    "near": 110000,
+    "medium": 70000,
+    "far": 40000,
+    "surfaces": 50
+  },
+  "base_source": ".asset-image/liquid-filter-g1/v4/liquid_filter_g1.blend",
+  "hero": {
+    "objects": [
+      "Press_",
+      "Filter_plate",
+      "Filter_frame"
+    ],
+    "growth_axis": "x"
+  },
+  "accent_objects": [
+    "Drain_cock",
+    "Motor_cable",
+    "Gauge_"
+  ],
+  "base_source_sha256": "489842bae13cb20b9516efff777d3c783640283d2989e63c52b5c2147e8eaaa8",
+  "design": {
+    "scope": "Static standalone TL3 plate-and-frame press; existing generic process-column enclosure stays authoritative for slot representation.",
+    "mechanism": "24 alternating cast plates and frames, 12 individual filtrate cocks, two side bars, fixed head, sliding follower and threaded manual closing screw.",
+    "flow": "West liquid inlet -> twin-ram pump -> tee with pulsation bottle -> fixed-head central channel -> cloth -> sight cocks -> front launder -> east outlet. Cake drops into catch tray during stopped/depressurised maintenance and is hand-raked through south chute.",
+    "materials": "Shared fine concrete, working/satin steel, dark cast iron, chemistry-green clean enamel, inherited filter cloth, brass and black cable.",
+    "motion": "ClosingScrew, Follower and CakeTable are named static assemblies only."
+  },
+  "overrides": [
+    "Raise plate pack centre to 2.05m and tray above 1.10m to retain the south 0.80m waste outlet. Shallow chute is manually raked, not a fictional gravity slide at 40 degrees.",
+    "Twenty-four alternating components means twelve filter plates and twelve hollow cake frames; one drain cock per filter plate.",
+    "Wash tank is an isolated refillable gravity-flush reservoir used only after feed is depressurised. No compressed-air blowdown without a gas supply.",
+    "Pulsation bottle is a side branch on the pressure circuit, carried by a braced mast; process flow need not climb to the top of the bottle.",
+    "Leave follower opening space between closed pack and tail bearing.",
+    "Use grounded inspection stand and guarded raised walkway for the elevated handwheel and plate lugs."
+  ],
+  "sources": [
+    {
+      "url": "https://www.micronicsinc.com/wp-content/uploads/2020/08/Function-of-a-Filter-Press-22.pdf",
+      "use": "Pressure feed, cloth separation, filtrate discharge and batch cake release."
+    },
+    {
+      "url": "https://srsintl.com/technologies/filtration/filter-press-filtration/plate-and-frame-filter-press/",
+      "use": "Alternating plates and hollow frames; manual opening and scraping."
+    }
+  ]
+}

@@ -51,9 +51,9 @@ workshop · G3 · TL4 · manufacturing · building · footprint 4×4, up to 8.1 
 - Eaves at 5.4 m, a ridge at 6.6 m and ventilator caps at 8.1 m break the under-4 m height both installed workshops keep. Confirm the crane and the monitor are worth the silhouette change; otherwise the crane becomes an underslung jib on the gable and the shed stays low.
 - A fitted room is 2x2 tiles, so a shop with all six rooms fitted occupies 8x8 tiles, 16 x 16 m, with notches at the four corners and the south side clear for the apron. Does a fitted room reserve its own tiles, or may rooms overhang buildable ground the player has to keep clear? The bays are now fixed to named rooms, which settles the other half of the old question: the builder can pre-cut the belt slots to the two north bays only.
 
-## Forge Room G1 · Metallurgy room (`workshop_room_forge`)
+## Forge Room G1 · TL2 (`workshop_room_forge`)
 
-workshop_room_forge · G1 · TL3 · metallurgy · attachment · footprint 2×2, up to 9.6 m
+workshop_room_forge · G1 · TL2 · metallurgy · attachment · footprint 2×2, up to 9.6 m
 
 **Role.** The metallurgy room of the Workshop, and the first rung of its own ladder: research at this hearth pays the knowledge cost of metallurgy modules, so it is what unlocks the Burner, Process Chamber and Injection Lance ladders (docs/asset-workflow/promotion-rules.md §1). At G1 it pays for TL1-TL2 rungs; G2-G4 are the rungs of this ladder still to be written. It bolts to the chassis's west_south bay, 4.0 m of wall with a doorway through it, so the room stands west of the shop with its open front, chimney, quench trough and coal bunker toward the south-west camera. It is built to the chassis it stands on: timber posts, plank cladding and a 3.2 m wall plate at the Rudimentary Workshop; brick to a sill band with reclaimed sheeting above and a 4.0 m plate at the Workshop; steel corner posts with brick infill to 3.0 m, sheeting above and a 5.4 m plate at the Advanced Workshop. The hearth, chimney, trough and bunker do not change.
 
@@ -64,6 +64,8 @@ workshop_room_forge · G1 · TL3 · metallurgy · attachment · footprint 2×2, 
 **Hero.** The side-blast hearth: a brick hearth block 1.6 x 1.1 m with a cast-iron fire pan at 0.75 m and a sheet-iron gathering hood 1.6 x 1.2 m above it, standing against the north side wall under the chimney with the anvil 1.2 m south of it. The open front is the west face, so hearth and anvil are both in line with it and the fire is the brightest thing on the building.
 
 **Tall element.** The hearth chimney: a 0.7 m square brick stack on the room's north-west corner, corbelled at the head with a clay pot, rising past the room roof to 9.6 m, clear above the Workshop's monitor and ventilators so the smoke does not draw back through the roof glazing.
+
+**Authoritative override.** Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -109,6 +111,8 @@ workshop_room_chemical · G1 · TL3 · chemistry · attachment · footprint 2×2
 
 **Tall element.** The fume stack: a 0.55 m square stack lined in acid-resisting brick, cement-rendered above the roof line and rising to 9.2 m with a plain open head and a weather apron where it passes the room roof. Its height is the draught: there is no fan anywhere in the room.
 
+**Authoritative override.** Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved.
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Room shell and bolting curb | the foundation, the joint that bolts the room to the chassis, the weather skin in the chassis's own material, and the openings that show the bench from outside | concrete kerb and slab 4.0 x 4.4 x 0.35 m, the outer 4.0 x 4.0 m on its own kerb and the inner 0.4 m tied into the chassis foundation under the bay line, with six cast-in holding-down bolts, a rebated threshold and a 30 mm fall to the drain penetration; four steel angle corner posts 0.15 m square carrying a wall plate bolted to the chassis rolled angle, a rolled head beam over the 2.2 x 2.6 m shop doorway through the chassis wall, and two rafters back to the chassis cleats; 215 mm brickwork in the chassis bond to a 3.0 m sill band with profiled sheeting above on the three outward faces; a sheeted mono-pitch roof 4.0 x 4.6 m falling 0.6 m from the chassis wall at about 8 degrees, flashed into the chassis sheeting with a soaker and a cover flashing, with an eaves gutter and one downpipe at the outer corner; a steel casement 2.4 x 1.4 m with four opening lights and a stay in the east face and a 0.9 x 2.1 m personnel door with a half light in the south face | concrete, iron, brick, roof, blue, dark, MachinePaint | the whole 2x2 footprint against the chassis's east_north bay, slab top at 0.15 m, wall plate at 5.4 m on the Advanced Workshop chassis; roof high edge 5.4 m at the chassis wall, low edge 4.8 m at the east face; casement cill at 1.1 m; paint band 4.0-4.8 m on the east face, rising with the roof line to 4.6-5.4 m at the chassis wall on the north and south faces |
@@ -153,6 +157,8 @@ workshop_room_tools · G1 · TL3 · manufacturing · attachment · footprint 2×
 
 **Tall element.** The grinding-dust trunk: a 0.5 m square sheet-iron trunk from the hood behind the grinding wheel, rising up the south face and through the room roof to a sheet settling box and a louvred cowl at 6.4 m. It is what a dry wheel needs, it stands well clear of the room roof, and it reads as a single solid form at far zoom where a rack of thin bar would not.
 
+**Authoritative override.** Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved.
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Room shell and bolting curb | the foundation, the joint that bolts the room to the chassis, the weather skin in the chassis's own material, and the way in | concrete kerb and slab 4.0 x 4.4 x 0.35 m, the outer 4.0 x 4.0 m on its own kerb and the inner 0.4 m tied into the chassis foundation under the bay line, with six cast-in holding-down bolts and a rebated threshold; four steel angle corner posts 0.15 m square carrying a wall plate bolted to the chassis rolled angle, a rolled head beam over the 2.2 x 2.6 m shop doorway through the chassis wall, and two rafters back to the chassis cleats; 215 mm brickwork in the chassis bond to a 3.0 m sill band with profiled sheeting above on the three outward faces; a sheeted mono-pitch roof 4.0 x 4.6 m falling 0.6 m from the chassis wall at about 8 degrees, flashed into the chassis sheeting with a soaker and a cover flashing, with an eaves gutter and one downpipe at the outer corner; and a 0.9 x 2.1 m personnel door in the north face | concrete, iron, brick, roof, blue, MachinePaint | the whole 2x2 footprint against the chassis's east_south bay, slab top at 0.15 m, wall plate at 5.4 m on the Advanced Workshop chassis; roof high edge 5.4 m at the chassis wall, low edge 4.8 m at the east face; paint band 4.0-4.8 m on the east and south faces, rising with the roof line to 4.6-5.4 m at the chassis wall |
@@ -182,9 +188,9 @@ workshop_room_tools · G1 · TL3 · manufacturing · attachment · footprint 2×
 - The crib issues tools over a counter, which implies the room holds a stock of Tools the settlement draws from. Is a room allowed to hold goods, or does the crib read as pure decoration on a research space?
 - The Tools Room is the manufacturing room and the Workshop chassis is itself a manufacturing building. Does the chassis already count as a grade-1 manufacturing room, making this room grade 2 of the same ladder rather than its first rung? The chassis paint has been moved up to the gable heads and the monitor so the two are at least told apart by where the orange sits.
 
-## Power Room G2 · Electrical test room (`workshop_room_electrical`)
+## Electrical Room G1 · TL2–3 (`workshop_room_electrical`)
 
-workshop_room_power · G2 · TL3 · power · attachment · footprint 2×2, up to 7.6 m
+workshop_room_electrical · G1 · TL2 · power · attachment · footprint 2×2, up to 7.6 m
 
 **Role.** The power room of the Workshop at its second rung: the same 2x2 bay, the same empty contract and the same rope brake, restocked for electrical work. Research at this bench pays the knowledge cost of power modules, so it is what unlocks the Generator, Transmission, Compressor and turbine ladders (docs/asset-workflow/promotion-rules.md §1), and at G2 it pays for TL3 rungs as well as the TL1-TL2 rungs G1 covers. It bolts to the chassis's north_west bay, the same bay G1 stands on, with the belt slot in the chassis wall blanked off because this rung takes no mechanical power. It is built to the chassis it stands on: timber posts and plank cladding with a 3.2 m wall plate at the Rudimentary Workshop; brick to a sill band with reclaimed sheeting above and a 4.0 m plate at the Workshop; steel corner posts with brick infill to 3.0 m, sheeting above and a 5.4 m plate at the Advanced Workshop. The pole, the transformer and the test bench do not change.
 
@@ -195,6 +201,8 @@ workshop_room_power · G2 · TL3 · power · attachment · footprint 2×2, up to
 **Hero.** The pole-mounted transformer: a 25 kVA oil-filled tank 0.7 m across and 1.0 m tall with pressed cooling fins and three porcelain bushings on its lid, bolted to a bracket at 5.0 m on the creosoted pole beside the room's north-east corner, with two fused cut-outs below it and a conduit drop down the pole into the room.
 
 **Tall element.** The distribution pole: a creosoted timber pole 0.25 m across standing 7.6 m out of a concrete collar, carrying a steel cross-arm of three bare porcelain pin insulators at 7.0 m, the transformer at 5.0 m and an earth wire run down to a rod at the base. Nothing is strung to the insulators: the supply is the game's invisible one and the pole is where it becomes visible.
+
+**Authoritative override.** Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -225,9 +233,9 @@ workshop_room_power · G2 · TL3 · power · attachment · footprint 2×2, up to
 - Electrical and mechanical are folded into one Power Room ladder, G1 drives and G2 electrical, because promotion-rules.md §1 gives each industry one room. That is what makes this rung G2 rather than a seventh room; confirm the fold (workshop_g3, open question 1).
 - G2 keeps G1's bedplate, rope brake and water tank rather than replacing them. Is a room rung allowed to carry a part of the rung below forward as visible geometry, or must every rung be modelled clean?
 
-## Power Room G1 · Drives and test room (`workshop_room_mechanical`)
+## Mechanical Room G1 · TL2–3 (`workshop_room_mechanical`)
 
-workshop_room_power · G1 · TL3 · power · attachment · footprint 2×2, up to 6.6 m
+workshop_room_mechanical · G1 · TL2 · power · attachment · footprint 2×2, up to 6.6 m
 
 **Role.** The power room of the Workshop at its first rung: research at this test stand pays the knowledge cost of power modules, so it is what unlocks the Steam, Hydro, Transmission and Gas Turbine ladders (docs/asset-workflow/promotion-rules.md §1). Power has one room, not two: this is G1, drives and measurement, and the electrical test room is G2 of the same ladder. It bolts to the chassis's north_west bay, one of the only two bays the shop's line shaft reaches, so the room stands north of the shop and takes its drive through the belt slot in the chassis wall. It is built to the chassis it stands on: timber posts and plank cladding with a 3.2 m wall plate at the Rudimentary Workshop; brick to a sill band with reclaimed sheeting above and a 4.0 m plate at the Workshop; steel corner posts with brick infill to 3.0 m, sheeting above and a 5.4 m plate at the Advanced Workshop. The belt through the wall and the test stand do not change.
 
@@ -238,6 +246,8 @@ workshop_room_power · G1 · TL3 · power · attachment · footprint 2×2, up to
 **Hero.** The lineshaft drive: a 0.9 m fast-and-loose pulley pair on the shop's line shaft at 2.9 m, its 0.15 m leather belt running on an open, untwisted run out through the slot in the chassis wall and down to a 0.35 m pulley on a countershaft set parallel to the shaft at 2.0 m inside the room, with an open cage guard over the whole run so the belt is seen turning through it. Both shafts lie east-west, which is what lets the striker shift the belt at all.
 
 **Tall element.** The brake water tank: a riveted iron tank 1.2 m across and 1.0 m deep on a braced steel stand outside the north face, top at 6.4 m with a vent and a gauge glass, feeding the rope brake's rim trough by gravity down a 25 mm pipe. It is the only thing on the room that stands clear above the roof.
+
+**Authoritative override.** Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -268,9 +278,9 @@ workshop_room_power · G1 · TL3 · power · attachment · footprint 2×2, up to
 - Electrical and mechanical are folded into one Power Room ladder, G1 here and G2 in the electrical test room, because promotion-rules.md §1 gives each industry one room. Confirm that fold, or split them again and rewrite §1 (workshop_g3, open question 1).
 - The room must stand on north_west or north_east because the line shaft runs only along the north gable wall, inside the strip the crane's end-stop keeps clear. That settles this brief's old question against free bay placement: a belt-taking room cannot go anywhere the crane traverses with a slung load.
 
-## Computer Room G1 · Machine room (`workshop_room_computer`)
+## Computer Room G1 · TL3 (`workshop_room_computer`)
 
-workshop_room_computer · G1 · TL5 · civic · attachment · footprint 2×2, up to 6.6 m
+workshop_room_computer · G1 · TL3 · civic · attachment · footprint 2×2, up to 6.6 m
 
 **Role.** The civic room of the Workshop, and the first rung of its own ladder: research done on these machines pays the knowledge cost of civic modules (docs/asset-workflow/promotion-rules.md §1 gives each industry one room, and this is the one for civic), which is why it carries civic limewash. Room grade is the room's own rung and not the chassis rung it stands on (workshop_g3, open question 2), so G1 pays for TL1-TL2 civic modules and the TL3-TL5 rungs wait for G2 and above. It is also the room the owner has named, so computers are allowed here and nowhere else in this batch. It bolts to the chassis's west_north bay, where the west apron gives the condensers open ground for their air. On a Rudimentary Workshop or Workshop chassis it is the same sealed box with the older wall material and plate height; only at the Advanced Workshop does it sit flush under a 5.4 m eaves. The sealed door, the condenser deck and the tray do not change.
 
@@ -281,6 +291,8 @@ workshop_room_computer · G1 · TL5 · civic · attachment · footprint 2×2, up
 **Hero.** The two rack bays seen through the sealed viewing window: a pair of 0.8 x 1.0 x 2.1 m cabinets with perforated front doors, teal LED strips down the uprights and a console screen glowing violet on a swing arm between them, standing on a raised floor with one tile lifted and the tile lifter hooked on the rack.
 
 **Tall element.** The condenser deck: two air-cooled condenser units 1.2 x 0.9 x 1.0 m on a galvanised steel deck 1.2 m above the room roof with a handrail and a caged ladder up the outer wall, fan cowls at 6.6 m. The deck carries no load on the room roof: its four legs go past the roof to their own pads in the slab.
+
+**Authoritative override.** Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
@@ -312,7 +324,7 @@ workshop_room_computer · G1 · TL5 · civic · attachment · footprint 2×2, up
 - Should the Computer Room require the Power Room to be fitted first? It is the only room whose supply quality matters and the battery cabinet is there because of it, but the two rooms are now on opposite corners of the chassis (west_north and north_west) rather than side by side.
 - The room is civic because §1 gives each industry one room and nothing else in the set is civic. If the owner would rather it gate manufacturing - chips, boards and computers are manufacturing goods - then civic loses its room, the paint goes orange and the Tools Room loses its unique colour.
 
-## Computer Room G2 · HPC hall (`workshop_room_hpc`)
+## HPC Room G2 · TL5 (`workshop_room_hpc`)
 
 workshop_room_computer · G2 · TL5 · civic · attachment · footprint 2×2, up to 7.6 m
 
@@ -325,6 +337,8 @@ workshop_room_computer · G2 · TL5 · civic · attachment · footprint 2×2, up
 **Hero.** The coolant distribution unit and its manifold: a 1.0 x 0.8 x 2.0 m stainless cabinet against the chassis wall with a glazed door showing its pumps and filter, two insulated 80 mm headers rising from it to a manifold at 2.4 m, and eight hose pairs on dry-break couplings arcing across to the racks. It is the one thing that says this is not the Computer Room.
 
 **Tall element.** The chiller plant: an air-cooled screw chiller skid 3.6 x 1.4 m with a bank of four fan cowls and a free-cooling coil bank across its air inlet, on a galvanised steel deck carried 1.4 m above the room roof on legs taken down to the slab, fan guards at 7.4 m and the buffer vessel's vent pipe at 7.6 m.
+
+**Authoritative override.** Owner ruling 2026-09-29: data/catalog/workshop_room_ladders.json supersedes legacy merger, grade and technology statements below. Use the current scoped room contract before modelling; legacy host dimensions and motor/shaft assumptions are not approved.
 
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|

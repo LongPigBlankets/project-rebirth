@@ -1,0 +1,13 @@
+# Electrical Room G2 · TL4–5
+
+Electrical G1 v7 approved by owner. G2 keeps the 4×4 m foundation, steps, .30 m floor, 3.6 m height, mount doorway and 1.06 m central aisle. Foundation geometry/UV/weathering are hashed before and after. The approved Mechanical G2 steel-room shell is reused as a shared helper, with a local electrical roof entry. Its modern neutral surfaces and restrained burgundy paint replace timber and brick.
+
+Left: three supported cubicles carry a small inspection transformer, a digital instrument rack, and enclosed switchgear. Internal service connections remain on the equipment side of the aisle. The first cabinet is a stopped service inspection bay, not exposed energized equipment. Right: a continuous toroidal copper winding on an annular magnetic core sits in a test fixture alongside stacked instruments and a workstation. The winding wraps around the core cross-section with clearance rather than passing through it. Leads terminate at fixture sockets; instrumentation has supporting feet and shelves.
+
+Roof: sealed distribution trunking, access covers and an air-cooling housing with two guarded fans sit on structural rails, leaving the rooflight clear. A supported conduit passes through a real roof-deck bore to the switching cabinet. The roof equipment stays inside the inherited height limit.
+
+[Hioki winding testers](https://www.hioki.com/us-en/products/electrical-safety-testers/impulse/id_6727) inform the test-equipment vocabulary. [Schneider switchboard guidance](https://www.se.com/in/en/download/document/JYT1900900/) informs compartments and contained cable/bus routes. This is a game-scale interpretation, not a rated product or functional electrical circuit.
+
+All equipment is static for review. Checks cover named interference pairs at rest, all-LOD envelope, central access and attachment fit in Godot. Material and triangle budgets are checked exactly; runtime scene cost is reported without claiming isolated GPU time. Author review, no independent agent review; unavailable token telemetry is null.
+
+Owner-requested opposite-wall detail: three separated black cable runs are held by four wall-mounted clips and turn up through individual glands into a recessed junction cabinet. The cabinet has a hinged neutral-enamel lid and a large yellow/black electrical-hazard triangle with lightning bolt. Cable bends are staggered to avoid crossing; the cabinet clears wall uprights and interior bench equipment. The new details remain within the existing 4×4 m envelope. v8 passes scoped all-LOD interference checks and 109 Godot review checks; the author inspected the opposite-wall and entrance renders.

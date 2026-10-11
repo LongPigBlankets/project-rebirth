@@ -1,0 +1,310 @@
+{
+  "id": "contactor_g4",
+  "name": "Contactor G4 \u00b7 Catalytic reactor",
+  "family": "process_column",
+  "ladder": "contactor",
+  "grade": 4,
+  "tech_level": 5,
+  "industry": "chemistry",
+  "kind": "module",
+  "role": "The top of the contacting ladder: the media stops being an absorbent and becomes a catalyst, so the gas is not merely washed but converted as it passes. Claus tail-gas conversion, catalytic oxidation of a vent stream, methanol to olefins - anything where a gas has to be changed rather than stripped. It keeps the same four process ports and the heat throat, so it drops straight into a G3 layout. The catalyst is charged once through the top hatch and dropped out of a bolted, capped nozzle at the base when the vessel is opened; that nozzle has no path to any port, and a catalyst change is an off-screen maintenance event, not a good the plant handles. spent_out carries knock-out condensate and nothing else.",
+  "real_world": "A modern catalytic converter vessel of the 1990s on: stainless-clad shell with two catalyst beds on gas-distribution grids, an interbed quench, a top-loading catalyst hatch and a bottom unloading nozzle, feed-effluent exchanger and a fired preheater. References: Kohl and Nielsen, 'Gas Purification', Claus catalytic converters and tail-gas units; Ullmann's 'Heterogeneous Catalysis and Solid Catalysts', fixed-bed converter internals; UOP and Haldor Topsoe converter bulletins.",
+  "efficiency_story": "G3 recovers the media but the absorbed load still has to go somewhere; the plant ends up with a stream it has to treat again. A catalyst converts the load in place: the sulphur compound becomes sulphur, the vent hydrocarbon becomes carbon dioxide and water, the methanol becomes olefins. Nothing circulates, so both pumps and the whole rich-lean loop disappear and the only running cost is the preheat. The catalyst is capital, not a consumable - it is charged once through the top hatch and lasts until the vessel is opened - so the module's cost moves from a stream of media purchases to a single charge, which is what makes an endgame chemistry route affordable at all.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 11.8,
+  "ports": [
+    {
+      "id": "gas_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "fuel_gas",
+        "coal_gas",
+        "carbon_dioxide",
+        "methanol"
+      ]
+    },
+    {
+      "id": "gas_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "olefins",
+        "fuel_gas",
+        "hydrogen",
+        "carbon_dioxide"
+      ]
+    },
+    {
+      "id": "media_in",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "solvent",
+        "amine",
+        "acid"
+      ]
+    },
+    {
+      "id": "spent_out",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "sour_water",
+        "sulfur",
+        "oil_waste",
+        "acid"
+      ]
+    },
+    {
+      "id": "heat_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "heat",
+      "height": 1.05,
+      "carries": [
+        "heat"
+      ]
+    }
+  ],
+  "hero": "The converter: a 1.6 m diameter stainless-clad vessel 8.4 m tall on a 1.8 m skirt in the north-east of the pad, with a domed painted head, a top-loading catalyst hatch on a davit and two glass-ported bed windows lit teal on its south-west face, so the two beds can be seen and counted.",
+  "tall_element": "The catalyst loading davit and the vent stack above the head, reaching 11.8 m, with a teal strip up the davit post and an amber light at the stack head.",
+  "components": [
+    {
+      "name": "Slab, bund and skirt",
+      "function": "carries the converter, contains spill and encloses the outlet header",
+      "form": "concrete slab 5.6 x 5.6 x 0.6 m with a 0.2 m kerbed bund and a grated sump at the south-east; a welded stainless-clad skirt 1.7 m diameter x 1.8 m with a 0.8 x 1.4 m hinged door facing south-west, a teal strip over the door head and four vent slots",
+      "materials": [
+        "concrete",
+        "stainless",
+        "led_teal"
+      ],
+      "place": "slab over the whole footprint less a 0.2 m margin, 0 to 0.6 m; skirt in the north-east quadrant, 0.6 to 2.4 m",
+      "connects_to": [
+        "Converter shell",
+        "Feed-effluent exchanger"
+      ]
+    },
+    {
+      "name": "Converter shell",
+      "function": "the pressure boundary holding both catalyst beds; carries the paint and the vessel's relief",
+      "form": "welded cylinder 1.6 m diameter x 8.4 m under continuous stainless cladding over 80 mm insulation, an ellipsoidal head with a 0.6 m top hatch and a spring relief valve on a 0.2 m nozzle beside it with its tailpipe turned up and away from the head platform, two 0.2 m glass bed ports on the south-west at 4.0 m and 7.2 m each with a teal LED ring, a 0.3 m bolted and capped unloading nozzle at the base that goes nowhere but a blank flange, and a painted head, 1.2 m collar and upper course",
+      "materials": [
+        "stainless",
+        "blue",
+        "glass",
+        "led_teal"
+      ],
+      "place": "north-east quadrant, 2.4 to 10.8 m",
+      "connects_to": [
+        "Slab, bund and skirt",
+        "Catalyst beds and grids",
+        "Interbed quench",
+        "Gas lines and knock-out"
+      ]
+    },
+    {
+      "name": "Catalyst beds and grids",
+      "function": "the two converting stages; the media, now capital rather than a consumable",
+      "form": "two beds of 4 mm extruded catalyst, the lower 2.0 m and the upper 1.6 m deep, each on a welded gas-distribution grid with a 0.1 m inert ball topping layer and a hold-down screen; the bed face behind each glass port is what the player sees",
+      "materials": [
+        "stainless",
+        "dark"
+      ],
+      "place": "inside the shell, lower bed 3.2 to 5.2 m, upper bed 6.4 to 8.0 m",
+      "connects_to": [
+        "Converter shell",
+        "Interbed quench"
+      ]
+    },
+    {
+      "name": "Interbed quench",
+      "function": "cools the gas between the beds so the second bed works at the right temperature; the module's one process control",
+      "form": "a 0.1 m quench ring 1.4 m across with 24 nozzles fed from the south port line through a control valve with a positioner at 1.3 m, a mixing box below it, and a lit differential head showing the temperature rise across each bed",
+      "materials": [
+        "stainless",
+        "led_teal",
+        "signal_red"
+      ],
+      "place": "inside the shell at 5.8 m, valve and head on the south face at 1.3 and 1.6 m",
+      "connects_to": [
+        "media_in",
+        "Catalyst beds and grids",
+        "Converter shell"
+      ]
+    },
+    {
+      "name": "Fired preheater and heat throat",
+      "function": "brings the feed up to light-off temperature; a catalyst that is not hot enough does nothing at all",
+      "form": "a refractory-lined box 1.2 x 1.0 x 1.6 m carrying a coiled feed tube of high-temperature alloy, a 0.5 m square refractory throat facing north at 1.05 m in the middle of its own north wall, clad insulation, a painted casing top and a yellow hazard band on its frame at 2.0 m",
+      "materials": [
+        "stainless",
+        "refractory",
+        "blue",
+        "safety_yellow"
+      ],
+      "place": "north-centre bay hard against the north edge, directly behind its own throat tile, 0.6 to 2.2 m",
+      "connects_to": [
+        "heat_in",
+        "Feed-effluent exchanger",
+        "Converter shell"
+      ]
+    },
+    {
+      "name": "Feed-effluent exchanger",
+      "function": "heats the cold feed with the hot converted gas, so the preheater only makes up the difference",
+      "form": "a stainless shell-and-tube exchanger 0.5 m diameter x 2.8 m on two saddles with bolted channel covers, four flanged nozzles with painted service bands, and clad insulation",
+      "materials": [
+        "stainless",
+        "AirBand"
+      ],
+      "place": "centre-south of the pad, axis west-east, 1.2 to 1.7 m",
+      "connects_to": [
+        "gas_in",
+        "Fired preheater and heat throat",
+        "Converter shell",
+        "Gas lines and knock-out"
+      ]
+    },
+    {
+      "name": "Gas lines and knock-out",
+      "function": "runs the feed in on the west and the converted gas out on the east, dropping condensate on the way",
+      "form": "a 0.35 m clad inlet from the west flange at 0.45 m to the exchanger and preheater and up to the shell top at 10.0 m; a 0.35 m outlet from the shell base through the exchanger to a 0.9 m diameter x 1.2 m knock-out drum with a mesh pad, then to the east flange at 0.45 m with a control valve at 1.3 m; a 0.15 m vent stack from the drum to 11.4 m with an amber light",
+      "materials": [
+        "stainless",
+        "AirBand",
+        "beacon_amber"
+      ],
+      "place": "west face 0.45 to 2.0 m, up the north-west of the shell to 10.0 m, east face 0.45 to 11.4 m",
+      "connects_to": [
+        "gas_in",
+        "Converter shell",
+        "Feed-effluent exchanger",
+        "gas_out"
+      ]
+    },
+    {
+      "name": "Catalyst hatch, davit and maintenance nozzle",
+      "function": "charges the beds from the top once in the module's life and lets the spent charge be dug out when the vessel is opened; neither end of it is a process path",
+      "form": "a 0.6 m top hatch with a raised-face cover on a 2.2 m davit post with a teal strip and a yellow hazard band; at the shell base a 0.3 m unloading nozzle closed by a bolted blank flange with a red-banded rim and a stowed lifting handle, with no line leaving it - the charge is dug out to a truck when the vessel is down, which is an off-screen event",
+      "materials": [
+        "stainless",
+        "safety_yellow",
+        "led_teal",
+        "signal_red"
+      ],
+      "place": "hatch and davit on the shell head, 10.8 to 11.8 m; capped maintenance nozzle on the north face of the skirt at 1.0 m",
+      "connects_to": [
+        "Converter shell"
+      ]
+    },
+    {
+      "name": "Stair, platforms and instrument cabinet",
+      "function": "reaches the two bed ports, the quench valve and the top hatch, and gathers the readings at ground level, all clear of the north-centre preheater bay",
+      "form": "a welded stair 0.9 m wide with landings at 4.2 m, 7.4 m and 10.6 m, yellow handrails and toe-plates, teal strips under stringer and platform edges, and a light grey cabinet 1.0 x 0.4 x 1.3 m on legs at 0.9 m with a glass door and lit indicator faces, tubing to both beds, the quench and the preheater",
+      "materials": [
+        "stainless",
+        "safety_yellow",
+        "led_teal",
+        "CasingGrey",
+        "glass"
+      ],
+      "place": "west and south sides of the shell, clear of the north edge and the throat tile, 0 to 11.0 m; cabinet on the south face at the south-west",
+      "connects_to": [
+        "Converter shell",
+        "Interbed quench"
+      ]
+    }
+  ],
+  "circuits": [
+    "gas_in (west [0,1], 0.45 m gas) -> Gas lines inlet -> Feed-effluent exchanger tube side -> Fired preheater coil -> riser up the north-west of the shell to the head at 10.0 m -> down through the upper Catalyst bed, the Interbed quench and the lower bed -> shell base -> back through the Feed-effluent exchanger shell side -> knock-out drum -> control valve -> gas_out (east [2,1], 0.45 m). Docks a Reactor or Column gas outlet on the west and the installed Condenser gas_in (west [0,1], 0.45 m) on the east.",
+    "heat_in (north [1,0], 1.05 m square throat) -> Fired preheater and heat throat, standing in the north-centre bay directly behind its own throat -> feed coil. A Burner stands against the north edge, rotated so its heat_out faces south, and the heat passes by touching; the same pairing as the G3 reboiler.",
+    "media_in (south [1,2], 0.65 m liquid) -> quench line along the south edge -> control valve at 1.3 m -> Interbed quench ring at 5.8 m, where it cools the gas between the two beds; at start-up the same line washes the beds.",
+    "Knock-out drum drain -> 0.1 m line down the north face of the skirt -> spent_out (north [0,0], 0.65 m), carrying knock-out condensate and nothing else. The catalyst's own unloading nozzle is capped and joins no line: a spent charge is a solid and a 0.65 m liquid port is not a way out for one."
+  ],
+  "paint": {
+    "painted": "the ellipsoidal head, its 1.2 m collar and the whole upper course of the converter, plus the painted casing top of the fired preheater - the top of the tallest vessel and the top of the one fired box, so the green reads both high and at eye level rather than as a single collar on a narrow shell",
+    "plain": "the lower clad barrel, skirt, exchanger, gas lines, knock-out, stair and slab stay stainless cladding and concrete"
+  },
+  "accents": [
+    "led_teal: the LED rings inside both glass bed ports, the strip over the skirt door, the strip up the catalyst davit post and continuous strips under the stair stringer and platforms (TL5 cue, on the two features that tell the player what the module is doing)",
+    "glass: the two 0.2 m bed ports on the south-west face and the instrument cabinet door",
+    "safety_yellow: handrails and toe-plates on the stair and three landings, the hazard band on the preheater frame at 2.0 m and the band on the catalyst davit - all above 2.0 m or on the north face, never within 1 m of a port",
+    "beacon_amber: the light at the head of the vent stack at 11.4 m",
+    "signal_red: the over-temperature band on the interbed differential head, and the rim band on the capped catalyst unloading nozzle that marks it as a vessel-down opening and not a process outlet",
+    "AirBand: painted service bands at the exchanger nozzles and along the inlet and outlet runs"
+  ],
+  "moving_groups": [
+    {
+      "name": "QuenchValve",
+      "pivot": "positioner stem on the south face at 1.3 m",
+      "motion": "strokes continuously in small steps as the bed temperatures move"
+    },
+    {
+      "name": "CatalystDavit",
+      "pivot": "davit socket on the shell head at 10.9 m",
+      "motion": "swings the hatch cover clear when the charge is changed; parked closed in play"
+    },
+    {
+      "name": "GasControlValve",
+      "pivot": "actuator stem on the outlet at 1.3 m",
+      "motion": "strokes with the converted-gas rate"
+    }
+  ],
+  "state_cues": {
+    "idle": "bed ports dark, LED rings off, throat dark, quench valve shut, cabinet faces unlit",
+    "running": "both bed ports lit teal showing a still, packed bed face, ember glow at the north throat, a heat shimmer off the preheater cladding, the quench valve stepping, amber light steady",
+    "blocked": "the interbed head into its red over-temperature band, both bed-port rings pulsing, the outlet valve shut, amber light flashing and the quench valve driven fully open"
+  },
+  "differs_from_previous": [
+    "hero collapses from two towers to one: the 8.0 m absorber and 5.2 m regenerator with their exchanger and two pumps become a single 1.6 m x 8.4 m converter with two catalyst beds and no circulating loop at all, while overall height rises from 10.4 m to 11.8 m",
+    "material era moves from welded clad steel with sieve and valve decks and mechanical gauges (TL4) to continuous stainless cladding with glass bed ports, LED-lit internals and a lit instrument cabinet (TL5)",
+    "accent count rises from four to six and the module gains its first lit internals: two glass ports with teal rings let the player see the catalyst, which no rung below shows"
+  ],
+  "capital_components": [
+    "vessel",
+    "piping",
+    "frame",
+    "durable_alloy",
+    "catalyst_zeolite",
+    "insulation"
+  ],
+  "slot_form": "A 2.4 m section holding one catalyst bed: a clad shell with a single 0.2 m glass bed port and teal ring on the south-west, a top-loading catalyst hatch set into the upper flange ring rather than a head, a quench ring boss with its valve on the south face, and a bolted, capped unloading nozzle at the bottom collar with a red band. It is the only slot section whose contents are capital, so it shows a charge plate stamped with the catalyst type beside the port. The slot form loses the fired preheater, the feed-effluent exchanger and the knock-out drum; the chassis supplies all three - the Column's reboiler holds the bed temperature, its feed-bottoms exchanger does the recovery, and its overhead condenser and reflux drum do the knocking out - so a slotted converter is the same grade as the stand-alone one.",
+  "accent_waivers": [],
+  "open_questions": [
+    "G4 on this ladder is a catalytic converter and the split Reactor ladders also have catalyst beds. Confirm the division now that ruling 8 has cut the Reactor in two: Contactor G4 converts a gas passing through in one pass and keeps the gas-in, gas-out line; a gas Reactor is a fixed or fluidised bed the whole plant is built around; a liquid Reactor is a trickle bed fed with oil. On that reading Contactor G4 and gas Reactor G1 are close enough that one of them should probably go, and the gas Reactor is the one with the ladder under it.",
+    "media_in carries quench liquid on this rung rather than an absorbent, which is a real change of duty on a port whose name and carries list were set at G1. Should the port be renamed for the whole ladder, or is a duty change acceptable at the top rung?"
+  ]
+}

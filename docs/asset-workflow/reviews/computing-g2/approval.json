@@ -1,0 +1,10 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "evidence": "cool. approved. Now create a plastic garden chair",
+  "stage": ".asset-image/computing-g2/v6",
+  "artifact_hashes": {
+    "workshop_room_hpc.blend": "1bd793ece8787b1b53022d3007733176bbd7c98deb9da025f16ed82dba8007d2",
+    "workshop_room_hpc.glb": "de7ee62d7045c9be7aba452bf32699345ab242ad23a2600f5d8c92f4264a7e1d"
+  }
+}

@@ -315,6 +315,8 @@ def render(briefs):
                       "%s · G%s · TL%s · %s · %s · footprint %s, up to %s m" % (b["ladder"] or "no ladder", b["grade"], b["tech_level"], b["industry"], b["kind"], "×".join(map(str, b["footprint"])), b["height_max"]), "",
                       "**Role.** " + b["role"], "", "**Real machine.** " + b["real_world"], "", "**Why it is better than the rung below.** " + b["efficiency_story"], "",
                       "**Hero.** " + b["hero"], "", "**Tall element.** " + b["tall_element"], ""]
+            if b.get("authoritative_override"):
+                lines += ["**Authoritative override.** " + b["authoritative_override"], ""]
             if b["ports"]:
                 lines += ["| Port | Tile | Edge | Kind | Class | Height | Carries |", "|---|---|---|---|---|---|---|"]
                 lines += ["| `%s` | %s | %s | %s | %s | %s m | %s |" % (p["id"], p["offset"], p["direction"], p["kind"], p["transport_class"], p["height"], p["carries"]) for p in b["ports"]] + [""]

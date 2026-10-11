@@ -1,0 +1,12 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-05",
+  "evidence": "ok approved. Next G2",
+  "stage": ".asset-image/liquid-filter-g1/v4",
+  "artifact_hashes": {
+    "liquid_filter_g1.blend": "489842bae13cb20b9516efff777d3c783640283d2989e63c52b5c2147e8eaaa8",
+    "liquid_filter_g1.glb": "e62d1a12d81adeaff71ec05840cca0ebc1cc844cb1dfe07ee6adda0a307ca8c2"
+  },
+  "scope": "Standalone G1 appearance; operating animation and game integration remain pending."
+}

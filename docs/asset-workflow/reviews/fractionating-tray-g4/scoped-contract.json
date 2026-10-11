@@ -1,0 +1,136 @@
+{
+  "id": "fractionating_tray_g4",
+  "name": "Fractionating Tray G4 \u00b7 Structured packing",
+  "family": "process_column",
+  "grade": 4,
+  "tech_level": 5,
+  "industry": "chemistry",
+  "kind": "slot_section",
+  "footprint": [
+    2,
+    2
+  ],
+  "placeable": false,
+  "height_max": 2.6,
+  "ports": [],
+  "port_areas": [],
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+  "budget": {
+    "near": 650000,
+    "medium": 350000,
+    "far": 150000,
+    "surfaces": 44
+  },
+  "mount": {
+    "interface": "column/process-section-v1",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "section": {
+    "shell_diameter_m": 2.4,
+    "height_m": 2.6,
+    "flange_outer_diameter_m": 2.58,
+    "joint_spool_m": 0.2,
+    "stack_pitch_m": 2.8,
+    "clearance": {
+      "min": [
+        -1.75,
+        -0.101,
+        -1.75
+      ],
+      "max": [
+        1.75,
+        2.601,
+        1.75
+      ]
+    },
+    "side_draw": {
+      "id": "SideDraw",
+      "position": [
+        1.55,
+        0.3,
+        0
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "bore_m": 0.15
+    },
+    "cladding_outer_diameter_m": 2.504,
+    "insulation_radial_m": 0.05,
+    "packing": {
+      "bottom_m": 0.52,
+      "top_m": 1.92,
+      "layers": 7,
+      "layer_height_m": 0.2,
+      "radius_m": 1.175
+    },
+    "support_grid": [
+      0.4,
+      0.52
+    ],
+    "distributor": [
+      2.07,
+      2.32
+    ],
+    "collector": {
+      "floor_m": 0.12,
+      "riser_bore_m": 0.4,
+      "riser_count": 6,
+      "overflow_level_m": 0.2,
+      "transfer_bottom_m": -0.1
+    },
+    "external_braces": {
+      "count": 2,
+      "turns": 1,
+      "centre_radius_m": 1.335,
+      "width_m": 0.085,
+      "thickness_m": 0.032,
+      "height_range_m": [
+        0.13,
+        2.47
+      ],
+      "construction": "Interrupted removable helical straps with bolted endpoint lugs; service keep-outs around existing hardware."
+    }
+  },
+  "design": {
+    "scope": "TL5 structured packing section; preserves G1\u2013G3 mount, mating flanges and east draw datum.",
+    "mechanism": "Seven crossed corrugated-sheet layers in one bed, open support grid, trough distributor with real drip holes, six capped vapour chimneys, liquid collector and overflow transfer.",
+    "materials": "Chemistry-green lower half and white neutral-enamel upper half, divided at 1.30m. White raised distributor collar; shared satin steel flanges, internals and fittings, dark fasteners, teal inspection accents.",
+    "presentation": "Closed shell plus cutaway, packing close-up, distributor/collector isolation and G1\u2013G4 ladder.",
+    "limits": "Static review geometry; no live liquid flow, process performance or game installation claimed."
+  },
+  "overrides": [
+    "Retain established 2x2 non-placeable metadata and 2.504m cladding diameter; original 1x1 and insulation dimensions are inconsistent.",
+    "Use 50mm insulation to retain G1\u2013G3 envelope. Raised collar outside diameter 2.57m.",
+    "Six 400mm vapour risers replace the brief\u2019s six 150mm risers; free area remains a game-scale arrangement, not a rated hydraulic design.",
+    "Packing represented by non-intersecting corrugated sheets with a small clearance, and coarser LOD proxies. Fine perforations/embossing are omitted.",
+    "Lower collector overflow extends into the host spool. Host must collect and feed the next section distributor; fixture verifies mechanical fit only.",
+    "No universal superiority over six valve trays or claim that packing alone creates vacuum; actual separation and pressure drop depend on process and system design.",
+    "Inspection port lowered to 2.04m so it sees the drip space below distributor, rather than looking into a trough wall.",
+    "Packing removed in segments through service opening only after hold-down/distributor disassembly; no extraction animation.",
+    "Owner colour revision: lower half green, upper half white to distinguish G4 from G1. Reuses CleanEnamel and NeutralEnamel shared finishes; metallic flanges, piping and internals retained.",
+    "Owner requested external spiral supports. Two stainless helical straps are split at service keep-outs and anchored at each segment end, retaining the approved colour split and mount envelope."
+  ],
+  "sources": [
+    {
+      "url": "https://www.sulzer.com/en/products/separation-technology/structured-packings",
+      "use": "Corrugated structured packing and application-dependent performance."
+    },
+    {
+      "url": "https://www.sulzer.com/en/shared/products/column-internals",
+      "use": "Distributor, collector, support and locating grid functions."
+    }
+  ]
+}

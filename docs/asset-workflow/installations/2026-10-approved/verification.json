@@ -1,0 +1,116 @@
+{
+  "tests": [
+    {
+      "check": "schema",
+      "assertions": 1313,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/schema.log"
+    },
+    {
+      "check": "catalogue",
+      "assertions": 858,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/catalogue.log"
+    },
+    {
+      "check": "asset_contract",
+      "assertions": 36,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/asset_contract.log"
+    },
+    {
+      "check": "workshop_slots",
+      "assertions": 66,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/workshop_slots.log"
+    },
+    {
+      "check": "factory_placement",
+      "assertions": 1072,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/factory_placement.log"
+    },
+    {
+      "check": "assemblies",
+      "assertions": 1913,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/assemblies.log"
+    },
+    {
+      "check": "steel_production",
+      "assertions": 30,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/steel_production.log"
+    },
+    {
+      "check": "retort",
+      "assertions": 67,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/retort.log"
+    },
+    {
+      "check": "pipe_visuals",
+      "assertions": 1793,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/pipe_visuals.log"
+    },
+    {
+      "check": "water_gameplay",
+      "assertions": 83,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/water_gameplay.log"
+    },
+    {
+      "check": "ladder_metadata",
+      "assertions": 215,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/ladder_metadata.log"
+    },
+    {
+      "check": "cooling_spray",
+      "assertions": 1176,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/cooling_spray.log"
+    },
+    {
+      "check": "lod_gpu",
+      "assertions": 24,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/lod_gpu.log"
+    },
+    {
+      "check": "map_capture",
+      "assertions": 87,
+      "failures": 0,
+      "runtime_errors": false,
+      "log": "checks/map_capture.log"
+    }
+  ],
+  "assertions": 8733,
+  "spec_errors": 0,
+  "spec_warnings": 71,
+  "limitations": "No FPS certification, no inferred production recipes or generic working animation; map chemistry banks are not auto-connected.",
+  "promotion_unit_tests": {
+    "tests": 13,
+    "failures": 0,
+    "log": "checks/promotion.log"
+  },
+  "integrity": {
+    "source_and_output_hashes_checked": 138,
+    "external_texture_references_checked": 138,
+    "existing_gameplay_fields_preserved": true
+  }
+}

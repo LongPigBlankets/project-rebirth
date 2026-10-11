@@ -1,0 +1,46 @@
+{
+  "id": "process_column_section_v2",
+  "kind": "slot_section",
+  "family": "process_column",
+  "grade": 1,
+  "tech_level": 2,
+  "tech_level_range": [
+    2,
+    3
+  ],
+  "industry": "chemistry",
+  "footprint": [
+    4,
+    4
+  ],
+  "placeable": false,
+  "height_max": 4,
+  "ports": [],
+  "port_areas": [],
+  "mount": {
+    "interface": "column/process-section-v2-8m",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "clearance": {
+    "min": [
+      -4.12,
+      0,
+      -4.12
+    ],
+    "max": [
+      4.12,
+      4,
+      4.12
+    ]
+  },
+  "role": "Generic plain cylindrical visual envelope; not a specified working process module."
+}

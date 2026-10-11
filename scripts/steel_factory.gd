@@ -35,6 +35,8 @@ static func create(kind:String,compact_furnace:bool=false) -> Node3D:
 	if kind=="cooling" and "--cooling-legacy" not in OS.get_cmdline_user_args():
 		var cooler:="res://assets/buildings/steelworks/cooling/cooling_spray.glb"
 		if ResourceLoader.exists(cooler): path=cooler
+	var reviewed_path:=preload("res://scripts/module_routes.gd").asset(kind)
+	if not reviewed_path.is_empty(): path=reviewed_path
 	if not ResourceLoader.exists(path): return null
 	var scene:=load(path) as PackedScene
 	if scene==null: return null

@@ -221,6 +221,8 @@ fractionating_tray · G1 · TL3 · chemistry · slot_section · footprint 1×1, 
 
 **Tall element.** The section is a 2.6 m band of the chassis tower; its own vertical cue is the cleat rail carrying the thermometer-pocket cable, which runs the full height of the shell on the south-east quadrant and lines up with the rail on the section below.
 
+**Authoritative override.** Current mounted G1 is governed by docs/asset-workflow/reviews/fractionating-tray-g1/scoped-contract.json and ENGINEERING.md: 2.4m barrel, 2.6m flange-to-flange height, measured mounted envelope instead of the undersized 1×1 ground-tile placeholder, separate tray downcomers and preserved east side draw. The stack fixture demonstrates mechanical mounting only; host collector/distributor, animation and game integration remain pending.
+
 | Component | Function | Form | Materials | Place |
 |---|---|---|---|---|
 | Section shell, flange rings and paint collar | the pressure boundary and the joint to the sections above and below; carries the tower's colour, the stage count and the one electrical item on the section | riveted cylinder 2.4 m diameter x 2.6 m of 10 mm plate with a 90 mm flange ring and 32 bolts at each end; the top 0.7 m above the upper rivet band is painted, the rest bare; on the outside three raised rivet bands 0.1 m wide at the deck lines, a 0.06 m cleat rail up the south-east quadrant, two 0.05 m thermometer pockets tapped in at the top and bottom decks, and a black cable from the upper pocket head down the rail to the lower flange | iron, blue, cable_black | the whole section, 0 to 2.6 m in section coordinates; bands at 0.35 m, 1.10 m and 1.85 m, rail from 0.1 to 2.5 m on the south-east |

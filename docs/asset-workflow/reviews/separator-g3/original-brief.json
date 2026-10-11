@@ -1,0 +1,315 @@
+{
+  "id": "separator_g3",
+  "name": "Separator G3 \u00b7 Dense medium with magnetite",
+  "family": "separators",
+  "ladder": "separator",
+  "grade": 3,
+  "tech_level": 4,
+  "industry": "metallurgy",
+  "kind": "module",
+  "role": "Separates by density against a liquid of chosen density rather than against a pulse: feed is elevated, deslimed and mixed into a magnetite suspension, then put through a cyclone, so anything heavier than the medium reports to the underflow and anything lighter floats out of the overflow. Drain-and-rinse screens wash the medium off both products and a magnetic drum recovers it, which is why the module keeps the same water connection and gives back only genuinely dirty water. Both rinsed streams leave east on one two-lane chute bank: the ladder's rule is that concentrate_out carries the valuable stream, which on an ore feed is the sinks and on a coal feed is the floats, exactly as a dense-medium coal cyclone is run, and the diverter in the bank swaps them with the recipe. The precise cut the washery needs before a Furnace or a coking Retort is worth feeding.",
+  "real_world": "A Dutch State Mines (DSM) dense-medium cyclone plant of the 1950s and 1960s: a lined cyclone on a raised stand under a constant-head mixing box, twin drain-and-rinse screens, correct- and dilute-medium sumps, and a wet drum magnetic separator recovering the magnetite. References: the DSM cyclone as licensed by Stamicarbon and described in the SME Mineral Processing Handbook, dense-medium separation; Wemco drum and cone separators; Osborne, Coal Preparation Technology, on medium circuits and densifiers.",
+  "efficiency_story": "A jig separates in water, so the split depends on how fast a grain settles, which mixes size with density and always smears the cut. Suspend magnetite and the bath itself has a density the operator chooses, and the cyclone multiplies gravity several hundred times so even fine particles obey it in a second or two. The result is a sharp cut at a set point, near-full recovery of the heavy product and much less good material lost to the refuse. The price is a medium circuit: the magnetite must be washed off, recovered magnetically and pumped back, and a plant that lets it escape is losing money down the tailings chute.",
+  "footprint": [
+    4,
+    3
+  ],
+  "height_max": 8.4,
+  "ports": [
+    {
+      "id": "feed_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "hematite",
+        "coal",
+        "sand"
+      ]
+    },
+    {
+      "id": "water_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water"
+      ]
+    },
+    {
+      "id": "black_water_out",
+      "offset": [
+        0,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water"
+      ]
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "product_area",
+      "kind": "out",
+      "area": "chute",
+      "offset": [
+        3,
+        1
+      ],
+      "direction": "east",
+      "connections": [
+        {
+          "id": "concentrate_out",
+          "transport_class": "bulk",
+          "carries": [
+            "hematite",
+            "coal",
+            "tin"
+          ]
+        },
+        {
+          "id": "tailings_out",
+          "transport_class": "bulk",
+          "carries": [
+            "spoil"
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "The dense-medium cyclone on its braced stand over the middle of the pad: a lined steel cyclone 0.85 m in diameter with an involute inlet box and a 20-degree cone 2.4 m long, mounted at 15 degrees from vertical with its painted barrel at 5.0-6.4 m, apex spigot pointing down-east over the sinks screen.",
+  "tall_element": "The constant-head mixing box on the medium tower: a painted steel box 1.8 x 1.4 m with an overflow weir back to the sump, lid at 8.4 m on the north-west corner, the tallest thing in any washery.",
+  "components": [
+    {
+      "name": "Plinth and medium sumps",
+      "function": "carries the tower and screens and holds the two medium sumps below floor so everything drains back to them",
+      "form": "concrete raft 7.6 x 5.6 x 0.4 m with two recessed sumps, 1.6 x 1.2 x 1.0 m for correct medium and 1.2 x 1.0 x 0.9 m for dilute, both kerbed, and a fall to the south-west",
+      "materials": [
+        "concrete"
+      ],
+      "place": "whole footprint less a 0.2 m margin"
+    },
+    {
+      "name": "Dense-medium cyclone",
+      "function": "the hero: spins the suspension so heavy grains cross the medium to the wall and leave at the apex while light ones leave with the overflow",
+      "form": "steel cyclone 0.85 m barrel with a bolted wear-lined involute inlet box 0.5 x 0.3 m, a 2.4 m cone to a 0.25 m adjustable apex spigot, a 0.35 m vortex finder and overflow elbow, painted barrel with a hazard band at the stand collar",
+      "materials": [
+        "blue",
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "centre, inclined 15 degrees on a braced stand, barrel 5.0-6.4 m, apex over the sinks screen at 4.2 m",
+      "connects_to": [
+        "Medium tower, mixing box and feed sieve",
+        "Drain-and-rinse screens"
+      ]
+    },
+    {
+      "name": "Medium tower, mixing box and feed sieve",
+      "function": "the tall element: lifts the feed off the chute port, deslimes it because slime thickens the medium and ruins the cut, and holds feed and medium at constant head so the cyclone sees the same pressure whatever the pump does",
+      "form": "braced steel tower of 0.2 m channel 7.6 m tall carrying a painted box 1.8 x 1.4 x 1.0 m with a pump inlet, an overflow weir and return pipe to the correct-medium sump and a hinged lid at 8.4 m; on its north face a bucket elevator in a 0.7 m casing with a boot and clean-out door at the feed port mouth, a head sprocket at 7.2 m under a mesh guard with a 0.4 m geared motor, discharging into a fixed sieve bend 1.2 x 1.0 m at 6.8 m with a six-nozzle spray bar and a slime drain to the dilute sump",
+      "materials": [
+        "iron",
+        "blue"
+      ],
+      "place": "north-west, tower 0.4-7.4 m, box 7.4-8.4 m, elevator casing on the north edge 0.4-7.4 m with its boot under the feed port, sieve bend at 6.8 m",
+      "connects_to": [
+        "feed_in",
+        "Medium pumps, densifier and magnetite hopper",
+        "Dense-medium cyclone"
+      ]
+    },
+    {
+      "name": "Drain-and-rinse screens",
+      "function": "washes the magnetite off both products: the first panel drains the medium back to the correct sump, the second rinses with clean water into the dilute sump",
+      "form": "two double-deck vibrating screens 2.4 x 1.4 m at 12 degrees with painted hoods, out-of-balance motors on rubber mounts, spray bars over the rinse half, and separate drain pans under each half",
+      "materials": [
+        "iron",
+        "blue",
+        "cable_black"
+      ],
+      "place": "east half at 2.6-3.6 m for the sinks, south-east at 2.2-3.2 m for the floats",
+      "connects_to": [
+        "Dense-medium cyclone",
+        "Product and refuse chute bank",
+        "Magnetic separator drum"
+      ]
+    },
+    {
+      "name": "Medium pumps, densifier and magnetite hopper",
+      "function": "the medium circuit: pumps the correct medium back up to the mixing box, thickens what the drum recovers, and lets an operator top the magnetite up from bags by hand",
+      "form": "two rubber-lined slurry pumps with 0.4 m ribbed motors and guarded couplings under yellow mesh, 0.2 m pipework with colour bands and two hand valves at 1.2 m; a 0.9 m conical densifier 1.6 m deep with an underflow valve; a 1.2 x 1.0 x 1.0 m hopper on low legs with a hinged bag-slitting grid at 1.2 m and a hand-cranked screw feeder into the sump",
+      "materials": [
+        "iron",
+        "safety_yellow",
+        "AirBand",
+        "cable_black"
+      ],
+      "place": "north-east and west of the sumps, pumps 0.4-1.5 m, densifier 0.4-2.0 m, magnetite hopper 0.4-1.6 m with the grid at 1.2 m, reachable from the floor",
+      "connects_to": [
+        "Magnetic separator drum",
+        "Medium tower, mixing box and feed sieve"
+      ]
+    },
+    {
+      "name": "Magnetic separator drum",
+      "function": "pulls the magnetite out of the rinse water so the medium comes back instead of leaving with the tailings",
+      "form": "0.9 m diameter drum 1.4 m wide in a painted tank 1.8 x 1.2 m, geared motor at one end under a guard, a scraper and a magnetite launder to the densifier, a tailings overflow at the far end",
+      "materials": [
+        "iron",
+        "blue",
+        "cable_black"
+      ],
+      "place": "south-west quarter, tank 0.6-2.0 m, drum axis east-west at 1.5 m",
+      "connects_to": [
+        "Drain-and-rinse screens",
+        "Medium pumps, densifier and magnetite hopper",
+        "Slime thickener cone"
+      ]
+    },
+    {
+      "name": "Water header and spray bars",
+      "function": "feeds the rinse sprays and the desliming screen from the west port",
+      "form": "0.15 m pipe from the west port at 0.65 m along the west and north edges with colour bands, two gate valves with handwheels at 1.2 m, and branches to three spray bars",
+      "materials": [
+        "iron",
+        "AirBand"
+      ],
+      "place": "west edge then north and east, 0.65-6.8 m",
+      "connects_to": [
+        "water_in",
+        "Drain-and-rinse screens",
+        "Medium tower, mixing box and feed sieve"
+      ]
+    },
+    {
+      "name": "Product and refuse chute bank",
+      "function": "takes the two rinsed streams off their screens to the two lanes of the east chute bank, with the diverter that decides which lane is the product",
+      "form": "two covered steel chutes with bolted wear liners and inspection doors falling at 40 degrees into a two-lane bank on one east tile: lanes 0.7 m and 0.6 m wide, 0.9 m apart, the upper mouth at 1.4 m fed from the sinks screen and the lower at 0.8 m fed from the floats screen, with a lined diverter flap on a quadrant lever at 1.2 m that swaps them",
+      "materials": [
+        "iron"
+      ],
+      "place": "east end, sinks chute from 2.4 m and floats chute from 2.1 m, both running east to the middle tile of the east edge",
+      "connects_to": [
+        "Drain-and-rinse screens",
+        "product_area"
+      ]
+    },
+    {
+      "name": "Slime thickener cone",
+      "function": "drops slime out of the spent rinse water before it leaves, and pumps the clear top water back to the sprays",
+      "form": "1.1 m diameter steel cone 2.2 m deep on three legs with a tangential inlet, a rim overflow launder at 1.8 m, a small close-coupled return pump with a guarded coupling on a stool beside it taking clear water from the launder up to the spray header, a sight glass, and a sludge valve whose draw is run to the floats chute and leaves with the refuse",
+      "materials": [
+        "iron"
+      ],
+      "place": "south-west corner, cone 0.2-2.2 m, return pump at 0.4 m",
+      "connects_to": [
+        "Magnetic separator drum",
+        "Water header and spray bars",
+        "black_water_out"
+      ]
+    },
+    {
+      "name": "Platform, stair and control stand",
+      "function": "access to the cyclone stand, the mixing box lid and the screen hoods, and the one place the plant is switched and read: medium density, medium pressure and the state lamp",
+      "form": "open-grid platforms 3.6 x 0.9 m at 3.2 m and 1.8 x 0.9 m at 7.0 m with yellow handrails and kick plates, a caged ladder between them and a 45-degree stair from the floor; a grey cabinet 0.8 x 1.2 m at 1.4 m with a glass-fronted U-tube density column, two pressure gauges and a two-tier stack light at 2.6 m",
+      "materials": [
+        "iron",
+        "safety_yellow",
+        "cabinet_grey",
+        "beacon_amber",
+        "beacon_green",
+        "cable_black"
+      ],
+      "place": "north and east faces of the tower; cabinet on the south-east leg facing the south-west camera, no rail within 1 m of a port"
+    }
+  ],
+  "circuits": [
+    "feed_in (north, 0.8 m bulk chute) -> boot and bucket elevator on the Medium tower, mixing box and feed sieve -> head at 7.2 m -> sieve bend at 6.8 m (slime to the dilute sump) -> mixing box, where the feed meets the correct medium. Docks a Crusher crushed_out (south, bulk 0.8 m) standing directly north, the first half of the Washery pairing.",
+    "Medium tower, mixing box and feed sieve -> gravity leg -> Dense-medium cyclone. Underflow (sinks) leaves at the apex onto the sinks half of the Drain-and-rinse screens; overflow (floats) leaves through the vortex finder to the floats screen.",
+    "Drain-and-rinse screens (drain half) -> correct-medium sump -> Medium pumps, densifier and magnetite hopper -> Medium tower, mixing box and feed sieve: the closed medium circuit, topped up by hand at the bag grid.",
+    "Drain-and-rinse screens (rinse half) -> dilute sump -> Magnetic separator drum -> densifier -> correct-medium sump.",
+    "water_in (west, 0.65 m) -> Water header and spray bars -> desliming sprays on the sieve bend and rinse sprays on both screens.",
+    "Sinks screen discharge -> upper lane of the Product and refuse chute bank -> product_area.concentrate_out on an ore feed, or product_area.tailings_out on a coal feed. Floats screen discharge -> lower lane -> product_area.tailings_out on an ore feed, or product_area.concentrate_out on a coal feed, which is how a dense-medium coal cyclone is run: the floats are the clean coal and the sinks are the refuse. The diverter flap is the only part that moves between the two recipes.",
+    "Magnetic separator drum tailings overflow and all floor drainage -> Slime thickener cone -> rim launder -> black_water_out (south, 0.65 m); the cone's return pump lifts clear top water back to the spray header and its sludge valve is drawn to the floats chute. A Liquid Filter takes the black water on its own feed area, the second half of the Washery pairing."
+  ],
+  "paint": {
+    "painted": "the cyclone barrel, the mixing box at the top of the tower, both screen hoods and the magnetic separator tank: upper surfaces and the two shapes that name the machine, roughly a fifth of the visible area",
+    "plain": "tower steel, sumps, pumps, chutes, densifier, thickener cone, platforms and plinth stay plain steel and concrete"
+  },
+  "accents": [
+    "safety_yellow: platform handrails and kick plates, the pump coupling guards and a hazard band on the cyclone stand collar, all clear of the port edges by more than a metre",
+    "cable_black: motor cables on cleats from the screens, drum and pumps down the tower legs to the grey cabinet",
+    "AirBand: colour bands on the medium flow and return lines and on the water header, so the medium circuit reads apart from clean water",
+    "beacon_amber and beacon_green: the two-tier stack light over the control cabinet"
+  ],
+  "moving_groups": [
+    {
+      "name": "FeedElevator",
+      "pivot": "head sprocket at 7.2 m on the north face of the tower",
+      "motion": "bucket chain climbs continuously while the module is fed, tipping onto the sieve bend"
+    },
+    {
+      "name": "ScreenDecks",
+      "pivot": "rubber mounts under each screen frame",
+      "motion": "both decks shake in a short fast throw, about 0.008 m, and the bed visibly creeps down the slope"
+    },
+    {
+      "name": "MagneticDrum",
+      "pivot": "drum axis at 1.5 m in the separator tank",
+      "motion": "turns slowly, carrying a dark magnetite film round to the scraper"
+    },
+    {
+      "name": "MediumPumps",
+      "pivot": "pump shafts at 0.9 m",
+      "motion": "guarded couplings spin whenever the plant is fed; the mixing box overflow weir runs a steady curtain when they do"
+    },
+    {
+      "name": "MagnetiteScrew",
+      "pivot": "hand crank on the hopper screw at 1.1 m",
+      "motion": "turned by hand a few times a shift to top the circuit up; otherwise still"
+    },
+    {
+      "name": "DiverterFlap",
+      "pivot": "quadrant shaft on the chute bank at 1.2 m",
+      "motion": "swung over when the recipe changes, so the sinks and floats chutes trade lanes"
+    }
+  ],
+  "state_cues": {
+    "idle": "elevator, screens and drum still, no curtain on the mixing box overflow, density column reading low, amber lamp lit",
+    "running": "elevator climbing, screens shaking, drum turning with a dark film on it, a steady overflow curtain off the mixing box, spray fans on both rinse decks, green lamp lit",
+    "blocked": "screens stopped with beds standing on them, a heap at the upper chute lane, medium backed up to the mixing box lid and the density column pinned high"
+  },
+  "differs_from_previous": [
+    "hero changes from a 5.2 m welded jig body at ground level to a lined cyclone up at 5.0-6.4 m on a tower with a constant-head box above it: the silhouette goes from a long low tank to a tall thin tower, 6.6 m to 8.4 m",
+    "material era moves from riveted and welded steel with belt-driven motors (TL3) to post-war painted steel with rubber-lined slurry pumps, yellow rails and guards, pipe colour bands and a stack light (TL4)",
+    "accent count goes from three to four and the paint moves from hoods at hand height to the top of an eight-metre tower",
+    "gains a whole second circuit the rungs below have nothing like: magnetite medium recovered by a magnetic drum and returned by pump"
+  ],
+  "capital_components": [
+    "frame",
+    "motor",
+    "moving_parts",
+    "piping",
+    "vessel"
+  ],
+  "slot_form": "A 2.4 m section with a lined cyclone lying against its outside on a bracket, its involute inlet box facing the stair landing and its apex spigot feeding a drain pan below, a magnetite hopper blister with a bag grid beside the manway, two medium pipes with colour bands running down the outside to the chassis base and a small manometer density column mounted at the landing rail.",
+  "open_questions": [
+    "Magnetite is the consumable that makes this rung work and the catalogue has no magnetite good (only hematite). Add magnetite as a good and let the hopper be a real consumption, or treat medium loss as an abstract efficiency penalty with a hand-charged hopper for show?",
+    "Dense medium makes a sharper cut, not a different product. If concentrate and tailings stay the same goods as G2, the visible reward is only throughput. Should G3 unlock a higher-grade concentrate good instead, so the tower earns its cost in the recipe table?"
+  ]
+}

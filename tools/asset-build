@@ -58,6 +58,10 @@ PREVIEW = {
 }
 
 
+INSTALLS['workshops'] = {n+'.glb':'assets/buildings/workshops/'+n+'.glb' for n in ['rudimentary_workshop','workshop']}
+INSTALLS['workshops'].update({'workshops.blend':'art_source/workshops/workshops.blend','workshop_metrics.json':'art_source/workshops/workshop_metrics.json'})
+PREVIEW['workshops'] = {'kinds':['workshop'], 'tests':['workshop_asset_test']}
+
 INSTALLS['casting'] = {'casting_press'+suffix:folder+'/casting_press'+suffix for suffix,folder in [('.glb','assets/buildings/steelworks/casting'),('.blend','art_source/steelworks/casting'),('_metrics.json','art_source/steelworks/casting')]}
 PREVIEW['casting'] = {'kinds':['casting_mould'], 'tests':['casting_asset_test']}
 

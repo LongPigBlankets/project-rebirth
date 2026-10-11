@@ -1,0 +1,12 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-04",
+  "evidence": "ok, approved. Next lets do G3",
+  "stage": ".asset-image/contactor-g2/v4",
+  "artifact_hashes": {
+    "contactor_g2.blend": "bfc54f76e7517bfdaceed9834e4a64a4309a03b07abee947d188467109240365",
+    "contactor_g2.glb": "068f6ea47fe3373ef3694ff9fcebc75a8b37a3d805426ee6699e7cd2cd2be222"
+  },
+  "scope": "Standalone Contactor G2 appearance. Operating animation and game integration remain pending."
+}

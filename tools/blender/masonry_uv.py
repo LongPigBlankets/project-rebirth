@@ -47,3 +47,22 @@ def match_course_uv(ob, reference, base_y):
     return {'reference': reference.name, 'uv_per_m': density,
             'measured_dome_uv_per_m': measured, 'riser_mapping': 'circumferential arc length',
             'tread_mapping': 'wall-density planar', 'geometry_changed_by_uv': False}
+
+
+def shared_planar_uv(ob, density=.24, floor_height=.30):
+    """Existing shared brick density used by the process-chamber wall and dome.
+
+    Project horizontal faces in plan; every vertical face keeps Blender Z as V.
+    Changes only the explicitly supplied masonry object. The shared maps already
+    contain colour/roughness variation, so no additional weathering is multiplied.
+    """
+    mesh=ob.data;uv=mesh.uv_layers.active.data
+    for face in mesh.polygons:
+        axis=max(range(3),key=lambda i:abs(face.normal[i]))
+        for li in face.loop_indices:
+            p=ob.matrix_world@mesh.vertices[mesh.loops[li].vertex_index].co
+            if axis==2:uv[li].uv=(p.x*density,-p.y*density)
+            else:uv[li].uv=((p.x if axis==1 else -p.y)*density,(p.z-floor_height)*density)
+    for color in mesh.color_attributes['Weathering'].data:color.color=(1,1,1,1)
+    ob['masonry_uv_per_m']=density
+    ob['masonry_reference']='Shared_Brick / process-chamber wall density'

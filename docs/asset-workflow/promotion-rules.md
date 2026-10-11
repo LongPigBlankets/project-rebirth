@@ -32,6 +32,10 @@ What the promote mode writes, from the spec alone:
 The game does not have rooms or practice-based unlocking yet (`scripts/research_*`, `research` is a single tech id).
 The `unlock` block is data for that system; nothing reads it today, and the validator only checks its shape.
 
+### Workshop attachment amendment — 2026-09-29
+
+The owner confirmed separate Mechanical and Electrical chains, each G1 TL2–3 and G2 TL4–5; Computer TL3 → HPC TL5; and Forge G1 TL2, G2 TL3–4, G3 TL5. See `data/catalog/workshop_room_ladders.json`. Therefore the generic `unlock.room_grade` table above must not be copied directly into these room chains: a chain-specific capability mapping is required before gameplay integration. Mechanical and Electrical may share the power research domain without becoming one physical room. No research behaviour is changed by the staged attachment art pass.
+
 ## 2. Cost rule: read the module, keep the ladder's theme, extend into component families
 
 Order of evidence, strongest first:
