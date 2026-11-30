@@ -1,0 +1,19 @@
+{
+  "family": "latrine_source",
+  "builder": "latrine_source_builder.py",
+  "factory": "retort",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/latrine",
+  "source_dir": "art_source/latrine",
+  "candidates": [{
+    "id": "latrine", "name": "Latrine", "kind": "building",
+    "tech_level": 1, "industry": "civic", "ladder": null, "enclosable": false,
+    "footprint": [1, 1], "height_max": 2.7,
+    "budget": {"near": 6000, "medium": 3500, "far": 1800, "surfaces": 4},
+    "ports": [], "moving_groups": [], "motion": "static",
+    "hero": {"objects": ["Wall", "Door"], "growth_axis": "y"},
+    "accent_objects": [],
+    "tall_elements": [{"name": "Sloping plank roof", "x": 0, "z": 0, "radius": 0.94, "height": 2.66}],
+    "notes": "Editable source recovery of the existing scripts/latrine_factory.gd design, preserving the south entrance and 1x1 tile envelope. No new gameplay or installation implied."
+  }]
+}

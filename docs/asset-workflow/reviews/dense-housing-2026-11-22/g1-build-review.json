@@ -1,0 +1,106 @@
+{
+  "asset": "dense_housing_g1",
+  "status": "approved-installed",
+  "installed": true,
+  "concept": ".asset-image/dense-housing/concepts/dense_housing_g1-v2.png",
+  "builder": "tools/blender/basic_apartments_g1.py",
+  "source": ".asset-image/dense-housing/builds/g1-v1/dense_housing_g1.blend",
+  "runtime_candidate": ".asset-image/dense-housing/builds/g1-v1/dense_housing_g1.glb",
+  "source_sha256": "867e609b464bd06ea382d71f783aef596dc4bbe852a709598c8f46758d4cfe3d",
+  "glb_sha256": "60bdb102c18752d96e1982893b80aa05dcb0ba65446b407ab4d0f979c8d92ee3",
+  "source_check": ".asset-image/dense-housing/builds/g1-v1/source-check.log",
+  "godot_review": ".asset-image/dense-housing/builds/g1-v1/godot-check.log",
+  "renders": {
+    "overview": ".asset-image/dense-housing/builds/g1-v1/overview.png",
+    "gallery-and-yard": ".asset-image/dense-housing/builds/g1-v1/gallery-and-yard.png",
+    "reverse": ".asset-image/dense-housing/builds/g1-v1/reverse.png",
+    "ground-floor": ".asset-image/dense-housing/builds/g1-v1/ground-floor.png",
+    "typical-upper-floor": ".asset-image/dense-housing/builds/g1-v1/typical-upper-floor.png"
+  },
+  "plot_m": [
+    30,
+    20
+  ],
+  "tiles": [
+    15,
+    10
+  ],
+  "flats_per_floor": [
+    2,
+    4,
+    4
+  ],
+  "beds_per_floor": [
+    10,
+    20,
+    20
+  ],
+  "sleep_capacity": 50,
+  "lods": {
+    "near": {
+      "triangles": 99676,
+      "bounds": [
+        [
+          -14.98,
+          -9.98,
+          0.0
+        ],
+        [
+          14.98,
+          9.98,
+          11.431
+        ]
+      ]
+    },
+    "medium": {
+      "triangles": 45740,
+      "bounds": [
+        [
+          -14.98,
+          -9.98,
+          0.0
+        ],
+        [
+          14.98,
+          9.98,
+          11.431
+        ]
+      ]
+    },
+    "far": {
+      "triangles": 40504,
+      "bounds": [
+        [
+          -14.98,
+          -9.98,
+          0.0
+        ],
+        [
+          14.98,
+          9.98,
+          11.431
+        ]
+      ]
+    }
+  },
+  "owner_approval_date": "2026-11-22",
+  "installed_source": "art_source/dense_housing/dense_housing_g1.blend",
+  "installed_model": "assets/buildings/dense_housing/dense_housing_g1.glb",
+  "live_checks": {
+    "import": ".asset-image/dense-housing/builds/g1-v1/live-import.log",
+    "model_and_menu": ".asset-image/dense-housing/builds/g1-v1/live-model.log",
+    "sleep": ".asset-image/dense-housing/builds/g1-v1/live-sleep.log"
+  },
+  "provisional_construction": {
+    "cost": {
+      "sawn_lumber": 40,
+      "frame": 12,
+      "concrete": 16,
+      "sheet": 18,
+      "window_frame": 12,
+      "window_glazing": 12,
+      "piping": 6
+    },
+    "hours": 72
+  }
+}
