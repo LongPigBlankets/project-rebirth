@@ -55,6 +55,11 @@ func run() -> void:
 			w=WorldState.new(); w.research.cheat_unlock_all=true
 			for z in range(-25,100):w.water_tiles[Vector2i(30,z)]=true
 			w.rebuild_navigation();placed=w.place_building(kind,Vector2i(30,30),0,true)
+		elif kind in ["hydro_turbine","kaplan_turbine"]:
+			w=preload("res://tests/water/water_gameplay_test.gd").fixture()
+			var dam_error:=preload("res://scripts/water/river_dams.gd").place(w,{"tile":Vector2i(23,21),"east":true,"widths":[1,1,2,2],"grade":2,"height":4})
+			expect(dam_error.is_empty(),"Hydro test dam placed")
+			placed=w.place_building(kind,Vector2i(24,21),0,true)
 		for y in range(20,60,6):
 			for x in range(30,90,8):
 				if placed==null and w.placement_error(kind,Vector2i(x,y),0,-1,true)=="": placed=w.place_building(kind,Vector2i(x,y),0,true)

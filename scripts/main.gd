@@ -1042,7 +1042,7 @@ func _show_building(b) -> void:
 	inspector.add_child(enabled)
 	_slider("Condition / %", b.condition * 100.0, 0, 100, func(value: float) -> void: _edit_building(b.id,"condition",value/100.0))
 	_slider("HP", b.hp, 0, DataSchema.normalize("building_type", Definitions.BUILDING_TYPES.get(b.kind)).max_hp, func(value: float) -> void: _edit_building(b.id,"hp",value))
-	if b.kind in ["tent","campfire"] and not b.under_construction:
+	if (state.Access.sleep_capacity(b)>0 or b.kind=="campfire") and not b.under_construction:
 		_button(inspector, "Assign next idle settler to rest", func() -> void:
 			for person in state.settlers:
 				if person.job == "Idle" and _command("assign",{"settler":person.id,"job":"Rest","building":b.id}).ok:
@@ -1189,7 +1189,7 @@ func _refresh_live_details() -> void:
 		if is_instance_valid(building_progress_bar): building_progress_bar.value=state.recipe_progress(b)*100
 		live_details.text = "%s\nFootprint  %d × %d tiles\nStaff  %d / %d (%d working) · batches %d" % [b.status,b.footprint().x,b.footprint().y,count.x,b.worker_capacity(),count.y,b.batches]
 		if b.under_construction: live_details.text+="\nConstruction %.1f / %.0f hours · 2 builders must be present"%[b.construction_progress/3600.0,preload("res://scripts/construction.gd").duration(b.kind)/3600.0]
-		if b.kind=="tent": live_details.text+="\nBeds reserved / occupied: %d / %d"%[state.Access.beds_used(state,b),state.Access.sleep_capacity(b)]
+		if state.Access.sleep_capacity(b)>0: live_details.text+="\nBeds reserved / occupied: %d / %d"%[state.Access.beds_used(state,b),state.Access.sleep_capacity(b)]
 		if b.kind in preload("res://scripts/power_network.gd").KINDS:
 			live_details.text+="\nMechanical: %.2f kW · Electric: %.2f kW"%[DataSchema.number(b.stats.get("mechanical_kw")),DataSchema.number(b.stats.get("electrical_kw"))]
 			if b.kind=="electric_turbine": live_details.text+="\nGenerated: %.3f MWh total\nNo electrical consumers or batteries yet; output is not stockpiled."%DataSchema.number(b.stats.get("generated_mwh"))

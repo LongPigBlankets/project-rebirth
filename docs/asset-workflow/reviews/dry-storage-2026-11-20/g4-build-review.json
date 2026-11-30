@@ -1,0 +1,78 @@
+{
+  "asset": "storage_g4",
+  "grade": 4,
+  "tech_level": 5,
+  "status": "installed",
+  "installed": true,
+  "footprint_m": [
+    12,
+    15
+  ],
+  "height_m": 13.193,
+  "placement_tiles": [
+    6,
+    8
+  ],
+  "reference": ".asset-image/dry-storage-2026-11-20/concepts/storage_g4-v1.png",
+  "source": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/storage_g4.blend",
+  "glb": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/storage_g4.glb",
+  "renders": {
+    "overview": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/overview.png",
+    "roof": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/roof.png",
+    "rainwater": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/rainwater.png",
+    "tank-detail": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/tank-detail.png",
+    "reverse": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/reverse.png",
+    "inspection": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/inspection.png",
+    "dispatch": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/dispatch.png",
+    "mechanism": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/mechanism.png"
+  },
+  "working_views": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/working-views.jpg",
+  "motion": "Posed articulated assemblies",
+  "mechanical_check": ".asset-image/dry-storage-2026-11-20/builds/g4-v7/mechanical-check.json",
+  "godot_ladder_preview": ".asset-image/dry-storage-2026-11-20/g4-ladder-v7/preview-report.json",
+  "godot_checks": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 762 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 17 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 36 checks, 1 failures"
+  },
+  "g3_to_g4_silhouette_difference_percent": 28,
+  "colour_advisories": [
+    "storage_g4 and storage_g3 differ by dE 7.8 in mean colour (target 12)",
+    "storage_g4 and storage_g2 differ by dE 8.1 in mean colour (target 12)"
+  ],
+  "ladder_exceptions": [
+    "ERROR: storage_g2 silhouette differs from storage by 14 % (minimum 20 %)"
+  ],
+  "g2_exception_record": "art_source/storage/storage_g2_acceptance.json",
+  "godot_preview": ".asset-image/dry-storage-2026-11-20/g4-preview-v7/preview-report.json",
+  "standalone_checks": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/dry-storage-2026-11-20/g4-preview-v7/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 312 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/dry-storage-2026-11-20/g4-preview-v7/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 7 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/dry-storage-2026-11-20/g4-preview-v7/legibility_test.log",
+      "passed": true
+    }
+  },
+  "roof_services": "16 neutral charcoal solar modules on the high bay feed the cabinet on the lower roof. Both roofs have upswept eaves with open side gutters. Four hoppers and two downpipe branches feed two slimline cisterns.",
+  "installed_source": "art_source/storage/storage_g4.blend",
+  "installed_runtime": "res://assets/buildings/storage/storage_g4.glb",
+  "acceptance": "art_source/storage/storage_g4_acceptance.json",
+  "live_candidate_test": "312 checks, 0 failures",
+  "promotion_record": ".asset-image/promotions/storage_g4-20261121-212612/promotion.json"
+}

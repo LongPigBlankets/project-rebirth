@@ -230,8 +230,6 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 		if not shortage.is_empty(): return shortage
 	var unlocked_by: String=Definitions.BUILDING_TYPES[kind].get("research","")
 	if not unlocked_by.is_empty() and not research.unlocked(unlocked_by): return "Research required: "+research.TOPICS[unlocked_by].name
-	var frontier_error:=frontier.placement_error(self,kind,tile,rotation,ignore_id)
-	if not frontier_error.is_empty(): return frontier_error
 	if kind == "oven" and not research.unlocked("oven"): return "Unlock Oven research by digging 10 clay."
 	var candidate := BuildingData.new()
 	candidate.kind = kind
@@ -303,14 +301,6 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 				if existing.id==ignore_id: continue
 				if Rect2i(existing.tile,existing.footprint()).has_point(access): return "A building blocks the entry area or worker slots."
 				if existing.kind!="bridge" and access in existing.entry_tiles()+existing.work_tiles(): return "Building access areas must not overlap."
-	if kind == "pump":
-		var near_water: bool = false
-		for water in water_tiles:
-			if rect.grow(3).has_point(water):
-				near_water = true
-				break
-		if not near_water:
-			return "Place the pump within 3 tiles of river or pond."
 	return ""
 
 func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=false) -> BuildingData:
@@ -342,6 +332,8 @@ func relocate_building(b: BuildingData, tile: Vector2i, rotation: int) -> String
 	var error := placement_error(b.kind, tile, rotation, b.id)
 	if not error.is_empty():
 		return error
+	var new_site := b.tile!=tile or b.quarter_turns!=rotation
+	if b.stats.get("survey_layout") == 1: b.stats.survey_layout = 2
 	b.tile = tile
 	b.quarter_turns = rotation
 	rebuild_navigation()
@@ -457,7 +449,7 @@ func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
 		s.auto_task=""
 		s.working=false
 		return true
-	if (job == "Rest" or (b != null and b.kind in ["tent", "campfire"])) and (b==null or not b.under_construction):
+	if (job == "Rest" or (b != null and (Access.sleep_capacity(b)>0 or b.kind=="campfire"))) and (b==null or not b.under_construction):
 		return assign_rest(s, b)
 	if workplace_id >= 0:
 		if b == null or b.worker_capacity() == 0:
@@ -545,7 +537,7 @@ func is_warm(s: SettlerData) -> bool:
 func _find_rest(s: SettlerData) -> void:
 	var options: Array[BuildingData] = []
 	for building in buildings:
-		if building.kind in ["tent", "campfire"] and usable_building(building): options.append(building)
+		if (Access.sleep_capacity(building)>0 or building.kind=="campfire") and usable_building(building): options.append(building)
 	options.sort_custom(func(a: BuildingData, b: BuildingData) -> bool: return s.position.distance_squared_to(a.world_position()) < s.position.distance_squared_to(b.world_position()))
 	for building in options:
 		if assign_rest(s, building): return
@@ -874,11 +866,11 @@ func _gather_tick(s: SettlerData) -> void:
 	if not s.path.is_empty():
 		return
 	if s.job == "Idle":
-		s.activity = "Waiting for instructions" if s.manual_wait else ("Staying by the "+s.auto_task if s.auto_task in ["fire","tent"] else "Resting")
+		s.activity = "Waiting for instructions" if s.manual_wait else ("Staying by the "+s.auto_task if s.auto_task in ["fire","tent","shack","house"] else "Resting")
 		return
 	if s.job == "Rest":
 		var shelter := get_building(s.resting_building_id)
-		if at_building(s,shelter) and shelter.kind=="tent":
+		if at_building(s,shelter) and Access.sleep_capacity(shelter)>0:
 			Needs.interrupt(self,s,"sleep")
 			return
 		s.activity = "Resting at " + shelter.display_name if at_building(s, shelter) else "Shelter unavailable"
@@ -981,6 +973,9 @@ func _production_tick(b: BuildingData) -> void:
 	var recipe := Definitions.recipe_for(b.kind,b.current_recipe)
 	b.status="Idle"
 	if not usable_building(b): b.status="Unavailable"; return
+	if preload("res://scripts/module_routes.gd").prototype(b.kind):
+		b.status="Processing not configured · %s prototype"%Definitions.BUILDINGS[b.kind].name
+		return
 	if not recipe_unlocked(b.current_recipe): b.status="Research required"; return
 	if recipe.placeholder or recipe.duration<=0 or recipe.produces.is_empty(): b.status="Unconfigured recipe"; return
 	if b.mode!="production": b.status="Research mode pending"; return
@@ -1111,7 +1106,7 @@ func save_to(path: String) -> Error:
 	if file == null:
 		DebugLog.write("ERROR", "save_failed", {"path": path, "error": FileAccess.get_open_error()}, elapsed)
 		return FileAccess.get_open_error()
-	file.store_string(JSON.stringify({"version": DataSchema.VERSION,"cache_seed":cache_seed,"combat":combat.to_dict(),"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled}, "\t"))
+	file.store_string(JSON.stringify({"groundwater_used":groundwater_used.duplicate(),"legacy_water_withdrawn":legacy_water_withdrawn,"surface_water":surface_water.to_dict() if surface_water!=null else null,"version": DataSchema.VERSION,"cache_seed":cache_seed,"combat":combat.to_dict(),"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled}, "\t",true,true))
 	file.flush()
 	var write_error:=file.get_error()
 	file.close()

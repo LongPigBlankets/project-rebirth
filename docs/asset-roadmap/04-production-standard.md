@@ -167,7 +167,7 @@ Priorities: **P1** finish and promote what is built or half-animated (closes the
 | Workshop | 1 | Rudimentary workshop | `workshop` | 1 | manufacturing | installed | none; Add Grinder group; rename to ladder pattern |
 | Workshop | 2 | Workshop | `advanced_workshop` | 2 | manufacturing | installed | none (static hot grate) |
 | Digsite | 1 | Timber excavation station | `digsite` | 1 | civic | installed | none; Add Windlass group + hand-worked phases |
-| Cart | 1 | Motorised cart (recovered) | — | 2 | civic | installed-placeholder | Wheel_FL/FR/RL/RR; Cargo_*; Boxes + cylinders today (frontier_view.gd) |
+| Cart | 1 | Motorised cart (recovered) | — | 2 | civic | installed | Wheel_FL/FR/RL/RR; Cargo_*; Frontier cart model with driver seat and cargo markers |
 | Truck | 2 | Pickup truck (+ wreck variant) | — | 3 | civic | installed-placeholder | Wheel_*; Cargo_*; Wreck; pickup_view.gd placeholder |
 
 P3 and P4 rows are in the CSV. Two entries there deserve an early decision because they block others: **Gas Storage G1 (gasholder)**, which the gas works cluster needs before the retort ladder can process anything, and **Furnace G2 (electric arc furnace)**, the first metallurgy rung that consumes electricity and therefore the first real customer for the generator ladder.

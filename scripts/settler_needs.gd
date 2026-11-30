@@ -52,8 +52,8 @@ static func interrupt(world,s: SettlerData, task: String) -> void:
 		return
 	if task=="sleep":
 		for b in world.buildings:
-			if b.kind=="tent" and world.Access.bed_available(world,b,s):
-				var entry: Vector2i=world.Access.available(world,s,b.entry_tiles())
+			if world.Access.bed_available(world,b,s):
+				var entry: Vector2i=world.Access.sleep_entry(world,s,b)
 				if entry==Vector2i(-1,-1): continue
 				s.need_target=entry
 				s.resting_building_id=b.id
@@ -94,6 +94,8 @@ static func drink(world,s: SettlerData) -> void:
 		if not Water.consume_at(world,world.get_building(int(s.water_source.building))):
 			route_water(world,s)
 			return
+	if s.water_source.kind=="river" and not world.WaterSupply.drink(world,s.need_target):
+		route_water(world,s); return
 	s.water_capacity=DRINK
 	s.water_seconds=DRINK
 	s.health_components.water=1.0
@@ -164,10 +166,10 @@ static func begin(world,s: SettlerData) -> void:
 	if s.water_seconds<=0: interrupt(world,s,"water")
 	elif s.food_seconds<=0: interrupt(world,s,"food")
 	elif world.hour_of_day()>=22.0 or world.hour_of_day()<6.0:
-		# No tent: keep existing work instead of trapping everyone at supplies.
+		# Keep existing work when no shelter is available.
 		var available:=false
 		for building in world.buildings:
-			if building.kind=="tent" and world.usable_building(building): available=true
+			if world.Access.sleep_capacity(building)>0 and world.usable_building(building): available=true
 		if not available: return
 		interrupt(world,s,"sleep")
 		if s.resting_building_id<0:
@@ -195,6 +197,12 @@ static func service(world,s: SettlerData) -> void:
 	if s.need_task=="water":
 		drink(world,s)
 		return
+	if s.need_task=="sleep" and s.resting_building_id>=0:
+		var apartment=world.get_building(s.resting_building_id)
+		var cell:=Definitions.world_tile(s.position)
+		if apartment!=null and apartment.kind.begins_with("dense_housing_") and cell in apartment.entry_tiles():
+			s.need_target=cell
+			s.path.clear()
 	if not s.path.is_empty(): return
 	if s.position.distance_to(Definitions.tile_center(s.need_target))>=1.5:
 		world.command_move(s,s.need_target,false)
@@ -246,9 +254,9 @@ static func service(world,s: SettlerData) -> void:
 			var shelter=world.get_building(s.resting_building_id)
 			if shelter==null or not world.Access.bed_available(world,shelter,s):
 				s.resting_building_id=-1
-				s.activity="Needs a free tent bed (6 per tent)"
+				s.activity="Needs a free bed"
 				for b in world.buildings:
-					if b.kind=="tent" and world.Access.bed_available(world,b,s):
+					if world.Access.bed_available(world,b,s):
 						interrupt(world,s,"sleep")
 						return
 				return

@@ -1,0 +1,131 @@
+{
+  "asset": "storage",
+  "grade": 1,
+  "art_direction": "TL0\u2013TL1",
+  "approved_concept": ".asset-image/dry-storage-2026-11-20/concepts/storage_g1-v3.png",
+  "status": "awaiting-owner-render-approval",
+  "installed": false,
+  "footprint_m": [
+    6,
+    6
+  ],
+  "height_m": 3.977,
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/dry-storage-2026-11-20/builds/g1-v7/timber_storage.blend",
+  "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/dry-storage-2026-11-20/builds/g1-v7/timber_storage.glb",
+  "renders": {
+    "overview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/dry-storage-2026-11-20/builds/g1-v7/review_overview.png",
+    "entry": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/dry-storage-2026-11-20/builds/g1-v7/review_entry.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/dry-storage-2026-11-20/builds/g1-v7/review_reverse.png"
+  },
+  "comparison": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/dry-storage-2026-11-20/builds/g1-v7/comparison.jpg",
+  "staged_godot_captures": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/dry-storage-2026-11-20/g1-preview-v7/captures",
+  "metrics": {
+    "near": {
+      "triangles": 26600,
+      "materials": 4,
+      "source_parts": 771,
+      "bounds_blender": [
+        [
+          -2.569999933242798,
+          -2.9143357276916504,
+          0.0
+        ],
+        [
+          2.569999933242798,
+          2.796999931335449,
+          3.9769999980926514
+        ]
+      ]
+    },
+    "medium": {
+      "triangles": 6468,
+      "materials": 4,
+      "source_parts": 246,
+      "bounds_blender": [
+        [
+          -2.569999933242798,
+          -2.9157047271728516,
+          0.0
+        ],
+        [
+          2.569999933242798,
+          2.796999931335449,
+          3.9769999980926514
+        ]
+      ]
+    },
+    "far": {
+      "triangles": 3408,
+      "materials": 2,
+      "source_parts": 159,
+      "bounds_blender": [
+        [
+          -2.569999933242798,
+          -2.9157047271728516,
+          0.0
+        ],
+        [
+          2.569999933242798,
+          2.796999931335449,
+          3.9769999980926514
+        ]
+      ]
+    }
+  },
+  "verification": {
+    "asset_test": "63 checks, 0 failures",
+    "placement_capture": "1 captured, 0 failures",
+    "reopen": {
+      "passed": true,
+      "lods": {
+        "NEAR": {
+          "editable_parts": 771,
+          "roof_above_tie_beam_m": 0.03,
+          "ramp_top_m": 0.348
+        },
+        "MEDIUM": {
+          "editable_parts": 246,
+          "roof_above_tie_beam_m": 0.031,
+          "ramp_top_m": 0.349
+        },
+        "FAR": {
+          "editable_parts": 159,
+          "roof_above_tie_beam_m": 0.047,
+          "ramp_top_m": 0.349
+        }
+      },
+      "packed_images": [
+        "Storage_CleftSlate_Grain",
+        "Storage_SalvagedSheet_Color",
+        "Storage_SplitTimber_Color",
+        "Storage_Timber_Normal",
+        "Storage_Timber_Roughness",
+        "Storage_Woven_Grain"
+      ]
+    },
+    "exported_colour": "Authored Weathering layer in COLOR_0 for each material and LOD."
+  },
+  "engineering_review": [
+    "Floor at 0.35 m. Ramp top within 2 mm across the three LODs.",
+    "Both full-height corrugated sides stop behind the front posts. Entrance wood assignments verified at every LOD.",
+    "Slate top clears the tie beams by at least 30 mm at all three LODs.",
+    "Compared the final Blender and staged Godot views with the approved concept and the installed storehouse."
+  ],
+  "files_sha256": {
+    "tools/blender/storage_builder.py": "3c05fe128051cfc4d2c7155b89eade08a29bb7e4d6f2c0df9a32f221dfc984b2",
+    "tools/blender/storage_rustic.py": "d2187994e9a3a1b56b8909767f510f86b5afcb7af2ee5182f72b449234a8b235",
+    ".asset-image/dry-storage-2026-11-20/builds/g1-v7/timber_storage.blend": "9d9743b472a90d1411bcc494429e7e9e427f2d3eca0862b3af9bb7fcee22358c",
+    ".asset-image/dry-storage-2026-11-20/builds/g1-v7/timber_storage.glb": "351e7e0c4b43399689f17fc35d238e78d59cbbaa9c6f097196289027d1a36499",
+    "art_source/storage/timber_storage.blend": "847757ab0987eb96256cea6acb55123f89217ab7e1f0a5f606a1e038477e975a",
+    "assets/buildings/storage/timber_storage.glb": "88640412ede1bd5acaeb2909d2d2a03dd163f976b07d4418b7adedc64b526b70",
+    ".asset-image/dry-storage-2026-11-20/builds/g1-v7/review_overview.png": "2ed14c3e2164bbf97738b83cb539726fcc7efd92e95ac315e5e238604619f336",
+    ".asset-image/dry-storage-2026-11-20/builds/g1-v7/review_entry.png": "5209747f6df86d369fb407f0ceaa5b0713ff380173f32214cb7dd92b95b9dfba",
+    ".asset-image/dry-storage-2026-11-20/builds/g1-v7/review_reverse.png": "3391925eccd3f0e5aa01e23e3d879864e2c825bb15e290ad579985cea1342eaa",
+    ".asset-image/dry-storage-2026-11-20/builds/g1-v7/comparison.jpg": "ba6a0d809b6425855f1a1a1a6aeb3ee42ff1660b6f4baf974048a9b6a0c84a70",
+    ".asset-image/dry-storage-2026-11-20/g1-preview-v7/storage_asset_test.log": "f11effa05417684facbc99572292d5f485fbbc1f611c139287aa5b2fb591a7cb",
+    ".asset-image/dry-storage-2026-11-20/g1-preview-v7/capture.log": "ab32c7a0528d18f1852f99d514127c976a1a1ca19231770ba2260e786082c8c3",
+    ".asset-image/dry-storage-2026-11-20/g1-preview-v7/captures/storage-sw.png": "1c4beb08f2def7e13ff560ceed2fd6b534a3ed88dab4a05273b1411a9dd9b641",
+    ".asset-image/dry-storage-2026-11-20/g1-preview-v7/captures/storage-strategy.png": "7b848588839912c75d8593843e1e9564a75dcf16ead9b300fe37f76522996b33",
+    ".asset-image/dry-storage-2026-11-20/builds/g1-v7/source-check.json": "7f02c26678a3d924858e3d97e58d75f3677b6e9903980f5de76773b466f7f453"
+  }
+}

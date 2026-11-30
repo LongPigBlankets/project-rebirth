@@ -97,20 +97,19 @@ func update_live() -> void:
 		if not cart_nodes.has(cart.id):
 			var node=Node3D.new()
 			add_child(node)
-			if cart.get("vehicle_kind")=="pickup":
-				preload("res://scripts/pickup_view.gd").build(view,node,cart.get("broken",false))
-			else:
-				view.box(node,Vector3(1.5,0.25,2.5),Vector3(0,0.65,0),Color("53635a"))
-				view.box(node,Vector3(1.3,0.65,1.3),Vector3(0,0.95,0.5),Color("846a43"))
-				view.box(node,Vector3(1.1,0.45,0.65),Vector3(0,0.9,-0.95),Color("596564"))
-				for x in [-0.8,0.8]:
-					for z in [-0.8,0.8]:
-						var wheel=view.cylinder(node,0.38,0.2,Vector3(x,0.4,z),Color("282d2b"))
-						wheel.rotation.z=PI/2
+			if cart.get("vehicle_kind")=="lorry":
+				node.add_child(preload("res://assets/vehicles/trailer_trucks/flatbed_regular.glb").instantiate())
+			elif cart.get("vehicle_kind")!="pickup":
+				var model := preload("res://assets/vehicles/motorised_cart/motorised_cart_g1.glb").instantiate() as Node3D
+				model.name = "MotorisedCartVisual"
+				model.rotation.y = PI
+				node.add_child(model)
 			label(node,view.state.Carts.display_name(cart).to_upper(),Vector3(0,2.7,0))
 			view._collider(node,Vector3(2,2,4.6 if cart.get("vehicle_kind")=="pickup" else 3),Vector3(0,1,0),"cart",int(cart.id))
 			cart_nodes[cart.id]=node
 		var node: Node3D=cart_nodes[cart.id]
+		if cart.get("vehicle_kind")=="pickup":
+			preload("res://scripts/pickup_view.gd").update(node,cart)
 		node.position=view.state.Carts.position(cart)
 		for s in view.state.settlers:
 			if s.id==int(cart.driver) and s.driving and s.need_task.is_empty():

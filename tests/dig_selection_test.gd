@@ -10,7 +10,7 @@ func cycle(w,b) -> void:
 	w._production_tick(b)
 func _init() -> void:
 	var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true
-	var b:=w.place_building("digsite",Vector2i(69,56),0)
+	var b:=w.place_building("digsite",Vector2i(69,56),0,true)
 	var s:=SettlerData.new(); s.id=1; s.position=Definitions.tile_center(Vector2i(65,55)); w.settlers.append(s)
 	expect(w.assign(s,"Work",b.id),"Assign digger")
 	s.position=Definitions.tile_center(s.work_tile); s.path.clear(); s.basic_tool=true

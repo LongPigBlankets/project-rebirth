@@ -49,5 +49,38 @@
         3.9144723415374756
       ]
     ]
+  },
+  "design": {
+    "hero": {
+      "min": [
+        -2.6449999809265137,
+        0.10499999672174454,
+        -2.625
+      ],
+      "max": [
+        2.6449999809265137,
+        2.619999885559082,
+        2.625
+      ],
+      "size": [
+        5.289999961853027,
+        2.5149998888373375,
+        5.25
+      ],
+      "objects": [
+        "Rim_joist",
+        "Mortised_upright",
+        "Mortised_upright.001",
+        "Mortised_upright.002",
+        "Eave_beam",
+        "Rim_joist.001",
+        "Mortised_upright.003",
+        "Mortised_upright.004",
+        "Mortised_upright.005",
+        "Eave_beam.001"
+      ],
+      "measure_m": 2.5149998888373375
+    },
+    "accent_count": 0
   }
 }

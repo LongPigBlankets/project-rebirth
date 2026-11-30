@@ -32,6 +32,7 @@ p.add_argument('--out', required=True)
 p.add_argument('--label')
 p.add_argument('--views', default='sw,ne,top,south,east')
 p.add_argument('--water', type=float)
+p.add_argument('--ground-size', type=float, help='Minimum ground-plane side length in metres for tall-asset reviews')
 p.add_argument('--ortho-scale', type=float, help='Fixed square-frame metres for an iso ladder row')
 p.add_argument('--iso-direction', choices=['sw','se','ne','nw'], default='sw', help='Compass side for fixed-scale isometric views, including component close-ups')
 p.add_argument('--target', help='Fixed Blender XYZ camera target, comma-separated')
@@ -143,7 +144,7 @@ def material(name, rgb, rough=1.0, emission=0.0):
 bpy.ops.mesh.primitive_plane_add(size=1, location=(center.x, center.y, -0.002))
 ground = bpy.context.object
 ground.name = 'Review_Ground'
-ground.scale = (size.x + 40, size.y + 40, 1)
+ground.scale = (max(size.x + 40, args.ground_size or 0), max(size.y + 40, args.ground_size or 0), 1)
 ground.data.materials.append(material('Review_Ground', (0.19, 0.25, 0.21)))
 if args.water is not None:
     bpy.ops.mesh.primitive_plane_add(size=1, location=(center.x - size.x / 2 - 6, center.y, args.water))
@@ -321,6 +322,14 @@ def coverage():
     # tests/asset_preview_capture.gd views(): yaw, tilt, distance around a target 1 m above the centre.
     views = {'sw': (-.65, .50, reach * 1.1 + 3.5), 'ne': (-.65 + math.pi, .50, reach * 1.1 + 3.5), 'strategy': (-.65, .60, reach * 2.2 + 12.0)}
     target = Vector((0.0, 0.0, 1.0)) if len(args.glb) == 1 else Vector((center.x, center.y, 1.0))
+    # Match asset_preview_capture.gd aim(): tall assets are framed by actual
+    # geometry. Otherwise the ID pass clips their crowns and measures a
+    # different subject from the Godot acceptance capture.
+    if size.z > 6.0:
+        target = (lo + hi) / 2
+        minimum_distance = size.length * .5 / math.sin(math.radians(21.0)) * 1.08
+        views = {name: (yaw, tilt, max(distance, minimum_distance))
+                 for name, (yaw, tilt, distance) in views.items()}
     result = {'classes': {name: '%02x%02x%02x' % rgb for name, rgb in classes.items()}, 'views': {}}
     lookup = {rgb: name for name, rgb in classes.items()}
     for view, (yaw, tilt, distance) in views.items():

@@ -71,7 +71,7 @@ Two kinds of slot, and mixing them is the point:
 | Module | Ladder |
 |---|---|
 | **Burner** (merged with Heat Source; two outputs — heat + ash/slag/dross) | **The generalist: burns any fuel to heat.** G1 Firebox/grate (solids + ash) → G2 Forced-draught (adds gas and liquid fuels: no ash, controllable; still fires solids) → G3 Recuperative (preheats air from exhaust; doubles as heat exchanger) → G4 Oxy-fuel (consumes Oxygen; gated behind the cryogenic condenser) |
-| **Furnace** | Blast Furnace → Electric Arc Furnace (generates its own heat; no separate burner) |
+| **Furnace** | Blast Furnace (G1, TL2, 10×10 m) → Hot-Blast Furnace (G2, TL3, 10×10 m) → Twin Electric Arc Furnace (G3, TL4, 12×10 m; generates its own heat) |
 | **Process Chamber** | Process Chamber → Ultra High Temperature Process Chamber. *The open reaction vessel* |
 | **Retort** | G1 Copper → G2 Brick → G3 Alloy. **Absorbs the Sealed Chamber capability** — seals against air, vents outlet-only. Grades are **temperature ranges**: G1 to ~250°C (distilling liquids), G2 to ~1100°C (coking, zinc), G3 above (controlled atmosphere, reactive metals). **Carries its own heat source; no Burner module is needed**: G1 a firebox cradle, G2 a producer-fired setting, G3 electric heating |
 | **Boiler** | Boiler → Electric Boiler (*sidegrade: clean process heat from surplus power, not a power upgrade*) |
@@ -119,9 +119,9 @@ Two kinds of slot, and mixing them is the point:
 | **Gas turbine** | G1 Open Cycle → G2 Combined Cycle. **A specialist**: gas and liquid fuels only, straight to shaft power, far more efficient than Burner → Boiler → steam |
 | **Hydrogen turbine** | *Later; not in the game yet.* The specialist for Hydrogen |
 | **Generator** | Electric Magnetic → Dynamo → AC → Turbogenerator → Permanent Magnet → Magnetless |
-| **Cable** | Cable → High Voltage → Ultra High Voltage |
+| **Cable** | One shared black overhead cable visual; support ladder: G1 timber → G2 100kV → G3 400kV → G4 800kV. Underground cables are thin straight light threads and require a known voltage strictly below 100kV. |
 | **Pipe** | **Pipe** carries steam, water, hot water, CO₂, CO and waste water only → **Reinforced Pipe** carries every other liquid or gas |
-| **Conveyor** | G1 canvas belt (1x) → G2 rubber + Motor G2 (3x) → G3 (6x) → G4 (12x). *Grade means throughput, nothing else* |
+| **Conveyor** | Flat belt: G1/TL2 canvas (1x) → G2/TL3 rubber + geared motor (3x) → G3/TL4 precision alloy/sensing (6x) → G4/TL5 sealed drum drive (12x). Single for Regular goods; synchronized side-by-side double flat route required for Large goods. Very large goods never use belts. Grade does not override size clearance. |
 
 **Pipe module appearance (owner clarification, 2026-09-27):** G1 brown clay outside with a continuous lead lining inside, clay socket joints and gravity drainage only. Its contents identifier is coloured woven cloth tied around the exterior, with a compact knot and tucked ends, not paint; G2 copper only, with iron flanges and supports; G3 and above machined alloys. At TL4–5, chamfer the flanges and put three black external ribs at uniform quarter-length spacing on each section between flanges. Preserve contents bands and connection positions. This supersedes the old asset-roadmap black-iron G1 look. These are **module visual grades**, separate from the Piping production-good grades in `goods-recipes-catalogue.md` / `grades.json`; recipes and Pipe versus Reinforced Pipe compatibility are unchanged. See `data/catalog/pipe_visuals.json` for the candidate appearance contract.
 
@@ -202,12 +202,12 @@ G2 has four generic side sockets; G3/G4 have six. A suggested room arrangement i
 | Building | Ladder | Notes |
 |---|---|---|
 | **Water Pump** | Basic Water Pump → Groundwater Pump | Well vs river intake give different water grades |
-| **Housing** | Communal Tents → Improvised Housing → **Simple House** (wood or brick; requires electricity) → **Modern House** (brick, concrete or wood; electricity + plumbing) | Where settler knowledge lives. Variants are cosmetic-plus-material, not separate ladders |
-| **Dense Housing** | Communal Apartments → Medium Apartment Building (electricity, plumbing) → Large Apartment Building (electricity, plumbing, **lifts**) | The Construction Equipment G3 gate lands here, not on the blast furnace |
+| **Low-density Housing** | Communal Tent → Communal Shack → Shared House → Generous Housing → Luxury Housing | One dwelling per plot. Shared House introduces electricity and heating services. Generous Housing and Luxury Housing have domestic plumbing. |
+| **Dense Housing** | Basic Apartments (50 beds, TL2–3) → Modern Apartments (100 beds, TL3–4) → Luxury Apartments (150 beds, TL5) | Modern Apartments introduce electricity and domestic plumbing. Luxury Apartments add lifts and require Construction Equipment G3. |
 | **Rudimentary Workshop** | → Workshop → Modern Workshop (TL3–4) → Advanced Workshop (TL5) | Attachment slots; general assembly + research mode |
 | **Heating** | Campfire → *(see Heat distribution below)* | No separate heating building — heat is piped or wired from existing sources |
 | **Kiln / oven** | — | Enclosed heat: brick, lime, pottery, charcoal, malt |
-| **Waste Sink** | Latrine → **Public Toilets** | *Demand falls once housing has plumbing* — Modern Houses and apartments absorb their own sanitation |
+| **Waste Sink** | Latrine → **Public Toilets** | *Demand falls once housing has plumbing* — Plumbed houses and apartments absorb their own sanitation |
 | **Crude smithy / anvil** | → Forge attachment on Workshop | Reworks cache scrap into tools |
 | **Watchtower / palisade** | see Defence ladders | |
 | **Fire suppression** *(later)* | not designed yet | An **amenity module** in the same family as security, food distribution and clinics: it serves the buildings around it. Until it exists no module carries a fire point, extinguisher or fire sign of its own (owner, 2026-09-18) |
@@ -321,7 +321,7 @@ The Farm chassis takes attachment modules, and the order they unlock is the sett
 | **Refinery** | Burner + Column (xN Fractionating Trays + Contactors) + Condenser + Compressor |
 | **Acid works** | Burner + Contactor + lead-lined chamber (early); Reactor + Compressor (contact process) |
 | **Chlor-alkali plant** | Electrolyser + brine prep (Separator + Contactor + Liquid Filter) |
-| **Arc furnace hall** | Furnace G2 + Carbon Source + Exhaust + Casting Mould + Pure Carbon (electrodes) |
+| **Arc furnace hall** | Furnace G3 + Carbon Source + Exhaust + Casting Mould + Pure Carbon (electrodes) |
 | **Foundry** | Burner + Casting Mould + Crusher + Cooling |
 | **Machine shop** | Machine Tool + Press + Rolling Mill + Tool (capital) |
 | **Fab** | Cleanroom + Lithography + Process Chamber + Retort + Vacuum Pump + Contactor + Liquid Filter G4 |

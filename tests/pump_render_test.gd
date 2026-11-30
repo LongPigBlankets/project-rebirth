@@ -6,7 +6,9 @@ const OUT="/private/tmp/rebirth-wooden-pump/"
 func expect(ok:bool,label:String) -> void:
 	checks+=1
 	if not ok: failures+=1; push_error(label)
-func _init() -> void: run.call_deferred()
+func _init() -> void:
+	DirAccess.make_dir_recursive_absolute(OUT)
+	run.call_deferred()
 func capture(label:String) -> void:
 	for node in app.view.people_nodes.values(): node.hide()
 	app.view.selection.hide(); app.view.show_access_markers(-1)
@@ -19,11 +21,11 @@ func capture(label:String) -> void:
 func run() -> void:
 	var model:=preload("res://scripts/pump_factory.gd").create(); var camera:=Camera3D.new()
 	root.add_child(model); root.add_child(camera); camera.current=true
-	for distance in [15,34,35,36,38,60,84,85,86,88,120,86,82,36,32]:
-		camera.position=Vector3(0,1.2,distance); camera.look_at(Vector3(0,1.2,0))
+	for distance in [18,38,40,42,60,98,100,102,120,102,98,42,38]:
+		camera.position=Vector3(0,5.2,distance); camera.look_at(Vector3(0,5.2,0))
 		for i in range(4): await process_frame
 		RenderingServer.force_draw(false)
-		expect(root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_OBJECTS_IN_FRAME)==3,"Only one pump LOD draws")
+		expect(root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_OBJECTS_IN_FRAME)==6,"One LOD per assembly draws six approved material surfaces")
 	model.queue_free(); camera.queue_free(); await process_frame
 	app=load("res://scenes/main.tscn").instantiate(); root.add_child(app)
 	app.speed=0; app.set_process(false); app.set_physics_process(false)
@@ -34,7 +36,7 @@ func run() -> void:
 		for x in range(50,90):
 			if w.placement_error("pump",Vector2i(x,y),0,-1,true).is_empty(): b=w.place_building("pump",Vector2i(x,y),0,true); break
 		if b!=null: break
-	expect(b!=null,"Pump placed on valid ground near water")
+	expect(b!=null,"Pump placed with existing source rules")
 	if b==null: quit(1); return
 	w.elapsed=9*3600; app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings(); app.view.update_lighting(1)
 	app.shadow_settings.lighting_look="balanced"; app.shadow_settings.apply_to(app.view,30)
@@ -45,13 +47,13 @@ func run() -> void:
 	var visual:Node3D=app.view.building_nodes[b.id].get_child(0)
 	expect(visual.get_child_count()==1 and visual.get_child(0).name=="DetailedWaterPump","Only detailed pump replaces primitives")
 	expect(b.worker_capacity()==2 and b.work_tiles().size()==2,"Two worker access slots unchanged")
-	app.camera_target=b.world_position()+Vector3(0,1.1,0); app.distance=9; app.yaw=.60; app.tilt=.42; app._update_camera(); await capture("pump-close")
-	app.distance=8; app.yaw=-.65; app.tilt=.29; app._update_camera(); await capture("pump-left")
-	app.distance=10; app.yaw=2.6; app.tilt=.46; app._update_camera(); await capture("pump-back")
+	app.camera_target=b.world_position()+Vector3(0,5.2,0); app.distance=24; app.yaw=.60; app.tilt=.42; app._update_camera(); await capture("pump-close")
+	app.distance=24; app.yaw=-.65; app.tilt=.29; app._update_camera(); await capture("pump-left")
+	app.distance=24; app.yaw=2.6; app.tilt=.46; app._update_camera(); await capture("pump-back")
 	# Exact in-game rig, no scale adjustment, posed solely as an art scale reference.
 	var reference:=Node3D.new(); app.view.add_child(reference)
 	app.view._settler_rig(reference,Definitions.SETTLER_COLORS[0])
-	reference.position=b.world_position()+Vector3(.73,0,-2.28)
+	reference.position=b.world_position()+Vector3(-1.12,0,-2.20)
 	reference.position.y=app.view.building_nodes[b.id].position.y
 	reference.rotation.y=PI
 	var shoulder:Node3D=reference.get_node("Waist/LeftArm")
@@ -59,7 +61,7 @@ func run() -> void:
 	var head:MeshInstance3D=reference.get_node("Waist/Head")
 	var head_top:float=head.global_position.y-reference.position.y+head.mesh.size.y*.5
 	var shoulder_height:float=shoulder.global_position.y-reference.position.y
-	var grip:=Vector3(.73,preload("res://scripts/pump_factory.gd").GRIP_HEIGHT,-1.80)+b.world_position()
+	var grip:=Vector3(-1.12,preload("res://scripts/pump_factory.gd").GRIP_HEIGHT,-1.72)+b.world_position()
 	grip.y+=reference.position.y
 	expect(is_equal_approx(head_top,1.82) and is_equal_approx(shoulder_height,1.30),"Scale reference uses actual 1.82m head / 1.30m shoulder rig")
 	expect(grip.y-reference.position.y>.85 and grip.y-reference.position.y<shoulder_height,"Grip is between waist and shoulders from ground")
@@ -67,7 +69,7 @@ func run() -> void:
 	expect(preload("res://scripts/pump_factory.gd").GRIP_DIAMETER<hand.mesh.size.x*.5,"Grip diameter fits the stylised hand")
 	var pose:=SettlerData.new(); pose.working=true
 	app.view._animate_settler(reference,pose)
-	app.distance=8; app.yaw=2.35; app.tilt=.30; app._update_camera(); await capture("pump-settler-scale")
+	app.camera_target=b.world_position()+Vector3(-.6,1.2,0); app.distance=8; app.yaw=2.35; app.tilt=.30; app._update_camera(); await capture("pump-settler-scale")
 	reference.queue_free(); await process_frame
 	app.camera_target=b.world_position(); app.distance=60; app.yaw=.6; app._update_camera(); await capture("pump-medium")
 	app.distance=120; app._update_camera(); await capture("pump-far")

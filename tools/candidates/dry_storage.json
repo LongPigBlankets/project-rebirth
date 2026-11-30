@@ -1,0 +1,270 @@
+{
+  "family": "dry_storage",
+  "builder": "dry_storage_family_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/storage",
+  "source_dir": "art_source/storage",
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "storage_g2",
+      "name": "Dry Storage G2 · Hoist granary",
+      "kind": "building",
+      "grade": 2,
+      "tech_level": 2,
+      "industry": "civic",
+      "height_max": 6.65,
+      "footprint": [
+        3,
+        3
+      ],
+      "ports": [],
+      "ladder": "dry_storage",
+      "enclosable": false,
+      "motion": "articulated",
+      "moving_groups": [
+        "SackHoist",
+        "GroundDoor",
+        "UpperDoor"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "y"
+      },
+      "accent_objects": [
+        "Accent_Oiler"
+      ],
+      "components": [
+        "concrete",
+        "brick",
+        "iron",
+        "sawn_lumber",
+        "frame",
+        "moving_parts",
+        "fastener"
+      ],
+      "budget": {
+        "near": 46000,
+        "medium": 21500,
+        "far": 7800,
+        "surfaces": 22
+      },
+      "budget_rationale": "Slate, cast block and brick courses simplify by distance. Riveted flanged sections keep the iron frame legible from the game camera.",
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "slot_form": "",
+      "tall_elements": [
+        {
+          "name": "Gabled hoist",
+          "x": 0,
+          "z": 1.9,
+          "height": 6.55,
+          "radius": 0.65
+        }
+      ]
+    },
+    {
+      "id": "storage_g3",
+      "name": "Dry Storage G3 · Industrial dry storage",
+      "kind": "building",
+      "grade": 3,
+      "tech_level": 4,
+      "industry": "civic",
+      "height_max": 10.45,
+      "footprint": [
+        4,
+        5
+      ],
+      "ports": [
+        {
+          "id": "goods_in",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "parts",
+            "steel_parts",
+            "basic_tools",
+            "fertiliser",
+            "preserved_vegetables"
+          ]
+        },
+        {
+          "id": "goods_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "parts",
+            "steel_parts",
+            "basic_tools",
+            "fertiliser",
+            "preserved_vegetables"
+          ]
+        }
+      ],
+      "ladder": "dry_storage",
+      "slot_form": "",
+      "enclosable": false,
+      "motion": "articulated",
+      "moving_groups": [
+        "Shutter",
+        "DockLeveller",
+        "InfeedRollers",
+        "OutfeedRollers",
+        "RoofExtract"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_Portal"
+        ],
+        "growth_axis": "z"
+      },
+      "accent_objects": [
+        "Accent_Dock",
+        "Accent_Mast",
+        "Accent_Rack",
+        "Accent_Transfer"
+      ],
+      "components": [
+        "frame",
+        "sheet",
+        "concrete",
+        "rebar",
+        "moving_parts",
+        "motor",
+        "lighting"
+      ],
+      "budget": {
+        "near": 71000,
+        "medium": 35000,
+        "far": 14000,
+        "surfaces": 35
+      },
+      "budget_rationale": "Folded sheet profiles, pallet cargo, dock and transfer equipment simplify by distance.",
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "tall_elements": [
+        {
+          "name": "Service beacon",
+          "x": 0.98,
+          "z": -3.85,
+          "height": 10.45,
+          "radius": 0.27
+        }
+      ]
+    },
+    {
+      "id": "storage_g4",
+      "name": "Dry Storage G4 · Automated high-bay warehouse",
+      "kind": "building",
+      "grade": 4,
+      "tech_level": 5,
+      "industry": "civic",
+      "height_max": 13.2,
+      "footprint": [
+        6,
+        8
+      ],
+      "ports": [
+        {
+          "id": "goods_in",
+          "offset": [
+            0,
+            5
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "parts",
+            "steel_parts",
+            "basic_tools",
+            "fertiliser",
+            "preserved_vegetables"
+          ]
+        },
+        {
+          "id": "goods_out",
+          "offset": [
+            5,
+            5
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "parts",
+            "steel_parts",
+            "basic_tools",
+            "fertiliser",
+            "preserved_vegetables"
+          ]
+        }
+      ],
+      "ladder": "dry_storage",
+      "slot_form": "",
+      "enclosable": false,
+      "motion": "articulated",
+      "moving_groups": [
+        "StackerTravel",
+        "LiftCarriage",
+        "TelescopicFork",
+        "DockShutter"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_Rack"
+        ],
+        "growth_axis": "y"
+      },
+      "accent_objects": [
+        "Accent_Scan",
+        "Accent_Gate",
+        "Accent_Dock",
+        "Accent_Control",
+        "Accent_Carriage"
+      ],
+      "components": [
+        "frame",
+        "sheet",
+        "concrete",
+        "rebar",
+        "moving_parts",
+        "motor",
+        "lighting",
+        "wire"
+      ],
+      "budget": {
+        "near": 95000,
+        "medium": 45500,
+        "far": 19500,
+        "surfaces": 46
+      },
+      "budget_rationale": "Racks, loaded pallets, stacker assemblies, interlocked transfer portals and insulated cladding simplify by distance.",
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "tall_elements": [
+        {
+          "name": "High-bay parapet",
+          "x": 0,
+          "z": -2.8,
+          "height": 13,
+          "radius": 1
+        }
+      ]
+    }
+  ]
+}

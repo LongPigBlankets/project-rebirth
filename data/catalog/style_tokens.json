@@ -818,6 +818,112 @@
     }
   },
   "local_materials": {
+    "Local_PalePumpTimber": {
+      "name": "PalePumpTimber",
+      "families": [
+        "water_pump"
+      ],
+      "coverage": "base.timber",
+      "tech_levels": [
+        1,
+        1
+      ],
+      "albedo": [
+        0.238,
+        0.14,
+        0.0672
+      ],
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false,
+      "note": "Light weathered timber; shared timber grain with linear colour multiplied by1.4, baked into local packed map. Owner-authorized legibility revision."
+    },
+    "Local_OiledPumpIron": {
+      "name": "OiledPumpIron",
+      "families": [
+        "water_pump"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        3,
+        3
+      ],
+      "albedo": [
+        0.01225,
+        0.0147,
+        0.01575
+      ],
+      "roughness": 0.72,
+      "metallic": 0.7,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "note": "Dark oiled wrought iron; shared forged-iron microtexture with linear colour multiplied by0.35, normal and roughness retained. Blue water marks remain separate."
+    },
+    "Local_PipeClay": {
+      "name": "PipeClay",
+      "families": [
+        "water_pump"
+      ],
+      "coverage": "base.clay",
+      "tech_levels": [
+        1,
+        1
+      ],
+      "albedo": [
+        0.12743768043564743,
+        0.06662593864377289,
+        0.030713443732993635
+      ],
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false,
+      "note": "Matches G1 pipeworks ClayBrown texture and brown clay palette."
+    },
+    "Local_PipeWaterCloth": {
+      "name": "PipeWaterCloth",
+      "families": [
+        "water_pump"
+      ],
+      "coverage": "base.water_identifier",
+      "tech_levels": [
+        1,
+        1
+      ],
+      "albedo": [
+        0.09758734714186246,
+        0.4851499400560704,
+        0.7156935005064807
+      ],
+      "roughness": 0.98,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false,
+      "note": "Matches G1 pipeworks ClothWater wraps; contents identification, not industry paint."
+    },
+    "Local_PipeWaterMark": {
+      "name": "PipeWaterMark",
+      "families": [
+        "water_pump"
+      ],
+      "coverage": "base.water_identifier",
+      "tech_levels": [
+        3,
+        3
+      ],
+      "albedo": [
+        0.09758734714186246,
+        0.4851499400560704,
+        0.7156935005064807
+      ],
+      "roughness": 0.48,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false,
+      "note": "Exact pipe_visuals water identification blue on the G2 wrought-iron pressure riser."
+    },
     "Local_WorkingSteel": {
       "name": "WorkingSteel",
       "families": [
@@ -836,7 +942,17 @@
         "casting",
         "casting_precision",
         "workshops",
-        "process_column"
+        "process_column",
+        "gas_storage",
+        "ventilation",
+        "exhaust",
+        "furnace",
+        "boilers",
+        "gas_turbine",
+        "heat_battery",
+        "press",
+        "joining",
+        "additive_works"
       ],
       "coverage": "base.iron",
       "tech_levels": [
@@ -880,7 +996,16 @@
         "condensers",
         "coolant_tanks",
         "carbon_sources",
-        "process_column"
+        "process_column",
+        "ventilation",
+        "furnace",
+        "boilers",
+        "water_pump",
+        "gas_turbine",
+        "heat_battery",
+        "gas_reactor",
+        "liquid_reactor",
+        "press"
       ],
       "coverage": "accent.cabinet_grey",
       "tech_levels": [
@@ -911,7 +1036,14 @@
         "process_chambers",
         "burners",
         "condensers",
-        "coolant_tanks"
+        "coolant_tanks",
+        "ventilation",
+        "furnace",
+        "boilers",
+        "gas_turbine",
+        "heat_battery",
+        "electrolyser",
+        "gas_reactor"
       ],
       "coverage": "base.lagging",
       "tech_levels": [
@@ -933,9 +1065,35 @@
       "label": "Fine off-white insulation jacket",
       "role": "Fine uniform lagging cover; no stone aggregate or concrete mottling"
     },
+    "Local_AdditiveCastGrey": {
+      "name": "AdditiveCastGrey",
+      "families": [
+        "additive_works"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        3,
+        3
+      ],
+      "albedo": [
+        0.13,
+        0.13,
+        0.125
+      ],
+      "roughness": 0.74,
+      "metallic": 0.67,
+      "normal_scale": 0.43,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "texture_set": "assets/materials/industrial/AdditiveCastGrey",
+      "label": "Rough grey cast steel",
+      "role": "Press castings and furnace framing with a fine sand-cast skin"
+    },
     "Local_ForgedIron": {
       "name": "ForgedIron",
       "families": [
+        "dry_storage",
         "pipes",
         "machine_tool",
         "shops",
@@ -958,7 +1116,20 @@
         "carbon_sources",
         "casting",
         "workshops",
-        "process_column"
+        "process_column",
+        "ventilation",
+        "exhaust",
+        "furnace",
+        "water_pump",
+        "gas_turbine",
+        "heat_battery",
+        "electrolyser",
+        "gas_reactor",
+        "liquid_reactor",
+        "press",
+        "joining",
+        "surface_treatment",
+        "liquid_storage"
       ],
       "coverage": "base.iron",
       "tech_levels": [
@@ -983,6 +1154,7 @@
     "Local_FineConcrete": {
       "name": "FineConcrete",
       "families": [
+        "dry_storage",
         "pipes",
         "machine_tool",
         "shops",
@@ -1006,7 +1178,19 @@
         "casting_precision",
         "cooling",
         "workshops",
-        "process_column"
+        "process_column",
+        "ventilation",
+        "exhaust",
+        "furnace",
+        "boilers",
+        "water_pump",
+        "gas_turbine",
+        "heat_battery",
+        "electrolyser",
+        "gas_reactor",
+        "press",
+        "surface_treatment",
+        "liquid_storage"
       ],
       "coverage": "base.masonry",
       "tech_levels": [
@@ -1031,6 +1215,7 @@
     "Local_SatinSteel": {
       "name": "SatinSteel",
       "families": [
+        "dry_storage",
         "pipes",
         "machine_tool",
         "shops",
@@ -1053,7 +1238,19 @@
         "carbon_sources",
         "casting_precision",
         "workshops",
-        "process_column"
+        "process_column",
+        "ventilation",
+        "exhaust",
+        "furnace",
+        "boilers",
+        "water_pump",
+        "gas_turbine",
+        "heat_battery",
+        "gas_reactor",
+        "press",
+        "surface_treatment",
+        "liquid_storage",
+        "additive_works"
       ],
       "coverage": "base.stainless",
       "tech_levels": [
@@ -1098,7 +1295,13 @@
         "carbon_sources",
         "casting_precision",
         "cooling",
-        "workshops"
+        "workshops",
+        "ventilation",
+        "exhaust",
+        "furnace",
+        "boilers",
+        "press",
+        "additive_works"
       ],
       "coverage": "base.stainless",
       "tech_levels": [
@@ -1143,7 +1346,9 @@
         "carbon_sources",
         "casting_precision",
         "cooling",
-        "workshops"
+        "workshops",
+        "exhaust",
+        "furnace"
       ],
       "coverage": "base.stainless",
       "tech_levels": [
@@ -1168,6 +1373,7 @@
     "Local_SheetGrey": {
       "name": "SheetGrey",
       "families": [
+        "dry_storage",
         "machine_tool",
         "shops",
         "process_chambers",
@@ -1189,7 +1395,11 @@
         "casting_precision",
         "cooling",
         "workshops",
-        "process_column"
+        "process_column",
+        "ventilation",
+        "furnace",
+        "water_pump",
+        "press"
       ],
       "coverage": "base.stainless",
       "tech_levels": [
@@ -1235,7 +1445,10 @@
         "casting_precision",
         "cooling",
         "workshops",
-        "process_column"
+        "process_column",
+        "ventilation",
+        "furnace",
+        "boilers"
       ],
       "coverage": "paint",
       "tech_levels": [
@@ -1371,7 +1584,8 @@
       "families": [
         "generators",
         "machine_tool",
-        "particulate_filter"
+        "particulate_filter",
+        "gas_turbine"
       ],
       "coverage": "base.painted_steel",
       "tech_levels": [
@@ -1415,7 +1629,9 @@
       "families": [
         "hydro",
         "gas_storage",
-        "machine_tool"
+        "machine_tool",
+        "water_pump",
+        "joining"
       ],
       "coverage": "base.water",
       "tech_levels": [
@@ -1529,7 +1745,8 @@
       "name": "ArcGlow",
       "families": [
         "lances",
-        "particulate_filter"
+        "particulate_filter",
+        "additive_works"
       ],
       "coverage": "emissive",
       "tech_levels": [
@@ -1599,7 +1816,8 @@
     "Local_DurableAlloy_Hot": {
       "name": "DurableAlloy_Hot",
       "families": [
-        "turbines"
+        "turbines",
+        "gas_turbine"
       ],
       "coverage": "base.stainless",
       "tech_levels": [
@@ -1788,7 +2006,8 @@
     "Local_ReclaimedSheet": {
       "name": "ReclaimedSheet",
       "families": [
-        "workshops"
+        "workshops",
+        "particulate_filter"
       ],
       "coverage": "base.iron",
       "tech_levels": [
@@ -1865,7 +2084,8 @@
     "Local_LabSlate": {
       "name": "LabSlate",
       "families": [
-        "workshops"
+        "workshops",
+        "electrolyser"
       ],
       "coverage": "base.masonry",
       "tech_levels": [
@@ -1888,7 +2108,8 @@
     "Local_LabLead": {
       "name": "LabLead",
       "families": [
-        "workshops"
+        "workshops",
+        "surface_treatment"
       ],
       "coverage": "base.metal",
       "tech_levels": [
@@ -2005,7 +2226,9 @@
     "Local_ElectricalPorcelain": {
       "name": "ElectricalPorcelain",
       "families": [
-        "workshops"
+        "workshops",
+        "surface_treatment",
+        "liquid_storage"
       ],
       "coverage": "base.ceramic",
       "tech_levels": [
@@ -2024,6 +2247,1795 @@
       "preserve_finish": true,
       "label": "Glazed electrical porcelain",
       "role": "Cream glazed ceramic insulation: bushings, fuse holders, bobbins and porcelain instrument plates. Smooth nonmetallic surface; no concrete grain."
+    },
+    "Local_OiledTransmissionIron": {
+      "name": "OiledTransmissionIron",
+      "families": [
+        "mechanical_transmission"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        3,
+        4
+      ],
+      "albedo": [
+        0.01225,
+        0.0147,
+        0.01575
+      ],
+      "roughness": 0.72,
+      "metallic": 0.7,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "note": "Family-local dark oiled iron. Shared forged-iron colour map multiplied by0.35 in linear space for G2 and straight G3; G3 junctions use0.06. Preserves normal/roughness textures; no shared texture changes. Maintains terrain contrast."
+    },
+    "Local_OiledTransmissionConcrete": {
+      "name": "OiledTransmissionConcrete",
+      "families": [
+        "mechanical_transmission"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        4,
+        4
+      ],
+      "albedo": [
+        0.054,
+        0.0522,
+        0.0477
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "normal_scale": 0.24,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Dark machine-base concrete",
+      "role": "Family-local matte darkened cast machinery pads; same aggregate/normal/roughness with fresh albedo map at0.18 of FineConcrete linear pixels. Used by G3 junctions to preserve terrain contrast while the central casing remains silver."
+    },
+    "Local_SatinTransmissionSteel": {
+      "name": "SatinTransmissionSteel",
+      "families": [
+        "mechanical_transmission"
+      ],
+      "coverage": "base.stainless",
+      "tech_levels": [
+        4,
+        4
+      ],
+      "albedo": [
+        0.17600000000000002,
+        0.18975,
+        0.198
+      ],
+      "roughness": 0.56,
+      "metallic": 0.95,
+      "normal_scale": 0.1,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Satin transmission steel",
+      "role": "Neutral satin-silver junction housings, collars, sleeves and service pipes. Fresh family-only albedo at0.55 of shared SatinSteel linear pixels preserves metallic/normal/roughness and improves terrain contrast."
+    },
+    "Local_GasTurbineLagging": {
+      "name": "GasTurbineLagging",
+      "families": [
+        "gas_turbine"
+      ],
+      "coverage": "base.lagging",
+      "tech_levels": [
+        4,
+        4
+      ],
+      "albedo": [
+        0.93,
+        0.9,
+        0.825
+      ],
+      "roughness": 0.84,
+      "metallic": 0,
+      "normal_scale": 0.06,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "note": "G1 pale insulation jacket; shared InsulationLagging normal/roughness and a family-local packed colour map at1.5x linear albedo. Raises terrain separation without changing geometry or shared finishes."
+    },
+    "Local_GasTurbineIron": {
+      "name": "GasTurbineIron",
+      "families": [
+        "gas_turbine"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        4,
+        4
+      ],
+      "albedo": [
+        0.07,
+        0.084,
+        0.09
+      ],
+      "roughness": 0.72,
+      "metallic": 0.7,
+      "normal_scale": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "note": "G1 dark-grey fabricated steel finish; family-local ForgedIron colour at2x linear albedo, original normal/roughness retained. Slightly lighter structural framework for terrain separation; shared finishes unchanged."
+    },
+    "Local_GasTurbineCasing": {
+      "name": "GasTurbineCasing",
+      "families": [
+        "gas_turbine"
+      ],
+      "coverage": "base.painted_steel",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.72,
+        0.75,
+        0.76
+      ],
+      "roughness": 0.48,
+      "metallic": 0.15,
+      "paintable": false,
+      "metal": false,
+      "note": "TL5 gas-turbine clean light-grey coated enclosure from approved modernised concept; separate family token preserves other machine casings."
+    },
+    "Local_GasTurbineSatin": {
+      "name": "GasTurbineSatin",
+      "families": [
+        "gas_turbine"
+      ],
+      "coverage": "base.stainless",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.64,
+        0.69,
+        0.72
+      ],
+      "roughness": 0.56,
+      "metallic": 0.95,
+      "normal_scale": 0.1,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "TL5 clean silver gas-turbine steel",
+      "role": "Structural hardware; soft broad reflections",
+      "note": "G2 clean satin silver from approved modernised concept; family-local packed colour at2x shared SatinSteel linear albedo, original roughness/normal preserved. Other assets unchanged."
+    },
+    "Local_GeneratorPrecisionCasing": {
+      "name": "GeneratorPrecisionCasing",
+      "families": [
+        "generators"
+      ],
+      "coverage": "base.painted_steel",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.82,
+        0.85,
+        0.88
+      ],
+      "roughness": 0.48,
+      "metallic": 0.15,
+      "paintable": false,
+      "metal": false,
+      "note": "Scoped TL5+ light-grey nonmetallic casing; revised2026-11-14 to improve real terrain contrast. Black access and red power panels remain separate."
+    },
+    "Local_GeneratorCharcoal": {
+      "name": "GeneratorCharcoal",
+      "families": [
+        "generators"
+      ],
+      "coverage": "base.painted_steel",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.035,
+        0.043,
+        0.05
+      ],
+      "roughness": 0.82,
+      "metallic": 0.1,
+      "paintable": false,
+      "metal": false,
+      "note": "Matte charcoal coated access decks, gantry and guards for TL5+ G5/G6; prevents silver-white deck reflections."
+    },
+    "Local_HeatBatteryCladding": {
+      "name": "HeatBatteryCladding",
+      "families": [
+        "heat_battery"
+      ],
+      "coverage": "base.lagging",
+      "tech_levels": [
+        3,
+        5
+      ],
+      "albedo": [
+        0.78,
+        0.8,
+        0.8
+      ],
+      "roughness": 0.48,
+      "metallic": 0.45,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "note": "Owner-approved heat battery exterior; ceramic tiles are authored geometry with recessed seams. No generated textures."
+    },
+    "Local_HeatBatteryCeramic": {
+      "name": "HeatBatteryCeramic",
+      "families": [
+        "heat_battery"
+      ],
+      "coverage": "base.ceramic",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.82,
+        0.8,
+        0.74
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "note": "Owner-approved heat battery exterior; ceramic tiles are authored geometry with recessed seams. No generated textures."
+    },
+    "Local_HeatBatteryAccess": {
+      "name": "HeatBatteryAccess",
+      "families": [
+        "heat_battery"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        3,
+        5
+      ],
+      "albedo": [
+        0.025,
+        0.03,
+        0.032
+      ],
+      "roughness": 0.78,
+      "metallic": 0.25,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "note": "Owner-approved black heat-battery access steel; structural black finish is not counted as an electrical-cable accent."
+    },
+    "Local_HeatBatteryPaleCladding": {
+      "name": "HeatBatteryPaleCladding",
+      "families": [
+        "heat_battery"
+      ],
+      "coverage": "base.lagging",
+      "tech_levels": [
+        3,
+        4
+      ],
+      "albedo": [
+        0.92,
+        0.94,
+        0.94
+      ],
+      "roughness": 0.7,
+      "metallic": 0.05,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "note": "G1/G3 bright matte insulation jacket, selected after real Godot terrain contrast measured .07/.09 versus .10 target. Geometry and black access finish unchanged."
+    },
+    "Local_HeatBatteryCharcoalDeck": {
+      "name": "HeatBatteryCharcoalDeck",
+      "families": [
+        "heat_battery"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        3,
+        3
+      ],
+      "albedo": [
+        0.1,
+        0.11,
+        0.115
+      ],
+      "roughness": 0.8,
+      "metallic": 0.15,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "note": "G1 charcoal walking grating raises terrain contrast where its extensive service decks dominate. Black ladders, rails, supports and edge channels keep HeatBatteryAccess."
+    },
+    "Local_ElectrolyserTimber": {
+      "name": "ElectrolyserTimber",
+      "families": [
+        "electrolyser"
+      ],
+      "coverage": "base.timber",
+      "tech_levels": [
+        2,
+        5
+      ],
+      "albedo": [
+        0.115,
+        0.06,
+        0.026
+      ],
+      "roughness": 0.84,
+      "metallic": 0,
+      "normal_scale": 0.35,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "texture_set": "assets/materials/electrolyser/ElectrolyserTimber",
+      "role": "Owner mockup fidelity: textured early industrial timber"
+    },
+    "Local_ElectrolyserSlate": {
+      "name": "ElectrolyserSlate",
+      "families": [
+        "electrolyser"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        2,
+        5
+      ],
+      "albedo": [
+        0.075,
+        0.086,
+        0.083
+      ],
+      "roughness": 0.86,
+      "metallic": 0,
+      "normal_scale": 0.35,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "texture_set": "assets/materials/electrolyser/ElectrolyserSlate",
+      "role": "Owner mockup fidelity: textured early industrial slate"
+    },
+    "Local_ElectrolyserPaving": {
+      "name": "ElectrolyserPaving",
+      "families": [
+        "electrolyser"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        2,
+        5
+      ],
+      "albedo": [
+        0.235,
+        0.218,
+        0.182
+      ],
+      "roughness": 0.91,
+      "metallic": 0,
+      "normal_scale": 0.35,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "texture_set": "assets/materials/electrolyser/ElectrolyserPaving",
+      "role": "Owner mockup fidelity: textured early industrial paving"
+    },
+    "Local_GasReactorSatin": {
+      "name": "GasReactorSatin",
+      "families": [
+        "gas_reactor"
+      ],
+      "coverage": "base.stainless",
+      "tech_levels": [
+        3,
+        4
+      ],
+      "albedo": [
+        0.848,
+        0.91425,
+        0.954
+      ],
+      "roughness": 0.56,
+      "metallic": 0.95,
+      "normal_scale": 0.1,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Satin structural steel",
+      "role": "Structural hardware; soft broad reflections",
+      "note": "Owner-requested terrain contrast revision 2026-11-15. Family-local packed colour map at 2.65x source linear albedo with explicit sRGB decoding/encoding; original roughness, normals and grain retained. Black access, green chemistry markings and geometry unchanged."
+    },
+    "Local_GasReactorConcrete": {
+      "name": "GasReactorConcrete",
+      "families": [
+        "gas_reactor"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        3,
+        4
+      ],
+      "albedo": [
+        0.78,
+        0.754,
+        0.689
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "normal_scale": 0.24,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Fine aggregate concrete",
+      "role": "Matte cast pad, subtle aggregate; no baked joints or lighting",
+      "note": "Owner-requested terrain contrast revision 2026-11-15. Family-local packed colour map at 2.6x source linear albedo with explicit sRGB decoding/encoding; original roughness, normals and grain retained. Black access, green chemistry markings and geometry unchanged."
+    },
+    "Local_GasReactorLagging": {
+      "name": "GasReactorLagging",
+      "families": [
+        "gas_reactor"
+      ],
+      "coverage": "base.lagging",
+      "tech_levels": [
+        3,
+        4
+      ],
+      "albedo": [
+        0.868,
+        0.84,
+        0.77
+      ],
+      "roughness": 0.84,
+      "metallic": 0,
+      "normal_scale": 0.06,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Fine off-white insulation jacket",
+      "role": "Fine uniform lagging cover; no stone aggregate or concrete mottling",
+      "note": "Owner-requested terrain contrast revision 2026-11-15. Family-local packed colour map at 1.4x source linear albedo with explicit sRGB decoding/encoding; original roughness, normals and grain retained. Black access, green chemistry markings and geometry unchanged."
+    },
+    "Local_GasReactorPlate": {
+      "coverage": "base.iron",
+      "tech_levels": [
+        3,
+        4
+      ],
+      "albedo": [
+        0.4025,
+        0.49,
+        0.5075
+      ],
+      "roughness": 0.78,
+      "metallic": 0.55,
+      "normal_scale": 0.18,
+      "paintable": false,
+      "metal": true,
+      "name": "GasReactorPlate",
+      "families": [
+        "gas_reactor"
+      ],
+      "preserve_finish": true,
+      "note": "Owner-requested terrain contrast revision 2026-11-15. Family-local packed colour map at 3.5x source linear albedo with explicit sRGB decoding/encoding; original roughness, normals and grain retained. Black access, green chemistry markings and geometry unchanged."
+    },
+    "Local_LiquidReactorSatin": {
+      "name": "LiquidReactorSatin",
+      "families": [
+        "liquid_reactor"
+      ],
+      "coverage": "base.stainless",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.848,
+        0.91425,
+        0.954
+      ],
+      "roughness": 0.56,
+      "metallic": 0.95,
+      "normal_scale": 0.1,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Satin structural steel",
+      "role": "Structural hardware; soft broad reflections",
+      "note": "Scoped TL5+ reactor finish, reusing approved process-family contrast values and portable texture maps."
+    },
+    "Local_LiquidReactorConcrete": {
+      "name": "LiquidReactorConcrete",
+      "families": [
+        "liquid_reactor"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.78,
+        0.754,
+        0.689
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "normal_scale": 0.24,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Fine aggregate concrete",
+      "role": "Matte cast pad, subtle aggregate; no baked joints or lighting",
+      "note": "Scoped TL5+ reactor finish, reusing approved process-family contrast values and portable texture maps."
+    },
+    "Local_LiquidReactorLagging": {
+      "name": "LiquidReactorLagging",
+      "families": [
+        "liquid_reactor"
+      ],
+      "coverage": "base.lagging",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.868,
+        0.84,
+        0.77
+      ],
+      "roughness": 0.84,
+      "metallic": 0,
+      "normal_scale": 0.06,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Fine off-white insulation jacket",
+      "role": "Fine uniform lagging cover; no stone aggregate or concrete mottling",
+      "note": "Scoped TL5+ reactor finish, reusing approved process-family contrast values and portable texture maps."
+    },
+    "Local_LiquidReactorCasing": {
+      "name": "LiquidReactorCasing",
+      "families": [
+        "liquid_reactor"
+      ],
+      "coverage": "accent.cabinet_grey",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.58,
+        0.61,
+        0.62
+      ],
+      "roughness": 0.76,
+      "metallic": 0,
+      "normal_scale": 0.16,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Rough grey cabinet coating",
+      "role": "Opaque grey coating, not bare conductive metal",
+      "note": "Owner-approved TL5+ precision light-grey opaque enclosure finish."
+    },
+    "Local_LiquidReactorDeck": {
+      "name": "LiquidReactorDeck",
+      "families": [
+        "liquid_reactor"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.1225,
+        0.147,
+        0.1575
+      ],
+      "roughness": 0.72,
+      "metallic": 0.7,
+      "normal_scale": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Dark gunmetal anti-slip deck",
+      "role": "Replaceable embossed steel floor plates",
+      "note": "Owner-requested dark metal floor, 2026-11-16; scoped gunmetal texture at3.5x forged iron linear albedo. Raised tread is modelled geometry."
+    },
+    "Local_PressIron": {
+      "name": "PressIron",
+      "families": [
+        "press"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        2,
+        5
+      ],
+      "albedo": [
+        0.17500000000000002,
+        0.21000000000000002,
+        0.22499999999999998
+      ],
+      "roughness": 0.72,
+      "metallic": 0.7,
+      "normal_scale": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Dark forged / cast iron",
+      "role": "Early structural iron; fine pits and restrained variation",
+      "note": "Scoped press finish, portable colour map with original roughness and normal maps."
+    },
+    "Local_PressSteel": {
+      "name": "PressSteel",
+      "families": [
+        "press"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        2,
+        5
+      ],
+      "albedo": [
+        0.693,
+        0.7424999999999999,
+        0.7755
+      ],
+      "roughness": 0.29,
+      "metallic": 0.9,
+      "normal_scale": 0.06,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Machined working steel",
+      "role": "Exposed rods and shafts; restrained polish including early machinery",
+      "note": "Scoped press finish, portable colour map with original roughness and normal maps."
+    },
+    "Local_PressConcrete": {
+      "name": "PressConcrete",
+      "families": [
+        "press"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        2,
+        5
+      ],
+      "albedo": [
+        0.405,
+        0.3915,
+        0.35775000000000007
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "normal_scale": 0.24,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Fine aggregate concrete",
+      "role": "Matte cast pad, subtle aggregate; no baked joints or lighting",
+      "note": "Scoped press finish, portable colour map with original roughness and normal maps."
+    },
+    "Local_PressDeck": {
+      "name": "PressDeck",
+      "families": [
+        "press"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        2,
+        5
+      ],
+      "albedo": [
+        0.12250000000000001,
+        0.14700000000000002,
+        0.1575
+      ],
+      "roughness": 0.72,
+      "metallic": 0.7,
+      "normal_scale": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Dark forged / cast iron",
+      "role": "Early structural iron; fine pits and restrained variation",
+      "note": "Scoped press finish, portable colour map with original roughness and normal maps."
+    },
+    "Local_WarehouseRoof": {
+      "name": "WarehouseRoof",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        4,
+        4
+      ],
+      "albedo": [
+        0.19,
+        0.22,
+        0.25
+      ],
+      "roughness": 0.73,
+      "metallic": 0.43,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "role": "Weathered graphite-grey folded roofsheet"
+    },
+    "Local_WarehouseDrum": {
+      "name": "WarehouseDrum",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.09,
+        0.18,
+        0.26
+      ],
+      "roughness": 0.56,
+      "metallic": 0.42,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "role": "Blue enamel on reusable steel drums"
+    },
+    "Local_HighbayInspectionGlass": {
+      "name": "HighbayInspectionGlass",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "accent.glass",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.62,
+        0.74,
+        0.76
+      ],
+      "roughness": 0.07,
+      "metallic": 0,
+      "alpha": 0.095,
+      "transparent": true,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Low-reflection viewing wall exposing the automated retrieval aisle"
+    },
+    "Local_HighbaySolar": {
+      "name": "HighbaySolar",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.glass",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.027,
+        0.027,
+        0.027
+      ],
+      "roughness": 0.38,
+      "metallic": 0.18,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Neutral charcoal photovoltaic laminate"
+    },
+    "Local_CleanroomMembrane": {
+      "name": "CleanroomMembrane",
+      "families": [
+        "cleanroom"
+      ],
+      "coverage": "base.roof",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.064,
+        0.057,
+        0.054
+      ],
+      "roughness": 0.92,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Mineral-finished dark bituminous roof membrane"
+    },
+    "Local_CleanroomGraphite": {
+      "name": "CleanroomGraphite",
+      "families": [
+        "cleanroom"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.085,
+        0.091,
+        0.084
+      ],
+      "roughness": 0.65,
+      "metallic": 0.38,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "role": "Graphite instrument bezels, gaskets and fasteners"
+    },
+    "Local_CleanroomPlantCase": {
+      "name": "CleanroomPlantCase",
+      "families": [
+        "cleanroom"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.23,
+        0.295,
+        0.32
+      ],
+      "roughness": 0.62,
+      "metallic": 0.4,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "role": "Blue-grey powder-coated rooftop air handler cabinets"
+    },
+    "Local_CleanroomPanel": {
+      "name": "CleanroomPanel",
+      "families": [
+        "cleanroom"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.5,
+        0.465,
+        0.401
+      ],
+      "roughness": 0.62,
+      "metallic": 0.19,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "role": "Light warm grey sealed sandwich wall panels"
+    },
+    "Local_CleanroomVisionGlass": {
+      "name": "CleanroomVisionGlass",
+      "families": [
+        "cleanroom"
+      ],
+      "coverage": "accent.glass",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.26,
+        0.39,
+        0.4
+      ],
+      "roughness": 0.14,
+      "metallic": 0.05,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Low-reflection grey-green sealed observation glass",
+      "alpha": 0.31,
+      "transparent": true
+    },
+    "Local_CleanroomEnamel": {
+      "name": "CleanroomEnamel",
+      "families": [
+        "cleanroom"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.6,
+        0.52,
+        0.36
+      ],
+      "roughness": 0.62,
+      "metallic": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "role": "Warm enamel skin on early bolted cleanroom sandwich panels"
+    },
+    "Local_HighbayIvory": {
+      "name": "HighbayIvory",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.63,
+        0.59,
+        0.52
+      ],
+      "roughness": 0.62,
+      "metallic": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "role": "Warm powder-coated insulated sandwich panel skins"
+    },
+    "Local_HighbayMembrane": {
+      "name": "HighbayMembrane",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.roof",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.14,
+        0.155,
+        0.16
+      ],
+      "roughness": 0.84,
+      "metallic": 0.09,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Graphite flat roof with dressed seams"
+    },
+    "Local_HighbayGasket": {
+      "name": "HighbayGasket",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.035,
+        0.04,
+        0.041
+      ],
+      "roughness": 0.88,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Dock seals, glazing gaskets and impact rubber"
+    },
+    "Local_WarehouseSiding": {
+      "name": "WarehouseSiding",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.126,
+        0.14,
+        0.15
+      ],
+      "roughness": 0.7,
+      "metallic": 0.46,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "role": "Graphite factory-coated folded wall sheet"
+    },
+    "Local_WarehouseRack": {
+      "name": "WarehouseRack",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.51,
+        0.145,
+        0.044
+      ],
+      "roughness": 0.59,
+      "metallic": 0.32,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "role": "Orange baked enamel on pallet rack beams"
+    },
+    "Local_WarehouseKraft": {
+      "name": "WarehouseKraft",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.timber",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.42,
+        0.273,
+        0.138
+      ],
+      "roughness": 0.95,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Wrapped and strapped paperboard cargo"
+    },
+    "Local_WarehouseRooflight": {
+      "name": "WarehouseRooflight",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.glass",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.55,
+        0.56,
+        0.48
+      ],
+      "roughness": 0.53,
+      "metallic": 0.08,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Weathered reinforced translucent roof strip"
+    },
+    "Local_GranaryOak": {
+      "name": "GranaryOak",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.timber",
+      "tech_levels": [
+        1,
+        2
+      ],
+      "albedo": [
+        0.163,
+        0.086,
+        0.043
+      ],
+      "roughness": 0.95,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Weathered split oak on the loft, winch and truss"
+    },
+    "Local_GranaryFiredBrick": {
+      "name": "GranaryFiredBrick",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        1,
+        2
+      ],
+      "albedo": [
+        0.214,
+        0.092,
+        0.053
+      ],
+      "roughness": 0.95,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Darker kiln-fired ends in the common brick bond"
+    },
+    "Local_GranarySlate": {
+      "name": "GranarySlate",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.roof",
+      "tech_levels": [
+        1,
+        2
+      ],
+      "albedo": [
+        0.082,
+        0.096,
+        0.11
+      ],
+      "roughness": 0.95,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Split blue-grey roofing slate"
+    },
+    "Local_GranaryWeatheredSlate": {
+      "name": "GranaryWeatheredSlate",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.roof",
+      "tech_levels": [
+        1,
+        2
+      ],
+      "albedo": [
+        0.11,
+        0.13,
+        0.143
+      ],
+      "roughness": 0.95,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Lighter weathered faces interleaved in the slate courses"
+    },
+    "Local_GranaryBlock": {
+      "name": "GranaryBlock",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        1,
+        2
+      ],
+      "albedo": [
+        0.52,
+        0.51,
+        0.47
+      ],
+      "roughness": 0.96,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Pale sand-and-gravel cast blocks with a coarse aggregate face"
+    },
+    "Local_GranaryLime": {
+      "name": "GranaryLime",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        1,
+        2
+      ],
+      "albedo": [
+        0.52,
+        0.438,
+        0.317
+      ],
+      "roughness": 0.95,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Lime and sand infill between timbers and mortar at the footing"
+    },
+    "Local_GranaryClay": {
+      "name": "GranaryClay",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        1,
+        2
+      ],
+      "albedo": [
+        0.27,
+        0.11,
+        0.06
+      ],
+      "roughness": 0.95,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Hand-fired common red brick"
+    },
+    "Local_GranaryHemp": {
+      "name": "GranaryHemp",
+      "families": [
+        "dry_storage"
+      ],
+      "coverage": "base.fabric",
+      "tech_levels": [
+        1,
+        2
+      ],
+      "albedo": [
+        0.38,
+        0.269,
+        0.149
+      ],
+      "roughness": 0.95,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Woven sackcloth and hemp hoisting line"
+    },
+    "Local_PressCanvas": {
+      "name": "PressCanvas",
+      "families": [
+        "press"
+      ],
+      "coverage": "base.fabric",
+      "tech_levels": [
+        2,
+        2
+      ],
+      "albedo": [
+        0.327778,
+        0.223228,
+        0.116971
+      ],
+      "roughness": 0.92,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Existing G1 flat-conveyor tan woven canvas, cold stock and cooled product only"
+    },
+    "Local_PressG2Iron": {
+      "name": "PressG2Iron",
+      "families": [
+        "press"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        3,
+        3
+      ],
+      "albedo": [
+        0.07700000000000001,
+        0.09240000000000001,
+        0.099
+      ],
+      "roughness": 0.72,
+      "metallic": 0.7,
+      "normal_scale": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Dark forged / cast iron",
+      "role": "Early structural iron; fine pits and restrained variation",
+      "note": "Grade-scoped finish preserves its colour maps when power_factory caches materials across the Press family."
+    },
+    "Local_PressG2Cabinet": {
+      "name": "PressG2Cabinet",
+      "families": [
+        "press"
+      ],
+      "coverage": "accent.cabinet_grey",
+      "tech_levels": [
+        3,
+        3
+      ],
+      "albedo": [
+        0.63,
+        0.672,
+        0.672
+      ],
+      "roughness": 0.76,
+      "metallic": 0,
+      "normal_scale": 0.16,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Rough grey cabinet coating",
+      "role": "Opaque grey coating, not bare conductive metal",
+      "note": "Grade-scoped finish preserves its colour maps when power_factory caches materials across the Press family."
+    },
+    "Local_JoiningConcrete": {
+      "name": "JoiningConcrete",
+      "families": [
+        "joining"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        1,
+        5
+      ],
+      "albedo": [
+        0.3,
+        0.29,
+        0.265
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "normal_scale": 0.24,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Fine aggregate concrete",
+      "role": "Matte cast pad, subtle aggregate; no baked joints or lighting",
+      "note": "Joining-local packed aggregate map, 3.1x source linear lightness for terrain readability."
+    },
+    "Local_JoiningPlate": {
+      "name": "JoiningPlate",
+      "families": [
+        "joining"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        1,
+        5
+      ],
+      "albedo": [
+        0.035,
+        0.042,
+        0.045
+      ],
+      "roughness": 0.72,
+      "metallic": 0.7,
+      "normal_scale": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Dark forged / cast iron",
+      "role": "Rolled wrought-iron workpiece, modestly lighter than raw conveyor bars and cast structure."
+    },
+    "Local_JoiningCastIron": {
+      "name": "JoiningCastIron",
+      "families": [
+        "joining"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        1,
+        5
+      ],
+      "albedo": [
+        0.035,
+        0.042,
+        0.045
+      ],
+      "roughness": 0.72,
+      "metallic": 0.7,
+      "normal_scale": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Dark forged / cast iron",
+      "role": "Matte grey cast/wrought structural metal; raw transfer rollers remain shared black iron."
+    },
+    "Local_JoiningG1Concrete": {
+      "name": "JoiningG1Concrete",
+      "families": [
+        "joining"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        1,
+        5
+      ],
+      "albedo": [
+        0.3,
+        0.29,
+        0.265
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "normal_scale": 0.24,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "label": "Fine aggregate concrete",
+      "role": "Matte cast pad, subtle aggregate; no baked joints or lighting",
+      "note": "G1-only dark stone aggregate finish; independently packed map and material identity.",
+      "reason": "G1-specific dark finish; distinct material identity prevents runtime cache sharing with brighter G2."
+    },
+    "Local_JoiningG1Plate": {
+      "name": "JoiningG1Plate",
+      "families": [
+        "joining"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        1,
+        5
+      ],
+      "albedo": [
+        0.035,
+        0.042,
+        0.045
+      ],
+      "roughness": 0.72,
+      "metallic": 0.7,
+      "normal_scale": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Dark forged / cast iron",
+      "role": "Rolled wrought-iron workpiece, modestly lighter than raw conveyor bars and cast structure.",
+      "reason": "G1-specific dark finish; distinct material identity prevents runtime cache sharing with brighter G2."
+    },
+    "Local_JoiningG1CastIron": {
+      "name": "JoiningG1CastIron",
+      "families": [
+        "joining"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        1,
+        5
+      ],
+      "albedo": [
+        0.035,
+        0.042,
+        0.045
+      ],
+      "roughness": 0.72,
+      "metallic": 0.7,
+      "normal_scale": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "label": "Dark forged / cast iron",
+      "role": "Matte grey cast/wrought structural metal; raw transfer rollers remain shared black iron.",
+      "reason": "G1-specific dark finish; distinct material identity prevents runtime cache sharing with brighter G2."
+    },
+    "Local_PickleBath": {
+      "name": "PickleBath",
+      "families": [
+        "surface_treatment"
+      ],
+      "coverage": "base.water",
+      "tech_levels": [
+        1,
+        5
+      ],
+      "albedo": [
+        0.056,
+        0.091,
+        0.065
+      ],
+      "roughness": 0.22,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false
+    },
+    "Local_RinseBath": {
+      "name": "RinseBath",
+      "families": [
+        "surface_treatment"
+      ],
+      "coverage": "base.water",
+      "tech_levels": [
+        1,
+        5
+      ],
+      "albedo": [
+        0.078,
+        0.15,
+        0.17
+      ],
+      "roughness": 0.18,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false
+    },
+    "Local_LimeBath": {
+      "name": "LimeBath",
+      "families": [
+        "surface_treatment"
+      ],
+      "coverage": "base.water",
+      "tech_levels": [
+        1,
+        5
+      ],
+      "albedo": [
+        0.65,
+        0.62,
+        0.48
+      ],
+      "roughness": 0.38,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false
+    },
+    "Local_AcidPaver": {
+      "name": "AcidPaver",
+      "families": [
+        "surface_treatment"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        2,
+        5
+      ],
+      "albedo": [
+        0.71,
+        0.56,
+        0.4
+      ],
+      "roughness": 0.85,
+      "metallic": 0,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Buff vitrified clay paving around the pickling line."
+    },
+    "Local_PicklingOak": {
+      "name": "PicklingOak",
+      "families": [
+        "surface_treatment"
+      ],
+      "coverage": "base.timber",
+      "tech_levels": [
+        2,
+        2
+      ],
+      "albedo": [
+        0.32,
+        0.22,
+        0.14
+      ],
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false,
+      "note": "Weathered oak gantry and stave boards with a packed grain map.",
+      "preserve_finish": true
+    },
+    "Local_AnodisingDye": {
+      "name": "AnodisingDye",
+      "families": [
+        "surface_treatment"
+      ],
+      "coverage": "base.water",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.115,
+        0.012,
+        0.023
+      ],
+      "roughness": 0.18,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false
+    },
+    "Local_CopperBath": {
+      "name": "CopperBath",
+      "families": [
+        "surface_treatment"
+      ],
+      "coverage": "base.water",
+      "tech_levels": [
+        3,
+        5
+      ],
+      "albedo": [
+        0.12,
+        0.3,
+        0.34
+      ],
+      "roughness": 0.18,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false
+    },
+    "Local_NickelBath": {
+      "name": "NickelBath",
+      "families": [
+        "surface_treatment"
+      ],
+      "coverage": "base.water",
+      "tech_levels": [
+        3,
+        5
+      ],
+      "albedo": [
+        0.13,
+        0.23,
+        0.145
+      ],
+      "roughness": 0.18,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false
+    },
+    "Local_ZincBath": {
+      "name": "ZincBath",
+      "families": [
+        "surface_treatment"
+      ],
+      "coverage": "base.water",
+      "tech_levels": [
+        3,
+        5
+      ],
+      "albedo": [
+        0.14,
+        0.16,
+        0.17
+      ],
+      "roughness": 0.18,
+      "metallic": 0.0,
+      "paintable": false,
+      "metal": false
+    },
+    "Local_PlatingConcrete": {
+      "name": "PlatingConcrete",
+      "families": [
+        "surface_treatment",
+        "liquid_storage"
+      ],
+      "coverage": "base.masonry",
+      "tech_levels": [
+        1,
+        5
+      ],
+      "albedo": [
+        0.55,
+        0.52,
+        0.46
+      ],
+      "roughness": 0.9,
+      "metallic": 0,
+      "normal_scale": 0.24,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "texture_set": "assets/materials/industrial/FineConcrete",
+      "label": "Fine aggregate concrete",
+      "role": "Pale aggregate plating-shop slab with a packed local texture."
+    },
+    "Local_RolledIronPlate": {
+      "name": "RolledIronPlate",
+      "families": [
+        "liquid_storage"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        2,
+        2
+      ],
+      "albedo": [
+        0.54,
+        0.52,
+        0.48
+      ],
+      "roughness": 0.76,
+      "metallic": 0.57,
+      "normal_scale": 0.2,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "texture_set": "assets/materials/industrial/ForgedIron",
+      "label": "Weathered rolled iron plate",
+      "role": "Descaled grey iron tank sheets with dark forged seams and fittings"
+    },
+    "Local_WeldScreenGlass": {
+      "name": "WeldScreenGlass",
+      "families": [
+        "additive_works"
+      ],
+      "coverage": "base.glass",
+      "tech_levels": [
+        4,
+        5
+      ],
+      "albedo": [
+        0.095,
+        0.062,
+        0.043
+      ],
+      "roughness": 0.34,
+      "metallic": 0,
+      "alpha": 0.74,
+      "transparent": true,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Smoked folding welding screens surround the open deposition cell"
+    },
+    "Local_FusionViewportGlass": {
+      "name": "FusionViewportGlass",
+      "families": [
+        "additive_works"
+      ],
+      "coverage": "base.glass",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.25,
+        0.091,
+        0.015
+      ],
+      "roughness": 0.34,
+      "metallic": 0,
+      "alpha": 0.19,
+      "transparent": true,
+      "paintable": false,
+      "metal": false,
+      "preserve_finish": true,
+      "role": "Amber viewing pane in the powder-bed machine door"
+    },
+    "Local_CleanroomRoofSheet": {
+      "name": "CleanroomRoofSheet",
+      "families": [
+        "cleanroom"
+      ],
+      "coverage": "base.iron",
+      "tech_levels": [
+        5,
+        5
+      ],
+      "albedo": [
+        0.119,
+        0.127,
+        0.135
+      ],
+      "roughness": 0.56,
+      "metallic": 0.55,
+      "paintable": false,
+      "metal": true,
+      "preserve_finish": true,
+      "role": "Preweathered grey metal roof sheet on the vibration-isolated fab"
     }
   },
   "metal_polish": {
@@ -2304,5 +4316,20 @@
     "cvd_simulations": [
       "deuteranopia"
     ]
+  },
+  "visual_profiles": {
+    "tl5_plus": {
+      "label": "TL5+",
+      "base_tech_level": 5,
+      "scope": [
+        "generator_g5",
+        "generator_g6",
+        "liquid_reactor_g1"
+      ],
+      "era": "2025+ contemporary industry with restrained near-future styling",
+      "art_direction": "docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/tl5-plus.md",
+      "numeric_tier_unchanged": true,
+      "enforcement": "Inherits all TL5 material, coverage, port and legibility rules; this profile is art-direction metadata, not a separate runtime technology level."
+    }
   }
 }

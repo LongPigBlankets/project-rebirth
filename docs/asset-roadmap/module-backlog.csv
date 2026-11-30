@@ -74,8 +74,8 @@ mechanical,Cooling,1,Spray cooling conveyor,cooling,2,metallurgy,installed,3x3,c
 mechanical,Cooling,2,Chemical cooling store,,4,metallurgy,not-started,3x3,as G1,,P3,
 mechanical,Casting Mould,1,Three moulds + press + crane,casting_mould,2,metallurgy,installed,3x3,molten N 0.8; casting S 0.8,14 groups (PressCarriage; PressRam; CraneYaw; CraneTrolley; CraneChain; CraneGrab; Stopper0-2; CastingFill; CastingStream; CastingBath; CastingBar; OutputBar),P1,Reference 12-pose sequence; port to data
 mechanical,Casting Mould,2,Precision casting mould,,4,metallurgy,not-started,3x3,as G1,,P3,
-mechanical,Crusher,1,Crusher,,2,metallurgy,not-started,,,,P3,
-mechanical,Crusher,2,Fine grinder,,3,metallurgy,not-started,,,,P3,
+mechanical,Crusher,1,Jaw crusher,crusher_g1,2,metallurgy,installed,8x5,shaft W and bulk N/S,,P3,Approved Blender model installed as placeable prototype
+mechanical,Crusher,2,Fine grinder,crusher_g2,3,metallurgy,installed,15x10,shaft W and bulk N/S,,P3,Approved Blender model installed as placeable prototype
 mechanical,Water Pump,1,Wooden hand pump,pump,1,civic,installed,2x2,within 3 tiles of water,none,P2,Add Lever group + hand-worked phases
 mechanical,Water Pump,2,Groundwater pump,,3,civic,not-started,2x2,,,P3,
 mechanical,Water Pump,3,Air-water collector,,5,civic,not-started,,,,P4,
@@ -129,10 +129,10 @@ forming,Machine Works (building),1,Roofless timber machine shop,machine_works,2,
 forming,Drawing & Extrusion,1,Multi-block drawing + press,drawing_extrusion,2,manufacturing,candidate-built,6x3,mechanical_in N; stock W 0.8; product E 0.8,InputRotor; BlockRotor; SwiftRotor; PressRam; AccumulatorLoad,P1,
 forming,Drawing & Extrusion,2,Continuous drawing + hydraulic press,drawing_extrusion_g2,4,manufacturing,candidate-built,6x3,electricity_in N; stock W; product E,PressRam; Puller,P1,
 forming,Drawing & Extrusion,3,Modern line with robot loader,drawing_extrusion_g3,5,manufacturing,candidate-built,6x3,as G2,PressRam; Puller; BilletLoader,P1,
-forming,Additive Works,1,G1,,4,manufacturing,not-started,,,,P4,Parallel module
-forming,Additive Works,2,G2,,4,manufacturing,not-started,,,,P4,
-forming,Additive Works,3,G3,,5,manufacturing,not-started,,,,P4,
-forming,Additive Works,4,G4,,5,manufacturing,not-started,,,,P4,
+forming,Additive Works,1,Press and sinter,additive_works_g1,3,manufacturing,installed,4x3,,,P4,Approved Blender model installed as placeable prototype
+forming,Additive Works,2,Wire-arc deposition,additive_works_g2,4,manufacturing,installed,4x3,,,P4,Approved Blender model installed as placeable prototype
+forming,Additive Works,3,Laser powder-bed fusion,additive_works_g3,5,manufacturing,installed,5x5,,,P4,Approved Blender model installed as placeable prototype
+forming,Additive Works,4,Electron beam and powder recovery,additive_works_g4,5,manufacturing,installed,4x3,,,P4,Approved Blender model installed as placeable prototype
 forming,Joining,1,Rivet,,2,manufacturing,not-started,,,,P4,
 forming,Joining,2,Forge weld,,2,manufacturing,not-started,,,,P4,
 forming,Joining,3,Arc weld,,3,manufacturing,not-started,,,,P4,
@@ -148,17 +148,18 @@ forming,Assembly,4,Clean / precision cell,assembly_g4,5,manufacturing,candidate-
 forming,Workshop,1,Rudimentary workshop,workshop,1,manufacturing,installed,4x4,,none,P2,Add Grinder group; rename to ladder pattern
 forming,Workshop,2,Workshop,advanced_workshop,2,manufacturing,installed,4x4,,none (static hot grate),P2,
 forming,Workshop,3,Advanced workshop,,4,manufacturing,not-started,4x4,,,P3,Plus 7 attachment rooms (Forge; Chemical; Tools; Electrical; Computer; HPC; Mechanical)
-forming,Cleanroom,1,Filtered room,,4,civic,not-started,,,,P4,Plus 7 attachments (sterile ward; fermenter; biologics; contact printing; projection; DUV; EUV)
-forming,Cleanroom,2,HEPA + positive pressure,,5,civic,not-started,,,,P4,
-forming,Cleanroom,3,ULPA + airlocks,,5,civic,not-started,,,,P4,
-forming,Cleanroom,4,ISO class 1,,5,civic,not-started,,,,P4,
-buildings,Housing,1,Communal tent,tent,1,civic,installed,6x4,,none,P3,
-buildings,Housing,2,Improvised housing,,1,civic,not-started,,,,P3,
-buildings,Housing,3,Simple house (wood or brick),,2,civic,not-started,,,,P3,Requires electricity
-buildings,Housing,4,Modern house,,4,civic,not-started,,,,P4,
-buildings,Dense Housing,1,Communal apartments,,2,civic,not-started,,,,P4,
-buildings,Dense Housing,2,Medium apartment building,,3,civic,not-started,,,,P4,
-buildings,Dense Housing,3,Large apartment building (lifts),,4,civic,not-started,,,,P4,
+forming,Cleanroom,1,Filtered room,cleanroom_g1,4,manufacturing,installed,6x6,,,P4,Approved Blender model installed as placeable prototype
+forming,Cleanroom,2,HEPA + positive pressure,cleanroom_g2,5,manufacturing,installed,9x9,,,P4,Approved Blender model installed as placeable prototype
+forming,Cleanroom,3,ULPA + airlocks,cleanroom_g3,5,manufacturing,installed,12x12,,,P4,Approved Blender model installed as placeable prototype
+forming,Cleanroom,4,ISO class 1,cleanroom_g4,5,manufacturing,installed,15x15,,,P4,Approved Blender model installed as placeable prototype
+buildings,Housing,1,Communal Tent,tent,1,civic,installed,6x4,,none,P3,
+buildings,Housing,2,Communal Shack,,1,civic,not-started,,,,P3,
+buildings,Housing,3,Shared House,,2,civic,not-started,,,,P3,Requires electricity
+buildings,Housing,4,Generous Housing,,4,civic,not-started,,,,P4,
+buildings,Housing,5,Luxury Housing,,5,civic,not-started,6x4,,,P4,Proposed TL5 art target
+buildings,Dense Housing,1,Basic Apartments,dense_housing_g1,2,civic,installed,15x10,,,P4,50 beds / TL2–3
+buildings,Dense Housing,2,Modern Apartments,dense_housing_g2,3,civic,installed,15x10,,,P4,100 beds / TL3–4
+buildings,Dense Housing,3,Luxury Apartments,dense_housing_g3,5,civic,installed,15x10,,,P4,150 beds / TL5 / lifts
 buildings,Dry Storage,1,Timber storehouse,storage,1,civic,installed,3x3,,none,P3,
 buildings,Dry Storage,2,Large dry storage,,2,civic,not-started,,,,P3,
 buildings,Dry Storage,3,Industrial dry storage,,4,civic,not-started,,,,P4,
@@ -199,7 +200,7 @@ buildings,Farm,5,Farm + specialist crops,,3,agriculture,not-started,,,,P4,Plus b
 buildings,Digester,1,Digester,,2,agriculture,not-started,,,,P4,
 buildings,Brewery / Distillery,1,Brewery,,2,agriculture,not-started,,,,P4,
 buildings,Smithy,1,Crude smithy / anvil,,1,manufacturing,not-started,,,,P4,Becomes Forge attachment on Workshop
-vehicles,Cart,1,Motorised cart (recovered),,2,civic,installed-placeholder,2.4x1.4 m,driver-snapped; 50 items; 1 fuel per km,Wheel_FL/FR/RL/RR; Cargo_*,P2,Boxes + cylinders today (frontier_view.gd)
+vehicles,Cart,1,Motorised cart (recovered),,2,civic,installed,2.4x1.4 m,driver-snapped; 50 items; 1 fuel per km,Wheel_FL/FR/RL/RR; Cargo_*,P2,Frontier cart model with driver seat and cargo markers
 vehicles,Truck,2,Pickup truck (+ wreck variant),,3,civic,installed-placeholder,4.8x1.9 m,arrival vehicles,Wheel_*; Cargo_*; Wreck,P2,pickup_view.gd placeholder
 vehicles,Truck,1,Recovered truck,,2,civic,not-started,,,,P4,
 vehicles,Truck,3,Large van,,4,civic,not-started,,,,P4,
