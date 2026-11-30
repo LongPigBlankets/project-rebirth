@@ -35,6 +35,8 @@ func worker_capacity() -> int:
 func footprint() -> Vector2i:
 	var type := DataSchema.normalize("building_type", Definitions.BUILDING_TYPES.get(kind))
 	var size := DataSchema.vector2i_value(type.footprint, Vector2i.ONE)
+	if kind == "quarry_wall_support_g1": size = preload("res://scripts/mine_support.gd").size(int(stats.get("wall_angle",0)))
+	if stats.get("survey_layout") == 1: size = Vector2i(2,1)
 	if kind=="furnace" and furnace_layout==1: size=Vector2i(3,3)
 	if kind=="furnace" and furnace_layout==2: size=Vector2i(6,3)
 	return Vector2i(size.y, size.x) if quarter_turns % 2 != 0 else size
@@ -44,6 +46,12 @@ func world_position() -> Vector3:
 	return Vector3(center.x * Definitions.TILE_SIZE, 0, center.y * Definitions.TILE_SIZE)
 
 func entrance_tile() -> Vector2i:
+	if kind in ["mine_control_g1","mine_control_g2","mine_control_g3","mine_control_g4"]:
+		var landing := Vector3(7,0,3) if kind=="mine_control_g2" else Vector3(-5,0,3)
+		if kind=="mine_control_g3": landing=Vector3(9,0,5)
+		if kind=="mine_control_g4": landing=Vector3(11,0,12)
+		var approach:=landing.rotated(Vector3.UP,-quarter_turns*PI*0.5)
+		return Definitions.world_tile(world_position()+approach)
 	if Definitions.BUILDING_TYPES[kind].get("module",false):
 		return work_tiles()[0]
 	var size := footprint()
@@ -67,6 +75,7 @@ func entry_tiles() -> Array[Vector2i]:
 	if Definitions.BUILDING_TYPES[kind].get("module",false):
 		return [] # Operators approach any available perimeter stand directly.
 	var entry:=entrance_tile()
+	if kind in ["mine_control_g1","mine_control_g2","mine_control_g3","mine_control_g4"]: return [entry]
 	var side:=Vector2i.RIGHT if quarter_turns%2==0 else Vector2i.DOWN
 	if kind=="boiler":
 		var entries:Array[Vector2i]=[entry,entry-side,entry+side]
@@ -75,6 +84,11 @@ func entry_tiles() -> Array[Vector2i]:
 	return [entry,entry-side,entry+side]
 
 func work_tiles() -> Array[Vector2i]:
+	if kind == "block_handling_g1":
+		var winch_side: Array[Vector2i] = []
+		for local in [Vector3(-2,0,5),Vector3(0,0,5)]:
+			winch_side.append(Definitions.world_tile(world_position()+local.rotated(Vector3.UP,-quarter_turns*PI/2)))
+		return winch_side
 	if Definitions.BUILDING_TYPES[kind].get("module",false):
 		var stands: Array[Vector2i]=[]
 		var size:=footprint()
@@ -140,6 +154,12 @@ static func from_dict(source: Variant) -> BuildingData:
 	preload("res://scripts/heat_contract.gd").migrate_building(record)
 	b.inventory_buffers = record.inventory_buffers
 	b.stats = record.stats
+	if b.kind in ["survey_and_assay_g2","survey_and_assay_g3"] and not b.stats.has("survey_layout"):
+		b.stats.survey_layout = 1 # The first stations used the G1 shelter and reservation.
+	if b.kind == "quarry_wall_support_g1":
+		b.stats.wall_tiers = clampi(int(DataSchema.number(b.stats.get("wall_tiers"),1)),1,3)
+		var angle := int(DataSchema.number(b.stats.get("wall_angle"),0))
+		b.stats.wall_angle = angle if angle in preload("res://scripts/mine_support.gd").ANGLES else 0
 	b.hydro_connections = DataSchema.dictionary(d.get("hydro_connections")).duplicate(true)
 	b.hydro_connection_error = preload("res://scripts/hydro_connections.gd").error(b.kind,b.hydro_connections) if not b.hydro_connections.is_empty() else ""
 	if not b.hydro_connections.is_empty() and b.hydro_connection_error.is_empty():

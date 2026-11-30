@@ -443,13 +443,13 @@
   },
   {
     "allowed_recipes": [
-      "pump"
+        "pump"
     ],
     "color": "496b6e",
     "description": "Produces 4 water after 8 work-hours. Must stand within 3 tiles of water.",
     "footprint": [
-      2,
-      2
+        2,
+        2
     ],
     "id": "pump",
     "industry": "civic",
@@ -461,19 +461,19 @@
     "slot_form": "",
     "motion": "articulated",
     "moving_groups": [
-      "LeverAssembly",
-      "Piston"
+        "LeverAssembly",
+        "Piston"
     ],
     "name": "Water pump",
     "worker_slots": 2,
     "construction_cost": {
-      "wood": 10,
-      "brick": 5,
-      "scrap": 5
+        "wood": 10,
+        "brick": 5,
+        "scrap": 5
     },
     "construction_hours": 48,
     "hit_height": 10.5
-  },
+},
   {
     "allowed_recipes": [
       "boiler",
@@ -628,6 +628,560 @@
     "construction_cost": {
       "wood": 10
     },
+    "construction_hours": 48
+  },
+  {
+    "id": "shaft_development_g1",
+    "name": "Shaft Development G1",
+    "description": "A 5 m timber shaft collar with gated ladder access and a guided ore cart. Align the east cart rails with a Pit Development G1 south receiver on the same bench.",
+    "footprint": [3, 3],
+    "grade": 1,
+    "tech_level": 2,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/shaft_development/shaft_development_g1.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 3.2,
+    "color": "84694e",
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"wood": 10, "iron": 10, "brick": 5},
+    "construction_hours": 2400,
+    "provisional": ["construction_cost"],
+    "ports": [
+      {"id": "goods_cart_out", "direction": "east", "offset": [2, 1], "kind": "out", "transport_class": "bulk", "interface": "mine_cart", "height": 0.8},
+      {"id": "hoist_in", "direction": "north", "offset": [1, 0], "kind": "in", "transport_class": "mechanical", "interface": "cage_hoist", "height": 0.8}
+    ]
+  },
+  {
+    "id": "shaft_depth_works_g1",
+    "name": "Shaft Depth Works G1",
+    "description": "Open-sided winding and sump-pump house. Align its east jib with the north hoist socket of Shaft Development G1 on the same bench to operate the existing cart cage.",
+    "footprint": [4, 2],
+    "grade": 1,
+    "tech_level": 2,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/shaft_depth_works/shaft_depth_works_g1.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 5.85,
+    "color": "875d43",
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"iron": 25, "brick": 10, "concrete": 10, "scrap": 5},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": [
+      {"id": "hoist_out", "direction": "east", "offset": [3, 1], "kind": "out", "transport_class": "mechanical", "interface": "cage_hoist", "height": 0.8}
+    ]
+  },
+  {
+    "id": "quarry_development_g1",
+    "block_contents_kg": {"limestone": 8000, "waste_rock": 2000},
+    "name": "Quarry Development G1",
+    "description": "A staked quarry site. Assign a worker to cut into the bank or dig below level ground, then align a Block Handling derrick on the open side.",
+    "footprint": [5, 3],
+    "grade": 1,
+    "tech_level": 2,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/quarry_development/quarry_development_g1.glb",
+    "factory": "power",
+    "hit_height": 2.87,
+    "color": "b29e7d",
+    "allowed_recipes": [],
+    "worker_slots": 1,
+    "construction_cost": {"wood": 20, "iron": 10, "brick": 10, "concrete": 5},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": [
+      {"id": "face_out", "direction": "south", "offset": [3, 2], "kind": "out", "transport_class": "mechanical", "interface": "quarry_pick", "height": 0}
+    ]
+  },
+  {
+    "id": "block_handling_g1",
+    "name": "Block Handling G1",
+    "description": "A hand-wound timber derrick swings a slung quarry block onto the set-down cradle.",
+    "footprint": [5, 4],
+    "grade": 1,
+    "tech_level": 2,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/block_handling/block_handling_g1.glb",
+    "factory": "power",
+    "hit_height": 5.8,
+    "color": "8d7259",
+    "allowed_recipes": [],
+    "worker_slots": 1,
+    "construction_cost": {"wood": 20, "iron": 10, "brick": 10, "concrete": 5},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": [
+      {"id": "face_in", "direction": "north", "offset": [2, 0], "kind": "in", "transport_class": "mechanical", "interface": "quarry_pick", "height": 0},
+      {"id": "cradle_out", "direction": "west", "offset": [0, 0], "kind": "out", "transport_class": "mechanical", "interface": "cradle_collection", "height": 0.405}
+    ]
+  },
+  {
+    "id": "rehabilitation_yard_g1",
+    "name": "Rehabilitation Yard G1",
+    "description": "A clearance crew uses a hand winch and access shaft to reopen a nearby blocked working. Assign the target in the yard inspector.",
+    "footprint": [8, 8],
+    "grade": 1,
+    "tech_level": 2,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/rehabilitation_yard/rehabilitation_yard_g1.glb",
+    "factory": "power",
+    "hit_height": 5.39,
+    "color": "896c50",
+    "allowed_recipes": [],
+    "worker_slots": 1,
+    "construction_cost": {"wood": 25, "iron": 10, "brick": 10},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": []
+  },
+  {
+    "id": "tunnel_support_g1",
+    "name": "Tunnel Support G1",
+    "description": "Three braced timber portal sets with a clear central passage.",
+    "footprint": [3, 3],
+    "grade": 1,
+    "tech_level": 2,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/mine_support/tunnel_support_g1.glb",
+    "factory": "power",
+    "hit_height": 3.285,
+    "color": "957354",
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"wood": 15, "iron": 5, "concrete": 5},
+    "construction_hours": 24,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": []
+  },
+  {
+    "id": "quarry_wall_support_g1",
+    "name": "Quarry Wall Support G1",
+    "description": "Stone-filled timber cribbing. Choose one to three tiers and a straight, 45° or 90° wall before placement.",
+    "footprint": [4, 1],
+    "grade": 1,
+    "tech_level": 2,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/mine_support/quarry_wall_support_g1.glb",
+    "factory": "power",
+    "hit_height": 2.388,
+    "color": "957354",
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"wood": 20, "iron": 5, "concrete": 5},
+    "construction_hours": 24,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": []
+  },
+  {
+    "id": "survey_and_assay_g1",
+    "name": "Survey and Assay G1",
+    "description": "A freestanding sampling bench completes a 50 m survey in 90 days and estimates the number of seams.",
+    "footprint": [2, 1],
+    "grade": 1,
+    "tech_level": 2,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/survey_and_assay/survey_and_assay_g1.glb",
+    "factory": "power",
+    "hit_height": 2.0,
+    "survey_radius_m": 50,
+    "color": "8b735b",
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"wood": 5, "iron": 5, "brick": 5},
+    "construction_hours": 12,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": []
+  },
+  {
+    "id": "survey_and_assay_g2",
+    "name": "Survey and Assay G2",
+    "description": "A 60-day geological survey covering 50 m, reporting seam counts and high or low quality indications.",
+    "footprint": [2, 2],
+    "grade": 2,
+    "tech_level": 3,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/survey_and_assay/survey_and_assay_g2.glb",
+    "factory": "power",
+    "hit_height": 2.89,
+    "survey_radius_m": 50,
+    "color": "8b735b",
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"wood": 5, "iron": 5, "brick": 5},
+    "construction_hours": 12,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": []
+  },
+  {
+    "id": "survey_and_assay_g3",
+    "name": "Survey and Assay G3",
+    "description": "A 45-day geological survey covering 62.5 m, reporting individual seam qualities.",
+    "footprint": [3, 2],
+    "grade": 3,
+    "tech_level": 4,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/survey_and_assay/survey_and_assay_g3.glb",
+    "factory": "power",
+    "hit_height": 3.16,
+    "survey_radius_m": 62.5,
+    "color": "8b735b",
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"wood": 5, "iron": 5, "brick": 5},
+    "construction_hours": 12,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": []
+  },
+  {
+    "id": "underground_ventilation_g1",
+    "name": "Underground Ventilation G1",
+    "description": "A standalone blower supplies fresh air down a canvas duct and vents return air through a separate stack. Capacity for one underground working face.",
+    "footprint": [3, 3],
+    "grade": 1,
+    "tech_level": 2,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/underground_ventilation/underground_ventilation_g1.glb",
+    "factory": "power",
+    "hit_height": 3.7,
+    "color": "837961",
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"iron": 15, "brick": 5, "concrete": 5, "scrap": 5},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": [],
+    "motion": "animated",
+    "moving_groups": ["Impeller", "Flywheel"],
+    "animation": {
+      "driver": "power_phase",
+      "loops": [
+        {"group": "Impeller", "rotation_deg": [0, 0, 720]},
+        {"group": "Flywheel", "rotation_deg": [0, 0, 1080]}
+      ]
+    }
+  },
+  {
+    "id": "pit_development_g1",
+    "name": "Pit Development G1",
+    "description": "TL2 two-face pit house with a south cart receiver and a hand-cranked transfer. The east chute feeds a bulk inlet on the same bench. A staffed pit mines mixed ironstone from seams assigned at Mine Control.",
+    "footprint": [3, 4],
+    "tech_level": 2,
+    "grade": 1,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/pit_development/pit_development_g1.glb",
+    "factory": "power",
+    "hit_height": 4.5,
+    "color": "85735e",
+    "allowed_recipes": [],
+    "worker_slots": 1,
+    "storage_capacity": 40,
+    "construction_cost": {"wood": 5, "brick": 10, "iron": 10, "concrete": 5},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "storage_capacity"],
+    "ports": [
+      {"id": "raw_ore_out", "direction": "east", "offset": [2, 3], "kind": "out", "transport_class": "bulk", "height": 0.8},
+      {"id": "goods_cart_in", "direction": "south", "offset": [1, 3], "kind": "in", "transport_class": "bulk", "interface": "mine_cart", "height": 0.8}
+    ]
+  },
+  {
+    "id": "concentrate_beneficiation_g1",
+    "name": "Concentrate Beneficiation G1",
+    "description": "Wet gravity hand jig. Line its west feed up with the east primary-ore discharge of Ore Sorter G1 on the same bench. A south skip collects concentrate and an east launder carries tailings.",
+    "grade": 1,
+    "tech_level": 2,
+    "kind": "module",
+    "module": true,
+    "factory": "power",
+    "asset": "res://assets/buildings/concentrate_beneficiation/concentrate_beneficiation_g1.glb",
+    "footprint": [6, 4],
+    "hit_height": 1.66,
+    "color": "82755f",
+    "allowed_recipes": [],
+    "worker_slots": 1,
+    "construction_cost": {"iron": 20, "brick": 15, "wood": 5, "concrete": 5},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": [
+      {"id": "rough_reject_in", "direction": "west", "offset": [0, 2], "kind": "in", "transport_class": "bulk", "height": 0.8, "accepts_outlet": "reject_out"},
+      {"id": "skip_out", "direction": "south", "offset": [1, 3], "kind": "out", "transport_class": "bulk", "height": 0.8},
+      {"id": "sorted_ore_in", "direction": "west", "offset": [0, 1], "kind": "in", "transport_class": "bulk", "height": 0.8, "accepts_outlet": "primary_ore_out"},
+      {"id": "concentrate_out", "direction": "south", "offset": [2, 3], "lateral_m": 0.34, "kind": "out", "transport_class": "bulk", "height": -0.196},
+      {"id": "tailings_out", "direction": "east", "offset": [5, 2], "lateral_m": -0.55, "kind": "out", "transport_class": "liquid", "interface": "tailings_launder", "height": -0.28},
+      {"id": "wash_water_in", "direction": "north", "offset": [1, 0], "lateral_m": 0.66, "kind": "in", "transport_class": "liquid", "height": -0.37}
+    ]
+  },
+  {
+    "id": "concentrate_beneficiation_g2",
+    "name": "Concentrate Beneficiation G2",
+    "description": "TL3\u20134 powered gravity jig, agitated leach vessel and hydraulic filter press. Align its west tray with the primary ore outlet of Ore Sorter G1 on a level bench. The direct concentrate and filter cake skips are collected locally.",
+    "grade": 2,
+    "tech_level": 3,
+    "kind": "module",
+    "module": true,
+    "factory": "power",
+    "asset": "res://assets/buildings/concentrate_beneficiation/concentrate_beneficiation_g2.glb",
+    "footprint": [8, 5],
+    "prototype": true,
+    "hit_height": 5.6,
+    "color": "607665",
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"iron": 20, "brick": 15, "wood": 5, "concrete": 5},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": [
+      {"id": "sorted_ore_in", "direction": "west", "offset": [0, 3], "kind": "in", "transport_class": "bulk", "height": 0.8, "accepts_outlet": "primary_ore_out"},
+      {"id": "tailings_out", "direction": "south", "offset": [0, 4], "kind": "out", "transport_class": "liquid", "height": 0.64, "lateral_m": 0.26, "interface": "tailings_launder"},
+      {"id": "filtrate_out", "direction": "east", "offset": [7, 4], "kind": "out", "transport_class": "liquid", "height": 0.53, "lateral_m": 0.34},
+      {"id": "wash_water_in", "direction": "east", "offset": [7, 0], "kind": "in", "transport_class": "liquid", "height": 0.68, "lateral_m": -0.75}
+    ]
+  },
+  {
+    "id": "concentrate_beneficiation_g3",
+    "name": "Concentrate Beneficiation G3",
+    "description": "TL4\u20135 beneficiation plant with a conditioning cell bank and selective flotation. Retains gravity and chemical treatment. Align its west tray with the primary ore outlet of Ore Sorter G1 on a level bench. The direct concentrate and filter cake skips are collected locally.",
+    "grade": 3,
+    "tech_level": 4,
+    "kind": "module",
+    "module": true,
+    "factory": "power",
+    "asset": "res://assets/buildings/concentrate_beneficiation/concentrate_beneficiation_g3.glb",
+    "footprint": [10, 6],
+    "prototype": true,
+    "hit_height": 6.04,
+    "color": "5c7776",
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"iron": 20, "brick": 15, "wood": 5, "concrete": 5},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": [
+      {"id": "sorted_ore_in", "direction": "west", "offset": [0, 3], "kind": "in", "transport_class": "bulk", "height": 0.8, "accepts_outlet": "primary_ore_out"},
+      {"id": "tailings_out", "direction": "south", "offset": [0, 5], "kind": "out", "transport_class": "liquid", "height": 0.42, "lateral_m": 0.26, "interface": "tailings_launder"},
+      {"id": "filtrate_out", "direction": "south", "offset": [5, 5], "kind": "out", "transport_class": "liquid", "height": 0.53, "lateral_m": 0.29},
+      {"id": "wash_water_in", "direction": "north", "offset": [6, 0], "kind": "in", "transport_class": "liquid", "height": 0.68, "lateral_m": -0.78},
+      {"id": "flotation_concentrate_out", "direction": "east", "offset": [9, 1], "kind": "out", "transport_class": "liquid", "height": 0.45, "lateral_m": 0.15, "interface": "concentrate_slurry"},
+      {"id": "flotation_tailings_out", "direction": "north", "offset": [8, 0], "kind": "out", "transport_class": "liquid", "height": 0.54, "lateral_m": -0.14, "interface": "tailings_launder"}
+    ]
+  },
+  {
+    "id": "mine_waste_handling_g1",
+    "name": "Mine Waste Handling G1",
+    "description": "Mine waste yard with a dry rock tip, two settling cells, a water return pump, a cyclone and gas scrubber. Align the south chute with Ore Sorter G1 rejects and the recessed west launder with Beneficiation G1 tailings on the same level bench.",
+    "grade": 1,
+    "tech_level": 2,
+    "kind": "module",
+    "module": true,
+    "factory": "power",
+    "asset": "res://assets/buildings/mine_waste_handling/mine_waste_handling_g1.glb",
+    "footprint": [10, 10],
+    "prototype": true,
+    "hit_height": 7.27,
+    "color": "807665",
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"iron": 20, "brick": 15, "wood": 5, "concrete": 5},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": [
+      {"id": "rock_reject_in", "direction": "south", "offset": [1, 9], "kind": "in", "transport_class": "bulk", "height": 0.8, "accepts_outlet": "reject_out"},
+      {"id": "tailings_in", "direction": "west", "offset": [0, 2], "kind": "in", "transport_class": "liquid", "height": -0.28, "lateral_m": 0.55, "interface": "tailings_launder"},
+      {"id": "upper_tailings_in", "direction": "north", "offset": [4, 0], "kind": "in", "transport_class": "liquid", "height": 0.64, "lateral_m": -0.26, "interface": "tailings_launder"},
+      {"id": "process_water_out", "direction": "east", "offset": [9, 7], "kind": "out", "transport_class": "liquid", "height": 0.68, "lateral_m": 0.33},
+      {"id": "mine_exhaust_in", "direction": "east", "offset": [9, 4], "kind": "in", "transport_class": "exhaust", "height": 1.55},
+      {"id": "spent_scrubber_liquor_out", "direction": "east", "offset": [9, 0], "kind": "out", "transport_class": "liquid", "height": 0.53, "lateral_m": -0.05, "interface": "spent_scrubber_liquor"},
+      {"id": "gas_transfer_out", "direction": "east", "offset": [9, 4], "kind": "out", "transport_class": "gas", "height": 2.13, "lateral_m": -0.86},
+      {"id": "segregated_liquor_in", "direction": "east", "offset": [9, 8], "kind": "in", "transport_class": "liquid", "height": 0.53, "lateral_m": 0.75, "interface": "segregated_liquor"},
+      {"id": "segregated_liquor_out", "direction": "east", "offset": [9, 9], "kind": "out", "transport_class": "liquid", "height": 0.51, "lateral_m": -0.31, "interface": "segregated_liquor"}
+    ]
+  },
+  {
+    "id": "block_processing_station_g1",
+    "name": "Block Processing Station G1",
+    "description": "A TL2 splitting bed and flywheel jaw breaker reduce quarry blocks to mixed fragments up to 50 mm across. Connect the east receiving bed to a derrick and the west chute to a sorter.",
+    "footprint": [4, 4],
+    "tech_level": 2,
+    "grade": 1,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/block_processing_station/block_processing_station_g1.glb",
+    "factory": "power",
+    "hit_height": 3.4,
+    "color": "a98d67",
+    "worker_slots": 1,
+    "allowed_recipes": [],
+    "construction_cost": {"wood": 10, "brick": 15, "iron": 25, "concrete": 5},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": [
+      {"id": "cradle_in", "direction": "east", "offset": [3, 0], "kind": "in", "transport_class": "mechanical", "interface": "cradle_collection", "height": 0.405},
+      {"id": "mixed_out", "accepts_outlet": "mixed_in", "direction": "west", "offset": [0, 2], "kind": "out", "transport_class": "bulk", "height": 0.8}
+    ]
+  },
+  {
+    "id": "ore_sorter_g1",
+    "name": "Ore Sorter G1",
+    "description": "TL2 hand-cranked canvas screening line. Mixed feed enters from the west, selected ore leaves to the east and unusable rock leaves to the north. Assign one operator to screen and pick pre-broken quarry feed.",
+    "footprint": [6, 2],
+    "tech_level": 2,
+    "grade": 1,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/ore_sorter/ore_sorter_g1.glb",
+    "factory": "power",
+    "hit_height": 3.22,
+    "color": "91826a",
+    "allowed_recipes": [],
+    "worker_slots": 1,
+    "construction_cost": {"wood": 10, "brick": 15, "iron": 15, "concrete": 5},
+    "construction_hours": 48,
+    "provisional": ["construction_cost"],
+    "ports": [
+      {"id": "mixed_in", "direction": "west", "offset": [0, 0], "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "primary_ore_out", "direction": "east", "offset": [5, 0], "kind": "out", "transport_class": "bulk", "height": 0.8},
+      {"id": "reject_out", "direction": "north", "offset": [4, 0], "kind": "out", "transport_class": "bulk", "height": 0.8}
+    ]
+  },
+  {
+    "id": "ore_sorter_g2",
+    "name": "Ore Sorter G2",
+    "description": "TL3 sheltered picking belt with a powered weigh feeder and vibrating sizing screen. One operator sorts mixed mine or quarry feed. Primary ore leaves at the east end and rejects leave through the north chute.",
+    "footprint": [6, 2],
+    "tech_level": 3,
+    "grade": 2,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/ore_sorter/ore_sorter_g2.glb",
+    "factory": "power",
+    "hit_height": 3.8,
+    "color": "758a78",
+    "allowed_recipes": [],
+    "worker_slots": 1,
+    "construction_cost": {"iron": 35, "concrete": 15},
+    "construction_hours": 48,
+    "provisional": ["construction_cost"],
+    "ports": [
+      {"id": "mixed_in", "direction": "west", "offset": [0, 0], "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "primary_ore_out", "direction": "east", "offset": [5, 0], "kind": "out", "transport_class": "bulk", "height": 0.8},
+      {"id": "reject_out", "direction": "north", "offset": [4, 0], "kind": "out", "transport_class": "bulk", "height": 0.8}
+    ]
+  },
+  {
+    "id": "ore_sorter_g3",
+    "name": "Ore Sorter G3",
+    "description": "TL4 twin optical sorting tracks. Connect up to three east ore chutes to loadout and the north reject chute to waste handling. One operator runs both tracks.",
+    "footprint": [8, 5],
+    "tech_level": 4,
+    "grade": 3,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/ore_sorter/ore_sorter_g3.glb",
+    "factory": "power",
+    "hit_height": 5.4,
+    "color": "758a78",
+    "allowed_recipes": [],
+    "worker_slots": 1,
+    "construction_cost": {"iron": 70, "concrete": 30},
+    "construction_hours": 48,
+    "provisional": ["construction_cost"],
+    "ports": [
+      {"id": "mixed_in", "direction": "west", "offset": [0, 2], "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "primary_ore_out", "direction": "east", "offset": [7, 0], "kind": "out", "transport_class": "bulk", "height": 0.8},
+      {"id": "ore_2_out", "direction": "east", "offset": [7, 2], "kind": "out", "transport_class": "bulk", "height": 0.8},
+      {"id": "ore_3_out", "direction": "east", "offset": [7, 4], "kind": "out", "transport_class": "bulk", "height": 0.8},
+      {"id": "reject_out", "direction": "north", "offset": [4, 0], "kind": "out", "transport_class": "bulk", "height": 0.8}
+    ]
+  },
+  {
+    "id": "haulage_loadout_g1",
+    "name": "Haulage and Loadout G1",
+    "description": "TL2 rail-crane yard with three independent storage cubbies. Each west inlet receives bulk material at sorter height. Vehicles stop alongside the east dock. One yard operator clears a connected block cradle and dispatches intact stone.",
+    "footprint": [4, 6],
+    "tech_level": 2,
+    "grade": 1,
+    "kind": "module",
+    "module": true,
+    "asset": "res://assets/buildings/haulage_loadout/haulage_loadout_g1.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 4.3,
+    "color": "827768",
+    "allowed_recipes": [],
+    "worker_slots": 1,
+    "construction_cost": {"wood": 5, "brick": 20, "iron": 30, "concrete": 10},
+    "construction_hours": 48,
+    "provisional": ["construction_cost", "construction_hours"],
+    "ports": [
+      {"id": "bulk_in_1", "direction": "west", "offset": [0, 4], "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "bulk_in_2", "direction": "west", "offset": [0, 2], "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "bulk_in_3", "direction": "west", "offset": [0, 0], "kind": "in", "transport_class": "bulk", "height": 0.8},
+      {"id": "cradle_in", "direction": "east", "offset": [3, 0], "kind": "in", "transport_class": "mechanical", "interface": "cradle_collection", "height": 0.405}
+    ]
+  },
+  {
+    "id": "mine_control_g1",
+    "name": "Mine Control G1",
+    "description": "A roofed dispatch desk, supply store and tool shed. On slopes, rotate the left-hand landing uphill.",
+    "color": "82664c",
+    "footprint": [4, 4],
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"wood": 10},
+    "construction_hours": 48
+  },
+  {
+    "id": "mine_control_g2",
+    "name": "Mine Control G2",
+    "description": "A two-storey survey and dispatch office. On slopes, rotate the right-hand paved approach uphill.",
+    "color": "72836b",
+    "footprint": [6, 6],
+    "tech_level": 2,
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"brick": 60, "concrete": 55, "iron": 30, "glass": 5},
+    "provisional": ["construction_cost"],
+    "construction_hours": 48
+  },
+  {
+    "id": "mine_control_g3",
+    "name": "Mine Control G3",
+    "description": "A three-storey TL3 radio station and dispatch office. Rotate the paved approach on the right uphill.",
+    "color": "667965",
+    "footprint": [8, 8],
+    "tech_level": 3,
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"brick": 90, "concrete": 80, "iron": 45, "glass": 10},
+    "provisional": ["construction_cost"],
+    "construction_hours": 48
+  },
+  {
+    "id": "mine_control_g4",
+    "name": "Mine Control G4",
+    "description": "A TL5+ fleet control centre with server galleries, glazed operations rooms, a survey drone dock and two autonomous buggy bays. Rotate the east-side dispatch and vehicle approaches uphill.",
+    "color": "74827b",
+    "footprint": [10, 15],
+    "tech_level": 5,
+    "allowed_recipes": [],
+    "worker_slots": 0,
+    "construction_cost": {"concrete": 180, "iron": 95, "glass": 55},
+    "provisional": ["construction_cost"],
     "construction_hours": 48
   },
   {
@@ -19638,50 +20192,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/boiler-g2/manifest.json",
     "ports": [
-      {
-        "id": "water_in",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "south",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 1.05,
-        "carries": [
-          "water",
-          "ultrapure_water"
-        ]
-      },
-      {
-        "id": "steam_out",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "west",
-        "kind": "out",
-        "transport_class": "steam",
-        "height": 3.08,
-        "carries": [
-          "steam"
-        ],
-        "storage_capacity": 8
-      },
-      {
-        "id": "hot_water_out",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "hot_water",
-        "height": 1.05,
-        "carries": [
-          "hot_water"
-        ]
-      }
+      {"id": "water_in", "offset": [2, 1], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 1.05, "carries": ["water", "ultrapure_water"]},
+      {"id": "steam_out", "offset": [0, 0], "direction": "west", "kind": "out", "transport_class": "steam", "height": 3.08, "carries": ["steam"], "storage_capacity": 8},
+      {"id": "hot_water_out", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "hot_water", "height": 1.05, "carries": ["hot_water"]}
     ]
   },
   {
@@ -19741,48 +20254,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/particulate-filters-2026-11-08/installed.json",
     "ports": [
-      {
-        "id": "gas_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas"
-        ]
-      },
-      {
-        "id": "gas_out",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas"
-        ]
-      },
-      {
-        "id": "dust_out",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "new:fly_ash"
-        ]
-      }
+      {"id": "gas_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]},
+      {"id": "gas_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]},
+      {"id": "dust_out", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["new:fly_ash"]}
     ]
   },
   {
@@ -19840,48 +20314,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/particulate-filters-2026-11-08/installed.json",
     "ports": [
-      {
-        "id": "gas_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas"
-        ]
-      },
-      {
-        "id": "gas_out",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas"
-        ]
-      },
-      {
-        "id": "dust_out",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "new:fly_ash"
-        ]
-      }
+      {"id": "gas_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]},
+      {"id": "gas_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]},
+      {"id": "dust_out", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["new:fly_ash"]}
     ]
   },
   {
@@ -19943,48 +20378,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/particulate-filters-2026-11-08/installed.json",
     "ports": [
-      {
-        "id": "gas_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas"
-        ]
-      },
-      {
-        "id": "gas_out",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas"
-        ]
-      },
-      {
-        "id": "dust_out",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "new:fly_ash"
-        ]
-      }
+      {"id": "gas_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]},
+      {"id": "gas_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]},
+      {"id": "dust_out", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["new:fly_ash"]}
     ]
   },
   {
@@ -20045,48 +20441,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/particulate-filter-g4-2026-11-08/installed.json",
     "ports": [
-      {
-        "id": "gas_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas"
-        ]
-      },
-      {
-        "id": "gas_out",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas"
-        ]
-      },
-      {
-        "id": "dust_out",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "new:fly_ash"
-        ]
-      }
+      {"id": "gas_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]},
+      {"id": "gas_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]},
+      {"id": "dust_out", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["new:fly_ash"]}
     ]
   },
   {
@@ -20150,20 +20507,7 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
     "ports": [
-      {
-        "id": "water_out",
-        "offset": [
-          1,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water"
-        ]
-      }
+      {"id": "water_out", "offset": [1, 1], "direction": "east", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["water"]}
     ]
   },
   {
@@ -20230,20 +20574,7 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
     "ports": [
-      {
-        "id": "water_out",
-        "offset": [
-          1,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water"
-        ]
-      }
+      {"id": "water_out", "offset": [1, 1], "direction": "east", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["water"]}
     ]
   },
   {
@@ -20308,34 +20639,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/transmission-2026-11-11/installed.json",
     "ports": [
-      {
-        "id": "shaft_west",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_east",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      }
+      {"id": "shaft_west", "offset": [0, 1], "direction": "west", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_east", "offset": [2, 1], "direction": "east", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
     ]
   },
   {
@@ -20402,34 +20707,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/transmission-2026-11-11/installed.json",
     "ports": [
-      {
-        "id": "shaft_west",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_east",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      }
+      {"id": "shaft_west", "offset": [0, 1], "direction": "west", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_east", "offset": [2, 1], "direction": "east", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
     ]
   },
   {
@@ -20491,34 +20770,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
     "ports": [
-      {
-        "id": "shaft_west",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_south",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      }
+      {"id": "shaft_west", "offset": [0, 1], "direction": "west", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_south", "offset": [1, 2], "direction": "south", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
     ]
   },
   {
@@ -20583,34 +20836,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
     "ports": [
-      {
-        "id": "shaft_west",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_south",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      }
+      {"id": "shaft_west", "offset": [0, 1], "direction": "west", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_south", "offset": [1, 2], "direction": "south", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
     ]
   },
   {
@@ -20673,48 +20900,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
     "ports": [
-      {
-        "id": "shaft_west",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_east",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_south",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      }
+      {"id": "shaft_west", "offset": [0, 1], "direction": "west", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_east", "offset": [2, 1], "direction": "east", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_south", "offset": [1, 2], "direction": "south", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
     ]
   },
   {
@@ -20780,48 +20968,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
     "ports": [
-      {
-        "id": "shaft_west",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_east",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_south",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      }
+      {"id": "shaft_west", "offset": [0, 1], "direction": "west", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_east", "offset": [2, 1], "direction": "east", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_south", "offset": [1, 2], "direction": "south", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
     ]
   },
   {
@@ -20885,62 +21034,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
     "ports": [
-      {
-        "id": "shaft_west",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_east",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_north",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_south",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      }
+      {"id": "shaft_west", "offset": [0, 1], "direction": "west", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_east", "offset": [2, 1], "direction": "east", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_north", "offset": [1, 0], "direction": "north", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_south", "offset": [1, 2], "direction": "south", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
     ]
   },
   {
@@ -21007,62 +21104,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
     "ports": [
-      {
-        "id": "shaft_west",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_east",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_north",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "shaft_south",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "two_way",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      }
+      {"id": "shaft_west", "offset": [0, 1], "direction": "west", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_east", "offset": [2, 1], "direction": "east", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_north", "offset": [1, 0], "direction": "north", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "shaft_south", "offset": [1, 2], "direction": "south", "kind": "two_way", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
     ]
   },
   {
@@ -21160,34 +21205,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/gas-turbine-g1-2026-11-13/installed.json",
     "ports": [
-      {
-        "id": "exhaust_out",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "new:flue_gas"
-        ]
-      },
-      {
-        "id": "mechanical_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      }
+      {"id": "exhaust_out", "offset": [0, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["new:flue_gas"]},
+      {"id": "mechanical_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
     ]
   },
   {
@@ -21298,48 +21317,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/gas-turbine-g2-2026-11-13/installed.json",
     "ports": [
-      {
-        "id": "exhaust_out",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "new:flue_gas"
-        ]
-      },
-      {
-        "id": "mechanical_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "steam_out",
-        "offset": [
-          2,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "steam",
-        "height": 3.08,
-        "carries": [
-          "steam"
-        ]
-      }
+      {"id": "exhaust_out", "offset": [0, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["new:flue_gas"]},
+      {"id": "mechanical_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "steam_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "steam", "height": 3.08, "carries": ["steam"]}
     ]
   },
   {
@@ -21408,20 +21388,7 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/generators-g5-g6-2026-11-14/installed.json",
     "ports": [
-      {
-        "id": "mechanical_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      }
+      {"id": "mechanical_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
     ]
   },
   {
@@ -21495,20 +21462,7 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/generators-g5-g6-2026-11-14/installed.json",
     "ports": [
-      {
-        "id": "mechanical_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      }
+      {"id": "mechanical_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}
     ]
   },
   {
@@ -21574,18 +21528,7 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/heat-batteries-2026-11-14/installed.json",
     "ports": [
-      {
-        "id": "heat_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      }
+      {"id": "heat_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": []}
     ]
   },
   {
@@ -21648,18 +21591,7 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/heat-batteries-2026-11-14/installed.json",
     "ports": [
-      {
-        "id": "heat_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      }
+      {"id": "heat_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": []}
     ]
   },
   {
@@ -21725,18 +21657,7 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/heat-batteries-2026-11-14/installed.json",
     "ports": [
-      {
-        "id": "heat_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      }
+      {"id": "heat_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": []}
     ]
   },
   {
@@ -21803,32 +21724,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/heat-batteries-2026-11-14/installed.json",
     "ports": [
-      {
-        "id": "heat_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "inert_gas_in",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "air",
-        "height": 1.05,
-        "carries": [
-          "new:argon"
-        ]
-      }
+      {"id": "heat_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "inert_gas_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05, "carries": ["new:argon"]}
     ]
   },
   {
@@ -21917,37 +21814,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/electrolyser-g1-2026-11-14/installed.json",
     "ports": [
-      {
-        "id": "brine_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 1.05,
-        "carries": [
-          "new:brine",
-          "water",
-          "acid"
-        ]
-      },
-      {
-        "id": "liquor_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "alkali",
-          "water"
-        ]
-      }
+      {"id": "brine_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "liquid", "height": 1.05, "carries": ["new:brine", "water", "acid"]},
+      {"id": "liquor_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["alkali", "water"]}
     ]
   },
   {
@@ -22041,37 +21909,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/electrolyser-g2-2026-11-14/installed.json",
     "ports": [
-      {
-        "id": "brine_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 1.05,
-        "carries": [
-          "new:brine",
-          "water",
-          "acid"
-        ]
-      },
-      {
-        "id": "liquor_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "alkali",
-          "water"
-        ]
-      }
+      {"id": "brine_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "liquid", "height": 1.05, "carries": ["new:brine", "water", "acid"]},
+      {"id": "liquor_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["alkali", "water"]}
     ]
   },
   {
@@ -22163,101 +22002,12 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/electrolyser-g3-2026-11-14/installed.json",
     "ports": [
-      {
-        "id": "brine_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 1.05,
-        "carries": [
-          "new:brine",
-          "water",
-          "acid"
-        ]
-      },
-      {
-        "id": "liquor_out",
-        "offset": [
-          5,
-          0
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "alkali",
-          "water"
-        ]
-      },
-      {
-        "id": "feed_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "bulk",
-        "height": 1.3,
-        "carries": [
-          "new:alumina",
-          "industrial_salt",
-          "lithium_salt",
-          "mineral_salts"
-        ]
-      },
-      {
-        "id": "offgas_out",
-        "offset": [
-          4,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "carbon_dioxide",
-          "new:hydrogen_fluoride",
-          "chlorine"
-        ]
-      },
-      {
-        "id": "inert_gas_in",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "in",
-        "transport_class": "air",
-        "height": 1.05,
-        "carries": [
-          "new:argon"
-        ]
-      },
-      {
-        "id": "molten_out",
-        "offset": [
-          5,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "molten_steel",
-        "height": 0.8,
-        "carries": [
-          "aluminium",
-          "magnesium",
-          "lithium",
-          "sodium_metal"
-        ]
-      }
+      {"id": "brine_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "liquid", "height": 1.05, "carries": ["new:brine", "water", "acid"]},
+      {"id": "liquor_out", "offset": [5, 0], "direction": "east", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["alkali", "water"]},
+      {"id": "feed_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "bulk", "height": 1.3, "carries": ["new:alumina", "industrial_salt", "lithium_salt", "mineral_salts"]},
+      {"id": "offgas_out", "offset": [4, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["carbon_dioxide", "new:hydrogen_fluoride", "chlorine"]},
+      {"id": "inert_gas_in", "offset": [4, 2], "direction": "south", "kind": "in", "transport_class": "air", "height": 1.05, "carries": ["new:argon"]},
+      {"id": "molten_out", "offset": [5, 1], "direction": "east", "kind": "out", "transport_class": "molten_steel", "height": 0.8, "carries": ["aluminium", "magnesium", "lithium", "sodium_metal"]}
     ]
   },
   {
@@ -22315,69 +22065,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/gas-reactors-2026-11-16/installed.json",
     "ports": [
-      {
-        "id": "feed_in",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas",
-          "fuel_gas",
-          "carbon_monoxide",
-          "air_gas"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "olefins",
-          "hydrogen",
-          "fuel_gas",
-          "carbon_dioxide"
-        ]
-      },
-      {
-        "id": "liquid_out",
-        "offset": [
-          2,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "acid",
-          "sour_water",
-          "ethanol",
-          "methanol"
-        ]
-      }
+      {"id": "feed_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas", "carbon_monoxide", "air_gas"]},
+      {"id": "heat_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "product_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["olefins", "hydrogen", "fuel_gas", "carbon_dioxide"]},
+      {"id": "liquid_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["acid", "sour_water", "ethanol", "methanol"]}
     ]
   },
   {
@@ -22437,84 +22128,11 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/gas-reactors-2026-11-16/installed.json",
     "ports": [
-      {
-        "id": "feed_in",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "fuel_gas",
-          "coal_gas",
-          "olefins",
-          "air_gas"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "exhaust_out",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "new:flue_gas",
-          "carbon_dioxide"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "olefins",
-          "naphtha",
-          "fuel_gas",
-          "hydrogen"
-        ]
-      },
-      {
-        "id": "liquid_out",
-        "offset": [
-          2,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "heavy_oil_fraction",
-          "oil_waste",
-          "diesel",
-          "sour_water"
-        ]
-      }
+      {"id": "feed_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["fuel_gas", "coal_gas", "olefins", "air_gas"]},
+      {"id": "heat_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "exhaust_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["new:flue_gas", "carbon_dioxide"]},
+      {"id": "product_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["olefins", "naphtha", "fuel_gas", "hydrogen"]},
+      {"id": "liquid_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["heavy_oil_fraction", "oil_waste", "diesel", "sour_water"]}
     ]
   },
   {
@@ -22575,69 +22193,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/gas-reactors-2026-11-16/installed.json",
     "ports": [
-      {
-        "id": "feed_in",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "hydrogen",
-          "nitrogen",
-          "carbon_monoxide",
-          "fuel_gas"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          2,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "ammonia",
-          "methanol",
-          "hydrogen",
-          "fuel_gas"
-        ]
-      },
-      {
-        "id": "liquid_out",
-        "offset": [
-          2,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "ammonia",
-          "methanol",
-          "sour_water",
-          "oil_waste"
-        ]
-      }
+      {"id": "feed_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["hydrogen", "nitrogen", "carbon_monoxide", "fuel_gas"]},
+      {"id": "heat_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "product_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["ammonia", "methanol", "hydrogen", "fuel_gas"]},
+      {"id": "liquid_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["ammonia", "methanol", "sour_water", "oil_waste"]}
     ]
   },
   {
@@ -22775,18 +22334,7 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/liquid-reactor-2026-11-16/installed.json",
     "ports": [
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          6
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      }
+      {"id": "heat_in", "offset": [0, 6], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []}
     ]
   },
   {
@@ -22847,85 +22395,11 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/presses-2026-11-18/installed.json",
     "ports": [
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          4,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          5,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
+      {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "lightweight_alloy", "durable_alloy", "high_temperature_alloy"]},
+      {"id": "heat_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "mechanical_in", "offset": [4, 0], "direction": "north", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "product_out", "offset": [5, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["frame", "sheet", "vessel", "fastener", "moving_parts", "tool", "insulator"]},
+      {"id": "scrap_out", "offset": [4, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
     ]
   },
   {
@@ -22988,85 +22462,11 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/presses-2026-11-18/installed.json",
     "ports": [
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          4,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          5,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
+      {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "lightweight_alloy", "durable_alloy", "high_temperature_alloy"]},
+      {"id": "heat_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "mechanical_in", "offset": [4, 0], "direction": "north", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "product_out", "offset": [5, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["frame", "sheet", "vessel", "fastener", "moving_parts", "tool", "insulator"]},
+      {"id": "scrap_out", "offset": [4, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
     ]
   },
   {
@@ -23132,71 +22532,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/presses-2026-11-18/installed.json",
     "ports": [
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          5,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
+      {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "lightweight_alloy", "durable_alloy", "high_temperature_alloy"]},
+      {"id": "heat_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "product_out", "offset": [5, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["frame", "sheet", "vessel", "fastener", "moving_parts", "tool", "insulator"]},
+      {"id": "scrap_out", "offset": [4, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
     ]
   },
   {
@@ -23264,71 +22603,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/presses-2026-11-18/installed.json",
     "ports": [
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          5,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
+      {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "lightweight_alloy", "durable_alloy", "high_temperature_alloy"]},
+      {"id": "heat_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "product_out", "offset": [5, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["frame", "sheet", "vessel", "fastener", "moving_parts", "tool", "insulator"]},
+      {"id": "scrap_out", "offset": [4, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
     ]
   },
   {
@@ -23427,79 +22705,11 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/joining-g1-2026-11-18/installed.json",
     "ports": [
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          0,
-          2
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "exhaust_out",
-        "offset": [
-          3,
-          0
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "flue_gas"
-        ]
-      },
-      {
-        "id": "assembly_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "vessel",
-          "frame",
-          "piping",
-          "parts",
-          "steel_parts"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          3,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
+      {"id": "heat_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "mechanical_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "exhaust_out", "offset": [3, 0], "direction": "east", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["flue_gas"]},
+      {"id": "assembly_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["vessel", "frame", "piping", "parts", "steel_parts"]},
+      {"id": "scrap_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
     ]
   },
   {
@@ -23598,79 +22808,11 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/joining-g1-g2-2026-11-19/installed.json",
     "ports": [
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          0,
-          2
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "exhaust_out",
-        "offset": [
-          3,
-          0
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "flue_gas"
-        ]
-      },
-      {
-        "id": "assembly_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "vessel",
-          "frame",
-          "piping",
-          "parts",
-          "steel_parts"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          3,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
+      {"id": "heat_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "mechanical_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "exhaust_out", "offset": [3, 0], "direction": "east", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["flue_gas"]},
+      {"id": "assembly_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["vessel", "frame", "piping", "parts", "steel_parts"]},
+      {"id": "scrap_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
     ]
   },
   {
@@ -23771,65 +22913,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/joining-g3-g4-2026-11-19/installed.json",
     "ports": [
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "exhaust_out",
-        "offset": [
-          3,
-          0
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "flue_gas"
-        ]
-      },
-      {
-        "id": "assembly_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "vessel",
-          "frame",
-          "piping",
-          "parts",
-          "steel_parts"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          3,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
+      {"id": "heat_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "exhaust_out", "offset": [3, 0], "direction": "east", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["flue_gas"]},
+      {"id": "assembly_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["vessel", "frame", "piping", "parts", "steel_parts"]},
+      {"id": "scrap_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
     ]
   },
   {
@@ -23933,65 +23020,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/joining-g3-g4-2026-11-19/installed.json",
     "ports": [
-      {
-        "id": "heat_in",
-        "offset": [
-          0,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "exhaust_out",
-        "offset": [
-          3,
-          0
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "flue_gas"
-        ]
-      },
-      {
-        "id": "assembly_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "vessel",
-          "frame",
-          "piping",
-          "parts",
-          "steel_parts"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          3,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
+      {"id": "heat_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "heat", "height": 1.05, "carries": []},
+      {"id": "exhaust_out", "offset": [3, 0], "direction": "east", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["flue_gas"]},
+      {"id": "assembly_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["vessel", "frame", "piping", "parts", "steel_parts"]},
+      {"id": "scrap_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
     ]
   },
   {
@@ -24082,68 +23114,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/surface-treatment-g1-2026-11-19/installed.json",
     "ports": [
-      {
-        "id": "parts_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "iron_parts",
-          "steel_parts",
-          "sheet"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          4,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "iron_parts",
-          "steel_parts",
-          "sheet"
-        ]
-      },
-      {
-        "id": "spent_out",
-        "offset": [
-          4,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "new:spent_liquor"
-        ]
-      },
-      {
-        "id": "fume_out",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "new:acid_fume"
-        ]
-      }
+      {"id": "parts_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "iron_parts", "steel_parts", "sheet"]},
+      {"id": "parts_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "iron_parts", "steel_parts", "sheet"]},
+      {"id": "spent_out", "offset": [4, 0], "direction": "north", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["new:spent_liquor"]},
+      {"id": "fume_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["new:acid_fume"]}
     ]
   },
   {
@@ -24244,70 +23218,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/surface-treatment-g2-2026-11-19/installed.json",
     "ports": [
-      {
-        "id": "parts_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "iron_parts",
-          "steel_parts",
-          "sheet",
-          "fastener"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          4,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "iron_parts",
-          "steel_parts",
-          "sheet",
-          "fastener"
-        ]
-      },
-      {
-        "id": "spent_out",
-        "offset": [
-          4,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "new:spent_liquor"
-        ]
-      },
-      {
-        "id": "fume_out",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "new:acid_fume"
-        ]
-      }
+      {"id": "parts_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "iron_parts", "steel_parts", "sheet", "fastener"]},
+      {"id": "parts_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "iron_parts", "steel_parts", "sheet", "fastener"]},
+      {"id": "spent_out", "offset": [4, 0], "direction": "north", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["new:spent_liquor"]},
+      {"id": "fume_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["new:acid_fume"]}
     ]
   },
   {
@@ -24416,67 +23330,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/surface-treatment-g3-2026-11-19/installed.json",
     "ports": [
-      {
-        "id": "parts_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "sheet",
-          "lightweight_alloy",
-          "aluminium"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          4,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "sheet",
-          "lightweight_alloy"
-        ]
-      },
-      {
-        "id": "spent_out",
-        "offset": [
-          4,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "new:spent_liquor"
-        ]
-      },
-      {
-        "id": "fume_out",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "new:acid_fume"
-        ]
-      }
+      {"id": "parts_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "sheet", "lightweight_alloy", "aluminium"]},
+      {"id": "parts_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "sheet", "lightweight_alloy"]},
+      {"id": "spent_out", "offset": [4, 0], "direction": "north", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["new:spent_liquor"]},
+      {"id": "fume_out", "offset": [2, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["new:acid_fume"]}
     ]
   },
   {
@@ -24586,68 +23443,10 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/surface-treatment-g4-2026-11-19/installed.json",
     "ports": [
-      {
-        "id": "parts_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "tool",
-          "moving_parts",
-          "optics"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          6,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "tool",
-          "moving_parts",
-          "optics"
-        ]
-      },
-      {
-        "id": "spent_out",
-        "offset": [
-          6,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "new:spent_liquor"
-        ]
-      },
-      {
-        "id": "fume_out",
-        "offset": [
-          3,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "new:solvent_fume"
-        ]
-      }
+      {"id": "parts_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "tool", "moving_parts", "optics"]},
+      {"id": "parts_out", "offset": [6, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "tool", "moving_parts", "optics"]},
+      {"id": "spent_out", "offset": [6, 0], "direction": "north", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["new:spent_liquor"]},
+      {"id": "fume_out", "offset": [3, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2, "carries": ["new:solvent_fume"]}
     ]
   },
   {
@@ -24709,42 +23508,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/liquid-storage-2026-11-20/installed.json",
     "ports": [
-      {
-        "id": "liquid_in",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "tar",
-          "crude_oil",
-          "acid",
-          "diesel"
-        ]
-      },
-      {
-        "id": "liquid_out",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "tar",
-          "crude_oil",
-          "acid",
-          "diesel"
-        ]
-      }
+      {"id": "liquid_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["water", "tar", "crude_oil", "acid", "diesel"]},
+      {"id": "liquid_out", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["water", "tar", "crude_oil", "acid", "diesel"]}
     ]
   },
   {
@@ -24808,42 +23573,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/liquid-storage-2026-11-20/installed.json",
     "ports": [
-      {
-        "id": "liquid_in",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "crude_oil",
-          "diesel",
-          "naphtha",
-          "water",
-          "acid"
-        ]
-      },
-      {
-        "id": "liquid_out",
-        "offset": [
-          1,
-          5
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "crude_oil",
-          "diesel",
-          "naphtha",
-          "water",
-          "acid"
-        ]
-      }
+      {"id": "liquid_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["crude_oil", "diesel", "naphtha", "water", "acid"]},
+      {"id": "liquid_out", "offset": [1, 5], "direction": "south", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["crude_oil", "diesel", "naphtha", "water", "acid"]}
     ]
   },
   {
@@ -24908,44 +23639,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/installations/liquid-storage-2026-11-20/installed.json",
     "ports": [
-      {
-        "id": "liquid_in",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "tar",
-          "crude_oil",
-          "acid",
-          "diesel",
-          "naphtha"
-        ]
-      },
-      {
-        "id": "liquid_out",
-        "offset": [
-          1,
-          5
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "tar",
-          "crude_oil",
-          "acid",
-          "diesel",
-          "naphtha"
-        ]
-      }
+      {"id": "liquid_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["water", "tar", "crude_oil", "acid", "diesel", "naphtha"]},
+      {"id": "liquid_out", "offset": [1, 5], "direction": "south", "kind": "out", "transport_class": "liquid", "height": 0.65, "carries": ["water", "tar", "crude_oil", "acid", "diesel", "naphtha"]}
     ]
   },
   {
@@ -25067,42 +23762,8 @@
     "metrics": "res://art_source/storage/storage_g4_metrics.json",
     "placeable": true,
     "ports": [
-      {
-        "id": "goods_in",
-        "offset": [
-          0,
-          5
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "steel_parts",
-          "basic_tools",
-          "fertiliser",
-          "preserved_vegetables"
-        ]
-      },
-      {
-        "id": "goods_out",
-        "offset": [
-          5,
-          5
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "steel_parts",
-          "basic_tools",
-          "fertiliser",
-          "preserved_vegetables"
-        ]
-      }
+      {"id": "goods_in", "offset": [0, 5], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]},
+      {"id": "goods_out", "offset": [5, 5], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]}
     ]
   },
   {
@@ -25168,52 +23829,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/crushers-2026-11-23/build-review.json",
     "ports": [
-      {
-        "id": "mechanical_in",
-        "offset": [
-          0,
-          2
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "ore_in",
-        "offset": [
-          5,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "hematite",
-          "limestone",
-          "coal"
-        ]
-      },
-      {
-        "id": "crushed_out",
-        "offset": [
-          3,
-          4
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "hematite",
-          "flux",
-          "coal"
-        ]
-      }
+      {"id": "mechanical_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "ore_in", "offset": [5, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["hematite", "limestone", "coal"]},
+      {"id": "crushed_out", "offset": [3, 4], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["hematite", "flux", "coal"]}
     ]
   },
   {
@@ -25282,52 +23900,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/crushers-2026-11-23/build-review.json",
     "ports": [
-      {
-        "id": "mechanical_in",
-        "offset": [
-          0,
-          5
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "ore_in",
-        "offset": [
-          4,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "hematite",
-          "limestone",
-          "coal"
-        ]
-      },
-      {
-        "id": "crushed_out",
-        "offset": [
-          9,
-          9
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "hematite",
-          "flux",
-          "coal"
-        ]
-      }
+      {"id": "mechanical_in", "offset": [0, 5], "direction": "west", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]},
+      {"id": "ore_in", "offset": [4, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["hematite", "limestone", "coal"]},
+      {"id": "crushed_out", "offset": [9, 9], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["hematite", "flux", "coal"]}
     ]
   },
   {
@@ -25394,51 +23969,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/additive-works-2026-11-24/g1-build-review.json",
     "ports": [
-      {
-        "id": "feedstock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "new:metal_powder"
-        ]
-      },
-      {
-        "id": "gas_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "fuel_gas",
-          "coal_gas",
-          "methane"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "moving_parts"
-        ]
-      }
+      {"id": "feedstock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["new:metal_powder"]},
+      {"id": "gas_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["fuel_gas", "coal_gas", "methane"]},
+      {"id": "parts_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "moving_parts"]}
     ]
   },
   {
@@ -25533,36 +24066,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/additive-works-2026-11-24/g2-build-review.json",
     "ports": [
-      {
-        "id": "feedstock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "wire",
-          "sheet"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "moving_parts"
-        ]
-      }
+      {"id": "feedstock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["wire", "sheet"]},
+      {"id": "parts_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "moving_parts"]}
     ]
   },
   {
@@ -25658,35 +24163,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/additive-works-2026-11-24/g3-build-review.json",
     "ports": [
-      {
-        "id": "feedstock_in",
-        "offset": [
-          0,
-          2
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "new:metal_powder"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "moving_parts"
-        ]
-      }
+      {"id": "feedstock_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["new:metal_powder"]},
+      {"id": "parts_out", "offset": [4, 2], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "moving_parts"]}
     ]
   },
   {
@@ -25785,35 +24263,8 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/additive-works-2026-11-24/g4-build-review.json",
     "ports": [
-      {
-        "id": "feedstock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "new:metal_powder"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          3,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "moving_parts"
-        ]
-      }
+      {"id": "feedstock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["new:metal_powder"]},
+      {"id": "parts_out", "offset": [3, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "moving_parts"]}
     ]
   },
   {
@@ -26190,53 +24641,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/cleanroom-2026-11-25/g1-build-review.json",
     "ports": [
-      {
-        "id": "parts_in",
-        "offset": [
-          0,
-          2
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "fabric",
-          "filter_media",
-          "glass"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          5,
-          3
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "bandage",
-          "iv_fluid",
-          "antibiotics"
-        ]
-      },
-      {
-        "id": "air_in",
-        "offset": [
-          5,
-          1
-        ],
-        "direction": "east",
-        "kind": "in",
-        "transport_class": "air",
-        "height": 1.05,
-        "carries": [
-          "air_gas"
-        ]
-      }
+      {"id": "parts_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "fabric", "filter_media", "glass"]},
+      {"id": "parts_out", "offset": [5, 3], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["bandage", "iv_fluid", "antibiotics"]},
+      {"id": "air_in", "offset": [5, 1], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05, "carries": ["air_gas"]}
     ]
   },
   {
@@ -26544,54 +24951,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/cleanroom-2026-11-25/g2-build-review.json",
     "ports": [
-      {
-        "id": "parts_in",
-        "offset": [
-          0,
-          2
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "glass",
-          "filter_media",
-          "fabric"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          8,
-          3
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "vaccines",
-          "chips",
-          "iv_fluid",
-          "antibiotics"
-        ]
-      },
-      {
-        "id": "air_in",
-        "offset": [
-          8,
-          1
-        ],
-        "direction": "east",
-        "kind": "in",
-        "transport_class": "air",
-        "height": 1.05,
-        "carries": [
-          "air_gas"
-        ]
-      }
+      {"id": "parts_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "glass", "filter_media", "fabric"]},
+      {"id": "parts_out", "offset": [8, 3], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["vaccines", "chips", "iv_fluid", "antibiotics"]},
+      {"id": "air_in", "offset": [8, 1], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05, "carries": ["air_gas"]}
     ]
   },
   {
@@ -27994,54 +26356,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/cleanroom-2026-11-25/g3-build-review.json",
     "ports": [
-      {
-        "id": "parts_in",
-        "offset": [
-          0,
-          2
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "glass",
-          "filter_media",
-          "sheet"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          11,
-          3
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "chips",
-          "optics",
-          "medical_equipment",
-          "vaccines"
-        ]
-      },
-      {
-        "id": "air_in",
-        "offset": [
-          11,
-          1
-        ],
-        "direction": "east",
-        "kind": "in",
-        "transport_class": "air",
-        "height": 1.05,
-        "carries": [
-          "air_gas"
-        ]
-      }
+      {"id": "parts_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "glass", "filter_media", "sheet"]},
+      {"id": "parts_out", "offset": [11, 3], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["chips", "optics", "medical_equipment", "vaccines"]},
+      {"id": "air_in", "offset": [11, 1], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05, "carries": ["air_gas"]}
     ]
   },
   {
@@ -29929,52 +28246,9 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/cleanroom-2026-11-25/g4-build-review.json",
     "ports": [
-      {
-        "id": "parts_in",
-        "offset": [
-          0,
-          2
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "parts",
-          "glass",
-          "filter_media",
-          "sheet"
-        ]
-      },
-      {
-        "id": "parts_out",
-        "offset": [
-          14,
-          3
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "chips",
-          "optics"
-        ]
-      },
-      {
-        "id": "air_in",
-        "offset": [
-          14,
-          1
-        ],
-        "direction": "east",
-        "kind": "in",
-        "transport_class": "air",
-        "height": 1.05,
-        "carries": [
-          "air_gas"
-        ]
-      }
+      {"id": "parts_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "glass", "filter_media", "sheet"]},
+      {"id": "parts_out", "offset": [14, 3], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["chips", "optics"]},
+      {"id": "air_in", "offset": [14, 1], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05, "carries": ["air_gas"]}
     ]
   }
 ]

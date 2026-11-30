@@ -15,6 +15,7 @@ func _init(world:WorldState=null) -> void:
 	_world=world if world!=null else WorldState.new()
 func create_map() -> void:
 	_world.create_map()
+	_world.GameWater.enable(_world)
 	publish()
 func publish() -> void:
 	if _navigation==null or _nav_revision!=_world.navigation_revision:
@@ -77,6 +78,37 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 	var id:=-1
 	var message:=""
 	match kind:
+		"water_dam_place":
+			message=preload("res://scripts/water/river_dams.gd").place(_world,a); ok=message.is_empty()
+		"water_dam_change":
+			message=preload("res://scripts/water/river_dams.gd").change(_world,int(a.get("dam",-1)),str(a.get("action","")),int(a.get("height",0))); ok=message.is_empty()
+		"water_pump_source":
+			if b!=null and b.kind=="pump" and a.get("source") in ["auto","river","groundwater"]: b.stats.water_source=a.source; ok=true
+		"hydro_upgrade":
+			message=preload("res://scripts/water/hydro_power.gd").upgrade(_world,b); ok=message.is_empty()
+		"hydro_heights":
+			if b!=null and b.kind in ["hydro_turbine","kaplan_turbine"]:
+				var H=preload("res://scripts/water/hydro_power.gd")
+				H.defaults(_world,b)
+				var previous:Dictionary=b.hydro_connections.duplicate(true)
+				var input:Variant=a.get("input"); var output:Variant=a.get("output")
+				if H.Connections.numeric(input) and H.Connections.numeric(output) and not previous.is_empty():
+					message=b.set_hydro_heights(input,output,previous.bed_local_y,int(a.get("revision",previous.revision)))
+					if message.is_empty(): message=H.connection_error(_world,b)
+					ok=message.is_empty()
+					if not ok: b.hydro_connections=previous
+					else: _world.industry.dirty=true
+		"water_enable":
+			ok=_world.GameWater.enable(_world)
+			message="Dynamic river enabled." if ok else "Dynamic river is already enabled."
+		"water_rain":
+			var value: Variant=a.get("mm_hour")
+			if _world.surface_water!=null and (value is int or value is float) and is_finite(value) and value>=0 and value<=120:
+				_world.surface_water.rain_mps=float(value)/3600000; _world.water_revision+=1; ok=true
+		"water_earthwork":
+			var value: Variant=a.get("delta")
+			if (value is int or value is float) and is_finite(value): ok=_world.GameWater.edit(_world,DataSchema.vector2i_value(a.get("tile")),float(value))
+			message="River-bank terrain updated." if ok else "Choose an unoccupied river-corridor cell and a half-metre adjustment."
 		"attack":
 			if s!=null: ok=_world.combat.order_attack(_world,s,int(a.get("enemy",-1)))
 		"equip_combat":
@@ -90,7 +122,7 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			if s!=null: ok=_world.command_move(s,DataSchema.vector2i_value(a.get("tile")))
 		"assign":
 			var job:=str(a.get("job","Idle"))
-			if b!=null and job=="Work" and b.worker_capacity()==0 and b.kind not in ["tent","campfire"] and not (b.kind=="storage" and s!=null and s.carried_amount>0):
+			if b!=null and job=="Work" and b.worker_capacity()==0 and _world.Access.sleep_capacity(b)==0 and b.kind!="campfire" and not (b.kind=="storage" and s!=null and s.carried_amount>0):
 				message="This building doesn't need workers"
 			elif s!=null:
 				ok=_world.assign(s,job,int(a.get("building",-1)))
@@ -108,7 +140,7 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 		"teleport":
 			if s!=null and a.get("position") is Vector3: ok=_world.teleport(s,a.position)
 		"place_building":
-			var created:=_world.place_building(str(a.get("kind","")),DataSchema.vector2i_value(a.get("tile")),int(a.get("rotation",0)))
+			var created:=_world.place_building(str(a.get("kind","")),DataSchema.vector2i_value(a.get("tile")),int(a.get("rotation",0)),false,int(a.get("wall_tiers",1)),int(a.get("wall_angle",0)))
 			ok=created!=null
 			if ok: id=created.id
 		"recipe":
@@ -123,10 +155,31 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 					"priority": b.priority=clampi(int(DataSchema.number(a.get("value"),3)),1,5); ok=true
 					"condition": b.condition=clampf(DataSchema.number(a.get("value")),0,1); ok=true
 					"hp": b.hp=clampf(DataSchema.number(a.get("value")),0,Definitions.BUILDING_TYPES[b.kind].max_hp); ok=true
+		"start_mine_survey":
+			var host := _world.get_building(int(a.get("host", a.get("building", -1))))
+			ok = preload("res://scripts/mine_survey.gd").start(_world, b, host)
+			message = "Geological survey started." if ok else "Survey unavailable. Check the station, its range and any survey already underway."
+		"set_iron_workings":
+			if preload("res://scripts/iron_pit.gd").office(b) and _world.usable_building(b):
+				_world.frontier.iron_seams = 63 if a.get("all") == true else 1
+				ok = true
+				message = "Working all available seams." if a.get("all") == true else "Working the first seam."
+		"set_iron_seam":
+			ok=preload("res://scripts/iron_pit.gd").set_seam(_world,b,int(a.get("seam",-1)),a.get("enabled")==true)
+		"clear_east_working":
+			message = _world.frontier.assign_clearance(_world, b)
+			ok = message.is_empty()
+			if ok: message = "Clearance assigned to this yard."
 		"focus_dig":
 			ok=_world.frontier.toggle_plot(int(a.get("plot",-1))) if a.get("toggle")==true else _world.frontier.focus_plot(int(a.get("plot",-1)))
 		"recover_ruin":
 			if s!=null: ok=_world.frontier.recover_ruin(_world,s)
+		"collect_loadout":
+			if b!=null and b.kind=="haulage_loadout_g1" and _world.usable_building(b) and not cart.is_empty():ok=_world.Carts.order(_world,cart,_world.Carts.dock_cell(b),true)
+			message="Vehicle heading to the loading bay." if ok else "Assign a driver and keep the loading bay reachable."
+		"deploy_lorry":
+			ok=_world.Carts.deploy_lorry(_world,b)
+			message="Lorry deployed." if ok else "Requires one Truck in stock and a clear vehicle bay."
 		"cart_salvage":
 			if s!=null and not cart.is_empty(): ok=_world.Carts.assign_salvage(_world,cart,s)
 			message="Walking to dismantle the broken pickup for 30 Scrap." if ok else "This vehicle cannot be salvaged, or the settler cannot reach it."

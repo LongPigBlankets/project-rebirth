@@ -35,7 +35,32 @@
     "name": "Extraction",
     "buildings": [
       "pump",
-      "digsite"
+      "digsite",
+      "mine_control_g1",
+      "mine_control_g2",
+      "mine_control_g3",
+      "mine_control_g4",
+      "pit_development_g1",
+      "shaft_development_g1",
+      "shaft_depth_works_g1",
+      "underground_ventilation_g1",
+      "quarry_development_g1",
+      "block_handling_g1",
+      "block_processing_station_g1",
+      "survey_and_assay_g1",
+      "survey_and_assay_g2",
+      "survey_and_assay_g3",
+      "tunnel_support_g1",
+      "quarry_wall_support_g1",
+      "rehabilitation_yard_g1",
+      "ore_sorter_g1",
+      "ore_sorter_g2",
+      "ore_sorter_g3",
+      "concentrate_beneficiation_g1",
+      "concentrate_beneficiation_g2",
+      "concentrate_beneficiation_g3",
+      "mine_waste_handling_g1",
+      "haulage_loadout_g1"
     ]
   },
   {

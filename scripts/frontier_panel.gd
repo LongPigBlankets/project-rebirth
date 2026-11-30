@@ -34,13 +34,13 @@ static func show_panel(ui,kind: String,id: int) -> void:
 				ui._command("cart_release",{"cart":id})
 				ui._select("cart",id))
 		ui._button(ui.inspector,"Unload at nearest Storage",func() -> void: ui._command("cart_unload",{"cart":id}))
-		ui._paragraph(ui.inspector,"Secondary-click ground to drive, or a deposit / workplace to wait there. Nearby workers deliver to the cart. At 50 items it unloads at the nearest reachable Storage and returns. The driver remains linked during food, water and sleep breaks.")
+		ui._paragraph(ui.inspector,"Secondary-click ground to drive, or a deposit / workplace to wait there. Nearby workers deliver to the cart. At full payload it unloads at the nearest reachable Storage and returns. The driver remains linked during food, water and sleep breaks.")
 		ui._paragraph(ui.inspector,"Out of fuel? Select a settler carrying Fuels and secondary-click the vehicle to refuel it. It can also refuel from stored Fuels near Storage or a Workshop. One fuel lasts 1km.")
 	elif kind=="ruin":
 		ui._paragraph(ui.inspector,"Select Mira (settler 3), or another settler with Survival, then secondary-click the ruin. Salvage is placed outside and must be hauled to Storage. The engine unlocks Ada's Inspect Car Engine recipe at the Rudimentary Workshop.")
 	else:
 		dig_controls(ui)
-		ui._paragraph(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. One worker digs 1m per eight effective work-hours; each assistant adds 25% speed to the shared shift. Hematite starts at 2m. Select Mine Hematite at the Digsite to extract one unit per shift with a Basic Tool.")
+		ui._paragraph(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. One worker digs 1m per eight effective work-hours; each assistant adds 25% speed to the shared shift. Survey the area or dig to identify the material.")
 	refresh(ui,kind,id)
 
 static func refresh(ui,kind: String,id: int) -> void:
@@ -51,7 +51,7 @@ static func refresh(ui,kind: String,id: int) -> void:
 		var driver: String="Unassigned"
 		for s in ui.state.settlers:
 			if s.id==int(cart.driver): driver=s.display_name+" · "+s.activity
-		ui.live_details.text="%s\nCargo %d / 50\n%s\nMode: %s\nDriving speed: 0.30m / game-second\nFuel range: %.0fm · 1 Fuel / km"%[driver,ui.state.Carts.count(cart),str(cart.cargo),cart.mode,DataSchema.number(cart.get("fuel_metres"))]
+		ui.live_details.text="%s\nCargo %d / %d\n%s\nMode: %s\nDriving speed: 0.30m / game-second\nFuel range: %.0fm · 1 Fuel / km"%[driver,ui.state.Carts.count(cart),ui.state.Carts.capacity(cart),str(cart.cargo),cart.mode,DataSchema.number(cart.get("fuel_metres"))]
 	elif kind=="ruin":
 		ui.live_details.text="Salvaged — haul the goods to Storage" if ui.state.frontier.ruin_recovered else "Contains 1 Car Engine and 10 Fuels\nRequires Survival"
 	elif kind=="excavation":
@@ -60,9 +60,10 @@ static func refresh(ui,kind: String,id: int) -> void:
 		for depth in ui.state.frontier.depths:
 			volume+=depth
 			if depth>=2: exposed+=1
-		ui.live_details.text="10×10m patch\nExcavated %dm³\nHematite exposed in %d / 100 plots"%[volume,exposed]
+		ui.live_details.text="10×10m patch\nExcavated %dm³" % volume
+		if ui.state.frontier.iron_identified(): ui.live_details.text += "\nHematite exposed in %d / 100 plots" % exposed
 		ui.live_details.text+="\nSelected plots: %d / 100 (none = whole patch)"%ui.state.frontier.focused_plots.size()
-		ui.live_details.text+="\nEach 1m ore block: 10 hematite\n1 hematite per work cycle"
+		if exposed > 0: ui.live_details.text+="\nEach 1m ore block: 10 hematite\n1 hematite per work cycle"
 		update_dig_grid(ui)
 
 static func dig_controls(ui) -> void:
@@ -94,7 +95,7 @@ static func dig_controls(ui) -> void:
 	ui._button(ui.inspector,"Clear focus · dig whole patch",func() -> void:
 		ui._command("focus_dig",{"plot":-1})
 		refresh(ui,"excavation",0))
-	ui._paragraph(ui.inspector,"North ↑ · numbers show depth in metres. Click to toggle squares; gold marks your selection. Both Dig and Mine Hematite use selected plots, shallowest first. No selection = whole patch. Hover an exposed plot for hematite remaining in its current block.")
+	ui._paragraph(ui.inspector,"North ↑ · numbers show depth in metres. Click to toggle squares; gold marks your selection. Digging and mining use the shallowest selected plot first. Clear the selection to work the whole patch.")
 	update_dig_grid(ui)
 
 static func update_dig_grid(ui) -> void:
@@ -104,10 +105,14 @@ static func update_dig_grid(ui) -> void:
 		var button: Button=grid.get_child(i)
 		button.text=str(ui.state.frontier.depths[i])
 		button.set_pressed_no_signal(i in ui.state.frontier.focused_plots)
+		if ui.state.frontier.east_working_blocked and preload("res://scripts/frontier.gd").east_plot(i):
+			button.text = "×"
+			button.tooltip_text = "East working blocked. Assign a nearby Rehabilitation Yard G1 to clear it."
+			continue
 		button.tooltip_text="1m plot · current depth %dm"%ui.state.frontier.depths[i]
 		if ui.state.frontier.depths[i]>=2:
 			button.tooltip_text+="\nHematite remaining: %d / 10 in this 1m block\n1 per work cycle; after 10, dig down 1m to the next block."%ui.state.frontier.ore_remaining(i)
-		else: button.tooltip_text+="\nDig to 2m to expose hematite."
+		else: button.tooltip_text+="\nDig here to expose the underlying rock."
 
 static func furnace_controls(ui,b) -> void:
 	if b.kind=="digsite":

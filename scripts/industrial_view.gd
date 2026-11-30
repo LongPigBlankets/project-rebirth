@@ -1,6 +1,7 @@
 extends RefCounted
 ## Cheap static module meshes and clearly labelled, colour-coded edge connectors.
 const Modules=preload("res://scripts/industrial_modules.gd")
+const Survey = preload("res://scripts/mine_survey.gd")
 const PortPulse=preload("res://shaders/port_match.gdshader")
 const Tokens=preload("res://scripts/style_tokens.gd")
 static func build(view,visual,b,hillside:bool=false) -> void:
@@ -9,7 +10,8 @@ static func build(view,visual,b,hillside:bool=false) -> void:
 	if b.kind in preload("res://scripts/retort_factory.gd").SUPPORTED or preload("res://scripts/module_routes.gd").factory(b.kind)=="retort":
 		visual.add_child(preload("res://scripts/retort_factory.gd").create(b.kind))
 		return
-	var power=preload("res://scripts/power_factory.gd").create(b.kind)
+	var model_kind: String = Survey.ID if b.stats.get("survey_layout") == 1 else b.kind
+	var power=preload("res://scripts/power_factory.gd").create(model_kind,hillside,int(b.stats.get("wall_tiers",1)),int(b.stats.get("wall_angle",0)))
 	if power!=null:
 		visual.add_child(power)
 		return
@@ -93,7 +95,110 @@ static func port_markers(view,parent,b,origin: Vector3,valid: bool=true) -> void
 				other.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var label:=Label3D.new(); label.text=p.id.replace("_"," ").to_upper()+(" · CONNECTED" if matches.has(p.id) else ""); label.font_size=24; label.pixel_size=0.012
 		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED; label.position=point+Vector3.UP*0.65; parent.add_child(label)
+static func survey_controls(ui, b) -> void:
+	var hosts := [b]
+	if b.stats.get("survey_layout") == 1:
+		ui._paragraph(ui.inspector,"This station uses its original compact plot. Move it to clear ground to fit the larger building.")
+	if Survey.is_control(b.kind):
+		for other in ui.state.buildings:
+			if Survey.can_dispatch(b, other): hosts.append(other)
+	for host in hosts:
+		var level := Survey.grade(host.kind)
+		var title := "Survey area" if level == 0 else "Start G%d survey" % level
+		if host.id != b.id: title = "Dispatch %s #%d" % [host.display_name, host.id]
+		var button: Button = ui._button(ui.inspector, "%s · %d days · %s m" % [title, Survey.DAYS[level], str(Survey.radius_m(host.kind)).trim_suffix(".0")], func():
+			ui.message(ui._command("start_mine_survey", {"building": b.id, "host": host.id}).message))
+		button.name = "StartSurvey%d" % host.id
+		button.disabled = host.stats.has("survey_seconds") or not ui.state.usable_building(b) or not ui.state.usable_building(host) or b.mode != "production" or host.mode != "production"
+
+static func survey_controls_state(world, b) -> Array:
+	# Refresh action buttons and seam selectors only when their availability changes.
+	var result := [world.frontier.iron_survey_grade]
+	for host in world.buildings:
+		if host.id == b.id or Survey.can_dispatch(b, host):
+			result.append([host.id, host.stats.has("survey_seconds"), world.usable_building(host), host.mode])
+	return result
+
 static func controls(ui,b) -> void:
+	var pit=preload("res://scripts/iron_pit.gd")
+	if Survey.can_survey(b.kind):
+		if b.under_construction: return
+		ui.inspector.set_meta("survey_controls", survey_controls_state(ui.state, b))
+		survey_controls(ui, b)
+		if not Survey.is_control(b.kind) or not pit.office(b): return
+		var level: int = ui.state.frontier.iron_survey_grade
+		if level < 2:
+			ui._paragraph(ui.inspector, "Workings can run together. A G2 survey identifies individual seams.")
+			if level == 1:
+				ui._paragraph(ui.inspector, "Frontier hematite · more than 2 seams.")
+			for all_seams in [false, true]:
+				var label := "Work all available seams" if all_seams else "Work the first seam"
+				ui._button(ui.inspector, label, func(): ui.message(ui._command("set_iron_workings", {"building": b.id, "all": all_seams}).message))
+			return
+		ui._paragraph(ui.inspector,"Select the seams to work at the frontier hematite deposit.")
+		for i in pit.QUALITY.size():
+			var toggle := CheckButton.new()
+			toggle.name = "IronSeam%d" % (i + 1)
+			toggle.text = "Seam %d" % (i + 1)
+			if level >= 3: toggle.text += "    ·    %d%% quality" % pit.QUALITY[i]
+			toggle.button_pressed = (int(ui.state.frontier.iron_seams) & (1 << i)) != 0
+			toggle.toggled.connect(func(active: bool):
+				var result = ui._command("set_iron_seam", {"building": b.id, "seam": i, "enabled": active})
+				if not result.ok: toggle.set_pressed_no_signal(not active))
+			ui.inspector.add_child(toggle)
+		return
+	if b.kind=="pit_development_g1":
+		ui._paragraph(ui.inspector,"Assign one miner near the frontier hematite deposit. Select working seams at a nearby Mine Control and connect the east discharge to the mixed inlet of an Ore Sorter.")
+		return
+	if b.kind=="concentrate_beneficiation_g1":
+		ui._paragraph(ui.inspector,"A staffed jig recovers 100 kg of hematite from each 800 kg of fresh sorter rejects. Connect the raised skip to loadout and the tailings launder to Mine Waste Handling.")
+		return
+	if b.kind == "tunnel_support_g1":
+		ui._paragraph(ui.inspector, "Three timber portal sets leave a route through the middle of the tunnel.")
+		return
+	if b.kind == "quarry_wall_support_g1":
+		ui._paragraph(ui.inspector, "Quarry wall · " + preload("res://scripts/mine_support.gd").description(int(b.stats.wall_tiers),int(b.stats.wall_angle)))
+		return
+	if b.kind == "rehabilitation_yard_g1":
+		if not ui.state.frontier.east_working_blocked:
+			ui._paragraph(ui.inspector, "The east hematite working is open for digging and mining.")
+		elif not preload("res://scripts/frontier.gd").within_recovery_range(b):
+			ui._paragraph(ui.inspector, "The east hematite working lies beyond this yard’s 30 m reach.")
+		else:
+			ui._paragraph(ui.inspector, "One worker clears the east hematite working in one working hour. Shoring uses 5 wood and 5 iron once per repair.")
+			ui._button(ui.inspector, "Assign east hematite working", func():
+				ui.message(ui._command("clear_east_working", {"building":b.id}).message))
+		return
+	if b.kind == "quarry_development_g1":
+		ui._paragraph(ui.inspector, "Assign a quarry worker to open the working face. Four working hours expose the first block. Each further block needs one working hour. Align the derrick on the open side and assign a separate winch operator for pickup.")
+		return
+	if b.kind=="block_processing_station_g1":
+		ui._paragraph(ui.inspector,"Connect the east bed to Block Handling G1 and the west chute to the sorter’s mixed inlet. One operator splits each block and returns oversize pieces to the breaker. Maximum feed size 50 mm. Blocks processed: %d." % b.batches)
+		return
+	if b.kind=="ore_sorter_g3":
+		ui._paragraph(ui.inspector,"Connect up to three east chutes to loadout. Each batch assigns its ore streams to the connected chutes in order. Rejects go north. Closed gate plates carry material to the next opening.")
+		for token in b.stats.get("ore_chutes",{}):
+			var port: String=b.stats.ore_chutes[token]
+			var number: int=preload("res://scripts/optical_sorter.gd").OUTLETS.find(port)+1
+			ui._paragraph(ui.inspector,"%s · G%d → Ore %d" % [Definitions.GOODS[Modules.Inventory.good(token)].name,Modules.Inventory.grade(token),number])
+		return
+	if Modules.is_ore_sorter(b):
+		ui._paragraph(ui.inspector,"One operator screens and picks the mixed batch. Connect the primary outlet to loadout and the reject outlet to the dry inlet of Mine Waste Handling G1. Each outlet holds its batch until collected.")
+		return
+	if b.kind=="haulage_loadout_g1":
+		for vehicle in ui.state.frontier.carts:
+			if int(vehicle.driver)>=0 and not vehicle.get("broken",false):
+				ui._button(ui.inspector,"Collect here · "+ui.state.Carts.display_name(vehicle)+" #"+str(vehicle.id),func():ui.message(ui._command("collect_loadout",{"building":b.id,"cart":vehicle.id}).message))
+		ui._button(ui.inspector,"Deploy lorry · 1 Truck",func():ui.message(ui._command("deploy_lorry",{"building":b.id}).message))
+		ui._paragraph(ui.inspector,"Station a driven vehicle at the east bay to collect sorted goods. Pickup payload 300 kg. Lorry payload 1,000 kg.")
+		ui._paragraph(ui.inspector,"Align the east dock with the derrick’s west cradle connection. One yard operator draws the block to dispatch. At the dock: %d · Dispatched: %d." % [int(b.inventory_buffers.get("dimension_stone_block",0)),int(b.stats.get("blocks_dispatched",0))])
+		return
+	if b.kind == "block_handling_g1":
+		ui._paragraph(ui.inspector, "Assign one winch operator. Connect the quarry face to the derrick and the cradle to a staffed loadout. The winch takes the next cut block when the loadout clears the cradle. A standalone derrick uses its staged pick bed.")
+		return
+	if b.kind == "underground_ventilation_g1":
+		ui._paragraph(ui.inspector, "The blower feeds one working face through its own supply duct and exhaust stack. It operates without workers or port connections.")
+		return
 	if b.kind=="boiler":
 		ui._paragraph(ui.inspector,"West entry face: fuel IN + raised steam OUT · South: water IN · North: hot water OUT. Rotate with R. Select one product and fuel in the recipe menu. Inputs/hot water still use settlement storage; automatic pipe transfer and steam consumers are not implemented yet.")
 		ui._paragraph(ui.inspector,"Steam is kept in the boiler buffer (8 kg maximum), not carried by settlers. A full buffer stops steam production without consuming more fuel. See Resources → Steam for the live quantity.")

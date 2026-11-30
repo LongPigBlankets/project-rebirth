@@ -7,6 +7,17 @@ const DAY:=86400.0
 const HEMATITE_PER_BLOCK:=10
 var depths: Array[int]=[]
 var hematite_mined: Array[int]=[] # Units extracted from each current 1m ore block.
+# A collapsed approach serves the easternmost ten plots of the frontier hematite deposit.
+const EAST_WORKING := Rect2(147, 100, 1, 10)
+const RECOVERY_RANGE_M := 30.0
+const CLEARANCE_SECONDS := 3600.0
+var east_working_blocked := true
+var clearance_yard_id := -1
+var clearance_seconds := -1.0 # -1 until the shoring supplies have been issued.
+var iron_seams:=1 # Six accessible seams, first working by default.
+var iron_cursor:=0
+var iron_survey_grade := -1 # No report yet. Grade 0 is an unassisted geological survey.
+var survey_reports := {}
 var revision:=0
 var focused_plots: Array[int]=[]
 # Compatibility for older callers/saves that knew only one selected plot.
@@ -21,6 +32,9 @@ func _init() -> void:
 	depths.fill(0)
 	hematite_mined.resize(100)
 	hematite_mined.fill(0)
+
+func iron_identified() -> bool:
+	return iron_survey_grade >= 0 or depths.max() >= 2
 
 func focus_plot(index: int) -> bool:
 	if index < -1 or index>=100: return false
@@ -41,11 +55,59 @@ func ore_remaining(index: int) -> int:
 	if index<0 or index>=100 or depths[index]<2: return 0
 	return HEMATITE_PER_BLOCK-hematite_mined[index]
 
-func placement_error(world,kind: String,tile: Vector2i,rotation: int,ignore_id: int) -> String:
+static func east_plot(index: int) -> bool:
+	return index >= 0 and index < 100 and index % 10 == 9
+
+static func within_recovery_range(yard) -> bool:
+	var position: Vector3 = yard.world_position()
+	var point := Vector2(position.x, position.z)
+	return point.distance_to(point.clamp(EAST_WORKING.position, EAST_WORKING.end)) <= RECOVERY_RANGE_M
+
+func assign_clearance(world, yard) -> String:
+	if yard == null or yard.kind != "rehabilitation_yard_g1" or not world.usable_building(yard):
+		return "Select a completed, enabled rehabilitation yard."
+	if not east_working_blocked: return "The east hematite working is already open."
+	if not within_recovery_range(yard): return "The east working is beyond the yard’s 30 m reach."
+	clearance_yard_id = yard.id
+	return ""
+
+func clearance_tick(world, yard) -> void:
+	if not east_working_blocked:
+		yard.status = "East hematite working open"
+		return
+	if yard.id != clearance_yard_id or not within_recovery_range(yard):
+		yard.status = "Awaiting clearance order" if within_recovery_range(yard) else "No blocked working within 30 m"
+		return
+	if not world.usable_building(yard) or yard.mode != "production" or yard.stats.workers_present == 0:
+		yard.status = "Clearance paused · requires an operating yard and one worker"
+		return
+	if clearance_seconds < 0:
+		var stock = preload("res://scripts/graded_inventory.gd")
+		var materials: Dictionary = stock.plan(world.stock, [{"good":"wood", "qty":5}, {"good":"iron", "qty":5}])
+		if not materials.ok:
+			yard.status = "Waiting for 5 wood and 5 iron for shoring"
+			return
+		stock.take(world.stock, materials.items)
+		for token in materials.items:
+			world.GoodsAccounting.record(world, stock.good(token), 0, materials.items[token], stock.grade(token))
+		clearance_seconds = 0
+	world.industry.operate(world, yard, "mining")
+	clearance_seconds += Definitions.TICK
+	yard.status = "Clearing east hematite working · %d%%" % int(100 * clearance_seconds / CLEARANCE_SECONDS)
+	if clearance_seconds >= CLEARANCE_SECONDS:
+		east_working_blocked = false
+		clearance_yard_id = -1
+		clearance_seconds = -1
+		yard.status = "East hematite working reopened"
+		yard.batches += 1
+		revision += 1
+
+func placement_error(world,kind: String,tile: Vector2i,rotation: int,ignore_id: int,wall_angle: int=0) -> String:
 	var candidate:=BuildingData.new()
 	candidate.kind=kind
 	candidate.tile=tile
 	candidate.quarter_turns=rotation
+	if kind=="quarry_wall_support_g1": candidate.stats.wall_angle=wall_angle
 	var rect:=Rect2i(tile,candidate.footprint())
 	if rect.intersects(PATCH_TILES): return "Keep the excavation patch clear."
 	if rect.grow(1).has_point(RUIN): return "The ruined building occupies this site."
@@ -80,13 +142,20 @@ func dig_tick(world,b: BuildingData) -> void:
 		b.stats.pooled_dig_progress=true
 	var mining: bool=b.current_recipe=="mine_hematite"
 	var plot: int=-1
+	var blocked_target := false
 	var lowest:=2147483647
 	for i in range(100):
 		if not focused_plots.is_empty() and i not in focused_plots: continue
+		if east_working_blocked and east_plot(i):
+			blocked_target = true
+			continue
 		if (depths[i]>=2 if mining else depths[i]<2) and depths[i]<lowest:
 			plot=i
 			lowest=depths[i]
 	if plot<0:
+		if blocked_target and (not focused_plots.is_empty() or not mining):
+			b.status = "East hematite working blocked · assign a Rehabilitation Yard G1"
+			return
 		b.status="Expose hematite at 2m in the selected plots first" if mining else ("Selected plots reached 2m — choose more plots or Mine Hematite" if not focused_plots.is_empty() else "Hematite exposed — select Mine Hematite")
 		return
 	var people: Array=[]
@@ -172,10 +241,14 @@ func connect_furnaces(world,crucible: BuildingData,source_id: int,destination_id
 	return true
 
 func to_dict() -> Dictionary:
-	return {"depths":depths,"hematite_mined":hematite_mined,"focused_plots":focused_plots,"focused_plot":focused_plot,"ruin_recovered":ruin_recovered,"refugees_arrived":refugees_arrived,"carts":carts}
+	return {"survey_reports":survey_reports, "iron_survey_grade":iron_survey_grade, "iron_seams":iron_seams,"iron_cursor":iron_cursor,"east_working_blocked":east_working_blocked,"clearance_yard_id":clearance_yard_id,"clearance_seconds":clearance_seconds,"depths":depths,"hematite_mined":hematite_mined,"focused_plots":focused_plots,"focused_plot":focused_plot,"ruin_recovered":ruin_recovered,"refugees_arrived":refugees_arrived,"carts":carts}
 
 func restore(value: Variant) -> void:
 	var d:=DataSchema.dictionary(value)
+	survey_reports = DataSchema.dictionary(d.get("survey_reports")).duplicate(true)
+	iron_survey_grade = clampi(int(d.get("iron_survey_grade", -1)), -1, 3)
+	iron_seams=clampi(int(d.get("iron_seams",1)),0,63)
+	iron_cursor=posmod(int(d.get("iron_cursor",0)),6)
 	focused_plots.clear()
 	if d.get("focused_plots") is Array:
 		for value_index in d.focused_plots:
@@ -193,6 +266,13 @@ func restore(value: Variant) -> void:
 	var mined:=DataSchema.array(d.get("hematite_mined"))
 	for i in range(mini(100,mined.size())):
 		if depths[i]>=2: hematite_mined[i]=clampi(int(DataSchema.number(mined[i])),0,HEMATITE_PER_BLOCK-1)
+	# Preserve access in older saves where the player already dug this working.
+	east_working_blocked = d.get("east_working_blocked", true) == true
+	if not d.has("east_working_blocked"):
+		for index in range(9, 100, 10):
+			if depths[index] > 0: east_working_blocked = false
+	clearance_yard_id = int(DataSchema.number(d.get("clearance_yard_id"), -1)) if east_working_blocked else -1
+	clearance_seconds = clampf(DataSchema.number(d.get("clearance_seconds"), -1), -1, CLEARANCE_SECONDS) if east_working_blocked else -1
 	ruin_recovered=d.get("ruin_recovered")==true
 	refugees_arrived=d.get("refugees_arrived")==true
 	carts.clear()
@@ -210,11 +290,13 @@ func restore(value: Variant) -> void:
 		var mode:=DataSchema.string_value(entry.get("mode"),"manual")
 		if mode not in ["site","manual","unload"]: mode="manual"
 		var cargo: Dictionary={}
-		var capacity:=50
+		var capacity:=preload("res://scripts/cart_logistics.gd").capacity(entry)
 		for good in DataSchema.dictionary(entry.get("cargo")):
 			if not Definitions.GOODS.has(preload("res://scripts/graded_inventory.gd").good(good)): continue
 			var amount:=clampi(int(DataSchema.number(entry.cargo[good])),0,capacity)
 			cargo[good]=amount
 			capacity-=amount
-		carts.append({"id":id,"vehicle_kind":"pickup" if entry.get("vehicle_kind")=="pickup" else "cart","broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[clampf(DataSchema.number(p[0]),-99,249),0,clampf(DataSchema.number(p[2]),-49,199)],"site":[site.x,site.y],"mode":mode,"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
+		carts.append({"id":id,"vehicle_kind":str(entry.vehicle_kind) if entry.get("vehicle_kind") in ["pickup","lorry"] else "cart","broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[clampf(DataSchema.number(p[0]),-99,249),0,clampf(DataSchema.number(p[2]),-49,199)],"site":[site.x,site.y],"mode":mode,"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
+		if entry.get("vehicle_kind") == "pickup" and entry.get("appearance") in preload("res://scripts/pickup_view.gd").APPEARANCES:
+			carts.back()["appearance"] = entry.appearance
 	revision+=1

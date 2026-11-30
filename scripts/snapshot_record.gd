@@ -51,6 +51,7 @@ func entry_tiles() -> Array[Vector2i]: return _source.entry_tiles()
 func work_tiles() -> Array[Vector2i]: return _source.work_tiles()
 func worker_capacity() -> int: return _source.worker_capacity()
 func progress(good:String) -> int: return _source.progress(good)
+func iron_identified() -> bool: return _source.iron_identified()
 func ore_remaining(index:int) -> int: return _source.ore_remaining(index)
 func unlocked(topic:String) -> bool: return _source.unlocked(topic)
 func goods() -> Array[String]:

@@ -10,6 +10,7 @@ var hill_noise:=FastNoiseLite.new()
 var material_textures: Dictionary={}
 var clearing_texture: ImageTexture
 var clearing_image:Image
+var shaft_mask: ImageTexture
 var grass_clearing_texture:ImageTexture
 var grass_clearing_image:Image
 const DetailBatch=preload("res://scripts/detail_batch.gd")
@@ -277,6 +278,7 @@ func _details(model) -> void:
 func update_clearings(model) -> void:
 	# Includes the western annex, excavation, entrances and work areas. GPU mask
 	# updates only on structural changes, never in simulation/movement hot loops.
+	_update_shaft_openings(model.buildings)
 	var clearings:=Image.create(175,125,false,Image.FORMAT_R8)
 	var regions:Array[Rect2i]=[Rect2i(68,49,7,7),Rect2i(model.Frontier.RUIN-Vector2i(3,3),Vector2i(7,7))]
 	for building in model.buildings:
@@ -300,6 +302,48 @@ func update_clearings(model) -> void:
 		for label in ["RiverBoulders","ShoreDriftwood"]:
 			get_node(label).material_override.set_shader_parameter("building_clearings",clearing_texture)
 		river_details.update_clearings(clearings)
+
+# Each map cell stores its clipped shaft rectangle in local [0,1] coordinates.
+# This opens the terrain precisely at the lining, including on rotated placements.
+func _update_shaft_openings(buildings: Array) -> void:
+	var shafts := buildings.filter(func(b): return ((b.kind=="quarry_development_g1" and b.stats.has("excavation_minutes")) or b.kind in ["shaft_development_g1","shaft_depth_works_g1","rehabilitation_yard_g1","concentrate_beneficiation_g1","mine_waste_handling_g1"]) and not b.under_construction)
+	var mat: ShaderMaterial = get_node("Ground").material_override
+	mat.set_shader_parameter("has_shafts",not shafts.is_empty())
+	if shafts.is_empty(): return
+	var img := Image.create(175,125,false,Image.FORMAT_RGBA8)
+	img.fill(Color(1,1,0,0))
+	for shaft in shafts:
+		var r := Basis(Vector3.UP,-shaft.quarter_turns*PI/2)
+		var near := Vector3(-1.04,0,-1.18)
+		var far := Vector3(1.86,0,1.16)
+		if shaft.kind=="quarry_development_g1":
+			near=preload("res://scripts/quarry_excavation.gd").NEAR
+			far=preload("res://scripts/quarry_excavation.gd").FAR
+		if shaft.kind=="shaft_depth_works_g1":
+			near=Vector3(1.415,0,.55)
+			far=Vector3(2.865,0,1.69)
+		if shaft.kind=="rehabilitation_yard_g1":
+			near=Vector3(1.55,0,-.85)
+			far=Vector3(5.30,0,3.40)
+		if shaft.kind in ["concentrate_beneficiation_g1","mine_waste_handling_g1"]:
+			# Both assets provide their own excavated ground throughout their footprint.
+			var size := DataSchema.vector2i_value(Definitions.BUILDING_TYPES[shaft.kind].footprint)
+			near=Vector3(-size.x,0,-size.y)
+			far=Vector3(size.x,0,size.y)
+		var a: Vector3 = shaft.world_position()+r*near
+		var b: Vector3 = shaft.world_position()+r*far
+		var low := Vector2(a.x,a.z).min(Vector2(b.x,b.z))/2
+		var high := Vector2(a.x,a.z).max(Vector2(b.x,b.z))/2
+		for x in range(floori(low.x),ceili(high.x)):
+			for z in range(floori(low.y),ceili(high.y)):
+				if x < -50 or x >= 125 or z < -25 or z >= 100: continue
+				var cell := Vector2(x,z)
+				var lo := (low-cell).clamp(Vector2.ZERO,Vector2.ONE)
+				var hi := (high-cell).clamp(Vector2.ZERO,Vector2.ONE)
+				img.set_pixel(x+50,z+25,Color(lo.x,lo.y,hi.x,hi.y))
+	if shaft_mask==null: shaft_mask=ImageTexture.create_from_image(img)
+	else: shaft_mask.update(img)
+	mat.set_shader_parameter("shaft_openings",shaft_mask)
 
 func _paint_clearings(clearings:Image,regions:Array[Rect2i]) -> void:
 	for region in regions:

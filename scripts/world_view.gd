@@ -381,6 +381,15 @@ func refresh_buildings() -> void:
 		var node = Node3D.new()
 		node.position = b.world_position()
 		node.position.y=state.walking_surface_height(node.position) if b.kind!="bridge" else 0.0
+		var mine_site: Dictionary={}
+		if b.kind in ["mine_control_g1","mine_control_g2","mine_control_g3","mine_control_g4"]:
+			mine_site=preload("res://scripts/mine_control.gd").site(state.terrain_heights,b)
+			node.position.y=mine_site.deck_y
+		elif b.kind=="quarry_development_g1" and b.stats.has("excavation_minutes"):
+			node.position.y=preload("res://scripts/quarry_excavation.gd").datum(state.terrain_heights,b)
+		elif b.kind=="pit_development_g1":
+			mine_site=preload("res://scripts/pit_development.gd").site(state.terrain_heights,b)
+			node.position.y=mine_site.deck_y
 		buildings_root.add_child(node)
 		var visual = Node3D.new()
 		visual.rotation.y = -b.quarter_turns * PI * 0.5
@@ -388,6 +397,8 @@ func refresh_buildings() -> void:
 		var size: Vector2i = Definitions.BUILDINGS[b.kind].size
 		if b.stats.get("survey_layout") == 1: size = Vector2i(2,1)
 		if b.kind=="furnace" and b.furnace_layout==1: size=Vector2i(3,3)
+		if b.kind=="furnace" and b.furnace_layout==2: size=Vector2i(6,3)
+		if b.kind == "quarry_wall_support_g1": size = preload("res://scripts/mine_support.gd").size(int(b.stats.wall_angle))
 		var width: float = size.x * 2.0 - 0.3
 		var depth: float = size.y * 2.0 - 0.3
 		var color: Color = Definitions.BUILDINGS[b.kind].color
@@ -395,10 +406,10 @@ func refresh_buildings() -> void:
 		if b.under_construction:
 			preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		else:
-			if b.kind not in ["tent", "storage", "latrine", "workshop", "advanced_workshop", "oven", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty():
+			if not TentFactory.MODELS.has(b.kind) and b.kind not in ["storage", "latrine", "workshop", "advanced_workshop", "oven", "kiln", "digsite", "mine_control_g1", "mine_control_g2", "mine_control_g3", "mine_control_g4", "pump", "campfire", "boiler"] and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty():
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
-			if b.kind not in ["workshop","advanced_workshop","furnace","coking_furnace"] and (Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty()): IndustrialView.build(self,visual,b)
-			if not b.hydro_connections.is_empty() and b.hydro_connection_error.is_empty():
+			if b.kind not in ["workshop","advanced_workshop","furnace","coking_furnace"] and (Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty()): IndustrialView.build(self,visual,b,mine_site.get("slope",false))
+			if not b.hydro_connections.is_empty() and b.hydro_connection_error.is_empty() and b.kind not in ["hydro_turbine","kaplan_turbine"]:
 				visual.add_child(preload("res://scripts/hydro_connection_visual.gd").create(b.kind,b.hydro_connections))
 			if b.kind in ["hydro_turbine","kaplan_turbine"] and not b.hydro_connections.is_empty():
 				visual.add_child(preload("res://scripts/hydro_connection_visual.gd").direct_dam(b.hydro_connections))
@@ -429,6 +440,8 @@ func refresh_buildings() -> void:
 					visual.add_child(preload("res://scripts/steel_factory.gd").create("furnace",b.furnace_layout==1,b.furnace_layout))
 				"workshop", "advanced_workshop":
 					visual.add_child(preload("res://scripts/workshop_factory.gd").create(b.kind))
+				"mine_control_g1","mine_control_g2","mine_control_g3","mine_control_g4":
+					visual.add_child(preload("res://scripts/mine_control.gd").create(state.terrain_heights,b,mine_site))
 				"digsite":
 					visual.add_child(preload("res://scripts/digsite_factory.gd").create())
 				"crucible":
@@ -443,6 +456,9 @@ func refresh_buildings() -> void:
 		var footprint = b.footprint()
 		var hit_height: float = 0.3 if b.kind == "bridge" else 39.0 if b.kind=="dense_housing_g3" else 19.0 if b.kind=="dense_housing_g2" else 11.45 if b.kind=="dense_housing_g1" else 8.5 if b.kind=="housing_g5" else 8.0 if b.kind=="housing_g4" else 7.4 if b.kind=="housing_g3" else 4.3 if b.kind in ["tent","housing_g2"] else 9.0 if b.kind=="furnace" and b.furnace_layout!=1 else 8.0 if b.kind in ["exhaust_tower","furnace"] else 12.0 if b.kind == "exhaust_chimneys" else 4.0
 		if b.kind in ["water_wheel","coking_furnace"]: hit_height=5.3
+		if b.kind=="mine_control_g2": hit_height=8.05
+		if b.kind=="mine_control_g3": hit_height=16.61
+		if b.kind=="mine_control_g4": hit_height=17.47
 		if b.kind=="retort": hit_height=5.0
 		if b.kind=="brick_retort": hit_height=6.0
 		if b.kind=="alloy_retort": hit_height=7.5
@@ -455,7 +471,12 @@ func refresh_buildings() -> void:
 		if b.kind=="electric_injection_lance": hit_height=4.5
 		var routed_height:float=preload("res://scripts/module_routes.gd").hit_height(b.kind)
 		if routed_height>0.0: hit_height=routed_height
-		_collider(node, Vector3(footprint.x * 2, hit_height, footprint.y * 2), Vector3(0, hit_height * 0.5, 0), "building", b.id)
+		if b.stats.get("survey_layout") == 1: hit_height = 2.0
+		if b.kind == "quarry_wall_support_g1": hit_height = preload("res://scripts/mine_support.gd").height(int(b.stats.wall_tiers),int(b.stats.wall_angle))
+		if not b.under_construction and b.kind in ["tunnel_support_g1","quarry_wall_support_g1"]:
+			preload("res://scripts/mine_support.gd").add_colliders(self,node,b,hit_height)
+		else:
+			_collider(node, Vector3(footprint.x * 2, hit_height, footprint.y * 2), Vector3(0, hit_height * 0.5, 0), "building", b.id)
 		var markers=Node3D.new()
 		markers.name="AccessMarkers"
 		markers.visible=b.id==selected_access_building
@@ -478,6 +499,11 @@ func refresh_buildings() -> void:
 			glow.shadow_enabled=false
 			visual.add_child(glow)
 			node.set_meta("hearth",glow)
+		if b.kind=="quarry_development_g1" and not b.under_construction:
+			var quarry: Node3D=visual.find_child("DetailedPower_quarry_development_g1",true,false)
+			if quarry!=null:
+				preload("res://scripts/quarry_excavation.gd").update_model(quarry,b,map_layer.get_node("Terrain"),state.terrain_heights)
+				preload("res://scripts/quarry_lift.gd").face_pose(quarry,b)
 		building_nodes[b.id] = node
 		if b.worker_capacity()>0:
 			var label=Label3D.new()
@@ -502,6 +528,18 @@ func update_people() -> void:
 	for b in state.buildings:
 		if building_nodes.has(b.id) and building_nodes[b.id].get_meta("construction",false)!=b.under_construction:
 			refresh_buildings(); break
+	for b in state.buildings:
+		if b.kind not in ["quarry_development_g1","block_handling_g1","haulage_loadout_g1","block_processing_station_g1","concentrate_beneficiation_g1","ore_sorter_g3"] or b.under_construction or not building_nodes.has(b.id): continue
+		var model: Node3D = building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
+		if model != null:
+			if b.kind == "quarry_development_g1":
+				preload("res://scripts/quarry_excavation.gd").update_model(model,b,map_layer.get_node("Terrain"),state.terrain_heights)
+				preload("res://scripts/quarry_lift.gd").face_pose(model,b)
+			elif b.kind=="concentrate_beneficiation_g1": preload("res://scripts/iron_jig_view.gd").pose(model,b)
+			elif b.kind=="ore_sorter_g3": preload("res://scripts/optical_sorter.gd").pose(model,b)
+			elif b.kind=="block_processing_station_g1": preload("res://scripts/quarry_processing.gd").pose(model,b)
+			elif b.kind=="haulage_loadout_g1": preload("res://scripts/quarry_collection.gd").yard_pose(model,b)
+			else: preload("res://scripts/quarry_lift.gd").pose(model,b)
 	for id in people_nodes.keys():
 		if not state.settlers.any(func(s): return s.id==id):
 			remove_child(people_nodes[id]); people_nodes[id].queue_free(); people_nodes.erase(id)
@@ -530,6 +568,17 @@ func update_people() -> void:
 			if child is StaticBody3D: child.collision_layer=1 if node.visible else 0
 		if not node.visible: continue
 		node.position = s.position + Vector3.UP * (state.walking_surface_height(s.position)+(0.65 if s.driving else 0.0))
+		var job_site = state.get_building(s.workplace_id)
+		if job_site != null and job_site.kind == "block_handling_g1" and not job_site.under_construction and s.job == "Work" and s.path.is_empty() and s.need_task.is_empty() and not s.eating and not s.combat.engaged and not s.driving:
+			if building_nodes.has(job_site.id) and s.work_tile in job_site.work_tiles() and s.position.distance_to(Definitions.tile_center(s.work_tile)) < 1.2:
+				var station: Node3D = building_nodes[job_site.id].find_child("WinchStation",true,false)
+				if station != null:
+					node.global_position = station.global_position
+					var facing := station.global_basis.x.normalized()
+					node.rotation.y = atan2(-facing.x,-facing.z)
+					_update_carried_goods(node,s)
+					_animate_settler(node,s)
+					continue
 		_update_carried_goods(node, s)
 		if not s.path.is_empty() and not s.eating:
 			var direction: Vector3 = s.path[0] - s.position
@@ -575,6 +624,21 @@ func update_people() -> void:
 				elif b.mode!="production" or not state.usable_building(b): phase_state="disabled"
 				var cycles:=DataSchema.number(b.stats.get("power_phase"))/TAU if str(pose.spec.animation.driver)=="power_phase" else float(b.batches)+state.recipe_progress(b)
 				pose.sync(fposmod(cycles,1.0),phase_state,cycles)
+		if b.kind == "shaft_development_g1" and building_nodes.has(b.id):
+			var shaft = building_nodes[b.id].find_child("DetailedPower_shaft_development_g1",true,false)
+			if shaft != null:
+				var cart = preload("res://scripts/mine_cart.gd")
+				var driver_id := int(b.stats.get("hoist_driver_id",b.id))
+				var driver = state.get_building(driver_id)
+				var powered: bool = driver != null and driver.kind=="shaft_depth_works_g1" and int(driver.stats.get("served_shaft_id",-1))==b.id
+				cart.pose(shaft,clampi(int(b.stats.get("cart_step",0)),0,7),cart.contents(b.inventory_buffers)>0,powered)
+		if b.kind == "shaft_depth_works_g1" and building_nodes.has(b.id):
+			var works = building_nodes[b.id].find_child("DetailedPower_shaft_depth_works_g1",true,false)
+			if works != null:
+				var served = state.get_building(int(b.stats.get("served_shaft_id",-1)))
+				var coupled: bool = served != null and int(served.stats.get("hoist_driver_id",-1))==b.id
+				var step := clampi(int(served.stats.get("cart_step",0)),0,7) if coupled else 0
+				preload("res://scripts/mine_cart.gd").powered_pose(works,step,coupled)
 		if b.kind in preload("res://scripts/power_network.gd").KINDS and building_nodes.has(b.id):
 			var powered=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
 			if powered!=null: powered.sync_power(DataSchema.number(b.stats.get("power_phase")),b.stats.get("power_running")==true)
@@ -659,27 +723,64 @@ func outline(root: Node3D, size: Vector2, color: Color) -> void:
 		box(root, Vector3(size.x, 0.08, 0.09), Vector3(0, 0.1, side * size.y * 0.5), color)
 		box(root, Vector3(0.09, 0.08, size.y), Vector3(side * size.x * 0.5, 0.1, 0), color)
 
-func select_at(pos: Vector3, size: Vector2) -> void:
+func _survey_boundary(parent: Node3D, kind: String) -> void:
+	var radius := preload("res://scripts/mine_survey.gd").radius_m(kind)
+	var mesh := ImmediateMesh.new()
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_color = Color("f0c372")
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP, material)
+	for i in range(257):
+		var angle := TAU * i / 256.0
+		var radial := Vector3(cos(angle), 0, sin(angle))
+		for edge in [radius - 0.16, radius + 0.16]:
+			var vertex: Vector3 = radial * edge
+			vertex.y = state.walking_surface_height(parent.position + vertex) + 0.14 - parent.position.y
+			mesh.surface_add_vertex(vertex)
+	mesh.surface_end()
+	var ring := MeshInstance3D.new()
+	ring.name = "SurveyBoundary"
+	ring.mesh = mesh
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(ring)
+
+func select_at(pos: Vector3, size: Vector2, kind: String = "") -> void:
 	selection.visible = true
 	selection.position = pos
 	selection.position.y=state.walking_surface_height(pos)
 	outline(selection, size, Color("f4d99a"))
+	if preload("res://scripts/mine_survey.gd").can_survey(kind): _survey_boundary(selection, kind)
 
 func show_access_markers(building_id:int=-1) -> void:
 	selected_access_building=building_id
 	for id in building_nodes:
 		building_nodes[id].get_node("AccessMarkers").visible=id==building_id
 
-func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> void:
+func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool, wall_tiers: int=1, wall_angle: int=0) -> void:
 	var b = BuildingData.new()
+	if kind == "quarry_wall_support_g1":
+		b.stats.wall_tiers = wall_tiers
+		b.stats.wall_angle = wall_angle
 	b.kind = kind
 	b.tile = tile
 	b.quarter_turns = rotation
 	preview.visible = true
 	preview.position = b.world_position()
 	preview.position.y=state.walking_surface_height(preview.position) if kind!="bridge" else 0.0
+	if kind in ["mine_control_g1","mine_control_g2","mine_control_g3","mine_control_g4"]:
+		preview.position.y=preload("res://scripts/mine_control.gd").site(state.terrain_heights,b).deck_y
+	elif kind=="quarry_development_g1":
+		preview.position.y=preload("res://scripts/quarry_excavation.gd").datum(state.terrain_heights,b)
+	elif kind=="pit_development_g1":
+		preview.position.y=preload("res://scripts/pit_development.gd").site(state.terrain_heights,b).deck_y
 	var color = Color("a2d2ac") if valid else Color("e88f7d")
 	outline(preview, Vector2(b.footprint()) * 2, color)
+	if kind in ["quarry_wall_support_g1","tunnel_support_g1"]:
+		var model := preload("res://scripts/power_factory.gd").create(kind,false,wall_tiers,wall_angle)
+		model.rotation.y = -rotation * PI / 2
+		preview.add_child(model)
+	if preload("res://scripts/mine_survey.gd").can_survey(kind): _survey_boundary(preview, kind)
 	var floor_mesh = box(preview, Vector3(b.footprint().x * 2, 0.05, b.footprint().y * 2), Vector3(0, 0.02, 0), color.darkened(0.15))
 	floor_mesh.transparency = 0.45
 	if state.Industry.is_connectable(b): IndustrialView.port_markers(self,preview,b,preview.position,valid)

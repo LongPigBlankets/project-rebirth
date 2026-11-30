@@ -1,4 +1,5 @@
 extends RefCounted
+const MineSurvey = preload("res://scripts/mine_survey.gd")
 ## Value-only industrial network. Geometry is rebuilt only when placement changes.
 const Contract=preload("res://scripts/asset_contract.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
@@ -7,9 +8,19 @@ var dirty:=true
 var links: Dictionary={}
 var flowing_water:Dictionary={} # Rebuilt with topology, not every simulation minute.
 static func is_module(b) -> bool: return b!=null and Definitions.BUILDING_TYPES.get(b.kind,{}).get("module",false)
+static func is_ore_sorter(b) -> bool:
+	return b != null and b.kind in ["ore_sorter_g1", "ore_sorter_g2", "ore_sorter_g3"]
 static func is_connectable(b) -> bool: return b!=null and (is_module(b) or not Contract.ports(Definitions.BUILDING_TYPES.get(b.kind,{})).is_empty())
 static func ports_match(p: Dictionary,q: Dictionary) -> bool:
 	# Banked stubs require an individually routed connection; touching a neighbour cannot join the bank.
+	if p.get("id","")=="skip_out" and p.get("owner_kind")=="concentrate_beneficiation_g1" and q.get("owner_kind")!="haulage_loadout_g1":return false
+	if q.get("id","")=="skip_out" and q.get("owner_kind")=="concentrate_beneficiation_g1" and p.get("owner_kind")!="haulage_loadout_g1":return false
+	if p.get("accepts_outlet","") not in ["",q.get("id","")]: return false
+	if q.get("accepts_outlet","") not in ["",p.get("id","")]: return false
+	if p.get("interface","") != q.get("interface",""): return false
+	if "mine_waste_handling_g1" in [p.get("owner_kind",""),q.get("owner_kind","")]:
+		# Opposing rims measure lateral offsets in opposite directions.
+		if absf(float(p.get("lateral_m",0))+float(q.get("lateral_m",0))) >= .02: return false
 	if p.get("connection_mode")=="routed" or q.get("connection_mode")=="routed": return false
 	if p.get("owner_kind")=="furnace" and q.get("owner_kind")!="rudimentary_ventilation": return false
 	if q.get("owner_kind")=="furnace" and p.get("owner_kind")!="rudimentary_ventilation": return false
@@ -21,13 +32,29 @@ static func ports_match(p: Dictionary,q: Dictionary) -> bool:
 	var polarity: bool=(p.kind=="in" and q.kind=="out") or (p.kind=="out" and q.kind=="in") or (p.kind=="two_way" and q.kind in ["in","out","two_way"]) or (q.kind=="two_way" and p.kind in ["in","out"])
 	var level: bool=absf(float(p.get("height",-1.0))-float(q.get("height",-1.0)))<.02
 	return p.cell+p.direction==q.cell and p.direction==-q.direction and p.transport==q.transport and polarity and level
+static func on_matching_bench(world, a, p: Dictionary, b) -> bool:
+	if (a.kind=="pit_development_g1" and is_ore_sorter(b)) or (b.kind=="pit_development_g1" and is_ore_sorter(a)):
+		var pit=a if a.kind=="pit_development_g1" else b
+		var sorter=b if pit==a else a
+		return absf(preload("res://scripts/pit_development.gd").deck_height(world.terrain_heights,pit)-world.walking_surface_height(sorter.world_position()))<.02
+	if p.get("interface","")=="quarry_pick":
+		var quarry=a if a.kind=="quarry_development_g1" else b
+		var derrick=b if quarry==a else a
+		return absf(preload("res://scripts/quarry_excavation.gd").datum(world.terrain_heights,quarry)-world.walking_surface_height(derrick.world_position()))<.001
+	if p.get("interface","") in ["cage_hoist","cradle_collection"] or "block_processing_station_g1" in [a.kind,b.kind] or "mine_waste_handling_g1" in [a.kind,b.kind] or str(a.kind).begins_with("concentrate_beneficiation_") or str(b.kind).begins_with("concentrate_beneficiation_"):
+		return absf(world.walking_surface_height(a.world_position())-world.walking_surface_height(b.world_position())) < .001
+	if p.get("interface","") != "mine_cart": return true
+	var pit = a if p.id == "goods_cart_in" else b
+	var shaft = b if p.id == "goods_cart_in" else a
+	var deck := preload("res://scripts/pit_development.gd").deck_height(world.terrain_heights,pit)
+	return absf(world.walking_surface_height(shaft.world_position()) - deck) < .02
 static func port_matches(world,b) -> Dictionary:
 	var result: Dictionary={}
 	for other in world.buildings:
 		if other.id==b.id or not is_connectable(other): continue
 		for p in ports(b):
 			for q in ports(other):
-				if ports_match(p,q): result[p.id]={"building":other.id,"port":q}
+				if ports_match(p,q) and on_matching_bench(world,b,p,other): result[p.id]={"building":other.id,"port":q}
 	return result
 static func workers(world,b) -> Array:
 	return world.settlers.filter(func(s): return s.job=="Work" and s.workplace_id==b.id and s.need_task.is_empty() and not s.eating and not s.combat.engaged and world.at_building(s,b))
@@ -83,9 +110,12 @@ static func ports(b) -> Array:
 	var type: Dictionary=Definitions.BUILDING_TYPES[b.kind]
 	var base_size:Vector2i=DataSchema.vector2i_value(type.footprint)
 	var compact:bool=b.kind=="furnace" and b.furnace_layout==1
+	var long_furnace:bool=b.kind=="furnace" and b.furnace_layout==2
 	if compact: base_size=Vector2i(3,3)
+	if long_furnace: base_size=Vector2i(6,3)
 	for p in Contract.ports(type):
 		var offset:Vector2i=Vector2i(2,1) if compact else DataSchema.vector2i_value(p.offset)
+		if long_furnace: offset=Vector2i(5,1)
 		var endpoint:Dictionary=p.duplicate(true)
 		endpoint.merge({"id":p.id,"cell":b.tile+rotate(offset,b.quarter_turns,base_size),"direction":rotate(DIRECTIONS[p.direction],b.quarter_turns),"kind":p.kind,"transport":p.transport_class,"height":float(p.height),"owner_kind":b.kind},true)
 		var direction:Vector2i=endpoint.direction
@@ -131,6 +161,10 @@ static func placement_error(world,b,ignore_id: int) -> String:
 			for r in world.resources:
 				if r.cell==tile and r.quantity>=1: blocked=true; break
 			if not blocked: free+=1
+		if is_ore_sorter(module):
+			# Parallel screening lines can share a yard with one end stand per line.
+			if free<1: return "Keep an operator stand accessible at "+module.display_name+"."
+			continue
 		if module.worker_capacity()>0 and free<2: return "Keep two worker stands accessible at "+module.display_name+"."
 	return ""
 func rebuild(world) -> void:
@@ -144,12 +178,16 @@ func rebuild(world) -> void:
 			for b in modules:
 				if a==b: continue
 				for q in ports(b):
-					if ports_match(p,q):
+					if ports_match(p,q) and on_matching_bench(world,a,p,b):
 						links[a.id][p.id]=b.id
 	dirty=false
 func connected(world,b,id: String,kind: String=""):
 	var other=world.get_building(int(links.get(b.id,{}).get(id,-1)))
 	return other if world.usable_building(other) and other.mode=="production" and (kind.is_empty() or other.kind==kind) else null
+func connected_sorter(world, b, outlet: String):
+	var peer = connected(world, b, outlet)
+	return peer if is_ore_sorter(peer) and links.get(peer.id, {}).get("mixed_in") == b.id else null
+
 static func install_engine(world,b,install: bool) -> bool:
 	if b==null or b.kind!="rudimentary_ventilation": return false
 	var mounted: bool=DataSchema.number(b.inventory_buffers.get("car_engine"))>=1
@@ -163,7 +201,9 @@ static func install_engine(world,b,install: bool) -> bool:
 func tick(world) -> void:
 	if dirty: rebuild(world)
 	var previous: Dictionary={}
+	var iron_pits:Array=[]
 	for b in world.buildings:
+		if MineSurvey.is_control(b.kind): MineSurvey.tick(world, b)
 		if b.kind=="furnace":
 			b.stats.connections=links.get(b.id,{}).duplicate()
 			b.stats.ventilation_airflow=0.0
@@ -171,9 +211,52 @@ func tick(world) -> void:
 		if not is_module(b) or b.under_construction: continue
 		previous[b.id]=b.status
 		b.stats.connections=links.get(b.id,{}).duplicate()
-		b.status="Unavailable" if not world.usable_building(b) else "Waiting for connected production"
 		b.stats.workers_present=workers(world,b).size()
+		if b.kind in ["tunnel_support_g1","quarry_wall_support_g1"]:
+			b.status = "Portal sets in place" if b.kind == "tunnel_support_g1" else preload("res://scripts/mine_support.gd").description(int(b.stats.wall_tiers),int(b.stats.wall_angle))
+			if not world.usable_building(b): b.status = "Support unavailable"
+			continue
+		if b.kind == "rehabilitation_yard_g1":
+			world.frontier.clearance_tick(world, b)
+			continue
+		if b.kind in MineSurvey.STATIONS:
+			MineSurvey.tick(world, b)
+			b.status = "Survey station"
+			continue
+		if b.kind == "quarry_development_g1":
+			preload("res://scripts/quarry_excavation.gd").tick(world,self,b)
+			continue
+		if b.kind=="pit_development_g1":
+			iron_pits.append(b)
+			continue
+		if b.kind=="concentrate_beneficiation_g1":
+			preload("res://scripts/iron_pit.gd").tick_jig(world,self,b)
+			continue
+		if b.kind=="block_processing_station_g1":
+			preload("res://scripts/quarry_processing.gd").break_block(world,self,b)
+			continue
+		if is_ore_sorter(b):
+			preload("res://scripts/quarry_processing.gd").sort_feed(world,self,b)
+			continue
+		if b.kind == "haulage_loadout_g1":
+			preload("res://scripts/quarry_collection.gd").tick(world,self,b)
+			continue
+		if b.kind == "block_handling_g1":
+			preload("res://scripts/quarry_lift.gd").tick(world,self,b)
+			continue
+		if b.kind == "underground_ventilation_g1":
+			var running: bool = world.usable_building(b) and b.mode == "production"
+			b.stats.ventilation_face_capacity = int(running)
+			if running:
+				b.stats.power_phase = fposmod(float(b.stats.get("power_phase", 0.0)) + TAU / 24.0, TAU)
+				b.status = "Blower running · capacity for 1 working face"
+			else:
+				b.status = "Blower stopped"
+			continue
+		b.status="Unavailable" if not world.usable_building(b) else "Waiting for connected production"
 		if world.usable_building(b) and not staffed(world,b): b.status="This building doesn't need workers" if b.worker_capacity()==0 else "Needs 1 worker present"
+		if b.kind in ["shaft_development_g1","shaft_depth_works_g1"]:
+			continue
 		if b.kind in preload("res://scripts/retort_factory.gd").RETORTS or b.kind in preload("res://scripts/power_factory.gd").PROTOTYPES or preload("res://scripts/module_routes.gd").prototype(b.kind):
 			if world.usable_building(b): b.status="Processing not configured · %s prototype"%Definitions.BUILDINGS[b.kind].name
 			continue
@@ -205,6 +288,25 @@ func tick(world) -> void:
 				world.Skills.record(world,s,"mechanical",Definitions.TICK)
 		b.stats.airflow=minf(6,power)*b.condition
 		b.status="Engine-powered · 6 worker equivalent" if DataSchema.number(b.inventory_buffers.get("car_engine"))>=1 else "Manual airflow %.1f / 6"%b.stats.airflow
+	preload("res://scripts/iron_pit.gd").tick_pits(world,self,iron_pits)
+	# Exactly one drive advances each shaft. The cart state stays with the collar.
+	for b in world.buildings:
+		if b.kind == "shaft_development_g1":
+			if not world.usable_building(b) or b.mode != "production":
+				b.stats.hoist_driver_id = -1
+			elif connected(world,b,"hoist_in","shaft_depth_works_g1") == null:
+				preload("res://scripts/mine_cart.gd").tick(world,self,b,b)
+		elif b.kind == "shaft_depth_works_g1":
+			b.stats.served_shaft_id = -1
+			if not world.usable_building(b) or b.mode != "production": continue
+			var shaft = connected(world,b,"hoist_out","shaft_development_g1")
+			if shaft == null:
+				b.status = "Align jib with a working shaft hoist socket"
+				continue
+			b.stats.served_shaft_id = shaft.id
+			preload("res://scripts/mine_cart.gd").tick(world,self,shaft,b)
+			b.status = "Cage connected · " + shaft.status
+
 	for b in world.buildings:
 		if b.kind!="furnace" or not world.usable_building(b): continue
 		var vent=connected(world,b,"air","rudimentary_ventilation")

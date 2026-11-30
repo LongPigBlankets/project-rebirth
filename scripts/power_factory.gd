@@ -13,20 +13,30 @@ static var materials:Dictionary={}
 const Routes=preload("res://scripts/module_routes.gd")
 static func supports(kind:String) -> bool:
 	return kind in SUPPORTED or Routes.factory(kind)=="power"
-static func create(kind:String) -> Node3D:
+static func create(kind:String,hillside:bool=false,wall_tiers:int=1,wall_angle:int=0) -> Node3D:
 	if not supports(kind): return null
 	# Chambers and lances ship with the steelworks assets; everything else with the power kit.
 	var folder:String="steelworks" if kind in CHAMBERS or kind in LANCES else "power"
 	var path:String="res://assets/buildings/"+folder+"/"+kind+".glb"
 	# Modules installed by asset-promote --new name their model in the catalog.
 	if not Routes.asset(kind).is_empty(): path=Routes.asset(kind)
-	return create_from(kind,path)
-static func create_from(kind:String,path:String) -> Node3D:
+	return create_from(kind,path,hillside,wall_tiers,wall_angle)
+static func create_from(kind:String,path:String,hillside:bool=false,wall_tiers:int=1,wall_angle:int=0) -> Node3D:
 	if not ResourceLoader.exists(path): return null
 	var model:Node3D=load(path).instantiate()
 	model.name="DetailedPower_"+kind
+	if kind=="block_processing_station_g1":
+		model.get_node("SplitStones").hide()
+		model.get_node("SizedFeed").hide()
+	if kind=="block_handling_g1": model.get_node("Jib/HookBlock/FaceSlings").hide()
+	if kind=="pit_development_g1":
+		model.get_node("FlatCut").visible=not hillside
+		model.get_node("HillsideCut").visible=hillside
+	if kind=="shaft_depth_works_g1": preload("res://scripts/mine_cart.gd").powered_pose(model,0,false)
+	if kind == "quarry_wall_support_g1": preload("res://scripts/mine_support.gd").assemble(model,wall_tiers,wall_angle)
 	model.set_script(preload("res://scripts/power_model.gd"))
 	configure(model,preload("res://scripts/building_finish.gd").industry(kind))
+	if kind=="concentrate_beneficiation_g1": preload("res://scripts/iron_jig_view.gd").install(model)
 	if kind=="water_wheel": add_froth(model)
 	preload("res://scripts/module_pose_model.gd").bind(model,Routes.row(kind))
 	return model

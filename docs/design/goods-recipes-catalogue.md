@@ -90,6 +90,18 @@ Fertiliser, nitriding gas, later nitric acid.
 
 ## 2. Metals — first recipes by capability tier
 
+### Sources for mining and recycling
+
+| Source | Materials and recipe implications |
+| --- | --- |
+| Primary mine deposits | Coal, natural graphite, iron ore (G1–G3), galena (lead), cassiterite (tin), zinc ores, manganese ore, bauxite (aluminium), chromium ore and copper ore. Alluvial cassiterite uses the placer route. Bauxite supplies alumina for aluminium smelting. |
+| Primary quarry materials | Limestone, clay, silica sand and quartz. Dolomite is excluded from the resource roster. |
+| Brine and desalination | Lithium comes from lithium-bearing brine. Desalination is the sole production source for Industrial Salt (sodium chloride). |
+| Recycling | Recover late-game metals from e-waste and materials salvaged from existing buildings. The downstream refining recipes can operate on recovered concentrates, components and alloys. |
+| Incidental mine byproducts | Tungsten, antimony and other geologically compatible ores or minerals can accompany an approved host deposit. Their presence and quantities depend on the material extracted. They have no dedicated seams, guaranteed output share or player-set percentage. |
+
+Ore recovery and beneficiation can target the primary product’s grade. Incidental materials count against the mass extracted and are recorded at the quantity actually recovered. A tungsten-bearing byproduct can supplement recycled tungsten. See the [mine module briefs](mine-module-briefs.md) for the implications for assay, sorting and loadout.
+
 ### Tier 1 — open fire and crucible (under 700 °C)
 | Metal | Recipe | Modules |
 |---|---|---|
@@ -124,14 +136,14 @@ Fertiliser, nitriding gas, later nitric acid.
 |---|---|---|
 | Copper, electrical | Electrorefining in sulfuric acid | Electrolyser G1, Liquid filter |
 | Gold, from slime | Anode slime, cupelled | Burner G2, Process chamber |
-| Nickel | Roast sulfide to matte, refine | Furnace G2, Process chamber, Electrolyser |
+| Nickel | Recover nickel from salvaged alloys and components, then refine | Furnace G2, Process chamber, Electrolyser |
 | Alloy scrap | Sort and remelt — stainless, tool steel, Ti, W, Co | Separator G2, Furnace G2 |
 
 ### Tier 5 — arc furnace (heavy power)
-Silicon (quartz + carbon) · Ferrochrome · Magnesium (dolomite) · Aluminium (Hall-Héroult + cryolite, ~14 MWh/t) · Calcium carbide
+Silicon (quartz + carbon) · Ferrochrome · Magnesium (recovered material) · Aluminium (Hall-Héroult + cryolite, ~14 MWh/t) · Calcium carbide
 
 ### Tier 6 — hydrogen, vacuum, leaching
-Molybdenum, tungsten (hydrogen reduction) · Cobalt (leach + electrowin) · Gold from e-waste (acid leach) · Titanium (Kroll: magnesium + argon + vacuum)
+Molybdenum, tungsten (hydrogen reduction) · Cobalt (leach + electrowin) · Gold from e-waste (acid leach) · Titanium from salvaged titanium-bearing components and alloys
 
 ### Tier 7 — solvent extraction
 Lithium from brine · Rare earths · Tantalum · Platinum group refining
@@ -210,10 +222,10 @@ G1 Ground limestone — *Limestone + Crusher* · G2 Fluorspar and borax · G3 Cr
 *Grinding is genuinely all Flux G1 needs — you are increasing surface area so it slags properly. Cryolite at G3 is **made**, not mined: hydrofluoric acid + alumina + soda ash, which ties the aluminium chain to the fluorine chain.*
 
 ### Industrial Salt
-Sodium chloride specifically. **Uses**: chlor-alkali, soda ash, curing and preserving, hide treatment, de-icing.
+Sodium chloride from desalination. **Uses**: chlor-alkali, soda ash, curing and preserving, hide treatment, de-icing.
 
 ### Mineral Salts
-G1 Natural deposits · G2 Refined · G3 Synthesised
+G1 Naturally occurring salts recovered incidentally from eligible mine feed · G2 Refined · G3 Synthesised
 Absorbs sulfates, nitrates, ammonium salts, copper sulfate, phosphates. *Copper sulfate for vineyards, sodium sulfate from the HCl route, nitrates for explosives and fertiliser.*
 
 ### Lithium Salt
