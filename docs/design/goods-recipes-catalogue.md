@@ -368,6 +368,7 @@ Nineteen goods covering the whole gas, liquid and chemical-feedstock layer. Two 
 | **Naphtha** | G1 stale (salvaged, light ends lost) · G2 fresh | G2: crude column, plastic pyrolysis, delayed coking, Fischer-Tropsch; G1 → G2 by stale fuel recovery | Cracker feed, solvent, motor spirit blending |
 | **Kerosene** | — | Crude column middle cut | Lamps, jet fuel, heating, Gas Turbine fuel, solvent |
 | **Diesel** | G1 stale (salvaged: water, microbes, gums) · G2 fresh | G2: crude column, FT; G1 → G2 by stale fuel recovery | Engines, trucks, locomotives, Gas Turbine fuel |
+| **Medium oil fraction** | — | Not decided | Not decided |
 | **Heavy oil fraction** | — | Crude column bottoms | Burner and boiler fuel, vacuum column feed, coker feed, bitumen |
 | **Methanol** | — | Wood distillation; syngas + Cu-Zn catalyst | Formaldehyde, acetic acid, MTO, fuel |
 | **Ethanol** | — | Grain/sugar fermentation; wood acid hydrolysis | Dehydration to Olefins, solvent, antiseptic, fuel |
