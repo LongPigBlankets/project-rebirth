@@ -1,5 +1,53 @@
 # Adversarial review: `civic_storage` (16 briefs)
 
+## Dry Storage G4 automated high bay · 21 November 2026
+
+**Design verdict — ready for modelling.** Checked the approved `storage_g4-v1.png`, its concept brief and the canonical G3/G4 connector and material fields.
+
+| Check | Resolution in the G4 brief |
+|---|---|
+| Dimensional fit and appearance | The centred 12 × 15 m exterior envelope leaves 0.50 m at the north and south ends of the 6×8-tile reservation. The rear high bay is about 13 m high under a 13.2 m cap; the south dispatch roof is about 4.5 m. The model can show the crane above the dispatch roof through the tall inspection glass. |
+| Crane and load path | The floor rail, two banks of rack feet and lower transfer positions share the high-bay slab. The mast travels under a continuous upper guide. The forks lift a pallet clear of its supports and retract before travel. Both rack faces and the separate terminal nests must remain reachable throughout the staged travel. |
+| Terminal transfer and access | Row 5 is centred at z = +3.0 m on this 16 m reservation. Each 0.80 m boundary roller leads to its own terminal nest. A direction change needs a transfer table. Personnel access has a clear 1 m approach, outside the vehicle dock and both guarded pallet portals. |
+| Controls and progression | Travel, lift, fork reach and dock shutter are the four articulated groups. Status lamps remain fixed to the working devices. G4 introduces addressed automatic retrieval with G3’s two cargo lists, directions, class and connector height preserved. |
+
+The scoped brief, material and dimensional validations passed. The staged geometry should verify the highest loaded carriage clearance, fork engagement at both terminal nests and pedestrian clearance at the dock.
+
+## Dry Storage G2 material revision · 21 November 2026
+
+**Design verdict — ready for modelling.** This owner revision retains the approved plot, floor levels, hoist path and door swings. It changes the frame and wall construction from the compact granary design reviewed below.
+
+| Check | Resolution in the revised brief |
+|---|---|
+| Load path | The *Solid concrete-block walls and plinth* component seats the corner and intermediate iron posts on bearing plates. In *Iron frame, brick loft and internal stair*, the flanged floor beam bears on those posts and carries the upper brickwork. Separate lintels bridge the openings to the jamb posts. |
+| Hoist and stair | The projecting iron beam and riveted brackets return the hoist load to the gable frame. Keep the brackets clear of the vertical lift, loft handoff and single west-hung door. A timber stair and upper working deck retain the reviewed worker route. |
+| Materials and progression | Rough solid concrete blocks below and red brick upper bays make the dark, built-up wrought-iron posts and beams legible. G1 retains its timber construction. G3 is distinguished by its clear-span steel portal, profiled cladding and powered pallet handling. |
+| Contract and dimensions | G2 remains a TL2, 3 × 3 tile, portless building with a 6.65 m height limit. The lower and upper floors remain at 0.32 m and 2.75 m. The independent hoist barrel and the two door pivots remain required. |
+
+The scoped component, material, dimension and port checks passed for G2 and the updated G3 material comparison. No further design correction is outstanding.
+
+## Dry Storage G2 compact granary · 21 November 2026
+
+**Design verdict — ready for modelling.** This check covers the G2 redesign. G1 retains its approved design and G3 retains its warehouse geometry and conveyor contract.
+
+- **Footprint and access.** The 5.10 × 4.05 m body fits the 6 × 6 m plot with 0.45 m side margins, 0.35 m at the rear and a 1.55 m working apron at the south. An outward-swinging 2.35 m lower door would cross the plot edge. The revised *Loading doors and apron* component gives this leaf an inward swing at its west jamb. The 1.52 m upper door can swing out to z = +2.92 m and fold clear of the lift.
+- **Worker route.** The upper floor is 2.43 m above the lower one. Fourteen equal rises of about 0.174 m and thirteen 0.24 m goings require about 3.12 m of clear stair run. The stair fits along the longer internal wall with end landings; keep the ground-door sweep, the head of the stair and the trimmed floor opening clear. Eaves at 4.98 m provide 2.23 m from loft floor to wall plate.
+- **Goods route.** The sheave hangs over the south apron. A hand winch in the loft raises the sack past the outside wall. A receiving board or inward handoff brings the suspended load over the sill, with a guard at the open loft entrance. The separate internal stair gives the operator a route to the winch. The design uses fixed vents, two single hinged doors and three articulated groups.
+- **Grade distinction and contract.** G2 gains an upper storage floor and manual sack hoist on G1’s 3 × 3 tile footprint. The slate roof, timber loft and limewashed fired-brick lower storey fit below the 6.65 m envelope. The next rung adds palletized ports on an 8 × 6 tile plot. Both corrected briefs passed the scoped component, dimension and port checks.
+
+## Liquid Storage grade reassignment, 20 November 2026
+
+**Design verdict — ready for owner review.** The revised G2 and G3 briefs close the findings below. This check covers the design and connector contracts. The wider twin-tank asset still needs its own staged geometry and runtime checks.
+
+| Finding | Evidence and resolution |
+|---|---|
+| Major · G2 ladder travel | The previous ladder description used roof surface elevation at the axle and compared the ladder run to the roof diameter. The revised *Rolling ladder* component uses the reviewed 11.72 m hinge height, 8.60 m pivot-to-axle distance and axle 0.313 m above the deck. The full-level axle reaches −4.159 m on an 8.51 m track centred on the roof; its contact stays 96 mm inside the end. The landed position is +1.850 m. |
+| Major · G3 storage benefit and routing | The former twin-tank capacity comparison described a smaller predecessor and could not justify a grade above the floating-roof tank. The new *Motorised tank selection manifolds*, *Metered transfer pump skid* and *Local control station and standing* specify two segregated tanks, four proven branch valves, separate fill and draw headers and a metered pump discharge. The PLC inhibits unconfirmed routes and high/low-level transfers. Shared lines require a compatible changeover. |
+| Major · G3 dimensional fit | The new shell centres are 6.60 m apart and each shell is 5.00 m across, giving 1.60 m between shells and 1.15 m from each outer shell flank to the inner side wall. The bridge elevation is 8.53 m, above the 8.39 m apex. The 13.9 × 9.8 m inner bund has 347.4 m³ gross geometric volume over 2.55 m of depth. Tank foundations, equipment, liquid displacement and freeboard reduce usable containment. The brief makes no rated or gameplay capacity claim. |
+| Major · port deltas and human access | Both rungs have separate north/south liquid ports on column 1, tiles [1,0] and [1,5], at 0.65 m. G2 occupies 12 × 12 m and retains the reviewed ground-to-rim stair, merging landing and wheel track. G3 occupies 16 × 12 m; its stair crosses above the bund crest, its outside pump draws axially and its roof bridge serves both hatches clear of vents and radar heads. |
+
+The review used the owner’s revised dimensions, the retained floating-roof geometry, the two scoped canonical briefs, the batch design rules and the modules-1 reviewer lenses. Both brief entries passed the component, port, material and dimensional checks in `tools/component_briefs.py`.
+
 **Verdict: revise.**
 
 Severities: 8 critical, 15 major, 9 minor. The writing is strong and the process stories are mostly

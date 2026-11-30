@@ -1,0 +1,12 @@
+{
+  "checks": 270,
+  "failures": [],
+  "installed_entries": 133,
+  "new_entries": 11,
+  "updated_entries": 1,
+  "approved_existing_entries": 10,
+  "preserved_other_catalog_rows": 121,
+  "source_blends_preserved": true,
+  "embedded_images": 0,
+  "scope": "Source/install hashes, all new GLB texture URIs, catalog isolation and legacy gameplay fields."
+}

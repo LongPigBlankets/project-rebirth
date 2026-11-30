@@ -1,0 +1,6 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+
+CATALOG_INFO: 60/62 selectable recipes can run; produced but not consumed by any recipe: armour, blunt_weapons, bottled_water, brick, cooked_fish, cooked_meat, cooked_mushrooms, dirt, electricity, engine_knowledge, hot_water, motorised_cart, parts, steam, waste_metal, weapons
+CATALOG_VALIDATION_TEST: 942 checks, 0 failures
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1028)

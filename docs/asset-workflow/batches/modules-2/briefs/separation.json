@@ -3453,8 +3453,8 @@
           ]
         }
       ],
-      "hero": "The precipitator casing standing over the pad: a gas-tight box 4.4 x 3.0 m and 4.6 m tall of light grey panels with a painted top band, carried at 3.2 m on a steel frame, tops at 7.8 m, with a glazed sight port on the south-west face through which the corona shows as a faint blue glow when it is live.",
-      "tall_element": "The outlet duct and beacon mast: a 0.5 m duct leaving the casing top, rising to a bend at 10.4 m before it drops down the east face, with a teal band and a slim beacon carried to 11.0 m alongside it.",
+      "hero": "The precipitator casing standing over the pad: a gas-tight box 2.6 x 3.0 m and 4.6 m tall of light grey panels with a painted top band, carried at 3.2 m on a steel frame, tops at 7.8 m, with a glazed sight port on the south-west face through which the corona shows as a faint blue glow when it is live.",
+      "tall_element": "The roof transformer, insulated electrode feedthrough and slim beacon form the tall crown. Gas ducts connect normal to the west and east casing faces at 5.2 m and descend independently to the fixed ports; the beacon ends at 11.0 m.",
       "components": [
         {
           "name": "Plinth and support frame",
@@ -3469,7 +3469,7 @@
         {
           "name": "Precipitator casing",
           "function": "the hero: the gas-tight volume that holds the field, with a slow even flow across its whole section",
-          "form": "bolted light grey panel casing 4.4 x 3.0 m and 4.6 m tall with stiffener ribs, a painted top band 0.6 m deep, two gas-tight access doors with swing bolts and interlock hasps, a glazed sight port at 5.0 m, and lagged panels on all four faces and the floor, because the gas is hot enough to destroy a bag and the casing must stay above its dew point all the way round",
+          "form": "bolted light grey panel casing 2.6 x 3.0 m and 4.6 m tall with stiffener ribs, a painted top band 0.6 m deep, two gas-tight access doors with swing bolts and interlock hasps, a glazed sight port at 5.0 m, and lagged panels on all four faces and the floor, because the gas is hot enough to destroy a bag and the casing must stay above its dew point all the way round",
           "materials": [
             "CasingGrey",
             "blue",
@@ -3487,7 +3487,7 @@
         {
           "name": "Plates and electrodes",
           "function": "the working surfaces: rows of collecting plates with weighted discharge wires between them, where the dust is charged and driven out of the gas",
-          "form": "eighteen collecting plates 3.0 m tall and 0.4 m wide hung in three rows on suspension bars, with weighted discharge wires on an insulated frame between each pair, all visible through an open access door; a faint corona glow along the wires when live",
+          "form": "eight collecting plates 3.0 m tall and 2.3 m long in parallel XY planes, aligned with west-to-east gas flow and spaced 0.32 m across Z; discharge wires hang in the seven gaps from an insulated header frame. Closed gas-tight service doors and a small glazed sight port retain the field enclosure",
           "materials": [
             "stainless",
             "iron",
@@ -3498,7 +3498,7 @@
         {
           "name": "Transformer-rectifier and bushings",
           "function": "makes the high voltage and gets it through the casing wall without a leak; the part of the machine that is fenced off",
-          "form": "1.4 x 1.0 x 1.2 m transformer-rectifier tank with cooling fins and a light grey cabinet beside it on the top deck, two glass bushings 0.5 m tall in lagged housings through the casing roof, a yellow hazard rail round the deck edge and an interlock box with a teal indicator",
+          "form": "1.4 x 1.02 x 2.1 m transformer tank with cooling fins and an adjacent rectifier cabinet on the roof deck. Its insulated HV bushing has a metal terminal above the glass; a short lead connects it to a separate ribbed electrode feedthrough through the casing roof. Low-voltage controls use a separate conduit to the ground cabinet",
           "materials": [
             "CasingGrey",
             "glass",
@@ -3507,12 +3507,12 @@
             "cable_black",
             "Lagging"
           ],
-          "place": "on the casing top deck, north-east quarter, 7.8-9.2 m"
+          "place": "on the casing top deck, north-east quarter; transformer to 9.93 m, terminal to 10.28 m, HV lead to 10.59 m"
         },
         {
           "name": "Rapper gear",
           "function": "knocks the dust off the plates and wires in sequence, because a precipitator that never raps simply buries its own field",
-          "form": "eight magnetic-impulse rappers 0.25 m across in a row on the top deck with lift rods down to the plate suspension bars and the wire frame, a light grey sequence cabinet with a teal edge strip, and cables in a stainless tray",
+          "form": "four magnetic-impulse rappers 0.24 m across within the casing footprint, with sealed vertical rods meeting an internal crossbar and the plate suspension bars; a light grey sequence cabinet has a teal edge strip",
           "materials": [
             "CasingGrey",
             "stainless",
@@ -3527,12 +3527,12 @@
         {
           "name": "Inlet nozzle and distribution screens",
           "function": "spreads the gas evenly across the whole section, which is what decides whether the field is used or wasted",
-          "form": "0.45 m duct with a colour band rising from the west port at 0.45 m to 3.6 m into a splayed nozzle 2.8 x 2.2 m, holding two perforated distribution screens on drawable frames with their own small rappers and a test port with a screwed cap",
+          "form": "0.42 m duct rises from the west port through true circular elbows of 0.30 and 0.35 m centreline radius. A straight horizontal neck and X-normal flange enter a round-to-rectangular transition at 5.2 m, expanding to a 1.4 x 1.5 m casing aperture with two distribution screens and directly connected screen rappers",
           "materials": [
             "stainless",
             "AirBand"
           ],
-          "place": "west face, riser 0.5 m inside the west edge, nozzle 3.6-6.4 m",
+          "place": "west face, riser at x=-2.50 m, nozzle centre y=5.20 m; wall brackets support the riser at 3.50 and 4.20 m",
           "connects_to": [
             "gas_in",
             "Precipitator casing"
@@ -3540,15 +3540,15 @@
         },
         {
           "name": "Outlet duct and beacon mast",
-          "function": "the tall element: takes the cleaned gas off the casing top and brings it down to pipe height on the east, and carries the lamp that says whether the field is energised",
-          "form": "0.5 m stainless duct from the casing top rising to a bend at 10.4 m with a bolted test hatch, then a downcomer on the east face to a flange at 0.45 m with a butterfly damper and hand lever at 1.3 m; a 0.3 m mast alongside with a teal band and a slim beacon at 11.0 m",
+          "function": "takes cleaned gas through an east-facing nozzle aligned with the inlet and returns it to the fixed outlet; the independent roof mast carries the field-state beacon",
+          "form": "a 1.4 x 1.5 m casing collector contracts to a 0.42 m horizontal round neck with an X-normal flange. A true 0.35 m radius elbow turns into the supported east downcomer; a 0.30 m bottom elbow and straight tangent meet the standard gas port. The butterfly lever remains at 1.3 m. A separate roof mast carries the teal band and beacon to 11.0 m",
           "materials": [
             "stainless",
             "led_teal",
             "beacon_green",
             "beacon_red"
           ],
-          "place": "east face, duct 7.8-10.4 m then down, mast to 11.0 m",
+          "place": "east face, nozzle centre 5.20 m, downcomer x=2.42 m to the 0.45 m port; independent south-west roof mast, anchored above the control cabinet, to 11.0 m",
           "connects_to": [
             "Precipitator casing",
             "gas_out"
@@ -3573,7 +3573,7 @@
         {
           "name": "Walkway, stair and control cabinet",
           "function": "access to both casing doors and the top deck, and the panel that holds the field: voltage, current and the rapping sequence",
-          "form": "stainless-grid walkway 4.8 x 0.9 m at 3.4 m on the north and east faces with tubular rails and a yellow kick plate, a 45-degree stair of twelve treads and a caged ladder to the top deck; a light grey cabinet 1.0 x 1.8 m at 1.5 m with a teal edge strip, a voltage dial, a current dial and an interlock key",
+          "form": "one connected service route: a west-facing ground ladder at x=2.75,z=2.50 climbs from a low entry pad and slab notch to the 1.33 m deep south door platform at 4.12 m. After stepping west across a 0.22 m gap and turning on the platform, a north-facing flight at x=2.25,z=2.10 reaches the east gallery at 6.70 m across a 0.20 m gap. A final west-facing short ladder at x=2.10,z=1.10 crosses 0.22 m onto the clear south roof aisle at 7.82 m. The gallery extends to x=2.78 for clearance behind the short flight. All exits have at least 0.70 m open rail passages, flared handholds extending 1.10 m above the landing, no rungs above the floor, real standoffs and hinged gates shown in an open service pose. The unused north 3.42 m route is removed. Separate LV controls conduit remains outside the north casing at z=-2.02 m",
           "materials": [
             "stainless",
             "CasingGrey",
@@ -3586,7 +3586,7 @@
       ],
       "circuits": [
         "gas_in (west, 0.45 m) -> Inlet nozzle and distribution screens -> splayed nozzle and two perforated screens -> Precipitator casing, spread evenly across the full section.",
-        "Precipitator casing: the gas passes between the Plates and electrodes, where the Transformer-rectifier and bushings charge the dust and drive it onto the plates -> Outlet duct and beacon mast -> bend at 10.4 m -> east downcomer -> gas_out (east, 0.45 m). Docks the same Retort or Burner line on the west and a Condenser or Contactor on the east as every rung below.",
+        "Precipitator casing: the gas passes between the Plates and electrodes, where the Transformer-rectifier and bushings charge the dust and drive it onto the plates -> Outlet duct and beacon mast -> east-facing collector at 5.20 m -> circular elbow and supported east downcomer -> gas_out (east, 0.45 m). Docks the same Retort or Burner line on the west and a Condenser or Contactor on the east as every rung below.",
         "Rapper gear strikes the plate bars and the wire frame in sequence -> dust sheets fall off the Plates and electrodes -> both hoppers of the Hopper, heater and rotary valve -> airlock -> chute -> dust_out (south, 0.8 m bulk chute)."
       ],
       "paint": {
@@ -3596,19 +3596,19 @@
       "accents": [
         "led_teal: the band up the mast, the edge strips on the rapper sequence cabinet and the control cabinet, and the interlock indicator on the top deck",
         "safety_yellow: the hazard rail round the top deck where the high-voltage set stands, the airlock drive guard and the walkway kick plates, all more than a metre from any port",
-        "cable_black: high-voltage and rapper cables in a stainless tray from the top deck down the north-east column to the control cabinet",
+        "cable_black: a short high-voltage lead between the transformer terminal and insulated roof electrode feedthrough; a separate low-voltage controls conduit descends outside the north face to the cabinet",
         "AirBand: a colour band on the dirty-gas riser, so inlet and outlet read apart on a machine whose two ducts are otherwise identical",
         "beacon_green and beacon_red: the slim beacon at the top of the mast, green while the field is energised"
       ],
       "moving_groups": [
         {
           "name": "Rappers",
-          "pivot": "eight rapper armatures on the top deck at 8.2 m",
+          "pivot": "four rapper armatures within the casing footprint on the top deck at 8.12 m",
           "motion": "fire one at a time in a slow sequence, each a single sharp lift and drop, and a sheet of dust slides down the plates below it"
         },
         {
           "name": "ScreenRappers",
-          "pivot": "small rapper heads on the inlet nozzle at 5.6 m",
+          "pivot": "small rapper heads directly connected through glands to the inlet screens at 5.20 m",
           "motion": "tap the distribution screens every few minutes so they do not blind"
         },
         {
@@ -3628,7 +3628,7 @@
         "blocked": "sight port dark with the field tripped out, rappers stopped, the hopper level probe flagged, a heap standing at the chute mouth and the beacon red"
       },
       "differs_from_previous": [
-        "hero changes from a 4.6 m bag house casing full of hanging bags to a 4.4 x 3.0 m gas-tight box with a high-voltage deck on top of it: height goes 9.2 m to 11.0 m and the silhouette gains a transformer set and a mast above the casing",
+        "hero changes from a 4.6 m bag house casing full of hanging bags to a 2.6 x 3.0 m gas-tight box with a high-voltage deck on top of it: height goes 9.2 m to 11.0 m and the silhouette gains a transformer set and a mast above the casing",
         "material era moves from post-war painted panel steel with a mechanical shaker (TL4) to stainless and light grey casing panels with glass bushings, teal light bands and a beacon (TL5)",
         "accent count goes from four to five, the paint shrinks from a whole upper casing to a single top band, and the running cue moves from a stack light to teal bands and a corona glow",
         "the medium disappears entirely: ninety-six bags and their shaker are replaced by plates, wires and a rapping sequence, so this rung has no consumable at all"

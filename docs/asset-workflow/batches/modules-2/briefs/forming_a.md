@@ -19,7 +19,7 @@ press · G1 · TL2 · manufacturing · module · footprint 6×3, up to 5.0 m
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
 | `stock_in` | [0, 1] | west | in | palletized | 0.8 m | ['steel', 'iron', 'lightweight_alloy', 'durable_alloy', 'high_temperature_alloy'] |
-| `heat_in` | [0, 0] | north | in | heat | 1.05 m | ['heat'] |
+| `heat_in` | [0, 0] | north | in | heat | 1.05 m | [] |
 | `mechanical_in` | [4, 0] | north | in | mechanical | 1.05 m | ['mechanical_power'] |
 | `product_out` | [5, 1] | east | out | palletized | 0.8 m | ['frame', 'sheet', 'vessel', 'fastener', 'moving_parts', 'tool', 'insulator'] |
 | `scrap_out` | [4, 2] | south | out | bulk | 0.8 m | ['waste_metal', 'scrap'] |
@@ -75,7 +75,7 @@ press · G2 · TL3 · manufacturing · module · footprint 6×3, up to 6.0 m
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
 | `stock_in` | [0, 1] | west | in | palletized | 0.8 m | ['steel', 'iron', 'lightweight_alloy', 'durable_alloy', 'high_temperature_alloy'] |
-| `heat_in` | [0, 0] | north | in | heat | 1.05 m | ['heat'] |
+| `heat_in` | [0, 0] | north | in | heat | 1.05 m | [] |
 | `mechanical_in` | [4, 0] | north | in | mechanical | 1.05 m | ['mechanical_power'] |
 | `product_out` | [5, 1] | east | out | palletized | 0.8 m | ['frame', 'sheet', 'vessel', 'fastener', 'moving_parts', 'tool', 'insulator'] |
 | `scrap_out` | [4, 2] | south | out | bulk | 0.8 m | ['waste_metal', 'scrap'] |
@@ -131,7 +131,7 @@ press · G3 · TL4 · manufacturing · module · footprint 6×3, up to 7.0 m
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
 | `stock_in` | [0, 1] | west | in | palletized | 0.8 m | ['steel', 'iron', 'lightweight_alloy', 'durable_alloy', 'high_temperature_alloy'] |
-| `heat_in` | [0, 0] | north | in | heat | 1.05 m | ['heat'] |
+| `heat_in` | [0, 0] | north | in | heat | 1.05 m | [] |
 | `product_out` | [5, 1] | east | out | palletized | 0.8 m | ['frame', 'sheet', 'vessel', 'fastener', 'moving_parts', 'tool', 'insulator'] |
 | `scrap_out` | [4, 2] | south | out | bulk | 0.8 m | ['waste_metal', 'scrap'] |
 
@@ -188,7 +188,7 @@ press · G4 · TL5 · manufacturing · module · footprint 6×3, up to 7.5 m
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
 | `stock_in` | [0, 1] | west | in | palletized | 0.8 m | ['steel', 'iron', 'lightweight_alloy', 'durable_alloy', 'high_temperature_alloy'] |
-| `heat_in` | [0, 0] | north | in | heat | 1.05 m | ['heat'] |
+| `heat_in` | [0, 0] | north | in | heat | 1.05 m | [] |
 | `product_out` | [5, 1] | east | out | palletized | 0.8 m | ['frame', 'sheet', 'vessel', 'fastener', 'moving_parts', 'tool', 'insulator'] |
 | `scrap_out` | [4, 2] | south | out | bulk | 0.8 m | ['waste_metal', 'scrap'] |
 
@@ -452,6 +452,9 @@ machine_tool · G4 · TL5 · manufacturing · module · footprint 5×3, up to 6.
 
 ## Joining G1 · Riveting (`joining_g1`)
 
+> **18 November build amendment, all Joining grades:** the authoritative JSON moves exhaust to east [3,0], and G1/G2 mechanical input to west [0,2], separating input/output edges. Parts/filler use conveyor slots 0/2 (lower/upper). The older port tables and route prose below are historical layout descriptions; the updated JSON and `tools/candidates/joining.json` define the build contract.
+
+
 joining · G1 · TL2 · manufacturing · module · footprint 4×3, up to 4.5 m
 
 **Role.** Turns loose plate, sections and pipe into one object. Parts and rivets arrive west on the two lanes of one conveyor bank, a rivet is brought to a red heat in the hearth, driven while hot by a suspended hydraulic riveter and pulls the joint tight as it cools; the finished shell, girder or frame leaves east. Makes Vessel shells, Frame work and Piping assemblies, and is what turns Sheet from a Rolling Mill into a boiler, a tank or a bridge member.
@@ -466,7 +469,7 @@ joining · G1 · TL2 · manufacturing · module · footprint 4×3, up to 4.5 m
 
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
-| `heat_in` | [0, 0] | north | in | heat | 1.05 m | ['heat'] |
+| `heat_in` | [0, 0] | north | in | heat | 1.05 m | [] |
 | `mechanical_in` | [1, 2] | south | in | mechanical | 1.05 m | ['mechanical_power'] |
 | `exhaust_out` | [3, 0] | north | out | exhaust | 3.2 m | ['new:flue_gas'] |
 | `assembly_out` | [3, 1] | east | out | palletized | 0.8 m | ['vessel', 'frame', 'piping', 'parts', 'steel_parts'] |
@@ -531,7 +534,7 @@ joining · G2 · TL2 · manufacturing · module · footprint 4×3, up to 5.5 m
 
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
-| `heat_in` | [0, 0] | north | in | heat | 1.05 m | ['heat'] |
+| `heat_in` | [0, 0] | north | in | heat | 1.05 m | [] |
 | `mechanical_in` | [1, 2] | south | in | mechanical | 1.05 m | ['mechanical_power'] |
 | `exhaust_out` | [3, 0] | north | out | exhaust | 3.2 m | ['new:flue_gas'] |
 | `assembly_out` | [3, 1] | east | out | palletized | 0.8 m | ['vessel', 'frame', 'piping', 'parts', 'steel_parts'] |
@@ -596,7 +599,7 @@ joining · G3 · TL3 · manufacturing · module · footprint 4×3, up to 6.0 m
 
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
-| `heat_in` | [0, 0] | north | in | heat | 1.05 m | ['heat'] |
+| `heat_in` | [0, 0] | north | in | heat | 1.05 m | [] |
 | `exhaust_out` | [3, 0] | north | out | exhaust | 3.2 m | ['new:flue_gas'] |
 | `assembly_out` | [3, 1] | east | out | palletized | 0.8 m | ['vessel', 'frame', 'piping', 'parts', 'steel_parts'] |
 | `scrap_out` | [3, 2] | south | out | bulk | 0.8 m | ['waste_metal', 'scrap'] |
@@ -661,7 +664,7 @@ joining · G4 · TL5 · manufacturing · module · footprint 4×3, up to 6.5 m
 
 | Port | Tile | Edge | Kind | Class | Height | Carries |
 |---|---|---|---|---|---|---|
-| `heat_in` | [0, 0] | north | in | heat | 1.05 m | ['heat'] |
+| `heat_in` | [0, 0] | north | in | heat | 1.05 m | [] |
 | `exhaust_out` | [3, 0] | north | out | exhaust | 3.2 m | ['new:flue_gas'] |
 | `assembly_out` | [3, 1] | east | out | palletized | 0.8 m | ['vessel', 'frame', 'piping', 'parts', 'steel_parts'] |
 | `scrap_out` | [3, 2] | south | out | bulk | 0.8 m | ['waste_metal', 'scrap'] |
@@ -679,7 +682,7 @@ joining · G4 · TL5 · manufacturing · module · footprint 4×3, up to 6.5 m
 | Vacuum chamber, jacket and dished door | the hero; holds the load in a hard vacuum while it is taken through the braze cycle | a stainless cylinder 1.8 m across and 2.8 m long with a welded water jacket and nozzle ring, a dished door 1.8 m across with a clamp ring and an elastomer seal on a 1.4 m hinge arm, two 0.25 m sight ports with shutters, a thermocouple gland cluster and a painted shroud over the top of the shell | stainless, blue, glass, CasingGrey | on the saddle at x +0.2 m, shell axis east-west at 1.75 m, door opening west through 100 degrees, painted shroud 2.5-3.1 m |
 | Hot zone, elements and load car | heats the load evenly with nothing but radiation, and carries the basket in and out | a molybdenum element hot zone 1.1 m across and 1.8 m long in a graphite insulation shell with reflector shields, and a load car 1.2 x 0.9 x 0.4 m on the rails carrying a stacked work basket of assembled parts and their fixtures | DurableAlloy_Hot, Lagging, stainless | hot zone down the chamber bore; car running from inside the bore west to x -2.4 m, deck at 1.35 m |
 | Pumping stack and vacuum manifold | takes the chamber from air to a hard vacuum in stages, which is what removes the need for flux | a rotary-vane backing pump 1.0 m long, a roots booster and a diffusion pump on a stainless frame 1.6 x 0.9 x 1.6 m, a 0.25 m manifold with two gate valves and a foreline trap, a gauge head cluster of dial vacuum gauges at 1.4 m, and an oil-mist filter on the backing pump discharge | stainless, CasingGrey, cable_black, cabinet_grey | south side of the chamber at x +0.4 m, z +1.6 m, frame 0.0-1.6 m, manifold rising to the chamber nozzle at 1.9 m |
-| Quench blower, heat exchanger and gas rack | floods the hot chamber with cold inert gas at the end of the cycle so the load cools in minutes instead of hours; the tall element | a 0.9 m centrifugal blower with a motor under a light casing on a stainless frame, a finned water-cooled heat exchanger 1.2 x 0.9 x 1.0 m above it, a 0.5 m insulated riser to a nozzle ring on the chamber at 5.40 m, four 0.25 m gas storage tubes racked beside them with a colour-banded manifold and a relief head, and a mast above carrying a three-lens stack light and a vertical LED strip | stainless, AirBand, led_teal, beacon_green, beacon_amber, beacon_red, Lagging | north-east at x +2.0 m, z -1.8 m, frame 0.0-2.6 m, exchanger to 3.6 m, riser to 5.40 m, mast to 6.50 m |
+| Quench blower, heat exchanger and gas rack | floods the hot chamber with cold inert gas at the end of the cycle so the load cools in minutes instead of hours; the tall element | a 0.9 m centrifugal blower with a motor under a light casing on a stainless frame, a finned water-cooled heat exchanger 1.2 x 0.9 x 1.0 m above it, a separately supported 0.5 m insulated quench riser to 5.40 m, then a continuous return bend descending to the actual upper chamber-wall nozzle at 2.55 m; a separate hot-return leg connects the chamber to the exchanger and blower, four 0.25 m gas storage tubes racked beside them with a colour-banded manifold and a relief head, and a mast above carrying a three-lens stack light and a vertical LED strip | stainless, AirBand, led_teal, beacon_green, beacon_amber, beacon_red, Lagging | north-east at x +2.0 m, z -1.8 m, frame 0.0-2.6 m, exchanger to 3.6 m, riser to 5.40 m, mast to 6.50 m; the elevated quench run returns to the chamber wall at2.55m and its braced support frame leaves the loading sweep clear. |
 | Ultrasonic clean and bake-out station with heat throat | degreases and dries the parts before they go in - a fingerprint ruins a vacuum braze - on process heat taken from a Burner standing north of the pad's north-west corner | a stainless ultrasonic tank 1.2 x 0.7 x 0.8 m with a basket hoist and a rinse tank beside it, a bake-out oven 1.2 x 0.9 x 1.2 m with a glazed door and a thermocouple head above them, and a 0.60 m square refractory throat from the north port at 1.05 m into the oven's north wall with a motorised damper and a hand override at 1.20 m | stainless, refractory, glass, Water, cable_black | north-west quarter with the oven's north wall standing on the north edge tile [0,0], tanks at 0.9 m rim, oven 1.3-2.5 m, both facing south-east into the robot envelope; throat entering that wall at 1.05 m |
 | Braze preform and paste station | takes filler off the upper lane of the west conveyor bank and puts exactly the right amount at each joint, which is the whole craft of brazing | a stainless bench 1.6 x 0.8 m at 0.90 m with a paste dispenser on a small jointed arm, trays of ring and foil preforms in labelled bins, a fixture rack of graphite and stainless jigs, and a feed chute from the bank's upper lane to the bins | stainless, cabinet_grey, led_teal | inside the west edge under the parts_area upper lane at 1.50 m, bench top at 0.90 m facing south, fixture rack against the north edge at x +0.6 m |
 | Robot load arm and in-feed conveyor | moves parts from the conveyor through cleaning and paste to the basket, and the basket onto the load car, so nothing is handled bare-handed | a six-axis arm with a 1.6 m reach on a 0.8 m pedestal with an orange finish and a soft two-finger gripper, and a slat in-feed conveyor 2.4 x 0.8 m at 0.80 m with a stop and a part-present sensor, fed from a west conveyor bank of two spaced lanes 0.9 m apart at 0.80 and 1.50 m whose upper lane runs on to the preform bins | robot_orange, stainless, iron | arm pedestal at x -1.8 m, z +0.4 m, reaching the conveyor end, the clean tanks, the preform bench and the load car; conveyor from the parts_area bank on the west edge tile [0,1] east 2.4 m |
