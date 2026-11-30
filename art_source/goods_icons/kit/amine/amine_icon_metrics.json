@@ -1,0 +1,345 @@
+{
+  "revision": "amine_v2",
+  "objects": 142,
+  "structural_hosts": [
+    "rb_rack_base",
+    "rb_rack_post_0",
+    "rb_rack_post_1",
+    "rb_rack_rail",
+    "rb_tube_0",
+    "rb_tube_lip_0",
+    "rb_cork_0",
+    "rb_tube_liquid_0",
+    "rb_holder_far_0",
+    "rb_holder_near_0",
+    "rb_tube_1",
+    "rb_tube_lip_1",
+    "rb_cork_1",
+    "rb_tube_liquid_1",
+    "rb_holder_far_1",
+    "rb_holder_near_1",
+    "rb_tube_2",
+    "rb_tube_lip_2",
+    "rb_cork_2",
+    "rb_tube_liquid_2",
+    "rb_holder_far_2",
+    "rb_holder_near_2",
+    "rb_rack_frame",
+    "rb_rack_plate"
+  ],
+  "topology": "three stoppered tubes in a rack with a label plate, liquid_straw",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ]
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "part": {
+      "x": [
+        -0.385,
+        0.0,
+        0.385
+      ],
+      "r": 0.146,
+      "wall": 0.024,
+      "z": [
+        0.108,
+        1.165
+      ],
+      "lip": [
+        0.17,
+        0.046
+      ],
+      "cork": [
+        0.12,
+        0.152,
+        1.145,
+        1.3
+      ],
+      "level": 0.664,
+      "base": [
+        [
+          -0.75,
+          0.75
+        ],
+        [
+          -0.21,
+          0.21
+        ],
+        [
+          0.0,
+          0.1
+        ]
+      ],
+      "posts": [
+        [
+          0.612,
+          0.702
+        ],
+        [
+          -0.13,
+          0.13
+        ],
+        [
+          0.08,
+          1.105
+        ]
+      ],
+      "frame": [
+        [
+          -0.618,
+          0.618
+        ],
+        [
+          -0.22,
+          -0.18
+        ],
+        [
+          0.752,
+          1.012
+        ]
+      ],
+      "plate": [
+        [
+          -0.596,
+          0.596
+        ],
+        [
+          -0.24,
+          -0.2
+        ],
+        [
+          0.776,
+          0.988
+        ]
+      ],
+      "holder": [
+        0.187,
+        0.16,
+        0.405,
+        0.462
+      ],
+      "rail": [
+        [
+          0.16,
+          0.195
+        ],
+        [
+          0.41,
+          0.457
+        ]
+      ],
+      "mark": [
+        0.74,
+        0.168
+      ]
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.50 x 3.80 x 1.58"
+  ],
+  "mesh_checks": {
+    "rb_rack_base": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_rack_post_0": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_rack_post_1": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_rack_rail": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tube_0": {
+      "vertices": 1826,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tube_lip_0": {
+      "vertices": 1826,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_cork_0": {
+      "vertices": 290,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tube_liquid_0": {
+      "vertices": 2434,
+      "faces": 2560,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_holder_far_0": {
+      "vertices": 196,
+      "faces": 194,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_holder_near_0": {
+      "vertices": 196,
+      "faces": 194,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tube_1": {
+      "vertices": 1826,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tube_lip_1": {
+      "vertices": 1826,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_cork_1": {
+      "vertices": 290,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tube_liquid_1": {
+      "vertices": 2434,
+      "faces": 2560,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_holder_far_1": {
+      "vertices": 196,
+      "faces": 194,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_holder_near_1": {
+      "vertices": 196,
+      "faces": 194,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tube_2": {
+      "vertices": 1826,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tube_lip_2": {
+      "vertices": 1826,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_cork_2": {
+      "vertices": 290,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tube_liquid_2": {
+      "vertices": 2434,
+      "faces": 2560,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_holder_far_2": {
+      "vertices": 196,
+      "faces": 194,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_holder_near_2": {
+      "vertices": 196,
+      "faces": 194,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_rack_frame": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_rack_plate": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.68,
+    "target": [
+      0.0,
+      -0.814,
+      0.789
+    ]
+  }
+}

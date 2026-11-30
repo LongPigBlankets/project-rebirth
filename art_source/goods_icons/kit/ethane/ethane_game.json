@@ -1,0 +1,48 @@
+{
+  "good": "ethane",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 0.502,
+  "load": {
+    "vehicle": "pickup",
+    "count": 10,
+    "rows_from_cab": [
+      3,
+      2,
+      2,
+      3
+    ],
+    "layers": 1
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 825,
+      "vertices": 545,
+      "height_m": 0.663,
+      "width_m": 0.53,
+      "depth_m": 0.53,
+      "base_z": 0.0,
+      "bytes": 32576
+    },
+    {
+      "lod": 1,
+      "triangles": 210,
+      "vertices": 131,
+      "height_m": 0.663,
+      "width_m": 0.502,
+      "depth_m": 0.477,
+      "base_z": 0.0,
+      "bytes": 11888
+    },
+    {
+      "lod": 2,
+      "triangles": 54,
+      "vertices": 31,
+      "height_m": 0.663,
+      "width_m": 0.502,
+      "depth_m": 0.435,
+      "base_z": 0.0,
+      "bytes": 4320
+    }
+  ]
+}

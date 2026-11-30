@@ -1,0 +1,193 @@
+{
+  "revision": "formaldehyde_v3",
+  "objects": 46,
+  "structural_hosts": [
+    "rb_can",
+    "rb_can_neck",
+    "rb_can_seal",
+    "rb_can_cap"
+  ],
+  "topology": "rb_can: {'body': 'plastic_amber', 'cap': 'steel_dark', 'mark': {'formula': 'CH2O'}}",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ]
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "turned",
+  "dimensions": {
+    "part": {
+      "floor": 0.09,
+      "half_depth": 0.33,
+      "outline": [
+        [
+          0.72,
+          0.09
+        ],
+        [
+          -0.72,
+          0.09
+        ],
+        [
+          -0.72,
+          1.685
+        ],
+        [
+          -0.58,
+          1.855
+        ],
+        [
+          -0.26,
+          1.965
+        ],
+        [
+          -0.16,
+          2.195
+        ],
+        [
+          0.48,
+          2.195
+        ],
+        [
+          0.66,
+          2.045
+        ],
+        [
+          0.72,
+          1.705
+        ]
+      ],
+      "hole": [
+        [
+          0.5616,
+          1.745
+        ],
+        [
+          -0.1404,
+          1.745
+        ],
+        [
+          -0.108,
+          2.04
+        ],
+        [
+          0.486,
+          2.04
+        ]
+      ],
+      "swell": 0.024,
+      "foot": [
+        0.24,
+        0.3
+      ],
+      "ledge": [
+        1.42,
+        1.48
+      ],
+      "cap_axis": [
+        -0.27,
+        0.96
+      ],
+      "cap_centre": [
+        -0.46,
+        1.94
+      ],
+      "neck_r": 0.205,
+      "cap_r": 0.235,
+      "cap_h": 0.215,
+      "flutes": 26,
+      "label": [
+        0.5,
+        1.22
+      ],
+      "formula": [
+        1.2,
+        0.4
+      ],
+      "hazard": 1.06,
+      "mark_z": 0.86
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    15.999999876058132
+  ],
+  "validation": [
+    "bbox world 1.03 x 0.65 x 1.47"
+  ],
+  "mesh_checks": {
+    "rb_can": {
+      "vertices": 107168,
+      "faces": 107168,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_can_neck": {
+      "vertices": 258,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_can_seal": {
+      "vertices": 258,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_can_cap": {
+      "vertices": 386,
+      "faces": 512,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.712,
+    "target": [
+      0.004,
+      -0.013,
+      0.714
+    ]
+  }
+}

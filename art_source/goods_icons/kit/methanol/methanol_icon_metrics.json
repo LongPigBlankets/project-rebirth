@@ -1,0 +1,139 @@
+{
+  "revision": "methanol_v2",
+  "objects": 46,
+  "structural_hosts": [
+    "rb_beaker",
+    "rb_beaker_inside",
+    "rb_beaker_rim",
+    "rb_beaker_liquid"
+  ],
+  "topology": "glass beaker with a spout, liquid_lavender",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ]
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "part": {
+      "R": 0.5,
+      "wall": 0.048,
+      "corner": 0.115,
+      "flare": [
+        0.9,
+        1.09,
+        0.046
+      ],
+      "bead": [
+        0.548,
+        1.1,
+        0.027,
+        0.024
+      ],
+      "spout": [
+        76.0,
+        27.0,
+        0.12
+      ],
+      "level": 0.64,
+      "liquid_bottom": 0.085,
+      "scale": [
+        0.15,
+        0.114,
+        7,
+        0.018,
+        [
+          -44.0,
+          -29.0
+        ],
+        [
+          -44.0,
+          -20.0
+        ]
+      ]
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.25 x 6.46 x 1.68"
+  ],
+  "mesh_checks": {
+    "rb_beaker": {
+      "vertices": 7442,
+      "faces": 7680,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beaker_inside": {
+      "vertices": 482,
+      "faces": 720,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beaker_rim": {
+      "vertices": 3840,
+      "faces": 3840,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beaker_liquid": {
+      "vertices": 2178,
+      "faces": 2304,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.423,
+    "target": [
+      -0.052,
+      -0.963,
+      0.745
+    ]
+  }
+}
