@@ -1,0 +1,71 @@
+{
+  "sleep_capacity": 15,
+  "beds_per_floor": [
+    5,
+    10
+  ],
+  "plot_m": [
+    16,
+    10
+  ],
+  "house_m": [
+    12.4,
+    7.6
+  ],
+  "individual_beds": 15,
+  "bathrooms": 2,
+  "toilets": 2,
+  "handbasins": 2,
+  "baths": 2,
+  "kitchen_sinks": 1,
+  "lods": {
+    "near": {
+      "triangles": 88440,
+      "bounds": [
+        [
+          -7.95,
+          -4.94,
+          0.0
+        ],
+        [
+          7.95,
+          4.992,
+          7.396
+        ]
+      ],
+      "parts": 268
+    },
+    "medium": {
+      "triangles": 24542,
+      "bounds": [
+        [
+          -7.95,
+          -4.94,
+          0.0
+        ],
+        [
+          7.95,
+          4.992,
+          7.396
+        ]
+      ],
+      "parts": 114
+    },
+    "far": {
+      "triangles": 11904,
+      "bounds": [
+        [
+          -7.95,
+          -4.94,
+          0.0
+        ],
+        [
+          7.95,
+          4.992,
+          7.396
+        ]
+      ],
+      "parts": 106
+    }
+  }
+}
