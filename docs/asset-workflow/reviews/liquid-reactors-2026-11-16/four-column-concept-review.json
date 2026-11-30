@@ -1,0 +1,20 @@
+{
+  "status": "owner-concept-review",
+  "reviewer": "author self-review, not independent",
+  "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-four-columns-v1.png",
+  "visible_requirements": [
+    "Four green domed caps in a 2x2 cluster",
+    "Shared grated top platform",
+    "Outside stair flights and corner landings",
+    "Retained low twin exchangers and recycle skid"
+  ],
+  "model_handoff_checks": [
+    "Resolve full perimeter stair continuity, including hidden rear flights and the steep final right-hand flight.",
+    "Audit human headroom, clear landing openings, accessible valves and top platform routes.",
+    "Verify four vessels, outer stairs and auxiliaries fit 6x6m before committing geometry; image is not dimensional evidence.",
+    "Update engineering brief from one four-bed vessel to four staged vessels, preserving overall gameplay duty and exact existing external port contract.",
+    "Verify connected interstage, recycle, relief and liquid circuits; do not infer continuity from hidden image geometry."
+  ],
+  "modelling_authorized": false,
+  "installation_authorized": false
+}

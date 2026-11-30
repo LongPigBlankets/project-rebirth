@@ -1,0 +1,138 @@
+{
+  "asset_id": "particulate_filter_g4",
+  "date": "2026-11-08",
+  "status": "ready_for_owner_review",
+  "installed": false,
+  "build": ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7",
+  "preview": ".asset-image/remaining-2026-11-07/filters/g4-engineering-preview-2026-11-08-v7",
+  "review": "docs/asset-workflow/reviews/remaining-2026-11-07/filter-g4-engineering-2026-11-08.md",
+  "artifacts": {
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/particulate_filter_g4.blend": "75dcf829e4397f783c74ee8b367a3e1327cb9b8e1c3b6138f66f323081eb224a",
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/particulate_filter_g4.glb": "ca729c2600006d1484a85d17744f9397ea9a4cd9a31ea8de8641f16142e4074a",
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/particulate_filter_g4_metrics.json": "8841f459eb1e5ce69273bdf97e88ac433bcacb18cd27d5c3dcb2120735f2f305",
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/build-report.json": "8cd45be44fb828b0fbcbd9dc4baa73b4395175c7e367d6ef498ef36bde7e5dd4",
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/source-manifest.json": "bb82b2dc0fd7a22ec83a23f8fda60cacaded623ec5f02a66f99b407d2c2a35eb",
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/source-check.json": "566700c41a700c0cb06ac190f4a6d3e22c7c98f54fa5465e1f79d49f46d9c831",
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-preview-2026-11-08-v7/preview-report.json": "1c6890f01b62f2d3862a1a3438cd242f8e44ee9a652bb274fdbdb8beb678d2a1"
+  },
+  "renders": {
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/renders/full-height-ne-iso.png": "1449f7d51583949fc44780c63e2009bc2f55d613a279e526de1123393459ae09",
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/renders/full-height-sw-iso.png": "a23a9605f2f4335ecc84071a0b871af3cbe382c29c07a2524a1451cf63c740b7",
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/renders/particulate_filter_g4-east.png": "8909ad397b4894879600da662f95e985eb196dd0884d9edcd4b526681f8485f5",
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/renders/particulate_filter_g4-top.png": "89d21324b0c365b3cc1ecd2ce2a05cadc343c3f5ec0b4699d3346377333c1223",
+    ".asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/renders/particulate_filter_g4-west.png": "ae6ade12bcf8472f821090a24e9ca2bd5049f05d73e410864419d6b6eba3516b"
+  },
+  "approved_source_preservation": {
+    "snapshot": ".asset-image/remaining-2026-11-07/filters/installation-2026-11-08/approved-source-snapshot",
+    "g1_g2_g3_function_bytes_unchanged": {
+      "g1": true,
+      "g2": true,
+      "g3": true
+    },
+    "g1_g2_g3_candidate_rows_unchanged": true,
+    "family_defaults_unchanged": true
+  },
+  "provenance": {
+    "source_sha256": "4565bba4ecdfc0b346a7a143f02208667f8dd7a1dd86117bc3d6a294aa4e99a8",
+    "local_files": 408,
+    "external_files": 1,
+    "current_mismatches": []
+  },
+  "checks": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 764 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 23 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 38 checks, 0 failures"
+  },
+  "total_checks": 861,
+  "silhouette_percent": 21,
+  "required_silhouette_percent": 20,
+  "lods": {
+    "near": {
+      "triangles": 13752,
+      "surfaces": 21
+    },
+    "medium": {
+      "triangles": 7636,
+      "surfaces": 21
+    },
+    "far": {
+      "triangles": 4176,
+      "surfaces": 21
+    }
+  },
+  "runtime": {
+    "budget": {
+      "visible_draw_call_delta": 128.0
+    },
+    "budget_status": "passed",
+    "device": "Apple M5 Pro",
+    "draw_measurement": "viewport counters after explicit visible/hidden renders",
+    "frame_p50_ms": 8.309,
+    "frame_p95_ms": 8.431,
+    "hidden_draws": 979,
+    "passed": true,
+    "renderer": "gl_compatibility",
+    "samples": 60,
+    "scene_draw_calls_max": 1084,
+    "scene_primitives_max": 9388986.0,
+    "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+    "texture_memory_bytes": 454914849.0,
+    "viewport": [
+      1600,
+      900
+    ],
+    "visible_draw_call_delta": 105,
+    "visible_draws": 1084
+  },
+  "changes": [
+    "Aligned west/east gas nozzles at y5.20 with X-normal flanges and round-to-rectangular transitions",
+    "G4-local exact circular R0.30/R0.35 elbows with straight tangent stubs and unchanged standard port backs",
+    "Supported side risers replace roof gas loop",
+    "Transformer metal terminal connects to insulated roof electrode feedthrough; separate LV conduit clears north walkway",
+    "Collecting plates parallel gas flow; wires between plates; rapper and screen-rapper rods meet suspension/supports",
+    "Supported lower east gallery and upper south landing with edge-connected ladders, clear passage and 0.60m rear guard opening",
+    "Beacon anchored to south-west roof above the control-cabinet side"
+  ],
+  "analytical_geometry_review": {
+    "gas_tube_radius_m": 0.21,
+    "lower_bend_radius_m": 0.3,
+    "upper_bend_radius_m": 0.35,
+    "minimum_bend_inside_radius_m": 0.09,
+    "ground_port_straight_stub_m": 0.06,
+    "bottom_pipe_to_channel_clearance_m": 0.04,
+    "plate_spacing_m": 0.32,
+    "plate_size_m": [
+      2.3,
+      3.0,
+      0.035
+    ],
+    "roof_south_aisle_m": 0.65,
+    "gallery_uncovered_strip_m": 0.74,
+    "upper_ladder_rear_guard_opening_m": 0.6,
+    "endpoint_tangents": "gas joints X-normal; HV terminals Y-normal; explicit build assertions enforce no radius clamping"
+  },
+  "limits": [
+    "Articulated rest-pose geometry; no runtime animation claim",
+    "Engineering visual review, not pressure/electrical certification or CFD",
+    "Fixed game close-view cameras can crop the tall crown; full-height Blender renders and batch strategy lineup provide complete framing",
+    "Runtime timings include scene/vsync; not isolated per-asset GPU cost",
+    "User visual approval and promotion remain outstanding"
+  ],
+  "usage": {
+    "provider_tokens": null,
+    "reason": "Per-request provider token counters were not exposed in this session; no zero-usage or cost claim."
+  },
+  "engineering_references": [
+    "https://www.epa.gov/sites/default/files/2020-07/documents/cs6ch3.pdf",
+    "https://ppcair.com/products-services/electrostatic-precipitation/esp-design-considerations"
+  ],
+  "independent_review": {
+    "verdict": "ready_for_owner_review",
+    "unresolved_findings": 0,
+    "report": "docs/asset-workflow/reviews/remaining-2026-11-07/filter-g4-engineering-2026-11-08.md",
+    "sha256": "03f99e20c764f08865e10282f6f174e3853ba243350378603008626f38723ddb",
+    "reviewer": "/root/batch_design_review",
+    "scope": "exact engineering v7 source, artifacts, full-height renders and final full-ladder preview"
+  }
+}

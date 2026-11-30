@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "batch_design_review",
+  "verdict": "ready_for_owner_style_review_with_bounded_Blender_corrections",
+  "assets": [
+    {
+      "id": "electrolyser_g2",
+      "image": ".asset-image/electrolysers-2026-11-14/concepts/electrolyser_g2-v2.png",
+      "image_sha256": "4a2a57823e884666ab1ca19d696665af0a8fa48ae7822ae2f77b0d4250e393b3",
+      "prompt": "docs/asset-workflow/reviews/electrolysers-2026-11-14/electrolyser_g2-paired-edit.md",
+      "prompt_sha256": "cf59b814779f29ca5b905dd564f72785a2eee0013bef84f93e97b7305e24ab74",
+      "verdict": "ready_for_owner_style_review"
+    },
+    {
+      "id": "electrolyser_g3",
+      "image": ".asset-image/electrolysers-2026-11-14/concepts/electrolyser_g3-v2.png",
+      "image_sha256": "9d24b6633d529bb237f99ba2f1feacba1a638cf180c7cc07e528cb6ba518f277",
+      "prompt": "docs/asset-workflow/reviews/electrolysers-2026-11-14/electrolyser_g3-paired-edit.md",
+      "prompt_sha256": "2b47d8e733d544f61f233d8c3df08075a3d53c49bc8425349ba6348a355c77b1",
+      "verdict": "ready_for_owner_style_review"
+    }
+  ],
+  "request_satisfied_visually": "Both rectangles retain a major separate wrapped process cylinder; G3 enlarges and modernises both assemblies relative to G2.",
+  "regeneration_requested": false,
+  "geometry_approval": false,
+  "corrections": [
+    "G2: restore the reserved dry cabinet and clear stair-head transfer; the image retains a tall cabinet beside the landing.",
+    "G3: consolidate repeated front and SE power/coolant cabinets and extra receiver scenery into the single scoped service package and required separate argon receiver. Preserve the planned control stance.",
+    "Respect assembled cylinder OD1.70/2.20m and G3 centre(3.7,-1.80); fit actual wraps, feet, terminals and piping within clear transfer/tapping routes. Raster proportions are not proof of footprint.",
+    "Retain insulated winding stands and separate guarded electrode terminal groups; do not make a positive-to-negative short or common gas header. High terminal boxes are service enclosures, not routine controls requiring unreachable operation.",
+    "Trace separate liquids, gases, covered refractory tapping and the real low receiving hopper-to-screw-lift chain; do not copy ambiguous overlapping pipes. Keep closed conditioning risers rather than G2 chimney-like caps.",
+    "Use exact half-height rails and measurable unobstructed through stair landings. G3 left edge connector is cropped; later Blender framing must show all exterior connections."
+  ],
+  "limits": [
+    "Single raster views do not certify dimensions, support contact, winding clearance, hidden circuit separation or operator access.",
+    "No extra generation, modelling, installation or shared-file edits were performed. G1 remains unchanged."
+  ]
+}

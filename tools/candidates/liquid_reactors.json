@@ -1,0 +1,167 @@
+{
+  "family": "liquid_reactor",
+  "builder": "liquid_reactor_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/liquid_reactor",
+  "source_dir": "art_source/liquid_reactor",
+  "style_enforcement": "strict",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "candidates": [
+    {
+      "id": "liquid_reactor_g1",
+      "name": "Liquid Reactor G1 \u00b7 Hydroprocessing with recycle",
+      "ladder": "liquid_reactor",
+      "grade": 1,
+      "tech_level": 5,
+      "visual_profile": "tl5_plus",
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        7,
+        10
+      ],
+      "height_max": 13.4,
+      "ports": [
+        {
+          "id": "heat_in",
+          "offset": [
+            0,
+            6
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        }
+      ],
+      "port_areas": [
+        {
+          "id": "feed_area",
+          "kind": "in",
+          "area": "pipe",
+          "offset": [
+            3,
+            0
+          ],
+          "direction": "north",
+          "connections": [
+            {
+              "id": "oil_feed",
+              "transport_class": "liquid",
+              "carries": [
+                "heavy_oil_fraction",
+                "vacuum_residue",
+                "diesel",
+                "kerosene"
+              ]
+            },
+            {
+              "id": "process_gas",
+              "transport_class": "gas",
+              "carries": [
+                "fuel_gas",
+                "coal_gas",
+                "olefins"
+              ]
+            },
+            {
+              "id": "hydrogen_makeup",
+              "transport_class": "gas",
+              "carries": [
+                "hydrogen"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_area",
+          "kind": "out",
+          "area": "pipe",
+          "offset": [
+            3,
+            9
+          ],
+          "direction": "south",
+          "connections": [
+            {
+              "id": "distillate",
+              "transport_class": "liquid",
+              "carries": [
+                "diesel",
+                "kerosene",
+                "naphtha"
+              ]
+            },
+            {
+              "id": "sour_water",
+              "transport_class": "liquid",
+              "carries": [
+                "sour_water"
+              ]
+            },
+            {
+              "id": "purge_gas",
+              "transport_class": "gas",
+              "carries": [
+                "fuel_gas",
+                "hydrogen",
+                "carbon_dioxide"
+              ]
+            }
+          ]
+        }
+      ],
+      "slot_form": "Standalone four-stage package; column slot variant not included.",
+      "budget": {
+        "near": 300000,
+        "medium": 170000,
+        "far": 75000,
+        "surfaces": 18
+      },
+      "budget_rationale": "Prebuild allocation for owner-approved 280m\u00b2 four-vessel TL5+ plant: four pressure shells, 4 exterior stair flights and perforated top deck, independent process circuits, exchanger train, separators, compressor, heater, controls and supported pipe rack.",
+      "moving_groups": [],
+      "motion": "static",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_Reactor"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Instrumentation",
+        "Accent_Access",
+        "Accent_DriveGuard"
+      ],
+      "components": [
+        "vessel",
+        "piping",
+        "frame",
+        "compressor",
+        "motor",
+        "durable_alloy",
+        "catalyst_co_mo"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/process_column.json",
+      "concept_review": "docs/asset-workflow/reviews/liquid-reactors-2026-11-16/tl5plus-14x20-concept-review.json",
+      "lineup": [],
+      "pressure_vessel": true,
+      "notes": "Owner approved single G1, four-column concept, 14x20m and TL5+ detail. Static review candidate; no installation authorized.",
+      "tall_elements": [
+        {
+          "name": "Four-stage pressure reactor",
+          "x": 0,
+          "z": -5,
+          "radius": 3.1,
+          "height": 13.2
+        }
+      ]
+    }
+  ]
+}

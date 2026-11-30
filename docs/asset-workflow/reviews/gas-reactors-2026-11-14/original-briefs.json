@@ -1,0 +1,945 @@
+[
+  {
+    "id": "gas_reactor_g1",
+    "name": "Gas Reactor G1 \u00b7 Fixed bed",
+    "family": "process_column",
+    "ladder": "gas_reactor",
+    "grade": 1,
+    "tech_level": 3,
+    "industry": "chemistry",
+    "kind": "module",
+    "role": "The first vessel in the game where a catalyst makes a reaction go, and the bottom rung of the gas-phase ladder. Gas is preheated against its own product, passed down through two fixed beds and comes out changed: sulphur dioxide to trioxide, carbon monoxide and steam to hydrogen, ethanol vapour to ethylene. Everything the recipe needs arrives as a gas through one port and leaves as a gas through another; the only liquid on the module is the condensate the product line drops on its way out, which is why this ladder carries no liquid feed at all. A Burner stands against the west edge to fire the preheater and a Condenser takes the product by pipe run. It is the module that opens catalytic chemistry.",
+    "real_world": "A riveted fixed-bed converter of about 1900 to 1935 as built for the contact sulphuric process: a steel shell with cast grid supports carrying a vanadium mass in two layers, an external feed-effluent interchanger under the frame, a fired preheat coil and thermocouple pockets at every bed face. References: Riegel, 'Industrial Chemistry' (1937), contact converters; Ullmann's on contact sulphuric acid, Badische and Tentelew converter types; Perry's Chemical Engineers' Handbook, fixed-bed reactor supports and distributors.",
+    "efficiency_story": "There is no rung below: the alternative is thermal chemistry in a Retort, which makes only what heat alone makes and needs a temperature high enough to break the bond by force. A catalyst lets the reaction go at a temperature a fired coil can reach and a shell can hold, so a conversion that would need a white-hot vessel runs in warm riveted steel. The internal interchanger is the second saving: the hot product leaving heats the cold feed coming in, so the fired preheater only supplies what the exchange cannot, and a reaction that gives out heat ends up nearly self-sustaining once lit.",
+    "footprint": [
+      3,
+      3
+    ],
+    "height_max": 7.2,
+    "ports": [
+      {
+        "id": "feed_in",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "coal_gas",
+          "fuel_gas",
+          "carbon_monoxide",
+          "air_gas"
+        ]
+      },
+      {
+        "id": "heat_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "heat",
+        "height": 1.05,
+        "carries": []
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "olefins",
+          "hydrogen",
+          "fuel_gas",
+          "carbon_dioxide"
+        ]
+      },
+      {
+        "id": "liquid_out",
+        "offset": [
+          2,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65,
+        "carries": [
+          "acid",
+          "sour_water",
+          "ethanol",
+          "methanol"
+        ]
+      }
+    ],
+    "hero": "The converter: a 1.6 m diameter riveted shell 4.4 m tall standing on a braced frame in the north-east of the pad, its bolted bed flanges showing as two raised rings, a painted top course, and a row of six thermometer pockets with brass cases down its south-west face - one pair per bed.",
+    "tall_element": "The charging standpipe and its hopper over the shell head at 7.2 m, with the swan-neck feed riser beside it; it is how catalyst goes in and the only thing on the module above the shell.",
+    "components": [
+      {
+        "name": "Slab and braced frame",
+        "function": "carries the shell high enough for the drain pot and the exchanger to sit under it",
+        "form": "concrete slab 5.6 x 5.6 x 0.35 m; four braced riveted angle columns 0.18 m square, 1.6 m tall on cast base plates, with a ring girder carrying the shell and a cast drip tray under it",
+        "materials": [
+          "concrete",
+          "iron"
+        ],
+        "place": "slab over the whole footprint less a 0.2 m margin, 0 to 0.35 m; frame in the north-east quadrant, 0.35 to 1.95 m",
+        "connects_to": [
+          "Converter shell",
+          "Feed-effluent interchanger",
+          "Knock-out pot and condensate drain"
+        ]
+      },
+      {
+        "name": "Converter shell",
+        "function": "holds both catalyst beds and the gas passing through them; carries the paint",
+        "form": "riveted steel cylinder 1.6 m diameter x 4.4 m in three bolted courses with 60 mm flange rings at the bed joints, a dished head with a 0.4 m charging nozzle, 50 mm lagging over the middle course, and the top 0.6 m course painted",
+        "materials": [
+          "iron",
+          "blue",
+          "Lagging"
+        ],
+        "place": "north-east quadrant, 1.95 to 6.35 m",
+        "connects_to": [
+          "Slab and braced frame",
+          "Catalyst beds and cast grids",
+          "Charging standpipe and hopper",
+          "Gas lines"
+        ]
+      },
+      {
+        "name": "Catalyst beds and cast grids",
+        "function": "the two converting stages; the reaction happens on the surface of the mass, not in the gas",
+        "form": "two beds of granular catalyst mass, the lower 0.9 m and the upper 0.7 m deep, each on a cast grid plate 1.55 m across with 0.06 m slots and a 0.1 m layer of inert quartz above it; a hand-hole 0.25 m with a bolted cover at each bed face lets the mass be raked",
+        "materials": [
+          "iron",
+          "dark"
+        ],
+        "place": "inside the shell, lower bed 2.4 to 3.3 m, upper bed 4.3 to 5.0 m",
+        "connects_to": [
+          "Converter shell",
+          "Feed-effluent interchanger"
+        ]
+      },
+      {
+        "name": "Preheat coil box and heat throat",
+        "function": "lights the beds off and holds them at working temperature; the only heat user",
+        "form": "a brick-and-refractory box 1.2 x 1.0 x 1.4 m carrying a coiled feed tube of 0.1 m pipe in six turns, a 0.5 m square refractory throat facing west at 1.05 m, a cast inspection door on the south and 60 mm lagging over the top",
+        "materials": [
+          "brick",
+          "refractory",
+          "iron",
+          "Lagging"
+        ],
+        "place": "west side against the west edge, 0.35 to 1.75 m",
+        "connects_to": [
+          "heat_in",
+          "Feed-effluent interchanger",
+          "Converter shell"
+        ]
+      },
+      {
+        "name": "Feed-effluent interchanger",
+        "function": "heats the cold feed with the hot product so the fire only makes up the difference",
+        "form": "a riveted shell-and-tube exchanger 0.45 m diameter x 2.4 m lying on two cast saddles under the converter frame, bolted covers at both ends, four flanged nozzles and a drain cock",
+        "materials": [
+          "iron",
+          "brass"
+        ],
+        "place": "centre of the pad under the frame, axis west-east, 0.9 to 1.35 m",
+        "connects_to": [
+          "Preheat coil box and heat throat",
+          "Converter shell",
+          "Gas lines",
+          "Knock-out pot and condensate drain"
+        ]
+      },
+      {
+        "name": "Gas lines",
+        "function": "brings feed in at the north, takes product out at the east",
+        "form": "a 0.3 m riveted line from the north flange at 0.45 m along the north edge to the interchanger and the preheat coil, then a swan-neck riser up the north face of the shell to the head at 6.1 m; a 0.3 m line from the shell base through the interchanger and out to the east flange at 0.45 m, with a butterfly damper and a quadrant lever at 1.3 m",
+        "materials": [
+          "iron"
+        ],
+        "place": "north edge 0.45 to 6.1 m, east face 0.45 to 2.0 m",
+        "connects_to": [
+          "feed_in",
+          "Converter shell",
+          "Feed-effluent interchanger",
+          "product_out"
+        ]
+      },
+      {
+        "name": "Knock-out pot and condensate drain",
+        "function": "drops the liquid the cooled product carries and gets it off the module; the only liquid path on a gas-phase reactor",
+        "form": "a 0.7 m diameter x 1.0 m riveted pot on legs standing in the product line after the interchanger, with a 0.4 m gauge glass in a brass frame, a wire-mesh pad in its top and a brass drain cock; the interchanger low-point drain joins its bottom, and a 0.15 m line with a globe valve at 1.0 m runs along the south edge to the south-east flange at 0.65 m",
+        "materials": [
+          "iron",
+          "brass"
+        ],
+        "place": "south face, pot at the south-west 0.35 to 1.35 m, drain line along the south edge to the south-east at 0.65 m",
+        "connects_to": [
+          "Converter shell",
+          "Feed-effluent interchanger",
+          "Gas lines",
+          "liquid_out"
+        ]
+      },
+      {
+        "name": "Charging standpipe and hopper",
+        "function": "how the catalyst mass goes in and how the shell is vented on start-up",
+        "form": "a 0.4 m standpipe from the head nozzle up to a 0.8 m cast hopper with a hinged lid at 7.2 m, a slide gate at 6.6 m with a hand lever, and a 0.1 m vent branch with a weighted flap",
+        "materials": [
+          "iron"
+        ],
+        "place": "on the shell head, 6.35 to 7.2 m",
+        "connects_to": [
+          "Converter shell"
+        ]
+      },
+      {
+        "name": "Ladder, platform, thermocouples and gauge board",
+        "function": "reaches the hand-holes and the hopper, and carries the readings that say whether the beds are lit",
+        "form": "a straight iron ladder with a safety hoop from 0.8 m to a 1.6 x 0.8 m grated platform at 5.2 m with a plain handrail; six 0.05 m thermocouple pockets with brass heads at the two faces of each bed and the outlet, their black cables gathered on a cleat rail down the south-west column to a cast junction box at 1.2 m; at 1.4 m a cast board 0.5 x 0.8 m with a draught gauge in a brass case and the six-point pyrometer dial",
+        "materials": [
+          "iron",
+          "brass",
+          "cable_black"
+        ],
+        "place": "south-west of the shell, ladder 0.8 to 5.2 m, board at 1.4 m facing the south-west camera",
+        "connects_to": [
+          "Converter shell",
+          "Catalyst beds and cast grids"
+        ]
+      }
+    ],
+    "circuits": [
+      "feed_in (north [1,0], 0.45 m gas) -> north-edge line -> Feed-effluent interchanger tube side -> Preheat coil box coil -> swan-neck riser up the north face -> Converter shell head at 6.1 m -> down through the upper bed, the interbed space and the lower bed of the Catalyst beds and cast grids -> shell base.",
+      "Converter shell base -> Feed-effluent interchanger shell side, giving its heat to the incoming feed -> Knock-out pot and condensate drain, whose mesh pad takes the liquid out of the cooled product -> east line -> butterfly damper -> product_out (east [2,1], 0.45 m). A pipe run carries it to the installed Condenser gas_in (west [0,1], 0.45 m).",
+      "heat_in (west [0,1], 1.05 m square throat) -> Preheat coil box and heat throat firing chamber -> feed coil. A Burner stands against the west edge and the heat passes by touching; nothing else on this module sits on the west edge.",
+      "Knock-out pot bottom and the interchanger low-point drain -> joined 0.15 m line along the south edge -> globe valve -> liquid_out (south [2,2], 0.65 m). This is a drain, not a product route: a gas-phase reactor has no liquid feed and no liquid recipe, and the liquid-phase work went to the Liquid Reactor ladder."
+    ],
+    "paint": {
+      "painted": "the top 0.6 m course of the converter shell, a band at 5.75 to 6.35 m above everything but the charging hopper",
+      "plain": "the lower two courses and their lagging, the frame, preheat box, interchanger, gas lines, knock-out pot, ladder and slab stay dark riveted iron, brick and concrete"
+    },
+    "accents": [
+      "cable_black: the six thermocouple cables gathered on the cleat rail down the south-west column to a cast junction box at 1.2 m - the only electrical items on the module and the readings the whole reaction depends on (TL3 cue)",
+      "brass: the six thermocouple heads, the gauge-glass frame and drain cock on the knock-out pot, the interchanger drain cock and the draught gauge case on the board"
+    ],
+    "moving_groups": [
+      {
+        "name": "SlideGate",
+        "pivot": "slide gate frame on the charging standpipe at 6.6 m",
+        "motion": "the hand lever drags the gate across when catalyst is charged; shut in play"
+      },
+      {
+        "name": "DamperLever",
+        "pivot": "damper spindle on the product line at 1.3 m",
+        "motion": "swings against its quadrant when the gas path is opened or shut"
+      },
+      {
+        "name": "PyrometerPointer",
+        "pivot": "the dial spindle on the gauge board at 1.4 m",
+        "motion": "the pointer swings round the six-point dial as the selector steps through the bed thermocouples"
+      }
+    ],
+    "state_cues": {
+      "idle": "throat dark, pyrometer pointer at the bottom of the dial, no shimmer over the lagging, damper shut",
+      "running": "ember glow at the square throat, a heat shimmer off the shell's lagged middle course, the pyrometer pointer high and stepping between beds, a steady draught reading",
+      "blocked": "pointer driven to the top stop, damper lever swung shut, the vent flap on the standpipe lifting and dropping, and the knock-out pot glass standing full"
+    },
+    "differs_from_previous": [],
+    "capital_components": [
+      "vessel",
+      "piping",
+      "frame",
+      "brick",
+      "catalyst_vanadium"
+    ],
+    "slot_form": "A 2.4 m section holding one fixed bed: a riveted shell with a bolted 0.4 m charging nozzle set into the upper flange ring, a raking hand-hole with a cast cover at the bed face on the south, a pair of brass thermocouple heads above and below the bed on the south-west, and a cast grid rim visible through the manway. The slot form loses the preheat box, the interchanger and the knock-out pot; the chassis supplies all three - the Column's reboiler holds the bed temperature, its feed-bottoms exchanger does the recovery and its overhead condenser knocks the liquid out - so a slotted bed is the same grade as the stand-alone converter and simply stops carrying services it no longer needs.",
+    "accent_waivers": [],
+    "open_questions": [
+      "Catalyst is capital that is charged once and lasts until the vessel is opened, but the module shows a charging hopper and a slide gate as though it were fed. Should the hopper be dropped from all three gas rungs, or is a one-time charge worth showing as hardware? The Contactor and Liquid Reactor answer it with a capped nozzle and a davit hatch, so the ladders disagree with each other until the owner rules.",
+      "Ruling 8 sends contact, cracking and synthesis to this ladder and hydroprocessing to the liquid one. That leaves the Liquid Reactor ladder with a single rung at TL5 and no rungs under it, and it puts the fluidised cracker here although its real feed is a heavy oil. Both follow the ruling as written; the owner should say whether the liquid ladder is meant to grow rungs below its hydroprocessor, or whether the cracker belongs on the liquid side after all."
+    ],
+    "build_review_repairs": [
+      {
+        "date": "2026-11-07",
+        "finding": "D01",
+        "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+      }
+    ]
+  },
+  {
+    "id": "gas_reactor_g2",
+    "name": "Gas Reactor G2 \u00b7 Fluidised regenerating bed",
+    "family": "process_column",
+    "ladder": "gas_reactor",
+    "grade": 2,
+    "tech_level": 4,
+    "industry": "chemistry",
+    "kind": "module",
+    "role": "A gas-phase reactor that cleans its own catalyst while it runs. Powdered catalyst circulates as a fluid between a reaction vessel and a regenerator that burns the coke off it, so a feed that would blind a fixed bed in a day runs for months. This is catalytic cracking: heavy vapour in at the north from a Column overhead or a vapouriser, cracked vapour out at the east, the heavy end of it dropped as cycle oil at the south drain, and the coke that fouled G1 becomes the fuel that keeps G2 hot. It keeps G1's contract and adds one port, the flue, because it is the only rung on this ladder that burns something of its own.",
+    "real_world": "A side-by-side fluid catalytic cracking unit of the 1950s: riser reactor, dense-phase regenerator, standpipes with slide valves, two-stage cyclones in both heads, air blower and a refractory-lined plenum. References: Sadeghbeigi, 'Fluid Catalytic Cracking Handbook'; Exxon Model IV and UOP side-by-side FCC arrangements, 1947-1960; Zenz and Othmer, 'Fluidization and Fluid-Particle Systems' (1960), standpipe and slide-valve practice.",
+    "efficiency_story": "A fixed bed dies from the outside in: coke lays down on the catalyst and the operator either lives with falling conversion or shuts down and burns the bed clean. G2 never shuts down. Catalyst is carried as a powder in the feed vapour, does its work in seconds, is stripped and dropped into a regenerator where the coke is burnt off, and comes back hot. Two things follow: the coke that was a loss becomes the heat that vapourises the next charge, so the fired preheater carries only the start-up duty; and because the catalyst is always fresh, the reactor holds full conversion on the heavy, dirty feeds a fixed bed cannot take at all.",
+    "footprint": [
+      3,
+      3
+    ],
+    "height_max": 10.4,
+    "ports": [
+      {
+        "id": "feed_in",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "fuel_gas",
+          "coal_gas",
+          "olefins",
+          "air_gas"
+        ]
+      },
+      {
+        "id": "heat_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "heat",
+        "height": 1.05,
+        "carries": []
+      },
+      {
+        "id": "exhaust_out",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "exhaust",
+        "height": 3.2,
+        "carries": [
+          "new:flue_gas",
+          "carbon_dioxide"
+        ]
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "olefins",
+          "naphtha",
+          "fuel_gas",
+          "hydrogen"
+        ]
+      },
+      {
+        "id": "liquid_out",
+        "offset": [
+          2,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65,
+        "carries": [
+          "heavy_oil_fraction",
+          "oil_waste",
+          "diesel",
+          "sour_water"
+        ]
+      }
+    ],
+    "hero": "The vessel pair joined by their standpipes: a 1.4 m riser and reaction vessel 7.6 m tall in the north-east and a squatter 1.9 m regenerator 5.4 m tall in the south-west, both clad and both with a painted top band, tied together by two sloping refractory-lined standpipes crossing the middle of the pad at 3.0 and 4.6 m with a slide valve on each.",
+    "tall_element": "The reactor head with its twin cyclone barrels showing as two bulges under the cladding, and the 0.3 m vapour line goose-neck above them at 10.4 m carrying an amber light at 9.6 m. It is the module's only tall element: the regenerator's flue no longer climbs a stack of its own but falls to the exhaust port at 3.2 m.",
+    "components": [
+      {
+        "name": "Slab, bund and structure",
+        "function": "carries both vessels, the blower and the standpipe loads, and contains oil spill",
+        "form": "concrete slab 5.6 x 5.6 x 0.6 m with a 0.2 m kerbed bund and a grated sump at the south-east; a welded structure of six 0.25 m columns with sliding saddles that let both vessels grow upward as they heat",
+        "materials": [
+          "concrete",
+          "iron"
+        ],
+        "place": "whole footprint less a 0.2 m margin, 0 to 0.6 m; structure 0.6 to 2.4 m",
+        "connects_to": [
+          "Reaction vessel and riser",
+          "Regenerator vessel",
+          "Standpipes and slide valves"
+        ]
+      },
+      {
+        "name": "Reaction vessel and riser",
+        "function": "where the feed meets the hot catalyst; the reaction is over in seconds in the riser",
+        "form": "a 0.4 m refractory-lined riser rising from the standpipe junction at 2.6 m into a welded vessel 1.4 m diameter x 3.6 m, clad over 100 mm insulation, with a stripping section of eight baffle rings below it, a 0.5 m davit manway at 5.0 m, a spring relief valve on a 0.2 m nozzle in the head with its tailpipe turned up and away from the platform, and a painted top band 0.8 m deep",
+        "materials": [
+          "iron",
+          "stainless",
+          "refractory",
+          "blue"
+        ],
+        "place": "north-east quadrant, 2.4 to 10.0 m including the head",
+        "connects_to": [
+          "Slab, bund and structure",
+          "Cyclone pairs and heads",
+          "Standpipes and slide valves",
+          "Feed injection and preheat throat"
+        ]
+      },
+      {
+        "name": "Regenerator vessel",
+        "function": "burns the coke off the catalyst and sends it back hot; the reason the module runs continuously",
+        "form": "welded vessel 1.9 m diameter x 3.4 m clad over 100 mm insulation, a refractory-lined air plenum with 36 bubble nozzles in its floor, a 0.5 m davit manway at 3.2 m, a spring relief valve on a 0.25 m nozzle in its head with an upturned tailpipe, a dense-bed level bridle with a red trip band and a painted top band 0.8 m deep",
+        "materials": [
+          "iron",
+          "stainless",
+          "refractory",
+          "blue",
+          "signal_red"
+        ],
+        "place": "south-west quadrant, 2.4 to 5.8 m plus its head to 6.6 m",
+        "connects_to": [
+          "Slab, bund and structure",
+          "Cyclone pairs and heads",
+          "Standpipes and slide valves",
+          "Regeneration air blower"
+        ]
+      },
+      {
+        "name": "Cyclone pairs and heads",
+        "function": "keeps the catalyst inside: two stages of cyclones in each head throw the powder back down before the gas leaves",
+        "form": "two 0.5 m cyclone barrels with 1.6 m diplegs in the reactor head and two 0.6 m barrels with 1.4 m diplegs in the regenerator head, each pair on a plenum chamber with a bolted cover; the barrels show as paired bulges under the cladding of both heads",
+        "materials": [
+          "stainless",
+          "refractory"
+        ],
+        "place": "inside the reactor head at 8.0 to 10.0 m and the regenerator head at 5.8 to 6.6 m",
+        "connects_to": [
+          "Reaction vessel and riser",
+          "Regenerator vessel",
+          "Product vapour line and knock-out",
+          "Flue duct and exhaust port"
+        ]
+      },
+      {
+        "name": "Standpipes and slide valves",
+        "function": "carries catalyst between the two vessels and meters it; the module's defining mechanism",
+        "form": "two refractory-lined standpipes 0.35 m bore sloping across the pad - spent catalyst falling from the reactor stripper to the regenerator, 4.6 m down to 3.0 m, and regenerated catalyst falling down the regenerated standpipe from the regenerator's dense bed to the riser foot, 3.6 m down to 2.6 m, where the rising vapour picks it up again; both standpipes run downhill, which is how a fluidised unit moves powder - each with a 0.35 m slide valve in a yellow-guarded frame driven by a hydraulic cylinder, and a pressure tapping either side of each valve",
+        "materials": [
+          "iron",
+          "refractory",
+          "safety_yellow"
+        ],
+        "place": "crossing the middle of the pad north-east to south-west, 2.6 to 4.6 m",
+        "connects_to": [
+          "Reaction vessel and riser",
+          "Regenerator vessel"
+        ]
+      },
+      {
+        "name": "Regeneration air blower",
+        "function": "supplies the air that burns the coke off; drawn from atmosphere through its own filtered intake rather than from a port",
+        "form": "a 1.0 m motor-driven centrifugal blower on a welded bedplate with a yellow coupling guard, a 1.2 m louvred and filtered intake stack rising to 4.0 m on the south-west corner, and a 0.4 m clad delivery line to the regenerator plenum with a butterfly valve and a positioner",
+        "materials": [
+          "iron",
+          "stainless",
+          "safety_yellow"
+        ],
+        "place": "south-west corner, bedplate 0.6 to 0.8 m, intake stack to 4.0 m",
+        "connects_to": [
+          "Regenerator vessel",
+          "Slab, bund and structure"
+        ]
+      },
+      {
+        "name": "Feed injection and preheat throat",
+        "function": "brings the incoming vapour up to riser inlet temperature and gets it into the powder, and lights the unit from cold",
+        "form": "a refractory-lined preheat box 1.2 x 1.0 x 1.6 m with a coiled feed tube, a 0.5 m square refractory throat facing west at 1.05 m, and six 0.05 m feed injection nozzles set in a ring round the riser foot at 2.8 m fed by a 0.2 m vapour line from the north edge through the coil, with a control valve, a yellow-guarded isolating valve and a painted service band",
+        "materials": [
+          "iron",
+          "refractory",
+          "stainless",
+          "AirBand",
+          "safety_yellow"
+        ],
+        "place": "west side against the west edge, 0.6 to 2.2 m; injection ring at the riser foot at 2.8 m",
+        "connects_to": [
+          "heat_in",
+          "feed_in",
+          "Reaction vessel and riser"
+        ]
+      },
+      {
+        "name": "Product vapour line and knock-out",
+        "function": "takes the cracked vapour east and drops the heaviest of it as a liquid before the port",
+        "form": "a 0.3 m clad line from the reactor plenum at 10.0 m to a goose-neck at 10.4 m, down the east face to a 0.9 m diameter x 1.4 m knock-out drum with a mesh pad and a sloped bottom, then to the east flange at 0.45 m with a control valve at 1.3 m; the drum's 0.15 m drain runs along the south edge to the south-east flange at 0.65 m",
+        "materials": [
+          "stainless",
+          "AirBand",
+          "beacon_amber"
+        ],
+        "place": "east face, 0.45 to 10.4 m; drum at 1.2 to 2.6 m; amber light on a bracket at 9.6 m",
+        "connects_to": [
+          "Cyclone pairs and heads",
+          "product_out",
+          "liquid_out"
+        ]
+      },
+      {
+        "name": "Flue duct and exhaust port",
+        "function": "takes the regenerator's combustion gas off the module through a port instead of letting it end in the air; the visible proof that coke is being burnt",
+        "form": "a 0.4 m clad flue from the regenerator plenum at 6.6 m falling across the north face on four brackets to a 0.5 m square duct flange at the north-east corner tile at 3.2 m, with a slide damper at 4.0 m, a soot door and a hinged clean-out at its low point, and a short expansion bellows before the flange",
+        "materials": [
+          "iron",
+          "stainless"
+        ],
+        "place": "north face, from the regenerator head at 6.6 m down to the north-east corner at 3.2 m",
+        "connects_to": [
+          "Cyclone pairs and heads",
+          "exhaust_out"
+        ]
+      },
+      {
+        "name": "Stair, platforms and instrument cabinet",
+        "function": "reaches both manways, both slide valves and both heads, and gathers the readings",
+        "form": "a welded stair 0.9 m wide with landings at 3.4 m, 5.6 m and 8.2 m serving both vessels, safety-yellow handrails and toe-plates, a grated bridge over the standpipes at 5.6 m, and a grey cabinet 0.9 x 0.4 x 1.2 m on legs at 0.9 m with pressure and temperature gauges, the two slide-valve position indicators and a chart",
+        "materials": [
+          "iron",
+          "safety_yellow",
+          "cabinet_grey"
+        ],
+        "place": "north and west sides, 0 to 9.0 m; cabinet on the south face at the south-west",
+        "connects_to": [
+          "Reaction vessel and riser",
+          "Regenerator vessel",
+          "Standpipes and slide valves"
+        ]
+      }
+    ],
+    "circuits": [
+      "feed_in (north [1,0], 0.45 m gas) -> control valve -> Feed injection and preheat throat: the vapour passes the preheat coil, which brings it to the riser inlet temperature -> six injection nozzles at the riser foot at 2.8 m -> up the riser, cracking on the hot catalyst -> Reaction vessel and riser. The feed reaches this module already vapourised, from a Column overhead or a fired vapouriser; a gas-phase reactor has no oil line of its own.",
+      "heat_in (west [0,1], 1.05 m square throat) -> preheat box firing chamber -> feed coil. A Burner stands against the west edge and the heat passes by touching. Once the unit is lit the regenerator supplies most of the heat and the throat idles.",
+      "Reaction vessel -> stripping baffles -> spent standpipe and slide valve, falling to the Regenerator vessel -> air-fluidised dense bed burns the coke off -> regenerated standpipe and slide valve, falling to the riser foot where the rising vapour picks the powder up again. This circulating catalyst loop is the module, and it reaches no port.",
+      "Reaction vessel head -> Cyclone pairs (catalyst returned down the diplegs) -> plenum -> Product vapour line goose-neck at 10.4 m -> east downcomer -> knock-out drum -> control valve -> product_out (east [2,1], 0.45 m). A pipe run carries it to the installed Condenser gas_in (west [0,1], 0.45 m).",
+      "Knock-out drum sloped bottom -> 0.15 m drain along the south edge -> liquid_out (south [2,2], 0.65 m), carrying the heavy cycle oil the vapour drops.",
+      "Regenerator head -> its Cyclone pair -> plenum -> Flue duct and exhaust port, falling across the north face -> slide damper -> exhaust_out (north [2,0], 3.2 m duct flange), which an Exhaust Tower or Exhaust Chimneys takes by touching, the way every other flue in the game leaves its module. Air reaches the regenerator from the Regeneration air blower's own louvred intake, not from a port."
+    ],
+    "paint": {
+      "painted": "the top 0.8 m band of both vessels - two bands at very different heights and diameters, which is how a G2 reads against the single shell of G1",
+      "plain": "both clad barrels, the structure, standpipes, blower, preheat box, flue duct, vapour line, stair and slab stay cladding, bare steel and concrete"
+    },
+    "accents": [
+      "safety_yellow: the guard frames round both slide valves, the blower coupling guard, the isolating valve on the feed injection line, and handrails and toe-plates on the stair, three landings and the bridge - all above 2.4 m or inboard, never within 1 m of a port",
+      "signal_red: the trip band on the regenerator dense-bed level bridle, the reading that says the regenerator is about to carry catalyst over",
+      "beacon_amber: the light on the product vapour line bracket at 9.6 m",
+      "AirBand: painted service bands on the feed injection line, along the flue duct and at the knock-out drum nozzles, so feed, flue and product read apart"
+    ],
+    "moving_groups": [
+      {
+        "name": "SpentSlideValve",
+        "pivot": "hydraulic cylinder and gate frame on the spent standpipe at 3.6 m",
+        "motion": "the gate slides across in small steps to meter catalyst down to the regenerator"
+      },
+      {
+        "name": "RegenSlideValve",
+        "pivot": "hydraulic cylinder and gate frame on the regenerated standpipe at 3.0 m",
+        "motion": "strokes against the reactor temperature, opening as the riser cools"
+      },
+      {
+        "name": "AirBlower",
+        "pivot": "blower shaft on the bedplate at 0.8 m",
+        "motion": "turns continuously whenever the regenerator is burning"
+      },
+      {
+        "name": "FlueDamper",
+        "pivot": "slide damper frame on the flue at 3.0 m",
+        "motion": "slides part-open to hold the pressure balance between the two vessels"
+      }
+    ],
+    "state_cues": {
+      "idle": "blower still, both slide valves shut, no shimmer at the flue duct, level bridle at the bottom, amber light off",
+      "running": "blower turning, both slide valves stepping, a strong heat shimmer over the regenerator head and along the flue duct, the level bridle mid-scale, amber light steady, the two standpipes visibly hotter than the vessels they join",
+      "blocked": "level bridle in its red band, both slide valves driven shut, flue damper wide, the blower still turning and the amber light flashing"
+    },
+    "differs_from_previous": [
+      "hero doubles and changes mechanism: a single 1.6 m x 4.4 m fixed-bed shell becomes a 1.4 m riser and reaction vessel 7.6 m tall beside a 1.9 m regenerator, joined by two sloping standpipes with slide valves; overall height goes from 7.2 m to 10.4 m",
+      "material era moves from riveted iron with lagging, brass thermocouple heads and black cables (TL3) to welded refractory-lined and clad vessels with hydraulic slide valves, a motor-driven air blower and a level bridle (TL4)",
+      "accent count rises from two to four, and the module gains its first real machinery: two metering slide valves and a blower, where G1 had nothing that moved but a damper and a slide gate"
+    ],
+    "capital_components": [
+      "vessel",
+      "piping",
+      "frame",
+      "moving_parts",
+      "motor",
+      "insulation",
+      "catalyst_zeolite"
+    ],
+    "slot_form": "A 2.4 m section holding a fluidised dense bed: a clad shell with a refractory-lined bubble-nozzle floor visible through a bolted floor hand-hole on the south, a pair of cyclone dipleg bulges standing proud of the upper collar, a yellow-guarded slide-valve stub on the east collar where the standpipe would leave, and a red-banded bed level bridle beside the manway. The slot form loses the preheat box, the blower and the knock-out drum, and the chassis supplies all three; it is the same grade in a slot as it is standing alone. What it cannot do in a slot is regenerate, because the regenerator is a second vessel and a slot holds one, so the section reads as the reactor half only.",
+    "accent_waivers": [],
+    "contract_delta": {
+      "adds": [
+        "exhaust_out (north face of tile [2,0], exhaust, 3.2 m)"
+      ],
+      "reason": "G2 is the only rung on this ladder that burns anything of its own: the regenerator burns the coke off the catalyst and has combustion gas to get rid of. G1 and G3 are fired only through the heat throat, and a Burner carries its own flue. The duct flange goes on the north-east corner tile beside feed_in, the same arrangement burner_g2 to burner_g4 already use, and exhaust is an adjacency class, so it stays a single port at its 3.2 m tier rather than joining an area."
+    },
+    "open_questions": [
+      "The regenerator needs combustion air and takes it from its own louvred intake rather than a port, unlike the Burner ladder, which makes air a visible connection. Should the gas Reactor gain an air port at G2 and above, or is a self-aspirating blower the owner's preferred answer for air on chemistry modules? The flue now leaves through a port, so air is the last portless stream on the module.",
+      "Coke burnt in the regenerator is a real fuel that the module consumes and never buys. If that is to matter in play, the recipe rules need a way for a module to be partly self-heating, which nothing currently expresses.",
+      "Ruling 8 puts cracking on the gas-phase ladder, so this rung is written for a feed that arrives already vapourised from a Column overhead or a fired vapouriser. A real fluid cracker is fed liquid gas oil that flashes on the catalyst. If the owner wants that, the rung belongs on the liquid ladder instead and this one needs a different G2."
+    ],
+    "build_review_repairs": [
+      {
+        "date": "2026-11-07",
+        "finding": "D01",
+        "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+      }
+    ]
+  },
+  {
+    "id": "gas_reactor_g3",
+    "name": "Gas Reactor G3 \u00b7 High-pressure synthesis",
+    "family": "process_column",
+    "ladder": "gas_reactor",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "chemistry",
+    "kind": "module",
+    "role": "The synthesis vessel and the top of the gas-phase ladder. Gas arrives at the north port at ordinary pipe pressure, the module's own make-up compressor puts it up to loop pressure, it is passed over a catalyst basket at pressures that force the reaction to go where it would not go at all at atmospheric, and the product is dropped out cold. Ammonia from nitrogen and hydrogen, methanol from carbon monoxide and hydrogen: the two reactions the whole late chemistry tree hangs on. It keeps G1's contract exactly - gas in on the north, heat on the west, gas out on the east, liquid out on the south - but on this rung the liquid port is the product and not a drain, because what the synthesis makes leaves the separator as a liquid.",
+    "real_world": "A Haber-Bosch type synthesis converter of the post-war generation: a forged multi-wall pressure shell with a bolted closure head and stud ring, a removable catalyst basket with an internal heat exchanger, an electrically started ignition heater and a let-down valve. References: Appl, 'Ammonia: Principles and Industrial Practice' (1999), converter internals; Kellogg and Uhde ammonia converter arrangements of the 1950s and 60s; ASME Section VIII Division 2 multi-wall vessel practice, and API 941 for hot hydrogen service.",
+    "efficiency_story": "G2 makes a reaction faster; G3 makes one possible. Synthesis reactions that produce fewer molecules than they consume are driven by pressure, so a vessel that will hold two hundred atmospheres reaches a conversion per pass that no amount of catalyst at atmospheric can touch. The internal exchanger is what keeps that affordable: the cold gas entering runs down the annulus between the basket and the shell, keeping the forged wall cool while warming itself on the way to the bed, so the shell never sees reaction temperature and the heater only has to light the bed once. After start-up the reaction's own heat carries it, and the throat goes cold.",
+    "footprint": [
+      3,
+      3
+    ],
+    "height_max": 11.6,
+    "ports": [
+      {
+        "id": "feed_in",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "hydrogen",
+          "nitrogen",
+          "carbon_monoxide",
+          "fuel_gas"
+        ]
+      },
+      {
+        "id": "heat_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "heat",
+        "height": 1.05,
+        "carries": []
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          2,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "ammonia",
+          "methanol",
+          "hydrogen",
+          "fuel_gas"
+        ]
+      },
+      {
+        "id": "liquid_out",
+        "offset": [
+          2,
+          2
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65,
+        "carries": [
+          "ammonia",
+          "methanol",
+          "sour_water",
+          "oil_waste"
+        ]
+      }
+    ],
+    "hero": "The converter: a forged pressure shell 1.32 m in outside diameter with a 0.16 m wall, 7.4 m long, standing on a heavy foundation block in the centre-east of the pad, bare steel for most of its height and signal red only over its two upper courses and stud ring, with the bolted closure head above them and the cold-gas annulus line spiralling up its outside. It is the narrowest and by far the heaviest-looking vessel in the group, and the red band at the top is the only thing on the pad that says what it holds.",
+    "tall_element": "The closure head, its stud ring and the catalyst-basket lifting frame standing over it at 11.6 m, with a red stack light on the frame at 10.8 m.",
+    "components": [
+      {
+        "name": "Foundation block and slab",
+        "function": "carries a vessel that weighs more than everything else on the pad put together",
+        "form": "concrete slab 5.6 x 5.6 x 0.6 m with a 2.0 x 2.0 x 1.2 m raised block under the converter, eight cast-in anchor bolts, a 0.2 m kerbed bund at the south and east, and a grated sump",
+        "materials": [
+          "concrete",
+          "iron"
+        ],
+        "place": "slab over the whole footprint less a 0.2 m margin, 0 to 0.6 m; block centre-east, 0.6 to 1.8 m",
+        "connects_to": [
+          "Converter shell",
+          "High-pressure feed and let-down set"
+        ]
+      },
+      {
+        "name": "Converter shell",
+        "function": "the pressure boundary; everything about the module is a consequence of what it has to hold",
+        "form": "a forged multi-wall cylinder 1.32 m outside diameter with a 0.16 m wall, 7.4 m long, bare forged steel over most of its length with the red of a real high-pressure vessel confined to the two upper courses above 6.6 m and the stud ring, so the red reads as the pressure warning it is rather than as the whole machine; a 0.3 m cold-gas annulus line spiralling up the outside in four turns, two 0.1 m instrument bosses and a 0.25 m bottom outlet nozzle The 0.16 m wall leaves a 1.00 m clear bore.",
+        "materials": [
+          "iron",
+          "signal_red"
+        ],
+        "place": "centre-east, 1.8 to 9.2 m; red confined to 6.6 to 9.2 m",
+        "connects_to": [
+          "Foundation block and slab",
+          "Closure head and stud ring",
+          "Catalyst basket and internal exchanger",
+          "High-pressure feed and let-down set"
+        ]
+      },
+      {
+        "name": "Closure head and stud ring",
+        "function": "the only way in to the basket, the vessel's relief, and the painted element",
+        "form": "a forged closure head 1.32 m across on a ring of 24 studs 0.06 m across with spherical nuts, a 0.2 m central gas nozzle, a lens-ring gasket groove, and the pressure protection the rest of the module has no room for: a pilot-operated relief valve on a 0.15 m nozzle with an upturned tailpipe clear of the head platform, backed by a rupture disc in a holder under it so a fast excursion has a path even if the pilot is slow; the head itself, its 0.6 m collar and the whole upper 1.0 m of the shell above the stud ring are painted; a two-post lifting frame with a 1.60 m clear internal span stands over it carrying a chain block",
+        "materials": [
+          "blue",
+          "iron",
+          "safety_yellow"
+        ],
+        "place": "on the shell top, 9.2 to 10.2 m; lifting frame to 11.6 m",
+        "connects_to": [
+          "Converter shell",
+          "Catalyst basket and internal exchanger"
+        ]
+      },
+      {
+        "name": "Catalyst basket and internal exchanger",
+        "function": "holds the catalyst clear of the wall and hands the reaction's heat to the incoming gas, so the forged shell never sees reaction temperature",
+        "form": "a removable basket 0.8 m across and 5.2 m tall of perforated high-temperature alloy with three catalyst layers and a 0.3 m tube-bundle exchanger down its centre, hanging from the closure head on four rods; the radial annulus between the 0.80 m basket and 1.00 m clear bore is 0.10 m",
+        "materials": [
+          "stainless",
+          "dark"
+        ],
+        "place": "inside the shell, 2.6 to 7.8 m",
+        "connects_to": [
+          "Converter shell",
+          "Closure head and stud ring",
+          "Start-up heater and heat throat"
+        ]
+      },
+      {
+        "name": "Start-up heater and heat throat",
+        "function": "lights the bed from cold; once the reaction runs it carries itself and the throat goes dark",
+        "form": "a refractory-lined box 1.0 x 0.9 x 1.4 m with a coiled start-up gas tube, a 0.5 m square refractory throat facing west at 1.05 m, clad insulation, a hazard band on its frame at 2.0 m and a 0.1 m hot-gas line up the west face to the shell annulus at 3.0 m",
+        "materials": [
+          "iron",
+          "refractory",
+          "Lagging",
+          "safety_yellow"
+        ],
+        "place": "west side against the west edge, 0.6 to 2.0 m",
+        "connects_to": [
+          "heat_in",
+          "Converter shell",
+          "Catalyst basket and internal exchanger"
+        ]
+      },
+      {
+        "name": "High-pressure feed and let-down set",
+        "function": "brings make-up gas up to pressure, into the shell and back down to pipe pressure at the outlet",
+        "form": "a 0.1 m forged feed line from the north flange at 0.45 m through a 0.6 m diameter x 1.2 m guard filter with a lens-ring closure, then up the north face to the closure head nozzle at 10.0 m; a 0.1 m outlet from the shell bottom nozzle through a let-down valve with a 0.3 m body and a hand-wheel at 1.4 m into the separator; all joints lens-ring, all bolting stud and nut, painted service bands at every break",
+        "materials": [
+          "iron",
+          "stainless",
+          "AirBand"
+        ],
+        "place": "north face 0.45 to 10.0 m, south-east of the block 0.6 to 1.8 m",
+        "connects_to": [
+          "feed_in",
+          "Converter shell",
+          "Product separator and air cooler",
+          "Foundation block and slab"
+        ]
+      },
+      {
+        "name": "Product separator and air cooler",
+        "function": "cools the let-down stream and drops the liquid product out of it, sending the rest on as vapour; it is air-cooled, so the module needs no cooling-water supply of its own",
+        "form": "a finned air cooler 2.0 x 1.0 m with a belt-driven fan under it in a yellow-guarded ring, its outlet falling into a 0.8 m diameter x 2.4 m vertical separator with a level bridle carrying a red trip band, a mesh pad in the top, a painted shell top, a 0.2 m vapour line to the east flange at 0.45 m with a control valve at 1.3 m, and a 0.15 m liquid line along the south edge to the south-east flange at 0.65 m",
+        "materials": [
+          "stainless",
+          "blue",
+          "signal_red",
+          "safety_yellow",
+          "AirBand"
+        ],
+        "place": "east of the block, cooler 2.2 to 3.2 m, separator 0.6 to 3.0 m",
+        "connects_to": [
+          "High-pressure feed and let-down set",
+          "product_out",
+          "liquid_out"
+        ]
+      },
+      {
+        "name": "Make-up compressor skid",
+        "function": "puts the incoming gas up to loop pressure; a synthesis converter that cannot compress its own feed is a vessel with nothing to hold",
+        "form": "a two-stage motor-driven reciprocating compressor 2.2 x 1.0 x 1.4 m on a grouted bedplate, crossheads and rods behind a yellow-guarded frame, an intercooler between the stages, a 0.6 m diameter x 1.2 m suction knock-out pot, a spillback valve with a hand-wheel at 1.2 m, a painted cylinder-block top and painted service bands at each break",
+        "materials": [
+          "iron",
+          "stainless",
+          "blue",
+          "safety_yellow",
+          "AirBand"
+        ],
+        "place": "south-west quadrant, bedplate 0.6 to 0.8 m, machine top 2.2 m",
+        "connects_to": [
+          "feed_in",
+          "High-pressure feed and let-down set"
+        ]
+      },
+      {
+        "name": "Stair, platforms and instrument cabinet",
+        "function": "reaches the closure head, the let-down valve and the separator, and gathers the readings at ground level",
+        "form": "a welded stair 0.9 m wide with landings at 3.6 m, 6.8 m and 10.0 m, safety-yellow handrails and toe-plates, a grated head platform 2.0 x 1.4 m under the lifting frame, a red stack light on the frame at 10.8 m, and a grey cabinet 1.0 x 0.4 x 1.2 m on legs at 0.9 m with pressure gauges to 250 atmospheres, a bed pyrometer and a chart",
+        "materials": [
+          "iron",
+          "safety_yellow",
+          "cabinet_grey",
+          "beacon_red"
+        ],
+        "place": "north and west of the shell, 0 to 10.8 m; cabinet on the south face at the south-west",
+        "connects_to": [
+          "Closure head and stud ring",
+          "High-pressure feed and let-down set",
+          "Product separator and air cooler"
+        ]
+      }
+    ],
+    "circuits": [
+      "feed_in (north [1,0], 0.45 m gas) -> Make-up compressor skid suction knock-out pot -> two stages with the intercooler between them -> guard filter -> High-pressure feed line up the north face -> Closure head nozzle at 10.0 m -> down the cold annulus between basket and shell, keeping the forged wall cool -> up through the internal exchanger's shell side -> Catalyst basket layers.",
+      "Catalyst basket bottom layer -> hot effluent turns back up through the internal exchanger's tube side, giving its heat to the cold gas coming the other way, which is the whole reason the forged wall never sees reaction temperature -> down the basket's outer annulus -> shell bottom nozzle.",
+      "Shell bottom nozzle -> let-down valve at 1.4 m -> Product separator and air cooler: the finned cooler drops the stream to ambient, liquid falls out, vapour passes the mesh pad -> 0.2 m vapour line -> control valve -> product_out (east [2,1], 0.45 m). A pipe run carries it to the installed Condenser gas_in (west [0,1], 0.45 m).",
+      "Product separator bottom -> level-controlled draw -> 0.15 m line along the south edge -> liquid_out (south [2,2], 0.65 m), the synthesised ammonia or methanol as a liquid. On this rung the liquid port is the product route, not the drain it is on G1 and G2.",
+      "heat_in (west [0,1], 1.05 m square throat) -> Start-up heater firing chamber -> start-up gas coil -> 0.1 m hot-gas line up the west face into the shell annulus at 3.0 m, which lights the bed. A Burner stands against the west edge and the heat passes by touching; after light-off the throat goes dark and the reaction carries itself."
+    ],
+    "paint": {
+      "painted": "the closure head, its 0.6 m collar and the upper 1.0 m of the shell above the stud ring at 9.2 to 10.2 m; the separator's shell top; the cylinder-block top of the make-up compressor; and the clad casing top of the start-up heater - four painted tops at four heights, which is what a narrow vessel needs to carry a TL4 paint share at all",
+      "plain": "the lower five metres of the forged shell, the foundation block, heater box, feed lines, compressor bedplate, air cooler, stair and slab stay bare steel and concrete"
+    },
+    "accents": [
+      "signal_red: the two upper courses of the forged shell above 6.6 m and the stud ring - the real-red-pressure-vessel allowance kept to the part of the shell the pressure warning is about, not the whole 7.4 m of it - plus the trip band on the separator level bridle",
+      "safety_yellow: handrails and toe-plates on the stair, three landings and the head platform, the hazard band on the heater frame at 2.0 m, the compressor crosshead guard, the air-cooler fan ring and the banded posts of the lifting frame - all above 2.0 m or inboard, never within 1 m of a port",
+      "beacon_red: the stack light on the lifting frame at 10.8 m, red rather than amber because a pressure trip on this module is not a nuisance",
+      "AirBand: painted service bands at every lens-ring break on the high-pressure lines, at the compressor's stage breaks and at the separator nozzles"
+    ],
+    "moving_groups": [
+      {
+        "name": "LetDownValve",
+        "pivot": "let-down valve hand-wheel and stem at 1.4 m",
+        "motion": "the stem turns down in small steps to hold shell pressure; the one control the operator touches"
+      },
+      {
+        "name": "MakeUpCompressor",
+        "pivot": "crankshaft of the two-stage compressor on the grouted bedplate at 0.8 m",
+        "motion": "two crossheads stroke in opposition behind the yellow guard whenever the loop is being topped up, and the spillback breathes between strokes"
+      },
+      {
+        "name": "CoolerFan",
+        "pivot": "fan shaft under the finned air cooler at 2.2 m",
+        "motion": "turns whenever the converter is hot, a slow blur under the fins"
+      },
+      {
+        "name": "ChainBlock",
+        "pivot": "the trolley on the lifting frame beam at 11.4 m",
+        "motion": "runs the length of the beam and lifts the closure head and basket when the catalyst is changed; parked centred in play"
+      },
+      {
+        "name": "SeparatorLevel",
+        "pivot": "the float in the separator level bridle",
+        "motion": "rises and falls in the bridle with the liquid product make"
+      },
+      {
+        "name": "PressureGauge",
+        "pivot": "the gauge spindle in the instrument cabinet at 0.9 m",
+        "motion": "the needle sits high and steady while the converter is up, and falls off the scale when it is let down"
+      }
+    ],
+    "state_cues": {
+      "idle": "throat dark, pressure needle at zero, let-down valve shut, compressor and cooler fan still, separator bridle empty, stack light off",
+      "running": "pressure needle high and steady, a heat shimmer off the closure head, the compressor crossheads stroking and the cooler fan turning, the let-down valve stepping, liquid visible in the separator bridle, stack light steady",
+      "blocked": "bridle in its red trip band, let-down valve driven shut, compressor spillback wide open, the pressure needle above its red line and the red stack light flashing"
+    },
+    "differs_from_previous": [
+      "hero changes from two clad vessels to one forged shell: the 1.4 m riser and 1.9 m regenerator become a single 1.1 m outside-diameter, 0.16 m-walled pressure vessel 7.4 m long on a concrete block, with a bolted closure head and a 24-stud ring; height rises from 10.4 m to 11.6 m and the module reads heavy rather than tall",
+      "accent count rises from four to five and the palette changes: the shell's upper courses and stud ring carry the real-red-pressure-vessel allowance and the stack light is red rather than amber, so nothing on the module reads as ordinary duty",
+      "the mechanism changes from circulating powder to static pressure with a machine in front of it: the standpipes, slide valves and blower disappear and in their place stand a two-stage make-up compressor, a let-down valve, a chain block and an air-cooler fan"
+    ],
+    "capital_components": [
+      "vessel",
+      "piping",
+      "frame",
+      "compressor",
+      "motor",
+      "high_temperature_alloy",
+      "catalyst_iron"
+    ],
+    "slot_form": "A 2.4 m section holding a pressure basket: a short forged course between two heavy stud-ringed flange rings with a red band at the top ring, noticeably thicker in the wall than any other section, with a lens-ring instrument boss on the south, a spiral annulus line of four turns round the outside, and a yellow-banded lifting lug pair on the top ring. The slot form loses the make-up compressor, the start-up heater, the let-down set and the separator; the chassis supplies them - the Column's own feed pump and reboiler stand in for the first two, and the tower's overhead train does the separating - so the section is the same grade in a slot as it is standing alone. It has no manway, because the basket comes out through the chassis head, which makes it the only slot section a player cannot open in place.",
+    "accent_waivers": [],
+    "open_questions": [
+      "The red is now confined to the two upper courses and the stud ring, and the paint spread over four tops (head, collar, separator, compressor block and heater casing) to reach the TL4 share. Both numbers are text estimates: confirm at build time that the painted area lands inside 8 to 25 per cent and the red inside 3 to 12 per cent on a vessel this narrow, because there is not much surface to spend either on.",
+      "This rung now carries its own two-stage make-up compressor, so feed_in stays an ordinary 0.45 m gas port and the module swallows its compression. The Compressor ladder still has a mechanical-in, air-out contract that cannot deliver synthesis gas. Confirm that a module compressing its own feed is acceptable, or the Compressor ladder needs a gas-in and gas-out variant and this skid should become a docking neighbour instead."
+    ],
+    "build_review_repairs": [
+      {
+        "date": "2026-11-07",
+        "finding": "D01",
+        "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+      },
+      {
+        "date": "2026-11-07",
+        "finding": "D03",
+        "resolution": "Reconciled 1.32m OD,0.16m wall,1.00m bore,0.80m basket and0.10m radial annulus; widened lifting-frame clearance."
+      }
+    ]
+  }
+]

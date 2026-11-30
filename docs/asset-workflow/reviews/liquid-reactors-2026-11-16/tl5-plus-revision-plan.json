@@ -1,0 +1,92 @@
+{
+  "asset": "liquid_reactor_g1",
+  "status": "concept-generated-awaiting-owner-review",
+  "owner_authorization": "Approved four-column design; requested very large 14x20 module and detail befitting TL5+.",
+  "base_concept": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-four-columns-v1.png",
+  "visual_profile": "tl5_plus",
+  "numeric_tech_level": 5,
+  "profile_source": "docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/tl5-plus.md",
+  "profile_extension": "Owner authorizes the TL5+ visual vocabulary for this reactor; use green chemistry identity rather than generator burgundy. No new numeric research level.",
+  "preserve": [
+    "Exactly four opaque vertical process columns in 2x2 cluster",
+    "All four green dished caps visible above a single connected top service platform",
+    "Continuous exterior stairs around the combined four-column group",
+    "Hydroprocessing, staged reaction and hydrogen recycle duty; no G2/G3"
+  ],
+  "detail_plan": {
+    "vessels": [
+      "Sectional satin-silver insulation jackets with restrained seams, bands and inspection panels",
+      "Separate head flanges, manways, thermowells, level instruments and grounded access supports",
+      "Clearly supported interstage and quench manifolds with control-valve positioners"
+    ],
+    "process_bays": [
+      "Low stacked feed-effluent exchanger train with bolted channel covers and reachable isolation valves",
+      "Enclosed precision-finished recycle compressor drive and guarded coupling on grouted skid",
+      "Hot/cold separation bay with instrument bridles, drain routes and compact fan cooler",
+      "Organised sampling and pressure-control manifold, with closed relief collection routing"
+    ],
+    "controls": [
+      "Light-grey sealed instrument and drive cabinets with green chemistry accents",
+      "Neatly routed supported cable trays and junction boxes",
+      "Small local condition-monitoring sensors and teal status heads; no neon lighting spectacle"
+    ],
+    "access": [
+      "Separate walking and pipe-service lanes",
+      "Clear ground-to-top stair route with actual treads, corner landings and openings",
+      "Top-deck routes to all four manways; no valves or pipes blocking dismount",
+      "Service space for exchanger covers, compressor guard and cabinet doors",
+      "Dark grated decks, black structural posts, yellow upper rails and edge accents"
+    ],
+    "composition": [
+      "Four-column cluster as dominant mass",
+      "Long dimension used for organised auxiliary skids and maintenance access",
+      "No arbitrary extra towers or repeated equipment merely to fill space"
+    ]
+  },
+  "avoid": [
+    "Holograms or floating machinery",
+    "Huge glowing rings",
+    "Visible high-pressure process interiors through glass",
+    "Uniform white stairs",
+    "Decorative unconnected pipework",
+    "Gantry copied from Gas Reactor G3"
+  ],
+  "dimension_options": {
+    "metres": {
+      "metres": [
+        14,
+        20
+      ],
+      "tiles": [
+        7,
+        10
+      ]
+    },
+    "game_tiles": {
+      "metres": [
+        28,
+        40
+      ],
+      "tiles": [
+        14,
+        20
+      ]
+    }
+  },
+  "unresolved": [
+    "Actual dimensional footprint/height and column sizes to verify in Blender",
+    "Correct steep upper-right final stair flight; verify complete hidden rear route, headroom, landing access and guardrail openings",
+    "Exact seven exterior anchors and connector banks must be mapped to enlarged plot; image shows only some connections",
+    "Reconstruct interstage, recycle, relief, drainage and feed/product circuits; verify nozzle joints and supports"
+  ],
+  "next_action": "Owner review of enlarged TL5+ concept, then detailed Blender layout.",
+  "confirmed_footprint_m": [
+    14,
+    20
+  ],
+  "confirmed_footprint_tiles": [
+    7,
+    10
+  ],
+  "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-tl5plus-14x20-v1.png"
+}

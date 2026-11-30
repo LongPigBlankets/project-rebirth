@@ -1,0 +1,168 @@
+{
+  "date": "2026-11-16",
+  "asset": "liquid_reactor_g1",
+  "status": "tl5plus-14x20-concept-awaiting-owner-review",
+  "owner_ladder_decision": "Keep the existing single TL5 G1",
+  "requests": {
+    "count": 1,
+    "quality": "medium",
+    "size": "1024x1536",
+    "automatic_retries": 0,
+    "extra_variants": 0,
+    "executed": 4,
+    "attempts": 4,
+    "successful_images": 3,
+    "count_note": "One historical failed wrapper authentication attempt; three user-authorized built-in images including two revisions. No automatic retries.",
+    "budget_approved": true
+  },
+  "brief": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-brief.txt",
+  "brief_sha256": "e004c360f52429ca3309314d385525e640288cb80696ce35619dcb2f73bb61cd",
+  "references": [
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g3-shape-v7/gas_reactor_g3-front.png",
+      "sha256": "411d0d937a6ac8f59932a72f6ae6025866e2e04796202b6d7b98228d903af5dd",
+      "role": "finish/detail reference only; silhouette must differ"
+    }
+  ],
+  "upload_destination": "https://api.openai.com/v1",
+  "command": [
+    "./tools/asset-image",
+    "generate",
+    "--brief",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-brief.txt",
+    "--style",
+    "docs/asset-workflow/style.md",
+    "--reference",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g3-shape-v7/gas_reactor_g3-front.png",
+    "--quality",
+    "medium",
+    "--size",
+    "1024x1536",
+    "--output",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-v1.png"
+  ],
+  "research": [
+    {
+      "url": "https://www.axens.net/expertise/oil-refining/residue-hydroconversion-hydroprocessing",
+      "supports": "fixed-bed hydroprocessing and hydrogen/preheat duty"
+    },
+    {
+      "url": "https://uop.honeywell.com/en/equipment-and-aftermarket-services/modular-solutions/refining/hydrotreating",
+      "supports": "modular hydrotreating equipment reference"
+    }
+  ],
+  "layout_changes": [
+    "Open helical stair replaces side stacked rectangular stair/platform frame",
+    "Low heat-exchange/recycle rack emphasized",
+    "Compact davit; no gantry or broad red crown",
+    "Closed relief collection rather than atmospheric discharge over head platform"
+  ],
+  "limits": [
+    "Stair geometry is a design proposal to be reviewed, not a validated code-compliant structure",
+    "No gameplay or installed assets changed"
+  ],
+  "approval": {
+    "owner_reply": "Approve 1 medium-quality concept",
+    "question_id": "call_e053d4b61d6143d3ac642d46a13b5bca",
+    "count": 1,
+    "quality": "medium",
+    "size": "1024x1536",
+    "reference_upload": "Approved Gas Reactor G3 render to OpenAI image API",
+    "no_retries": true
+  },
+  "request_exit_code": 1,
+  "failure": {
+    "type": "authentication",
+    "http_status": 401,
+    "output_image_exists": false,
+    "automatic_retries": 0,
+    "next_action": "Owner refreshes exported OPENAI_API_KEY in normal environment, then explicitly authorizes a retry. Do not inspect credentials or change image provider."
+  },
+  "generation_mode": "built-in image generator; owner explicitly superseded repository wrapper requirement",
+  "mode_authorization": "Owner requested use of image generation without the API key after wrapper HTTP 401.",
+  "output": {
+    "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-tl5plus-14x20-v1.png",
+    "sha256": "39255bb00cc17b955cb8cf16badc8a31e7091428dea2608b1d3b27406938338a",
+    "original": "/Users/crisu/.codex/generated_images/01a1a15e-34f2-7523-80a6-4567d750fbd2/exec-722dd55f-2db7-4c62-a1c6-285eeeb6ed98.png"
+  },
+  "request_history": [
+    {
+      "mode": "repository-wrapper",
+      "attempts": 1,
+      "http_status": 401,
+      "successful_images": 0
+    },
+    {
+      "mode": "built-in-image-generator",
+      "attempts": 1,
+      "successful_images": 1,
+      "automatic_retries": 0
+    },
+    {
+      "mode": "built-in-image-generator-edit",
+      "attempts": 1,
+      "successful_images": 1,
+      "automatic_retries": 0,
+      "direction": "four-column cluster"
+    },
+    {
+      "mode": "built-in-image-generator-edit",
+      "attempts": 1,
+      "successful_images": 1,
+      "automatic_retries": 0,
+      "direction": "TL5+ enlarged 14x20 metres"
+    }
+  ],
+  "previous_outputs": [
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-builtin-v1.png",
+      "sha256": "ee34c68dad2d8e1354525ac835b0965f9426bb3cfd8c6e0817090d8e5705ec0f",
+      "original": "/Users/crisu/.codex/generated_images/01a1a15e-34f2-7523-80a6-4567d750fbd2/exec-3cc5bd38-4ac0-48ba-a963-8a14b39ff374.png"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-four-columns-v1.png",
+      "sha256": "cb44d4c96e3ddf3672bf36b5ec7a6c38c9b9e845cceb9e848d91aaccf9590b0c",
+      "original": "/Users/crisu/.codex/generated_images/01a1a15e-34f2-7523-80a6-4567d750fbd2/exec-247a87ce-b02d-440f-8ca6-20af268e4baa.png"
+    }
+  ],
+  "latest_direction": {
+    "owner_request": "14 x 20 metres, very large, detail befitting TL5+; retain approved four-column layout",
+    "visual_profile": "tl5_plus",
+    "numeric_tech_level": 5,
+    "footprint_m": [
+      14,
+      20
+    ],
+    "footprint_tiles": [
+      7,
+      10
+    ],
+    "prompt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-tl5plus-14x20-prompt.txt"
+  },
+  "four_column_approval": "Owner: yes lets go with this",
+  "requested_revision": {
+    "footprint_requested": [
+      14,
+      20
+    ],
+    "units": "metres",
+    "visual_profile": "tl5_plus",
+    "numeric_tech_level": 5,
+    "preserve": [
+      "four process columns in 2x2 cluster",
+      "green domed caps",
+      "stairs outside the combined cluster",
+      "shared top platform"
+    ],
+    "concept_update_authorized": true,
+    "installation_authorized": false,
+    "footprint_m": [
+      14,
+      20
+    ],
+    "footprint_tiles": [
+      7,
+      10
+    ]
+  }
+}

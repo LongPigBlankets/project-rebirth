@@ -1,0 +1,20 @@
+[
+  {
+    "asset": "gas_reactor_g1",
+    "returncode": 0,
+    "stdout": "{\n  \"status\": \"dry_run\",\n  \"model\": \"gpt-image-2.5-sunburst-2026-09-08\",\n  \"endpoint\": \"/images/edits\",\n  \"output\": \"/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g1-v1.png\",\n  \"prompt_characters\": 6075,\n  \"reference_count\": 2,\n  \"size\": \"1024x1536\",\n  \"quality\": \"medium\",\n  \"message\": \"No files written, no API call. Add --execute to make ONE paid request.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "asset": "gas_reactor_g2",
+    "returncode": 0,
+    "stdout": "{\n  \"status\": \"dry_run\",\n  \"model\": \"gpt-image-2.5-sunburst-2026-09-08\",\n  \"endpoint\": \"/images/edits\",\n  \"output\": \"/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g2-v1.png\",\n  \"prompt_characters\": 7297,\n  \"reference_count\": 2,\n  \"size\": \"1024x1536\",\n  \"quality\": \"medium\",\n  \"message\": \"No files written, no API call. Add --execute to make ONE paid request.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "asset": "gas_reactor_g3",
+    "returncode": 0,
+    "stdout": "{\n  \"status\": \"dry_run\",\n  \"model\": \"gpt-image-2.5-sunburst-2026-09-08\",\n  \"endpoint\": \"/images/edits\",\n  \"output\": \"/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g3-v1.png\",\n  \"prompt_characters\": 7325,\n  \"reference_count\": 2,\n  \"size\": \"1024x1536\",\n  \"quality\": \"medium\",\n  \"message\": \"No files written, no API call. Add --execute to make ONE paid request.\"\n}\n",
+    "stderr": ""
+  }
+]

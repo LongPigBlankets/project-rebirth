@@ -1,0 +1,608 @@
+{
+  "date": "2026-11-07",
+  "scope": "Historical filter source recovery; owner-approved G1\u2013G3 installed 2026-11-08; G4 engineering revision staged separately",
+  "status": "G1\u2013G4 owner-approved and installed",
+  "source_builder": "tools/blender/particulate_filter_builder.py",
+  "candidate_spec": "tools/candidates/particulate_filter.json",
+  "historical_commit": "025b198d7462e910fbc459494b858c58aa6ebd76",
+  "prefix_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/preview-prefix-v9/preview-report.json",
+  "prefix_review_sheet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/preview-prefix-v9/review-sheet.png",
+  "prefix_scope": {
+    "mode": "prefix",
+    "ladder": "particulate_filter",
+    "through": "particulate_filter_g3",
+    "included": [
+      "particulate_filter_g1",
+      "particulate_filter_g2",
+      "particulate_filter_g3"
+    ],
+    "deferred": [
+      "particulate_filter_g4"
+    ]
+  },
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 527 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 17 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 33 checks, 0 failures"
+  },
+  "full_ladder_failure_evidence": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/preview-v8/preview-report.json",
+  "full_ladder_limit": "Access v3 passes: G3\u2192G4 silhouette25%, minimum20%; 861 standard and117 human-access checks pass",
+  "independent_review": "docs/asset-workflow/reviews/remaining-2026-11-07/filter-review.md",
+  "assets": {
+    "particulate_filter_g1": {
+      "status": "owner-approved and installed",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g1-v9/particulate_filter_g1.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g1-v9/particulate_filter_g1.glb",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g1-v9/particulate_filter_g1_metrics.json",
+      "hashes": {
+        "particulate_filter_g1.blend": "65afa8b4a5147a13c4b65ff659c3936791127abc832806b1660b24614c04ee0d",
+        "particulate_filter_g1.glb": "ad7217ae2346df370887ea651e3c668f1624fcea40f26ef330ae8d5cde07d36a",
+        "particulate_filter_g1_metrics.json": "45d789ff3be006520bb7d7a7026478bb2eea81c9abe728599ee44909f5a72c8f"
+      },
+      "source_sha256": "6954e3567b41f595fdef53be6d645af4ab85d9ac35eed5cb9254a110395b96c8",
+      "current_source_provenance_verified": false,
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 217,
+          "medium": 175,
+          "far": 136
+        },
+        "packed_images": 24
+      },
+      "lods": {
+        "near": {
+          "triangles": 5532,
+          "surfaces": 11,
+          "bounds": {
+            "min": [
+              -3.005,
+              0.0,
+              -2.95
+            ],
+            "max": [
+              3.0,
+              3.42,
+              3.0
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 2996,
+          "surfaces": 11,
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -2.95
+            ],
+            "max": [
+              3.0,
+              3.42,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 1948,
+          "surfaces": 11,
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -2.95
+            ],
+            "max": [
+              3.0,
+              3.42,
+              3.0
+            ]
+          }
+        }
+      },
+      "render_dir": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g1-v9/renders",
+      "same_glb_hash_as_full_v8_preview": false,
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.039,
+        "frame_p95_ms": 8.463,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1034,
+        "scene_primitives_max": 9356366.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 480080661.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 55,
+        "visible_draws": 1034
+      },
+      "installation": "docs/asset-workflow/installations/particulate-filters-2026-11-08/installed.json",
+      "provenance_note": "Exact v9 dependencies verified and snapshotted before separate G4 changes; see installation source-snapshot.json.",
+      "approved_source_snapshot_verified": true,
+      "current_source_note": "Shared builder/spec changed for G4 after installation snapshot; installed G1\u2013G3 artifacts remain verified against approved v9 source snapshot."
+    },
+    "particulate_filter_g2": {
+      "status": "owner-approved and installed",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g2-v9/particulate_filter_g2.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g2-v9/particulate_filter_g2.glb",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g2-v9/particulate_filter_g2_metrics.json",
+      "hashes": {
+        "particulate_filter_g2.blend": "a4538e1b77fc63a7dc4b2ecccfb9a1fba7ccffb7ec92c518dc4a07beec90b9cd",
+        "particulate_filter_g2.glb": "1788bd681e2faa66fd3e2d0c128a5757388265d182f2f910be98e03b1caadeab",
+        "particulate_filter_g2_metrics.json": "be76b41547fd77021f5fe83c6baffe93e81b1f6ad3eff8291b5dae402bafbf24"
+      },
+      "source_sha256": "d683b0edd86d29c2002ae7a71fcf72636557b7586693eb528e2f3a4f3718b6f2",
+      "current_source_provenance_verified": false,
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 137,
+          "medium": 105,
+          "far": 75
+        },
+        "packed_images": 27
+      },
+      "lods": {
+        "near": {
+          "triangles": 8128,
+          "surfaces": 9,
+          "bounds": {
+            "min": [
+              -3.005,
+              0.0,
+              -2.7
+            ],
+            "max": [
+              3.0,
+              7.28,
+              3.0
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 4092,
+          "surfaces": 9,
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -2.7
+            ],
+            "max": [
+              3.0,
+              7.271,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 1960,
+          "surfaces": 9,
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -2.7
+            ],
+            "max": [
+              3.0,
+              7.255,
+              3.0
+            ]
+          }
+        }
+      },
+      "render_dir": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g2-v9/renders",
+      "same_glb_hash_as_full_v8_preview": true,
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 7.967,
+        "frame_p95_ms": 8.501,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1024,
+        "scene_primitives_max": 9370486.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 478769937.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 45,
+        "visible_draws": 1024
+      },
+      "installation": "docs/asset-workflow/installations/particulate-filters-2026-11-08/installed.json",
+      "provenance_note": "Exact v9 dependencies verified and snapshotted before separate G4 changes; see installation source-snapshot.json.",
+      "approved_source_snapshot_verified": true,
+      "current_source_note": "Shared builder/spec changed for G4 after installation snapshot; installed G1\u2013G3 artifacts remain verified against approved v9 source snapshot."
+    },
+    "particulate_filter_g3": {
+      "status": "owner-approved and installed",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g3-v9/particulate_filter_g3.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g3-v9/particulate_filter_g3.glb",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g3-v9/particulate_filter_g3_metrics.json",
+      "hashes": {
+        "particulate_filter_g3.blend": "1c607367fb9ea933fc88eb7923f66ac51d685b3481f966be70a24f1d58d947b6",
+        "particulate_filter_g3.glb": "fcbba679c53d0bfc31728917157e699bc3f434d1c43e5de9289b9ed680c62038",
+        "particulate_filter_g3_metrics.json": "8be47c7549726e7681c6db94607070990c68725bec3d3c8211edc9fab945ab49"
+      },
+      "source_sha256": "a59fc7c6cf594dafc6e87c01fdaaad3efd81f9cb1a60318d9a08fdc72c948784",
+      "current_source_provenance_verified": false,
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 257,
+          "medium": 199,
+          "far": 112
+        },
+        "packed_images": 30
+      },
+      "lods": {
+        "near": {
+          "triangles": 7320,
+          "surfaces": 19,
+          "bounds": {
+            "min": [
+              -3.005,
+              0.0,
+              -2.8
+            ],
+            "max": [
+              3.0,
+              9.18,
+              3.0
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 3816,
+          "surfaces": 19,
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -2.8
+            ],
+            "max": [
+              3.0,
+              9.18,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 1888,
+          "surfaces": 17,
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -2.8
+            ],
+            "max": [
+              3.0,
+              9.18,
+              3.0
+            ]
+          }
+        }
+      },
+      "render_dir": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g3-v9/renders",
+      "same_glb_hash_as_full_v8_preview": true,
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 7.949,
+        "frame_p95_ms": 8.421,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1074,
+        "scene_primitives_max": 9365426.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 454390563.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 95,
+        "visible_draws": 1074
+      },
+      "installation": "docs/asset-workflow/installations/particulate-filters-2026-11-08/installed.json",
+      "provenance_note": "Exact v9 dependencies verified and snapshotted before separate G4 changes; see installation source-snapshot.json.",
+      "approved_source_snapshot_verified": true,
+      "current_source_note": "Shared builder/spec changed for G4 after installation snapshot; installed G1\u2013G3 artifacts remain verified against approved v9 source snapshot."
+    },
+    "particulate_filter_g4": {
+      "status": "owner-approved and installed",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/particulate_filter_g4.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/particulate_filter_g4.glb",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/particulate_filter_g4_metrics.json",
+      "hashes": {
+        "particulate_filter_g4.blend": "e66d4a5f6940fee071cd4d92fa4bcf4c3256740589401013ec50f6d1c732a890",
+        "particulate_filter_g4.glb": "5b4c1a627eeae4a57155a0e9959b0f560e9915d1cf6f27116716c4cfea711a85",
+        "particulate_filter_g4_metrics.json": "28bf7f9c1b5ce3549693b7ae2fb82e836c7219a5f8de312d3a0268aab05b175c"
+      },
+      "source_sha256": "9357ccc77b5f8bb625186891df2e5ba5a8ae7e6ab7526bda4a13a89a50a7903e",
+      "current_source_provenance_verified": true,
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 445,
+          "medium": 356,
+          "far": 248
+        },
+        "packed_images": 36
+      },
+      "lods": {
+        "near": {
+          "triangles": 14392,
+          "surfaces": 21
+        },
+        "medium": {
+          "triangles": 8188,
+          "surfaces": 21
+        },
+        "far": {
+          "triangles": 4944,
+          "surfaces": 21
+        }
+      },
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.271,
+        "frame_p95_ms": 8.456,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1084,
+        "scene_primitives_max": 9392186.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 454914849.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 105,
+        "visible_draws": 1084
+      },
+      "render_dir": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/renders",
+      "access_review_dir": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/access-review",
+      "access_receipt": "docs/asset-workflow/reviews/particulate-filter-recovery/access-2026-11-08.json",
+      "independent_review": "docs/asset-workflow/reviews/remaining-2026-11-07/filter-g4-access-2026-11-08.md",
+      "owner_approval": {
+        "date": "2026-11-08",
+        "text": "cool, approved. Next what other modules do we have?",
+        "approved_version": "g4-access-2026-11-08-v3"
+      },
+      "installation": "docs/asset-workflow/installations/particulate-filter-g4-2026-11-08/installed.json"
+    }
+  },
+  "limitations": [
+    "Articulated rest geometry, no operational animation claim",
+    "Fixed game close views crop taller grades; full-height source renders and strategy captures reviewed",
+    "No recipes, economy, construction or save changes",
+    "No complete collision or mechanical certification claim",
+    "Agent token usage unavailable; not reported as zero"
+  ],
+  "independent_review_status": "G1\u2013G4 independently reviewed, owner-approved and installed; G4 uses access-v3",
+  "approval_2026_11_08": {
+    "user": "approve filters g1-g3. G4 needs an engineering pass - the pipes look like they re meeting objects at weird angles and not like pipes would in reality",
+    "approved": [
+      "particulate_filter_g1",
+      "particulate_filter_g2",
+      "particulate_filter_g3"
+    ],
+    "g4": "revision required: engineering of pipe connections and routing"
+  },
+  "installation": "docs/asset-workflow/installations/particulate-filters-2026-11-08/installed.json",
+  "history": {
+    "g4_v9_before_engineering_2026_11_08": {
+      "status": "engineering revision required; not approved",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-v9/particulate_filter_g4.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-v9/particulate_filter_g4.glb",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-v9/particulate_filter_g4_metrics.json",
+      "hashes": {
+        "particulate_filter_g4.blend": "923e4c4ce9b97329aed9b249f2ec41225b376d0911085ae71a1caf95cc8a7098",
+        "particulate_filter_g4.glb": "de3db63f10216e5b57408519d51696c33ef86519864966595c4c695c7f4ef39e",
+        "particulate_filter_g4_metrics.json": "653b8884ebc2f3b2811e6d3e258e9d3e1d72bb3371de054e3b6a7b5841969cfe"
+      },
+      "source_sha256": "75a21e1cacc38f4efd7e84761eb2af85c1685ffbd8765871fbee02ae0a9efb5f",
+      "current_source_provenance_verified": true,
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 306,
+          "medium": 241,
+          "far": 143
+        },
+        "packed_images": 36
+      },
+      "lods": {
+        "near": {
+          "triangles": 7948,
+          "surfaces": 21,
+          "bounds": {
+            "min": [
+              -3.005,
+              0.0,
+              -2.8
+            ],
+            "max": [
+              3.0,
+              11.0,
+              3.0
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 4588,
+          "surfaces": 21,
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -2.8
+            ],
+            "max": [
+              3.0,
+              11.0,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 2388,
+          "surfaces": 21,
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -2.8
+            ],
+            "max": [
+              3.0,
+              11.0,
+              3.0
+            ]
+          }
+        }
+      },
+      "render_dir": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-v9/renders",
+      "same_glb_hash_as_full_v8_preview": true,
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 7.962,
+        "frame_p95_ms": 8.582,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1084,
+        "scene_primitives_max": 9368616.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 488207112.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 105,
+        "visible_draws": 1084
+      }
+    },
+    "g4_engineering_v7_before_access_revision": {
+      "status": "access revision required; not approved",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/particulate_filter_g4.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/particulate_filter_g4.glb",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/particulate_filter_g4_metrics.json",
+      "hashes": {
+        "particulate_filter_g4.blend": "75dcf829e4397f783c74ee8b367a3e1327cb9b8e1c3b6138f66f323081eb224a",
+        "particulate_filter_g4.glb": "ca729c2600006d1484a85d17744f9397ea9a4cd9a31ea8de8641f16142e4074a",
+        "particulate_filter_g4_metrics.json": "8841f459eb1e5ce69273bdf97e88ac433bcacb18cd27d5c3dcb2120735f2f305"
+      },
+      "source_sha256": "4565bba4ecdfc0b346a7a143f02208667f8dd7a1dd86117bc3d6a294aa4e99a8",
+      "current_source_provenance_verified": true,
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 401,
+          "medium": 318,
+          "far": 192
+        },
+        "packed_images": 36
+      },
+      "lods": {
+        "near": {
+          "triangles": 13752,
+          "surfaces": 21
+        },
+        "medium": {
+          "triangles": 7636,
+          "surfaces": 21
+        },
+        "far": {
+          "triangles": 4176,
+          "surfaces": 21
+        }
+      },
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.309,
+        "frame_p95_ms": 8.431,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1084,
+        "scene_primitives_max": 9388986.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 454914849.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 105,
+        "visible_draws": 1084
+      },
+      "render_dir": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-engineering-2026-11-08-v7/renders",
+      "engineering_receipt": "docs/asset-workflow/reviews/particulate-filter-recovery/engineering-2026-11-08.json",
+      "independent_review": "docs/asset-workflow/reviews/remaining-2026-11-07/filter-g4-engineering-2026-11-08.md",
+      "access_feedback": "Owner identified unrealistic ladder exits and level-to-level access; prior engineering readiness did not validate a human traversal path."
+    }
+  },
+  "full_ladder_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-access-preview-2026-11-08-v3/preview-report.json",
+  "full_ladder_tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 764 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 23 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 38 checks, 0 failures"
+  },
+  "engineering_revision": "docs/asset-workflow/reviews/particulate-filter-recovery/engineering-2026-11-08.json",
+  "access_revision": "docs/asset-workflow/reviews/particulate-filter-recovery/access-2026-11-08.json",
+  "g4_installation": "docs/asset-workflow/installations/particulate-filter-g4-2026-11-08/installed.json"
+}

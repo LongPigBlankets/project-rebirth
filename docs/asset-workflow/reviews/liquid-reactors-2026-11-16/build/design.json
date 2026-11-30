@@ -1,0 +1,215 @@
+{
+  "asset": "liquid_reactor_g1",
+  "owner_approval": "Build approved four-column TL5+ concept at 14x20m with stair corrections; show Blender renders.",
+  "footprint_m": [
+    14,
+    20
+  ],
+  "numeric_tech_level": 5,
+  "visual_profile": "tl5_plus",
+  "concept": ".asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-tl5plus-14x20-v1.png",
+  "vessels": [
+    {
+      "x": -1.55,
+      "z": -6.6,
+      "radius": 1.05,
+      "shell_bottom": 1.4,
+      "shell_top": 11.85,
+      "crown_top": 12.35
+    },
+    {
+      "x": 1.55,
+      "z": -6.6,
+      "radius": 1.05,
+      "shell_bottom": 1.4,
+      "shell_top": 11.85,
+      "crown_top": 12.35
+    },
+    {
+      "x": -1.55,
+      "z": -3.4,
+      "radius": 1.05,
+      "shell_bottom": 1.4,
+      "shell_top": 11.85,
+      "crown_top": 12.35
+    },
+    {
+      "x": 1.55,
+      "z": -3.4,
+      "radius": 1.05,
+      "shell_bottom": 1.4,
+      "shell_top": 11.85,
+      "crown_top": 12.35
+    }
+  ],
+  "stair": {
+    "width": 1.2,
+    "ground": 0.35,
+    "top": 11.55,
+    "flights": [
+      {
+        "start": [
+          2.9,
+          0.35,
+          -0.65
+        ],
+        "end": [
+          -2.9,
+          3.15,
+          -0.65
+        ]
+      },
+      {
+        "start": [
+          -3.5,
+          3.15,
+          -1.25
+        ],
+        "end": [
+          -3.5,
+          5.95,
+          -7.7
+        ]
+      },
+      {
+        "start": [
+          -2.9,
+          5.95,
+          -8.3
+        ],
+        "end": [
+          2.9,
+          8.75,
+          -8.3
+        ]
+      },
+      {
+        "start": [
+          3.5,
+          8.75,
+          -7.7
+        ],
+        "end": [
+          3.5,
+          11.55,
+          -1.25
+        ]
+      }
+    ],
+    "risers_per_flight": 16,
+    "corner_landings": "1.2m squares, all joining faces open",
+    "top_platform": "x[-4.1,4.1], z[-8.9,-.05], y11.55; individual vessel cutouts"
+  },
+  "front_bays": {
+    "exchangers": "x[-5.8,-1.7],z[5.0,7.0], axis X, dual levels1.3/2.65",
+    "compressor": "x[2.0,5.8],z[4,7]",
+    "separators": "x[-4.8,-2],z[1,3]",
+    "heater": "x-5.3,z3.0",
+    "controls": "x-5.8,z0.0",
+    "pipe_rack": "X -1.0 and 1.2, from z-0.2 to7.0 at y3.5; clear central aisle underneath"
+  },
+  "ports": [
+    {
+      "id": "heat_in",
+      "offset": [
+        0,
+        6
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "heat",
+      "height": 1.05,
+      "carries": []
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "feed_area",
+      "kind": "in",
+      "area": "pipe",
+      "offset": [
+        3,
+        0
+      ],
+      "direction": "north",
+      "connections": [
+        {
+          "id": "oil_feed",
+          "transport_class": "liquid",
+          "carries": [
+            "heavy_oil_fraction",
+            "vacuum_residue",
+            "diesel",
+            "kerosene"
+          ]
+        },
+        {
+          "id": "process_gas",
+          "transport_class": "gas",
+          "carries": [
+            "fuel_gas",
+            "coal_gas",
+            "olefins"
+          ]
+        },
+        {
+          "id": "hydrogen_makeup",
+          "transport_class": "gas",
+          "carries": [
+            "hydrogen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product_area",
+      "kind": "out",
+      "area": "pipe",
+      "offset": [
+        3,
+        9
+      ],
+      "direction": "south",
+      "connections": [
+        {
+          "id": "distillate",
+          "transport_class": "liquid",
+          "carries": [
+            "diesel",
+            "kerosene",
+            "naphtha"
+          ]
+        },
+        {
+          "id": "sour_water",
+          "transport_class": "liquid",
+          "carries": [
+            "sour_water"
+          ]
+        },
+        {
+          "id": "purge_gas",
+          "transport_class": "gas",
+          "carries": [
+            "fuel_gas",
+            "hydrogen",
+            "carbon_dioxide"
+          ]
+        }
+      ]
+    }
+  ],
+  "engineering": "Four vessels are stages in series with interstage heat/quench control; auxiliary separator/compressor loop recycles hydrogen. No performance recipe or pressure rating claim.",
+  "checks": [
+    "True tangent elbow sweeps",
+    "Mated axial nozzle/flange seats",
+    "All flights moderate slope and exact landing endpoints",
+    "Top deck cutouts clear vessel insulation",
+    "Closed named process loops and source manifest",
+    "3 LODs, explicit budgets, strict materials/coverage, footprint and all ports"
+  ],
+  "sources": [
+    "https://www.axens.net/expertise/oil-refining/residue-hydroconversion-hydroprocessing",
+    "https://uop.honeywell.com/en/equipment-and-aftermarket-services/modular-solutions/refining/hydrotreating"
+  ]
+}

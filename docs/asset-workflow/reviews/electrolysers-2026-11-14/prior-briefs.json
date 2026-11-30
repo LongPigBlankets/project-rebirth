@@ -1,0 +1,829 @@
+[
+  {
+    "id": "electrolyser_g1",
+    "name": "Electrolyser G1 · Open cell bank",
+    "family": "thermal_chemical",
+    "ladder": "electrolyser",
+    "grade": 1,
+    "tech_level": 3,
+    "industry": "chemistry",
+    "kind": "module",
+    "role": "The settlement's first machine that splits a liquid with electricity. Brine or water enters west at 1.05 m and runs by gravity through six open cells; hydrogen comes off the cathode hoods and chlorine or oxygen off the anode hoods, the two of them banked as one gas area on the north edge on two separate stubs, and caustic liquor overflows east at 0.65 m. It is what first makes Alkali G3, Chlorine and Hydrogen without a chemical works, and it is also the copper electrorefining tankhouse, which is the recipe most settlements build it for.",
+    "real_world": "A diaphragm cell house of about 1900-1930 crossed with a copper refinery tankhouse: a bench of open lead-lined cells with hanging carbon anodes and iron cathodes on copper busbars, timber-framed collecting hoods, a constant-head feed launder and a seal-pot gas main. References: the Castner-Kellner Alkali works at Runcorn (1897) and Hooker S-type diaphragm cells (1928); Ullmann's chlor-alkali chapter on early diaphragm practice; standard copper-refinery tankhouse layouts in Hofman, 'Metallurgy of Copper'.",
+    "efficiency_story": "First rung, so the comparison is with the chemistry it replaces: soda ash by the Leblanc or Solvay route needs a works of kilns, absorbers and black-ash furnaces to reach an alkali, and there is no route at all to chlorine or to electrolytic copper. A cell bank reaches all three with nothing but a direct current and a tank of brine. It is wasteful in the way an open bank has to be - the two gases must be kept apart by hoods and distance rather than by a membrane, current leaks between cells through the shared electrolyte, and a third of the energy leaves as heat in the liquor - and every one of those losses is a visible feature the later rungs remove.",
+    "footprint": [
+      4,
+      3
+    ],
+    "height_max": 7.0,
+    "ports": [
+      {
+        "id": "brine_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 1.05,
+        "carries": [
+          "new:brine",
+          "water",
+          "acid"
+        ]
+      },
+      {
+        "id": "liquor_out",
+        "offset": [
+          3,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65,
+        "carries": [
+          "alkali",
+          "copper"
+        ]
+      }
+    ],
+    "port_areas": [
+      {
+        "id": "gas_area",
+        "kind": "out",
+        "area": "pipe",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "connections": [
+          {
+            "id": "hydrogen_out",
+            "transport_class": "gas",
+            "carries": [
+              "hydrogen"
+            ]
+          },
+          {
+            "id": "anode_gas_out",
+            "transport_class": "gas",
+            "carries": [
+              "chlorine",
+              "oxygen"
+            ]
+          }
+        ]
+      }
+    ],
+    "hero": "The cell bank: six open cells 1.3 x 0.9 m and 0.7 m deep in two rows of three on low brick piers, lead-lined with slate rails, each with seven hanging carbon anodes and six iron cathode plates, liquor showing and bubbling between them; pier tops at 0.15 m, cell rims at 0.85 m, so an operator stands beside the cells and looks down into them.",
+    "tall_element": "The hydrogen vent riser: a 0.3 m pipe off the cathode header climbing the north-west of the bank to a gauze-screened cowl at 7.0 m. It is the hydrogen relief and nothing else: the anode side has its own destination and never enters this pipe.",
+    "components": [
+      {
+        "name": "Bench, catch floor and sump",
+        "function": "carries the cells at working height and takes every spill, because a cell house floor is always wet",
+        "form": "concrete slab 7.8 x 5.8 x 0.3 m with a tiled acid-proof surface falling to a kerbed sump 0.8 x 0.8 m at the south-east, and two rows of low brick piers 5.4 x 1.2 x 0.15 m with slate cap rails. The piers are low on purpose: the whole bank has been dropped so that feed at the 1.05 m west flange falls into the cells and liquor leaves at the 0.65 m east stub without a pump anywhere, and so that every cock, anode bar and hood edge is reachable from the floor with no platform, rail or stair",
+        "materials": [
+          "concrete",
+          "brick",
+          "Water"
+        ],
+        "place": "whole footprint less a 0.1 m margin; pier rows north and south of the centre line, caps at 0.15 m"
+      },
+      {
+        "name": "Cell bank",
+        "function": "the hero: where the current does the work, and the only place in the module a player can see the process happening",
+        "form": "six open cells 1.3 x 0.9 x 0.7 m, lead-lined timber boxes on slate rails with bolted corner straps, liquor at 0.12 m below the rim. The top bar carries seven 0.1 m square carbon anodes over six iron cathode plates for the chlor-alkali recipes; for copper electrorefining the same bar carries cast copper anodes with thin starter-sheet cathodes hung between them, so the builder knows the electrode set is a material and profile swap on one component rather than two different cells",
+        "materials": [
+          "wood",
+          "dark",
+          "iron",
+          "copper",
+          "Water"
+        ],
+        "place": "on the piers, 0.15-0.85 m, long axis east-west; anode top bars at 1.0 m, within reach from the floor",
+        "connects_to": [
+          "Busbar run and switch cabinet",
+          "Gas hoods and headers",
+          "Brine feed launder",
+          "Liquor overflow and settling box"
+        ]
+      },
+      {
+        "name": "Busbar run and switch cabinet",
+        "function": "the current path: cells in series, which is why the busbars step down the row, and the TL3 electrical cue",
+        "form": "two copper busbars 0.12 x 0.04 m on porcelain-look insulators stepping cell to cell above the anode bars, flexible copper straps at each cell, and a cast switch cabinet 1.0 x 0.5 x 1.6 m with a knife isolator, fed by black cables on cleats from a cast junction box at 1.3 m",
+        "materials": [
+          "copper",
+          "cable_black",
+          "iron"
+        ],
+        "place": "over the pier rows at 1.15-1.35 m; cabinet against the south edge, 0.3-1.9 m"
+      },
+      {
+        "name": "Gas hoods and headers",
+        "function": "keeps hydrogen and the anode gas apart from the moment they leave the liquor - the whole safety case of an open cell bank",
+        "form": "twelve sheet hoods, one cathode and one anode hood per cell, 1.3 x 0.45 m with sloped tops and drip lips, into two 0.25 m headers carried on opposite sides of the bank, each through its own water seal pot 0.4 m across at 1.35 m before it turns north to its own stub on the gas area at 1.25 m. The two headers touch nowhere: separate hoods, separate runs, separate seal pots, separate stubs on separate class bands at opposite ends of the area's upper row, and separate reliefs - the cathode seal pot overflows and vents to the hydrogen riser, the anode seal pot overflows into the caustic liquor in the settling box, where chlorine is absorbed rather than released. Hood tops painted",
+        "materials": [
+          "blue",
+          "iron",
+          "port_band",
+          "Water"
+        ],
+        "place": "over the cells, hoods 0.85-1.45 m, headers 1.5-1.7 m falling north to the two upper stubs at 1.25 m; seal pots at the north end of each run, 0.9-1.35 m",
+        "connects_to": [
+          "Cell bank",
+          "gas_area",
+          "Hydrogen vent riser",
+          "Liquor overflow and settling box"
+        ]
+      },
+      {
+        "name": "Brine feed launder",
+        "function": "brings feed in from the west port and drops it into every cell at the same head, which is what keeps the current even",
+        "form": "0.1 m line from the west flange at 1.05 m to a constant-head box 0.6 x 0.5 x 0.6 m on a low stand whose weir stands at 1.00 m, five centimetres below the flange, then an open lead-lined launder 0.2 m wide falling from 0.95 m to 0.90 m along the back of both pier rows, with a plug-cock dropper over each cell discharging at 0.88 m onto a rim at 0.85 m. Every cock handle stands at 1.10 m, within the reach a person has from the floor",
+        "materials": [
+          "iron",
+          "dark",
+          "Water"
+        ],
+        "place": "west end, head box 0.4-1.0 m; launder along the pier backs 0.90-0.95 m, cock handles at 1.10 m",
+        "connects_to": [
+          "brine_in",
+          "Cell bank"
+        ]
+      },
+      {
+        "name": "Liquor overflow and settling box",
+        "function": "takes the product liquor out low, so the whole bank runs downhill from the feed and nothing needs a pump; it is also where the anode seal pot puts its overflow, because caustic liquor absorbs chlorine",
+        "form": "a lead-lined overflow trough 0.25 m wide with its lip at 0.75 m along the east ends of both pier rows, into a settling box 1.0 x 0.8 x 0.9 m with a sludge cock, a baffle and a submerged inlet from the anode seal pot's overflow leg, then a 0.1 m outlet falling to the east flange at 0.65 m",
+        "materials": [
+          "dark",
+          "iron",
+          "Water"
+        ],
+        "place": "east end, trough lip at 0.75 m falling to the box 0.0-0.9 m",
+        "connects_to": [
+          "Cell bank",
+          "Gas hoods and headers",
+          "liquor_out"
+        ]
+      },
+      {
+        "name": "Hydrogen vent riser",
+        "function": "the tall element: gives hydrogen somewhere to go that is not the cell house, and takes nothing else",
+        "form": "0.3 m pipe off the cathode seal pot only, with a water seal at its foot, rising on two brackets to a gauze-screened cowl at 7.0 m with a drip skirt. There is no tee, no cross-connection and no second inlet: the anode side cannot reach this pipe",
+        "materials": [
+          "iron",
+          "Lagging"
+        ],
+        "place": "north-west corner, 1.4-7.0 m",
+        "connects_to": [
+          "Gas hoods and headers"
+        ]
+      },
+      {
+        "name": "Instrument board",
+        "function": "the two readings a cell house lives by: total current and cell voltage, the second of which tells you which cell is failing",
+        "form": "cast-iron board 1.0 x 0.6 m at 1.4 m carrying a brass-cased ammeter, a brass-cased voltmeter on a rotary selector with six numbered positions, and a rack of brass test prods on leads",
+        "materials": [
+          "iron",
+          "brass"
+        ],
+        "place": "south-west, facing the south-west camera, 1.1-1.7 m"
+      }
+    ],
+    "circuits": [
+      "brine_in (west, 1.05 m liquid) -> Brine feed launder head box, weir at 1.00 m -> open launder falling 0.95 to 0.90 m -> plug-cock droppers -> Cell bank rims at 0.85 m, all by gravity. Nothing on this module is pumped, and the levels now say so: 1.05 in, 0.85 at the rim, 0.75 at the overflow lip, 0.65 out.",
+      "gas_area (north edge tile [1,0], pipe area, out): the module's two gas outputs, banked because they are two connections of one class on one side, which is exactly what an area is for (DECISIONS.md section 11). Cell bank cathodes -> cathode hoods -> north-side header -> cathode seal pot -> the area's upper west stub, gas at 1.25 m (hydrogen). Cell bank anodes -> anode hoods -> south-side header round the east end -> anode seal pot -> the area's upper east stub, gas at 1.25 m (chlorine or oxygen). The upper row is used, not a 0.45 m tier, because a wet gas main must fall back to its seal pot.",
+      "The two gas runs share the tile and nothing else: separate hoods, separate headers on opposite sides of the bank, separate seal pots, separate stubs 1.2 m apart at opposite ends of the area's upper row on separate class bands, and separate reliefs. A connector area gathers where connections are made, not what they are made of.",
+      "Cell bank -> Liquor overflow and settling box -> sludge baffle -> liquor_out (east, 0.65 m liquid). It stays a single port and does not join an area: liquid appears twice on this module, but once as the west input and once as this output, and an input and an output of a class are two ports on opposite edges. Product leaves lower than the feed arrives, so the bank runs downhill end to end.",
+      "Relief, cathode side: cathode seal pot -> Hydrogen vent riser -> gauze cowl at 7.0 m, hydrogen only.",
+      "Relief, anode side: the anode seal pot overflows through a submerged leg into the caustic liquor in the settling box, which absorbs the chlorine, as a real cell house does. It never reaches the hydrogen riser and it never reaches air.",
+      "Current (no port, electricity is never a visible connection): the switch cabinet on the south edge feeds the Busbar run, which steps cell to cell down the bank. Nothing crosses an edge."
+    ],
+    "paint": {
+      "painted": "the sloped tops of the twelve gas hoods and the two header runs above them - about 16 % of what the cameras see, and with the bank dropped they are still the highest solid surface on the module apart from the vent riser, which is exactly where the industry colour belongs, in the chemistry forest green",
+      "plain": "piers, catch floor, cells, busbars, launder, settling box, seal pots, vent riser, cabinet and instrument board stay brick, concrete, timber, lead-dark and iron"
+    },
+    "accents": [
+      "cable_black: the feed on cleats from the junction box at 1.3 m into the cast switch cabinet on the south edge - the TL3 cue, and the only sign of the current from outside",
+      "copper: the two stepped busbars and the flexible straps at each cell, which are functional conductors, not trim",
+      "brass: the ammeter and voltmeter cases and the test prod rack on the instrument board"
+    ],
+    "moving_groups": [
+      {
+        "name": "SelectorSwitch",
+        "pivot": "the rotary selector spindle on the instrument board at 1.45 m",
+        "motion": "the pointer steps round its six numbered positions as each cell is read in turn"
+      },
+      {
+        "name": "FeedCocks",
+        "pivot": "the twelve plug-cock spindles along the launder, handles at 1.10 m",
+        "motion": "a cock handle swings as a cell is trimmed; a shut cock means a cell taken out of service"
+      },
+      {
+        "name": "SealPots",
+        "pivot": "the water level inside the two seal pots at 1.2 m",
+        "motion": "each level rocks with its own header's gas flow. The cathode pot surges over its lip when the hydrogen side is over-pressured; the anode pot never surges into the room, because its overflow leg runs submerged into the caustic in the settling box"
+      }
+    ],
+    "state_cues": {
+      "idle": "flat still liquor in every cell, cocks shut, no bubbles, no flow in the overflow trough",
+      "running": "liquor boiling with fine bubbles in all six cells, a steady stream in the overflow trough, the seal pots rocking and a haze under the hoods",
+      "blocked": "bubbles still rising but the overflow trough dry and the cells brimming to the rim, and the cathode seal pot - the hydrogen one, on the north side - surging over its lip into the catch floor. The anode pot stays level: whatever it passes goes down its submerged leg into the caustic, so a blocked cell house never shows chlorine loose on the floor"
+    },
+    "differs_from_previous": [],
+    "capital_components": [
+      "vessel",
+      "piping",
+      "wire",
+      "copper",
+      "frame",
+      "electrical_components"
+    ],
+    "open_questions": [
+      "Brine is not a catalogue good, so brine_in carries new:brine. Should brine be added as a good (with a Separator or Contactor brine-prep step upstream, as the catalogue's chlorine entry implies), or should the cell simply take water plus industrial_salt and prepare its own?",
+      "The same module is the chlor-alkali cell and the copper electrorefining tankhouse, and liquor_out therefore carries alkali or copper depending on recipe. Copper cathodes are plate, not liquid - should copper electrorefining instead have a palletized product port, which would cost a contract_delta, or is a liquid draw an acceptable abstraction?",
+      "Should hydrogen be exempt from connector-area gathering? DECISIONS.md section 11 has been applied as written, so hydrogen and the anode gas - two outputs of one class on one side - now bank into one north gas area instead of two north ports. The runs are still wholly separate: separate hoods, headers, seal pots, stubs on separate class bands at opposite ends of the upper row, and separate reliefs. But the separation the open-bank safety case rests on used to be two tiles of edge, and it is now 1.2 m within one tile, and a single neighbour docked on the area now takes both gases or neither. If that is too close for a hydrogen and a chlorine line, hydrogen should join heat, mechanical, molten steel, hot cast steel and exhaust in adjacency_classes as a class that keeps its own single port. That ruling would affect electrolyser_g1 and g2 together."
+    ]
+  },
+  {
+    "id": "electrolyser_g2",
+    "name": "Electrolyser G2 · Membrane cell stack",
+    "family": "thermal_chemical",
+    "ladder": "electrolyser",
+    "grade": 2,
+    "tech_level": 4,
+    "industry": "chemistry",
+    "kind": "module",
+    "role": "The same connections as G1 - feed west, the two gases banked as one area north, liquor east - done in a sealed bipolar filter-press stack instead of an open bank. The membrane keeps the two gases and the two liquors apart inside every element, so the module makes a stronger, cleaner caustic liquor and a chlorine fit to pipe, at a far lower current per unit. It is the rung that turns electrolysis from a tankhouse into a plant.",
+    "real_world": "A bipolar ion-exchange-membrane chlor-alkali electrolyser of the 1980s onwards: a horizontal press of forty elements on tie rods with a hydraulic closing jack, titanium anode plates and nickel cathodes, disengagement drums over the stack and a brine preheat skid. References: the Asahi Chemical membrane process (from 1975); Ineos Chlor's BiChlor bipolar electrolyser; Ullmann's chlor-alkali chapter, membrane cells; thyssenkrupp Uhde single-element design practice.",
+    "efficiency_story": "In the open bank the two products are kept apart by geometry, so some chlorine always dissolves back into the catholyte, the caustic comes out weak and has to be boiled up, and current leaks through the shared liquor. A cation membrane passes sodium and blocks everything else: the caustic leaves at strength with no evaporation stage, the chlorine leaves dry enough to pipe, and the cell voltage falls by about a fifth because the gap between the electrodes closes from a hand's width to a membrane's thickness. Visibly the whole process disappears inside a closed press, and what the player sees instead is the pressure that holds it shut.",
+    "footprint": [
+      4,
+      3
+    ],
+    "height_max": 8.0,
+    "ports": [
+      {
+        "id": "brine_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 1.05,
+        "carries": [
+          "new:brine",
+          "water",
+          "industrial_salt"
+        ]
+      },
+      {
+        "id": "liquor_out",
+        "offset": [
+          3,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65,
+        "carries": [
+          "alkali"
+        ]
+      }
+    ],
+    "port_areas": [
+      {
+        "id": "gas_area",
+        "kind": "out",
+        "area": "pipe",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "connections": [
+          {
+            "id": "hydrogen_out",
+            "transport_class": "gas",
+            "carries": [
+              "hydrogen"
+            ]
+          },
+          {
+            "id": "anode_gas_out",
+            "transport_class": "gas",
+            "carries": [
+              "chlorine",
+              "oxygen"
+            ]
+          }
+        ]
+      }
+    ],
+    "hero": "The membrane stack: a horizontal filter press 3.8 m long, 1.8 m across and 2.0 m tall on a raised frame in the middle of the pad, forty elements showing as a banded ribcage of gaskets between two heavy end platens on four tie rods, with the closing jack at the west end; axis at 2.4 m, top of the platens at 3.4 m.",
+    "tall_element": "The twin disengagement drums and hydrogen vent stack: two lagged drums 0.9 m across lying above the stack at 4.6 m, and a 0.4 m vent stack with its own water-seal pot climbing the north-west corner to a gauze-screened head at 8.0 m. The stack is the hydrogen side's alone; the chlorine side ends in a closed caustic absorption pot at ground level and reaches no stack at all.",
+    "components": [
+      {
+        "name": "Plinth, bund and drain",
+        "function": "carries the press and contains a caustic or brine spill, which is what a bund is for",
+        "form": "concrete slab 7.8 x 5.8 x 0.35 m with an epoxy-look surface and a kerbed bund 0.3 m tall around the stack and skids, falling to a sealed sump with a lift-out grating",
+        "materials": [
+          "concrete",
+          "iron"
+        ],
+        "place": "whole footprint less a 0.1 m margin, top at 0.35 m"
+      },
+      {
+        "name": "Membrane cell stack",
+        "function": "the hero: forty sealed elements, each with an anode side, a cathode side and a membrane between them",
+        "form": "two cast end platens 1.8 x 2.0 x 0.35 m on four 0.09 m tie rods with visible nuts, forty elements 1.6 x 1.8 x 0.05 m between them showing as a banded stack of frames and gasket lines, a hydraulic closing jack 0.3 m bore with a pressure gauge at the west platen, and four manifold spigots per side; upper platen caps and the top band of the frames painted",
+        "materials": [
+          "blue",
+          "iron",
+          "MachinePaint",
+          "stainless"
+        ],
+        "place": "centre, frame 0.35-1.4 m, stack 1.4-3.4 m, long axis east-west",
+        "connects_to": [
+          "Rectifier cabinet and bus",
+          "Disengagement drums",
+          "Brine feed and preheat skid",
+          "Caustic draw and cooler"
+        ]
+      },
+      {
+        "name": "Rectifier cabinet and bus",
+        "function": "the current, entirely inboard: a bipolar stack takes one heavy connection at each end and nothing in between",
+        "form": "a grey cabinet 2.0 x 1.0 x 2.4 m with louvred panels, an interlock handle and a lagged cooling coil on its back, and two water-cooled bus bars 0.15 m wide in a guarded trunk to the two end platens. The water that cools them is made and returned inside the footprint: a closed loop on the cabinet's own skirt with a 0.8 x 0.4 m finned air-blast cooler and its fan, a 0.06 m canned pump, flow and return lines running in the guarded trunk beside the bars, and a sight-flow indicator at 1.3 m. The duty is two bars and one coil, so it needs no coolant port",
+        "materials": [
+          "cabinet_grey",
+          "copper",
+          "iron",
+          "Water",
+          "safety_yellow"
+        ],
+        "place": "south edge, cabinet 0.35-2.75 m; cooler and pump on the cabinet skirt 0.35-1.3 m; bus trunk to the platens at 2.4 m"
+      },
+      {
+        "name": "Disengagement drums",
+        "function": "separates each gas from the liquor it came out with, which an open hood did by luck and a drum does by design",
+        "form": "two lagged horizontal drums 0.9 m across and 2.6 m long on saddles above the stack, hydrogen side north and chlorine side south, each with a demister pack, a sight-glass bridle, a liquor leg and a 0.2 m gas main falling north to its own stub on the gas area at 1.25 m. The north drum's liquor leg returns catholyte to the stack; the south drum's carries depleted anolyte away to the resaturator, because a cation membrane passes sodium and no bulk liquid, so the anode side loses salt on every pass and has to be made up. Each drum also has its own relief, and the two reliefs go to different places: north to the hydrogen seal pot and stack, south to the chlorine absorption pot",
+        "materials": [
+          "stainless",
+          "Lagging",
+          "port_band",
+          "blue"
+        ],
+        "place": "over the stack at 4.0-5.0 m, gas mains falling north to the two upper stubs at 1.25 m",
+        "connects_to": [
+          "Membrane cell stack",
+          "gas_area",
+          "Hydrogen vent stack and chlorine absorption pot",
+          "Anolyte resaturator and return"
+        ]
+      },
+      {
+        "name": "Brine feed and preheat skid",
+        "function": "brings feed in from the west and puts it into the stack warm and filtered, because a membrane is ruined by hardness and cold",
+        "form": "a skid 2.0 x 1.2 m carrying a candle filter 0.4 m across, two small plate exchangers, a flow control valve train of five lagged valves with hand wheels at 1.3 m, and a 0.08 m line from the west flange at 1.05 m that splits on the skid into two feeds, because the membrane passes sodium and nothing else and so each side of it must be fed on its own. The anode leg is brine: candle filter, exchanger, valve, anode manifold. The cathode leg is softened water blended with a little of the product caustic through a tee off the caustic draw: its own exchanger, its own valve, cathode manifold. Two lines leaving one skid, visibly labelled by their class bands, is what says the two liquors never mix",
+        "materials": [
+          "stainless",
+          "MachinePaint",
+          "Lagging"
+        ],
+        "place": "west end, 0.35-2.4 m",
+        "connects_to": [
+          "brine_in",
+          "Membrane cell stack",
+          "Caustic draw and cooler",
+          "Anolyte resaturator and return"
+        ]
+      },
+      {
+        "name": "Anolyte resaturator and return",
+        "function": "gives the depleted anolyte somewhere to go and the anode side its salt back, which is the loop a membrane plant cannot run without",
+        "form": "a 0.9 m resaturator vessel 1.6 m tall with a conical bottom on three feet, a 0.6 m square salt charge hopper on its head fed from the feed's industrial-salt leg, a level glass, a short dechlorination stub tied into the chlorine absorption pot so nothing vents to air, a 0.08 m depleted-anolyte return from the south disengagement drum's liquor leg, and a 0.05 m canned pump sending saturated brine back to the candle filter",
+        "materials": [
+          "stainless",
+          "MachinePaint",
+          "Water"
+        ],
+        "place": "west end beside the feed skid, 0.35-2.0 m",
+        "connects_to": [
+          "Disengagement drums",
+          "Brine feed and preheat skid",
+          "Hydrogen vent stack and chlorine absorption pot"
+        ]
+      },
+      {
+        "name": "Caustic draw and cooler",
+        "function": "takes the product liquor out low and cool, at a strength G1 could not reach",
+        "form": "a 0.08 m line off the cathode manifold through a lagged shell-and-tube cooler 0.35 m across and 1.6 m long, a sample cock with a drip funnel at 1.2 m, a small tee returning dilute caustic to the feed skid's cathode leg, and a fall to the east flange at 0.65 m",
+        "materials": [
+          "stainless",
+          "Lagging",
+          "MachinePaint"
+        ],
+        "place": "east end, 0.65-2.2 m",
+        "connects_to": [
+          "Membrane cell stack",
+          "liquor_out",
+          "Brine feed and preheat skid"
+        ]
+      },
+      {
+        "name": "Hydrogen vent stack and chlorine absorption pot",
+        "function": "two reliefs that must never be one: hydrogen to a tall stack, chlorine to a closed pot that eats it",
+        "form": "on the hydrogen side, a 0.4 m stack with its own 0.6 m water-seal pot at its base, rising on brackets up the north-west corner to a gauze-screened weather hood at 8.0 m, with a drain to the bund. Separately, and touching it nowhere, on the chlorine side: a 0.8 m caustic absorption pot 1.4 m tall with a packed section, a dip leg carrying the south drum's relief below the liquid level, a small circulating soda leg with a canned pump, a level glass and its own drain to the bund - and no outlet to air at all. There is no tee between the two, no shared header and no shared vent. A stack and a seal pot carrying both gases would have put hydrogen and chlorine in one pipe at the last metre, which is the single thing the whole module exists to prevent",
+        "materials": [
+          "stainless",
+          "iron",
+          "MachinePaint",
+          "Water"
+        ],
+        "place": "hydrogen seal pot and stack on the north-west corner, pot 0.35-1.1 m, stack to 8.0 m; chlorine absorption pot at the south-east of the stack, 0.35-1.75 m",
+        "connects_to": [
+          "Disengagement drums",
+          "Anolyte resaturator and return"
+        ]
+      },
+      {
+        "name": "Access deck, stair and stack light",
+        "function": "reach to the drums, the sight glasses and the closing jack gauge, and the one lamp that reads at distance",
+        "form": "open-grid deck 4.2 x 1.0 m at 3.6 m with a safety-yellow handrail and toe plate, a straight stair from the south-west corner, an eye-wash stand at the stair foot, and a three-lamp stack light on a 1.2 m post at the deck end",
+        "materials": [
+          "iron",
+          "safety_yellow",
+          "beacon_green",
+          "beacon_amber",
+          "beacon_red"
+        ],
+        "place": "along the south flank, deck at 3.6 m, stair at the south-west; rails kept 1.6 m clear of the west feed flange, the north gas area's stub bank and the east liquor flange"
+      }
+    ],
+    "circuits": [
+      "brine_in (west, 1.05 m liquid) -> Brine feed and preheat skid, where the feed splits, because bulk liquid cannot cross a cation membrane and each side has to be fed separately. Anode leg: candle filter -> plate exchanger -> valve -> anode manifold -> Membrane cell stack. Cathode leg: softened water blended with dilute caustic tee'd off the Caustic draw -> its own exchanger -> valve -> cathode manifold -> Membrane cell stack. Same tile, class and height as G1, so the feed side is still a drop-in.",
+      "Anolyte loop: Membrane cell stack anode side -> south Disengagement drum liquor leg, now carrying depleted brine -> Anolyte resaturator and return -> salt charge from the feed's industrial-salt leg -> canned pump -> back to the candle filter. Without this the anode side would lose salt every pass and the drum's liquor leg would have nowhere to go.",
+      "gas_area (north edge tile [1,0], pipe area, out): the module's two gas outputs, banked because they are two connections of one class on one side. Cathode side -> north Disengagement drum -> demister -> gas main -> the area's upper west stub, gas at 1.25 m (hydrogen), the drum's catholyte leg returning to the stack. Anode side -> south Disengagement drum -> demister -> gas main over the stack -> the area's upper east stub, gas at 1.25 m (chlorine or oxygen). The two drums share the tile and nothing else - separate drums, mains, stubs 1.2 m apart on separate class bands, and separate reliefs - which is the membrane's promise made visible.",
+      "Membrane cell stack cathode manifold -> Caustic draw and cooler -> sample cock -> liquor_out (east, 0.65 m liquid). A single port, not part of an area: liquid appears once as the west input and once as this output, and an input and an output of a class stay two ports on opposite edges.",
+      "Relief, hydrogen: north Disengagement drum -> its own water seal pot -> the 8.0 m gauze-screened stack. Nothing else enters this pot or this stack.",
+      "Relief, chlorine: south Disengagement drum -> dip leg below the liquid level in the caustic absorption pot -> absorbed into the circulating soda -> drain to the bund. It never reaches atmosphere, it never reaches the hydrogen seal pot and it never reaches the stack. The resaturator's dechlorination stub ties into the same pot for the same reason.",
+      "Current (no port): the Rectifier cabinet and bus on the south edge feeds the two end platens; a bipolar stack needs no connection between them. Nothing crosses an edge."
+    ],
+    "paint": {
+      "painted": "the upper platen caps and the top band of the element frames, and the upper shells of both disengagement drums - about 17 % of what the cameras see, all above 3.0 m, in the chemistry forest green",
+      "plain": "plinth, bund, frame, tie rods, skids, resaturator, coolers, cabinet, vent stack, absorption pot, deck and stair stay concrete, stainless and machine grey"
+    },
+    "accents": [
+      "safety_yellow: the deck handrail, toe plate and stair stringer, and the guarded trunk over the water-cooled bus bars - all 1.6 m clear of the port mouths",
+      "copper: the two water-cooled bus bars from the cabinet to the end platens, the only conductors on show",
+      "beacon_green / beacon_amber / beacon_red: the three-lamp stack light on the deck post"
+    ],
+    "moving_groups": [
+      {
+        "name": "ClosingJack",
+        "pivot": "the hydraulic jack ram at the west platen at 2.4 m",
+        "motion": "the ram and its gauge needle creep out as the press is tightened, and the gasket lines close up along the whole stack"
+      },
+      {
+        "name": "DrumLevels",
+        "pivot": "the two sight-glass bridles on the drums at 4.6 m",
+        "motion": "the two levels ride and settle with the gas and liquor flow, and are the module's clearest running cue"
+      },
+      {
+        "name": "HydrogenSealPot",
+        "pivot": "the water level in the hydrogen seal pot at 0.7 m",
+        "motion": "rocks with the north drum's pressure and surges over its lip into the bund when the hydrogen stub backs up"
+      },
+      {
+        "name": "AbsorptionPotLevel",
+        "pivot": "the liquid level in the chlorine absorption pot at 1.0 m",
+        "motion": "lifts a little and the soda leg's pump runs whenever the south drum is relieving; the level never breaks, because the pot is closed and drains to the bund"
+      }
+    ],
+    "state_cues": {
+      "idle": "jack at rest, drum levels flat, nothing at the sample cock, no wisp at the vent hood, green lamp lit",
+      "running": "both drum levels riding, a steady drip at the sample cock's drip funnel, a faint shimmer off the cooler, the closing jack gauge steady and the green lamp lit",
+      "blocked": "drum levels hard over, the sample cock dry and the red lamp lit. On the hydrogen side the seal pot surges over its lip and the gauze hood wisps at 8.0 m; on the chlorine side nothing shows above ground at all - the absorption pot's level lifts and its soda pump runs, which is the only sign, because a closed pot is the whole point"
+    },
+    "differs_from_previous": [
+      "hero scale and silhouette invert: six open cells 2.0 m tall spread over two benches become one closed horizontal press 3.8 m long and 3.4 m tall in the middle of the pad, and the process is no longer visible anywhere except in two sight glasses",
+      "material era moves from TL3 timber, lead lining, slate and open liquor to TL4 stainless, lagged drums, a machine-grey skid, a grey rectifier cabinet and safety-yellow rails, with the whole plant bunded",
+      "accent count stays at three but changes character entirely: the brass instrument board and the stepped busbar run are gone, replaced by two heavy water-cooled bus bars, yellow rails and a three-lamp stack light, and the tall element grows from a 7.0 m gauze cowl to an 8.0 m vent stack on its own seal pot - with the chlorine relief taken off the tall element altogether and put in a closed absorption pot on the ground, which G1 does not have"
+    ],
+    "capital_components": [
+      "vessel",
+      "piping",
+      "frame",
+      "electrical_components",
+      "transformer",
+      "titanium"
+    ],
+    "open_questions": [
+      "Membranes are consumables with a life of a few years and are the reason a membrane plant costs more to run than a diaphragm one. Should the rung consume a good on a cycle - filter_media is the closest catalogue entry, or a new membrane good - or is a one-time capital cost enough?",
+      "G2 makes caustic at strength where G1 needs an evaporation stage. If the recipe system cannot express that, the rung's main advantage is invisible: should G1's alkali output be downgraded a grade instead, so the difference shows in the goods?",
+      "The stack is drawn as bipolar, which is why only the two end platens are connected. If the owner would rather the player see a row of separate cells with a busbar per cell (a monopolar plant, and a clearer picture of what electrolysis is), the hero would have to be re-shaped.",
+      "Same question as on G1, and it should be answered once for both: should hydrogen be exempt from connector-area gathering? DECISIONS.md section 11 has been applied as written, so the hydrogen and chlorine mains now end on two stubs 1.2 m apart on one north tile. The runs are wholly separate - separate drums, mains, stubs, seal pots and reliefs, and the chlorine relief is a closed absorption pot that reaches no stack - but if a hydrogen line may not share a connector area with a chlorine line, hydrogen belongs in adjacency_classes with its own single port."
+    ]
+  },
+  {
+    "id": "electrolyser_g3",
+    "name": "Electrolyser G3 · Molten-salt smelting cell",
+    "family": "thermal_chemical",
+    "ladder": "electrolyser",
+    "grade": 3,
+    "tech_level": 5,
+    "industry": "chemistry",
+    "kind": "module",
+    "role": "A pot-line cell: no water anywhere. Alumina or a dry chloride salt is fed by chute through a crust into a bath of molten salt held at 960 C by the current itself, carbon anodes are consumed into the off-gas, and molten metal is tapped east at 0.8 m under a nitrogen-blanketed cover, because sodium and lithium tapped into open air burn. It is the only route in the game to primary aluminium, magnesium, lithium and sodium metal, and it is the single largest electrical load a settlement will ever build. The anode carbon it eats is a recipe input with no port of its own: spare anodes stand in a rack under the gantry and go in through the hood's removable panels.",
+    "real_world": "A modern prebake Hall-Heroult reduction pot: a steel shell in a cradle with a carbon cathode lining, a stepped anode superstructure on hydraulic jacks, point feeders with crust breakers, a sealed fume hood to a treatment duct and a tapping siphon. References: prebake pot-line practice at Alcoa, Pechiney and Hydro (1990s-2010s); Grjotheim & Kvande, 'Introduction to Aluminium Electrolysis'; the Downs cell for sodium and magnesium chloride, which is the same machine for a different salt.",
+    "efficiency_story": "An aqueous cell can only reach metals that will plate out of water, which is why G1 and G2 stop at copper. Running the salt molten removes water from the problem entirely and lets the current reduce the metals that would otherwise just make hydrogen - but it costs a bath at 960 C that the current itself must keep hot, which is why a pot line is measured in megawatt-hours per tonne rather than kilowatt-hours. Against G2 it is not more efficient and does not pretend to be: it opens a family of metals nothing else reaches, and the model should read as a machine built to take punishment rather than a clean plant.",
+    "footprint": [
+      4,
+      3
+    ],
+    "height_max": 9.5,
+    "ports": [
+      {
+        "id": "feed_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "bulk",
+        "height": 1.3,
+        "carries": [
+          "new:alumina",
+          "industrial_salt",
+          "lithium_salt",
+          "mineral_salts"
+        ]
+      },
+      {
+        "id": "offgas_out",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "exhaust",
+        "height": 3.2,
+        "carries": [
+          "carbon_dioxide",
+          "fluorine",
+          "chlorine"
+        ]
+      },
+      {
+        "id": "inert_gas_in",
+        "offset": [
+          2,
+          2
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "air",
+        "height": 1.05,
+        "carries": [
+          "nitrogen",
+          "air_gas"
+        ]
+      },
+      {
+        "id": "molten_out",
+        "offset": [
+          3,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "molten_steel",
+        "height": 0.8,
+        "carries": [
+          "aluminium",
+          "magnesium",
+          "lithium",
+          "sodium_metal"
+        ]
+      }
+    ],
+    "hero": "The pot shell: a steel box 5.2 x 2.2 m and 1.3 m deep in a cast cradle across the middle of the pad, carbon-lined, with a crusted bath glowing through the feed holes and a red-hot side ledge showing at the tap end; rim at 2.4 m.",
+    "tall_element": "The anode beam gantry and fume riser: a stepped gantry on two columns carrying the anode beam and its jacks at 5.6 m, and a 0.9 m lagged fume riser climbing beside it to the duct crown at 9.5 m.",
+    "components": [
+      {
+        "name": "Raft and pot cradle",
+        "function": "carries a very heavy, very hot box and lets it grow in every direction as it heats",
+        "form": "concrete raft 7.8 x 5.8 x 0.7 m with a kerbed spill channel at the east end, and a cast steel cradle of six curved bearers on graphite sliding plates with visible jacking pads",
+        "materials": [
+          "concrete",
+          "DurableAlloy_Base",
+          "refractory"
+        ],
+        "place": "whole footprint, raft to 0.7 m, cradle 0.7-1.1 m"
+      },
+      {
+        "name": "Pot shell and carbon lining",
+        "function": "the hero: the bath, its lining and the frozen ledge that protects it - the whole trick of a reduction cell",
+        "form": "welded steel box 5.2 x 2.2 x 1.3 m on external stiffener ribs, lined with rammed carbon blocks and a refractory backing, collector bars leaving the long sides, a crust of solidified salt across the top with four feed holes and a tap hole with a spout block at the east end",
+        "materials": [
+          "DurableAlloy_Hot",
+          "refractory",
+          "ember",
+          "blue"
+        ],
+        "place": "centre, 1.1-2.4 m, long axis east-west",
+        "connects_to": [
+          "Anode superstructure",
+          "Point feeders and crust breakers",
+          "Fume hood, duct and riser",
+          "Tap siphon, purged launder cover and gas panel"
+        ]
+      },
+      {
+        "name": "Anode superstructure",
+        "function": "holds twenty carbon anodes a fixed gap above the metal and lowers them as they burn away",
+        "form": "two columns at 0.25 m square carrying a stepped gantry and an anode beam 5.0 m long at 4.4 m, twenty anode rods 0.12 m square on clamps hanging to 2.6 m, four hydraulic jacks of 0.5 m travel on the beam, and a guarded alloy bus ring feeding the clamps. Because the anodes are consumed, the module shows where the new ones come from: a stub rack of six spare anode blocks on a low stand under the gantry on the north side at 0.7-1.6 m, with two butts standing beside it, and the hood's removable panels over that bay are the change access. Anode carbon is a recipe input with no port of its own",
+        "materials": [
+          "DurableAlloy_Fittings",
+          "stainless",
+          "dark",
+          "safety_yellow",
+          "ember"
+        ],
+        "place": "over the pot, columns 1.1-5.6 m, beam at 4.4 m, rods 2.6-4.4 m; stub rack on the north side under the gantry, 0.7-1.6 m",
+        "connects_to": [
+          "Pot shell and carbon lining",
+          "Rectifier cabinet and bus ring",
+          "Fume hood, duct and riser"
+        ]
+      },
+      {
+        "name": "Point feeders and crust breakers",
+        "function": "the feed side: four feeders punch the crust and drop a measured dose, which is how a modern pot is fed",
+        "form": "a receiving hopper 1.2 m cube at the west end taking the 1.3 m chute, a fluidised conveying trough along the gantry, and four feeder units each with a 0.35 m dosing cylinder, a 0.09 m breaker chisel on a short ram and a dust shroud through the hood",
+        "materials": [
+          "stainless",
+          "CasingGrey",
+          "robot_orange"
+        ],
+        "place": "west end hopper 0.7-2.6 m; trough at 3.2 m; feeders through the hood at 2.4-3.4 m",
+        "connects_to": [
+          "feed_in",
+          "Pot shell and carbon lining"
+        ]
+      },
+      {
+        "name": "Fume hood, duct and riser",
+        "function": "seals the pot and takes the anode gas away; the tall element and the reason the module does not fill the compound with fume",
+        "form": "a hood of thirty removable alloy panels over the whole pot with two hinged tending doors, a 0.9 m lagged collection duct along the north side, and a riser to the exhaust flange at 3.2 m on the north edge with a crown and weather hood at 9.5 m; hood upper panels painted",
+        "materials": [
+          "blue",
+          "stainless",
+          "Lagging",
+          "port_band"
+        ],
+        "place": "over the pot 2.4-3.4 m; duct along the north side; riser to 9.5 m",
+        "connects_to": [
+          "Pot shell and carbon lining",
+          "offgas_out"
+        ]
+      },
+      {
+        "name": "Tap siphon, purged launder cover and gas panel",
+        "function": "draws molten metal from under the bath and pours it east at the standard launder height, under a blanket for the metals that burn in air",
+        "form": "a refractory siphon tube 0.2 m across on a swinging arm through the tap hole, into a lined launder 0.4 m wide falling from 1.4 m to a spout lip at 0.8 m on the east centre tile, with a splash shield and a skim gate. Over the siphon head and the whole launder run sits a gas-tight alloy cover with a hinged inspection flap and a small receiving pot at the spout, held under a nitrogen blanket: sodium and lithium tapped into an open launder in air simply burn, so for those recipes the cover is closed and purged and the flap is the only opening. For aluminium and magnesium the flap stands open and the cover is a splash hood. The blanket is fed from the south inert gas flange through a 0.5 m receiver, a two-stage regulator panel with an orange-handled isolator and a non-return valve, with a bleed into the fume duct so nothing vents to the compound",
+        "materials": [
+          "refractory",
+          "DurableAlloy_Hot",
+          "stainless",
+          "robot_orange",
+          "ember"
+        ],
+        "place": "east end, launder and cover 0.8-2.4 m; receiver and gas panel on the south edge beside the inert flange, 1.05-2.0 m",
+        "connects_to": [
+          "Pot shell and carbon lining",
+          "molten_out",
+          "inert_gas_in",
+          "Fume hood, duct and riser"
+        ]
+      },
+      {
+        "name": "Rectifier cabinet and bus ring",
+        "function": "the current, inboard: the heaviest single connection in the game, and a pot line's whole character",
+        "form": "a light cabinet 2.2 x 1.0 x 2.4 m with louvred panels, an interlock handle and an LED status strip, and an alloy bus ring of two 0.3 m bars running round the pot from the collector bars up to the anode beam, on insulating pedestals, in a guarded trunk",
+        "materials": [
+          "CasingGrey",
+          "DurableAlloy_Fittings",
+          "led_teal",
+          "safety_yellow"
+        ],
+        "place": "hard against the south edge, west of the inert gas flange, 0.7-3.1 m; bus ring round the pot at 1.6-4.4 m"
+      },
+      {
+        "name": "Tending deck, stair and rails",
+        "function": "reach to the tending doors, the anode clamps and the tap end",
+        "form": "open-grid deck 6.0 x 1.0 m at 2.2 m along the south flank with a safety-yellow handrail and toe plate, a straight stair at the south-west, and a heat shield panel between the deck and the pot rim. The south bay is only 1.9 m clear between the pot and the edge, so the deck does not take a third of it: it is cantilevered off the pot's stiffeners directly over the rectifier cabinet, which stands hard against the south edge beneath it, and the bay's height carries what its width cannot",
+        "materials": [
+          "stainless",
+          "safety_yellow",
+          "Lagging"
+        ],
+        "place": "south flank, deck at 2.2 m cantilevered over the cabinet; rails kept 1.6 m clear of the east tap spout and the south inert gas flange"
+      },
+      {
+        "name": "Instrument strip and stack light",
+        "function": "bath temperature, anode-cathode voltage and feed dose, read at a glance and at distance",
+        "form": "a 2.4 m post carrying a slim indicator strip with three scale plates and a teal backlight, an orange-handled feeder isolator, and a three-lamp stack light at the head",
+        "materials": [
+          "CasingGrey",
+          "led_teal",
+          "robot_orange",
+          "beacon_green",
+          "beacon_amber",
+          "beacon_red"
+        ],
+        "place": "south-west corner, 0.7-3.1 m, facing the south-west camera"
+      }
+    ],
+    "circuits": [
+      "feed_in (west, 1.3 m bulk chute) -> receiving hopper -> fluidised trough along the gantry -> four Point feeders and crust breakers -> chisel punches the crust -> Pot shell and carbon lining. The upper bulk tier is used because the dose is delivered over the pot, not at ground level.",
+      "Pot shell and carbon lining -> anode gas under the crust -> Fume hood, duct and riser -> offgas_out (north, 3.2 m exhaust). What that gas is depends on the recipe, and both answers are corrosive: the alumina route gives carbon dioxide with fluoride carried over from the cryolite bath, and the chloride routes - sodium, magnesium, lithium, the Downs chemistry - give chlorine at the anode, not carbon dioxide. Both are in carries, and neither may go up a general stack: the chloride and alumina recipes alike require a Contactor or an absorber docked on the exhaust before the module may run. One owner ruling covers both.",
+      "Pot shell and carbon lining -> Tap siphon, purged launder cover and gas panel -> skim gate -> molten_out (east, 0.8 m launder). Docks a Casting Mould or Cooling module on the east.",
+      "inert_gas_in (south [2,2], 1.05 m air class) -> receiver -> two-stage regulator panel -> non-return valve -> the launder cover's blanket space, with the bleed going into the fume duct. It is the sodium and lithium recipes that need it; the aluminium and magnesium recipes run with the flap open and take nothing. This is the same pattern as heat_battery_g4's inert gas train and uses the same class and height.",
+      "Current (no port): the Rectifier cabinet and bus ring on the south edge feeds the collector bars at the pot's long sides and returns up to the anode beam. Nothing crosses an edge."
+    ],
+    "paint": {
+      "painted": "the upper panels of the fume hood and the crown band of the riser, plus a band along the pot shell's upper stiffeners - about 15 % of what the cameras see, most of it above 3.0 m, in the chemistry forest green",
+      "plain": "raft, cradle, shell below the band, anode superstructure, feeders, launder, bus ring, cabinet, deck and instrument post stay concrete, alloy, stainless and light casing grey"
+    },
+    "accents": [
+      "led_teal: the backlit indicator strip on the instrument post and the status strips on the rectifier cabinet - the TL5 cue, and what the module reads as at night",
+      "robot_orange: the four crust-breaker rams and dosing cylinders, and the feeder isolator handle - the parts that move on their own, marked as such",
+      "safety_yellow: the tending deck handrail, toe plate and stair stringer, and the guarded trunk over the bus ring, all 1.6 m clear of the tap spout",
+      "beacon_green / beacon_amber / beacon_red: the three-lamp stack light on the instrument post"
+    ],
+    "moving_groups": [
+      {
+        "name": "CrustBreakers",
+        "pivot": "the four breaker rams on the hood at 3.0 m",
+        "motion": "a chisel punches down through the crust and withdraws, one feeder at a time on a rolling cycle, each punch followed by a dose and a puff of dust"
+      },
+      {
+        "name": "AnodeBeam",
+        "pivot": "the four jacks on the gantry at 4.4 m",
+        "motion": "the whole beam creeps down a few millimetres at a time through its 0.5 m travel as the anodes burn away, and is reset when they are changed"
+      },
+      {
+        "name": "TapSiphon",
+        "pivot": "the swinging arm bearing at the east end at 2.2 m",
+        "motion": "swings the siphon tube into the tap hole and back out, and the launder runs bright while it is in"
+      }
+    ],
+    "state_cues": {
+      "idle": "crust unbroken and dull, breakers parked up, siphon swung out, launder dark, green lamp lit and the LED strips low",
+      "running": "breakers punching in rotation with dust puffs, a hard glow through every feed hole and along the pot's side ledge, shimmer over the hood and riser, the anode beam creeping and the launder bright while tapping",
+      "blocked": "crust unbroken and cooling to dull grey, breakers parked, the siphon swung out over a cold launder and the red lamp lit - with nowhere to tap, the pot is being held and will freeze"
+    },
+    "differs_from_previous": [
+      "the working fluid changes from water to molten salt, so everything visible changes with it: a closed stainless press on a bunded floor becomes an open glowing box in a cradle under a hooded gantry, with ember glow and heat shimmer where G2 had sight glasses",
+      "material era moves from TL4 stainless, lagged drums and a grey cabinet to TL5 alloy and light casings with teal LED strips and orange robot-handled feeders and breakers",
+      "hero scale grows by about half again - a 3.8 m press 3.4 m tall becomes a 5.2 m pot under a gantry topping 5.6 m - and the tall element rises from an 8.0 m vent stack to a 9.5 m fume riser"
+    ],
+    "capital_components": [
+      "vessel",
+      "frame",
+      "carbon",
+      "transformer",
+      "piping",
+      "electrical_components",
+      "hydraulic_equipment"
+    ],
+    "contract_delta": {
+      "from": "electrolyser (footprint 4x3; brine_in west liquid 1.05 m, hydrogen_out north gas 1.05 m, anode_gas_out north gas 1.05 m, liquor_out east liquid 0.65 m, shared by G1 and G2)",
+      "changes": [
+        "footprint kept at 4x3 and three of the four port tiles kept exactly where they were, with their classes changed to suit a dry cell: brine_in [0,1] west becomes feed_in, bulk at 1.3 m; anode_gas_out [2,0] north becomes offgas_out, exhaust at 3.2 m; liquor_out [3,1] east becomes molten_out, molten_steel at 0.8 m.",
+        "hydrogen_out [1,0] dropped. A molten-salt cell makes no hydrogen, and a capped hydrogen main on the north face would be a dangling end. On G2 that connection is in any case no longer a port of its own but a stub in the north gas area.",
+        "added inert_gas_in on south tile [2,2], air class at 1.05 m. Sodium and lithium tapped into an open launder in air burn, so the tap cover has to be blanketed; the class, height and pattern follow heat_battery_g4's inert gas train, which is the batch's existing grammar for nitrogen."
+      ],
+      "reason": "A pot line shares no fluid with an aqueous cell: there is no brine, no liquor and no hydrogen, so the drop-in contract cannot survive intact - and it should be said plainly that nothing else survives either. Every kept tile changes class and height (liquid 1.05 to bulk 1.3; gas 1.05 to exhaust 3.2; liquid 0.65 to molten steel 0.8), and DESIGN-RULES section 1 connects two modules only on the same class and the same height. So no neighbour that was docked on a G2 can dock on a G3: every one of them must be replaced by a different kind of module. The tiles are preserved for layout only - the player's compound keeps its shape and its walking room - and nothing else about the contract carries over. The owner's ladder puts this machine at G3 of Electrolyser and this brief follows that ruling, but the contract argument for keeping it there is weaker than it first looks; see the first open question."
+    },
+    "open_questions": [
+      "The first question, and the one the rest depend on: should the molten-salt cell be its own ladder? G3 shares no port class and no port height with the two rungs below it, so no G2 neighbour can dock on a G3 and every surrounding module must be replaced. The tiles are the same, which is worth something for layout, but it is not a contract. A Smelting Cell ladder (G1 Downs chloride cell, G2 prebake pot) with Electrolyser topping out at the membrane rung would describe what these machines actually are. The ladder rule says keep it here, so this brief does, but the argument for keeping it is thinner than the brief originally implied and this is the owner's call.",
+      "Alumina is not a catalogue good, so feed_in carries new:alumina. Should alumina be added (with a Bayer-style digestion route upstream), or should the pot take hematite or industrial_salt and the alumina step be folded into the recipe?",
+      "molten_out uses the molten_steel class because it is the only launder class in the kit, but nothing tapped here is steel. Renaming the class molten_metal would cost nothing in geometry and would stop every non-ferrous brief in the batch having to explain itself.",
+      "The off-gas carries fluorine on the alumina route and chlorine on the chloride routes, and in a real plant both are scrubbed and returned rather than vented. The brief now says a Contactor or absorber is required on the exhaust dock. Should that be enforced - the module refuses to run without one - or is venting through the standard exhaust tier acceptable at this stage? One ruling covers both gases and both recipe families.",
+      "Consumable carbon, cross-referenced from furnace_g2's open question and to be answered once for both: the twenty baked anodes here and the three graphite electrodes there are both consumed steadily, and both are now drawn as a stub rack with hand change access and no port. Recipe input, existing carbon connection, or a palletized consumable feed of its own?"
+    ]
+  }
+]

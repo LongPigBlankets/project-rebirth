@@ -1,0 +1,354 @@
+{
+  "id": "liquid_reactor_g1",
+  "name": "Liquid Reactor G1 \u00b7 Hydroprocessing with recycle",
+  "family": "process_column",
+  "ladder": "liquid_reactor",
+  "grade": 1,
+  "tech_level": 5,
+  "industry": "chemistry",
+  "kind": "module",
+  "role": "The liquid-phase ladder: oil trickling down a catalyst bed with hydrogen passing through it under pressure, and the unreacted hydrogen compressed and sent round again. It takes the sulphur and nitrogen out of a heavy sour cut, saturates what needs saturating, and turns residue into clean distillate. Nothing else in the chemistry tree lets a heavy sour crude reach the same endpoint as a light sweet one. Where the gas ladder takes one gas in and gives one gas out, this one is fed a liquid and two gases and returns two liquids and a purge, so the three feeds gather into one pipe area on the north and the three products into one on the south - the two gas feeds have to bank, and the oil rides with them because all three meet in the same exchange train. Each stub still takes its own run. The catalyst is charged through the top hatch and dug out of a capped nozzle when the vessel is opened; that is an off-screen maintenance event and no port carries it.",
+  "real_world": "A modern hydrotreater or hydrocracker of the 1990s on: a tall multi-bed reactor with quench boxes and distributor trays between beds, a make-up hydrogen line, a recycle gas compressor, a hot separator with an air-cooled cold separator behind it, and a feed-effluent exchange train. References: Ancheyta, 'Modeling and Simulation of Catalytic Reactors for Petroleum Refining' (2011); Chevron Lummus and UOP Unionfining and Unicracking process descriptions; API 941 (Nelson curves) for hot hydrogen service and API 934 for heavy-wall reactors.",
+  "efficiency_story": "There is no rung below on this ladder: the alternative to a trickle bed is to crack or distil a sour heavy cut and live with the sulphur in it. What this module buys is hydrogen used many times instead of once, because hydrogen is the most expensive thing on the site. Recycle is the whole idea: the gas leaving the cold separator is compressed and returned, so hydrogen circulates many times for each molecule consumed and only the make-up has to be bought. Quench boxes between the beds are the second gain: each bed's heat is taken out by a shot of cold recycle gas before the next bed, so all four beds run at their best temperature instead of the last one running away, and a charge of catalyst lasts years rather than months.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 13.4,
+  "ports": [
+    {
+      "id": "heat_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "heat",
+      "height": 1.05,
+      "carries": []
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "feed_area",
+      "kind": "in",
+      "area": "pipe",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "connections": [
+        {
+          "id": "oil_feed",
+          "transport_class": "liquid",
+          "carries": [
+            "heavy_oil_fraction",
+            "vacuum_residue",
+            "diesel",
+            "kerosene"
+          ]
+        },
+        {
+          "id": "process_gas",
+          "transport_class": "gas",
+          "carries": [
+            "fuel_gas",
+            "coal_gas",
+            "olefins"
+          ]
+        },
+        {
+          "id": "hydrogen_makeup",
+          "transport_class": "gas",
+          "carries": [
+            "hydrogen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product_area",
+      "kind": "out",
+      "area": "pipe",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "connections": [
+        {
+          "id": "distillate",
+          "transport_class": "liquid",
+          "carries": [
+            "diesel",
+            "kerosene",
+            "naphtha"
+          ]
+        },
+        {
+          "id": "sour_water",
+          "transport_class": "liquid",
+          "carries": [
+            "sour_water"
+          ]
+        },
+        {
+          "id": "purge_gas",
+          "transport_class": "gas",
+          "carries": [
+            "fuel_gas",
+            "hydrogen",
+            "carbon_dioxide"
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "The reactor: a 1.3 m diameter heavy-wall vessel 9.6 m tall in continuous stainless cladding on a 1.8 m skirt in the north-east of the pad, four bed bands showing under the cladding with a quench nozzle ring between each pair, a painted head, collar and upper course at the top and the catalyst davit standing over it.",
+  "tall_element": "The reactor head, its catalyst davit and the recycle line goose-neck at 13.4 m, with teal strips up the davit post and a red stack light at 12.6 m.",
+  "components": [
+    {
+      "name": "Slab, bund and skirt",
+      "function": "carries the reactor, contains oil and contains a hydrogen leak by keeping the base open",
+      "form": "concrete slab 5.6 x 5.6 x 0.7 m with a 0.2 m kerbed bund, a grated sump at the south-east and cast-in sleeves under both connector areas; a stainless-clad welded skirt 1.4 m diameter x 1.8 m with a 0.9 x 1.5 m hinged door facing south-west, a teal strip over the door head and six open vent slots so nothing can pocket underneath",
+      "materials": [
+        "concrete",
+        "stainless",
+        "led_teal"
+      ],
+      "place": "slab over the whole footprint less a 0.2 m margin, 0 to 0.7 m; skirt in the north-east quadrant, 0.7 to 2.5 m",
+      "connects_to": [
+        "Reactor shell and beds",
+        "Hot and cold separators and product lines"
+      ]
+    },
+    {
+      "name": "Reactor shell and beds",
+      "function": "four catalyst beds in one heavy-wall vessel; the whole reaction happens here in one downward pass",
+      "form": "a welded heavy-wall cylinder 1.3 m outside diameter with a 0.12 m wall, 9.6 m tall, under continuous stainless cladding over 100 mm insulation; four catalyst beds of 1.4 m each on gas-distribution grids with inert ball topping, an ellipsoidal head with a 0.6 m catalyst hatch and a pilot-operated relief valve on a 0.25 m nozzle beside it discharging upward and away from the head platform, a 0.3 m bolted and capped unloading nozzle at the base, four raised bed bands under the cladding and a painted head, 1.2 m collar and upper course",
+      "materials": [
+        "stainless",
+        "blue",
+        "DurableAlloy_Pressure"
+      ],
+      "place": "north-east quadrant, 2.5 to 12.1 m",
+      "connects_to": [
+        "Slab, bund and skirt",
+        "Quench boxes and distributor trays",
+        "Catalyst hatch, davit and maintenance nozzle",
+        "Fired preheater and heat throat",
+        "Hot and cold separators and product lines"
+      ]
+    },
+    {
+      "name": "Quench boxes and distributor trays",
+      "function": "cools the gas between beds with a shot of cold recycle and re-spreads it, so every bed runs at its best temperature",
+      "form": "three quench boxes at the bed joints, each a 0.1 m ring with 20 nozzles fed from the recycle header through a control valve with a positioner, a mixing box below it and a perforated distributor tray with 140 chimneys; three lit differential heads on the south face show the temperature rise across each bed with a red band at the runaway point",
+      "materials": [
+        "stainless",
+        "led_teal",
+        "signal_red"
+      ],
+      "place": "inside the shell at 5.0 m, 7.2 m and 9.4 m; valves and heads on the south face of the shell at 1.3 to 2.2 m",
+      "connects_to": [
+        "Reactor shell and beds",
+        "Recycle gas compressor"
+      ]
+    },
+    {
+      "name": "Recycle gas compressor",
+      "function": "sends the unreacted hydrogen round again; the reason the module is affordable at all",
+      "form": "a two-stage centrifugal compressor 2.4 x 1.0 x 1.4 m on a grouted bedplate with a glass-panelled coupling guard, a 0.3 m suction from the cold separator overhead, a 0.3 m clad discharge header rising up the west face to the reactor inlet and the three quench rings, a spillback valve and a lit local drive panel",
+      "materials": [
+        "stainless",
+        "glass",
+        "led_teal",
+        "safety_yellow"
+      ],
+      "place": "south-west quadrant, bedplate 0.7 to 0.9 m, machine top 2.3 m",
+      "connects_to": [
+        "Hot and cold separators and product lines",
+        "Quench boxes and distributor trays",
+        "Reactor shell and beds"
+      ]
+    },
+    {
+      "name": "Make-up hydrogen line and knock-out",
+      "function": "brings bought hydrogen in from its own stub in the feed area and puts it into the recycle header, keeping it apart from the process gas all the way",
+      "form": "a 0.15 m clad line from the feed area's hydrogen stub to a 0.6 m diameter x 1.4 m knock-out pot with a mesh pad and a drain leg, a check valve and a control valve with a positioner at 1.3 m, then into the recycle discharge header; the stub, the line and the pot all carry the same distinct band and a hydrogen diamond plate, and the line's flanges are a different bolting standard from the process gas line beside it, so the two gases in one area cannot be swapped by mistake",
+      "materials": [
+        "stainless",
+        "led_teal",
+        "AirBand"
+      ],
+      "place": "north face from the feed area east to the knock-out pot at the north-east corner, 0.9 to 2.6 m",
+      "connects_to": [
+        "feed_area.hydrogen_makeup",
+        "Recycle gas compressor",
+        "Reactor shell and beds"
+      ]
+    },
+    {
+      "name": "Fired preheater and heat throat",
+      "function": "brings the mixed oil and hydrogen feed up to reaction temperature; the one thing on the module that burns fuel",
+      "form": "a refractory-lined box 1.4 x 1.1 x 1.8 m carrying a coiled feed tube of high-temperature alloy, a 0.5 m square refractory throat facing west at 1.05 m, clad insulation, a painted casing top, a yellow hazard band on its frame at 2.2 m and a 0.2 m transfer line rising up the north-west of the shell to the head inlet at 11.8 m",
+      "materials": [
+        "stainless",
+        "refractory",
+        "blue",
+        "safety_yellow"
+      ],
+      "place": "west side against the west edge, 0.7 to 2.5 m",
+      "connects_to": [
+        "heat_in",
+        "Feed-effluent exchange train",
+        "Reactor shell and beds"
+      ]
+    },
+    {
+      "name": "Feed-effluent exchange train",
+      "function": "heats the cold oil and gas feed with the hot reactor effluent, so the fired preheater carries only the difference",
+      "form": "two stainless shell-and-tube exchangers 0.5 m diameter x 2.8 m stacked on a saddle frame with bolted channel covers, eight flanged nozzles with painted service bands, clad insulation and a bypass valve with a position indicator; the oil and process-gas stubs of the feed area run to its cold end together, which is why they share one area with the hydrogen",
+      "materials": [
+        "stainless",
+        "AirBand"
+      ],
+      "place": "centre of the pad, axis north-south from the feed area to the preheater, 1.0 to 2.2 m",
+      "connects_to": [
+        "feed_area.oil_feed",
+        "feed_area.process_gas",
+        "Fired preheater and heat throat",
+        "Hot and cold separators and product lines"
+      ]
+    },
+    {
+      "name": "Hot and cold separators and product lines",
+      "function": "splits the reactor effluent in two stages - hot for the bulk of the liquid, then cooled so the heavy vapour the hot stage still carries drops out before it can condense inside the compressor",
+      "form": "a 1.0 m diameter x 3.0 m clad hot separator with a mesh pad and a guided-wave level bridle with a teal-lit head and a red trip band; its 0.3 m overhead passes a finned air cooler 1.8 x 0.9 m with a yellow-guarded fan and falls into a 0.8 m diameter x 2.2 m cold separator with its own mesh pad, level head and water boot; the cold separator's gas goes to the compressor suction, its hydrocarbon joins the hot separator's liquid draw, and its water boot drains to the sour-water line; a 0.2 m purge line with a control valve at 1.3 m and a 0.15 m liquid line run along the south edge through the exchange train to the product area",
+      "materials": [
+        "stainless",
+        "led_teal",
+        "signal_red",
+        "safety_yellow",
+        "AirBand"
+      ],
+      "place": "east and south-east of the skirt, hot separator 0.7 to 3.7 m, air cooler 2.4 to 3.3 m, cold separator 0.7 to 2.9 m",
+      "connects_to": [
+        "Reactor shell and beds",
+        "Feed-effluent exchange train",
+        "Recycle gas compressor",
+        "product_area.distillate",
+        "product_area.sour_water",
+        "product_area.purge_gas"
+      ]
+    },
+    {
+      "name": "Catalyst hatch, davit and maintenance nozzle",
+      "function": "charges four beds from the top once in the module's life and lets the spent charge be dug out when the vessel is opened; neither end of it is a process path",
+      "form": "a 0.6 m top hatch with a raised-face cover on a 2.4 m davit post with a teal strip and a yellow hazard band, and a swivel chute from the hatch for dense loading; at the shell base a 0.3 m unloading nozzle closed by a bolted blank flange with a red-banded rim and a stowed lifting handle, with no line leaving it - a spent charge is a solid, it goes to a truck when the vessel is down, and none of it passes through a liquid stub",
+      "materials": [
+        "stainless",
+        "safety_yellow",
+        "led_teal",
+        "signal_red"
+      ],
+      "place": "hatch and davit on the shell head, 12.1 to 13.4 m; capped maintenance nozzle on the north face of the skirt at 1.1 m",
+      "connects_to": [
+        "Reactor shell and beds"
+      ]
+    },
+    {
+      "name": "Stair, platforms and instrument cabinet",
+      "function": "reaches the head, the three quench valves and both separators, and gathers the readings at ground level",
+      "form": "a welded stair 0.9 m wide with landings at 4.6 m, 7.6 m, 10.2 m and a 2.2 x 1.4 m head platform at 12.2 m, yellow handrails and toe-plates, continuous teal strips under stringer and platform edges, a red stack light on the head platform standard at 12.6 m, and a light grey cabinet 1.1 x 0.4 x 1.3 m on legs at 0.9 m with a glass door and lit indicator faces tubed to all four beds, both separators and the compressor",
+      "materials": [
+        "stainless",
+        "safety_yellow",
+        "led_teal",
+        "CasingGrey",
+        "glass",
+        "beacon_red"
+      ],
+      "place": "west and south of the shell, clear of the north edge, 0 to 12.6 m; cabinet on the south face at the south-west",
+      "connects_to": [
+        "Reactor shell and beds",
+        "Quench boxes and distributor trays",
+        "Hot and cold separators and product lines"
+      ]
+    }
+  ],
+  "circuits": [
+    "feed_area.oil_feed and feed_area.process_gas (north [1,0] pipe area, a liquid stub on the 0.65 m row and a gas stub on the 1.25 m row, each taking its own run from its own supply) -> Feed-effluent exchange train tube side, where the hot effluent warms them -> Fired preheater coil -> 0.2 m transfer line up the north-west of the shell -> Reactor shell head inlet at 11.8 m -> down through bed one, Quench box and tray, bed two, quench, bed three, quench, bed four -> shell base.",
+    "feed_area.hydrogen_makeup (north [1,0] pipe area, the second gas stub) -> Make-up hydrogen knock-out pot -> check valve and control valve -> recycle discharge header, topping the circulating hydrogen up for what the reaction consumed. It is a separate stub with its own band, its own bolting standard and its own run back to whatever makes the hydrogen, so it is never the same connection as the process gas beside it.",
+    "heat_in (west [0,1], 1.05 m square throat) -> Fired preheater and heat throat firing chamber -> feed coil. A Burner stands against the west edge and the heat passes by touching; the west edge carries nothing else.",
+    "Reactor shell base -> Feed-effluent exchange train shell side -> Hot separator, whose mesh pad drops the bulk of the liquid -> its overhead through the finned air cooler -> Cold separator, which drops the heavy hydrocarbon the hot stage still carried. Cold separator gas -> Recycle gas compressor suction -> two stages -> clad discharge header up the west face, feeding the reactor inlet and the three quench rings. This recycle loop reaches no connection of its own and is what makes hydrogen affordable; without the cold stage the compressor would be taking a stream saturated with heavy hydrocarbon and condensing it in the machine.",
+    "Cold separator gas take-off -> purge control valve at 1.3 m -> product_area.purge_gas (south [1,2] pipe area, gas stub). A pipe run carries it to the installed Condenser gas_in (west [0,1], 0.45 m) or to a fuel main.",
+    "Hot separator bottom and the cold separator's hydrocarbon draw -> joined level-controlled line along the south edge through the exchange train -> product_area.distillate (south [1,2] pipe area, liquid stub), the treated distillate.",
+    "Cold separator water boot and the make-up knock-out drain -> 0.1 m line along the south edge -> product_area.sour_water (south [1,2] pipe area, second liquid stub). The water leaves on its own stub instead of riding out with the distillate, which is the whole reason the two liquid outputs bank into one area."
+  ],
+  "paint": {
+    "painted": "the reactor head, its 1.2 m collar and the whole upper course from 10.9 to 12.1 m, plus the clad casing top of the fired preheater - the top of the tallest vessel and the top of the one fired box, so the green reads high and again at eye level rather than as a single collar on a narrow shell",
+    "plain": "the lower clad reactor barrel, skirt, exchange train, compressor, both separators, air cooler, hydrogen line, stair and slab stay stainless cladding and concrete"
+  },
+  "accents": [
+    "led_teal: continuous strips under the stair stringer and every platform, the strip over the skirt door and up the catalyst davit, the three quench differential heads, the separator level head, the make-up flow head and the compressor drive panel (TL5 cue, on the tall element and on every reading that matters)",
+    "safety_yellow: handrails and toe-plates on the stair, three landings and the head platform, the compressor coupling guard, the cold-separator air-cooler fan ring, the hazard band on the preheater frame at 2.2 m and the band on the catalyst davit - all above 2.2 m or inboard, never within 1 m of either connector area",
+    "glass: the compressor coupling guard panel and the instrument cabinet door",
+    "signal_red: the runaway bands on the three quench differential heads, the trip bands on both separator levels and the rim band on the capped catalyst unloading nozzle, which marks it as a vessel-down opening and not a process outlet",
+    "beacon_red: the stack light on the head platform standard at 12.6 m, red because a hydrogen trip is not a nuisance",
+    "AirBand: painted service bands on the make-up hydrogen line, the exchange train nozzles and both separators' lines, and a class band on every stub of the two connector areas"
+  ],
+  "moving_groups": [
+    {
+      "name": "RecycleCompressor",
+      "pivot": "compressor shaft on the grouted bedplate at 0.9 m",
+      "motion": "runs continuously whenever the reactor is up; the coupling turns behind the glass guard and the spillback valve breathes"
+    },
+    {
+      "name": "QuenchValves",
+      "pivot": "the three positioner stems on the south face at 1.3, 1.7 and 2.1 m",
+      "motion": "each strokes in small steps as its bed's temperature rise moves"
+    },
+    {
+      "name": "MakeUpValve",
+      "pivot": "positioner stem on the hydrogen line at 1.3 m",
+      "motion": "opens in pulses as hydrogen is consumed"
+    },
+    {
+      "name": "CatalystDavit",
+      "pivot": "davit socket on the shell head at 12.2 m",
+      "motion": "swings the hatch cover and the dense-loading chute clear when the charge is changed; parked closed in play"
+    }
+  ],
+  "state_cues": {
+    "idle": "compressor still, all teal strips dim, quench heads dark, throat dark, stack light off",
+    "running": "compressor turning behind its glass guard, the cold-separator cooler fan turning, teal strips and all six lit heads bright, ember glow at the throat, a heat shimmer off the transfer line, the three quench valves stepping and the make-up valve pulsing",
+    "blocked": "one or more quench heads into their red runaway bands, either separator level in its trip band, quench valves driven fully open, the compressor spillback wide, teal strips pulsing and the red stack light flashing"
+  },
+  "differs_from_previous": [],
+  "capital_components": [
+    "vessel",
+    "piping",
+    "frame",
+    "compressor",
+    "motor",
+    "durable_alloy",
+    "catalyst_co_mo"
+  ],
+  "slot_form": "A 2.4 m section holding one hydroprocessing bed: a clad shell with a single raised bed band, a quench nozzle ring with its positioner valve standing out on the south collar, a teal-lit differential head beside it with a red runaway band, a top-loading catalyst hatch in the upper flange ring and a capped, red-banded unloading nozzle at the bottom collar. The slot form loses the recycle compressor, the fired preheater, the exchange train and both separators, and the chassis supplies every one of them: the Column's reboiler holds the bed temperature, its feed-bottoms exchanger does the recovery, and its overhead condenser and reflux drum are the separation. The section is the same grade slotted as it is standing alone; what a slot cannot give it is the recycle loop, so a slotted bed runs once-through on the hydrogen the chassis feeds it.",
+  "accent_waivers": [],
+  "open_questions": [
+    "Ruling 8 gives this ladder one rung, at TL5, with nothing under it: hydroprocessing is the only duty the ruling sends to the liquid side, and the fluidised cracker - whose real feed is a liquid gas oil - went to the gas ladder with the contact and synthesis rungs. A ladder that begins at G1 and TL5 has no progression at all. The owner should say whether lower liquid rungs are to be written (a stirred autoclave at TL3, a trickle bed without recycle at TL4 are the obvious two), or whether the cracker should move here and this become G2.",
+    "The make-up hydrogen no longer sits on a separate height tier, because inside a connector area every stub is on the area's own grid. What keeps it apart from the process gas beside it is now its band, its bolting standard and its hydrogen diamond plate. Confirm that is enough, or the area needs a rule that certain stubs refuse certain goods.",
+    "Recycle means hydrogen circulates many times and only the make-up is bought. If the recipe rules charge the module the full hydrogen of the reaction, the recycle compressor is decoration; the saving has to be expressed as a reduced hydrogen input or the module is a downgrade in cost terms."
+  ],
+  "build_review_repairs": [
+    {
+      "date": "2026-11-07",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    }
+  ]
+}

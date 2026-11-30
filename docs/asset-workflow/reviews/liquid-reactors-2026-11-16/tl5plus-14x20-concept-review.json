@@ -1,0 +1,28 @@
+{
+  "status": "owner-approved-installed",
+  "reviewer": "author self-review; not independent",
+  "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-tl5plus-14x20-v1.png",
+  "visible_requirements": [
+    "Exactly four green caps with shared top platform",
+    "External stair flights surrounding combined cluster",
+    "Large rectangular process yard with clear central maintenance aisle",
+    "Distinct exchanger, separator, cooler, compressor/drive and control bays",
+    "Precision silver/light-grey panels, green chemistry accents, dark decks and yellow safety features"
+  ],
+  "model_handoff_checks": [
+    "Actual dimensional footprint/height and column sizes to verify in Blender",
+    "Correct steep upper-right final stair flight; verify complete hidden rear route, headroom, landing access and guardrail openings",
+    "Exact seven exterior anchors and connector banks must be mapped to enlarged plot; image shows only some connections",
+    "Reconstruct interstage, recycle, relief, drainage and feed/product circuits; verify nozzle joints and supports"
+  ],
+  "limits": [
+    "Image is visual concept evidence, not a dimensional drawing or engineering validation",
+    "Upper-right flight still appears ladder-steep; do not copy this defect into Blender"
+  ],
+  "model_built": true,
+  "installed": true,
+  "owner_build_authorization": "2026-11-16: build at14x20m with stair corrections and TL5+ concept detail; show Blender renders",
+  "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/builds/v10",
+  "final_review": "build/final-review.json",
+  "installation_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/liquid-reactor-2026-11-16/installed.json"
+}

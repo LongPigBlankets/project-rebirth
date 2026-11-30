@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "asset": "electrolyser_g1",
+      "errors": []
+    },
+    {
+      "asset": "electrolyser_g2",
+      "errors": []
+    },
+    {
+      "asset": "electrolyser_g3",
+      "errors": []
+    }
+  ],
+  "passed": true
+}

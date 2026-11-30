@@ -1,0 +1,143 @@
+{
+  "family": "electrolyser",
+  "builder": "electrolyser_g2_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/electrolyser",
+  "source_dir": "art_source/electrolyser",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "electrolyser_g2",
+      "name": "Electrolyser G2 \u00b7 Industrial cell bank",
+      "ladder": "electrolyser",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 8,
+      "ports": [
+        {
+          "id": "brine_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 1.05,
+          "carries": [
+            "new:brine",
+            "water",
+            "acid"
+          ]
+        },
+        {
+          "id": "liquor_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "alkali",
+            "water"
+          ]
+        }
+      ],
+      "port_areas": [
+        {
+          "id": "gas_area",
+          "kind": "out",
+          "area": "pipe",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "connections": [
+            {
+              "id": "hydrogen_out",
+              "transport_class": "gas",
+              "carries": [
+                "hydrogen"
+              ]
+            },
+            {
+              "id": "anode_gas_out",
+              "transport_class": "gas",
+              "carries": [
+                "chlorine",
+                "oxygen"
+              ]
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "near": 100000,
+        "medium": 55000,
+        "far": 26000,
+        "surfaces": 18
+      },
+      "moving_groups": [
+        "CellCoverLift",
+        "CirculationPump"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_Bank",
+          "Hero_Cylinder"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Cable",
+        "Accent_Access",
+        "Accent_Dials"
+      ],
+      "components": [
+        "vessel",
+        "frame",
+        "piping",
+        "electrical_components",
+        "motor"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "concept_review": "docs/asset-workflow/reviews/electrolysers-2026-11-14/g2-detail/review.md",
+      "tall_elements": [
+        {
+          "name": "Closed gas risers",
+          "x": -3,
+          "z": -2.1,
+          "radius": 0.8,
+          "height": 6.5
+        }
+      ],
+      "lineup": [
+        {
+          "kind": "electrolyser_g1",
+          "offset": [
+            -6,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

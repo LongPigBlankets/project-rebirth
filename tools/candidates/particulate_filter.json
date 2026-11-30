@@ -98,7 +98,17 @@
       "runtime_budget": {
         "visible_draw_call_delta": 128
       },
-      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+      "notes": "Recovered historical pilot geometry; repaired access and process connections, rebound to shared industrial finish maps. Articulated rest geometry only. Strict acceptance thresholds unchanged.",
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/separation.json",
+      "tall_elements": [
+        {
+          "name": "Masonry collector",
+          "x": 0,
+          "z": 0,
+          "radius": 1.9,
+          "height": 3.6
+        }
+      ]
     },
     {
       "id": "particulate_filter_g2",
@@ -187,7 +197,17 @@
       "runtime_budget": {
         "visible_draw_call_delta": 128
       },
-      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+      "notes": "Recovered historical pilot geometry; repaired access and process connections, rebound to shared industrial finish maps. Articulated rest geometry only. Strict acceptance thresholds unchanged.",
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/separation.json",
+      "tall_elements": [
+        {
+          "name": "Twin cyclones",
+          "x": 0,
+          "z": 0,
+          "radius": 1.3,
+          "height": 7.5
+        }
+      ]
     },
     {
       "id": "particulate_filter_g3",
@@ -282,7 +302,17 @@
       "runtime_budget": {
         "visible_draw_call_delta": 128
       },
-      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+      "notes": "Recovered historical pilot geometry; repaired access and process connections, rebound to shared industrial finish maps. Articulated rest geometry only. Strict acceptance thresholds unchanged.",
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/separation.json",
+      "tall_elements": [
+        {
+          "name": "Baghouse and clean riser",
+          "x": 0,
+          "z": 0,
+          "radius": 2.4,
+          "height": 9.2
+        }
+      ]
     },
     {
       "id": "particulate_filter_g4",
@@ -371,7 +401,7 @@
       "accent_brief_map": {
         "Accent_01_": "led_teal: the band up the mast, the edge strips on the rapper sequence cabinet and the control cabinet, and the interlock indicator on the top deck",
         "Accent_02_": "safety_yellow: the hazard rail round the top deck where the high-voltage set stands, the airlock drive guard and the walkway kick plates, all more than a metre from any port",
-        "Accent_03_": "cable_black: high-voltage and rapper cables in a stainless tray from the top deck down the north-east column to the control cabinet",
+        "Accent_03_": "cable_black: a short high-voltage lead between the transformer terminal and insulated roof electrode feedthrough; a separate low-voltage controls conduit descends outside the north face to the cabinet",
         "Accent_04_": "AirBand: a colour band on the dirty-gas riser, so inlet and outlet read apart on a machine whose two ducts are otherwise identical",
         "Accent_05_": "beacon_green and beacon_red: the slim beacon at the top of the mast, green while the field is energised"
       },
@@ -379,7 +409,17 @@
       "runtime_budget": {
         "visible_draw_call_delta": 128
       },
-      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+      "notes": "Recovered historical pilot geometry; repaired access and process connections, rebound to shared industrial finish maps. Articulated rest geometry only. Strict acceptance thresholds unchanged.",
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/separation.json",
+      "tall_elements": [
+        {
+          "name": "Precipitator and beacon",
+          "x": 0,
+          "z": 0,
+          "radius": 2.4,
+          "height": 11.0
+        }
+      ]
     }
   ]
 }

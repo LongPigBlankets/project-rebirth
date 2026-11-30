@@ -1,0 +1,408 @@
+{
+  "family": "gas_reactor",
+  "builder": "gas_reactor_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/gas_reactor",
+  "source_dir": "art_source/gas_reactor",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "gas_reactor_g1",
+      "name": "Gas Reactor G1 \u00b7 Fixed bed",
+      "ladder": "gas_reactor",
+      "grade": 1,
+      "tech_level": 3,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 7.2,
+      "ports": [
+        {
+          "id": "feed_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "fuel_gas",
+            "carbon_monoxide",
+            "air_gas"
+          ]
+        },
+        {
+          "id": "heat_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        },
+        {
+          "id": "product_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "olefins",
+            "hydrogen",
+            "fuel_gas",
+            "carbon_dioxide"
+          ]
+        },
+        {
+          "id": "liquid_out",
+          "offset": [
+            2,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "acid",
+            "sour_water",
+            "ethanol",
+            "methanol"
+          ]
+        }
+      ],
+      "slot_form": "Standalone module build scope. A future slot-section variant must separately resolve chassis service and mount contracts; this build does not provide one.",
+      "budget": {
+        "near": 145000,
+        "medium": 85000,
+        "far": 42000,
+        "surfaces": 18
+      },
+      "budget_rationale": "Prebuild allocation for concept-matched shell seams, flanges/studs, open grating and ladders, physically separate process circuits and detailed machinery; LODs remove fasteners and simplify piping.",
+      "moving_groups": [],
+      "motion": "static",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_Vessel"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Instruments_GaugeBoard",
+        "Accent_Instruments_TemperatureHead",
+        "Accent_Instruments_Knockout_Level"
+      ],
+      "components": [
+        "vessel",
+        "piping",
+        "frame",
+        "brick",
+        "catalyst_vanadium"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/process_column.json",
+      "concept_review": "docs/asset-workflow/reviews/gas-reactors-2026-11-14/concept-image-review.md",
+      "lineup": [],
+      "material_waivers": [
+        {
+          "material": "Accent_SafetyYellow",
+          "reason": "Owner approved restrained yellow rail caps on TL3 G1 concept, retaining black ladder assemblies."
+        }
+      ],
+      "tall_elements": [
+        {
+          "name": "Main closed reactor",
+          "x": 0.85,
+          "z": -0.75,
+          "radius": 0.85,
+          "height": 5.5
+        }
+      ],
+      "hero_measurement_note": "Consistent width of primary reaction-vessel body, cladding and closure. G2 regenerator is auxiliary and excluded; total silhouette remains independently checked."
+    },
+    {
+      "id": "gas_reactor_g2",
+      "name": "Gas Reactor G2 \u00b7 Fluidised regenerating bed",
+      "ladder": "gas_reactor",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 10.4,
+      "ports": [
+        {
+          "id": "feed_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "fuel_gas",
+            "coal_gas",
+            "olefins",
+            "air_gas"
+          ]
+        },
+        {
+          "id": "heat_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        },
+        {
+          "id": "exhaust_out",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "exhaust",
+          "height": 3.2,
+          "carries": [
+            "new:flue_gas",
+            "carbon_dioxide"
+          ]
+        },
+        {
+          "id": "product_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "olefins",
+            "naphtha",
+            "fuel_gas",
+            "hydrogen"
+          ]
+        },
+        {
+          "id": "liquid_out",
+          "offset": [
+            2,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "heavy_oil_fraction",
+            "oil_waste",
+            "diesel",
+            "sour_water"
+          ]
+        }
+      ],
+      "slot_form": "Standalone module build scope. A future slot-section variant must separately resolve chassis service and mount contracts; this build does not provide one.",
+      "budget": {
+        "near": 145000,
+        "medium": 85000,
+        "far": 42000,
+        "surfaces": 18
+      },
+      "budget_rationale": "Prebuild allocation for concept-matched shell seams, flanges/studs, open grating and ladders, physically separate process circuits and detailed machinery; LODs remove fasteners and simplify piping.",
+      "moving_groups": [],
+      "motion": "static",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_Vessel_Reactor"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Instruments_AnalogControl",
+        "Accent_Instruments_Beacon",
+        "Accent_Instruments_TripBand",
+        "Accent_Machinery_ValveActuator"
+      ],
+      "components": [
+        "vessel",
+        "piping",
+        "frame",
+        "moving_parts",
+        "motor",
+        "insulation",
+        "catalyst_zeolite"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/process_column.json",
+      "concept_review": "docs/asset-workflow/reviews/gas-reactors-2026-11-14/concept-image-review.md",
+      "lineup": [],
+      "tall_elements": [
+        {
+          "name": "Main closed reactor",
+          "x": 1.1,
+          "z": -1.1,
+          "radius": 0.9,
+          "height": 10.4
+        }
+      ],
+      "hero_measurement_note": "Consistent width of primary reaction-vessel body, cladding and closure. G2 regenerator is auxiliary and excluded; total silhouette remains independently checked."
+    },
+    {
+      "id": "gas_reactor_g3",
+      "name": "Gas Reactor G3 \u00b7 High-pressure synthesis",
+      "ladder": "gas_reactor",
+      "grade": 3,
+      "tech_level": 4,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 11.6,
+      "ports": [
+        {
+          "id": "feed_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "hydrogen",
+            "nitrogen",
+            "carbon_monoxide",
+            "fuel_gas"
+          ]
+        },
+        {
+          "id": "heat_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        },
+        {
+          "id": "product_out",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "ammonia",
+            "methanol",
+            "hydrogen",
+            "fuel_gas"
+          ]
+        },
+        {
+          "id": "liquid_out",
+          "offset": [
+            2,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "ammonia",
+            "methanol",
+            "sour_water",
+            "oil_waste"
+          ]
+        }
+      ],
+      "slot_form": "Standalone module build scope. A future slot-section variant must separately resolve chassis service and mount contracts; this build does not provide one.",
+      "budget": {
+        "near": 145000,
+        "medium": 85000,
+        "far": 42000,
+        "surfaces": 18
+      },
+      "budget_rationale": "Prebuild allocation for concept-matched shell seams, flanges/studs, open grating and ladders, physically separate process circuits and detailed machinery; LODs remove fasteners and simplify piping.",
+      "moving_groups": [],
+      "motion": "static",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_Vessel"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Instruments_AnalogControl",
+        "Accent_Instruments_Beacon",
+        "Accent_Instruments_Pressure",
+        "Accent_Instruments_StageGauge",
+        "Compressor_CouplingGuard"
+      ],
+      "components": [
+        "vessel",
+        "piping",
+        "frame",
+        "compressor",
+        "motor",
+        "high_temperature_alloy",
+        "catalyst_iron"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/process_column.json",
+      "concept_review": "docs/asset-workflow/reviews/gas-reactors-2026-11-14/concept-image-review.md",
+      "lineup": [],
+      "pressure_vessel": true,
+      "tall_elements": [
+        {
+          "name": "Main closed reactor",
+          "x": 0.65,
+          "z": -0.5,
+          "radius": 1.48,
+          "height": 11.6
+        }
+      ],
+      "hero_measurement_note": "Consistent width of primary reaction-vessel body, cladding and closure. G2 regenerator is auxiliary and excluded; total silhouette remains independently checked."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "batch_design_review",
+  "verdict": "ready_for_owner_style_review_with_bounded_Blender_corrections",
+  "concept_rejection_required": false,
+  "regeneration_requested": false,
+  "modelling_approved_by_this_review": false,
+  "assets": [
+    {
+      "id": "electrolyser_g1",
+      "image": ".asset-image/electrolysers-2026-11-14/concepts/electrolyser_g1-v1.png",
+      "image_sha256": "7ef2d62b95bee13b2f710f92796418404023d7cb1deb28a0b41d8936751793c5",
+      "prompt": "docs/asset-workflow/reviews/electrolysers-2026-11-14/electrolyser_g1-concept.md",
+      "prompt_sha256": "07cd3e2f0b5fc42eeb9d2dc52956fc6ecc4d601d53e3a621fce9728b67ac8d18",
+      "visual_verdict": "suitable_for_owner_style_review_with_Blender_corrections"
+    },
+    {
+      "id": "electrolyser_g2",
+      "image": ".asset-image/electrolysers-2026-11-14/concepts/electrolyser_g2-v1.png",
+      "image_sha256": "b7361243c82bb49ce2bcb1ccf01b8ee74dfd7ee5604ee7000d9d8fd7196290f8",
+      "prompt": "docs/asset-workflow/reviews/electrolysers-2026-11-14/electrolyser_g2-concept.md",
+      "prompt_sha256": "3123acf763c6945dc3d81aab63319baaffa3d64e592da98e95a5217df918d0e2",
+      "visual_verdict": "suitable_for_owner_style_review_with_Blender_corrections"
+    },
+    {
+      "id": "electrolyser_g3",
+      "image": ".asset-image/electrolysers-2026-11-14/concepts/electrolyser_g3-v1.png",
+      "image_sha256": "3c99a9d183f5df8c367511b71a05f1428b73c4a9c17067bec655cfd7a73ae4b8",
+      "prompt": "docs/asset-workflow/reviews/electrolysers-2026-11-14/electrolyser_g3-concept.md",
+      "prompt_sha256": "e36320f61b2ec75b61a2b166caa80ed6d952578e73703c2b687a693a94cb671b",
+      "visual_verdict": "suitable_for_owner_style_review_with_Blender_corrections"
+    }
+  ],
+  "findings": [
+    {
+      "id": "V01",
+      "assets": [
+        "electrolyser_g1"
+      ],
+      "evidence": "Central open cell tops and left/right receivers; most cells show exposed reflective contents rather than fitted split gas covers.",
+      "correction": "Keep only one explicitly dry maintenance insert open; fit divided inserts and separate collection covers to the other cells in the neutral rest model. Do not present an uncovered wet common bath as a running reactive-gas process."
+    },
+    {
+      "id": "V02",
+      "assets": [
+        "electrolyser_g2"
+      ],
+      "evidence": "Large analog cabinet stands at left/front immediately behind the stair landing, contrary to the reserved east dry bay.",
+      "correction": "Move cabinet to approved east bay, retain north-facing ground controls and the external liquid bypass; restore an unobstructed upper stair landing and route along the south deck."
+    },
+    {
+      "id": "V03",
+      "assets": [
+        "electrolyser_g3"
+      ],
+      "evidence": "Cabinet/radiator/pump sit at front below the deck beside the stair; high left hopper lacks a clearly traced low external receiving connection.",
+      "correction": "Move power/coolant skid to reserved NE bay and preserve its control aisle; route liquid around the cabinet. Model west[0,0] low bulk receipt into a real supported screw lift and dosing trough, outside the SW stair volume. Keep east covered refractory tapping separate from the circular aqueous outlet."
+    },
+    {
+      "id": "V04",
+      "assets": [
+        "electrolyser_g1",
+        "electrolyser_g2",
+        "electrolyser_g3"
+      ],
+      "evidence": "Overlapping upper pipe runs obscure individual headers/returns; G2 twin mast tops and G3 mast top resemble mushroom-capped atmospheric stacks.",
+      "correction": "Author independently traceable cathode/anode separators and returns. Make tall conditioning routes visibly closed with real process connections; fume riser reaches its own external treatment dock. No shared hydrogen/anode-gas collector or open chimney. Raster overlap is ambiguity, not proof of cross-connection."
+    },
+    {
+      "id": "V05",
+      "assets": [
+        "electrolyser_g1",
+        "electrolyser_g2",
+        "electrolyser_g3"
+      ],
+      "evidence": "Perspective images provide no reliable scale; G2/G3 rails read taller than the requested half-height treatment and G3 side interfaces are visually elevated.",
+      "correction": "Use authoritative 8x6/8x6/12x6m envelopes and stated hero dimensions, exact connector classes/heights, .525m top/.265m middle rails, supported straight-through stair landings and declared clear aisles. Prove these with saved geometry rather than measuring pixels."
+    }
+  ],
+  "positive_findings": [
+    "G1 early timber/brick/slate tankhouse with brass instruments and manual lift.",
+    "G2 enclosed iron cell bank, analog electrical equipment and black wiring; distinct from modern membrane filter press.",
+    "G3 long pale enclosed cassette housing, contained services and restrained teal/orange modern cues; visually wider family member.",
+    "All three use neutral rest-state imagery without permanent molten glow or visible emission plumes."
+  ],
+  "limitations": [
+    "Dimensions, rail heights, actual gas isolation, foot support, hidden pipe joints and lift travel cannot be certified from these single-view raster concepts.",
+    "The review approves readiness to seek owner style selection only; bounded corrections must enter modelling work if owner approves."
+  ]
+}

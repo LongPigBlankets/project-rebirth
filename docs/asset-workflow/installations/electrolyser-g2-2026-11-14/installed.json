@@ -1,0 +1,31 @@
+{
+  "id": "electrolyser_g2",
+  "installed": true,
+  "date": "2026-11-14",
+  "approval": "Owner 2026-11-14: looks good, install then move on to G3. Installation requested after disclosure of G2 terrain contrast below target. Preserve approved G2 appearance with an asset-specific contrast exception; retain failed evidence and unchanged global thresholds.",
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-install/build-v9/electrolyser_g2.blend",
+  "source_sha256": "6b0f3ed95baa43de2f501282f17566dc6683c9f56431eadbb45e69ecec7d792a",
+  "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/electrolyser/electrolyser_g2.glb",
+  "installed_sha256": "09340702e173fdef5af608de97c91d828892c548ab04b814901f8b9c50d40bb6",
+  "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/electrolyser/electrolyser_g2_acceptance.json",
+  "promotion_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/electrolyser_g2-20261114-212216/promotion.json",
+  "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/electrolyser_g2-20261114-212216/backup",
+  "results": {
+    "import": 0,
+    "schema_test": 0,
+    "catalog_validation_test": 0,
+    "port_heights_test": 0,
+    "generated_modules_test": 0,
+    "asset_contract_test": 0
+  },
+  "owner_installation_exception": {
+    "gate": "terrain_luminance_contrast",
+    "observed": 0.0,
+    "required": 0.1,
+    "basis": "Owner 2026-11-14: looks good, install then move on to G3. Installation requested after disclosure of G2 terrain contrast below target. Preserve approved G2 appearance with an asset-specific contrast exception; retain failed evidence and unchanged global thresholds.",
+    "scope": "This approved G2 appearance only; failed legibility report retained and global thresholds unchanged."
+  },
+  "prototype": true,
+  "behavior": "Placeable prototype; recipe/process simulation and runtime hoist animation unconfigured.",
+  "connector_repair": "Final gas elbows use actual0.65m connector row and normal approach; approved overall design retained."
+}

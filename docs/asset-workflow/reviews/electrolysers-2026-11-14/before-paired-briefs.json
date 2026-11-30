@@ -1,0 +1,873 @@
+[
+  {
+    "id": "electrolyser_g1",
+    "name": "Electrolyser G1 · Early cell bank",
+    "family": "thermal_chemical",
+    "ladder": "electrolyser",
+    "grade": 1,
+    "tech_level": 2,
+    "industry": "chemistry",
+    "kind": "module",
+    "role": "General electrochemical-processing host. Recipe-specific electrodes, liners, separators and operating medium are abstracted inside removable process cells. Alternatives are not simultaneous outputs. No universal electrolyte, temperature, efficiency or power rating is claimed. Geometry is an articulated normal rest pose; recipes, automation and process simulation remain separate.",
+    "real_world": "Exterior informed by early tankhouse cells, industrial divided/diaphragm cells, and modern enclosed electrolysis or smelting equipment as appropriate to the grade. A game abstraction, not a claim that one unchanged cell can operate every chemistry.",
+    "efficiency_story": "Progression is visible handling, containment, service access and automation; chemistry-specific performance belongs to the recipe and is not inferred from the shell.",
+    "footprint": [
+      4,
+      3
+    ],
+    "height_max": 7,
+    "ports": [
+      {
+        "id": "brine_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 1.05,
+        "carries": [
+          "new:brine",
+          "water",
+          "acid"
+        ]
+      },
+      {
+        "id": "liquor_out",
+        "offset": [
+          3,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65,
+        "carries": [
+          "alkali",
+          "water"
+        ]
+      }
+    ],
+    "port_areas": [
+      {
+        "id": "gas_area",
+        "kind": "out",
+        "area": "pipe",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "connections": [
+          {
+            "id": "hydrogen_out",
+            "transport_class": "gas",
+            "carries": [
+              "hydrogen"
+            ]
+          },
+          {
+            "id": "anode_gas_out",
+            "transport_class": "gas",
+            "carries": [
+              "chlorine",
+              "oxygen"
+            ]
+          }
+        ]
+      }
+    ],
+    "hero": "Six removable rectangular cells in two rows of three; each1.35×0.90m, depth0.70m, rimY0.90m, within central5.0×3.2m bay. Early brick/slate supports and visible lift-out electrode bars.",
+    "tall_element": "Braced7.0m north-west service mast carrying two physically separate closed gas-conditioning risers and return legs; no chimney, flame or permanent vent plume.",
+    "components": [
+      {
+        "name": "Brick footing and catch floor",
+        "function": "Support and contain",
+        "form": "7.8×5.8m tiled masonry catch floor, low brick piers and separate catch channels; no raised worker platform.",
+        "materials": [
+          "brick",
+          "concrete",
+          "iron"
+        ],
+        "place": "whole8×6m plot"
+      },
+      {
+        "name": "Removable cell bank",
+        "function": "Hold recipe-specific inserts",
+        "form": "Six slate/ceramic-lined rectangular tank frames with timber outer support, cast corner straps and lift-out electrode frames. Divided porous inserts and fitted split collection covers for gas-producing recipes; one dry inactive tray may show plate spacing without liquid or bubbles. Metal-refining inserts use matching electrode materials.",
+        "materials": [
+          "wood",
+          "iron",
+          "dark",
+          "refractory"
+        ],
+        "place": "central5.0×3.2m bay, rimsY0.9"
+      },
+      {
+        "name": "Bus conductors and isolator",
+        "function": "Deliver current locally",
+        "form": "Supported copper conductors on ceramic insulators, guarded iron troughs, cast knife-switch enclosure and short protected flexible links; no modern rectifier cabinet or plastic cable loom.",
+        "materials": [
+          "iron",
+          "copper",
+          "refractory"
+        ],
+        "place": "south-west, handlesY1.25"
+      },
+      {
+        "name": "Gravity feed and liquid draw",
+        "function": "Trace liquid route",
+        "form": "West inletY1.05 into low constant-head receiver; feed weirY1.0, cell inletsY0.88, liquid drawsY0.75 and east outletY0.65. Separate contained drain receiver; no solid product in this path.",
+        "materials": [
+          "iron",
+          "refractory"
+        ],
+        "place": "west to cell bank to east"
+      },
+      {
+        "name": "Split gas covers and conditioning",
+        "function": "Keep cathode and anode gas separate",
+        "form": "Two isolated hood halves per divided cell, each to its own header, closed separator and sloped condensate return to its own cell compartment. Separate north fittings; no joined vent or shared water seal. Blank off unused gas interfaces for refining duty.",
+        "materials": [
+          "iron",
+          "dark",
+          "port_band"
+        ],
+        "place": "north service strip"
+      },
+      {
+        "name": "Closed service risers",
+        "function": "Make gas conditioning visible",
+        "form": "Two slim separate closed risers carried on grounded braced mast, with connected descending returns and closed top covers; no normal discharge to atmosphere.",
+        "materials": [
+          "iron",
+          "Lagging"
+        ],
+        "place": "north-west, maximum7m"
+      },
+      {
+        "name": "Manual electrode handling and instruments",
+        "function": "Service and observe",
+        "form": "Grounded hand-chain lift beam over cells, non-powered geared trolley with inboard travel, small spare frame rack and brass-cased volt/ammeter on a low board. Human routes remain clear.",
+        "materials": [
+          "iron",
+          "wood",
+          "brass"
+        ],
+        "place": "south work aisle and central bank"
+      }
+    ],
+    "circuits": [
+      "brine_in -> isolated feed head/skid -> recipe-compatible removable cell inserts. Water, brine and acid are alternative recipe media, not mixed together.",
+      "Cells -> dedicated cathode collection space -> cathode separator/header -> gas_area hydrogen_out. Cells -> physically separate anode collection space -> anode separator/header -> gas_area anode_gas_out. H2 and anode gas never share a collector, separator, return or relief.",
+      "Cells -> closed liquid drain/catch receiver -> liquor_out. This pipe carries liquid only. Metal electrode products are lifted out at the service side; there is no solid copper in a liquid pipe.",
+      "Current from inboard local switchgear through supported insulated bus conductors to electrodes and back; no electricity edge port.",
+      "Normal rest state: all discharge/services contained, unused recipe services isolated and capped. Reactive-gas duties require fitted divided cells and collection covers; an open dry maintenance insert is not the running process."
+    ],
+    "paint": {
+      "painted": "At most a few muted chemistry-green cast cover panels, under10% visible share; unpainted early-industrial materials dominate.",
+      "plain": "Dark timber, iron, slate, brick and ceramic; small brass instruments and guarded copper conductors."
+    },
+    "accents": [
+      "Brass instrument assembly"
+    ],
+    "moving_groups": [
+      {
+        "name": "ManualElectrodeLift",
+        "pivot": "Supported hand-chain trolley and vertical lift axis over the bank",
+        "motion": "Articulated rest pose only; no working runtime animation promised."
+      }
+    ],
+    "state_cues": {
+      "idle": "Closed neutral rest state; no continuous plume, bubbles or permanent molten glow.",
+      "running": "Recipe-dependent cues to be designed separately; not implemented by this asset pass.",
+      "blocked": "Articulated normal rest pose; gameplay/state animation deferred."
+    },
+    "differs_from_previous": [],
+    "capital_components": [
+      "vessel",
+      "frame",
+      "brick",
+      "piping",
+      "copper_plates"
+    ],
+    "open_questions": [
+      "Recipe availability by grade, chemistry-specific inserts, consumables, treatment requirements and simulation remain separate from appearance approval.",
+      "Generic IDs brine_in/liquor_out and molten_steel transport class are retained for compatibility; labels and underlying commodity rules need later gameplay work."
+    ],
+    "engineering_references": [
+      {
+        "title": "INEOS chlor-alkali process history",
+        "url": "https://www.ineos.com/businesses/ineos-electrochemical-solutions/electrolysers/chlor-alkali-process/"
+      },
+      {
+        "title": "DOE water electrolysis",
+        "url": "https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis"
+      },
+      {
+        "title": "Science Museum early copper refining",
+        "url": "https://collection.sciencemuseumgroup.org.uk/objects/co20808/set-of-seven-specimens-illustrating-the-process-of-copper-refining"
+      },
+      {
+        "title": "International Aluminium Institute reduction process",
+        "url": "https://alustory.international-aluminium.org/primary-production/reduction/"
+      }
+    ],
+    "owner_direction": {
+      "date": "2026-11-14",
+      "tech_level": 2,
+      "shared_process_abstraction": true,
+      "width_m": 8,
+      "depth_m": 6,
+      "g3_width_delta_m": 0
+    },
+    "build_review_repairs": [
+      {
+        "date": "2026-11-14",
+        "finding": "Owner TL2/TL3/TL5, widerG3 and shared electrochemical abstraction",
+        "resolution": "Replace incompatible universal-chemistry claims with recipe-specific removable inserts; retain physically separate service routes and manual electrode harvest. Concepts before modelling."
+      }
+    ],
+    "approved_concept": "pending; no paid requests approved yet"
+  },
+  {
+    "id": "electrolyser_g2",
+    "name": "Electrolyser G2 · Industrial cell bank",
+    "family": "thermal_chemical",
+    "ladder": "electrolyser",
+    "grade": 2,
+    "tech_level": 3,
+    "industry": "chemistry",
+    "kind": "module",
+    "role": "General electrochemical-processing host. Recipe-specific electrodes, liners, separators and operating medium are abstracted inside removable process cells. Alternatives are not simultaneous outputs. No universal electrolyte, temperature, efficiency or power rating is claimed. Geometry is an articulated normal rest pose; recipes, automation and process simulation remain separate.",
+    "real_world": "Exterior informed by early tankhouse cells, industrial divided/diaphragm cells, and modern enclosed electrolysis or smelting equipment as appropriate to the grade. A game abstraction, not a claim that one unchanged cell can operate every chemistry.",
+    "efficiency_story": "Progression is visible handling, containment, service access and automation; chemistry-specific performance belongs to the recipe and is not inferred from the shell.",
+    "footprint": [
+      4,
+      3
+    ],
+    "height_max": 8,
+    "ports": [
+      {
+        "id": "brine_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 1.05,
+        "carries": [
+          "new:brine",
+          "water",
+          "acid"
+        ]
+      },
+      {
+        "id": "liquor_out",
+        "offset": [
+          3,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65,
+        "carries": [
+          "alkali",
+          "water"
+        ]
+      }
+    ],
+    "port_areas": [
+      {
+        "id": "gas_area",
+        "kind": "out",
+        "area": "pipe",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "connections": [
+          {
+            "id": "hydrogen_out",
+            "transport_class": "gas",
+            "carries": [
+              "hydrogen"
+            ]
+          },
+          {
+            "id": "anode_gas_out",
+            "transport_class": "gas",
+            "carries": [
+              "chlorine",
+              "oxygen"
+            ]
+          }
+        ]
+      }
+    ],
+    "hero": "One enclosed industrial bank4.8×2.2×2.4m, bottomY0.5, with repeated tall cast-iron cell covers and ceramic divider frames; long axis east-west. Not a modern titanium membrane filter press.",
+    "tall_element": "Braced8.0m service mast carrying separate sealed gas-conditioning risers; all top connections closed, no combined vent.",
+    "components": [
+      {
+        "name": "Bunded foundation",
+        "function": "Support industrial bank",
+        "form": "7.8×5.8m concrete foundation with tiled wet bay and independent dry service aisle.",
+        "materials": [
+          "concrete",
+          "brick",
+          "iron"
+        ],
+        "place": "whole8×6m plot"
+      },
+      {
+        "name": "Hooded divided-cell bank",
+        "function": "Contain interchangeable aqueous inserts",
+        "form": "4.8×2.2×2.4m cast-frame bank with ceramic dividers, gasketed removable hood panels, bolted ribs and dark chemistry-green upper covers. Actual diaphragm/divided-cell abstraction; no modern polymer membrane, titanium press or robotic fittings.",
+        "materials": [
+          "iron",
+          "refractory",
+          "blue",
+          "MachinePaint"
+        ],
+        "place": "centre, bottomY0.5"
+      },
+      {
+        "name": "Period electrical equipment and bus",
+        "function": "Supply current",
+        "form": "Enclosed iron electrical cabinet, accessible mechanical isolator, analog brass meters and organised black cable runs to insulated bus conductors. No digital display or modern semiconductor cooling rack.",
+        "materials": [
+          "iron",
+          "copper",
+          "brass",
+          "cable_black"
+        ],
+        "place": "Compact cabinet including feet X[2.65,3.55],Z[-1.3,0.1], north-facing controls with ground stance near(3.1,0,-1.9)."
+      },
+      {
+        "name": "Feed and return skid",
+        "function": "Distribute chosen medium",
+        "form": "West inlet to closed feed receiver and a mechanically driven circulation pump on its grounded base; manifold divides into fitted compatible cells. This is not a membrane requiring invented clean-water feed through brine.",
+        "materials": [
+          "iron",
+          "MachinePaint",
+          "cable_black"
+        ],
+        "place": "Compact NW skid X[-3.6,-2.5],Z[-2.7,-1.4]; west liquid inlet(-4,1.05,0) turns north alongX-3.9 outside stair."
+      },
+      {
+        "name": "Separate gas separation trains",
+        "function": "Keep product streams separate",
+        "form": "Two individually supported closed separators beside bank with separate inlet, dry gas outlet and liquid return to their own cell compartments. No common pot, vent or condensate receiver. Distinct pipes route to north gas_area.",
+        "materials": [
+          "iron",
+          "Lagging",
+          "port_band"
+        ],
+        "place": "North separator strip X[-2,2],Z[-2.7,-1.4], respecting the gas dock and isolated returns."
+      },
+      {
+        "name": "Liquid cooler and draw",
+        "function": "Export liquid product or return",
+        "form": "Closed liquid receiver and compact exposed coil cooler returning to process where needed, separate controlled low outlet to liquor_out. Electrode metal is lifted via service hatches.",
+        "materials": [
+          "iron",
+          "copper"
+        ],
+        "place": "Compact east cooler X[2.65,3.6],Z[0.5,1.5]; pipe runs alongX3.8 east of cabinet before meeting outlet(4,0.65,0)."
+      },
+      {
+        "name": "Service deck and lift beam",
+        "function": "Reach lids and valves",
+        "form": "Charcoal open grating floorY1.2 on south flank; short straight stair in west end bay, half-height restrained yellow rails. Fixed grounded hand-chain beam lifts covers into a clear service position; deck does not pass over an occupied cabinet. Keep0.9 m clear working routes and reachable controls. Black ladder faces align with the climb toward a supported forward landing; no sideways dismount. Half-height walkway guardrails where present, as requested on the preceding family: top0.525 m, middle0.265 m; ladder handholds remain1.05 m above the landing. All pipes enter receiving faces normally through flanges, with supported elbows and separate fluids.",
+        "materials": [
+          "iron",
+          "safety_yellow"
+        ],
+        "place": "Bank X[-2.4,2.4],Z[-1.1,1.1]. South deckY1.2,Z[1.3,2.4], nominal1.1m wide with≥0.9m clear. Straight stair X[-3.65,-2.65],Z[-1.2,1.8], eight 0.15m risers/seven 0.27m goings plus landings. Upper landing connects directly east into deck through open rail bay. No other equipment in stair zone."
+      },
+      {
+        "name": "Service mast and analog controls",
+        "function": "Condition separate gas routes",
+        "form": "Two closed service risers at8.0m maximum on one braced mast with isolated pipe runs, analog local instruments and contained black leads. No coloured electronic beacon stack.",
+        "materials": [
+          "iron",
+          "Lagging",
+          "brass",
+          "cable_black"
+        ],
+        "place": "north-west mast and reachable south control board"
+      }
+    ],
+    "circuits": [
+      "brine_in -> isolated feed head/skid -> recipe-compatible removable cell inserts. Water, brine and acid are alternative recipe media, not mixed together.",
+      "Cells -> dedicated cathode collection space -> cathode separator/header -> gas_area hydrogen_out. Cells -> physically separate anode collection space -> anode separator/header -> gas_area anode_gas_out. H2 and anode gas never share a collector, separator, return or relief.",
+      "Cells -> closed liquid drain/catch receiver -> liquor_out. This pipe carries liquid only. Metal electrode products are lifted out at the service side; there is no solid copper in a liquid pipe.",
+      "Current from inboard local switchgear through supported insulated bus conductors to electrodes and back; no electricity edge port.",
+      "Normal rest state: all discharge/services contained, unused recipe services isolated and capped. Reactive-gas duties require fitted divided cells and collection covers; an open dry maintenance insert is not the running process."
+    ],
+    "paint": {
+      "painted": "Coherent chemistry-green upper hood panels, restrained withinTL3 paint range.",
+      "plain": "Rough iron, ceramic, grey lagging, concrete, black cables and charcoal grating."
+    },
+    "accents": [
+      "Organised black electrical leads",
+      "Small yellow access rails and brass analog controls"
+    ],
+    "moving_groups": [
+      {
+        "name": "CellCoverLift",
+        "pivot": "Supported hand-chain beam above service edge",
+        "motion": "Articulated rest pose only."
+      },
+      {
+        "name": "CirculationPump",
+        "pivot": "Pump shaft on grounded base",
+        "motion": "Articulated rest pose only."
+      }
+    ],
+    "state_cues": {
+      "idle": "Closed neutral rest state; no continuous plume, bubbles or permanent molten glow.",
+      "running": "Recipe-dependent cues to be designed separately; not implemented by this asset pass.",
+      "blocked": "Articulated normal rest pose; gameplay/state animation deferred."
+    },
+    "differs_from_previous": [
+      "Cell-bank height grows from0.7m inserts to2.4m contained bank.",
+      "Material era TL2→TL3; enclosed cells, organised black wiring and service deck replace exposed timber-supported trays."
+    ],
+    "capital_components": [
+      "vessel",
+      "frame",
+      "piping",
+      "electrical_components",
+      "motor"
+    ],
+    "open_questions": [
+      "Recipe availability by grade, chemistry-specific inserts, consumables, treatment requirements and simulation remain separate from appearance approval.",
+      "Generic IDs brine_in/liquor_out and molten_steel transport class are retained for compatibility; labels and underlying commodity rules need later gameplay work."
+    ],
+    "engineering_references": [
+      {
+        "title": "INEOS chlor-alkali process history",
+        "url": "https://www.ineos.com/businesses/ineos-electrochemical-solutions/electrolysers/chlor-alkali-process/"
+      },
+      {
+        "title": "DOE water electrolysis",
+        "url": "https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis"
+      },
+      {
+        "title": "Science Museum early copper refining",
+        "url": "https://collection.sciencemuseumgroup.org.uk/objects/co20808/set-of-seven-specimens-illustrating-the-process-of-copper-refining"
+      },
+      {
+        "title": "International Aluminium Institute reduction process",
+        "url": "https://alustory.international-aluminium.org/primary-production/reduction/"
+      }
+    ],
+    "owner_direction": {
+      "date": "2026-11-14",
+      "tech_level": 3,
+      "shared_process_abstraction": true,
+      "width_m": 8,
+      "depth_m": 6,
+      "g3_width_delta_m": 0
+    },
+    "build_review_repairs": [
+      {
+        "date": "2026-11-14",
+        "finding": "Owner TL2/TL3/TL5, widerG3 and shared electrochemical abstraction",
+        "resolution": "Replace incompatible universal-chemistry claims with recipe-specific removable inserts; retain physically separate service routes and manual electrode harvest. Concepts before modelling."
+      },
+      {
+        "date": "2026-11-14",
+        "finding": "Independent R01/R02 concept layout and offgas semantics",
+        "resolution": "Reserve disjoint stair/feed/electrical/tapping zones with explicit pipe bypasses. G3 offgas uses new:hydrogen_fluoride rather than elemental-fluorine claim."
+      }
+    ],
+    "approved_concept": "pending; no paid requests approved yet",
+    "concept_layout_zones": {
+      "Period electrical equipment and bus": "Compact cabinet including feet X[2.65,3.55],Z[-1.3,0.1], north-facing controls with ground stance near(3.1,0,-1.9).",
+      "Feed and return skid": "Compact NW skid X[-3.6,-2.5],Z[-2.7,-1.4]; west liquid inlet(-4,1.05,0) turns north alongX-3.9 outside stair.",
+      "Separate gas separation trains": "North separator strip X[-2,2],Z[-2.7,-1.4], respecting the gas dock and isolated returns.",
+      "Liquid cooler and draw": "Compact east cooler X[2.65,3.6],Z[0.5,1.5]; pipe runs alongX3.8 east of cabinet before meeting outlet(4,.65,0).",
+      "Service deck and lift beam": "Bank X[-2.4,2.4],Z[-1.1,1.1]. South deckY1.2,Z[1.3,2.4], nominal1.1m wide with≥.9m clear. Straight stair X[-3.65,-2.65],Z[-1.2,1.8], eight.15m risers/seven.27m goings plus landings. Upper landing connects directly east into deck through open rail bay. No other equipment in stair zone."
+    }
+  },
+  {
+    "id": "electrolyser_g3",
+    "name": "Electrolyser G3 · Automated process-cell line",
+    "family": "thermal_chemical",
+    "ladder": "electrolyser",
+    "grade": 3,
+    "tech_level": 5,
+    "industry": "chemistry",
+    "kind": "module",
+    "role": "General electrochemical-processing host. Recipe-specific electrodes, liners, separators and operating medium are abstracted inside removable process cells. Alternatives are not simultaneous outputs. No universal electrolyte, temperature, efficiency or power rating is claimed. Geometry is an articulated normal rest pose; recipes, automation and process simulation remain separate.",
+    "real_world": "Exterior informed by early tankhouse cells, industrial divided/diaphragm cells, and modern enclosed electrolysis or smelting equipment as appropriate to the grade. A game abstraction, not a claim that one unchanged cell can operate every chemistry.",
+    "efficiency_story": "Progression is visible handling, containment, service access and automation; chemistry-specific performance belongs to the recipe and is not inferred from the shell.",
+    "footprint": [
+      6,
+      3
+    ],
+    "height_max": 9.5,
+    "ports": [
+      {
+        "id": "brine_in",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 1.05,
+        "carries": [
+          "new:brine",
+          "water",
+          "acid"
+        ]
+      },
+      {
+        "id": "liquor_out",
+        "offset": [
+          5,
+          0
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65,
+        "carries": [
+          "alkali",
+          "water"
+        ]
+      },
+      {
+        "id": "feed_in",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "bulk",
+        "height": 1.3,
+        "carries": [
+          "new:alumina",
+          "industrial_salt",
+          "lithium_salt",
+          "mineral_salts"
+        ]
+      },
+      {
+        "id": "offgas_out",
+        "offset": [
+          4,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "exhaust",
+        "height": 3.2,
+        "carries": [
+          "carbon_dioxide",
+          "new:hydrogen_fluoride",
+          "chlorine"
+        ]
+      },
+      {
+        "id": "inert_gas_in",
+        "offset": [
+          4,
+          2
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "air",
+        "height": 1.05,
+        "carries": [
+          "new:argon"
+        ]
+      },
+      {
+        "id": "molten_out",
+        "offset": [
+          5,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "molten_steel",
+        "height": 0.8,
+        "carries": [
+          "aluminium",
+          "magnesium",
+          "lithium",
+          "sodium_metal"
+        ]
+      }
+    ],
+    "hero": "Long enclosed process-cell housing7.0×2.3×3.2m, bottomY0.7, with two removable cassette bays and deep structural ribs. Entire assembly within12×6m footprint, 4m wider thanG2.",
+    "tall_element": "9.5m closed service mast supporting separate process-gas lines and a fume collection riser terminating at offgas_out; no plume or open chimney.",
+    "components": [
+      {
+        "name": "Foundation and sliding supports",
+        "function": "Carry larger cell line",
+        "form": "11.8×5.8m foundation, braced steel frame and deliberate equipment feet; central cell shell on sliding structural seats. Dry service routes separated from contained process zones.",
+        "materials": [
+          "concrete",
+          "DurableAlloy_Base",
+          "iron"
+        ],
+        "place": "12×6m plot"
+      },
+      {
+        "name": "Enclosed replaceable process cells",
+        "function": "Represent different electrochemical recipes",
+        "form": "7.0×2.3×3.2m housing with two removable cassette bays, heavy end frames and closed modular ceramic/metal panels. Fluid-compatible liners, electrodes, separators and hot-zone insulation belong to the selected hidden insert. No transparent universal bath, open glowing contents or chemistry claim from colour.",
+        "materials": [
+          "DurableAlloy_Hot",
+          "refractory",
+          "CasingGrey",
+          "blue"
+        ],
+        "place": "centre, bottomY0.7"
+      },
+      {
+        "name": "Isolated liquid and gas services",
+        "function": "Serve aqueous inserts",
+        "form": "Closed liquid feed/return skid and two completely separate gas separators, each with its own return and north gas_area connection. Organised orthogonal manifolds with curved elbows and real supports. Inactive services have visible isolation hardware.",
+        "materials": [
+          "stainless",
+          "Lagging",
+          "cable_black"
+        ],
+        "place": "Compact liquid receiver near(-4.15,-2.1) in NW bay; west liquid inlet(-6,1.05,0) turns north alongX-5.9 outside stair. North separators Z[-2.75,-1.4]. East liquid drain bypasses NE cabinet on its north sideZ-2.87,Y0.65, thenX5.8 to outlet(6,0.65,-2); pipe radius≤0.05m/elbows≤0.10m within edge corridor."
+      },
+      {
+        "name": "Contained dry-feed handling",
+        "function": "Serve dry-process inserts",
+        "form": "West bulk receiver below1.3m connection feeds a sealed vertical screw lift to a horizontal enclosed dosing trough; real source-to-destination chain, no low hopper magically feeding high cells. Small orange actuator covers.",
+        "materials": [
+          "stainless",
+          "CasingGrey",
+          "robot_orange"
+        ],
+        "place": "NW feed/lift bay X[-5.7,-3.7],Z[-2.7,-0.9], bulk inlet west tile[0,0] atZ-2; compact receiving hopper near(-5.25,-2.05), separated from liquid receiver."
+      },
+      {
+        "name": "Covered tapping receiver",
+        "function": "Serve hot-process inserts",
+        "form": "East insulated process outlet into covered refractory receiving channel descending to molten_out at0.8m. Separate from liquid_out plumbing. Closed neutral rest state without molten metal glow.",
+        "materials": [
+          "refractory",
+          "DurableAlloy_Hot",
+          "stainless"
+        ],
+        "place": "East tapping corridor Z[-0.65,0.65], from shell toX6. Keep control aisle and liquid pipe separate."
+      },
+      {
+        "name": "Inert and fume services",
+        "function": "Contain process atmosphere",
+        "form": "South argon receiver/regulator with small orange isolator and supported pipe to sealed process interfaces. Separate fume collection manifold to north exhaust connection, with closed riser head. No process-gas mixing.",
+        "materials": [
+          "stainless",
+          "Lagging",
+          "robot_orange",
+          "port_band"
+        ],
+        "place": "Argon receiver near(4.5,2.3) with reachable valve stance; inlet(3,1.05,3) runs through south stripZ2.8 outside deck edgeZ2.55. Fume riser to north(3,3.2,-3), physically separate from gas product lines and liquid bypass."
+      },
+      {
+        "name": "Electrical and coolant skid",
+        "function": "Power and cool assembly",
+        "form": "Compact pale modern local power cabinet and guarded bus trunk; physically separate closed coolant supply/return to cell interfaces with compact radiator and pump. Small teal indicators, no large screen. Cabinet is beside the access route, never through the deck.",
+        "materials": [
+          "CasingGrey",
+          "stainless",
+          "cable_black",
+          "led_teal",
+          "safety_yellow"
+        ],
+        "place": "Compact NE equipment package including feet X[3.85,5.6],Z[-2.75,-1.65], facing south onto a1.0m clear ground-control aisleZ[-1.65,-0.65]; no other equipment in that aisle. North exhaust connection atX3 remains west of cabinet."
+      },
+      {
+        "name": "Access deck and cassette lift",
+        "function": "Service enlarged line",
+        "form": "Charcoal service deck atY1.8 along south cell flank, ≥1.0m clear width, end-bay switchback stair with intermediate landing, independent steel supports, half-height yellow rails and black stairs. Lift beam spans cell cassette bays; parked carriage and load path are grounded and inboard. Keep0.9 m clear working routes and reachable controls. Black ladder faces align with the climb toward a supported forward landing; no sideways dismount. Half-height walkway guardrails where present, as requested on the preceding family: top0.525 m, middle0.265 m; ladder handholds remain1.05 m above the landing. All pipes enter receiving faces normally through flanges, with supported elbows and separate fluids.",
+        "materials": [
+          "iron",
+          "stainless",
+          "safety_yellow"
+        ],
+        "place": "Housing X[-3.5,3.5],Z[-1.15,1.15]. DeckY1.8,Z[1.4,2.55],≥1.0m clear. Reserve SW switchback stair X[-5.8,-3.6],Z[-0.6,2.7]: two 0.9m rises using six 0.15m risers per flight,1.35m runs,≥0.9m landings and≥0.9m clear flight width. Upper landing bridges directly east into deck; rails leave that join open. Stair and headroom volume contains no feed equipment, cabinet or pipe."
+      },
+      {
+        "name": "Local control and instrumentation",
+        "function": "Indicate service state",
+        "form": "Reachable compact local control housing, restrained teal status strip, one three-lamp stack and contained cable tray. Small orange drive/isolator cues. No decorative glowing seams.",
+        "materials": [
+          "CasingGrey",
+          "led_teal",
+          "robot_orange",
+          "beacon_green",
+          "beacon_amber",
+          "beacon_red"
+        ],
+        "place": "south-west at operator hand height"
+      }
+    ],
+    "circuits": [
+      "brine_in -> isolated feed head/skid -> recipe-compatible removable cell inserts. Water, brine and acid are alternative recipe media, not mixed together.",
+      "Cells -> dedicated cathode collection space -> cathode separator/header -> gas_area hydrogen_out. Cells -> physically separate anode collection space -> anode separator/header -> gas_area anode_gas_out. H2 and anode gas never share a collector, separator, return or relief.",
+      "Cells -> closed liquid drain/catch receiver -> liquor_out. This pipe carries liquid only. Metal electrode products are lifted out at the service side; there is no solid copper in a liquid pipe.",
+      "Current from inboard local switchgear through supported insulated bus conductors to electrodes and back; no electricity edge port.",
+      "Normal rest state: all discharge/services contained, unused recipe services isolated and capped. Reactive-gas duties require fitted divided cells and collection covers; an open dry maintenance insert is not the running process.",
+      "feed_in -> enclosed receiving hopper -> supported sealed mechanical lift/conveyor -> process-cell feed manifold; active for compatible dry-feed inserts, isolated otherwise.",
+      "Process-cell fume hood -> separate sealed collection duct -> offgas_out to external treatment, never connected to hydrogen collection or vented from an open crown.",
+      "Process-cell tapping interface -> covered refractory channel/receiver -> molten_out; active only for suitable hot-process insert, closed/capped for aqueous recipes. No permanently glowing bath.",
+      "inert_gas_in -> dedicated regulator/receiver -> sealed recipe-compatible process/tapping spaces, with controlled bleed to compatible treatment. Argon only; no air or universal nitrogen claim.",
+      "new:hydrogen_fluoride represents compatible fluoride-bearing process offgas requiring treatment, not elemental fluorine production. Species are alternatives by insert/recipe; no new commodity is implemented by concept preparation."
+    ],
+    "paint": {
+      "painted": "Chemistry-green upper cassette housings and mast band, pale modern service cabinets.",
+      "plain": "Silver alloy/ceramic process housings, black supports/stairs, grey lagging, charcoal decking; yellow rails, small teal and orange functional accents."
+    },
+    "accents": [
+      "Teal local status assembly",
+      "Orange controlled feed and isolator assembly",
+      "Yellow access/bus guard assembly",
+      "Three-lamp local status stack"
+    ],
+    "moving_groups": [
+      {
+        "name": "CassetteLift",
+        "pivot": "Supported overhead service beam and parked trolley",
+        "motion": "Articulated rest pose only; no full lift cycle promised."
+      },
+      {
+        "name": "FeedDrive",
+        "pivot": "Enclosed screw-lift drive axis",
+        "motion": "Articulated rest pose only."
+      },
+      {
+        "name": "TappingCover",
+        "pivot": "East receiver-cover hinge",
+        "motion": "Closed normal rest pose."
+      }
+    ],
+    "state_cues": {
+      "idle": "Closed neutral rest state; no continuous plume, bubbles or permanent molten glow.",
+      "running": "Recipe-dependent cues to be designed separately; not implemented by this asset pass.",
+      "blocked": "Articulated normal rest pose; gameplay/state animation deferred."
+    },
+    "differs_from_previous": [
+      "Owner-directedwidth8→12m; enclosed hero length4.8→7.0m andheight2.4→3.2m.",
+      "Material era TL3→TL5 with alloy/ceramic casings, modern contained services, teal indication and automated handling cues."
+    ],
+    "capital_components": [
+      "vessel",
+      "frame",
+      "carbon",
+      "transformer",
+      "piping",
+      "electrical_components",
+      "hydraulic_equipment"
+    ],
+    "contract_delta": {
+      "from": "G1/G2 4×3 tiles, liquid feed/draw and separated north gas area",
+      "changes": [
+        "Owner enlargesG3 to6×3tiles(12×6m), 4m wider alongX. Eastboundconnections move toX+6, west toX−6.",
+        "Retain separate aqueous liquid/gas capabilities, add west bulk feed, north treated-exhaust connection, south argon-only service and east covered molten channel as distinct recipe-dependent interfaces.",
+        "Existing IDs brine_in/liquor_out are retained as generic liquid connections; copper electrode harvest is a manual service operation.",
+        "No drop-in upgrade claim: footprint, anchors and additional interfaces require replanning neighbours.",
+        "Move added bulk feed to west tile[0,0] so its hopper/lift uses NW bay and clears the SW staircase."
+      ],
+      "reason": "Owner requests widerTL5grade and abstraction covering aqueous and hot electrochemical processes without merging incompatible physical paths."
+    },
+    "open_questions": [
+      "Recipe availability by grade, chemistry-specific inserts, consumables, treatment requirements and simulation remain separate from appearance approval.",
+      "Generic IDs brine_in/liquor_out and molten_steel transport class are retained for compatibility; labels and underlying commodity rules need later gameplay work."
+    ],
+    "engineering_references": [
+      {
+        "title": "INEOS chlor-alkali process history",
+        "url": "https://www.ineos.com/businesses/ineos-electrochemical-solutions/electrolysers/chlor-alkali-process/"
+      },
+      {
+        "title": "DOE water electrolysis",
+        "url": "https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis"
+      },
+      {
+        "title": "Science Museum early copper refining",
+        "url": "https://collection.sciencemuseumgroup.org.uk/objects/co20808/set-of-seven-specimens-illustrating-the-process-of-copper-refining"
+      },
+      {
+        "title": "International Aluminium Institute reduction process",
+        "url": "https://alustory.international-aluminium.org/primary-production/reduction/"
+      }
+    ],
+    "owner_direction": {
+      "date": "2026-11-14",
+      "tech_level": 5,
+      "shared_process_abstraction": true,
+      "width_m": 12,
+      "depth_m": 6,
+      "g3_width_delta_m": 4
+    },
+    "port_areas": [
+      {
+        "id": "gas_area",
+        "kind": "out",
+        "area": "pipe",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "connections": [
+          {
+            "id": "hydrogen_out",
+            "transport_class": "gas",
+            "carries": [
+              "hydrogen"
+            ]
+          },
+          {
+            "id": "anode_gas_out",
+            "transport_class": "gas",
+            "carries": [
+              "chlorine",
+              "oxygen"
+            ]
+          }
+        ]
+      }
+    ],
+    "build_review_repairs": [
+      {
+        "date": "2026-11-14",
+        "finding": "Owner TL2/TL3/TL5, widerG3 and shared electrochemical abstraction",
+        "resolution": "Replace incompatible universal-chemistry claims with recipe-specific removable inserts; retain physically separate service routes and manual electrode harvest. Concepts before modelling."
+      },
+      {
+        "date": "2026-11-14",
+        "finding": "Independent R01/R02 concept layout and offgas semantics",
+        "resolution": "Reserve disjoint stair/feed/electrical/tapping zones with explicit pipe bypasses. G3 offgas uses new:hydrogen_fluoride rather than elemental-fluorine claim."
+      }
+    ],
+    "approved_concept": "pending; no paid requests approved yet",
+    "concept_layout_zones": {
+      "Isolated liquid and gas services": "Compact liquid receiver near(-4.15,-2.1) in NW bay; west liquid inlet(-6,1.05,0) turns north alongX-5.9 outside stair. North separators Z[-2.75,-1.4]. East liquid drain bypasses NE cabinet on its north sideZ-2.87,Y.65, thenX5.8 to outlet(6,.65,-2); pipe radius≤.05m/elbows≤.10m within edge corridor.",
+      "Contained dry-feed handling": "NW feed/lift bay X[-5.7,-3.7],Z[-2.7,-.9], bulk inlet west tile[0,0] atZ-2; compact receiving hopper near(-5.25,-2.05), separated from liquid receiver.",
+      "Electrical and coolant skid": "Compact NE equipment package including feet X[3.85,5.6],Z[-2.75,-1.65], facing south onto a1.0m clear ground-control aisleZ[-1.65,-.65]; no other equipment in that aisle. North exhaust connection atX3 remains west of cabinet.",
+      "Covered tapping receiver": "East tapping corridor Z[-.65,.65], from shell toX6. Keep control aisle and liquid pipe separate.",
+      "Inert and fume services": "Argon receiver near(4.5,2.3) with reachable valve stance; inlet(3,1.05,3) runs through south stripZ2.8 outside deck edgeZ2.55. Fume riser to north(3,3.2,-3), physically separate from gas product lines and liquid bypass.",
+      "Access deck and cassette lift": "Housing X[-3.5,3.5],Z[-1.15,1.15]. DeckY1.8,Z[1.4,2.55],≥1.0m clear. Reserve SW switchback stair X[-5.8,-3.6],Z[-.6,2.7]: two.9m rises using six.15m risers per flight,1.35m runs,≥.9m landings and≥.9m clear flight width. Upper landing bridges directly east into deck; rails leave that join open. Stair and headroom volume contains no feed equipment, cabinet or pipe."
+    }
+  }
+]

@@ -1,0 +1,203 @@
+{
+  "family": "electrolyser",
+  "builder": "electrolyser_g3_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/electrolyser",
+  "source_dir": "art_source/electrolyser",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "electrolyser_g3",
+      "name": "Electrolyser G3 \u00b7 Automated process-cell line",
+      "ladder": "electrolyser",
+      "grade": 3,
+      "tech_level": 5,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        6,
+        3
+      ],
+      "height_max": 9.5,
+      "ports": [
+        {
+          "id": "brine_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 1.05,
+          "carries": [
+            "new:brine",
+            "water",
+            "acid"
+          ]
+        },
+        {
+          "id": "liquor_out",
+          "offset": [
+            5,
+            0
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "alkali",
+            "water"
+          ]
+        },
+        {
+          "id": "feed_in",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "bulk",
+          "height": 1.3,
+          "carries": [
+            "new:alumina",
+            "industrial_salt",
+            "lithium_salt",
+            "mineral_salts"
+          ]
+        },
+        {
+          "id": "offgas_out",
+          "offset": [
+            4,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "exhaust",
+          "height": 3.2,
+          "carries": [
+            "carbon_dioxide",
+            "new:hydrogen_fluoride",
+            "chlorine"
+          ]
+        },
+        {
+          "id": "inert_gas_in",
+          "offset": [
+            4,
+            2
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05,
+          "carries": [
+            "new:argon"
+          ]
+        },
+        {
+          "id": "molten_out",
+          "offset": [
+            5,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "molten_steel",
+          "height": 0.8,
+          "carries": [
+            "aluminium",
+            "magnesium",
+            "lithium",
+            "sodium_metal"
+          ]
+        }
+      ],
+      "port_areas": [
+        {
+          "id": "gas_area",
+          "kind": "out",
+          "area": "pipe",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "connections": [
+            {
+              "id": "hydrogen_out",
+              "transport_class": "gas",
+              "carries": [
+                "hydrogen"
+              ]
+            },
+            {
+              "id": "anode_gas_out",
+              "transport_class": "gas",
+              "carries": [
+                "chlorine",
+                "oxygen"
+              ]
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "near": 140000,
+        "medium": 70000,
+        "far": 34000,
+        "surfaces": 20
+      },
+      "moving_groups": [
+        "CassetteLift",
+        "FeedDrive",
+        "TappingCover"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_Bank",
+          "Hero_Cylinder"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Cable",
+        "Accent_Access",
+        "Accent_Teal",
+        "Accent_Actuator",
+        "Accent_Status"
+      ],
+      "components": [
+        "vessel",
+        "frame",
+        "carbon",
+        "transformer",
+        "piping",
+        "electrical_components",
+        "hydraulic_equipment"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "concept_review": "docs/asset-workflow/reviews/electrolysers-2026-11-14/g3-detail/review.md",
+      "lineup": [
+        {
+          "kind": "electrolyser_g2",
+          "offset": [
+            -8,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

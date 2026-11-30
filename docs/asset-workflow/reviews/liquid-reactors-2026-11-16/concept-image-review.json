@@ -1,0 +1,23 @@
+{
+  "asset": "liquid_reactor_g1",
+  "status": "owner-concept-review",
+  "reviewer": "author self-review; not independent",
+  "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-builtin-v1.png",
+  "requirements_seen": [
+    "Single tall reactor with green dished crown and compact davit",
+    "Helical access stair gives a distinct outline from rectangular side access towers",
+    "Low twin horizontal exchangers, recycle machinery, two separator drums and a single fan",
+    "Dark walk surfaces, yellow handrail accents and detailed grounded pipework",
+    "Complete asset in frame with no people or labels"
+  ],
+  "model_handoff_checks": [
+    "Rebuild each stair flight with actual treads and risers; verify rear continuity, headroom, clear landings and valve operating space. Generated hidden geometry is unverified.",
+    "Resolve every pipe circuit in 3D; verify nozzle normals, flange mating, supports and independent feed/product/relief connections.",
+    "Verify 6x6m bounds, 13.4m height, exact seven exterior anchors and all rotations. Rear feed stubs cannot be verified in this view.",
+    "Keep relief collection closed and separate from the heater exhaust; the image is not evidence of a complete relief circuit.",
+    "Check chemistry category finish coverage and terrain contrast in Godot before integration."
+  ],
+  "modelling_authorized": false,
+  "installation_authorized": false,
+  "extra_image_requests": 0
+}

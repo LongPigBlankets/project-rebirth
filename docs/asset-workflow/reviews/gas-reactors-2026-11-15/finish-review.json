@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-15",
+  "scope": "Owner-requested material revision to meet terrain contrast; no geometry or lighting changes.",
+  "status": "G1/G3 shape revisions supersede finishes-only review; G2 retained",
+  "installed": false,
+  "installation_authorized": false,
+  "previous_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-15/blender-review.json",
+  "assets": [
+    {
+      "id": "gas_reactor_g1",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-contrast-v2",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-contrast-v2/gas_reactor_g1.blend",
+      "source_sha256": "024dd2c444d359bb7776aa16828e8457a3114422620e8bce5d715b31e2ecee4b",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-contrast-v2/gas_reactor_g1.glb",
+      "glb_sha256": "60e2247c43eae7d365adf7cf6bb1af01c8bea559fb7103cc78f11e066c35fb02",
+      "builder_snapshot": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-contrast-v2/builder-snapshot.py",
+      "builder_sha256": "5d94505b729f07ae575957bf8904a4bf7892a9ec0fc671e284d65b6cdd8e4243",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g1-contrast-v2/gas_reactor_g1-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g1-contrast-v2/gas_reactor_g1-reverse.png",
+        "junction-detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g1-contrast-v2/gas_reactor_g1-junction-detail.png"
+      },
+      "render_sha256": {
+        "front": "41e9343e768e0798d891f8beb213876ab12ab82c77268f66818e5743f74893c2",
+        "reverse": "dead6a92b34e80ef64d9e164a1b8ef52f6265520faa332da4364b10ffb3eccbf",
+        "junction-detail": "528d884be1498aa9f157020544d1bf395643199f6834bf40aa876d0d65cbe1d8"
+      },
+      "triangles": {
+        "near": 55056,
+        "medium": 27400,
+        "far": 15448
+      },
+      "strict_build": "passed",
+      "owner_appearance_approval": "pending revised finishes",
+      "installed": false,
+      "geometry_identical_to": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-final-v1/gas_reactor_g1.blend"
+    },
+    {
+      "id": "gas_reactor_g2",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g2-contrast-v2",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g2-contrast-v2/gas_reactor_g2.blend",
+      "source_sha256": "e268c0c439d60c056ee357bb64b97c075109c64c13d9a67a03d8f39819cdf1ca",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g2-contrast-v2/gas_reactor_g2.glb",
+      "glb_sha256": "ba52ee59a0db980792fff1b752e410504bec07386889235cd32ffea20516461f",
+      "builder_snapshot": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g2-contrast-v2/builder-snapshot.py",
+      "builder_sha256": "5d94505b729f07ae575957bf8904a4bf7892a9ec0fc671e284d65b6cdd8e4243",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g2-contrast-v2/gas_reactor_g2-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g2-contrast-v2/gas_reactor_g2-reverse.png",
+        "junction-detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g2-contrast-v2/gas_reactor_g2-junction-detail.png"
+      },
+      "render_sha256": {
+        "front": "4b25fbfb55b050d4f47b67175828dba76720b59498b5759a4ecd9a4649224b0f",
+        "reverse": "6491484a7462c79b83246efb722700a9d3ff776bcae20c3e2dc952c706e8b255",
+        "junction-detail": "adb4cbdccd40a24b056b37626a2c425c069dd8a2f8b4642ac0808f199f35a164"
+      },
+      "triangles": {
+        "near": 80732,
+        "medium": 42304,
+        "far": 23712
+      },
+      "strict_build": "passed",
+      "owner_appearance_approval": "approved unchanged 2026-11-16",
+      "installed": false,
+      "geometry_identical_to": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g2-final-v2/gas_reactor_g2.blend"
+    },
+    {
+      "id": "gas_reactor_g3",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-contrast-v2",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-contrast-v2/gas_reactor_g3.blend",
+      "source_sha256": "55d7ce24efbcb9b4835256ec3f905ff16274e401509cc1f8114b9367bb6eed89",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-contrast-v2/gas_reactor_g3.glb",
+      "glb_sha256": "77992996dd727965a306c74f1d36c72562cea612b3edd06c1198216d31e8d82d",
+      "builder_snapshot": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-contrast-v2/builder-snapshot.py",
+      "builder_sha256": "5d94505b729f07ae575957bf8904a4bf7892a9ec0fc671e284d65b6cdd8e4243",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g3-contrast-v2/gas_reactor_g3-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g3-contrast-v2/gas_reactor_g3-reverse.png",
+        "junction-detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g3-contrast-v2/gas_reactor_g3-junction-detail.png"
+      },
+      "render_sha256": {
+        "front": "416c26ce466c5b4c4e437ed14d39ad5b8f67b4c04ad75467dd20670b5fcb4a04",
+        "reverse": "9ec16df8b682cdfb23e7a0a7d0e05ad25328d16a58f6a76ca4354f0b3b049840",
+        "junction-detail": "bdd3a0a60db240dcf3c620e22a1f871e403ec15dbfd4b1a5157d4249c6ea4e3e"
+      },
+      "triangles": {
+        "near": 93294,
+        "medium": 54922,
+        "far": 32666
+      },
+      "strict_build": "passed",
+      "owner_appearance_approval": "pending revised finishes",
+      "installed": false,
+      "geometry_identical_to": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-final-v3/gas_reactor_g3.blend"
+    }
+  ],
+  "geometry_comparison": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/finish-geometry-comparison-v2.json",
+  "runtime_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/runtime-contrast-v2/preview-report.json",
+  "runtime_tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/runtime-contrast-v2/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 582 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/runtime-contrast-v2/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 18 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/runtime-contrast-v2/legibility_test.log",
+      "passed": true
+    },
+    "ladder_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LADDER_TEST: 28 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/runtime-contrast-v2/ladder_test.log",
+      "passed": true
+    }
+  },
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-15/finish-review.md",
+  "checks": {
+    "unchanged_meshes": 8085,
+    "strict_builds_passed": 3,
+    "terrain_contrast_target": 0.1,
+    "strategy_terrain_contrast_approx": {
+      "gas_reactor_g1": 0.13,
+      "gas_reactor_g2": 0.14,
+      "gas_reactor_g3": 0.11
+    },
+    "runtime_checks_passed": 664
+  },
+  "changes": [
+    "Family-local satin silver, light aggregate concrete and cream insulation retain source grain and PBR roughness/normal maps.",
+    "G1 weathered plate colour lifted; green process markings, black ladders/structural access and yellow rails retained.",
+    "Explicit sRGB decode and encode prevents colour-map clipping of the v1 trial."
+  ],
+  "superseded_trial": "contrast-v1 passed runtime but was withheld because the colour conversion clipped satin detail.",
+  "image_api_requests": 0,
+  "independent_review_status": "ready for owner appearance review; all nine renders inspected; no new significant defects",
+  "superseded_by": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-16-shapes/blender-review.json"
+}

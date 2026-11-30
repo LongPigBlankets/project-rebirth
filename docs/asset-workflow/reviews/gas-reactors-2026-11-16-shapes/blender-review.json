@@ -1,0 +1,173 @@
+{
+  "date": "2026-11-16",
+  "scope": "Owner-approved silhouette revision for G1 and G3; G2 exact approved source/export preserved.",
+  "status": "reviewed-installed",
+  "installed": true,
+  "installation_authorized": true,
+  "assets": [
+    {
+      "id": "gas_reactor_g1",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-shape-v6",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-shape-v6/gas_reactor_g1.blend",
+      "source_sha256": "074b8eb71018ac763dbd9dfabf712faeddc3171d8eedfee6116d30ce51dad5c0",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-shape-v6/gas_reactor_g1.glb",
+      "glb_sha256": "47104729108189e44d033819764be707ad4f739f9926cd2599410dc24ca6b3ce",
+      "builder_snapshot": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-shape-v6/builder-snapshot.py",
+      "builder_sha256": "bfd1ebd6a107b6662dec6223fe0995501cf1af1f57f5c1435a294f7e8de03e64",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g1-shape-v6/gas_reactor_g1-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g1-shape-v6/gas_reactor_g1-reverse.png",
+        "junction-detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g1-shape-v6/gas_reactor_g1-junction-detail.png"
+      },
+      "render_sha256": {
+        "front": "e994e329dc32a0df0aa350a7f466dbb61f46c68f1183acd6f6dc8ab94feb7e36",
+        "reverse": "44482ef10683d313bc3371a4ef91fef4765d19b031655acde11a35ed880ade6d",
+        "junction-detail": "9aabb88613a4ac7d07c06c2c153a25254e506dfe6422aa8bd05c192a37a23dcd"
+      },
+      "triangles": {
+        "near": 54392,
+        "medium": 26776,
+        "far": 14744
+      },
+      "strict_build": "passed",
+      "owner_appearance_approval": "Owner 2026-11-16: ok, approved. whats next. Final G1/G3 revised shapes approved; G2 retained unchanged; prior instruction to install all three remains authorized.",
+      "installed": true,
+      "junction_audit": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-shape-v6/junction-audit.json",
+      "access_audit": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-shape-v6/access-audit.json",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/gas_reactor/gas_reactor_g1.glb",
+      "installed_glb_sha256": "49cf9576df7d5a2de9aaec281f618e7a62522bfcd29249ac89fb5289b23347a5",
+      "acceptance_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/gas_reactor/gas_reactor_g1_acceptance.json"
+    },
+    {
+      "id": "gas_reactor_g2",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g2-contrast-v2",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g2-contrast-v2/gas_reactor_g2.blend",
+      "source_sha256": "e268c0c439d60c056ee357bb64b97c075109c64c13d9a67a03d8f39819cdf1ca",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g2-contrast-v2/gas_reactor_g2.glb",
+      "glb_sha256": "ba52ee59a0db980792fff1b752e410504bec07386889235cd32ffea20516461f",
+      "builder_snapshot": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g2-contrast-v2/builder-snapshot.py",
+      "builder_sha256": "5d94505b729f07ae575957bf8904a4bf7892a9ec0fc671e284d65b6cdd8e4243",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g2-contrast-v2/gas_reactor_g2-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g2-contrast-v2/gas_reactor_g2-reverse.png",
+        "junction-detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g2-contrast-v2/gas_reactor_g2-junction-detail.png"
+      },
+      "render_sha256": {
+        "front": "4b25fbfb55b050d4f47b67175828dba76720b59498b5759a4ecd9a4649224b0f",
+        "reverse": "6491484a7462c79b83246efb722700a9d3ff776bcae20c3e2dc952c706e8b255",
+        "junction-detail": "adb4cbdccd40a24b056b37626a2c425c069dd8a2f8b4642ac0808f199f35a164"
+      },
+      "triangles": {
+        "near": 80732,
+        "medium": 42304,
+        "far": 23712
+      },
+      "strict_build": "passed",
+      "owner_appearance_approval": "Owner 2026-11-16: ok, approved. whats next. Final G1/G3 revised shapes approved; G2 retained unchanged; prior instruction to install all three remains authorized.",
+      "installed": true,
+      "unchanged_from_previous_approval": true,
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/gas_reactor/gas_reactor_g2.glb",
+      "installed_glb_sha256": "9f0952feea75a95f5bef101fceac14d382c2eeca0c9ac19fb650c6a2a4c462ab",
+      "acceptance_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/gas_reactor/gas_reactor_g2_acceptance.json"
+    },
+    {
+      "id": "gas_reactor_g3",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-shape-v7",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-shape-v7/gas_reactor_g3.blend",
+      "source_sha256": "5b179727301515a99f4d5f421f207572758b2dc31374ecc73de3f088b223c20a",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-shape-v7/gas_reactor_g3.glb",
+      "glb_sha256": "798f9d6b93c9091703b95bf9ca494bea487c545713c8009f8a4bf846dcb8e6ee",
+      "builder_snapshot": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-shape-v7/builder-snapshot.py",
+      "builder_sha256": "82da921b15ece3f4fd9369132df07e1db9c8be7f4f8b24a86251db2091b7f21a",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g3-shape-v7/gas_reactor_g3-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g3-shape-v7/gas_reactor_g3-reverse.png",
+        "junction-detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g3-shape-v7/gas_reactor_g3-junction-detail.png"
+      },
+      "render_sha256": {
+        "front": "411d0d937a6ac8f59932a72f6ae6025866e2e04796202b6d7b98228d903af5dd",
+        "reverse": "fefa0aca75483b378696bd70fa65d7496a554e1d73b356431c5ee490db3746a3",
+        "junction-detail": "e2478f8790f8907c78f089d8c41c4f6439dc81fe1cea6a6fc350d474efc66bf2"
+      },
+      "triangles": {
+        "near": 97894,
+        "medium": 58946,
+        "far": 36518
+      },
+      "strict_build": "passed",
+      "owner_appearance_approval": "Owner 2026-11-16: ok, approved. whats next. Final G1/G3 revised shapes approved; G2 retained unchanged; prior instruction to install all three remains authorized.",
+      "installed": true,
+      "junction_audit": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-shape-v7/junction-audit.json",
+      "access_audit": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-shape-v7/access-audit.json",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/gas_reactor/gas_reactor_g3.glb",
+      "installed_glb_sha256": "92f9a46b87152cd8a5f292b8beefd35b25c09bcf5ba3035f1a3468f42c4e77cf",
+      "acceptance_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/gas_reactor/gas_reactor_g3_acceptance.json"
+    }
+  ],
+  "runtime_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/runtime-shapes-v4/preview-report.json",
+  "runtime_tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/runtime-shapes-v4/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 582 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/runtime-shapes-v4/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 18 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/runtime-shapes-v4/legibility_test.log",
+      "passed": true
+    },
+    "ladder_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LADDER_TEST: 28 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/runtime-shapes-v4/ladder_test.log",
+      "passed": true
+    }
+  },
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-16-shapes/independent-review.md",
+  "prior_finish_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-15/finish-review.json",
+  "changes": {
+    "G1": [
+      "Stockier vessel: 1.70m shell diameter and 2.05m straight shell height, two alternating ladder flights.",
+      "Separate 2.70m heater; lower closed process loop and maintenance davit.",
+      "Repositioned normal nozzle seats; original circular-elbow and flange-straight constraints retained.",
+      "Separated brass sensor heads, rear thermowells terminating in a supported junction box."
+    ],
+    "G3": [
+      "Stepped pressure crown and 2.96m closure; fore/aft lifting gantry keeps west access clear.",
+      "4.40m four-fan cooler with satin-steel support portals and bearing joists over the compressor.",
+      "Widened upper landings, guarded upper east edge and bracing outside middle ladder exit.",
+      "Nozzle alignment, separate loops and clear approach/forward ladder dismount volumes revalidated."
+    ],
+    "G2": [
+      "No source or runtime-export changes."
+    ]
+  },
+  "limits": [
+    "Independent targeted mesh audits are bounded clearance checks, not whole-plant/process certification.",
+    "Advisory same-palette colour similarity warnings remain; strict runtime legibility and grade checks pass."
+  ],
+  "image_api_requests": 0,
+  "independent_review_status": "ready for owner appearance review; six final Blender renders and all tracked defects reviewed",
+  "checks": {
+    "runtime_checks_passed": 664,
+    "revised_sources_junction_audits": "passed",
+    "revised_sources_ladder_audits": "passed",
+    "targeted_new_support_crown_clearances": "passed; shared sole-to-grout seat intentional",
+    "g2_exact_source_and_export_unchanged": true
+  },
+  "shape_comparison": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-16-shapes/revised-vs-contactors.png",
+  "installation_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/gas-reactors-2026-11-16/installed.json",
+  "approval": "Owner 2026-11-16: ok, approved. whats next. Final G1/G3 revised shapes approved; G2 retained unchanged; prior instruction to install all three remains authorized."
+}

@@ -1,0 +1,169 @@
+{
+  "asset_id": "particulate_filter_g4",
+  "date": "2026-11-08",
+  "status": "ready_for_owner_review",
+  "installed": false,
+  "build": ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3",
+  "preview": ".asset-image/remaining-2026-11-07/filters/g4-access-preview-2026-11-08-v3",
+  "independent_review": "docs/asset-workflow/reviews/remaining-2026-11-07/filter-g4-access-2026-11-08.md",
+  "artifacts": {
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/particulate_filter_g4.blend": "e66d4a5f6940fee071cd4d92fa4bcf4c3256740589401013ec50f6d1c732a890",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/particulate_filter_g4.glb": "5b4c1a627eeae4a57155a0e9959b0f560e9915d1cf6f27116716c4cfea711a85",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/particulate_filter_g4_metrics.json": "28bf7f9c1b5ce3549693b7ae2fb82e836c7219a5f8de312d3a0268aab05b175c",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/source-manifest.json": "516f84d46bdeb3a9cdee34a5aebdb48bbcd38dc820bcc47bec56a7dec8286efe",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/source-check.json": "47a13b9581255cedb1395d4a059de77b4fa310742dc65d5a57d8529963c0e536",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/build-report.json": "62e953c44451c36e565128d6937458f93d4e64975e9247b8994d2ad3f779e3a7",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/access-review/access-audit.json": "8ffe719f2b3914f9fe5f29e4bc51d25f923658dfc740dce5712ffd5b8453dc91",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-preview-2026-11-08-v3/preview-report.json": "a78c47611d749f02122b97cd68efcf0712e289cd6eb1090225d7423ea77f3b0f"
+  },
+  "renders": {
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/renders/full-height-ne-iso.png": "43019895c2a33980233987cbadd258c78646024db17836abb21b43a9bfe6d5e7",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/renders/full-height-sw-iso.png": "162264c546d76704940fb95e1d72dca16a57113b5d8e039edaa20c7c57a610d3",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/renders/particulate_filter_g4-east.png": "ab535707d744417a420720ff44bf936df0475b32b4f642ecabf7b9231274296a",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/renders/particulate_filter_g4-south.png": "0727fc9e10f08d112201b8522b759350b20e93c6d5d19755e8f08ad322d1fab1",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/renders/particulate_filter_g4-top.png": "dcd11719782fc4e109ec07ba15af05179393756fecb34b43f08257a46022e741"
+  },
+  "human_review_renders": {
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/access-review/01-ground-entry.png": "ee892110eff452ccd32d062ddd9c87f1ecc8be29328ed602f15ceee6ef3356fc",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/access-review/02-middle-dismount.png": "260760e1d8f942b2a3487401f4737af0e28d3a106807ad58f658eda5dbc12e40",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/access-review/03-next-flight-foot.png": "675d2379d4a077315ae30871553fd541eb7163fb2d204994f6eaf30df1fc32bf",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/access-review/04-gallery-dismount.png": "d111f6b225def636a6e6f473631948792a52167a9af52fe114e02a436ce5f5dc",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/access-review/05-roof-dismount.png": "28868c33ce16fb540e87c8b9ec8585b467a9aada7b57ae5ceb93a55ea4fe6e76",
+    ".asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/access-review/06-continuous-route.png": "76a6a0b2dad95a55b9091e0795f3299a53cb9c9e58743f500b236b66db0a8e5d"
+  },
+  "checks": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 764 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 23 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 38 checks, 0 failures"
+  },
+  "standard_checks": 861,
+  "human_access_checks": 117,
+  "total_checks": 978,
+  "failures": 0,
+  "silhouette_percent": 25,
+  "silhouette_minimum_percent": 20,
+  "provenance": {
+    "source_sha256": "9357ccc77b5f8bb625186891df2e5ba5a8ae7e6ab7526bda4a13a89a50a7903e",
+    "local_files": 409,
+    "external_files": 1,
+    "current_mismatches": []
+  },
+  "preserved": {
+    "g1_g2_g3_function_source_bytes": true,
+    "g1_g2_g3_candidate_rows": true,
+    "family_defaults": true,
+    "g4_process_geometry_vs_engineering_v7": "exact g4() source unchanged except removal of obsolete access calls; pipes, HV, plates and operating assemblies preserved"
+  },
+  "route": [
+    {
+      "flight": "ground to middle doors",
+      "faces": "west",
+      "ladder_plane_x": 2.75,
+      "z": 2.5,
+      "levels": [
+        0.1,
+        4.12
+      ],
+      "step_across_m": 0.22,
+      "first_rung_above_ground_m": 0.28
+    },
+    {
+      "flight": "middle doors to gallery",
+      "faces": "north",
+      "x": 2.25,
+      "ladder_plane_z": 2.1,
+      "levels": [
+        4.12,
+        6.7
+      ],
+      "step_across_m": 0.2
+    },
+    {
+      "flight": "gallery to roof aisle",
+      "faces": "west",
+      "ladder_plane_x": 2.1,
+      "z": 1.1,
+      "levels": [
+        6.7,
+        7.82
+      ],
+      "step_across_m": 0.22
+    }
+  ],
+  "access_details": {
+    "actual_clear_flared_opening_m": 0.705,
+    "handhold_above_landing_m": 1.1,
+    "rungs_above_landings": false,
+    "brackets": "six bolted standoffs per flight on real supported posts",
+    "gates": "hinged gates shown parked open in service pose, no animation claim",
+    "ground": "G4-only slab notch and low footing pad; first rung directly reachable from terrain",
+    "removed": "disconnected north3.42m walkway and both old generic ground ladders"
+  },
+  "human_audit_scope": "Actual editable-mesh AABB broad phase plus triangle BVH intersection and containment tests of .50 m shoulder/.30 m depth/1.75 m body envelopes, sampled climbs, exits, platform walks and conservative turning envelopes; includes flared stiles, open gates and railings. Not safety certification or full human motion simulation.",
+  "human_dimensions_m": {
+    "height": 1.75,
+    "shoulder_width": 0.5,
+    "depth": 0.3
+  },
+  "review_figures_exported": false,
+  "lods": {
+    "near": {
+      "triangles": 14392,
+      "surfaces": 21
+    },
+    "medium": {
+      "triangles": 8188,
+      "surfaces": 21
+    },
+    "far": {
+      "triangles": 4944,
+      "surfaces": 21
+    }
+  },
+  "runtime": {
+    "budget": {
+      "visible_draw_call_delta": 128.0
+    },
+    "budget_status": "passed",
+    "device": "Apple M5 Pro",
+    "draw_measurement": "viewport counters after explicit visible/hidden renders",
+    "frame_p50_ms": 8.271,
+    "frame_p95_ms": 8.456,
+    "hidden_draws": 979,
+    "passed": true,
+    "renderer": "gl_compatibility",
+    "samples": 60,
+    "scene_draw_calls_max": 1084,
+    "scene_primitives_max": 9392186.0,
+    "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+    "texture_memory_bytes": 454914849.0,
+    "viewport": [
+      1600,
+      900
+    ],
+    "visible_draw_call_delta": 105,
+    "visible_draws": 1084
+  },
+  "limits": [
+    "Sampled body envelopes and actual mesh intersections/containment; not full human biomechanics or safety certification",
+    "Gates remain static open service-pose geometry; existing machine groups are articulated, not runtime animated",
+    "Human figures, arrows and captions exist only in separate review renders; both editable source and runtime GLB were checked for absence",
+    "Visual approval and installation remain outstanding"
+  ],
+  "usage": {
+    "provider_tokens": null,
+    "reason": "Per-request provider token counters unavailable; no zero-usage claim"
+  },
+  "references": [
+    "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.23",
+    "https://www.cotterman.com/products/fixed-ladders/"
+  ],
+  "independent_verdict": {
+    "status": "ready_for_owner_review",
+    "unresolved_findings": 0,
+    "reviewer": "/root/batch_design_review",
+    "report": "docs/asset-workflow/reviews/remaining-2026-11-07/filter-g4-access-2026-11-08.md",
+    "sha256": "7dea61bdfff51ed5e358a51bb1beba3322d0789a5134d14ab38cc114ba22ae81"
+  }
+}
