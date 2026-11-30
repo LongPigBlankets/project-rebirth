@@ -38,7 +38,7 @@ def stipple(rgba, lit, pitch, dot_r, strength, labels=None, config=None):
             cover = np.maximum(cover, dot)
     cover[~region] = 0.0
     base = rgba[..., :3].astype(np.float32); d = RB.RB_STIPPLE_ON_DARK
-    dark = (0.299 * base[..., 0] + 0.587 * base[..., 1] + 0.114 * base[..., 2]) < d['below_luma']
+    dark = (0.299 * base[..., 0] + 0.587 * base[..., 1] + 0.114 * base[..., 2]) < config.get('dark_below', d['below_luma'])
     colour = np.where(dark[..., None], np.array(d['rgb'], np.float32), np.array(icon_export.INK, np.float32))
     amount = (cover * np.where(dark, d['strength'], strength))[..., None]
     out = rgba.copy()
