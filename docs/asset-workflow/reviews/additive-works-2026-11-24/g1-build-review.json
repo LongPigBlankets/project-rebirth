@@ -1,0 +1,81 @@
+{
+  "asset": "additive_works_g1",
+  "status": "installed",
+  "installed": true,
+  "tech_level": 3,
+  "footprint_m": [
+    8,
+    6
+  ],
+  "footprint_tiles": [
+    4,
+    3
+  ],
+  "concept": ".asset-image/additive-works/concepts/additive_works_g1-tl3-v2.png",
+  "source": ".asset-image/additive-works/builds/g1-v5/additive_works_g1.blend",
+  "runtime_candidate": ".asset-image/additive-works/builds/g1-v5/additive_works_g1.glb",
+  "metrics": ".asset-image/additive-works/builds/g1-v5/additive_works_g1_metrics.json",
+  "renders": {
+    "overview": ".asset-image/additive-works/builds/g1-v5/overview.png",
+    "mechanism": ".asset-image/additive-works/builds/g1-v5/mechanism.png",
+    "reverse": ".asset-image/additive-works/builds/g1-v5/reverse.png",
+    "comparison": ".asset-image/additive-works/builds/g1-v5/mockup-comparison.jpg"
+  },
+  "preview": ".asset-image/additive-works/review-g1-v5/preview-report.json",
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 217 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 7 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 8 checks, 0 failures"
+  },
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 1106,
+      "medium": 691,
+      "far": 603
+    },
+    "packed_images": 27
+  },
+  "files_sha256": {
+    ".asset-image/additive-works/builds/g1-v5/additive_works_g1.blend": "b12bca0f5b206ec240221da278b39412e0732b55101ad076aaed5a714781853c",
+    ".asset-image/additive-works/builds/g1-v5/additive_works_g1.glb": "ee08b6d1e90a40470cfc8bf98a42d6d5d0b6d0879401f8e0ed67dca7f7ae3402",
+    ".asset-image/additive-works/builds/g1-v5/additive_works_g1_metrics.json": "1a9a60f0f633242c46bab1a6e2ed138bc71dcf168fc8823eb540f8646f739907",
+    ".asset-image/additive-works/concepts/additive_works_g1-tl3-v2.png": "7953b9a6737dde6f55e803bf5656659f74d948903c371a695b9c638020c7dafd",
+    ".asset-image/additive-works/builds/g1-v5/overview.png": "6ae92c728c0371535a8a4fc54eb4e31e953a268a920cf8fd6373d34d5cdedf59",
+    ".asset-image/additive-works/builds/g1-v5/mechanism.png": "0673567ecd264d3fce4ab4fa24daf2006a5b6f9412dbcedd6c3b09cc18cdfb4d",
+    ".asset-image/additive-works/builds/g1-v5/reverse.png": "1221f48749bf7a3a0813023dfac2c2d63fffc7af34a22fe341e5fd671103b14f",
+    ".asset-image/additive-works/builds/g1-v5/mockup-comparison.jpg": "7233ab1a22179681a718c0bb73e011b22ec1313c8c32f0cbf17199404bd037a3"
+  },
+  "revision": "Rough grey cast-metal frame and bolted furnace casing. Rebuilt open crown and crank, geared tipping cradle, arched element covers, regulator manifold and sizing-press fittings against the TL3 concept.",
+  "installed_source": "art_source/additive_works/additive_works_g1.blend",
+  "installed_runtime": "res://assets/buildings/additive_works/additive_works_g1.glb",
+  "acceptance": "art_source/additive_works/additive_works_g1_acceptance.json",
+  "owner_approval": "Owner approved the revised TL3 Additive Works G1 frame and requested installation on 2026-11-24.",
+  "installed_glb_sha256": "90d2945069ca4ddceaf09f45524b02d2bc907fb4a21e685911aec0543bb947c0",
+  "installation_checks": {
+    "record": ".asset-image/promotions/additive_works_g1-20261124-224320/promotion.json",
+    "installed_assets": [
+      "additive_works_g1 matches approved scene, mesh streams and 18 texture images"
+    ],
+    "preexisting_test_failures": [
+      "ERROR: burner_g3 is painted as metallurgy",
+      "ERROR: Connectable building has a detailed model housing_g3",
+      "ERROR: Connectable building has a detailed model housing_g4",
+      "ERROR: Connectable building has a detailed model housing_g5",
+      "ERROR: Connectable building has a detailed model dense_housing_g1",
+      "ERROR: Connectable building has a detailed model dense_housing_g2",
+      "ERROR: Connectable building has a detailed model dense_housing_g3"
+    ],
+    "summaries": {
+      "style_tokens_test": "STYLE_TOKENS_TEST: 827 checks, 1 failures",
+      "schema_test": "SCHEMA_TESTS: 1313 checks, 0 failures",
+      "catalog_validation_test": "CATALOG_VALIDATION_TEST: 1433 checks, 0 failures",
+      "port_heights_test": "PORT_HEIGHTS_TEST: 1472 checks, 6 failures",
+      "generated_modules_test": "GENERATED_MODULES_TEST: 2141 checks, 0 failures (160 routed modules)",
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 217 checks, 0 failures"
+    }
+  }
+}

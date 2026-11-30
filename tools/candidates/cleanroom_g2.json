@@ -1,0 +1,371 @@
+{
+  "family": "cleanroom",
+  "builder": "cleanroom_g2_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/cleanroom",
+  "source_dir": "art_source/cleanroom",
+  "acceptance": {
+    "triangle_multiplier": 1,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "candidates": [
+    {
+      "id": "cleanroom_g2",
+      "name": "Cleanroom G2 · HEPA and positive pressure",
+      "ladder": "cleanroom",
+      "grade": 2,
+      "tech_level": 5,
+      "industry": "manufacturing",
+      "kind": "building",
+      "footprint": [
+        9,
+        9
+      ],
+      "height_max": 7.8,
+      "ports": [
+        {
+          "id": "parts_in",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "parts",
+            "glass",
+            "filter_media",
+            "fabric"
+          ]
+        },
+        {
+          "id": "parts_out",
+          "offset": [
+            8,
+            3
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "vaccines",
+            "chips",
+            "iv_fluid",
+            "antibiotics"
+          ]
+        },
+        {
+          "id": "air_in",
+          "offset": [
+            8,
+            1
+          ],
+          "direction": "east",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05,
+          "carries": [
+            "air_gas"
+          ]
+        }
+      ],
+      "budget": {
+        "near": 85000,
+        "medium": 50000,
+        "far": 24000,
+        "surfaces": 42
+      },
+      "body_size_m": [
+        18,
+        18
+      ],
+      "motion": "animated",
+      "moving_groups": [
+        "SupplyFan",
+        "PressurisationFan",
+        "ReliefDampers",
+        "MakeUpDampers",
+        "HatchDoors"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_AHU"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "enclosable": false,
+      "components": [
+        "insulation",
+        "frame",
+        "sheet",
+        "filter_media",
+        "motor",
+        "piping",
+        "lighting",
+        "window_glazing",
+        "electrical_components"
+      ],
+      "tall_elements": [
+        {
+          "name": "Weather-capped relief stack",
+          "x": 3.66,
+          "z": -4.62,
+          "radius": 0.59,
+          "height": 7.8
+        }
+      ],
+      "lineup": [],
+      "animation": {
+        "driver": "power_phase",
+        "loops": [
+          {
+            "group": "SupplyFan",
+            "rotation_deg": [
+              360,
+              0,
+              0
+            ]
+          },
+          {
+            "group": "PressurisationFan",
+            "rotation_deg": [
+              0,
+              0,
+              360
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "phase": 0,
+            "groups": {
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ReliefDampers": {
+                "rot_deg": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MakeUpDampers": {
+                "rot_deg": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.23,
+            "groups": {
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ReliefDampers": {
+                "rot_deg": [
+                  12,
+                  0,
+                  0
+                ]
+              },
+              "MakeUpDampers": {
+                "rot_deg": [
+                  0,
+                  18,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.53,
+            "groups": {
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.85,
+                  0
+                ]
+              },
+              "ReliefDampers": {
+                "rot_deg": [
+                  18,
+                  0,
+                  0
+                ]
+              },
+              "MakeUpDampers": {
+                "rot_deg": [
+                  0,
+                  24,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.76,
+            "groups": {
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ReliefDampers": {
+                "rot_deg": [
+                  14,
+                  0,
+                  0
+                ]
+              },
+              "MakeUpDampers": {
+                "rot_deg": [
+                  0,
+                  12,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 1,
+            "groups": {
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ReliefDampers": {
+                "rot_deg": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "MakeUpDampers": {
+                "rot_deg": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "states": {
+          "idle": {
+            "SupplyFan": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "PressurisationFan": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ReliefDampers": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MakeUpDampers": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HatchDoors": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "disabled": {
+            "SupplyFan": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "PressurisationFan": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ReliefDampers": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "MakeUpDampers": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HatchDoors": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "blocked": {}
+        },
+        "clearances": [
+          {
+            "moving": "PressurisationFan",
+            "against": [
+              "SupplyFan",
+              "MakeUpDampers",
+              "HatchDoors",
+              "ReliefDampers"
+            ],
+            "minimum_m": 0.08
+          }
+        ]
+      }
+    }
+  ]
+}

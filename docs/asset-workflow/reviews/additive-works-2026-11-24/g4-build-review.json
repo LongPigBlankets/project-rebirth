@@ -1,0 +1,85 @@
+{
+  "asset": "additive_works_g4",
+  "status": "installed",
+  "review_date": "2026-11-25",
+  "installed": true,
+  "tech_level": 5,
+  "footprint_m": [
+    8,
+    6
+  ],
+  "footprint_tiles": [
+    4,
+    3
+  ],
+  "concept": ".asset-image/additive-works/concepts/additive_works_g4-v1.png",
+  "source": ".asset-image/additive-works/builds/g4-v4/additive_works_g4.blend",
+  "runtime_candidate": ".asset-image/additive-works/builds/g4-v4/additive_works_g4.glb",
+  "metrics": ".asset-image/additive-works/builds/g4-v4/additive_works_g4_metrics.json",
+  "renders": {
+    "overview": ".asset-image/additive-works/builds/g4-v4/overview.png",
+    "reverse": ".asset-image/additive-works/builds/g4-v4/reverse.png",
+    "mechanism": ".asset-image/additive-works/builds/g4-v4/mechanism.png",
+    "tower": ".asset-image/additive-works/builds/g4-v4/tower.png",
+    "robot-pickup": ".asset-image/additive-works/builds/g4-v4/robot-pickup.png",
+    "robot-delivery": ".asset-image/additive-works/builds/g4-v4/robot-delivery.png",
+    "transfer-cycle": ".asset-image/additive-works/builds/g4-v4/transfer-cycle.png"
+  },
+  "source_check": ".asset-image/additive-works/builds/g4-v4/source-check.json",
+  "preview": ".asset-image/additive-works/review-g4-v4/preview-report.json",
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 1300 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 25 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 38 checks, 0 failures"
+  },
+  "design": "Electron-beam chamber, three-station robot transfer, blast cabinet and cyclone recovery tower with two stair flights. The G4 module uses its originally briefed 8 \u00d7 6 m footprint.",
+  "engineering_check": ".asset-image/additive-works/builds/g4-v4/engineering-check.json",
+  "engineering_scope": "10 service runs, 255 sampled operating poses and 27 stair and landing body-clearance samples at each of three levels of detail. Intended contacts at supports, fitted joints and flexible sieve mounts are allowed.",
+  "visual_review": "Godot measured a 33% silhouette difference from G3 and a 0.13\u20130.14 difference in luminance against terrain. Mean colour remains similar across the manufacturing grades, as flagged in the preview.",
+  "files_sha256": {
+    ".asset-image/additive-works/builds/g4-v4/additive_works_g4.blend": "eae0673a551b901e9b944664a51fc813975f28f10725e9c909ea125e7463df5d",
+    ".asset-image/additive-works/builds/g4-v4/additive_works_g4.glb": "d1968061cf0618b6aa468212d32eb93f3b0ac05641807e225dcd7b690fbacd67",
+    ".asset-image/additive-works/builds/g4-v4/additive_works_g4_metrics.json": "59587a132bca93bb0b4753069b5d3a5b3e255058a6951ede71d60fe855b715f8",
+    ".asset-image/additive-works/builds/g4-v4/source-check.json": "8902ba861797e54428072c4338fc2e64be02126aea9f13d6926860f13d78e16b",
+    ".asset-image/additive-works/concepts/additive_works_g4-v1.png": "593d7139986968ed94fc9fdedec06f6c144ef5c54daed5528093b0877f1ddaba",
+    ".asset-image/additive-works/builds/g4-v4/engineering-check.json": "9ed44bc1125216bcc524e47d4ead57d5163f8d1c2f0e03b3da5c76dfa55067a4",
+    ".asset-image/additive-works/review-g4-v4/preview-report.json": "71a033a33c315147529b15cf3dfc330bddc5cf3cd833f0198a193ab59bac96e2",
+    ".asset-image/additive-works/builds/g4-v4/overview.png": "9a8e0a7dfbe7582738f037570bc686fe00a97ccb123ee1c0b80180d9495622af",
+    ".asset-image/additive-works/builds/g4-v4/reverse.png": "5a813ff70c577b81e4ac2142443ef09f29456228bffeee5def47ad17790f0131",
+    ".asset-image/additive-works/builds/g4-v4/mechanism.png": "b31f451cf8396ee86e11be33fb187140fa71a0377c9710a77588506b18cd5191",
+    ".asset-image/additive-works/builds/g4-v4/tower.png": "10a6ed60bc6ecc480da8bb5cc2ca11d96cd09a3b3ce5432fd72a75cbfafa6689",
+    ".asset-image/additive-works/builds/g4-v4/robot-pickup.png": "3d6e8ac5b48c1886d1197e54f231aed3cd8195a85c08173c89f152fdf4d90b3e",
+    ".asset-image/additive-works/builds/g4-v4/robot-delivery.png": "d141e11c297c181ef860d726a43ee00c057a4eced2d3c56a6722c70fabcd8444",
+    ".asset-image/additive-works/builds/g4-v4/transfer-cycle.png": "2ca064825f75721c29635bd7d043e195f4428de38191a37f7b72ba53a4817db0"
+  },
+  "installed_source": "art_source/additive_works/additive_works_g4.blend",
+  "installed_runtime": "res://assets/buildings/additive_works/additive_works_g4.glb",
+  "acceptance": "art_source/additive_works/additive_works_g4_acceptance.json",
+  "owner_approval": "Owner approved the revised TL5 Additive Works G4 electron-beam and powder-recovery model and requested installation on 2026-11-25.",
+  "installed_glb_sha256": "5eaff5a2c278a5c5e1818105d75288fa214c769032e572b4019dd71aa37fef68",
+  "installation_checks": {
+    "record": ".asset-image/promotions/additive_works_g4-20261125-185635/promotion.json",
+    "installed_assets": [
+      "additive_works_g4 matches approved scene, mesh streams and 24 texture images"
+    ],
+    "preexisting_test_failures": [
+      "ERROR: burner_g3 is painted as metallurgy",
+      "ERROR: Connectable building has a detailed model housing_g3",
+      "ERROR: Connectable building has a detailed model housing_g4",
+      "ERROR: Connectable building has a detailed model housing_g5",
+      "ERROR: Connectable building has a detailed model dense_housing_g1",
+      "ERROR: Connectable building has a detailed model dense_housing_g2",
+      "ERROR: Connectable building has a detailed model dense_housing_g3"
+    ],
+    "summaries": {
+      "style_tokens_test": "STYLE_TOKENS_TEST: 839 checks, 1 failures",
+      "schema_test": "SCHEMA_TESTS: 1313 checks, 0 failures",
+      "catalog_validation_test": "CATALOG_VALIDATION_TEST: 1471 checks, 0 failures",
+      "port_heights_test": "PORT_HEIGHTS_TEST: 1511 checks, 6 failures",
+      "generated_modules_test": "GENERATED_MODULES_TEST: 2189 checks, 0 failures (163 routed modules)",
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 354 checks, 0 failures"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "asset": "cleanroom_g2",
+  "status": "installed",
+  "review_date": "2026-11-25",
+  "installed": true,
+  "tech_level": 5,
+  "footprint_m": [
+    18,
+    18
+  ],
+  "footprint_tiles": [
+    9,
+    9
+  ],
+  "concept": ".asset-image/cleanroom/concepts/cleanroom_g2-v2.png",
+  "source": ".asset-image/cleanroom/builds/g2-v4/cleanroom_g2.blend",
+  "runtime_candidate": ".asset-image/cleanroom/builds/g2-v4/cleanroom_g2.glb",
+  "metrics": ".asset-image/cleanroom/builds/g2-v4/cleanroom_g2_metrics.json",
+  "renders": {
+    "overview": ".asset-image/cleanroom/builds/g2-v4/overview.png",
+    "reverse": ".asset-image/cleanroom/builds/g2-v4/reverse.png",
+    "east-duct": ".asset-image/cleanroom/builds/g2-v4/east-duct.png",
+    "handler-inlet": ".asset-image/cleanroom/builds/g2-v4/handler-inlet.png",
+    "entrance": ".asset-image/cleanroom/builds/g2-v4/entrance.png"
+  },
+  "source_check": ".asset-image/cleanroom/builds/g2-v4/source-check.json",
+  "engineering_check": ".asset-image/cleanroom/builds/g2-v4/east-duct-check.json",
+  "preview": ".asset-image/cleanroom/review-g2-v4/preview-report.json",
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 15013 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 13 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 18 checks, 0 failures"
+  },
+  "design": "Two-stage entrance, east discharge and separate roof service deck. A formed transition at the east air port joins a continuous supported 700 \u00d7 540 mm duct. The upper sleeve meets an open intake in the roof unit next to the pressurisation blower. The roof includes a separate return attenuator feeding the rear port. Skylights run front to back following the owner-approved revised mockup.",
+  "files_sha256": {
+    ".asset-image/cleanroom/builds/g2-v4/cleanroom_g2.blend": "0f4c3dc62c7adc97cf8dae4d732243a5d0434776a04d580bf198ad122cd1d5ae",
+    ".asset-image/cleanroom/builds/g2-v4/cleanroom_g2.glb": "75e50b213a82b3f37fe68d3ce44cdebfda723b9d999a6d01ab8e8b7bf164f824",
+    ".asset-image/cleanroom/builds/g2-v4/cleanroom_g2_metrics.json": "899cbf225ff773f416232cfee3c56797ce0b8699bd8b96d3d61e5133a2e2107b",
+    ".asset-image/cleanroom/builds/g2-v4/east-duct-check.json": "9959d8788f5b99c7ff536264875ad47bfe962ee7cfcea589c367e2bc2612d114",
+    ".asset-image/cleanroom/builds/g2-v4/source-check.json": "55d4b11b50263a78e4e50dcde6dfac1e8b0cb70b151aca96a59c04916fd6bd07",
+    ".asset-image/cleanroom/concepts/cleanroom_g2-v2.png": "8b9bd72ad1bb84d0e6419604aaafb29b2e9d303757daf0de5e490aacee73d96d",
+    ".asset-image/cleanroom/review-g2-v4/preview-report.json": "55c69832534beaf8d89cb11475ddb56d5f4b44ec47b4df49699413bb79812ee7",
+    ".asset-image/cleanroom/builds/g2-v4/overview.png": "8fa4a1da34935598abf4a80ab295cec27b3605f552b06950d8829e24d3e67b6c",
+    ".asset-image/cleanroom/builds/g2-v4/reverse.png": "eb9b4d82b14e4046bb3f6c37006fa4dc9db2f0f14ee0df24a4fc2e83404cfc0c",
+    ".asset-image/cleanroom/builds/g2-v4/east-duct.png": "cc95256d1ba5bcbd9f682247ad7b41a81eec4ef07e97fc47774023b1f31fd9bd",
+    ".asset-image/cleanroom/builds/g2-v4/handler-inlet.png": "64a96099e0b43a9cf6d41bc11155f1c06ba55e2952d1a3cda553b5c9f25f53a8",
+    ".asset-image/cleanroom/builds/g2-v4/entrance.png": "e3e935103431dfe3a32630cefadc01c4e314236f428a58aa01b84c5152677553"
+  },
+  "installed_source": "art_source/cleanroom/cleanroom_g2.blend",
+  "installed_runtime": "res://assets/buildings/cleanroom/cleanroom_g2.glb",
+  "acceptance": "art_source/cleanroom/cleanroom_g2_acceptance.json",
+  "owner_approval": "Owner approved the revised TL5 Cleanroom G2 positive-pressure room and requested installation on 2026-11-25.",
+  "installed_glb_sha256": "98f66c4b6dcab86f0dccca55a356c2bfc08814f26b060756c0f74e92d68c0d49",
+  "installation_checks": {
+    "record": ".asset-image/promotions/cleanroom_g2-20261125-203624/promotion.json",
+    "installed_assets": [
+      "cleanroom_g2 matches approved scene, mesh streams and 12 texture images"
+    ],
+    "preexisting_test_failures": [
+      "ERROR: burner_g3 is painted as metallurgy",
+      "ERROR: Connectable building has a detailed model housing_g3",
+      "ERROR: Connectable building has a detailed model housing_g4",
+      "ERROR: Connectable building has a detailed model housing_g5",
+      "ERROR: Connectable building has a detailed model dense_housing_g1",
+      "ERROR: Connectable building has a detailed model dense_housing_g2",
+      "ERROR: Connectable building has a detailed model dense_housing_g3"
+    ],
+    "summaries": {
+      "style_tokens_test": "STYLE_TOKENS_TEST: 851 checks, 1 failures",
+      "schema_test": "SCHEMA_TESTS: 1313 checks, 0 failures",
+      "catalog_validation_test": "CATALOG_VALIDATION_TEST: 1493 checks, 0 failures",
+      "port_heights_test": "PORT_HEIGHTS_TEST: 1531 checks, 6 failures",
+      "generated_modules_test": "GENERATED_MODULES_TEST: 2219 checks, 0 failures (165 routed modules)",
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 7003 checks, 0 failures"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "asset": "cleanroom_g4",
+  "status": "installed",
+  "review_date": "2026-11-25",
+  "installed": true,
+  "tech_level": 5,
+  "footprint_m": [
+    30,
+    30
+  ],
+  "footprint_tiles": [
+    15,
+    15
+  ],
+  "concept": ".asset-image/cleanroom/concepts/cleanroom_g4-v2.png",
+  "source": ".asset-image/cleanroom/builds/g4-v7/cleanroom_g4.blend",
+  "runtime_candidate": ".asset-image/cleanroom/builds/g4-v7/cleanroom_g4.glb",
+  "metrics": ".asset-image/cleanroom/builds/g4-v7/cleanroom_g4_metrics.json",
+  "renders": {
+    "overview": ".asset-image/cleanroom/builds/g4-v7/overview.png",
+    "reverse": ".asset-image/cleanroom/builds/g4-v7/reverse.png",
+    "roof": ".asset-image/cleanroom/builds/g4-v7/roof.png",
+    "east-plant": ".asset-image/cleanroom/builds/g4-v7/east-plant.png",
+    "isolation-and-entry": ".asset-image/cleanroom/builds/g4-v7/isolation-and-entry.png",
+    "transfer": ".asset-image/cleanroom/builds/g4-v7/transfer.png",
+    "gowning-cutaway": ".asset-image/cleanroom/builds/g4-v7/gowning-cutaway.png"
+  },
+  "source_check": ".asset-image/cleanroom/builds/g4-v7/source-check.json",
+  "engineering_check": ".asset-image/cleanroom/builds/g4-v7/isolation-and-access-check.json",
+  "preview": ".asset-image/cleanroom/review-g4-v7-full-yard/preview-report.json",
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 93309 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 25 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 38 checks, 0 failures"
+  },
+  "design": "TL5 25.2 m square glazed fab hall on a distributed grid of visible spring bearings. Four approximately 24 m north\u2013south glazed runs follow the revised concept. A detached three-cabinet recirculation package meets the air wall through six bellows, with six more between the air wall and the isolated hall. The 10.2 m relief mast has a caged ladder and independent maintenance platform. One public entrance leads through a four-chamber suite. Two material-transfer lifts bridge the 1.6 m difference between the port and tool-floor elevations.",
+  "batch_photo_site": "The temporary Godot scene uses a larger level yard for the four-grade lineup. All individual measurements use the standard strategy site.",
+  "files_sha256": {
+    ".asset-image/cleanroom/builds/g4-v7/cleanroom_g4.blend": "415784202a75e260503a4748b58e8ccb472e7bde5e0783dec8ae9e407d2ef99c",
+    ".asset-image/cleanroom/builds/g4-v7/cleanroom_g4.glb": "b34e5364b5b617fc3f3d469ee27958a9d63fd3e81416113f96df8875af4255fe",
+    ".asset-image/cleanroom/builds/g4-v7/cleanroom_g4_metrics.json": "3a53dfbc20030a6c6922c313f2aa242ca27b7a4f6d36c1b966f97db9f655459e",
+    ".asset-image/cleanroom/builds/g4-v7/isolation-and-access-check.json": "11476dbd213c08e71105df205341187440b78e2ebdefcbd188c755d339a8275e",
+    ".asset-image/cleanroom/builds/g4-v7/source-check.json": "7153ba8f35b49aea23f1c9430b1c2a71f6a445d67968b5d3e19903c536e82173",
+    ".asset-image/cleanroom/concepts/cleanroom_g4-v2.png": "efef6ddca3eea8e54f4f6303e6205b362ddf039da3b72346c6fc21038d68a00f",
+    ".asset-image/cleanroom/review-g4-v7-full-yard/preview-report.json": "4a8919c3775815e61968d00e31b19b9c0a09decd87cbd72443ea87edebfae4da",
+    ".asset-image/cleanroom/builds/g4-v7/overview.png": "7f40b753a09b67b08f0d62160c5cb794622480414ee4b5c89e2b8a8c01f624cd",
+    ".asset-image/cleanroom/builds/g4-v7/reverse.png": "34c10f9c55dc8c5fca49c4ade4bb0a1f42580b6b9ea609cd56163f54d8397cf5",
+    ".asset-image/cleanroom/builds/g4-v7/roof.png": "5028644b5b908ca4de6bf87fca9c97fe03cfc377988143442873a8f530677c61",
+    ".asset-image/cleanroom/builds/g4-v7/east-plant.png": "658e6afc2af85061df01f63b1322cf391a8f9289a5890c94577750b80728ab82",
+    ".asset-image/cleanroom/builds/g4-v7/isolation-and-entry.png": "4ba27428fef3b955539fb05aa88d6f394ca01f55b90f8b1f2edd0169b3845d3f",
+    ".asset-image/cleanroom/builds/g4-v7/transfer.png": "d7dbab68589bf5a9647650652380d541f6f0ea596fe38e69a8f4027710d40003",
+    ".asset-image/cleanroom/builds/g4-v7/gowning-cutaway.png": "e79d7ee26c46220932081aa48ccda0a31ae19d48a8958eae8a9dc5d46bbc2871"
+  },
+  "installed_source": "art_source/cleanroom/cleanroom_g4.blend",
+  "installed_runtime": "res://assets/buildings/cleanroom/cleanroom_g4.glb",
+  "acceptance": "art_source/cleanroom/cleanroom_g4_acceptance.json",
+  "owner_approval": "Owner approved the revised TL5 Cleanroom G4 vibration-isolated fab and requested installation on 2026-11-26.",
+  "installed_glb_sha256": "caefef431d481163fbca5c2c06eb8013be2e1e5ddc6effd1437755f7ac9c6959",
+  "installation_checks": {
+    "record": ".asset-image/promotions/cleanroom_g4-20261126-105607/promotion.json",
+    "installed_assets": [
+      "cleanroom_g4 matches approved scene, mesh streams and 12 texture images"
+    ],
+    "preexisting_test_failures": [
+      "ERROR: burner_g3 is painted as metallurgy",
+      "ERROR: Connectable building has a detailed model housing_g3",
+      "ERROR: Connectable building has a detailed model housing_g4",
+      "ERROR: Connectable building has a detailed model housing_g5",
+      "ERROR: Connectable building has a detailed model dense_housing_g1",
+      "ERROR: Connectable building has a detailed model dense_housing_g2",
+      "ERROR: Connectable building has a detailed model dense_housing_g3"
+    ],
+    "summaries": {
+      "style_tokens_test": "STYLE_TOKENS_TEST: 863 checks, 1 failures",
+      "schema_test": "SCHEMA_TESTS: 1313 checks, 0 failures",
+      "catalog_validation_test": "CATALOG_VALIDATION_TEST: 1515 checks, 0 failures",
+      "port_heights_test": "PORT_HEIGHTS_TEST: 1551 checks, 6 failures",
+      "generated_modules_test": "GENERATED_MODULES_TEST: 2249 checks, 0 failures (167 routed modules)",
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 46810 checks, 0 failures"
+    }
+  }
+}

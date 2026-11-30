@@ -1,0 +1,1954 @@
+{
+  "family": "cleanroom",
+  "builder": "cleanroom_g4_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/cleanroom",
+  "source_dir": "art_source/cleanroom",
+  "acceptance": {
+    "triangle_multiplier": 1,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "candidates": [
+    {
+      "id": "cleanroom_g4",
+      "name": "Cleanroom G4 · ISO class 1 and vibration isolation",
+      "ladder": "cleanroom",
+      "grade": 4,
+      "tech_level": 5,
+      "industry": "manufacturing",
+      "kind": "building",
+      "footprint": [
+        15,
+        15
+      ],
+      "height_max": 10.2,
+      "ports": [
+        {
+          "id": "parts_in",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "parts",
+            "glass",
+            "filter_media",
+            "sheet"
+          ]
+        },
+        {
+          "id": "parts_out",
+          "offset": [
+            14,
+            3
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "chips",
+            "optics"
+          ]
+        },
+        {
+          "id": "air_in",
+          "offset": [
+            14,
+            1
+          ],
+          "direction": "east",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05,
+          "carries": [
+            "air_gas"
+          ]
+        }
+      ],
+      "budget": {
+        "near": 85000,
+        "medium": 50000,
+        "far": 24000,
+        "surfaces": 54
+      },
+      "body_size_m": [
+        30,
+        30
+      ],
+      "motion": "animated",
+      "moving_groups": [
+        "PlantFanA",
+        "PlantFanB",
+        "PlantFanC",
+        "SpringBlock",
+        "ReliefDamper",
+        "AirShowerNozzles",
+        "GoodsLifts",
+        "ToteShuttle",
+        "EntryDoor",
+        "ChangeDoor",
+        "ShowerDoor",
+        "VestibuleDoor",
+        "RoomDoor"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_Inertia"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Gap",
+        "Accent_Monitor",
+        "Accent_Beacon",
+        "Accent_Gown",
+        "Accent_Transfer"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "enclosable": false,
+      "components": [
+        "insulation",
+        "frame",
+        "sheet",
+        "filter_media",
+        "motor",
+        "piping",
+        "lighting",
+        "window_glazing",
+        "compressor",
+        "electrical_components",
+        "concrete"
+      ],
+      "tall_elements": [
+        {
+          "name": "Relief mast and service cowl",
+          "x": 12.13,
+          "z": -12.08,
+          "radius": 0.74,
+          "height": 10.2
+        }
+      ],
+      "lineup": [],
+      "animation": {
+        "driver": "power_phase",
+        "loops": [
+          {
+            "group": "PlantFanA",
+            "rotation_deg": [
+              0,
+              360,
+              0
+            ]
+          },
+          {
+            "group": "PlantFanB",
+            "rotation_deg": [
+              0,
+              360,
+              0
+            ]
+          },
+          {
+            "group": "PlantFanC",
+            "rotation_deg": [
+              0,
+              360,
+              0
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "phase": 0.0,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.0,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  0.0
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.05,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -9.8e-05,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  7.666666666666666
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.52,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.1,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.000382,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  15.333333333333332
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  1.04,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.15,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.000824,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.52,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.2,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.001382,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.25,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.002,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.5142857142857145,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.52,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.3,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.002618,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.31999999999999995,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  1.0285714285714285,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  1.04,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.35,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.003176,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.6400000000000001,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  1.542857142857143,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.52,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.4,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.003618,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.96,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  2.057142857142857,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.45,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.003902,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0.024748737341529162,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  1.2800000000000002,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  2.5714285714285716,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.52
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.5,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.004,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0.035,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  1.6,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  3.085714285714286,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -1.04
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.55,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.003902,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0.024748737341529166,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  1.2800000000000002,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  3.6,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.52
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.6,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.003618,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.96,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  3.085714285714286,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.65,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.003176,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.6400000000000001,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  2.5714285714285716,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.52,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.7,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.002618,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.31999999999999995,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  2.057142857142857,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  1.04,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.75,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.002,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  1.542857142857143,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.52,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.8,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.001382,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  1.0285714285714285,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.85,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.000824,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  23
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.5142857142857145,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.52
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.9,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.000382,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  15.333333333333332
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -1.04
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.95,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -9.8e-05,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  7.666666666666666
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.52
+                ]
+              }
+            }
+          },
+          {
+            "phase": 1.0,
+            "groups": {
+              "SpringBlock": {
+                "pos": [
+                  0,
+                  -0.0,
+                  0
+                ]
+              },
+              "ReliefDamper": {
+                "rot_deg": [
+                  0,
+                  0,
+                  0.0
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ChangeDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "VestibuleDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              }
+            }
+          }
+        ],
+        "states": {
+          "idle": {
+            "PlantFanA": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "PlantFanB": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "PlantFanC": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SpringBlock": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ReliefDamper": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "AirShowerNozzles": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GoodsLifts": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ToteShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "EntryDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ChangeDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ShowerDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "VestibuleDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "RoomDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "disabled": {
+            "PlantFanA": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "PlantFanB": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "PlantFanC": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "SpringBlock": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ReliefDamper": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "AirShowerNozzles": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GoodsLifts": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ToteShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "EntryDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ChangeDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ShowerDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "VestibuleDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "RoomDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "blocked": {}
+        },
+        "clearances": [
+          {
+            "moving": "PlantFanA",
+            "against": [
+              "PlantFanB",
+              "PlantFanC",
+              "ReliefDamper"
+            ],
+            "minimum_m": 0.22
+          },
+          {
+            "moving": "GoodsLifts",
+            "against": [
+              "ToteShuttle"
+            ],
+            "minimum_m": 0.1
+          }
+        ]
+      }
+    }
+  ]
+}

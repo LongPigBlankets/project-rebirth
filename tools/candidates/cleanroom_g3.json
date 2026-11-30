@@ -1,0 +1,1468 @@
+{
+  "family": "cleanroom",
+  "builder": "cleanroom_g3_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/cleanroom",
+  "source_dir": "art_source/cleanroom",
+  "acceptance": {
+    "triangle_multiplier": 1,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "candidates": [
+    {
+      "id": "cleanroom_g3",
+      "name": "Cleanroom G3 · ULPA, airlocks and gowning",
+      "ladder": "cleanroom",
+      "grade": 3,
+      "tech_level": 5,
+      "industry": "manufacturing",
+      "kind": "building",
+      "footprint": [
+        12,
+        12
+      ],
+      "height_max": 9.0,
+      "ports": [
+        {
+          "id": "parts_in",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "parts",
+            "glass",
+            "filter_media",
+            "sheet"
+          ]
+        },
+        {
+          "id": "parts_out",
+          "offset": [
+            11,
+            3
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "chips",
+            "optics",
+            "medical_equipment",
+            "vaccines"
+          ]
+        },
+        {
+          "id": "air_in",
+          "offset": [
+            11,
+            1
+          ],
+          "direction": "east",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05,
+          "carries": [
+            "air_gas"
+          ]
+        }
+      ],
+      "budget": {
+        "near": 85000,
+        "medium": 50000,
+        "far": 24000,
+        "surfaces": 42
+      },
+      "body_size_m": [
+        24,
+        24
+      ],
+      "motion": "animated",
+      "moving_groups": [
+        "FanDeck",
+        "CondenserFan",
+        "AirShowerNozzles",
+        "EntryDoor",
+        "GownDoor",
+        "ShowerDoor",
+        "RoomDoor",
+        "HatchDoors",
+        "GoodsLifts",
+        "ToteShuttle"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_FFU"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Process_monitor",
+        "Accent_Gown",
+        "Accent_Plant"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "enclosable": false,
+      "components": [
+        "insulation",
+        "frame",
+        "sheet",
+        "filter_media",
+        "motor",
+        "piping",
+        "lighting",
+        "window_glazing",
+        "compressor",
+        "electrical_components"
+      ],
+      "tall_elements": [
+        {
+          "name": "Chiller and condenser head",
+          "x": 9.64,
+          "z": -8.1,
+          "radius": 1.3,
+          "height": 9.0
+        }
+      ],
+      "lineup": [],
+      "animation": {
+        "driver": "power_phase",
+        "loops": [
+          {
+            "group": "CondenserFan",
+            "rotation_deg": [
+              0,
+              360,
+              0
+            ]
+          }
+        ],
+        "keys": [
+          {
+            "phase": 0.0,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  0.0,
+                  0,
+                  0.0
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.0625,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.00381,
+                  0,
+                  0.01913
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.55,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.125,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.01464,
+                  0,
+                  0.03536
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.435,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  1.1,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.1875,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.03087,
+                  0,
+                  0.04619
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.87,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.55,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.25,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.05,
+                  0,
+                  0.05
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.435,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.5666666666666665,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.3125,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.06913,
+                  0,
+                  0.04619
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  1.1333333333333335,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.55
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.375,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.08536,
+                  0,
+                  0.03536
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.1225,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  1.7,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -1.1
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.4375,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.09619,
+                  0,
+                  0.01913
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.245,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  2.266666666666667,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.55
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.5,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.1,
+                  0,
+                  0.0
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.3675,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  2.8333333333333335,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.5625,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.09619,
+                  0,
+                  -0.01913
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0.03040559159102154,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.49,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  3.4,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.55
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.625,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.08536,
+                  0,
+                  -0.03536
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0.043,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.3675,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  2.8333333333333335,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -1.1
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.6875,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.06913,
+                  0,
+                  -0.04619
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0.030405591591021543,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.245,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  2.266666666666667,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.55
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.75,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.05,
+                  0,
+                  -0.05
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.1225,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  1.7,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.8125,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.03087,
+                  0,
+                  -0.04619
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  1.1333333333333335,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.55,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.875,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.01464,
+                  0,
+                  -0.03536
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.5666666666666665,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  1.1,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 0.9375,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  -0.00381,
+                  0,
+                  -0.01913
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.55,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "phase": 1.0,
+            "groups": {
+              "FanDeck": {
+                "pos": [
+                  0.0,
+                  0,
+                  -0.0
+                ]
+              },
+              "AirShowerNozzles": {
+                "pos": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "GoodsLifts": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "HatchDoors": {
+                "pos": [
+                  0,
+                  0.0,
+                  0
+                ]
+              },
+              "ToteShuttle": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "EntryDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              },
+              "GownDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "ShowerDoor": {
+                "pos": [
+                  0,
+                  0,
+                  -0.0
+                ]
+              },
+              "RoomDoor": {
+                "pos": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "states": {
+          "idle": {
+            "FanDeck": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "CondenserFan": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "AirShowerNozzles": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "EntryDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GownDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ShowerDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "RoomDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HatchDoors": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GoodsLifts": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ToteShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "disabled": {
+            "FanDeck": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "CondenserFan": {
+              "rot_deg": [
+                0,
+                0,
+                0
+              ]
+            },
+            "AirShowerNozzles": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "EntryDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GownDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ShowerDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "RoomDoor": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "HatchDoors": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "GoodsLifts": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            },
+            "ToteShuttle": {
+              "pos": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "blocked": {}
+        },
+        "clearances": [
+          {
+            "moving": "CondenserFan",
+            "against": [
+              "AirShowerNozzles",
+              "GoodsLifts",
+              "ToteShuttle",
+              "HatchDoors",
+              "EntryDoor"
+            ],
+            "minimum_m": 0.15
+          }
+        ]
+      }
+    }
+  ]
+}

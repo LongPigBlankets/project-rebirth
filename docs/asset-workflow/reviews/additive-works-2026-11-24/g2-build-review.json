@@ -1,0 +1,92 @@
+{
+  "asset": "additive_works_g2",
+  "status": "installed",
+  "review_date": "2026-11-25",
+  "installed": true,
+  "tech_level": 4,
+  "footprint_m": [
+    8,
+    6
+  ],
+  "footprint_tiles": [
+    4,
+    3
+  ],
+  "concept": ".asset-image/additive-works/concepts/additive_works_g2-v1.png",
+  "source": ".asset-image/additive-works/builds/g2-v9/additive_works_g2.blend",
+  "runtime_candidate": ".asset-image/additive-works/builds/g2-v9/additive_works_g2.glb",
+  "metrics": ".asset-image/additive-works/builds/g2-v9/additive_works_g2_metrics.json",
+  "renders": {
+    "feed_detail": ".asset-image/additive-works/builds/g2-v9/feed_detail.png",
+    "mechanism": ".asset-image/additive-works/builds/g2-v9/mechanism.png",
+    "overview": ".asset-image/additive-works/builds/g2-v9/overview.png",
+    "payout": ".asset-image/additive-works/builds/g2-v9/payout.png",
+    "reverse": ".asset-image/additive-works/builds/g2-v9/reverse.png"
+  },
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 999,
+      "medium": 772,
+      "far": 631
+    },
+    "packed_images": 33
+  },
+  "preview": ".asset-image/additive-works/review-routing-9-5/preview-report.json",
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 929 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 19 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 28 checks, 0 failures"
+  },
+  "contact_check": ".asset-image/additive-works/builds/g2-v9/contact-check.json",
+  "detail_pass": "Independent tangent payout and pinch rolls on each reel, two supported liners routed around the mast, separate torch service inlets and bracketed power and gas runs.",
+  "files_sha256": {
+    ".asset-image/additive-works/builds/g2-v9/additive_works_g2.blend": "9b2cc4bc660b045a86909be336573ee781f338aef4808ce8d89f47e89d210009",
+    ".asset-image/additive-works/builds/g2-v9/additive_works_g2.glb": "924af72c7fe1dfe7dbe59123d8a999541a3b0380b66339fa69dd8eeb432275dc",
+    ".asset-image/additive-works/builds/g2-v9/additive_works_g2_metrics.json": "a79f534428383ef3bf70cb5a6ef700bab8d6a43d2cfb018fc8f2a344be5407fa",
+    ".asset-image/additive-works/review-routing-9-5/preview-report.json": "e4bf7b53798ab36d1eb6e89f8ee334229915a2ca3d98b26663cdd595e8a3df05",
+    ".asset-image/additive-works/builds/g2-v9/engineering-check.json": "a9e5ca18be839d4e649c2fc3323fe3e3a812e6398a75ecbb05e893bb0585387c",
+    ".asset-image/additive-works/builds/g2-v9/service-mesh-audit.json": "0c148b5d8533a66aa8efe84be23cdba4eca6912206635c448f4438905d443917",
+    ".asset-image/additive-works/concepts/additive_works_g2-v1.png": "0099ab90cf628c0dc81b877d58175ffecda638a0bbc1867c4455c442fd9d33cb",
+    ".asset-image/additive-works/builds/g2-v9/feed_detail.png": "15a06d385aa41ff07e74e6fcd3740cea0efaa506f919980ced72de697dff4bbc",
+    ".asset-image/additive-works/builds/g2-v9/mechanism.png": "fd1b8ccc4b6090d835003bffc2c4756cf9fac640e3a871d94b404dd32fc6ba7e",
+    ".asset-image/additive-works/builds/g2-v9/overview.png": "78ccbaf97e415f29d530ebf795b82b38dc22f14f640ad9cfc9c7661bb00517fa",
+    ".asset-image/additive-works/builds/g2-v9/payout.png": "711dddf12768a8be3c6d2760ca995fc33bb6db780ffc1b751bfdac611a3d23cf",
+    ".asset-image/additive-works/builds/g2-v9/reverse.png": "2909fca46e9f73d027b82301bc4c10ea1e9bea1f79cc730b2c43d3b4dfda7d17",
+    ".asset-image/additive-works/builds/g2-v9/contact-check.json": "a5aeffd47949890d788f86424782ccea084c8b4692f9e247292286062f2451ab"
+  },
+  "engineering_check": ".asset-image/additive-works/builds/g2-v9/engineering-check.json",
+  "route_contacts": ".asset-image/additive-works/builds/g2-v9/service-mesh-audit.json",
+  "engineering_scope": "Static triangle intersection checks on service routes at all three LODs. Reel rotation checked at 15-degree intervals. The loaded pose of the lift was checked; full-travel cable dynamics were not simulated.",
+  "installed_source": "art_source/additive_works/additive_works_g2.blend",
+  "installed_runtime": "res://assets/buildings/additive_works/additive_works_g2.glb",
+  "acceptance": "art_source/additive_works/additive_works_g2_acceptance.json",
+  "owner_approval": "Owner approved the revised TL4 Additive Works G2 wire-feed revision and requested installation on 2026-11-25.",
+  "installed_glb_sha256": "af2e5926f51fadaabf0414fe95a6eb22320967b019d2d44e878e1167bc72f100",
+  "installation_checks": {
+    "record": ".asset-image/promotions/additive_works_g2-20261125-180843/promotion.json",
+    "installed_assets": [
+      "additive_works_g2 matches approved scene, mesh streams and 21 texture images"
+    ],
+    "preexisting_test_failures": [
+      "ERROR: burner_g3 is painted as metallurgy",
+      "ERROR: Connectable building has a detailed model housing_g3",
+      "ERROR: Connectable building has a detailed model housing_g4",
+      "ERROR: Connectable building has a detailed model housing_g5",
+      "ERROR: Connectable building has a detailed model dense_housing_g1",
+      "ERROR: Connectable building has a detailed model dense_housing_g2",
+      "ERROR: Connectable building has a detailed model dense_housing_g3"
+    ],
+    "summaries": {
+      "style_tokens_test": "STYLE_TOKENS_TEST: 831 checks, 1 failures",
+      "schema_test": "SCHEMA_TESTS: 1313 checks, 0 failures",
+      "catalog_validation_test": "CATALOG_VALIDATION_TEST: 1444 checks, 0 failures",
+      "port_heights_test": "PORT_HEIGHTS_TEST: 1485 checks, 6 failures",
+      "generated_modules_test": "GENERATED_MODULES_TEST: 2157 checks, 0 failures (161 routed modules)",
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 394 checks, 0 failures"
+    }
+  }
+}
