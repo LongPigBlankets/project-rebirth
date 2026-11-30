@@ -1,0 +1,69 @@
+{
+  "good": "lightweight_alloy",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 2310,
+      "vertices": 1228,
+      "height_m": 0.446,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 123488
+    },
+    {
+      "lod": 1,
+      "triangles": 140,
+      "vertices": 172,
+      "height_m": 0.444,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 10948
+    },
+    {
+      "lod": 2,
+      "triangles": 82,
+      "vertices": 136,
+      "height_m": 0.444,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 7576
+    }
+  ],
+  "weight": {
+    "pieces": 15,
+    "piece_kg": 5.8,
+    "pallet_kg": 9.5,
+    "total_kg": 96.3,
+    "estimated_as": "aluminium",
+    "pickup_load_kg": 288.9,
+    "pickup_payload_kg": 300
+  }
+}

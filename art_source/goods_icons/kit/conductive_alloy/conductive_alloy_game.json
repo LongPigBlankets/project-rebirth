@@ -1,0 +1,69 @@
+{
+  "good": "conductive_alloy",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 618,
+      "vertices": 388,
+      "height_m": 0.247,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 36432
+    },
+    {
+      "lod": 1,
+      "triangles": 176,
+      "vertices": 108,
+      "height_m": 0.247,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 11740
+    },
+    {
+      "lod": 2,
+      "triangles": 58,
+      "vertices": 40,
+      "height_m": 0.247,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 5704
+    }
+  ],
+  "weight": {
+    "pieces": 2,
+    "piece_kg": 44.3,
+    "pallet_kg": 9.5,
+    "total_kg": 98.1,
+    "estimated_as": "copper and aluminium",
+    "pickup_load_kg": 294.3,
+    "pickup_payload_kg": 300
+  }
+}
