@@ -1,0 +1,164 @@
+{
+  "status": "Colour revisions built and self-reviewed, 2026-11-09; awaiting owner Blender render approval",
+  "assets": [
+    {
+      "id": "pump",
+      "stage": ".asset-image/water-pumps-2026-11-08/builds/pump-v7",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump-v7/pump.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump-v7/pump.glb",
+      "height_m": 10.5,
+      "lods": {
+        "near": {
+          "triangles": 10088,
+          "surfaces": 6
+        },
+        "medium": {
+          "triangles": 6632,
+          "surfaces": 6
+        },
+        "far": {
+          "triangles": 5100,
+          "surfaces": 6
+        }
+      },
+      "sha256": {
+        "blend": "fd8ef35901cb5bf0ddbbe067173fecbfdeb0d5f5c738a5089e97cabe16e36af9",
+        "glb": "349277e7aec5f4862bd9ea9900b00c83a6d13a7e3f5e3a0ffdd40f794c227cb1",
+        "source": "c438bd1630f42096add277bb81bf008cb31616338b1b0e7808e7535a436c8510"
+      },
+      "source_provenance_current": true,
+      "strict_build_passed": true,
+      "access_checks": 559,
+      "access_audit": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump-v7/access-audit.json",
+      "renders": {
+        "iso": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/colour-v1/pump/pump-iso.png",
+          "sha256": "63dcd64d3760e67141361a4d51ce1af7ea52ab4409c02b9fd769b5f89e685205"
+        },
+        "reverse": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/colour-v1/pump/pump-reverse-iso.png",
+          "sha256": "86de426f8472cc67688b93dd01fe627d5790a65a51bd71b329999086c37006e9"
+        }
+      },
+      "render_scope": "Fresh full-height Blender front and reverse renders of the exact colour-revised GLB",
+      "approval_status": "awaiting owner Blender render approval",
+      "installed": false,
+      "motion": "articulated rest-pose geometry; no working animation claim"
+    },
+    {
+      "id": "pump_g2",
+      "stage": ".asset-image/water-pumps-2026-11-08/builds/pump_g2-v5",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g2-v5/pump_g2.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g2-v5/pump_g2.glb",
+      "height_m": 11.0,
+      "lods": {
+        "near": {
+          "triangles": 15916,
+          "surfaces": 13
+        },
+        "medium": {
+          "triangles": 9072,
+          "surfaces": 12
+        },
+        "far": {
+          "triangles": 6204,
+          "surfaces": 12
+        }
+      },
+      "sha256": {
+        "blend": "3c56ccb597b99d278347045341fc116f33628c0e0135a522fc931c7e4c478f5f",
+        "glb": "0eb280fe26d7d52ca08e514dea435525f0f3786719423577f0169d778398fbf7",
+        "source": "050cefbac66b9dc7d3c739da3fe4b8f51bae7fdad29b0eda45eabfde4e4d1c01"
+      },
+      "source_provenance_current": true,
+      "strict_build_passed": true,
+      "access_checks": 604,
+      "access_audit": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g2-v5/access-audit.json",
+      "renders": {
+        "iso": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/colour-v1/pump_g2/pump_g2-iso.png",
+          "sha256": "68c4ee2a6f4fa1926084d32982cbe3aa8f72ab3e3d214d3dcaa3cc917e1e007a"
+        },
+        "reverse": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/colour-v1/pump_g2/pump_g2-reverse-iso.png",
+          "sha256": "f6942ad8a5e2a7c09ba6033620514810328875571182a102cb14dc6acb85a3a2"
+        }
+      },
+      "render_scope": "Fresh full-height Blender front and reverse renders of the exact colour-revised GLB",
+      "approval_status": "awaiting owner Blender render approval",
+      "installed": false,
+      "motion": "articulated rest-pose geometry; no working animation claim"
+    },
+    {
+      "id": "pump_g3",
+      "stage": ".asset-image/water-pumps-2026-11-08/builds/pump_g3-v5",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g3-v5/pump_g3.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g3-v5/pump_g3.glb",
+      "height_m": 10.98,
+      "lods": {
+        "near": {
+          "triangles": 25690,
+          "surfaces": 17
+        },
+        "medium": {
+          "triangles": 12980,
+          "surfaces": 17
+        },
+        "far": {
+          "triangles": 8196,
+          "surfaces": 17
+        }
+      },
+      "sha256": {
+        "blend": "78b2bf16f3e839054f32dc38eb3bc5172bf9d128de8965bbb1aadef7bb61ad45",
+        "glb": "a3b7ee30283883a838d69055c889c46c7da3690fbb4bb75556018c0baee47174",
+        "source": "d4748927392e5a11dc737ee41e52946f4e1c62f8342849ce7b05aee8099c2548"
+      },
+      "source_provenance_current": true,
+      "strict_build_passed": true,
+      "access_checks": 647,
+      "access_audit": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g3-v5/access-audit.json",
+      "renders": {
+        "iso": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/colour-v1/pump_g3/pump_g3-iso.png",
+          "sha256": "a449c7ad0a4e78d5bdf3e28bd37006e7693bcefc34d5953b9b9f35049d5780c9"
+        },
+        "reverse": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/colour-v1/pump_g3/pump_g3-reverse-iso.png",
+          "sha256": "89c13fc05ce378a40a681214714a6798c6e1435c2dd53889360539756c67dff5"
+        }
+      },
+      "render_scope": "Fresh full-height Blender front and reverse renders of the exact colour-revised GLB",
+      "approval_status": "awaiting owner Blender render approval",
+      "installed": false,
+      "motion": "articulated rest-pose geometry; no working animation claim"
+    }
+  ],
+  "access_checks_total": 1810,
+  "runtime_unchanged": {
+    "assets/buildings/pump/hand_water_pump.glb": true,
+    "scripts/pump_factory.gd": true,
+    "data/catalog/buildings.json": true,
+    "data/catalog/recipes.json": true
+  },
+  "additional_paid_image_requests": 0,
+  "independent_review": "geometry-review.md",
+  "scope_limits": [
+    "No Godot preview or runtime promotion performed in this Blender review step",
+    "No new gameplay, inventory, production, humidity or water-quality behavior",
+    "Animation groups are editable rest poses"
+  ],
+  "source_builder": "tools/blender/water_pump_builder.py",
+  "audit_script": "tools/blender/water_pump_access_audit.py",
+  "usage_ledger": ".asset-image/water-pumps-2026-11-08/usage.jsonl",
+  "agent_token_usage": null,
+  "agent_usage_complete": false,
+  "colour_revision": {
+    "date": "2026-11-09",
+    "owner_request": "G1 pipeworks colours; G2 wrought iron with water-blue rings to top; G3 yellow guardrails",
+    "review_type": "self-review of colour changes plus rerun of existing saved-source access audit; prior independent geometry review retained as history",
+    "previous_manifest": "build-manifest-before-colours.json",
+    "review": "colour-review-2026-11-09.md"
+  },
+  "independent_review_scope": "Previous geometry revision only; this colour revision is self-reviewed."
+}

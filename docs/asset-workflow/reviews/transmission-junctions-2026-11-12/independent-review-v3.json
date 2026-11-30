@@ -1,0 +1,81 @@
+{
+  "verdict": "ready: no major engineering/access findings remain for six exact v3 sources and 12 reviewed Blender views",
+  "builder_sha256": "8909b3dc4d4968cc39b38ef39760478f4f1ea5f84d2161749eb0c2ba18d1d070",
+  "audit_helper_sha256": "5c092d0194e2bc0ef5118048f1a8abadfe6dadba012ff299290cf5af3e3af896",
+  "total_checks": 1323,
+  "assets": [
+    {
+      "id": "transmission_g2_corner",
+      "stage": ".asset-image/transmission-junctions-2026-11-12/builds/transmission_g2_corner-v3",
+      "checks": 122,
+      "source_sha256": "2c3e7b655d2d5a0842c4c7d28f94fb371cb7d321de8b952836324d9e78000fdd",
+      "audit_sha256": "e492a8e784748fd7f3917e3bd9c34df72061ea3a4b38597e27bb194edab0acd3",
+      "layout_sha256": "c61e0342af6daa84fce40ee28b3e4b6ded876aa2c170816ce593178252b5e516",
+      "renders": {
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g2_corner/transmission_g2_corner-iso.png": "893b52e6442b7b7942920fd23ea9ca7b215dc915f22c3114bacd2e5ecd4a755b",
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g2_corner/transmission_g2_corner-reverse-iso.png": "240b586d75df50e7cc48ddf2960e202d8796521ef12b4ec31382c2f09e6f0354"
+      }
+    },
+    {
+      "id": "transmission_g2_tee",
+      "stage": ".asset-image/transmission-junctions-2026-11-12/builds/transmission_g2_tee-v3",
+      "checks": 154,
+      "source_sha256": "70129cb61c217d260f440ba56bb3024a8ededc85884a939e89d17922e88bdb92",
+      "audit_sha256": "2e758952266d54ef58f2e2f11a434b52c46da4f48f7d6257e380676af9749125",
+      "layout_sha256": "69b98b95ff35ca1f9f75875132e530184e87ade1c0696955ae203ab30584bbda",
+      "renders": {
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g2_tee/transmission_g2_tee-iso.png": "d2e3a3affe8d80ba27d0868ec8a42ea5e65c697e7e97b61968e6fdef6e247b72",
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g2_tee/transmission_g2_tee-reverse-iso.png": "09b25bca45fc35d7b37120b6c36fb799a87d708e93075fdd979edc1a58dae024"
+      }
+    },
+    {
+      "id": "transmission_g2_cross",
+      "stage": ".asset-image/transmission-junctions-2026-11-12/builds/transmission_g2_cross-v3",
+      "checks": 186,
+      "source_sha256": "7243dc131933a68380b3f201f43a4f70a966001c483069529a8cd4f76bae6d16",
+      "audit_sha256": "da26a39699fa12ba9c147e2f17e43f9f4a761cfdfe60d68838d4c2c27fc8dbc9",
+      "layout_sha256": "90f15fead11f9228983107d979cf8cd8c2a0d6d7a031f302ddf950b5ff53a8ac",
+      "renders": {
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g2_cross/transmission_g2_cross-iso.png": "f7fdb7d151ea6c98f3256f0bc30744d6ffd3726d9d3bea54335090f263d84975",
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g2_cross/transmission_g2_cross-reverse-iso.png": "7070ac6e8f3398c73ab91f7ded3330bb01440dc269a13ff7f357a414f65ae8af"
+      }
+    },
+    {
+      "id": "transmission_g3_corner",
+      "stage": ".asset-image/transmission-junctions-2026-11-12/builds/transmission_g3_corner-v3",
+      "checks": 189,
+      "source_sha256": "c60fc0ee136ecdea1cba36005169c262f70accb1c5bb48c3c9e7306608acfd7d",
+      "audit_sha256": "b56cb01b3d23b52c57691b87185c1c93c5a1304fcccced4385ce939d50846d91",
+      "layout_sha256": "288e9b370034e11cd744bace1bacc6148bc0a21a81a265bbaa7984a8b6cef56c",
+      "renders": {
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g3_corner/transmission_g3_corner-iso.png": "602d0889f4d9139a24e0aaf06bfa62c7742b0a0f1995aaa00c4d301f3e1ad881",
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g3_corner/transmission_g3_corner-reverse-iso.png": "c9570e67bf91ab16f51e37e10a5ec15a7763475e65d7e0b5c43fdb5ad46e7a90"
+      }
+    },
+    {
+      "id": "transmission_g3_tee",
+      "stage": ".asset-image/transmission-junctions-2026-11-12/builds/transmission_g3_tee-v3",
+      "checks": 315,
+      "source_sha256": "07983231add547d7c8a84f16f987f7c728f5da6da252768e90c8cda99a2bab5d",
+      "audit_sha256": "49f88d0e4cfad00dad771c09245c0cbfe2ded1ec2b0e93000eb40d974c7d2474",
+      "layout_sha256": "e37faf3ebe94e07e0fb55633152b19fb0b6fee4ff2a9eaba72dd6a207d006948",
+      "renders": {
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g3_tee/transmission_g3_tee-iso.png": "784452808a35d80da7ff0d57b74e560d703ebf7a9419a9f9b1799b6956729450",
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g3_tee/transmission_g3_tee-reverse-iso.png": "359dac2c23a95401a57163451b713d8e1dd457b43c8ae8cbe4ebac12709c06fc"
+      }
+    },
+    {
+      "id": "transmission_g3_cross",
+      "stage": ".asset-image/transmission-junctions-2026-11-12/builds/transmission_g3_cross-v3",
+      "checks": 357,
+      "source_sha256": "4b83f179ab6de44ea6eb2764aef50f11979f2a9e2bf6f1fa5fc49ca0e4e1dfeb",
+      "audit_sha256": "02cebfa17397c0b00f2cf643a66a353b0629d1cd7a8bcf7b645588a4f8e41497",
+      "layout_sha256": "7d7d92f02164aaf80fbe611c0375ff068b6c24ef7c7888351eea071c8273c51b",
+      "renders": {
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g3_cross/transmission_g3_cross-iso.png": "d128d566019913f153e95f49eca9c5b8fbcca8d53339e8b09a0d3a39d55063ed",
+        ".asset-image/transmission-junctions-2026-11-12/renders/v3/transmission_g3_cross/transmission_g3_cross-reverse-iso.png": "a510ea6e494387ec4f59c0c9e2aa02e620ecdf161bca42800a410d4116506938"
+      }
+    }
+  ],
+  "runtime_acceptance": "Parent-owned strict preview and installation receipts remain separate."
+}

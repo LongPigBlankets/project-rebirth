@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-14",
+  "stage": "concept prompt review only",
+  "verdict": "ready-for-owner-concept-generation-approval",
+  "critical_findings": 0,
+  "major_findings": 0,
+  "prompts": [
+    {
+      "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g1-concept.md",
+      "sha256": "b0b173bf30ccb9605bc8753fbef2fc834d0bf11a575712130e95ce9398ff7e2c"
+    },
+    {
+      "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g2-concept.md",
+      "sha256": "0529ec877a9a6575a12fa777e536c85f2c47a61c9198ab88589d8883fe7edf65"
+    },
+    {
+      "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g3-concept.md",
+      "sha256": "f24dffa88d8a727c44539d44fecec856ba6f3babdb8f291afcde768135ad93ef"
+    },
+    {
+      "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g4-concept.md",
+      "sha256": "5ae532062dc822f9c0df876fa4379398ddd7605c05f5ad67c2cb0435adecd082"
+    }
+  ],
+  "authority": "These four scoped corrected prompts supersede contradictory old thermal_chemical.json heat-battery fields for concept generation only. Shared authoritative JSON remains intentionally unchanged until concept approval; it must be reconciled before model specs/geometry.",
+  "resolved_findings": {
+    "HB01": "Argon-only added inlet; generic air excluded from carbon core. new:argon is concept declaration only.",
+    "HB02": "Internal shutter and separate gas-tight receiver tube circuit; no exposed alloy/window rating.",
+    "HB03": "Common proposed8x8 footprint; final outside dimensions; G3 dry access bay and north-row tanks.",
+    "HB04": "Hero3.4/4.4/5.6m and functional accent3/4/5 progression; G4 shrink justified by TL plus accent increase.",
+    "HB05": "Consistent casing/plenum/crown elevations.",
+    "HB06": "Side-exit ladder landings and connected platform/roof work routes explicitly required.",
+    "HB07": "No numerical tank capacity or certified containment claim; later modelling must calculate displaced freeboard volume.",
+    "HB08": "Pumped-salt control story explicitly not hotter than G2.",
+    "HB09": "Separate coolant loop/expansion and hot-idle thermal management; no rated cooling assertion.",
+    "HB10": "No glowing casing seams or normal vent plume; G3 ullage mast weather-hooded and freely breathing.",
+    "HB11": "Shared4x4 grid eastheat anchor(4,1.05,-1), centreline not sill.",
+    "HB12": "Prompts describe their actual mechanisms without claiming identical manufacturer implementation."
+  },
+  "remaining_later_verification": [
+    "Actual rendered concepts must be reviewed against these prompts.",
+    "Before modelling reconcile authoritative brief/spec/ladder contract, including proposed4x4 footprint, east anchor and new:argon handling.",
+    "Exact body/head/feet clearances, supports, pipe joints, gate motions, internal materials/cooling duty and all-LOD/runtime/style measures remain geometry-stage checks."
+  ],
+  "generation_authorization": "Not granted by this review. Parent awaits owner approval for exactly4 medium1024x1536 requests, common8x8 proposal and two style-reference uploads. No paid image calls made by reviewer.",
+  "no_shared_file_edits": true
+}

@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-12",
+  "status": "Two concepts generated for owner review; no modelling started",
+  "count": 2,
+  "quality": "medium",
+  "size": "1024x1536",
+  "background": "opaque",
+  "automatic_retries": 0,
+  "extra_variants": 0,
+  "paid_requests_attempted": 2,
+  "requests": [
+    {
+      "id": "gas_turbine_g1",
+      "brief": "docs/asset-workflow/reviews/gas-turbines-2026-11-12/gas_turbine_g1-concept.md",
+      "brief_sha256": "eabddbfab0f09ba1b5092384e6040c2c3ed0cec123e5200f34cc05d3a1aa67ef",
+      "output": ".asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g1-v1.png",
+      "references": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g3-v2/captures/generator_g3-sw.png",
+          "sha256": "265af4a4642c0d5b16be4a3696ba4b1753cf39f204ff5b5d42ce22c39519ee62"
+        }
+      ],
+      "command": [
+        "./tools/asset-image",
+        "generate",
+        "--brief",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-turbines-2026-11-12/gas_turbine_g1-concept.md",
+        "--style",
+        "docs/asset-workflow/style.md",
+        "--output",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g1-v1.png",
+        "--size",
+        "1024x1536",
+        "--quality",
+        "medium",
+        "--background",
+        "opaque",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g3-v2/captures/generator_g3-sw.png"
+      ],
+      "dry_run_passed": true,
+      "status": "generated for owner concept review",
+      "started_utc": "2026-11-12T17:32:55.499450+00:00",
+      "exit_code": 0,
+      "image_sha256": "d2e15733542ab2c7d50411473ed3073c93a0c5553ac6a73e07679e1a9077f1e8"
+    },
+    {
+      "id": "gas_turbine_g2",
+      "brief": "docs/asset-workflow/reviews/gas-turbines-2026-11-12/gas_turbine_g2-concept.md",
+      "brief_sha256": "a60e1ef7a5bea9998f8e84014a4d8183bd41d131b0a805b10a729f802ec241ad",
+      "output": ".asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g2-v1.png",
+      "references": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g4-v2/captures/generator_g4-ne.png",
+          "sha256": "d0fb3107d05378bdf3b5b2fdd1c620c4c220d3e4518b390da201de3b691513ed"
+        }
+      ],
+      "command": [
+        "./tools/asset-image",
+        "generate",
+        "--brief",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-turbines-2026-11-12/gas_turbine_g2-concept.md",
+        "--style",
+        "docs/asset-workflow/style.md",
+        "--output",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g2-v1.png",
+        "--size",
+        "1024x1536",
+        "--quality",
+        "medium",
+        "--background",
+        "opaque",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g4-v2/captures/generator_g4-ne.png"
+      ],
+      "dry_run_passed": true,
+      "status": "generated for owner concept review",
+      "started_utc": "2026-11-12T17:33:19.866963+00:00",
+      "exit_code": 0,
+      "image_sha256": "b3be91edbae9c38400fda0e80940adcffd22d41112d62d784ced66438dfab10b"
+    }
+  ],
+  "approval": "Owner approved 2 medium-quality concepts at1024\u00d71536, no retries or extra variants, 2026-11-12",
+  "paid_requests_completed": 2
+}

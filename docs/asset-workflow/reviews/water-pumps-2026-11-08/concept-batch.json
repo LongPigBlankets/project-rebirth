@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-08",
+  "scope": "Water Pump G1 complete visual rebuild plus G2 and G3",
+  "runtime_g1_id": "pump",
+  "concept_gate": "Owner explicitly chose separate concepts before modelling",
+  "status": "owner requested taller concepts; v1 elements accepted, visual approval pending",
+  "proposed_requests": 3,
+  "proposed_quality": "low",
+  "size": "1536x1024",
+  "model": "gpt-image-2.5-sunburst-2026-09-08",
+  "automatic_retries": false,
+  "additional_variations_authorized": false,
+  "model_visible": true,
+  "dry_runs_passed": [
+    1,
+    2,
+    3
+  ],
+  "geometry_started": false,
+  "paid_generation_started": true,
+  "prompts": {
+    "G1": {
+      "path": "docs/asset-workflow/reviews/water-pumps-2026-11-08/concept-g1.md",
+      "sha256": "ee0e4c7fb231f61e73f3b13103ea8b12f0b6b838bfa3e394682a26e2d8d586b4",
+      "output": ".asset-image/water-pumps-2026-11-08/concepts/g1-v1.png",
+      "image_sha256": "7a71fc5e4aaa87d90f0e9d0ce3be7510ff2aecfe697a5dbbf235cad9974f9e74",
+      "record": ".asset-image/water-pumps-2026-11-08/concepts/g1-v1.png.json",
+      "usage": {
+        "input_tokens": 1196,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 1196
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1539
+      }
+    },
+    "G2": {
+      "path": "docs/asset-workflow/reviews/water-pumps-2026-11-08/concept-g2.md",
+      "sha256": "a9ec8ee280fff715afce4dbe186759697fdff2f14e153b298ecd7ff5089f7927",
+      "output": ".asset-image/water-pumps-2026-11-08/concepts/g2-v1.png",
+      "image_sha256": "c355a15d9f03d58cc40c6e2fa4bc1c836003bde49e3f30f7ac832c27f944ef91",
+      "record": ".asset-image/water-pumps-2026-11-08/concepts/g2-v1.png.json",
+      "usage": {
+        "input_tokens": 1313,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 1313
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1656
+      }
+    },
+    "G3": {
+      "path": "docs/asset-workflow/reviews/water-pumps-2026-11-08/concept-g3.md",
+      "sha256": "038eeb218b8c957321a82b50409cda0c0c2cc4dc229711afa53961a14a5b149d",
+      "output": ".asset-image/water-pumps-2026-11-08/concepts/g3-v1.png",
+      "image_sha256": "064e5fa30ae6cf35ec515f3fe18d1d665667389112b03c409a0408c358744094",
+      "record": ".asset-image/water-pumps-2026-11-08/concepts/g3-v1.png.json",
+      "usage": {
+        "input_tokens": 1650,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 1650
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1993
+      }
+    }
+  },
+  "approved_requests": 3,
+  "approved_quality": "medium",
+  "approval": {
+    "date": "2026-11-08",
+    "text": "Approve 3 medium-quality concepts"
+  },
+  "requests_started": [
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "requests_completed": [
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "paid_requests_made": 3,
+  "visual_review": {
+    "type": "author self-review of all three generated images",
+    "G1": "Useful timber construction, barrel, bracing and trough. Generated levers spread to opposite sides instead of the parallel north-side two-operator arrangement; do not copy that linkage or infer dimensional fit. Use brief linkage/operator clearances in later model after concept approval.",
+    "G2": "Clear vertical motor/head, independently supported air vessel and delivery route. Exact scale, port anchor, relief discharge and underground source remain governed by brief and subsequent geometry review.",
+    "G3": "Clear rotor-led package, distinct condenser, low receiver and delivery/treatment set. Subsequent model must retain separate air/refrigerant/water circuits and full service apron; generated fittings, blue cartridge and display details are not automatic material/geometry approvals."
+  },
+  "owner_feedback": {
+    "date": "2026-11-08",
+    "text": "the three have the right elements but need to be taller. The module should be at least 10 tiles/10m tall so a column or tall well would work better",
+    "interpreted_minimum_height_m": 10,
+    "tile_size_m": 2,
+    "revision_paid_requests_authorized": 0
+  }
+}

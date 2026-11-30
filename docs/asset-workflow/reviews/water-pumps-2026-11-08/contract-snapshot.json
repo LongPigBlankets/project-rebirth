@@ -1,0 +1,529 @@
+{
+  "status": "separate_concepts_required_before_modelling",
+  "geometry_started": false,
+  "paid_images_requested": 0,
+  "existing_g1_catalog": {
+    "allowed_recipes": [
+      "pump"
+    ],
+    "color": "496b6e",
+    "description": "Produces 4 water after 8 work-hours. Must stand within 3 tiles of water.",
+    "footprint": [
+      2,
+      2
+    ],
+    "id": "pump",
+    "name": "Water pump",
+    "worker_slots": 2,
+    "construction_cost": {
+      "wood": 10,
+      "brick": 5,
+      "scrap": 5
+    },
+    "construction_hours": 48
+  },
+  "existing_g1": {
+    "runtime_id": "pump",
+    "recipe": "pump",
+    "footprint_tiles": [
+      2,
+      2
+    ],
+    "footprint_metres": [
+      4,
+      4
+    ],
+    "worker_slots": 2,
+    "recipe_duration_seconds": 28800,
+    "output": {
+      "water": 4,
+      "grade": 1
+    },
+    "ports": [],
+    "inventory_buffers": false,
+    "placement": "Preserve current runtime placement/source rules. Do not infer near-water-only behavior from legacy tests/catalog prose.",
+    "hydrology": "WaterSupply already supports auto/river/groundwater modes; this asset task will not alter source accounting",
+    "entrance": "south at rotation0; generated existing exterior work slots remain unchanged",
+    "factory": "scripts/pump_factory.gd",
+    "asset": "assets/buildings/pump/hand_water_pump.glb",
+    "legacy_lod_names": [
+      "Pump_near",
+      "Pump_medium",
+      "Pump_far"
+    ],
+    "legacy_ranges_m": [
+      [
+        0,
+        35
+      ],
+      [
+        35,
+        85
+      ],
+      [
+        85,
+        0
+      ]
+    ],
+    "grip_height_m": 1.08,
+    "grip_diameter_m": 0.065,
+    "planned_height_max_m": 1.64,
+    "planned_triangle_budget": [
+      5000,
+      2000,
+      800
+    ],
+    "materials": "strict TL1 unpainted timber and opaque residual water; no industry paint or accents"
+  },
+  "g2_g3_authoritative_briefs": [
+    {
+      "id": "pump_g2",
+      "name": "Water Pump G2 \u00b7 Groundwater pump",
+      "family": "mechanical_power",
+      "ladder": "water_pump",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "civic",
+      "kind": "building",
+      "role": "Draws clean water from a bored well instead of a bucket and a windlass, and is the first water source in the game with a port: it feeds pipes, so housing plumbing, boilers, coolant loops and washing recipes can be supplied from one building instead of being hand-carried. It also keeps a spout for settlers who walk to it, which is what it is for in the first winter.",
+      "real_world": "A deep-well vertical turbine pump of about 1915-1940: a stack of bronze bowls hung on a column pipe down the bore, driven by an enclosed line shaft from a hollow-shaft motor on a cast discharge head, with a surge vessel and a sounding tube at the well head. References: Layne & Bowler deep-well turbine pump catalogues and setting diagrams; Byron Jackson vertical turbine bowl assemblies; the Hydraulic Institute's vertical-turbine setting and thrust-bearing practice.",
+      "efficiency_story": "A hand pump is limited by atmospheric pressure to about 7 m of suction and by a settler's arm to a few litres a minute, and it can only lift from what is nearly at the surface. A vertical turbine puts the impellers down in the water and pushes from below, so depth stops being a limit; each bowl stage adds head, so the same machine reaches an aquifer 40 m down and still delivers pressure at the top; and because it runs from a motor rather than a person, its output is set by the well, not by who is standing at it.",
+      "footprint": [
+        2,
+        2
+      ],
+      "height_max": 4.4,
+      "ports": [
+        {
+          "id": "water_out",
+          "offset": [
+            1,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water"
+          ]
+        }
+      ],
+      "hero": "The discharge head and its motor: a cast head 0.8 m across on the well casing at the centre-north of the pad, carrying a 0.6 m hollow-shaft motor under a limewashed bonnet, the stack standing 0.9-2.3 m and facing the south-west camera across the apron.",
+      "tall_element": "The surge vessel: a riveted 0.7 m diameter cylinder 2.4 m tall on a bracket at the north-east corner, with the vent and sounding pipe carried up beside it to a bird cap at 4.4 m.",
+      "components": [
+        {
+          "name": "Well-head slab, kerb, casing stub and apron",
+          "function": "a sealed, drained top to the bore so surface water can never run back into the aquifer, and a dry place to stand while drawing from it",
+          "form": "concrete slab 3.6 x 3.6 x 0.25 m with a 0.15 m fall to an east gully, a brick kerb 0.35 m high round the bore, and a 0.35 m steel casing stub rising 0.5 m out of a grouted seal with a bolted flange; the slab's south and west margins finished as a brushed apron 1.4 m wide with a rounded nose, with three 0.15 m iron bollards on the west side, one carrying the building nameplate",
+          "materials": [
+            "concrete",
+            "brick",
+            "iron"
+          ],
+          "place": "whole footprint less a 0.2 m margin; casing stub at the centre-north, apron and bollards on the south and west margins 0.0-0.9 m",
+          "connects_to": [
+            "Bowl assembly and enclosed line shaft"
+          ]
+        },
+        {
+          "name": "Bowl assembly and enclosed line shaft",
+          "function": "the pump itself, hanging in the water far below the pad; only its top is above ground",
+          "form": "a 0.3 m column pipe on the casing flange with an oil-lubricated shaft-enclosing tube inside it, a tension nut and a shaft coupling visible in the 0.5 m gap under the head, and a 0.4 m nameplate quoting the bowl count and setting depth",
+          "materials": [
+            "iron"
+          ],
+          "place": "centre-north, visible 0.5-0.9 m; the bowls and column run below ground",
+          "connects_to": [
+            "Well-head slab, kerb, casing stub and apron",
+            "Discharge head, motor and bonnet"
+          ]
+        },
+        {
+          "name": "Discharge head, motor and bonnet",
+          "function": "the hero: carries the whole hanging weight, turns the shaft and throws the water sideways into the delivery main",
+          "form": "a cast head 0.8 m across and 0.6 m deep with a side discharge flange, a stuffing box with a grease cup, a 0.6 m hollow-shaft motor with a top thrust bearing and a non-reverse ratchet, all under a bolted limewashed bonnet 0.9 m across; a hand-turning wheel on the motor top",
+          "materials": [
+            "iron",
+            "blue"
+          ],
+          "place": "centre-north on the casing stub, 0.9-2.3 m",
+          "connects_to": [
+            "Bowl assembly and enclosed line shaft",
+            "Delivery main and valve group"
+          ]
+        },
+        {
+          "name": "Delivery main and valve group",
+          "function": "takes the water east to the port, stops it running back down the well and lets the trapped air out",
+          "form": "a 0.2 m pipe from the head's side flange, swept down to 0.65 m on two pipe stools, with a swing check valve, a gate valve with a 0.3 m handwheel at 1.0 m, a brass air-release valve on the high point and a brass pressure gauge on a ring siphon, ending in a flange pair centred on the east edge at 0.65 m",
+          "materials": [
+            "iron",
+            "brass"
+          ],
+          "place": "from the head east to the middle of the east edge at tile [1,1], falling 1.6 m to 0.65 m",
+          "connects_to": [
+            "Discharge head, motor and bonnet",
+            "water_out",
+            "Surge vessel, vent and sounding tube"
+          ]
+        },
+        {
+          "name": "Surge vessel, vent and sounding tube",
+          "function": "takes the shock out of the main when the valve shuts, and lets the operator read how far the water has drawn down",
+          "form": "a riveted 0.7 m diameter vessel 2.4 m tall on a wall bracket with a level glass, a drain cock, a charging valve and \u2014 because it is a pressure vessel \u2014 a 0.05 m spring-loaded relief valve on its crown set above the pump's shut-off head, its short discharge pipe turned down to the slab gully; beside it a 25 mm sounding tube from the well head carried up to a bird cap at 4.4 m, with a brass-cased level board and a chalked datum plate at 1.5 m",
+          "materials": [
+            "iron",
+            "brass"
+          ],
+          "place": "north-east corner, vessel 1.2-3.6 m, sounding pipe to 4.4 m",
+          "connects_to": [
+            "Delivery main and valve group"
+          ]
+        },
+        {
+          "name": "Starter cabinet and cable run",
+          "function": "the motor's local control; the electrification that makes this rung possible at all",
+          "form": "a grey cast starter cabinet 0.5 x 0.3 x 1.1 m on a post at 1.0 m with a handle and a padlock hasp, black cable on porcelain cleats up the post and across a short bracket to the motor terminal box, and a cast junction box at 1.3 m",
+          "materials": [
+            "cabinet_grey",
+            "cable_black",
+            "iron"
+          ],
+          "place": "south-west corner, facing south-west"
+        },
+        {
+          "name": "Standpipe and drinking spout",
+          "function": "the reason settlers still walk here: a hand-drawn supply that works whatever the pipes are doing",
+          "form": "a 0.15 m standpipe on the delivery main with a self-closing lever tap at 1.0 m over a 0.9 x 0.6 m stone-edged drain grating, a bucket shelf and a chained cup ring",
+          "materials": [
+            "iron",
+            "concrete",
+            "brass"
+          ],
+          "place": "south edge, facing south, 0.0-1.2 m",
+          "connects_to": [
+            "Delivery main and valve group"
+          ]
+        }
+      ],
+      "circuits": [
+        "Aquifer -> Bowl assembly and enclosed line shaft (below ground, no port) -> Discharge head, motor and bonnet -> Delivery main and valve group -> water_out (east, 0.65 m flange pair). It feeds the Pipe network: housing plumbing and any consumer at the 0.65 m liquid tier take it directly, and a Boiler water_in at 1.05 m is reached through the Pipe ladder's riser piece, which is what makes the 0.65 to 1.05 m change \u2014 the two heights never touch each other. It does not feed a Coolant Valve: that module has only coolant_out and is a source, not a consumer.",
+        "Settlers on foot reach the Standpipe and drinking spout on the south face from the apron on the slab's south and west margins; the surge vessel, its relief valve, the sounding tube and the starter cabinet are all reached from the same apron without stepping on the well-head kerb."
+      ],
+      "paint": {
+        "painted": "the bolted bonnet over the motor, the only rounded surface high on the building and the piece a passer-by sees first",
+        "plain": "slab, kerb, casing, column, discharge head casting, delivery pipe, surge vessel, standpipe and bollards stay concrete, brick and dark iron"
+      },
+      "accents": [
+        "cable_black: the cleated run from the starter cabinet up its post to the motor terminal box, the one electrified thing on the building",
+        "brass: the air-release valve and pressure gauge on the delivery main, the level board case on the sounding tube and the tap lever on the standpipe"
+      ],
+      "moving_groups": [
+        {
+          "name": "PumpShaft",
+          "pivot": "vertical shaft through the discharge head at 1.6 m",
+          "motion": "turns whenever the pump runs; the coupling in the gap under the head shows it"
+        },
+        {
+          "name": "HandWheel",
+          "pivot": "motor top at 2.3 m",
+          "motion": "spins with the shaft while the pump runs, and cannot be touched; the moment the drive stops the non-reverse ratchet catches it and holds the whole column against backspin, and only then can it be turned by hand to set the impeller clearance"
+        },
+        {
+          "name": "TapLever",
+          "pivot": "self-closing tap on the standpipe at 1.0 m",
+          "motion": "pressed down and springs back up; water runs only while it is held"
+        }
+      ],
+      "state_cues": {
+        "idle": "shaft still, pressure gauge at zero, level glass on the surge vessel low, nothing at the spout",
+        "running": "shaft turning, the gauge needle up and trembling, the surge vessel glass showing its cushion and a wet patch spreading on the drain grating",
+        "blocked": "shaft still with the gauge needle pinned high, a slow weep at the air-release valve and the delivery flange dry"
+      },
+      "differs_from_previous": [
+        "hero scale: a 1.2 m timber-and-iron hand pump on a stone kerb becomes a 2.3 m machine stack \u2014 cast head, hollow-shaft motor and bonnet \u2014 over a bored well, with a 3.6 m surge vessel beside it",
+        "material era moves from TL1 timber, stone and a leather bucket-valve to TL3 concrete slab, riveted steel, a grey cast starter and cleated black cable",
+        "accent count goes from none to two: black cable with a junction box, and brass on the air valve, gauge, level board and tap",
+        "the building gains a port: G1 has none and water is carried, G2 delivers into the pipe network at the liquid tier while keeping a hand spout"
+      ],
+      "capital_components": [
+        "motor",
+        "piping",
+        "moving_parts",
+        "vessel",
+        "concrete",
+        "electrical_components"
+      ],
+      "slot_form": "",
+      "open_questions": [
+        "Does a Groundwater Pump need a well site the way Hydro needs a river bank \u2014 a placement rule against an aquifer layer \u2014 or may it go anywhere on land?",
+        "The design doc says well and river intake give different water grades. If so, this building's water_out carries a well grade and the river-fed G1 carries another, and the port's carries list needs two goods rather than one.",
+        "Should the building keep the hand spout at all? It is the honest thing for a civic water point, but it implies settlers walk to it, which no other module models."
+      ]
+    },
+    {
+      "id": "pump_g3",
+      "name": "Water Pump G3 \u00b7 Air-water collector",
+      "family": "mechanical_power",
+      "ladder": "water_pump",
+      "grade": 3,
+      "tech_level": 5,
+      "industry": "civic",
+      "kind": "building",
+      "role": "Makes water out of the air, for the settlement that has neither river nor aquifer under it. Same 2x2 footprint and same delivery port as G2, so it drops into a plumbing network in the place of a well, but it needs no site condition at all: it can stand on a plateau, on rock, or beside a fouled river that no filter ladder can yet clean. It is the water source of last resort and the one that makes a dry map playable.",
+      "real_world": "A packaged atmospheric water generator of the 2010s: a silica-gel desiccant rotor regenerated by warm air, feeding a refrigerated condensing coil, with a mineralisation cartridge and a polishing set on the product side. References: Watergen GEN-series atmospheric water generator arrangement and yield curves; ASHRAE Handbook, desiccant dehumidification chapter, for rotor face velocity, regeneration temperature and moisture removal capacity; Zero Mass Water SOURCE hydropanel field data for what an arid site actually yields.",
+      "efficiency_story": "G2 is limited by the hole it stands on: no aquifer, no water, and a well that draws down faster than it recharges simply dries up. G3 carries its own source. The desiccant rotor concentrates the moisture out of a large air flow into a small regeneration stream, so the refrigeration set only has to chill a fraction of the air to reach dew point \u2014 which is the whole trick, because chilling everything is what makes a naive condenser hopeless. It costs far more energy per litre than a pump, and its yield falls with the humidity, so it never replaces a well; it means a settlement without one is not finished.",
+      "footprint": [
+        2,
+        2
+      ],
+      "height_max": 4.8,
+      "ports": [
+        {
+          "id": "water_out",
+          "offset": [
+            1,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water"
+          ]
+        }
+      ],
+      "hero": "The desiccant rotor: a 1.3 m diameter honeycomb wheel in a light casing at the centre-north of the skid, its face turned to the south-west camera behind a glass inspection panel, the housing standing 0.6-2.2 m with the regeneration duct crossing over it.",
+      "tall_element": "The discharge cowl: a 0.6 m stack carrying the dried process air up from the process fan at 2.4 m to a limewashed cowl 0.8 m across at 4.8 m, painted over its whole length, with the teal status strip running up its south face.",
+      "components": [
+        {
+          "name": "Skid and drained base",
+          "function": "one level, drained base; everything above it is a packaged machine rather than a structure",
+          "form": "concrete raft 3.6 x 3.6 x 0.25 m with a stainless drip tray 3.0 x 3.0 x 0.1 m over its northern two thirds and a drain boss at the south-east",
+          "materials": [
+            "concrete",
+            "stainless"
+          ],
+          "place": "whole footprint less a 0.2 m margin"
+        },
+        {
+          "name": "Intake louvre and filter wall",
+          "function": "takes the process air in from the open on two faces and keeps dust and insects out of the rotor",
+          "form": "a louvre wall 2.0 m long and 1.8 m tall on the west and south faces with a coarse mesh, a washable pleated filter cassette bank behind it in slide rails, and a differential-pressure indicator at 1.4 m",
+          "materials": [
+            "CasingGrey",
+            "stainless"
+          ],
+          "place": "west and south faces of the machine block, 0.4-2.2 m",
+          "connects_to": [
+            "Desiccant rotor and regeneration heater"
+          ]
+        },
+        {
+          "name": "Desiccant rotor and regeneration heater",
+          "function": "the hero: takes the moisture out of a large ambient flow and concentrates it into a small closed loop, so the refrigeration set has a fraction of the air to chill instead of all of it",
+          "form": "a 1.3 m diameter silica-gel honeycomb wheel 0.2 m deep in a light casing, its face divided by a sealing strip into a large adsorption sector of about three quarters of the face, which the process air passes through, and a small regeneration sector for the rest; a rim drive belt and a 0.25 m gear motor; a glass inspection panel 0.5 x 0.4 m on the south face; above it a 0.5 m regeneration duct carrying a finned electric heater bank and a duct thermometer; the housing's upper casing above 1.4 m painted",
+          "materials": [
+            "CasingGrey",
+            "stainless",
+            "glass",
+            "blue"
+          ],
+          "place": "centre-north of the skid, housing 0.6-2.2 m with the painted upper casing at 1.4-2.2 m, regeneration duct crossing at 2.4 m",
+          "connects_to": [
+            "Intake louvre and filter wall",
+            "Process and regeneration fans",
+            "Refrigeration set and condenser coil",
+            "Discharge cowl and stack"
+          ]
+        },
+        {
+          "name": "Process and regeneration fans",
+          "function": "the two air movers the machine cannot work without and had neither of: one draws the ambient flow through the filter wall and the rotor's adsorption sector and pushes it up the cowl, the other circulates the small closed regeneration loop",
+          "form": "a 0.7 m backward-curved process fan in a light casing on the rotor housing's north face, direct-coupled to a smooth-cased motor and delivering straight into the cowl neck; and a 0.35 m regeneration fan set in the regeneration duct with its own small motor, a balancing damper and a duct thermometer either side of it",
+          "materials": [
+            "CasingGrey",
+            "stainless"
+          ],
+          "place": "process fan on the north face of the rotor housing 1.4-2.4 m under the cowl neck; regeneration fan in the duct crossing at 2.4 m",
+          "connects_to": [
+            "Desiccant rotor and regeneration heater",
+            "Refrigeration set and condenser coil",
+            "Discharge cowl and stack"
+          ]
+        },
+        {
+          "name": "Refrigeration set and condenser coil",
+          "function": "chills the small regeneration loop past its dew point so the water actually falls out; the process air never goes near it, which is why the machine is not a naive condenser",
+          "form": "a 0.5 m hermetic compressor on anti-vibration mounts with a receiver, a filter drier and an expansion valve on a stainless pipe rack, a 0.8 x 0.6 m finned evaporator coil in a drained casing set in the regeneration duct, and a 0.9 x 0.7 m air-cooled condenser with a shrouded fan on the east face rejecting the refrigerant's heat to the open",
+          "materials": [
+            "CasingGrey",
+            "stainless"
+          ],
+          "place": "east half of the skid, 0.3-1.9 m; condenser fan facing east above the port",
+          "connects_to": [
+            "Process and regeneration fans",
+            "Desiccant rotor and regeneration heater",
+            "Condensate collector and mineralisation cartridge"
+          ]
+        },
+        {
+          "name": "Condensate collector and mineralisation cartridge",
+          "function": "catches what condenses and turns distilled water into something drinkable",
+          "form": "a sloped stainless collection pan 0.9 x 0.7 m under the evaporator with a sight tube, a 0.25 m cartridge housing of calcite and magnesia media with a quick-release clamp, and a UV polishing barrel 0.4 m long with a lamp-status window",
+          "materials": [
+            "stainless",
+            "glass"
+          ],
+          "place": "east half under the coil, 0.3-1.1 m",
+          "connects_to": [
+            "Refrigeration set and condenser coil",
+            "Product tank and delivery valve group"
+          ]
+        },
+        {
+          "name": "Product tank and delivery valve group",
+          "function": "buffers a day's make and delivers it to the east port at the class height",
+          "form": "a 0.9 m diameter stainless tank 1.2 m tall with a level sight strip and a vented lid, a small delivery pump, a check valve and an isolating valve with a lever handle at 1.0 m, and a 0.1 m line ending in a flange pair centred on the east edge at 0.65 m",
+          "materials": [
+            "stainless",
+            "glass"
+          ],
+          "place": "south-east quarter, tank 0.3-1.5 m, line falling to 0.65 m at tile [1,1]",
+          "connects_to": [
+            "Condensate collector and mineralisation cartridge",
+            "water_out",
+            "Apron, spout and bollards"
+          ]
+        },
+        {
+          "name": "Discharge cowl and stack",
+          "function": "sends the dried process air away above head height, so the machine does not re-breathe air it has already taken the moisture out of",
+          "form": "a 0.6 m stack from the process fan's outlet at 2.4 m with a bird screen and a weather cowl 0.8 m across at 4.8 m, the stack and the cowl limewashed over their whole length, and three stay rods to the machine block",
+          "materials": [
+            "CasingGrey",
+            "blue"
+          ],
+          "place": "centre-north, rising 2.4-4.8 m",
+          "connects_to": [
+            "Process and regeneration fans",
+            "Desiccant rotor and regeneration heater"
+          ]
+        },
+        {
+          "name": "Control cabinet and status strip",
+          "function": "the local control point; its panel shows yield, humidity and tank level",
+          "form": "a light-grey cabinet 0.6 x 0.3 x 1.6 m with a flush panel and a gland plate, a teal LED strip down its stile and continuing up the south face of the stack, and cables leaving downwards into a floor trunk",
+          "materials": [
+            "CasingGrey",
+            "led_teal",
+            "cable_black"
+          ],
+          "place": "south-west corner, facing south-west; strip continuing up the stack to 4.8 m"
+        },
+        {
+          "name": "Apron, spout and bollards",
+          "function": "a dry standing and a hand-drawn supply, kept from G2 so the building still serves people who walk to it",
+          "form": "a brushed concrete apron 1.2 m wide on the south with a rounded nose, a 0.1 m spout with a push tap at 1.0 m over a 0.8 x 0.5 m drain grating, and two 0.15 m bollards on the west, one carrying the nameplate",
+          "materials": [
+            "concrete",
+            "stainless"
+          ],
+          "place": "south and west margins, 0.0-1.2 m"
+        }
+      ],
+      "circuits": [
+        "Process air: ambient -> Intake louvre and filter wall (west and south faces, no port) -> the adsorption sector of the Desiccant rotor and regeneration heater, which takes the moisture out of it -> the process fan of the Process and regeneration fans -> Discharge cowl and stack -> open air at 4.8 m (no port). What leaves is dry, and it gave its water to the wheel rather than to the refrigeration set.",
+        "Regeneration loop, closed inside the machine: the regeneration fan of the Process and regeneration fans -> the finned heater bank in the regeneration duct -> the regeneration sector of the Desiccant rotor and regeneration heater, where the hot air strips the moisture back off the gel -> the evaporator coil of the Refrigeration set and condenser coil, where it is chilled past its dew point and the condensate falls out -> back to the regeneration fan. Only this small stream is ever chilled, which is the whole trick of the machine.",
+        "Water: Condensate collector and mineralisation cartridge under the evaporator -> UV polishing barrel -> Product tank and delivery valve group -> water_out (east, 0.65 m flange pair), feeding the same Pipe runs and 0.65 m liquid consumers that G2 feeds; a Boiler water_in at 1.05 m is reached through the Pipe ladder's riser, which makes the height change, and the Coolant Valve is a source with only a coolant_out, so it is not on this line. Settlers on foot reach the push-tap spout on the south apron, as at G2."
+      ],
+      "paint": {
+        "painted": "the whole discharge stack and its cowl above 2.4 m, and the rotor housing's upper casing above 1.4 m \u2014 the two surfaces that carry the building's height, and between them enough of what the cameras see to reach the TL5 floor, which a band round the cowl skirt alone did not",
+        "plain": "skid, louvre wall, refrigeration rack, condensate set, product tank, cabinet and apron stay concrete, casing grey and stainless"
+      },
+      "accents": [
+        "led_teal: the strip down the control cabinet stile continuing up the south face of the stack to the cowl, so the far-zoom cue and the level cue are the same element",
+        "glass: the rotor inspection panel, the condensate sight tube, the UV lamp window and the tank level strip",
+        "cable_black: the floor trunk run from the cabinet to the rotor drive, the heater bank and the refrigeration set"
+      ],
+      "moving_groups": [
+        {
+          "name": "DesiccantRotor",
+          "pivot": "rotor hub, axis north-south at 1.4 m",
+          "motion": "turns slowly and continuously; the honeycomb face creeps past the inspection panel, carrying wet gel into the regeneration sector and dry gel back out"
+        },
+        {
+          "name": "ProcessFan",
+          "pivot": "fan hub on the rotor housing's north face at 1.9 m",
+          "motion": "spins whenever the machine is making water; it is the flow the louvre wall and the adsorption sector exist for"
+        },
+        {
+          "name": "RegenFan",
+          "pivot": "fan hub in the regeneration duct at 2.4 m",
+          "motion": "spins with the process fan, driving the closed loop round the heater, the regeneration sector and the evaporator"
+        },
+        {
+          "name": "CondenserFan",
+          "pivot": "fan hub on the east face at 1.4 m",
+          "motion": "spins while the refrigeration set runs"
+        },
+        {
+          "name": "DeliveryTap",
+          "pivot": "push tap on the south spout at 1.0 m",
+          "motion": "pressed and springs back; water runs only while it is held"
+        }
+      ],
+      "state_cues": {
+        "idle": "rotor and all three fans still, teal strip dim, tank level strip holding steady, cowl quiet",
+        "running": "rotor creeping, process fan drawing at the louvre wall, regeneration and condenser fans spinning, a drip visible in the condensate sight tube, the tank level strip rising, the teal strip lit steady and a faint heat shimmer at the cowl",
+        "blocked": "rotor and fans still with the tank level strip at full, the teal strip pulsing and the delivery flange dry"
+      },
+      "differs_from_previous": [
+        "hero scale: a 0.8 m cast discharge head over a bore becomes a 1.3 m rotor wheel in a packaged machine block, and the building has nothing below ground at all",
+        "material era moves from TL3 concrete, riveted steel, cast starter and cleated cable to TL5 machined casing grey, stainless, glass inspection panels and a flush control cabinet",
+        "accent count changes from black cable and brass fittings to a teal LED strip, four glass windows and hidden cable in a floor trunk; the brass disappears entirely",
+        "the building loses its site condition: G2 needs a well and a surge vessel, G3 needs only air, and the silhouette changes from a slim vessel-and-sounding-pipe pair to a solid block under a single 4.8 m cowl"
+      ],
+      "capital_components": [
+        "compressor",
+        "motor",
+        "vessel",
+        "piping",
+        "filter_media",
+        "electrical_components",
+        "chips"
+      ],
+      "slot_form": "",
+      "open_questions": [
+        "Should yield depend on a map humidity value, so a coastal site makes several times what a desert site makes? It is the honest behaviour and it gives the building a reason to exist in some places and not others, but it needs a per-map value that does not exist yet.",
+        "The water is distilled and then remineralised. Is that a different water grade from well water, and if so does the mineralisation cartridge become a consumable input (Mineral Salts) rather than a fixed part?",
+        "G3 is TL5 and uses a lot of power for a little water. Confirm that it should sit on the Water Pump ladder at all, rather than being its own late building, since a player who has G3 has usually solved water some other way."
+      ]
+    }
+  ],
+  "shared_changes_required": {
+    "ladder": "water_pump with rung pump\u2192pump_g2\u2192pump_g3; G1\u2192G2 explicit no-ports\u2192one-water-out contract_delta",
+    "material_family_allowlists": [
+      "Local_Water",
+      "Local_ForgedIron",
+      "Local_DarkAlloy",
+      "Local_FineConcrete",
+      "Local_SatinSteel",
+      "Local_SheetGrey",
+      "Local_CleanEnamel",
+      "Local_CoatedCabinet"
+    ],
+    "g1_factory_adapter": "At approved installation only, retain pump ID and gameplay dispatch while loading candidate LODs/shared finishes; preserve save/economy/placement tests",
+    "g2_g3_gameplay": "Candidate visuals are not implemented production, source placement or pipe simulation. No invented recipes, rates, utilities or storage capacities."
+  },
+  "source_hashes": {
+    "scripts/pump_factory.gd": "2947118128f84b41ace2107abf4d34d6821f61712046f5d44c8ede1a5c52a3f5",
+    "tools/blender/pump_builder.py": "e8a3dae78ab0e004a26c8d43441c04dee7d760474d7e8517dfb1569538a892cb",
+    "tests/pump_asset_test.gd": "39be82662eccfb2ad56917f302aaca8115444edac9aa3789a3ea0dfb7d346b75",
+    "tests/pump_production_test.gd": "8f9e482f28592d786e3797741776063e7842f4831e92f7f7a6f2d10b29cdf3b6",
+    "scripts/water/water_supply.gd": "2e8627dc6454c642a6b80cdcfcfb7618fb1ee1dd4439bf5582afb3a08343d6ca",
+    "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json": "627030cabfe547fedb3709042f6a703196633d3d5df9c7f625e49f5be29c5c38"
+  }
+}

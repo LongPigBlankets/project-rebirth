@@ -1,0 +1,237 @@
+{
+  "date": "2026-11-13",
+  "revision": "paired-v6",
+  "reviewer": "batch_design_review",
+  "verdict": "ready_for_owner_blender_review",
+  "critical_findings": 0,
+  "major_findings": 0,
+  "scope": "Independent exact saved-source static mesh/contact/access and six final Blender views. Runtime validation and installation deferred. No gear tooth rating, dynamic, electrical, thermal or structural certification.",
+  "footprint_m": [
+    10,
+    8
+  ],
+  "input_godot_m": [
+    -5,
+    1.05,
+    -1
+  ],
+  "builder": {
+    "path": "tools/blender/generator_paired_builder.py",
+    "sha256": "75edaa6d82b56bba8fbe7a5f6dbc8465d65b853938b1fa86b2c5696aa67049ec"
+  },
+  "shared_builder": {
+    "path": "tools/blender/generator_advanced_builder.py",
+    "sha256": "85a4f72d754384783c30b1e917ffedfc455e6ecb7b89634bc61d5349a4598d2a"
+  },
+  "audit_script": {
+    "path": ".asset-image/generators-tl5-plus-2026-11-13/paired-independent-audit.py",
+    "sha256": "20209327183b2fae9ce7c4ca6bfb03dbae7c4a239ec4715ff82ef2e172035940"
+  },
+  "assets": [
+    {
+      "id": "generator_g5",
+      "source": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v6/generator_g5.blend",
+        "sha256": "2a42c74325158e6c8cf80d4b8e21b8d4a5abe4b27fa82668315da3050cfc1060"
+      },
+      "artifact": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v6/generator_g5.glb",
+        "sha256": "27c6b5c3c203ce6f6fe31874eab8d4744a1b17572acea88c76cfb987aaa642fd"
+      },
+      "build_report": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v6/build-report.json",
+        "sha256": "21d5e13465b49d1c75f7c9eb191976d4f2b8190be57b623ce86aad1ce39e95c7"
+      },
+      "audits": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v6/paired-audit-near.json",
+          "sha256": "4cfc169f7538eb4d5a4d77bad28d8d2211bba13b7c172e3540ba9b6e0bc669ef",
+          "lod": "near",
+          "checks": 547,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v6/paired-audit-medium.json",
+          "sha256": "ae316ce6953759475774fc0eef285ce10abb310ce33d7015df78afdc27c69940",
+          "lod": "medium",
+          "checks": 547,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v6/paired-audit-far.json",
+          "sha256": "8b88724b62c6b0cd01bc8460d2afcd56dbf6d205cc45a45ecde378d111627a59",
+          "lod": "far",
+          "checks": 547,
+          "passed": true
+        }
+      ],
+      "lod_metrics": {
+        "near": {
+          "triangles": 49324,
+          "surfaces": 22,
+          "bounds": {
+            "min": [
+              -5.0,
+              -0.008,
+              -3.96
+            ],
+            "max": [
+              4.025,
+              3.312,
+              3.96
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 21528,
+          "surfaces": 21,
+          "bounds": {
+            "min": [
+              -5.0,
+              -0.008,
+              -3.96
+            ],
+            "max": [
+              4.025,
+              3.312,
+              3.96
+            ]
+          }
+        },
+        "far": {
+          "triangles": 13424,
+          "surfaces": 21,
+          "bounds": {
+            "min": [
+              -5.0,
+              -0.008,
+              -3.96
+            ],
+            "max": [
+              4.025,
+              3.312,
+              3.96
+            ]
+          }
+        }
+      },
+      "inspected_views": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v6/generator_g5-paired-front-iso.png",
+          "sha256": "2e67a71ac6e5590a45d24beec13cc6a36c723ffb81d49866c4849077ac0cfc9f"
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v6/generator_g5-paired-reverse-iso.png",
+          "sha256": "178ba8a8b4e314eee6eb7769c685757f929931bdec90eafc5b5179b021a9cfff"
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v6/generator_g5-paired-front-top.png",
+          "sha256": "f6a4089d104e384b9d4bf4d226fd4aabbb1d12c4617adb978455258f3a326b5f"
+        }
+      ]
+    },
+    {
+      "id": "generator_g6",
+      "source": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v6/generator_g6.blend",
+        "sha256": "71ec518e0e4064825d4f55f8e9bd885815a23682e16ff916a9332dff28994ba5"
+      },
+      "artifact": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v6/generator_g6.glb",
+        "sha256": "7c5480826939e50862fb55248af81413c11a633ed1e8e649c0b4ef0a65155883"
+      },
+      "build_report": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v6/build-report.json",
+        "sha256": "1b5a265afd7bc30c01e5c55caf96e63bfb83dfad3bd4da99f9eb914a762c16ba"
+      },
+      "audits": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v6/paired-audit-near.json",
+          "sha256": "697270389ea506d01fb2a51dd79c553cd67fc03321ed593174e2f3a859d6ba2c",
+          "lod": "near",
+          "checks": 619,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v6/paired-audit-medium.json",
+          "sha256": "413e62cee9dad432127377442a3d523d1d72c4bc01836c55f8042619d3b5b2bd",
+          "lod": "medium",
+          "checks": 619,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v6/paired-audit-far.json",
+          "sha256": "2101ec58f24c97b769248caaa99ab2113e7cf6fbc60c66f06d6c5db9c21a44d4",
+          "lod": "far",
+          "checks": 619,
+          "passed": true
+        }
+      ],
+      "lod_metrics": {
+        "near": {
+          "triangles": 63020,
+          "surfaces": 32,
+          "bounds": {
+            "min": [
+              -5.0,
+              -0.007,
+              -3.96
+            ],
+            "max": [
+              4.025,
+              4.67,
+              3.96
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 28176,
+          "surfaces": 31,
+          "bounds": {
+            "min": [
+              -5.0,
+              -0.007,
+              -3.96
+            ],
+            "max": [
+              4.025,
+              4.67,
+              3.96
+            ]
+          }
+        },
+        "far": {
+          "triangles": 18060,
+          "surfaces": 31,
+          "bounds": {
+            "min": [
+              -5.0,
+              -0.007,
+              -3.96
+            ],
+            "max": [
+              4.025,
+              4.67,
+              3.96
+            ]
+          }
+        }
+      },
+      "inspected_views": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v6/generator_g6-paired-front-iso.png",
+          "sha256": "fcde7dc180f4e5f5474f7b6e5b33df0831ec08ef31a31481a0891e769e9f4abb"
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v6/generator_g6-paired-reverse-wide-iso.png",
+          "sha256": "f1bf233b0f475c502754e63721940a2fbac78e6c74082cbedb1f0202e95a931e"
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v6/generator_g6-paired-front-top.png",
+          "sha256": "ffbab06f88ed96968dc237df9b30f90a84e5b16a7bf1811b72db51030020673d"
+        }
+      ]
+    }
+  ],
+  "total_checks": 3498
+}

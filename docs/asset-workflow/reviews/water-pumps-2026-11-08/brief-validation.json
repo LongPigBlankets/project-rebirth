@@ -1,0 +1,12 @@
+{
+  "scope": [
+    "pump_g2",
+    "pump_g3"
+  ],
+  "problems": {
+    "pump_g2": [],
+    "pump_g3": []
+  },
+  "unrelated_modules_unchanged": true,
+  "backup": ".asset-image/water-pumps-2026-11-08/brief-backup"
+}

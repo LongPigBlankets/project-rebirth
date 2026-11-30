@@ -1,0 +1,13 @@
+# G3 corner concept correction — v2
+
+Edit image1, the generated G3 CORNER concept. Images2 and3 are the owner-approved installed G3 straight model: use them to restore the low service-deck proportions and silver/dark-red/yellow material language. Produce one corrected complete asset, same realistic industrial rendering, neutral background and high three-quarter camera.
+
+Preserve: exactly TWO perpendicular guarded shaft arms forming an L, the enclosed silver right-angle gearbox at their junction, silver sleeve sections with dark-red rings, black mesh, rounded dark-red guard crowns, dark iron skid and grounded concrete pads. Keep both mechanical terminal couplings fully visible. Do not add an east/north arm, tee, cross, flywheel or another machine. Retain the6×6m plot and horizontal1.05m shaft axes.
+
+Main correction: the existing service platform is too tall and crowded. Replace it with a low supported platform whose walking surface is0.45m above ground, less than half the shaft-axis height. Put it entirely in the unused northeast quadrant beside the gearbox, not above or across either shaft arm. Use THREE equal0.15m rises, two intermediate treads at0.15/0.30m and the0.45m top landing. Tread going0.30m, clear stair width about0.9m. No tall stair tower, no four/five/six-step flight. Show the connection from the last step onto a clear top landing with a genuine opening through the rail. Rail tops are1.10m above the deck; continue handrails down both stair sides. Rail posts and tread support brackets visibly contact stringers/feet/deck. Close other exposed deck edges with guardrails and toe boards.
+
+Keep at least0.8m clear walking/standing width and an unobstructed landing. Move the tall lubricant canisters and compressor onto a separate grounded pad just outside the deck; they must not occupy the landing or block the stairs. Controls/gauges face the supported stance at a comfortable reachable height. Keep a slender beacon mast, maximum3.2m. Route thin service lines along supports and protected ground/skid routes; no unsupported crossing pipe or cable through the walking route. Yellow rail details remain at least1m inboard of mechanical docking faces.
+
+Clarify four dark-red reinforcing rings on the designated west-arm silver sleeve, matching the approved straight model. Keep shaft guards continuous and their mesh openings visible; only terminal coupling faces need exposed access. Preserve realistic texture variation, avoid mirror-chrome or uniformly black rendering.
+
+Frame the entire object and all supports with generous margins. No labels, dimensions, text, people, cutaway, collage or neighbouring equipment. This is a corrected visual concept for owner approval, not a finished model.

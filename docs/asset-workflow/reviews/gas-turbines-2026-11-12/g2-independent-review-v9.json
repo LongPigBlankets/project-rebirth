@@ -1,0 +1,193 @@
+{
+  "date": "2026-11-13",
+  "asset": "gas_turbine_g2",
+  "revision": "v9",
+  "reviewer": "batch_design_review",
+  "verdict": "ready_for_owner_blender_review",
+  "critical_findings": 0,
+  "major_findings": 0,
+  "scope": "Independent saved-source near/medium/far geometry, mechanism, process connections, operator routes and final Blender views. Coordinator-generated strict Godot preview report and sheet also inspected. Rest-pose articulated geometry only; no installation or operating/structural certification.",
+  "source": {
+    "path": ".asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v9/gas_turbine_g2.blend",
+    "sha256": "0bac08a830940490f461473172185d00f2bcd9a8c743ffd2c8d488d16e2599fa"
+  },
+  "runtime_artifact": {
+    "path": ".asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v9/gas_turbine_g2.glb",
+    "sha256": "271654e136db2bc61cc2912e72ab186c1866721ef81592c0fdca56896603a130"
+  },
+  "builder": {
+    "path": "tools/blender/gas_turbine_g2_builder.py",
+    "sha256": "d295994ed6862560ad8b3939e8db4aeb0ba21a2b28f8535ae4e1f1dbfb3b7ee1"
+  },
+  "audit_tool": {
+    "path": "tools/blender/gas_turbine_g2_access_audit.py",
+    "sha256": "197a4e80b23c039d22de3a7dd6565a9961dedb7f90c76ed1a6d9cbd4e08a29ef"
+  },
+  "layout": {
+    "path": "docs/asset-workflow/reviews/gas-turbines-2026-11-12/gas_turbine_g2-audit-layout.json",
+    "sha256": "c0570819df867588346b5cec2963c115e8bd52dd869f7aa8cca71d1905f3c96f"
+  },
+  "checks_total": 4212,
+  "audits": [
+    {
+      "path": ".asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v9/access-audit-near.json",
+      "sha256": "0928ea5b35e067f0dc3b0505aa65bcba3801ddac7e637fd5face2dc8f828f6e6",
+      "lod": "near",
+      "checks": 1404,
+      "passed": true,
+      "source_sha256": "0bac08a830940490f461473172185d00f2bcd9a8c743ffd2c8d488d16e2599fa",
+      "layout_sha256": "c0570819df867588346b5cec2963c115e8bd52dd869f7aa8cca71d1905f3c96f",
+      "empty_boolean_meshes": [
+        "HotBranch_FirstTurn_x+",
+        "HotBranch_FirstTurn_z+",
+        "HotBranch_RisingTurn_y+",
+        "HotRiser_InletTurn_z-"
+      ]
+    },
+    {
+      "path": ".asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v9/access-audit-medium.json",
+      "sha256": "8b534be1e16e89d80b7f09d6caf9beda8e2be034c5016d4be73854598b89f9e1",
+      "lod": "medium",
+      "checks": 1404,
+      "passed": true,
+      "source_sha256": "0bac08a830940490f461473172185d00f2bcd9a8c743ffd2c8d488d16e2599fa",
+      "layout_sha256": "c0570819df867588346b5cec2963c115e8bd52dd869f7aa8cca71d1905f3c96f",
+      "empty_boolean_meshes": [
+        "HotBranch_FirstTurn_x+.001",
+        "HotBranch_FirstTurn_z+.001",
+        "HotBranch_RisingTurn_y+.001",
+        "HotRiser_InletTurn_z-.001"
+      ]
+    },
+    {
+      "path": ".asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v9/access-audit-far.json",
+      "sha256": "3ad39e7eb012a66b878ca6a58f2e3c474d0025474109a59a367ac011df352c0e",
+      "lod": "far",
+      "checks": 1404,
+      "passed": true,
+      "source_sha256": "0bac08a830940490f461473172185d00f2bcd9a8c743ffd2c8d488d16e2599fa",
+      "layout_sha256": "c0570819df867588346b5cec2963c115e8bd52dd869f7aa8cca71d1905f3c96f",
+      "empty_boolean_meshes": [
+        "HotBranch_FirstTurn_x+.002",
+        "HotBranch_FirstTurn_z+.002",
+        "HotBranch_RisingTurn_y+.002",
+        "HotRiser_InletTurn_z-.002"
+      ]
+    }
+  ],
+  "build_report": {
+    "path": ".asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v9/build-report.json",
+    "sha256": "5235325b25f90f9dc13607adad6f465791d36ee455f247433c9d140d4ed35b29"
+  },
+  "lod_metrics": {
+    "near": {
+      "triangles": 64658,
+      "surfaces": 24,
+      "bounds": {
+        "min": [
+          -4.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          4.0,
+          12.0,
+          3.0
+        ]
+      }
+    },
+    "medium": {
+      "triangles": 40250,
+      "surfaces": 24,
+      "bounds": {
+        "min": [
+          -4.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          4.0,
+          12.0,
+          3.0
+        ]
+      }
+    },
+    "far": {
+      "triangles": 25748,
+      "surfaces": 24,
+      "bounds": {
+        "min": [
+          -4.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          4.0,
+          12.0,
+          3.0
+        ]
+      }
+    }
+  },
+  "articulated_groups": [
+    "Rotor",
+    "GuideVaneLinkage",
+    "OutputShaft",
+    "TurningGear",
+    "DiverterBlade",
+    "FeedPumpA",
+    "FeedPumpB",
+    "OilCoolerFan"
+  ],
+  "visuals": [
+    {
+      "path": ".asset-image/gas-turbines-2026-11-13/renders/v9/gas_turbine_g2-iso.png",
+      "sha256": "69ff7fb2ebcb9070f3bce4fc680964734917ef103ab05d76b55577beb87866a4",
+      "inspected": true
+    },
+    {
+      "path": ".asset-image/gas-turbines-2026-11-13/renders/v9/gas_turbine_g2-reverse-iso.png",
+      "sha256": "0580feaf0a46cf3ae958f70e394111cacd8a7eb77ab6757cc874ab1181e37d6e",
+      "inspected": true
+    },
+    {
+      "path": ".asset-image/gas-turbines-2026-11-13/renders/v9/gas_turbine_g2-southeast-iso.png",
+      "sha256": "78f414f8c81f277da63a1fc239edda601c314907b5e5a88c975ced5ee95fe6e4",
+      "inspected": true
+    }
+  ],
+  "runtime_verification": {
+    "report": {
+      "path": ".asset-image/gas-turbines-2026-11-13/preview-v9/preview-report.json",
+      "sha256": "bc1b85d9c1e1863bf060d796f058e5ea28e40fe9b7f051e5483b311549918ce3"
+    },
+    "sheet": {
+      "path": ".asset-image/gas-turbines-2026-11-13/preview-v9/review-sheet.png",
+      "sha256": "c1fdd4c6bddecdd8ab9591aa073027e755d9e74029918447b5ee0c124cfff78a"
+    },
+    "passed": true,
+    "test_summaries": {
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 571 checks, 0 failures",
+      "legibility_test": "LEGIBILITY_TEST: 13 checks, 0 failures",
+      "ladder_test": "LADDER_TEST: 18 checks, 0 failures"
+    },
+    "sheet_inspected": true,
+    "nonblocking_note": "G1/G2 mean colour warning is shared power-industry palette; their measured silhouette progression and legibility gates pass."
+  },
+  "baseline_corrections": [
+    "18 physical premix fuel feeds at every LOD",
+    "Sealed bypass/diverter socket",
+    "Sealed drum steam takeoff nozzle",
+    "Reinforced frame opening clear of cooled-gas outlet"
+  ],
+  "g1_sources_modified_by_reviewer": false,
+  "supersedes": "g2-independent-review-v8.json",
+  "material_revision": "All four complete ladder assemblies now ForgedIron charcoal, including rungs, stiles, handholds, cages, feet and supports. Charcoal decks and yellow walkway accents retained. Three final Blender views and runtime sheet inspected; no unintended recolouring or framing issues.",
+  "geometry_equivalence": {
+    "path": ".asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v9/geometry-equivalence-v8.json",
+    "sha256": "0b79f7038ea6a3483ade2e2e99c3bd876eded8a32261d91b02b3382394512f48",
+    "passed": true,
+    "method": "Every editable mesh name, parent, world transform, ordered vertex coordinate and polygon topology compared across all three LODs; materials excluded."
+  }
+}

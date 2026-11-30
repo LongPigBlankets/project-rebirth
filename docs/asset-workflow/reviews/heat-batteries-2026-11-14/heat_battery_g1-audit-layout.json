@@ -1,0 +1,478 @@
+{
+  "kind": "heat_battery_g1",
+  "review_state": "ready_for_saved_source_audit",
+  "height_max": 7.2,
+  "routes": [
+    {
+      "label": "Middle receiving stance to upper-flight approach",
+      "points": [
+        [
+          -2.45,
+          2.35,
+          3.3
+        ],
+        [
+          -1.15,
+          2.35,
+          3.3
+        ]
+      ]
+    },
+    {
+      "label": "Middle landing to hatch via open north join",
+      "points": [
+        [
+          -1.15,
+          2.35,
+          3.3
+        ],
+        [
+          -1.15,
+          2.35,
+          2.5
+        ],
+        [
+          0.1,
+          2.35,
+          2.5
+        ],
+        [
+          0.1,
+          2.35,
+          2.2
+        ],
+        [
+          -0.35,
+          2.35,
+          2.2
+        ]
+      ]
+    },
+    {
+      "label": "Hatch bridge to mixer stance",
+      "points": [
+        [
+          -0.35,
+          2.35,
+          2.2
+        ],
+        [
+          0.1,
+          2.35,
+          2.25
+        ],
+        [
+          1.9,
+          2.35,
+          2.25
+        ]
+      ]
+    },
+    {
+      "label": "Upper receiving stance to heater approach",
+      "points": [
+        [
+          -0.05,
+          4.6,
+          3.3
+        ],
+        [
+          0.8,
+          4.6,
+          3.3
+        ],
+        [
+          0.8,
+          4.6,
+          2.3
+        ],
+        [
+          0.3,
+          4.6,
+          1.15
+        ]
+      ]
+    },
+    {
+      "label": "South roof terminal lane",
+      "points": [
+        [
+          0.3,
+          4.6,
+          1.15
+        ],
+        [
+          -2.1,
+          4.6,
+          1.25
+        ]
+      ]
+    },
+    {
+      "label": "West roof lane to north terminals",
+      "points": [
+        [
+          -2.1,
+          4.6,
+          1.25
+        ],
+        [
+          -2.1,
+          4.6,
+          -1.4
+        ],
+        [
+          0.25,
+          4.6,
+          -1.4
+        ]
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "label": "Inspection hatch",
+      "feet": [
+        -0.35,
+        2.35,
+        2.2
+      ],
+      "facing": "north",
+      "prefix": "Rock_Inspection_handle"
+    },
+    {
+      "label": "Mixer control",
+      "feet": [
+        1.9,
+        2.35,
+        2.25
+      ],
+      "facing": "north",
+      "prefix": "Mixing_Handwheel"
+    },
+    {
+      "label": "Ground dial observation",
+      "feet": [
+        -2.25,
+        0,
+        2.25
+      ],
+      "facing": "north",
+      "prefix": "Accent_Dials",
+      "allow_crouch": false
+    },
+    {
+      "label": "Raised heater junction 0",
+      "feet": [
+        -1.05,
+        4.6,
+        -1.4
+      ],
+      "facing": "south",
+      "prefix": "Heater_ReachableJunction0"
+    },
+    {
+      "label": "Raised heater junction 1",
+      "feet": [
+        -0.30000000000000004,
+        4.6,
+        -1.4
+      ],
+      "facing": "south",
+      "prefix": "Heater_ReachableJunction1"
+    },
+    {
+      "label": "Raised heater junction 2",
+      "feet": [
+        0.25,
+        4.6,
+        -1.4
+      ],
+      "facing": "south",
+      "prefix": "Heater_ReachableJunction2"
+    },
+    {
+      "label": "Raised heater junction 3",
+      "feet": [
+        -1.05,
+        4.6,
+        1.15
+      ],
+      "facing": "north",
+      "prefix": "Heater_ReachableJunction3"
+    },
+    {
+      "label": "Raised heater junction 4",
+      "feet": [
+        -0.30000000000000004,
+        4.6,
+        1.15
+      ],
+      "facing": "north",
+      "prefix": "Heater_ReachableJunction4"
+    },
+    {
+      "label": "Raised heater junction 5",
+      "feet": [
+        0.44999999999999996,
+        4.6,
+        1.15
+      ],
+      "facing": "north",
+      "prefix": "Heater_ReachableJunction5"
+    }
+  ],
+  "aisles": [
+    {
+      "label": "South roof .9m clear lane",
+      "min": [
+        -2.35,
+        4.68,
+        0.84
+      ],
+      "max": [
+        1.2,
+        6.4399999999999995,
+        1.74
+      ],
+      "width_axis": 2,
+      "support_prefixes": [
+        "Top_MaintenanceSouth"
+      ]
+    },
+    {
+      "label": "West roof .9m clear lane",
+      "min": [
+        -2.58,
+        4.68,
+        -1.6
+      ],
+      "max": [
+        -1.68,
+        6.4399999999999995,
+        0.7
+      ],
+      "width_axis": 0,
+      "support_prefixes": [
+        "Top_MaintenanceWest"
+      ]
+    },
+    {
+      "label": "North roof .9m clear lane",
+      "min": [
+        -1.6,
+        4.68,
+        -1.88
+      ],
+      "max": [
+        0.5,
+        6.4399999999999995,
+        -0.98
+      ],
+      "width_axis": 2,
+      "support_prefixes": [
+        "Top_MaintenanceNorth"
+      ]
+    },
+    {
+      "label": "North bypass around upper forward ladder",
+      "min": [
+        -1.65,
+        2.43,
+        2.06
+      ],
+      "max": [
+        0.25,
+        4.19,
+        2.96
+      ],
+      "width_axis": 2,
+      "support_prefixes": [
+        "Access_0"
+      ]
+    },
+    {
+      "label": "Mixer-spur open junction",
+      "min": [
+        1.15,
+        2.43,
+        1.87
+      ],
+      "max": [
+        1.55,
+        4.19,
+        2.77
+      ],
+      "width_axis": 2,
+      "support_prefixes": [
+        "Middle_HatchApproach",
+        "Middle_ActuatorSpur",
+        "Access_0"
+      ]
+    }
+  ],
+  "ladders": [
+    {
+      "label": "Flight0",
+      "facing": "east",
+      "bottom": 0.12,
+      "top": 2.35,
+      "climb_position": [
+        -3.5500000000000003,
+        0.12,
+        3.3
+      ],
+      "rung_prefix": "Access_Flight0_rung",
+      "handhold_prefix": "Access_Flight0_handhold",
+      "exit_points": [
+        [
+          -3.5500000000000003,
+          2.35,
+          3.3
+        ],
+        [
+          -2.45,
+          2.35,
+          3.3
+        ]
+      ],
+      "receiving_floor_prefixes": [
+        "Access_Flight0_forward_step"
+      ]
+    },
+    {
+      "label": "Flight1",
+      "facing": "east",
+      "bottom": 2.35,
+      "top": 4.6,
+      "climb_position": [
+        -1.15,
+        2.35,
+        3.3
+      ],
+      "rung_prefix": "Access_Flight1_rung",
+      "handhold_prefix": "Access_Flight1_handhold",
+      "exit_points": [
+        [
+          -1.15,
+          4.6,
+          3.3
+        ],
+        [
+          -0.05,
+          4.6,
+          3.3
+        ]
+      ],
+      "receiving_floor_prefixes": [
+        "Access_Flight1_forward_step"
+      ]
+    }
+  ],
+  "circuit_chains": [
+    {
+      "label": "Bed charge air",
+      "members": [
+        "Blower_Volute",
+        "Blower_Discharge",
+        "Blower_ColdPlenum",
+        "Rock_BrickPlenum"
+      ]
+    },
+    {
+      "label": "Hot discharge",
+      "members": [
+        "=Hero_Store",
+        "Hot_TopToMix",
+        "Mixing_ValveBody",
+        "Hot_MixDowncomer",
+        "Heat_ContinuousTransition"
+      ]
+    },
+    {
+      "label": "Bypass to mixer",
+      "members": [
+        "Blower_ColdPlenum",
+        "Cold_Bypass",
+        "Mixing_ValveBody"
+      ]
+    },
+    {
+      "label": "Connected relief",
+      "members": [
+        "Hot_TopToMix",
+        "Mast_ConnectedService",
+        "Mast_InnerPipe"
+      ]
+    }
+  ],
+  "joins": [],
+  "part_bounds": [
+    {
+      "label": "G1 declared casing extent",
+      "prefix": "Hero_Store",
+      "min": [
+        -2.45,
+        0.98,
+        -1.85
+      ],
+      "max": [
+        1.25,
+        4.41,
+        1.85
+      ]
+    }
+  ],
+  "lod_counts": [],
+  "revision": "Owner forward-facing ladders and half-height guardrails",
+  "poses": [
+    {
+      "label": "Flight0 receiving turn",
+      "feet": [
+        -2.45,
+        2.35,
+        3.3
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "Flight0 approach turn",
+      "feet": [
+        -3.5500000000000003,
+        0.12,
+        3.3
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "Flight1 receiving turn",
+      "feet": [
+        -0.05,
+        4.6,
+        3.3
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "Flight1 approach turn",
+      "feet": [
+        -1.15,
+        2.35,
+        3.3
+      ],
+      "facing": "turn"
+    }
+  ],
+  "guardrails": [
+    {
+      "label": "Platform0 half-height south guard",
+      "prefix": "Accent_Access_SouthGuard0_rail",
+      "floor": 2.35
+    },
+    {
+      "label": "Platform1 half-height south guard",
+      "prefix": "Accent_Access_SouthGuard1_rail",
+      "floor": 4.6
+    }
+  ]
+}

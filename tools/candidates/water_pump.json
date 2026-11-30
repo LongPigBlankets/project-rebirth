@@ -1,0 +1,241 @@
+{
+  "family": "water_pump",
+  "builder": "water_pump_builder.py",
+  "factory": "retort",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/water_pump",
+  "source_dir": "art_source/water_pump",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "pump",
+      "name": "Water Pump G1 \u00b7 Timber force-pump tower",
+      "ladder": "water_pump",
+      "grade": 1,
+      "tech_level": 1,
+      "industry": "civic",
+      "kind": "building",
+      "footprint": [
+        2,
+        2
+      ],
+      "height_max": 10.8,
+      "budget": {
+        "near": 20000,
+        "medium": 12000,
+        "far": 7000,
+        "surfaces": 8
+      },
+      "ports": [],
+      "moving_groups": [
+        "LeverAssembly",
+        "Piston"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_ForceCylinder",
+          "Hero_LeverArm"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [],
+      "components": [],
+      "slot_form": "",
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Owner-approved tall-v2 visual direction with mandatory corrected independent fluid circuits and continuous maintenance access. At least10m actual height; rest-pose articulated geometry only. No installation or gameplay changes.",
+      "budget_rationale": "Budget established before modelling for new10\u201311m tower, supported fluid routes and multiple ladder flights/landings; old low G1 geometry budget is superseded by owner-authorized complete rebuild. Strict style and geometry acceptance unchanged.",
+      "concept_review": "docs/asset-workflow/reviews/water-pumps-2026-11-08/tall-v2-visual-review.md",
+      "tall_elements": [
+        {
+          "name": "Timber header",
+          "x": -0.65,
+          "z": 0,
+          "radius": 0.8,
+          "height": 10.5
+        }
+      ]
+    },
+    {
+      "id": "pump_g2",
+      "name": "Water Pump G2 \u00b7 Groundwater header tower",
+      "ladder": "water_pump",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "civic",
+      "kind": "building",
+      "footprint": [
+        2,
+        2
+      ],
+      "height_max": 11.3,
+      "budget": {
+        "near": 30000,
+        "medium": 18000,
+        "far": 10000,
+        "surfaces": 16
+      },
+      "ports": [
+        {
+          "id": "water_out",
+          "offset": [
+            1,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water"
+          ]
+        }
+      ],
+      "moving_groups": [
+        "PumpShaft",
+        "GuardedDriveHub",
+        "TapLever"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_BoreCasing",
+          "Hero_DischargeHead",
+          "Hero_Motor",
+          "Hero_ClosedSurgeVessel"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_"
+      ],
+      "components": [
+        "motor",
+        "piping",
+        "moving_parts",
+        "vessel",
+        "concrete",
+        "electrical_components"
+      ],
+      "slot_form": "",
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Owner-approved tall-v2 visual direction with mandatory corrected independent fluid circuits and continuous maintenance access. At least10m actual height; rest-pose articulated geometry only. No installation or gameplay changes.",
+      "budget_rationale": "Budget established before modelling for new10\u201311m tower, supported fluid routes and multiple ladder flights/landings; old low G1 geometry budget is superseded by owner-authorized complete rebuild. Strict style and geometry acceptance unchanged.",
+      "concept_review": "docs/asset-workflow/reviews/water-pumps-2026-11-08/tall-v2-visual-review.md",
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "tall_elements": [
+        {
+          "name": "Elevated water header",
+          "x": -0.65,
+          "z": 0,
+          "radius": 0.9,
+          "height": 11
+        }
+      ]
+    },
+    {
+      "id": "pump_g3",
+      "name": "Water Pump G3 \u00b7 Atmospheric collection tower",
+      "ladder": "water_pump",
+      "grade": 3,
+      "tech_level": 5,
+      "industry": "civic",
+      "kind": "building",
+      "footprint": [
+        2,
+        2
+      ],
+      "height_max": 11.3,
+      "budget": {
+        "near": 40000,
+        "medium": 24000,
+        "far": 14000,
+        "surfaces": 18
+      },
+      "ports": [
+        {
+          "id": "water_out",
+          "offset": [
+            1,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water"
+          ]
+        }
+      ],
+      "moving_groups": [
+        "DesiccantRotor",
+        "ProcessFan",
+        "RegenFan",
+        "CondenserFan",
+        "DeliveryTap"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_RawReceiver",
+          "Hero_RotorCasing",
+          "Hero_DesiccantRotor",
+          "Hero_EvaporatorChamber"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_"
+      ],
+      "components": [
+        "compressor",
+        "motor",
+        "vessel",
+        "piping",
+        "filter_media",
+        "electrical_components",
+        "chips"
+      ],
+      "slot_form": "",
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Owner-approved tall-v2 visual direction with mandatory corrected independent fluid circuits and continuous maintenance access. At least10m actual height; rest-pose articulated geometry only. No installation or gameplay changes.",
+      "budget_rationale": "Budget established before modelling for new10\u201311m tower, supported fluid routes and multiple ladder flights/landings; old low G1 geometry budget is superseded by owner-authorized complete rebuild. Strict style and geometry acceptance unchanged.",
+      "concept_review": "docs/asset-workflow/reviews/water-pumps-2026-11-08/tall-v2-visual-review.md",
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "tall_elements": [
+        {
+          "name": "Stacked atmospheric process core",
+          "x": -0.63,
+          "z": -0.05,
+          "radius": 1.15,
+          "height": 11
+        },
+        {
+          "name": "Dry-air cowl",
+          "x": -0.79,
+          "z": -1.26,
+          "radius": 0.32,
+          "height": 11
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "date": "2026-11-12",
+  "requests": [
+    {
+      "id": "transmission_g2_corner",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_corner-v1.png.json",
+      "usage": {
+        "input_tokens": 4157,
+        "input_tokens_details": {
+          "image_tokens": 3072,
+          "text_tokens": 1085
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4500
+      },
+      "image_sha256": "e42fc6f47ca90293d9dca92fa9bf030379d2d635326a476bd90d39605637bdb0"
+    },
+    {
+      "id": "transmission_g2_tee",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_tee-v1.png.json",
+      "usage": {
+        "input_tokens": 4179,
+        "input_tokens_details": {
+          "image_tokens": 3072,
+          "text_tokens": 1107
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4522
+      },
+      "image_sha256": "ba40791523136e09ed2ab394d7504c2cf6171e21c8a6b766144da385bb052ebf"
+    },
+    {
+      "id": "transmission_g2_cross",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_cross-v1.png.json",
+      "usage": {
+        "input_tokens": 4207,
+        "input_tokens_details": {
+          "image_tokens": 3072,
+          "text_tokens": 1135
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4550
+      },
+      "image_sha256": "0dde3d6582b5a84f2f6d690823fcbe2af4deda6e3b51bb345d94b219c6926176"
+    },
+    {
+      "id": "transmission_g3_corner",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v1.png.json",
+      "usage": {
+        "input_tokens": 4274,
+        "input_tokens_details": {
+          "image_tokens": 3072,
+          "text_tokens": 1202
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4617
+      },
+      "image_sha256": "e56d7e84d2167f2ad4b8c9c50f525d4e8768bd640caa4948823ad04018dc095d"
+    },
+    {
+      "id": "transmission_g3_tee",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_tee-v1.png.json",
+      "usage": {
+        "input_tokens": 4296,
+        "input_tokens_details": {
+          "image_tokens": 3072,
+          "text_tokens": 1224
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4639
+      },
+      "image_sha256": "5bac4b67cb12a3ef22f25d70783498aebc30e07a88981ada6c1fc7a612278208"
+    },
+    {
+      "id": "transmission_g3_cross",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_cross-v1.png.json",
+      "usage": {
+        "input_tokens": 4324,
+        "input_tokens_details": {
+          "image_tokens": 3072,
+          "text_tokens": 1252
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4667
+      },
+      "image_sha256": "75cc28e0a0766679390306ea6676df5a631c368c22f086ed6a5862c5cb0577ee"
+    }
+  ],
+  "totals": {
+    "input_tokens": 25437,
+    "output_tokens": 2058,
+    "total_tokens": 27495
+  },
+  "automatic_retries": 0,
+  "agent_token_usage": null
+}

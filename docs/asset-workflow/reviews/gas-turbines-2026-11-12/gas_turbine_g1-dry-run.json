@@ -1,0 +1,11 @@
+{
+  "status": "dry_run",
+  "model": "gpt-image-2.5-sunburst-2026-09-08",
+  "endpoint": "/images/edits",
+  "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g1-v1.png",
+  "prompt_characters": 8431,
+  "reference_count": 1,
+  "size": "1024x1536",
+  "quality": "medium",
+  "message": "No files written, no API call. Add --execute to make ONE paid request."
+}

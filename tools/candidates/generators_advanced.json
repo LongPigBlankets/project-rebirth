@@ -1,0 +1,193 @@
+{
+  "family": "generators",
+  "builder": "generator_paired_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/power",
+  "source_dir": "art_source/power",
+  "style_enforcement": "strict",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "candidates": [
+    {
+      "id": "generator_g5",
+      "name": "Generator G5 \u00b7 Permanent magnet",
+      "ladder": "generator",
+      "grade": 5,
+      "tech_level": 5,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        5,
+        4
+      ],
+      "height_max": 3.4,
+      "ports": [
+        {
+          "id": "mechanical_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        }
+      ],
+      "port_areas": [],
+      "slot_form": "",
+      "budget": {
+        "near": 65000,
+        "medium": 35000,
+        "far": 21000,
+        "surfaces": 30
+      },
+      "moving_groups": [
+        "RotorA",
+        "RotorB",
+        "CouplingA",
+        "CouplingB",
+        "DriveInput",
+        "DistributionShaft",
+        "CoolerA",
+        "CoolerB"
+      ],
+      "motion": "articulated",
+      "enclosable": true,
+      "visual_profile": "tl5_plus",
+      "hero": {
+        "objects": [
+          "A_Hero_MainShell",
+          "B_Hero_MainShell"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_LocalStatus",
+        "Accent_AccessNosings",
+        "Accent_ControlCable",
+        "Accent_OilLevel"
+      ],
+      "components": [
+        "magnetic_core",
+        "conductive_alloy",
+        "rare_earths",
+        "frame",
+        "moving_parts",
+        "insulator",
+        "electrical_components"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "lineup": [],
+      "notes": "Owner2026-11-14 requested contrast/growth revisions and new renders before installation; true shell lengths5.4m/6.8m, brighter casings, ground-connected oil sight glass. No install.",
+      "budget_rationale": "Owner-requested enlarged10x8m paired generator package, two complete rotary machines, shared bevel distribution, separate closed cooling circuits, service aisle and two maintenance rails on G6. Three authored LODs.",
+      "tall_elements": [
+        {
+          "name": "Converter cabinets",
+          "x": 3.55,
+          "z": 0,
+          "radius": 0.5,
+          "height": 3.32
+        }
+      ]
+    },
+    {
+      "id": "generator_g6",
+      "name": "Generator G6 \u00b7 Magnetless wound rotor",
+      "ladder": "generator",
+      "grade": 6,
+      "tech_level": 5,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        5,
+        4
+      ],
+      "height_max": 4.8,
+      "ports": [
+        {
+          "id": "mechanical_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        }
+      ],
+      "port_areas": [],
+      "slot_form": "",
+      "budget": {
+        "near": 80000,
+        "medium": 42000,
+        "far": 25000,
+        "surfaces": 40
+      },
+      "moving_groups": [
+        "RotorA",
+        "RotorB",
+        "CouplingA",
+        "CouplingB",
+        "DriveInput",
+        "DistributionShaft",
+        "CoolerA",
+        "CoolerB",
+        "ExciterArmatureA",
+        "ExciterArmatureB",
+        "LiftingTrolleyA",
+        "LiftingTrolleyB"
+      ],
+      "motion": "articulated",
+      "enclosable": true,
+      "visual_profile": "tl5_plus",
+      "hero": {
+        "objects": [
+          "A_Hero_MainShell",
+          "B_Hero_MainShell"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_LocalStatus",
+        "Accent_AccessNosings",
+        "Accent_ControlCable",
+        "Accent_OilLevel",
+        "Accent_HoistControls"
+      ],
+      "components": [
+        "magnetic_core",
+        "conductive_alloy",
+        "wire",
+        "frame",
+        "moving_parts",
+        "insulator",
+        "electrical_components"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "lineup": [],
+      "notes": "Owner2026-11-14 requested contrast/growth revisions and new renders before installation; true shell lengths5.4m/6.8m, brighter casings, ground-connected oil sight glass. No install.",
+      "budget_rationale": "Owner-requested enlarged10x8m paired generator package, two complete rotary machines, shared bevel distribution, separate closed cooling circuits, service aisle and two maintenance rails on G6. Three authored LODs.",
+      "tall_elements": [
+        {
+          "name": "Twin maintenance beams",
+          "x": 0,
+          "z": 0,
+          "radius": 0.2,
+          "height": 4.67
+        }
+      ]
+    }
+  ]
+}

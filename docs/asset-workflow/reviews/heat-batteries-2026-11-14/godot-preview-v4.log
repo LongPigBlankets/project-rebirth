@@ -1,0 +1,515 @@
+{
+  "status": "previewing",
+  "route": "heat_battery_g1",
+  "routes": [
+    "heat_battery_g1",
+    "heat_battery_g2",
+    "heat_battery_g3",
+    "heat_battery_g4"
+  ],
+  "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g1-v9",
+  "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4",
+  "copy": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/project",
+  "installs": {
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g1-v9/heat_battery_g1.glb": "assets/buildings/heat_battery/heat_battery_g1.glb",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g1-v9/heat_battery_g1.blend": "art_source/heat_battery/heat_battery_g1.blend",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g1-v9/heat_battery_g1_metrics.json": "art_source/heat_battery/heat_battery_g1_metrics.json",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g2-v6/heat_battery_g2.glb": "assets/buildings/heat_battery/heat_battery_g2.glb",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g2-v6/heat_battery_g2.blend": "art_source/heat_battery/heat_battery_g2.blend",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g2-v6/heat_battery_g2_metrics.json": "art_source/heat_battery/heat_battery_g2_metrics.json",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g3-v7/heat_battery_g3.glb": "assets/buildings/heat_battery/heat_battery_g3.glb",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g3-v7/heat_battery_g3.blend": "art_source/heat_battery/heat_battery_g3.blend",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g3-v7/heat_battery_g3_metrics.json": "art_source/heat_battery/heat_battery_g3_metrics.json",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g4-v8/heat_battery_g4.glb": "assets/buildings/heat_battery/heat_battery_g4.glb",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g4-v8/heat_battery_g4.blend": "art_source/heat_battery/heat_battery_g4.blend",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g4-v8/heat_battery_g4_metrics.json": "art_source/heat_battery/heat_battery_g4_metrics.json"
+  },
+  "kinds": [],
+  "candidates": [
+    {
+      "id": "heat_battery_g1",
+      "name": "Heat Battery G1 \u00b7 Crushed-rock bin",
+      "ladder": "heat_battery",
+      "grade": 1,
+      "tech_level": 3,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        4,
+        4
+      ],
+      "height_max": 7.2,
+      "ports": [
+        {
+          "id": "heat_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        }
+      ],
+      "port_areas": [],
+      "slot_form": "",
+      "budget": {
+        "near": 70000,
+        "medium": 45000,
+        "far": 26000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "Blower",
+        "ThroatDamper",
+        "ReliefCowl"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_Store"
+        ],
+        "growth_axis": "y"
+      },
+      "accent_objects": [
+        "Accent_Access",
+        "Accent_Dials"
+      ],
+      "components": [
+        "vessel",
+        "frame",
+        "insulation",
+        "sand",
+        "piping",
+        "electrical_components"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 180
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "concept_review": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-visual-review.md",
+      "notes": "Owner approved concepts and engineering corrections for build2026-11-14. Staged review only; articulated rest poses.",
+      "budget_rationale": "Prebuild allocation for full connected circuits, supported access with physical side exits, valves/guards, all three LODs, and G4 individual ceramic tiles. Shared equal family budget protects tall later grades.",
+      "tall_elements": [
+        {
+          "name": "Relief or ullage mast",
+          "x": 2.25,
+          "z": -2.8,
+          "radius": 0.5,
+          "height": 7.2
+        }
+      ],
+      "lineup": [],
+      "family": "heat_battery",
+      "factory": "power",
+      "static_group": "Static",
+      "style_enforcement": "strict",
+      "legibility_enforcement": "strict",
+      "acceptance": {
+        "triangle_multiplier": 1.0,
+        "exclude_port_band_surface": false,
+        "legibility": "strict"
+      },
+      "glb": "res://assets/buildings/heat_battery/heat_battery_g1.glb",
+      "metrics": "res://art_source/heat_battery/heat_battery_g1_metrics.json"
+    },
+    {
+      "id": "heat_battery_g2",
+      "name": "Heat Battery G2 \u00b7 Firebrick checker stack",
+      "ladder": "heat_battery",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        4,
+        4
+      ],
+      "height_max": 8.4,
+      "ports": [
+        {
+          "id": "heat_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        }
+      ],
+      "port_areas": [],
+      "slot_form": "",
+      "budget": {
+        "near": 70000,
+        "medium": 45000,
+        "far": 26000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "FanSet",
+        "BlendingValve",
+        "ReliefCap"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_Store"
+        ],
+        "growth_axis": "y"
+      },
+      "accent_objects": [
+        "Accent_Access",
+        "Accent_Cables",
+        "Accent_Status"
+      ],
+      "components": [
+        "brick",
+        "frame",
+        "insulation",
+        "piping",
+        "electrical_components",
+        "sheet",
+        "motor"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 180
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "concept_review": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-visual-review.md",
+      "notes": "Owner approved concepts and engineering corrections for build2026-11-14. Staged review only; articulated rest poses.",
+      "budget_rationale": "Prebuild allocation for full connected circuits, supported access with physical side exits, valves/guards, all three LODs, and G4 individual ceramic tiles. Shared equal family budget protects tall later grades.",
+      "tall_elements": [
+        {
+          "name": "Relief or ullage mast",
+          "x": -2.85,
+          "z": -2.9,
+          "radius": 0.5,
+          "height": 8.4
+        }
+      ],
+      "lineup": [],
+      "family": "heat_battery",
+      "factory": "power",
+      "static_group": "Static",
+      "style_enforcement": "strict",
+      "legibility_enforcement": "strict",
+      "acceptance": {
+        "triangle_multiplier": 1.0,
+        "exclude_port_band_surface": false,
+        "legibility": "strict"
+      },
+      "glb": "res://assets/buildings/heat_battery/heat_battery_g2.glb",
+      "metrics": "res://art_source/heat_battery/heat_battery_g2_metrics.json"
+    },
+    {
+      "id": "heat_battery_g3",
+      "name": "Heat Battery G3 \u00b7 Two-tank molten salt",
+      "ladder": "heat_battery",
+      "grade": 3,
+      "tech_level": 4,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        4,
+        4
+      ],
+      "height_max": 10.2,
+      "ports": [
+        {
+          "id": "heat_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        }
+      ],
+      "port_areas": [],
+      "slot_form": "",
+      "budget": {
+        "near": 70000,
+        "medium": 45000,
+        "far": 26000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "ColdSaltPump",
+        "HotSaltPump",
+        "ExchangerFan",
+        "LevelIndicators"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_Store"
+        ],
+        "growth_axis": "y"
+      },
+      "accent_objects": [
+        "Accent_Access",
+        "Accent_Cables",
+        "Accent_Status",
+        "Accent_Freeze"
+      ],
+      "components": [
+        "vessel",
+        "piping",
+        "motor",
+        "insulation",
+        "mineral_salts",
+        "frame",
+        "electrical_components"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 180
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "concept_review": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-visual-review.md",
+      "notes": "Owner approved concepts and engineering corrections for build2026-11-14. Staged review only; articulated rest poses.",
+      "budget_rationale": "Prebuild allocation for full connected circuits, supported access with physical side exits, valves/guards, all three LODs, and G4 individual ceramic tiles. Shared equal family budget protects tall later grades.",
+      "tall_elements": [
+        {
+          "name": "Relief or ullage mast",
+          "x": -3.48,
+          "z": -2.65,
+          "radius": 0.5,
+          "height": 10.2
+        }
+      ],
+      "lineup": [],
+      "family": "heat_battery",
+      "factory": "power",
+      "static_group": "Static",
+      "style_enforcement": "strict",
+      "legibility_enforcement": "strict",
+      "acceptance": {
+        "triangle_multiplier": 1.0,
+        "exclude_port_band_surface": false,
+        "legibility": "strict"
+      },
+      "glb": "res://assets/buildings/heat_battery/heat_battery_g3.glb",
+      "metrics": "res://art_source/heat_battery/heat_battery_g3_metrics.json"
+    },
+    {
+      "id": "heat_battery_g4",
+      "name": "Heat Battery G4 \u00b7 Sealed graphite block",
+      "ladder": "heat_battery",
+      "grade": 4,
+      "tech_level": 5,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        4,
+        4
+      ],
+      "height_max": 11.4,
+      "ports": [
+        {
+          "id": "heat_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        },
+        {
+          "id": "inert_gas_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "air",
+          "height": 1.05,
+          "carries": [
+            "new:argon"
+          ]
+        }
+      ],
+      "port_areas": [],
+      "slot_form": "",
+      "budget": {
+        "near": 70000,
+        "medium": 45000,
+        "far": 26000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "RadiantShutter",
+        "SightPortCover",
+        "DischargeBlower",
+        "VacuumSet"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_Store"
+        ],
+        "growth_axis": "y"
+      },
+      "accent_objects": [
+        "Accent_Teal",
+        "Accent_Isolator",
+        "Accent_BusGuard",
+        "Accent_Status",
+        "Accent_Flow"
+      ],
+      "components": [
+        "vessel",
+        "carbon",
+        "insulation",
+        "durable_alloy",
+        "frame",
+        "piping",
+        "electrical_components"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 180
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "concept_review": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-visual-review.md",
+      "notes": "Owner approved concepts and engineering corrections for build2026-11-14. Staged review only; articulated rest poses.",
+      "budget_rationale": "Prebuild allocation for full connected circuits, supported access with physical side exits, valves/guards, all three LODs, and G4 individual ceramic tiles. Shared equal family budget protects tall later grades.",
+      "tall_elements": [
+        {
+          "name": "Relief or ullage mast",
+          "x": -3.1,
+          "z": -2.75,
+          "radius": 0.5,
+          "height": 11.4
+        }
+      ],
+      "lineup": [],
+      "family": "heat_battery",
+      "factory": "power",
+      "static_group": "Static",
+      "style_enforcement": "strict",
+      "legibility_enforcement": "strict",
+      "acceptance": {
+        "triangle_multiplier": 1.0,
+        "exclude_port_band_surface": false,
+        "legibility": "strict"
+      },
+      "glb": "res://assets/buildings/heat_battery/heat_battery_g4.glb",
+      "metrics": "res://art_source/heat_battery/heat_battery_g4_metrics.json"
+    }
+  ],
+  "candidates_file": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/candidates.json",
+  "tests": [
+    "asset_contract_test",
+    "candidate_asset_test",
+    "legibility_test",
+    "ladder_test"
+  ],
+  "ladder_scope": null,
+  "commands": {
+    "import": [
+      "/Users/crisu/.agent-shims/godot",
+      "--headless",
+      "--editor",
+      "--path",
+      "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/project",
+      "--import"
+    ],
+    "capture": [
+      "/Users/crisu/.agent-shims/godot",
+      "--log-file",
+      "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/capture-engine.log",
+      "--path",
+      "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/project",
+      "--script",
+      "res://tests/asset_preview_capture.gd",
+      "--",
+      "--out",
+      "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/captures",
+      "--candidates",
+      "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/candidates.json",
+      "--batch-lineup"
+    ],
+    "tests": {
+      "asset_contract_test": [
+        "/Users/crisu/.agent-shims/godot",
+        "--headless",
+        "--log-file",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/asset_contract_test-engine.log",
+        "--path",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/project",
+        "--script",
+        "res://tests/asset_contract_test.gd"
+      ],
+      "candidate_asset_test": [
+        "/Users/crisu/.agent-shims/godot",
+        "--headless",
+        "--log-file",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/candidate_asset_test-engine.log",
+        "--path",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/project",
+        "--script",
+        "res://tests/candidate_asset_test.gd",
+        "--",
+        "--spec",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/candidates.json"
+      ],
+      "legibility_test": [
+        "/Users/crisu/.agent-shims/godot",
+        "--headless",
+        "--log-file",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/legibility_test-engine.log",
+        "--path",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/project",
+        "--script",
+        "res://tests/legibility_test.gd",
+        "--",
+        "--spec",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/candidates.json",
+        "--captures",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/captures"
+      ],
+      "ladder_test": [
+        "/Users/crisu/.agent-shims/godot",
+        "--headless",
+        "--log-file",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/ladder_test-engine.log",
+        "--path",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/project",
+        "--script",
+        "res://tests/ladder_test.gd",
+        "--",
+        "--spec",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/candidates.json",
+        "--captures",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/captures"
+      ]
+    }
+  },
+  "installs_into_game": false
+}
+{
+  "passed": true,
+  "report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/preview-report.json",
+  "review_sheet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/review-sheet.png",
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 754 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 24 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 38 checks, 0 failures"
+  }
+}

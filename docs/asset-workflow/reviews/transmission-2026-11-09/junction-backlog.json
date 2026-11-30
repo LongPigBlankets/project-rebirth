@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-11",
+  "status": "All six higher-grade junction assets installed",
+  "scope": "Complete higher-grade shaft shape sets after approved straight G2/G3 installation",
+  "existing_g1": {
+    "straight": "piston_chamber",
+    "corner": "shaft_corner",
+    "tee": "shaft_tee",
+    "cross": "shaft_cross"
+  },
+  "shared_contract": {
+    "footprint_tiles": [
+      3,
+      3
+    ],
+    "footprint_metres": [
+      6,
+      6
+    ],
+    "shaft_height_metres": 1.05,
+    "direction": "two_way",
+    "rotatable": true
+  },
+  "style": {
+    "g2": "Dark iron guarded shaftwork, red power panels, brass lubrication details",
+    "g3": "Silver centre, dark-red rings, yellow access rail accents; deck/stair layout must leave all junction faces clear"
+  },
+  "gameplay_remaining": "power_network.gd currently enumerates G1 shaft IDs only. Higher-grade prototypes need a separate explicit simulation integration, without invented efficiency or power-cap changes.",
+  "paid_requests_authorized": 6,
+  "concept_review": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/concept-review.md",
+  "paid_requests_completed": 6,
+  "completed_variants": [
+    {
+      "grade": 2,
+      "shape": "corner",
+      "ports": [
+        "west",
+        "south"
+      ],
+      "status": "owner-approved and installed",
+      "concept": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_corner-v1.png",
+      "id": "transmission_g2_corner",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json"
+    },
+    {
+      "grade": 2,
+      "shape": "tee",
+      "ports": [
+        "west",
+        "east",
+        "south"
+      ],
+      "status": "owner-approved and installed",
+      "concept": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_tee-v1.png",
+      "id": "transmission_g2_tee",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json"
+    },
+    {
+      "grade": 2,
+      "shape": "cross",
+      "ports": [
+        "west",
+        "east",
+        "north",
+        "south"
+      ],
+      "status": "owner-approved and installed",
+      "concept": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_cross-v1.png",
+      "id": "transmission_g2_cross",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json"
+    },
+    {
+      "grade": 3,
+      "shape": "corner",
+      "ports": [
+        "west",
+        "south"
+      ],
+      "status": "owner-approved and installed",
+      "concept": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v3-no-platform.png",
+      "platform": false,
+      "id": "transmission_g3_corner",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json"
+    },
+    {
+      "grade": 3,
+      "shape": "tee",
+      "ports": [
+        "west",
+        "east",
+        "south"
+      ],
+      "status": "owner-approved and installed",
+      "concept": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_tee-v1.png",
+      "id": "transmission_g3_tee",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json"
+    },
+    {
+      "grade": 3,
+      "shape": "cross",
+      "ports": [
+        "west",
+        "east",
+        "north",
+        "south"
+      ],
+      "status": "owner-approved and installed",
+      "concept": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_cross-v1.png",
+      "id": "transmission_g3_cross",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json"
+    }
+  ],
+  "missing": [],
+  "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json"
+}

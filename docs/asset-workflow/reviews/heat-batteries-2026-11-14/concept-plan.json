@@ -1,0 +1,267 @@
+{
+  "date": "2026-11-14",
+  "scope": [
+    "heat_battery_g1",
+    "heat_battery_g2",
+    "heat_battery_g3",
+    "heat_battery_g4"
+  ],
+  "stage": "Owner-approved models installed",
+  "requested_paid_calls": 4,
+  "authorized_paid_calls": 4,
+  "attempted_paid_calls": 4,
+  "completed_paid_calls": 4,
+  "quality": "medium",
+  "size": "1024x1536",
+  "automatic_retries": false,
+  "extra_variants": false,
+  "modelling_authorized": true,
+  "installation_authorized": true,
+  "proposed_footprint_m": [
+    8,
+    8
+  ],
+  "proposed_footprint_tiles": [
+    4,
+    4
+  ],
+  "footprint_reason": "All four unbuilt rungs share one roomier contract, avoiding old6x6 packing/access conflicts. No installed asset is displaced.",
+  "heat_anchor": {
+    "offset": [
+      3,
+      1
+    ],
+    "edge": "east",
+    "world_m": [
+      4,
+      1.05,
+      -1
+    ]
+  },
+  "g4_additional_port": {
+    "id": "inert_gas_in",
+    "offset": [
+      1,
+      0
+    ],
+    "edge": "north",
+    "world_m": [
+      -1,
+      1.05,
+      -4
+    ],
+    "gas": "new:argon; conceptual dependency only, no new cataloggoodyet"
+  },
+  "references": [
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/build-v11/renders/boiler_g2-sw.png",
+      "sha256": "0185cd3b2350fc93e5487b951fe4c3099f92025e30de13c730ba6d536fe284e6"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/renders/v9/gas_turbine_g2-southeast-iso.png",
+      "sha256": "78f414f8c81f277da63a1fc239edda601c314907b5e5a88c975ced5ee95fe6e4"
+    }
+  ],
+  "requests": [
+    {
+      "asset": "heat_battery_g1",
+      "brief": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g1-concept.md",
+      "brief_sha256": "b0b173bf30ccb9605bc8753fbef2fc834d0bf11a575712130e95ce9398ff7e2c",
+      "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g1-v1.png",
+      "dry_run": {
+        "status": "dry_run",
+        "model": "gpt-image-2.5-sunburst-2026-09-08",
+        "endpoint": "/images/edits",
+        "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g1-v1.png",
+        "prompt_characters": 6017,
+        "reference_count": 2,
+        "size": "1024x1536",
+        "quality": "medium",
+        "message": "No files written, no API call. Add --execute to make ONE paid request."
+      },
+      "status": "generated; awaiting owner concept review",
+      "exit_code": 0,
+      "output_sha256": "56d67d7c2f07d89b3f0c20b6d4f595011254d9b3dfb7ce2cc426969c6d5ab065",
+      "request_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g1-v1.png.json",
+      "actual_dimensions": [
+        1024,
+        1536
+      ],
+      "usage": {
+        "input_tokens": 4217,
+        "input_tokens_details": {
+          "image_tokens": 2944,
+          "text_tokens": 1273
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4560
+      }
+    },
+    {
+      "asset": "heat_battery_g2",
+      "brief": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g2-concept.md",
+      "brief_sha256": "0529ec877a9a6575a12fa777e536c85f2c47a61c9198ab88589d8883fe7edf65",
+      "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g2-v1.png",
+      "dry_run": {
+        "status": "dry_run",
+        "model": "gpt-image-2.5-sunburst-2026-09-08",
+        "endpoint": "/images/edits",
+        "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g2-v1.png",
+        "prompt_characters": 5891,
+        "reference_count": 2,
+        "size": "1024x1536",
+        "quality": "medium",
+        "message": "No files written, no API call. Add --execute to make ONE paid request."
+      },
+      "status": "generated; awaiting owner concept review",
+      "exit_code": 0,
+      "output_sha256": "20e119094807595b80057820ab34f5f0cb61d82b9fe3546d86edf61f8025d098",
+      "request_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g2-v1.png.json",
+      "actual_dimensions": [
+        1024,
+        1536
+      ],
+      "usage": {
+        "input_tokens": 4199,
+        "input_tokens_details": {
+          "image_tokens": 2944,
+          "text_tokens": 1255
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4542
+      }
+    },
+    {
+      "asset": "heat_battery_g3",
+      "brief": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g3-concept.md",
+      "brief_sha256": "f24dffa88d8a727c44539d44fecec856ba6f3babdb8f291afcde768135ad93ef",
+      "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g3-v1.png",
+      "dry_run": {
+        "status": "dry_run",
+        "model": "gpt-image-2.5-sunburst-2026-09-08",
+        "endpoint": "/images/edits",
+        "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g3-v1.png",
+        "prompt_characters": 6364,
+        "reference_count": 2,
+        "size": "1024x1536",
+        "quality": "medium",
+        "message": "No files written, no API call. Add --execute to make ONE paid request."
+      },
+      "status": "generated; awaiting owner concept review",
+      "exit_code": 0,
+      "output_sha256": "5de6e1e631c2984afff7683171ac0f5b2d038689680a821c1bf1eb5f6935414b",
+      "request_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g3-v1.png.json",
+      "actual_dimensions": [
+        1024,
+        1536
+      ],
+      "usage": {
+        "input_tokens": 4311,
+        "input_tokens_details": {
+          "image_tokens": 2944,
+          "text_tokens": 1367
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4654
+      }
+    },
+    {
+      "asset": "heat_battery_g4",
+      "brief": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g4-concept.md",
+      "brief_sha256": "5ae532062dc822f9c0df876fa4379398ddd7605c05f5ad67c2cb0435adecd082",
+      "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g4-v1.png",
+      "dry_run": {
+        "status": "dry_run",
+        "model": "gpt-image-2.5-sunburst-2026-09-08",
+        "endpoint": "/images/edits",
+        "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g4-v1.png",
+        "prompt_characters": 7384,
+        "reference_count": 2,
+        "size": "1024x1536",
+        "quality": "medium",
+        "message": "No files written, no API call. Add --execute to make ONE paid request."
+      },
+      "status": "generated; awaiting owner concept review",
+      "exit_code": 0,
+      "output_sha256": "f4ce2fc4200877c79fc966859689c70bd4960e5af3d943b829f6029a240b129c",
+      "request_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g4-v1.png.json",
+      "actual_dimensions": [
+        1024,
+        1536
+      ],
+      "usage": {
+        "input_tokens": 4450,
+        "input_tokens_details": {
+          "image_tokens": 2944,
+          "text_tokens": 1506
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4793
+      }
+    }
+  ],
+  "independent_review_ready": true,
+  "concept_authority": "Four corrected concept.md prompts supersede the historical thermal_chemical brief dimensions/circuits for this proposed concept batch only. Shared modelling briefs/specs remain unchanged until concepts are approved.",
+  "independent_review": {
+    "reviewer": "batch_design_review",
+    "verdict": "No major concept blocker after G3 ullage vent wording repair",
+    "original_findings": "design-review.md",
+    "release_evidence": "concept-review-release.json",
+    "final_receipt": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-prompt-review.json",
+    "final_receipt_sha256": "7e26dc0be19c92f07b404dd5923b13674f0f521df2a327fc0c4855181ed1bf05"
+  },
+  "reference_upload_authorized": true,
+  "proposed_footprint_authorized_for_concepts": true,
+  "authorization": {
+    "date": "2026-11-14",
+    "answer": "Approve 4 medium-quality concepts",
+    "scope": "Exactly four1024x1536mediumconceptrequests, shared8x8m proposal, upload BoilerG2/GasTurbineG2 references to OpenAI imageAPI; no retries/extra variants/modelling."
+  },
+  "author_visual_findings": [
+    "All east heat-out aperture centre heights must be reconstructed at1.05m in Blender; images depict them raised.",
+    "Engineer exact side exits, landings, rails and support joins; pictures do not verify dimensioned access.",
+    "Remove unrequested yellow G4 roof ladder; retain the specified black ground-to-service-platform ladder.",
+    "Trace complete G3 salt/air circuits separately; the image cannot establish hidden pipe connectivity.",
+    "Restore G1 specified body proportions; raster depiction is too slender/tall.",
+    "Reduce G3 red coverage to its specified upper cladding/head; do not treat the depicted intertank roof link as a validated circuit.",
+    "Move G4 blower to the specified north-east zone and route a separate sealed air receiver; no direct bypass through the graphite atmosphere."
+  ],
+  "concept_visual_review": {
+    "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-visual-review.json",
+    "sha256": "64d8e11c5366361351bbeaa8a6c5d6a22d173a78cd6a620ec16cb03f53198ab3",
+    "verdict": "Ready for owner style review, with explicit Blender corrections; no geometry approval"
+  },
+  "revisions": [
+    {
+      "id": "g4-thermal-tiles-v2",
+      "plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/g4-thermal-tiles-plan.json",
+      "status": "prepared; awaiting one additional paid request approval"
+    }
+  ],
+  "latest_g4_concept": {
+    "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g4-v2-thermal-tiles.png",
+    "sha256": "4a95b990f4959a15d7481b5ec9cb7608f4470d6954888dc595f860bb640079bb",
+    "revision_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/g4-thermal-tiles-plan.json",
+    "status": "awaiting owner appearance review"
+  },
+  "model_approval": "yep approved, build all four with the engineering corrections and show me the Blender renders",
+  "status": "reviewed-installed",
+  "final_builds": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/access-revision/final-builds.json",
+  "installation_receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/heat-batteries-2026-11-14/installed.json"
+}

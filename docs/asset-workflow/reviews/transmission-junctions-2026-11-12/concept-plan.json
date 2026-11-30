@@ -1,0 +1,411 @@
+{
+  "date": "2026-11-12",
+  "status": "Six generated concepts reviewed; G3 cross draft needs fourth-arm/platform layout correction",
+  "count": 6,
+  "quality": "medium",
+  "size": "1536x1024",
+  "background": "opaque",
+  "automatic_retries": 0,
+  "extra_variants": 0,
+  "paid_requests_attempted": 6,
+  "scope": "Separate corner, tee and cross raster concepts for each approved grade; show before modelling; no runtime changes",
+  "requests": [
+    {
+      "id": "transmission_g2_corner",
+      "grade": 2,
+      "shape": "corner",
+      "ports": {
+        "west": [
+          -3,
+          1.05,
+          0
+        ],
+        "south": [
+          0,
+          1.05,
+          3
+        ]
+      },
+      "brief": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g2_corner-concept.md",
+      "brief_sha256": "e750b6f625e1e6ac4fdae839d274b83d5dce6d0a5ae788fadfa022f4ea7be94a",
+      "output": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_corner-v1.png",
+      "references": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-iso.png",
+          "sha256": "fc3887b9a4957c551a9f8db217ab3f7b9d2480808b33ab0073c3d5e016c9d8b3"
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-reverse-iso.png",
+          "sha256": "b4edca10bffda53b10d9d9c2ff5bcb9de3f75f990e1088c732d9eb591211751e"
+        }
+      ],
+      "command": [
+        "./tools/asset-image",
+        "generate",
+        "--brief",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g2_corner-concept.md",
+        "--style",
+        "docs/asset-workflow/style.md",
+        "--output",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_corner-v1.png",
+        "--size",
+        "1536x1024",
+        "--quality",
+        "medium",
+        "--background",
+        "opaque",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-iso.png",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-reverse-iso.png"
+      ],
+      "dry_run_passed": true,
+      "status": "shown for owner concept review",
+      "exit_code": 0,
+      "image_sha256": "e42fc6f47ca90293d9dca92fa9bf030379d2d635326a476bd90d39605637bdb0",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_corner-v1.png.json"
+    },
+    {
+      "id": "transmission_g2_tee",
+      "grade": 2,
+      "shape": "tee",
+      "ports": {
+        "west": [
+          -3,
+          1.05,
+          0
+        ],
+        "east": [
+          3,
+          1.05,
+          0
+        ],
+        "south": [
+          0,
+          1.05,
+          3
+        ]
+      },
+      "brief": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g2_tee-concept.md",
+      "brief_sha256": "6d3ffb0150a5a19eea0dda00fc41ec59ef395516eaec12f722b5cfe8553fe3ff",
+      "output": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_tee-v1.png",
+      "references": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-iso.png",
+          "sha256": "fc3887b9a4957c551a9f8db217ab3f7b9d2480808b33ab0073c3d5e016c9d8b3"
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-reverse-iso.png",
+          "sha256": "b4edca10bffda53b10d9d9c2ff5bcb9de3f75f990e1088c732d9eb591211751e"
+        }
+      ],
+      "command": [
+        "./tools/asset-image",
+        "generate",
+        "--brief",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g2_tee-concept.md",
+        "--style",
+        "docs/asset-workflow/style.md",
+        "--output",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_tee-v1.png",
+        "--size",
+        "1536x1024",
+        "--quality",
+        "medium",
+        "--background",
+        "opaque",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-iso.png",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-reverse-iso.png"
+      ],
+      "dry_run_passed": true,
+      "status": "shown for owner concept review",
+      "exit_code": 0,
+      "image_sha256": "ba40791523136e09ed2ab394d7504c2cf6171e21c8a6b766144da385bb052ebf",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_tee-v1.png.json"
+    },
+    {
+      "id": "transmission_g2_cross",
+      "grade": 2,
+      "shape": "cross",
+      "ports": {
+        "west": [
+          -3,
+          1.05,
+          0
+        ],
+        "east": [
+          3,
+          1.05,
+          0
+        ],
+        "north": [
+          0,
+          1.05,
+          -3
+        ],
+        "south": [
+          0,
+          1.05,
+          3
+        ]
+      },
+      "brief": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g2_cross-concept.md",
+      "brief_sha256": "6a3bc4e47e7c010dbdf40ba4bc438006cbd26713c44a27610f6a87ed067cbf3c",
+      "output": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_cross-v1.png",
+      "references": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-iso.png",
+          "sha256": "fc3887b9a4957c551a9f8db217ab3f7b9d2480808b33ab0073c3d5e016c9d8b3"
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-reverse-iso.png",
+          "sha256": "b4edca10bffda53b10d9d9c2ff5bcb9de3f75f990e1088c732d9eb591211751e"
+        }
+      ],
+      "command": [
+        "./tools/asset-image",
+        "generate",
+        "--brief",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g2_cross-concept.md",
+        "--style",
+        "docs/asset-workflow/style.md",
+        "--output",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_cross-v1.png",
+        "--size",
+        "1536x1024",
+        "--quality",
+        "medium",
+        "--background",
+        "opaque",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-iso.png",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-reverse-iso.png"
+      ],
+      "dry_run_passed": true,
+      "status": "shown for owner concept review",
+      "exit_code": 0,
+      "image_sha256": "0dde3d6582b5a84f2f6d690823fcbe2af4deda6e3b51bb345d94b219c6926176",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g2_cross-v1.png.json"
+    },
+    {
+      "id": "transmission_g3_corner",
+      "grade": 3,
+      "shape": "corner",
+      "ports": {
+        "west": [
+          -3,
+          1.05,
+          0
+        ],
+        "south": [
+          0,
+          1.05,
+          3
+        ]
+      },
+      "brief": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g3_corner-concept.md",
+      "brief_sha256": "677775dc5fb0bb3f1fa24832a70fe75f7c0c5d73fb7acfd24b03102fea2a5ead",
+      "output": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v1.png",
+      "references": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-iso.png",
+          "sha256": "01a03e6541faa828933878a45dc34ff1ee520d050569f7486e308002f999ceb3"
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-reverse-iso.png",
+          "sha256": "c83fc72a5192d357f37614c95ba233430724af4c64e293284e2d7668aede4473"
+        }
+      ],
+      "command": [
+        "./tools/asset-image",
+        "generate",
+        "--brief",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g3_corner-concept.md",
+        "--style",
+        "docs/asset-workflow/style.md",
+        "--output",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v1.png",
+        "--size",
+        "1536x1024",
+        "--quality",
+        "medium",
+        "--background",
+        "opaque",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-iso.png",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-reverse-iso.png"
+      ],
+      "dry_run_passed": true,
+      "status": "shown for owner concept review",
+      "exit_code": 0,
+      "image_sha256": "e56d7e84d2167f2ad4b8c9c50f525d4e8768bd640caa4948823ad04018dc095d",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v1.png.json",
+      "manual_revision": {
+        "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v3-no-platform.png",
+        "sha256": "8511790f6dfc5e5e879368a5982e9ed9c7bf7e8edc877e461594d927aa513cf5",
+        "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_tee-v1.png",
+        "method": "manual trim/crop, platform and stairs removed",
+        "owner_direction": "corner doesnt need to have a platform at all",
+        "status": "awaiting owner concept review"
+      },
+      "manual_revision_history": [
+        {
+          "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v2-trimmed.png",
+          "sha256": "c8a90b714f9eb0ad961826ad86823d6ef1f6538f05c201e4857dcb66d96b59fb",
+          "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_tee-v1.png",
+          "method": "trim/crop of G3 tee; no paid generation",
+          "status": "awaiting owner concept review"
+        }
+      ]
+    },
+    {
+      "id": "transmission_g3_tee",
+      "grade": 3,
+      "shape": "tee",
+      "ports": {
+        "west": [
+          -3,
+          1.05,
+          0
+        ],
+        "east": [
+          3,
+          1.05,
+          0
+        ],
+        "south": [
+          0,
+          1.05,
+          3
+        ]
+      },
+      "brief": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g3_tee-concept.md",
+      "brief_sha256": "a122872f193c053bf4d0707c12a22238e0b97a1bb2bbadd3deb867b5d38a95b8",
+      "output": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_tee-v1.png",
+      "references": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-iso.png",
+          "sha256": "01a03e6541faa828933878a45dc34ff1ee520d050569f7486e308002f999ceb3"
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-reverse-iso.png",
+          "sha256": "c83fc72a5192d357f37614c95ba233430724af4c64e293284e2d7668aede4473"
+        }
+      ],
+      "command": [
+        "./tools/asset-image",
+        "generate",
+        "--brief",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g3_tee-concept.md",
+        "--style",
+        "docs/asset-workflow/style.md",
+        "--output",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_tee-v1.png",
+        "--size",
+        "1536x1024",
+        "--quality",
+        "medium",
+        "--background",
+        "opaque",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-iso.png",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-reverse-iso.png"
+      ],
+      "dry_run_passed": true,
+      "status": "shown for owner concept review",
+      "exit_code": 0,
+      "image_sha256": "5bac4b67cb12a3ef22f25d70783498aebc30e07a88981ada6c1fc7a612278208",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_tee-v1.png.json"
+    },
+    {
+      "id": "transmission_g3_cross",
+      "grade": 3,
+      "shape": "cross",
+      "ports": {
+        "west": [
+          -3,
+          1.05,
+          0
+        ],
+        "east": [
+          3,
+          1.05,
+          0
+        ],
+        "north": [
+          0,
+          1.05,
+          -3
+        ],
+        "south": [
+          0,
+          1.05,
+          3
+        ]
+      },
+      "brief": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g3_cross-concept.md",
+      "brief_sha256": "6a641aa8ae096131ef3ae7def71fc2475944146d4f63dea7a716e881b3e4e645",
+      "output": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_cross-v1.png",
+      "references": [
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-iso.png",
+          "sha256": "01a03e6541faa828933878a45dc34ff1ee520d050569f7486e308002f999ceb3"
+        },
+        {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-reverse-iso.png",
+          "sha256": "c83fc72a5192d357f37614c95ba233430724af4c64e293284e2d7668aede4473"
+        }
+      ],
+      "command": [
+        "./tools/asset-image",
+        "generate",
+        "--brief",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g3_cross-concept.md",
+        "--style",
+        "docs/asset-workflow/style.md",
+        "--output",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_cross-v1.png",
+        "--size",
+        "1536x1024",
+        "--quality",
+        "medium",
+        "--background",
+        "opaque",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-iso.png",
+        "--reference",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-reverse-iso.png"
+      ],
+      "dry_run_passed": true,
+      "status": "draft; fourth arm obscured/missing; layout correction needed",
+      "exit_code": 0,
+      "image_sha256": "75cc28e0a0766679390306ea6676df5a631c368c22f086ed6a5862c5cb0577ee",
+      "record": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_cross-v1.png.json"
+    }
+  ],
+  "engineering_sources": [
+    {
+      "url": "https://www.zero-max.com/power-transmission/right-angle-gearbox/standard-crown",
+      "supports": "Enclosed L two-way and T three-way bevel gearbox topology; do not copy miniature product scale or ratings."
+    },
+    {
+      "url": "https://www.tandler-gearboxes.com/gearboxes/bevel-gearbox/high-performance-gearbox",
+      "supports": "Manufacturer offers branching gears with 3 to 6 shafts; supports an enclosed distribution hub, not an exposed crossed-shaft shortcut."
+    },
+    {
+      "url": "https://diequa.com/products/spiral-bevel-gearboxes/",
+      "supports": "TANDLER distributor describes EA/ZA/DA arrangements up to four shaft extensions in one plane. Detailed internal geartrain remains a modelling design task."
+    }
+  ],
+  "owner_approval": "2026-11-12: Approve 6 medium-quality concepts",
+  "paid_requests_authorized": 6,
+  "paid_requests_completed": 6,
+  "modelling_started": false,
+  "paid_requests_remaining": 0,
+  "visual_review": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/concept-review.md"
+}

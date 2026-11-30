@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "asset": "heat_battery_g1",
+      "errors": []
+    },
+    {
+      "asset": "heat_battery_g2",
+      "errors": []
+    },
+    {
+      "asset": "heat_battery_g3",
+      "errors": []
+    },
+    {
+      "asset": "heat_battery_g4",
+      "errors": []
+    }
+  ],
+  "passed": true
+}

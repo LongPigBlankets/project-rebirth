@@ -1,0 +1,226 @@
+{
+  "id": "transmission_g3",
+  "name": "Mechanical transmission G3 \u00b7 Direct drive",
+  "family": "mechanical_power",
+  "ladder": "mechanical_transmission",
+  "grade": 3,
+  "tech_level": 4,
+  "industry": "power",
+  "kind": "module",
+  "role": "The last rung of the transmission ladder, on the same two-way contract: west coupling, east coupling, both at 1.05 m. It drops the line shaft altogether and puts a short, stiff, high-speed spindle between two sealed bearings, so a machine can be coupled straight to its driver with almost nothing in between. It is what a Gas Turbine or a Supercritical Turbine needs to reach a Generator without a mill of shafting standing in the way.",
+  "real_world": "A post-war machine-tool and turbine-hall drive line of about 1955-1985: a splined cardan spindle with a gear coupling at each end, running in sealed spherical-roller pillow blocks on a fabricated steel plinth with alignment jacks, oil-mist lubrication and bearing-temperature instruments. References: Falk Steelflex grid and Bibby resilient coupling installation manuals; Hardy Spicer cardan shaft alignment and plunge practice; SKF sealed spherical-roller pillow block mounting and oil-mist lubrication handbooks.",
+  "efficiency_story": "Even a good line shaft loses power at every bearing, and it loses more the longer it is, because the shaft itself twists and whips and every coupling takes its share. The direct drive removes the run: a metre of splined spindle between two bearings, in place of six metres and four pedestals. The gear couplings take the misalignment that used to need three flexible joints, the spindle's splines let the two machines move apart thermally without loading anything, and the sealed bearings with oil mist need no ring, no tank on a column and no oiler at all. Less to turn, less to keep, less to lose: at the same delivered power the module runs cooler and its condition falls far more slowly, which is what the network's worst-piece rule reads.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 3.2,
+  "ports": [
+    {
+      "id": "shaft_west",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "two_way",
+      "transport_class": "mechanical",
+      "height": 1.05,
+      "carries": [
+        "mechanical_power"
+      ]
+    },
+    {
+      "id": "shaft_east",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "two_way",
+      "transport_class": "mechanical",
+      "height": 1.05,
+      "carries": [
+        "mechanical_power"
+      ]
+    }
+  ],
+  "hero": "The spindle bay: a 1.6 m splined cardan spindle 0.16 m across between two gear couplings, carried on two long stub shafts in four sealed pillow blocks on a machined plinth down the middle of the pad, axis at 1.05 m, under a low cover with a raised bay over each coupling \u2014 the same hood-and-raised-bay shape G2 carries, and the first thing either camera sees.",
+  "tall_element": "The instrument column: a 0.5 x 0.4 m painted box on a post at the south-east corner carrying the vibration and bearing-temperature readouts, with a three-lamp stack light on top at 3.2 m.",
+  "components": [
+    {
+      "name": "Fabricated plinth and alignment jacks",
+      "function": "a machined datum for four bearings that have to stay in line to a tenth of a millimetre",
+      "form": "a fabricated steel plinth 5.2 x 1.2 x 0.55 m on a grouted concrete pad, running from 0.4 m to 5.6 m measured from the west edge, with machined bearing pads, four vertical jacking screws and two horizontal push-pull jacks per block, and a shallow oil-catch gutter round its edge",
+      "materials": [
+        "iron",
+        "concrete"
+      ],
+      "place": "centre strip of the footprint, long axis east-west, 0.0-0.55 m",
+      "connects_to": [
+        "Pillow blocks and oil-mist lubrication"
+      ]
+    },
+    {
+      "name": "Spindle and gear couplings",
+      "function": "the hero: a short splined spindle with a gear coupling at each end, carrying torque with almost no length to lose it in, on two long stubs that reach the port faces",
+      "form": "a 0.16 m splined cardan spindle 1.6 m long with a plunging spline in the middle, a 0.35 m crowned-tooth gear coupling at each end with a bolted sleeve and grease plugs, and two 1.85 m stub shafts carrying the port half couplings, whose machined faces sit exactly on the footprint edges. Measured from the west edge the train is west stub 0.00-1.85 m, gear coupling 1.85-2.20 m, spindle 2.20-3.80 m, gear coupling 3.80-4.15 m, east stub 4.15-6.00 m: 6.00 m exactly, edge face to edge face",
+      "materials": [
+        "iron",
+        "stainless"
+      ],
+      "place": "centre line, east-west at 1.05 m, spanning the 6.0 m between the two edge faces",
+      "connects_to": [
+        "shaft_west",
+        "shaft_east",
+        "Pillow blocks and oil-mist lubrication",
+        "Resilient coupling and overspeed trip"
+      ]
+    },
+    {
+      "name": "Pillow blocks and oil-mist lubrication",
+      "function": "four sealed spherical-roller bearings, two under each stub, so the module carries its whole drivetrain instead of leaning on the neighbours' bearings; and a mist system so nothing has to be filled or watched",
+      "form": "four split cast pillow blocks 0.45 m tall with taper-sleeve mounting, labyrinth seals and tapped temperature pockets; a 0.5 x 0.3 x 0.7 m oil-mist generator with a reservoir, sight glass and a small manifold of clear lines running to each block",
+      "materials": [
+        "iron",
+        "stainless"
+      ],
+      "place": "blocks at 0.7 m, 1.6 m, 4.4 m and 5.3 m measured from the west edge, all on the 0.4-5.6 m plinth; mist generator at the north-west corner of the plinth, 0.55-1.25 m",
+      "connects_to": [
+        "Fabricated plinth and alignment jacks",
+        "Spindle and gear couplings"
+      ]
+    },
+    {
+      "name": "Coupling cover",
+      "function": "the class cue and the guard over the parts that would take a hand off. The cue is the shape it shares with G2 \u2014 a low cover with a raised bay over each coupling \u2014 because colour cannot carry it: the power industry paint is dark red and the generators and gas turbines beside a transmission run wear the same red",
+      "form": "a fabricated hood 2.8 m long, 0.9 m wide and 0.7 m tall spanning the spindle bay from the inboard block to the inboard block, with a raised bay 0.5 m across over each gear coupling, two lift-off panels on quarter-turn catches, a drain boss and a mesh inspection window 0.4 x 0.2 m on the south face; the shell painted in the power colour and the quarter-turn catches and their escutcheons picked out in signal red so a hand finds the opening point",
+      "materials": [
+        "blue",
+        "signal_red",
+        "iron"
+      ],
+      "place": "over the train from 1.6 m to 4.4 m measured from the west edge, crown 0.7-1.6 m with the two raised bays to 1.8 m",
+      "connects_to": [
+        "Spindle and gear couplings"
+      ]
+    },
+    {
+      "name": "Resilient coupling and overspeed trip",
+      "function": "takes the torsional beat out of the drive and stops the line if it ever runs away \u2014 a generator or compressor that loses its load runs away at any shaft speed, which is why a 120 rpm line carries a trip",
+      "form": "a 0.5 m rubber-in-compression resilient coupling in its own short guard on the east stub, and a centrifugal overspeed trip with a flyweight head, a trip lever and a hand-reset knob at 1.2 m, with a hazard band round its guard",
+      "materials": [
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "on the east stub between its two blocks, about 4.85 m from the west edge, 0.7-1.5 m",
+      "connects_to": [
+        "Spindle and gear couplings"
+      ]
+    },
+    {
+      "name": "Mechanical brake and barring point",
+      "function": "stops and holds the line, and gives a bar something to pull on when a coupling has to be set",
+      "form": "a 0.5 m disc on the west stub with a spring-applied caliper mechanically released by the hand lever through a visible bellcrank and pull rod, a 0.3 m hand-release lever at 1.0 m, and a machined barring boss with six radial holes on the same stub",
+      "materials": [
+        "iron"
+      ],
+      "place": "on the west stub between its two blocks, about 1.15 m from the west edge, 0.75-1.4 m",
+      "connects_to": [
+        "Spindle and gear couplings"
+      ]
+    },
+    {
+      "name": "Instrument column and stack light",
+      "function": "the readouts that make a sealed drive trustworthy: bearing temperature, vibration and a lamp that says which of the three it is",
+      "form": "a 0.5 x 0.4 x 0.6 m painted box on a 2.2 m post with two dial indicators and a vibration meter behind a glazed door, a three-lamp stack light on a 0.6 m stem on its top, and black cable in a galvanised tray from the box to all four bearing pockets and the trip",
+      "materials": [
+        "blue",
+        "cabinet_grey",
+        "cable_black",
+        "beacon_green",
+        "beacon_amber",
+        "beacon_red"
+      ],
+      "place": "south-east corner, box 2.2-2.8 m, stack light to 3.2 m"
+    },
+    {
+      "name": "Walkway guard and kerb",
+      "function": "keeps a walker out of the plinth and away from a coupling that carries the network's whole torque in a metre and a half of steel",
+      "form": "a 0.15 m kerb round the plinth, a yellow post-and-rail 1.1 m high with a kick plate on the north and south sides, hazard stripes on the two rail ends nearest the machine, and a hinged access gate on the north",
+      "materials": [
+        "iron",
+        "safety_yellow",
+        "concrete"
+      ],
+      "place": "north and south of the plinth, gate on the north side; rail ends stopping 1.2 m short of both port faces"
+    }
+  ],
+  "circuits": [
+    "shaft_west (west, 1.05 m half coupling, two-way) -> the 1.85 m west stub shaft in its two pillow blocks, carrying the Mechanical brake and barring point -> gear coupling -> Spindle and gear couplings -> gear coupling -> the 1.85 m east stub in its two pillow blocks, carrying the Resilient coupling and overspeed trip -> shaft_east (east, 1.05 m half coupling, two-way). Power runs either way: a Gas Turbine or Steam rung mechanical_out on one side, a Generator, Compressor or Crusher mechanical_in on the other.",
+    "Lubrication and instruments, closed inside the module: the oil-mist generator feeds clear lines to all four pillow blocks and drains to the plinth gutter; the temperature pockets and the vibration pickup run in tray to the Instrument column and stack light. Nothing crosses the footprint edge."
+  ],
+  "paint": {
+    "painted": "the coupling cover shell with its two raised bays and the instrument box, the module's two highest surfaces. The paint is the power industry's dark red because power is the industry; what says transmission is the cover's shape, the same low hood with raised coupling bays that G2 carries",
+    "plain": "plinth, pillow blocks, spindle, stubs, brake, trip, mist generator, kerb and rail stay machined steel, stainless and concrete"
+  },
+  "accents": [
+    "safety_yellow: the hazard band round the overspeed trip guard, the post-and-rail with kick plate on the north and south, and the stripes on the rail ends \u2014 all stopping 1.2 m short of both port faces",
+    "signal_red: the quarter-turn catches and escutcheons on the cover's two lift-off panels, marking where a hand may open it; it is a guard marking, not the class cue",
+    "cable_black: the galvanised tray from the instrument box to all four bearing pockets and the overspeed trip",
+    "beacon_green / beacon_amber / beacon_red: the three-lamp stack light on the instrument column at 3.2 m"
+  ],
+  "moving_groups": [
+    {
+      "name": "Spindle",
+      "pivot": "spindle axis, east-west at 1.05 m",
+      "motion": "turns at the network's speed, like everything else on the 1.05 m couplings; visible only through the mesh window in the south face of the cover"
+    },
+    {
+      "name": "ResilientCoupling",
+      "pivot": "east stub axis at 1.05 m",
+      "motion": "turns with a slight wind-up under load, the rubber blocks visibly compressed on one side"
+    },
+    {
+      "name": "OverspeedFlyweights",
+      "pivot": "trip head on the east stub",
+      "motion": "the flyweights sit in when the line is at speed and fly out to knock the trip lever if it runs away"
+    },
+    {
+      "name": "BrakeCaliper",
+      "pivot": "caliper pivot on the west of the plinth",
+      "motion": "springs shut onto the disc when the drive stops and is pushed clear while it runs"
+    }
+  ],
+  "state_cues": {
+    "idle": "spindle still, brake caliper closed on the disc, mist generator sight glass flat, green lamp only",
+    "running": "spindle blurred behind the mesh window, caliper held clear, mist lines showing a faint fog, the resilient coupling wound over and the amber lamp lit",
+    "blocked": "spindle stopped with the caliper clear and the trip lever knocked out, red lamp lit, the instrument box's temperature dial pinned high"
+  },
+  "differs_from_previous": [
+    "hero scale: a 6 m ground shaft carrying a 1.2 m flywheel becomes a 1.6 m splined spindle between two gear couplings with no flywheel at all \u2014 the part that actually transmits shrinks by roughly three quarters, and what is left either side is stub shaft in bearings",
+    "material era moves from TL3 concrete bed, cast pedestals, ring oilers and a 2.6 m oil standpipe to TL4 fabricated machined plinth with alignment jacks, sealed taper-sleeve pillow blocks, oil-mist lubrication and a glazed instrument box",
+    "accent count goes from three to four and changes character: signal red appears on the cover's panel catches, the yellow moves from a single warning board to a full rail, kick plate and hazard bands, and a three-lamp stack light replaces the brass bull's-eyes",
+    "silhouette changes from a 5.6 m hood with three raised bays and an oil standpipe at one corner to a short 2.8 m cover with two raised bays on a raised plinth under a 3.2 m instrument column"
+  ],
+  "capital_components": [
+    "moving_parts",
+    "frame",
+    "piping",
+    "electrical_components",
+    "durable_alloy"
+  ],
+  "slot_form": "",
+  "open_questions": [
+    "Direct drive is the honest name for a coupling, not for a 6 m module. The brief reaches both port faces by putting a 1.85 m stub shaft at each end of a 1.6 m spindle, each stub on its own pair of pillow blocks \u2014 real practice, and it now adds up to 6.00 m exactly \u2014 but most of the module is stub, plinth and walkway. Should G3 instead take a smaller footprint, which would break the ladder's drop-in contract with the installed Shaft pieces?",
+    "G2 and G3 both sit on the piston_chamber contract, so the corner, tee and cross shapes have no G3 form. A direct drive that cannot turn a corner may be the right answer \u2014 the player lays G3 only on the straight runs that matter \u2014 but it should be a ruling, not an omission.",
+    "The transmission cue is now the cover's shape, not its colour, for the reason set out in transmission_g2's open questions: the power industry paint is itself dark red and half this group wears it. G3 keeps a little signal red, but only as a guard marking on the panel catches. The owner has to confirm the shape cue for the ladder as a whole, and decide what happens to the 'never red' rule in `docs/design/buildings-and-modules.md:214`."
+  ],
+  "build_review_repairs": [
+    {
+      "date": "2026-11-07",
+      "finding": "D12",
+      "resolution": "Mechanical release closes the brake control path without adding pneumatic equipment."
+    }
+  ]
+}

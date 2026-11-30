@@ -1,0 +1,287 @@
+{
+  "kind": "transmission_g2",
+  "height_max": 2.6,
+  "review_state": "Ready for frozen v1 saved-source audit; actual selectors and coordinates reviewed.",
+  "routes": [
+    {
+      "label": "South approach and crank",
+      "points": [
+        [
+          1.25,
+          0,
+          2.8
+        ],
+        [
+          1.25,
+          0,
+          1.75
+        ],
+        [
+          1.25,
+          0,
+          1.55
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "North approach and fill",
+      "points": [
+        [
+          2,
+          0,
+          -2.9
+        ],
+        [
+          2,
+          0,
+          -2.1
+        ]
+      ],
+      "facing": "south"
+    }
+  ],
+  "poses": [],
+  "aisles": [
+    {
+      "label": "South service aisle",
+      "min": [
+        -1.8,
+        0.08,
+        1.35
+      ],
+      "max": [
+        1.8,
+        1.84,
+        2.15
+      ],
+      "width_axis": 2
+    },
+    {
+      "label": "North service aisle",
+      "min": [
+        -1.8,
+        0.08,
+        -2.65
+      ],
+      "max": [
+        2.5,
+        1.84,
+        -1.85
+      ],
+      "width_axis": 2
+    }
+  ],
+  "controls": [
+    {
+      "label": "Disengaged barring crank",
+      "feet": [
+        1.25,
+        0,
+        1.55
+      ],
+      "facing": "north",
+      "prefix": "Barring_crank_grip"
+    },
+    {
+      "label": "Low oil transfer handle",
+      "feet": [
+        2,
+        0,
+        -2.1
+      ],
+      "facing": "south",
+      "prefix": "Fill_pump_handle"
+    },
+    {
+      "label": "Low sealed oil fill",
+      "feet": [
+        2,
+        0,
+        -2.1
+      ],
+      "facing": "south",
+      "prefix": "Fill_connection_cap"
+    },
+    {
+      "label": "Reservoir level indication",
+      "feet": [
+        2,
+        0,
+        -2.1
+      ],
+      "facing": "south",
+      "prefix": "Lube_low_level_face"
+    }
+  ],
+  "torque_parts": [
+    {
+      "prefix": "Torque_ShaftLine"
+    },
+    {
+      "prefix": "PortFitting_shaft_west_two_coupling"
+    },
+    {
+      "prefix": "PortFitting_shaft_east_two_coupling"
+    }
+  ],
+  "bearing_bores": [
+    {
+      "prefix": "Bearing_01_Bore",
+      "x": -2.5,
+      "shaft_radius": 0.055
+    },
+    {
+      "prefix": "Bearing_02_Bore",
+      "x": -1,
+      "shaft_radius": 0.055
+    },
+    {
+      "prefix": "Bearing_03_Bore",
+      "x": 1,
+      "shaft_radius": 0.055
+    },
+    {
+      "prefix": "Bearing_04_Bore",
+      "x": 2.5,
+      "shaft_radius": 0.055
+    }
+  ],
+  "guard_regions": [
+    {
+      "label": "Complete guarded shaft length up to standard docking fittings",
+      "prefixes": [
+        "Guard_G2_"
+      ],
+      "x": [
+        -2.84,
+        2.84
+      ]
+    }
+  ],
+  "joins": [
+    {
+      "label": "Bearing 1 oil supply endpoint",
+      "a": "Lube_feed_00",
+      "b": "Bearing_01_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 1 drain endpoint",
+      "a": "Lube_drain_00",
+      "b": "Bearing_01_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 1 supply manifold branch",
+      "a": "Lube_feed_00",
+      "b": "Lube_feed_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 2 oil supply endpoint",
+      "a": "Lube_feed_01",
+      "b": "Bearing_02_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 2 drain endpoint",
+      "a": "Lube_drain_01",
+      "b": "Bearing_02_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 2 supply manifold branch",
+      "a": "Lube_feed_01",
+      "b": "Lube_feed_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 3 oil supply endpoint",
+      "a": "Lube_feed_02",
+      "b": "Bearing_03_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 3 drain endpoint",
+      "a": "Lube_drain_02",
+      "b": "Bearing_03_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 3 supply manifold branch",
+      "a": "Lube_feed_02",
+      "b": "Lube_feed_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 4 oil supply endpoint",
+      "a": "Lube_feed_03",
+      "b": "Bearing_04_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 4 drain endpoint",
+      "a": "Lube_drain_03",
+      "b": "Bearing_04_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 4 supply manifold branch",
+      "a": "Lube_feed_03",
+      "b": "Lube_feed_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Transfer pump to discharge",
+      "a": "Fill_transfer_pump",
+      "b": "Fill_transfer_discharge",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Transfer discharge to upper tank",
+      "a": "Fill_transfer_discharge",
+      "b": "Lube_elevated_reservoir",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Gravity header to feed manifold",
+      "a": "Lube_header_supply",
+      "b": "Lube_feed_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Gravity header to tank",
+      "a": "Lube_header_supply",
+      "b": "Lube_elevated_reservoir",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Return into sump",
+      "a": "Lube_return_manifold",
+      "b": "Lube_sump",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Crank grip into arm",
+      "a": "Barring_crank_grip",
+      "b": "Barring_crank_arm",
+      "tolerance": 0.025
+    }
+  ],
+  "reliefs": [
+    {
+      "label": "Actual central flywheel lower bed relief",
+      "min": [
+        -0.06,
+        0.355,
+        -0.04
+      ],
+      "max": [
+        0.06,
+        0.445,
+        0.04
+      ]
+    }
+  ]
+}

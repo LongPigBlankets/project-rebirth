@@ -1,0 +1,6 @@
+{
+  "assets/buildings/pump/hand_water_pump.glb": "5569b05802a0e4895a538966ef7163f045c12e63ebb636dd5a56a5ac4cbe5eb0",
+  "scripts/pump_factory.gd": "2947118128f84b41ace2107abf4d34d6821f61712046f5d44c8ede1a5c52a3f5",
+  "data/catalog/buildings.json": "63f8d02bd8b4f4043db47c2c06e61c63fb2377fb60675a2fb38640ce3155901a",
+  "data/catalog/recipes.json": "48927e6e649b7ac21e56f6c37756e67ba2095d7b603622646334f475c8e146f9"
+}

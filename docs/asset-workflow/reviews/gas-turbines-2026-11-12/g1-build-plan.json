@@ -1,0 +1,37 @@
+{
+  "id": "gas_turbine_g1",
+  "status": "built/validated, awaiting owner visual review",
+  "approval": "G1 concept build authorized, installation pending",
+  "tech_level": 4,
+  "engineering_scope": "Compact original 8x6m industrial package; no commercial replica or numerical performance claim",
+  "pregeometry_review": "Independent reviewer batch_design_review; filter legs moved toZ\u00b11 and deck/stair moved south50mm",
+  "corrected_design": [
+    "actual high1.9m to low1.05m enclosed reduction",
+    "real annular intake and supported centrebody",
+    "six cans on1.9m pitch diameter",
+    "dual fuel bank same rowY0.65",
+    "sealed folded exhaust with reachable export/local-stack selector",
+    "south1.2m service deck and8-step stair",
+    "NE4.4m filter-door landing with sideways ladder exit",
+    "individual pads preserve groundY0 access"
+  ],
+  "sources": {
+    "tools/candidates/gas_turbines.json": "c85bddc2f3d762b986ce601a4f96a1ff8d09421dd38d6dabbe1b42cd1629e166",
+    "data/catalog/ladders.json": "d8bb4a8aa83118544e8e74d61588c6d4fdc9ac830b0321b82ad1461716d43b05",
+    "data/catalog/style_tokens.json": "b9e5d4a0b4102b360e1a074374130ffc7170838f6b4e8590337c7580a67384c2",
+    "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json": "ac44c99bf05ac605e3716c70eccd69da38e41f796a9c3bb2fe28dc38ea918950"
+  },
+  "installation_approved": false,
+  "g2": {
+    "tech_level": 5,
+    "appearance_only": true,
+    "status": "modernised concept generated and reviewed; owner appearance approval pending"
+  },
+  "independent_design_pass": true,
+  "access_audit": {
+    "tool": "tools/blender/gas_turbine_access_audit.py",
+    "sha256": "3ae78de0acdee4ce6ecd81635499596d49b22b13bea79359c5c7195742fb9e76",
+    "scope": "Full body, feet, stair, ladder transfer and mechanism audit individually on saved near/medium/far geometry"
+  },
+  "final_manifest": "g1-review-manifest.json"
+}

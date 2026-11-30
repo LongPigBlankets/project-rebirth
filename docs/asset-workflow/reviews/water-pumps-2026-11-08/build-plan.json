@@ -1,0 +1,36 @@
+{
+  "scope": "Build owner-approved tall Water Pump G1\u2013G3 with pipe/ladder corrections; show Blender renders",
+  "approval_text": "yep approved, build all three with the pipe and ladder corrections and show me the Blender renders",
+  "assets": [
+    "pump",
+    "pump_g2",
+    "pump_g3"
+  ],
+  "candidate_family": "tools/candidates/water_pump.json",
+  "builder": "tools/blender/water_pump_builder.py",
+  "staging_root": ".asset-image/water-pumps-2026-11-08/builds",
+  "minimum_actual_height_m": 10,
+  "render_views": [
+    "sw",
+    "ne",
+    "east",
+    "top"
+  ],
+  "corrections": "tall-v2-visual-review.md",
+  "checks": [
+    "strict candidate contract and materials",
+    "LOD budgets, footprint and minimum height",
+    "editable source reopen",
+    "separate physical fluid routes",
+    "ladder dismounts, body paths and supported feet",
+    "Blender front/reverse/access views"
+  ],
+  "install_authorized_by_this_approval": false,
+  "additional_paid_image_requests": 0,
+  "agents": {
+    "builder": "/root/recover_filters",
+    "independent_reviewer": "/root/batch_design_review",
+    "brief_proposal": "/root/install_boiler",
+    "coordinator": "/root"
+  }
+}

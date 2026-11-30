@@ -1,0 +1,49 @@
+{
+  "status": "generated and visually reviewed; ownerconceptapproval pending",
+  "count": 1,
+  "quality": "medium",
+  "size": "1024x1536",
+  "automatic_retries": 0,
+  "paid_requests_attempted": 1,
+  "command": [
+    "./tools/asset-image",
+    "edit",
+    "--image",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g2-v1.png",
+    "--image",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g4-v2/captures/generator_g4-ne.png",
+    "--instructions",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-turbines-2026-11-12/gas_turbine_g2-modernisation.md",
+    "--output",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g2-v2.png",
+    "--size",
+    "1024x1536",
+    "--quality",
+    "medium",
+    "--background",
+    "opaque"
+  ],
+  "instructions_sha256": "67196a45c774f23add867f05aa889658f24c666d60c97c8abc28586257836e5d",
+  "appearance_only": true,
+  "tech_level": 5,
+  "references": [
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g2-v1.png",
+      "sha256": "b3be91edbae9c38400fda0e80940adcffd22d41112d62d784ced66438dfab10b"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g4-v2/captures/generator_g4-ne.png",
+      "sha256": "d0fb3107d05378bdf3b5b2fdd1c620c4c220d3e4518b390da201de3b691513ed"
+    }
+  ],
+  "independent_prompt_review": {
+    "reviewer": "batch_design_review",
+    "result": "No major engineering/access regression",
+    "notes": "TL5 unchanged; preserve stepped output, sealed exhaust/bypass, full drum circuit and offset ladder/intake-door access. Distinct auxiliary oil-cooler air grille is legitimate."
+  },
+  "approval": "Owner approved1medium-quality1024x1536G2conceptedit, no retries/extra variants; appearance-only TL5 retained,2026-11-12",
+  "started_utc": "2026-11-12T18:56:38.938464+00:00",
+  "exit_code": 0,
+  "image_sha256": "92eb25679350b5608c14166c9b8bac12139c747a0d84a912c13585608669b2ae",
+  "paid_requests_completed": 1
+}

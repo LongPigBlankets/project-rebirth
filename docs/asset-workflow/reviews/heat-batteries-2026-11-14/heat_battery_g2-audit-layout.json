@@ -1,0 +1,347 @@
+{
+  "kind": "heat_battery_g2",
+  "review_state": "ready_for_saved_source_audit",
+  "height_max": 8.4,
+  "routes": [
+    {
+      "label": "Middle landing traverse to door",
+      "points": [
+        [
+          -2.45,
+          3.1,
+          3.3
+        ],
+        [
+          -1.4,
+          3.1,
+          3.3
+        ],
+        [
+          -1.4,
+          3.1,
+          2.5
+        ],
+        [
+          0.35,
+          3.1,
+          2.5
+        ],
+        [
+          0.35,
+          3.1,
+          2.15
+        ]
+      ]
+    },
+    {
+      "label": "Upper flight approach from door",
+      "points": [
+        [
+          0.35,
+          3.1,
+          2.15
+        ],
+        [
+          0.35,
+          3.1,
+          2.5
+        ],
+        [
+          -1.15,
+          3.1,
+          2.5
+        ],
+        [
+          -1.15,
+          3.1,
+          3.3
+        ]
+      ]
+    },
+    {
+      "label": "Upper landing to actuator via open spur",
+      "points": [
+        [
+          -0.05,
+          6.2,
+          3.3
+        ],
+        [
+          0.8,
+          6.2,
+          3.3
+        ],
+        [
+          0.8,
+          6.2,
+          2.5
+        ],
+        [
+          2.45,
+          6.2,
+          2.5
+        ],
+        [
+          2.45,
+          6.2,
+          1.25
+        ]
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "label": "Rebuild hatch",
+      "feet": [
+        0.35,
+        3.1,
+        2.15
+      ],
+      "facing": "north",
+      "prefix": "Checker_Rebuild_handle",
+      "allow_crouch": true
+    },
+    {
+      "label": "Blending valve service",
+      "feet": [
+        2.45,
+        6.2,
+        1.25
+      ],
+      "facing": "north",
+      "prefix": "Blending_ReachableHandwheel"
+    },
+    {
+      "label": "Ground cabinet",
+      "feet": [
+        -3.1,
+        0,
+        -1.45
+      ],
+      "facing": "north",
+      "prefix": "Control_Handle"
+    }
+  ],
+  "aisles": [
+    {
+      "label": "Actuator working aisle",
+      "min": [
+        1.8,
+        6.28,
+        1.15
+      ],
+      "max": [
+        2.7,
+        8.040000000000001,
+        2.8
+      ],
+      "width_axis": 0,
+      "support_prefixes": [
+        "Top_ActuatorSpur"
+      ]
+    },
+    {
+      "label": "North bypass around upper forward ladder",
+      "min": [
+        -1.65,
+        3.18,
+        2.06
+      ],
+      "max": [
+        0.25,
+        4.94,
+        2.96
+      ],
+      "width_axis": 2,
+      "support_prefixes": [
+        "Access_0"
+      ]
+    }
+  ],
+  "ladders": [
+    {
+      "label": "Flight0",
+      "facing": "east",
+      "bottom": 0.12,
+      "top": 3.1,
+      "climb_position": [
+        -3.5500000000000003,
+        0.12,
+        3.3
+      ],
+      "rung_prefix": "Access_Flight0_rung",
+      "handhold_prefix": "Access_Flight0_handhold",
+      "exit_points": [
+        [
+          -3.5500000000000003,
+          3.1,
+          3.3
+        ],
+        [
+          -2.45,
+          3.1,
+          3.3
+        ]
+      ],
+      "receiving_floor_prefixes": [
+        "Access_Flight0_forward_step"
+      ]
+    },
+    {
+      "label": "Flight1",
+      "facing": "east",
+      "bottom": 3.1,
+      "top": 6.2,
+      "climb_position": [
+        -1.15,
+        3.1,
+        3.3
+      ],
+      "rung_prefix": "Access_Flight1_rung",
+      "handhold_prefix": "Access_Flight1_handhold",
+      "exit_points": [
+        [
+          -1.15,
+          6.2,
+          3.3
+        ],
+        [
+          -0.05,
+          6.2,
+          3.3
+        ]
+      ],
+      "receiving_floor_prefixes": [
+        "Access_Flight1_forward_step"
+      ]
+    }
+  ],
+  "circuit_chains": [
+    {
+      "label": "Fan A feed",
+      "members": [
+        "ColdFan0_Volute",
+        "ColdFan0_Discharge",
+        "Cold_SeparateBranch0",
+        "Checker_ColdPlenum"
+      ]
+    },
+    {
+      "label": "Fan B feed",
+      "members": [
+        "ColdFan1_Volute",
+        "ColdFan1_Discharge",
+        "Cold_SeparateBranch1",
+        "Checker_ColdPlenum"
+      ]
+    },
+    {
+      "label": "Hot discharge",
+      "members": [
+        "Hot_Plenum",
+        "Hot_Outlet",
+        "Mixing_Valve",
+        "Hot_Downcomer",
+        "Heat_ContinuousTransition"
+      ]
+    },
+    {
+      "label": "Cold blending branch",
+      "members": [
+        "Cold_SeparateBranch0",
+        "Cold_Bypass",
+        "Mixing_Valve"
+      ]
+    },
+    {
+      "label": "Valve cooling supply",
+      "members": [
+        "ValveCooling_Case",
+        "ValveCooling_CoolerOutletNozzle",
+        "ValveCooling_Supply",
+        "Mixing_Valve"
+      ]
+    },
+    {
+      "label": "Valve cooling return",
+      "members": [
+        "Mixing_Valve",
+        "ValveCooling_Return",
+        "ValveCooling_Expansion",
+        "ValveCooling_ReturnToPump",
+        "ValveCooling_Pump",
+        "ValveCooling_PumpToCooler",
+        "ValveCooling_Case"
+      ]
+    }
+  ],
+  "joins": [],
+  "part_bounds": [
+    {
+      "label": "G2 measured casing",
+      "prefix": "=Hero_Store",
+      "min": [
+        -2.403,
+        1.097,
+        -2.153
+      ],
+      "max": [
+        1.403,
+        5.503,
+        1.653
+      ]
+    }
+  ],
+  "lod_counts": [],
+  "revision": "Owner forward-facing ladders and half-height guardrails",
+  "poses": [
+    {
+      "label": "Flight0 receiving turn",
+      "feet": [
+        -2.45,
+        3.1,
+        3.3
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "Flight0 approach turn",
+      "feet": [
+        -3.5500000000000003,
+        0.12,
+        3.3
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "Flight1 receiving turn",
+      "feet": [
+        -0.05,
+        6.2,
+        3.3
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "Flight1 approach turn",
+      "feet": [
+        -1.15,
+        3.1,
+        3.3
+      ],
+      "facing": "turn"
+    }
+  ],
+  "guardrails": [
+    {
+      "label": "Platform0 half-height south guard",
+      "prefix": "Accent_Access_SouthGuard0_rail",
+      "floor": 3.1
+    },
+    {
+      "label": "Platform1 half-height south guard",
+      "prefix": "Accent_Access_SouthGuard1_rail",
+      "floor": 6.2
+    }
+  ]
+}

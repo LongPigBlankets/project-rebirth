@@ -1,0 +1,146 @@
+{
+  "family": "gas_turbine",
+  "builder": "gas_turbine_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/gas_turbine",
+  "source_dir": "art_source/gas_turbine",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "gas_turbine_g1",
+      "name": "Gas Turbine G1 · Open cycle",
+      "ladder": "gas_turbine",
+      "grade": 1,
+      "tech_level": 4,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 9.0,
+      "ports": [
+        {
+          "id": "exhaust_out",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "exhaust",
+          "height": 3.2,
+          "carries": [
+            "new:flue_gas"
+          ]
+        },
+        {
+          "id": "mechanical_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        }
+      ],
+      "port_areas": [
+        {
+          "id": "fuel_area",
+          "kind": "in",
+          "area": "pipe",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "connections": [
+            {
+              "id": "fuel_gas_in",
+              "transport_class": "gas",
+              "carries": [
+                "fuel_gas",
+                "coal_gas",
+                "methane"
+              ]
+            },
+            {
+              "id": "fuel_liquid_in",
+              "transport_class": "liquid",
+              "carries": [
+                "kerosene",
+                "diesel",
+                "naphtha"
+              ]
+            }
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 48000,
+        "medium": 29000,
+        "far": 18000,
+        "surfaces": 22
+      },
+      "moving_groups": [
+        "Rotor",
+        "OutputShaft",
+        "GuideVaneLinkage",
+        "TurningGear",
+        "OilCoolerFan"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_TurbineCasing"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_ControlCable",
+        "Accent_03_AnaloguePanel",
+        "Accent_04_StackLight"
+      ],
+      "components": [
+        "engine",
+        "moving_parts",
+        "frame",
+        "piping",
+        "high_temperature_alloy",
+        "motor",
+        "electrical_components"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "concept_review": "docs/asset-workflow/reviews/gas-turbines-2026-11-12/concept-review.md",
+      "notes": "Owner approved G1 concept for build with engineering corrections on2026-11-12; installation pending. Articulated rest pose only.",
+      "budget_rationale": "Prebuild allocation for sixcan core, annular intake, supported stepped reduction, sealed stack/branch, two fuel trains, connected oilconsole and actual human access at allLODs. Strict thresholds unchanged.",
+      "tall_elements": [
+        {
+          "name": "Exhaust stack",
+          "x": -3,
+          "z": -1.75,
+          "radius": 0.7,
+          "height": 9
+        }
+      ],
+      "lineup": []
+    }
+  ]
+}

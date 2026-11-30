@@ -1,0 +1,21 @@
+# Concept: Transmission G3 CORNER
+
+Use case: stylized-concept. Asset type: realistic industrial game module, separate owner-review concept.
+Primary request: one corner variation of the APPROVED Transmission G3, following both supplied Blender references. Image1 is the approved front style, image2 its reverse. They establish materials, proportions, detailing and engineering language, NOT the old two-port topology. Show exactly one complete asset.
+
+Purpose: route mechanical shaft power without creating power. An unmistakable L: two adjacent guarded radial shaft arms meet a single compact enclosed right-angle bevel gearbox. No straight-through third arm.
+Engineering basis: enclosed right-angle/branching bevel gearbox practice documented by Zero-Max and TANDLER. No cutaway or visible invented gear train; all internal rotating parts remain safely enclosed. Internal tooth geometry, speed relation and load ratings are not established by this concept.
+
+Hard contract: 3×3 tiles =6×6m, centred origin, Y vertical ground0, X east/west and Z south/north. Exactly 2 external two-way mechanical coupling faces: {"west": [-3, 1.05, 0], "south": [0, 1.05, 3]}. Every shaft centreY1.05; ends meet plot edges, radial arms connect without gaps to the central gearbox. No extra pipe, cable or power port outside footprint. Entire fixed asset insideX/Z±3. Central hub approx1.4–1.6m square, main guard top at most1.8m; totalheight 3.2m.
+
+Materials/style: G3 / TL4: match reference clean silver satin-metal centre, four DARK-RED reinforcing rings visibly wrapped around a short silver guarded sleeve on the west approach, dark-red rounded coupling guard crowns, dark iron fabricated skid, concrete pads, black mesh, small gauges and a slender three-colour instrument mast up to3.2m. Central enclosed distribution hub is satin silver with restrained red bolted access covers. Keep silver a strong grade cue. One local oil/air service unit with contained plumbing, no imaginary plant-air connection. No G2 oil tower, giant flywheel, copper-dominated palette or uniformly chrome body.
+
+Support/connections: grounded reinforced central foundation and independent pillow-block bearing support under EVERY radial arm. Protective rounded crowns and actual open mesh continue from hub to docking ends. Leave terminal coupling faces accessible with consistent existing pale mechanical port-band colour. No elbows made of bent solid shaft, no disconnected tubes, no floating hardware, no unsupported heavy enclosure. Keep yellow rail/warning parts at least1m from every shaft docking face.
+
+Human access: Preserve the approved raised walkway and stairs but relocate the service platform into the unused NORTHEAST quadrant, not across the south shaft. Deck approx X[.80,2.05], Z[-2.05,-.80], topY.45; at least0.8m unobstructed width. Three .15m rises and .30m-deep treads lead from the north edge nearX1.4/Z-2.95 onto the deck. Deck beams/legs/feet, real tread seats/stringers and rail posts must touch supports; continuous yellow-topped handrails, closed edge rails/toe boards, and a genuine opening at the top of the stairs. Put reachable hub service controls on its northeast corner facing the deck. Keep mast and local service unit clear of stairs and central branch corridors. No platform spanning a shaft, no ladder, no unguarded drop, no dead-end railing blocking step-off.
+
+Motion/state: stopped assembled machinery, guards closed, no spinning blur. No people, exposed gears, fluid effects, smoke, roof, building shell or labels. No machinery beyond the plot or attachments to neighbouring assets.
+
+Composition: one high three-quarter view from northeast, looking down enough to read the exact L topology and see both arms/coupling terminations plus service access. All equipment fully framed with generous margins, no cropping. Neutral muted background, soft daylight, readable shadow/ground contact, realistic game-ready industrial rendering. Do not reuse the reference straight shaft silhouette. No collage, multiple variants, lettering, dimensions, logos or watermark.
+
+Request plan: one1536×1024 medium opaque image; six requests in this batch, one per grade/shape. No retries or extra versions. Await separate paid-count approval before execution. Concept review precedes Blender modelling; no runtime LOD/surface budget changes in this raster-only pass.

@@ -1,0 +1,503 @@
+{
+  "date": "2026-11-14",
+  "status": "ready-for-owner-review",
+  "modelling_authorized": true,
+  "appearance_approval_pending": true,
+  "installation_authorized": false,
+  "installed": false,
+  "builder_sha256": "c34bddd3bfcf6939906dd9bbd5b23ed4984d1f353bb11e48cb9145e422d916b5",
+  "assets": [
+    {
+      "asset": "heat_battery_g1",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g1-v9",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g1-v9/heat_battery_g1.blend",
+      "source_sha256": "70b538e5fea11324ad0bb34ef2215ce48cbfce5d37543299afaa239ff1a31804",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g1-v9/heat_battery_g1.glb",
+      "glb_sha256": "9c0c9e3e645a992674d02ad8688ba1756beebe1f14c3306a17154e2faba75151",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g1-v9/heat_battery_g1_metrics.json",
+      "triangles": {
+        "near": 28960,
+        "medium": 14624,
+        "far": 9576
+      },
+      "surfaces": {
+        "near": 19,
+        "medium": 18,
+        "far": 18
+      },
+      "design": {
+        "hero": {
+          "min": [
+            -2.4416306018829346,
+            1.0,
+            -1.8250000476837158
+          ],
+          "max": [
+            1.2426890134811401,
+            4.400000095367432,
+            1.8250000476837158
+          ],
+          "size": [
+            3.6843196153640747,
+            3.4000000953674316,
+            3.6500000953674316
+          ],
+          "objects": [
+            "Hero_Store",
+            "Hero_Store_strap",
+            "Hero_Store_rivet",
+            "Hero_Store_rivet.001",
+            "Hero_Store_rivet.002",
+            "Hero_Store_rivet.003",
+            "Hero_Store_rivet.004",
+            "Hero_Store_rivet.005",
+            "Hero_Store_rivet.006",
+            "Hero_Store_rivet.007",
+            "Hero_Store_rivet.008",
+            "Hero_Store_rivet.009",
+            "Hero_Store_rivet.010",
+            "Hero_Store_rivet.011",
+            "Hero_Store_rivet.012",
+            "Hero_Store_rivet.013",
+            "Hero_Store_rivet.014",
+            "Hero_Store_rivet.015",
+            "Hero_Store_rivet.016",
+            "Hero_Store_rivet.017",
+            "Hero_Store_strap.001",
+            "Hero_Store_rivet.018",
+            "Hero_Store_rivet.019",
+            "Hero_Store_rivet.020",
+            "Hero_Store_rivet.021",
+            "Hero_Store_rivet.022",
+            "Hero_Store_rivet.023",
+            "Hero_Store_rivet.024",
+            "Hero_Store_rivet.025",
+            "Hero_Store_rivet.026",
+            "Hero_Store_rivet.027",
+            "Hero_Store_rivet.028",
+            "Hero_Store_rivet.029",
+            "Hero_Store_rivet.030",
+            "Hero_Store_rivet.031",
+            "Hero_Store_rivet.032",
+            "Hero_Store_rivet.033",
+            "Hero_Store_rivet.034",
+            "Hero_Store_rivet.035",
+            "Hero_Store_strap.002",
+            "Hero_Store_rivet.036",
+            "Hero_Store_rivet.037",
+            "Hero_Store_rivet.038",
+            "Hero_Store_rivet.039",
+            "Hero_Store_rivet.040",
+            "Hero_Store_rivet.041",
+            "Hero_Store_rivet.042",
+            "Hero_Store_rivet.043",
+            "Hero_Store_rivet.044",
+            "Hero_Store_rivet.045",
+            "Hero_Store_rivet.046",
+            "Hero_Store_rivet.047",
+            "Hero_Store_rivet.048",
+            "Hero_Store_rivet.049",
+            "Hero_Store_rivet.050",
+            "Hero_Store_rivet.051",
+            "Hero_Store_rivet.052",
+            "Hero_Store_rivet.053",
+            "Hero_Store_strap.003",
+            "Hero_Store_rivet.054",
+            "Hero_Store_rivet.055",
+            "Hero_Store_rivet.056",
+            "Hero_Store_rivet.057",
+            "Hero_Store_rivet.058",
+            "Hero_Store_rivet.059",
+            "Hero_Store_rivet.060",
+            "Hero_Store_rivet.061",
+            "Hero_Store_rivet.062",
+            "Hero_Store_rivet.063",
+            "Hero_Store_rivet.064",
+            "Hero_Store_rivet.065",
+            "Hero_Store_rivet.066",
+            "Hero_Store_rivet.067",
+            "Hero_Store_rivet.068",
+            "Hero_Store_rivet.069",
+            "Hero_Store_rivet.070",
+            "Hero_Store_rivet.071",
+            "Hero_Store_panel_seam",
+            "Hero_Store_panel_seam.001",
+            "Hero_Store_panel_seam.002",
+            "Hero_Store_panel_seam.003",
+            "Hero_Store_panel_seam.004",
+            "Hero_Store_panel_seam.005",
+            "Hero_Store_panel_seam.006",
+            "Hero_Store_panel_seam.007",
+            "Hero_Store_panel_seam.008",
+            "Hero_Store_panel_seam.009",
+            "Hero_Store_panel_seam.010",
+            "Hero_Store_panel_seam.011",
+            "Hero_Store_RedHead"
+          ],
+          "measure_m": 3.4000000953674316
+        },
+        "accent_count": 2
+      },
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/renders/final-v4/heat_battery_g1/heat_battery_g1-front-iso.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/renders/final-v4/heat_battery_g1/heat_battery_g1-reverse-iso.png"
+      }
+    },
+    {
+      "asset": "heat_battery_g2",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g2-v6",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g2-v6/heat_battery_g2.blend",
+      "source_sha256": "674aa9bef3fd8339a290e1ad51447182c250b5debdce04b3db0e9b2ff7010243",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g2-v6/heat_battery_g2.glb",
+      "glb_sha256": "f859be0dd670b2f1a7224f965d12edaea4287f209654810d154a6a3412545b1a",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g2-v6/heat_battery_g2_metrics.json",
+      "triangles": {
+        "near": 18908,
+        "medium": 10090,
+        "far": 7282
+      },
+      "surfaces": {
+        "near": 16,
+        "medium": 16,
+        "far": 16
+      },
+      "design": {
+        "hero": {
+          "min": [
+            -2.4000000953674316,
+            1.0999999046325684,
+            -2.1500000953674316
+          ],
+          "max": [
+            1.399999976158142,
+            5.5,
+            1.649999976158142
+          ],
+          "size": [
+            3.8000000715255737,
+            4.400000095367432,
+            3.8000000715255737
+          ],
+          "objects": [
+            "Hero_Store"
+          ],
+          "measure_m": 4.400000095367432
+        },
+        "accent_count": 3
+      },
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/renders/final-v4/heat_battery_g2/heat_battery_g2-front-iso.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/renders/final-v4/heat_battery_g2/heat_battery_g2-reverse-iso.png"
+      }
+    },
+    {
+      "asset": "heat_battery_g3",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g3-v7",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g3-v7/heat_battery_g3.blend",
+      "source_sha256": "c19ada97bf47b9cfd237da3d172efcc41f0714401ae887bfad35657767de7fca",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g3-v7/heat_battery_g3.glb",
+      "glb_sha256": "6e97c61050451c8d5a5ef66e446fe7b5b7e360403fc9dcb8318b5f2a5806ddf2",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g3-v7/heat_battery_g3_metrics.json",
+      "triangles": {
+        "near": 32812,
+        "medium": 17116,
+        "far": 12008
+      },
+      "surfaces": {
+        "near": 18,
+        "medium": 18,
+        "far": 18
+      },
+      "design": {
+        "hero": {
+          "min": [
+            -2.8423681259155273,
+            1.0,
+            -2.625
+          ],
+          "max": [
+            2.042269468307495,
+            6.599999904632568,
+            -0.375
+          ],
+          "size": [
+            4.8846375942230225,
+            5.599999904632568,
+            2.25
+          ],
+          "objects": [
+            "Hero_Store_Hot",
+            "Hero_Store_Hot_UpperPaint",
+            "Hero_Store_Hot_strap",
+            "Hero_Store_Hot_rivet",
+            "Hero_Store_Hot_rivet.001",
+            "Hero_Store_Hot_rivet.002",
+            "Hero_Store_Hot_rivet.003",
+            "Hero_Store_Hot_rivet.004",
+            "Hero_Store_Hot_rivet.005",
+            "Hero_Store_Hot_rivet.006",
+            "Hero_Store_Hot_rivet.007",
+            "Hero_Store_Hot_rivet.008",
+            "Hero_Store_Hot_rivet.009",
+            "Hero_Store_Hot_rivet.010",
+            "Hero_Store_Hot_rivet.011",
+            "Hero_Store_Hot_rivet.012",
+            "Hero_Store_Hot_rivet.013",
+            "Hero_Store_Hot_rivet.014",
+            "Hero_Store_Hot_rivet.015",
+            "Hero_Store_Hot_rivet.016",
+            "Hero_Store_Hot_rivet.017",
+            "Hero_Store_Hot_strap.001",
+            "Hero_Store_Hot_rivet.018",
+            "Hero_Store_Hot_rivet.019",
+            "Hero_Store_Hot_rivet.020",
+            "Hero_Store_Hot_rivet.021",
+            "Hero_Store_Hot_rivet.022",
+            "Hero_Store_Hot_rivet.023",
+            "Hero_Store_Hot_rivet.024",
+            "Hero_Store_Hot_rivet.025",
+            "Hero_Store_Hot_rivet.026",
+            "Hero_Store_Hot_rivet.027",
+            "Hero_Store_Hot_rivet.028",
+            "Hero_Store_Hot_rivet.029",
+            "Hero_Store_Hot_rivet.030",
+            "Hero_Store_Hot_rivet.031",
+            "Hero_Store_Hot_rivet.032",
+            "Hero_Store_Hot_rivet.033",
+            "Hero_Store_Hot_rivet.034",
+            "Hero_Store_Hot_rivet.035",
+            "Hero_Store_Hot_strap.002",
+            "Hero_Store_Hot_rivet.036",
+            "Hero_Store_Hot_rivet.037",
+            "Hero_Store_Hot_rivet.038",
+            "Hero_Store_Hot_rivet.039",
+            "Hero_Store_Hot_rivet.040",
+            "Hero_Store_Hot_rivet.041",
+            "Hero_Store_Hot_rivet.042",
+            "Hero_Store_Hot_rivet.043",
+            "Hero_Store_Hot_rivet.044",
+            "Hero_Store_Hot_rivet.045",
+            "Hero_Store_Hot_rivet.046",
+            "Hero_Store_Hot_rivet.047",
+            "Hero_Store_Hot_rivet.048",
+            "Hero_Store_Hot_rivet.049",
+            "Hero_Store_Hot_rivet.050",
+            "Hero_Store_Hot_rivet.051",
+            "Hero_Store_Hot_rivet.052",
+            "Hero_Store_Hot_rivet.053",
+            "Hero_Store_Hot_strap.003",
+            "Hero_Store_Hot_rivet.054",
+            "Hero_Store_Hot_rivet.055",
+            "Hero_Store_Hot_rivet.056",
+            "Hero_Store_Hot_rivet.057",
+            "Hero_Store_Hot_rivet.058",
+            "Hero_Store_Hot_rivet.059",
+            "Hero_Store_Hot_rivet.060",
+            "Hero_Store_Hot_rivet.061",
+            "Hero_Store_Hot_rivet.062",
+            "Hero_Store_Hot_rivet.063",
+            "Hero_Store_Hot_rivet.064",
+            "Hero_Store_Hot_rivet.065",
+            "Hero_Store_Hot_rivet.066",
+            "Hero_Store_Hot_rivet.067",
+            "Hero_Store_Hot_rivet.068",
+            "Hero_Store_Hot_rivet.069",
+            "Hero_Store_Hot_rivet.070",
+            "Hero_Store_Hot_rivet.071",
+            "Hero_Store_Hot_panel_seam",
+            "Hero_Store_Hot_panel_seam.001",
+            "Hero_Store_Hot_panel_seam.002",
+            "Hero_Store_Hot_panel_seam.003",
+            "Hero_Store_Hot_panel_seam.004",
+            "Hero_Store_Hot_panel_seam.005",
+            "Hero_Store_Hot_panel_seam.006",
+            "Hero_Store_Hot_panel_seam.007",
+            "Hero_Store_Hot_panel_seam.008",
+            "Hero_Store_Hot_panel_seam.009",
+            "Hero_Store_Hot_panel_seam.010",
+            "Hero_Store_Hot_panel_seam.011",
+            "Hero_Store_Hot_Head",
+            "Hero_Store_Cold",
+            "Hero_Store_Cold_UpperPaint",
+            "Hero_Store_Cold_strap",
+            "Hero_Store_Cold_rivet",
+            "Hero_Store_Cold_rivet.001",
+            "Hero_Store_Cold_rivet.002",
+            "Hero_Store_Cold_rivet.003",
+            "Hero_Store_Cold_rivet.004",
+            "Hero_Store_Cold_rivet.005",
+            "Hero_Store_Cold_rivet.006",
+            "Hero_Store_Cold_rivet.007",
+            "Hero_Store_Cold_rivet.008",
+            "Hero_Store_Cold_rivet.009",
+            "Hero_Store_Cold_rivet.010",
+            "Hero_Store_Cold_rivet.011",
+            "Hero_Store_Cold_rivet.012",
+            "Hero_Store_Cold_rivet.013",
+            "Hero_Store_Cold_rivet.014",
+            "Hero_Store_Cold_rivet.015",
+            "Hero_Store_Cold_rivet.016",
+            "Hero_Store_Cold_rivet.017",
+            "Hero_Store_Cold_strap.001",
+            "Hero_Store_Cold_rivet.018",
+            "Hero_Store_Cold_rivet.019",
+            "Hero_Store_Cold_rivet.020",
+            "Hero_Store_Cold_rivet.021",
+            "Hero_Store_Cold_rivet.022",
+            "Hero_Store_Cold_rivet.023",
+            "Hero_Store_Cold_rivet.024",
+            "Hero_Store_Cold_rivet.025",
+            "Hero_Store_Cold_rivet.026",
+            "Hero_Store_Cold_rivet.027",
+            "Hero_Store_Cold_rivet.028",
+            "Hero_Store_Cold_rivet.029",
+            "Hero_Store_Cold_rivet.030",
+            "Hero_Store_Cold_rivet.031",
+            "Hero_Store_Cold_rivet.032",
+            "Hero_Store_Cold_rivet.033",
+            "Hero_Store_Cold_rivet.034",
+            "Hero_Store_Cold_rivet.035",
+            "Hero_Store_Cold_strap.002",
+            "Hero_Store_Cold_rivet.036",
+            "Hero_Store_Cold_rivet.037",
+            "Hero_Store_Cold_rivet.038",
+            "Hero_Store_Cold_rivet.039",
+            "Hero_Store_Cold_rivet.040",
+            "Hero_Store_Cold_rivet.041",
+            "Hero_Store_Cold_rivet.042",
+            "Hero_Store_Cold_rivet.043",
+            "Hero_Store_Cold_rivet.044",
+            "Hero_Store_Cold_rivet.045",
+            "Hero_Store_Cold_rivet.046",
+            "Hero_Store_Cold_rivet.047",
+            "Hero_Store_Cold_rivet.048",
+            "Hero_Store_Cold_rivet.049",
+            "Hero_Store_Cold_rivet.050",
+            "Hero_Store_Cold_rivet.051",
+            "Hero_Store_Cold_rivet.052",
+            "Hero_Store_Cold_rivet.053",
+            "Hero_Store_Cold_strap.003",
+            "Hero_Store_Cold_rivet.054",
+            "Hero_Store_Cold_rivet.055",
+            "Hero_Store_Cold_rivet.056",
+            "Hero_Store_Cold_rivet.057",
+            "Hero_Store_Cold_rivet.058",
+            "Hero_Store_Cold_rivet.059",
+            "Hero_Store_Cold_rivet.060",
+            "Hero_Store_Cold_rivet.061",
+            "Hero_Store_Cold_rivet.062",
+            "Hero_Store_Cold_rivet.063",
+            "Hero_Store_Cold_rivet.064",
+            "Hero_Store_Cold_rivet.065",
+            "Hero_Store_Cold_rivet.066",
+            "Hero_Store_Cold_rivet.067",
+            "Hero_Store_Cold_rivet.068",
+            "Hero_Store_Cold_rivet.069",
+            "Hero_Store_Cold_rivet.070",
+            "Hero_Store_Cold_rivet.071",
+            "Hero_Store_Cold_panel_seam",
+            "Hero_Store_Cold_panel_seam.001",
+            "Hero_Store_Cold_panel_seam.002",
+            "Hero_Store_Cold_panel_seam.003",
+            "Hero_Store_Cold_panel_seam.004",
+            "Hero_Store_Cold_panel_seam.005",
+            "Hero_Store_Cold_panel_seam.006",
+            "Hero_Store_Cold_panel_seam.007",
+            "Hero_Store_Cold_panel_seam.008",
+            "Hero_Store_Cold_panel_seam.009",
+            "Hero_Store_Cold_panel_seam.010",
+            "Hero_Store_Cold_panel_seam.011",
+            "Hero_Store_Cold_Head"
+          ],
+          "measure_m": 5.599999904632568
+        },
+        "accent_count": 4
+      },
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/renders/final-v4/heat_battery_g3/heat_battery_g3-front-iso.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/renders/final-v4/heat_battery_g3/heat_battery_g3-reverse-iso.png"
+      }
+    },
+    {
+      "asset": "heat_battery_g4",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g4-v8",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g4-v8/heat_battery_g4.blend",
+      "source_sha256": "7e8fecc1fa65af1b25d57194a0c812f8bc7763a7bc81d5de12e0d8bbc2993216",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g4-v8/heat_battery_g4.glb",
+      "glb_sha256": "055a649ac2a4fda4a8b71698384836ff78459e8e57502947ed84fc8099aca14c",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/builds/heat_battery_g4-v8/heat_battery_g4_metrics.json",
+      "triangles": {
+        "near": 23132,
+        "medium": 15300,
+        "far": 9088
+      },
+      "surfaces": {
+        "near": 24,
+        "medium": 24,
+        "far": 23
+      },
+      "design": {
+        "hero": {
+          "min": [
+            -2.059999942779541,
+            1.7999999523162842,
+            -1.559999942779541
+          ],
+          "max": [
+            1.059999942779541,
+            5.199999809265137,
+            1.559999942779541
+          ],
+          "size": [
+            3.119999885559082,
+            3.3999998569488525,
+            3.119999885559082
+          ],
+          "objects": [
+            "Hero_Store",
+            "Hero_Store_Base",
+            "Hero_Store_Top"
+          ],
+          "measure_m": 3.3999998569488525
+        },
+        "accent_count": 5
+      },
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/renders/final-v4/heat_battery_g4/heat_battery_g4-front-iso.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/renders/final-v4/heat_battery_g4/heat_battery_g4-reverse-iso.png"
+      }
+    }
+  ],
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/blender-independent-review.json",
+  "independent_geometry_checks": 5082,
+  "godot_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/previews/final-v4/preview-report.json",
+  "godot_tests": {
+    "asset_contract_test": {
+      "passed": true,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures"
+    },
+    "candidate_asset_test": {
+      "passed": true,
+      "summary": "CANDIDATE_ASSET_TEST: 754 checks, 0 failures"
+    },
+    "legibility_test": {
+      "passed": true,
+      "summary": "LEGIBILITY_TEST: 24 checks, 0 failures"
+    },
+    "ladder_test": {
+      "passed": true,
+      "summary": "LADDER_TEST: 38 checks, 0 failures"
+    }
+  },
+  "contact_sheets": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/review/final-v4/heat-battery-g1-g4-front.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/review/final-v4/heat-battery-g1-g4-reverse.png"
+  },
+  "notes": [
+    "Common 8×8 m footprint and east heat aperture centre (4,1.05,-1).",
+    "Editable source and three LODs per grade; articulated rest poses, not implemented gameplay animation.",
+    "G4 argon supply-chain dependency remains new:argon; no goods or recipes added.",
+    "Geometry/contact checks do not certify thermal or structural performance.",
+    "Mean-colour similarity remains an informational warning within the shared family palette; all mandatory preview checks pass."
+  ]
+}

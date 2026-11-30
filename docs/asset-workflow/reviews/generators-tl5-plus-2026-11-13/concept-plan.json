@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-13",
+  "scope": [
+    "generator_g5",
+    "generator_g6"
+  ],
+  "visual_profile": "TL5+",
+  "base_tech_level": 5,
+  "owner_direction": "2025+ technology, slightly futuristic but restrained; separate concepts before modelling",
+  "requested_paid_calls": 2,
+  "quality": "medium",
+  "size": "1536x1024",
+  "authorized_paid_calls": 2,
+  "attempted_paid_calls": 2,
+  "completed_paid_calls": 2,
+  "automatic_retries": false,
+  "extra_variants": false,
+  "modelling_authorized": true,
+  "installation_authorized": true,
+  "references": [
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/preview-g4-v2/captures/generator_g4-ne.png",
+      "sha256": "d0fb3107d05378bdf3b5b2fdd1c620c4c220d3e4518b390da201de3b691513ed"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/renders/v9/gas_turbine_g2-southeast-iso.png",
+      "sha256": "78f414f8c81f277da63a1fc239edda601c314907b5e5a88c975ced5ee95fe6e4"
+    }
+  ],
+  "requests": [
+    {
+      "asset": "generator_g5",
+      "brief": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/generator_g5-concept.md",
+      "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/concepts/generator_g5-v1.png",
+      "status": "generated; awaiting owner concept approval",
+      "attempt_recorded_at": "2026-11-13T21:11:37.948988+00:00",
+      "output_sha256": "742ba0e8097eda804af54bac1fc022939053d4a724f258aa1ac74e4403d0258e",
+      "request_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/concepts/generator_g5-v1.png.json",
+      "usage": {
+        "input_tokens": 3987,
+        "input_tokens_details": {
+          "image_tokens": 2986,
+          "text_tokens": 1001
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4330
+      }
+    },
+    {
+      "asset": "generator_g6",
+      "brief": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/generator_g6-concept.md",
+      "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/concepts/generator_g6-v1.png",
+      "status": "generated; awaiting owner concept approval",
+      "attempt_recorded_at": "2026-11-13T21:11:37.949050+00:00",
+      "output_sha256": "56c8f86a3a971d2bbec35744e15d2be7f71f9f9eb682d4752ee52a16920c5296",
+      "request_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/concepts/generator_g6-v1.png.json",
+      "usage": {
+        "input_tokens": 4167,
+        "input_tokens_details": {
+          "image_tokens": 2986,
+          "text_tokens": 1181
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4510
+      }
+    }
+  ],
+  "owner_paid_approval": "Approve 2 medium-quality concepts",
+  "approval_recorded_at": "2026-11-13T21:11:21.815356+00:00",
+  "execution_review": {
+    "generator_g5": "Rejected: private reference upload authorization considered insufficiently explicit; no process started",
+    "generator_g6": "Allowed; process started"
+  },
+  "explicit_reference_upload_approval": {
+    "answer": "Approve uploading both references",
+    "destination": "https://api.openai.com/v1",
+    "references": [
+      "Generator G4",
+      "Gas Turbine G2"
+    ]
+  },
+  "concept_review": "docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/concept-image-review.md",
+  "review_disposition": "Suitable for owner visual-direction review; raster dimensions, shaft height, cooling layout, sealed casings, paint share and access require correction and validation in Blender. Not geometry approval.",
+  "owner_concept_approval": "yep approved, build both with those corrections and show me the Blender renders",
+  "latest_model_review": "docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/paired-blender-review.json",
+  "latest_model_revision": "paired-v6",
+  "owner_footprint_confirmation": "10 \u00d7 8 m (5 \u00d7 4 tiles)",
+  "installation_approval": "Owner: yep approved, install G5 and G6. What modules are next?",
+  "installation_status": "owner-approved paired-v8 installed2026-11-14",
+  "revision_request": {
+    "date": "2026-11-14",
+    "answer": "Revise and show new renders",
+    "revision": "paired-v8",
+    "status": "awaiting appearance approval",
+    "receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/revised-v8-blender-review.json"
+  },
+  "installation_receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/generators-g5-g6-2026-11-14/installed.json",
+  "installed": true
+}

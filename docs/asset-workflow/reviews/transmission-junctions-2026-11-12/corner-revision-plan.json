@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-12",
+  "status": "Superseded: manual no-platform corner edit completed; no paid generation",
+  "count": 1,
+  "quality": "medium",
+  "size": "1536x1024",
+  "automatic_retries": 0,
+  "paid_requests_attempted": 0,
+  "instructions": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g3_corner-revision-v2.md",
+  "instructions_sha256": "1e15dd9136934c6e5b32ac5a056cbcb8ee7cc0799d79a0f2f4257193d14e9142",
+  "images": [
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v1.png",
+      "sha256": "e56d7e84d2167f2ad4b8c9c50f525d4e8768bd640caa4948823ad04018dc095d"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-iso.png",
+      "sha256": "01a03e6541faa828933878a45dc34ff1ee520d050569f7486e308002f999ceb3"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-reverse-iso.png",
+      "sha256": "c83fc72a5192d357f37614c95ba233430724af4c64e293284e2d7668aede4473"
+    }
+  ],
+  "output": ".asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v2.png",
+  "command": [
+    "./tools/asset-image",
+    "edit",
+    "--instructions",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/transmission-junctions-2026-11-12/transmission_g3_corner-revision-v2.md",
+    "--style",
+    "docs/asset-workflow/style.md",
+    "--output",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v2.png",
+    "--size",
+    "1536x1024",
+    "--quality",
+    "medium",
+    "--background",
+    "opaque",
+    "--image",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v1.png",
+    "--image",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-iso.png",
+    "--image",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-reverse-iso.png"
+  ],
+  "dry_run_passed": true,
+  "scope": "G3 corner platform/stair correction only; preserve two-arm L; no modelling or additional variants",
+  "owner_instruction": "we dont need generation for that scenario, just use trimming and cropping on the 3 way join to create a corner",
+  "manual_output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v3-no-platform.png",
+  "manual_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/manual-edits/transmission_g3_corner-v2-trimmed.json",
+  "latest_owner_direction": "corner doesnt need to have a platform at all"
+}

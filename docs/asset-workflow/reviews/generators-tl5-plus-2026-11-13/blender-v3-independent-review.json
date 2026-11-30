@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-13",
+  "reviewer": "batch_design_review",
+  "revision": "v3",
+  "verdict": "ready_for_owner_blender_review",
+  "critical_findings": 0,
+  "major_findings": 0,
+  "total_checks": 1158,
+  "scope": "Saved-source static mesh/contact/access and Blender visual review; runtime and installation deferred. No dynamic, thermal or structural certification.",
+  "audit_script": {
+    "path": ".asset-image/generators-tl5-plus-2026-11-13/independent-audit.py",
+    "sha256": "4724c675e2382f0b84ae45fb8146ad3107fe7e281e8a71997043840bd44edfd4"
+  },
+  "builder": {
+    "path": "tools/blender/generator_advanced_builder.py",
+    "sha256": "85a4f72d754384783c30b1e917ffedfc455e6ecb7b89634bc61d5349a4598d2a"
+  },
+  "assets": [
+    {
+      "id": "generator_g5",
+      "source": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/generator_g5.blend",
+        "sha256": "ebe5d0d29a26d55d17808b4040b5be6e9a64ca33f68e6c03982d41967adb74cc"
+      },
+      "artifact": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/generator_g5.glb",
+        "sha256": "f50fb0d83c841fff38b4b8184325d2b03f608b059bae06c7a93cac4eb9c392a5"
+      },
+      "build_report": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/build-report.json",
+        "sha256": "4cd613f7145b83c32c8b7c3bd32e40227e779d8c684d748a68868a0e3ab0dad3"
+      },
+      "audits": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/independent-audit-near.json",
+          "sha256": "68262917c827c9997d27b3f512acb8267a5ca037dd43760f9ac52b3df6e856cd",
+          "checks": 118,
+          "lod": "near",
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/independent-audit-medium.json",
+          "sha256": "6b12a78a74c5d700653bf2f7d2c5b0b6b9f4ae8e798acbb962d7d91fea5899de",
+          "checks": 118,
+          "lod": "medium",
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/independent-audit-far.json",
+          "sha256": "e7fa23ce9556f39d26822673cd7e549d830cb01f6a72725e2e00d800a180a8b6",
+          "checks": 118,
+          "lod": "far",
+          "passed": true
+        }
+      ],
+      "inspected_visuals": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g5-sw.png",
+          "sha256": "5bebe72a04a7378e92a102010fecfc054b4d4af13a83acc56972f7e7957c719f"
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g5-reverse-iso.png",
+          "sha256": "889b1b30af716fedfa88781a3963492bd9b1947afeb4fdf4051750a3f5d86b08"
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g5-top.png",
+          "sha256": "ec63ea40f731c13cac4634aa38fe0a98ed06103bfeb07ae766a43910a8ba2f2d"
+        }
+      ]
+    },
+    {
+      "id": "generator_g6",
+      "source": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/generator_g6.blend",
+        "sha256": "3f851bca22a2d543211344dbd807fee132c6d98e4a990dd22573ff0ac7479d8a"
+      },
+      "artifact": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/generator_g6.glb",
+        "sha256": "cb27f03a88c5ae16c935f867491d82a4ecffca0eeefd9f87d15b39690758c2e9"
+      },
+      "build_report": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/build-report.json",
+        "sha256": "4593c26246c4e786b7625f59c8da6ab4a0c6314c8d72110b62e8b3b889587851"
+      },
+      "audits": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/independent-audit-near.json",
+          "sha256": "a8ad361b14e71a363490f6c9d1bed826508588bd4f401576befcced5b1dd615c",
+          "checks": 268,
+          "lod": "near",
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/independent-audit-medium.json",
+          "sha256": "823b75a2efbaae453296dd3c9fb304254b916ecb762b438e1961155ca2573b24",
+          "checks": 268,
+          "lod": "medium",
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/independent-audit-far.json",
+          "sha256": "13daebf69e63cc6049266031ce886aeb635bcf45b84f3e230b347a42915b87f0",
+          "checks": 268,
+          "lod": "far",
+          "passed": true
+        }
+      ],
+      "inspected_visuals": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g6-sw.png",
+          "sha256": "e6c18ee17a476179db08e9504b113d180c66cc473d5b0c333b5b346e077b33d1"
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g6-reverse-wide-iso.png",
+          "sha256": "7fa114ec11da0c83449e20d583912331176e2d15c9e041d17a6bf1ccb8af2086"
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g6-top.png",
+          "sha256": "dbf346eccf092c8a5e1bf9f4a8d1aa9672f3c22da5add2fcc31191ca7e652a54"
+        }
+      ]
+    }
+  ]
+}

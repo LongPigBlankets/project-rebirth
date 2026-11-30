@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-13",
+  "status": "resolved_by_revised_v8_installation",
+  "owner_installation_approval": "Owner: yep approved, install G5 and G6. What modules are next?",
+  "approved_revision": "paired-v6",
+  "preview_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/preview-v6-rendered/preview-report.json",
+  "preview_report_sha256": "20e7e6b0e429748ff908b6d79300967a9853e90c5d58a1f9b95acf27157e4e21",
+  "tests": {
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 481 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/preview-v6-rendered/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 1,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 13 checks, 2 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/preview-v6-rendered/legibility_test.log",
+      "passed": false
+    },
+    "ladder_test": {
+      "exit": 1,
+      "script_errors": 0,
+      "summary": "LADDER_TEST: 40 checks, 3 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/preview-v6-rendered/ladder_test.log",
+      "passed": false
+    }
+  },
+  "issues": [
+    {
+      "scope": "new G5/G6",
+      "test": "legibility_test",
+      "finding": "Strategy terrain contrast below0.10; G5 rounds to0.10 but is belowthreshold, G6 rounds to0.02."
+    },
+    {
+      "scope": "new G5",
+      "test": "ladder_test",
+      "finding": "InstalledG4 lacks catalog metrics; no measured G4->G5 authoring cue result."
+    },
+    {
+      "scope": "new G6",
+      "test": "ladder_test",
+      "finding": "Measured axial shell growth2.40->2.75m (14.6%) below25%; sameTL5, accents3->4 givesoneofrequiredtwocues."
+    },
+    {
+      "scope": "existing G2/G3",
+      "test": "ladder_test",
+      "finding": "Current installed G2->G3 silhouette difference10% below20%; historical issue, unchanged by this task."
+    }
+  ],
+  "passing_silhouettes": {
+    "G4_to_G5": 0.42,
+    "G5_to_G6": 0.28
+  },
+  "baseline_style_failure": "burner_g3 is painted as metallurgy",
+  "pending_question": null,
+  "catalog_or_runtime_changed": false,
+  "resolution": {
+    "date": "2026-11-14",
+    "owner_choice": "Revise and show new renders",
+    "new_revision": "paired-v8",
+    "scoped_preview_passed": true,
+    "new_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/revised-v8-blender-review.json",
+    "installation_status": "not installed; awaiting revised appearance approval"
+  },
+  "installation_status": "owner-approved paired-v8 installed2026-11-14",
+  "installation_authorized": true,
+  "installation_receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/generators-g5-g6-2026-11-14/installed.json",
+  "installed": true
+}

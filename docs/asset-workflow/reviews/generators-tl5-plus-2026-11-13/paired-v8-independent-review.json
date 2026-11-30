@@ -1,0 +1,183 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "independent batch_design_review",
+  "version": "paired-v8",
+  "verdict": "ready-for-owner-visual-review",
+  "geometry_visual_major_findings": [],
+  "install_approved_by_this_review": false,
+  "total_independent_checks": 4380,
+  "assets": [
+    {
+      "id": "generator_g5",
+      "source": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/generator_g5.blend",
+        "sha256": "ccc9eb8008881f81a64e8f0c7dfff43c8616fb0810332aa0fb577a849c91f448"
+      },
+      "glb": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/generator_g5.glb",
+        "sha256": "4263e189b72bf212a830f2c92ac90c6f4db57546ec347916a0845c64f173281a"
+      },
+      "metrics": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/generator_g5_metrics.json",
+        "sha256": "f20957d5c9cad6c97167b8ebfd10dab22e6f2f931c77fee03c33261845973e05"
+      },
+      "build_report": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/build-report.json",
+        "sha256": "d3108a3cf959eab8a4b5eda94bdd3aebbf76c6d6039fca11c1bdfce207a19ac4"
+      },
+      "source_manifest": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/source-manifest.json",
+        "sha256": "598847006c196b12d29f2eee0d4107f98a2766b3cd6516c87c75d61823fbe3b1"
+      },
+      "audits": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/revision-v7-review/generator_g5-v8-near.json",
+          "sha256": "e8d3a9e49d2e6bb3e11291d6232e11c881c4b85a23849fdff5ab779cd33c039d",
+          "lod": "near",
+          "checks": 692,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/revision-v7-review/generator_g5-v8-medium.json",
+          "sha256": "84ca95a53b79240d8ed4f0f8ffc63367c88eeb701b71b37d1268b73105b7492b",
+          "lod": "medium",
+          "checks": 692,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/revision-v7-review/generator_g5-v8-far.json",
+          "sha256": "d9645ca7060f0a692d544b69f5d8f3ab5586931151ae087003dfc25b83885ba6",
+          "lod": "far",
+          "checks": 692,
+          "passed": true
+        }
+      ],
+      "renders": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g5-revised-iso.png",
+          "sha256": "63c6d1b244ec3532c9a5665562d9947da8279c22928fcc6349887d32c35a660d",
+          "visually_inspected": true,
+          "complete_framing": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g5-revised-ne.png",
+          "sha256": "d836272b05a01bc8067d7ff8fc1c30e272ae4dfd7d2f3124b70f59510557d875",
+          "visually_inspected": true,
+          "complete_framing": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g5-revised-top.png",
+          "sha256": "60ff84997c0442fc9c9c1bba795d0df9d86684f9888db86d17a4edab2981d378",
+          "visually_inspected": true,
+          "complete_framing": true
+        }
+      ]
+    },
+    {
+      "id": "generator_g6",
+      "source": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/generator_g6.blend",
+        "sha256": "b0a36243cbca28355c7aaa98c962f890286ad75bade06f3b03b3d5875455a71b"
+      },
+      "glb": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/generator_g6.glb",
+        "sha256": "482fd4bcf05f176ca2a2653a73d96838e5b322f52ae41faceacd7e96d812b4d3"
+      },
+      "metrics": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/generator_g6_metrics.json",
+        "sha256": "e299d9f7095a6f01afdf5b9e870d9522964c1baf21c3af0bbb988ff7d866ed1a"
+      },
+      "build_report": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/build-report.json",
+        "sha256": "0198f60defbca544c67ef4ba2491b72bf143ea735e15a5404e62aedd8269975a"
+      },
+      "source_manifest": {
+        "path": ".asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/source-manifest.json",
+        "sha256": "aff76ec2f55b758ff811951337bccd2210111f87a44ac4bee2ec542ba5fdc489"
+      },
+      "audits": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/revision-v7-review/generator_g6-v8-near.json",
+          "sha256": "b2710ee14c492bfdfcb6570dfbad75f221b0a83208dcc1327ac7f97dba0eb742",
+          "lod": "near",
+          "checks": 768,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/revision-v7-review/generator_g6-v8-medium.json",
+          "sha256": "767a05cad4a263bdc7e9b369f802bd4a7198bdfed0df1e62c6c5ee96f38f72ba",
+          "lod": "medium",
+          "checks": 768,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/revision-v7-review/generator_g6-v8-far.json",
+          "sha256": "a67567a43db8001a609556b4090bce5d5f53a5f7876cffb749095b2e7b7bbae8",
+          "lod": "far",
+          "checks": 768,
+          "passed": true
+        }
+      ],
+      "renders": [
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g6-revised-iso.png",
+          "sha256": "21bde1f991672ae5df7f46c720fb66fd019779fa3d5d6ca4bebb2cce33680ada",
+          "visually_inspected": true,
+          "complete_framing": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g6-revised-ne.png",
+          "sha256": "aad76de5c519ff09b4b1bcdf9b9c29f0f8d990129f417294965b0823b573a3bb",
+          "visually_inspected": true,
+          "complete_framing": true
+        },
+        {
+          "path": ".asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g6-revised-top.png",
+          "sha256": "2e6a3980a391decb86b0bfdc549f34675ca46c708898da1ca79c888e04106af7",
+          "visually_inspected": true,
+          "complete_framing": true
+        }
+      ]
+    }
+  ],
+  "script": {
+    "path": ".asset-image/generators-tl5-plus-2026-11-13/revision-v7-review/paired-revision-audit.py",
+    "sha256": "030b4cd23dcb0dc98d9dab260ee5050cd8e1a918847aba689f499ce7da42bdf3"
+  },
+  "report": {
+    "path": ".asset-image/generators-tl5-plus-2026-11-13/revision-v7-review/paired-v8-independent-review.md",
+    "sha256": "fe1f0978de1c080bcd55bfbb2a3bd5fed20ed438ccec4597392ac6057903dbc4"
+  },
+  "reference_design": {
+    "path": "docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/g4-reference-design.json",
+    "sha256": "169bbf63b8508bd95b3aa2a8247706ea16e7a36ff4a2a207d49f80dfb3beb205"
+  },
+  "historical_geometry_equivalence": {
+    "path": ".asset-image/generators-tl5-plus-2026-11-13/revision-v7-review/historical-installed-geometry-equivalence.json",
+    "sha256": "d687032e9016eb042e3eb559fff8a399e0f53335b37192c02d8337acfebac98b"
+  },
+  "runtime_scope": "G4 to G5 to G6 comparisons; not a clean full historic ladder. G1-G3 masks missing in this diagnostic; earlier G2->G3 silhouette10% failure remains.",
+  "limitations": [
+    "Static geometry, not dynamic simulation or machinery certification.",
+    "Owner requested revised appearance to review; no installation performed by reviewer.",
+    "Historic G1-G4 assets untouched."
+  ],
+  "runtime_diagnostic": {
+    "path": ".asset-image/generators-tl5-plus-2026-11-13/preview-v8-growth-contrast/preview-report.json",
+    "sha256": "35247426d71ae5bed08d8849865953c387988f38b5b11aff008ec798b7a92c49",
+    "reported_passed": true,
+    "test_summaries": {
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 495 checks, 0 failures",
+      "legibility_test": "LEGIBILITY_TEST: 13 checks, 0 failures",
+      "ladder_test": "LADDER_TEST: 38 checks, 0 failures"
+    }
+  },
+  "runtime_ladder_log": {
+    "path": ".asset-image/generators-tl5-plus-2026-11-13/preview-v8-growth-contrast/ladder_test.log",
+    "sha256": "7f9229c1ad36b87eb90c71f53e2bf78b559dbe0321c3d6975ce0a8c4b1c98673"
+  },
+  "runtime_legibility_log": {
+    "path": ".asset-image/generators-tl5-plus-2026-11-13/preview-v8-growth-contrast/legibility_test.log",
+    "sha256": "fc9550a3b560445ab8c7d8c0b5da44523e33b57c3608543a42b12dfb6efca760"
+  }
+}

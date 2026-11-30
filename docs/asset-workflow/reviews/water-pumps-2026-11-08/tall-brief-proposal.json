@@ -1,0 +1,471 @@
+{
+  "status": "proposed_for_parent_application",
+  "source": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+  "scope": "Only pump_g2 and pump_g3 tall approved concept corrections; no shared source or geometry changes",
+  "instructions": "Replace the two matching module objects in the authoritative source. Existing identifiers, footprint, exact ports, grade/TL, industry, capital-component lists and moving-group names are unchanged. All dimensions are geometry-stage layout targets; enforce11.3m maximum, approximately11m purposeful tower height and measured body/pipe clearance.",
+  "modules": [
+    {
+      "id": "pump_g2",
+      "name": "Water Pump G2 \u00b7 Groundwater pump",
+      "family": "mechanical_power",
+      "ladder": "water_pump",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "civic",
+      "kind": "building",
+      "role": "Draws clean water from a bored well instead of a bucket and a windlass, and is the first water source in the game with a port: it feeds pipes, so housing plumbing, boilers, coolant loops and washing recipes can be supplied from one building instead of being hand-carried. It also keeps a spout for settlers who walk to it, which is what it is for in the first winter.",
+      "real_world": "A TL3 deep-well vertical turbine pump with submerged bowl stages, enclosed line shaft and ground hollow-shaft motor, feeding an atmospheric elevated header on a narrow braced steel tower. The independent low sealed air vessel cushions the pressure-fill side; a separate gravity downcomer supplies distribution. The tower is not an exposed above-ground bowl stack. The reviewed vertical-turbine and elevated-header topology is a visual design, not a rated manufacturer assembly.",
+      "efficiency_story": "Submerged staged impellers push water up the bore column rather than relying on a tall suction lift. The powered discharge then raises water into a modest atmospheric header near 10 m; a distinct downcomer supplies the low delivery main by gravity. Required pump head includes the high fill elevation, but neither motor capability, yield nor storage capacity is inferred from the art.",
+      "footprint": [
+        2,
+        2
+      ],
+      "height_max": 11.3,
+      "ports": [
+        {
+          "id": "water_out",
+          "offset": [
+            1,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water"
+          ]
+        }
+      ],
+      "hero": "An approximately 11 m open riveted-steel pumping tower carrying a small light-painted atmospheric header at 9.0-10.2 m, visibly supported on crossheads. Retain the recognizable low cast discharge head and coaxial motor at approximately 0.9-2.3 m, and the independently framed sealed air vessel at the base. The low machinery, two separate tall water runs and compact high header read as one pumping installation.",
+      "tall_element": "The small covered atmospheric header at 9.0-10.2 m and its screened vent/weather cap reaching about 11.0 m, carried by the braced tower. The ordinary bore vent remains a modest separate ground-service fitting. All fixed geometry, guards and fittings remain below the 11.3 m bound.",
+      "components": [
+        {
+          "name": "Well-head slab, kerb, casing stub and apron",
+          "function": "A sealed well head and drained public apron, with separate anchored tower foundations and a clear ground approach to maintenance access.",
+          "form": "A 3.6 x 3.6 x 0.25 m concrete slab with local drain falls, a modest brick kerb around the sealed bore casing and real tower footplates anchored through the slab into foundations. Keep the rounded south/west public apron and nameplate bollards. Do not tilt the whole slab or put a tall tower foot on the pump casing. All fixed hardware stays within x/z +/-2 m.",
+          "materials": [
+            "concrete",
+            "brick",
+            "iron"
+          ],
+          "place": "Whole 4 x 4 m plot less margins; well casing near x=-0.5,z=-0.55. Preserve the south public apron and east outlet approach; tower and pressure-vessel feet occupy the equipment zone.",
+          "connects_to": [
+            "Bowl assembly and enclosed line shaft",
+            "Braced steel tower and atmospheric header",
+            "Staggered maintenance ladders and landings"
+          ]
+        },
+        {
+          "name": "Bowl assembly and enclosed line shaft",
+          "function": "the pump itself, hanging in the water far below the pad; only its top is above ground",
+          "form": "A 0.3 m column pipe continues through the sealed casing into the bore. Inside it the enclosed line shaft drives submerged bowl impellers; only the upper column, shaft enclosure, tension nut and a guarded inspection window are visible above ground. The discharge head supports the suspended assembly. A nameplate identifies it as a vertical turbine pump; no surface suction impeller or invented depth rating is shown.",
+          "materials": [
+            "iron"
+          ],
+          "place": "centre-north, visible 0.5-0.9 m; the bowls and column run below ground",
+          "connects_to": [
+            "Well-head slab, kerb, casing stub and apron",
+            "Discharge head, motor and bonnet"
+          ]
+        },
+        {
+          "name": "Discharge head, motor and bonnet",
+          "function": "Supports the suspended pump assembly, drives its line shaft and supplies the pressure-fill main for the elevated header.",
+          "form": "Retain the 0.8 m cast head, east-facing discharge nozzle around 1.30 m, stuffing box, grease cup and 0.6 m coaxial hollow-shaft motor under a 0.9 m limewashed bonnet. The discharge starts with a straight flange neck on the nozzle axis and supported round bends. Keep the adjusting nut and non-reverse device behind a removable cover; no running handwheel sits on top of the motor.",
+          "materials": [
+            "iron",
+            "blue"
+          ],
+          "place": "Ground equipment zone near x=-0.5,z=-0.55, head and motor approximately 0.9-2.3 m; visible independently of the tower feet.",
+          "connects_to": [
+            "Bowl assembly and enclosed line shaft",
+            "Delivery main and valve group"
+          ]
+        },
+        {
+          "name": "Delivery main and valve group",
+          "function": "Provides two physically separate circuits: pressure fill up to the atmospheric header, and gravity delivery back down to the public tap and fixed east outlet.",
+          "form": "From the ground discharge head, use a straight 0.2 m main, swing check, pressure-side air-vessel tee and reachable gauge/isolation tier, then a supported pressure riser terminating at the high header fill. A different header-bottom connection starts the gravity downcomer, with its own ground isolation and public-tap tee before the unchanged water_out flange. Support both pipes at real tower levels. Never join the ground fill and gravity mains or use one vertical pipe for both. An air-release fitting belongs to the pressure circuit where required, never to the sealed vessel gas space.",
+          "materials": [
+            "iron",
+            "brass"
+          ],
+          "place": "Riser/downcomer on separated equipment-side tower faces, clipped at intermediate crossheads; routine valves/gauges 1.0-1.5 m above the ground apron. Gravity outlet ends at X=2,Y=0.65,Z=1 on a straight supported east-facing neck, clear of the south apron.",
+          "connects_to": [
+            "Discharge head, motor and bonnet",
+            "Surge vessel, vent and sounding tube",
+            "Braced steel tower and atmospheric header",
+            "Standpipe and drinking spout",
+            "water_out"
+          ]
+        },
+        {
+          "name": "Surge vessel, vent and sounding tube",
+          "function": "A closed gas-cushioned vessel branches only from the pump-pressure side; the bore sounding/vent service remains independent of every header and delivery circuit.",
+          "form": "Retain a riveted 0.7 m diameter, 2.4 m tall sealed pressure vessel around 1.2-3.6 m on its own anchored leg-and-brace frame. Connect its low water branch upstream of the high fill. Provide normally closed gas charging, level glass, drain and spring relief fittings; no continuously open vessel vent. Run relief discharge on supports to a visible low termination over a drain away from people. Keep the separate capped bore sounding access and screened bore vent modest and ground-readable. Vessel crown service faces a supported local service position rather than being claimed reachable from the ground.",
+          "materials": [
+            "iron",
+            "brass"
+          ],
+          "place": "Low northern equipment zone, clear of the reserved ladder bay; nominal vessel 1.2-3.6 m. A local service landing around 2.2-2.3 m makes crown fittings reachable; ground readings/isolation remain around 1.0-1.5 m. Sounding service does not extend to the tower top.",
+          "connects_to": [
+            "Delivery main and valve group",
+            "Staggered maintenance ladders and landings"
+          ]
+        },
+        {
+          "name": "Starter cabinet and cable run",
+          "function": "the motor's local control; the electrification that makes this rung possible at all",
+          "form": "a grey cast starter cabinet 0.5 x 0.3 x 1.1 m on a post at 1.0 m with a handle and a padlock hasp, black cable on porcelain cleats up the post and across a short bracket to the motor terminal box, and a cast junction box at 1.3 m",
+          "materials": [
+            "cabinet_grey",
+            "cable_black",
+            "iron"
+          ],
+          "place": "south-west corner, facing south-west"
+        },
+        {
+          "name": "Standpipe and drinking spout",
+          "function": "Public hand collection from the gravity-delivery side after the elevated header; not a shortcut from pump discharge.",
+          "form": "Retain a 0.15 m standpipe, self-closing lever tap near 1.0 m, bucket shelf and cup ring above a drained 0.9 x 0.6 m recess. Branch from the low gravity main and keep relief/overflow discharge away from the collection position.",
+          "materials": [
+            "iron",
+            "concrete",
+            "brass"
+          ],
+          "place": "South ground edge, approximately 0.0-1.2 m, reached directly from the public apron.",
+          "connects_to": [
+            "Delivery main and valve group"
+          ]
+        },
+        {
+          "name": "Braced steel tower and atmospheric header",
+          "function": "Carries the modest atmospheric header at useful elevation and supports the pressure riser, distinct downcomer and overflow along their full routes.",
+          "form": "A narrow riveted steel frame with real crossheads, diagonal bracing, bolted feet and bearing joints carries a compact covered header around 1.2 m diameter and 1.2 m tall at 9.0-10.2 m. Use a screened atmospheric vent/weather cap ending near 11.0 m, a pressure-fill termination, separate bottom delivery nozzle and overflow. The overflow descends on supports to a low drain away from operators. Do not connect the open header vent to the closed surge vessel or the bore vent; no pipe bypasses the header.",
+          "materials": [
+            "iron",
+            "blue"
+          ],
+          "place": "Equipment core occupies the western/northern equipment zone, wholly west of the reserved east access bay. Header service fittings face the landing around 9 m. Reserve the full 1.4 m east maintenance bay at X=[0.55,1.95], with machinery and process pipes outside it. Ladder center X=1.0, alternating rung planes Z=+/-1.45, receiving-floor edges Z=+/-1.25, far standing ends Z=+/-1.9 and bypass route X=1.65 are geometry-stage layout targets. Keep all hardware inside the 4 x 4 m footprint and verify the clear body route around each next flight.",
+          "connects_to": [
+            "Well-head slab, kerb, casing stub and apron",
+            "Delivery main and valve group",
+            "Staggered maintenance ladders and landings"
+          ]
+        },
+        {
+          "name": "Staggered maintenance ladders and landings",
+          "function": "A continuous supported route reaches pressure-vessel service points and the high header without obstructing public collection or crossing process pipes.",
+          "form": "Allocate the access bay before equipment. Stagger real ladder flights from reachable ground feet through a local vessel-service position around 2.2-2.3 m, a middle landing around 4.5-5.0 m and a header-service landing around 9 m. Floors bear on frame members; guards have through-openings/gates, rungs end below receiving floors and handholds continue above them. Each dismount has standing/turning room and a walkable route to the next ladder foot. Ladders cannot start above the motor, pass through floors, finish under the header or stand on pipework.",
+          "materials": [
+            "iron"
+          ],
+          "place": "Reserve the full 1.4 m east maintenance bay at X=[0.55,1.95], with machinery and process pipes outside it. Ladder center X=1.0, alternating rung planes Z=+/-1.45, receiving-floor edges Z=+/-1.25, far standing ends Z=+/-1.9 and bypass route X=1.65 are geometry-stage layout targets. Keep all hardware inside the 4 x 4 m footprint and verify the clear body route around each next flight. Separate the access route from the south public collection position and east connector. Check the reviewed 1.84 m high, 0.50 m shoulder, 0.30 m deep body envelope.",
+          "connects_to": [
+            "Well-head slab, kerb, casing stub and apron",
+            "Braced steel tower and atmospheric header",
+            "Surge vessel, vent and sounding tube"
+          ]
+        }
+      ],
+      "circuits": [
+        "Pressure fill: aquifer -> submerged bowl impellers -> bore column around the enclosed line shaft -> ground discharge head -> swing check -> tee to the independently supported sealed surge vessel -> pressure rising main -> covered atmospheric header near 9-10.2 m. This branch terminates in the header; it never tees directly into the gravity-delivery main.",
+        "Gravity delivery: separate atmospheric-header bottom nozzle -> independently supported downcomer -> ground delivery isolation -> water_out at tile [1, 1], east, liquid 0.65 m (X=2,Y=0.65,Z=1), with a separate low branch to the south self-closing public tap. A boiler inlet at 1.05 m needs a network riser. No new network port or gameplay buffer is introduced.",
+        "Separate services: header screened vent -> atmosphere; header overflow -> supported low drain termination; pressure-vessel relief -> its own low safe termination; capped sounding access/screened bore vent -> bore service only. None joins the sealed surge gas space to an open vent or provides a hidden fill-to-delivery shortcut.",
+        "Public access stays on the south/west ground apron to the starter, tap and routine readings/valves at 1.0-1.5 m. Maintenance follows supported staggered flights, vessel-service position, middle landing and header landing; test ground feet, every dismount, through-opening, onward turn, headroom and service reach with the reviewed body envelope. Keep brackets, pipes, open gates and braces outside the travel envelope."
+      ],
+      "paint": {
+        "painted": "Restrained civic limewash on the ground motor bonnet and selected high atmospheric-header shell, enough to keep the tall focal vessel legible.",
+        "plain": "Braced riveted-steel tower, cast head, pressure and gravity pipes, low sealed vessel, ladders, apron and kerb retain dark iron, concrete and modest brick. Brass instruments and cleated black cable remain functional accents."
+      },
+      "accents": [
+        "cable_black: the cleated run from the starter cabinet up its post to the motor terminal box, the one electrified thing on the building",
+        "brass: the air-release valve and pressure gauge on the delivery main, the level board case on the sounding tube and the tap lever on the standpipe"
+      ],
+      "moving_groups": [
+        {
+          "name": "PumpShaft",
+          "pivot": "vertical shaft through the discharge head at 1.6 m",
+          "motion": "turns whenever the pump runs; the coupling in the gap under the head shows it"
+        },
+        {
+          "name": "GuardedDriveHub",
+          "pivot": "vertical motor/head shaft axis inside the bonnet at about 2.3 m",
+          "motion": "Turns with the powered shaft behind its cover; the non-reverse device prevents backspin after shutdown. The adjusting nut is a service item, not a hand-operated running control."
+        },
+        {
+          "name": "TapLever",
+          "pivot": "self-closing tap on the standpipe at 1.0 m",
+          "motion": "pressed down and springs back up; water runs only while it is held"
+        }
+      ],
+      "state_cues": {
+        "idle": "Ground shaft/guarded hub still; header may retain a level and gravity delivery depends on its contents. No guaranteed zero pressure or empty glass is implied by motor stop.",
+        "running": "Ground shaft/guarded hub turns, pressure-fill gauge indicates delivery to the high header, and the header level is visible from the appropriate service position; no normal overflow or relief plume.",
+        "blocked": "Drive stops or indicates demand/level condition; no depicted trapped overpressure, relief weep or invented automatic safety behavior. State cues are visual direction, not new game simulation."
+      },
+      "differs_from_previous": [
+        "Hero changes from the approximately 10.5 m pegged timber force-pump tower with linked ground hand levers to an approximately 11 m riveted steel header tower with a low cast motor/head and independent sealed pressure vessel.",
+        "TL1 unpainted timber/stone and human force pumping become TL3 concrete, riveted steel, powered submerged bowl stages, grey starter and cleated cable; height alone is not the upgrade cue.",
+        "Black cable and purposeful brass instruments replace the unaccented G1 material language; limewashed bonnet/header clearly distinguish the powered civic plant.",
+        "G1 remains hauled-water collection without a network port; G2 retains the exact east liquid water_out, supplied by its separate gravity downcomer, while preserving the ground public tap."
+      ],
+      "capital_components": [
+        "motor",
+        "piping",
+        "moving_parts",
+        "vessel",
+        "concrete",
+        "electrical_components"
+      ],
+      "slot_form": "",
+      "open_questions": [
+        "The current installed pump already supports automatic, river and finite-groundwater source modes. G2 remains a staged art asset; any future game routing, upgrades or source rules require separate gameplay work.",
+        "The hand spout is visual civic equipment. No new settler interaction, water grade, consumable, storage capacity or production rate is introduced by this asset.",
+        "Approved tall concept direction supersedes the former 4.4 m envelope. Geometry must prove separate pressure/gravity circuits, supported overflow/relief terminations and continuous measured maintenance access. Pump head, structural capacity and performance remain unclaimed."
+      ]
+    },
+    {
+      "id": "pump_g3",
+      "name": "Water Pump G3 \u00b7 Air-water collector",
+      "family": "mechanical_power",
+      "ladder": "water_pump",
+      "grade": 3,
+      "tech_level": 5,
+      "industry": "civic",
+      "kind": "building",
+      "role": "Makes water out of the air, for the settlement that has neither river nor aquifer under it. Same 2x2 footprint and same delivery port as G2, so it drops into a plumbing network in the place of a well, but it needs no site condition at all: it can stand on a plateau, on rock, or beside a fouled river that no filter ladder can yet clean. It is the water source of last resort and the one that makes a dry map playable.",
+      "real_world": "A TL5 desiccant-assisted atmospheric water collector reorganised as an approximately 11 m serviced process tower: one two-sector honeycomb rotor, separate closed regeneration loop, distinct refrigeration circuit and vented gravity condensate descent to ground polishing. The reviewed desiccant mechanism informs this vertical package; it is not a literal manufacturer design or a validated yield/energy claim.",
+      "efficiency_story": "The rotor transfers moisture from a larger ambient flow into a smaller closed regeneration flow, which is cooled at its evaporator to recover water. G3 substitutes ambient-air collection for the groundwater source of G2. Actual yield and energy depend on conditions and equipment sizing; stacking the equipment higher does not imply more output, a new water grade or a validated efficiency gain.",
+      "footprint": [
+        2,
+        2
+      ],
+      "height_max": 11.3,
+      "ports": [
+        {
+          "id": "water_out",
+          "offset": [
+            1,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water"
+          ]
+        }
+      ],
+      "hero": "A real equipment-filled approximately 11 m light-casing tower: ground receiver/pump/polishing, a lower refrigeration shelf around 2.5-4 m, one conspicuous 1.3 m honeycomb rotor and filtered process tier around 4.5-6.5 m, and upper regeneration/evaporator machinery around 7-9.4 m. Service landings interrupt the vertical mass. The rotor remains the identifiable mechanism, not an arbitrary stack of tanks.",
+      "tall_element": "Only the short terminal dry-air cowl completes the height around 9.8-11.1 m. Its supported duct rises from the process fan past actual machinery shelves; it is not a 6 m empty stack added to a low skid. All caps, guards, stiles and fittings remain below 11.3 m.",
+      "components": [
+        {
+          "name": "Skid and drained base",
+          "function": "Foundations, braced frame and bearing shelves carry the real elevated process equipment; a dedicated continuous maintenance bay remains separate from the public apron.",
+          "form": "A3.6 x 3.6 x 0.25 m concrete raft with local drainage supports a braced steel frame and equipment shelves around 2.5, 5.3 and 8.1 m. Reserve the full 1.4 m east maintenance bay at X=[0.55,1.95], with machinery and process pipes outside it. Ladder center X=1.0, alternating rung planes Z=+/-1.45, receiving-floor edges Z=+/-1.25, far standing ends Z=+/-1.9 and bypass route X=1.65 are geometry-stage layout targets. Keep all hardware inside the 4 x 4 m footprint and verify the clear body route around each next flight. Stagger external ladder flights between supported guarded landings; rungs finish below floors, stiles provide handholds, and through-openings/gates leave a real dismount and onward turn. Keep machinery-floor drains distinct from recovered-water collection.",
+          "materials": [
+            "concrete",
+            "stainless"
+          ],
+          "place": "All fixed hardware inside x/z +/-2 m; equipment predominantly north/west, south public apron Z=0.6-1.8 and east output approach clear. Landings serve actual machinery faces. Verify 1.84 m high, 0.50 m shoulder, 0.30 m deep body routes, foot support and service reach through every transition."
+        },
+        {
+          "name": "Intake louvre and filter wall",
+          "function": "Admits filtered ambient process air to the rotor adsorption sector while keeping intake separate from dry exhaust and condenser heat rejection.",
+          "form": "A west-facing louvre/filter bank approximately 2.0 m wide and 1.8 m tall with insect mesh and removable pleated cassettes on rails. Route its duct into the large rotor adsorption sector. Filter doors, withdrawal direction and differential-pressure indicator face a supported service landing, with reading heights 1.0-1.5 m above that floor.",
+          "materials": [
+            "CasingGrey",
+            "stainless"
+          ],
+          "place": "Middle process tier roughly 4.5-6.5 m, west-facing intake; service openings accessible from the nearby 5.3 m landing without standing on ducts.",
+          "connects_to": [
+            "Desiccant rotor and regeneration heater"
+          ]
+        },
+        {
+          "name": "Desiccant rotor and regeneration heater",
+          "function": "One sector-sealed rotor transfers ambient moisture into the separate closed regeneration stream; an upper heater regenerates the smaller sector.",
+          "form": "Retain one 1.3 m diameter, 0.2 m deep honeycomb wheel, approximately three-quarter adsorption sector and smaller regeneration sector, sealed by partitions inside a load-bearing casing. Provide bearing frame, slow rim drive, gearmotor and limited south-facing inspection panel aligned to the service landing. Upper regeneration duct around 7-9 m carries the finned heater and thermometer. Both long regeneration legs are explicit supported ducts; they never join the process cowl.",
+          "materials": [
+            "CasingGrey",
+            "stainless",
+            "glass",
+            "blue"
+          ],
+          "place": "Rotor hub nominally 5.8 m, with inspection panel on the accessible upper face around 6.0-6.4 m beside the 5.3 m landing. Upper heater occupies its own bearing shelf around 8-9 m; final geometry must preserve reach/headroom and sector separation.",
+          "connects_to": [
+            "Intake louvre and filter wall",
+            "Process and regeneration fans",
+            "Refrigeration set and condenser coil",
+            "Discharge cowl and stack"
+          ]
+        },
+        {
+          "name": "Process and regeneration fans",
+          "function": "One fan carries dried process air to the high cowl; the other circulates the separate closed regeneration circuit between upper machinery and the rotor.",
+          "form": "A0.7 m shrouded process fan with motor on the middle rotor tier discharges into the supported dry-air riser. A separate 0.35 m regeneration fan occupies the upper heater/evaporator tier. Provide actual casing necks, supports, service-facing dampers and thermometers. Distinguish the large inter-tier air ducts from small refrigerant tubes and the water downpipe.",
+          "materials": [
+            "CasingGrey",
+            "stainless"
+          ],
+          "place": "Process hub approximately 6.2 m at the rotor outlet; regeneration hub approximately 8.8 m on the upper shelf, with access from the relevant landings.",
+          "connects_to": [
+            "Desiccant rotor and regeneration heater",
+            "Refrigeration set and condenser coil",
+            "Discharge cowl and stack"
+          ]
+        },
+        {
+          "name": "Refrigeration set and condenser coil",
+          "function": "A separate refrigerant circuit cools the moist closed regeneration flow in its upper evaporator; the condenser rejects refrigerant heat to ambient air.",
+          "form": "A guarded 0.5 m compressor, receiver/drier and expansion train sit on a real lower shelf. A shrouded air-cooled condenser faces north away from intake and service landings. Small supported refrigerant lines connect compressor -> condenser -> receiver/drier -> expansion device -> upper evaporator -> insulated compressor suction return. The evaporator is in a drained casing in the closed regeneration loop; refrigerant tubes terminate on equipment nozzles and never enter the raw-water receiver.",
+          "materials": [
+            "CasingGrey",
+            "stainless"
+          ],
+          "place": "Lower refrigeration shelf approximately 2.5-4 m, condenser fan hub around 3.2 m; upper evaporator casing approximately 8.2-9.4 m with pan lowest point around 8.05 m. Both shelves have service access and bearing supports.",
+          "connects_to": [
+            "Process and regeneration fans",
+            "Desiccant rotor and regeneration heater",
+            "Condensate collector and polishing set"
+          ]
+        },
+        {
+          "name": "Condensate collector and polishing set",
+          "function": "Collects upper evaporator condensate through a protected vented gravity descent, then treats only the pumped ground delivery stream.",
+          "form": "A sloped stainless pan beneath the upper evaporator has its low point around 8.05 m and feeds a local liquid-seal trap with outlet below the pan. Immediately after the trap, an air break/independently vented receiving section feeds the clipped descending drain, preventing the long fall from siphoning the seal. The downpipe ends at a second air-break inlet above the low receiver maximum water level. The separate ground mineral cartridge and UV barrel are fed by the delivery pump; leave cartridge withdrawal and lamp extraction clear to the south.",
+          "materials": [
+            "stainless",
+            "glass"
+          ],
+          "place": "Upper pan/trap/vented receiving section on the evaporator tier, with supported drain down an equipment-side face to about 1.3 m above the raw receiver inlet. Mineral/UV service rack and reachable controls remain about 0.9-1.2 m at ground, outside the public walking/turning envelope.",
+          "connects_to": [
+            "Refrigeration set and condenser coil",
+            "Raw-water receiver and delivery pump",
+            "water_out",
+            "Apron, spout and bollards"
+          ]
+        },
+        {
+          "name": "Raw-water receiver and delivery pump",
+          "function": "Receives raw condensate below the air-break drain and supplies pressure through ground mineral/UV polishing to the outlet and tap.",
+          "form": "Retain a vented 0.9 m diameter receiver about 0.85 m tall, bottom 0.30 m, lid/inlet 1.15 m and depicted maximum water below 1.00 m. Its screened vent is separate from both air circuits. A short low draw pipe feeds a ground delivery pump, then mineral cartridge, UV barrel and the check/isolation group at the fixed east outlet. The public tap branches only after UV. No treated water returns to the raw receiver; it is not a tall sealed condensate pressure column.",
+          "materials": [
+            "stainless",
+            "glass"
+          ],
+          "place": "Ground equipment zone entirely north of the public apron, low pump beside it; ground polishing faces south, east outlet approach kept clear.",
+          "connects_to": [
+            "Condensate collector and polishing set"
+          ]
+        },
+        {
+          "name": "Discharge cowl and stack",
+          "function": "Discharges dried process air above and away from the intake through a short final cowl, separate from every moist regeneration passage.",
+          "form": "A supported dry-air duct connects the process fan near 6.2 m through the equipment tiers to a short final 0.6 m neck and approximately 0.8 m cowl around 9.8-11.1 m. Use real clips/brackets at frame levels and screened weather protection. Most tower height contains working equipment; no long empty extension, smoke, steam or regeneration exhaust is depicted.",
+          "materials": [
+            "CasingGrey",
+            "blue"
+          ],
+          "place": "Upper process outlet routed clear of the maintenance bay and intake; final cowl ends near 11.1 m within the 11.3 m bound.",
+          "connects_to": [
+            "Process and regeneration fans",
+            "Desiccant rotor and regeneration heater"
+          ]
+        },
+        {
+          "name": "Control cabinet and status strip",
+          "function": "A reachable ground operating point with restrained status cues at the cabinet and high cowl.",
+          "form": "A light-grey 0.6 x 0.3 x 1.6 m cabinet with flush panel, bottom gland plate and short teal status strip. Black cable trunk runs on supports to drives, heater and refrigeration equipment, separate from wet drains. A small teal cowl-status element repeats the distant cue; avoid a giant neon strip along the whole tower.",
+          "materials": [
+            "CasingGrey",
+            "led_teal",
+            "cable_black"
+          ],
+          "place": "Ground south-west face with routine controls 1.0-1.5 m above the apron; restrained repeat at the high cowl."
+        },
+        {
+          "name": "Apron, spout and bollards",
+          "function": "Preserves direct public collection at ground independently of the tower maintenance route.",
+          "form": "A brushed concrete south apron, a push tap around 1.0 m with bucket shelf over a 0.8 x 0.5 m drained recess, and west nameplate bollards. Branch the tap only from the polished delivery line after UV. Keep spill, machinery drainage and water collection distinct.",
+          "materials": [
+            "concrete",
+            "stainless"
+          ],
+          "place": "South/west margins 0.0-1.2 m; keep south working apron Z=0.6-1.8 clear of tank, ducts, ladder feet and filter extraction paths."
+        }
+      ],
+      "circuits": [
+        "Process air: west ambient intake/filter -> large adsorption sector of the single middle-tier rotor -> process fan around 6.2 m -> supported dry-air riser -> short high cowl around 11 m -> atmosphere. Intake and dry exhaust are not network ports; condenser heat rejection faces north, away from intake and occupied landings.",
+        "Closed regeneration air: upper regeneration fan -> upper heater -> supported down-leg to the smaller rotor regeneration sector -> explicit supported return leg to upper evaporator casing -> fan. Both inter-tier legs close the loop. No connection or hidden shortcut joins this moist circuit to the dry process cowl.",
+        "Refrigerant: lower-shelf compressor -> north-facing heat-rejecting condenser -> receiver/drier -> expansion device -> upper evaporator coil -> insulated suction return to compressor. Small equipment-connected tubing stays distinct from air ducts and condensate drains and never ends in the raw-water receiver.",
+        "Water: upper pan low point around 8.05 m -> intentional local liquid-seal trap with lower outlet -> air-break/independently vented receiving section -> clipped gravity downpipe -> air-break inlet above ground receiver maximum water level -> low receiver outlet -> delivery pump -> mineral cartridge -> UV -> check/isolation -> water_out at tile[1, 1], east, liquid 0.65 m (X=2,Y=0.65,Z=1), plus south tap branch after UV. Gravity drainage falls overall apart from its deliberate local trap; no uphill section exceeds available pan head and no treated water returns to the raw receiver.",
+        "Access: ground controls/polishing/public tap are reached from the south apron. Reserve the full 1.4 m east maintenance bay at X=[0.55,1.95], with machinery and process pipes outside it. Ladder center X=1.0, alternating rung planes Z=+/-1.45, receiving-floor edges Z=+/-1.25, far standing ends Z=+/-1.9 and bypass route X=1.65 are geometry-stage layout targets. Keep all hardware inside the 4 x 4 m footprint and verify the clear body route around each next flight. Staggered flights connect real bearing-supported landings near 2.5, 5.3 and 8.1 m. Service doors and withdrawal paths face those platforms. Prove every ground approach, dismount, gate opening, next-flight foot, headroom, turn and service reach against the reviewed body envelope; ladders never pierce a floor or terminate inside machinery."
+      ],
+      "paint": {
+        "painted": "Civic limewash on substantial upper dry casing panels, selected rotor casing and the short final dry-air cowl; use the tall working surfaces rather than a decorative band to retain strategy-view civic identity.",
+        "plain": "Concrete raft, braced support frame, lower refrigeration shelf, louvres, supported tubes, raw receiver, polishing housings and ground cabinet remain casing grey and satin steel. Inspection glass and black cable are limited and purposeful; no borrowed blue cartridge or motor colour overrides the civic palette."
+      },
+      "accents": [
+        "led_teal: restrained control-cabinet strip and small high-cowl status repeat, not a full-height neon decoration",
+        "glass: limited rotor inspection, condensate sight section, UV status and ground raw-receiver level strip",
+        "cable_black: supported service trunk to the rotor drive, upper heater/fans and lower refrigeration equipment, clear of wet drains"
+      ],
+      "moving_groups": [
+        {
+          "name": "DesiccantRotor",
+          "pivot": "Middle-tier rotor hub, north-south axis nominally5.8m; pivot remains inside the supported bearing frame.",
+          "motion": "turns slowly and continuously; the honeycomb face creeps past the inspection panel, carrying wet gel into the regeneration sector and dry gel back out"
+        },
+        {
+          "name": "ProcessFan",
+          "pivot": "Process fan hub at the middle rotor outlet, nominally6.2m.",
+          "motion": "spins whenever the machine is making water; it is the flow the louvre wall and the adsorption sector exist for"
+        },
+        {
+          "name": "RegenFan",
+          "pivot": "Regeneration fan hub in the separate upper closed-loop duct, nominally8.8m.",
+          "motion": "spins with the process fan, driving the closed loop round the heater, the regeneration sector and the evaporator"
+        },
+        {
+          "name": "CondenserFan",
+          "pivot": "North-facing condenser fan hub on the lower refrigeration shelf, nominally3.2m.",
+          "motion": "spins while the refrigeration set runs"
+        },
+        {
+          "name": "DeliveryTap",
+          "pivot": "Ground public push tap on the south spout, approximately1.0m.",
+          "motion": "pressed and springs back; water runs only while it is held"
+        }
+      ],
+      "state_cues": {
+        "idle": "Rotor and fans still, restrained status dim, receiver level steady; no claimed production or exhaust plume.",
+        "running": "Slow rotor and separate process/regeneration/condenser fans indicate operation; condensate may be visible in the dedicated vented descent and the ground receiver level strip. High cowl carries dry process air, not a steam plume.",
+        "blocked": "Drive/status cues indicate stopped or demand-limited operation; the visual asset does not invent a new humidity, yield, safety or storage simulation."
+      },
+      "differs_from_previous": [
+        "The open steel header-support tower of G2 becomes an approximately11m equipment-filled process column with a middle honeycomb rotor, lower refrigeration, upper regeneration/evaporator machinery and short final cowl; height alone is not the distinction.",
+        "TL3 riveted steel, brass and exposed cleated cable become TL5 grey casing, satin steel, limited inspection glass, guarded equipment and restrained teal status accents; no brass-era ornament remains.",
+        "G2 pressure riser/open header/gravity delivery becomes four separate process-air, closed-regeneration, refrigerant and condensate/delivery circuits, with ground raw-water collection and pressure polishing.",
+        "The bore-dependent pump/air-vessel base disappears in favour of an atmospheric collection machine, while the identical east water_out and public tap remain. No source-rule or output change is implemented by the art."
+      ],
+      "capital_components": [
+        "compressor",
+        "motor",
+        "vessel",
+        "piping",
+        "filter_media",
+        "electrical_components",
+        "chips"
+      ],
+      "slot_form": "",
+      "open_questions": [
+        "G3 is a staged visual design only. No humidity simulation, new water grade, consumable media, inventory capacity, production rate or source-rule change is introduced by this asset.",
+        "Approved tall direction replaces the former 4.8 m package with real stacked process stages, not an empty exhaust extension. Geometry must prove the four separate circuits, protected vented condensate descent, supported shelves and continuous measured maintenance route before acceptance."
+      ]
+    }
+  ]
+}

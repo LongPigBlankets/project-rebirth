@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "independent batch_design_review",
+  "scope": "four generated concept images only",
+  "verdict": "ready-for-owner-style-review-with-build-corrections",
+  "dimension_or_engineering_pass": false,
+  "assets": [
+    {
+      "id": "heat_battery_g1",
+      "image": {
+        "path": ".asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g1-v1.png",
+        "sha256": "56d67d7c2f07d89b3f0c20b6d4f595011254d9b3dfb7ce2cc426969c6d5ab065"
+      },
+      "prompt": {
+        "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g1-concept.md",
+        "sha256": "b0b173bf30ccb9605bc8753fbef2fc834d0bf11a575712130e95ce9398ff7e2c"
+      },
+      "visually_inspected": true,
+      "complete_framing": true,
+      "verdict": "style-direction-reviewable; model corrections required"
+    },
+    {
+      "id": "heat_battery_g2",
+      "image": {
+        "path": ".asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g2-v1.png",
+        "sha256": "20e119094807595b80057820ab34f5f0cb61d82b9fe3546d86edf61f8025d098"
+      },
+      "prompt": {
+        "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g2-concept.md",
+        "sha256": "0529ec877a9a6575a12fa777e536c85f2c47a61c9198ab88589d8883fe7edf65"
+      },
+      "visually_inspected": true,
+      "complete_framing": true,
+      "verdict": "style-direction-reviewable; model corrections required"
+    },
+    {
+      "id": "heat_battery_g3",
+      "image": {
+        "path": ".asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g3-v1.png",
+        "sha256": "5de6e1e631c2984afff7683171ac0f5b2d038689680a821c1bf1eb5f6935414b"
+      },
+      "prompt": {
+        "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g3-concept.md",
+        "sha256": "f24dffa88d8a727c44539d44fecec856ba6f3babdb8f291afcde768135ad93ef"
+      },
+      "visually_inspected": true,
+      "complete_framing": true,
+      "verdict": "style-direction-reviewable; model corrections required"
+    },
+    {
+      "id": "heat_battery_g4",
+      "image": {
+        "path": ".asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g4-v1.png",
+        "sha256": "f4ce2fc4200877c79fc966859689c70bd4960e5af3d943b829f6029a240b129c"
+      },
+      "prompt": {
+        "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g4-concept.md",
+        "sha256": "5ae532062dc822f9c0df876fa4379398ddd7605c05f5ad67c2cb0435adecd082"
+      },
+      "visually_inspected": true,
+      "complete_framing": true,
+      "verdict": "style-direction-reviewable; model corrections required"
+    }
+  ],
+  "report": {
+    "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-visual-review.md",
+    "sha256": "d3d26d297cd36bbc2587bb51317ee694ec8ef8b626a74206295eb41c55a5733c"
+  },
+  "required_model_corrections": [
+    "Exact common heat anchor(4,1.05,-1), centreline not sill.",
+    "True side-exit ladder traversal and connected service floors.",
+    "G1 restore specified broad/short casing and plenum proportions.",
+    "G2 verify separate fan/bypass/closed cooling circuits and service reach.",
+    "G3 separate salt charge/discharge circuits, modest upper paint and real wet/dry access zones.",
+    "G4 remove unrequested yellow roof ladder; relocate blower and enforce separate sealed receiver/argon/vacuum paths.",
+    "Measure final coverage, hero growth, contrast and silhouettes from actual geometry."
+  ],
+  "extra_image_calls": 0,
+  "geometry_created": false,
+  "install_performed": false
+}

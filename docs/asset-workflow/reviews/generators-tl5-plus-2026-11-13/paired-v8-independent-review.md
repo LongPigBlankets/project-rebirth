@@ -1,0 +1,17 @@
+# Paired Generator G5/G6 revision — final v8 independent review
+
+**Ready for owner review of the revised Blender models. No unresolved major geometry or visual findings within the reviewed scope.** Reviewed 2026-11-14. Installation remains a separate coordinator transaction; this report does not waive historical ladder failures or record owner approval of the new appearance.
+
+The final saved G5 and G6 sources pass **4,380 independent checks**: G5 692 checks in each of near/medium/far, G6 768 in each. The accompanying JSON binds exact source, GLB, metrics, build report, diagnostic script, six audit outputs and six inspected render hashes.
+
+The actual shells measure 5.40 m and 6.80 m in X, compared with the separately measured historical G4 casing at 4.30 m. New measured accent groups are four/five versus the explicit reconstructed G4 count of three. This preserves the same shell-axis comparison and unchanged 25% growth requirement. The revised shapes remain paired low-axis machines within 10×8 m, with a shared enclosed torque distributor, separate cooling circuits and a continuous central service deck. G6 retains brushless exciter housings and the two maintenance hoists; G5 retains its PM/converter identity.
+
+New checks cover actual end-shield/shell/seal contact, machine sole/pad/rib/lug load paths, guarded drive interfaces and the oil sight glass's two connected fittings. The G6 field lead now leaves the housing normally before running axially. Its sampled axial cable surface has a minimum radius of approximately 0.475 m against a maximum actual housing/cover radius of 0.418 m: about **57 mm clearance**, in every LOD. The deliberate normal entry is excluded only from that radial separation test and remains covered by the physical connection check.
+
+Human traversal uses the existing full body/head and sole support envelopes. The cabinet shift requires a real alternate fill approach at Z=±3.75 before turning to the fill stance at ±3.65. The left oil-filter stance moves west to X=−2.95, Z=3.70 to avoid the new glass assembly. Both routes and their service reaches are tested against the actual mesh; no tolerances were relaxed.
+
+Inspected final G5/G6 front, reverse and top views under `renders/v8`. The full assemblies are visible. Neutral light casings, dark walking surfaces, yellow safety rails and red power panels read consistently. The longer bodies, compact G6 exciter ends, guarded shaft train, supported radiator units and accessible central steps show no new major defects in these views.
+
+The coordinator's exact v8 runtime diagnostic reports 495 candidate checks, 13 legibility checks and 38 ladder checks passing. G4→G5 and G5→G6 silhouettes differ by 33% and 22%; terrain contrast passes. **This diagnostic lacks G1–G3 strategy masks and therefore is not evidence of a passing full historical ladder.** The previously measured G2→G3 silhouette difference of 10% remains unresolved. Similar mean colour between the new rungs is a nonblocking warning; both intentionally share the power-family palette.
+
+Scope is static illustrative game geometry and measured access/joins. It does not certify rotor dynamics, gear-tooth performance, electromagnetic output, electrical synchronization, dynamic hoist travel, full rotor extraction, structural capacity or real machinery compliance. No gameplay capacity change follows from the longer casings. Historical G1–G4 assets were not edited by this review.

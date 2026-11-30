@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-14",
+  "stage": "independent pre-concept review; no geometry or image requests",
+  "source": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+  "source_sha256": "111dbd26bb0d7795dc960429866dfc70b8b5545998df63d66fa0bd96b01f4432",
+  "modules": [
+    {
+      "id": "heat_battery_g1",
+      "tech_level": 3,
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 7.2,
+      "component_count": 7,
+      "accent_count_declared": 2,
+      "brief_sha256": "dbeb7228c538e5a5532d15a6776c8a5d5598826cd268d65ccb80457d3b25217d"
+    },
+    {
+      "id": "heat_battery_g2",
+      "tech_level": 4,
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 8.4,
+      "component_count": 8,
+      "accent_count_declared": 3,
+      "brief_sha256": "efde3fea9b271e5869a612411f2147491ed5418c3f7bff748058354a883a4425"
+    },
+    {
+      "id": "heat_battery_g3",
+      "tech_level": 4,
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 10.2,
+      "component_count": 9,
+      "accent_count_declared": 4,
+      "brief_sha256": "1f9d7ac1288e13e185a6d907eedef4ed36d2e50dbd48c2753d4638830dab59b8"
+    },
+    {
+      "id": "heat_battery_g4",
+      "tech_level": 5,
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 11.4,
+      "component_count": 9,
+      "accent_count_declared": 4,
+      "brief_sha256": "8cca9cd3b8827f95cbd1b46b50703f24009dd244fd1c54eb3d1d86ccf5d14352"
+    }
+  ],
+  "arithmetic": {
+    "old_g2_minimum_outer_width_with_lagging_m": 5.199999999999999,
+    "old_g2_free_margin_per_side_m": 0.40000000000000036,
+    "old_g2_checker_top_m": 5.7,
+    "old_g3_central_tower_to_hot_tank_corner_gap_m": 0.03137084989847594,
+    "old_g3_hot_internal_diameter_upper_bound_m": 1.5000000000000002,
+    "old_g3_hot_gross_internal_cylinder_volume_upper_bound_m3": 7.77544181763474,
+    "proposed_hero_height_G1_G2_G3_m": [
+      3.4,
+      4.4,
+      5.6
+    ],
+    "proposed_growth_G1_G2": 0.2941176470588236,
+    "proposed_growth_G2_G3": 0.2727272727272725
+  },
+  "no_shared_files_edited": true
+}

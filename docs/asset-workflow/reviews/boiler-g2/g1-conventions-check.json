@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "scope": "G2 brief contract compared against G1 catalogue and authored markers; no generated geometry checked",
+  "footprint": [
+    3,
+    2
+  ],
+  "worker_slots": 2,
+  "ports": [
+    {
+      "id": "water_in",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 1.05
+    },
+    {
+      "id": "steam_out",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "west",
+      "kind": "out",
+      "transport_class": "steam",
+      "height": 3.08,
+      "storage_capacity": 8
+    },
+    {
+      "id": "hot_water_out",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "out",
+      "transport_class": "hot_water",
+      "height": 1.05
+    }
+  ],
+  "godot_positions": {
+    "water_in": [
+      2,
+      1.05,
+      2
+    ],
+    "steam_out": [
+      -3,
+      3.08,
+      -1
+    ],
+    "hot_water_out": [
+      0,
+      1.05,
+      -2
+    ]
+  },
+  "operator_face": "west / south-west",
+  "steam_buffer": 8,
+  "intentional_grade_changes": [
+    "vertical electric vessel",
+    "no fuel inlet, firebox or combustion chimney",
+    "TL4 industrial finishes and electrical controls"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "g4-thermal-tiles-v2",
+  "date": "2026-11-14",
+  "owner_direction": "make G4 look like it has spaceship-style insulation tiles on the outside of the cube",
+  "status": "owner-approved; building",
+  "requested_paid_calls": 1,
+  "authorized_paid_calls": 1,
+  "attempted_paid_calls": 1,
+  "completed_paid_calls": 1,
+  "quality": "medium",
+  "size": "1024x1536",
+  "automatic_retries": false,
+  "extra_variants": false,
+  "input": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g4-v1.png",
+  "input_sha256": "f4ce2fc4200877c79fc966859689c70bd4960e5af3d943b829f6029a240b129c",
+  "instructions": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g4-thermal-tiles-edit.md",
+  "instructions_sha256": "9e99e6f8267aba7168fb488e4463ad0d22998d89d576c06dd84561e35e61bd76",
+  "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g4-v2-thermal-tiles.png",
+  "dry_run": {
+    "status": "dry_run",
+    "model": "gpt-image-2.5-sunburst-2026-09-08",
+    "endpoint": "/images/edits",
+    "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g4-v2-thermal-tiles.png",
+    "prompt_characters": 3500,
+    "reference_count": 1,
+    "size": "1024x1536",
+    "quality": "medium",
+    "message": "No files written, no API call. Add --execute to make ONE paid request."
+  },
+  "modelling_authorized": true,
+  "owner_approval": "Approve 1 medium-quality edit",
+  "upload_authorization": "Existing G4 concept to OpenAI image API explicitly approved in the same question",
+  "exit_code": 0,
+  "output_sha256": "4a95b990f4959a15d7481b5ec9cb7608f4470d6954888dc595f860bb640079bb",
+  "actual_dimensions": [
+    1024,
+    1536
+  ],
+  "request_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g4-v2-thermal-tiles.png.json",
+  "usage": {
+    "input_tokens": 2193,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 657
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2536
+  },
+  "author_visual_review": [
+    "Off-white ceramic tile grid with dark recessed seams covers the visible cube walls and wraps the rounded corner.",
+    "Red crown, inspection hatch, equipment layout, framing and lighting retained.",
+    "Original ladder, outlet-height and receiver/blower engineering corrections remain required at Blender build; this edit changes cladding only."
+  ]
+}
