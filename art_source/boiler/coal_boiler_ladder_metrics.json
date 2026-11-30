@@ -1,0 +1,53 @@
+{
+  "near": {
+    "triangles": 12982,
+    "surfaces": 6
+  },
+  "medium": {
+    "triangles": 6358,
+    "surfaces": 6
+  },
+  "far": {
+    "triangles": 3750,
+    "surfaces": 6
+  },
+  "design": {
+    "hero": {
+      "min": [
+        -1.659999966621399,
+        0.7699999809265137,
+        -0.3799999952316284
+      ],
+      "max": [
+        1.4600000381469727,
+        2.8299999237060547,
+        1.6799999475479126
+      ],
+      "size": [
+        3.1200000047683716,
+        2.059999942779541,
+        2.059999942779541
+      ],
+      "objects": [
+        "Water_jacket_and_steam_shell"
+      ],
+      "measure_m": 3.1200000047683716
+    },
+    "accent_count": 0
+  },
+  "measurement": {
+    "date": "2026-11-07",
+    "scope": "Existing G1 near editable source; no mesh or material modification",
+    "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/boiler/coal_boiler.blend",
+    "source_sha256": "0358b07a015a46b3c9d2915f2a60e215c8753bbed35bf65f2641fa4f13065b6e",
+    "runtime_sha256": "652a055d340d3de7dece802edc435a31d64427b6097fceb6c9655ef96ec3dac1",
+    "hero_spec": {
+      "objects": [
+        "Water_jacket_and_steam_shell"
+      ],
+      "growth_axis": "x"
+    },
+    "accent_objects": [],
+    "accent_reason": "Existing G1 uses shell/iron, brick/stone, soot and white instrument faces. It contains no brass, cable, safety, electrical cabinet or signal-accent assembly. Ordinary structural iron and white instrument faces are not era accents."
+  }
+}

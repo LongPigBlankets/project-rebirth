@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-13",
+  "assets": [
+    "gas_turbine_g2"
+  ],
+  "passed": true,
+  "approval": "Owner 2026-11-13: yep approved, install G2; final G2 v9 with black ladders and black/yellow walkways approved",
+  "promotion_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/gas_turbine_g2-20261113-205239/promotion.json",
+  "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/gas_turbine_g2-20261113-205239/backup",
+  "results": {
+    "import": 0,
+    "schema_test": 0,
+    "catalog_validation_test": 0,
+    "port_heights_test": 0,
+    "generated_modules_test": 0,
+    "asset_contract_test": 0,
+    "shaft_network_test": 0
+  },
+  "known_baseline_failure": "style_tokens_test: burner_g3 is painted as metallurgy",
+  "behavior": "Placeable art prototypes; no new power-network simulation or working animation. G1 and G2 are installed.",
+  "asset": "gas_turbine_g2",
+  "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/gas_turbine/gas_turbine_g2.glb",
+  "installed_sha256": "82a77fb78cb8a193acd443495664c5494584e88352cc8c80d3a245653858e221",
+  "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v9/gas_turbine_g2.glb",
+  "staged_sha256": "271654e136db2bc61cc2912e72ab186c1866721ef81592c0fdca56896603a130",
+  "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v9/gas_turbine_g2.blend",
+  "blend_sha256": "0bac08a830940490f461473172185d00f2bcd9a8c743ffd2c8d488d16e2599fa",
+  "acceptance": "art_source/gas_turbine/gas_turbine_g2_acceptance.json",
+  "captures": {
+    "assets": [
+      "gas_turbine_g2"
+    ],
+    "captures": [
+      "res://docs/asset-workflow/installations/gas-turbine-g2-2026-11-13/captures/gas_turbine_g2-front.png",
+      "res://docs/asset-workflow/installations/gas-turbine-g2-2026-11-13/captures/gas_turbine_g2-reverse.png",
+      "res://docs/asset-workflow/installations/gas-turbine-g2-2026-11-13/captures/lineup.png"
+    ],
+    "failures": [],
+    "source": "actual installed world-view routes"
+  },
+  "geometry_checks": 4212,
+  "installed_candidate_checks": 571,
+  "installed_style": "627 checks, one unchanged pre-existing burner_g3 paint failure",
+  "materials": [
+    "Power_DurableAlloy_Hot",
+    "Power_WorkingSteel",
+    "Power_GasTurbineSatin",
+    "Power_FineConcrete",
+    "Power_ForgedIron",
+    "Power_InsulationLagging",
+    "Power_GasTurbineCasing",
+    "Power_Blue",
+    "Power_CableBlack",
+    "Power_Glass",
+    "Power_SafetyYellow",
+    "Power_LedTeal",
+    "Power_Stone",
+    "Power_CoatedCabinet",
+    "Power_PortBand"
+  ],
+  "images": [
+    "../power/kaplan_turbine_DarkAlloy_normal.png",
+    "../reviewed/carbon_grinder_WorkingSteel_color.png",
+    "../reviewed/carbon_grinder_WorkingSteel_roughness.png",
+    "../power/hydro_turbine_SatinSteel_normal.png",
+    "gas_turbine_g1_GasTurbine_G1_InsulationLagging.png",
+    "../power/hydro_turbine_SatinSteel_roughness.png",
+    "../power/hydro_turbine_FineConcrete_normal.png",
+    "../power/hydro_turbine_FineConcrete_color.png",
+    "../power/water_wheel_FineConcrete_roughness.png",
+    "../power/hydro_turbine_ForgedIron_normal.png",
+    "../power/hydro_turbine_ForgedIron_color.png",
+    "../power/water_wheel_ForgedIron_roughness.png",
+    "../reviewed/condenser_g2_InsulationLagging_normal.png",
+    "../reviewed/condenser_g2_InsulationLagging_color.png",
+    "../reviewed/condenser_g2_InsulationLagging_roughness.png",
+    "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_normal.png",
+    "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_color.png",
+    "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_roughness.png",
+    "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png",
+    "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png",
+    "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png",
+    "../power/hydro_turbine_SatinSteel_normal.png",
+    "../reviewed/compressor_g2_CoatedCabinet_color.png",
+    "../reviewed/compressor_g2_CoatedCabinet_roughness.png"
+  ],
+  "g1_unchanged": true,
+  "unrelated_catalog_rows_unchanged": true
+}
