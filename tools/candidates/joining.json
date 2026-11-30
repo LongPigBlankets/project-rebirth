@@ -1,0 +1,685 @@
+{
+  "family": "joining",
+  "builder": "joining_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/joining",
+  "source_dir": "art_source/joining",
+  "style_enforcement": "strict",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "candidates": [
+    {
+      "id": "joining_g1",
+      "name": "Joining G1 \u00b7 Riveting",
+      "ladder": "joining",
+      "grade": 1,
+      "tech_level": 2,
+      "industry": "manufacturing",
+      "kind": "module",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 4.5,
+      "ports": [
+        {
+          "id": "heat_in",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        },
+        {
+          "id": "mechanical_in",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "exhaust_out",
+          "offset": [
+            3,
+            0
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "exhaust",
+          "height": 3.2,
+          "carries": [
+            "flue_gas"
+          ]
+        },
+        {
+          "id": "assembly_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "vessel",
+            "frame",
+            "piping",
+            "parts",
+            "steel_parts"
+          ]
+        },
+        {
+          "id": "scrap_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "port_areas": [
+        {
+          "id": "parts_area",
+          "kind": "in",
+          "area": "conveyor",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "connections": [
+            {
+              "id": "parts_in",
+              "transport_class": "palletized",
+              "carries": [
+                "sheet",
+                "frame",
+                "piping",
+                "steel_parts",
+                "iron_parts"
+              ],
+              "slot": 0
+            },
+            {
+              "id": "filler_in",
+              "transport_class": "palletized",
+              "carries": [
+                "fastener",
+                "wire",
+                "flux"
+              ],
+              "slot": 2
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "near": 120000,
+        "medium": 65000,
+        "far": 30000,
+        "surfaces": 32
+      },
+      "budget_rationale": "Detailed 48m2 cell with supported process machinery, tooling, three LODs and articulated assemblies.",
+      "motion": "articulated",
+      "moving_groups": [
+        "AccumulatorWeight",
+        "RiveterRam",
+        "JibArm",
+        "TurningRollers",
+        "PumpFlywheel"
+      ],
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Instruments",
+        "Accent_Lubrication"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "concept_review": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/concept-review.json",
+      "lineup": [],
+      "components": [
+        "frame",
+        "hydraulic_equipment",
+        "moving_parts",
+        "iron_parts",
+        "tool"
+      ],
+      "notes": "G1 approved for concept-detail modelling. Later grades are contract placeholders only, not built. Articulated source pose; no complete production animation.",
+      "tall_elements": [
+        {
+          "name": "Grade signature",
+          "x": -3,
+          "z": -1.7,
+          "radius": 0.8,
+          "height": 4.4
+        }
+      ]
+    },
+    {
+      "id": "joining_g2",
+      "name": "Joining G2 \u00b7 Forge welding",
+      "ladder": "joining",
+      "grade": 2,
+      "tech_level": 2,
+      "industry": "manufacturing",
+      "kind": "module",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 5.5,
+      "ports": [
+        {
+          "id": "heat_in",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        },
+        {
+          "id": "mechanical_in",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "exhaust_out",
+          "offset": [
+            3,
+            0
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "exhaust",
+          "height": 3.2,
+          "carries": [
+            "flue_gas"
+          ]
+        },
+        {
+          "id": "assembly_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "vessel",
+            "frame",
+            "piping",
+            "parts",
+            "steel_parts"
+          ]
+        },
+        {
+          "id": "scrap_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "port_areas": [
+        {
+          "id": "parts_area",
+          "kind": "in",
+          "area": "conveyor",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "connections": [
+            {
+              "id": "parts_in",
+              "transport_class": "palletized",
+              "carries": [
+                "sheet",
+                "frame",
+                "piping",
+                "steel_parts",
+                "iron_parts"
+              ],
+              "slot": 0
+            },
+            {
+              "id": "filler_in",
+              "transport_class": "palletized",
+              "carries": [
+                "fastener",
+                "wire",
+                "flux"
+              ],
+              "slot": 2
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "near": 120000,
+        "medium": 65000,
+        "far": 30000,
+        "surfaces": 32
+      },
+      "budget_rationale": "Detailed 48m2 cell with supported process machinery, tooling, three LODs and articulated assemblies.",
+      "motion": "articulated",
+      "moving_groups": [
+        "HammerJaw",
+        "HammerFlywheel",
+        "HammerRod",
+        "ProofRam",
+        "HoodDamper"
+      ],
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Instruments",
+        "Accent_Lubrication",
+        "Accent_BlastControls",
+        "Accent_ProofBalance"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "concept_review": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/concept-review.json",
+      "lineup": [],
+      "components": [
+        "frame",
+        "moving_parts",
+        "iron_parts",
+        "tool",
+        "hydraulic_equipment"
+      ],
+      "notes": "G2 approved for detailed concept modelling; separate posed mechanisms, no complete cycle.",
+      "tall_elements": [
+        {
+          "name": "Brick relief chimney",
+          "x": -1.85,
+          "z": -1.7,
+          "radius": 0.76,
+          "height": 5.46
+        }
+      ]
+    },
+    {
+      "id": "joining_g3",
+      "name": "Joining G3 \u00b7 Arc welding",
+      "ladder": "joining",
+      "grade": 3,
+      "tech_level": 3,
+      "industry": "manufacturing",
+      "kind": "module",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 6.0,
+      "ports": [
+        {
+          "id": "heat_in",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        },
+        {
+          "id": "exhaust_out",
+          "offset": [
+            3,
+            0
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "exhaust",
+          "height": 3.2,
+          "carries": [
+            "flue_gas"
+          ]
+        },
+        {
+          "id": "assembly_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "vessel",
+            "frame",
+            "piping",
+            "parts",
+            "steel_parts"
+          ]
+        },
+        {
+          "id": "scrap_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "port_areas": [
+        {
+          "id": "parts_area",
+          "kind": "in",
+          "area": "conveyor",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "connections": [
+            {
+              "id": "parts_in",
+              "transport_class": "palletized",
+              "carries": [
+                "sheet",
+                "frame",
+                "piping",
+                "steel_parts",
+                "iron_parts"
+              ],
+              "slot": 0
+            },
+            {
+              "id": "filler_in",
+              "transport_class": "palletized",
+              "carries": [
+                "fastener",
+                "wire",
+                "flux"
+              ],
+              "slot": 2
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "near": 120000,
+        "medium": 65000,
+        "far": 30000,
+        "surfaces": 32
+      },
+      "budget_rationale": "Detailed 48m2 cell with supported process machinery, tooling, three LODs and articulated assemblies.",
+      "motion": "articulated",
+      "moving_groups": [
+        "PositionerFaceplate",
+        "BoomCarriage",
+        "ArcHead",
+        "FumeArms",
+        "Tailstock"
+      ],
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_CableReels",
+        "Accent_PowerLeads",
+        "Accent_Pendant",
+        "Accent_FumeHoses",
+        "Accent_CurrentControls"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "concept_review": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/concept-review.json",
+      "lineup": [],
+      "components": [
+        "frame",
+        "motor",
+        "moving_parts",
+        "transformer",
+        "wire",
+        "electrical_components"
+      ],
+      "notes": "Approved concept-detail modelling 2026-11-19. Separate articulated working pose; no full production cycle. G3 positioner rotation horizontal; tilt setup only with tailstock retracted. G4 robot serves load/preform station; clean and bake stations operator tended.",
+      "tall_elements": [
+        {
+          "name": "Welding column",
+          "x": 2.35,
+          "z": -0.65,
+          "radius": 0.5,
+          "height": 5.85
+        }
+      ]
+    },
+    {
+      "id": "joining_g4",
+      "name": "Joining G4 \u00b7 Vacuum brazing",
+      "ladder": "joining",
+      "grade": 4,
+      "tech_level": 5,
+      "industry": "manufacturing",
+      "kind": "module",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 6.5,
+      "ports": [
+        {
+          "id": "heat_in",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "heat",
+          "height": 1.05,
+          "carries": []
+        },
+        {
+          "id": "exhaust_out",
+          "offset": [
+            3,
+            0
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "exhaust",
+          "height": 3.2,
+          "carries": [
+            "flue_gas"
+          ]
+        },
+        {
+          "id": "assembly_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "vessel",
+            "frame",
+            "piping",
+            "parts",
+            "steel_parts"
+          ]
+        },
+        {
+          "id": "scrap_out",
+          "offset": [
+            3,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "bulk",
+          "height": 0.8,
+          "carries": [
+            "waste_metal",
+            "scrap"
+          ]
+        }
+      ],
+      "port_areas": [
+        {
+          "id": "parts_area",
+          "kind": "in",
+          "area": "conveyor",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "connections": [
+            {
+              "id": "parts_in",
+              "transport_class": "palletized",
+              "carries": [
+                "sheet",
+                "frame",
+                "piping",
+                "steel_parts",
+                "iron_parts"
+              ],
+              "slot": 0
+            },
+            {
+              "id": "filler_in",
+              "transport_class": "palletized",
+              "carries": [
+                "fastener",
+                "wire",
+                "flux"
+              ],
+              "slot": 2
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "near": 120000,
+        "medium": 65000,
+        "far": 30000,
+        "surfaces": 32
+      },
+      "budget_rationale": "Detailed 48m2 cell with supported process machinery, tooling, three LODs and articulated assemblies.",
+      "motion": "articulated",
+      "moving_groups": [
+        "ChamberDoor",
+        "LoadCar",
+        "RobotArm",
+        "QuenchBlower",
+        "PumpStack"
+      ],
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Status",
+        "Accent_Guard",
+        "Accent_Robot",
+        "Accent_LightCurtain",
+        "Accent_Service",
+        "Accent_Instrumentation"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "concept_review": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/concept-review.json",
+      "lineup": [],
+      "components": [
+        "vessel",
+        "compressor",
+        "frame",
+        "piping",
+        "motor",
+        "industrial_robots",
+        "high_temperature_alloy",
+        "electrical_components"
+      ],
+      "notes": "Approved concept-detail modelling 2026-11-19. Separate articulated working pose; no full production cycle. G3 positioner rotation horizontal; tilt setup only with tailstock retracted. G4 robot serves load/preform station; clean and bake stations operator tended.",
+      "tall_elements": [
+        {
+          "name": "Supported quench loop",
+          "x": 2.65,
+          "z": -2.0,
+          "radius": 0.5,
+          "height": 5.75
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "date": "2026-11-17",
+  "asset_id": "press_g4",
+  "status": "owner-approved-appearance",
+  "installed": false,
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v23/press_g4.blend",
+  "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v23/press_g4.glb",
+  "footprint_m": [
+    12,
+    6
+  ],
+  "references": [
+    "Approved G1 v14 and G3 v20, detailed G2 v17",
+    ".asset-image/presses-2026-11-16/concepts/press_g4-concept-v1.png"
+  ],
+  "technology_level": 5,
+  "changes": [
+    "Clean dark alloy and satin steel surfaces, fitted service panels and machined pressure-frame interfaces.",
+    "Detailed closure handling plate, retracted wedge drives, vessel sensors and load-car bearings; reaction-ring clearance preserved.",
+    "Robot servo housings, encoders, dress-pack clips and glazing interlocks.",
+    "Aligned motor/compressor with guarded coupling, connected gas-recovery circuit, supported heat exchanger, bottle tray and header clamps.",
+    "Hollow preheat oven with shelves, viewing window, single-side hinges and opposite latches. Door infills and recovery frame crossmembers meet without coplanar overlap.",
+    "Detailed control cabinets and automated output-inspection gantry with cup-fixture bench."
+  ],
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 1509,
+      "medium": 846,
+      "far": 760
+    },
+    "packed_images": 32
+  },
+  "tests": {
+    "asset_contract_test": {
+      "passed": true,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures"
+    },
+    "candidate_asset_test": {
+      "passed": true,
+      "summary": "CANDIDATE_ASSET_TEST: 1121 checks, 0 failures"
+    },
+    "legibility_test": {
+      "passed": false,
+      "summary": "LEGIBILITY_TEST: 24 checks, 4 failures"
+    },
+    "ladder_test": {
+      "passed": false,
+      "summary": "LADDER_TEST: 43 checks, 3 failures"
+    }
+  },
+  "runtime_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/runtime-g4-v23/preview-report.json",
+  "remaining_promotion_gates": [
+    "G4 terrain contrast 0.06 is below 0.10.",
+    "G3/G4 strategy silhouettes differ 10% versus 20% target. Prior family contrast and silhouette gates also remain; no thresholds waived."
+  ],
+  "motion_scope": "Separate editable posed assemblies; no production-cycle animation or full dynamic sweep certified.",
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/g4-revision/independent-review.md",
+  "renders": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v23/press_g4-front.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v23/press_g4-reverse.png",
+    "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v23/press_g4-mechanism.png"
+  },
+  "metrics": {
+    "near": {
+      "triangles": 120874,
+      "fitting_triangles": 276,
+      "surfaces": 31,
+      "groups": {
+        "Static": 97126,
+        "LoadCar": 4332,
+        "ClosureLift": 10324,
+        "RobotArm": 3124,
+        "CompressorHead": 5768,
+        "CoolingFan": 200
+      },
+      "bounds": {
+        "min": [
+          -6.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.989,
+          6.45,
+          3.0
+        ]
+      }
+    },
+    "medium": {
+      "triangles": 46076,
+      "fitting_triangles": 268,
+      "surfaces": 30,
+      "groups": {
+        "Static": 36360,
+        "LoadCar": 1788,
+        "ClosureLift": 3964,
+        "RobotArm": 1196,
+        "CompressorHead": 2640,
+        "CoolingFan": 128
+      },
+      "bounds": {
+        "min": [
+          -6.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.989,
+          6.45,
+          3.0
+        ]
+      }
+    },
+    "far": {
+      "triangles": 21350,
+      "fitting_triangles": 196,
+      "surfaces": 30,
+      "groups": {
+        "Static": 16738,
+        "LoadCar": 1020,
+        "ClosureLift": 1500,
+        "RobotArm": 684,
+        "CompressorHead": 1320,
+        "CoolingFan": 88
+      },
+      "bounds": {
+        "min": [
+          -6.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.989,
+          6.45,
+          3.0
+        ]
+      }
+    }
+  },
+  "files_sha256": {
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v23/press_g4.blend": "9933d55f53738257df18b998ab27cc4320a5156ea597d57e79944ebd63f85cd6",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v23/press_g4.glb": "4198be958aa9f8f06755805af9a0481c9bd9f61ecd86f085a85554539e44ac1c",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v23/press_g4_metrics.json": "7dac65c6a6fea0507bed92ab9853a5bdaa8e87a83ef6433a5d0ca52b9cfab2e3",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v23/press_g4-reverse.png": "616d71c8ea2cf728f3b8159ce8d3302291e8b8e2ac29b70e2168d179384e4549",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v23/press_g4-mechanism.png": "d14df83064a817425fa5895ba3124fce119bc7c7ae5a434fd5d8424de856511a",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v23/press_g4-front.png": "4d5745a3081aafc054987620e62fd9d09b0ccdceada92cb2d428365a7ed764c8"
+  },
+  "owner_approval": {
+    "date": "2026-11-17",
+    "instruction": "looks good. Fix the contrast and silhouette issues for all four and show me the updated renders before installing",
+    "scope": "G4 v23 appearance accepted as basis for legibility revision. Updated renders require review before installation."
+  }
+}

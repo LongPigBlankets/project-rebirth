@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-18",
+  "review_type": "self-review of generated concepts",
+  "status": "awaiting-owner-concept-review",
+  "generation": "Four built-in image_gen calls at default quality, no input references, API key or retries.",
+  "not_certified": "Concepts do not prove dimensions, clearances, pipe topology, animation, runtime budgets or terrain contrast. These remain Blender/Godot build gates.",
+  "grades": {
+    "joining_g1": [
+      "Preserve raw iron roller bars, hanging C-frame, ring-weight accumulator, pump, tools and dense functional detail.",
+      "During modelling, place the fixed dolly inside the shell opposite the closing die, with both dies straddling the same seam; verify jib suspension, hose slack and weight travel.",
+      "Route exact boundary ports from the brief: the generated exhaust and scrap mouth directions are visual suggestions, not port evidence."
+    ],
+    "joining_g2": [
+      "Preserve low alligator jaw, separate twin hearths, tall brick stack and chain-link workpiece.",
+      "Resolve the crank drive in 3D: connecting rod must act on an offset jaw lug/lever, not terminate at the fixed hinge axis as the image suggests. Keep pulley/belt guards and a clear die approach.",
+      "Keep early conveyors bare iron; any leather is restricted to the transmission belt."
+    ],
+    "joining_g3": [
+      "Preserve the positioner, separate headstock/tailstock, tall boom, screened hand-welding bay and cable-reel detail.",
+      "Replace the illustrated rivet rows on the workpiece with real butt-joint weld seams and the appropriate submerged-arc head/flux hopper.",
+      "Make the basket ladder black iron with an aligned top landing opening; avoid stepping sideways through a guardrail. Move decorative conveyor rails away from loading envelopes.",
+      "The image has more yellow and orange than the restrained TL3 brief: material coverage must follow current style tokens and be checked in Godot."
+    ],
+    "joining_g4": [
+      "Preserve horizontal vacuum chamber with open dished door, hot-zone detail, rail load car, pumping train and modern controlled automation.",
+      "Reserve separate door, load-car and robot motion envelopes. Check reach to the cleaning/preform/loading stations rather than trusting the image layout.",
+      "Complete closed quench loop through actual wall nozzles, blower and exchanger; keep pump foreline and exhaust distinct.",
+      "Resolve exact inlet/outlet directions and cabinet service clearances in the 8 x 6 m footprint. Only one stack-light state should illuminate at a time."
+    ]
+  },
+  "modelling_started": false
+}

@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-16",
+  "provider": "built-in image_gen",
+  "authorization": "Approve four concepts",
+  "requests": 4,
+  "completed": 4,
+  "retries": 0,
+  "reference_uploads": [],
+  "prompt_file": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-16/prompts.json",
+  "footprint_target_m": [
+    12,
+    6
+  ],
+  "reviewer": "Author visual self-review, not independent engineering approval",
+  "model_built": false,
+  "installed": false,
+  "images": [
+    {
+      "id": "press_g1",
+      "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-16/concepts/press_g1-concept-v1.png",
+      "original_image": "/Users/crisu/.codex/generated_images/01a1a15e-34f2-7523-80a6-4567d750fbd2/exec-07271cb5-69af-425f-8ddf-f8b44adca931.png",
+      "sha256": "46724570b34c90fc7a849eed07bca060b016917f00cfb0d197a0a3fe4e1d2ac7",
+      "size_px": [
+        1752,
+        897
+      ],
+      "self_review": [
+        "Readable timber helve, cam wheel, forge and line shaft; strong TL2 identity.",
+        "Image crops a small part of the left feed table/foundation; Blender views must show the whole footprint.",
+        "Rebuild an unambiguous helve pivot and cam contact, with a true two-stage reduction and aligned pulleys; generated belts visually resemble parallel drives.",
+        "Keep furnace heat-transfer throat separate from local glowing hearth detail; no invented second fuel input."
+      ],
+      "status": "awaiting-owner-concept-review"
+    },
+    {
+      "id": "press_g2",
+      "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-16/concepts/press_g2-concept-v1.png",
+      "original_image": "/Users/crisu/.codex/generated_images/01a1a15e-34f2-7523-80a6-4567d750fbd2/exec-c6a94fe2-9955-4136-80ed-f100186dcbdd.png",
+      "sha256": "59e65f2e4cf603d899a7a654ba21d43302dac116a80ace3b06eb6784a7db15b0",
+      "size_px": [
+        1752,
+        897
+      ],
+      "self_review": [
+        "Board, twin guides, friction rolls and trimming press are legible and distinct from G1.",
+        "Generated board/roll housing heights are illustrative; enforce the reviewed2.6m board and1.2m stroke in Blender.",
+        "Operator platform access needs open rail faces, correct stair alignment, and no obstruction to die access."
+      ],
+      "status": "awaiting-owner-concept-review"
+    },
+    {
+      "id": "press_g3",
+      "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-16/concepts/press_g3-concept-v1.png",
+      "original_image": "/Users/crisu/.codex/generated_images/01a1a15e-34f2-7523-80a6-4567d750fbd2/exec-0b8a8b8c-64fe-4eb7-ade0-88c3411a80ed.png",
+      "sha256": "f1e0d48a8371bdb0843a0deb1b0306b676bc70ae83db43208429a4b159f7eff8",
+      "size_px": [
+        1752,
+        897
+      ],
+      "self_review": [
+        "Broad four-column press, crown tank, manipulator and power pack provide a convincing TL4 step.",
+        "Front guardrails visibly interrupt die-car rail travel; provide a fully clear removable/hinged opening on the rail axis.",
+        "Check manipulator sweep, pressure/return line routes, prefill connection and crown maintenance access in geometry.",
+        "Keep yellow markings clear of external port mouths."
+      ],
+      "status": "awaiting-owner-concept-review"
+    },
+    {
+      "id": "press_g4",
+      "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-16/concepts/press_g4-concept-v1.png",
+      "original_image": "/Users/crisu/.codex/generated_images/01a1a15e-34f2-7523-80a6-4567d750fbd2/exec-3a81d3ff-7dfc-476b-8f54-0b970b99c53c.png",
+      "sha256": "b2c35b456a576f1d1d33d746c8efd2cbc9e27824db1718d63e277334c4ba3653",
+      "size_px": [
+        1774,
+        887
+      ],
+      "self_review": [
+        "Wire-wound HIP barrel, massive yoke, bottom-loading carriage and robot distinguish it from G3 and process reactors.",
+        "Robot glazing currently separates the arm from the loading basket; create an interlocked transfer opening or a proper shuttle handoff with adequate reach.",
+        "Design the actual lower closure to move with its load-car platform; verify stroke, basket-to-bore fit and the frame load path.",
+        "Route accessible maintenance paths and end every gas line at a real valve/manifold fitting."
+      ],
+      "status": "awaiting-owner-concept-review"
+    }
+  ],
+  "scope": "Concepts establish appearance; precise metre scale, mechanism motion, clearances, ports and all load paths require Blender reconstruction and checks."
+}

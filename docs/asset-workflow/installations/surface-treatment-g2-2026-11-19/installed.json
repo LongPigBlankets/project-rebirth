@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-19",
+  "assets": [
+    "surface_treatment_g2"
+  ],
+  "passed": true,
+  "approval": "Owner approved installation of Surface Treatment G2 v6 on 2026-11-19.",
+  "promotion_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/surface-treatment-g2-20261119-172341/promotion.json",
+  "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/surface-treatment-g2-20261119-172341/backup",
+  "results": {
+    "import": 0,
+    "schema_test": 0,
+    "catalog_validation_test": 0,
+    "port_heights_test": 0,
+    "generated_modules_test": 0,
+    "asset_contract_test": 0
+  },
+  "accepted_sha256": {
+    "assets/buildings/surface_treatment/surface_treatment_g2.glb": "a79976597449100512b7ab75323f8c2879a3307f8fd5117feb61ff0f3ec2118d",
+    "art_source/surface_treatment/surface_treatment_g2_metrics.json": "a71b060e25ac7b232b45a8f05624ae3be62c28fa16f28234e2bcda177eb338f0"
+  },
+  "archived_source_drift": {
+    "surface_treatment_g2": []
+  },
+  "known_baseline_failure": "style_tokens_test: burner_g3 is painted as metallurgy",
+  "behavior": "Placeable asset prototypes; processing recipes unconfigured. Posed mechanisms, no full production cycle. Blender sources remain staged.",
+  "acceptances": {
+    "surface_treatment_g2": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/surface_treatment/surface_treatment_g2_acceptance.json"
+  },
+  "post_install_verification": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/installation-g2/post-install-checks.json",
+  "installed_captures": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/installation-g2/captures"
+}

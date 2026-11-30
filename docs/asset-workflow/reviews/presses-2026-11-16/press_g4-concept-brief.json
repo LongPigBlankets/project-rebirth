@@ -1,0 +1,322 @@
+{
+  "id": "press_g4",
+  "name": "Press G4 \u00b7 Hot isostatic press",
+  "tech_level": 5,
+  "height_max_m": 7.5,
+  "role": "Batch consolidation in place of open shaping. Castings, printed parts and canned powder arrive west, are baked out and sealed at the canning station, loaded into a pressure vessel and held near 1250 degrees under a thousand atmospheres of argon so that every pore closes from every direction at once, then cooled and sent east; the stripped cans leave south as waste metal. Makes the sound Vessel shells, Moving Parts and Tool work the lower rungs cannot - high-temperature alloy turbine work, durable alloy dies - and is what the Additive Works depends on to turn a printed part into a rated one.",
+  "hero": "The pressure vessel in its yoke: a 1.6 m diameter wire-wound vessel 3.2 m tall standing in a pre-stressed yoke frame 2.6 x 2.2 m, the top closure swung aside on its hinge arm so the insulated hot zone shows down the bore. Centred on the pad with the yoke opening turned to the south-west camera.",
+  "ports": [
+    {
+      "id": "stock_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "steel",
+        "iron",
+        "lightweight_alloy",
+        "durable_alloy",
+        "high_temperature_alloy"
+      ]
+    },
+    {
+      "id": "heat_in",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "heat",
+      "height": 1.05,
+      "carries": []
+    },
+    {
+      "id": "product_out",
+      "offset": [
+        5,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "frame",
+        "sheet",
+        "vessel",
+        "fastener",
+        "moving_parts",
+        "tool",
+        "insulator"
+      ]
+    },
+    {
+      "id": "scrap_out",
+      "offset": [
+        4,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "waste_metal",
+        "scrap"
+      ]
+    }
+  ],
+  "moving_groups": [
+    {
+      "name": "ClosureArm",
+      "pivot": "hinge post at the north face of the yoke, 3.2 m",
+      "motion": "swings the top closure 110 degrees clear of the bore at the start and end of a cycle"
+    },
+    {
+      "name": "LoadCar",
+      "pivot": "car axles on the two south rails",
+      "motion": "runs 2.4 m south out from under the vessel and back, carrying the basket"
+    },
+    {
+      "name": "RobotArm",
+      "pivot": "base yaw axis on the pedestal at x -3.0 m, 0.8 m",
+      "motion": "swings between conveyor, oven door and basket, one part at a time"
+    },
+    {
+      "name": "CompressorHead",
+      "pivot": "crank axis in the skid at 1.1 m",
+      "motion": "the diaphragm head strokes while the vessel is being charged, then stops for the hold"
+    },
+    {
+      "name": "CoolingFan",
+      "pivot": "fan axis in the out-feed table hood at 1.6 m",
+      "motion": "turns while a hot batch is on the table"
+    }
+  ],
+  "original_components": [
+    {
+      "name": "Pad, vessel pit and bunded floor",
+      "function": "carries the yoke load, drops the vessel far enough into the ground for the closure to be worked at floor level, and contains a gas or coolant spill",
+      "form": "concrete raft 11.6 x 5.6 x 0.45 m with a 2.6 m square lined pit 1.4 m deep under the vessel, a 0.15 m bund round the compressor bay and a stainless sump grating",
+      "materials": [
+        "concrete",
+        "iron",
+        "stainless"
+      ],
+      "place": "whole footprint less a 0.20 m margin; pit centred at x -0.8 m, bunded bay at the north-east"
+    },
+    {
+      "name": "Pressure vessel and yoke frame",
+      "function": "the hero; holds the gas pressure in the wire winding and takes the end load through a pre-stressed frame instead of bolts",
+      "form": "wire-wound cylinder 1.6 m across and 3.2 m tall with a machined bore 0.6 x 2.0 m - a 0.5 m wall of winding on a 0.6 m bore, the wall-to-bore proportion a wire-wound vessel of this class is actually built to - a visible winding band pattern, and a yoke frame of two 0.5 m columns and two cross-beams 2.6 x 2.2 m in plan taking a closure end load of about 28 MN at working pressure, with a light upper shroud over the vessel top",
+      "materials": [
+        "DurableAlloy_Pressure",
+        "stainless",
+        "blue",
+        "CasingGrey"
+      ],
+      "place": "centred at x -0.8 m, vessel from -1.4 m in the pit to 2.9 m above the floor, yoke beams at 3.1-3.9 m, painted shroud 3.9-4.6 m",
+      "connects_to": [
+        "Closures, seal rings and closure hoist",
+        "Hot zone, load car and rails",
+        "Argon rack, high-pressure manifold and relief stack"
+      ]
+    },
+    {
+      "name": "Closures, seal rings and closure hoist",
+      "function": "opens and shuts the vessel; the one part of the machine a viewer sees move at human scale",
+      "form": "top and bottom closure plugs 0.6 m across and 0.45 m deep with elastomer seal rings in stainless grooves, a swing hinge arm 1.8 m long on a post, a chain hoist and two interlock latches with yellow banding",
+      "materials": [
+        "stainless",
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "closure arm pivoting on a post at the north face of the yoke, swinging through 110 degrees at 2.9-3.4 m",
+      "connects_to": [
+        "Pressure vessel and yoke frame"
+      ]
+    },
+    {
+      "name": "Hot zone, load car and rails",
+      "function": "heats the load inside the pressurised vessel and carries a basket of work in and out",
+      "form": "a molybdenum element hot zone 0.50 m across and 1.6 m tall in a graphite insulation shell with a thermocouple harness, sized to the 0.6 m bore, and a load car 1.0 x 0.9 x 0.5 m on two rails running 2.4 m south out of the vessel, carrying a stacked work basket 0.40 m across",
+      "materials": [
+        "DurableAlloy_Hot",
+        "Lagging",
+        "stainless"
+      ],
+      "place": "hot zone down the vessel bore; rails from under the vessel south to z +2.0 m, car deck at 0.55 m",
+      "connects_to": [
+        "Pressure vessel and yoke frame",
+        "Robot load arm and in-feed conveyor"
+      ]
+    },
+    {
+      "name": "Argon compressor, recovery and cooling skid",
+      "function": "raises the argon to working pressure, pumps it back to store at the end of a cycle instead of venting it, and takes the cycle heat away",
+      "form": "skid 3.4 x 1.8 m with a two-stage diaphragm compressor 1.4 m long under a light casing, a recovery compressor, a plate heat exchanger with a water circuit, a filter pair, and cable runs on a tray to each drive",
+      "materials": [
+        "stainless",
+        "CasingGrey",
+        "cable_black",
+        "Water",
+        "AirBand"
+      ],
+      "place": "north-east bay behind the bund, x +2.0 to +5.0 m, z -2.4 to -0.8 m, top 1.9 m",
+      "connects_to": [
+        "Argon rack, high-pressure manifold and relief stack"
+      ]
+    },
+    {
+      "name": "Argon rack, high-pressure manifold and relief stack",
+      "function": "stores the gas between cycles, routes it to and from the vessel, and vents it safely upward if a burst disc lets go; the tall element",
+      "form": "six 0.25 m storage tubes 4.2 m long racked vertically in a stainless frame, a manifold of 0.03 m high-pressure tubing with colour-banded runs, two burst-disc heads into a 0.15 m vent stack, and a mast above the rack carrying a three-lens stack light and a 3.0 m vertical LED strip",
+      "materials": [
+        "stainless",
+        "AirBand",
+        "led_teal",
+        "beacon_green",
+        "beacon_amber",
+        "beacon_red",
+        "iron"
+      ],
+      "place": "north-east corner, tubes 1.2-5.4 m, vent stack and mast to 7.20 m",
+      "connects_to": [
+        "Argon compressor, recovery and cooling skid",
+        "Pressure vessel and yoke frame"
+      ]
+    },
+    {
+      "name": "Bake-out and canning station",
+      "function": "dries and degasses the work, seal-welds the powder cans and takes the module's process heat from a Burner standing north of the pad's north-west corner",
+      "form": "a stainless bake-out oven 1.8 x 1.2 x 1.6 m with a glass viewport, a small vacuum pump set and an evacuation tube header, a seal-welding head on a short arm, a 0.60 m square refractory throat from the north port at 1.05 m into the oven's north wall with a motorised damper and hand override at 1.20 m, leads on a cable tray",
+      "materials": [
+        "stainless",
+        "refractory",
+        "glass",
+        "cable_black",
+        "iron"
+      ],
+      "place": "north-west quarter with the oven's north wall standing on the north edge tile [0,0], base 0.5 m to top 2.1 m, door facing south-east onto the conveyor; throat entering that wall at 1.05 m",
+      "connects_to": [
+        "heat_in",
+        "Robot load arm and in-feed conveyor"
+      ]
+    },
+    {
+      "name": "Robot load arm and in-feed conveyor",
+      "function": "takes work off the west conveyor, through the bake-out oven and into the basket on the load car, so nobody reaches into the vessel",
+      "form": "a six-axis arm with a 1.6 m reach on a 0.8 m pedestal with an orange finish and a two-finger gripper, and a slat in-feed conveyor 3.2 x 0.8 m at 0.80 m with a stop and a part-present sensor",
+      "materials": [
+        "robot_orange",
+        "stainless",
+        "iron"
+      ],
+      "place": "arm on the pedestal at x -3.0 m, z +0.6 m, reaching the oven door, the conveyor end and the load car; conveyor from the west edge tile [0,1] east 3.2 m",
+      "connects_to": [
+        "stock_in",
+        "Bake-out and canning station",
+        "Hot zone, load car and rails"
+      ]
+    },
+    {
+      "name": "Guard screens, light curtains and LED strips",
+      "function": "fences the robot and load-car area without hiding the machine, and gives the rung its TL5 light",
+      "form": "glazed guard panels 2.1 m tall in a stainless frame round the robot envelope and the load-car rails, two light-curtain post pairs at the conveyor and rail openings, and LED strips let into the frame head rail",
+      "materials": [
+        "glass",
+        "stainless",
+        "led_teal",
+        "safety_yellow"
+      ],
+      "place": "round the west half of the pad and the south rails, set back more than 1.2 m from every port mouth so no yellow comes within 1 m of a port",
+      "connects_to": [
+        "Robot load arm and in-feed conveyor"
+      ]
+    },
+    {
+      "name": "Control cabinet row",
+      "function": "holds the drives, the cycle controller and the gas valve station; the only cabinets on the pad",
+      "form": "three light grey cabinets 0.8 x 0.6 x 2.0 m in a row with louvred doors, a small recipe panel and lamp cluster on the middle door at 1.5 m, a cable tray along their tops and a gas valve station with hand wheels on the end cabinet",
+      "materials": [
+        "cabinet_grey",
+        "CasingGrey",
+        "cable_black",
+        "led_teal"
+      ],
+      "place": "along the north edge east of the oven, x -1.0 to +1.6 m, z -2.4 m, facing south into the pad",
+      "connects_to": [
+        "Argon compressor, recovery and cooling skid",
+        "Pressure vessel and yoke frame"
+      ]
+    },
+    {
+      "name": "Out-feed cooling table and can-strip chute",
+      "function": "lets the batch cool, strips and drops the spent cans as waste metal, and feeds the east conveyor",
+      "form": "a stainless-topped cooling table 2.6 x 1.2 m at 0.80 m with a fan hood, a small strip station with a hand shear and a grating, and a covered chute 0.50 m wide at 35 degrees to the south port mouth at 0.80 m",
+      "materials": [
+        "stainless",
+        "iron"
+      ],
+      "place": "east third on the work line from x +2.4 m to the east edge tile [5,1]; chute running south-east to the south edge tile [4,2]",
+      "connects_to": [
+        "Hot zone, load car and rails",
+        "product_out",
+        "scrap_out"
+      ]
+    }
+  ],
+  "direction": {
+    "silhouette": "Compact barrel-like wire-wound HIP vessel held in a heavy prestressed yoke, with loading carriage and guarded robot cell; visually different from the open forging press.",
+    "features": [
+      "Distinct wire-winding bands, end-closure mechanism and load basket",
+      "Compact compressor/recovery skid and restrained upright argon cylinder rack",
+      "Bake-out/canning station, short input/output conveyors, small grey control cabinets",
+      "Small teal status cues, orange handling robot and dark anti-slip service floor"
+    ],
+    "material": "TL5 clean satin alloy and restrained light-grey cabinets with orange manufacturing upper shroud; modest status lights, no large neon mast.",
+    "engineering_corrections": [
+      "Retain corrected0.6m working bore rather than impossible thin-walled1m bore.",
+      "Resolve contradictory original below-grade vessel heights and loading route before modelling. Proposed concept shows an above-grade supported bottom-loading vessel with a lower closure/load carriage and clear travel.",
+      "No open pressurised vessel or simultaneous pressing/loading; depict a cold idle/loading state.",
+      "Gas cylinder storage is visibly restrained and plumbed to recovery skid; no decorative disconnected pipes."
+    ]
+  },
+  "shared": {
+    "use_case": "stylized-concept",
+    "purpose": "Detailed realistic industrial game asset concepts for owner review before Blender modelling. One standalone image per grade.",
+    "footprint_m": [
+      12,
+      6
+    ],
+    "footprint_tiles": [
+      6,
+      3
+    ],
+    "camera": "Landscape three-quarter view from the open working side, entire long rectangular module visible with generous border, neutral background and soft daylight.",
+    "palette": "Manufacturing orange (#b8611b) on restrained designated upper casings; era-appropriate iron, wood, brick, steel and alloy elsewhere. Avoid chemical green and power burgundy.",
+    "human_scale": "Adult controls around1.1\u20131.5m; clear operator stations, die access, maintenance space and unblocked entrances.",
+    "general_geometry": "Load paths and bearing seats visible; shafts seated in real bearings, gears/pulleys aligned, guarded drives where appropriate, pipes end in normal-axis nozzles with flanges and proper curved elbows.",
+    "avoid": [
+      "Roofs or enclosing shed hiding the machine",
+      "Floating machinery, unsupported pipes, free-ended belts",
+      "Glowing coils, holograms or gratuitous sci-fi effects",
+      "Tall process-tank cluster replacing the actual press mechanism",
+      "Mostly white floor",
+      "Any agricultural or military production props"
+    ],
+    "runtime_budget": "To be specified and validated at modelling stage; do not infer geometry correctness from generated concept.",
+    "references_upload": "None in initial request; use written project style and machine descriptions.",
+    "provider": "Built-in image generation, as previously directed by owner; no API key or paid CLI wrapper.",
+    "requested_count": 4,
+    "automatic_retries": 0,
+    "modelling_authorized": false
+  },
+  "state": "proposed-concept-not-modelled"
+}

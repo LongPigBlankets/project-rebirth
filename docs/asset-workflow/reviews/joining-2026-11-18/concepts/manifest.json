@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-18",
+  "source": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+  "source_sha256": "9bc8b1f5ec451dd42b16e08d6ded351222e97f2d17ad7e67a6b333b087fa627a",
+  "concepts": [
+    {
+      "id": "joining_g1",
+      "tech_level": 2,
+      "footprint_m": [
+        8,
+        6
+      ],
+      "max_height_m": 4.5,
+      "brief": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/joining_g1-brief.md",
+      "prompt": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/joining_g1-prompt.txt",
+      "prompt_sha256": "8d7417ec2689df27f3a22a244175d0c64da734507ab65c5ef784e25e188b22a3",
+      "generation_status": "complete",
+      "attempt": 1,
+      "original_generated_file": "/Users/crisu/.codex/generated_images/01a1a15e-34f2-7523-80a6-4567d750fbd2/exec-31ecaa35-ce37-4f21-aae9-bb37d4832cd6.png",
+      "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/concepts/joining_g1-v1.png",
+      "image_sha256": "a3cfd7c388f3688fb400072a9f4ac75efb21b668ea8911566efb838a01eece87",
+      "approval_status": "owner-approved-for-modelling",
+      "owner_instruction": "cool, approved. Move to G3-4 next (2026-11-19)",
+      "model_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/joining-2026-11-18/g1-build/review.json"
+    },
+    {
+      "id": "joining_g2",
+      "tech_level": 2,
+      "footprint_m": [
+        8,
+        6
+      ],
+      "max_height_m": 5.5,
+      "brief": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/joining_g2-brief.md",
+      "prompt": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/joining_g2-prompt.txt",
+      "prompt_sha256": "5963639cb702b74c25894e31011565a2cb4fd7a0c97b2b2a5883fe7676f53be3",
+      "generation_status": "complete",
+      "attempt": 1,
+      "original_generated_file": "/Users/crisu/.codex/generated_images/01a1a15e-34f2-7523-80a6-4567d750fbd2/exec-639632b2-7a43-41ae-8272-bc2f6a749a28.png",
+      "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/concepts/joining_g2-v1.png",
+      "image_sha256": "553780536274595ef87c786a0ec6838395a5a06a0c46c317af1b5e691f822a7b",
+      "approval_status": "owner-approved-for-modelling",
+      "model_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/joining-2026-11-18/g2-build/review.json",
+      "owner_instruction": "cool, approved. Move to G3-4 next (2026-11-19)"
+    },
+    {
+      "id": "joining_g3",
+      "tech_level": 3,
+      "footprint_m": [
+        8,
+        6
+      ],
+      "max_height_m": 6.0,
+      "brief": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/joining_g3-brief.md",
+      "prompt": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/joining_g3-prompt.txt",
+      "prompt_sha256": "afbbdb7d1ca3d58511c2e73df6876554c8e998dd07a5afa522fdcd866daa38fb",
+      "generation_status": "complete",
+      "attempt": 1,
+      "original_generated_file": "/Users/crisu/.codex/generated_images/01a1a15e-34f2-7523-80a6-4567d750fbd2/exec-8cfadcde-d031-4a70-8f5f-ec5a89b7227d.png",
+      "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/concepts/joining_g3-v1.png",
+      "image_sha256": "6a2d62abd74f38b136f14a0ae901f4c8deb1fe002ac86c60acfac1a65ce12a7f",
+      "approval_status": "owner-approved-for-modelling",
+      "owner_instruction": "cool, approved. Move to G3-4 next (2026-11-19)"
+    },
+    {
+      "id": "joining_g4",
+      "tech_level": 5,
+      "footprint_m": [
+        8,
+        6
+      ],
+      "max_height_m": 6.5,
+      "brief": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/joining_g4-brief.md",
+      "prompt": "docs/asset-workflow/reviews/joining-2026-11-18/concepts/joining_g4-prompt.txt",
+      "prompt_sha256": "7270864804ffd4bb422cf25ec3ba74ceaf88aecaedf9b5852746db4cfb3a1faa",
+      "generation_status": "complete",
+      "attempt": 1,
+      "original_generated_file": "/Users/crisu/.codex/generated_images/01a1a15e-34f2-7523-80a6-4567d750fbd2/exec-f53f216f-4387-4b9f-b655-9e48744e6482.png",
+      "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/concepts/joining_g4-v1.png",
+      "image_sha256": "cea63e2a4ddd4e4ba4a6aa679f972c665e48118ae8c3f6677b7d92ad8e7f8807",
+      "approval_status": "owner-approved-for-modelling",
+      "owner_instruction": "cool, approved. Move to G3-4 next (2026-11-19)"
+    }
+  ],
+  "request_plan": {
+    "count": 4,
+    "mode": "built-in image_gen",
+    "quality": "default",
+    "reference_uploads": false,
+    "automatic_retries": false,
+    "approved": true,
+    "approval": "Owner: Approve four concepts, 2026-11-18",
+    "requests_started": 4,
+    "requests_completed": 4,
+    "requests_failed": 0,
+    "requests_remaining": 0
+  },
+  "model_status": "All four Joining grades approved and installed.",
+  "status": "concepts-awaiting-owner-review",
+  "material_split_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/joining-2026-11-18/material-split/review.json",
+  "g3_g4_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/joining-2026-11-19/g3-g4/review.json",
+  "g3_g4_installation": "docs/asset-workflow/installations/joining-g3-g4-2026-11-19/installed.json"
+}

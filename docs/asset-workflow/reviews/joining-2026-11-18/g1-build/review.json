@@ -1,0 +1,194 @@
+{
+  "date": "2026-11-18",
+  "asset_id": "joining_g1",
+  "status": "reviewed-installed",
+  "installed": true,
+  "scope": "G1 only; G2-G4 remain concepts/contracts, no geometry built.",
+  "concept": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/concepts/joining_g1-v1.png",
+  "concept_approval": "Owner requested G1 build at mockup detail, 18 November 2026.",
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/builds/g1-v7/joining_g1.blend",
+  "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/builds/g1-v7/joining_g1.glb",
+  "renders": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/renders/g1-v7/joining_g1-front.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/renders/g1-v7/joining_g1-reverse.png",
+    "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/renders/g1-v7/joining_g1-mechanism.png",
+    "top": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/renders/g1-v7/joining_g1-top.png"
+  },
+  "preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/runtime-g1-v7/preview-report.json",
+  "tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/runtime-g1-v7/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 317 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/runtime-g1-v7/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 6 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/runtime-g1-v7/legibility_test.log",
+      "passed": true
+    },
+    "ladder_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LADDER_TEST: 13 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/runtime-g1-v7/ladder_test.log",
+      "passed": true
+    }
+  },
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 1576,
+      "medium": 867,
+      "far": 757
+    },
+    "packed_images": 26
+  },
+  "metrics": {
+    "near": {
+      "triangles": 77288,
+      "fitting_triangles": 1168,
+      "surfaces": 23,
+      "groups": {
+        "Static": 59764,
+        "AccumulatorWeight": 2156,
+        "TurningRollers": 3056,
+        "JibArm": 11448,
+        "RiveterRam": 248,
+        "PumpFlywheel": 616
+      },
+      "bounds": {
+        "min": [
+          -4.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          4.0,
+          4.375,
+          3.0
+        ]
+      }
+    },
+    "medium": {
+      "triangles": 31940,
+      "fitting_triangles": 860,
+      "surfaces": 22,
+      "groups": {
+        "Static": 23328,
+        "AccumulatorWeight": 828,
+        "TurningRollers": 1520,
+        "JibArm": 5752,
+        "RiveterRam": 120,
+        "PumpFlywheel": 392
+      },
+      "bounds": {
+        "min": [
+          -4.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          4.0,
+          4.375,
+          3.0
+        ]
+      }
+    },
+    "far": {
+      "triangles": 18756,
+      "fitting_triangles": 440,
+      "surfaces": 22,
+      "groups": {
+        "Static": 13988,
+        "AccumulatorWeight": 300,
+        "TurningRollers": 880,
+        "JibArm": 3284,
+        "RiveterRam": 56,
+        "PumpFlywheel": 248
+      },
+      "bounds": {
+        "min": [
+          -4.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          4.0,
+          4.375,
+          3.0
+        ]
+      }
+    }
+  },
+  "runtime": {
+    "joining_g1": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.962,
+      "frame_p95_ms": 9.052,
+      "hidden_draws": 1010,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1125,
+      "scene_primitives_max": 9159380.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 481391385.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 115,
+      "visible_draws": 1125
+    }
+  },
+  "ladder_scope": {
+    "mode": "prefix",
+    "ladder": "joining",
+    "through": "joining_g1",
+    "included": [
+      "joining_g1"
+    ],
+    "deferred": [
+      "joining_g2",
+      "joining_g3",
+      "joining_g4"
+    ]
+  },
+  "files_sha256": {
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/builds/g1-v7/joining_g1.blend": "c144cba1837fe29ee8a73970b4d50a7c14d8f0029854284cad94da55e25879f9",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/builds/g1-v7/joining_g1.glb": "24da2732c955704b69de6acfe88ccf6a749094f4c8497fe041c5e9cb50873bf6",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/builds/g1-v7/joining_g1_metrics.json": "7c1b53d20ce70088945eab741a8ddf56eaa9e5e2222fea358cd7d67abb573491",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/runtime-g1-v7/preview-report.json": "e96a9926c8ed5876a831091d67ecbfd87df9f2d956886cc9c3468860ee2367d9",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/renders/g1-v7/joining_g1-front.png": "f481db1a9b4615009e2b9a6b9856d1364ddb5eae12e7968eff8bb5dcbd5e8ac5",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/renders/g1-v7/joining_g1-mechanism.png": "56a7dd61795b9882b2b095c30254beb05fe53cc87c9b98d738252e55d3faae5f",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/renders/g1-v7/joining_g1-reverse.png": "2ff15eb582d08b121da57508dc19306b9284e32eb48b99ef2b5bc5b9636ab5b7",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-18/renders/g1-v7/joining_g1-top.png": "787cd94bf0859f40a6bfe6304498692ae072574436bc651d47e5c13175f692c8"
+  },
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/joining-2026-11-18/g1-build/independent-review.md",
+  "motion_scope": "Separate editable articulated assemblies in a stationary working pose. No complete production-cycle animation or animated sweep certification.",
+  "contract_changes": "Exhaust east[3,0]; early mechanical input west[0,2]; bank slots0/2. Inputs west/north, outputs east/south; classes/heights and8x6m footprint retained.",
+  "repairs": [
+    "Opposed dies on a hollow shell, with internal lower dolly.",
+    "Hydraulic supply/return routed separately at different elevations.",
+    "Reachable pendant, connected crane bearing, external roller bearings and grounded pump/guard supports.",
+    "Linked elliptical suspension chain and forged lifting eyes.",
+    "Scoped matte cast/wrought iron for readable broad surfaces; raw black roller bars and tooling retained."
+  ],
+  "installation_receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/joining-g1-2026-11-18/installed.json",
+  "owner_approval": "looks good, install G1 then move onto G2"
+}

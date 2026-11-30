@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-19",
+  "assets": [
+    "joining_g1",
+    "joining_g2"
+  ],
+  "passed": true,
+  "approval": "Owner: cool, approved. Move to G3-4 next, 2026-11-19. Approved G1/G2 v13 material split.",
+  "promotion_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/joining-g1-g2-20261119-103146/promotion.json",
+  "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/joining-g1-g2-20261119-103146/backup",
+  "results": {
+    "import": 0,
+    "schema_test": 0,
+    "catalog_validation_test": 0,
+    "port_heights_test": 0,
+    "generated_modules_test": 0,
+    "asset_contract_test": 0
+  },
+  "accepted_sha256": {
+    "assets/buildings/joining/joining_g1.glb": "149fce9c417d84158d1684c997d06b48d92ff13766d7b4a534f9f956ae35fff9",
+    "art_source/joining/joining_g1_metrics.json": "9ee48c5b98c00d6ee40b0eb5d8dd3bb1fe4cb6a1f981118eb8f26b8bcb62ff1a",
+    "assets/buildings/joining/joining_g2.glb": "37e6259649b918cc8abb776b4d0bce55b0712283ed216af735497abffa3c33f8",
+    "art_source/joining/joining_g2_metrics.json": "7ca6b09df1ae524e3c156e2b9879b4f46cf34c7df055ebf83ded4651e43925c8"
+  },
+  "archived_source_drift": {
+    "joining_g1": [],
+    "joining_g2": []
+  },
+  "known_baseline_failure": "style_tokens_test: burner_g3 is painted as metallurgy",
+  "behavior": "Placeable asset prototypes; processing recipes unconfigured. Posed mechanisms, no full production cycle. Blender sources remain staged.",
+  "acceptances": {
+    "joining_g1": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/joining/joining_g1_acceptance.json",
+    "joining_g2": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/joining/joining_g2_acceptance.json"
+  },
+  "post_install_verification": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-19/installation/post-install-checks.json",
+  "installed_captures": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/joining-2026-11-19/installation/captures"
+}
