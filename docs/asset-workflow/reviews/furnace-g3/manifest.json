@@ -1,0 +1,927 @@
+{
+  "status": "appearance approved; not installed",
+  "asset": {
+    "id": "furnace_g3",
+    "grade": 3,
+    "tech_level": 4,
+    "ventilation_grade": 2,
+    "surface_cap": 60,
+    "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g3/build-v6/furnace_g3/furnace_g3.glb",
+    "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g3/build-v6/furnace_g3/furnace_g3.blend",
+    "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g3/build-v6/furnace_g3/manifest.json"
+  },
+  "build": {
+    "id": "furnace_g3",
+    "grade": 3,
+    "tech_level": 4,
+    "height_max": 8.0,
+    "footprint_m": [
+      12,
+      10
+    ],
+    "metrics": {
+      "near": {
+        "triangles": 75986,
+        "surfaces": 58,
+        "assemblies": {
+          "A_ChargeSkip": {
+            "triangles": 16,
+            "surfaces": 1
+          },
+          "A_Electrode0": {
+            "triangles": 124,
+            "surfaces": 1
+          },
+          "A_Electrode1": {
+            "triangles": 124,
+            "surfaces": 1
+          },
+          "A_Electrode2": {
+            "triangles": 124,
+            "surfaces": 1
+          },
+          "A_ElectrodeArm0": {
+            "triangles": 408,
+            "surfaces": 3
+          },
+          "A_ElectrodeArm1": {
+            "triangles": 408,
+            "surfaces": 3
+          },
+          "A_ElectrodeArm2": {
+            "triangles": 408,
+            "surfaces": 3
+          },
+          "A_FurnaceTilt": {
+            "triangles": 2997,
+            "surfaces": 5
+          },
+          "A_LidLiftSwing": {
+            "triangles": 4366,
+            "surfaces": 4
+          },
+          "B_ChargeSkip": {
+            "triangles": 16,
+            "surfaces": 1
+          },
+          "B_Electrode0": {
+            "triangles": 124,
+            "surfaces": 1
+          },
+          "B_Electrode1": {
+            "triangles": 124,
+            "surfaces": 1
+          },
+          "B_Electrode2": {
+            "triangles": 124,
+            "surfaces": 1
+          },
+          "B_ElectrodeArm0": {
+            "triangles": 408,
+            "surfaces": 3
+          },
+          "B_ElectrodeArm1": {
+            "triangles": 408,
+            "surfaces": 3
+          },
+          "B_ElectrodeArm2": {
+            "triangles": 408,
+            "surfaces": 3
+          },
+          "B_FurnaceTilt": {
+            "triangles": 2997,
+            "surfaces": 5
+          },
+          "B_LidLiftSwing": {
+            "triangles": 4366,
+            "surfaces": 4
+          },
+          "Steel": {
+            "triangles": 58036,
+            "surfaces": 14
+          }
+        }
+      },
+      "medium": {
+        "triangles": 35142,
+        "surfaces": 57,
+        "assemblies": {
+          "A_ChargeSkip": {
+            "triangles": 16,
+            "surfaces": 1
+          },
+          "A_Electrode0": {
+            "triangles": 76,
+            "surfaces": 1
+          },
+          "A_Electrode1": {
+            "triangles": 76,
+            "surfaces": 1
+          },
+          "A_Electrode2": {
+            "triangles": 76,
+            "surfaces": 1
+          },
+          "A_ElectrodeArm0": {
+            "triangles": 216,
+            "surfaces": 3
+          },
+          "A_ElectrodeArm1": {
+            "triangles": 216,
+            "surfaces": 3
+          },
+          "A_ElectrodeArm2": {
+            "triangles": 216,
+            "surfaces": 3
+          },
+          "A_FurnaceTilt": {
+            "triangles": 1497,
+            "surfaces": 5
+          },
+          "A_LidLiftSwing": {
+            "triangles": 2502,
+            "surfaces": 4
+          },
+          "B_ChargeSkip": {
+            "triangles": 16,
+            "surfaces": 1
+          },
+          "B_Electrode0": {
+            "triangles": 76,
+            "surfaces": 1
+          },
+          "B_Electrode1": {
+            "triangles": 76,
+            "surfaces": 1
+          },
+          "B_Electrode2": {
+            "triangles": 76,
+            "surfaces": 1
+          },
+          "B_ElectrodeArm0": {
+            "triangles": 216,
+            "surfaces": 3
+          },
+          "B_ElectrodeArm1": {
+            "triangles": 216,
+            "surfaces": 3
+          },
+          "B_ElectrodeArm2": {
+            "triangles": 216,
+            "surfaces": 3
+          },
+          "B_FurnaceTilt": {
+            "triangles": 1497,
+            "surfaces": 5
+          },
+          "B_LidLiftSwing": {
+            "triangles": 2502,
+            "surfaces": 4
+          },
+          "Steel": {
+            "triangles": 25360,
+            "surfaces": 13
+          }
+        }
+      },
+      "far": {
+        "triangles": 19044,
+        "surfaces": 57,
+        "assemblies": {
+          "A_ChargeSkip": {
+            "triangles": 16,
+            "surfaces": 1
+          },
+          "A_Electrode0": {
+            "triangles": 44,
+            "surfaces": 1
+          },
+          "A_Electrode1": {
+            "triangles": 44,
+            "surfaces": 1
+          },
+          "A_Electrode2": {
+            "triangles": 44,
+            "surfaces": 1
+          },
+          "A_ElectrodeArm0": {
+            "triangles": 120,
+            "surfaces": 3
+          },
+          "A_ElectrodeArm1": {
+            "triangles": 120,
+            "surfaces": 3
+          },
+          "A_ElectrodeArm2": {
+            "triangles": 120,
+            "surfaces": 3
+          },
+          "A_FurnaceTilt": {
+            "triangles": 917,
+            "surfaces": 5
+          },
+          "A_LidLiftSwing": {
+            "triangles": 1384,
+            "surfaces": 4
+          },
+          "B_ChargeSkip": {
+            "triangles": 16,
+            "surfaces": 1
+          },
+          "B_Electrode0": {
+            "triangles": 44,
+            "surfaces": 1
+          },
+          "B_Electrode1": {
+            "triangles": 44,
+            "surfaces": 1
+          },
+          "B_Electrode2": {
+            "triangles": 44,
+            "surfaces": 1
+          },
+          "B_ElectrodeArm0": {
+            "triangles": 120,
+            "surfaces": 3
+          },
+          "B_ElectrodeArm1": {
+            "triangles": 120,
+            "surfaces": 3
+          },
+          "B_ElectrodeArm2": {
+            "triangles": 120,
+            "surfaces": 3
+          },
+          "B_FurnaceTilt": {
+            "triangles": 917,
+            "surfaces": 5
+          },
+          "B_LidLiftSwing": {
+            "triangles": 1384,
+            "surfaces": 4
+          },
+          "Steel": {
+            "triangles": 13426,
+            "surfaces": 13
+          }
+        }
+      }
+    },
+    "markers": {
+      "Port_air": [
+        6,
+        1.05,
+        0
+      ],
+      "Port_charge_in": [
+        -3,
+        0.8,
+        -5
+      ],
+      "Port_carbon_in": [
+        -1,
+        1.2,
+        -5
+      ],
+      "Port_flux_in": [
+        1,
+        0.8,
+        -5
+      ],
+      "Port_exhaust_out": [
+        4,
+        3.2,
+        -5
+      ],
+      "Port_coolant_in": [
+        -2,
+        0.65,
+        5
+      ],
+      "Port_coolant_out": [
+        -3.4,
+        0.65,
+        5
+      ],
+      "Port_slag_out": [
+        -6,
+        1.3,
+        0
+      ],
+      "Port_molten_out": [
+        0,
+        0.8,
+        5
+      ]
+    },
+    "pivots": {
+      "A_FurnaceTilt": [
+        -2.4,
+        1.0270000000000001,
+        0.0
+      ],
+      "A_LidLiftSwing": [
+        -0.18900000000000006,
+        5.152,
+        -1.749
+      ],
+      "A_ElectrodeArm0": [
+        -0.18900000000000006,
+        5.449000000000001,
+        -1.419
+      ],
+      "A_Electrode0": [
+        -2.8289999999999997,
+        5.0662,
+        -0.2508
+      ],
+      "A_ElectrodeArm1": [
+        -0.18900000000000006,
+        5.864800000000002,
+        -1.419
+      ],
+      "A_Electrode1": [
+        -1.971,
+        5.0662,
+        -0.2508
+      ],
+      "A_ElectrodeArm2": [
+        -0.18900000000000006,
+        6.280600000000001,
+        -1.419
+      ],
+      "A_Electrode2": [
+        -2.4,
+        5.0662,
+        0.495
+      ],
+      "A_ChargeSkip": [
+        -4.55,
+        0.8,
+        -3.42
+      ],
+      "B_FurnaceTilt": [
+        2.4,
+        1.0270000000000001,
+        0.0
+      ],
+      "B_LidLiftSwing": [
+        4.611,
+        5.152,
+        -1.749
+      ],
+      "B_ElectrodeArm0": [
+        4.611,
+        5.449000000000001,
+        -1.419
+      ],
+      "B_Electrode0": [
+        1.971,
+        5.0662,
+        -0.2508
+      ],
+      "B_ElectrodeArm1": [
+        4.611,
+        5.864800000000002,
+        -1.419
+      ],
+      "B_Electrode1": [
+        2.8289999999999997,
+        5.0662,
+        -0.2508
+      ],
+      "B_ElectrodeArm2": [
+        4.611,
+        6.280600000000001,
+        -1.419
+      ],
+      "B_Electrode2": [
+        2.4,
+        5.0662,
+        0.495
+      ],
+      "B_ChargeSkip": [
+        0.25,
+        0.8,
+        -3.42
+      ]
+    },
+    "checks": [
+      "A_Exhaust_post support has positive height",
+      "A_Exhaust_post support has positive height",
+      "A_Charge_support support has positive height",
+      "A_Charge_support support has positive height",
+      "A_Deck_leg support has positive height",
+      "A_Deck_leg support has positive height",
+      "A_Deck_leg support has positive height",
+      "A_Deck_leg support has positive height",
+      "B_Exhaust_post support has positive height",
+      "B_Exhaust_post support has positive height",
+      "B_Charge_support support has positive height",
+      "B_Charge_support support has positive height",
+      "B_Deck_leg support has positive height",
+      "B_Deck_leg support has positive height",
+      "B_Deck_leg support has positive height",
+      "B_Deck_leg support has positive height",
+      "Common_exhaust connected manifold mesh near",
+      "Carbon_bin_stand support has positive height",
+      "Carbon_bin_stand support has positive height",
+      "Air_header connected manifold mesh near",
+      "Carbon_header connected manifold mesh near",
+      "Scrap_distribution single manifold lining near",
+      "Flux_input single manifold lining near",
+      "Flux_manifold connected manifold mesh near",
+      "Molten_launder single manifold lining near",
+      "Slag_launder single manifold lining near",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Coolant_supply connected manifold mesh near",
+      "Coolant_return connected manifold mesh near",
+      "Clear gap between vessel water jackets",
+      "961 targeted service/structure triangle pairs near",
+      "A_Exhaust_post support has positive height",
+      "A_Exhaust_post support has positive height",
+      "A_Charge_support support has positive height",
+      "A_Charge_support support has positive height",
+      "A_Deck_leg support has positive height",
+      "A_Deck_leg support has positive height",
+      "A_Deck_leg support has positive height",
+      "A_Deck_leg support has positive height",
+      "B_Exhaust_post support has positive height",
+      "B_Exhaust_post support has positive height",
+      "B_Charge_support support has positive height",
+      "B_Charge_support support has positive height",
+      "B_Deck_leg support has positive height",
+      "B_Deck_leg support has positive height",
+      "B_Deck_leg support has positive height",
+      "B_Deck_leg support has positive height",
+      "Common_exhaust connected manifold mesh medium",
+      "Carbon_bin_stand support has positive height",
+      "Carbon_bin_stand support has positive height",
+      "Air_header connected manifold mesh medium",
+      "Carbon_header connected manifold mesh medium",
+      "Scrap_distribution single manifold lining medium",
+      "Flux_input single manifold lining medium",
+      "Flux_manifold connected manifold mesh medium",
+      "Molten_launder single manifold lining medium",
+      "Slag_launder single manifold lining medium",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Coolant_supply connected manifold mesh medium",
+      "Coolant_return connected manifold mesh medium",
+      "Clear gap between vessel water jackets",
+      "857 targeted service/structure triangle pairs medium",
+      "A_Exhaust_post support has positive height",
+      "A_Exhaust_post support has positive height",
+      "A_Charge_support support has positive height",
+      "A_Charge_support support has positive height",
+      "A_Deck_leg support has positive height",
+      "A_Deck_leg support has positive height",
+      "A_Deck_leg support has positive height",
+      "A_Deck_leg support has positive height",
+      "B_Exhaust_post support has positive height",
+      "B_Exhaust_post support has positive height",
+      "B_Charge_support support has positive height",
+      "B_Charge_support support has positive height",
+      "B_Deck_leg support has positive height",
+      "B_Deck_leg support has positive height",
+      "B_Deck_leg support has positive height",
+      "B_Deck_leg support has positive height",
+      "Common_exhaust connected manifold mesh far",
+      "Carbon_bin_stand support has positive height",
+      "Carbon_bin_stand support has positive height",
+      "Air_header connected manifold mesh far",
+      "Carbon_header connected manifold mesh far",
+      "Scrap_distribution single manifold lining far",
+      "Flux_input single manifold lining far",
+      "Flux_manifold connected manifold mesh far",
+      "Molten_launder single manifold lining far",
+      "Slag_launder single manifold lining far",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Launder_stand support has positive height",
+      "Coolant_supply connected manifold mesh far",
+      "Coolant_return connected manifold mesh far",
+      "Clear gap between vessel water jackets",
+      "857 targeted service/structure triangle pairs far"
+    ],
+    "surface_guards": {
+      "near": {
+        "vessel_shell_diameter_m": 3.036,
+        "vessel_centres_m": [
+          -2.4,
+          2.4
+        ],
+        "full_size_access_width_m": 1.15,
+        "new_geometry": true,
+        "targeted_triangle_pairs": 961
+      },
+      "medium": {
+        "vessel_shell_diameter_m": 3.036,
+        "vessel_centres_m": [
+          -2.4,
+          2.4
+        ],
+        "full_size_access_width_m": 1.15,
+        "new_geometry": true,
+        "targeted_triangle_pairs": 857
+      },
+      "far": {
+        "vessel_shell_diameter_m": 3.036,
+        "vessel_centres_m": [
+          -2.4,
+          2.4
+        ],
+        "full_size_access_width_m": 1.15,
+        "new_geometry": true,
+        "targeted_triangle_pairs": 857
+      }
+    },
+    "blender_version": "5.2.0 LTS",
+    "sources": {
+      "tools/blender/furnace_service_geometry.py": "7c9ad04676cd6dcff1bde359edbf376f3a5e3d1b43de0a55facdf5e0c0729a01",
+      "tools/blender/furnace_twin_export.py": "0a659151fd201dac011b4848f67019abc9e965937a9589d29828121f464665ff",
+      "tools/blender/furnace_arc_g2.py": "954af76abd61eadb1f98c98c13b4015235b308874ff903e0551a7ccda97f1abc",
+      "tools/blender/furnace_finishes.py": "e320d531b29aad5b638d0fb4a97d7af82e8ef738cbaafaef05299566da1fd877",
+      "tools/blender/curved_shapes.py": "48f64f84b77b3e1d92ea447043dd3a9143583ec6f06cac07c3db0ff3bf8d72a8",
+      "tools/blender/ventilation_builder.py": "c8baf38df89e40776153906bcbaab8ba924e70c6dd980d2876ca53667c725bd8",
+      "tools/blender/chamber_gasholder_finishes.py": "5d5a7ce368831364edf4cac074869b9017228d51762a7bf8eb3c288e53d96eed",
+      "tools/blender/tokens.py": "bec826b983b85f85232b94f4c0eb866df8be9adad97cd6dc37713afa190ba670",
+      "docs/asset-workflow/reviews/furnace-g3/CONTRACT.json": "b35e278b47cbd8dd53678f03eaf08fb0582dd67b9fecbf2cdbcdab215db98390",
+      "docs/asset-workflow/reviews/furnace-finishes/source-brief-g2.json": "8da09d2d90f6ad2a5f587d8d1abe1cc1e0d91348abea553f7539177c23f924cd",
+      "tools/blender/furnace_twin_g3.py": "dd234fda6d800d2d9d3298469aabaa07b1b070f051ae633042b6315c1f389e86",
+      "tools/blender/blast_furnace_builder.py": "2fc045c9dee5396febabfd057ae0690323b452738bdaf3558f3dee0884d17dec",
+      "tools/blender/steel_builder.py": "b6987f44d6a4eaa5dc182c209f29f517c82e4f790eaaecb3bfda27d6a8c38907",
+      "tools/blender/ventilation_ladder_builder.py": "df35df98c47f828d3695eee4ae8a6a630d6dc773794d039375c98d095dacb1b2",
+      "tools/blender/candidate_kit.py": "613316da7267225f523ce6c4a0faab9361fcf021b823235eddc12a48d20d52eb",
+      "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+      "data/catalog/style_tokens.json": "20476a45826c5c83ad9e15cb0c5e4a47976eb98c49380e67ac8bed115f3de89d",
+      "docs/asset-workflow/reviews/furnace-g3/BRIEF.md": "e9b5d360bd91ffe51c590e9acf1b595a3300b35aa2fc3b306ce34f4add73677f"
+    },
+    "kit_sha256": "8e9b570492ebde6a8a40113b1098793e9ca176292fb98d294671ea92a4d24d41",
+    "artifacts": {
+      ".blend": "0b6455675901769765aa5dc4086e770ba7ff75c25cc0a9c5cc02ce17ced201f6",
+      ".glb": "af5ec8334ae747291080992a289da643664d98bb168f03b01c2538168d20b7e7"
+    },
+    "textures": {
+      "CleanEnamel_color.png": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc",
+      "CleanEnamel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "CleanEnamel_roughness.png": "c594bb329e6e17b7953f49de52b6be12a21c0f568e4f25a81bf39dfc4351ba28",
+      "CoatedCabinet_color.png": "bc9c8fc2a512caf569e34fc4d1f84589aa8ccf37fe7b894e82dea775fe9d6efe",
+      "CoatedCabinet_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "CoatedCabinet_roughness.png": "ebc4966d4c5177bb57501d24b1d5b5bd8dfe4a3b8418bef559d65ccf4b1f97fe",
+      "DarkAlloy_color.png": "3ddf5e4feeedd5222f4708ca9867781b091df875c1980446e6cc2fb66742453d",
+      "DarkAlloy_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+      "DarkAlloy_roughness.png": "f156ba78fa5ac510829f834f980068f1d4c49127963e517a7d72421505580b47",
+      "FineConcrete_color.png": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+      "FineConcrete_normal.png": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+      "FineConcrete_roughness.png": "5b73d72d64696f633030c0adc9fd632f4c41f32da107707b684a2fd0244415a2",
+      "ForgedIron_color.png": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425",
+      "ForgedIron_normal.png": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844",
+      "ForgedIron_roughness.png": "4d8fb7d0cb92dd9cd72e023fa2038edd57da8316fdae8e1c82acd71908cedeb3",
+      "InsulationLagging_color.png": "fc8b11697acddab4d5756b5ac3e973fe64b1212040dc2bd9a8e1eeea842bb81b",
+      "InsulationLagging_normal.png": "76ae35984218162bc5bd8f0bdb229867e1b67a734535bb3eeb7623adb54757c4",
+      "InsulationLagging_roughness.png": "a2131745d0d26b2438ab0cd42d7f22be258352ee2e182ae73ecb002f0d0f083c",
+      "PolishedMetal_color.png": "baf1006288712b1093901f1c6b35786fda604997a01325d95d80989d1658fd44",
+      "PolishedMetal_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+      "PolishedMetal_roughness.png": "c62861c10b946867bdae71088ec518aacc59b3c022617b358863b0fc53d2475b",
+      "process_chamber_industrial_Pilot_Chamber_Refractory_color.png": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a",
+      "process_chamber_industrial_Pilot_Chamber_Refractory_normal.png": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f",
+      "process_chamber_industrial_Pilot_Chamber_Refractory_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d",
+      "SatinSteel_color.png": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84",
+      "SatinSteel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "SatinSteel_roughness.png": "d00842cbfeab8769461d4525b3ca50b6b4b68bc66d16f926e012d1acd16d2a8d",
+      "SheetGrey_color.png": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb",
+      "SheetGrey_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "SheetGrey_roughness.png": "0245229b96b7426fce645538da2521c74fe9b1a2d0386b76ff0b0d61338d2fcb"
+    }
+  },
+  "runtime": {
+    "checks": 701,
+    "costs": {
+      "furnace_g1/far": {
+        "surfaces": 6,
+        "triangles": 3686
+      },
+      "furnace_g1/medium": {
+        "surfaces": 7,
+        "triangles": 7328
+      },
+      "furnace_g1/near": {
+        "surfaces": 7,
+        "triangles": 14884
+      },
+      "furnace_g3/far": {
+        "surfaces": 57,
+        "triangles": 19044
+      },
+      "furnace_g3/medium": {
+        "surfaces": 57,
+        "triangles": 35142
+      },
+      "furnace_g3/near": {
+        "surfaces": 58,
+        "triangles": 75986
+      }
+    },
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    }
+  },
+  "junction_mesh_checks": {
+    "A_Cooling_ring": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "A_Cooling_ring.001": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "B_Cooling_ring": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "B_Cooling_ring.001": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Common_exhaust": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Air_header": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Carbon_header": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Scrap_distribution": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Flux_input": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Flux_manifold": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Molten_launder": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Slag_launder": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Coolant_supply": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Coolant_return": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    }
+  },
+  "style_token_tests": 7,
+  "glb_bytes": 13794372,
+  "embedded_textures": [
+    {
+      "name": "DarkAlloy_normal",
+      "bytes": 36890,
+      "sha256": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9"
+    },
+    {
+      "name": "DarkAlloy_color",
+      "bytes": 10211,
+      "sha256": "3ddf5e4feeedd5222f4708ca9867781b091df875c1980446e6cc2fb66742453d"
+    },
+    {
+      "name": "DarkAlloy_roughness",
+      "bytes": 18241,
+      "sha256": "0dae564cedca7e93cd3d904f38776c29eb604688cb540e8a06bb80771ae1554e"
+    },
+    {
+      "name": "CleanEnamel_normal",
+      "bytes": 406683,
+      "sha256": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b"
+    },
+    {
+      "name": "CleanEnamel_color",
+      "bytes": 125704,
+      "sha256": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc"
+    },
+    {
+      "name": "CleanEnamel_roughness",
+      "bytes": 240377,
+      "sha256": "dec43461336491e4c832d95521fe58cdb4809ba576df798027bdb0d0f05a637c"
+    },
+    {
+      "name": "SatinSteel_normal",
+      "bytes": 406683,
+      "sha256": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b"
+    },
+    {
+      "name": "SatinSteel_color",
+      "bytes": 205311,
+      "sha256": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84"
+    },
+    {
+      "name": "SatinSteel_roughness",
+      "bytes": 240485,
+      "sha256": "75ec1b4fb65aa89c2e97210572d2a7563f7ff8e80235d4f0b697407c45d78294"
+    },
+    {
+      "name": "SheetGrey_normal",
+      "bytes": 406683,
+      "sha256": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b"
+    },
+    {
+      "name": "SheetGrey_color",
+      "bytes": 181266,
+      "sha256": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb"
+    },
+    {
+      "name": "SheetGrey_roughness",
+      "bytes": 268428,
+      "sha256": "d02ca58137736e2220aaf8e9a2890797180759c6dfd840f8ecf91fb1a6201b64"
+    },
+    {
+      "name": "process_chamber_industrial_Pilot_Chamber_Refractory_normal",
+      "bytes": 496868,
+      "sha256": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f"
+    },
+    {
+      "name": "process_chamber_industrial_Pilot_Chamber_Refractory_color",
+      "bytes": 1104718,
+      "sha256": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a"
+    },
+    {
+      "name": "process_chamber_industrial_Pilot_Chamber_Refractory_roughness",
+      "bytes": 67902,
+      "sha256": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d"
+    },
+    {
+      "name": "FineConcrete_normal",
+      "bytes": 338591,
+      "sha256": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556"
+    },
+    {
+      "name": "FineConcrete_color",
+      "bytes": 270830,
+      "sha256": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e"
+    },
+    {
+      "name": "FineConcrete_roughness",
+      "bytes": 198484,
+      "sha256": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00"
+    },
+    {
+      "name": "PolishedMetal_normal",
+      "bytes": 36890,
+      "sha256": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9"
+    },
+    {
+      "name": "PolishedMetal_color",
+      "bytes": 10494,
+      "sha256": "baf1006288712b1093901f1c6b35786fda604997a01325d95d80989d1658fd44"
+    },
+    {
+      "name": "PolishedMetal_roughness",
+      "bytes": 12658,
+      "sha256": "8c7d987bdf568efd15aed760104b560540841ba069fc2396da85b341a4ff500e"
+    },
+    {
+      "name": "ForgedIron_normal",
+      "bytes": 353563,
+      "sha256": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844"
+    },
+    {
+      "name": "ForgedIron_color",
+      "bytes": 214121,
+      "sha256": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425"
+    },
+    {
+      "name": "ForgedIron_roughness",
+      "bytes": 209680,
+      "sha256": "34178e6d538b50e3504a1656a3a3223f87c36877cf4c9ddba0e04415739a70f3"
+    },
+    {
+      "name": "CoatedCabinet_normal",
+      "bytes": 406683,
+      "sha256": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b"
+    },
+    {
+      "name": "CoatedCabinet_color",
+      "bytes": 124680,
+      "sha256": "bc9c8fc2a512caf569e34fc4d1f84589aa8ccf37fe7b894e82dea775fe9d6efe"
+    },
+    {
+      "name": "CoatedCabinet_roughness",
+      "bytes": 240204,
+      "sha256": "5b733897ee9fcd473fb907e02f64e95a2e873c80caf63865ed0103b014db9037"
+    },
+    {
+      "name": "InsulationLagging_normal",
+      "bytes": 313977,
+      "sha256": "76ae35984218162bc5bd8f0bdb229867e1b67a734535bb3eeb7623adb54757c4"
+    },
+    {
+      "name": "InsulationLagging_color",
+      "bytes": 135864,
+      "sha256": "fc8b11697acddab4d5756b5ac3e973fe64b1212040dc2bd9a8e1eeea842bb81b"
+    },
+    {
+      "name": "InsulationLagging_roughness",
+      "bytes": 161468,
+      "sha256": "51e151b9551e5a7f1b3527fa7e0415681fa481c5c85ac49e60b310d233dfab72"
+    }
+  ],
+  "sources": {
+    "tools/blender/furnace_service_geometry.py": "7c9ad04676cd6dcff1bde359edbf376f3a5e3d1b43de0a55facdf5e0c0729a01",
+    "tools/blender/furnace_service_review.py": "fecfbeb4a94e729c54d789a0d221814f95c4c1de79fce4fc2adafa793a038932",
+    "tools/blender/furnace_twin_g3.py": "dd234fda6d800d2d9d3298469aabaa07b1b070f051ae633042b6315c1f389e86",
+    "tools/blender/furnace_twin_export.py": "0a659151fd201dac011b4848f67019abc9e965937a9589d29828121f464665ff",
+    "tools/package_furnace_twin_review.py": "70d9a9b20784ae54f007e333f67a57f3f9adb1fc59dca075e0c2fe2e6a1945f4",
+    "tests/furnace_finishes_review.gd": "2b6db8e23b3ec4efa98b8461d23987dcc6c17f991db0f981c19343d8b76c807f",
+    "scripts/steel_factory.gd": "eda05d2ebdcb8a221ef6d4d4de9ebf8983e6d786b64c29cfc2c50ae8031d6d68",
+    "scripts/building_finish.gd": "8d6bcc25df4d683012624a58a59947cfab36149b9d96b6573e549e8e9c0d14df",
+    "scripts/lighting_controller.gd": "d7e15e72ff9893cd83b9a0bd377aca33bd53d02791ccce01a7672fc1128119eb",
+    "docs/asset-workflow/reviews/furnace-g3/CONTRACT.json": "b35e278b47cbd8dd53678f03eaf08fb0582dd67b9fecbf2cdbcdab215db98390",
+    "docs/asset-workflow/reviews/furnace-g3/BRIEF.md": "e9b5d360bd91ffe51c590e9acf1b595a3300b35aa2fc3b306ce34f4add73677f"
+  },
+  "captures": {
+    "godot-v6/furnace_g3-near.png": "1fd7cac68e62dad2ee54836282d56f022db5c29a9f8ee8458f60b451b34ae030",
+    "godot-v6/furnace_g3-reverse.png": "1dd88047a612ee18f632f913ce5ddf1a37381996506ad6b8f0d22cd787cf897c",
+    "godot-v6/furnace_g3-top.png": "526847906c04d2eb7f500b1712783fd5641abf49684c004ed5af02ce66c4ee5f",
+    "godot-v6/furnace_g3-medium.png": "ed382bc81bafb814305bdc599ae9bade6c843cfeb198bf116e5f080e4bf849fc",
+    "godot-v6/furnace_g3-far.png": "eb86d789aeb7d2463e4b2ba3e95f8c406a2aaa77345b69320f26fd5a8b85af68",
+    "godot-v6/furnace_g3-connected.png": "66445ba55d82deec1efa4500e04827367293e7f5ec12034d6157cf8a7a70319c",
+    "godot-v6/furnace-ladder.png": "bd893fa8d4549cc37065a95cc06dff84bde575d1f3578cb3de816b52f8ffee70",
+    "blender-v6/furnace_g3-sw.png": "e89e6e8635e968942d7244235dda08207e01fcbc4861f5f14a5a787060bd39c4",
+    "blender-v6/furnace_g3-ne.png": "bb458fbf4ef0660bb77298c12de247a9b34e6bf22fc3e4f94c5eea4dee301545",
+    "blender-v6/furnace_g3-top.png": "011beb0657eb83a49782380dafc7040af0b8b1fccf13da4a835f4c423d08ff59",
+    "junctions-v6/front-junctions.png": "5b8bdf96e506edc087f39fd59a82a533a41e7fdfa43c1d96a19fec031f34c073",
+    "junctions-v6/channels-top.png": "24eee2934e978a4100180253cb4e53b723c9c77d35dbe4a851bc643a63554cba",
+    "junctions-v6/channels-underside.png": "e54773372b3c144cdded1aca7508e998a48f201d0a01375cbd9863e88a2bf29b",
+    "junctions-v6/exhaust-junctions.png": "2ef466fc8acfb2702ef1841b00e27fd155c0d3cb0fec1ac2813c6fc8acfd2690"
+  },
+  "reviewer": "Primary author; no independent review",
+  "usage": {
+    "child_agents": [],
+    "image_api_calls": 0,
+    "tokens": null,
+    "reason": "Exact per-asset agent tokens unavailable",
+    "saved_revisions": 6,
+    "repairs": [
+      "Evaluated source transforms before vessel placement, including medium/far LODs",
+      "Separated electrical phases and routed around masts",
+      "Moved flux lift out of charging skip and narrowed shared transformer bay",
+      "Clear air piping past cabinet faces and service foundations",
+      "Welded continuous molten, slag, scrap and flux channel floors and rims",
+      "Unioned exhaust/flux/air/carbon/coolant branch meshes; cut continuous bores in large ducts",
+      "Separated coolant supply/return and injection feeds; seated port reducers",
+      "Lowered welded coolant rings and moved front panel hoses away from tapping spouts",
+      "Retained full-size access and added stair posts"
+    ]
+  },
+  "approval": {
+    "status": "appearance approved; not installed",
+    "date": "2026-10-14",
+    "owner_statement": "cool. approved in that case. Lets look back at G2 then",
+    "revision": "build-v6",
+    "artifacts": {
+      "blend": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g3/build-v6/furnace_g3/furnace_g3.blend",
+        "sha256": "0b6455675901769765aa5dc4086e770ba7ff75c25cc0a9c5cc02ce17ced201f6"
+      },
+      "glb": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g3/build-v6/furnace_g3/furnace_g3.glb",
+        "sha256": "af5ec8334ae747291080992a289da643664d98bb168f03b01c2538168d20b7e7"
+      }
+    }
+  }
+}

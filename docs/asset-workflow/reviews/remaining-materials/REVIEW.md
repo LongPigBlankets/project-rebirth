@@ -1,3 +1,5 @@
+> Historical audit: superseded by the 13 October [module coverage audit](http://127.0.0.1:8734/module-coverage/), which includes installed updates and recovered pilot source.
+
 # Remaining module materials — refreshed 27 September 2026
 
 G4 coolant bank v8 has owner appearance approval at the exact hash in [its approval receipt](../coolant-tanks/approval.json). This audit changes no asset materials and promotes nothing.

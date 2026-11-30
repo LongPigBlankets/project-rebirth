@@ -1,0 +1,183 @@
+{
+  "status": "awaiting owner visual review",
+  "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/flat-conveyors/build-v5",
+  "manifest_sha256": "b01961a899b4cd8b29f39b31ba07bc44b1036e325afd3cf0a04e54084847b8a8",
+  "sources": {
+    "tools/blender/flat_conveyor_builder.py": "a55950b3999a633b81710656f1a0bf965365fba3eb94b0cf8b705994f0f6a59d",
+    "scripts/conveyors/flat_conveyor_visual.gd": "1cf2c0c023109da45e8e1cf1b6196bdd0cb55c33a5001e4f0f61c073a5ab5264",
+    "shaders/flat_conveyor_belt.gdshader": "f4565f53ea1c0264f5d3d048a51eb4d3aef48c43f3fc29837f7d6711f0638650",
+    "data/catalog/flat_conveyor_visuals.json": "1ff2d1dca9fe7782df64f839021bd68631cde29400ed79d2ebc754bafb466537",
+    "tests/conveyors/flat_conveyor_geometry.py": "da5b94990f17272dc1b6df1e0a34af178b75f301b1ed73fef45e0dd99a919ae6",
+    "tests/conveyors/flat_conveyor_review.gd": "80f3d3043d665755fb648faff35c3fa47e74bf7459572f612ebbb136a23fca95",
+    "tools/package_flat_conveyor_review.py": "7c7148fcb34950a623f8ebfb15c1e7cdefc6181350137c2718ec54597403f715",
+    "docs/asset-workflow/reviews/flat-conveyors/BRIEF.md": "84fa508af4aaa77aa0bf77ff069b7b5871475fcb7bab8d51ccc4a6142810c8b9"
+  },
+  "runtime": {
+    "checks": 866,
+    "costs": {
+      "flat_conveyor_g1_double/far": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 1524
+      },
+      "flat_conveyor_g1_double/medium": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 1876
+      },
+      "flat_conveyor_g1_double/near": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 2104
+      },
+      "flat_conveyor_g1_single/far": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 1260
+      },
+      "flat_conveyor_g1_single/medium": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 1548
+      },
+      "flat_conveyor_g1_single/near": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 1664
+      },
+      "flat_conveyor_g2_double/far": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 1584
+      },
+      "flat_conveyor_g2_double/medium": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 2104
+      },
+      "flat_conveyor_g2_double/near": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 2596
+      },
+      "flat_conveyor_g2_single/far": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 1320
+      },
+      "flat_conveyor_g2_single/medium": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 1776
+      },
+      "flat_conveyor_g2_single/near": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 2156
+      },
+      "flat_conveyor_g3_double/far": {
+        "scene_draw_calls": 16,
+        "surfaces": 7,
+        "triangles": 2068
+      },
+      "flat_conveyor_g3_double/medium": {
+        "scene_draw_calls": 16,
+        "surfaces": 7,
+        "triangles": 2588
+      },
+      "flat_conveyor_g3_double/near": {
+        "scene_draw_calls": 16,
+        "surfaces": 7,
+        "triangles": 4472
+      },
+      "flat_conveyor_g3_single/far": {
+        "scene_draw_calls": 16,
+        "surfaces": 7,
+        "triangles": 1804
+      },
+      "flat_conveyor_g3_single/medium": {
+        "scene_draw_calls": 16,
+        "surfaces": 7,
+        "triangles": 2260
+      },
+      "flat_conveyor_g3_single/near": {
+        "scene_draw_calls": 16,
+        "surfaces": 7,
+        "triangles": 4032
+      },
+      "flat_conveyor_g4_double/far": {
+        "scene_draw_calls": 18,
+        "surfaces": 8,
+        "triangles": 2028
+      },
+      "flat_conveyor_g4_double/medium": {
+        "scene_draw_calls": 18,
+        "surfaces": 8,
+        "triangles": 2596
+      },
+      "flat_conveyor_g4_double/near": {
+        "scene_draw_calls": 18,
+        "surfaces": 8,
+        "triangles": 4396
+      },
+      "flat_conveyor_g4_single/far": {
+        "scene_draw_calls": 18,
+        "surfaces": 8,
+        "triangles": 1764
+      },
+      "flat_conveyor_g4_single/medium": {
+        "scene_draw_calls": 18,
+        "surfaces": 8,
+        "triangles": 2268
+      },
+      "flat_conveyor_g4_single/near": {
+        "scene_draw_calls": 18,
+        "surfaces": 8,
+        "triangles": 3956
+      }
+    },
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    }
+  },
+  "geometry": {
+    "checks": 3663,
+    "failures": [],
+    "scope": "Belt surface versus editable mesh surfaces, except intentional return-idler contact. No deformation/real cargo physics."
+  },
+  "artifacts": {
+    "flat_conveyor_g2_double.blend": "e5e73f2d39be880a89962f091f2261953cb50a29f0fe4bf81b23c20a39ce39da",
+    "flat_conveyor_g1_single.glb": "d3e4722f722e41b3f9de3210a77792b565dc50d28c42d4442bf126bd2eff6d14",
+    "flat_conveyor_g2_double.glb": "736d6bb37d2946aca29a66d2bb3f3ca1c3b7307c266257331c103ef15d91d789",
+    "flat_conveyor_g3_double.blend": "47091c3c84c79c5c112a5dd831b99304be482375c98c8737c48b22fcfd189d0b",
+    "flat_conveyor_g4_double.blend": "4dbd65bec3f4fe5be649712f4a781cd8ac51be64426ae92710d662ee0b91d798",
+    "flat_conveyor_g4_single.glb": "91bb9578573c8a48b66e92044b2d202bb5e30187bbf9c7c07d14a9019cb7d135",
+    "flat_conveyor_g3_single.glb": "e3d61a2a0e1da7749f65238e210607aa5aeea1be403139017c5b4eb9b1a2dfff",
+    "flat_conveyor_g1_single.blend": "ab7ffd67f386de7608dc9e1fe9350cd65bef9dd62a898827e4b53521765d99df",
+    "belt-motion.mp4": "4dcc41e5aa5cea544f98beef0c103d91b02fec9b7554717a8a7d903849c4092e",
+    "flat_conveyor_g4_single.blend": "954c40730f46780a97b1d7c50e3d2d1b8dadb3d3f4c56030193edfda8e4ea0b6",
+    "flat_conveyor_g3_single.blend": "8bf86496671b090f6562ce04bf999f9f4589bcfb3129f7646344d47981c1dcf3",
+    "flat_conveyor_g2_single.blend": "507954f016e9bddbbbe5b5385e96d3f3e2e587470c6391bfa79c492777dd6ad5",
+    "flat_conveyor_g3_double.glb": "b78f3975ba895097c0c7e6030bab52c83ad41ca5fa3e94cce1f1f4617f18d238",
+    "flat_conveyor_g4_double.glb": "1fbd1da181ed0a0a2938d976ee451e4dab0489c48bd548cf8d11f7188c28ac79",
+    "flat_conveyor_g1_double.blend": "724862247d9d11dea0b8dc54479ec6afc96a602c137b2bdc1a58faf111d61bf0",
+    "flat_conveyor_g2_single.glb": "370fbbc9609fd0e072aa4844019ad99a7ec3e474498c2225cc954d31afe901e2",
+    "flat_conveyor_g1_double.glb": "4f087ea5339bb9a024135d1b417ca4ffd6479a7b85706029cdd57582ff1233dc"
+  },
+  "usage": {
+    "builder": "primary assistant",
+    "child_agents": [],
+    "image_api_calls": 0,
+    "tokens": null
+  },
+  "scope": "Eight straight visual assets, belt animation and size gates; not installed gameplay transport."
+}

@@ -1,0 +1,1934 @@
+{
+  "date": "2026-11-07",
+  "authorization": "User: yep approved, now build and iterated through the remaining ones please. Non agricultural, non military modules i mean",
+  "scope": "Entries without matching source or with recovered builders from the 2026-11-03 audit, refreshed with exact-basename .blend search across both project roots. Civic nonmilitary buildings retained. Boiler G2 separately approved for installation.",
+  "concept_gate": "Requested waiver of per-asset concept approval; no paid image generation authorized for this batch.",
+  "search_roots": [
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth",
+    "/Users/crisu/Project Rebirth"
+  ],
+  "records": [
+    {
+      "id": "additive_works_g1",
+      "name": "Additive Works G1 \u00b7 Press and sinter",
+      "industry": "manufacturing",
+      "family": "additive_works",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "33f711a4ba0d65a92b4de861ddd90581036afb40df05131c300d012e6bfe8b3d",
+      "open_questions": [
+        "Is metal powder one good, or graded the way the catalogue's feedstock gate implies (G1 coarse milled, G2 and up spherical gas-atomised)? The brief assumes one good, new:metal_powder, and lets the recipe carry the grade.",
+        "Unfused and spilled powder is real loss in this ladder. Should it leave as a recovered good on a second port, or stay a yield number? This rung assumes a yield number and shows no waste port.",
+        "Press-and-sinter is the honest bottom of an additive ladder but it is not printing. If the owner wants the ladder to read as printing from the first rung, swap G1 to lost-wax pattern printing and the hero becomes an investment-shell autoclave instead of a sintering furnace.",
+        "The review asked for either a 3.2 m muffle on a straight line or a 5.6 m muffle on a folded one. Neither fits on its own - a straight line still needs 11.6 m - so this brief does both: the muffle comes down to 3.2 m plus a 1.2 m cooling section, and the press and the sizing press fold north and south of it. The hero is smaller than it was; if the owner would rather keep a long muffle as the ladder's first silhouette, the module needs a 5x3 footprint and the whole ladder moves with it."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/additive_works_g1-packet.json"
+    },
+    {
+      "id": "additive_works_g2",
+      "name": "Additive Works G2 \u00b7 Wire-arc deposition",
+      "industry": "manufacturing",
+      "family": "additive_works",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "2e9bb1d001d09e65844a1be4da50b42de933132de1fab8afda1e11f13518a084",
+      "open_questions": [
+        "Two goods this batch does not have are now carried on the additive gas in-area and have to be added to the catalogue and given a Separator recipe: new:argon, the shielding and inert gas of G2, G3 and G4, and new:helium, the charge-stabilising and cooling bleed at G4. Air Gas was carried before and was simply wrong - air into an arc or a powder bed is a defect at best and a fire at worst.",
+        "The three folding screen walls round the turning bed are open-topped and on castors, and at least one stands folded back in the idle state so the bay reads as movable rather than built. Confirm that an open-topped screen bay is not a shed under the no-roofs rule.",
+        "A wire-arc blank always needs machining afterwards. Should the output be a finished good, or a new:near_net_blank that only a Machine Tool can turn into parts? The second is more honest and gives the Machine Tool ladder work."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/additive_works_g2-packet.json"
+    },
+    {
+      "id": "additive_works_g3",
+      "name": "Additive Works G3 \u00b7 Laser powder-bed fusion",
+      "industry": "manufacturing",
+      "family": "additive_works",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "7755c78151de396c1184cefecfec298090b79cc4145995e402e257645e6879c1",
+      "open_questions": [
+        "The closed argon loop loses a little gas at every purge. Should argon be a continuous draw (a gas port always working) or a per-build batch? The brief draws continuously so the pipe and the receiver are always doing something.",
+        "Powder recovery here is internal, so nothing leaves as waste. If the owner wants unfused loss visible on the map, the ladder needs a small bulk waste port at G3 and G4 and the drop-in contract changes for those two rungs only."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/additive_works_g3-packet.json"
+    },
+    {
+      "id": "additive_works_g4",
+      "name": "Additive Works G4 \u00b7 Electron beam and powder recovery",
+      "industry": "manufacturing",
+      "family": "additive_works",
+      "grade": 4,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "39228a576c14d874a132925108fb6d5b239ea677e6880b130df9145fc9d7979d",
+      "open_questions": [
+        "Electron beam wants vacuum, not inert gas, yet the ladder's in-area offers gas stubs. The brief uses two of them honestly, for chamber back-fill and the helium cooling bleed, which is what a real machine does; if the owner would rather the top rung showed a vacuum line to a Vacuum Pump module, that is a different class and a contract change for G4 alone.",
+        "Powder recovery is drawn as a closed loop, so G4 consumes noticeably less powder per part than G3. If that reads as too strong a jump, the recovery rate is the number to tune, not the geometry.",
+        "The handling arm is the first industrial robot in this group. Should the module require Industrial Robots as a construction input, or is the arm cosmetic at G4?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/additive_works_g4-packet.json"
+    },
+    {
+      "id": "bridge",
+      "name": "Wooden bridge",
+      "industry": null,
+      "family": "bridge",
+      "grade": null,
+      "brief": null,
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "needs-brief",
+      "exact_blend_matches": [],
+      "kind": "legacy-building"
+    },
+    {
+      "id": "cleanroom_g1",
+      "name": "Cleanroom G1 \u00b7 Filtered room",
+      "industry": "manufacturing",
+      "family": "cleanroom",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "d477a4d1ce4a09f5d2f1db3c64f87d1f0ca78abfb90bb89291ffaafa3d83e730",
+      "open_questions": [
+        "The seven attachments - Sterile ward and Fermenter at G1, Biologics suite, Contact printing and Projection at G2, DUV at G3, EUV at G4 - are deliberately not briefed here. They are the next batch, and each one needs its own brief as kind attachment, 3.0 m at the bay opening and free to be wider behind it, sharing this chassis's eaves height and wall material, with the outside fitting that makes it recognisable.",
+        "The design document says the Cleanroom 'consumes Particulate Filter at grade'. The brief reads that as the Particulate Filter module's product arriving as filter_media on parts_in, because the alternative - a gas-class inlet at 0.45 m to match a Particulate Filter's own ports - would break the air pairing with Ventilation at 1.05 m. Confirm the reading.",
+        "The air port sits on the east edge and stays there. The old worry - that air and product on the same side would fight for tiles - does not arise, because air is not an adjacency class and the duct run is drawn to the port from wherever the Ventilation module stands. Nothing about this needs an owner ruling; it is recorded here only so the next writer does not move the port for a reason that no longer exists."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/cleanroom_g1-packet.json"
+    },
+    {
+      "id": "cleanroom_g2",
+      "name": "Cleanroom G2 \u00b7 HEPA and positive pressure",
+      "industry": "manufacturing",
+      "family": "cleanroom",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "0601c1da5083ce5a09adb2213a67117c9cd76a538d97bd6caef88102b2d4cfe1",
+      "open_questions": [
+        "Contact printing and Projection both become legal at this grade and both make Chips, one grade apart. Should they be two attachments as the design document lists them, or one lithography attachment with its own G1-G2 rungs? Two bays of nearly the same box is a lot of geometry for one recipe step.",
+        "The south glazing band is the only way a player sees anything happening inside a cleanroom. It is not how the cleanest rooms are built. Keep it for readability, or go blind and rely on the plant and the stack lights?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/cleanroom_g2-packet.json"
+    },
+    {
+      "id": "cleanroom_g3",
+      "name": "Cleanroom G3 \u00b7 ULPA, airlocks and gowning",
+      "industry": "manufacturing",
+      "family": "cleanroom",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "4ebf286ba5925af7424d67a846ddd56de575d3673dca9e3e8fd9fb672c4793e2",
+      "open_questions": [
+        "Forty-eight fan-filter units is a lot of near-identical geometry. Can the deck be one instanced grid piece with a handful of variants, with the four skylight runs as the variant that breaks the repeat, or does the build flow need the whole field modelled? This decides whether the chassis fits the triangle budget for a 6x6.",
+        "The DUV attachment is the reason this grade exists, and it is not briefed here. It belongs in the next batch with the other six, and it needs a laser-gas cabinet and a larger extract riser outside the bay so a player can tell it from the Projection bay below it."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/cleanroom_g3-packet.json"
+    },
+    {
+      "id": "cleanroom_g4",
+      "name": "Cleanroom G4 \u00b7 ISO class 1 and vibration isolation",
+      "industry": "manufacturing",
+      "family": "cleanroom",
+      "grade": 4,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "6bb599020157d17ae8abd971bba8f2b5bea2ef5b2a45a7e92e26aa8326f79779",
+      "open_questions": [
+        "All seven attachments - Sterile ward, Fermenter, Biologics suite, Contact printing, Projection, DUV and EUV - are the next batch and none is briefed here. Each needs its own brief as kind attachment, 3.0 m at the bay opening and free to be wider behind it, flat-topped, in the chassis panel skin and at the chassis eaves, and each must be recognisable from outside by one fitting: a stainless vessel head and clean-in-place skid for the Fermenter, a sealed window band and medical-gas manifold for the Sterile ward, an amber-lit window band and a chilled-water pair for Contact printing and Projection, a laser-gas cabinet and a larger extract riser for DUV, and a hydrogen vent stack and vacuum pump house for EUV.",
+        "The two capped process risers on the tall head exist because an EUV bay has to vent hydrogen somewhere. Should the chassis carry them at G4 as drawn, or should the EUV attachment bring its own stack and leave this head clean?",
+        "Vibration isolation is invisible in a still image and the springs are the only cue. Is sixteen spring housings and a marked seismic gap enough to read at strategy zoom, or should the block be raised further so the gap shows as a shadow line all the way round?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/cleanroom_g4-packet.json"
+    },
+    {
+      "id": "crucible",
+      "name": "Crucible",
+      "industry": null,
+      "family": "crucible",
+      "grade": null,
+      "brief": null,
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "needs-brief",
+      "exact_blend_matches": [],
+      "kind": "legacy-building"
+    },
+    {
+      "id": "crusher_g1",
+      "name": "Crusher G1 \u00b7 Jaw crusher",
+      "industry": "metallurgy",
+      "family": "crusher",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "d4a012f63643fc6cd63e463f6124159e73bc17911cbadf5d492393b4528ee287",
+      "open_questions": [
+        "The feed port is at bulk 0.8 m and the crusher mouth has to stand above the discharge, which is why this rung carries a 6.5 m bucket elevator. If the owner would rather have a low, simple machine, the feed port should move to the 1.3 m bulk tier and the elevator disappears \u2014 but that changes the contract for both rungs of the ladder.",
+        "The food chain uses the Crusher as a mill (flour, sugar beet, animal feed). Should a jaw crusher really grind grain, or does the Workshop's Mechanical Room hold a separate millstone recipe?",
+        "The grizzly undersize bypasses the jaws. Is that a real throughput bonus in the simulation, or only a piece of visible plumbing?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/crusher_g1-packet.json"
+    },
+    {
+      "id": "crusher_g2",
+      "name": "Crusher G2 \u00b7 Fine grinder",
+      "industry": "metallurgy",
+      "family": "crusher",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "b05b0eaeb6945d0c271c6c4a9f5c5baa4c10dac1e3a9097ea06e2b5cc432fa6a",
+      "open_questions": [
+        "The mill runs on the shaft network at the ladder's 1.05 m mechanical port, but a real ball mill of this size wants far more power than a water wheel gives. Should G2 be gated behind a minimum network power, the way the generators share what the wheels deliver?",
+        "The ball charge is a consumable that wears away. The rung now shows where it goes back in \u2014 a charging door in the shell, a swing-out chute and a ball hopper on the platform. What is still open is whether the simulation takes a small steady Moving Parts or Steel input for it, or treats the charge as part of condition and maintenance.",
+        "G2 keeps G1's carries list. If fine grinding should unlock new goods rather than finer grades of the same ones (cement raw meal, pigment, graphite flotation feed), the port's carries need to grow and the ladder is no longer a clean drop-in."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/crusher_g2-packet.json"
+    },
+    {
+      "id": "dense_housing_g1",
+      "name": "Dense Housing G1 \u00b7 Communal apartments",
+      "industry": "civic",
+      "family": "dense_housing",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "3aa0c0feb249cc37d04ce49ab1375de3ea295711431bf1bf164c5e56cfd3787b",
+      "open_questions": [
+        "Capacity per rung: how many settlers does a three-storey tenement hold against a Simple House? The elevation drawn here is eight bays by three storeys, which reads as about twelve flats; the model now draws sixteen sashes on the south over four arched openings, twenty-six in all, and ten pots for ten fires; the grid should be redrawn if the flat count is very different.",
+        "Are the brick-tenement and converted-warehouse readings one asset or two? They are written as one: the same shell with the ground storey either arched-and-glazed or still showing its loading doors and crane bracket. A variant flag on that component would cover both.",
+        "Dense Housing G1 is given the same two heating ports as Housing G3 so one street main serves both ladders, but the design lists plumbing only from Medium Apartments upward. Confirm that a TL2 tenement may take district heat while still sending its settlers to the Waste Sink.",
+        "The block was cut from 14.4 x 8.4 m to 14.4 x 6.6 m so that footway, block and yard budget to the 12.0 m depth of the pad (review M2): 0.2 m margin + yard 4.0 + block 6.6 + footway 1.0 + 0.2 m margin = 12.0 m. A 6.6 m depth is right for a Glasgow or Peabody plan, but it costs about a fifth of the floor area, so the settler capacity this rung is worth should be set against 95 m2 a storey, not 121."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/dense_housing_g1-packet.json"
+    },
+    {
+      "id": "dense_housing_g2",
+      "name": "Dense Housing G2 \u00b7 Medium apartment building",
+      "industry": "civic",
+      "family": "dense_housing",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "1608b7eafcc1f3b846967befd5185ad6b268145f741b85d598a6da47570d8f78",
+      "open_questions": [
+        "Capacity per rung: five storeys on a 14.8 x 8.0 m plan is about 118 m2 a storey, so four flats of about 30 m2 and twenty households in all. If the intended figure is very different, the balcony bay count and the window grid should be redrawn, since both are what a player counts.",
+        "The roof cistern implies a pumped cold supply and therefore a power draw even when the heating is on gas. Should loss of power stop the water as well as the lights in this rung, or is the cistern's stored head the buffer that keeps it running for a while?",
+        "Stated heights did not agree with the storey heights the brief gives: five storeys of 3.1 + 2.9 x 4 off a 0.3 m ground level put the roof deck at 15.0 m, not the 17.2 m parapet of the first draft, and that leaves room for four cantilevered balconies over a ground terrace rather than five cantilevers. The brief now reads roof deck 15.0 m, parapet 15.9 m, cistern top 19.6 m, with height_max unchanged. Confirm the block is meant to be five storeys and not six."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/dense_housing_g2-packet.json"
+    },
+    {
+      "id": "dense_housing_g3",
+      "name": "Dense Housing G3 \u00b7 Large apartment building",
+      "industry": "civic",
+      "family": "dense_housing",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "22aba6afafee7b81bc8a1f779db1da917c4ecb2e827ce7b5fc83b41a4a0fd76a",
+      "open_questions": [
+        "Capacity per rung: the model is drawn as thirty-six flats, four a floor over nine storeys, and the balcony count now matches. If the intended figure differs, the balconies and the window grid both have to change, since a player counts balconies to judge how many settlers a tower holds.",
+        "The design says this rung is where the Construction Equipment G3 gate lands. Should the model show that - a cast-in crane tie, a panel lifting loop left on, a builder's hoist scar - or is the gate purely a build requirement with no visible trace?",
+        "A power cut stops the lifts, and the brief's blocked state assumes that is a real failure the player should see. Does the simulation model lift outage (settlers on the stair, reduced effective capacity above some floor), or is the tower simply unpowered like any other building?",
+        "Two consequences of fitting the tower to its pad (review C7), both worth a ruling. The raft is cut from 16.4 x 10.4 m to 15.6 x 10.4 m, so nothing crosses the footprint line. And the balconies are now recessed into the panel face rather than cantilevered, because a 1.6 m projection off a 9.6 m tower on a 12.0 m pad would oversail the plot; the Unite reference already calls for a deep reveal, so this is the right reading, but it does cost the facade some shadow. The forecourt, parking bay, trees and column lights are dropped from the asset and treated as neighbouring ground.",
+        "The storey height is stated as 3.1 m (2.85 m panel plus a 0.25 m floor band) so that nine storeys off a 0.5 m ground level reach the 28.4 m roof deck this brief has always claimed. At 2.9 m the deck would be 26.55 m and every height above it, including height_max 32.4, would drop by about 1.9 m. Confirm 3.1 m, which is generous for a 1960s point block but keeps the tallest civic silhouette in the game."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/dense_housing_g3-packet.json"
+    },
+    {
+      "id": "storage_g2",
+      "name": "Dry Storage G2 \u00b7 Large dry storage",
+      "industry": "civic",
+      "family": "dry_storage",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "e7da20c4761fb46e7e112707370471b17b046c7d4ee188802e9526b75f2646f1",
+      "open_questions": [
+        "Capacity per rung: what multiple of the Timber storehouse does this hold? The model is drawn as two full floors over an 11.2 x 5.6 m plan - about 125 m2 of storage - which suggests something like five times, and the stack density inside should be drawn to match whatever number is chosen. The plan is 1.4 m shallower than the first draft because the block, the loading platform and the weighbridge now budget to the 8.0 m depth of the pad (review M2).",
+        "Does dry storage hold one good per building or many? The interior is drawn as a mixed store (sacks, barrels, crates, brick), which reads well but implies no per-good segregation; a single-good store would want a different interior dressing.",
+        "G3 gains palletized conveyor areas and G2 has none. Should G2 get a single hand-loaded connection so a player can automate a little earlier, or is 'doors only' the deliberate reason to upgrade?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/storage_g2-packet.json"
+    },
+    {
+      "id": "storage_g3",
+      "name": "Dry Storage G3 \u00b7 Industrial dry storage",
+      "industry": "civic",
+      "family": "dry_storage",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "744f3d9ce6807bca37b33b932e65488b92a59d2790255751b5944940f69c5300",
+      "open_questions": [
+        "Capacity per rung: the model is now drawn as four racking runs - single, back-to-back double, single - served by two aisles, three 2.7 m bays per run and four beam levels, which is ninety-six pallet positions. The first draft claimed six runs served by one aisle, where four of the six could not be reached. If the intended figure is very different the rack layout should be redrawn, because a player will count it.",
+        "Should the racking fill level be driven by the building's actual stock, so a nearly empty store looks empty? It is the single most useful readout a storage building could give, and the model is already drawn with mixed fill.",
+        "One in-port and one out-port assumes goods flow through rather than into a store. If a player needs two feeds at once (say a factory and a farm), does the shed get a second in-port - which under DECISIONS.md section 11 would then bank with the first into one conveyor in-area on the west gable, holding up to four - or is a second shed the answer?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/storage_g3-packet.json"
+    },
+    {
+      "id": "electrolyser_g1",
+      "name": "Electrolyser G1 \u00b7 Early cell bank",
+      "industry": "chemistry",
+      "family": "electrolyser",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/build-v4/electrolyser_g1.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "ef52339b7961c7eb80bd0bc083e91b4f4dd75ebadcf9bf799d1163b3c5030e6a",
+      "open_questions": [
+        "Recipe availability by grade, chemistry-specific inserts, consumables, treatment requirements and simulation remain separate from appearance approval.",
+        "Generic IDs brine_in/liquor_out and molten_steel transport class are retained for compatibility; labels and underlying commodity rules need later gameplay work."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/electrolyser_g1-packet.json",
+      "tech_level": 2,
+      "footprint": [
+        4,
+        3
+      ],
+      "concept_stage": "Owner-approved detailed Blender V4 installed",
+      "concept_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/concept-plan.json",
+      "concept_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g1-v1.png",
+      "concept_source_sha256": "7ef2d62b95bee13b2f710f92796418404023d7cb1deb28a0b41d8936751793c5",
+      "concept_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/owner-review.md",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "paid_concept_requests": 1,
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/electrolyser-g1-2026-11-14/installed.json",
+      "build_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/g1-detail/review.json",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/studio-v4/electrolyser_g1-front.png",
+        "detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/studio-v4/electrolyser_g1-detail.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/studio-v4/electrolyser_g1-reverse.png"
+      },
+      "runtime_gate": "Owner instructed installation of approved appearance after contrast failure disclosure; exception recorded",
+      "installed": true,
+      "appearance_approved": true,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/build-v4/electrolyser_g1.blend",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/electrolyser/electrolyser_g1.glb",
+      "installed_sha256": "80ab4f067bad2fb0a9f7e12b2313a2ebe973d0cd00da772a1a87fc87ba6fa102",
+      "approval_status": "Owner2026-11-14: much better. install now; then move onto G2. Installation requested after explicit disclosure of terrain contrast0.02 versus0.10. Preserve approved appearance, record asset-specific exception; do not alter global criteria or failed evidence."
+    },
+    {
+      "id": "electrolyser_g2",
+      "name": "Electrolyser G2 \u00b7 Industrial cell bank",
+      "industry": "chemistry",
+      "family": "electrolyser",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-install/build-v9/electrolyser_g2.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "65c63ad181e566b8d0daa0446ec76049d2eb89ce02ea9d29451e577a5b175258",
+      "open_questions": [
+        "Recipe availability by grade, chemistry-specific inserts, consumables, treatment requirements and simulation remain separate from appearance approval.",
+        "Generic IDs brine_in/liquor_out and molten_steel transport class are retained for compatibility; labels and underlying commodity rules need later gameplay work."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/electrolyser_g2-packet.json",
+      "tech_level": 3,
+      "footprint": [
+        4,
+        3
+      ],
+      "concept_stage": "Detailed horizontal Blender V7 built; owner appearance review pending",
+      "concept_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/concept-plan.json",
+      "concept_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g2-v2.png",
+      "concept_source_sha256": "4a2a57823e884666ab1ca19d696665af0a8fa48ae7822ae2f77b0d4250e393b3",
+      "concept_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/owner-review.md",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "paid_concept_requests": 2,
+      "owner_orientation_direction": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/horizontal-cylinder-direction.json",
+      "appearance_approved": true,
+      "installed": true,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-install/build-v9/electrolyser_g2.blend",
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/electrolyser-g2-2026-11-14/installed.json",
+      "build_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/g2-detail/review.json",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-detail/studio-v7/electrolyser_g2-front.png",
+        "detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-detail/studio-v7/electrolyser_g2-detail.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-detail/studio-v7/electrolyser_g2-reverse.png"
+      },
+      "runtime_gate": "Approved appearance installed with recorded asset-specific terrain contrast exception; ladder passes.",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/electrolyser/electrolyser_g2.glb",
+      "installed_sha256": "09340702e173fdef5af608de97c91d828892c548ab04b814901f8b9c50d40bb6",
+      "approval_status": "Owner 2026-11-14: looks good, install then move on to G3. Installation requested after disclosure of G2 terrain contrast below target. Preserve approved G2 appearance with an asset-specific contrast exception; retain failed evidence and unchanged global thresholds."
+    },
+    {
+      "id": "electrolyser_g3",
+      "name": "Electrolyser G3 \u00b7 Automated process-cell line",
+      "industry": "chemistry",
+      "family": "electrolyser",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/build-v8/electrolyser_g3.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "04968f2475b2f98006ea65bea9d6084a052d2e6fa8509eb10815b99e48be357d",
+      "open_questions": [
+        "Recipe availability by grade, chemistry-specific inserts, consumables, treatment requirements and simulation remain separate from appearance approval.",
+        "Generic IDs brine_in/liquor_out and molten_steel transport class are retained for compatibility; labels and underlying commodity rules need later gameplay work."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/electrolyser_g3-packet.json",
+      "tech_level": 5,
+      "footprint": [
+        6,
+        3
+      ],
+      "concept_stage": "Owner-approved detailed Blender V8 installed",
+      "concept_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/concept-plan.json",
+      "concept_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g3-v2.png",
+      "concept_source_sha256": "9d24b6633d529bb237f99ba2f1feacba1a638cf180c7cc07e528cb6ba518f277",
+      "concept_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/owner-review.md",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "paid_concept_requests": 2,
+      "owner_orientation_direction": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/horizontal-cylinder-direction.json",
+      "appearance_approved": true,
+      "installed": true,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/build-v8/electrolyser_g3.blend",
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/electrolyser-g3-2026-11-14/installed.json",
+      "build_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/g3-detail/review.json",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/studio-v8/electrolyser_g3-front.png",
+        "detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/studio-v8/electrolyser_g3-detail.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/studio-v8/electrolyser_g3-reverse.png"
+      },
+      "runtime_gate": "Approved appearance installed with recorded0.08/0.10 terrain-contrast exception; asset and full ladder checks pass.",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/electrolyser/electrolyser_g3.glb",
+      "installed_sha256": "c5be96462625461f216625eb5bd95043e3c4ef9157358dff9a4ccf15183c0152",
+      "approval_status": "Owner 2026-11-14: yep approved, install G3. Installation requested after explicit disclosure of terrain contrast0.08 versus0.10. Preserve the approved G3 appearance with this asset-specific contrast exception; retain failed evidence and unchanged global thresholds."
+    },
+    {
+      "id": "frozen_storage_g1",
+      "name": "Frozen Storage G1 \u00b7 Cold store",
+      "industry": "civic",
+      "family": "frozen_storage",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "ac5ce0c166fba53364af25f25b78c65bd516f3a68a00f6aae839eae71596191b",
+      "open_questions": [
+        "How long is a survivable outage? The design says a long outage spoils the entire stock at once, and the model is drawn with a thermal buffer (insulated envelope, frozen mass, no fans) that would give a few hours. A stated grace period would let the alarm beacon and the melting-frost cue be timed to it.",
+        "Capacity per rung: two racking runs either side of one aisle, three bays a run, three beam levels, two pallets a bay - seventy-two positions. The first draft drew four runs and one 3.0 m aisle, which needed 7.4 m in a 6.9 m clear width and left two of the four runs unreachable anyway (review M6). Frozen Storage has only one rung in the design, so this is also the whole ladder - should there be a G2 (larger, or a blast freezer that makes Frozen Raw Food rather than only holding it)?",
+        "The store both holds frozen goods and would be the obvious place to freeze them. Is freezing a recipe that runs elsewhere, with this building only a store, as the brief assumes?",
+        "Nine components at G1 is the top of the ordinary range, and the brief asks for them deliberately: the refrigeration plant deck, the condenser and mast, the air-locked doors and the lagged runs are not decoration, they are the four things that make a cold store different from a shed, and none of them can be folded into another without losing what the building is. The rung is TL4 even though it is G1, which is what earns the count.",
+        "The plant is halved from the first draft: one duty compressor and one standby, with the condenser sized to one machine, because two machines, a 2.2 m receiver and a 3.2 x 1.8 x 2.6 m condenser were about four times what a 490 cubic metre store needs (review M8). Confirm that a visible standby is wanted rather than a single machine, since it is what makes the continuous-power risk legible."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/frozen_storage_g1-packet.json"
+    },
+    {
+      "id": "gas_reactor_g1",
+      "name": "Gas Reactor G1 \u00b7 Fixed bed",
+      "industry": "chemistry",
+      "family": "gas_reactor",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/process_column.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-shape-v6/gas_reactor_g1.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "7a0aa00b09884f6aca60ef4a15ec496681fe2122ba1f434ee2ae961c671842af",
+      "open_questions": [],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-14/packets/gas_reactor_g1-build-packet.json",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "appearance_approved": true,
+      "installed": true,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g1-shape-v6/gas_reactor_g1.blend",
+      "source_sha256": "074b8eb71018ac763dbd9dfabf712faeddc3171d8eedfee6116d30ce51dad5c0",
+      "build_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-16-shapes/blender-review.json",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g1-shape-v6/gas_reactor_g1-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g1-shape-v6/gas_reactor_g1-reverse.png",
+        "junction-detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g1-shape-v6/gas_reactor_g1-junction-detail.png"
+      },
+      "concept_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-14/concept-plan.json",
+      "concept_stage": "Owner-approved Blender source installed; processing recipes unconfigured",
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/gas-reactors-2026-11-16/installed.json",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/gas_reactor/gas_reactor_g1.glb",
+      "installed_glb_sha256": "49cf9576df7d5a2de9aaec281f618e7a62522bfcd29249ac89fb5289b23347a5"
+    },
+    {
+      "id": "gas_reactor_g2",
+      "name": "Gas Reactor G2 \u00b7 Fluidised regenerating bed",
+      "industry": "chemistry",
+      "family": "gas_reactor",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/process_column.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g2-contrast-v2/gas_reactor_g2.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "a5f44cfd318ce337ac1939fd8d6837159e7245f83222e49cdf0e08fb8e66c372",
+      "open_questions": [],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-14/packets/gas_reactor_g2-build-packet.json",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "appearance_approved": true,
+      "installed": true,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g2-contrast-v2/gas_reactor_g2.blend",
+      "source_sha256": "e268c0c439d60c056ee357bb64b97c075109c64c13d9a67a03d8f39819cdf1ca",
+      "build_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-16-shapes/blender-review.json",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g2-contrast-v2/gas_reactor_g2-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g2-contrast-v2/gas_reactor_g2-reverse.png",
+        "junction-detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g2-contrast-v2/gas_reactor_g2-junction-detail.png"
+      },
+      "concept_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-14/concept-plan.json",
+      "concept_stage": "Owner-approved Blender source installed; processing recipes unconfigured",
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/gas-reactors-2026-11-16/installed.json",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/gas_reactor/gas_reactor_g2.glb",
+      "installed_glb_sha256": "9f0952feea75a95f5bef101fceac14d382c2eeca0c9ac19fb650c6a2a4c462ab"
+    },
+    {
+      "id": "gas_reactor_g3",
+      "name": "Gas Reactor G3 \u00b7 High-pressure synthesis",
+      "industry": "chemistry",
+      "family": "gas_reactor",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/process_column.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-shape-v7/gas_reactor_g3.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "77f9f7d045ebdee1eb1126313c16badfbade073bdf82c44e6fe6b8550a4220e1",
+      "open_questions": [],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-14/packets/gas_reactor_g3-build-packet.json",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "appearance_approved": true,
+      "installed": true,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/builds/g3-shape-v7/gas_reactor_g3.blend",
+      "source_sha256": "5b179727301515a99f4d5f421f207572758b2dc31374ecc73de3f088b223c20a",
+      "build_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-16-shapes/blender-review.json",
+      "blender_renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g3-shape-v7/gas_reactor_g3-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g3-shape-v7/gas_reactor_g3-reverse.png",
+        "junction-detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-reactors-2026-11-15/renders/g3-shape-v7/gas_reactor_g3-junction-detail.png"
+      },
+      "concept_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-14/concept-plan.json",
+      "concept_stage": "Owner-approved Blender source installed; processing recipes unconfigured",
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/gas-reactors-2026-11-16/installed.json",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/gas_reactor/gas_reactor_g3.glb",
+      "installed_glb_sha256": "92f9a46b87152cd8a5f292b8beefd35b25c09bcf5ba3035f1a3468f42c4e77cf"
+    },
+    {
+      "id": "gas_turbine_g1",
+      "name": "Gas Turbine G1 \u00b7 Open cycle",
+      "industry": "power",
+      "family": "gas_turbine",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "ec51fed2e78d785d5e913028bc14e9b91448fdeea2c6b633fb1508602260f5f6",
+      "open_questions": [
+        "mechanical_out is at the 1.05 m network tier via a two-stage reduction train, not the 2.4 m high-speed tier that Generator G4 uses with the Supercritical Turbine. That is deliberate \u2014 it lets the turbine drive Generator G5/G6, a Compressor or a Shaft piece like any other prime mover \u2014 but it means the module carries a 42.5:1 gearbox that a 2.4 m contract would still mostly need (3,000 rpm from 5,100 rpm is 1.7:1). Confirm the tier.",
+        "The liquid fuels are settled: the design doc defines the ladder as gas and liquid, and both rungs now take them in the same pipe area. What is not settled is whether a liquid-fuelled turbine should be as efficient as a gas one. A real one is not \u2014 it fires cooler, fouls faster and needs water injection \u2014 so if the simulation gives one efficiency for the module whatever it burns, the liquid case is a small lie for the sake of a simple recipe.",
+        "The exhaust leaves at 500 C and is listed as a Process Heat Recovery source. Does a Gas Turbine also need its own heat port at 1.05 m for a consumer docked directly on it, the way a Burner has one?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/gas_turbine_g1-packet.json",
+      "concept_review": "docs/asset-workflow/reviews/gas-turbines-2026-11-12/README.md",
+      "concept": ".asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g1-v1.png",
+      "paid_concept_requests": 1,
+      "modelling_started": true,
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "tech_level": 4,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v7/gas_turbine_g1.blend",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v7/gas_turbine_g1.glb",
+      "review": "docs/asset-workflow/installations/gas-turbine-g1-2026-11-13/installed.json",
+      "installed": true,
+      "installation": "docs/asset-workflow/installations/gas-turbine-g1-2026-11-13/installed.json",
+      "approval_status": "owner-approved and installed2026-11-13"
+    },
+    {
+      "id": "gas_turbine_g2",
+      "name": "Gas Turbine G2 \u00b7 Heat-recovery package",
+      "industry": "power",
+      "family": "gas_turbine",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "f48da54942d8d7152a1c95249a4be0a431b1ba31957c78735967c9818907a764",
+      "open_questions": [
+        "The fuel area's gas stub lists hydrogen, which the design doc reserves for a later Hydrogen Turbine. Should G2 burn hydrogen at all, or does listing it here make the Hydrogen Turbine redundant before it is designed?",
+        "The diverter blade lets the module run open-cycle with the steam port unmade and the feedwater stub blanked. Should that be a real inspector choice with a lower output, or should the steam side be mandatory once G2 is built?",
+        "The HRSG's steam is at the Steam ladder's 3.08 m class height, which assumes one pressure level. A real single-pressure HRSG throws away a good deal at the low end; if the owner ever wants a two-pressure version, that is a third port and a different module, not a rung."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/gas_turbine_g2-packet.json",
+      "concept_review": "docs/asset-workflow/reviews/gas-turbines-2026-11-12/README.md",
+      "concept": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g2-v2.png",
+      "paid_concept_requests": 2,
+      "modelling_started": true,
+      "modelling_authorized": true,
+      "appearance_only": true,
+      "tech_level": 5,
+      "installation_authorized": true,
+      "design_review": "docs/asset-workflow/reviews/gas-turbines-2026-11-12/g2-build-design-review.md",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v9/gas_turbine_g2.blend",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v9/gas_turbine_g2.glb",
+      "review": "docs/asset-workflow/installations/gas-turbine-g2-2026-11-13/installed.json",
+      "installed": true,
+      "installation": "docs/asset-workflow/installations/gas-turbine-g2-2026-11-13/installed.json",
+      "approval_status": "owner-approved and installed2026-11-13"
+    },
+    {
+      "id": "generator_g5",
+      "name": "Generator G5 \u00b7 Permanent magnet",
+      "industry": "power",
+      "family": "generator",
+      "grade": 5,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/generator_g5.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "514c1f0f9e602621e76a3bc344131e775245de025c2050cc92138ad34e612272",
+      "open_questions": [
+        "G4's contract is a 4x3 footprint with a 2.4 m high-speed coupling, to mate with the Supercritical Turbine. G5 returns to the ladder's 3x3 and 1.05 m. That is the right machine, but it means a player replacing a G4 has to relay the drive. Should G5 instead offer both coupling heights, or should G4 be treated as the odd rung out?",
+        "The rare-earth dependency is the whole point of the pair. Confirm that G5's construction cost takes Rare Earths and G6's does not, because otherwise there is no reason ever to build G6."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/packets/generator_g5-revision-v7.json",
+      "visual_profile": "tl5_plus",
+      "concept_plan": "docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/concept-plan.json",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "concept_image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/concepts/generator_g5-v1.png",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/generator_g5.blend",
+      "source_sha256": "ccc9eb8008881f81a64e8f0c7dfff43c8616fb0810332aa0fb577a849c91f448",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/generator_g5.glb",
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/generators-g5-g6-2026-11-14/installed.json",
+      "approval_status": "owner-approved paired-v8 and installed2026-11-14",
+      "blender_audit_category": "Updated editable Blender source; owner-approved and installed",
+      "footprint": [
+        5,
+        4
+      ],
+      "installation_receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/generators-g5-g6-2026-11-14/installed.json",
+      "owner_approval_date": "2026-11-14",
+      "installed": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/power/generator_g5.glb",
+        "sha256": "2debc305b8e25fcb2349c65ed8cfd6e981f8e7c081ef49dfa19fd10d5f87ff92"
+      }
+    },
+    {
+      "id": "generator_g6",
+      "name": "Generator G6 \u00b7 Magnetless wound rotor",
+      "industry": "power",
+      "family": "generator",
+      "grade": 6,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/generator_g6.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "7a896a3222e4bbb32e56d45aa6f21c8a8b60a143357a087c4ec604111500c665",
+      "open_questions": [
+        "Future gameplay decision, not a concept requirement: whether G5 and G6 are sequential upgrades or alternative material choices.",
+        "Future gameplay balancing, not an art claim: compare costs, losses and operating behavior without assuming a specific rating or efficiency.",
+        "The maintenance beam is credible physical equipment; no rewinding, repair recipe or maintenance simulation is implemented by concept art."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/packets/generator_g6-revision-v7.json",
+      "visual_profile": "tl5_plus",
+      "concept_plan": "docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/concept-plan.json",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "concept_image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/concepts/generator_g6-v1.png",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/generator_g6.blend",
+      "source_sha256": "b0a36243cbca28355c7aaa98c962f890286ad75bade06f3b03b3d5875455a71b",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/generator_g6.glb",
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/generators-g5-g6-2026-11-14/installed.json",
+      "approval_status": "owner-approved paired-v8 and installed2026-11-14",
+      "blender_audit_category": "Updated editable Blender source; owner-approved and installed",
+      "footprint": [
+        5,
+        4
+      ],
+      "installation_receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/generators-g5-g6-2026-11-14/installed.json",
+      "owner_approval_date": "2026-11-14",
+      "installed": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/power/generator_g6.glb",
+        "sha256": "97bd9fc42cb552190a7fa3e58a5180c8128c8bd039075948f1ce1d0ddf36b386"
+      }
+    },
+    {
+      "id": "heat_battery_g1",
+      "name": "Heat Battery G1 \u00b7 Crushed-rock bin",
+      "industry": "power",
+      "family": "heat_battery",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g1-v3/heat_battery_g1.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "fcd99d3fe9e3fe81320e26cfba922d486bde3daaa1389a36f4680b83437e857b",
+      "open_questions": [
+        "Storage/dispatch gameplay remains separate from asset appearance approval."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/heat_battery_g1-packet.json",
+      "concept_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-plan.json",
+      "concept_brief": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g1-concept.md",
+      "concept_stage": "owner-approved; Blender model approved and installed",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "concept_image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g1-v1.png",
+      "concept_sha256": "56d67d7c2f07d89b3f0c20b6d4f595011254d9b3dfb7ce2cc426969c6d5ab065",
+      "paid_concept_requests": 1,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g1-v3/heat_battery_g1.blend",
+      "source_sha256": "9af5cc947432a55b95844b8c50719cf958ab4b085c176ddc17f3d13761a9a797",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g1-v3/heat_battery_g1.glb",
+      "staged_glb_sha256": "4b319705208fb2656b28ecbb7626d80d9c420b80669f22c4dd45f27119c423b8",
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/heat-batteries-2026-11-14/installed.json",
+      "approval_status": "Owner approved access-revision v3 and installation 2026-11-14.",
+      "blender_audit_category": "Approved editable Blender source; updated runtime installed",
+      "footprint": [
+        4,
+        4
+      ],
+      "engineering_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/access-revision/blender-independent-review.json",
+      "godot_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/previews/final-v3/preview-report.json",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/heat_battery/heat_battery_g1.glb",
+      "installed_sha256": "d08b0f8f19ab0c7c011f37d29479daaa5ddd7e544b65153bf47211c3b860f034",
+      "installed": true
+    },
+    {
+      "id": "heat_battery_g2",
+      "name": "Heat Battery G2 \u00b7 Firebrick checker stack",
+      "industry": "power",
+      "family": "heat_battery",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g2-v3/heat_battery_g2.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "14e4b85539c2fc4f2a32b2cc320d052257f78a8ed04cacebc4e1bd02de7ddc28",
+      "open_questions": [
+        "Storage/dispatch gameplay remains separate from asset appearance approval."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/heat_battery_g2-packet.json",
+      "concept_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-plan.json",
+      "concept_brief": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g2-concept.md",
+      "concept_stage": "owner-approved; Blender model approved and installed",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "concept_image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g2-v1.png",
+      "concept_sha256": "20e119094807595b80057820ab34f5f0cb61d82b9fe3546d86edf61f8025d098",
+      "paid_concept_requests": 1,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g2-v3/heat_battery_g2.blend",
+      "source_sha256": "70234705bf48d5b5ffb8ac8d6ef85ed45057097118b11c3f9c24c3d37e35af0e",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g2-v3/heat_battery_g2.glb",
+      "staged_glb_sha256": "45f5e34a8c994af554bd5fb058258ae918dea0a343980ecdb4be075237d3536d",
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/heat-batteries-2026-11-14/installed.json",
+      "approval_status": "Owner approved access-revision v3 and installation 2026-11-14.",
+      "blender_audit_category": "Approved editable Blender source; updated runtime installed",
+      "footprint": [
+        4,
+        4
+      ],
+      "engineering_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/access-revision/blender-independent-review.json",
+      "godot_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/previews/final-v3/preview-report.json",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/heat_battery/heat_battery_g2.glb",
+      "installed_sha256": "85bd29b2342311871754e5a0f03d2e5cb4ee8efd486b4af7bd34ea68e7436a26",
+      "installed": true
+    },
+    {
+      "id": "heat_battery_g3",
+      "name": "Heat Battery G3 \u00b7 Two-tank molten salt",
+      "industry": "power",
+      "family": "heat_battery",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g3-v3/heat_battery_g3.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "02f140cfae544b90ab111ecc33891d5901dc18bdaf4ecb8bd8d7f23f21ad8f9f",
+      "open_questions": [
+        "Storage/dispatch gameplay remains separate from asset appearance approval."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/heat_battery_g3-packet.json",
+      "concept_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-plan.json",
+      "concept_brief": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g3-concept.md",
+      "concept_stage": "owner-approved; Blender model approved and installed",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "concept_image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g3-v1.png",
+      "concept_sha256": "5de6e1e631c2984afff7683171ac0f5b2d038689680a821c1bf1eb5f6935414b",
+      "paid_concept_requests": 1,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g3-v3/heat_battery_g3.blend",
+      "source_sha256": "79e18105cd6d5edbc8fdf58abc522f23702db582b28330ad46a73a0f9c09a2e6",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g3-v3/heat_battery_g3.glb",
+      "staged_glb_sha256": "b1575c590da5700203d7f06b0faa4da6591eb6a8977b0cbd0a6e18624d82ae35",
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/heat-batteries-2026-11-14/installed.json",
+      "approval_status": "Owner approved access-revision v3 and installation 2026-11-14.",
+      "blender_audit_category": "Approved editable Blender source; updated runtime installed",
+      "footprint": [
+        4,
+        4
+      ],
+      "engineering_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/access-revision/blender-independent-review.json",
+      "godot_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/previews/final-v3/preview-report.json",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/heat_battery/heat_battery_g3.glb",
+      "installed_sha256": "12931637ed66e9509d020643e2e04f412c2e7e497ded3f602522b4dc5b6befe5",
+      "installed": true
+    },
+    {
+      "id": "heat_battery_g4",
+      "name": "Heat Battery G4 \u00b7 Sealed graphite block",
+      "industry": "power",
+      "family": "heat_battery",
+      "grade": 4,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g4-v3/heat_battery_g4.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "f1f9f9ffd682787d5f3be6a6fb9aa42e6d18afc42e60d5ddc9184e11a4bc94dd",
+      "open_questions": [
+        "Storage/dispatch gameplay and argon supply-chain integration remain separate from asset appearance approval."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/heat_battery_g4-packet.json",
+      "concept_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-plan.json",
+      "concept_brief": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g4-concept.md",
+      "concept_stage": "owner-approved; Blender model approved and installed",
+      "modelling_authorized": true,
+      "installation_authorized": true,
+      "concept_image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g4-v2-thermal-tiles.png",
+      "concept_sha256": "4a95b990f4959a15d7481b5ec9cb7608f4470d6954888dc595f860bb640079bb",
+      "paid_concept_requests": 2,
+      "previous_concept_image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g4-v1.png",
+      "concept_revision_plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/g4-thermal-tiles-plan.json",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g4-v3/heat_battery_g4.blend",
+      "source_sha256": "ffbea6fe131f4cf611fb89425b1ea7af5d1e23e3d4ed53410ab32f62267ba827",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g4-v3/heat_battery_g4.glb",
+      "staged_glb_sha256": "92414714d06da15a91dab912ab062854b592ad026297e8e08a19ecfdaee2664e",
+      "review_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/heat-batteries-2026-11-14/installed.json",
+      "approval_status": "Owner approved access-revision v3 and installation 2026-11-14.",
+      "blender_audit_category": "Approved editable Blender source; updated runtime installed",
+      "footprint": [
+        4,
+        4
+      ],
+      "engineering_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/access-revision/blender-independent-review.json",
+      "godot_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/previews/final-v3/preview-report.json",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/heat_battery/heat_battery_g4.glb",
+      "installed_sha256": "1fcbe2747582ce69abd4176d82892633182e679ca85b8a65724910ada1f1ae00",
+      "installed": true
+    },
+    {
+      "id": "housing_g2",
+      "name": "Housing G2 \u00b7 Improvised housing",
+      "industry": "civic",
+      "family": "housing",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "a0ea46a94cf48ffca8d6b25aba343519f23a31dd127685a5f83cfe2aa046b023",
+      "open_questions": [
+        "Capacity per rung: the Communal tent sleeps 6 on a 6x4 pad. Does this pad sleep 9 or 12? The model shows three huts, so the number should divide by three or the count of huts should follow capacity.",
+        "Should the hut count be fixed at three, or should the pad show one, two or three huts as occupancy grows (a variable-count kit function like the Recovery module's inlet branches)?",
+        "TL1's accent_share is [0.0, 0.0], which forbids any accent at all, including the salvaged copper flue collar on this pad. Widen TL1 to [0.0, 0.02] so a single scavenged fitting is legal, or confirm the accent_waivers entry is the right route for primitive buildings?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/housing_g2-packet.json"
+    },
+    {
+      "id": "housing_g3",
+      "name": "Housing G3 \u00b7 Simple house",
+      "industry": "civic",
+      "family": "housing",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "519fed642b9e7e7876782484bd5bb1e5c991184be63f993e27047050e743deac",
+      "open_questions": [
+        "The wood and brick variants are one component with a swapped skin, as this brief always described them, and are no longer counted twice. If the game wants a material cost difference it can read the variant flag; confirm no second asset is wanted.",
+        "Capacity per rung: how many settlers does one Simple House hold against the improvised pad's beds? The model shows a two-up two-down, which suggests two households rather than a barracks.",
+        "The kit has no glazing material below TL5 (glass is TL5-only), so every window here is the dark soot material. Should a low-tech 'glazing' material be added, or is dark glass with painted bars the intended reading at TL2-TL4?",
+        "TL2 (1800-1880, brass fittings) against the design's 'Simple House (wood or brick; requires electricity)' (buildings-and-modules.md section 4). Electric supply is the TL3 cue - cleated black cable and a cast junction box - and an 1840-1880 cottage cannot carry it. Either move Simple House to TL3, which swaps the accent set from brass and copper to cable_black and makes the ladder 1 -> 3 -> 4, or record that the electricity requirement is a simulation abstraction with no visible trace on a TL2 model. This brief assumes the second until the owner rules.",
+        "An area's stubs sit at the area's own rows, 0.65 and 1.25 m, so hot water no longer arrives at its 1.05 m class tier and gas no longer at 0.45 m. Nothing in the kit depends on that today - the batch orphan check in tools/component_briefs.py now walks port_areas and answers a banked connection by its class alone - but it does mean a class height tier stops describing what an area carries, and the linear pipe kit will need a stub fitting at both area rows as well as at the tier heights. Confirm that is the intended consequence of DECISIONS.md section 11."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/housing_g3-packet.json"
+    },
+    {
+      "id": "housing_g4",
+      "name": "Housing G4 \u00b7 Modern house",
+      "industry": "civic",
+      "family": "housing",
+      "grade": 4,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "9a62710fb82fa96c95d8aab2577cb34ec028c25e50df9bcd090b1539832186a8",
+      "open_questions": [
+        "Capacity per rung: does a Modern House hold more settlers than a Simple House, or the same number more comfortably (better winter survival and health) with the beds unchanged? The plan drawn here is a family house, not a barracks.",
+        "Brick, concrete-render and timber are one asset with a swapped outer leaf, and are now one component. Confirm no second or third model is wanted; the raft, roof, stack, glazing and the service area are identical in all three.",
+        "Does mains water become a hard requirement at G4, or may a Modern House run unplumbed at reduced effect? As written the connection exists and the drainage is modelled, so an unconnected house should show a capped stub rather than a different model.",
+        "The house block was cut from 9.2 x 6.4 m to 9.0 x 6.4 m so the plot budgets to the pad (review M2). That leaves the hero about 22 % larger than the Simple House rather than the 25 % the rung rule asks for; the rung leans on its change of shape (shallow roof, 0.4 m eaves, picture window) instead. Accept, or take the difference out of the standing?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/housing_g4-packet.json"
+    },
+    {
+      "id": "joining_g1",
+      "name": "Joining G1 \u00b7 Riveting",
+      "industry": "manufacturing",
+      "family": "joining",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "316709d65d5ca82cb65ae41ef08f81c3488f1835d9653af400dc4bfe23caa21d",
+      "open_questions": [
+        "Joining G1 and G2 are both TL2, so the tech level cannot separate them. This revision moves G2's hero to its alligator lever hammer, so the two rungs now differ in hero mechanism as well as in silhouette: a 2.6 m C-frame hanging from a jib under a 4.4 m accumulator here, a hammer bolted to the pad with a 2.2 m hinged jaw there. Confirm that reads as two rungs in game.",
+        "filler_in now shares the west conveyor bank with parts_in and carries Fastener, Wire and Flux so that all four rungs share a contract. Rivets are Fastener, welding wire is Wire and brazing filler is neither; if the owner wants brazing alloy as its own good, the connection's carries list grows rather than the contract changing."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/joining_g1-packet.json"
+    },
+    {
+      "id": "joining_g2",
+      "name": "Joining G2 \u00b7 Forge welding",
+      "industry": "manufacturing",
+      "family": "joining",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "1d4f649873d5be9223e15eb60f4bb7d5660ab2725126931d3b8108d44dc3ef5e",
+      "open_questions": [
+        "G1 and G2 are both TL2 and share the same contract, so what separates them in play is the machine and what they consume: G1 eats Fastener under a hanging hydraulic C-frame, G2 eats Flux under a pad-mounted lever hammer. If the owner wants a sharper gate, G2 could be the first rung that accepts pipe and chain recipes at all, which the new hero already suggests.",
+        "The relief stack exists so the hearths still draw when no exhaust module is connected. If the owner would rather every exhaust port be compulsory, the stack goes and the module simply will not run unconnected - a clearer rule, but a module that looks broken on a fresh pad."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/joining_g2-packet.json"
+    },
+    {
+      "id": "joining_g3",
+      "name": "Joining G3 \u00b7 Arc welding",
+      "industry": "manufacturing",
+      "family": "joining",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "a9fec192737c569bfd07849a563c0d34a58d37ed6205df16c268dc2ec75db05e",
+      "open_questions": [
+        "A shaft line laid to feed a G1 or G2 Joining rung dead-ends here. Press G3 and Machine Tool G3 drop mechanical_in for the same kind of reason, so the three ladders want one answer: keep the port as a dummy on the upper rungs so a shaft network survives an upgrade, or accept the re-plan as the cost of the upgrade? Note for the owner: the installed Rolling Mill G2/G3 and Drawing & Extrusion G2/G3 swapped mechanical_in for an electricity_in port at the same offset (tools/candidates/forming.json), which the no-visible-electricity rule forbids - so those candidates, not these briefs, are the ones out of step.",
+        "The preheat and stress-relief oven is what keeps heat_in on this rung. It is honest practice for thick sections, but if the owner would rather arc welding need no fire at all, the port goes and G4 - which does want a bake-out oven - would be the only rung above G2 with a heat connection, breaking the shared contract."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/joining_g3-packet.json"
+    },
+    {
+      "id": "joining_g4",
+      "name": "Joining G4 \u00b7 Vacuum brazing",
+      "industry": "manufacturing",
+      "family": "joining",
+      "grade": 4,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "55d064d63d9c38125c4b7f785704ffe6d4558b9d9b266eec44103371236fd4a8",
+      "open_questions": [
+        "The quench gas is argon or nitrogen, neither of which is plumbed here: the rack implies cylinders bought in, the same choice the Press G4 brief makes for its argon. Both rungs should be decided together - a gas port on each, or storage racks on both and the gas folded into the recipe.",
+        "filler_in still carries Fastener, Wire and Flux because the ladder shares one contract, but vacuum brazing uses none of those three: it wants nickel or silver braze preforms and no flux at all. Either the connection's carries list grows a braze-alloy good, or the recipe quietly treats Wire as filler, which will read oddly on the tooltip.",
+        "Under the owner's screen ruling this pad keeps one cabinet recipe panel and the pumping stack's readout becomes dial vacuum gauges. Machine Tool G4 keeps its swing-arm pendant instead. Confirm at first capture that one panel per TL5 pad is the budget."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/joining_g4-packet.json"
+    },
+    {
+      "id": "latrine",
+      "name": "Latrine",
+      "industry": null,
+      "family": "latrine",
+      "grade": null,
+      "brief": null,
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "ready-for-owner-review",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/latrine/build-v4/latrine.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/latrine/build-v4/latrine.glb",
+      "preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/latrine/preview-v5/preview-report.json",
+      "review": "docs/asset-workflow/reviews/remaining-2026-11-07/latrine-review.md",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/remaining-2026-11-07/latrine-manifest.json"
+    },
+    {
+      "id": "liquid_reactor_g1",
+      "name": "Liquid Reactor G1 \u00b7 Hydroprocessing with recycle",
+      "industry": "chemistry",
+      "family": "liquid_reactor",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/process_column.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "45ca67062fd15b0763cf15aca2136ebc25b712e3db4fee2cbc8219fb328ea01f",
+      "open_questions": [
+        "Ruling 8 gives this ladder one rung, at TL5, with nothing under it: hydroprocessing is the only duty the ruling sends to the liquid side, and the fluidised cracker - whose real feed is a liquid gas oil - went to the gas ladder with the contact and synthesis rungs. A ladder that begins at G1 and TL5 has no progression at all. The owner should say whether lower liquid rungs are to be written (a stirred autoclave at TL3, a trickle bed without recycle at TL4 are the obvious two), or whether the cracker should move here and this become G2.",
+        "The make-up hydrogen no longer sits on a separate height tier, because inside a connector area every stub is on the area's own grid. What keeps it apart from the process gas beside it is now its band, its bolting standard and its hydrogen diamond plate. Confirm that is enough, or the area needs a rule that certain stubs refuse certain goods.",
+        "Recycle means hydrogen circulates many times and only the make-up is bought. If the recipe rules charge the module the full hydrogen of the reaction, the recycle compressor is decoration; the saving has to be expressed as a reduced hydrogen input or the module is a downgrade in cost terms."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/liquid_reactor_g1-packet.json"
+    },
+    {
+      "id": "liquid_storage_g1",
+      "name": "Liquid Storage G1 \u00b7 Riveted tank",
+      "industry": "chemistry",
+      "family": "liquid_storage",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "0336fcb54f18858a4287b3aca78828600fb3318911f32f91a1b6585027b67d22",
+      "open_questions": [
+        "Capacity per rung: the tank drawn here is 4.4 m across and 4.0 m tall, about 60 cubic metres. What does a Liquid Storage G1 actually hold, and does the number scale with the same doubling as module throughput?",
+        "The riveted-iron and timber-stave forms are one asset with a swapped shell and are now one component. The swap is larger than the first draft admitted: acid duty also needs the lead-lined top, the stoneware draw nozzle and cock and an external float chamber, because the iron top, iron pipework and cast float would all be destroyed (review M14). That makes the variant a duty choice rather than a player choice - confirm the game picks it from the stored good.",
+        "Should a liquid store be restricted to one good at a time? The contents plate on the shell is drawn as if it is, and a tank that held several liquids at once would be hard to make credible.",
+        "Is there a lead token, or should there be? Variant B needs a lining, a manway seat and a float that acid will not eat. The kit has no lead, so the brief uses the dark soot token for those surfaces, which reads as a dull grey-black lining. Add a lead material, or accept the dark token?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/liquid_storage_g1-packet.json"
+    },
+    {
+      "id": "liquid_storage_g2",
+      "name": "Liquid Storage G2 \u00b7 Large tank farm",
+      "industry": "chemistry",
+      "family": "liquid_storage",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "5a13bdf957343df287c36d849b6f16f5604766bd426f3c9037fcba5e6c1ae7d4",
+      "open_questions": [
+        "Capacity per rung: two tanks of 90.7 cubic metres is 181 against G1's 60, so three times rather than the three and a half the first draft claimed for three tanks. It is two tanks and not three because three ring foundations 4.0 m across at 3.8 m centres overlapped each other and left the shells 0.2 m apart, where nothing could be painted, inspected or welded (review C6). Confirm 181, or grow the pad to 8x4 and keep three tanks.",
+        "The transfer pump implies a power draw on a building that is otherwise passive. Should a liquid store stop delivering when the settlement loses power, or does the draw header still gravity-feed at reduced rate?",
+        "Should the two tanks be able to hold two different liquids, with two contents panels a player can read, or is one good per building the rule? The manifold is drawn with per-tank valves, which would support either.",
+        "The bund is dug 1.45 m below grade with its wall 1.1 m above, because a 10.4 x 5.8 m enclosure cannot reach 110 per cent of a 90.7 cubic metre tank on wall height alone. That is normal tank-farm practice but it puts the base manways and the pump suction in a pit reached by a stair. Accept the sunken bund, or shorten the tanks to 6.0 m and keep the floor near grade?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/liquid_storage_g2-packet.json"
+    },
+    {
+      "id": "liquid_storage_g3",
+      "name": "Liquid Storage G3 \u00b7 Industrial floating-roof tank",
+      "industry": "chemistry",
+      "family": "liquid_storage",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "5d56142c99c280937935a1785cbff10d6e267aea6f423c8825adbc2d6e007497",
+      "open_questions": [
+        "Containment, and the owner has to pick one. A 9 m shell holds 617 cubic metres gross; a bund on a 6x6 pad can hold about 215 even at 2.0 m, which is why the first draft's component claimed to hold the contents and did not (review C4). This brief takes the second of the review's two options: keep the 9 m shell, drop the claim, and put a 0.6 m kerbed catchment on the pad feeding a remote impounding basin off it. The first option - a 6.4 x 6.0 m shell of about 193 cubic metres that a real bund could hold - was rejected because it would make the top of the ladder smaller than the G2 farm's 181. If the game cannot represent an off-plot basin, the shell has to shrink and the ladder has to be re-graded.",
+        "Capacity per rung: about 480 cubic metres of usable stock between the legs-down roof at 3.2 m and the full roof at 10.8 m, against the G2 farm's 181. The first draft said 600, which its own dimensions did not support (review M16). Confirm 480.",
+        "Should the floating roof's height be driven by the building's actual stock level? It is the single best readout in the civic set - a tank farm read at a glance from the strategy camera - and the whole design of the rung assumes it.",
+        "A landed roof (legs down at 3.2 m, seal slack) is drawn as the empty-and-dead state because that is what really happens, but it is also the state a newly built tank starts in. Should a new tank be commissioned part-full so it never shows that condition, or is the landed roof an acceptable 'this store is empty' cue?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/liquid_storage_g3-packet.json"
+    },
+    {
+      "id": "weir_gate",
+      "name": "Weir Gate \u00b7 Sluice and spillway",
+      "industry": "power",
+      "family": "mechanical_power",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "133e6b9034c694274f6b11a7e2a773e3e9d220076d3016bf3b3402105e1b320b",
+      "open_questions": [
+        "How the weir talks to the simulation is settled for now, and not by this brief: the water layer is not state at all (`docs/asset-roadmap/06-dams-and-water.md` 6.3), so like the dam's Stage 0 this ships as a placeable river structure whose inspector says the reservoir is not modelled. What the owner still has to choose is whether the weir ever gains a connection of its own when the layer lands. The dam's Stage 0 gives that structure a `water_head` port because a turbine bolts onto its own chamber; the weir has no chamber and its pond is drawn on by whatever stands on the bank upstream, so the brief assumes it stays port-free and the head is read from the world. Confirm that, because the alternative is a `water_head` port at 1.05 m and a matching `penstock_in` on the Hydro ladder, which nothing in this batch carries.",
+        "Should the footbridge actually carry settlers, making the weir a river crossing as well as a level control? It now spans on the Bridge's exact rule \u2014 one dry, four water, one dry \u2014 so the two buildings overlap more than they did at 3x2. If it is to carry people it needs whatever the Bridge uses for pathing."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/weir_gate-packet.json"
+    },
+    {
+      "id": "transmission_g2",
+      "name": "Mechanical transmission G2 \u00b7 Shaft drive",
+      "industry": "power",
+      "family": "mechanical_transmission",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/transmission_g2.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "ee75dbbac2bb1eb298717e8d529d9927ae7e0bdfc6bfcb4c681993c6dbbcbd5e",
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/transmission-2026-11-09/transmission_g2-approved-packet.json",
+      "concept_status": "owner approved for modelling on 2026-11-11",
+      "concept": ".asset-image/transmission-2026-11-09/concepts/transmission_g2-v1.png",
+      "concept_review": "docs/asset-workflow/reviews/transmission-2026-11-09/concept-review.md",
+      "concept_gate": "Complete; both separate concepts approved",
+      "review": "docs/asset-workflow/installations/transmission-2026-11-11/installed.json",
+      "installed": true,
+      "historical_open_questions": [
+        "The four installed Shaft pieces come in straight, corner, tee and cross. Does Transmission G2 upgrade all four shapes, which means four models on this brief, or only the straight piece, leaving corners at G1 and making the worst-piece rule bite on every turn?",
+        "The 'red means mechanical transmission' cue is dead and this brief stops claiming it. `docs/design/buildings-and-modules.md:214` reserves red for transmission, but `context.json` now tints the power industry paint #731712 dark red and seven power briefs in this group alone wear it: both transmissions, both gas turbines, both generators and the weir gate. The brief therefore makes the cue the hood shape \u2014 a continuous low hood with raised bays, carried by G2 and G3 and nothing else in the catalogue. The owner has to confirm that, and then either rewrite the rule at :214 or move the power paint off red; the grade-language note that still calls power mustard needs the same answer.",
+        "The efficiency story is a network loss the simulation does not model yet: shaft pieces currently have no throughput cap and only condition matters. Should G2 raise the network's efficiency, its cap, or only its condition-wear rate?"
+      ],
+      "scope_resolution": "Approved straight 6m drop-in asset pair; existing G1, junction shapes and transmission gameplay unchanged. Power-family red panels with grade-specific silhouettes.",
+      "approval_status": "owner-approved; installed 2026-11-11",
+      "installation": "docs/asset-workflow/installations/transmission-2026-11-11/installed.json"
+    },
+    {
+      "id": "transmission_g3",
+      "name": "Mechanical transmission G3 \u00b7 Direct drive",
+      "industry": "power",
+      "family": "mechanical_transmission",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/transmission_g3.blend"
+      ],
+      "kind": "module",
+      "brief_sha256": "3f91b3ee00d045c82676e8982f3846b070ab1c69925e6d6a67b027754ca1371b",
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/transmission-2026-11-09/transmission_g3-approved-packet.json",
+      "concept_status": "owner approved for modelling on 2026-11-11",
+      "concept": ".asset-image/transmission-2026-11-09/concepts/transmission_g3-v1.png",
+      "concept_review": "docs/asset-workflow/reviews/transmission-2026-11-09/concept-review.md",
+      "concept_gate": "Complete; both separate concepts approved",
+      "review": "docs/asset-workflow/installations/transmission-2026-11-11/installed.json",
+      "installed": true,
+      "historical_open_questions": [
+        "Direct drive is the honest name for a coupling, not for a 6 m module. The brief reaches both port faces by putting a 1.85 m stub shaft at each end of a 1.6 m spindle, each stub on its own pair of pillow blocks \u2014 real practice, and it now adds up to 6.00 m exactly \u2014 but most of the module is stub, plinth and walkway. Should G3 instead take a smaller footprint, which would break the ladder's drop-in contract with the installed Shaft pieces?",
+        "G2 and G3 both sit on the piston_chamber contract, so the corner, tee and cross shapes have no G3 form. A direct drive that cannot turn a corner may be the right answer \u2014 the player lays G3 only on the straight runs that matter \u2014 but it should be a ruling, not an omission.",
+        "The transmission cue is now the cover's shape, not its colour, for the reason set out in transmission_g2's open questions: the power industry paint is itself dark red and half this group wears it. G3 keeps a little signal red, but only as a guard marking on the panel catches. The owner has to confirm the shape cue for the ladder as a whole, and decide what happens to the 'never red' rule in `docs/design/buildings-and-modules.md:214`."
+      ],
+      "scope_resolution": "Approved straight 6m drop-in asset pair; existing G1, junction shapes and transmission gameplay unchanged. Power-family red panels with grade-specific silhouettes.",
+      "approval_status": "owner-approved; installed 2026-11-11",
+      "installation": "docs/asset-workflow/installations/transmission-2026-11-11/installed.json"
+    },
+    {
+      "id": "medical_station",
+      "name": "Improvised Medical Station",
+      "industry": null,
+      "family": "medical_station",
+      "grade": null,
+      "brief": null,
+      "in_catalog": true,
+      "recovered_source": null,
+      "status": "needs-brief",
+      "exact_blend_matches": [],
+      "kind": "legacy-building"
+    },
+    {
+      "id": "particulate_filter_g1",
+      "name": "Particulate Filter G1 \u00b7 Baffle and settling chamber",
+      "industry": "chemistry",
+      "family": "particulate_filter",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/separation.json",
+      "in_catalog": true,
+      "recovered_source": {
+        "commit": "025b198d7462e910fbc459494b858c58aa6ebd76",
+        "receipt": "art_source/recovered-pilots/recovery.json"
+      },
+      "status": "reviewed-installed",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "5ba15dc736c05871d80845c09d0e6cd421601eb501351694381e85cbb4f324cc",
+      "open_questions": [
+        "This rung is a brick box with no moving parts to speak of and the lowest efficiency on the ladder. Confirm it should be buildable at all, rather than being the free behaviour of an unfiltered flue, with the ladder starting at the cyclone.",
+        "The dust leaves as fly ash here and as coke breeze or ore fines elsewhere, exactly as the worked example asks. One waste good or several is a decision the whole ladder shares; it is listed once here and once on G2 rather than four times."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/particulate_filter_g1-packet.json",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g1-v9/particulate_filter_g1.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g1-v9/particulate_filter_g1.glb",
+      "manifest": "docs/asset-workflow/reviews/particulate-filter-recovery/manifest.json",
+      "approval_date": "2026-11-08",
+      "installation": "docs/asset-workflow/installations/particulate-filters-2026-11-08/installed.json"
+    },
+    {
+      "id": "particulate_filter_g2",
+      "name": "Particulate Filter G2 \u00b7 Cyclone",
+      "industry": "chemistry",
+      "family": "particulate_filter",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/separation.json",
+      "in_catalog": true,
+      "recovered_source": {
+        "commit": "025b198d7462e910fbc459494b858c58aa6ebd76",
+        "receipt": "art_source/recovered-pilots/recovery.json"
+      },
+      "status": "reviewed-installed",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "e6b22e042945b47ff341e6d87fc4127670b58b4573d3c57bc2b0cf65aab9d53e",
+      "open_questions": [
+        "Should the dust leave as a named good per source (fly ash, coke breeze) or as one 'dust' waste good?",
+        "Gas ports at 0.45 m keep the Retort-Condenser line straight; a flue-gas variant at the 3.2 m exhaust tier would need a second contract."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/particulate_filter_g2-packet.json",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g2-v9/particulate_filter_g2.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g2-v9/particulate_filter_g2.glb",
+      "manifest": "docs/asset-workflow/reviews/particulate-filter-recovery/manifest.json",
+      "approval_date": "2026-11-08",
+      "installation": "docs/asset-workflow/installations/particulate-filters-2026-11-08/installed.json"
+    },
+    {
+      "id": "particulate_filter_g3",
+      "name": "Particulate Filter G3 \u00b7 Bag house",
+      "industry": "chemistry",
+      "family": "particulate_filter",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/separation.json",
+      "in_catalog": true,
+      "recovered_source": {
+        "commit": "025b198d7462e910fbc459494b858c58aa6ebd76",
+        "receipt": "art_source/recovered-pilots/recovery.json"
+      },
+      "status": "reviewed-installed",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "698fc14bd5f908b617e85080aa276457af2b68ea38cbf8f79b9b125eddc38a67",
+      "open_questions": [
+        "Bags are a real consumable and the catalogue has Filter Media. Should this rung (and G4, which has none) consume Filter Media at a rate set by the dust load, which would give the ladder a running cost that the cyclone deliberately lacks?",
+        "The bag house is the first rung that cannot take hot gas straight off a Retort without cooling: felted bags burn. Is a temperature gate on this module wanted (needs a Condenser or heat recovery upstream), or is that detail beyond what the recipe layer tracks?",
+        "The bags and the drum cover on Liquid Filter G3 carry a base material with the felt colour written into the form, because the kit has no cloth or media material; the lagging token they used before would have rendered pipe insulation on a filter bag. A media material would serve five components across four modules."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/particulate_filter_g3-packet.json",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g3-v9/particulate_filter_g3.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g3-v9/particulate_filter_g3.glb",
+      "manifest": "docs/asset-workflow/reviews/particulate-filter-recovery/manifest.json",
+      "approval_date": "2026-11-08",
+      "installation": "docs/asset-workflow/installations/particulate-filters-2026-11-08/installed.json"
+    },
+    {
+      "id": "particulate_filter_g4",
+      "name": "Particulate Filter G4 \u00b7 Electrostatic precipitator",
+      "industry": "chemistry",
+      "family": "particulate_filter",
+      "grade": 4,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/separation.json",
+      "in_catalog": true,
+      "recovered_source": {
+        "commit": "025b198d7462e910fbc459494b858c58aa6ebd76",
+        "receipt": "art_source/recovered-pilots/recovery.json"
+      },
+      "status": "reviewed-installed",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "589b8588338194894133487c42fac6c1e49faf7aeab3eede8800c366553921f6",
+      "open_questions": [
+        "A precipitator is a high-voltage machine and its set is the single most visible thing on it, but electricity is never a visible connection. Confirm that a transformer-rectifier on the top deck reads as part of the machine rather than as a power hookup, since it is the one place the rule and the real engineering pull against each other.",
+        "This rung has no consumable and a very low pressure drop, so on paper it beats the bag house on every axis except cost. It needs a real drawback to be a choice rather than a strict upgrade: a high build cost in Transformer and Electrical Components is the obvious one, or poor performance on high-resistivity dusts that the bag house handles fine."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/particulate_filter_g4-packet.json",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-access-2026-11-08-v3/particulate_filter_g4.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-v9/particulate_filter_g4.glb",
+      "manifest": "docs/asset-workflow/reviews/particulate-filter-recovery/manifest.json",
+      "owner_feedback": "2026-11-08: How can a person get between levels and step off ladders at the middle level?",
+      "review": "docs/asset-workflow/reviews/remaining-2026-11-07/filter-g4-access-2026-11-08.md",
+      "engineering_receipt": "docs/asset-workflow/reviews/particulate-filter-recovery/engineering-2026-11-08.json",
+      "preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g4-access-preview-2026-11-08-v3/preview-report.json",
+      "access_receipt": "docs/asset-workflow/reviews/particulate-filter-recovery/access-2026-11-08.json",
+      "approval_date": "2026-11-08",
+      "installation": "docs/asset-workflow/installations/particulate-filter-g4-2026-11-08/installed.json"
+    },
+    {
+      "id": "press_g1",
+      "name": "Press G1 \u00b7 Hand hammer and helve",
+      "industry": "manufacturing",
+      "family": "press",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "2a2fa8540556cca4036118da124e3072cd795c29c77f17463f95d0f79b115033",
+      "open_questions": [
+        "The Press ladder takes mechanical_in at G1 and G2 and loses it at G3 and G4, where the machines make their own hydraulic pressure. Machine Tool G3 and Joining G3 drop the same port for the same kind of reason, so the three ladders want one answer: keep the port as a dummy on the upper rungs so a shaft line survives an upgrade, or accept the re-plan as the cost of the upgrade? Note for the owner: the installed Rolling Mill G2/G3 and Drawing & Extrusion G2/G3 solved this by swapping mechanical_in for an electricity_in port at the same offset (tools/candidates/forming.json), which the no-visible-electricity rule forbids - so those candidates, not these briefs, are the ones out of step.",
+        "scrap_out carries waste_metal today. Forge scale is an iron oxide worth returning to a Furnace, not the same thing as cut-off flash; should scale become its own good (new:mill_scale) so the sinter and iron chains can use it?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/press_g1-packet.json"
+    },
+    {
+      "id": "press_g2",
+      "name": "Press G2 \u00b7 Board drop hammer",
+      "industry": "manufacturing",
+      "family": "press",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "0b7bfdc749d9fff00f91f90c4e3d28173fafe0831b09d2f3e2fdcc14458f51ea",
+      "open_questions": [
+        "The hammer stays on the line shaft while the trimming press has its own motor, which is what a 1910 forge shop actually looked like. If the owner would rather TL3 mean no shaft at all, the rung loses mechanical_in one grade earlier and the friction rolls get a motor on the head - a visibly different top to the machine."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/press_g2-packet.json"
+    },
+    {
+      "id": "press_g3",
+      "name": "Press G3 \u00b7 Hydraulic forging press",
+      "industry": "manufacturing",
+      "family": "press",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "3e896ab70e636172a7b69e3891e05b3c5771ce259cd8540349f4031b3f017fa7",
+      "open_questions": [
+        "A shaft line laid to feed a G1 or G2 Press dead-ends here, and Machine Tool G3 and Joining G3 drop the same port for the same kind of reason: should the three upper rungs keep mechanical_in as a dummy so a shaft network survives an upgrade, or should the upgrade force the re-plan? One answer should cover all three ladders. Note for the owner: the installed Rolling Mill G2/G3 and Drawing & Extrusion G2/G3 swapped mechanical_in for an electricity_in port at the same offset (tools/candidates/forming.json), which the no-visible-electricity rule forbids - so those candidates, not these briefs, are the ones out of step.",
+        "The trim press runs off the same manifold as the main press. If the owner would rather trimming be its own module later - it is closer to a Machine Tool operation - the pad has room to lose it and the flash conveyor could take trimmings from a neighbour instead."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/press_g3-packet.json"
+    },
+    {
+      "id": "press_g4",
+      "name": "Press G4 \u00b7 Hot isostatic press",
+      "industry": "manufacturing",
+      "family": "press",
+      "grade": 4,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_a.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "5b9411fcbb413ad69677af826b9e29822f5c83b57e8becba00217f79503ca833",
+      "open_questions": [
+        "Argon is not a good in the catalogue - the nearest is Air Gas G2 (argon), which the recipes treat as a consumable rather than a plumbed service. Should the rung take a gas port for argon make-up, or is the storage rack enough to imply it is bought in cylinders?",
+        "The row allows either a hot or a cold isostatic press. This brief is the hot one, because it is what lets a printed or cast part be rated as forged; a cold press would be a much smaller vessel with no hot zone and no heat port, and would not need the bake-out station."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/press_g4-packet.json"
+    },
+    {
+      "id": "smithy",
+      "name": "Smithy G1 \u00b7 Crude smithy and anvil",
+      "industry": "manufacturing",
+      "family": "smithy",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/workshop_craft.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "7de7297706f94c6fb87e83e5bd64a24aa332fe0d592f24200bad8572f3ae0783",
+      "open_questions": [
+        "TL1 allows no paint, so the smithy carries no industry colour and at strategy zoom it reads as a generic shelter next to the tents. Should a primitive building get an unpainted industry marker (a hung horseshoe, a scorched board over the open side), or is being unmarked the correct reading for pre-industrial work?",
+        "Two of the four sides are open and the roof covers the whole 2x2. Do settlers path through the open sides, and does the covered ground still count as occupied for placement?",
+        "Two stated exceptions to DESIGN-RULES, both recorded here rather than fixed. \u00a75 allows roofs on housing, storage and workshop buildings; this is a craft building with a thatch roof, which is what a smithy is. And tech_levels.1.accent_share is [0.0, 0.0] while the building carries ember and Leather: both are an emissive and a base material rather than a painted accent, so they sit outside the share. Confirm both readings, or add an accent_waivers entry for the second."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/smithy-packet.json"
+    },
+    {
+      "id": "surface_treatment_g1",
+      "name": "Surface Treatment G1 \u00b7 Pickling",
+      "industry": "manufacturing",
+      "family": "surface_treatment",
+      "grade": 1,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "c6569c70466e9e573b3ed3d2bc440d11cfaa8774f0f1b94233433a5984ba89fb",
+      "open_questions": [
+        "The bath is drawn cold, which keeps every service inboard and gives the ladder somewhere to go. If the owner wants a heated vat at G1 it needs either a steam port at 3.08 m or a fired setting under the vats, and both change the contract.",
+        "Spent pickle liquor is ferrous sulphate as much as it is waste acid, and it is the classic feed for iron oxide pigment and for bog-iron regeneration. Should new:spent_liquor be a real input somewhere, or a disposal?"
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/surface_treatment_g1-packet.json"
+    },
+    {
+      "id": "surface_treatment_g2",
+      "name": "Surface Treatment G2 \u00b7 Plating",
+      "industry": "manufacturing",
+      "family": "surface_treatment",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "a73ee04a8362ad3247a8687ef0534593a9430dd32250f56b4963d836ef17a650",
+      "open_questions": [
+        "Plating consumes the coating metal as a soluble anode. Should zinc, copper and nickel be recipe inputs that visibly hang in the tanks, or an abstract consumption? The brief draws real anodes on hooks so the first is cheap to show.",
+        "The tank range is now five cells - two pre-treatment, three plating - because six would not fit the plinth once the tanks were turned north-south. The bright dip that used to be the fourth bath is gone; if the owner wants it back, it has to displace one of the three plating baths rather than lengthen the line."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/surface_treatment_g2-packet.json"
+    },
+    {
+      "id": "surface_treatment_g3",
+      "name": "Surface Treatment G3 \u00b7 Anodising",
+      "industry": "manufacturing",
+      "family": "surface_treatment",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "644432f63c0c48c15730f61a17c89a39c0597dfb058943081a18b8b97cbde1a3",
+      "open_questions": [
+        "Anodising is an aluminium process and plating is mostly a steel one. Should the ladder's recipes change substrate at this rung, or should G3 also keep a hard-chrome bath so steel work still has somewhere to go?",
+        "The scrubber is drawn because acid mist to a shared exhaust stack is unpleasant at TL4. If the owner would rather the exhaust ports stay dumb ducts across the whole game, the column comes out and the tall element loses a companion."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/surface_treatment_g3-packet.json"
+    },
+    {
+      "id": "surface_treatment_g4",
+      "name": "Surface Treatment G4 \u00b7 Coating",
+      "industry": "manufacturing",
+      "family": "surface_treatment",
+      "grade": 4,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "module",
+      "brief_sha256": "11154c6bde1bfa96a63812372ae40c03939c7518e1d98b26e1e239ceb48b0936",
+      "open_questions": [
+        "Process gas comes from a cylinder pack, so the ladder's contract - two conveyor ports, a south liquid in-area, a north spent port and the fume port - survives to the top unchanged. If the owner would rather see a real gas pipe at G4, it needs a gas connection of its own and a contract_delta for this rung alone.",
+        "Coating targets are consumed - titanium, chromium, aluminium. Should the recipe name the target metal so different coats need different stock, or is one abstract target good enough?",
+        "Thermal spray was the other candidate for this rung and would read very differently: an acoustic booth with a robot and a plasma gun, a big dust collector and no vacuum at all. PVD was chosen because it is what Optics G2 and Chips both lean on; if the owner wants the louder machine, this is the rung to swap."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/surface_treatment_g4-packet.json"
+    },
+    {
+      "id": "public_toilets",
+      "name": "Waste Sink G2 \u00b7 Public toilets",
+      "industry": "civic",
+      "family": "waste_sink",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "in_catalog": false,
+      "recovered_source": null,
+      "status": "awaiting-batch-concept-waiver",
+      "exact_blend_matches": [],
+      "kind": "building",
+      "brief_sha256": "80f575dfed7ae8a2fcbb50ae101bdbfdc4e40aea813eb26a7e9df65873fb4d83",
+      "open_questions": [
+        "Does the septic tank produce a drawn-off sludge the settlement can use (Biowaste or Fertiliser feedstock), or is the black water port the only output? The tank is drawn with a sludge standpipe, which would support a periodic by-product if the design wants one.",
+        "Capacity: the block is drawn as six WCs, four urinal stalls and a three-tap trough. How many settlers does one Waste Sink G2 serve, and should the cubicle count follow that number?",
+        "The design says Waste Sink demand falls once housing has plumbing. Should a block whose demand has gone show it - doors hooked open, lights off, the urinal cistern still tipping into a dry channel - so a player can see which civic buildings the settlement has outgrown?",
+        "DESIGN-RULES section 5 allows roofs on housing, storage and workshop, and waste_sink is not on that list, so this block's hipped tiled roof is strictly not permitted (review m6). A public convenience obviously needs a roof; the rule simply does not say so yet. Extend the allowance to civic sanitary blocks, or record a waiver for this building.",
+        "The ejector set makes this rung depend on power, which the Latrine below it does not, and the brief's blocked state assumes a settlement that loses power loses its public toilets too. The alternative the review offered was to raise the whole block on a 1.3 m plinth so the tank outlet inverts above the port and gravity does the work - cheaper to run, but it puts every entrance up a flight of steps. Confirm the ejectors."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/packets/public_toilets-packet.json"
+    },
+    {
+      "id": "pump_g2",
+      "name": "Water Pump G2 \u00b7 Groundwater pump",
+      "industry": "civic",
+      "family": "water_pump",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "in_catalog": true,
+      "recovered_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g2-legibility-v5/pump_g2.blend",
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g2-legibility-v5/pump_g2.blend"
+      ],
+      "kind": "building",
+      "brief_sha256": "85aa8dac4253aabc64efdd67dc3a826fbf9a696bc3b56ef1a0b7c71c7be907b7",
+      "open_questions": [
+        "The current installed pump already supports automatic, river and finite-groundwater source modes. G2 remains a staged art asset; any future game routing, upgrades or source rules require separate gameplay work.",
+        "The hand spout is visual civic equipment. No new settler interaction, water grade, consumable, storage capacity or production rate is introduced by this asset.",
+        "Approved tall concept direction supersedes the former 4.4 m envelope. Geometry must prove separate pressure/gravity circuits, supported overflow/relief terminations and continuous measured maintenance access. Pump head, structural capacity and performance remain unclaimed."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/water-pumps-2026-11-08/pump_g2-tall-packet.json",
+      "concept_gate": "Owner chose separate concept approval before modelling, 2026-11-08",
+      "review": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g2-install-final-v1/pump_g2.glb",
+      "approval_status": "owner-approved; installed 2026-11-09",
+      "approval_date": "2026-11-09",
+      "installation": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g2-install-final-v1/pump_g2.blend"
+    },
+    {
+      "id": "pump_g3",
+      "name": "Water Pump G3 \u00b7 Air-water collector",
+      "industry": "civic",
+      "family": "water_pump",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "in_catalog": true,
+      "recovered_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g3-legibility-v5/pump_g3.blend",
+      "status": "reviewed-installed",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g3-legibility-v5/pump_g3.blend"
+      ],
+      "kind": "building",
+      "brief_sha256": "0e8326d0a1e1cee0816364fa6fe08bd3c97c853277568eb0dcf2beb25d2680ed",
+      "open_questions": [
+        "G3 is a staged visual design only. No humidity simulation, new water grade, consumable media, inventory capacity, production rate or source-rule change is introduced by this asset.",
+        "Approved tall direction replaces the former 4.8 m package with real stacked process stages, not an empty exhaust extension. Geometry must prove the four separate circuits, protected vented condensate descent, supported shelves and continuous measured maintenance route before acceptance."
+      ],
+      "packet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/water-pumps-2026-11-08/pump_g3-tall-packet.json",
+      "concept_gate": "Owner chose separate concept approval before modelling, 2026-11-08",
+      "review": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g3-install-final-v1/pump_g3.glb",
+      "approval_status": "owner-approved; installed 2026-11-09",
+      "approval_date": "2026-11-09",
+      "installation": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g3-install-final-v1/pump_g3.blend"
+    },
+    {
+      "id": "transmission_g2_corner",
+      "name": "Transmission G2 \u00b7 Corner",
+      "industry": "power",
+      "family": "mechanical_transmission",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "kind": "module",
+      "status": "reviewed-installed",
+      "in_catalog": true,
+      "installed": true,
+      "approval_status": "owner-approved; installed2026-11-12",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "review": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "recovered_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g2_corner-v5/transmission_g2_corner.blend",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g2_corner-v5/transmission_g2_corner.blend"
+      ]
+    },
+    {
+      "id": "transmission_g3_corner",
+      "name": "Transmission G3 \u00b7 Corner",
+      "industry": "power",
+      "family": "mechanical_transmission",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "kind": "module",
+      "status": "reviewed-installed",
+      "in_catalog": true,
+      "installed": true,
+      "approval_status": "owner-approved; installed2026-11-12",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "review": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "recovered_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g3_corner-v5/transmission_g3_corner.blend",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g3_corner-v5/transmission_g3_corner.blend"
+      ]
+    },
+    {
+      "id": "transmission_g2_tee",
+      "name": "Transmission G2 \u00b7 Tee",
+      "industry": "power",
+      "family": "mechanical_transmission",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "kind": "module",
+      "status": "reviewed-installed",
+      "in_catalog": true,
+      "installed": true,
+      "approval_status": "owner-approved; installed2026-11-12",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "review": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "recovered_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g2_tee-v5/transmission_g2_tee.blend",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g2_tee-v5/transmission_g2_tee.blend"
+      ]
+    },
+    {
+      "id": "transmission_g3_tee",
+      "name": "Transmission G3 \u00b7 Tee",
+      "industry": "power",
+      "family": "mechanical_transmission",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "kind": "module",
+      "status": "reviewed-installed",
+      "in_catalog": true,
+      "installed": true,
+      "approval_status": "owner-approved; installed2026-11-12",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "review": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "recovered_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g3_tee-v5/transmission_g3_tee.blend",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g3_tee-v5/transmission_g3_tee.blend"
+      ]
+    },
+    {
+      "id": "transmission_g2_cross",
+      "name": "Transmission G2 \u00b7 Cross",
+      "industry": "power",
+      "family": "mechanical_transmission",
+      "grade": 2,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "kind": "module",
+      "status": "reviewed-installed",
+      "in_catalog": true,
+      "installed": true,
+      "approval_status": "owner-approved; installed2026-11-12",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "review": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "recovered_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g2_cross-v5/transmission_g2_cross.blend",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g2_cross-v5/transmission_g2_cross.blend"
+      ]
+    },
+    {
+      "id": "transmission_g3_cross",
+      "name": "Transmission G3 \u00b7 Cross",
+      "industry": "power",
+      "family": "mechanical_transmission",
+      "grade": 3,
+      "brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "kind": "module",
+      "status": "reviewed-installed",
+      "in_catalog": true,
+      "installed": true,
+      "approval_status": "owner-approved; installed2026-11-12",
+      "installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "review": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+      "recovered_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g3_cross-v5/transmission_g3_cross.blend",
+      "exact_blend_matches": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/builds/transmission_g3_cross-v5/transmission_g3_cross.blend"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "armoury",
+      "reason": "military/defence"
+    },
+    {
+      "id": "armoury_g2",
+      "reason": "military/defence"
+    },
+    {
+      "id": "brewery_g1",
+      "reason": "agricultural"
+    },
+    {
+      "id": "digester_g1",
+      "reason": "agricultural"
+    },
+    {
+      "id": "farm_g1",
+      "reason": "agricultural"
+    },
+    {
+      "id": "farm_g2",
+      "reason": "agricultural"
+    },
+    {
+      "id": "farm_g3",
+      "reason": "agricultural"
+    },
+    {
+      "id": "farm_g4",
+      "reason": "agricultural"
+    },
+    {
+      "id": "farm_g5",
+      "reason": "agricultural"
+    },
+    {
+      "id": "fortification",
+      "reason": "military/defence"
+    },
+    {
+      "id": "fortification_g2",
+      "reason": "military/defence"
+    },
+    {
+      "id": "fortification_g3",
+      "reason": "military/defence"
+    },
+    {
+      "id": "manned_defence_g1",
+      "reason": "military/defence"
+    },
+    {
+      "id": "manned_defence_g2",
+      "reason": "military/defence"
+    },
+    {
+      "id": "manned_defence_g3",
+      "reason": "military/defence"
+    },
+    {
+      "id": "manned_defence_g4",
+      "reason": "military/defence"
+    },
+    {
+      "id": "palisade",
+      "reason": "military/defence"
+    },
+    {
+      "id": "surveillance_g2",
+      "reason": "military/defence"
+    },
+    {
+      "id": "surveillance_g3",
+      "reason": "military/defence"
+    },
+    {
+      "id": "surveillance_g4",
+      "reason": "military/defence"
+    },
+    {
+      "id": "training_g1",
+      "reason": "military/defence"
+    },
+    {
+      "id": "training_g2",
+      "reason": "military/defence"
+    },
+    {
+      "id": "training_g3",
+      "reason": "military/defence"
+    },
+    {
+      "id": "trap",
+      "reason": "military/defence"
+    },
+    {
+      "id": "watchtower",
+      "reason": "military/defence"
+    }
+  ],
+  "counts": {
+    "awaiting-batch-concept-waiver": 38,
+    "needs-brief": 3,
+    "ready-for-owner-review": 1,
+    "reviewed-installed": 28
+  },
+  "approved_boiler_installation": "docs/asset-workflow/reviews/boiler-g2/installation-2026-11-07.json",
+  "next_new_family": "Gas Reactors G1\u2013G3 built and staged for Blender appearance review. No installation or next family authorized.",
+  "remaining_without_blender_source": 41,
+  "additional_rebuilds": [
+    {
+      "id": "pump",
+      "name": "Water Pump G1",
+      "status": "reviewed-installed",
+      "authorization": "User requests restart of rudimentary G1; separate concepts before modelling",
+      "preserve_live_asset_until_approval": true,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump-legibility-v5/pump.blend",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump-install-final-v1/pump.glb",
+      "review": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
+      "approval_status": "owner-approved; installed 2026-11-09",
+      "in_catalog": true,
+      "approval_date": "2026-11-09",
+      "installation": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump-install-final-v1/pump.blend"
+    }
+  ],
+  "transmission_junction_backlog": "docs/asset-workflow/reviews/transmission-2026-11-09/junction-backlog.json",
+  "transmission_junction_installation": "docs/asset-workflow/installations/transmission-junctions-2026-11-12/installed.json",
+  "gas_turbine_g2_installation": "docs/asset-workflow/installations/gas-turbine-g2-2026-11-13/installed.json",
+  "generator_tl5_plus_review": {
+    "date": "2026-11-14",
+    "receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/revised-v8-blender-review.json",
+    "revision": "paired-v8",
+    "installed": true
+  },
+  "generator_tl5_plus_installation": {
+    "date": "2026-11-14",
+    "receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/generators-g5-g6-2026-11-14/installed.json",
+    "revision": "paired-v8",
+    "installed": true
+  },
+  "heat_battery_concept_review": {
+    "date": "2026-11-14",
+    "plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/heat-batteries-2026-11-14/concept-plan.json",
+    "concepts": 4,
+    "paid_requests": 4,
+    "modelled": false,
+    "installed": false
+  },
+  "heat_battery_build_review": {
+    "date": "2026-11-14",
+    "status": "reviewed-installed",
+    "receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/heat-batteries-2026-11-14/installed.json",
+    "installed": true
+  },
+  "heat_battery_installation": {
+    "date": "2026-11-14",
+    "status": "reviewed-installed",
+    "receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/heat-batteries-2026-11-14/installed.json",
+    "installed": true
+  },
+  "electrolyser_concept_review": {
+    "date": "2026-11-14",
+    "plan": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/concept-plan.json",
+    "review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/owner-review.md",
+    "status": "paired-concepts-awaiting-owner-approval"
+  },
+  "electrolyser_g1_build_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/g1-detail/review.json",
+  "electrolyser_g1_installation": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/electrolyser-g1-2026-11-14/installed.json",
+  "electrolyser_g2_build_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/g2-detail/review.json",
+  "electrolyser_g2_installation": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/electrolyser-g2-2026-11-14/installed.json",
+  "electrolyser_g3_build_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/g3-detail/review.json",
+  "electrolyser_g3_installation": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/electrolyser-g3-2026-11-14/installed.json",
+  "gas_reactor_build_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-16-shapes/blender-review.json",
+  "gas_reactor_installation": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/gas-reactors-2026-11-16/installed.json"
+}

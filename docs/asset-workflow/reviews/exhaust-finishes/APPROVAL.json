@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-13",
+  "instruction": "ok, approved. do furnace all grades next",
+  "scope": "Exhaust G1-G2 appearance approval; assets remain staged",
+  "assets": [
+    {
+      "id": "exhaust_tower",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_tower/exhaust_tower.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_tower/exhaust_tower.glb",
+      "artifacts": {
+        ".blend": "e7db947d938405ad1b31c2ecf72587a22629e373043f5e00a04761be73ac9721",
+        ".glb": "9370c7638ed6f3eec71451f539527859f6da5aba7de335381047be20bc05426b"
+      }
+    },
+    {
+      "id": "exhaust_chimneys",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_chimneys/exhaust_chimneys.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_chimneys/exhaust_chimneys.glb",
+      "artifacts": {
+        ".blend": "1efcbbca52eac0ac9bb65fb6497819906a9e8bae9f42fcedc0e01afa0430862a",
+        ".glb": "1e0e7179fb4b026380186a220abebd7e3bb5fd95830ab38d2085ce5b7466a5f7"
+      }
+    }
+  ]
+}

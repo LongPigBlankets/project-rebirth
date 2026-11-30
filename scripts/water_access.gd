@@ -59,7 +59,8 @@ static func choose(world,s: SettlerData) -> Dictionary:
 	for b in world.buildings:
 		if b.kind!="storage" or not world.usable_building(b) or stored(b)<1 or world.stock.water<1: continue
 		for tile in access_tiles(b): options.append({"kind":"storage","building":b.id,"tile":tile})
-	for tile in world.river_banks: options.append({"kind":"river","building":-1,"tile":tile})
+	for tile in world.river_banks:
+		if world.WaterSupply.can_drink(world,tile): options.append({"kind":"river","building":-1,"tile":tile})
 	options.sort_custom(func(a,b): return s.position.distance_squared_to(Definitions.tile_center(a.tile))<s.position.distance_squared_to(Definitions.tile_center(b.tile)))
 	for option in options:
 		if free_access(world,s,option.tile) and not world.navigation.get_id_path(Definitions.world_tile(s.position),option.tile).is_empty(): return option
@@ -67,7 +68,7 @@ static func choose(world,s: SettlerData) -> Dictionary:
 
 static func valid(world,s: SettlerData) -> bool:
 	if not world.walkable(s.need_target): return false
-	if s.water_source.get("kind")=="river": return s.need_target in world.river_banks
+	if s.water_source.get("kind")=="river": return s.need_target in world.river_banks and world.WaterSupply.can_drink(world,s.need_target)
 	if s.water_source.get("kind")=="storage":
 		var b=world.get_building(int(DataSchema.number(s.water_source.get("building"),-1)))
 		return world.usable_building(b) and b.kind=="storage" and stored(b)>=1 and world.stock.water>=1 and s.need_target in access_tiles(b)

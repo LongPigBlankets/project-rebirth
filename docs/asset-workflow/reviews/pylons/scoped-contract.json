@@ -1,0 +1,101 @@
+{
+  "id": "overground_pylons",
+  "status": "visual candidates",
+  "industry": "power",
+  "technology_levels": "Not assigned; these are transport grades, not automatically TL1\u20134.",
+  "orientation": "Local Z is the cable run; X spans the crossarm; Y up. Ground-centred pivot.",
+  "circuit": "Three AC phases for this visual kit; transformer ladder is the voltage boundary. No arbitrary AC/DC conversion.",
+  "scope": "Four straight-line/tangent supports first. Cable spans, bends, dead ends, junction stations and electrical simulation are separate follow-up work. No underground assets.",
+  "grades": [
+    {
+      "id": "pylon_g1",
+      "grade": 1,
+      "nominal_kv": null,
+      "label": "Rudimentary timber pole",
+      "stability": "rudimentary / semi-stable requested; gameplay behaviour unspecified",
+      "foundation_m": [
+        2,
+        2
+      ],
+      "visual_envelope_m": [
+        5,
+        8.8,
+        2
+      ],
+      "design": "Single timber pole, braced wood crossarm, dark iron straps, three glazed pin insulators. No concrete slab.",
+      "bundle_count": 1
+    },
+    {
+      "id": "pylon_g2",
+      "grade": 2,
+      "nominal_kv": 100,
+      "label": "Basic lattice pylon",
+      "foundation_m": [
+        5,
+        5
+      ],
+      "visual_envelope_m": [
+        11,
+        20,
+        5
+      ],
+      "design": "Tapered four-foot lattice tower. Two suspended outer phases and one centre post insulator; two shield-wire horns.",
+      "bundle_count": 1
+    },
+    {
+      "id": "pylon_g3",
+      "grade": 3,
+      "nominal_kv": 400,
+      "label": "High-voltage cat-head pylon",
+      "foundation_m": [
+        7,
+        7
+      ],
+      "visual_envelope_m": [
+        18,
+        31,
+        7
+      ],
+      "design": "Broad open-centre cat-head lattice; three suspension assemblies, twin-conductor saddles, two tall shield horns.",
+      "bundle_count": 2
+    },
+    {
+      "id": "pylon_g4",
+      "grade": 4,
+      "nominal_kv": 800,
+      "label": "Ultra-high-voltage portal pylon",
+      "foundation_m": [
+        20,
+        7
+      ],
+      "visual_envelope_m": [
+        28,
+        42,
+        7
+      ],
+      "design": "Twin heavily braced lattice legs, deep portal cross-truss, three V-string suspension sets with grading rings and six-conductor yokes.",
+      "bundle_count": 6
+    }
+  ],
+  "materials": "Shared timber, dark iron, satin galvanised-looking steel, porcelain, shared FineConcrete only for G2+. Small power-burgundy identification plates.",
+  "contracts": {
+    "wire_anchors": "Explicit per-phase and per-subconductor markers, plus shield-wire markers. Two-way cable span attachment along local \u00b1Z; do not flatten into 1.05m ground goods ports.",
+    "upgrades": "Preserve phase labels A/B/C. Higher grades grow and lift/re-space wire attachment points; future upgrades must reroute spans and revalidate clearance. No drop-in geometry promise.",
+    "clearance": "Document model envelopes separately from future electrical exclusion corridors. Illustrative game-scale structures, not construction-certified HV clearance designs.",
+    "motion": "Static structures; no wind or sag simulation in the pylon mesh.",
+    "throughput": "Not assigned; no nominal kV-to-MW conversion invented."
+  },
+  "budget": {
+    "near": 100000,
+    "medium": 55000,
+    "far": 28000,
+    "surfaces": 12
+  },
+  "references": [
+    "https://www.nationalgrid.com/stories/energy-explained/what-is-a-pylon",
+    "https://www.nationalgrid.com/document/153691/download",
+    "https://www.transgrid.com.au/media/rbqf2tzj/humelink-transmission-towers-fact-sheet.pdf",
+    "https://plp.com/energy/transmission/string-assemblies-hardware/string-assemblies/hex-bundle-assemblies/suspension-assembly-tangent-hex-bundle-765kv-100k-s-vs-62-90-602",
+    "https://hubbellcdn.com/catalogfull/CA08051E_Insulators_QSilSuspension.pdf"
+  ]
+}

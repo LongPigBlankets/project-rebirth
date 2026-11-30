@@ -31,7 +31,13 @@ func _init() -> void:
 		expect(furnace.worker_capacity()==2,"Two furnace workers preserved")
 		var reload:=BuildingData.from_dict(furnace.to_dict())
 		expect(reload.kind=="furnace" and reload.progress==2345,"Existing save type and progress preserved")
-		expect(reload.furnace_layout==2 and reload.footprint()==furnace.footprint(),"New long layout survives save/load")
+		expect(reload.furnace_layout==3 and reload.footprint()==Vector2i(5,5),"New approved layout survives save/load")
+		var long_record:=furnace.to_dict(); long_record.furnace_layout=2
+		var old_long:=BuildingData.from_dict(long_record)
+		var long_size:=Vector2i(6,3) if turn%2==0 else Vector2i(3,6)
+		expect(old_long.furnace_layout==2 and old_long.footprint()==long_size,"Saved long footprint is preserved")
+		expect(Modules.ports(old_long)[0].cell==old_long.tile+Modules.rotate(Vector2i(5,1),turn,Vector2i(6,3)),"Saved long ventilation location is preserved")
+		expect(BuildingData.from_dict(old_long.to_dict()).footprint()==long_size,"Long layout survives resaving")
 		var legacy_record:=furnace.to_dict(); legacy_record.erase("furnace_layout")
 		var legacy:=BuildingData.from_dict(legacy_record)
 		expect(legacy.furnace_layout==1 and legacy.footprint()==Vector2i(3,3),"Old saves retain compact footprint")
@@ -39,12 +45,20 @@ func _init() -> void:
 		expect(BuildingData.from_dict(legacy.to_dict()).furnace_layout==1,"Legacy layout survives resaving")
 		var fake:Dictionary=Modules.ports(vent)[0]; fake.owner_kind="heat_source"
 		expect(not Modules.ports_match(port,fake),"Furnace air port accepts only Ventilation")
+	# Saved layouts must also keep their matching model after a catalog route is installed.
+	var paths:={1:"res://assets/buildings/furnace/basic_blast_furnace_compact.glb",2:"res://assets/buildings/furnace/basic_blast_furnace.glb",3:"res://assets/buildings/reviewed/furnace_g1.glb"}
+	for layout in paths:
+		var model:=preload("res://scripts/steel_factory.gd").create("furnace",layout==1,layout)
+		expect(model!=null and model.scene_file_path==paths[layout],"Matching model for saved/new furnace layout "+str(layout))
+		if model!=null:model.free()
 	# Real placement and production, not only fabricated network records.
 	var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true; w.resources.clear(); w.buildings.clear(); w.settlers.clear(); w.frontier.carts.clear(); w.terrain_heights.clear(); w.rebuild_navigation()
 	var furnace:BuildingData=w.place_building("furnace",Vector2i(40,30),0,true)
 	expect(furnace!=null,"Furnace can be placed")
 	if furnace!=null:
-		var vent:BuildingData=w.place_building("rudimentary_ventilation",Vector2i(46,30),0,true)
+		var port:Dictionary=Modules.ports(furnace)[0]
+		var vent_tile:Vector2i=port.cell+port.direction-Vector2i(0,1)
+		var vent:BuildingData=w.place_building("rudimentary_ventilation",vent_tile,0,true)
 		expect(vent!=null,"Ventilation can physically adjoin furnace")
 		w.industry.rebuild(w)
 		expect(w.industry.connected(w,furnace,"air")==vent,"Placed air connection")

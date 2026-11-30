@@ -1,0 +1,13 @@
+# Transformer buildings — G1 and G2
+
+Two direct Blender design candidates using the established shared industrial finishes. Both occupy 8×8m, pivot at the footprint centre; south-facing service cabinets. G1 steps 100→400kV, G2 steps 400→800kV. These are voltage changes, not power generation. No new paid concept request is needed for this direct modelling pass.
+
+G1: oil-filled grey rectangular tank with restrained burgundy band, bolted lid, three lower-voltage and three higher-voltage ribbed porcelain bushings, radiator banks, supported horizontal conservator, connected oil expansion pipe/breather, tap changer and accessible marshalling cabinet. G2: taller broader tank, larger bushing sheds and grading/corona rings, larger banks with guarded fans, oil circulation headers and a more developed control cabinet. Shared concrete foundation and oil containment kerbs; fixed electrical anchor sides.
+
+No brick, chimney, smoke, furnace, exposed internal windings, floating conductors or unsupported pipes. The equipment is stylised to fit 8×8m; it does not certify real 400/800kV outdoor insulation clearances. No full switchyard is implied. Cabinet service aisle ≥0.8m; controls at reachable height. Same slab and logical network-anchor coordinates, but G2's higher input voltage requires an upstream change, not a free compatible grade swap.
+
+Reference mechanism: Siemens Energy power-transformer offerings and Hitachi Energy oil/air condenser bushings (URLs in scoped-contract.json). Reuse clean enamel, rough sheet grey, satin steel, dark alloy, porcelain, cable black and FineConcrete. All geometry in metres, three LODs, editable components retained in the .blend. Direct author review from opposite isometric views and in Godot; no independent review or simulated electrical safety claimed.
+
+Gameplay draft: no electricity route longer than 1000m without a transformer. This requires an electrical topology model; the current power_network.gd pools mechanical shaft power and records generator output, rather than tracing voltage-labelled electrical routes. Do not enforce the rule by proximity or overlapping circles. Record the alternative of repairable, pre-existing inter-zone/off-map transformer stations. Leave both decisions visible and unimplemented until the connection model is settled. Rated throughput, losses, costs and research levels are unspecified and must not be guessed into live data.
+
+Revision: assign G1 to TL4 and G2 to TL5. Preserve G1 geometry. G2 gains a 2.10m burgundy body band (previously 0.95m), framed louvred cooling cassettes, burgundy fan-duct lips and a larger digital control display. Cooling fins remain behind the open louvres. Preserve the 8×8m plot and connection anchors.

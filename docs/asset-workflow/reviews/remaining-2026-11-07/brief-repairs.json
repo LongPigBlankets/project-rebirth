@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-07",
+  "changes": [
+    {
+      "asset": "press_g1",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "press_g2",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "press_g3",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "press_g4",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "joining_g1",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "joining_g2",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "joining_g3",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "joining_g4",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "gas_reactor_g1",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "gas_reactor_g2",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "gas_reactor_g3",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "liquid_reactor_g1",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "heat_battery_g1",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "heat_battery_g2",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "heat_battery_g3",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "heat_battery_g4",
+      "finding": "D01",
+      "resolution": "Heat remains an adjacency-transfer class with the same anchor and circuit; no inventory good is declared or added."
+    },
+    {
+      "asset": "crusher_g2",
+      "finding": "D02",
+      "resolution": "Replaced uphill passive feed with a low receiving hopper and enclosed positively driven screw lift; external anchor unchanged."
+    },
+    {
+      "asset": "gas_reactor_g3",
+      "finding": "D03",
+      "resolution": "Reconciled 1.32m OD,0.16m wall,1.00m bore,0.80m basket and0.10m radial annulus; widened lifting-frame clearance."
+    },
+    {
+      "asset": "generator_g5",
+      "finding": "D04",
+      "resolution": "Added dimensioned casing-clearance pocket and separated load-bearing pads; fixed shaft axis retained."
+    },
+    {
+      "asset": "generator_g6",
+      "finding": "D04",
+      "resolution": "Added dimensioned casing-clearance pocket and separated load-bearing pads; fixed shaft axis retained."
+    },
+    {
+      "asset": "transmission_g3",
+      "finding": "D12",
+      "resolution": "Mechanical release closes the brake control path without adding pneumatic equipment."
+    },
+    {
+      "asset": "joining_g4",
+      "finding": "D05",
+      "resolution": "Quench loop returns from elevated riser to the real chamber wall; hot return remains separate."
+    },
+    {
+      "asset": "cleanroom_g1",
+      "finding": "D06",
+      "resolution": "Raft dimensions reconciled to the existing6x6-tile plot and11.6m plan."
+    },
+    {
+      "asset": "cleanroom_g2",
+      "finding": "D06",
+      "resolution": "Raft dimensions reconciled to the existing6x6-tile plot and11.6m plan."
+    },
+    {
+      "asset": "cleanroom_g3",
+      "finding": "D06",
+      "resolution": "Raft dimensions reconciled to the existing6x6-tile plot and11.6m plan."
+    },
+    {
+      "asset": "cleanroom_g3",
+      "finding": "D07",
+      "resolution": "Replaced overlapping48-unit roof with a dimensioned20-unit layout preserving all four walk-on skylights; final geometry still requires access validation."
+    }
+  ],
+  "scope": "Brief repairs only; no geometry or gameplay changes; findings not listed here remain open for scoped blockout review."
+}

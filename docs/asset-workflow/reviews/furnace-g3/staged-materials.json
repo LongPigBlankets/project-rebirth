@@ -1,0 +1,10 @@
+{
+  "status": "appearance approved; awaiting installation",
+  "assets": {
+    "furnace_g3": {
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g3/build-v6/furnace_g3/furnace_g3.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g3/build-v6/furnace_g3/furnace_g3.blend",
+      "review": "docs/asset-workflow/reviews/furnace-g3/manifest.json"
+    }
+  }
+}

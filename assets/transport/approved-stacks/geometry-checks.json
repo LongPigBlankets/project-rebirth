@@ -1,0 +1,5 @@
+{
+  "checks": 86724,
+  "failures": [],
+  "scope": "Three LODs per scenario; shared feet, slot separation, belt/rack BVH intersections, all route geometry against columns/side braces, central goods clearance. Not structural certification or exhaustive fixed-to-fixed contact validation."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "transformer_ruined_variants",
+  "status": "appearance review; not installed",
+  "footprint_m": [
+    8,
+    8
+  ],
+  "variants": [
+    {
+      "id": "transformer_g1_ruined",
+      "base_building": "transformer_g1",
+      "state": "ruined",
+      "grade": 1,
+      "technology_level": 4,
+      "restores_to": "transformer_g1",
+      "voltage_rating_before_damage": {
+        "input_kv": 100,
+        "output_kv": 400
+      }
+    },
+    {
+      "id": "transformer_g2_ruined",
+      "base_building": "transformer_g2",
+      "state": "ruined",
+      "grade": 2,
+      "technology_level": 5,
+      "restores_to": "transformer_g2",
+      "voltage_rating_before_damage": {
+        "input_kv": 400,
+        "output_kv": 800
+      }
+    }
+  ],
+  "working": false,
+  "ports": [],
+  "design": "Ruined appearance states of existing grades, not new ladder rungs. Ruptured tank shells, exposed windings, stripped and bent cooling equipment, smashed porcelain, hanging broken cables and grounded debris. Preserve slab and recognisable burgundy category paint. No live arcs or powered fans.",
+  "repair_gameplay": "Not implemented; repair costs, pre-existing map sites and zone unlocks remain undecided.",
+  "source_build": "build-v4",
+  "ruined_build": "ruins-v5",
+  "porcelain_finish": "Soot, grey runoff, cracks and chipped ceramic sheds. Ceramic is nonmetallic; rust is restricted to metal fixtures."
+}

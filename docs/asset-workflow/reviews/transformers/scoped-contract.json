@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "transformer",
+  "status": "visual design candidates; not installed",
+  "industry": "power",
+  "footprint_m": [
+    8,
+    8
+  ],
+  "pivot": "footprint centre at ground level",
+  "front": "south (+Z)",
+  "technology_levels": "G1 TL4; G2 TL5 \u2014 visual and candidate design contract, pending gameplay integration",
+  "grades": [
+    {
+      "id": "transformer_g1",
+      "grade": 1,
+      "input_kv": 100,
+      "output_kv": 400,
+      "height_limit_m": 6.5,
+      "mechanism": "Oil-filled transformer with natural air radiator banks and conservator",
+      "technology_level": 4
+    },
+    {
+      "id": "transformer_g2",
+      "grade": 2,
+      "input_kv": 400,
+      "output_kv": 800,
+      "height_limit_m": 9.5,
+      "mechanism": "Oil-filled transformer with forced-air louvred cooling cassettes, taller bushings, corona rings and digital monitoring",
+      "technology_level": 5
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "electric_in",
+      "position_m": [
+        -4,
+        0.65,
+        0
+      ],
+      "side": "west"
+    },
+    {
+      "id": "electric_out",
+      "position_m": [
+        4,
+        0.65,
+        0
+      ],
+      "side": "east"
+    }
+  ],
+  "interface_semantics": "Logical electricity network anchors; roof bushings represent three-phase terminals. No exposed wire crosses the plot edge in the unconnected asset. Voltage is grade-specific; footprint compatibility does not imply live 100kV->400kV input upgrade compatibility.",
+  "operating_contract": {
+    "voltage_unit": "kV",
+    "current_unit": "A",
+    "frequency_change": false,
+    "generates_power": false,
+    "rated_mva": null,
+    "efficiency": null,
+    "losses_kw": null,
+    "untransformed_route_limit_m": 1000,
+    "limit_status": "requested design rule, not yet wired into runtime",
+    "topology_options": [
+      "Explicit electrical links, length measured along each route, transformer boundary resets distance; geometric generation-zone overlap must not bypass it",
+      "Pre-existing repairable transformer stations unlock power exchange between separate zones/off-map links"
+    ],
+    "active_topology": null,
+    "voltage_upgrade_rule": "Changing grade requires a compatible upstream voltage or an explicit game abstraction; do not silently accept 100 kV at G2."
+  },
+  "visual_contract": {
+    "shared_materials": true,
+    "category_accents": "G1 restrained burgundy band; G2 broad burgundy tank band with burgundy cooling cassette frames and circular fan-duct lips",
+    "foundation": "shared FineConcrete",
+    "access_clearance_m": 0.8,
+    "moving_parts": "Fans modelled at rest; no functioning animation claimed",
+    "physical_scope": "Compressed strategy-game equipment on an 8x8 plot, not scale-certified 400/800kV air-insulated switchyard clearances. Off-plot safety exclusion and upstream/downstream switchgear are not included."
+  },
+  "budget": {
+    "near": 160000,
+    "medium": 90000,
+    "far": 45000,
+    "surfaces": 16
+  },
+  "references": [
+    "https://www.hitachienergy.com/us/en/products-and-solutions/insulation-and-components/transformer-insulation-components/transformer-bushings/bushings-product-selection/ac-bushing-type-goe",
+    "https://www.siemens-energy.com/global/en/home/products-services/product/power-transformers.html"
+  ]
+}

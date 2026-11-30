@@ -48,7 +48,7 @@ func configure(settings:Environment,light:DirectionalLight3D) -> void:
 	var sky:=Sky.new()
 	sky.sky_material=sky_material
 	settings.sky=sky
-	settings.background_mode=Environment.BG_COLOR
+	settings.background_mode=Environment.BG_SKY
 	settings.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
 	settings.ambient_light_source=Environment.AMBIENT_SOURCE_SKY
 	settings.ambient_light_sky_contribution=0.75

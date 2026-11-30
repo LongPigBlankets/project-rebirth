@@ -1,17 +1,19 @@
 shader_type spatial;
+uniform bool quarry_surface = false;
+uniform bool has_shafts = false;
+uniform sampler2D shaft_openings : filter_nearest, repeat_disable;
+uniform vec4 dynamic_water_rect = vec4(0.0);
 uniform vec3 meadow_tint=vec3(0.43,0.64,0.56);
 uniform float look_saturation : hint_range(0.0,1.0) = 1.0;
 uniform float ground_detail_amount : hint_range(0.0,1.0) = 1.0;
 uniform sampler2D ground_mosaic : filter_linear_mipmap, repeat_disable;
 uniform sampler2D dirt_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D dirt_surface : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D grass_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D grass_surface : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D meadow_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D soil_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D soil_surface : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rock_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D rock_surface : filter_linear_mipmap_anisotropic, repeat_enable;
+// Pack relief, roughness and AO maps to leave texture units for Compatibility lighting.
+uniform sampler2DArray surface_maps : filter_linear_mipmap_anisotropic, repeat_enable;
 varying vec3 world;
 varying vec3 terrain_normal;
 float hash(vec2 p) { vec3 a=fract(vec3(p.xyx)*0.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
@@ -24,6 +26,16 @@ void vertex() {
 	terrain_normal=normalize(MODEL_NORMAL_MATRIX*NORMAL);
 }
 void fragment() {
+	if (has_shafts && !quarry_surface) {
+		vec2 grid=world.xz*0.5;
+		ivec2 tile=ivec2(floor(grid))+ivec2(50,25);
+		if(all(greaterThanEqual(tile,ivec2(0))) && all(lessThan(tile,textureSize(shaft_openings,0)))) {
+			vec4 bounds=texelFetch(shaft_openings,tile,0);
+			vec2 p=fract(grid);
+			if(all(greaterThanEqual(p,bounds.xy)) && all(lessThan(p,bounds.zw))) discard;
+		}
+	}
+	if(world.x>=dynamic_water_rect.x && world.z>=dynamic_water_rect.y && world.x<dynamic_water_rect.z && world.z<dynamic_water_rect.w) discard;
 	// Real per-plot excavation geometry fills this reserved cut-out.
 	if(world.x>=138.0 && world.x<148.0 && world.z>=100.0 && world.z<110.0) { discard; }
 	float macro=noise(world.xz*0.047)*0.65+noise(world.xz*0.16)*0.35;
@@ -32,14 +44,14 @@ void fragment() {
 	// Baked blade relief at 2.5m repeat; macro moisture prevents a tiled lawn.
 	vec2 uv=world.xz*0.4;
 	vec4 grass=texture(grass_color,uv);
-	vec4 gs=texture(grass_surface,uv);
+	vec4 gs=texture(surface_maps,vec3(uv,0.0));
 	vec2 rotated=vec2(-uv.y,uv.x)*0.731+vec2(0.37,0.61);
 	grass=mix(grass,texture(grass_color,rotated),0.35);
-	vec4 alternate=texture(grass_surface,rotated);
+	vec4 alternate=texture(surface_maps,vec3(rotated,0.0));
 	alternate.rg=vec2(alternate.g,1.0-alternate.r);
 	gs=mix(gs,alternate,0.35);
 	vec4 soil=texture(soil_color,uv*0.83);
-	vec4 ss=texture(soil_surface,uv*0.83);
+	vec4 ss=texture(surface_maps,vec3(uv*0.83,1.0));
 	float shore=COLOR.r;
 	float river=1.0-smoothstep(75.0,100.0,world.x);
 	// River turf reaches a narrow soil bank, instead of a broad gravel beach.
@@ -69,7 +81,7 @@ void fragment() {
 	float gravel_patch=smoothstep(0.14,0.84,mosaic.g+ragged)*inland*mix(0.65,0.18,meadow_lod);
 	if(dirt_patch>0.001) {
 		vec4 dirt=texture(dirt_color,uv*0.91);
-		vec4 ds=texture(dirt_surface,uv*0.91);
+		vec4 ds=texture(surface_maps,vec3(uv*0.91,3.0));
 		color=mix(color,dirt.rgb*vec3(0.74,0.70,0.63),dirt_patch);
 		detail=mix(detail,ds,dirt_patch);
 	}
@@ -83,7 +95,13 @@ void fragment() {
 		vec3 weights=pow(abs(terrain_normal),vec3(4.0)); weights/=max(dot(weights,vec3(1)),0.001);
 		vec3 stone=texture(rock_color,world.zy*0.22).rgb*weights.x+texture(rock_color,world.xz*0.22).rgb*weights.y+texture(rock_color,world.xy*0.22).rgb*weights.z;
 		color=mix(color,stone*(0.66+macro*0.25),rock);
-		detail=mix(detail,texture(rock_surface,world.xz*0.22),rock);
+		detail=mix(detail,texture(surface_maps,vec3(world.xz*0.22,2.0)),rock);
+	}
+	if (quarry_surface && COLOR.g>0.001) {
+		vec3 rock_face=texture(rock_color,vec2(world.x+world.z,world.y)*0.8).rgb;
+		float layer=0.85+0.15*sin(world.y*28.0+2.0*macro+noise(world.xz*2.0));
+		vec3 floor_dust=mix(soil.rgb,texture(dirt_color,uv).rgb,0.62)*vec3(1.12,1.03,0.88);
+		color=mix(color,mix(floor_dust,rock_face*layer,smoothstep(0.08,0.48,slope)),COLOR.g);
 	}
 	float wet=smoothstep(0.28,0.58,shore);
 	ALBEDO=color*mix(1.0,0.53,wet);

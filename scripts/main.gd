@@ -17,6 +17,7 @@ var building_progress_bar: ProgressBar
 var building_panel: PanelContainer
 var settler_inspector: VBoxContainer
 var save_manager=preload("res://scripts/save_manager.gd").new()
+var water_panel: PanelContainer
 var save_panel: PanelContainer
 
 const SAVE_PATH: String = "user://settlement.json"
@@ -728,6 +729,11 @@ func _create_ui() -> void:
 	_button(actions, "Founders", _show_settlers_panel)
 	_button(actions, "Debug log", func() -> void: log_panel.visible = not log_panel.visible)
 	_button(actions,"Terminal · F12",_toggle_terminal)
+	_button(actions,"River water",func():
+		if water_panel==null:
+			water_panel=preload("res://scripts/water/game_water_panel.gd").new(); water_panel.game=self; ui.add_child(water_panel)
+		else: water_panel.visible=not water_panel.visible
+	)
 	_button(actions, "Goods Graph · G", func() -> void: _toggle_overlay("goods"))
 	_button(actions, "Research · T", func() -> void: _toggle_overlay("research"))
 	for button in actions.get_children():
@@ -1207,7 +1213,10 @@ func _refresh_live_details() -> void:
 				stored.append("%s G%d: %.1f"%[Definitions.GOODS[state.Inventory.good(token)].name,state.Inventory.grade(token),b.inventory_buffers[token]])
 			if not stored.is_empty(): live_details.text+="\nBuffers: "+" · ".join(stored)
 		if b.kind=="storage": live_details.text+="\nWater delivered here: %d\nUsable for drinking and bottle refills\nSettlement stock: Hematite %d\nCar Engines %d · Fuels %d" % [state.Water.stored(b),state.stock.hematite,state.stock.car_engine,state.stock.fuels]
-		if b.kind=="pump": live_details.text+="\nOutput must be hauled to storage.\nIdle settlers carry up to 3 water per trip."
+		if b.kind=="pump":
+			live_details.text+="\nSource: %s · extracted %.3f m³\nOutput is hauled to storage.\nChoose River / Groundwater in River water → Machinery."%[str(b.stats.get("water_source_active",b.stats.get("water_source","auto"))),float(b.stats.get("water_extracted_m3",0))]
+		if b.kind in ["hydro_turbine","kaplan_turbine"]:
+			live_details.text+="\nFlow %.2f m³/s · net head %.2f m\nDam connection heights and upgrade: River water → Machinery"%[float(b.stats.get("hydro_flow_m3s",0)),float(b.stats.get("hydro_head_m",0))]
 		if b.kind=="furnace":
 			live_details.text+="\nMolten Hematite in furnace: %.2f"%DataSchema.number(b.inventory_buffers.get("molten_hematite"))
 			var vent=state.get_building(int(DataSchema.dictionary(b.stats.get("connections")).get("air",-1)))

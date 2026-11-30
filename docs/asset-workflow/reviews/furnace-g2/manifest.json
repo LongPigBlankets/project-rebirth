@@ -1,0 +1,552 @@
+{
+  "status": "appearance approved; not installed",
+  "asset": {
+    "id": "furnace_g2",
+    "grade": 2,
+    "tech_level": 3,
+    "ventilation_grade": 1,
+    "centre_x": 0,
+    "surface_cap": 20,
+    "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g2/build-v5/furnace_g2/furnace_g2.glb",
+    "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g2/build-v5/furnace_g2/furnace_g2.blend",
+    "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g2/build-v5/furnace_g2/manifest.json"
+  },
+  "build": {
+    "id": "furnace_g2",
+    "grade": 2,
+    "tech_level": 3,
+    "height_max": 9,
+    "footprint_m": [
+      10,
+      10
+    ],
+    "metrics": {
+      "near": {
+        "triangles": 36092,
+        "surfaces": 10,
+        "assemblies": {
+          "Steel": {
+            "triangles": 36092,
+            "surfaces": 10
+          }
+        }
+      },
+      "medium": {
+        "triangles": 21190,
+        "surfaces": 10,
+        "assemblies": {
+          "Steel": {
+            "triangles": 21190,
+            "surfaces": 10
+          }
+        }
+      },
+      "far": {
+        "triangles": 13148,
+        "surfaces": 10,
+        "assemblies": {
+          "Steel": {
+            "triangles": 13148,
+            "surfaces": 10
+          }
+        }
+      }
+    },
+    "markers": {
+      "Port_air": [
+        5,
+        1.05,
+        0
+      ],
+      "TapOutlet": [
+        0.95,
+        0.28,
+        2.85
+      ],
+      "ChargingThroat": [
+        0.95,
+        8.243584473912836,
+        0
+      ],
+      "ExhaustTakeoff": [
+        1.97,
+        7.883584473912835,
+        0
+      ],
+      "ExhaustSideOutlet": [
+        2.65,
+        7.883584473912835,
+        0
+      ],
+      "ExhaustReturn": [
+        4.53,
+        1.43,
+        0
+      ],
+      "LiftDischarge": [
+        0.43748616604036905,
+        7.953584473912835,
+        0.2959
+      ],
+      "LiftAxisBase": [
+        -3.9186216149953577,
+        0.77,
+        2.8108999999999997
+      ],
+      "LiftAxisMid": [
+        -2.384435899487599,
+        3.3,
+        1.925137464164717
+      ],
+      "ReceivingBin": [
+        -3.3436216149953575,
+        1.28,
+        3.806829214352104
+      ]
+    },
+    "pivots": {},
+    "checks": [
+      "Cold_blast connected manifold mesh near",
+      "Hot_blast connected manifold mesh near",
+      "Top_gas connected manifold mesh near",
+      "Stove_fuel_gas connected manifold mesh near",
+      "Stove_flue connected manifold mesh near",
+      "Receiving marker remains inside open hopper near",
+      "Hopper feed floor falls continuously into lift near",
+      "240 curved ceramic blocks; untouched surfaces/UV/weathering preserved near",
+      "1324 targeted service/access clearance pairs near",
+      "Cold_blast connected manifold mesh medium",
+      "Hot_blast connected manifold mesh medium",
+      "Top_gas connected manifold mesh medium",
+      "Stove_fuel_gas connected manifold mesh medium",
+      "Stove_flue connected manifold mesh medium",
+      "Receiving marker remains inside open hopper medium",
+      "Hopper feed floor falls continuously into lift medium",
+      "240 curved ceramic blocks; untouched surfaces/UV/weathering preserved medium",
+      "1184 targeted service/access clearance pairs medium",
+      "Cold_blast connected manifold mesh far",
+      "Hot_blast connected manifold mesh far",
+      "Top_gas connected manifold mesh far",
+      "Stove_fuel_gas connected manifold mesh far",
+      "Stove_flue connected manifold mesh far",
+      "Receiving marker remains inside open hopper far",
+      "Hopper feed floor falls continuously into lift far",
+      "240 curved ceramic blocks; untouched surfaces/UV/weathering preserved far",
+      "785 targeted service/access clearance pairs far"
+    ],
+    "surface_guards": {
+      "near": {
+        "protected_faces": 1001,
+        "changed_faces": 5261,
+        "inherited_geometry_preserved_in_material_pass": true,
+        "ceramic_revision": {
+          "blocks": 240,
+          "untouched_faces": 13523,
+          "shared_refractory_maps": true
+        },
+        "hopper_revision": {
+          "continuous_shell": true,
+          "open_lift_boot": true,
+          "retained_receiving_marker": true
+        },
+        "targeted_triangle_pairs": 1324
+      },
+      "medium": {
+        "protected_faces": 381,
+        "changed_faces": 2287,
+        "inherited_geometry_preserved_in_material_pass": true,
+        "ceramic_revision": {
+          "blocks": 240,
+          "untouched_faces": 6703,
+          "shared_refractory_maps": true
+        },
+        "hopper_revision": {
+          "continuous_shell": true,
+          "open_lift_boot": true,
+          "retained_receiving_marker": true
+        },
+        "targeted_triangle_pairs": 1184
+      },
+      "far": {
+        "protected_faces": 281,
+        "changed_faces": 1213,
+        "inherited_geometry_preserved_in_material_pass": true,
+        "ceramic_revision": {
+          "blocks": 240,
+          "untouched_faces": 3822,
+          "shared_refractory_maps": true
+        },
+        "hopper_revision": {
+          "continuous_shell": true,
+          "open_lift_boot": true,
+          "retained_receiving_marker": true
+        },
+        "targeted_triangle_pairs": 785
+      }
+    },
+    "blender_version": "5.2.0 LTS",
+    "sources": {
+      "tools/blender/furnace_hotblast_g2.py": "f3d75bbd52a88c3debcb847ef945e44fdac5b2e20cf1334807881e4a47203231",
+      "tools/blender/furnace_hotblast_export.py": "cacde9df029c9326a030d4196b95bdd6448d00d194797c7699440157d6c89234",
+      "tools/blender/furnace_service_geometry.py": "7c9ad04676cd6dcff1bde359edbf376f3a5e3d1b43de0a55facdf5e0c0729a01",
+      "tools/blender/furnace_square_g1.py": "0a5e05f3385ee4021f9f443d526cff37b17782b8110a7383a76d75a463d3bab3",
+      "tools/blender/blast_furnace_builder.py": "2fc045c9dee5396febabfd057ae0690323b452738bdaf3558f3dee0884d17dec",
+      "tools/blender/exhaust_builder.py": "4d08df84cfa22e6fa80aff2515572293a355b7658ba55932f6f7526de4b14c7e",
+      "tools/blender/casting_builder.py": "98e054b0630f4b4a959eff752d94a0bcb6e09c245a3625bca3ab4898cf1016e7",
+      "tools/blender/steel_builder.py": "b6987f44d6a4eaa5dc182c209f29f517c82e4f790eaaecb3bfda27d6a8c38907",
+      "tools/blender/ventilation_builder.py": "c8baf38df89e40776153906bcbaab8ba924e70c6dd980d2876ca53667c725bd8",
+      "tools/blender/candidate_kit.py": "613316da7267225f523ce6c4a0faab9361fcf021b823235eddc12a48d20d52eb",
+      "tools/blender/curved_shapes.py": "48f64f84b77b3e1d92ea447043dd3a9143583ec6f06cac07c3db0ff3bf8d72a8",
+      "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+      "tools/blender/tokens.py": "bec826b983b85f85232b94f4c0eb866df8be9adad97cd6dc37713afa190ba670",
+      "data/catalog/style_tokens.json": "20476a45826c5c83ad9e15cb0c5e4a47976eb98c49380e67ac8bed115f3de89d",
+      "docs/asset-workflow/reviews/furnace-g2/CONTRACT.json": "95175e942a4d64a2d94c95ff13bf0311fd218cdcbac8067fa543eb577b2508c7",
+      "docs/asset-workflow/reviews/furnace-g2/BRIEF.md": "46c196cd6fbcd9b83545f25a7d6f0018df77603c2a522822b2dbcb88b407f596"
+    },
+    "kit_sha256": "8e9b570492ebde6a8a40113b1098793e9ca176292fb98d294671ea92a4d24d41",
+    "artifacts": {
+      ".blend": "3f54a81fe22e29f6ae37555f8b268ca212d190bae1c34a3648abfffd588d24d1",
+      ".glb": "f40968132b88183f8660a317b1b36923847f064e455dd6b7ca3c169bfd5b2d73"
+    },
+    "textures": {
+      "CleanEnamel_color.png": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc",
+      "CleanEnamel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "CleanEnamel_roughness.png": "c594bb329e6e17b7953f49de52b6be12a21c0f568e4f25a81bf39dfc4351ba28",
+      "FineConcrete_color.png": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+      "FineConcrete_normal.png": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+      "FineConcrete_roughness.png": "5b73d72d64696f633030c0adc9fd632f4c41f32da107707b684a2fd0244415a2",
+      "ForgedIron_color.png": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425",
+      "ForgedIron_normal.png": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844",
+      "ForgedIron_roughness.png": "4d8fb7d0cb92dd9cd72e023fa2038edd57da8316fdae8e1c82acd71908cedeb3",
+      "heat_source_octagonal_Pilot_Kiln_Brick_color.png": "96f6593aedbfedfc91c4f395ec30c4204227183ce059b14ed13c92c7dceb89c1",
+      "heat_source_octagonal_Pilot_Kiln_Brick_normal.png": "cfe6358fe51b399cfe52dba9a72069e31a2df04b5067e128e5e5de2006c1a15d",
+      "heat_source_octagonal_Pilot_Kiln_Brick_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d",
+      "InsulationLagging_color.png": "fc8b11697acddab4d5756b5ac3e973fe64b1212040dc2bd9a8e1eeea842bb81b",
+      "InsulationLagging_normal.png": "76ae35984218162bc5bd8f0bdb229867e1b67a734535bb3eeb7623adb54757c4",
+      "InsulationLagging_roughness.png": "a2131745d0d26b2438ab0cd42d7f22be258352ee2e182ae73ecb002f0d0f083c",
+      "process_chamber_industrial_Pilot_Chamber_BlueShell_color.png": "ab7da69f2828a0ed0a1a09bbf5db4a59bf3f150dc48721734228d22bb86d25db",
+      "process_chamber_industrial_Pilot_Chamber_BlueShell_normal.png": "d49531fb73287764ada28f3f4f0661279a896fcdace098d650cf0973790bd47d",
+      "process_chamber_industrial_Pilot_Chamber_BlueShell_roughness.png": "926612c5ac6561c9f51add991fe484cc614f7c5cd22873a96eec5f8422b31cbe",
+      "process_chamber_industrial_Pilot_Chamber_Refractory_color.png": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a",
+      "process_chamber_industrial_Pilot_Chamber_Refractory_normal.png": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f",
+      "process_chamber_industrial_Pilot_Chamber_Refractory_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d",
+      "SheetGrey_color.png": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb",
+      "SheetGrey_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "SheetGrey_roughness.png": "0245229b96b7426fce645538da2521c74fe9b1a2d0386b76ff0b0d61338d2fcb",
+      "ventilation_salvaged_Pilot_Steelworks_Iron_color.png": "16ada0e874dfeaf1e657bf7f6363572ff70366212e3cc86887dc4b2208d9825c",
+      "ventilation_salvaged_Pilot_Steelworks_Iron_normal.png": "964e6db4c49dd0608deffec52fa436c50e15d263b706e68995cabca9b12a1085",
+      "ventilation_salvaged_Pilot_Steelworks_Iron_roughness.png": "afb0ad04df770a44ca01e8e04e0ce661dcf9b2a385129c0fd87fb6c5c6684a80",
+      "WorkingSteel_color.png": "24aa89cd9cddd76eda1ea3001c00bb28843aa7c0c2a9c6fa71af69b9a2785394",
+      "WorkingSteel_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+      "WorkingSteel_roughness.png": "28e53d84aedc46d35ee031e507de33793f15b67a0c3fa24be43c9e2ae7151045"
+    }
+  },
+  "runtime": {
+    "checks": 927,
+    "costs": {
+      "furnace_g1/far": {
+        "surfaces": 6,
+        "triangles": 3686
+      },
+      "furnace_g1/medium": {
+        "surfaces": 7,
+        "triangles": 7328
+      },
+      "furnace_g1/near": {
+        "surfaces": 7,
+        "triangles": 14884
+      },
+      "furnace_g2/far": {
+        "surfaces": 10,
+        "triangles": 13148
+      },
+      "furnace_g2/medium": {
+        "surfaces": 10,
+        "triangles": 21190
+      },
+      "furnace_g2/near": {
+        "surfaces": 10,
+        "triangles": 36092
+      },
+      "furnace_g3/far": {
+        "surfaces": 57,
+        "triangles": 19044
+      },
+      "furnace_g3/medium": {
+        "surfaces": 57,
+        "triangles": 35142
+      },
+      "furnace_g3/near": {
+        "surfaces": 58,
+        "triangles": 75986
+      }
+    },
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    }
+  },
+  "junction_mesh_checks": {
+    "Cold_blast": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Hot_blast": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Top_gas": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Stove_fuel_gas": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Stove_flue": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    },
+    "Loading_hopper_shell": {
+      "nonadjacent_triangle_intersections": 0,
+      "manifold": true
+    }
+  },
+  "g1_marker_identity": true,
+  "g3_approval_verified": {
+    "status": "appearance approved; not installed",
+    "date": "2026-10-14",
+    "owner_statement": "cool. approved in that case. Lets look back at G2 then",
+    "revision": "build-v6",
+    "artifacts": {
+      "blend": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g3/build-v6/furnace_g3/furnace_g3.blend",
+        "sha256": "0b6455675901769765aa5dc4086e770ba7ff75c25cc0a9c5cc02ce17ced201f6"
+      },
+      "glb": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g3/build-v6/furnace_g3/furnace_g3.glb",
+        "sha256": "af5ec8334ae747291080992a289da643664d98bb168f03b01c2538168d20b7e7"
+      }
+    }
+  },
+  "prior_ceramic_approval": {
+    "status": "appearance approved; not installed",
+    "revision": "build-v3",
+    "owner_statement": "approved. Next change the loading bay at the base of the lift to a hopper",
+    "scope": "Ceramic furnace revision before hopper modification",
+    "artifacts": {
+      "blend": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g2/build-v3/furnace_g2/furnace_g2.blend",
+        "sha256": "9e8b1a500cf6c176dd57d02a488c2c6b549cde00f4fc9317c5a9d4c320a26b23"
+      },
+      "glb": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g2/build-v3/furnace_g2/furnace_g2.glb",
+        "sha256": "4538069fa4c6342b32a59a24f878e43ddd2e8ec70b34152a0980e0811986527d"
+      }
+    }
+  },
+  "style_token_tests": 7,
+  "glb_bytes": 12180892,
+  "embedded_textures": [
+    {
+      "name": "FineConcrete_normal",
+      "bytes": 338591,
+      "sha256": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556"
+    },
+    {
+      "name": "FineConcrete_color",
+      "bytes": 270830,
+      "sha256": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e"
+    },
+    {
+      "name": "FineConcrete_roughness",
+      "bytes": 198484,
+      "sha256": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00"
+    },
+    {
+      "name": "process_chamber_industrial_Pilot_Chamber_Refractory_normal",
+      "bytes": 496868,
+      "sha256": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f"
+    },
+    {
+      "name": "process_chamber_industrial_Pilot_Chamber_Refractory_color",
+      "bytes": 1104718,
+      "sha256": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a"
+    },
+    {
+      "name": "process_chamber_industrial_Pilot_Chamber_Refractory_roughness",
+      "bytes": 67902,
+      "sha256": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d"
+    },
+    {
+      "name": "SheetGrey_normal",
+      "bytes": 406683,
+      "sha256": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b"
+    },
+    {
+      "name": "SheetGrey_color",
+      "bytes": 181266,
+      "sha256": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb"
+    },
+    {
+      "name": "SheetGrey_roughness",
+      "bytes": 268428,
+      "sha256": "d02ca58137736e2220aaf8e9a2890797180759c6dfd840f8ecf91fb1a6201b64"
+    },
+    {
+      "name": "CleanEnamel_normal",
+      "bytes": 406683,
+      "sha256": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b"
+    },
+    {
+      "name": "CleanEnamel_color",
+      "bytes": 125704,
+      "sha256": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc"
+    },
+    {
+      "name": "CleanEnamel_roughness",
+      "bytes": 240377,
+      "sha256": "dec43461336491e4c832d95521fe58cdb4809ba576df798027bdb0d0f05a637c"
+    },
+    {
+      "name": "ForgedIron_normal",
+      "bytes": 353563,
+      "sha256": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844"
+    },
+    {
+      "name": "ForgedIron_color",
+      "bytes": 214121,
+      "sha256": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425"
+    },
+    {
+      "name": "ForgedIron_roughness",
+      "bytes": 209680,
+      "sha256": "34178e6d538b50e3504a1656a3a3223f87c36877cf4c9ddba0e04415739a70f3"
+    },
+    {
+      "name": "WorkingSteel_normal",
+      "bytes": 36890,
+      "sha256": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9"
+    },
+    {
+      "name": "WorkingSteel_color",
+      "bytes": 10148,
+      "sha256": "24aa89cd9cddd76eda1ea3001c00bb28843aa7c0c2a9c6fa71af69b9a2785394"
+    },
+    {
+      "name": "WorkingSteel_roughness",
+      "bytes": 18198,
+      "sha256": "fa29380165b38d0227c8e1de59fbc8e5247d6529585d10170d1a3716f350c79b"
+    },
+    {
+      "name": "heat_source_octagonal_Pilot_Kiln_Brick_normal",
+      "bytes": 424383,
+      "sha256": "cfe6358fe51b399cfe52dba9a72069e31a2df04b5067e128e5e5de2006c1a15d"
+    },
+    {
+      "name": "heat_source_octagonal_Pilot_Kiln_Brick_color",
+      "bytes": 2150244,
+      "sha256": "96f6593aedbfedfc91c4f395ec30c4204227183ce059b14ed13c92c7dceb89c1"
+    },
+    {
+      "name": "heat_source_octagonal_Pilot_Kiln_Brick_roughness",
+      "bytes": 67902,
+      "sha256": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d"
+    },
+    {
+      "name": "InsulationLagging_normal",
+      "bytes": 313977,
+      "sha256": "76ae35984218162bc5bd8f0bdb229867e1b67a734535bb3eeb7623adb54757c4"
+    },
+    {
+      "name": "InsulationLagging_color",
+      "bytes": 135864,
+      "sha256": "fc8b11697acddab4d5756b5ac3e973fe64b1212040dc2bd9a8e1eeea842bb81b"
+    },
+    {
+      "name": "InsulationLagging_roughness",
+      "bytes": 161468,
+      "sha256": "51e151b9551e5a7f1b3527fa7e0415681fa481c5c85ac49e60b310d233dfab72"
+    }
+  ],
+  "sources": {
+    "tools/package_furnace_hotblast_review.py": "49640020e3e6664d55f2d1886d5821e7fd882b71776eccb7b13c4e70ae672527",
+    "tools/blender/furnace_hotblast_review.py": "2c52e4958dc92e2946071ad2c5a45590e60f2ac2174a701d274bcb9d44391da5",
+    "tests/furnace_finishes_review.gd": "617c9e390db18220040a8e870513c316aec1d7d5a6c1a5f29af005a49de92b96",
+    "scripts/steel_factory.gd": "eda05d2ebdcb8a221ef6d4d4de9ebf8983e6d786b64c29cfc2c50ae8031d6d68",
+    "scripts/building_finish.gd": "8d6bcc25df4d683012624a58a59947cfab36149b9d96b6573e549e8e9c0d14df",
+    "scripts/lighting_controller.gd": "d7e15e72ff9893cd83b9a0bd377aca33bd53d02791ccce01a7672fc1128119eb"
+  },
+  "captures": {
+    "blender-v5/furnace_g2-ne.png": "32b95429639e2876708d63e355383b25166d4797cf6ebb8f1dbf26a43f3ed2d6",
+    "blender-v5/furnace_g2-sw.png": "bb924a9c64caf87d5c560e0acb19121b4fe7a081898fb336632d4de08b017613",
+    "blender-v5/furnace_g2-top.png": "e83fe8552c79e2422dfbbe1f6f6f9a5404418397ecdd762d59d6558af0d75255",
+    "godot-v5/furnace-ladder.png": "4514b0719a82d34399da237f6491a09c8bf8efd42f0c190d1fd5751dade58e23",
+    "godot-v5/furnace_g1-connected.png": "855398d14a423e63d66646f8ce50ce444e78cb9285574e1add7c1875139581ea",
+    "godot-v5/furnace_g1-far.png": "7a96bad047c05309dfde997a0ba964ae4e7197a81448219f90e841e33a41b9d8",
+    "godot-v5/furnace_g1-medium.png": "21f13830bf0f618581775107395bed68b3e070ad47de9c6f0f28390891b5fdcc",
+    "godot-v5/furnace_g1-near.png": "186314d7ad9abe0aa3f3fb2991aa29b8d781a7c2c4893d7a12ec43ba6d270633",
+    "godot-v5/furnace_g1-reverse.png": "c6065fe700a597ed5289f8d27281e8c80d96f75ec1935299cee71d6b01a5682a",
+    "godot-v5/furnace_g1-top.png": "82ee54df52e5a8485ad021dae8dc67d0bf5624bb45cebc5edb1ed2f26f36e92e",
+    "godot-v5/furnace_g2-connected.png": "78876242f058a9566dd92ff3d0f163850b0c6fa1bada7cfb7fb6f23bf01291a1",
+    "godot-v5/furnace_g2-far.png": "5a81662aa6d5c29965534b22b0a9b7f85f438c0776202a793a79820758b33225",
+    "godot-v5/furnace_g2-medium.png": "3cc16d9416f37df1ee77dc606620578c26231d712c7f80f39937170bbfda94e1",
+    "godot-v5/furnace_g2-near.png": "83328d2ca4d1e3ef8105e472cf521f72df111c328a6aa57f6725d497a4b56d57",
+    "godot-v5/furnace_g2-reverse.png": "b1e459a2787344957823a126e6f4b7a38bc23424cd4f80305a506e3d26d41318",
+    "godot-v5/furnace_g2-top.png": "4311458649574dd068291322994317cbad3232a2e6242733da103f65783b55e6",
+    "godot-v5/furnace_g3-connected.png": "37759371c3177959f5ffc1703534291075698368048efaee1655f236bfbc7724",
+    "godot-v5/furnace_g3-far.png": "201d28f8a10c10d4b5db899028d0343cf7d77d110e16c15acfce369137a7fa78",
+    "godot-v5/furnace_g3-medium.png": "57f2b63a24b2f518de133c62699dc9c45727f12bfcbd0ca6e4724f37613c8d24",
+    "godot-v5/furnace_g3-near.png": "c7834c53c1aa41780c33eb7e83301aa386cc4fe7bf6a76c1c53624dac9f448ca",
+    "godot-v5/furnace_g3-reverse.png": "adfdc5e4a3bb4f878301ad02760a470cddeda2f2ebded01da1e073a401e409f6",
+    "godot-v5/furnace_g3-top.png": "bc50b30166aecc3d3bed7738a3223c2ef27702a69ef9ef3b7a686a416df7bba7",
+    "junctions-v5/ceramic-hearth.png": "e7ac970614984560ec0f20d7f09f7a3f17c2d10ed88143e5060f6d91e234586c",
+    "junctions-v5/gas-and-access.png": "800cf3e33c5fe0b3e934d4cca9f8fde377b19d92d78e8b4613bb74308d21c7bd",
+    "junctions-v5/hopper-feed-interior.png": "4ba6c9b920bd64cdcc9445609e62739a26c633e90b314647d437416e06cea61b",
+    "junctions-v5/isolated-services.png": "0916e852aa624ce3f2bec1446bf76be6aac56787cddf0894fe38acd708647da9",
+    "junctions-v5/loading-hopper.png": "d67c5939e554a7db581401664420b1b254a5059ec941c33431fda5af040b3db9",
+    "junctions-v5/stove-pipework.png": "dcfd8325a791a8decd90d11b5ad3a26db4700b345d4f315e0725320131aa1688"
+  },
+  "reviewer": "Primary author; not independent review",
+  "usage": {
+    "child_agents": [],
+    "image_api_calls": 0,
+    "tokens": null,
+    "reason": "Exact asset-linked token usage unavailable",
+    "saved_revisions": 5,
+    "repairs": [
+      "Separated stove flue, cold blast and fuel gas runs",
+      "Routed dust-pot gas branch clear of relocated ladder",
+      "Added platform guardrail opening at ladder",
+      "Changed large shells to rougher sheet steel and clarified blue bands",
+      "Exposed main hearth ceramic: 240 curved refractory blocks, staggered joints and local tap staining; all other surface UV/weathering preserved",
+      "Replaced receiving bay with tapered hopper and continuous throat through a cut lift-boot opening",
+      "Moved hopper support posts outside tapered walls after close-up inspection"
+    ]
+  },
+  "approval": {
+    "status": "appearance approved; not installed",
+    "date": "2026-10-14",
+    "revision": "build-v5",
+    "owner_statement": "approved.",
+    "scope": "G2 hot-blast furnace with exposed ceramic hearth and tapered loading hopper",
+    "artifacts": {
+      "blend": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g2/build-v5/furnace_g2/furnace_g2.blend",
+        "sha256": "3f54a81fe22e29f6ae37555f8b268ca212d190bae1c34a3648abfffd588d24d1"
+      },
+      "glb": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g2/build-v5/furnace_g2/furnace_g2.glb",
+        "sha256": "f40968132b88183f8660a317b1b36923847f064e455dd6b7ca3c169bfd5b2d73"
+      }
+    }
+  }
+}

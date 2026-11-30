@@ -1,0 +1,124 @@
+{
+  "status": "awaiting visual approval",
+  "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pylons/build-v2",
+  "runtime": {
+    "checks": 623,
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    },
+    "grades": {
+      "1": {
+        "far": {
+          "scene_draw_calls": 18,
+          "surfaces": 8,
+          "triangles": 2501
+        },
+        "medium": {
+          "scene_draw_calls": 18,
+          "surfaces": 8,
+          "triangles": 4037
+        },
+        "near": {
+          "scene_draw_calls": 18,
+          "surfaces": 8,
+          "triangles": 10293
+        }
+      },
+      "2": {
+        "far": {
+          "scene_draw_calls": 16,
+          "surfaces": 7,
+          "triangles": 3749
+        },
+        "medium": {
+          "scene_draw_calls": 16,
+          "surfaces": 7,
+          "triangles": 7213
+        },
+        "near": {
+          "scene_draw_calls": 16,
+          "surfaces": 7,
+          "triangles": 15757
+        }
+      },
+      "3": {
+        "far": {
+          "scene_draw_calls": 16,
+          "surfaces": 7,
+          "triangles": 8485
+        },
+        "medium": {
+          "scene_draw_calls": 16,
+          "surfaces": 7,
+          "triangles": 15329
+        },
+        "near": {
+          "scene_draw_calls": 16,
+          "surfaces": 7,
+          "triangles": 35969
+        }
+      },
+      "4": {
+        "far": {
+          "scene_draw_calls": 16,
+          "surfaces": 7,
+          "triangles": 18073
+        },
+        "medium": {
+          "scene_draw_calls": 16,
+          "surfaces": 7,
+          "triangles": 37749
+        },
+        "near": {
+          "scene_draw_calls": 16,
+          "surfaces": 7,
+          "triangles": 96133
+        }
+      }
+    },
+    "scope": "Staged straight-line supports; renderer scene costs include ground. No installed routing or electricity simulation."
+  },
+  "geometry": {
+    "checks": 37995,
+    "failures": [],
+    "scope": "Straight conductor centreline versus structural members in all LODs. Intended conductor fittings excluded; not certified electrical clearance, wind swing or tension-load analysis."
+  },
+  "manifest_sha256": "f15120986d116c43e4fcda282b2348c8573494f3d4f890acaa78644ec818f8b8",
+  "sources": {
+    "tools/blender/pylon_builder.py": "d262d36b2ae0cb7ef9db18991f361183a67d7d7a210c41c8fa8203b5a637a2c9",
+    "tools/blender/lattice_shapes.py": "9d00957d3cc999052637b18efd42c0f3136fdf8c3d35fadc5f1affc65dc9a8f9",
+    "tools/blender/review_render.py": "ce27ac3f653e2a4b9c1328926fc31d9d945f67055729ddaf0362dc509b9a1489",
+    "tools/package_pylon_review.py": "eb20f20808296f4297276928b4fd45c0ff77e27598e1e1c062d5a66ee7af91d8",
+    "tests/pylon_geometry.py": "93701ff095000eb6495e0d4e36f19d2aeec5dabe143aead278d904480ba2ea6f",
+    "tests/pylon_review.gd": "c226a34ef618f1eff5598a7e73242365abe4c1becaa3eb95491721e823e07dd8",
+    "docs/asset-workflow/reviews/pylons/BRIEF.md": "81130e38a0bf23876a3b89cb7ebc97971d63cdd063686ceae0ff08ea1ec2e39b",
+    "docs/asset-workflow/reviews/pylons/scoped-contract.json": "d6df4f826ea87e304507ec74bbea6f3aa7c1f83fac3a88d19f15f11148300fe5"
+  },
+  "wire_anchors_unchanged": true,
+  "other_grade_glbs_unchanged": true,
+  "usage": {
+    "builder": "primary assistant",
+    "child_agents": [],
+    "image_api_requests": 0,
+    "tokens": null
+  },
+  "revision_history": [
+    {
+      "build": "build-v1",
+      "role": "initial candidate ladder"
+    },
+    {
+      "build": "build-v2",
+      "role": "G3 reinforced fork after owner feedback"
+    }
+  ]
+}

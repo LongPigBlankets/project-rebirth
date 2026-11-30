@@ -27,7 +27,7 @@ var batches: int = 0
 var status: String = "Unstaffed"
 var under_construction: bool=false # Missing in older saves means already built.
 var construction_progress: float=0.0
-var furnace_layout: int=2 # 1: saved compact 3x3; 2: new long 6x3 furnace.
+var furnace_layout: int=3 # 1: saved compact 3x3; 2: saved long 6x3; 3: approved 5x5.
 
 func worker_capacity() -> int:
 	return 2 if under_construction else Definitions.worker_slots(kind,current_recipe)
@@ -36,6 +36,7 @@ func footprint() -> Vector2i:
 	var type := DataSchema.normalize("building_type", Definitions.BUILDING_TYPES.get(kind))
 	var size := DataSchema.vector2i_value(type.footprint, Vector2i.ONE)
 	if kind=="furnace" and furnace_layout==1: size=Vector2i(3,3)
+	if kind=="furnace" and furnace_layout==2: size=Vector2i(6,3)
 	return Vector2i(size.y, size.x) if quarter_turns % 2 != 0 else size
 
 func world_position() -> Vector3:
@@ -119,7 +120,7 @@ static func from_dict(source: Variant) -> BuildingData:
 	b.id = record.id
 	b.kind = DataSchema.string_value(d.get("building_type"), DataSchema.string_value(d.get("kind"), "tent"))
 	if not Definitions.BUILDING_TYPES.has(b.kind): b.kind = "tent"
-	b.furnace_layout=clampi(int(DataSchema.number(d.get("furnace_layout"),1)),1,2) if b.kind=="furnace" else 2
+	b.furnace_layout=clampi(int(DataSchema.number(d.get("furnace_layout"),1)),1,3) if b.kind=="furnace" else 3
 	b.display_name = DataSchema.string_value(d.get("name"), Definitions.BUILDINGS[b.kind].name)
 	# Preserve the old type ID and custom names in existing saves.
 	if b.kind=="exhaust_tower" and b.display_name=="Exhaust Tower": b.display_name="Rudimentary Exhaust"

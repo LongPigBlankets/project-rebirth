@@ -1,0 +1,116 @@
+{
+  "status": "owner approved; saved asset library",
+  "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/transport-stacks/build-v2",
+  "manifest_sha256": "a0667dbfe28f20f4211490e97f67e0d60b8e45125685ae7037364959f4ff9ab5",
+  "geometry": {
+    "checks": 86724,
+    "failures": [],
+    "scope": "Three LODs per scenario; shared feet, slot separation, belt/rack BVH intersections, all route geometry against columns/side braces, central goods clearance. Not structural certification or exhaustive fixed-to-fixed contact validation."
+  },
+  "runtime": {
+    "checks": 1254,
+    "costs": {
+      "four_conveyors/far": {
+        "surfaces": 28,
+        "triangles": 6980
+      },
+      "four_conveyors/medium": {
+        "surfaces": 28,
+        "triangles": 9196
+      },
+      "four_conveyors/near": {
+        "surfaces": 28,
+        "triangles": 14216
+      },
+      "four_pipes/far": {
+        "surfaces": 21,
+        "triangles": 24016
+      },
+      "four_pipes/medium": {
+        "surfaces": 23,
+        "triangles": 41744
+      },
+      "four_pipes/near": {
+        "surfaces": 23,
+        "triangles": 74960
+      },
+      "mixed_utilities/far": {
+        "surfaces": 24,
+        "triangles": 15468
+      },
+      "mixed_utilities/medium": {
+        "surfaces": 25,
+        "triangles": 25500
+      },
+      "mixed_utilities/near": {
+        "surfaces": 25,
+        "triangles": 44792
+      },
+      "pipes_below_belts/far": {
+        "surfaces": 25,
+        "triangles": 15460
+      },
+      "pipes_below_belts/medium": {
+        "surfaces": 26,
+        "triangles": 25540
+      },
+      "pipes_below_belts/near": {
+        "surfaces": 26,
+        "triangles": 44560
+      },
+      "sparse_stack/far": {
+        "surfaces": 13,
+        "triangles": 8888
+      },
+      "sparse_stack/medium": {
+        "surfaces": 13,
+        "triangles": 15808
+      },
+      "sparse_stack/near": {
+        "surfaces": 13,
+        "triangles": 28252
+      },
+      "wide_mixed/far": {
+        "surfaces": 30,
+        "triangles": 13052
+      },
+      "wide_mixed/medium": {
+        "surfaces": 30,
+        "triangles": 21092
+      },
+      "wide_mixed/near": {
+        "surfaces": 30,
+        "triangles": 39144
+      }
+    },
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    }
+  },
+  "sources": {
+    "tools/blender/transport_stack_render.py": "cd3320ee0120ca33d75b8456a2922c126823838b63a356f663f85f91467702a7",
+    "tools/blender/transport_stack_builder.py": "2011aa26e00bfdeb71c1333f49bc87bb3b065db5697c95504585fe847454f5df",
+    "scripts/conveyors/transport_stack_visual.gd": "1970160105c58d36ad78ffffecd996944d63c246ff6c074c8f0491a5f996e9a2",
+    "tests/conveyors/transport_stack_geometry.py": "043d857cc3acabd1b42d436d5fe5e29fab7804b71ed65085fdba5552f956b8b6",
+    "tests/conveyors/transport_stack_review.gd": "5c3f6de354903e0101e35c625de6a55256ee30c4cba664aad28622f5ccfc90d6",
+    "tools/package_transport_stack_review.py": "da4788ea0160df59fc32bb5012232767d514bf6e791b31e5b81f0b5564edcd81",
+    "data/catalog/transport_stack_visuals.json": "a595d65a0f5d1534b3be4228c787db64b5fd8ab8b1ff4a713cea9a625c9dbfaa",
+    "docs/asset-workflow/reviews/transport-stacks/BRIEF.md": "c2411f7d12cebfd96c3576e5c736ab8557d84658d27df2fe7756b8b6b573c678"
+  },
+  "usage": {
+    "builder": "primary assistant",
+    "reviewer": "primary assistant (not independent)",
+    "child_agents": [],
+    "tokens": null,
+    "image_api_calls": 0
+  }
+}

@@ -355,7 +355,20 @@ func _set_wheel_river(node: Node3D, visual: Node3D, b) -> void:
 	var terrain=map_layer.get_node_or_null("Terrain")
 	if terrain!=null and terrain.river_details!=null: flow=terrain.river_details.direction_at(Vector2(node.position.x,node.position.z))
 	# The river surface is a world plane at -0.12 m; the model sits at its bank's walking height.
-	wheel.set_river(-0.12-node.position.y,wheel.river_downstream(b.quarter_turns,flow))
+	var surface_y:float=-0.12
+	var simulated_water:=false
+	if not state.water_frame.is_empty():
+		var game=preload("res://scripts/water/game_water.gd")
+		var tile:Vector2i=b.tile+preload("res://scripts/industrial_modules.gd").rotate(Vector2i(0,1),b.quarter_turns,Vector2i(3,3))-game.ORIGIN
+		if Rect2i(Vector2i.ZERO,game.SIZE).has_point(tile):
+			simulated_water=true
+			var i:int=tile.y*game.SIZE.x+tile.x
+			surface_y=state.water_frame.bed[i]+state.water_frame.depth[i]
+			flow=Vector2(state.water_frame.flow_x[i],state.water_frame.flow_z[i])
+	for id in ["WheelFroth","WheelSpray"]:
+		var old_effect=wheel.part(id)
+		if old_effect!=null: old_effect.visible=(id=="WheelSpray" or not simulated_water)
+	wheel.set_river(surface_y-node.position.y,wheel.river_downstream(b.quarter_turns,flow))
 
 func refresh_buildings() -> void:
 	map_layer.get_node("Terrain").update_clearings(state)
@@ -385,6 +398,8 @@ func refresh_buildings() -> void:
 			if b.kind not in ["workshop","advanced_workshop","furnace","coking_furnace"] and (Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty()): IndustrialView.build(self,visual,b)
 			if not b.hydro_connections.is_empty() and b.hydro_connection_error.is_empty():
 				visual.add_child(preload("res://scripts/hydro_connection_visual.gd").create(b.kind,b.hydro_connections))
+			if b.kind in ["hydro_turbine","kaplan_turbine"] and not b.hydro_connections.is_empty():
+				visual.add_child(preload("res://scripts/hydro_connection_visual.gd").direct_dam(b.hydro_connections))
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
 			preload("res://scripts/defence_view.gd").build(self,visual,b,width,depth)
 			match b.kind:
@@ -409,7 +424,7 @@ func refresh_buildings() -> void:
 				"kiln":
 					visual.add_child(preload("res://scripts/kiln_factory.gd").create())
 				"furnace":
-					visual.add_child(preload("res://scripts/steel_factory.gd").create("furnace",b.furnace_layout==1))
+					visual.add_child(preload("res://scripts/steel_factory.gd").create("furnace",b.furnace_layout==1,b.furnace_layout))
 				"workshop", "advanced_workshop":
 					visual.add_child(preload("res://scripts/workshop_factory.gd").create(b.kind))
 				"digsite":
@@ -424,7 +439,7 @@ func refresh_buildings() -> void:
 				"storage":
 					visual.add_child(StorageFactory.create())
 		var footprint = b.footprint()
-		var hit_height: float = 0.3 if b.kind == "bridge" else 4.3 if b.kind == "tent" else 9.0 if b.kind=="furnace" and b.furnace_layout!=1 else 8.0 if b.kind in ["exhaust_tower","furnace"] else 12.0 if b.kind == "exhaust_chimneys" else 4.0
+		var hit_height: float = 0.3 if b.kind == "bridge" else 39.0 if b.kind=="dense_housing_g3" else 19.0 if b.kind=="dense_housing_g2" else 11.45 if b.kind=="dense_housing_g1" else 8.5 if b.kind=="housing_g5" else 8.0 if b.kind=="housing_g4" else 7.4 if b.kind=="housing_g3" else 4.3 if b.kind in ["tent","housing_g2"] else 9.0 if b.kind=="furnace" and b.furnace_layout!=1 else 8.0 if b.kind in ["exhaust_tower","furnace"] else 12.0 if b.kind == "exhaust_chimneys" else 4.0
 		if b.kind in ["water_wheel","coking_furnace"]: hit_height=5.3
 		if b.kind=="retort": hit_height=5.0
 		if b.kind=="brick_retort": hit_height=6.0
@@ -454,6 +469,7 @@ func refresh_buildings() -> void:
 			glow.position=Vector3(0,1.35 if b.kind=="oven" else 0.85,1.45 if b.kind=="oven" else 2.15)
 			if b.kind=="kiln": glow.position=Vector3(0,.58,2.15)
 			if b.kind=="furnace": glow.position=Vector3(0 if b.furnace_layout==1 else 2,.58,1.85)
+			if b.kind=="furnace" and b.furnace_layout==3: glow.position=Vector3(.95,.58,2.85)
 			glow.light_color=Color("ffac65")
 			glow.light_energy=0
 			glow.omni_range=3.5
@@ -477,6 +493,10 @@ func refresh_buildings() -> void:
 	_collect_emissives(buildings_root)
 
 func update_people() -> void:
+	map_layer.get_node("Terrain").sync_water(state)
+	if not state.water_frame.is_empty():
+		for b in state.buildings:
+			if b.kind=="water_wheel" and building_nodes.has(b.id): _set_wheel_river(building_nodes[b.id],building_nodes[b.id],b)
 	for b in state.buildings:
 		if building_nodes.has(b.id) and building_nodes[b.id].get_meta("construction",false)!=b.under_construction:
 			refresh_buildings(); break

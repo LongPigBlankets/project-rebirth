@@ -1,0 +1,96 @@
+{
+  "grade": 4,
+  "build": "build-v4",
+  "status": "owner approved; installed in runtime pipe library",
+  "checks": [
+    {
+      "name": "exported geometry",
+      "checks": 64481,
+      "failures": 0
+    },
+    {
+      "name": "runtime visuals",
+      "checks": 1793,
+      "failures": 0
+    },
+    {
+      "name": "G3 contract comparison",
+      "checks": 633,
+      "failures": 0
+    },
+    {
+      "name": "alloy markings",
+      "checks": 195,
+      "failures": 0
+    },
+    {
+      "name": "rib and saddle details",
+      "checks": 550,
+      "failures": 0
+    }
+  ],
+  "godot_captures": 78,
+  "geometry_scope": "exported near-LOD fluid-path probes, fitting envelope, rotations, LOD counts, supported tier bounds; not structural certification or all-pairs collision proof",
+  "source_hashes": {
+    "tools/blender/pipe_builder.py": "0fbe41467af004d77b21a0ef9ac7aba9bb280ebcc69d5c7640f7e0854aa99916",
+    "tools/blender/pipe_shapes.py": "32ec0ffe62f6b288f360a6ecea37e2c7097d70fcb1d795966077c19d2e951460",
+    "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+    "data/catalog/pipe_visuals.json": "84486b5afa551a3631ce00f9554b4511dba94f81b25739d7137d8ef23c36eafb",
+    "tests/pipes/audit_geometry.py": "9f4b30a4e91d8d26590e4e813ec6eaddb5ca02efb09ab1caad84d1dc8fe1e686",
+    "tools/package_pipe_g4_review.py": "9ded7a9b67a67fe3a3e270507394c068f7c136eacaa127ee51406e4367cc60f5",
+    "tests/pipes/pipe_g4_details_test.py": "8dcab24867bec586ed0b7f27e776558711e74074878c0cb06bda2237994cba29",
+    "tests/pipes/pipe_g3_material_test.gd": "de18d51af7cb87da115343cda3bba5bb8660fdad2292f3eeff3a22724086e5cb",
+    "tests/pipes/pipe_grade_contract_test.py": "84e85cb03b51e2712b635c19208e74965dab3027d295ad8ac9168b1bfb70ab87",
+    "scripts/pipes/pipe_visual.gd": "538efed01285a1567234e5888db842b595c19643103abae37acb4de7298de24b",
+    "shaders/pipe_contents.gdshader": "d81ce5621b42c39241e432ba13aff4f3c3dadd41c6fee964ddf0bffa0b94ff07"
+  },
+  "artifact_hashes": {
+    "valve.glb": "895b03a82b1a6a718d35a9069c386963655ecef80a869fbab5da6146ef7e874d",
+    "straight_200.glb": "1ebd17c2529b4f11f8f2bdf63c18a39e7c6274c24a841f21e16bc8565f0f4c08",
+    "review_connector_bank.glb": "688dced18eb80488870f0dbaa6ef1313a798e8ff473b54a0e38406660bf01de9",
+    "clear_span_5m.glb": "0f3749ffd6dfa116887c970c3fddee93d998298cee49cbf8dac1c925748566cc",
+    "endcap.glb": "6e0b1f1f3a17e1fc6d27c79d6e2d76396d70ac6dd89095430c014bedaf19cb18",
+    "review_upward_feed.glb": "3ff9c6385075e937c32833272c5f25985953d307a89c4173eab7755e96b2f7b8",
+    "cross.glb": "ec7471f83c2649c39cb907e7c7996b41414e88a112e9672d7bfb377dbfa28255",
+    "adapter_upper.glb": "a10c929db19270edd695da00568d0992c45ec35da76118033c9abe1da781fead",
+    "review_straight_200.glb": "2dcf300ea958d4137d3bd4efcb4cb4b8e00f767f474eb76462358fe0d4156e8e",
+    "review_pillars_4.glb": "17904968724c3b16f53747525d714589b1e8290c83b74e94b4d9834c32b92d78",
+    "review_pillars_5.glb": "4c70b6db6483b35af9840ff9af5cd06b706d871b0bc5b1d967bfd8f85b08e00f",
+    "riser_1.glb": "d5949b4fd0ff29b0a49db8d8131d8d2ebd43b2aafbbebb4bb95c598d8bcc88ad",
+    "straight_100.glb": "67c3b0cda6807f39c198afcb627ed3cb21db97c9b6108ce1e5302af7e886efd9",
+    "riser_3.glb": "76045e912c9d10b351357c92fd23480b38a55f44dd25c46d9312dbad8c039de6",
+    "corner.glb": "6c7c11ae65a79fa3e5b5e3d0ffb130538aefcfa97fb41298c723fc14ae2a4164",
+    "riser_2.glb": "679ad83670cd81146d4222c1609913baeb044d55bda9ef1bff1aa7bb46b375fa",
+    "tee.glb": "82037a99e049f49783d81606bd759dce30cfc75da9ce5b70aede53d861f5faa5",
+    "review_cross.glb": "b2e0b922515275219de2a904301435772c265c43b1eaa6ce7069e0a19f641228",
+    "review_pillars_2.glb": "eddf524b75df174b34745e362890a5f613babe5934ba355b5046d34fbc2de449",
+    "review_pillars_3.glb": "1a1050fb9f062b258660f7a3f3e67bb4c790fa6fe480e397a4cf0136f5bbfed2",
+    "review_corner.glb": "0b265e02fedeaa744cf488c26b0da5b532e367559a1373f44ccd6f885a53798f",
+    "riser_braces.glb": "e10ceb29825da7cca0b3a58bca65877677a581f333f1c2f652b174ce789b41a7",
+    "riser_5.glb": "4f871594f5e9411ee34bd94165bc0629ee6e107f3f1e2f492fbe1905a82e81a4",
+    "review_pillars_1.glb": "b08777b9e157baf58e5f20b884b0b46a5f83573da50f54bf8023aafb396859d5",
+    "riser_4.glb": "e7e55543687199648fb42cd1530bfae43bcdcee84079d033d46f55caa8214377",
+    "pipe_g4_sources.blend": "fc2e6b23a86a122d885e747d7b67c3efd3b053d21fffcf227a23fa7a722507e4",
+    "joint_tl5.glb": "9d253c909a97acb2ad7465967f94666e5ec0ccbc9723a93494878a6284cd332f",
+    "review_branching_network.glb": "d76960f973aecb86b42a3271941960d500b0533bfa53ecdfb575dfdecb220b7a",
+    "review_isolated_crossing.glb": "abdea0959439d5ef6a5ee8a11772c599c258f196a017c26601caae15e2e30812",
+    "joint_tl2.glb": "c56e584eeb22dfe48efcf5f0d07f24eb72d0b7fe065b0c9bf1d1b10cc4dd7388",
+    "joint_tl3.glb": "63458bd98d00ef9d3e6ea2ee1f1a4217f8c8e861713d8aaf611bf72045c1d551",
+    "straight_050.glb": "bc31b8a76925c4f71ba9f3cc38c6eae6fa2095e2ea442efe9aa40d2a678b0936",
+    "grade_g2_copper.glb": "df27f5b3458abf44d6d8be5af256725b62f3e448f7d6176d2b91dc9c04dcd73f",
+    "bank_rack.glb": "76e71ec514656ea9b9c6ba7618e81153a816dff76e6422022af2633ab8ea4a85",
+    "support_2.glb": "446bb8a6a09fb8d02fe0fdda02a1be28334d51d777887386c9f1d686ae80ce59",
+    "support_3.glb": "24d26cc5a98fae698d8dec744e28a435d1d65039e06aac4f22a8b0b574beee3e",
+    "review_tee.glb": "609c867f2e5ad08f093460f64bb788dcf7a9f9540e7936d44346d048981ece96",
+    "support_1.glb": "d1d35463ab455eda78fc0e806d20fda5b6a0b647fd94f624ff1e35a91f2efe73",
+    "support_4.glb": "115f1286c3607aede51d9914449cbdd0173a823379d18d342d8d81ece513ab7c",
+    "grade_g1_clay_lead.glb": "639a625689eb4c2d3c8d669b8f4c2ec7d8d04e4c7a05b42951e264a234423407",
+    "support_low.glb": "7b3d3c5f2d12228ac35b0d83a93b2c4101d9b25e1bc30ee06afebf371683b496",
+    "support_5.glb": "aee5c9b873e4c8ebb06c885f033b1db6f98b66cf05c51f823ba98a52171b5021"
+  },
+  "builder": "primary assistant",
+  "child_agents": [],
+  "token_usage": null,
+  "review": "author visual review, not independent; no structural certification or hydraulic-service approval",
+  "installation": "installation.json"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "hydro_turbine",
+    "source_review": "hydro-g2",
+    "builder": "tools/blender/hydro_builder.py",
+    "blend_sha256": "65983d1a8f2c2c539eaf1af0338004d80b819c1a492e26fc169ae5d25265f537",
+    "glb_sha256": "0286734f3a161a5b2f3c46b65e01c4ccd8f0e4760fa84ef8b9ede7c3cb0226ef",
+    "note": "Existing reviewed geometry; direct dam manifold is generated at runtime by hydro_connection_visual.gd."
+  },
+  {
+    "id": "kaplan_turbine",
+    "source_review": "hydro-g3-kaplan",
+    "builder": "tools/blender/hydro_builder.py",
+    "blend_sha256": "b747a2883748a842d1838fd4454ea8775262153103c23478cc304192fc8d6f7d",
+    "glb_sha256": "6fdf3a25747e647f231e24b330998fcf3e97b3a79afff6e98dd7fc782ffa9cfb",
+    "note": "Existing reviewed geometry; direct dam manifold is generated at runtime by hydro_connection_visual.gd."
+  }
+]

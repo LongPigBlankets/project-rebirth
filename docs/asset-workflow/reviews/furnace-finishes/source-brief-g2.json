@@ -1,0 +1,431 @@
+{
+  "id": "furnace_g2",
+  "name": "Furnace G2 \u00b7 Electric arc furnace",
+  "family": "thermal_chemical",
+  "ladder": "furnace",
+  "grade": 2,
+  "tech_level": 4,
+  "industry": "metallurgy",
+  "kind": "module",
+  "role": "Melts scrap, sponge iron and ore with its own arc instead of a burner: three graphite electrodes strike on the charge, lime and Pure Carbon go in through the lid, and molten steel is tapped south at 0.8 m into a Casting Mould while slag is raked west into a pot. It keeps the blast furnace's ore-smelting recipes and adds every scrap and alloy melt, so it is the module that makes a steelworks out of a scrapyard - and the one that makes the settlement's power demand real.",
+  "real_world": "A 1960s-1980s ultra-high-power three-phase electric arc furnace with a top-charged swing lid, water-cooled sidewall panels and a tilting tap spout: the shape built by Demag, Lectromelt and Whiting from the 1960s and by Danieli and Fuchs after 1980. References: Fuchs Systemtechnik shaft furnaces (1980s); the AISE 'Making, Shaping and Treating of Steel', electric furnace steelmaking; Demag hydraulic tilting and electrode regulation practice.",
+  "efficiency_story": "The blast furnace below it burns coke to make both the heat and the reduction, and it can never be turned down: it runs or it freezes. The arc puts the energy straight into the bath at the point it is needed, so the same tonne of steel takes far less carbon, the furnace can be stopped between heats, and the charge can be cold scrap instead of ore. Visibly: no stove house, no hot-blast main, no tuyeres and no slag runner the length of a cast house - a shell one third the height of the G1 stack with a transformer vault beside it and a water-cooled off-gas elbow where the downcomer was.",
+  "footprint": [
+    5,
+    5
+  ],
+  "height_max": 12.0,
+  "ports": [
+    {
+      "id": "charge_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "scrap",
+        "alloy_scrap",
+        "sponge_iron",
+        "waste_metal"
+      ]
+    },
+    {
+      "id": "carbon_in",
+      "offset": [
+        2,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "carbon",
+      "height": 1.2,
+      "carries": [
+        "carbon"
+      ]
+    },
+    {
+      "id": "flux_in",
+      "offset": [
+        3,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "lime",
+        "flux",
+        "hematite",
+        "limestone"
+      ]
+    },
+    {
+      "id": "exhaust_out",
+      "offset": [
+        4,
+        0
+      ],
+      "direction": "north",
+      "kind": "out",
+      "transport_class": "exhaust",
+      "height": 3.2,
+      "carries": [
+        "carbon_monoxide",
+        "carbon_dioxide"
+      ]
+    },
+    {
+      "id": "air",
+      "offset": [
+        4,
+        2
+      ],
+      "direction": "east",
+      "kind": "in",
+      "transport_class": "air",
+      "height": 1.05,
+      "carries": [
+        "air_gas",
+        "oxygen"
+      ]
+    },
+    {
+      "id": "coolant_in",
+      "offset": [
+        1,
+        4
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water"
+      ]
+    },
+    {
+      "id": "slag_out",
+      "offset": [
+        0,
+        2
+      ],
+      "direction": "west",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 1.3,
+      "carries": [
+        "slag"
+      ]
+    },
+    {
+      "id": "molten_out",
+      "offset": [
+        2,
+        4
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "molten_steel",
+      "height": 0.8,
+      "carries": [
+        "molten_steel",
+        "molten_hematite"
+      ]
+    }
+  ],
+  "hero": "The tilting furnace shell: a barrel 4.6 m across and 3.2 m deep on a rocker cradle in the middle of the pad, refractory hearth below the slag line and water-cooled panels above it, lid ring at 6.4 m, turned so the tap spout faces south and the slag door faces west - both in the south-west camera at once.",
+  "tall_element": "The electrode mast and swing gantry: three 0.45 m graphite electrodes in water-cooled arms on a mast rising to 11.4 m, with the counterweight box and the hoist sheaves at the head. It is the far-zoom cue and the only silhouette in the compound that turns.",
+  "components": [
+    {
+      "name": "Foundation and slag bay",
+      "function": "carries the cradle, gives the slag pot a level stand and catches what the tap spills",
+      "form": "concrete raft 9.6 x 9.6 x 0.6 m with a kerbed slag bay 2.2 x 2.0 m on the west and a shallow spill pan 2.4 x 1.2 x 0.25 m under the tap launder on the south, both lined with spill refractory; there is no tap pit - the shell tilts and pours into the launder, and no ladle is shown",
+      "materials": [
+        "concrete",
+        "refractory"
+      ],
+      "place": "whole footprint, top at 0.6 m; spill pan floor at 0.35 m"
+    },
+    {
+      "name": "Tilting cradle and rams",
+      "function": "rocks the whole shell south to tap and west to slag off; the mechanism the module is built around",
+      "form": "two cast rocker segments of 4.8 m radius running on toothed rails and tied by a 0.5 m box beam, driven by two hydraulic rams of 0.28 m bore and 1.6 m stroke on trunnion feet, with hose loops, a power pack cabinet 1.2 x 0.8 x 1.1 m and hazard-striped guards across the travel; 15 degrees south, 12 degrees west",
+      "materials": [
+        "iron",
+        "MachinePaint",
+        "safety_yellow"
+      ],
+      "place": "centre under the shell, 0.6-2.2 m; power pack against the east edge",
+      "connects_to": [
+        "Furnace shell"
+      ]
+    },
+    {
+      "name": "Furnace shell",
+      "function": "holds the bath: refractory where the steel and slag sit, water-cooled panels where the arc radiates",
+      "form": "steel barrel 4.6 m outside diameter and 3.2 m deep, lower 1.3 m refractory-lined on a rammed hearth, upper 1.9 m of vertical water-cooled panels whose visible header pipes and hose tails run to the cooling water ring header, top flange at 5.4 m, and a tapping spout on the south quadrant at 2.4 m",
+      "materials": [
+        "refractory",
+        "iron",
+        "Lagging"
+      ],
+      "place": "centre, 1.4-5.4 m on the cradle",
+      "connects_to": [
+        "Tilting cradle and rams",
+        "Furnace lid",
+        "Tap launder and spout",
+        "Slag door and launder",
+        "Cooling water ring header"
+      ]
+    },
+    {
+      "name": "Furnace lid",
+      "function": "the vessel's own water-cooled lid - not a shed or a building roof - carrying the three electrode holes, the fourth hole for off-gas and the fifth for flux",
+      "form": "domed lid 4.8 m across with a 0.9 m rise, a refractory delta section around the three 0.6 m electrode holes, water-cooled panels outboard fed from the cooling water ring header, and a fifth hole for flux; charging is over the shell lip through a part-opened lid, not a full swing - the mast lifts it 0.7 m and slews about 28 degrees, which slides the lid roughly 2.0 m off centre to the south-east and opens a crescent along the north-west lip for the fixed charge chute. The lid's far edge then stands about 4.4 m from the shell centre, inside the module's own 5 m half-width, so nothing overhangs a neighbour's tiles; the off-gas elbow parts at its air gap as it goes. Upper surface and ring painted",
+      "materials": [
+        "blue",
+        "refractory",
+        "iron"
+      ],
+      "place": "over the shell, 5.4-6.4 m closed; slides about 2.0 m to the south-east when open, staying within the footprint",
+      "connects_to": [
+        "Furnace shell",
+        "Electrode mast, arms and clamps",
+        "Off-gas elbow and duct",
+        "Cooling water ring header"
+      ]
+    },
+    {
+      "name": "Electrode mast, arms and clamps",
+      "function": "holds and regulates the three electrodes and swings the lid aside for a charge",
+      "form": "welded box mast 0.9 m square on a slew bearing rising to 11.4 m, three water-cooled arms 3.2 m long at 5.8-7.2 m with spring-hydraulic clamps and hose loops off the cooling water ring header, a hoist with a counterweight box at the head, and three 0.45 m graphite electrodes showing 4.5 m of column; a black control cable loop runs up the mast on cleats to the clamp heads. A stub rack of two spare electrode sections stands against the mast foot on the north-east at 0.6-2.6 m, and the arms are the change access: electrode carbon is a recipe input, not a port",
+      "materials": [
+        "iron",
+        "MachinePaint",
+        "cable_black",
+        "ArcGlow"
+      ],
+      "place": "north-east quarter, base at 0.6 m, top at 11.4 m; electrodes over the lid",
+      "connects_to": [
+        "Furnace lid",
+        "Transformer vault and bus tubes",
+        "Cooling water ring header"
+      ]
+    },
+    {
+      "name": "Off-gas elbow and duct",
+      "function": "takes the fourth-hole gas away through a deliberate air gap that burns the carbon monoxide before it leaves",
+      "form": "water-cooled elbow 1.0 m bore off the lid, fed from the cooling water ring header, with a 0.25 m adjustable gap-air slip joint that is also the parting line when the lid slides for a charge, then a lagged duct on its own trestle rising north-east to the exhaust flange at 3.2 m on the north-east corner tile, with a port pad at the mouth; the flange and its trestle own that corner outright - no cabinet or vault stands in front of it. Hood painted on its upper shell",
+      "materials": [
+        "blue",
+        "iron",
+        "Lagging",
+        "port_band"
+      ],
+      "place": "from the lid at 6.4 m over the north-east quarter, down to the north-east corner tile at 3.2 m",
+      "connects_to": [
+        "Furnace lid",
+        "exhaust_out",
+        "Cooling water ring header"
+      ]
+    },
+    {
+      "name": "North charging gear",
+      "function": "everything that comes in over the north edge: scrap by conveyor into the part-opened shell, lime and ore by chute through the closed lid",
+      "form": "roller conveyor 1.2 m wide ending at the north edge at 0.8 m in the palletized class's own roller-end fitting - its stop bar is the in-direction cue built from the port fitting and carries the port band, not the module's safety yellow - then a tipping cradle that upends the bucket and a fixed chute 1.4 m wide falling to the shell lip under the opened crescent; beside it a bulk chute mouth at 0.8 m into a 1.2 m surge box with a slide gate, a 0.4 m pipe over the lid and a swivel spout into the fifth hole",
+      "materials": [
+        "iron",
+        "MachinePaint",
+        "port_band",
+        "safety_yellow"
+      ],
+      "place": "north-west and north-centre, from the north edge at 0.8 m up to the shell lip at 5.4 m and the lid spout at 6.6 m",
+      "connects_to": [
+        "charge_in",
+        "flux_in",
+        "Furnace shell",
+        "Furnace lid"
+      ]
+    },
+    {
+      "name": "Lance manipulators",
+      "function": "the two things driven through the slag door: the carbon lance that foams the slag, and the oxygen lance that decarburises the bath",
+      "form": "a 0.9 m cubic carbon hopper fed from the north carbon chute at 1.2 m with a rotary feeder and a 0.12 m water-cooled lance on a swinging arm; beside it a 0.2 m lagged header from the east flange at 1.05 m through a two-valve manifold and a flow plate to a 0.1 m oxygen lance on a carriage running a 2.4 m rail. The rail sits at 3.4 m, above the 3.0 m slag-door sill, so both lances enter angling down into the bath rather than pointing up at the roof, and it runs north to south along the shell's west flank inside the 2.7 m west bay rather than east to west across it; the 2.6 m deck below is the standing level and the carriage is reached from it. Both lance tips glow when in",
+      "materials": [
+        "iron",
+        "MachinePaint",
+        "ember"
+      ],
+      "place": "north-west hopper 1.0-2.4 m; east header at 1.05 m; rail at 3.4 m on the shell's west flank, 2.4 m long north to south, swinging arm pivoting from the hopper head",
+      "connects_to": [
+        "carbon_in",
+        "air",
+        "Furnace shell",
+        "Slag door and launder"
+      ]
+    },
+    {
+      "name": "Tap launder and spout",
+      "function": "carries molten steel from the shell's tapping spout out to the south port; one tapping practice, not two",
+      "form": "the shell's own refractory tapping spout on the south quadrant at 2.4 m pours into a refractory-lined launder 0.5 m wide with a flared catch mouth 1.6 m across, head at 1.2 m under the spout's swept position and falling to a lip at 0.8 m on the south centre tile, with a splash shield either side and a drip lip over the spill pan. There is no eccentric bottom tap, no slide gate and no ladle: the shell tilts, the spout pours, the launder carries",
+      "materials": [
+        "refractory",
+        "iron",
+        "ember"
+      ],
+      "place": "south of the shell, launder 0.8-1.2 m, catch mouth under the spout at 1.2 m",
+      "connects_to": [
+        "Furnace shell",
+        "molten_out",
+        "Foundation and slag bay"
+      ]
+    },
+    {
+      "name": "Slag door and launder",
+      "function": "the working door: slag is raked off west, and both lances go in through it",
+      "form": "refractory-framed door 1.1 x 0.8 m in the shell's west side on a hydraulic lift, a rabble rack beside it, and a short refractory launder falling from the sill to a chute lip at 1.3 m on the west centre tile",
+      "materials": [
+        "refractory",
+        "iron",
+        "ember"
+      ],
+      "place": "west of the shell, sill at 3.0 m, launder 1.3-2.8 m",
+      "connects_to": [
+        "Furnace shell",
+        "slag_out"
+      ]
+    },
+    {
+      "name": "Transformer vault and bus tubes",
+      "function": "the defining electric-furnace element: the power arrives inside the module's own footprint, never at an edge",
+      "form": "windowless steel vault 3.4 x 2.4 x 3.2 m with louvred panels, a lagged oil cooler on its flank fed from the cooling water ring header, and a painted upper casing; water-cooled copper bus tubes 0.2 m across run in a flexible loop north along the east bay and then west over the shell to the electrode arms",
+      "materials": [
+        "blue",
+        "iron",
+        "copper"
+      ],
+      "place": "east edge, south of the air port: 2.4 m deep in the 2.7 m east bay, its 3.4 m length running north to south from 1.1 m to 4.5 m south of centre, 0.6-3.8 m. The north-east corner is left entirely to the off-gas duct and its flange",
+      "connects_to": [
+        "Electrode mast, arms and clamps",
+        "Cooling water ring header"
+      ]
+    },
+    {
+      "name": "Operating deck, stair and stack light",
+      "function": "reach to the slag door, the lance carriage and the clamp heads, and the one lamp that reads at distance",
+      "form": "open-grid deck 6.0 x 1.4 m at 2.6 m with a safety-yellow handrail and toe plate, a straight stair rising north from the south-west corner - the south-east corner now carries the transformer vault - and a three-lamp stack light on a 1.2 m post at the stair head",
+      "materials": [
+        "iron",
+        "safety_yellow",
+        "beacon_green",
+        "beacon_amber",
+        "beacon_red"
+      ],
+      "place": "along the west and south flanks, deck at 2.6 m; stair in the south-west corner, and all rails, stringers and toe plates kept at least 1.6 m clear of the slag, molten and coolant port mouths"
+    },
+    {
+      "name": "Cooling water ring header",
+      "function": "makes the water-cooling real: every water-cooled item on this module is fed and returned from one visible circuit that starts at a port",
+      "form": "a 0.15 m flow header and a 0.15 m return header rising from the south coolant flange, round the shell at 2.0 m and 2.3 m on cast brackets, with a valved hose loop to each sidewall panel row, a flexible loop up to the lid ring, branches to the off-gas elbow, the three electrode arms and the bus tubes, and a return leg to the vault's oil cooler; a flow-indicator board of six sight glasses and a temperature dial stands on the deck at 1.4 m where the south-west camera reads it",
+      "materials": [
+        "iron",
+        "MachinePaint",
+        "port_band",
+        "Water"
+      ],
+      "place": "from the south coolant flange at 0.65 m, round the shell at 2.0-2.3 m, risers to the lid ring and arms up to 5.8 m",
+      "connects_to": [
+        "coolant_in",
+        "Furnace shell",
+        "Furnace lid",
+        "Off-gas elbow and duct",
+        "Electrode mast, arms and clamps",
+        "Transformer vault and bus tubes"
+      ]
+    }
+  ],
+  "circuits": [
+    "charge_in (north, 0.8 m palletized) -> North charging gear conveyor -> tipping cradle -> drop chute -> Furnace shell, through the crescent the part-opened lid leaves along the north-west lip. The honest partner that exists today is the installed Cooling module, whose steel out is palletized at 0.8 m: the scrap loop back into the arc furnace. A future Dry Storage or Crusher would dock the same way.",
+    "carbon_in (north, 1.2 m carbon chute) -> Lance manipulators carbon hopper -> rotary feeder -> lance through the Slag door and launder -> Furnace shell. Docks a Carbon Source G1 or G2 carbon out at 1.2 m directly on the north edge, on tile [2,0], the Process Chamber's carbon tile. It stays a single port and not a connector area: carbon appears once on this module, and the only other chute-class connection is slag_out, which is an output on the opposite edge (DECISIONS.md section 11).",
+    "flux_in (north, 0.8 m bulk chute) -> North charging gear surge box -> slide gate -> fifth-hole spout -> Furnace lid -> Furnace shell. Also a single port: bulk appears here as an input and at slag_out as an output, and an input and an output of a class are two ports on opposite edges, never one area.",
+    "air (east, 1.05 m) -> lagged header -> manifold and flow plate -> Lance manipulators oxygen lance -> Slag door and launder -> Furnace shell. This is the one port kept from the installed Basic Furnace, in the same place on the middle of the east edge at the same class and height: a Ventilation or Compressor meets it, rotated as the player likes (DECISIONS.md section 2). What it does not survive is the footprint change - see contract_delta.",
+    "coolant_in (south, 0.65 m liquid) -> Cooling water ring header -> sidewall panels, lid ring, off-gas elbow, electrode arms, bus tubes and the vault's oil cooler -> return header -> back out through the same flange pair. Every water-cooled item named on this module hangs off this one circuit; the tile follows Process Chamber G3, which carries coolant_in on a south tile at 0.65 m.",
+    "Furnace shell tilted 15 degrees south -> tapping spout on the south quadrant -> Tap launder and spout -> molten_out (south, 0.8 m launder). The tile matches the Process Chamber's molten out, so a Casting Mould docks south without re-laying the compound.",
+    "Furnace shell -> Slag door and launder -> slag_out (west, 1.3 m bulk chute). The upper bulk tier is used because the door sits on a tilting shell above deck level; a 0.8 m chute would need a lift the module has no room for.",
+    "Furnace shell -> fourth hole -> Off-gas elbow and duct with its gap-air slip joint -> exhaust_out (north-east corner, 3.2 m). Docks the Exhaust Tower or Exhaust Chimneys at the standard exhaust tier, and the corner is clear for it now the transformer vault has moved to the east edge."
+  ],
+  "paint": {
+    "painted": "the Furnace lid's upper surface and ring at 5.4-6.4 m, the Off-gas elbow hood, and the upper casing of the Transformer vault - roughly 18 % of what the cameras see, all above 2.6 m, in the metallurgy muted blue",
+    "plain": "shell, cradle, rams, launders, doors, charging gear, deck and raft stay refractory, dark iron, machine grey and concrete"
+  },
+  "accents": [
+    "safety_yellow: the operating deck handrail, toe plate and south-west stair stringer, the hazard-striped guards across the tilt rams' travel and the guard rail under the lance carriage rail, all kept at least 1.6 m clear of every port mouth. The stop bar at the charge conveyor mouth is not an accent: it is the palletized class's own in-direction cue, built from the port fitting and banded with the port band, because no yellow may come within 1 m of a port",
+    "cable_black: the control cable loop from the transformer vault up the mast to the electrode clamp heads",
+    "copper: the water-cooled bus tubes from the vault to the three arms",
+    "beacon_green / beacon_amber / beacon_red: the three-lamp stack light on the deck post at the stair head"
+  ],
+  "moving_groups": [
+    {
+      "name": "ElectrodeColumns",
+      "pivot": "the three clamp heads on the arms at 5.8-7.2 m, sliding vertically on the mast",
+      "motion": "each electrode rides up and down through about 0.6 m as the arc is regulated, and they sink slowly as they burn away over a heat"
+    },
+    {
+      "name": "LidSwing",
+      "pivot": "the slew bearing at the mast base at 0.9 m",
+      "motion": "the mast lifts the lid 0.7 m and slews about 28 degrees, sliding it roughly 2.0 m to the south-east and opening a crescent along the shell's north-west lip that the fixed charge chute drops through; the lid's far edge stays about 4.4 m from the shell centre, inside the footprint, and the off-gas elbow parts at its air gap. It returns and seats on the lip to melt"
+    },
+    {
+      "name": "FurnaceTilt",
+      "pivot": "the rocker segments on their toothed rails, contact line at 1.0 m",
+      "motion": "rocks 15 degrees south to tap and 12 degrees west to pour slag off the door sill. The tapping spout is set on the same 4.8 m rocker radius as the cradle, so through the whole 15 degrees it swings along a short arc that stays over the launder's 1.6 m flared catch mouth; the stream lengthens as the tilt deepens but never leaves the mouth"
+    },
+    {
+      "name": "LanceCarriage",
+      "pivot": "the carriage on the 2.4 m rail at 3.4 m, running north to south on the shell's west flank",
+      "motion": "runs south and the arm drops the oxygen lance down through the slag door - entering above the 3.0 m sill and angling into the bath - then withdraws when the blow ends"
+    }
+  ],
+  "state_cues": {
+    "idle": "lid closed and level, electrodes parked high, rams retracted, no glow, the green lamp lit",
+    "running": "an arc glow strikes up through the electrode holes and the gap-air joint, the shell seams and the slag door edge glow, the electrodes creep, the lance carriage runs in and out, and heat shimmers over the off-gas elbow; the amber lamp is lit while tapping",
+    "blocked": "the shell stays tilted south with the tap spout full and still, electrodes parked, the lid shut on a dark furnace and the red lamp lit - nothing can be poured because the molten port has nowhere to go"
+  },
+  "differs_from_previous": [
+    "the hero changes from a 20 m brick blast stack with an inclined skip lift and a capped charging shaft to a 6.4 m tilting steel barrel under an electrode mast - the vessel loses two thirds of its height and gains a tilt, while the tall element moves from the stack itself to the mast at 11.4 m",
+    "material era moves from brick, refractory and dark iron with a lagged downcomer to TL4 painted and water-cooled steel with machine-grey drives, a transformer vault, safety-yellow rails and hazard bands",
+    "accent count rises from none to four: safety-yellow rails, stair stringer and hazard bands, the black clamp cable, the copper bus tubes and a three-lamp stack light, with an arc glow where G1 had only a cast-house ember"
+  ],
+  "capital_components": [
+    "vessel",
+    "frame",
+    "transformer",
+    "hydraulic_equipment",
+    "piping",
+    "high_temperature_alloy",
+    "moving_parts",
+    "carbon"
+  ],
+  "contract_delta": {
+    "from": "furnace (Basic Furnace, footprint 6x3, one port: air in on the east centre tile at 1.05 m)",
+    "changes": [
+      "footprint 6x3 -> 5x5: an arc furnace is radial, not linear. The lid must swing clear on a mast, the shell must tilt two ways, and the tap pit and slag bay have to sit on opposite sides. A 12 m strip cannot hold that; a 10 m square can, and it matches the Process Chamber's 5x5 so the two heroes of a steelworks read as a pair.",
+      "air kept, moved from tile [5,1] to tile [4,2]. Both are the middle of the east edge, and the class and height are unchanged, so the grammar of the port survives and the same kinds of neighbour meet it. What does not survive is the dock itself: because the footprint goes 6x3 -> 5x5 the module's occupied tiles change in both axes, so a built Basic Furnace must be demolished and the arc furnace re-placed on cleared ground. No existing neighbour stays plugged in through the upgrade.",
+      "added charge_in, carbon_in, flux_in and exhaust_out on the north edge, slag_out on the west, and molten_out and coolant_in on the south. None of them becomes a connector area: no class repeats on the same side of the module, and bulk's two appearances are one input and one output, which stay two ports on opposite edges. G1 kept its molten output inside the building and returned its exhaust to its own Ventilation dock; G2 makes those flows external because an arc furnace is a tapping furnace and its off-gas is hot enough to be worth ducting.",
+      "added coolant_in (liquid, 0.65 m) on south tile [1,4]. The brief water-cools the sidewall panels, the lid, the off-gas elbow, the electrode arms and the bus tubes, and a module cannot be water-cooled with no water: the port is what makes those five claims real. The tile, class and height follow Process Chamber G3 and G4, which already carry a south coolant_in at 0.65 m, so this is the batch's existing grammar rather than a new one."
+    ],
+    "reason": "The ladder rule asks for a drop-in contract and this rung cannot honour it: the footprint changes in both axes, which forces a demolish-and-rebuild, and five connections are added. What was saved is the grammar, not the dock - the air port keeps its edge, class and height, and every new connection sits on the tile the neighbouring ladders already use (carbon at [2,0] as on the Process Chamber, molten at the south centre tile as on the Process Chamber, coolant on a south tile as on Process Chamber G3, exhaust at a north corner as on the Burner), so a player who knows one steelworks module can read this one."
+  },
+  "open_questions": [
+    "Changing the footprint means a built Basic Furnace cannot be upgraded where it stands. Should the upgrade demolish and rebuild on a cleared 5x5, or should the arc furnace be a separate building the player places beside the old one while it still runs?",
+    "The rule that a grade never removes a recipe keeps the ore-smelting recipes on an arc furnace, and the air port is what makes that credible. Is it acceptable that the module shows a lance manipulator rather than tuyeres for those recipes, or should the retained ore route also keep a visible blast connection?",
+    "slag_out uses the 1.3 m bulk tier while every other slag and ash flow in the batch is at 0.8 m. Confirm the upper tier, or accept a slag pot pit and a 0.8 m launder instead.",
+    "Consumable carbon electrodes, one ruling for two modules. Graphite electrodes here and the twenty baked anodes on electrolyser_g3 have the same gap: both are consumed steadily, neither has a feed, and both are shown with a stub rack and hand change access. Should consumable carbon ride on the existing carbon connection, be a recipe input with no port at all (what both briefs now say), or get its own palletized consumable feed so the player sees the loop to the graphitisation line? Please answer once for both.",
+    "Tile occupancy on the north edge, raised by DECISIONS.md section 2. Four connections sit on five north tiles: charge_in [1,0], carbon_in [2,0], flux_in [3,0] and exhaust_out [4,0]. A docked 3x3 neighbour covers three tiles of the strip along that edge, so a Carbon Source on [2,0] covers 1 to 3 and leaves no room for a neighbour on either charge_in or flux_in, and an Exhaust Tower on [4,0] covers 3 to 5. Two 3x3 neighbours are the most a five-tile edge can hold, and this edge asks for four. The connector-area rule does not relieve it, because no class repeats on the input side. Should charge_in move to the west or south edge, should the exhaust flange move to the east edge at [4,1], or is some of this expected to arrive by a belt or chute run from further off rather than from a module docked tile to tile?"
+  ]
+}

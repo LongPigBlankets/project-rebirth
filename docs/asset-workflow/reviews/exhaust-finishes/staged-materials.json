@@ -1,0 +1,15 @@
+{
+  "status": "owner-approved",
+  "assets": {
+    "exhaust_tower": {
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_tower/exhaust_tower.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_tower/exhaust_tower.blend",
+      "review": "docs/asset-workflow/reviews/exhaust-finishes/manifest.json"
+    },
+    "exhaust_chimneys": {
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_chimneys/exhaust_chimneys.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_chimneys/exhaust_chimneys.blend",
+      "review": "docs/asset-workflow/reviews/exhaust-finishes/manifest.json"
+    }
+  }
+}

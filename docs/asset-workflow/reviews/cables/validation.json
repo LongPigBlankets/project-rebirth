@@ -1,0 +1,78 @@
+{
+  "status": "appearance review; runtime visual helper implemented",
+  "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/cables/build-v3",
+  "sources": {
+    "scripts/cables/cable_visual.gd": "579c9cfaf6e6b43b45a7568ba8ff7cf2f918ca6003eee3ec8e9769c99345e05e",
+    "data/catalog/cable_visuals.json": "e319b0da40a90f7ea891e8e7240f9b415556caf7cf7136ae3dd9c90726ec02f0",
+    "shaders/underground_pipe_halo.gdshader": "c9b5dbb8a8ae77b05ac1623e709df49db9f4265d4370f4335e0acc3ba4166939",
+    "tests/cables/cable_visual_test.gd": "43c846ea844f3f4285667c4179f46eda972a23925eadb735ff54b372960d77e2",
+    "tests/cables/cable_visual_capture.gd": "85d342470041ef4d6809223df54a452851203f26fcc4b8cb3825850cd6f0853a",
+    "tools/blender/cable_review_sources.py": "bd10ed5a71584536fc385b7218ef988849fd458edd956d2608a3cebb4882a3a2",
+    "tools/package_cable_review.py": "b5babf9b7be93db678cf9bed71c2282d7938fe1b5250b4678337f4740ec6094e",
+    "docs/asset-workflow/reviews/cables/BRIEF.md": "965430b00e38534c034c2402175f75848d0f2941b0370d2df59ae062f30c6829",
+    "docs/design/buildings-and-modules.md": "53ab918f0ec4c18e1ff330fe910e33c12ef40e6692087187e7f1d20b88da3468"
+  },
+  "artifacts": {
+    "blender-checks.json": "6cd4686ac469fc8b8a655492f71efcea62db214ea83fcd78acaaae2c689a1b6d",
+    "capture-metrics.json": "c186241f8204ad28b94a502539b0254df113c5d457547b2d1fad18bd7c566d95",
+    "overhead-g1-far.png": "8d9cdab22451e2974e4698c14210a9c6ea4994afa8dad68e98f1fa09770c3127",
+    "overhead-g1-medium.png": "9b3bcae537be53ef72b4b3fabe6a034788d58f20af86e8c2e65a38f6ce839410",
+    "overhead-g1-near.png": "404162483881ade691f6d4022d25181e08d9b3e67fc8a25a24f0ae54dbef3496",
+    "overhead-g1-side.png": "c6f0cbb208c2bab907f32e206711ea19d6d9c92b4faa7a17ae6000956896efeb",
+    "overhead-g1.blend": "04af937a55e52b6319f833baf01713f732ed6fbe47493c09dab55e5df9442f23",
+    "overhead-g1.glb": "963d8c49e919cc6ff8e09fe32319bd11fc86d5950edfde1901839390f22664b1",
+    "overhead-g2-far.png": "b8098dc6656a5fb08d72c63feeb02ae9fcc971c53e448856c173be18fd376bba",
+    "overhead-g2-medium.png": "cc720024b3a087fd5fe6cee09c7c8788ec7ae239a68261d1b7db73e500b751ca",
+    "overhead-g2-near.png": "9a135fc74a99e0523787d77cfbc15ffe2105ae636701ba212958a9e622ae49e0",
+    "overhead-g2-side.png": "f339f73d3feab8612f8be5a56a4a2f2cce49e81e5c3fc4c1a39e1aec54d4ec72",
+    "overhead-g2.blend": "53378777b7867d66585eee1386c1b4ba7c99c969c656a07048a3738d0f311231",
+    "overhead-g2.glb": "32b4e6ee1187fdd58f5481625e33233b084c7bd31e3387847d394afea9bf64a5",
+    "overhead-g3-far.png": "ba73bd41200f6ef9061f801d387bec7b9785765f2c6adf5c43a83364bf940578",
+    "overhead-g3-medium.png": "4a304d62f01d267b8804020bab5f94e2cf43f6339aabde3a88a08da68700631a",
+    "overhead-g3-near.png": "e4923055ad912fe2b0cdfcfd4327bc3539f437bbcfe10ef85fe5d9279889b810",
+    "overhead-g3-side.png": "710b6c5065df1c97be3227c1fa865f461d1c583df5a336a63b9d118714060986",
+    "overhead-g3.blend": "6447d217810278d14ffc746f47ad9bfe8369cdc995e955d10e9c30e1ce0d6bec",
+    "overhead-g3.glb": "87876ec078ced3e41ee74f2f620592f1d1a545608901eef49203af14680b8d0c",
+    "overhead-g4-far.png": "4f680a51756d3ce9fbdfdd4bb24459bb213af040a010bf1a261e2f5203b63e76",
+    "overhead-g4-medium.png": "313d3374ada236500b8c4f2b64d99c09b90cd6a860ba55d53a2e474ad6c5b653",
+    "overhead-g4-near.png": "83b1a32f76944405491fdff79054e045d6b702fa9fd5fb12de1dc70c7a4dd952",
+    "overhead-g4-side.png": "a0975bd8198e21734e38d9157167a62ecbf3cc3fc6e083a65994f4552aaff785",
+    "overhead-g4.blend": "ff6bef3fac4dbd3a809cdca63a74b70d0d0298d499798802d51ea521c1477dde",
+    "overhead-g4.glb": "1af978b98f294318e411102456cb2e5bb7bea720dad0b36d07152e9c2c27015f",
+    "test-results.json": "ca259d6b582fd3e6b5ab84a84d3f5fbd57b9933e1748a8b67a72f5f84117f1e1",
+    "underground-threads.png": "5adc467fbd718afbd8b1cf3a2349b14c39b719a2f6e7807aae4b13892b83761f",
+    "underground-top.png": "e1f7c9592c63ea2cd8e301a1232b902209448bb27347f64944a7db74191ec383",
+    "unequal-heights.png": "7bf312845246c20dcf74fe11b0d1395d41e0183fb0e99dda85315f45465d4968"
+  },
+  "pylon_manifest_sha256": "f15120986d116c43e4fcda282b2348c8573494f3d4f890acaa78644ec818f8b8",
+  "tests": {
+    "checks": 4918,
+    "failures": [],
+    "scope": "Visual helper, endpoint and route validation; electricity simulation and player placement are not wired yet."
+  },
+  "godot_version": {
+    "build": "official",
+    "hash": "71f334935c000924d403448e698df4441130df18",
+    "hex": 263682,
+    "major": 4,
+    "minor": 6,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.6.2-stable (official)",
+    "timestamp": 0
+  },
+  "blender_version": "5.2.0 LTS",
+  "usage": {
+    "builder": "primary assistant",
+    "reviewer": "same primary assistant",
+    "child_agents": [],
+    "image_api_calls": 0,
+    "exact_tokens": null
+  },
+  "repairs": [
+    "Explicit GDScript dictionary type after initial parse check",
+    "Prune inactive LOD meshes before assigning temporary material overrides to avoid renderer disposal errors",
+    "Reset review-only distance visibility after material setup so the selected pylon LOD remains visible"
+  ],
+  "scope": "Visual helpers and strict underground voltage validation; no player placement or power flow integration."
+}

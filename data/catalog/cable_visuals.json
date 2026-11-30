@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "status": "visual library and route validation; not connected to player placement or electricity simulation",
+  "overhead": {
+    "material": "one shared black cable for all grades",
+    "radius_m": 0.035,
+    "shield_radius_m": 0.022,
+    "sag_ratio": 0.03,
+    "curve": "parabolic visual approximation; exact attachment endpoints",
+    "support": "same-grade straight-line supports only; tension/corner/terminal supports deferred"
+  },
+  "underground": {
+    "radius_m": 0.022,
+    "halo_radius_m": 0.048,
+    "nominal_kv_exclusive_max": 100,
+    "voltage_rule": "known finite nominal voltage greater than zero and strictly less than 100kV; unknown voltage cannot be approved",
+    "appearance": "straight pale grey light threads with subtle halo; sharp path vertices, no curved bends",
+    "visibility": "hidden by default, shown only in underground overlay mode; retain actual route depth"
+  },
+  "lods": {
+    "near": {
+      "radial": 8,
+      "step_m": 1.5
+    },
+    "medium": {
+      "radial": 6,
+      "step_m": 3
+    },
+    "far": {
+      "radial": 4,
+      "step_m": 6
+    }
+  },
+  "pylons": {
+    "1": {
+      "nominal_kv": null,
+      "anchors": [
+        {
+          "id": "Wire_A_1",
+          "position_m": [
+            -1.75,
+            8.12,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_B_1",
+          "position_m": [
+            0,
+            8.12,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_C_1",
+          "position_m": [
+            1.75,
+            8.12,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        }
+      ],
+      "bundle_count": 1
+    },
+    "2": {
+      "nominal_kv": 100,
+      "anchors": [
+        {
+          "id": "Wire_A_1",
+          "position_m": [
+            -4.5,
+            13.53,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_C_1",
+          "position_m": [
+            4.5,
+            13.53,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_B_1",
+          "position_m": [
+            0,
+            18.34,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Shield_L",
+          "position_m": [
+            -1.8,
+            19.25,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "earth"
+        },
+        {
+          "id": "Shield_R",
+          "position_m": [
+            1.8,
+            19.25,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "earth"
+        }
+      ],
+      "bundle_count": 1
+    },
+    "3": {
+      "nominal_kv": 400,
+      "anchors": [
+        {
+          "id": "Wire_A_1",
+          "position_m": [
+            -7.0600000000000005,
+            20.51,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_A_2",
+          "position_m": [
+            -7.74,
+            20.51,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_B_1",
+          "position_m": [
+            0.34,
+            20.51,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_B_2",
+          "position_m": [
+            -0.34,
+            20.51,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_C_1",
+          "position_m": [
+            7.74,
+            20.51,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_C_2",
+          "position_m": [
+            7.0600000000000005,
+            20.51,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Shield_L",
+          "position_m": [
+            -4.5,
+            29.75,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "earth"
+        },
+        {
+          "id": "Shield_R",
+          "position_m": [
+            4.5,
+            29.75,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "earth"
+        }
+      ],
+      "bundle_count": 2
+    },
+    "4": {
+      "nominal_kv": 800,
+      "anchors": [
+        {
+          "id": "Wire_A_1",
+          "position_m": [
+            -10.38,
+            28.0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_A_2",
+          "position_m": [
+            -10.69,
+            28.536935750346352,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_A_3",
+          "position_m": [
+            -11.31,
+            28.536935750346352,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_A_4",
+          "position_m": [
+            -11.62,
+            28.0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_A_5",
+          "position_m": [
+            -11.31,
+            27.463064249653648,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_A_6",
+          "position_m": [
+            -10.69,
+            27.463064249653648,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_B_1",
+          "position_m": [
+            0.62,
+            28.0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_B_2",
+          "position_m": [
+            0.31000000000000005,
+            28.536935750346352,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_B_3",
+          "position_m": [
+            -0.3099999999999999,
+            28.536935750346352,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_B_4",
+          "position_m": [
+            -0.62,
+            28.0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_B_5",
+          "position_m": [
+            -0.3100000000000003,
+            27.463064249653648,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_B_6",
+          "position_m": [
+            0.31000000000000005,
+            27.463064249653648,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_C_1",
+          "position_m": [
+            11.62,
+            28.0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_C_2",
+          "position_m": [
+            11.31,
+            28.536935750346352,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_C_3",
+          "position_m": [
+            10.69,
+            28.536935750346352,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_C_4",
+          "position_m": [
+            10.38,
+            28.0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_C_5",
+          "position_m": [
+            10.69,
+            27.463064249653648,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Wire_C_6",
+          "position_m": [
+            11.31,
+            27.463064249653648,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "phase"
+        },
+        {
+          "id": "Shield_L",
+          "position_m": [
+            -7,
+            40.56,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "earth"
+        },
+        {
+          "id": "Shield_R",
+          "position_m": [
+            7,
+            40.56,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "earth"
+        }
+      ],
+      "bundle_count": 6
+    }
+  }
+}

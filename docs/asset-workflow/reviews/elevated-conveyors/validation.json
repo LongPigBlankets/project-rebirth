@@ -1,0 +1,475 @@
+{
+  "status": "awaiting owner review",
+  "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/elevated-conveyors/build-v2",
+  "manifest_sha256": "4c5e9cd6252acd5d48555a94408cd6be8e846e01c06e1ccc4d73ea9477c711a5",
+  "geometry": {
+    "checks": 40845,
+    "failures": [],
+    "scope": "All 36 assets and all three LODs. Belt mesh intersections (return-idler contact excluded), envelopes, grounded feet, height and unchanged loop thickness. Does not certify structural loads or vehicle clearance."
+  },
+  "runtime": {
+    "checks": 2573,
+    "costs": {
+      "flat_conveyor_g1_double_2m/far": {
+        "surfaces": 5,
+        "triangles": 1812
+      },
+      "flat_conveyor_g1_double_2m/medium": {
+        "surfaces": 5,
+        "triangles": 2612
+      },
+      "flat_conveyor_g1_double_2m/near": {
+        "surfaces": 5,
+        "triangles": 2888
+      },
+      "flat_conveyor_g1_double_4m/far": {
+        "surfaces": 5,
+        "triangles": 2028
+      },
+      "flat_conveyor_g1_double_4m/medium": {
+        "surfaces": 5,
+        "triangles": 2828
+      },
+      "flat_conveyor_g1_double_4m/near": {
+        "surfaces": 5,
+        "triangles": 3152
+      },
+      "flat_conveyor_g1_double_6m/far": {
+        "surfaces": 5,
+        "triangles": 2244
+      },
+      "flat_conveyor_g1_double_6m/medium": {
+        "surfaces": 5,
+        "triangles": 3044
+      },
+      "flat_conveyor_g1_double_6m/near": {
+        "surfaces": 5,
+        "triangles": 3416
+      },
+      "flat_conveyor_g1_single_2m/far": {
+        "surfaces": 5,
+        "triangles": 1548
+      },
+      "flat_conveyor_g1_single_2m/medium": {
+        "surfaces": 5,
+        "triangles": 2284
+      },
+      "flat_conveyor_g1_single_2m/near": {
+        "surfaces": 5,
+        "triangles": 2448
+      },
+      "flat_conveyor_g1_single_4m/far": {
+        "surfaces": 5,
+        "triangles": 1764
+      },
+      "flat_conveyor_g1_single_4m/medium": {
+        "surfaces": 5,
+        "triangles": 2500
+      },
+      "flat_conveyor_g1_single_4m/near": {
+        "surfaces": 5,
+        "triangles": 2712
+      },
+      "flat_conveyor_g1_single_6m/far": {
+        "surfaces": 5,
+        "triangles": 1980
+      },
+      "flat_conveyor_g1_single_6m/medium": {
+        "surfaces": 5,
+        "triangles": 2716
+      },
+      "flat_conveyor_g1_single_6m/near": {
+        "surfaces": 5,
+        "triangles": 2976
+      },
+      "flat_conveyor_g2_double_2m/far": {
+        "surfaces": 5,
+        "triangles": 1872
+      },
+      "flat_conveyor_g2_double_2m/medium": {
+        "surfaces": 5,
+        "triangles": 2840
+      },
+      "flat_conveyor_g2_double_2m/near": {
+        "surfaces": 5,
+        "triangles": 3380
+      },
+      "flat_conveyor_g2_double_4m/far": {
+        "surfaces": 5,
+        "triangles": 2088
+      },
+      "flat_conveyor_g2_double_4m/medium": {
+        "surfaces": 5,
+        "triangles": 3056
+      },
+      "flat_conveyor_g2_double_4m/near": {
+        "surfaces": 5,
+        "triangles": 3644
+      },
+      "flat_conveyor_g2_double_6m/far": {
+        "surfaces": 5,
+        "triangles": 2304
+      },
+      "flat_conveyor_g2_double_6m/medium": {
+        "surfaces": 5,
+        "triangles": 3272
+      },
+      "flat_conveyor_g2_double_6m/near": {
+        "surfaces": 5,
+        "triangles": 3908
+      },
+      "flat_conveyor_g2_single_2m/far": {
+        "surfaces": 5,
+        "triangles": 1608
+      },
+      "flat_conveyor_g2_single_2m/medium": {
+        "surfaces": 5,
+        "triangles": 2512
+      },
+      "flat_conveyor_g2_single_2m/near": {
+        "surfaces": 5,
+        "triangles": 2940
+      },
+      "flat_conveyor_g2_single_4m/far": {
+        "surfaces": 5,
+        "triangles": 1824
+      },
+      "flat_conveyor_g2_single_4m/medium": {
+        "surfaces": 5,
+        "triangles": 2728
+      },
+      "flat_conveyor_g2_single_4m/near": {
+        "surfaces": 5,
+        "triangles": 3204
+      },
+      "flat_conveyor_g2_single_6m/far": {
+        "surfaces": 5,
+        "triangles": 2040
+      },
+      "flat_conveyor_g2_single_6m/medium": {
+        "surfaces": 5,
+        "triangles": 2944
+      },
+      "flat_conveyor_g2_single_6m/near": {
+        "surfaces": 5,
+        "triangles": 3468
+      },
+      "flat_conveyor_g3_double_2m/far": {
+        "surfaces": 7,
+        "triangles": 2196
+      },
+      "flat_conveyor_g3_double_2m/medium": {
+        "surfaces": 7,
+        "triangles": 3164
+      },
+      "flat_conveyor_g3_double_2m/near": {
+        "surfaces": 7,
+        "triangles": 5096
+      },
+      "flat_conveyor_g3_double_4m/far": {
+        "surfaces": 7,
+        "triangles": 2412
+      },
+      "flat_conveyor_g3_double_4m/medium": {
+        "surfaces": 7,
+        "triangles": 3380
+      },
+      "flat_conveyor_g3_double_4m/near": {
+        "surfaces": 7,
+        "triangles": 5360
+      },
+      "flat_conveyor_g3_double_6m/far": {
+        "surfaces": 7,
+        "triangles": 2628
+      },
+      "flat_conveyor_g3_double_6m/medium": {
+        "surfaces": 7,
+        "triangles": 3596
+      },
+      "flat_conveyor_g3_double_6m/near": {
+        "surfaces": 7,
+        "triangles": 5624
+      },
+      "flat_conveyor_g3_single_2m/far": {
+        "surfaces": 7,
+        "triangles": 1932
+      },
+      "flat_conveyor_g3_single_2m/medium": {
+        "surfaces": 7,
+        "triangles": 2836
+      },
+      "flat_conveyor_g3_single_2m/near": {
+        "surfaces": 7,
+        "triangles": 4656
+      },
+      "flat_conveyor_g3_single_4m/far": {
+        "surfaces": 7,
+        "triangles": 2148
+      },
+      "flat_conveyor_g3_single_4m/medium": {
+        "surfaces": 7,
+        "triangles": 3052
+      },
+      "flat_conveyor_g3_single_4m/near": {
+        "surfaces": 7,
+        "triangles": 4920
+      },
+      "flat_conveyor_g3_single_6m/far": {
+        "surfaces": 7,
+        "triangles": 2364
+      },
+      "flat_conveyor_g3_single_6m/medium": {
+        "surfaces": 7,
+        "triangles": 3268
+      },
+      "flat_conveyor_g3_single_6m/near": {
+        "surfaces": 7,
+        "triangles": 5184
+      },
+      "flat_conveyor_g4_double_2m/far": {
+        "surfaces": 8,
+        "triangles": 2204
+      },
+      "flat_conveyor_g4_double_2m/medium": {
+        "surfaces": 8,
+        "triangles": 3220
+      },
+      "flat_conveyor_g4_double_2m/near": {
+        "surfaces": 8,
+        "triangles": 5068
+      },
+      "flat_conveyor_g4_double_4m/far": {
+        "surfaces": 8,
+        "triangles": 2420
+      },
+      "flat_conveyor_g4_double_4m/medium": {
+        "surfaces": 8,
+        "triangles": 3436
+      },
+      "flat_conveyor_g4_double_4m/near": {
+        "surfaces": 8,
+        "triangles": 5332
+      },
+      "flat_conveyor_g4_double_6m/far": {
+        "surfaces": 8,
+        "triangles": 2636
+      },
+      "flat_conveyor_g4_double_6m/medium": {
+        "surfaces": 8,
+        "triangles": 3652
+      },
+      "flat_conveyor_g4_double_6m/near": {
+        "surfaces": 8,
+        "triangles": 5596
+      },
+      "flat_conveyor_g4_single_2m/far": {
+        "surfaces": 8,
+        "triangles": 1940
+      },
+      "flat_conveyor_g4_single_2m/medium": {
+        "surfaces": 8,
+        "triangles": 2892
+      },
+      "flat_conveyor_g4_single_2m/near": {
+        "surfaces": 8,
+        "triangles": 4628
+      },
+      "flat_conveyor_g4_single_4m/far": {
+        "surfaces": 8,
+        "triangles": 2156
+      },
+      "flat_conveyor_g4_single_4m/medium": {
+        "surfaces": 8,
+        "triangles": 3108
+      },
+      "flat_conveyor_g4_single_4m/near": {
+        "surfaces": 8,
+        "triangles": 4892
+      },
+      "flat_conveyor_g4_single_6m/far": {
+        "surfaces": 8,
+        "triangles": 2372
+      },
+      "flat_conveyor_g4_single_6m/medium": {
+        "surfaces": 8,
+        "triangles": 3324
+      },
+      "flat_conveyor_g4_single_6m/near": {
+        "surfaces": 8,
+        "triangles": 5156
+      },
+      "trough_conveyor_g1_single_2m/far": {
+        "surfaces": 5,
+        "triangles": 1908
+      },
+      "trough_conveyor_g1_single_2m/medium": {
+        "surfaces": 5,
+        "triangles": 2676
+      },
+      "trough_conveyor_g1_single_2m/near": {
+        "surfaces": 5,
+        "triangles": 3184
+      },
+      "trough_conveyor_g1_single_4m/far": {
+        "surfaces": 5,
+        "triangles": 2124
+      },
+      "trough_conveyor_g1_single_4m/medium": {
+        "surfaces": 5,
+        "triangles": 2892
+      },
+      "trough_conveyor_g1_single_4m/near": {
+        "surfaces": 5,
+        "triangles": 3448
+      },
+      "trough_conveyor_g1_single_6m/far": {
+        "surfaces": 5,
+        "triangles": 2340
+      },
+      "trough_conveyor_g1_single_6m/medium": {
+        "surfaces": 5,
+        "triangles": 3108
+      },
+      "trough_conveyor_g1_single_6m/near": {
+        "surfaces": 5,
+        "triangles": 3712
+      },
+      "trough_conveyor_g2_single_2m/far": {
+        "surfaces": 5,
+        "triangles": 1896
+      },
+      "trough_conveyor_g2_single_2m/medium": {
+        "surfaces": 5,
+        "triangles": 2832
+      },
+      "trough_conveyor_g2_single_2m/near": {
+        "surfaces": 5,
+        "triangles": 3604
+      },
+      "trough_conveyor_g2_single_4m/far": {
+        "surfaces": 5,
+        "triangles": 2112
+      },
+      "trough_conveyor_g2_single_4m/medium": {
+        "surfaces": 5,
+        "triangles": 3048
+      },
+      "trough_conveyor_g2_single_4m/near": {
+        "surfaces": 5,
+        "triangles": 3868
+      },
+      "trough_conveyor_g2_single_6m/far": {
+        "surfaces": 5,
+        "triangles": 2328
+      },
+      "trough_conveyor_g2_single_6m/medium": {
+        "surfaces": 5,
+        "triangles": 3264
+      },
+      "trough_conveyor_g2_single_6m/near": {
+        "surfaces": 5,
+        "triangles": 4132
+      },
+      "trough_conveyor_g3_single_2m/far": {
+        "surfaces": 7,
+        "triangles": 2188
+      },
+      "trough_conveyor_g3_single_2m/medium": {
+        "surfaces": 7,
+        "triangles": 3124
+      },
+      "trough_conveyor_g3_single_2m/near": {
+        "surfaces": 7,
+        "triangles": 5476
+      },
+      "trough_conveyor_g3_single_4m/far": {
+        "surfaces": 7,
+        "triangles": 2404
+      },
+      "trough_conveyor_g3_single_4m/medium": {
+        "surfaces": 7,
+        "triangles": 3340
+      },
+      "trough_conveyor_g3_single_4m/near": {
+        "surfaces": 7,
+        "triangles": 5740
+      },
+      "trough_conveyor_g3_single_6m/far": {
+        "surfaces": 7,
+        "triangles": 2620
+      },
+      "trough_conveyor_g3_single_6m/medium": {
+        "surfaces": 7,
+        "triangles": 3556
+      },
+      "trough_conveyor_g3_single_6m/near": {
+        "surfaces": 7,
+        "triangles": 6004
+      },
+      "trough_conveyor_g4_single_2m/far": {
+        "surfaces": 8,
+        "triangles": 2324
+      },
+      "trough_conveyor_g4_single_2m/medium": {
+        "surfaces": 8,
+        "triangles": 3308
+      },
+      "trough_conveyor_g4_single_2m/near": {
+        "surfaces": 8,
+        "triangles": 5764
+      },
+      "trough_conveyor_g4_single_4m/far": {
+        "surfaces": 8,
+        "triangles": 2540
+      },
+      "trough_conveyor_g4_single_4m/medium": {
+        "surfaces": 8,
+        "triangles": 3524
+      },
+      "trough_conveyor_g4_single_4m/near": {
+        "surfaces": 8,
+        "triangles": 6028
+      },
+      "trough_conveyor_g4_single_6m/far": {
+        "surfaces": 8,
+        "triangles": 2756
+      },
+      "trough_conveyor_g4_single_6m/medium": {
+        "surfaces": 8,
+        "triangles": 3740
+      },
+      "trough_conveyor_g4_single_6m/near": {
+        "surfaces": 8,
+        "triangles": 6292
+      }
+    },
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    }
+  },
+  "sources": {
+    "tools/blender/elevated_conveyor_builder.py": "f9c4f6fab16a22b71898660367a1ae4f5f347ebc88d21e0a3126e5546a021d7e",
+    "tools/blender/conveyor_supports.py": "20677c12c54b21d77bae9fc064205154f99449179f16cb9871161911740f7856",
+    "scripts/conveyors/elevated_conveyor_visual.gd": "d1c2431da5c2cdd08c0ce51dffe3425d86952a0cdc692cf318d924daccb99c5b",
+    "tests/conveyors/elevated_conveyor_geometry.py": "1ac7cfd7b069a5407ef7b8726ee1c0e6c8d87c82adc14bc7e154ebd96da9ac20",
+    "tests/conveyors/elevated_conveyor_review.gd": "fc887a5c9f156462bd524fd5893219e886e971c4de24498260b249c281846ece",
+    "tools/package_elevated_conveyor_review.py": "3fdb8cdb776ddf0c61b006085ec10d66d5595b4ab7b76e85364f3c29979aa8b1",
+    "data/catalog/elevated_conveyor_visuals.json": "6b8109e2c18aa7752a3780f0c11cd1bbe073d1898543ff71d55595be37986dab",
+    "docs/asset-workflow/reviews/elevated-conveyors/BRIEF.md": "cd26795ab2b3ea8782891e9763acf02ec9fbc18bb104da8295d35957dcb1960c"
+  },
+  "usage": {
+    "builder": "primary assistant",
+    "child_agents": [],
+    "image_api_calls": 0,
+    "tokens": null
+  }
+}

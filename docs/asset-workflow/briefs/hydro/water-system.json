@@ -1,5 +1,5 @@
 {
-  "status": "owner direction; implementation next phase",
+  "status": "bounded game river with structural dams, direct dam-mounted G2/G3 hydro, pump withdrawal and generic pollution; routed pipes next",
   "constructed_transport": "pipes_only",
   "excluded": [
     "player-built channels",
@@ -84,7 +84,7 @@
       "save_rule": "output < input",
       "height_datum": "shared dam-local bed datum",
       "visuals": "move openings and rebuild supported pipe risers; preserve crest, foundation and mechanical coupling",
-      "implementation": "interactive review editor only; game integration with simulation"
+      "implementation": "game turbine height commands and reusable direct dam manifolds; routed pipes deferred"
     }
   },
   "mountain_dam": {
@@ -101,7 +101,7 @@
     "note": "Legacy small arch is only a shape study, not an 80m asset. Net turbine head must derive from actual upstream supply and discharge elevations minus losses."
   },
   "western_river": {
-    "status": "proposed test reach; no map edit in this pass",
+    "status": "3-degree test reach implemented in scenes/water_lab.tscn; main map and legacy saves unchanged",
     "side": "west",
     "minimum_wet_width_m": 10,
     "bed_slope_degrees": 3,
@@ -147,8 +147,26 @@
     ],
     "pipe_fed_g2_g3_ports": "same west inlet and south outlet as kaplan-g3.json",
     "prerequisites": "G1 to pipe-fed G2 adds hydraulic prerequisites. Revised pipe-fed G2 to G3 adds no civil works or hydraulic prerequisites. Validate any legacy migration before replacement; failure leaves old building and resources unchanged.",
-    "runtime_status": "next phase",
+    "runtime_status": "direct dam-mounted G2 to G3 upgrade implemented; routed pipe migration pending",
     "hydraulic_contract": "hydro-g2-g3-v1",
     "height_and_head": "Same foundation datum, pipe heights and bores; preserve dam crest, upstream and downstream levels. G3 inherits the valid pipe-fed G2 operating envelope and must retain delivered power at that site."
+  },
+  "prototype": {
+    "documentation": "docs/water-system/README.md",
+    "scene": "scenes/water_lab.tscn",
+    "scenarios": [
+      "downhill river and breached bank",
+      "branching river",
+      "rain catchment lake and bank breach"
+    ],
+    "model": "local face acceleration with Manning friction and CFL substeps; full momentum and transient validation pending",
+    "game_region_tiles": [
+      16,
+      0,
+      20,
+      100
+    ],
+    "game_controls": "River water toolbar panel; rainfall and guarded half-metre bank edits",
+    "sediment": "conserved suspended/settled mass, current shear and operating-machine mixing"
   }
 }

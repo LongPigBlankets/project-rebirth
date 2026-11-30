@@ -1,0 +1,449 @@
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+16:11:38 | INFO: Starting glTF 2.0 export
+16:11:38 | INFO: Extracting primitive: Straight.005
+16:11:38 | INFO: Primitives created: 4
+16:11:38 | INFO: Extracting primitive: Straight.003
+16:11:38 | INFO: Primitives created: 4
+16:11:38 | INFO: Extracting primitive: Straight.001
+16:11:38 | INFO: Primitives created: 4
+16:11:38 | INFO: Finished glTF 2.0 export in 0.04157900810241699 s
+
+16:11:38 | INFO: Starting glTF 2.0 export
+16:11:38 | INFO: Extracting primitive: Straight.011
+16:11:38 | INFO: Primitives created: 4
+16:11:38 | INFO: Extracting primitive: Straight.009
+16:11:38 | INFO: Primitives created: 4
+16:11:38 | INFO: Extracting primitive: Straight.007
+16:11:38 | INFO: Primitives created: 4
+16:11:38 | INFO: Finished glTF 2.0 export in 0.025554895401000977 s
+
+16:11:38 | INFO: Starting glTF 2.0 export
+16:11:38 | INFO: Extracting primitive: Straight.017
+16:11:39 | INFO: Primitives created: 4
+16:11:39 | INFO: Extracting primitive: Straight.015
+16:11:39 | INFO: Primitives created: 4
+16:11:39 | INFO: Extracting primitive: Straight.013
+16:11:39 | INFO: Primitives created: 4
+16:11:39 | INFO: Finished glTF 2.0 export in 0.026034116744995117 s
+
+16:11:39 | INFO: Starting glTF 2.0 export
+16:11:39 | INFO: Extracting primitive: Swept_elbow.005
+16:11:39 | INFO: Primitives created: 4
+16:11:39 | INFO: Extracting primitive: Swept_elbow.003
+16:11:39 | INFO: Primitives created: 4
+16:11:39 | INFO: Extracting primitive: Swept_elbow.001
+16:11:39 | INFO: Primitives created: 4
+16:11:39 | INFO: Finished glTF 2.0 export in 0.028083086013793945 s
+
+16:11:39 | INFO: Starting glTF 2.0 export
+16:11:39 | INFO: Extracting primitive: Cylinder.278
+16:11:39 | INFO: Primitives created: 4
+16:11:39 | INFO: Extracting primitive: Cylinder.261
+16:11:39 | INFO: Primitives created: 4
+16:11:39 | INFO: Extracting primitive: Cylinder.220
+16:11:39 | INFO: Primitives created: 4
+16:11:39 | INFO: Finished glTF 2.0 export in 0.03334498405456543 s
+
+16:11:40 | INFO: Starting glTF 2.0 export
+16:11:40 | INFO: Extracting primitive: Cylinder.389
+16:11:40 | INFO: Primitives created: 4
+16:11:40 | INFO: Extracting primitive: Cylinder.368
+16:11:40 | INFO: Primitives created: 4
+16:11:40 | INFO: Extracting primitive: Cylinder.315
+16:11:40 | INFO: Primitives created: 4
+16:11:40 | INFO: Finished glTF 2.0 export in 0.0406498908996582 s
+
+16:11:40 | INFO: Starting glTF 2.0 export
+16:11:40 | INFO: Extracting primitive: End_run.005
+16:11:40 | INFO: Primitives created: 4
+16:11:40 | INFO: Extracting primitive: End_run.003
+16:11:40 | INFO: Primitives created: 4
+16:11:40 | INFO: Extracting primitive: End_run.001
+16:11:40 | INFO: Primitives created: 4
+16:11:40 | INFO: Finished glTF 2.0 export in 0.030560016632080078 s
+
+16:11:40 | INFO: Starting glTF 2.0 export
+16:11:40 | INFO: Extracting primitive: Valve_line.005
+16:11:40 | INFO: Primitives created: 5
+16:11:40 | INFO: Extracting primitive: Valve_line.003
+16:11:40 | INFO: Primitives created: 5
+16:11:40 | INFO: Extracting primitive: Valve_line.001
+16:11:40 | INFO: Primitives created: 5
+16:11:40 | INFO: Finished glTF 2.0 export in 0.058983802795410156 s
+
+16:11:41 | INFO: Starting glTF 2.0 export
+16:11:41 | INFO: Extracting primitive: Exact_upper_row_offset.005
+16:11:41 | INFO: Primitives created: 4
+16:11:41 | INFO: Extracting primitive: Exact_upper_row_offset.003
+16:11:41 | INFO: Primitives created: 4
+16:11:41 | INFO: Extracting primitive: Exact_upper_row_offset.001
+16:11:41 | INFO: Primitives created: 4
+16:11:41 | INFO: Finished glTF 2.0 export in 0.03520512580871582 s
+
+16:11:41 | INFO: Starting glTF 2.0 export
+16:11:41 | INFO: Extracting primitive: Curved_saddle.005
+16:11:41 | INFO: Primitives created: 3
+16:11:41 | INFO: Extracting primitive: Curved_saddle.003
+16:11:41 | INFO: Primitives created: 3
+16:11:41 | INFO: Extracting primitive: Curved_saddle.001
+16:11:41 | INFO: Primitives created: 3
+16:11:41 | INFO: Finished glTF 2.0 export in 0.04169511795043945 s
+
+16:11:41 | INFO: Starting glTF 2.0 export
+16:11:41 | INFO: Extracting primitive: Rack_pad.020
+16:11:41 | INFO: Primitives created: 3
+16:11:41 | INFO: Extracting primitive: Rack_pad.012
+16:11:41 | INFO: Primitives created: 3
+16:11:41 | INFO: Extracting primitive: Rack_pad.004
+16:11:41 | INFO: Primitives created: 3
+16:11:41 | INFO: Finished glTF 2.0 export in 0.03928518295288086 s
+
+16:11:41 | INFO: Starting glTF 2.0 export
+16:11:41 | INFO: Extracting primitive: Riser_clamp.010
+16:11:41 | INFO: Primitives created: 2
+16:11:41 | INFO: Extracting primitive: Riser_clamp.006
+16:11:41 | INFO: Primitives created: 2
+16:11:41 | INFO: Extracting primitive: Riser_clamp.002
+16:11:41 | INFO: Primitives created: 2
+16:11:41 | INFO: Finished glTF 2.0 export in 0.02537989616394043 s
+
+16:11:42 | INFO: Starting glTF 2.0 export
+16:11:42 | INFO: Extracting primitive: Vehicle_crossing_pipe.005
+16:11:42 | INFO: Primitives created: 6
+16:11:42 | INFO: Extracting primitive: Vehicle_crossing_pipe.003
+16:11:42 | INFO: Primitives created: 6
+16:11:42 | INFO: Extracting primitive: Vehicle_crossing_pipe.001
+16:11:42 | INFO: Primitives created: 6
+16:11:42 | INFO: Finished glTF 2.0 export in 0.06339001655578613 s
+
+16:11:42 | INFO: Starting glTF 2.0 export
+16:11:42 | INFO: Extracting primitive: Joint_test_pipe.010
+16:11:42 | INFO: Primitives created: 3
+16:11:42 | INFO: Extracting primitive: Joint_test_pipe.006
+16:11:42 | INFO: Primitives created: 4
+16:11:42 | INFO: Extracting primitive: Joint_test_pipe.002
+16:11:42 | INFO: Primitives created: 4
+16:11:42 | INFO: Finished glTF 2.0 export in 0.03811907768249512 s
+
+16:11:43 | INFO: Starting glTF 2.0 export
+16:11:43 | INFO: Extracting primitive: Joint_test_pipe.022
+16:11:43 | INFO: Primitives created: 2
+16:11:43 | INFO: Extracting primitive: Joint_test_pipe.018
+16:11:43 | INFO: Primitives created: 2
+16:11:43 | INFO: Extracting primitive: Joint_test_pipe.014
+16:11:43 | INFO: Primitives created: 2
+16:11:43 | INFO: Finished glTF 2.0 export in 0.02910304069519043 s
+
+16:11:43 | INFO: Starting glTF 2.0 export
+16:11:43 | INFO: Extracting primitive: Joint_test_pipe.034
+16:11:43 | INFO: Primitives created: 4
+16:11:43 | INFO: Extracting primitive: Joint_test_pipe.030
+16:11:43 | INFO: Primitives created: 4
+16:11:43 | INFO: Extracting primitive: Joint_test_pipe.026
+16:11:43 | INFO: Primitives created: 4
+16:11:43 | INFO: Finished glTF 2.0 export in 0.04718017578125 s
+
+16:11:44 | INFO: Starting glTF 2.0 export
+16:11:44 | INFO: Extracting primitive: Brown_clay_shell.005
+16:11:44 | INFO: Primitives created: 3
+16:11:44 | INFO: Extracting primitive: Brown_clay_shell.003
+16:11:44 | INFO: Primitives created: 3
+16:11:44 | INFO: Extracting primitive: Brown_clay_shell.001
+16:11:44 | INFO: Primitives created: 3
+16:11:44 | INFO: Finished glTF 2.0 export in 0.0307159423828125 s
+
+16:11:44 | INFO: Starting glTF 2.0 export
+16:11:44 | INFO: Extracting primitive: Copper_body.005
+16:11:44 | INFO: Primitives created: 3
+16:11:44 | INFO: Extracting primitive: Copper_body.003
+16:11:44 | INFO: Primitives created: 3
+16:11:44 | INFO: Extracting primitive: Copper_body.001
+16:11:44 | INFO: Primitives created: 3
+16:11:44 | INFO: Finished glTF 2.0 export in 0.026488065719604492 s
+
+16:11:44 | INFO: Starting glTF 2.0 export
+16:11:44 | INFO: Extracting primitive: Low_offset.005
+16:11:44 | INFO: Primitives created: 4
+16:11:44 | INFO: Extracting primitive: Low_offset.003
+16:11:44 | INFO: Primitives created: 4
+16:11:44 | INFO: Extracting primitive: Low_offset.001
+16:11:44 | INFO: Primitives created: 4
+16:11:44 | INFO: Finished glTF 2.0 export in 0.04566812515258789 s
+
+16:11:45 | INFO: Starting glTF 2.0 export
+16:11:45 | INFO: Extracting primitive: Upright_feed.005
+16:11:45 | INFO: Primitives created: 4
+16:11:45 | INFO: Extracting primitive: Upright_feed.003
+16:11:45 | INFO: Primitives created: 4
+16:11:45 | INFO: Extracting primitive: Upright_feed.001
+16:11:45 | INFO: Primitives created: 4
+16:11:45 | INFO: Finished glTF 2.0 export in 0.046575069427490234 s
+
+16:11:45 | INFO: Starting glTF 2.0 export
+16:11:45 | INFO: Extracting primitive: Upright_feed.011
+16:11:45 | INFO: Primitives created: 4
+16:11:45 | INFO: Extracting primitive: Upright_feed.009
+16:11:45 | INFO: Primitives created: 4
+16:11:45 | INFO: Extracting primitive: Upright_feed.007
+16:11:45 | INFO: Primitives created: 4
+16:11:45 | INFO: Finished glTF 2.0 export in 0.047783851623535156 s
+
+16:11:45 | INFO: Starting glTF 2.0 export
+16:11:46 | INFO: Extracting primitive: Upright_feed.017
+16:11:46 | INFO: Primitives created: 4
+16:11:46 | INFO: Extracting primitive: Upright_feed.015
+16:11:46 | INFO: Primitives created: 4
+16:11:46 | INFO: Extracting primitive: Upright_feed.013
+16:11:46 | INFO: Primitives created: 4
+16:11:46 | INFO: Finished glTF 2.0 export in 0.05009269714355469 s
+
+16:11:46 | INFO: Starting glTF 2.0 export
+16:11:46 | INFO: Extracting primitive: Upright_feed.023
+16:11:46 | INFO: Primitives created: 4
+16:11:46 | INFO: Extracting primitive: Upright_feed.021
+16:11:46 | INFO: Primitives created: 4
+16:11:46 | INFO: Extracting primitive: Upright_feed.019
+16:11:46 | INFO: Primitives created: 4
+16:11:46 | INFO: Finished glTF 2.0 export in 0.050779104232788086 s
+
+16:11:46 | INFO: Starting glTF 2.0 export
+16:11:46 | INFO: Extracting primitive: Curved_saddle.113
+16:11:46 | INFO: Primitives created: 3
+16:11:46 | INFO: Extracting primitive: Curved_saddle.111
+16:11:46 | INFO: Primitives created: 3
+16:11:46 | INFO: Extracting primitive: Curved_saddle.109
+16:11:46 | INFO: Primitives created: 3
+16:11:46 | INFO: Finished glTF 2.0 export in 0.04909205436706543 s
+
+16:11:47 | INFO: Starting glTF 2.0 export
+16:11:47 | INFO: Extracting primitive: Curved_saddle.119
+16:11:47 | INFO: Primitives created: 3
+16:11:47 | INFO: Extracting primitive: Curved_saddle.117
+16:11:47 | INFO: Primitives created: 3
+16:11:47 | INFO: Extracting primitive: Curved_saddle.115
+16:11:47 | INFO: Primitives created: 3
+16:11:47 | INFO: Finished glTF 2.0 export in 0.06067490577697754 s
+
+16:11:47 | INFO: Starting glTF 2.0 export
+16:11:47 | INFO: Extracting primitive: Curved_saddle.125
+16:11:47 | INFO: Primitives created: 3
+16:11:47 | INFO: Extracting primitive: Curved_saddle.123
+16:11:47 | INFO: Primitives created: 3
+16:11:47 | INFO: Extracting primitive: Curved_saddle.121
+16:11:47 | INFO: Primitives created: 3
+16:11:47 | INFO: Finished glTF 2.0 export in 0.049285888671875 s
+
+16:11:48 | INFO: Starting glTF 2.0 export
+16:11:48 | INFO: Extracting primitive: Curved_saddle.131
+16:11:48 | INFO: Primitives created: 3
+16:11:48 | INFO: Extracting primitive: Curved_saddle.129
+16:11:48 | INFO: Primitives created: 3
+16:11:48 | INFO: Extracting primitive: Curved_saddle.127
+16:11:48 | INFO: Primitives created: 3
+16:11:48 | INFO: Finished glTF 2.0 export in 0.05225825309753418 s
+
+16:11:48 | INFO: Starting glTF 2.0 export
+16:11:48 | INFO: Extracting primitive: Curved_saddle.137
+16:11:48 | INFO: Primitives created: 3
+16:11:48 | INFO: Extracting primitive: Curved_saddle.135
+16:11:48 | INFO: Primitives created: 3
+16:11:48 | INFO: Extracting primitive: Curved_saddle.133
+16:11:48 | INFO: Primitives created: 3
+16:11:48 | INFO: Finished glTF 2.0 export in 0.051313161849975586 s
+
+16:11:48 | INFO: Starting glTF 2.0 export
+16:11:48 | INFO: Extracting primitive: Straight.018
+16:11:48 | INFO: Primitives created: 4
+16:11:48 | INFO: Extracting primitive: Curved_saddle.138
+16:11:48 | INFO: Primitives created: 3
+16:11:48 | INFO: Extracting primitive: Curved_saddle.139
+16:11:48 | INFO: Primitives created: 3
+16:11:48 | INFO: Finished glTF 2.0 export in 0.06551980972290039 s
+
+16:11:49 | INFO: Starting glTF 2.0 export
+16:11:49 | INFO: Extracting primitive: Swept_elbow.006
+16:11:49 | INFO: Primitives created: 4
+16:11:49 | INFO: Extracting primitive: Curved_saddle.140
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Extracting primitive: Curved_saddle.141
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Finished glTF 2.0 export in 0.06644392013549805 s
+
+16:11:49 | INFO: Starting glTF 2.0 export
+16:11:49 | INFO: Extracting primitive: Curved_saddle.142
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Extracting primitive: Curved_saddle.143
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Extracting primitive: Curved_saddle.144
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Extracting primitive: Cylinder.1386
+16:11:49 | INFO: Primitives created: 4
+16:11:49 | INFO: Finished glTF 2.0 export in 0.07004904747009277 s
+
+16:11:49 | INFO: Starting glTF 2.0 export
+16:11:49 | INFO: Extracting primitive: Cylinder.1387
+16:11:49 | INFO: Primitives created: 4
+16:11:49 | INFO: Extracting primitive: Curved_saddle.145
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Extracting primitive: Curved_saddle.146
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Extracting primitive: Curved_saddle.147
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Extracting primitive: Curved_saddle.148
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Finished glTF 2.0 export in 0.07300209999084473 s
+
+16:11:49 | INFO: Starting glTF 2.0 export
+16:11:49 | INFO: Extracting primitive: Straight.019
+16:11:49 | INFO: Primitives created: 4
+16:11:49 | INFO: Extracting primitive: Straight.020
+16:11:49 | INFO: Primitives created: 4
+16:11:49 | INFO: Extracting primitive: Straight.021
+16:11:49 | INFO: Primitives created: 4
+16:11:49 | INFO: Extracting primitive: Curved_saddle.149
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Extracting primitive: Curved_saddle.150
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Extracting primitive: Curved_saddle.151
+16:11:49 | INFO: Primitives created: 3
+16:11:49 | INFO: Finished glTF 2.0 export in 0.09030508995056152 s
+
+16:11:50 | INFO: Starting glTF 2.0 export
+16:11:50 | INFO: Extracting primitive: Straight.022
+16:11:50 | INFO: Primitives created: 4
+16:11:50 | INFO: Extracting primitive: Straight.023
+16:11:50 | INFO: Primitives created: 4
+16:11:50 | INFO: Extracting primitive: Straight.024
+16:11:50 | INFO: Primitives created: 4
+16:11:50 | INFO: Extracting primitive: Curved_saddle.152
+16:11:50 | INFO: Primitives created: 3
+16:11:50 | INFO: Extracting primitive: Curved_saddle.153
+16:11:50 | INFO: Primitives created: 3
+16:11:50 | INFO: Extracting primitive: Curved_saddle.154
+16:11:50 | INFO: Primitives created: 3
+16:11:50 | INFO: Finished glTF 2.0 export in 0.07661986351013184 s
+
+16:11:50 | INFO: Starting glTF 2.0 export
+16:11:50 | INFO: Extracting primitive: Straight.025
+16:11:50 | INFO: Primitives created: 4
+16:11:50 | INFO: Extracting primitive: Straight.026
+16:11:50 | INFO: Primitives created: 4
+16:11:50 | INFO: Extracting primitive: Straight.027
+16:11:50 | INFO: Primitives created: 4
+16:11:50 | INFO: Extracting primitive: Curved_saddle.155
+16:11:50 | INFO: Primitives created: 3
+16:11:50 | INFO: Extracting primitive: Curved_saddle.156
+16:11:50 | INFO: Primitives created: 3
+16:11:50 | INFO: Extracting primitive: Curved_saddle.157
+16:11:50 | INFO: Primitives created: 3
+16:11:50 | INFO: Finished glTF 2.0 export in 0.08193802833557129 s
+
+16:11:50 | INFO: Starting glTF 2.0 export
+16:11:50 | INFO: Extracting primitive: Straight.028
+16:11:50 | INFO: Primitives created: 4
+16:11:50 | INFO: Extracting primitive: Straight.029
+16:11:50 | INFO: Primitives created: 4
+16:11:50 | INFO: Extracting primitive: Straight.030
+16:11:50 | INFO: Primitives created: 4
+16:11:50 | INFO: Extracting primitive: Curved_saddle.158
+16:11:50 | INFO: Primitives created: 3
+16:11:50 | INFO: Extracting primitive: Curved_saddle.159
+16:11:50 | INFO: Primitives created: 3
+16:11:50 | INFO: Extracting primitive: Curved_saddle.160
+16:11:50 | INFO: Primitives created: 3
+16:11:50 | INFO: Finished glTF 2.0 export in 0.07881760597229004 s
+
+16:11:51 | INFO: Starting glTF 2.0 export
+16:11:51 | INFO: Extracting primitive: Straight.031
+16:11:51 | INFO: Primitives created: 4
+16:11:51 | INFO: Extracting primitive: Straight.032
+16:11:51 | INFO: Primitives created: 4
+16:11:51 | INFO: Extracting primitive: Straight.033
+16:11:51 | INFO: Primitives created: 4
+16:11:51 | INFO: Extracting primitive: Curved_saddle.161
+16:11:51 | INFO: Primitives created: 3
+16:11:51 | INFO: Extracting primitive: Curved_saddle.162
+16:11:51 | INFO: Primitives created: 3
+16:11:51 | INFO: Extracting primitive: Curved_saddle.163
+16:11:51 | INFO: Primitives created: 3
+16:11:51 | INFO: Finished glTF 2.0 export in 0.07722020149230957 s
+
+16:11:51 | INFO: Starting glTF 2.0 export
+16:11:51 | INFO: Extracting primitive: Upright_feed.024
+16:11:51 | INFO: Primitives created: 4
+16:11:51 | INFO: Extracting primitive: Riser_clamp.012
+16:11:51 | INFO: Primitives created: 2
+16:11:51 | INFO: Extracting primitive: Straight.034
+16:11:51 | INFO: Primitives created: 4
+16:11:51 | INFO: Extracting primitive: Curved_saddle.165
+16:11:51 | INFO: Primitives created: 3
+16:11:51 | INFO: Extracting primitive: Curved_saddle.166
+16:11:51 | INFO: Primitives created: 3
+16:11:51 | INFO: Extracting primitive: Curved_saddle.164
+16:11:51 | INFO: Primitives created: 3
+16:11:51 | INFO: Finished glTF 2.0 export in 0.07655787467956543 s
+
+16:11:51 | INFO: Starting glTF 2.0 export
+16:11:51 | INFO: Extracting primitive: Swept_elbow.007
+16:11:51 | INFO: Primitives created: 4
+16:11:51 | INFO: Extracting primitive: Straight.035
+16:11:51 | INFO: Primitives created: 4
+16:11:51 | INFO: Extracting primitive: Straight.036
+16:11:51 | INFO: Primitives created: 4
+16:11:51 | INFO: Extracting primitive: Straight.037
+16:11:51 | INFO: Primitives created: 4
+16:11:51 | INFO: Extracting primitive: Curved_saddle.167
+16:11:51 | INFO: Primitives created: 3
+16:11:51 | INFO: Extracting primitive: Curved_saddle.168
+16:11:51 | INFO: Primitives created: 3
+16:11:51 | INFO: Extracting primitive: Curved_saddle.169
+16:11:51 | INFO: Primitives created: 3
+16:11:51 | INFO: Extracting primitive: Curved_saddle.170
+16:11:51 | INFO: Primitives created: 3
+16:11:51 | INFO: Extracting primitive: Cylinder.1388
+16:11:51 | INFO: Primitives created: 4
+16:11:51 | INFO: Finished glTF 2.0 export in 0.09224891662597656 s
+
+16:11:51 | INFO: Starting glTF 2.0 export
+16:11:52 | INFO: Extracting primitive: Straight.038
+16:11:52 | INFO: Primitives created: 4
+16:11:52 | INFO: Extracting primitive: Straight.039
+16:11:52 | INFO: Primitives created: 4
+16:11:52 | INFO: Extracting primitive: Straight.040
+16:11:52 | INFO: Primitives created: 4
+16:11:52 | INFO: Extracting primitive: Straight.041
+16:11:52 | INFO: Primitives created: 4
+16:11:52 | INFO: Extracting primitive: Curved_saddle.173
+16:11:52 | INFO: Primitives created: 3
+16:11:52 | INFO: Extracting primitive: Curved_saddle.174
+16:11:52 | INFO: Primitives created: 3
+16:11:52 | INFO: Extracting primitive: Curved_saddle.171
+16:11:52 | INFO: Primitives created: 3
+16:11:52 | INFO: Extracting primitive: Curved_saddle.172
+16:11:52 | INFO: Primitives created: 3
+16:11:52 | INFO: Finished glTF 2.0 export in 0.09319210052490234 s
+
+16:11:52 | INFO: Starting glTF 2.0 export
+16:11:52 | INFO: Extracting primitive: Rack_pad.024
+16:11:52 | INFO: Primitives created: 3
+16:11:52 | INFO: Extracting primitive: Straight.042
+16:11:52 | INFO: Primitives created: 4
+16:11:52 | INFO: Extracting primitive: Straight.043
+16:11:52 | INFO: Primitives created: 4
+16:11:52 | INFO: Extracting primitive: Straight.044
+16:11:52 | INFO: Primitives created: 4
+16:11:52 | INFO: Extracting primitive: Straight.045
+16:11:52 | INFO: Primitives created: 4
+16:11:52 | INFO: Extracting primitive: Straight.046
+16:11:52 | INFO: Primitives created: 4
+16:11:52 | INFO: Extracting primitive: Straight.047
+16:11:52 | INFO: Primitives created: 4
+16:11:52 | INFO: Finished glTF 2.0 export in 0.09198689460754395 s
+
+Info: Saved as "pipe_g4_sources.blend"
+PIPE_BUILD_COMPLETE 41 assets; 12 bore checks
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

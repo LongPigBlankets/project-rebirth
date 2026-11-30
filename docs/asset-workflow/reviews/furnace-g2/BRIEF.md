@@ -1,0 +1,17 @@
+# Furnace G2 — TL3 hot-blast upgrade
+
+Purpose: a stronger non-electric furnace between G1 blast furnace and approved G3 twin EAF. Appearance only; no new recipes, production multipliers, water logic or save migration.
+
+Reuse G1's approved shaft, brick hearth, sealed top, rotated enclosed lift and receiving bin as the recognisable base. Keep 10×10 m occupancy, 9 m height limit and all ten G1 markers exactly. Add two compact domed regenerative stoves in the north-west/rear spare space, supported cold-air and insulated hot-air headers, a top-gas dust pot, burner gas piping, reachable shut-off wheels and cleaner cladding. This is a compressed game depiction of a furnace plant, not a full-scale industrial layout. G1 already depicts a bustle ring: the upgrade is explicit regenerative heat recovery and service plant, not a claim that G1 blows cold air.
+
+Mechanism: internal-combustion hot-blast stoves store heat in refractory checkerwork, alternating heating and blast duty. Keep cold blast, hot blast and fuel-gas manifolds separate; no open flame or electric electrodes. Two stoves are a simplified alternating pair, not a capacity or redundancy claim. Primary reference: https://www.primetals.com/en/portfolio/solutions/ironmaking/blast-furnace/hot-blast-stoves/ . Supporting source: https://www.danieli.com/en/products/products-processes-and-technologies/hot-blast-stoves_26_69.htm . Dust pot is primary gas separation only, not a certified complete gas-cleaning plant.
+
+Materials: existing kiln brick and refractory maps retained; shared FineConcrete foundations, WorkingSteel pressure shells, ForgedIron braces/bands, SheetGrey covers, InsulationLagging hot blast, restrained CleanEnamel metallurgy-blue bands. TL3 should read maintained and fabricated, without TL4 polished chrome or TL5 electronics. No new brick style or generated texture.
+
+Access: retain main working platform, relocate its ladder only if needed to clear new headers and provide a real opening in the guardrail. Add aligned joints and supported pipes; do not hide intersections inside fittings. Front tapping passage and the receiving bin remain unobstructed.
+
+Production: direct Blender continuation of the approved G1 geometry and established material scheme; no image API request. New revision directories for editable Blender, GLB and near/medium/far captures. Rest pose only. Author review, not independent review. Limits fixed before build: 55k/30k/16k triangles, 20 material surfaces. All inherited marker rotations, footprint/height and exact G1 upgrade docking must pass in Godot. Record source/kit/texture/artifact hashes, costs and repairs. G2 approval is pending; preserve approved G1/G3 and archived single-EAF files.
+
+Owner revision: expose warm buff refractory ceramic blocks on the main furnace lower hearth, retaining dark steel bands. Use the existing shared refractory maps, narrow staggered joints and subtle local tap staining; leave stove steel shells, receiving-bin brick, foundation and all ports unchanged. This exterior treatment is a stylised view of the refractory lining, not a ceramic pressure shell.
+
+Owner revision after ceramic approval: replace only G2 loading bay at the foot of the charging lift with an open tapered steel hopper, on dark metal legs over the retained plinth. Continuous narrowing chute must enter a real opening in the lift boot, with a downhill floor and no hidden cap. Keep the receiving marker, site footprint, lift direction and approved ceramic hearth.

@@ -1,0 +1,21 @@
+{
+  "authorization": "Owner: Ok good, add them in game, then add ruined variations.",
+  "accepted_build": "build-v4",
+  "artifacts": [
+    {
+      "id": "transformer_g1",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/transformers/build-v4/transformer_g1.glb",
+      "source_sha256": "5eb9ea7ce0e9343dff318a84ab368c2b752f3571aeb274c5beca6cf399b96377",
+      "installed": "assets/buildings/reviewed/transformer_g1.glb",
+      "installed_sha256": "6c8f4100cf79f816157af2f9879f1c72128c7d35eb8e93a8e6f00e3409eeb76c"
+    },
+    {
+      "id": "transformer_g2",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/transformers/build-v4/transformer_g2.glb",
+      "source_sha256": "01cb17e4e21ed9cf18def62bf688467bffc21d2fe13a578f37cbb9c9d1c7c8f8",
+      "installed": "assets/buildings/reviewed/transformer_g2.glb",
+      "installed_sha256": "ae7b1ef85496633ce37eba9b6ea52d66a205a6beae001e900dd2c53818b79704"
+    }
+  ],
+  "scope": "Placeable power-factory models; electricity route simulation remains deferred. Ruins are separate appearance variants, not new grades."
+}

@@ -1,0 +1,116 @@
+{
+  "status": "awaiting owner visual review",
+  "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/trough-conveyors/build-v5",
+  "manifest_sha256": "71b5563c0723257546e6320d9f38663c360a1c480298a23f8c43abbb4178b09c",
+  "sources": {
+    "tools/blender/trough_conveyor_builder.py": "10105c98ff2f69a10d4c5fcb0c161727385b6f325d4d0489d496bdae3339e4fe",
+    "tools/blender/flat_conveyor_builder.py": "fb46f16a07542de9d0cdd4465035a85959ed986b17bf799bccad09f425488d6b",
+    "scripts/conveyors/trough_conveyor_visual.gd": "2be4a268ffca81712222cc78586fc8656e99e6b0e593539a8fb8552a8a55457e",
+    "scripts/conveyors/flat_conveyor_visual.gd": "4b241763d43edfd9a989faf0dfacc2388d35650322b5cc256c108a8e2792bfa8",
+    "shaders/flat_conveyor_belt.gdshader": "f4565f53ea1c0264f5d3d048a51eb4d3aef48c43f3fc29837f7d6711f0638650",
+    "tests/conveyors/trough_conveyor_review.gd": "8d2807541f1b22edc8cabdd3051bccf9e9ea9e9f839ecf5fbedac91885e87fc8",
+    "tests/conveyors/trough_conveyor_geometry.py": "79b224b22401ac0674b46c4e34a1931c8384094e5dcd4fce43f7161746bf8be4",
+    "tools/package_trough_conveyor_review.py": "3d4359c69b4b36010bb27c6ec89aefe9a52a9d53c277d818f98bfc6ecd5f97ee",
+    "data/catalog/trough_conveyor_visuals.json": "87d191c715eaf5876892ad6ecee384174c77b61dd36d8cc3962b32a374e0d5fb",
+    "docs/asset-workflow/reviews/trough-conveyors/BRIEF.md": "4b294602f24c6fc85c0b8a6f9f7b76c1a1f3730c4ca1103888207df8ede2cd58"
+  },
+  "geometry": {
+    "checks": 1559,
+    "failures": [],
+    "scope": "Belt surface versus editable mesh surfaces, except intentional return-idler contact. No deformation/real cargo physics."
+  },
+  "runtime": {
+    "checks": 489,
+    "costs": {
+      "trough_conveyor_g1_single/far": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 1620
+      },
+      "trough_conveyor_g1_single/medium": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 1940
+      },
+      "trough_conveyor_g1_single/near": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 2400
+      },
+      "trough_conveyor_g2_single/far": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 1608
+      },
+      "trough_conveyor_g2_single/medium": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 2096
+      },
+      "trough_conveyor_g2_single/near": {
+        "scene_draw_calls": 12,
+        "surfaces": 5,
+        "triangles": 2820
+      },
+      "trough_conveyor_g3_single/far": {
+        "scene_draw_calls": 16,
+        "surfaces": 7,
+        "triangles": 2060
+      },
+      "trough_conveyor_g3_single/medium": {
+        "scene_draw_calls": 16,
+        "surfaces": 7,
+        "triangles": 2548
+      },
+      "trough_conveyor_g3_single/near": {
+        "scene_draw_calls": 16,
+        "surfaces": 7,
+        "triangles": 4852
+      },
+      "trough_conveyor_g4_single/far": {
+        "scene_draw_calls": 18,
+        "surfaces": 8,
+        "triangles": 2148
+      },
+      "trough_conveyor_g4_single/medium": {
+        "scene_draw_calls": 18,
+        "surfaces": 8,
+        "triangles": 2684
+      },
+      "trough_conveyor_g4_single/near": {
+        "scene_draw_calls": 18,
+        "surfaces": 8,
+        "triangles": 5092
+      }
+    },
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    }
+  },
+  "artifacts": {
+    "trough_conveyor_g1_single.blend": "51b441cc44b4af59ca83e5a907d7fd41c718e867f7dde9380ca4c143b7dd238b",
+    "trough_conveyor_g2_single.glb": "0d9edd649a22eaff93d6c5b2e50976032f015708be545087ec41b06598793b76",
+    "bulk-motion.mp4": "ee8544353181f611fb8f7bda292e4b097ef00622acd659ec7a1cd75241a63219",
+    "trough_conveyor_g3_single.glb": "d9bab1d68105956de888f59ab4908c205491bc25bb7e8f674a3b8e65315fba10",
+    "trough_conveyor_g2_single.blend": "000289fc032c4c7cb85a3c7ab9d9ceac7486b06b76903cb602e3804eb7f283c2",
+    "trough_conveyor_g4_single.glb": "bc86f3e0238c5d22472aba437ede83252507cf1e117e4ba35e91ec41e9faa67e",
+    "trough_conveyor_g3_single.blend": "aff9c92e7bdbcb074ce15081aebdd3941c6b142218ddf10188877a8f4cd2902b",
+    "trough_conveyor_g4_single.blend": "acc85c2ea207fffd2c1aa88663af9b0db6ec67a2494b5ab0474d038a6096ce6c",
+    "trough_conveyor_g1_single.glb": "ba09452cd52cd70ff9ab11cd05abbcea319a37610b12316d3d4f23fb9f2e31c3"
+  },
+  "usage": {
+    "builder": "primary assistant",
+    "child_agents": [],
+    "image_api_calls": 0,
+    "tokens": null
+  }
+}

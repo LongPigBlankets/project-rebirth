@@ -1,0 +1,17 @@
+{
+  "status": "appearance approved; not installed",
+  "date": "2026-10-14",
+  "revision": "build-v5",
+  "owner_statement": "approved.",
+  "scope": "G2 hot-blast furnace with exposed ceramic hearth and tapered loading hopper",
+  "artifacts": {
+    "blend": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g2/build-v5/furnace_g2/furnace_g2.blend",
+      "sha256": "3f54a81fe22e29f6ae37555f8b268ca212d190bae1c34a3648abfffd588d24d1"
+    },
+    "glb": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g2/build-v5/furnace_g2/furnace_g2.glb",
+      "sha256": "f40968132b88183f8660a317b1b36923847f064e455dd6b7ca3c169bfd5b2d73"
+    }
+  }
+}

@@ -1,0 +1,449 @@
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+17:09:28 | INFO: Starting glTF 2.0 export
+17:09:28 | INFO: Extracting primitive: Straight_rough_clay.005
+17:09:28 | INFO: Primitives created: 2
+17:09:28 | INFO: Extracting primitive: Straight_rough_clay.003
+17:09:28 | INFO: Primitives created: 2
+17:09:28 | INFO: Extracting primitive: Straight_rough_clay.001
+17:09:28 | INFO: Primitives created: 2
+17:09:28 | INFO: Finished glTF 2.0 export in 0.010627031326293945 s
+
+17:09:28 | INFO: Starting glTF 2.0 export
+17:09:28 | INFO: Extracting primitive: Straight_rough_clay.011
+17:09:28 | INFO: Primitives created: 3
+17:09:28 | INFO: Extracting primitive: Straight_rough_clay.009
+17:09:28 | INFO: Primitives created: 3
+17:09:28 | INFO: Extracting primitive: Straight_rough_clay.007
+17:09:28 | INFO: Primitives created: 3
+17:09:28 | INFO: Finished glTF 2.0 export in 0.013265132904052734 s
+
+17:09:28 | INFO: Starting glTF 2.0 export
+17:09:28 | INFO: Extracting primitive: Straight_rough_clay.017
+17:09:28 | INFO: Primitives created: 3
+17:09:28 | INFO: Extracting primitive: Straight_rough_clay.015
+17:09:28 | INFO: Primitives created: 3
+17:09:28 | INFO: Extracting primitive: Straight_rough_clay.013
+17:09:28 | INFO: Primitives created: 3
+17:09:28 | INFO: Finished glTF 2.0 export in 0.01762986183166504 s
+
+17:09:28 | INFO: Starting glTF 2.0 export
+17:09:28 | INFO: Extracting primitive: Swept_elbow_rough_clay.005
+17:09:28 | INFO: Primitives created: 3
+17:09:28 | INFO: Extracting primitive: Swept_elbow_rough_clay.003
+17:09:28 | INFO: Primitives created: 3
+17:09:28 | INFO: Extracting primitive: Swept_elbow_rough_clay.001
+17:09:28 | INFO: Primitives created: 3
+17:09:28 | INFO: Finished glTF 2.0 export in 0.01741504669189453 s
+
+17:09:29 | INFO: Starting glTF 2.0 export
+17:09:29 | INFO: Extracting primitive: Rough_cast_clay.008
+17:09:29 | INFO: Primitives created: 3
+17:09:29 | INFO: Extracting primitive: Rough_cast_clay.005
+17:09:29 | INFO: Primitives created: 3
+17:09:29 | INFO: Extracting primitive: Rough_cast_clay.002
+17:09:29 | INFO: Primitives created: 3
+17:09:29 | INFO: Finished glTF 2.0 export in 0.028328895568847656 s
+
+17:09:30 | INFO: Starting glTF 2.0 export
+17:09:30 | INFO: Extracting primitive: Rough_cast_clay.017
+17:09:30 | INFO: Primitives created: 3
+17:09:30 | INFO: Extracting primitive: Rough_cast_clay.014
+17:09:30 | INFO: Primitives created: 3
+17:09:30 | INFO: Extracting primitive: Rough_cast_clay.011
+17:09:30 | INFO: Primitives created: 3
+17:09:30 | INFO: Finished glTF 2.0 export in 0.03173398971557617 s
+
+17:09:31 | INFO: Starting glTF 2.0 export
+17:09:31 | INFO: Extracting primitive: End_run_rough_clay.005
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Extracting primitive: End_run_rough_clay.003
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Extracting primitive: End_run_rough_clay.001
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Finished glTF 2.0 export in 0.01959824562072754 s
+
+17:09:31 | INFO: Starting glTF 2.0 export
+17:09:31 | INFO: Extracting primitive: Valve_line_rough_clay.005
+17:09:31 | INFO: Primitives created: 5
+17:09:31 | INFO: Extracting primitive: Valve_line_rough_clay.003
+17:09:31 | INFO: Primitives created: 5
+17:09:31 | INFO: Extracting primitive: Valve_line_rough_clay.001
+17:09:31 | INFO: Primitives created: 5
+17:09:31 | INFO: Finished glTF 2.0 export in 0.03670692443847656 s
+
+17:09:31 | INFO: Starting glTF 2.0 export
+17:09:31 | INFO: Extracting primitive: Exact_upper_row_offset_rough_clay.005
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Extracting primitive: Exact_upper_row_offset_rough_clay.003
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Extracting primitive: Exact_upper_row_offset_rough_clay.001
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Finished glTF 2.0 export in 0.019994020462036133 s
+
+17:09:31 | INFO: Starting glTF 2.0 export
+17:09:31 | INFO: Extracting primitive: Curved_saddle.005
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Extracting primitive: Curved_saddle.003
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Extracting primitive: Curved_saddle.001
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Finished glTF 2.0 export in 0.034815073013305664 s
+
+17:09:31 | INFO: Starting glTF 2.0 export
+17:09:31 | INFO: Extracting primitive: Rack_pad.020
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Extracting primitive: Rack_pad.012
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Extracting primitive: Rack_pad.004
+17:09:31 | INFO: Primitives created: 3
+17:09:31 | INFO: Finished glTF 2.0 export in 0.02953505516052246 s
+
+17:09:31 | INFO: Starting glTF 2.0 export
+17:09:31 | INFO: Extracting primitive: Riser_clamp.010
+17:09:31 | INFO: Primitives created: 1
+17:09:31 | INFO: Extracting primitive: Riser_clamp.006
+17:09:31 | INFO: Primitives created: 1
+17:09:31 | INFO: Extracting primitive: Riser_clamp.002
+17:09:31 | INFO: Primitives created: 1
+17:09:31 | INFO: Finished glTF 2.0 export in 0.01561117172241211 s
+
+17:09:32 | INFO: Starting glTF 2.0 export
+17:09:32 | INFO: Extracting primitive: Vehicle_crossing_pipe_rough_clay.005
+17:09:32 | INFO: Primitives created: 7
+17:09:32 | INFO: Extracting primitive: Vehicle_crossing_pipe_rough_clay.003
+17:09:32 | INFO: Primitives created: 7
+17:09:32 | INFO: Extracting primitive: Vehicle_crossing_pipe_rough_clay.001
+17:09:32 | INFO: Primitives created: 7
+17:09:32 | INFO: Finished glTF 2.0 export in 0.0726919174194336 s
+
+17:09:32 | INFO: Starting glTF 2.0 export
+17:09:32 | INFO: Extracting primitive: Joint_test_pipe.010
+17:09:32 | INFO: Primitives created: 3
+17:09:32 | INFO: Extracting primitive: Joint_test_pipe.006
+17:09:32 | INFO: Primitives created: 4
+17:09:32 | INFO: Extracting primitive: Joint_test_pipe.002
+17:09:32 | INFO: Primitives created: 4
+17:09:32 | INFO: Finished glTF 2.0 export in 0.03271484375 s
+
+17:09:33 | INFO: Starting glTF 2.0 export
+17:09:33 | INFO: Extracting primitive: Joint_test_pipe.022
+17:09:33 | INFO: Primitives created: 2
+17:09:33 | INFO: Extracting primitive: Joint_test_pipe.018
+17:09:33 | INFO: Primitives created: 2
+17:09:33 | INFO: Extracting primitive: Joint_test_pipe.014
+17:09:33 | INFO: Primitives created: 2
+17:09:33 | INFO: Finished glTF 2.0 export in 0.023057222366333008 s
+
+17:09:33 | INFO: Starting glTF 2.0 export
+17:09:33 | INFO: Extracting primitive: Joint_test_pipe.034
+17:09:33 | INFO: Primitives created: 4
+17:09:33 | INFO: Extracting primitive: Joint_test_pipe.030
+17:09:33 | INFO: Primitives created: 4
+17:09:33 | INFO: Extracting primitive: Joint_test_pipe.026
+17:09:33 | INFO: Primitives created: 4
+17:09:33 | INFO: Finished glTF 2.0 export in 0.04981398582458496 s
+
+17:09:33 | INFO: Starting glTF 2.0 export
+17:09:33 | INFO: Extracting primitive: Brown_clay_shell.005
+17:09:33 | INFO: Primitives created: 3
+17:09:33 | INFO: Extracting primitive: Brown_clay_shell.003
+17:09:33 | INFO: Primitives created: 3
+17:09:33 | INFO: Extracting primitive: Brown_clay_shell.001
+17:09:33 | INFO: Primitives created: 3
+17:09:33 | INFO: Finished glTF 2.0 export in 0.025825977325439453 s
+
+17:09:33 | INFO: Starting glTF 2.0 export
+17:09:33 | INFO: Extracting primitive: Copper_body.005
+17:09:33 | INFO: Primitives created: 3
+17:09:33 | INFO: Extracting primitive: Copper_body.003
+17:09:33 | INFO: Primitives created: 3
+17:09:33 | INFO: Extracting primitive: Copper_body.001
+17:09:33 | INFO: Primitives created: 3
+17:09:33 | INFO: Finished glTF 2.0 export in 0.028890132904052734 s
+
+17:09:34 | INFO: Starting glTF 2.0 export
+17:09:34 | INFO: Extracting primitive: Low_offset_rough_clay.005
+17:09:34 | INFO: Primitives created: 3
+17:09:34 | INFO: Extracting primitive: Low_offset_rough_clay.003
+17:09:34 | INFO: Primitives created: 3
+17:09:34 | INFO: Extracting primitive: Low_offset_rough_clay.001
+17:09:34 | INFO: Primitives created: 3
+17:09:34 | INFO: Finished glTF 2.0 export in 0.029635190963745117 s
+
+17:09:34 | INFO: Starting glTF 2.0 export
+17:09:34 | INFO: Extracting primitive: Upright_feed_rough_clay.005
+17:09:34 | INFO: Primitives created: 3
+17:09:34 | INFO: Extracting primitive: Upright_feed_rough_clay.003
+17:09:34 | INFO: Primitives created: 3
+17:09:34 | INFO: Extracting primitive: Upright_feed_rough_clay.001
+17:09:34 | INFO: Primitives created: 3
+17:09:34 | INFO: Finished glTF 2.0 export in 0.034538984298706055 s
+
+17:09:34 | INFO: Starting glTF 2.0 export
+17:09:34 | INFO: Extracting primitive: Upright_feed_rough_clay.011
+17:09:34 | INFO: Primitives created: 3
+17:09:34 | INFO: Extracting primitive: Upright_feed_rough_clay.009
+17:09:34 | INFO: Primitives created: 3
+17:09:34 | INFO: Extracting primitive: Upright_feed_rough_clay.007
+17:09:34 | INFO: Primitives created: 3
+17:09:34 | INFO: Finished glTF 2.0 export in 0.03676915168762207 s
+
+17:09:35 | INFO: Starting glTF 2.0 export
+17:09:35 | INFO: Extracting primitive: Upright_feed_rough_clay.017
+17:09:35 | INFO: Primitives created: 3
+17:09:35 | INFO: Extracting primitive: Upright_feed_rough_clay.015
+17:09:35 | INFO: Primitives created: 3
+17:09:35 | INFO: Extracting primitive: Upright_feed_rough_clay.013
+17:09:35 | INFO: Primitives created: 3
+17:09:35 | INFO: Finished glTF 2.0 export in 0.04418015480041504 s
+
+17:09:35 | INFO: Starting glTF 2.0 export
+17:09:35 | INFO: Extracting primitive: Upright_feed_rough_clay.023
+17:09:35 | INFO: Primitives created: 3
+17:09:35 | INFO: Extracting primitive: Upright_feed_rough_clay.021
+17:09:35 | INFO: Primitives created: 3
+17:09:35 | INFO: Extracting primitive: Upright_feed_rough_clay.019
+17:09:35 | INFO: Primitives created: 3
+17:09:36 | INFO: Finished glTF 2.0 export in 0.05404806137084961 s
+
+17:09:36 | INFO: Starting glTF 2.0 export
+17:09:36 | INFO: Extracting primitive: Curved_saddle.113
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Extracting primitive: Curved_saddle.111
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Extracting primitive: Curved_saddle.109
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Finished glTF 2.0 export in 0.03507494926452637 s
+
+17:09:36 | INFO: Starting glTF 2.0 export
+17:09:36 | INFO: Extracting primitive: Curved_saddle.119
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Extracting primitive: Curved_saddle.117
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Extracting primitive: Curved_saddle.115
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Finished glTF 2.0 export in 0.0373377799987793 s
+
+17:09:36 | INFO: Starting glTF 2.0 export
+17:09:36 | INFO: Extracting primitive: Curved_saddle.125
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Extracting primitive: Curved_saddle.123
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Extracting primitive: Curved_saddle.121
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Finished glTF 2.0 export in 0.0355839729309082 s
+
+17:09:36 | INFO: Starting glTF 2.0 export
+17:09:36 | INFO: Extracting primitive: Curved_saddle.131
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Extracting primitive: Curved_saddle.129
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Extracting primitive: Curved_saddle.127
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Finished glTF 2.0 export in 0.03590822219848633 s
+
+17:09:36 | INFO: Starting glTF 2.0 export
+17:09:36 | INFO: Extracting primitive: Curved_saddle.137
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Extracting primitive: Curved_saddle.135
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Extracting primitive: Curved_saddle.133
+17:09:36 | INFO: Primitives created: 3
+17:09:36 | INFO: Finished glTF 2.0 export in 0.035796165466308594 s
+
+17:09:37 | INFO: Starting glTF 2.0 export
+17:09:37 | INFO: Extracting primitive: Straight_rough_clay.018
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.138
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.139
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Finished glTF 2.0 export in 0.042958974838256836 s
+
+17:09:37 | INFO: Starting glTF 2.0 export
+17:09:37 | INFO: Extracting primitive: Swept_elbow_rough_clay.006
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.140
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.141
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Finished glTF 2.0 export in 0.04623699188232422 s
+
+17:09:37 | INFO: Starting glTF 2.0 export
+17:09:37 | INFO: Extracting primitive: Curved_saddle.142
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.143
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.144
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Rough_cast_clay.018
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Finished glTF 2.0 export in 0.0492548942565918 s
+
+17:09:37 | INFO: Starting glTF 2.0 export
+17:09:37 | INFO: Extracting primitive: Rough_cast_clay.019
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.145
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.146
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.147
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.148
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Finished glTF 2.0 export in 0.05336904525756836 s
+
+17:09:37 | INFO: Starting glTF 2.0 export
+17:09:37 | INFO: Extracting primitive: Straight_rough_clay.019
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Straight_rough_clay.020
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Straight_rough_clay.021
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.149
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.150
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Extracting primitive: Curved_saddle.151
+17:09:37 | INFO: Primitives created: 3
+17:09:37 | INFO: Finished glTF 2.0 export in 0.05956602096557617 s
+
+17:09:38 | INFO: Starting glTF 2.0 export
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.022
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.023
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.024
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.152
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.153
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.154
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Finished glTF 2.0 export in 0.05980801582336426 s
+
+17:09:38 | INFO: Starting glTF 2.0 export
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.025
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.026
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.027
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.155
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.156
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.157
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Finished glTF 2.0 export in 0.07251095771789551 s
+
+17:09:38 | INFO: Starting glTF 2.0 export
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.028
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.029
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.030
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.158
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.159
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.160
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Finished glTF 2.0 export in 0.05965590476989746 s
+
+17:09:38 | INFO: Starting glTF 2.0 export
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.031
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.032
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Straight_rough_clay.033
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.161
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.162
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Extracting primitive: Curved_saddle.163
+17:09:38 | INFO: Primitives created: 3
+17:09:38 | INFO: Finished glTF 2.0 export in 0.06044197082519531 s
+
+17:09:38 | INFO: Starting glTF 2.0 export
+17:09:39 | INFO: Extracting primitive: Upright_feed_rough_clay.024
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Riser_clamp.012
+17:09:39 | INFO: Primitives created: 1
+17:09:39 | INFO: Extracting primitive: Straight_rough_clay.034
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Curved_saddle.165
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Curved_saddle.166
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Curved_saddle.164
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Finished glTF 2.0 export in 0.06722211837768555 s
+
+17:09:39 | INFO: Starting glTF 2.0 export
+17:09:39 | INFO: Extracting primitive: Swept_elbow_rough_clay.007
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Straight_rough_clay.035
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Straight_rough_clay.036
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Straight_rough_clay.037
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Curved_saddle.167
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Curved_saddle.168
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Curved_saddle.169
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Curved_saddle.170
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Rough_cast_clay.020
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Finished glTF 2.0 export in 0.08494067192077637 s
+
+17:09:39 | INFO: Starting glTF 2.0 export
+17:09:39 | INFO: Extracting primitive: Straight_rough_clay.038
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Straight_rough_clay.039
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Straight_rough_clay.040
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Straight_rough_clay.041
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Curved_saddle.173
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Curved_saddle.174
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Curved_saddle.171
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Extracting primitive: Curved_saddle.172
+17:09:39 | INFO: Primitives created: 3
+17:09:39 | INFO: Finished glTF 2.0 export in 0.07039880752563477 s
+
+17:09:40 | INFO: Starting glTF 2.0 export
+17:09:40 | INFO: Extracting primitive: Rack_pad.024
+17:09:40 | INFO: Primitives created: 3
+17:09:40 | INFO: Extracting primitive: Straight_rough_clay.042
+17:09:40 | INFO: Primitives created: 3
+17:09:40 | INFO: Extracting primitive: Straight_rough_clay.043
+17:09:40 | INFO: Primitives created: 3
+17:09:40 | INFO: Extracting primitive: Straight_rough_clay.044
+17:09:40 | INFO: Primitives created: 3
+17:09:40 | INFO: Extracting primitive: Straight_rough_clay.045
+17:09:40 | INFO: Primitives created: 3
+17:09:40 | INFO: Extracting primitive: Straight_rough_clay.046
+17:09:40 | INFO: Primitives created: 3
+17:09:40 | INFO: Extracting primitive: Straight_rough_clay.047
+17:09:40 | INFO: Primitives created: 3
+17:09:40 | INFO: Finished glTF 2.0 export in 0.08012509346008301 s
+
+Info: Saved as "pipe_g1_sources.blend"
+PIPE_BUILD_COMPLETE 41 assets; 12 bore checks
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

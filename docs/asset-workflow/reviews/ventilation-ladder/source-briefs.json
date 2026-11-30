@@ -1,0 +1,469 @@
+[
+  {
+    "id": "ventilation_g2",
+    "name": "Ventilation G2 \u00b7 Electric fan set",
+    "family": "mechanical_power",
+    "ladder": "ventilation",
+    "grade": 2,
+    "tech_level": 4,
+    "industry": "metallurgy",
+    "kind": "module",
+    "role": "Supplies draught air to the module docked on its west face (Furnace air inlet, Process Chamber air inlet, Burner air_in) and pulls fume off the hoods of the compound it stands in, handing it north to an Exhaust Tower. It is the module that turns an open hearth shed into a workable hall: without it the Smelter compound (Furnace + Process Chamber + Ventilation + Exhaust + Casting Mould) will not run, and the Kiln, Gas Works and food-drying recipes list it too.",
+    "real_world": "A post-war packaged fan station of about 1955-1975: a backward-curved centrifugal supply fan with an inlet cone and adjustable inlet vanes, and a separate induced-draught fan for the fume side, both direct-coupled to squirrel-cage motors on one fabricated steel skid. References: Buffalo Forge, 'Fan Engineering' (Jorgensen), scroll and inlet-vane proportions; Davidson & Co. of Belfast 'Sirocco' industrial fan catalogues; AMCA 201 'Fans and Systems' for inlet box and discharge duct rules.",
+    "efficiency_story": "G1 is a paddle fan on a line shaft: flat blades in a sheet box, most of the shaft power spent stirring air that leaks back past the rotor, and it will not pull against a hood at all. G2 gives the air a proper scroll and a backward-curved impeller with an inlet cone sealed to the shroud, so the same volume goes against several times the static pressure for about half the shaft power, and the second, induced-draught fan holds the hoods below atmospheric pressure so fume leaves through the duct instead of the doorway. Inlet vanes let one machine follow the furnace's demand instead of being throttled by a damper, which is where the rest of the saving comes from.",
+    "footprint": [
+      3,
+      3
+    ],
+    "height_max": 6.8,
+    "ports": [
+      {
+        "id": "air",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "out",
+        "transport_class": "air",
+        "height": 1.05,
+        "carries": [
+          "air_gas"
+        ]
+      },
+      {
+        "id": "exhaust",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "exhaust",
+        "height": 3.2,
+        "carries": [
+          "new:flue_gas"
+        ]
+      }
+    ],
+    "hero": "The supply fan: a fabricated scroll casing 1.9 m across the volute and 0.75 m wide on a steel skid in the south-west quarter, cut-off and discharge turned so the volute spiral faces the south-west camera, its painted upper half standing 1.2-3.1 m.",
+    "tall_element": "The fume riser: a 0.8 m lagged round duct leaving the induced-draught fan, rising on the north-east corner through a bellows joint to the north port mouth at 3.2 m and on to a rain hood at 6.8 m.",
+    "components": [
+      {
+        "name": "Skid and plinth",
+        "function": "carries both fan sets on one level and drains wash-down away from the drives",
+        "form": "concrete raft 5.6 x 5.6 x 0.3 m with a 0.15 m fall to a south gully, and two rolled-channel skids 0.3 m deep on anti-vibration pads",
+        "materials": [
+          "concrete",
+          "iron"
+        ],
+        "place": "whole footprint less a 0.2 m margin; skids on the south-west and north-east diagonals"
+      },
+      {
+        "name": "Supply fan",
+        "function": "the module's air-maker: a backward-curved impeller in a scroll that turns velocity into the static pressure furnace tuyeres need; the painted shell of the module",
+        "form": "welded volute 1.9 m outer diameter, 0.75 m wide with an expanding cut-off, bolted split on the horizontal centreline, discharge flange 0.6 x 0.45 m facing west; inside it a 1.25 m twelve-blade backward-curved rotor 0.3 m wide on a 90 mm shaft in two plummer blocks",
+        "materials": [
+          "blue",
+          "iron"
+        ],
+        "place": "south-west quarter, shaft centreline at 2.1 m, casing 1.2-3.1 m",
+        "connects_to": [
+          "Intake filter house and inlet vanes",
+          "Air discharge duct"
+        ]
+      },
+      {
+        "name": "Intake filter house and inlet vanes",
+        "function": "takes ambient air from the open, not from a port, keeps grit out of the impeller and meters the flow without throttling it",
+        "form": "sheet box 1.8 x 1.0 x 2.2 m with two banks of washable panel filters behind south-facing weather louvres, a hinged door and a dirt gauge at 1.4 m; then a 0.9 m inlet cone into a bolted inlet box with eight radial vanes on a common ring, lever and quadrant with a scale plate at 1.35 m",
+        "materials": [
+          "iron"
+        ],
+        "place": "south edge over tile [1,2] rising 0.8-3.0 m, inlet box on the east face of the supply fan at 1.5-2.7 m",
+        "connects_to": [
+          "Supply fan"
+        ]
+      },
+      {
+        "name": "Fan drives and coupling guards",
+        "function": "the two motors and their couplings; the electrical cue of the level sits here",
+        "form": "a 0.5 m and a 0.45 m ribbed TEFC motor on slide rails, both 8-pole running at about 730 rpm \u2014 a 1.25 m backward-curved wheel direct-coupled at 1450 rpm would reach a tip speed near ninety-five metres a second and develop several times the pressure a furnace draught duty wants; each has a pin-and-bush coupling inside a 0.5 m perforated guard carrying a hazard band; a yellow push-button station at 1.3 m and black cables in a galvanised tray down the skid legs",
+        "materials": [
+          "iron",
+          "safety_yellow",
+          "cable_black"
+        ],
+        "place": "supply motor east of the supply fan at 2.1 m, exhaust motor on the north-east plinth at 1.8 m; push-button station on the south face of the south-west skid pedestal"
+      },
+      {
+        "name": "Air discharge duct",
+        "function": "takes the supply air to the west port at the class height",
+        "form": "0.6 m round duct with a flexible canvas connector at the fan, then two bends on turning vanes \u2014 a mitred lateral bend that carries it north out of the south-west quarter onto the port axis, and a swept bend that drops the axis from 2.1 m to 1.05 m \u2014 a light-blue identification band before the flange, and a duct flange centred on the west edge at 1.05 m",
+        "materials": [
+          "iron",
+          "AirBand"
+        ],
+        "place": "from the supply fan north-west to the middle of the west edge, axis dropping from 2.1 m to 1.05 m",
+        "connects_to": [
+          "Supply fan",
+          "air"
+        ]
+      },
+      {
+        "name": "Extraction canopy and induced-draught fan",
+        "function": "collects fume from the hot module standing on the east and pushes it up the riser; everything the exhaust port carries starts here",
+        "form": "sheet canopy 2.4 x 1.4 m at a 25-degree slope with a drip lip on four hanger rods, mouth at 3.6 m, a balancing damper in its throat; below it a lagged radial-bladed scroll 1.3 m across and 0.45 m wide with a drain plug at the bottom",
+        "materials": [
+          "iron",
+          "Lagging"
+        ],
+        "place": "canopy mouth at 3.6 m over the module's own east edge tile [2,1], its drip lip stopping on the footprint edge so nothing overhangs the neighbour; fan in the north-east quarter, shaft at 1.8 m, casing 1.1-2.4 m",
+        "connects_to": [
+          "Fume riser"
+        ]
+      },
+      {
+        "name": "Fume riser",
+        "function": "carries fume to the north exhaust port and vents to the open above it when nothing is docked",
+        "form": "0.8 m round lagged duct with a bellows expansion joint at 2.8 m, a bolted branch flange at the north port mouth at 3.2 m, continuing to a conical rain hood at 6.8 m on three stay wires",
+        "materials": [
+          "iron",
+          "Lagging"
+        ],
+        "place": "north-east corner, rising over tiles [1,0] and [2,0]",
+        "connects_to": [
+          "Extraction canopy and induced-draught fan",
+          "exhaust"
+        ]
+      },
+      {
+        "name": "Gauge board and starter cabinet",
+        "function": "the local control point and the two numbers that say the station is working: canopy depression and fan static",
+        "form": "a grey floor-standing cabinet 0.8 x 0.5 x 1.9 m with a door-interlock handle and a gland plate, a two-lamp stack light on a 0.6 m post on its top, and beside it a 0.7 x 0.9 m board at 1.45 m carrying two inclined-tube gauges with copper impulse lines to the canopy throat and the supply discharge",
+        "materials": [
+          "cabinet_grey",
+          "cable_black",
+          "copper",
+          "beacon_green",
+          "beacon_amber"
+        ],
+        "place": "south-east corner against the skid, both facing south-west"
+      },
+      {
+        "name": "Access platform and stair",
+        "function": "reach to the inlet vane lever, the canopy damper and the riser bellows",
+        "form": "open-grid platform 2.8 x 0.9 m at 2.6 m with a yellow handrail and kick plate, and a straight stair at 45 degrees down to the south-east corner",
+        "materials": [
+          "iron",
+          "safety_yellow"
+        ],
+        "place": "north side of the skid, platform over tiles [1,0]-[2,0]"
+      }
+    ],
+    "circuits": [
+      "Ambient air -> Intake filter house and inlet vanes (south louvres, no port) -> Supply fan -> Air discharge duct -> air (west, 1.05 m duct flange). Docks the Basic Furnace air inlet (east, 1.05 m), a Burner air_in or the Process Chamber air inlet, all on the air class at 1.05 m.",
+      "Fume from the docked hot module -> Extraction canopy and induced-draught fan (canopy mouth at 3.6 m over the module's own tile [2,1], drawing across the east edge, no port) -> Fume riser -> exhaust (north, 3.2 m duct flange) into an Exhaust Tower or Exhaust Chimneys exhaust_in (south, 3.2 m); above the branch the riser carries on to its own rain hood, so a station with nothing docked still terminates properly."
+    ],
+    "paint": {
+      "painted": "the upper half of the supply fan volute and its bolted split flange, the highest large surface facing both cameras",
+      "plain": "skid, filter house, ducts, induced-draught casing, riser lagging, platform and cabinet stay steel, galvanised and grey"
+    },
+    "accents": [
+      "safety_yellow: the coupling guard hazard bands and the push-button station by the supply motor (at the drive, 2.6 m clear of the west air port), and the platform handrail and kick plate on the north side",
+      "cable_black: the galvanised tray run from the starter cabinet to both motors, on cleats down the south-east skid leg",
+      "beacon_green / beacon_amber: the two-lamp stack light on top of the starter cabinet"
+    ],
+    "moving_groups": [
+      {
+        "name": "SupplyRotor",
+        "pivot": "supply fan shaft, east-west at 2.1 m in the two plummer blocks",
+        "motion": "spins at speed when running; the coupling slots show the blur through the guard perforations"
+      },
+      {
+        "name": "InletVaneRing",
+        "pivot": "vane ring around the inlet cone, axis east-west at 2.1 m",
+        "motion": "the eight vanes swing together from open to nearly shut as demand falls, the quadrant lever moving down its scale"
+      },
+      {
+        "name": "ExhaustRotor",
+        "pivot": "induced-draught fan shaft, east-west at 1.8 m",
+        "motion": "spins whenever the canopy is serving a hot neighbour"
+      },
+      {
+        "name": "CanopyDamper",
+        "pivot": "damper spindle in the canopy throat",
+        "motion": "quarter-turns shut when the exhaust path is blocked"
+      }
+    ],
+    "state_cues": {
+      "idle": "both rotors still, inlet vanes shut, green lamp only, gauge needles at zero",
+      "running": "both rotors turning, vanes open to their setting, a faint heat shimmer at the riser hood, amber lamp lit, gauge needles off their stops",
+      "blocked": "exhaust rotor stopped and the canopy damper shut, fume curling out from under the canopy lip, amber lamp flashing"
+    },
+    "differs_from_previous": [
+      "hero scale: the fan grows from a 0.9 m paddle rotor in a sheet box to a 1.9 m scroll with a 1.25 m backward-curved impeller, and the module gains a whole second fan for the fume side",
+      "material era moves from TL2 brick pier, cast iron and a leather belt drive to TL4 fabricated painted steel with two direct-coupled motors, galvanised cable tray and a grey starter cabinet",
+      "accent count goes from one brass oiler group to three accent families: safety yellow on guards, rail and push-button station, black cable in tray, and a stack light"
+    ],
+    "capital_components": [
+      "motor",
+      "frame",
+      "sheet",
+      "piping",
+      "moving_parts",
+      "electrical_components"
+    ],
+    "slot_form": "",
+    "open_questions": [
+      "Should Ventilation carry metallurgy paint, or follow the industry of whatever it docks with? It serves the Gas Works and the drying recipes as often as it serves a furnace."
+    ]
+  },
+  {
+    "id": "ventilation_g3",
+    "name": "Ventilation G3 \u00b7 Vacuum pump set",
+    "family": "mechanical_power",
+    "ladder": "ventilation",
+    "grade": 3,
+    "tech_level": 5,
+    "industry": "metallurgy",
+    "kind": "module",
+    "role": "Does everything G2 does \u2014 supply air west, fume north \u2014 and adds the capability nothing else in the game provides: rough and medium vacuum. It is the gate on the vacuum recipes (the Sealed Vacuum Vessel process chamber, vacuum brazing in Joining G4, Kroll titanium, hydrogen reduction of molybdenum and tungsten, incandescent Lighting G3, coated Optics G2-G3, valve radios, X-ray tubes, the vacuum column and the whole semiconductor chain), which look for a G3 Ventilation in the compound rather than for a connection.",
+    "real_world": "A late-1990s packaged rough-vacuum skid: a two-stage liquid-ring pump with a Roots blower as booster, a seal-liquid separator and a plate cooler, all on one stainless-clad frame. References: Nash Engineering CL-series liquid-ring pump and separator arrangement drawings; Leybold 'Fundamentals of Vacuum Technology', Roots-plus-backing-pump staging and pump-down curves; Busch and Edwards packaged vacuum-system layouts for coating plant.",
+    "efficiency_story": "G2 can only move air that is already at atmospheric pressure; it will pull a hood down a few hundred pascals and no further. The liquid-ring pump seals its rotor with a ring of water thrown out by rotation, so the clearances never need to be tight and it will take a vessel to around 3 kPa on its own; the Roots booster on top of it sweeps a large volume at low pressure and drops the set to a few tens of pascals without touching the sealing water. Because the pump is nearly isothermal it tolerates wet, dusty and corrosive loads that would ruin a dry pump. What the rung adds is the vacuum and that tolerance, not cheaper air: per unit of gas moved a liquid-ring pump is the least efficient common vacuum machine there is, and the module still carries its own supply blower and its own extraction canopy to keep G2's air and fume duties, at no saving in shaft power.",
+    "footprint": [
+      3,
+      3
+    ],
+    "height_max": 7.6,
+    "ports": [
+      {
+        "id": "air",
+        "offset": [
+          0,
+          1
+        ],
+        "direction": "west",
+        "kind": "out",
+        "transport_class": "air",
+        "height": 1.05,
+        "carries": [
+          "air_gas"
+        ]
+      },
+      {
+        "id": "exhaust",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "exhaust",
+        "height": 3.2,
+        "carries": [
+          "new:flue_gas"
+        ]
+      }
+    ],
+    "hero": "The pump stack in the middle of the skid: a 1.1 m Roots booster sitting on a 1.6 m liquid-ring pump body, both in machined light casing grey, the stack standing 0.7-2.9 m and turned so the booster's lobed end cover faces the south-west camera.",
+    "tall_element": "The separator column: a 0.9 m diameter stainless vessel on the north-east, top dome at 4.4 m, carrying the discharge silencer and the riser that reaches the north exhaust port at 3.2 m and vents at 7.6 m.",
+    "components": [
+      {
+        "name": "Skid and drip tray",
+        "function": "one drained base for a wet machine, so sealing water never reaches the floor",
+        "form": "stainless-lined drip tray 5.4 x 5.4 x 0.2 m on a concrete raft, with a 0.1 m kerb and a drain boss at the south-east corner",
+        "materials": [
+          "concrete",
+          "stainless"
+        ],
+        "place": "whole footprint less a 0.3 m margin"
+      },
+      {
+        "name": "Pump stack",
+        "function": "the hero: a Roots booster over a liquid-ring backing pump, the pair that makes the vacuum",
+        "form": "cast pump body 1.6 m long and 0.8 m across with a cone port plate at each end, a seal-water sight glass and a bottom drain valve; above it on a spool piece a two-lobe blower 1.1 m long with a machined timing-gear end cover and a spring-loaded bypass plate on the side",
+        "materials": [
+          "CasingGrey",
+          "stainless"
+        ],
+        "place": "centre of the skid, both axes east-west; pump 0.7-1.5 m, booster 1.7-2.9 m",
+        "connects_to": [
+          "Suction manifold and knock-out pot",
+          "Separator column and seal-water cooler",
+          "Drive motors and glass guards"
+        ]
+      },
+      {
+        "name": "Drive motors and glass guards",
+        "function": "one motor to the pump and a smaller one to the booster, their couplings visible through glass",
+        "form": "0.55 m and 0.35 m smooth-cased motors on machined pads, each coupling inside a hinged guard with a 0.5 x 0.35 m toughened glass panel; a teal status strip along the guard tops",
+        "materials": [
+          "CasingGrey",
+          "glass",
+          "led_teal"
+        ],
+        "place": "east end of the skid, motor shafts at 1.1 m and 2.3 m"
+      },
+      {
+        "name": "Suction manifold and knock-out pot",
+        "function": "the vacuum header the process draws through, with the pot that catches condensate before it reaches the booster; the module's real product, taken by recipe and not by a port",
+        "form": "0.35 m stainless header running north-south from 1.2 m to 2.4 m with four blanked branch flanges and butterfly isolation valves, a Pirani and a capsule gauge on a bracket at 1.5 m; at its north end a 0.45 m pot 0.9 m tall with a level glass and a bottom drain to the tray",
+        "materials": [
+          "stainless",
+          "glass"
+        ],
+        "place": "west side of the skid, 0.9 m inside the west edge; pot in the north-west corner 0.3-1.2 m",
+        "connects_to": [
+          "Pump stack"
+        ]
+      },
+      {
+        "name": "Separator column and seal-water cooler",
+        "function": "separates sealing water from the discharged gas, takes the heat of compression out of it and returns it to the pump: one sealing-water loop, one component",
+        "form": "0.9 m diameter vessel 3.0 m tall with a dished top, tangential inlet at 1.6 m, a demister pad under the top dome, a level glass down the south face and a painted band 0.9 m deep round the shell under the dome; on a bracket against its east side a gasketed plate heat exchanger 0.7 x 0.35 x 1.1 m with a canned circulating pump, a dial thermometer at 1.2 m and a make-up valve group, and a water return leg from the cooler down to the pump's port plate",
+        "materials": [
+          "stainless",
+          "glass",
+          "blue"
+        ],
+        "place": "north-east quarter, vessel 1.4-4.4 m with the painted band at 3.5-4.4 m; cooler and pump on its east side 0.5-1.6 m",
+        "connects_to": [
+          "Pump stack",
+          "Discharge silencer and riser"
+        ]
+      },
+      {
+        "name": "Extraction canopy and induced-draught fan",
+        "function": "keeps the ladder's fume duty, which the vacuum set does not cover: collects fume from the hot module standing on the east and pushes it into the riser, so a compound that swaps G2 for G3 does not quietly lose its extraction",
+        "form": "a stainless canopy 2.4 x 1.4 m at a 25-degree slope with a drip lip on four hanger rods, mouth at 3.6 m, a balancing damper in its throat and a teal duty lamp on its rim; carried on the canopy's own frame a light-cased direct-coupled induced-draught scroll 1.1 m across and 0.4 m wide with a drain plug, discharging north-west through a 0.5 m duct into the riser below the silencer",
+        "materials": [
+          "stainless",
+          "CasingGrey",
+          "led_teal"
+        ],
+        "place": "east side, canopy mouth at 3.6 m over the module's own tile [2,1] with its lip stopping on the footprint edge; fan on the canopy frame 2.6-3.6 m, duct running north-west to the riser at 3.0 m",
+        "connects_to": [
+          "Discharge silencer and riser"
+        ]
+      },
+      {
+        "name": "Discharge silencer and riser",
+        "function": "takes the separated gas and the canopy fume to the north exhaust port and vents above it",
+        "form": "a 0.6 m absorptive silencer 1.4 m long on the separator top, then a 0.6 m stainless riser with a bellows joint, the canopy fan's duct entering below the silencer at 3.0 m, a branch flange at the north port mouth at 3.2 m, continuing to a bird-screened cowl at 7.6 m",
+        "materials": [
+          "stainless"
+        ],
+        "place": "north-east; silencer 4.4-5.8 m, riser over tiles [1,0] and [2,0]",
+        "connects_to": [
+          "Separator column and seal-water cooler",
+          "Extraction canopy and induced-draught fan",
+          "exhaust"
+        ]
+      },
+      {
+        "name": "Supply air blower and duct",
+        "function": "keeps the ladder's air duty: a small high-efficiency mixed-flow blower feeding the west port",
+        "form": "0.75 m direct-driven mixed-flow blower in a light casing with a filter cassette on its south-facing intake, then a 0.5 m stainless duct with one swept bend, an identification band and a duct flange centred on the west edge at 1.05 m",
+        "materials": [
+          "CasingGrey",
+          "stainless",
+          "AirBand"
+        ],
+        "place": "south-west quarter, blower axis east-west at 1.3 m, duct falling 1.3 m to 1.05 m",
+        "connects_to": [
+          "air"
+        ]
+      },
+      {
+        "name": "Control cabinet and status beacon",
+        "function": "the local control point; its dial panel repeats the capsule and Pirani gauges on the suction manifold and an engraved plate beside them gives the pump-down times the set should hit, and the beacon tells the player at distance whether vacuum is held",
+        "form": "light-grey cabinet 0.9 x 0.4 x 2.0 m with a flush dial panel carrying the two gauge repeats, a running-hours counter and no screen of any kind, a teal strip down its right stile and cables leaving downwards into a floor trunk; a 0.25 m teal LED ring on a 0.5 m post on the separator's access bracket",
+        "materials": [
+          "CasingGrey",
+          "led_teal",
+          "cable_black"
+        ],
+        "place": "cabinet in the south-east corner facing south-west; beacon on the separator at 4.6 m"
+      },
+      {
+        "name": "Guard rail and stair",
+        "function": "reach to the separator level glass, the bypass plate and the gauge bracket",
+        "form": "platform 2.6 x 0.8 m at 2.2 m with a stainless post-and-glass-infill rail, and a stair from the south-east corner with yellow hatched nosings",
+        "materials": [
+          "stainless",
+          "glass",
+          "safety_yellow"
+        ],
+        "place": "north side of the skid; stair down to the south-east corner"
+      }
+    ],
+    "circuits": [
+      "Process vessels in the compound -> Suction manifold and knock-out pot branch valves (no port: the vacuum service is a capability the recipe checks for, not a connection) -> Pump stack -> Separator column and seal-water cooler -> Discharge silencer and riser -> exhaust (north, 3.2 m duct flange) into an Exhaust Tower exhaust_in (south, 3.2 m); the riser vents at its own cowl above the branch when nothing is docked.",
+      "Fume from the docked hot module -> Extraction canopy and induced-draught fan (canopy mouth at 3.6 m over the module's own tile [2,1], drawing across the east edge, no port) -> 0.5 m duct into the Discharge silencer and riser at 3.0 m -> the same exhaust port, so the rung carries G2's fume duty as well as its own discharge.",
+      "Ambient air -> filter cassette on the Supply air blower and duct (south face, no port) -> air (west, 1.05 m duct flange), docking a Furnace, Burner or Process Chamber air inlet at 1.05 m exactly as G2 does.",
+      "Sealing water, closed inside the module: Separator column and seal-water cooler water leg -> plate exchanger -> canned pump -> Pump stack port plate, with the make-up valve and level glass on the separator."
+    ],
+    "paint": {
+      "painted": "the separator column's band 0.9 m deep under its dished dome at 3.5-4.4 m \u2014 the highest large surface on the skid, clear of the level glass and the demister nozzle, and the piece both cameras read at distance",
+      "plain": "skid, machined casing grey pump stack, drive guards, suction manifold, supply blower, canopy, ducts and cabinet stay casing grey and stainless"
+    },
+    "accents": [
+      "led_teal: the status strip along the coupling guards, the strip down the control cabinet stile, and the beacon ring on the separator at 4.6 m (the tall cue)",
+      "glass: the coupling guard panels, the separator and knock-out level glasses, and the rail infill",
+      "safety_yellow: hatched nosings on the stair treads only, 2.1 m clear of the west air port",
+      "cable_black: the short trunk run from the cabinet into the floor"
+    ],
+    "moving_groups": [
+      {
+        "name": "BoosterRotors",
+        "pivot": "two lobe shafts, east-west at 2.3 m in the booster body",
+        "motion": "the two lobes counter-rotate, visible through the glass guard panel at the coupling end"
+      },
+      {
+        "name": "PumpRotor",
+        "pivot": "liquid-ring pump shaft, east-west at 1.1 m",
+        "motion": "turns steadily; the seal-water sight glass shows flow when it does"
+      },
+      {
+        "name": "BypassPlate",
+        "pivot": "hinge on the booster bypass valve",
+        "motion": "lifts against its spring while the set is still at high pressure, then drops shut as the vacuum deepens"
+      },
+      {
+        "name": "SupplyRotor",
+        "pivot": "supply blower shaft, east-west at 1.3 m",
+        "motion": "spins whenever the air port is serving a neighbour"
+      },
+      {
+        "name": "ExhaustRotor",
+        "pivot": "induced-draught fan shaft on the canopy frame at 3.1 m",
+        "motion": "spins whenever the canopy is serving a hot neighbour, independently of the vacuum set"
+      }
+    ],
+    "state_cues": {
+      "idle": "all rotors still, bypass plate hanging shut, canopy duty lamp and teal strips dim, level glass full and flat",
+      "running": "lobes and rotors turning, the canopy fan drawing and its duty lamp lit, seal-water glass showing flow, condensate dripping at the knock-out drain, teal strips and beacon ring lit steady",
+      "blocked": "rotors stopped, bypass plate hanging open, fume curling out from under the canopy lip, the beacon ring pulsing and the level glass over-full"
+    },
+    "differs_from_previous": [
+      "hero scale: two big sheet fan scrolls (1.9 m and 1.3 m volutes) are replaced by one compact machined pump stack 1.6 m long, and a 3.0 m separator vessel appears where G2 had only ducting",
+      "material era moves from TL4 painted fabricated steel, galvanised tray and grey starter cabinet to TL5 machined casing grey, stainless vessels, glass-panelled guards and a flush control cabinet",
+      "accent count changes from yellow-and-tray-cable to teal LED strips and glass, with yellow cut back to stair nosings only, and the paint moves from a fan volute at mid-height to a band under the separator dome at 4.4 m",
+      "the module gains a service G2 does not have \u2014 a vacuum suction manifold with gauges along the west side \u2014 and the silhouette grows from a 6.8 m duct hood to a 7.6 m separator-and-silencer stack"
+    ],
+    "capital_components": [
+      "compressor",
+      "vessel",
+      "motor",
+      "moving_parts",
+      "piping",
+      "electrical_components"
+    ],
+    "slot_form": "",
+    "open_questions": [
+      "Vacuum is modelled here as a capability checked across the compound, with no port. If the owner would rather it be a connection, the suction manifold becomes a gas-class connection in a pipe area on the west edge and the air port has to move, which breaks the ladder's drop-in contract.",
+      "Does G3 keep the air duty at G2's rate, or is the supply blower deliberately smaller, so a compound wanting both large air and vacuum has to build two Ventilation modules?"
+    ]
+  }
+]

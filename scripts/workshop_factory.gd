@@ -28,6 +28,8 @@ static func create(kind:String) -> Node3D:
 	node.name="DetailedRudimentaryWorkshop" if kind=="workshop" else "DetailedWorkshop"
 	configure(node,preload("res://scripts/building_finish.gd").industry(kind))
 	preload("res://scripts/module_pose_model.gd").bind(node,preload("res://scripts/module_routes.gd").row(kind))
+	if preload("res://scripts/module_routes.gd").row(kind).get("conveyor_visual",{}).get("family","")=="flat":
+		preload("res://scripts/conveyors/flat_conveyor_visual.gd").bind(node)
 	return node
 
 static func configure(node:Node,_paint_industry:String="manufacturing") -> void:

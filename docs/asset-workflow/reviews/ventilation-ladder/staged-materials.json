@@ -1,0 +1,20 @@
+{
+  "status": "owner-approved",
+  "assets": {
+    "rudimentary_ventilation": {
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v6/ventilation_g1/ventilation_g1.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v6/ventilation_g1/ventilation_g1.blend",
+      "review": "docs/asset-workflow/reviews/ventilation-ladder/manifest.json"
+    },
+    "ventilation_g2": {
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g2/ventilation_g2.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g2/ventilation_g2.blend",
+      "review": "docs/asset-workflow/reviews/ventilation-ladder/manifest.json"
+    },
+    "ventilation_g3": {
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g3/ventilation_g3.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g3/ventilation_g3.blend",
+      "review": "docs/asset-workflow/reviews/ventilation-ladder/manifest.json"
+    }
+  }
+}

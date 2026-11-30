@@ -1,5 +1,5 @@
 extends RefCounted
-## Candidate pipe visuals. No placement, flow, chemical-service or production rules.
+## Installed grade-aware pipe visuals. Routing and hydraulic rules are separate.
 const CONTENTS_SHADER=preload("res://shaders/pipe_contents.gdshader")
 const CLOTH_SHADER=preload("res://shaders/pipe_cloth_contents.gdshader")
 static var _cloth_materials:Dictionary={}
@@ -11,18 +11,27 @@ static func contract() -> Dictionary:
 		_contract=JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog/pipe_visuals.json"))
 	return _contract.duplicate(true)
 
-static func contents_material(good:String) -> ShaderMaterial:
+static func contents_material(good:String,body:BaseMaterial3D=null) -> ShaderMaterial:
 	var data:=contract()
 	if not data.indicators.has(good):return null
-	if not _materials.has(good):
+	var key:=good if body==null else good+"/"+body.resource_name
+	if not _materials.has(key):
 		var info:Dictionary=data.indicators[good]
 		var m:=ShaderMaterial.new();m.shader=CONTENTS_SHADER;m.resource_name="PipeContents_"+good
 		m.set_shader_parameter("contents_color",Color(info.color))
 		m.set_shader_parameter("paired",info.phase=="gas")
 		m.set_shader_parameter("gas_gap_half_m",float(data.gas_band_gap_m)*.5)
 		m.set_shader_parameter("body_color",Color("A66A44"))
-		_materials[good]=m
-	return _materials[good]
+		if body!=null:
+			m.set_shader_parameter("body_color",body.albedo_color)
+			m.set_shader_parameter("body_roughness",body.roughness)
+			m.set_shader_parameter("body_metallic",body.metallic)
+			m.set_shader_parameter("body_has_texture",body.albedo_texture!=null)
+			if body.albedo_texture!=null:m.set_shader_parameter("body_texture",body.albedo_texture)
+			m.set_shader_parameter("body_has_roughness",body.roughness_texture!=null)
+			if body.roughness_texture!=null:m.set_shader_parameter("body_roughness_texture",body.roughness_texture)
+		_materials[key]=m
+	return _materials[key]
 
 static func cloth_material(good:String) -> ShaderMaterial:
 	var data:=contract()
@@ -34,6 +43,14 @@ static func cloth_material(good:String) -> ShaderMaterial:
 		_cloth_materials[good]=m
 	return _cloth_materials[good]
 
+static func material_for(mesh:MeshInstance3D,good:String) -> ShaderMaterial:
+	var role:String=str(mesh.get_meta("pipe_body_role",mesh.get_meta("extras",{}).get("pipe_body_role","Copper")))
+	if role!="Copper":
+		for surface in mesh.mesh.get_surface_count():
+			var body:=mesh.mesh.surface_get_material(surface) as BaseMaterial3D
+			if body!=null and body.resource_name=="Pipe_"+role:return contents_material(good,body)
+	return contents_material(good)
+
 static func set_contents(root:Node,good:String) -> bool:
 	var m:=contents_material(good)
 	if m==null:return false
@@ -41,7 +58,7 @@ static func set_contents(root:Node,good:String) -> bool:
 		for surface in child.mesh.get_surface_count():
 			var base:Material=child.mesh.surface_get_material(surface)
 			if base!=null and base.resource_name=="Pipe_Contents":
-				child.set_surface_override_material(surface,m)
+				child.set_surface_override_material(surface,material_for(child,good))
 			elif base!=null and base.resource_name=="Pipe_ContentsCloth":
 				child.set_surface_override_material(surface,cloth_material(good))
 	root.set_meta("contents_id",good)
@@ -64,10 +81,10 @@ static func load_candidate(path:String,lod:String="near") -> Node3D:
 	set_lod(root,lod)
 	return root
 
-static func create(piece:String,good:String="water",lod:String="near") -> Node3D:
+static func create(piece:String,good:String="water",lod:String="near",grade:int=2) -> Node3D:
 	var catalog:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog/pipe_assets.json"))
 	for entry in catalog.assets:
-		if str(entry.id)==piece:
+		if str(entry.id)==piece and int(entry.get("grade",2))==grade:
 			var model:=load_candidate(ProjectSettings.globalize_path(entry.asset),lod)
 			if model!=null and not set_contents(model,good):model.free();return null
 			return model

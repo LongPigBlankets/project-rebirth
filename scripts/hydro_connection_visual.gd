@@ -23,6 +23,7 @@ static func tube(key:String,path:Array,outer:float=.69,inner:float=.62) -> Array
 	var vertices:=PackedVector3Array();var normals:=PackedVector3Array();var uv:=PackedVector2Array();var indices:=PackedInt32Array()
 	var radial:=32
 	var distance:=0.0
+	var previous_side:=Vector3.ZERO
 	for j in range(path.size()):
 		if j>0: distance+=path[j].distance_to(path[j-1])
 		var tangent:Vector3=(path[mini(j+1,path.size()-1)]-path[maxi(j-1,0)]).normalized()
@@ -30,10 +31,16 @@ static func tube(key:String,path:Array,outer:float=.69,inner:float=.62) -> Array
 			if key.begins_with("Adapter_"): tangent=Vector3.RIGHT
 			if key.begins_with("Elbow_base"): tangent=Vector3.RIGHT if j==0 else Vector3.UP*signf(path[-1].y)
 			if key.begins_with("Elbow_end"): tangent=Vector3.UP*signf(path[-1].y) if j==0 else Vector3.RIGHT
-		var side:=Vector3(-tangent.y,tangent.x,0)
+		# Parallel-transport a circular section through a 3D path. The former
+		# XY-only frame collapsed rings when a discharge turned along Z.
+		var side:=previous_side-tangent*previous_side.dot(tangent)
+		if side.length_squared()<.000001:
+			side=(Vector3.BACK if absf(tangent.z)<.9 else Vector3.UP).cross(tangent)
+		side=side.normalized();previous_side=side
+		var across:=tangent.cross(side).normalized()
 		for r in [outer,inner]:
 			for k in range(radial):
-				var a:float=k*TAU/radial;var n:Vector3=side*cos(a)+Vector3.BACK*sin(a)
+				var a:float=k*TAU/radial;var n:Vector3=side*cos(a)+across*sin(a)
 				vertices.append(path[j]+n*r);normals.append(n if r==outer else -n);uv.append(Vector2(float(k)/radial*TAU*r,distance))
 	for j in range(path.size()-1):
 		for k in range(radial):
@@ -102,3 +109,18 @@ static func create(kind:String,record:Dictionary,collision:bool=false) -> Node3D
 			for child in assembly.get_children():
 				if child is MeshInstance3D: child.create_trimesh_collision()
 	root.set_meta("revision",record.revision);return root
+
+static func direct_dam(record:Dictionary) -> Node3D:
+	# Factory-integrated intake collar and tailwater downspout, not a routed pipe module.
+	var root:=Node3D.new();root.name="DirectDamManifold"
+	var input_y:float=record.bed_local_y+record.input
+	var output_y:float=record.bed_local_y+record.output
+	var intake:Array=[];var tail:Array=[]
+	for i in range(49):
+		var t:=i/48.0;var u:=1-t
+		# The collar stays on the dam's upstream side and mates at the fixed machine dock.
+		intake.append(Vector3(-3.0,input_y,0)*u*u*u+Vector3(-4.0,input_y,0)*3*u*u*t+Vector3(-4.0,1.05,0)*3*u*t*t+Vector3(-3,1.05,0)*t*t*t)
+		tail.append(Vector3(0,1.05,3)*u*u*u+Vector3(0,1.05,4.2)*3*u*u*t+Vector3(-2,output_y+.7,4)*3*u*t*t+Vector3(-2,output_y,4)*t*t*t)
+	part(root,"DirectIntake_%0.3f"%input_y,intake,Vector3.ZERO)
+	part(root,"DirectTail_%0.3f"%output_y,tail,Vector3.ZERO)
+	return root

@@ -34,7 +34,7 @@ for kind,record in manifest['assets'].items():
     meshes=[ob for ob in bpy.context.scene.objects if ob.type=='MESH' and not ob.name.endswith(('_medium','_far'))]
     check(bool(meshes),kind+' has visible geometry')
     tree=bvh(meshes)
-    if kind=='straight_200':
+    if kind=='straight_200' and manifest['contract'].get('grade',2)!=1:
         vertices=[ob.matrix_world@v.co for ob in meshes for v in ob.data.vertices]
         for expected in [(-.865,.65,-.0908),(-.865,.65,.0908),(-.685,.7408,0)]:
             check(any((v-xyz(expected)).length<.0001 for v in vertices),'Flow point reaches both exact sides and forward top tip')
@@ -124,12 +124,23 @@ for kind,record in manifest['assets'].items():
         for lod,data in record['lods'].items():
             lo,hi=data['bounds_blender']
             check(lo[2]>=-1e-5,kind+' '+lod+' grounded')
-            check(hi[2]<=5.146,kind+' '+lod+' max 5m centreline plus fitting envelope')
+            # G4's owner-requested enclosing frame rises above the pipe.
+            enclosing=manifest['contract'].get('grade',2)>=4 and kind in ('support_5','clear_span_5m')
+            check(hi[2]<=(5.48 if enclosing else 5.146),kind+' '+lod+' declared pipe/support height envelope')
     if kind.startswith('review_pillars_'):
         h=int(kind.rsplit('_',1)[1])
-        top=max((ob.matrix_world@v.co).z for ob in meshes for v in ob.data.vertices)
+        if manifest['contract'].get('grade',2)>=4:
+            # Measure the alloy pipe and flange, not the higher iron frame.
+            pipe_vertices=[ob.matrix_world@ob.data.vertices[i].co for ob in meshes for f in ob.data.polygons if ob.data.materials[f.material_index].name=='Pipe_SatinSteel' for i in f.vertices]
+            check(bool(pipe_vertices),kind+' actual alloy pipe geometry exists')
+            top=max(v.z for v in pipe_vertices) if pipe_vertices else -1
+        else:
+            top=max((ob.matrix_world@v.co).z for ob in meshes for v in ob.data.vertices)
         low=min((ob.matrix_world@v.co).z for ob in meshes for v in ob.data.vertices)
-        check(abs(top-(h+.145))<.002,kind+' measured pipe height')
+        if manifest['contract'].get('grade',2)==1:
+            check(h+.11<top<h+.127,kind+' measured clay socket/pipe height')
+        else:
+            check(abs(top-(h+.145))<.002,kind+' measured pipe height')
         check(abs(low)<.001,kind+' foundations touch ground')
 
 # Bank and separated crossing clearances are explicit, rather than inferred from

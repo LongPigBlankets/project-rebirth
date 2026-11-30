@@ -266,19 +266,19 @@
       "refine_iron"
     ],
     "color": "855447",
-    "description": "Long blast-furnace-style plant with an inclined enclosed lift, capped shaft and exhaust return to its single east Ventilation dock. Costs 15 bricks. Unlock: run kilns for 5 combined days. Melt scrap or hematite. Metallurgists can preheat and cast hematite; molten output stays inside the furnace. Airflow is reported; current recipe rates are unchanged.",
+    "description": "Blast furnace with inclined charging lift, capped shaft and one east Ventilation dock. New placements occupy 5x5 tiles; existing saved compact and long furnaces retain their layouts. Existing recipes and airflow behaviour are preserved.",
     "footprint": [
-      6,
-      3
+      5,
+      5
     ],
     "id": "furnace",
-    "name": "Basic Furnace",
+    "name": "Blast Furnace G1",
     "ports": [
       {
         "id": "air",
         "offset": [
-          5,
-          1
+          4,
+          2
         ],
         "direction": "east",
         "kind": "in",
@@ -290,7 +290,15 @@
     "construction_cost": {
       "brick": 15
     },
-    "construction_hours": 48
+    "construction_hours": 48,
+    "industry": "metallurgy",
+    "grade": 1,
+    "tech_level": 2,
+    "asset": "res://assets/buildings/reviewed/furnace_g1.glb",
+    "factory": "steel",
+    "hit_height": 9.1,
+    "review_source": "docs/asset-workflow/installations/2026-11-owner-approved/selection.json",
+    "installed_review_sha256": "a1e8aacf38395c39a59e3cfe7416af9c5ebeda18cd7c4d59627eb472239417ef"
   },
   {
     "color": "55483b",
@@ -2861,14 +2869,16 @@
       3,
       3
     ],
-    "allowed_recipes": [],
+    "allowed_recipes": [
+      "hydro_power"
+    ],
     "construction_cost": {
       "brick": 20,
       "steel": 20,
       "parts": 10
     },
     "construction_hours": 48,
-    "description": "Reviewed hydro turbine visual prototype. Hydraulic production and dam-outlet placement are in the separate water-simulation work.",
+    "description": "Mount the west inlet directly against a dam outlet. Power follows supplied flow and net head. Long pipe routes arrive separately.",
     "research": "workshop_upgrade",
     "module": true,
     "worker_slots": 0,
@@ -2888,7 +2898,7 @@
     "color": "6c7363",
     "asset": "res://assets/buildings/reviewed/hydro_turbine.glb",
     "factory": "power",
-    "prototype": true,
+    "prototype": false,
     "moving_groups": [
       "DriveRotor",
       "TurbineRotor"
@@ -2922,21 +2932,7 @@
     "hit_height": 4.6,
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/hydro-g2/preview-report.json",
-    "installed_review_sha256": "0286734f3a161a5b2f3c46b65e01c4ccd8f0e4760fa84ef8b9ede7c3cb0226ef",
-    "unlock": {
-      "room": "power_room",
-      "room_grade": 2,
-      "knowledge": {
-        "power": 60
-      },
-      "practice": {
-        "industry": "power",
-        "prefer_ladder": "hydro"
-      }
-    },
-    "provisional": [
-      "unlock"
-    ]
+    "installed_review_sha256": "0286734f3a161a5b2f3c46b65e01c4ccd8f0e4760fa84ef8b9ede7c3cb0226ef"
   },
   {
     "id": "kaplan_turbine",
@@ -2946,14 +2942,16 @@
       3,
       3
     ],
-    "allowed_recipes": [],
+    "allowed_recipes": [
+      "kaplan_power"
+    ],
     "construction_cost": {
       "brick": 20,
       "steel": 20,
       "parts": 10
     },
     "construction_hours": 48,
-    "description": "Reviewed hydro turbine visual prototype. Hydraulic production and dam-outlet placement are in the separate water-simulation work.",
+    "description": "Mount the west inlet directly against a dam outlet. Power follows supplied flow and net head. Long pipe routes arrive separately.",
     "research": "workshop_upgrade",
     "module": true,
     "worker_slots": 0,
@@ -2995,7 +2993,7 @@
     "color": "6c7363",
     "asset": "res://assets/buildings/reviewed/kaplan_turbine.glb",
     "factory": "power",
-    "prototype": true,
+    "prototype": false,
     "moving_groups": [
       "KaplanRotor"
     ],
@@ -3035,21 +3033,7 @@
     "hit_height": 4.1,
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/hydro-g3-kaplan/preview-report.json",
-    "installed_review_sha256": "6fdf3a25747e647f231e24b330998fcf3e97b3a79afff6e98dd7fc782ffa9cfb",
-    "unlock": {
-      "room": "power_room",
-      "room_grade": 3,
-      "knowledge": {
-        "power": 120
-      },
-      "practice": {
-        "industry": "power",
-        "prefer_ladder": "hydro"
-      }
-    },
-    "provisional": [
-      "unlock"
-    ]
+    "installed_review_sha256": "6fdf3a25747e647f231e24b330998fcf3e97b3a79afff6e98dd7fc782ffa9cfb"
   },
   {
     "id": "carbon_feeder_g2",
@@ -17496,5 +17480,816 @@
     "placeable": true,
     "review_source": "docs/asset-workflow/reviews/radial-curves/preview-report.json",
     "installed_review_sha256": "f33dcc97428a2e99d4e99915a9dca17eb96847e778c53a3dd65021c0a0c6349e"
+  },
+  {
+    "id": "transformer_g1",
+    "ladder": "transformer",
+    "grade": 1,
+    "tech_level": 4,
+    "industry": "power",
+    "name": "Transformer G1 · 100–400 kV",
+    "footprint": [
+      4,
+      4
+    ],
+    "asset": "res://assets/buildings/reviewed/transformer_g1.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 6.6,
+    "color": "731712",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "concrete": 10,
+      "copper_plates": 5,
+      "steel": 5,
+      "steel_parts": 5,
+      "vessel": 1,
+      "electrical_components": 5,
+      "conductive_alloy": 5
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "power_room",
+      "room_grade": 3,
+      "knowledge": {
+        "power": 40
+      },
+      "practice": {
+        "industry": "power",
+        "prefer_ladder": "transformer"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "100→400 kV transformer, TL4, 8×8 m. Placeable electrical infrastructure prototype. Voltage conversion and the 1 km route limit await the electrical network system. Construction costs and research gates are provisional.",
+    "ports": [],
+    "kind": "module",
+    "placeable": true,
+    "electrical_contract": {
+      "input_kv": 100,
+      "output_kv": 400,
+      "route_limit_m": 1000,
+      "network_implemented": false,
+      "logical_anchors": [
+        {
+          "id": "electric_in",
+          "position_m": [
+            -4,
+            0.65,
+            0
+          ],
+          "side": "west"
+        },
+        {
+          "id": "electric_out",
+          "position_m": [
+            4,
+            0.65,
+            0
+          ],
+          "side": "east"
+        }
+      ],
+      "upgrade_rule": "Changing grade requires a compatible upstream voltage or an explicit game abstraction; do not silently accept 100 kV at G2."
+    },
+    "review_source": "docs/asset-workflow/reviews/transformers/validation.json",
+    "installed_review_sha256": "5eb9ea7ce0e9343dff318a84ab368c2b752f3571aeb274c5beca6cf399b96377"
+  },
+  {
+    "id": "transformer_g2",
+    "ladder": "transformer",
+    "grade": 2,
+    "tech_level": 5,
+    "industry": "power",
+    "name": "Transformer G2 · 400–800 kV",
+    "footprint": [
+      4,
+      4
+    ],
+    "asset": "res://assets/buildings/reviewed/transformer_g2.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 9.6,
+    "color": "731712",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "concrete": 10,
+      "copper_plates": 5,
+      "steel": 5,
+      "steel_parts": 5,
+      "motor": 1,
+      "vessel": 1,
+      "electrical_components": 5,
+      "conductive_alloy": 5
+    },
+    "construction_hours": 48,
+    "research": "weapons_repair",
+    "unlock": {
+      "room": "power_room",
+      "room_grade": 4,
+      "knowledge": {
+        "power": 100
+      },
+      "practice": {
+        "industry": "power",
+        "prefer_ladder": "transformer"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "400→800 kV transformer, TL5, 8×8 m. Placeable electrical infrastructure prototype. Voltage conversion and the 1 km route limit await the electrical network system. Construction costs and research gates are provisional.",
+    "ports": [],
+    "kind": "module",
+    "placeable": true,
+    "electrical_contract": {
+      "input_kv": 400,
+      "output_kv": 800,
+      "route_limit_m": 1000,
+      "network_implemented": false,
+      "logical_anchors": [
+        {
+          "id": "electric_in",
+          "position_m": [
+            -4,
+            0.65,
+            0
+          ],
+          "side": "west"
+        },
+        {
+          "id": "electric_out",
+          "position_m": [
+            4,
+            0.65,
+            0
+          ],
+          "side": "east"
+        }
+      ],
+      "upgrade_rule": "Changing grade requires a compatible upstream voltage or an explicit game abstraction; do not silently accept 100 kV at G2."
+    },
+    "review_source": "docs/asset-workflow/reviews/transformers/validation.json",
+    "installed_review_sha256": "01cb17e4e21ed9cf18def62bf688467bffc21d2fe13a578f37cbb9c9d1c7c8f8"
+  },
+  {
+    "id": "flat_conveyor_g1_single",
+    "ladder": "flat_conveyor_single",
+    "grade": 1,
+    "tech_level": 2,
+    "industry": "manufacturing",
+    "name": "Flat conveyor G1 · Single",
+    "footprint": [
+      1,
+      2
+    ],
+    "asset": "res://assets/conveyors/flat/flat_conveyor_g1_single.glb",
+    "factory": "workshop",
+    "prototype": true,
+    "hit_height": 1.4,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "iron": 10,
+      "wood": 5,
+      "parts": 5,
+      "moving_parts": 5
+    },
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 1,
+      "knowledge": {
+        "manufacturing": 20
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "flat_conveyor_single"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "TL2 straight flat conveyor, single. Placeable transport prototype; goods routing, rates and power are not implemented. Size: regular. Costs and research gates provisional.",
+    "ports": [],
+    "kind": "module",
+    "placeable": true,
+    "conveyor_visual": {
+      "family": "flat",
+      "variant": "single"
+    },
+    "transport_contract": {
+      "allowed_sizes": [
+        "regular"
+      ],
+      "logical_anchors": {
+        "in": [
+          0,
+          0.8,
+          -2
+        ],
+        "out": [
+          0,
+          0.8,
+          2
+        ]
+      },
+      "carrying_height_m": 0.8,
+      "flow_axis": [
+        0,
+        0,
+        1
+      ],
+      "throughput_multiplier": 1,
+      "network_implemented": false,
+      "inventory": "one route"
+    },
+    "review_source": "docs/asset-workflow/reviews/flat-conveyors/validation.json",
+    "installed_review_sha256": "d3e4722f722e41b3f9de3210a77792b565dc50d28c42d4442bf126bd2eff6d14"
+  },
+  {
+    "id": "flat_conveyor_g1_double",
+    "ladder": "flat_conveyor_double",
+    "grade": 1,
+    "tech_level": 2,
+    "industry": "manufacturing",
+    "name": "Flat conveyor G1 · Paired",
+    "footprint": [
+      2,
+      2
+    ],
+    "asset": "res://assets/conveyors/flat/flat_conveyor_g1_double.glb",
+    "factory": "workshop",
+    "prototype": true,
+    "hit_height": 1.4,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "iron": 10,
+      "wood": 5,
+      "parts": 5,
+      "moving_parts": 5
+    },
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 1,
+      "knowledge": {
+        "manufacturing": 20
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "flat_conveyor_double"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "TL2 straight flat conveyor, double. Placeable transport prototype; goods routing, rates and power are not implemented. Size: regular, large. Costs and research gates provisional.",
+    "ports": [],
+    "kind": "module",
+    "placeable": true,
+    "conveyor_visual": {
+      "family": "flat",
+      "variant": "double"
+    },
+    "transport_contract": {
+      "allowed_sizes": [
+        "regular",
+        "large"
+      ],
+      "logical_anchors": {
+        "in": [
+          0,
+          0.8,
+          -2
+        ],
+        "out": [
+          0,
+          0.8,
+          2
+        ]
+      },
+      "carrying_height_m": 0.8,
+      "flow_axis": [
+        0,
+        0,
+        1
+      ],
+      "throughput_multiplier": 1,
+      "network_implemented": false,
+      "inventory": "one shared route"
+    },
+    "review_source": "docs/asset-workflow/reviews/flat-conveyors/validation.json",
+    "installed_review_sha256": "4f087ea5339bb9a024135d1b417ca4ffd6479a7b85706029cdd57582ff1233dc"
+  },
+  {
+    "id": "flat_conveyor_g2_single",
+    "ladder": "flat_conveyor_single",
+    "grade": 2,
+    "tech_level": 3,
+    "industry": "manufacturing",
+    "name": "Flat conveyor G2 · Single",
+    "footprint": [
+      1,
+      2
+    ],
+    "asset": "res://assets/conveyors/flat/flat_conveyor_g2_single.glb",
+    "factory": "workshop",
+    "prototype": true,
+    "hit_height": 1.4,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "steel": 10,
+      "iron": 5,
+      "iron_parts": 5,
+      "motor": 1,
+      "moving_parts": 5
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 2,
+      "knowledge": {
+        "manufacturing": 60
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "flat_conveyor_single"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "TL3 straight flat conveyor, single. Placeable transport prototype; goods routing, rates and power are not implemented. Size: regular. Costs and research gates provisional.",
+    "ports": [],
+    "kind": "module",
+    "placeable": true,
+    "conveyor_visual": {
+      "family": "flat",
+      "variant": "single"
+    },
+    "transport_contract": {
+      "allowed_sizes": [
+        "regular"
+      ],
+      "logical_anchors": {
+        "in": [
+          0,
+          0.8,
+          -2
+        ],
+        "out": [
+          0,
+          0.8,
+          2
+        ]
+      },
+      "carrying_height_m": 0.8,
+      "flow_axis": [
+        0,
+        0,
+        1
+      ],
+      "throughput_multiplier": 3,
+      "network_implemented": false,
+      "inventory": "one route"
+    },
+    "review_source": "docs/asset-workflow/reviews/flat-conveyors/validation.json",
+    "installed_review_sha256": "370fbbc9609fd0e072aa4844019ad99a7ec3e474498c2225cc954d31afe901e2"
+  },
+  {
+    "id": "flat_conveyor_g2_double",
+    "ladder": "flat_conveyor_double",
+    "grade": 2,
+    "tech_level": 3,
+    "industry": "manufacturing",
+    "name": "Flat conveyor G2 · Paired",
+    "footprint": [
+      2,
+      2
+    ],
+    "asset": "res://assets/conveyors/flat/flat_conveyor_g2_double.glb",
+    "factory": "workshop",
+    "prototype": true,
+    "hit_height": 1.4,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "steel": 10,
+      "iron": 5,
+      "iron_parts": 5,
+      "motor": 1,
+      "moving_parts": 5
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 2,
+      "knowledge": {
+        "manufacturing": 60
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "flat_conveyor_double"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "TL3 straight flat conveyor, double. Placeable transport prototype; goods routing, rates and power are not implemented. Size: regular, large. Costs and research gates provisional.",
+    "ports": [],
+    "kind": "module",
+    "placeable": true,
+    "conveyor_visual": {
+      "family": "flat",
+      "variant": "double"
+    },
+    "transport_contract": {
+      "allowed_sizes": [
+        "regular",
+        "large"
+      ],
+      "logical_anchors": {
+        "in": [
+          0,
+          0.8,
+          -2
+        ],
+        "out": [
+          0,
+          0.8,
+          2
+        ]
+      },
+      "carrying_height_m": 0.8,
+      "flow_axis": [
+        0,
+        0,
+        1
+      ],
+      "throughput_multiplier": 3,
+      "network_implemented": false,
+      "inventory": "one shared route"
+    },
+    "review_source": "docs/asset-workflow/reviews/flat-conveyors/validation.json",
+    "installed_review_sha256": "736d6bb37d2946aca29a66d2bb3f3ca1c3b7307c266257331c103ef15d91d789"
+  },
+  {
+    "id": "flat_conveyor_g3_single",
+    "ladder": "flat_conveyor_single",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "manufacturing",
+    "name": "Flat conveyor G3 · Single",
+    "footprint": [
+      1,
+      2
+    ],
+    "asset": "res://assets/conveyors/flat/flat_conveyor_g3_single.glb",
+    "factory": "workshop",
+    "prototype": true,
+    "hit_height": 1.4,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "steel": 10,
+      "steel_parts": 5,
+      "motor": 1,
+      "moving_parts": 5,
+      "electrical_components": 5
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 3,
+      "knowledge": {
+        "manufacturing": 120
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "flat_conveyor_single"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "TL4 straight flat conveyor, single. Placeable transport prototype; goods routing, rates and power are not implemented. Size: regular. Costs and research gates provisional.",
+    "ports": [],
+    "kind": "module",
+    "placeable": true,
+    "conveyor_visual": {
+      "family": "flat",
+      "variant": "single"
+    },
+    "transport_contract": {
+      "allowed_sizes": [
+        "regular"
+      ],
+      "logical_anchors": {
+        "in": [
+          0,
+          0.8,
+          -2
+        ],
+        "out": [
+          0,
+          0.8,
+          2
+        ]
+      },
+      "carrying_height_m": 0.8,
+      "flow_axis": [
+        0,
+        0,
+        1
+      ],
+      "throughput_multiplier": 6,
+      "network_implemented": false,
+      "inventory": "one route"
+    },
+    "review_source": "docs/asset-workflow/reviews/flat-conveyors/validation.json",
+    "installed_review_sha256": "e3d61a2a0e1da7749f65238e210607aa5aeea1be403139017c5b4eb9b1a2dfff"
+  },
+  {
+    "id": "flat_conveyor_g3_double",
+    "ladder": "flat_conveyor_double",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "manufacturing",
+    "name": "Flat conveyor G3 · Paired",
+    "footprint": [
+      2,
+      2
+    ],
+    "asset": "res://assets/conveyors/flat/flat_conveyor_g3_double.glb",
+    "factory": "workshop",
+    "prototype": true,
+    "hit_height": 1.4,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "steel": 10,
+      "steel_parts": 5,
+      "motor": 1,
+      "moving_parts": 5,
+      "electrical_components": 5
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 3,
+      "knowledge": {
+        "manufacturing": 120
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "flat_conveyor_double"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "TL4 straight flat conveyor, double. Placeable transport prototype; goods routing, rates and power are not implemented. Size: regular, large. Costs and research gates provisional.",
+    "ports": [],
+    "kind": "module",
+    "placeable": true,
+    "conveyor_visual": {
+      "family": "flat",
+      "variant": "double"
+    },
+    "transport_contract": {
+      "allowed_sizes": [
+        "regular",
+        "large"
+      ],
+      "logical_anchors": {
+        "in": [
+          0,
+          0.8,
+          -2
+        ],
+        "out": [
+          0,
+          0.8,
+          2
+        ]
+      },
+      "carrying_height_m": 0.8,
+      "flow_axis": [
+        0,
+        0,
+        1
+      ],
+      "throughput_multiplier": 6,
+      "network_implemented": false,
+      "inventory": "one shared route"
+    },
+    "review_source": "docs/asset-workflow/reviews/flat-conveyors/validation.json",
+    "installed_review_sha256": "b78f3975ba895097c0c7e6030bab52c83ad41ca5fa3e94cce1f1f4617f18d238"
+  },
+  {
+    "id": "flat_conveyor_g4_single",
+    "ladder": "flat_conveyor_single",
+    "grade": 4,
+    "tech_level": 5,
+    "industry": "manufacturing",
+    "name": "Flat conveyor G4 · Single",
+    "footprint": [
+      1,
+      2
+    ],
+    "asset": "res://assets/conveyors/flat/flat_conveyor_g4_single.glb",
+    "factory": "workshop",
+    "prototype": true,
+    "hit_height": 1.4,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "steel": 10,
+      "steel_parts": 5,
+      "motor": 1,
+      "moving_parts": 5,
+      "electrical_components": 5
+    },
+    "construction_hours": 48,
+    "research": "weapons_repair",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 4,
+      "knowledge": {
+        "manufacturing": 200
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "flat_conveyor_single"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "TL5 straight flat conveyor, single. Placeable transport prototype; goods routing, rates and power are not implemented. Size: regular. Costs and research gates provisional.",
+    "ports": [],
+    "kind": "module",
+    "placeable": true,
+    "conveyor_visual": {
+      "family": "flat",
+      "variant": "single"
+    },
+    "transport_contract": {
+      "allowed_sizes": [
+        "regular"
+      ],
+      "logical_anchors": {
+        "in": [
+          0,
+          0.8,
+          -2
+        ],
+        "out": [
+          0,
+          0.8,
+          2
+        ]
+      },
+      "carrying_height_m": 0.8,
+      "flow_axis": [
+        0,
+        0,
+        1
+      ],
+      "throughput_multiplier": 12,
+      "network_implemented": false,
+      "inventory": "one route"
+    },
+    "review_source": "docs/asset-workflow/reviews/flat-conveyors/validation.json",
+    "installed_review_sha256": "91bb9578573c8a48b66e92044b2d202bb5e30187bbf9c7c07d14a9019cb7d135"
+  },
+  {
+    "id": "flat_conveyor_g4_double",
+    "ladder": "flat_conveyor_double",
+    "grade": 4,
+    "tech_level": 5,
+    "industry": "manufacturing",
+    "name": "Flat conveyor G4 · Paired",
+    "footprint": [
+      2,
+      2
+    ],
+    "asset": "res://assets/conveyors/flat/flat_conveyor_g4_double.glb",
+    "factory": "workshop",
+    "prototype": true,
+    "hit_height": 1.4,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "steel": 10,
+      "steel_parts": 5,
+      "motor": 1,
+      "moving_parts": 5,
+      "electrical_components": 5
+    },
+    "construction_hours": 48,
+    "research": "weapons_repair",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 4,
+      "knowledge": {
+        "manufacturing": 200
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "flat_conveyor_double"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "TL5 straight flat conveyor, double. Placeable transport prototype; goods routing, rates and power are not implemented. Size: regular, large. Costs and research gates provisional.",
+    "ports": [],
+    "kind": "module",
+    "placeable": true,
+    "conveyor_visual": {
+      "family": "flat",
+      "variant": "double"
+    },
+    "transport_contract": {
+      "allowed_sizes": [
+        "regular",
+        "large"
+      ],
+      "logical_anchors": {
+        "in": [
+          0,
+          0.8,
+          -2
+        ],
+        "out": [
+          0,
+          0.8,
+          2
+        ]
+      },
+      "carrying_height_m": 0.8,
+      "flow_axis": [
+        0,
+        0,
+        1
+      ],
+      "throughput_multiplier": 12,
+      "network_implemented": false,
+      "inventory": "one shared route"
+    },
+    "review_source": "docs/asset-workflow/reviews/flat-conveyors/validation.json",
+    "installed_review_sha256": "1fbd1da181ed0a0a2938d976ee451e4dab0489c48bd548cf8d11f7188c28ac79"
   }
 ]

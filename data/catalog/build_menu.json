@@ -40,7 +40,16 @@
   {
     "id": "transport",
     "name": "Transport",
-    "buildings": []
+    "buildings": [
+      "flat_conveyor_g1_single",
+      "flat_conveyor_g1_double",
+      "flat_conveyor_g2_single",
+      "flat_conveyor_g2_double",
+      "flat_conveyor_g3_single",
+      "flat_conveyor_g3_double",
+      "flat_conveyor_g4_single",
+      "flat_conveyor_g4_double"
+    ]
   },
   {
     "id": "defence",

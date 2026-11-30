@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "installed placeable prototypes; goods transport simulation deferred",
+  "tile_m": 2,
+  "length_m": 4,
+  "belt_width_m": 0.8,
+  "carrying_height_m": 0.8,
+  "flow_axis": [
+    0,
+    0,
+    1
+  ],
+  "grades": [
+    {
+      "grade": 1,
+      "tech_level": 2,
+      "throughput_multiplier": 1,
+      "finish": "canvas / timber / dark iron, shaft drive"
+    },
+    {
+      "grade": 2,
+      "tech_level": 3,
+      "throughput_multiplier": 3,
+      "finish": "rubber / steel / guarded gearmotor"
+    },
+    {
+      "grade": 3,
+      "tech_level": 4,
+      "throughput_multiplier": 6,
+      "finish": "rubber / precision alloy / sensors"
+    },
+    {
+      "grade": 4,
+      "tech_level": 5,
+      "throughput_multiplier": 12,
+      "finish": "rubber / refined alloy / sealed drum drive"
+    }
+  ],
+  "variants": {
+    "single": {
+      "lane_centres_x_m": [
+        0
+      ],
+      "footprint_tiles": [
+        1,
+        2
+      ],
+      "envelope_m": [
+        2,
+        1.25,
+        4
+      ],
+      "allowed_sizes": [
+        "regular"
+      ]
+    },
+    "double": {
+      "lane_centres_x_m": [
+        -0.45,
+        0.45
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ],
+      "envelope_m": [
+        4,
+        1.25,
+        4
+      ],
+      "allowed_sizes": [
+        "regular",
+        "large"
+      ],
+      "inventory": "one shared route, both belts synchronized; no inner rail above cargo plane"
+    }
+  },
+  "throughput": "Existing relative multipliers preserved. Absolute units/time and weighted-load ceilings await balancing; animation speed is illustrative and is not throughput. Very large goods prohibited on all belts. No double trough.",
+  "demo_speed_m_s": 0.35,
+  "lod_budget": {
+    "near": 24000,
+    "medium": 14000,
+    "far": 7000,
+    "surfaces": 12
+  },
+  "ports": {
+    "in": [
+      0,
+      0.8,
+      -2
+    ],
+    "out": [
+      0,
+      0.8,
+      2
+    ]
+  },
+  "scope": "Straight single and paired flat-belt prototypes installed in the Transport menu. Junctions, transfers, ramps, raised routes and gameplay goods movement follow separately."
+}

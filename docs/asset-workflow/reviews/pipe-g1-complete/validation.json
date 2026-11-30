@@ -1,0 +1,651 @@
+{
+  "status": "candidate; awaiting owner approval",
+  "grade": 1,
+  "build": "build-v13",
+  "checks": [
+    {
+      "name": "cord mesh connectivity",
+      "checks": 225,
+      "failures": 0
+    },
+    {
+      "name": "reef-knot topology",
+      "checks": 38402,
+      "failures": 0
+    },
+    {
+      "name": "geometry",
+      "checks": 64473,
+      "failures": 0
+    },
+    {
+      "name": "clay/cloth/lining",
+      "checks": 510300,
+      "failures": 0
+    },
+    {
+      "name": "runtime",
+      "checks": 1799,
+      "failures": 0
+    },
+    {
+      "name": "routing contract",
+      "checks": 632,
+      "failures": 0
+    }
+  ],
+  "captures": 78,
+  "artifact_hashes": {
+    "valve.glb": "7801c5b1b5f504cab5f135d89264e1805dfa1599431471d6f8846b88bb5ce3b7",
+    "straight_200.glb": "ef40ea4dd8c7175dfda9290667a37bda1cbd450ddc0f6e5eb766abdc36e343c5",
+    "review_connector_bank.glb": "b515427a082221b93af36e6d83cd545e10b4381886c6482b8ef6a1f44863424c",
+    "clear_span_5m.glb": "a980d7138c3573eb8d304f460afc2cfb4c33556dccf97564b8c21cf05ebd8edb",
+    "endcap.glb": "40cd318e5fa092e81df9a8a020bd653ebe7e92618dbdc37f66ea167686047346",
+    "review_upward_feed.glb": "f0a62dbf3a94706b34033c65185d1b94f00d4c84e01815fa50d93d43233209d1",
+    "cross.glb": "3e03bf3f4429615717cf669acd1252ccfef9af915b5381be416daa5cadf2da58",
+    "adapter_upper.glb": "c3f119aacb72981746121606bf44bc3839d04a48cc9978b896343c979e9ebf62",
+    "review_straight_200.glb": "bb72e8301fc1ffb0bf6f51b7c407ea84e0200cfca31dd128240ee3733d9a7085",
+    "review_pillars_4.glb": "c519862af5c1e251b615e922dcafe65c66fcf509900550120b356eb5d62b7ea9",
+    "review_pillars_5.glb": "3d9acc4988d8fb4256f0ecaa51c6a712a1c863350828c4bdfc9cc39bd5eb3984",
+    "riser_1.glb": "ccb0fefdd34b7bd724ad508569057f852a077f417c039dd097fbb1f5d3871ffb",
+    "straight_100.glb": "1d4b2af758fb13c93e5b917e489acd84e6711180ac94ba78434980a8413ee52d",
+    "riser_3.glb": "12d65bbdc885b681311cfda48f7a5b73218050954b4db817ec64eaf7ede60d37",
+    "corner.glb": "3f9aae057f6dc416587d7fdf4c49c2899fc4839a811d642d04bc531ecaa3554f",
+    "riser_2.glb": "6f78a2228d48174ebf3e3d96b97b668704a3700f449ad0eab1e8012f7fd161dd",
+    "tee.glb": "77d3eeef1f26359c5c896c0032c53881a485b2ef98a83ae39e2bce5c9d5580f8",
+    "pipe_g1_sources.blend": "990a152001c1846cdb4b4c92361e4995f991e393efb8c2c755a8ea54a3454a7f",
+    "review_cross.glb": "48c940618482071a7f132307ee8586a8b3364e5caa860daae8c508cb9575fb53",
+    "review_pillars_2.glb": "ee7dae137ffc16e1d5734f2d4ee532266ceef74835cc131abd796483db038234",
+    "review_pillars_3.glb": "189ab9159140f93729aca52b067b2342c9c8a1e7c6d56dfbb5b9d292ce998cae",
+    "review_corner.glb": "f141582a7600e121108119a3dae4658e31e6e140eec427958f9db52757dcbe32",
+    "riser_braces.glb": "024746e62d894293e762d9e16c4c37435b97d3512c67cae11365cfb9f77817f9",
+    "riser_5.glb": "03c36515b8d113f2258e10c6b50a6696d1a1280fd120ae35ba9838a6a5c67147",
+    "review_pillars_1.glb": "7dc50f898446a39fc792e4c93b8de77d7370d17389e6cc187ac898746e9952c6",
+    "riser_4.glb": "f10e6088714d1589db9a17637bcebd5184e40c8b2524987e67e5e1645a269760",
+    "joint_tl5.glb": "5c25fe6f5b9315268379d2ac14a676be7d668743e4efe58f90634e8705a5d3e0",
+    "review_branching_network.glb": "809d15869b02167cef55e78a4a7bef0148d737274884bc4d9ca438123018a8dc",
+    "review_isolated_crossing.glb": "56ff11878354563f24d0b7a2125f9f54999d8dffc5a00ecf73129f87f7190ae2",
+    "joint_tl2.glb": "38cefb27ec7ecda8c7367240db0dd4b004ec846c402339f7343a75dffadbed4a",
+    "joint_tl3.glb": "ce2ecd93b48d439ca7abe2bbf879e9d3da891fa69037de6c55d3753e637dc35b",
+    "straight_050.glb": "45d1feddc73eeefab734f59e850d4ff3739669caa9616df90f6c57773a6efdb0",
+    "grade_g2_copper.glb": "2c15effc047989a13fe23663c2f6f2ba38ac5e48c8f07ee6a8a4443754396497",
+    "bank_rack.glb": "df1ede562ff893042d160214d75c33e3c5944bc9354b0cd260600c246def9922",
+    "support_2.glb": "4e469909e86b6b4658626976b3f13a5bae73f071e659a6c11185c298737b021e",
+    "support_3.glb": "b928fa555637ff1b6c430562f3e79521f4de3cd69a344a1f55211b5979092240",
+    "review_tee.glb": "455e34426986efe3a146c45d481da5865510b0dcecc98be32be772e15d615b92",
+    "support_1.glb": "101201df1a3a95f138f24769eea7cdff89e264c154f0b11dfab0c340af4df141",
+    "support_4.glb": "624c6666b73843a9116c08e3780d66815c1aeb30c197b1a4cc3cb2a0754693c2",
+    "grade_g1_clay_lead.glb": "84acdf34dfa983519b57a4db6248b101e7037e9ca402e886ea540530c5c56360",
+    "support_low.glb": "e1d028ad1331ceff81544647f538d8f609171b19af4ffc0f464de7cec80cf2d9",
+    "support_5.glb": "4268fc144bf60c61802d6d5a92194065d69b935a94456e6f34a591245e184c54"
+  },
+  "source_hashes": {
+    "tools/blender/pipe_builder.py": "69b280103f2898b44efc97bcaf49bc1f0eecf62fdb7c4f457200d49cd818c631",
+    "tools/blender/pipe_shapes.py": "261db38837ed52fe806fb8935586937a6616965300b469e94950fedf5ed83879",
+    "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+    "data/catalog/pipe_visuals.json": "f1aa544ac538ac4c769e6e42bc820c6f8b3f89fca98f5c1c3d64736aff0e756e",
+    "tools/blender/pipe_clay_shapes.py": "d86fa8b1c9fc396d4fa28d08103d98ca0f73b960b4d25c078b1a0470568a8a0b",
+    "tools/blender/pipe_string_knot.py": "83f936e080eda203054ed0394c24c038ac082b48731e3d168a0b4644cf87ddf1",
+    "tools/package_pipe_g1_complete_review.py": "96663f07f0c5cb05c12bdc13a858288e8843edc42ad934a71cee041f5303b90e",
+    "tests/pipes/pipe_clay_geometry_test.py": "c5ab8d797a2863fbc50f3b853f949fc323bc685dc94febf4b0671ee07a9b560f",
+    "tests/pipes/pipe_string_knot_test.py": "93f6e90f241203f8e2a123635ea8bbd94af6bb2b954ac21d100a1bfeffb5730c",
+    "tests/pipes/pipe_string_mesh_test.py": "8751e478f1599fd033cc9b85b11fc84abee1689a94185d0368ac36367a9af616",
+    "tests/pipes/audit_geometry.py": "1195a9cee5a50f44a9d3f379611fe2e0231b78f5c72c20c765c6dde181a0db9c",
+    "scripts/pipes/pipe_visual.gd": "85a944934fb3a60f6e218420ca9ce84f4905d2b6dfbc8081bec1a855eda1e2fe",
+    "shaders/pipe_cloth_contents.gdshader": "8a5eae92f8e47cb7dda33f8d1e7a13dcb62d611c1ce0de4c1863b765d17d6015"
+  },
+  "usage": {
+    "builder": "primary assistant",
+    "child_agents": [],
+    "token_usage": null
+  },
+  "runtime_costs": [
+    {
+      "bounds": "[P: (-1.0, 0.0, -0.488968), S: (2.0, 0.773764, 0.977956)]",
+      "draw_calls_including_ground": 22,
+      "name": "review_straight_200",
+      "surfaces": 10,
+      "triangles": 38236
+    },
+    {
+      "bounds": "[P: (-1.0, 0.0, -0.488968), S: (1.488968, 0.773764, 1.488968)]",
+      "draw_calls_including_ground": 22,
+      "name": "review_corner",
+      "surfaces": 10,
+      "triangles": 41308
+    },
+    {
+      "bounds": "[P: (-1.0, 0.0, -0.488968), S: (2.0, 0.773764, 1.488968)]",
+      "draw_calls_including_ground": 28,
+      "name": "review_tee",
+      "surfaces": 13,
+      "triangles": 86240
+    },
+    {
+      "bounds": "[P: (-1.0, 0.0, -0.488968), S: (2.0, 0.773764, 1.488968)]",
+      "draw_calls_including_ground": 28,
+      "name": "review_tee-reverse",
+      "surfaces": 13,
+      "triangles": 86240
+    },
+    {
+      "bounds": "[P: (-1.0, 0.0, -1.0), S: (2.0, 0.773764, 2.0)]",
+      "draw_calls_including_ground": 34,
+      "name": "review_cross",
+      "surfaces": 16,
+      "triangles": 114898
+    },
+    {
+      "bounds": "[P: (-3.0, 0.0, -0.488968), S: (5.488968, 0.773764, 3.488968)]",
+      "draw_calls_including_ground": 66,
+      "name": "review_branching_network",
+      "surfaces": 32,
+      "triangles": 235284
+    },
+    {
+      "bounds": "[P: (-2.0, 0.0, -2.0), S: (4.0, 1.123765, 4.0)]",
+      "draw_calls_including_ground": 58,
+      "name": "review_isolated_crossing",
+      "surfaces": 28,
+      "triangles": 148984
+    },
+    {
+      "bounds": "[P: (-1.0, 0.0, -0.618591), S: (4.0, 5.123765, 1.237584)]",
+      "draw_calls_including_ground": 38,
+      "name": "review_upward_feed",
+      "surfaces": 18,
+      "triangles": 154124
+    },
+    {
+      "bounds": "[P: (-1.0, 0.0, -0.618591), S: (4.0, 5.123765, 1.237584)]",
+      "draw_calls_including_ground": 38,
+      "name": "review_upward_feed-reverse",
+      "surfaces": 18,
+      "triangles": 154124
+    },
+    {
+      "bounds": "[P: (-1.0, 0.0, -1.178916), S: (2.0, 1.373765, 2.357765)]",
+      "draw_calls_including_ground": 56,
+      "name": "review_connector_bank",
+      "surfaces": 27,
+      "triangles": 221664
+    },
+    {
+      "bounds": "[P: (-1.0, 0.0, -1.178916), S: (2.0, 1.373765, 2.357765)]",
+      "draw_calls_including_ground": 56,
+      "name": "review_connector_bank-reverse",
+      "surfaces": 27,
+      "triangles": 221664
+    },
+    {
+      "bounds": "[P: (-1.0, 0.52, -0.13), S: (2.0, 0.4925, 0.26)]",
+      "draw_calls_including_ground": 14,
+      "name": "valve",
+      "surfaces": 6,
+      "triangles": 36856
+    },
+    {
+      "bounds": "[P: (-1.0, 0.505, -0.145), S: (2.0, 0.29, 0.29)]",
+      "draw_calls_including_ground": 10,
+      "name": "endcap",
+      "surfaces": 4,
+      "triangles": 36368
+    },
+    {
+      "bounds": "[P: (-0.5, 0.925674, -0.124499), S: (1.0, 0.447137, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "adapter_upper",
+      "surfaces": 4,
+      "triangles": 36116
+    },
+    {
+      "bounds": "[P: (-3.0, 0.0, -0.679873), S: (6.0, 5.123765, 1.359746)]",
+      "draw_calls_including_ground": 18,
+      "name": "clear_span_5m",
+      "surfaces": 8,
+      "triangles": 110744
+    },
+    {
+      "bounds": "[P: (-1.4, 0.505, -0.145), S: (2.8, 0.29, 0.29)]",
+      "draw_calls_including_ground": 10,
+      "name": "joint_tl2",
+      "surfaces": 4,
+      "triangles": 10880
+    },
+    {
+      "bounds": "[P: (-1.4, 0.505, -0.145), S: (2.8, 0.29, 0.29)]",
+      "draw_calls_including_ground": 6,
+      "name": "joint_tl3",
+      "surfaces": 2,
+      "triangles": 11392
+    },
+    {
+      "bounds": "[P: (-1.4, 0.505, -0.145), S: (2.8, 0.29, 0.29)]",
+      "draw_calls_including_ground": 10,
+      "name": "joint_tl5",
+      "surfaces": 4,
+      "triangles": 22400
+    },
+    {
+      "bounds": "[P: (-0.7, 0.527652, -0.121387), S: (1.4, 0.247188, 0.248853)]",
+      "draw_calls_including_ground": 8,
+      "name": "grade_g1_clay_lead",
+      "surfaces": 3,
+      "triangles": 20432
+    },
+    {
+      "bounds": "[P: (-0.7, 0.545, -0.105), S: (1.4, 0.21, 0.21)]",
+      "draw_calls_including_ground": 8,
+      "name": "grade_g2_copper",
+      "surfaces": 3,
+      "triangles": 2688
+    },
+    {
+      "bounds": "[P: (-3.0, 0.0, -0.488968), S: (6.0, 1.123765, 0.977956)]",
+      "draw_calls_including_ground": 44,
+      "name": "review_pillars_1",
+      "surfaces": 21,
+      "triangles": 111756
+    },
+    {
+      "bounds": "[P: (-3.0, 0.0, -0.488968), S: (6.0, 2.123765, 0.977956)]",
+      "draw_calls_including_ground": 44,
+      "name": "review_pillars_2",
+      "surfaces": 21,
+      "triangles": 111792
+    },
+    {
+      "bounds": "[P: (-3.0, 0.0, -0.618591), S: (6.0, 3.123765, 1.237584)]",
+      "draw_calls_including_ground": 44,
+      "name": "review_pillars_3",
+      "surfaces": 21,
+      "triangles": 111792
+    },
+    {
+      "bounds": "[P: (-3.0, 0.0, -0.618591), S: (6.0, 4.123765, 1.237584)]",
+      "draw_calls_including_ground": 44,
+      "name": "review_pillars_4",
+      "surfaces": 21,
+      "triangles": 111828
+    },
+    {
+      "bounds": "[P: (-3.0, 0.0, -0.618591), S: (6.0, 5.123765, 1.237584)]",
+      "draw_calls_including_ground": 44,
+      "name": "review_pillars_5",
+      "surfaces": 21,
+      "triangles": 111864
+    },
+    {
+      "bounds": "[P: (-3.0, -1.608, -0.108), S: (6.0, 0.716, 3.216)]",
+      "draw_calls_including_ground": 11,
+      "name": "underground_network",
+      "surfaces": 9,
+      "triangles": 9780
+    },
+    {
+      "bounds": "[P: (-1.0, -1.108, -0.108), S: (2.0, 0.216, 0.216)]",
+      "draw_calls_including_ground": 5,
+      "name": "underground_gas_detail",
+      "surfaces": 3,
+      "triangles": 1200
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-water",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-hot_water",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-steam",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-tar",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-coal_gas",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-ammonia_liquor",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-black_water",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-light_oil",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-acid",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-chlorine",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-fluorine",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-oxygen",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-nitrogen",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-air_gas",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-solvent",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-amine",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-fuel_gas",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-methane",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-ethane",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-olefins",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-acetylene",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-hydrogen",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-carbon_monoxide",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-carbon_dioxide",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-ammonia",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-phosgene",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-formaldehyde",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-naphtha",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-kerosene",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-diesel",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-motor_spirit",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-heavy_oil_fraction",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-vacuum_residue",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-methanol",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-ethanol",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-lubricant",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-sour_water",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-aromatics",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-crude_oil",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-oil_waste",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-semiconductor_gases",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-ultrapure_water",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-milk",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-vinegar",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-vegetable_oil",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-carbonated_beverage",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-beer",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 0.250299)]",
+      "draw_calls_including_ground": 10,
+      "name": "contents-wine",
+      "surfaces": 4,
+      "triangles": 36244
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 1.124499)]",
+      "draw_calls_including_ground": 10,
+      "name": "lod-near",
+      "surfaces": 4,
+      "triangles": 83252
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 1.124499)]",
+      "draw_calls_including_ground": 10,
+      "name": "lod-medium",
+      "surfaces": 4,
+      "triangles": 45380
+    },
+    {
+      "bounds": "[P: (-1.0, 0.525674, -0.124499), S: (2.0, 0.248091, 1.124499)]",
+      "draw_calls_including_ground": 10,
+      "name": "lod-far",
+      "surfaces": 4,
+      "triangles": 27386
+    }
+  ],
+  "review": "Author visual review, not independent. Fluid-path and sampled surface checks are not all-pairs collision proof."
+}

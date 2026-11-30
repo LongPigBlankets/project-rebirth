@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Launch the isolated, interactive Godot surface-water test scene."""
+import argparse
+from pathlib import Path
+import os
+import shutil
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--godot', default=os.environ.get('REBIRTH_GODOT') or shutil.which('godot') or '/Users/crisu/Desktop/Godot.app/Contents/MacOS/Godot')
+parser.add_argument("--appearance", action="store_true", help="Open the shore, reflections, obstacles and pollution study")
+args = parser.parse_args()
+root = Path(__file__).resolve().parents[1]
+os.execv(args.godot, [args.godot, '--path', str(root), '--windowed', '--resolution', '1500x1000', 'res://scenes/water_visual_lab.tscn' if args.appearance else 'res://scenes/water_lab.tscn'])

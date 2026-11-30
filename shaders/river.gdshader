@@ -1,4 +1,5 @@
 shader_type spatial;
+uniform vec4 dynamic_water_rect = vec4(0.0);
 render_mode cull_disabled;
 uniform sampler2D shore_mask : filter_linear, repeat_disable;
 uniform sampler2D riverbed_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -25,6 +26,7 @@ float waves(vec2 p,float fine,float turbulence,vec2 offset_a,vec2 offset_b,float
 }
 void vertex() { world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
 void fragment() {
+	if(world.x>=dynamic_water_rect.x && world.z>=dynamic_water_rect.y && world.x<dynamic_water_rect.z && world.z<dynamic_water_rect.w) discard;
 	vec2 sample_pos=world.xz;
 	sample_pos.x+=sin((sample_pos.y-clamp(sample_pos.y,0.0,200.0))*0.06)*3.0;
 	float depth=texture(shore_mask,(sample_pos*0.5+0.5)/101.0).r;

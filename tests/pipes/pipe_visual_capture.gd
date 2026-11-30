@@ -8,6 +8,7 @@ var stage:Node3D
 var camera:Camera3D
 var model:Node3D
 var metrics:Array=[]
+var lod_review:=false
 func _init() -> void:run.call_deferred()
 func bounds(node:Node3D) -> AABB:
 	var box:=AABB();var first:=true
@@ -42,6 +43,8 @@ func capture(name:String,scale:float=0,reverse:bool=false) -> void:
 	print("PIPE_CAPTURE ",name)
 func run() -> void:
 	for arg in OS.get_cmdline_user_args():
+		if arg=="--lod-review":lod_review=true
+		if arg.begins_with("--base="):base=arg.trim_prefix("--base=").trim_suffix("/")+"/"
 		if arg.begins_with("--build="):build=arg.trim_prefix("--build=")
 	root.size=Vector2i(1400,1000)
 	viewport=SubViewport.new();viewport.size=Vector2i(1400,1000);viewport.own_world_3d=true;viewport.msaa_3d=Viewport.MSAA_4X;viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS;root.add_child(viewport)
@@ -79,6 +82,11 @@ func run() -> void:
 		if not show_model("straight_200"):return
 		assert(Visual.set_contents(model,good))
 		await capture("contents-"+good,2.8)
+	if lod_review:
+		for lod in ["near","medium","far"]:
+			if not show_model("tee"):return
+			Visual.set_lod(model,lod)
+			await capture("lod-"+lod,3.0 if lod=="near" else 6.0 if lod=="medium" else 12.0)
 	var f:=FileAccess.open(base+"capture-metrics.json",FileAccess.WRITE);f.store_string(JSON.stringify(metrics,"  "));f.close()
 	print("PIPE_VISUAL_CAPTURE: ",metrics.size()," captures")
 	quit()

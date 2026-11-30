@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "status": "trough appearance candidates; not installed",
+  "tile_m": 2,
+  "length_m": 4,
+  "belt_width_m": 0.8,
+  "carrying_height_m": 0.8,
+  "flow_axis": [
+    0,
+    0,
+    1
+  ],
+  "grades": [
+    {
+      "grade": 1,
+      "tech_level": 2,
+      "throughput_multiplier": 1,
+      "finish": "canvas, timber and raised dark iron channel"
+    },
+    {
+      "grade": 2,
+      "tech_level": 3,
+      "throughput_multiplier": 3,
+      "finish": "rubber, raised steel channel and gearmotor"
+    },
+    {
+      "grade": 3,
+      "tech_level": 4,
+      "throughput_multiplier": 6,
+      "finish": "rubber, alloy frame, steel channel and dust collar"
+    },
+    {
+      "grade": 4,
+      "tech_level": 5,
+      "throughput_multiplier": 12,
+      "finish": "sealed drum drive, refined guards, grey channel and twin dust collars"
+    }
+  ],
+  "variants": {
+    "single": {
+      "lane_centres_x_m": [
+        0
+      ],
+      "footprint_tiles": [
+        1,
+        2
+      ],
+      "envelope_m": [
+        2,
+        1.4,
+        4
+      ],
+      "allowed_sizes": [
+        "regular"
+      ]
+    }
+  },
+  "throughput": "Existing relative multipliers preserved. Absolute units/time and weighted-load ceilings await balancing; animation speed is illustrative and is not throughput. Very large goods prohibited on all belts. No double trough.",
+  "demo_speed_m_s": 0.35,
+  "lod_budget": {
+    "near": 24000,
+    "medium": 14000,
+    "far": 7000,
+    "surfaces": 12
+  },
+  "ports": {
+    "in": [
+      0,
+      0.8,
+      -2
+    ],
+    "out": [
+      0,
+      0.8,
+      2
+    ]
+  },
+  "scope": "Straight single-width troughed belts. No paired trough; junctions, ramps, loading/discharge devices and goods simulation follow separately.",
+  "trough": {
+    "profile": "Level moving belt, stationary raised frame sides with rounded lower corners. Constant U-shaped channel for the full 4m length.",
+    "belt_plane_m": 0.8,
+    "rim_height_m": 1.1375,
+    "wall_height_m": 1.13,
+    "rounded_corner_radius_m": 0.14,
+    "clear_belt_width_m": 0.58,
+    "transition_length_m": 0,
+    "loading": "Regular dry bulk solids only; no large goods, liquids, gas, electricity or heat",
+    "covers": {
+      "grades": [
+        3,
+        4
+      ],
+      "shape": "chevron arrowhead",
+      "points_towards": "output (+Z)",
+      "count_by_grade": {
+        "3": 1,
+        "4": 2
+      }
+    }
+  }
+}

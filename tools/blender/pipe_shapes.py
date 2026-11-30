@@ -104,7 +104,9 @@ class PipeShapes:
         self.objects = []
         self.paths = []
         self.ports = []
-        self.tech_level = 2
+        self.rib_sections = []
+        self.tech_level = int(contract.get('grade',2))
+        self.body_role = contract.get('body_role','Copper')
 
     def mesh(self, name, vertices, faces, mats, indices=None, smooth=False):
         mesh = bpy.data.meshes.new(name)
@@ -152,7 +154,8 @@ class PipeShapes:
         ob.data.materials.append(self.m['ForgedIron']); self.objects.append(ob)
         return ob
 
-    def tube(self, name, path, outer=None, inner=None, bands=True, role='Copper', caps=True):
+    def tube(self, name, path, outer=None, inner=None, bands=True, role=None, caps=True):
+        role = role or self.body_role
         outer = self.c['outer_radius_m'] if outer is None else outer
         inner = self.c['bore_radius_m'] if inner is None else inner
         assert 0 < inner < outer
@@ -211,7 +214,7 @@ class PipeShapes:
                 for a,b in zip(path,path[1:]):
                     length=(b-a).length
                     if walked+length>=distance:
-                        self.flow_tip(a+(b-a).normalized()*(distance-walked),(b-a),outer+.0008,path,distance);break
+                        self.flow_tip(a+(b-a).normalized()*(distance-walked),(b-a),outer+.0008,path,distance,(samples,frames,distances) if self.c.get("grade",2)>=3 else None);break
                     walked+=length
         if outer==self.c['outer_radius_m'] and inner==self.c['bore_radius_m']:
             self.paths.append({'name':name,'points':[list(p) for p in path], 'outer':outer,'inner':inner})
@@ -251,7 +254,7 @@ class PipeShapes:
             p.z=h+y*(r+delta)/r;p.y=-z*(r+delta)/r
         ob.data.update()
 
-    def cloth_tie(self,x,h):
+    def cloth_tie(self,x,h,fabric_knot=True):
         """Gathered fabric ring with an integral pointed top and compact tucked knot."""
         n={'near':64,'medium':48,'far':32}[self.lod];rows={'near':24,'medium':18,'far':12}[self.lod];v=[];f=[]
         for j in range(rows+1):
@@ -274,6 +277,7 @@ class PipeShapes:
                 wrap.data.uv_layers.active.data[li].uv=((vi//(n+1))/rows*2,(vi%(n+1))/n*4)
         mod=wrap.modifiers.new('Woven thickness','SOLIDIFY');mod.thickness=.0015;mod.offset=1
         bpy.context.view_layer.objects.active=wrap;bpy.ops.object.modifier_apply(modifier=mod.name)
+        if not fabric_knot:return
         # Two short, overlapping folds each return to the gathered wrap. Their
         # roots lie against the shell; the overlap stands out only at the knot.
         for sign in (-1,1):
@@ -285,7 +289,7 @@ class PipeShapes:
             mod=fold.modifiers.new('Fold thickness','SOLIDIFY');mod.thickness=.0015
             bpy.context.view_layer.objects.active=fold;bpy.ops.object.modifier_apply(modifier=mod.name)
 
-    def flow_tip(self,p,direction,radius=.0908,path=None,start=0):
+    def flow_tip(self,p,direction,radius=.0908,path=None,start=0,sweep=None):
         """Full upper-half arrow, following the pipe curve rather than bridging it."""
         p=Vector(p);d=Vector(direction).normalized();v=[];f=[];n=24;rows=8
         def sample(offset):
@@ -300,9 +304,24 @@ class PipeShapes:
             for i in range(n+1):
                 u=-1+2*i/n;angle=u*math.pi/2
                 offset=-.006+j/rows*(.006+.18*(1-abs(u)))
-                center,tangent=sample(offset);up=Vector((0,1,0));up-=tangent*up.dot(tangent)
-                if up.length<.001:up=Vector((0,0,1))
-                up.normalize();across=tangent.cross(up)
+                if sweep is not None:
+                    points,frames,distances=sweep
+                    target=max(0,start+offset)
+                    k=next((k for k in range(len(distances)-1) if distances[k+1]>=target),len(distances)-2)
+                    t=(target-distances[k])/max(1e-9,distances[k+1]-distances[k])
+                    center=points[k].lerp(points[k+1],t)
+                    # Match the actual swept shell frame continuously through vertical
+                    # elbows; projecting world-up locally flips at the upright tangent.
+                    side=frames[k][0].lerp(frames[k+1][0],t)
+                    cross=frames[k][1].lerp(frames[k+1][1],t)
+                    initial=Vector((0,1,0));sx=initial.dot(frames[0][0]);cx=initial.dot(frames[0][1])
+                    norm=math.hypot(sx,cx)
+                    sx,cx=(sx/norm,cx/norm) if norm>1e-5 else (1,0)
+                    up=side*sx+cross*cx;across=cross*sx-side*cx
+                else:
+                    center,tangent=sample(offset);up=Vector((0,1,0));up-=tangent*up.dot(tangent)
+                    if up.length<.001:up=Vector((0,0,1))
+                    up.normalize();across=tangent.cross(up)
                 v.append(center+radius*(up*math.cos(angle)+across*math.sin(angle)))
         for j in range(rows):
             for i in range(n):
@@ -315,11 +334,13 @@ class PipeShapes:
         """Exactly three external collars at quarter arc-lengths between joints."""
         points=[Vector(p) for p in path];lengths=[(b-a).length for a,b in zip(points,points[1:])]
         total=sum(lengths)
+        section={'path':[list(p) for p in points],'centres':[]};self.rib_sections.append(section)
         for fraction in (.25,.5,.75):
             target=total*fraction;distance=0
             for a,b,length in zip(points,points[1:],lengths):
                 if distance+length>=target-1e-7:
                     d=(b-a).normalized();p=a+d*(target-distance)
+                    section['centres'].append(list(p))
                     self.sleeve('Black_rib',p,d,[(-.018,.099),(-.012,.111),(.012,.111),(.018,.099)],.089,'BlackRib')
                     break
                 distance+=length
@@ -376,7 +397,7 @@ class PipeShapes:
 
     def saddle(self, x, h, z=0):
         # Matching semicircular seat: lower half annulus touches pipe's lower wall.
-        n=16 if self.lod=='near' else 8; v=[];f=[]
+        n=(32 if self.lod=='near' else 16) if self.c.get('grade',2)>=4 else (16 if self.lod=='near' else 8); v=[];f=[]
         for end in (-.09,.09):
             for r in (.0905,.119):
                 for i in range(n+1):
@@ -387,11 +408,73 @@ class PipeShapes:
             f += [(i,i+1,2*row+i+1,2*row+i),(row+i,3*row+i,3*row+i+1,row+i+1),
                   (i,row+i,row+i+1,i+1),(2*row+i,2*row+i+1,3*row+i+1,3*row+i)]
         for i in (0,n):f.append((i,2*row+i,3*row+i,row+i))
-        self.mesh('Curved_saddle',v,f,[self.m['WorkingSteel']],smooth=True)
+        if self.c.get('grade',2)>=4:
+            # Two bearing lands grip the pipe; the central recess accepts a rib
+            # without changing the pipe centreline or the supporting structure.
+            v=[];f=[]
+            profile=[(-.09,.0905),(-.066,.0905),(-.065,.114),(.065,.114),(.066,.0905),(.09,.0905)]
+            for xoff,inner in profile:
+                for radius in (inner,.119):
+                    for i in range(n+1):
+                        t=math.tau*i/n
+                        v.append((x+xoff,h+radius*math.sin(t),z+radius*math.cos(t)))
+            for j in range(len(profile)-1):
+                a=j*2*row;b=(j+1)*2*row
+                for i in range(n):
+                    f += [(a+i,a+i+1,b+i+1,b+i),(a+row+i,b+row+i,b+row+i+1,a+row+i+1)]
+            for j in (0,len(profile)-1):
+                a=j*2*row
+                for i in range(n):f.append((a+i,a+row+i,a+row+i+1,a+i+1))
+        self.mesh('G4_full_bearing_collar' if self.c.get('grade',2)>=4 else 'Curved_saddle',v,f,[self.m['WorkingSteel']],smooth=True)
         self.box('Saddle_foot',(x,h-.137,z),(.24,.05,.24))
+
+    def triangular_cradle(self,x,h,z=0,half_span=.30,base_y=None):
+        """Closed triangular frame surrounds a full circular pipe bearing.
+
+        The collar is made by saddle(); radial links meet the collar's outside
+        and the triangle edges, leaving both the pipe bore and rib relief clear.
+        Compact rack frames fit within the existing 0.6 m row pitch.
+        """
+        base_y=h-.27 if base_y is None else base_y
+        compact=half_span<.29
+        apex=h+(.31 if compact else .42 if base_y>=h-.28 else .45)
+        width=.05 if compact else .07
+        vertices=[Vector((x,base_y,z-half_span)),Vector((x,base_y,z+half_span)),Vector((x,apex,z))]
+        centre=Vector((x,h,z))
+        for i in range(3):
+            a,b=vertices[i],vertices[(i+1)%3]
+            self.beam('G4_enclosing_triangle',a,b,width,width)
+            # Perpendicular load path to each side; the ends overlap the outer
+            # bearing by 1 mm without projecting into its relieved inner wall.
+            edge=b-a;q=a+edge*((centre-a).dot(edge)/edge.length_squared)
+            radial=(q-centre).normalized()
+            self.beam('G4_collar_radial_brace',centre+radial*.118,q,.032,.055)
+
+    def precision_support(self,x,h,z=0):
+        self.saddle(x,h,z)
+        spread=.30 if h<=2 else .43
+        carrier=h-min(.27,h-.38)
+        for side in (-1,1):
+            zz=z+side*spread
+            self.box('Pad',(x,.075,zz),(.38,.15,.38),'FineConcrete')
+            self.box('G4_base_plate',(x,.175,zz),(.32,.05,.32))
+            self.box('G4_heavy_pillar',(x,(.2+carrier)/2,zz),(.16,carrier-.2,.16))
+            if self.lod=='near':
+                for dx in (-.115,.115):
+                    for dz in (-.115,.115):self.cylinder('G4_anchor',(x+dx,.20,zz+dz),(x+dx,.225,zz+dz),.014,vertices=6)
+        self.triangular_cradle(x,h,z,spread,carrier)
+        if carrier>.65:
+            count=max(1,math.ceil((carrier-.28)/1.4))
+            for j in range(count):
+                bottom=.28+(carrier-.28)*j/count;upper=.28+(carrier-.28)*(j+1)/count
+                # Zigzag bracing in a single plane, attached to the heavier columns.
+                a=-spread if j%2==0 else spread
+                self.beam('G4_diagonal',(x,bottom,z+a),(x,upper,z-a),.075,.075)
 
     def support(self,x,h,z=0):
         assert .4<=h<=5, 'Unsupported pipe tier'
+        if self.c.get('grade',2)>=4:
+            self.precision_support(x,h,z);return
         self.saddle(x,h,z)
         top=h-.162
         # Two braced columns at taller tiers, no pillar through the bore.
@@ -423,8 +506,8 @@ class PipeShapes:
         # Union outer solids, then subtract the union of the bores. Simply crossing
         # two hollow tubes leaves walls inside the fluid path and is forbidden.
         z0=-1 if kind=='cross' else 0
-        a=self.cylinder('Bored_'+kind,(-1,h,0),(1,h,0),.09,'Copper')
-        b=self.cylinder('Branch',(0,h,z0),(0,h,1),.09,'Copper')
+        a=self.cylinder('Bored_'+kind,(-1,h,0),(1,h,0),.09,self.body_role)
+        b=self.cylinder('Branch',(0,h,z0),(0,h,1),.09,self.body_role)
         self.boolean(a,b,'UNION')
         inner=self.cylinder('Bore',(-1.02,h,0),(1.02,h,0),.074)
         branch=self.cylinder('Branch_bore',(0,h,z0-.02),(0,h,1.02),.074)
@@ -444,4 +527,5 @@ class PipeShapes:
             center=p+d*.57
             self.flow_tip(center+flow*half,flow)
             self.endpoint(str(side),p+d,d)
+            if self.tech_level>=4:self.section_ribs([p,p+d])
         return a

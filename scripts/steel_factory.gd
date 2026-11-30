@@ -8,7 +8,7 @@ static func brick_material() -> StandardMaterial3D:
 		masonry=preload("res://scripts/kiln_factory.gd").brick_material().duplicate()
 		masonry.resource_name="Steelworks_Masonry"; masonry.normal_scale=.10
 	return masonry
-static func create(kind:String,compact_furnace:bool=false) -> Node3D:
+static func create(kind:String,compact_furnace:bool=false,furnace_layout:int=3) -> Node3D:
 	if kind not in SUPPORTED: return null
 	# Session-only visual pilot; default assets and saves remain unchanged.
 	if kind=="heat_source" and "--heat-source-pilot" in OS.get_cmdline_user_args():
@@ -36,7 +36,7 @@ static func create(kind:String,compact_furnace:bool=false) -> Node3D:
 		var cooler:="res://assets/buildings/steelworks/cooling/cooling_spray.glb"
 		if ResourceLoader.exists(cooler): path=cooler
 	var reviewed_path:=preload("res://scripts/module_routes.gd").asset(kind)
-	if not reviewed_path.is_empty(): path=reviewed_path
+	if not reviewed_path.is_empty() and (kind!="furnace" or (not compact_furnace and furnace_layout>=3)): path=reviewed_path
 	if not ResourceLoader.exists(path): return null
 	var scene:=load(path) as PackedScene
 	if scene==null: return null
@@ -70,7 +70,10 @@ static func configure(node:Node) -> void:
 		for i in range(node.mesh.get_surface_count()):
 			if node.mesh.surface_get_material(i).resource_name=="Kiln_Brick": node.set_surface_override_material(i,brick_material())
 			var material:StandardMaterial3D=node.mesh.surface_get_material(i)
-			preload("res://scripts/building_finish.gd").polish_metal(material)
+			# The soot ORM map already transitions metal into matte deposits.
+			# A global roughness multiplier would polish the soot and darken its clean edge.
+			if material.resource_name!="Chimney_RimSoot":
+				preload("res://scripts/building_finish.gd").polish_metal(material)
 			preload("res://scripts/building_finish.gd").paint_accent(material,"metallurgy")
 			if material.resource_name.begins_with("Chimney_"):
 				# Preserve clean PBR metal; never rebind the legacy rusty iron maps.
