@@ -1,0 +1,292 @@
+{
+  "date": "2026-11-11",
+  "assets": [
+    {
+      "id": "transmission_g2",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/transmission_g2.blend",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/transmission/transmission_g2.glb",
+      "installed_sha256": "b3f25e4f999c94aa156e3e1debb343da265b60f6dae7b781ec83da318190fc76",
+      "approved_staged_sha256": "ee1e5ce8a26df7ae332a256f4cc37d17e5f628cf2b0944622f6434f8ca806bd4",
+      "acceptance": "art_source/transmission/transmission_g2_acceptance.json",
+      "materials": [
+        "Power_OiledTransmissionIron",
+        "Power_Brass",
+        "Power_FineConcrete",
+        "Power_Brick",
+        "Power_Blue",
+        "Power_Copper",
+        "Power_CableBlack",
+        "Power_Stone",
+        "Power_SafetyYellow",
+        "Power_PortBand"
+      ],
+      "images": [
+        {
+          "name": "ForgedIron_normal",
+          "uri": "../power/hydro_turbine_ForgedIron_normal.png"
+        },
+        {
+          "name": "Transmission_OiledIron",
+          "uri": "../water_pump/pump_g2_WaterPump_OiledIron.png"
+        },
+        {
+          "name": "ForgedIron_roughness",
+          "uri": "../power/water_wheel_ForgedIron_roughness.png"
+        },
+        {
+          "name": "FineConcrete_normal",
+          "uri": "../power/hydro_turbine_FineConcrete_normal.png"
+        },
+        {
+          "name": "FineConcrete_color",
+          "uri": "../power/hydro_turbine_FineConcrete_color.png"
+        },
+        {
+          "name": "FineConcrete_roughness",
+          "uri": "../power/water_wheel_FineConcrete_roughness.png"
+        },
+        {
+          "name": "heat_source_octagonal_Pilot_Kiln_Brick_normal",
+          "uri": "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_normal.png"
+        },
+        {
+          "name": "heat_source_octagonal_Pilot_Kiln_Brick_color",
+          "uri": "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_color.png"
+        },
+        {
+          "name": "heat_source_octagonal_Pilot_Kiln_Brick_roughness",
+          "uri": "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_normal",
+          "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_normal.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_color",
+          "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_color.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_roughness",
+          "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_roughness.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_normal",
+          "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_color",
+          "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_roughness",
+          "uri": "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png"
+        }
+      ]
+    },
+    {
+      "id": "transmission_g3",
+      "stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/transmission_g3.blend",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/transmission/transmission_g3.glb",
+      "installed_sha256": "c3bf3aaeb97eef9e53c2ebee799f36e68c1008977d29ce2a7331ed9ca814998c",
+      "approved_staged_sha256": "0c4fff0de9d85ab2632acc09d5b9bcc8744d817c1c71533f6b1c80cf38e79686",
+      "acceptance": "art_source/transmission/transmission_g3_acceptance.json",
+      "materials": [
+        "Power_OiledTransmissionIron",
+        "Power_CableBlack",
+        "Power_SatinSteel",
+        "Power_FineConcrete",
+        "Power_Blue",
+        "Power_CoatedCabinet",
+        "Power_Stone",
+        "Power_SafetyYellow",
+        "Power_Glass",
+        "Power_BeaconGreen",
+        "Power_BeaconAmber",
+        "Power_BeaconRed",
+        "Power_PortBand"
+      ],
+      "images": [
+        {
+          "name": "ForgedIron_normal",
+          "uri": "../power/hydro_turbine_ForgedIron_normal.png"
+        },
+        {
+          "name": "Transmission_OiledIron",
+          "uri": "../water_pump/pump_g2_WaterPump_OiledIron.png"
+        },
+        {
+          "name": "ForgedIron_roughness",
+          "uri": "../power/water_wheel_ForgedIron_roughness.png"
+        },
+        {
+          "name": "SatinSteel_normal",
+          "uri": "../power/hydro_turbine_SatinSteel_normal.png"
+        },
+        {
+          "name": "SatinSteel_color",
+          "uri": "../power/hydro_turbine_SatinSteel_color.png"
+        },
+        {
+          "name": "SatinSteel_roughness",
+          "uri": "../power/hydro_turbine_SatinSteel_roughness.png"
+        },
+        {
+          "name": "FineConcrete_normal",
+          "uri": "../power/hydro_turbine_FineConcrete_normal.png"
+        },
+        {
+          "name": "FineConcrete_color",
+          "uri": "../power/hydro_turbine_FineConcrete_color.png"
+        },
+        {
+          "name": "FineConcrete_roughness",
+          "uri": "../power/water_wheel_FineConcrete_roughness.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_normal",
+          "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_normal.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_color",
+          "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_color.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_BlueShell_roughness",
+          "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_roughness.png"
+        },
+        {
+          "name": "CoatedCabinet_normal",
+          "uri": "../power/hydro_turbine_SatinSteel_normal.png"
+        },
+        {
+          "name": "CoatedCabinet_color",
+          "uri": "../reviewed/compressor_g2_CoatedCabinet_color.png"
+        },
+        {
+          "name": "CoatedCabinet_roughness",
+          "uri": "../reviewed/compressor_g2_CoatedCabinet_roughness.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_normal",
+          "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_color",
+          "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_roughness",
+          "uri": "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png"
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "approval": "Owner 2026-11-11: yep approved, install G2 and G3; v9 G3 red rings and walkway/stairs",
+  "promotion_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/transmission-g2-g3-20261111-221856/promotion.json",
+  "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/transmission-g2-g3-20261111-221856/backup",
+  "results": {
+    "import": 0,
+    "schema_test": 0,
+    "catalog_validation_test": 0,
+    "port_heights_test": 0,
+    "generated_modules_test": 0,
+    "asset_contract_test": 0,
+    "shaft_network_test": 0
+  },
+  "known_baseline_failure": "style_tokens_test: burner_g3 is painted as metallurgy",
+  "behavior": "Placeable art prototypes; no new power-network simulation or working animation. Existing G1 straight/corner/tee/cross unchanged.",
+  "captures": {
+    "assets": [
+      "transmission_g2",
+      "transmission_g3"
+    ],
+    "captures": [
+      "res://docs/asset-workflow/installations/transmission-2026-11-11/captures/transmission_g2-front.png",
+      "res://docs/asset-workflow/installations/transmission-2026-11-11/captures/transmission_g2-reverse.png",
+      "res://docs/asset-workflow/installations/transmission-2026-11-11/captures/transmission_g3-front.png",
+      "res://docs/asset-workflow/installations/transmission-2026-11-11/captures/transmission_g3-reverse.png",
+      "res://docs/asset-workflow/installations/transmission-2026-11-11/captures/lineup.png"
+    ],
+    "failures": [],
+    "source": "actual installed world-view routes"
+  },
+  "preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/preview-v9/preview-report.json",
+  "geometry_checks": 676,
+  "tests": {
+    "import": {
+      "exit": 0,
+      "summary": [],
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/transmission-g2-g3-20261111-221856/import.log"
+    },
+    "schema_test": {
+      "exit": 0,
+      "summary": [
+        "SCHEMA_TESTS: 1313 checks, 0 failures"
+      ],
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/transmission-g2-g3-20261111-221856/schema_test.log"
+    },
+    "catalog_validation_test": {
+      "exit": 0,
+      "summary": [
+        "CATALOG_VALIDATION_TEST: 1006 checks, 0 failures"
+      ],
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/transmission-g2-g3-20261111-221856/catalog_validation_test.log"
+    },
+    "port_heights_test": {
+      "exit": 0,
+      "summary": [
+        "PORT_HEIGHTS_TEST: 927 checks, 0 failures"
+      ],
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/transmission-g2-g3-20261111-221856/port_heights_test.log"
+    },
+    "generated_modules_test": {
+      "exit": 0,
+      "summary": [
+        "GENERATED_MODULES_TEST: 1488 checks, 0 failures (119 routed modules)"
+      ],
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/transmission-g2-g3-20261111-221856/generated_modules_test.log"
+    },
+    "asset_contract_test": {
+      "exit": 0,
+      "summary": [
+        "ASSET_CONTRACT_TEST: 36 checks, 0 failures"
+      ],
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/transmission-g2-g3-20261111-221856/asset_contract_test.log"
+    },
+    "shaft_network_test": {
+      "exit": 0,
+      "summary": [
+        "SHAFT_NETWORK_TEST: 198 checks, 0 failures"
+      ],
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/transmission-g2-g3-20261111-221856/shaft_network_test.log"
+    },
+    "installed-candidate": {
+      "exit": 0,
+      "summary": [
+        "CANDIDATE_ASSET_TEST: 363 checks, 0 failures"
+      ],
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/installation/installed-candidate.log",
+      "known_baseline_failure": false
+    },
+    "installed-style": {
+      "exit": 1,
+      "summary": [
+        "STYLE_TOKENS_TEST: 581 checks, 1 failures"
+      ],
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/installation/installed-style.log",
+      "known_baseline_failure": true
+    },
+    "capture": {
+      "exit": 0,
+      "summary": [
+        "TRANSMISSION_INSTALL_CAPTURE: 5 captures, 0 failures"
+      ],
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/installation/capture.log",
+      "known_baseline_failure": false
+    }
+  },
+  "junction_backlog": "docs/asset-workflow/reviews/transmission-2026-11-09/junction-backlog.json"
+}

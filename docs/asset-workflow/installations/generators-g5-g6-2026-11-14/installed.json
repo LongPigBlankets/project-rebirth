@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-14",
+  "assets": [
+    "generator_g5",
+    "generator_g6"
+  ],
+  "passed": true,
+  "approval": "Owner 2026-11-14: yep approved, install G5 and G6; exact paired-v8 revised Blender renders approved",
+  "promotion_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/generators_g5_g6-20261114-102534/promotion.json",
+  "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/generators_g5_g6-20261114-102534/backup",
+  "results": {
+    "import": 0,
+    "schema_test": 0,
+    "catalog_validation_test": 0,
+    "port_heights_test": 0,
+    "generated_modules_test": 0,
+    "asset_contract_test": 0,
+    "shaft_network_test": 0
+  },
+  "known_baseline_failure": "style_tokens_test: burner_g3 is painted as metallurgy",
+  "behavior": "Placeable art prototypes; no new power-network simulation or working animation. G5 and G6 are installed;10x8m paired sources retained in staging.",
+  "capture_report": {
+    "assets": [
+      "generator_g5",
+      "generator_g6"
+    ],
+    "captures": [
+      "res://docs/asset-workflow/installations/generators-g5-g6-2026-11-14/captures/generator_g5-front.png",
+      "res://docs/asset-workflow/installations/generators-g5-g6-2026-11-14/captures/generator_g5-reverse.png",
+      "res://docs/asset-workflow/installations/generators-g5-g6-2026-11-14/captures/generator_g6-front.png",
+      "res://docs/asset-workflow/installations/generators-g5-g6-2026-11-14/captures/generator_g6-reverse.png",
+      "res://docs/asset-workflow/installations/generators-g5-g6-2026-11-14/captures/lineup.png"
+    ],
+    "failures": [],
+    "source": "actual installed world-view routes"
+  },
+  "assets_evidence": {
+    "generator_g5": {
+      "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/power/generator_g5_acceptance.json",
+      "accepted_sha256": {
+        "assets/buildings/power/generator_g5.glb": "2debc305b8e25fcb2349c65ed8cfd6e981f8e7c081ef49dfa19fd10d5f87ff92",
+        "art_source/power/generator_g5_metrics.json": "f20957d5c9cad6c97167b8ebfd10dab22e6f2f931c77fee03c33261845973e05"
+      },
+      "installed_dependencies_sha256": {
+        "assets/buildings/power/hydro_turbine_SatinSteel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+        "assets/buildings/power/hydro_turbine_SatinSteel_color.png": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84",
+        "assets/buildings/power/hydro_turbine_SatinSteel_roughness.png": "75ec1b4fb65aa89c2e97210572d2a7563f7ff8e80235d4f0b697407c45d78294",
+        "assets/buildings/power/hydro_turbine_FineConcrete_normal.png": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+        "assets/buildings/power/hydro_turbine_FineConcrete_color.png": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+        "assets/buildings/power/water_wheel_FineConcrete_roughness.png": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00",
+        "assets/buildings/power/hydro_turbine_CleanEnamel_color.png": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc",
+        "assets/buildings/power/hydro_turbine_CleanEnamel_roughness.png": "dec43461336491e4c832d95521fe58cdb4809ba576df798027bdb0d0f05a637c",
+        "assets/buildings/steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_normal.png": "964e6db4c49dd0608deffec52fa436c50e15d263b706e68995cabca9b12a1085",
+        "assets/buildings/steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_color.png": "16ada0e874dfeaf1e657bf7f6363572ff70366212e3cc86887dc4b2208d9825c",
+        "assets/buildings/steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_roughness.png": "afb0ad04df770a44ca01e8e04e0ce661dcf9b2a385129c0fd87fb6c5c6684a80",
+        "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f",
+        "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a",
+        "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d"
+      },
+      "editable_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/generator_g5.blend",
+      "source_sha256": "ccc9eb8008881f81a64e8f0c7dfff43c8616fb0810332aa0fb577a849c91f448"
+    },
+    "generator_g6": {
+      "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/power/generator_g6_acceptance.json",
+      "accepted_sha256": {
+        "assets/buildings/power/generator_g6.glb": "97bd9fc42cb552190a7fa3e58a5180c8128c8bd039075948f1ce1d0ddf36b386",
+        "art_source/power/generator_g6_metrics.json": "e299d9f7095a6f01afdf5b9e870d9522964c1baf21c3af0bbb988ff7d866ed1a"
+      },
+      "installed_dependencies_sha256": {
+        "assets/buildings/power/hydro_turbine_SatinSteel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+        "assets/buildings/power/hydro_turbine_SatinSteel_color.png": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84",
+        "assets/buildings/power/hydro_turbine_SatinSteel_roughness.png": "75ec1b4fb65aa89c2e97210572d2a7563f7ff8e80235d4f0b697407c45d78294",
+        "assets/buildings/power/hydro_turbine_FineConcrete_normal.png": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+        "assets/buildings/power/hydro_turbine_FineConcrete_color.png": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+        "assets/buildings/power/water_wheel_FineConcrete_roughness.png": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00",
+        "assets/buildings/power/hydro_turbine_CleanEnamel_color.png": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc",
+        "assets/buildings/power/hydro_turbine_CleanEnamel_roughness.png": "dec43461336491e4c832d95521fe58cdb4809ba576df798027bdb0d0f05a637c",
+        "assets/buildings/steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_normal.png": "964e6db4c49dd0608deffec52fa436c50e15d263b706e68995cabca9b12a1085",
+        "assets/buildings/steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_color.png": "16ada0e874dfeaf1e657bf7f6363572ff70366212e3cc86887dc4b2208d9825c",
+        "assets/buildings/steelworks/ventilation/ventilation_salvaged_Pilot_Steelworks_Iron_roughness.png": "afb0ad04df770a44ca01e8e04e0ce661dcf9b2a385129c0fd87fb6c5c6684a80",
+        "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f",
+        "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a",
+        "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d"
+      },
+      "editable_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/generator_g6.blend",
+      "source_sha256": "b0a36243cbca28355c7aaa98c962f890286ad75bade06f3b03b3d5875455a71b"
+    }
+  },
+  "captures_sha256": {
+    "generator_g5-reverse.png": "166326dc9970555ada642f8ac2bfea605c6f9fa61130d4387b9a357ec14f4136",
+    "generator_g6-front.png": "f87b132f55de3ace65911b8fcc3393303144dd44bae8bc643dcc4d60391836c9",
+    "generator_g6-reverse.png": "2ad7a93bdea02d9e48fce2eb78aba907cecf2ca806eb8ba1bed0dfbaa564376d",
+    "lineup.png": "3af3c40cb7cf01c594e49a0bd2f19956afa9a9bc883a463c5d6d2a4c0eda4879",
+    "generator_g5-front.png": "f69356cca5bddd193b74d79deaf16cd26868a86943aa3f3194a6475a6c2be949"
+  },
+  "review": "docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/revised-v8-blender-review.json",
+  "known_historical_ladder_failure": "Installed G2->G3 silhouette10%vs20%target, unchanged. New G4->G5->G6 preview passes."
+}

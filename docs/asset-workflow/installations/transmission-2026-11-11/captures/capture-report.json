@@ -1,0 +1,15 @@
+{
+  "assets": [
+    "transmission_g2",
+    "transmission_g3"
+  ],
+  "captures": [
+    "res://docs/asset-workflow/installations/transmission-2026-11-11/captures/transmission_g2-front.png",
+    "res://docs/asset-workflow/installations/transmission-2026-11-11/captures/transmission_g2-reverse.png",
+    "res://docs/asset-workflow/installations/transmission-2026-11-11/captures/transmission_g3-front.png",
+    "res://docs/asset-workflow/installations/transmission-2026-11-11/captures/transmission_g3-reverse.png",
+    "res://docs/asset-workflow/installations/transmission-2026-11-11/captures/lineup.png"
+  ],
+  "failures": [],
+  "source": "actual installed world-view routes"
+}

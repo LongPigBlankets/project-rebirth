@@ -1,0 +1,124 @@
+{
+  "remaining_module_grades": 25,
+  "remaining_all_asset_entries": 47,
+  "families": {
+    "additive_works": [
+      {
+        "id": "additive_works_g1",
+        "name": "Additive Works G1 · Press and sinter"
+      },
+      {
+        "id": "additive_works_g2",
+        "name": "Additive Works G2 · Wire-arc deposition"
+      },
+      {
+        "id": "additive_works_g3",
+        "name": "Additive Works G3 · Laser powder-bed fusion"
+      },
+      {
+        "id": "additive_works_g4",
+        "name": "Additive Works G4 · Electron beam and powder recovery"
+      }
+    ],
+    "crusher": [
+      {
+        "id": "crusher_g1",
+        "name": "Crusher G1 · Jaw crusher"
+      },
+      {
+        "id": "crusher_g2",
+        "name": "Crusher G2 · Fine grinder"
+      }
+    ],
+    "electrolyser": [
+      {
+        "id": "electrolyser_g1",
+        "name": "Electrolyser G1 · Open cell bank"
+      },
+      {
+        "id": "electrolyser_g2",
+        "name": "Electrolyser G2 · Membrane cell stack"
+      },
+      {
+        "id": "electrolyser_g3",
+        "name": "Electrolyser G3 · Molten-salt smelting cell"
+      }
+    ],
+    "gas_reactor": [
+      {
+        "id": "gas_reactor_g1",
+        "name": "Gas Reactor G1 · Fixed bed"
+      },
+      {
+        "id": "gas_reactor_g2",
+        "name": "Gas Reactor G2 · Fluidised regenerating bed"
+      },
+      {
+        "id": "gas_reactor_g3",
+        "name": "Gas Reactor G3 · High-pressure synthesis"
+      }
+    ],
+    "joining": [
+      {
+        "id": "joining_g1",
+        "name": "Joining G1 · Riveting"
+      },
+      {
+        "id": "joining_g2",
+        "name": "Joining G2 · Forge welding"
+      },
+      {
+        "id": "joining_g3",
+        "name": "Joining G3 · Arc welding"
+      },
+      {
+        "id": "joining_g4",
+        "name": "Joining G4 · Vacuum brazing"
+      }
+    ],
+    "liquid_reactor": [
+      {
+        "id": "liquid_reactor_g1",
+        "name": "Liquid Reactor G1 · Hydroprocessing with recycle"
+      }
+    ],
+    "press": [
+      {
+        "id": "press_g1",
+        "name": "Press G1 · Hand hammer and helve"
+      },
+      {
+        "id": "press_g2",
+        "name": "Press G2 · Board drop hammer"
+      },
+      {
+        "id": "press_g3",
+        "name": "Press G3 · Hydraulic forging press"
+      },
+      {
+        "id": "press_g4",
+        "name": "Press G4 · Hot isostatic press"
+      }
+    ],
+    "surface_treatment": [
+      {
+        "id": "surface_treatment_g1",
+        "name": "Surface Treatment G1 · Pickling"
+      },
+      {
+        "id": "surface_treatment_g2",
+        "name": "Surface Treatment G2 · Plating"
+      },
+      {
+        "id": "surface_treatment_g3",
+        "name": "Surface Treatment G3 · Anodising"
+      },
+      {
+        "id": "surface_treatment_g4",
+        "name": "Surface Treatment G4 · Coating"
+      }
+    ]
+  },
+  "recommended_next": "gas_reactor",
+  "reason": "Continues the thermal/process equipment work with three distinct mechanisms."
+}
