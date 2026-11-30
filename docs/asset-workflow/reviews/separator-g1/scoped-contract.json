@@ -1,0 +1,132 @@
+{
+  "id": "separator_g1",
+  "name": "Separator G1 \u00b7 Hand jig",
+  "family": "separators",
+  "grade": 1,
+  "tech_level": 1,
+  "kind": "module",
+  "industry": "metallurgy",
+  "footprint": [
+    4,
+    3
+  ],
+  "height_max": 4.6,
+  "ports": [
+    {
+      "id": "feed_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "hematite",
+        "coal",
+        "sand"
+      ]
+    },
+    {
+      "id": "water_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water"
+      ]
+    },
+    {
+      "id": "black_water_out",
+      "offset": [
+        0,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water"
+      ]
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "product_area",
+      "kind": "out",
+      "area": "chute",
+      "offset": [
+        3,
+        1
+      ],
+      "direction": "east",
+      "connections": [
+        {
+          "id": "concentrate_out",
+          "transport_class": "bulk",
+          "carries": [
+            "hematite",
+            "coal",
+            "tin"
+          ]
+        },
+        {
+          "id": "tailings_out",
+          "transport_class": "bulk",
+          "carries": [
+            "spoil"
+          ]
+        }
+      ]
+    }
+  ],
+  "footprint_metres": [
+    8,
+    6
+  ],
+  "budget": {
+    "near": 36000,
+    "medium": 24000,
+    "far": 14000,
+    "surfaces": 30
+  },
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+  "design": {
+    "layout": "Two jig cells on an independently braced raised frame, with west operator deck and south stairs; elevated hand-feed hopper and manual bucket elevator; east draining decks and two separate downhill output chutes. A hand-cranked screw distributor carries lifted feed horizontally over the two hoppers.",
+    "gravity_fix": "Hutch mouths are above the draining decks. Wet internal collection pipes slope down to the decks; dewatered solids descend steep final chutes to the shared bank at y=.8m. No automatic uphill transfer.",
+    "interfaces": "Preserve all declared edge tile docks and connector-area identity. Both east mouths use the shared bank lower row at y=.8m, z=-.45/+.45m; the old prose incorrectly used different heights.",
+    "water": "Separate pressurised hutch-water feeds; wet light fraction collection; draining-deck catch pans and closed wastewater piping to settling box. No water transport canal between buildings. The final wastewater leg is sleeved beneath the stair approach.",
+    "scope": "Standalone G1 only. Ore/heavy-concentrate routing shown at rest. Coal stream swapping and column slot geometry are future variants, not validated by this source.",
+    "motion": "Basket, lever, valve gate and elevator groups are named static rest geometry. No working animation or swept-motion claim.",
+    "foundation": "Owner revision: no concrete pad at TL1\u20132. Isolated stone shoes and a stone settler floor ground the structure."
+  },
+  "sources": [
+    {
+      "url": "https://www.cornishmining.org.uk/about/mining-in-cornwall-and-west-devon/mining-processes/dressing-the-ore",
+      "use": "Hand and semi-mechanised jigging in ore dressing."
+    },
+    {
+      "url": "https://www.911metallurgist.com/blog/gold-jig-plans/",
+      "use": "Hand-jig principle: heavy fines through ragging into hutch, light material removed by crossflow."
+    }
+  ],
+  "overrides": [
+    "Raise cell frame to prevent uphill heavy-product flow; retain outer height and plot.",
+    "Converging wet paths are internal pipes, not open transport channels.",
+    "Two east output endpoints follow shared chute-area grid at one height; future grades retain these endpoint identities.",
+    "Retain TL2 material story: timber, dark riveted iron, brass, existing brick and concrete; no invented powered drive.",
+    "Owner directs G1 at TL1\u20132 and removal of its concrete pad."
+  ],
+  "supported_tech_levels": [
+    1,
+    2
+  ]
+}

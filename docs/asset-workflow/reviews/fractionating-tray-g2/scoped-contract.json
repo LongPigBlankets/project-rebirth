@@ -1,0 +1,110 @@
+{
+  "id": "fractionating_tray_g2",
+  "name": "Fractionating Tray G2 \u00b7 Sieve tray",
+  "family": "process_column",
+  "grade": 2,
+  "tech_level": 4,
+  "industry": "chemistry",
+  "kind": "slot_section",
+  "footprint": [
+    2,
+    2
+  ],
+  "placeable": false,
+  "height_max": 2.6,
+  "ports": [],
+  "port_areas": [],
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+  "budget": {
+    "near": 1400000,
+    "medium": 300000,
+    "far": 100000,
+    "surfaces": 42
+  },
+  "mount": {
+    "interface": "column/process-section-v1",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "section": {
+    "shell_diameter_m": 2.4,
+    "height_m": 2.6,
+    "flange_outer_diameter_m": 2.58,
+    "joint_spool_m": 0.2,
+    "stack_pitch_m": 2.8,
+    "clearance": {
+      "min": [
+        -1.75,
+        -0.101,
+        -1.75
+      ],
+      "max": [
+        1.75,
+        2.601,
+        1.75
+      ]
+    },
+    "tray_elevations_m": [
+      0.25,
+      0.75,
+      1.25,
+      1.75,
+      2.25
+    ],
+    "side_draw": {
+      "id": "SideDraw",
+      "position": [
+        1.55,
+        0.3,
+        0
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "bore_m": 0.15
+    },
+    "liquid_transfer": "Independent alternating NE/SW downcomers within section. Bottom seal leg extends 0.1m into chassis spool; host collector/distributor must route it onto opposite inlet side of the next section. Mechanical stack preview does not implement this host fluid circuit.",
+    "cladding_outer_diameter_m": 2.504,
+    "insulation_radial_m": 0.05,
+    "hole_diameter_m": 0.012,
+    "hole_pitch_m": 0.035,
+    "tray_thickness_m": 0.003
+  },
+  "design": {
+    "scope": "Mounted five-stage sieve section; same mount, flange, side draw and clearance as approved G1.",
+    "materials": "Shared satin steel pressure shell, sheet-grey insulation jacket, chemistry-green top collar, satin decks and instruments, dark fasteners, small safety-yellow davit accents.",
+    "mechanism": "Five truly perforated decks with alternating sealed downcomers, bolted removable panels and independent gauges. Side draw stays east at 0.30m.",
+    "presentation": "Closed shell default. Explanatory cutaway hides front shell and front gauges.",
+    "limits": "No working davit animation, hydraulic performance or game integration claimed. Near holes use nominal drilling dimensions; medium/far deliberately coarsen visual pitch and diameter together."
+  },
+  "overrides": [
+    "Retain G1 non-placeable metadata and mount envelope, replacing the old physically undersized 1x1 placeholder.",
+    "50mm radial insulation on a 2.4m shell plus 2mm jacket produces 2.504m outer diameter, correcting the brief arithmetic of 2.6m.",
+    "Active deck holes are counted after excluding downcomers, seal pans, stiffeners, panel joints and the draw pocket; do not use the approximate 4200 holes as capacity.",
+    "600mm manway spans the adjacent tray plane; maintenance requires removing the bolted service panel. Cover is seated on a raised face and supported by a davit.",
+    "Side-draw pocket uses a small raised collection well at the bottom tray, preserving the existing 0.30m outlet datum.",
+    "Five-stage section still requires host liquid redistribution at inter-section spool.",
+    "Sieve trays are not universally better at low vapour load; no arbitrary first-deck weeping threshold or rated throughput is invented."
+  ],
+  "sources": [
+    {
+      "url": "https://www.sulzer.com/en/shared/products/sieve-trays",
+      "use": "Sieve plate function and 5\u201325mm hole size options; 12mm is our game-scale choice."
+    },
+    {
+      "url": "https://www.sulzer.com/en/products/separation-technology/trays",
+      "use": "Sieve versus bubble-cap operating range; no universal turndown improvement claim."
+    }
+  ]
+}

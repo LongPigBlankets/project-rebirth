@@ -1,0 +1,10 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "evidence": "approved, let's move onto electrical G2",
+  "stage": ".asset-image/electrical-g1/v7",
+  "artifact_hashes": {
+    "workshop_room_electrical.glb": "69d270f7b6de8c773b0b576ba7dfdd84d1b6d61675e0af1c3896398cb155c809",
+    "workshop_room_electrical.blend": "320e8e31a1967795f70b0e32fddf8bb8aff329f4b8e18989a9966d5b8409082a"
+  }
+}

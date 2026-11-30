@@ -36,6 +36,17 @@ func _init() -> void:
 	expect(not Assembly.validate(host,host_spec,part,wrong,"tool").is_empty(),"mismatched attachment refused")
 	rotor.position.y=5
 	expect(not Assembly.validate(host,host_spec,part,part_spec,"tool").is_empty(),"moving part outside socket refused")
+	var extended:=host_spec.duplicate(true)
+	extended.sockets[0]["component_clearances"]=[{"part_id":part_spec.id,"group":"Rotor","min":[-.3,0,-.3],"max":[.3,6,.3]}]
+	expect(Assembly.validate(host,extended,part,part_spec,"tool").is_empty(),"Explicit group extension accepted")
+	var impostor:=part_spec.duplicate(true);impostor.id="different_part"
+	expect(not Assembly.validate(host,extended,part,impostor,"tool").is_empty(),"Other part cannot use extension")
+	extended.sockets[0].component_clearances[0].group="WrongGroup"
+	expect(not Assembly.validate(host,extended,part,part_spec,"tool").is_empty(),"Other group cannot use extension")
+	extended.sockets[0].component_clearances[0].group="Rotor"
+	rotor.position.x=2
+	expect(not Assembly.validate(host,extended,part,part_spec,"tool").is_empty(),"Named group still constrained horizontally")
+	rotor.position.x=0
 	rotor.position.y=1
 	expect(Assembly.mount(host,host_spec,part,part_spec,"tool").is_empty(),"attachment mounted")
 	expect((part.transform*origin.transform).is_equal_approx(Transform3D.IDENTITY),"mount and socket align")

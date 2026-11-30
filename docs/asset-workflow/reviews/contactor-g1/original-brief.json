@@ -1,0 +1,250 @@
+{
+  "id": "contactor_g1",
+  "name": "Contactor G1 \u00b7 Basic scrubber",
+  "family": "process_column",
+  "ladder": "contactor",
+  "grade": 1,
+  "tech_level": 2,
+  "industry": "chemistry",
+  "kind": "module",
+  "role": "Washes a gas with a liquid. Standing in the gas line between a Retort and a Condenser it takes ammonia and tar fog out of raw coal gas with water, and the loaded liquor leaves north as ammonia liquor. The Contactor needs no connector area: it carries one gas in, one gas out, one liquid in and one liquid out, and no class repeats on the same side, so each stays a single port on its own edge. The media decides the product, which is the whole point of the ladder: water gives ammonia liquor, wash oil gives benzole, lime slurry takes acid gases out. It is the module that turns Coal Gas G1 into scrubbed town gas.",
+  "real_world": "A gasworks coke-packed scrubber tower of about 1860 to 1900: square brick shell with iron corner straps, oak grid decks carrying broken coke, a reaction-driven rotating water spray at the top and a hydraulic seal at the base so the gas cannot follow the liquor out. References: Meade, 'Modern Gasworks Practice' (1916), washer-scrubbers and tower scrubbers; the Beckton and Nine Elms tower scrubbers of the London gasworks; Hughes, 'The Gas Engineer's Handbook', liquor seals and standpipes.",
+  "efficiency_story": "There is no rung below: the alternative is no scrubber, where gas goes to the holder carrying its ammonia and its tar fog, fouls every main downstream and loses the ammonia entirely. Packing is what makes a tower beat a tank: broken coke spread over five grid decks gives hundreds of square metres of wetted film in six cubic metres of brickwork, so one pass at walking speed takes out what a bubbling tank could not manage in many. The water is gravity-fed and the spray turns on its own reaction, so the whole module runs without a single drive.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 7.0,
+  "ports": [
+    {
+      "id": "gas_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "air_gas"
+      ]
+    },
+    {
+      "id": "gas_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "air_gas"
+      ]
+    },
+    {
+      "id": "media_in",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "aromatics",
+        "solvent"
+      ]
+    },
+    {
+      "id": "spent_out",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "ammonia_liquor",
+        "black_water",
+        "sour_water"
+      ]
+    }
+  ],
+  "hero": "The brick tower: a 2.6 x 2.6 m square shaft of 0.34 m brickwork standing 5.4 m out of the slab a little north of centre, banded by iron corner straps and tie rods every 1.2 m, with a 0.6 m cleaning door on the south face through which the wet coke and the running film can be seen.",
+  "tall_element": "The vent standpipe and its overflow bell rising out of the painted hood on the cast top cover to 7.0 m - the only thing on the module above brick height, and the piece that shows the tower is breathing.",
+  "components": [
+    {
+      "name": "Slab and liquor sump",
+      "function": "carries the tower and holds the liquor the tower drains into",
+      "form": "concrete slab 5.6 x 5.6 x 0.3 m with a brick-lined sump 1.2 x 1.2 x 0.8 m sunk into it at the north-west corner, a cast grating over the sump and a brick kerb round the tower base",
+      "materials": [
+        "concrete",
+        "brick",
+        "iron"
+      ],
+      "place": "slab over the whole footprint less a 0.2 m margin, 0 to 0.3 m; sump sunk below it at the north-west, -0.5 to 0.3 m",
+      "connects_to": [
+        "Brick tower",
+        "Liquor seal and draw"
+      ]
+    },
+    {
+      "name": "Brick tower",
+      "function": "the shell: holds the packing, the gas and the falling water",
+      "form": "square brick shaft 2.6 x 2.6 m in plan and 5.4 m tall, walls 0.34 m of engineering brick in English bond, wrought-iron corner straps and four tie rods with cast washer plates every 1.2 m, a 0.6 x 0.9 m cast cleaning door on the south face at 1.2 m and a second at 3.6 m",
+      "materials": [
+        "brick",
+        "iron"
+      ],
+      "place": "centred 0.3 m north of the pad centre, 0.3 to 5.7 m",
+      "connects_to": [
+        "Slab and liquor sump",
+        "Coke packing on timber grids",
+        "Top cover and hood",
+        "Gas bends"
+      ]
+    },
+    {
+      "name": "Coke packing on timber grids",
+      "function": "spreads the water into a film over a huge surface so the gas meets liquid everywhere",
+      "form": "five oak grid decks of 0.1 m square bars at 0.12 m gaps, at 0.9 m spacing, each carrying 0.35 m of broken coke of about 0.06 m size; the top deck is visible through the upper cleaning door",
+      "materials": [
+        "wood",
+        "dark"
+      ],
+      "place": "inside the tower at 1.0, 1.9, 2.8, 3.7 and 4.6 m",
+      "connects_to": [
+        "Brick tower",
+        "Rotating spray head"
+      ]
+    },
+    {
+      "name": "Rotating spray head",
+      "function": "throws the wash liquor evenly over the top deck; the module's one moving part and it drives itself",
+      "form": "cast-iron water box 0.6 x 0.6 x 0.4 m under the cover with a bronze bearing carrying a reaction-driven spray arm 1.1 m across with eight canted jets, turning about once a second on the water it throws",
+      "materials": [
+        "iron",
+        "brass"
+      ],
+      "place": "inside the tower under the cover, 5.0 to 5.5 m",
+      "connects_to": [
+        "Media riser and gauge board",
+        "Coke packing on timber grids"
+      ]
+    },
+    {
+      "name": "Top cover and hood",
+      "function": "closes the shaft, collects the washed gas, vents the tower and shelters the spray-box inspection opening; the painted element and the tall cue",
+      "form": "cast plate cover 2.8 x 2.8 m on a brick corbel with four lifting eyes, and above it a 1.1 m square hood 0.9 m tall with louvred sides over the spray-box inspection opening; out of the hood a 0.2 m cast vent standpipe rises to an overflow bell at 7.0 m that spills into a catch pan and a fall pipe down the north face, so an over-filled tower shows itself at the top",
+      "materials": [
+        "blue",
+        "iron"
+      ],
+      "place": "on top of the tower, cover and hood 5.7 to 6.6 m; vent standpipe and overflow bell 6.6 to 7.0 m",
+      "connects_to": [
+        "Brick tower",
+        "Gas bends"
+      ]
+    },
+    {
+      "name": "Gas bends",
+      "function": "brings raw gas in low on the west and takes washed gas out on the east at pipe height",
+      "form": "two 0.35 m cast-iron bends with bolted flanges: the inlet rises from the west flange at 0.45 m through the brickwork at 0.9 m below the bottom grid; the outlet leaves under the cover at 5.5 m and falls down the east face in three flanged lengths on cast brackets to the east flange at 0.45 m, with a 0.35 m butterfly damper and a lever at 1.3 m",
+      "materials": [
+        "iron"
+      ],
+      "place": "west face 0.45 to 0.9 m, east face 0.45 to 5.5 m",
+      "connects_to": [
+        "gas_in",
+        "Brick tower",
+        "Top cover and hood",
+        "gas_out"
+      ]
+    },
+    {
+      "name": "Liquor seal and draw",
+      "function": "lets liquor out while keeping the gas in - the one detail that makes a gasworks scrubber safe to run",
+      "form": "a 0.25 m cast standpipe from the tower base down into the sump, dipping 0.6 m under the liquor as a hydraulic seal, with an overflow bell that spills into the sump and a 0.15 m draw line with a brass cock at 0.9 m to the north flange at 0.65 m",
+      "materials": [
+        "iron",
+        "brass"
+      ],
+      "place": "north-west, from the tower base at 0.4 m down into the sump at -0.4 m, draw line up to the north edge at 0.65 m",
+      "connects_to": [
+        "Brick tower",
+        "Slab and liquor sump",
+        "spent_out"
+      ]
+    },
+    {
+      "name": "Media riser and gauge board",
+      "function": "carries wash liquor to the spray box and shows what the tower is doing",
+      "form": "a 0.1 m riser from the south flange at 0.65 m up the south-east corner to the water box at 5.2 m, with a brass stop cock at 1.2 m and a small header tank 0.5 m across at 5.3 m; at 1.4 m a timber board 0.6 x 0.8 m carrying a hydraulic gauge in a brass case, a liquor sight box with a glass front, and the coke-charge record slate",
+      "materials": [
+        "iron",
+        "wood",
+        "brass"
+      ],
+      "place": "south-east corner riser 0.65 to 5.3 m; board on the south face of the tower at 1.4 m, facing the south-west camera",
+      "connects_to": [
+        "media_in",
+        "Rotating spray head",
+        "Brick tower"
+      ]
+    }
+  ],
+  "circuits": [
+    "gas_in (west [0,1], 0.45 m gas) -> west Gas bend -> through the brickwork at 0.9 m into the tower under the bottom grid -> up through the Coke packing on timber grids against the falling water -> under the Top cover and hood -> east Gas bend down the east face -> butterfly damper -> gas_out (east [2,1], 0.45 m). A pipe run brings raw gas from a Retort gas_out (east [3,1], 0.45 m) on the west and carries washed gas on to the installed Condenser gas_in (west [0,1], 0.45 m) on the east, so the module sits in a straight west-east gas line without either neighbour having to stand against it.",
+    "media_in (south [1,2], 0.65 m liquid) -> Media riser up the south-east corner -> stop cock -> header tank -> water box -> Rotating spray head -> film over the coke on all five grids.",
+    "Liquor draining off the bottom grid -> tower base -> Liquor seal standpipe dipping under the sump liquor -> overflow bell -> Slab and liquor sump -> brass cock -> spent_out (north [0,0], 0.65 m).",
+    "Tower head space -> hood -> vent standpipe -> overflow bell at 7.0 m: the tower's only relief, spilling to a catch pan and a fall pipe rather than holding pressure."
+  ],
+  "paint": {
+    "painted": "the cast top cover and its louvred hood, the top 0.7 m of the module and the only part of it visible over a neighbouring tower; about a twelfth of what the cameras see, which is where a TL2 module should sit",
+    "plain": "the brick shaft, iron straps and tie rods, both gas bends, the seal standpipe, the sump and the slab stay brick, dark iron and concrete"
+  },
+  "accents": [
+    "brass: the bronze spray bearing, the stop cock on the media riser, the draw cock on the liquor seal and the hydraulic gauge case on the board (TL2 cue, on every item a hand touches)"
+  ],
+  "moving_groups": [
+    {
+      "name": "SprayArm",
+      "pivot": "bronze bearing in the water box at 5.2 m",
+      "motion": "turns about once a second on the reaction of its own eight jets whenever wash liquor is running"
+    },
+    {
+      "name": "DamperLever",
+      "pivot": "butterfly damper spindle on the outlet bend at 1.3 m",
+      "motion": "the lever swings against its quadrant when the gas path is opened or shut"
+    }
+  ],
+  "state_cues": {
+    "idle": "spray arm still, coke dry and pale behind the cleaning doors, no spill at the overflow bell, sump low",
+    "running": "spray arm turning, the coke dark and glistening through both cleaning doors, a steady spill at the overflow bell and a ring of damp brick at the tower base",
+    "blocked": "spray arm still with the riser full, liquor standing to the top of the sight box, the overflow bell drowned and the damper lever swung shut"
+  },
+  "differs_from_previous": [],
+  "capital_components": [
+    "vessel",
+    "piping",
+    "brick",
+    "coke"
+  ],
+  "slot_form": "A 2.4 m section holding one coke-packed bed: a plain riveted shell with an oak-framed media hatch 0.6 m square on the south face through which the coke charge is shovelled, a ring of eight small wash-water tappings around the collar just under the top flange, and a liquor sight box with a brass frame beside the manway. It is the only slot section that shows timber, and the only one whose media is meant to be dug out and replaced. The slot form loses the reaction spray head, the liquor sump and both gas bends; the chassis supplies all three - wash liquor comes down from the section above or from the chassis reflux, the liquor falls to the chassis skirt sump, and the gas path is the tower itself - so a slotted Contactor is the same grade as the stand-alone one and only looks simpler.",
+  "accent_waivers": [],
+  "open_questions": [
+    "The media decides the product, so one module id covers water washing, oil washing and lime washing. Does the Contactor take its media as a consumed input good through media_in, or as an installed capital item like a catalyst that the player swaps? The spray head, the packing and the liquor seal are drawn for a consumed liquid.",
+    "Spent liquor leaves as one port carrying four different goods depending on the media. A G1 scrubber has nothing else to emit, so one port is right here; but if the owner ever wants a second liquid outlet on this ladder it banks with spent_out into a single out area rather than needing a second edge, which is how G3 handles the load that regeneration drives off."
+  ]
+}

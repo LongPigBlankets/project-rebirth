@@ -1,0 +1,362 @@
+{
+  "id": "column_g2",
+  "name": "Column G2 \u00b7 Three-slot chassis",
+  "family": "process_column",
+  "ladder": "column",
+  "grade": 2,
+  "tech_level": 4,
+  "industry": "chemistry",
+  "kind": "module",
+  "role": "The middle chassis: three slots, so three cuts off one fire. This is the tower that makes a crude run worth the plant - naphtha, kerosene and gas oil from one feed - and the first one where an upgrade slot (a caustic wash, a hydrotreat) is worth filling. The contract is G1's exactly: the same heat port on the west, the same overhead port on the east, the same in area on the south and the same out area on the north. The third cut is a third stub inside the out area, not a new port, so a G1 plant upgraded in place keeps every run it had drawn and the player simply draws one more from the spare stub - each stub in an area routes on its own, to its own building.",
+  "real_world": "A post-war welded crude tower of the 1950s: welded skirt, insulated and clad shell, external reflux drum and pump on a bracket platform, vertical thermosyphon reboiler, caged stair with yellow handrail, valved side-draw manifold. References: W. L. Nelson, 'Petroleum Refinery Engineering' (4th ed., 1958), crude and vacuum tower arrangements; Kern, 'Process Heat Transfer' (1950), vertical thermosyphon reboiler practice; Lummus and Foster Wheeler refinery tower general arrangements of the 1950s.",
+  "efficiency_story": "G1 boils everything through one reboiler pass and takes whatever reflux the trim condenser happens to knock back. G2 runs a real reflux loop: the overhead is drummed, part is pumped back to the top of the stack under control and the rest leaves. Controlled reflux is what turns a rough split into three sharp cuts, so feed that G1 would have left in the bottoms leaves as a saleable middle distillate on the same fire. The vertical thermosyphon reboiler circulates by density difference instead of standing still and boiling, so the same throat puts more of its duty into the liquid and less into the shell.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 12.4,
+  "ports": [
+    {
+      "id": "heat_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "heat",
+      "height": 1.05,
+      "carries": [
+        "heat"
+      ]
+    },
+    {
+      "id": "vapour_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "fuel_gas",
+        "coal_gas",
+        "olefins"
+      ]
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "feed_area",
+      "kind": "in",
+      "area": "pipe",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "connections": [
+        {
+          "id": "feed",
+          "transport_class": "liquid",
+          "carries": [
+            "crude_oil",
+            "tar",
+            "diesel",
+            "naphtha"
+          ]
+        },
+        {
+          "id": "coolant",
+          "transport_class": "liquid",
+          "carries": [
+            "water"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draw_area",
+      "kind": "out",
+      "area": "pipe",
+      "offset": [
+        2,
+        0
+      ],
+      "direction": "north",
+      "connections": [
+        {
+          "id": "bottom",
+          "transport_class": "liquid",
+          "carries": [
+            "heavy_oil_fraction",
+            "vacuum_residue",
+            "tar"
+          ]
+        },
+        {
+          "id": "side_draw_1",
+          "transport_class": "liquid",
+          "carries": [
+            "diesel",
+            "kerosene",
+            "light_oil",
+            "aromatics"
+          ]
+        },
+        {
+          "id": "side_draw_2",
+          "transport_class": "liquid",
+          "carries": [
+            "naphtha",
+            "kerosene",
+            "solvent",
+            "light_oil"
+          ]
+        },
+        {
+          "id": "side_draw_3",
+          "transport_class": "liquid",
+          "carries": [
+            "heavy_oil_fraction",
+            "lubricant",
+            "diesel",
+            "aromatics"
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "The tower, now three sections: a 2.4 m clad shell on a 1.4 m welded skirt, an 8.6 m insulated barrel from 1.9 m to 10.5 m banded at each flange and at each of the four chassis spool rings, capped by the painted head at 11.2 m. The reflux drum stands out on its own platform on the east face at 8.4 m, in full view of the north-east camera.",
+  "tall_element": "The overhead line and its goose-neck at 12.4 m, with an amber stack light on a 0.6 m mast bolted to the top stair standard beside it.",
+  "components": [
+    {
+      "name": "Slab, bund and skirt",
+      "function": "carries the tower, holds any spill and drains it, and encloses the sump and the reboiler legs",
+      "form": "concrete slab 5.6 x 5.6 x 0.5 m with a 0.15 m kerbed bund on the south and east edges and a 0.6 m grated sump at the south-east corner; on it a welded steel skirt 2.5 m diameter x 1.4 m of 16 mm plate, base ring on twelve anchor chairs, a 0.8 x 1.4 m bolted access door facing south-west, two 0.3 m vent slots and a lagged band at the top",
+      "materials": [
+        "concrete",
+        "iron",
+        "Lagging"
+      ],
+      "place": "slab over the whole footprint less a 0.2 m margin, 0 to 0.5 m; skirt centred, 0.5 to 1.9 m",
+      "connects_to": [
+        "Slot stack and spool rings",
+        "Bottom draw, level bridle and instrument cabinet"
+      ]
+    },
+    {
+      "name": "Slot stack and spool rings",
+      "function": "the three filled slots and the four chassis rings between and above them; every chassis nozzle sits on a ring, so no chassis pipe pierces a section",
+      "form": "three cylindrical sections 2.4 m diameter x 2.6 m, welded shells with a bolted flange ring at each end, a 0.6 m manway facing north-west and a 0.15 m side-draw nozzle facing east on each; four chassis spool rings 2.4 m diameter x 0.2 m, each a short barrel between two flange rings with a 0.15 m painted service band - the base ring at 1.9 m carrying the 0.35 m boil-up return and the bottom-draw nozzle, the first joint ring at 4.7 m the 0.2 m feed nozzle, the second joint ring at 7.5 m a bolted blank where G3 opens its pumparound draw, the top ring at 10.3 m the 0.1 m reflux return",
+      "materials": [
+        "iron",
+        "AirBand"
+      ],
+      "place": "centre, 1.9 to 10.5 m: base ring 1.9 to 2.1 m, sections 2.1 to 4.7 m, 4.9 to 7.5 m and 7.7 to 10.3 m, joint rings 4.7 to 4.9 m and 7.5 to 7.7 m, top ring 10.3 to 10.5 m",
+      "connects_to": [
+        "Slab, bund and skirt",
+        "Domed head",
+        "Side-draw manifold",
+        "Reflux drum and pump",
+        "Feed pump skid"
+      ]
+    },
+    {
+      "name": "Domed head",
+      "function": "closes the stack and collects the overhead; the painted element",
+      "form": "ellipsoidal head 2.4 m diameter and 0.6 m deep on a 0.4 m painted collar, a 0.45 m crown nozzle, a spring relief valve on a 0.3 m nozzle with its tailpipe turned up and away, and a 1.2 x 1.2 m grated crown platform with a yellow handrail",
+      "materials": [
+        "blue",
+        "safety_yellow"
+      ],
+      "place": "centre, 10.5 to 11.2 m; platform rail top at 12.3 m",
+      "connects_to": [
+        "Slot stack and spool rings",
+        "Overhead vapour line and trim condenser"
+      ]
+    },
+    {
+      "name": "Overhead vapour line and trim condenser",
+      "function": "takes the overhead to the reflux drum and on to the east port, condensing the reflux cut out of it on the way",
+      "form": "0.45 m welded pipe from the crown to a goose-neck at 12.4 m, down the east face through an expansion loop at 6.0 m to the flange at 0.45 m, with a 0.45 m gate valve at 1.5 m and a 0.15 m painted service band at every flange; on a bracket at 9.2 to 9.9 m a horizontal condenser shell 0.6 m diameter x 2.0 m with a removable stainless tube bundle and a bolted channel cover, fed by a coolant riser up the south-east corner and drained by a closed 0.1 m warm-water line to the slab sump",
+      "materials": [
+        "iron",
+        "stainless",
+        "AirBand"
+      ],
+      "place": "from the crown east and down the east face, 0.45 to 12.4 m",
+      "connects_to": [
+        "Domed head",
+        "feed_area.coolant",
+        "Reflux drum and pump",
+        "vapour_out",
+        "Slab, bund and skirt"
+      ]
+    },
+    {
+      "name": "Reflux drum and pump",
+      "function": "holds the condensed overhead and returns a measured part of it to the top of the stack; the reason G2 makes sharp cuts",
+      "form": "horizontal drum 1.0 m diameter x 2.4 m on a 2.6 x 1.4 m bracket platform with a yellow handrail, a level gauge bridle on the drum face, a 0.5 m motor-driven centrifugal pump below it with a yellow coupling guard, a 0.1 m reflux line rising to the top spool ring's reflux nozzle at 10.4 m and a 0.1 m product line down to the east downcomer",
+      "materials": [
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "east face, platform at 8.4 m, drum axis north-south",
+      "connects_to": [
+        "Overhead vapour line and trim condenser",
+        "Slot stack and spool rings"
+      ]
+    },
+    {
+      "name": "Thermosyphon reboiler and heat throat",
+      "function": "boils the bottom liquid by natural circulation and returns the vapour to the stack",
+      "form": "vertical shell 0.9 m diameter x 3.2 m on a welded saddle frame west of the skirt, a 0.5 m square refractory throat facing west at 1.05 m into a refractory-lined firing chamber at its base, a 0.35 m boil-up return into the base spool ring at 2.0 m, a 0.25 m draw-off leg from the sump, 80 mm lagging under metal cladding and a yellow hazard band on the saddle frame at 2.4 m",
+      "materials": [
+        "iron",
+        "refractory",
+        "Lagging",
+        "safety_yellow"
+      ],
+      "place": "west side between the skirt and the west edge, 0.5 to 3.7 m",
+      "connects_to": [
+        "heat_in",
+        "Slab, bund and skirt",
+        "Bottom draw, level bridle and instrument cabinet"
+      ]
+    },
+    {
+      "name": "Feed pump skid",
+      "function": "lifts feed from the south area's feed stub and preheats it against the bottoms before the feed nozzle",
+      "form": "1.0 m totally enclosed motor on a 2.0 x 1.0 m welded bedplate driving a centrifugal pump, suction from the south edge at 0.65 m, a 0.2 m riser up the south-west face to the feed nozzle on the first joint ring at 4.8 m, and a 0.5 m diameter x 1.6 m feed-bottoms preheater shell lying against the skirt where both streams pass it - the pump discharge on the tube side, the sump draw on the shell side",
+      "materials": [
+        "iron",
+        "stainless"
+      ],
+      "place": "south-west corner, bedplate 0.5 to 0.65 m, motor top 1.7 m; preheater against the north-west of the skirt, 0.6 to 1.1 m",
+      "connects_to": [
+        "feed_area.feed",
+        "Slot stack and spool rings",
+        "Bottom draw, level bridle and instrument cabinet"
+      ]
+    },
+    {
+      "name": "Bottom draw, level bridle and instrument cabinet",
+      "function": "takes residue off the sump under level control and gathers the tower's local readings where an operator can see them without climbing",
+      "form": "a 0.35 m sump nozzle to a 0.25 m line through the feed preheater and round the skirt to the north-east corner at 0.65 m, a control valve with a diaphragm actuator at 1.1 m, and a 1.2 m magnetic level bridle in a stainless chamber with a red-and-white follower strip; beside the bridle a grey sheet cabinet 0.8 x 0.4 x 1.1 m on legs at 0.9 m with three indicating gauges and a glass-fronted chart on the door, and impulse tubing to the reboiler and the three draws",
+      "materials": [
+        "iron",
+        "stainless",
+        "signal_red",
+        "cabinet_grey"
+      ],
+      "place": "west and north of the skirt, inside and just outside the skirt line, 0.5 to 1.9 m; bridle and cabinet turned to the south-west camera, draw line round to the north-east corner",
+      "connects_to": [
+        "Slab, bund and skirt",
+        "Thermosyphon reboiler and heat throat",
+        "Feed pump skid",
+        "draw_area.bottom"
+      ]
+    },
+    {
+      "name": "Side-draw manifold",
+      "function": "carries three cuts down the east face, each through its own seal and control valve, to three stubs of the one out area",
+      "form": "a welded pipe rack 0.6 m off the shell with three 0.15 m draw lines, each having a 0.4 m diameter x 0.7 m seal drum with a sight glass, a control valve at 1.3 m, a thermowell above it and a 0.15 m painted service band; all three turn at 1.0 m round the north-east corner onto the north face, where they meet the out area's stubs beside the bottom draw",
+      "materials": [
+        "iron",
+        "stainless",
+        "AirBand"
+      ],
+      "place": "east face and around the north-east corner, 0.65 to 9.6 m",
+      "connects_to": [
+        "Slot stack and spool rings",
+        "draw_area.side_draw_1",
+        "draw_area.side_draw_2",
+        "draw_area.side_draw_3"
+      ]
+    },
+    {
+      "name": "Caged stair tower",
+      "function": "reaches three manways, the four spool rings, the reflux platform and the crown",
+      "form": "welded tower 1.3 x 1.8 m in plan with eight half-flights of 0.9 m stair rising about 1.31 m each, an intermediate landing between every pair and a full landing at each spool ring (2.1 m, 4.9 m, 7.7 m and 10.5 m), safety-yellow handrails and toe-plates, and a 0.6 m mast at the top carrying an amber stack light",
+      "materials": [
+        "iron",
+        "safety_yellow",
+        "beacon_amber"
+      ],
+      "place": "north-west, 0 to 12.3 m, flights running north-south inside the 1.3 x 1.8 m plan",
+      "connects_to": [
+        "Reflux drum and pump",
+        "Domed head",
+        "Slot stack and spool rings"
+      ]
+    }
+  ],
+  "circuits": [
+    "feed_area.feed (south [1,2] pipe area, liquid stub) -> Feed pump skid suction -> centrifugal pump -> feed-bottoms preheater against the skirt -> 0.2 m riser up the south-west face -> feed nozzle on the first joint spool ring at 4.8 m, above the bottom section.",
+    "heat_in (west [0,1], 1.05 m square throat) -> Thermosyphon reboiler and heat throat firing chamber -> boil-up return into the base spool ring at 2.0 m -> Slot stack and spool rings. A Burner stands against the west edge and the heat passes by touching.",
+    "Slot stack and spool rings overhead -> Domed head crown nozzle -> Overhead vapour line and trim condenser -> Reflux drum and pump: the pumped part returns up the 0.1 m reflux line to the top spool ring's reflux nozzle at 10.4 m, the rest joins the east downcomer -> vapour_out (east [2,1], 0.45 m), which a pipe run carries to the installed Condenser gas_in (west [0,1], 0.45 m).",
+    "feed_area.coolant (south [1,2] pipe area, liquid stub) -> riser up the south-east corner -> trim condenser tube bundle -> 0.1 m warm-water drain -> sump in the slab bund. A pipe run from a Coolant Valve coolant_out (0.65 m liquid) feeds the stub.",
+    "Slot stack bottom -> skirt sump -> Thermosyphon reboiler draw-off leg and boil-up return -> Bottom draw, level bridle and instrument cabinet -> feed preheater -> control valve -> round the skirt -> draw_area.bottom (north [2,0] pipe area, liquid stub).",
+    "Lower section east nozzle -> seal drum -> control valve -> draw_area.side_draw_3; middle section -> draw_area.side_draw_1; upper section -> draw_area.side_draw_2. All three run down the Side-draw manifold and turn at the north-east corner onto the north face, where the three stubs sit beside the bottom draw in the one out area; each takes its own pipe run away from its own stub, so the three cuts and the residue can be sent to four different buildings."
+  ],
+  "paint": {
+    "painted": "the ellipsoidal head, its 0.4 m collar and the reflux drum shell on the east platform: the top of the tower and the one vessel that stands proud of it, about a tenth of what the cameras see",
+    "plain": "clad and lagged barrel, skirt, reboiler, pump skid, manifold, stair and slab stay bare steel, cladding and concrete"
+  },
+  "accents": [
+    "safety_yellow: handrails and toe-plates on the stair tower, the reflux platform and the crown, the reflux-pump coupling guard at 8.4 m and the hazard band on the reboiler saddle at 2.4 m - all of it above 2.4 m or on the north-west, never within 1 m of the in or out area",
+    "beacon_amber: the stack light on the 0.6 m mast at the top of the stair tower at 12.3 m",
+    "signal_red: the follower strip on the magnetic level bridle, the one reading that stops the tower",
+    "AirBand: 0.15 m painted service bands at every valve and flange on the overhead line, the four spool rings and the side-draw manifold"
+  ],
+  "moving_groups": [
+    {
+      "name": "RefluxPump",
+      "pivot": "pump shaft on the bracket platform at 8.6 m",
+      "motion": "motor fan and coupling turn under the yellow guard whenever reflux is running"
+    },
+    {
+      "name": "FeedPump",
+      "pivot": "pump shaft on the bedplate at 0.65 m",
+      "motion": "motor fan turns while feed is being taken"
+    },
+    {
+      "name": "BottomControlValve",
+      "pivot": "diaphragm actuator stem at 1.1 m on the bottoms line",
+      "motion": "the stem rises and falls in small steps as the level bridle moves"
+    },
+    {
+      "name": "LevelFollower",
+      "pivot": "the magnetic follower in the stainless bridle chamber",
+      "motion": "slides up and down the red-and-white strip with the bottom level"
+    }
+  ],
+  "state_cues": {
+    "idle": "throat dark, stack light off, both pumps still, all three sight glasses dry, follower at the bottom of the bridle",
+    "running": "ember glow at the throat and shimmer above the reboiler cladding, drips in all three seal-drum sight glasses, both pumps turning, follower sitting mid-bridle, amber light steady",
+    "blocked": "follower at the top of the bridle, bottoms control valve shut, amber stack light flashing, reflux pump stopped and the relief valve lifting on the head"
+  },
+  "differs_from_previous": [
+    "hero grows a section: the barrel goes from 5.8 m over two slots to 8.6 m over three and the tower from 9.0 m to 12.4 m, a third taller, and it gains a reflux drum on an outboard platform that G1 does not have",
+    "material era moves from riveted dark iron with brass gauge cases and black cables (TL3) to welded and clad painted steel with safety-yellow rails, a stainless level bridle and painted pipe service bands (TL4)",
+    "accent count rises from two (cable, brass) to four (yellow rails and guards, amber stack light, red level strip, painted service bands), and the reboiler changes shape from a horizontal brick-pier kettle to a 3.2 m vertical thermosyphon shell"
+  ],
+  "capital_components": [
+    "vessel",
+    "piping",
+    "frame",
+    "motor",
+    "moving_parts",
+    "concrete",
+    "insulation"
+  ],
+  "slot_form": "",
+  "accent_waivers": [],
+  "open_questions": [
+    "G2 carries no contract_delta: the third cut is a third stub inside the out area the G1 chassis already has, and a connection is not a port. Confirm that is how the owner wants grade growth expressed on every ladder whose grade is capacity, because it means an upgraded plant never gains a live port pointing at an occupied tile - the whole family of upgrade-collision questions disappears with it.",
+    "The reflux drum is drawn as part of the chassis, not as a slot. If reflux is what separates G1 from G2 in play as well as in looks, the recipe rules need to say what a G1 tower loses - a yield penalty, a grade cap on the cuts, or nothing."
+  ]
+}

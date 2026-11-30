@@ -1,0 +1,10 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "evidence": "cool, approved. next let's do computing G1",
+  "stage": ".asset-image/electrical-g2/v8",
+  "artifact_hashes": {
+    "workshop_room_electrical_g2.blend": "75522d952ed74b825914fd6b25b999b341c6b43f00c0210f18a2ee873f18c2cb",
+    "workshop_room_electrical_g2.glb": "ef54b5da9b877e2dba0d52e5a9054b5dce922055c15532cfee3f3b9bfd4528e1"
+  }
+}

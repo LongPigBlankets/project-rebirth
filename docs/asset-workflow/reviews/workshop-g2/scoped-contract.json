@@ -1,0 +1,165 @@
+{
+  "asset_id": "workshop",
+  "game_id": "advanced_workshop",
+  "grade": 2,
+  "tech_level": 2,
+  "footprint_metres": [
+    8,
+    8
+  ],
+  "height_max": 4,
+  "worker_slots": 4,
+  "entrance": "south +Z",
+  "ports": [],
+  "sockets": [
+    {
+      "id": "west_north",
+      "interface": "workshop/room-door-v1",
+      "position": [
+        -4,
+        0.3,
+        -2
+      ],
+      "rotation_deg": [
+        0,
+        -90,
+        0
+      ],
+      "clearance": {
+        "min": [
+          -2,
+          0,
+          0
+        ],
+        "max": [
+          2,
+          6,
+          4
+        ]
+      },
+      "cover_group": "BayCover_west_north",
+      "opening_width": 1.6,
+      "opening_height": 2.15,
+      "threshold_height": 0.3,
+      "host_wall_distance": 0.57,
+      "reserved_footprint_metres": [
+        4,
+        4
+      ],
+      "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+    },
+    {
+      "id": "west_south",
+      "interface": "workshop/room-door-v1",
+      "position": [
+        -4,
+        0.3,
+        2
+      ],
+      "rotation_deg": [
+        0,
+        -90,
+        0
+      ],
+      "clearance": {
+        "min": [
+          -2,
+          0,
+          0
+        ],
+        "max": [
+          2,
+          6,
+          4
+        ]
+      },
+      "cover_group": "BayCover_west_south",
+      "opening_width": 1.6,
+      "opening_height": 2.15,
+      "threshold_height": 0.3,
+      "host_wall_distance": 0.57,
+      "reserved_footprint_metres": [
+        4,
+        4
+      ],
+      "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+    },
+    {
+      "id": "east_north",
+      "interface": "workshop/room-door-v1",
+      "position": [
+        4,
+        0.3,
+        -2
+      ],
+      "rotation_deg": [
+        0,
+        90,
+        0
+      ],
+      "clearance": {
+        "min": [
+          -2,
+          0,
+          0
+        ],
+        "max": [
+          2,
+          6,
+          4
+        ]
+      },
+      "cover_group": "BayCover_east_north",
+      "opening_width": 1.6,
+      "opening_height": 2.15,
+      "threshold_height": 0.3,
+      "host_wall_distance": 0.57,
+      "reserved_footprint_metres": [
+        4,
+        4
+      ],
+      "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+    },
+    {
+      "id": "east_south",
+      "interface": "workshop/room-door-v1",
+      "position": [
+        4,
+        0.3,
+        2
+      ],
+      "rotation_deg": [
+        0,
+        90,
+        0
+      ],
+      "clearance": {
+        "min": [
+          -2,
+          0,
+          0
+        ],
+        "max": [
+          2,
+          6,
+          4
+        ]
+      },
+      "cover_group": "BayCover_east_south",
+      "opening_width": 1.6,
+      "opening_height": 2.15,
+      "threshold_height": 0.3,
+      "host_wall_distance": 0.57,
+      "reserved_footprint_metres": [
+        4,
+        4
+      ],
+      "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+    }
+  ],
+  "bay_covers": "Separate named static groups, removed for attachment review; no animation claim",
+  "roof": "Double pitched side planes with raised central glazed/louvred monitor, capped ridge, standing seams, guttering; under 4m",
+  "production_surface_limit": 5,
+  "appearance_surface_limit": 14,
+  "upgrade": "G3 must preserve these four side socket transforms; north bays may be added later. Room heights require their own clearance checks. Gameplay composition is deferred."
+}

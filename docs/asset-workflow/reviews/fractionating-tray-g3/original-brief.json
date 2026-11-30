@@ -1,0 +1,161 @@
+{
+  "id": "fractionating_tray_g3",
+  "name": "Fractionating Tray G3 \u00b7 Valve tray",
+  "family": "process_column",
+  "ladder": "fractionating_tray",
+  "grade": 3,
+  "tech_level": 4,
+  "industry": "chemistry",
+  "kind": "slot_section",
+  "role": "The sieve deck's turndown problem solved. Each hole gets a disc that sits closed on the deck and is lifted only as far as the vapour pushes it, so the deck keeps its liquid seal from full rate down to a fifth of it. The same slot, six stages, and a column that separates just as well when the settlement is running it at half load.",
+  "real_world": "A valve-tray section of the 1960s and 70s: Koch Flexitray or Glitsch Ballast type liftable discs on a perforated deck, a segmental downcomer on every deck alternating side by side, bolted deck inspection hatches on the shell. References: Kister, 'Distillation Design' (1992), valve tray hydraulics and turndown; Koch-Glitsch 'Ballast Tray Design Manual'; Glitsch Bulletin 4900 valve unit proportions.",
+  "efficiency_story": "A sieve deck holds liquid only while the vapour jets hard enough; at low rate it weeps and the stage stops working. A valve unit is a light disc that sits closed on the deck and lifts only as far as the vapour pushes it, so the open area follows the rate instead of being fixed at build time. The gain is turndown, not a lower pressure drop: a valve deck's dry drop is in fact a little higher than a sieve deck's at the same open area, because the vapour has to lift the disc before it can pass. What it buys is a drop that stays almost flat from full rate down to a fifth of it, and six stages that all keep their liquid seal across that whole range, where a sieve section loses its bottom deck below about half rate. A plant that runs its column in short bursts gets the same product quality as one running flat out, and the decks can be packed closer at 0.42 m because a deck that never weeps needs less clear height above it for entrainment.",
+  "footprint": [
+    1,
+    1
+  ],
+  "height_max": 2.6,
+  "ports": [],
+  "hero": "The section shell: a 2.4 m welded cylinder 2.6 m tall clad to 2.6 m outside diameter with six deck bands, a vertical row of six 0.35 m bolted inspection hatches up the south face, and a zig-zag of six downcomer chambers standing 0.3 m proud of the cladding on alternate quadrants. Against G2's smooth clad wall the section reads as a busy, faceted cylinder from every camera - that, not a change of material era, is what makes a G3 section unmistakable.",
+  "tall_element": "The downcomer zig-zag: six welded chambers 0.35 m wide and 0.55 m tall stepping alternately up the north-east and south-west quadrants from 0.25 m to 2.35 m, each with its own gauge glass, far bulkier than the single flush standpipe line of G1 and G2; with the 1.4 m davit post on the north-west it is the section's whole outline.",
+  "components": [
+    {
+      "name": "Section shell, cladding and paint collar",
+      "function": "the pressure boundary, its insulation, the section's band of tower colour, and the plate and tappings that say what the section will do",
+      "form": "welded cylinder 2.4 m diameter x 2.6 m of 12 mm plate with a flanged joint at each end, 50 mm insulation under sheet cladding to 2.6 m outside diameter, six shallow raised bands at the deck lines, and the top 0.7 m of cladding painted; on the south-west face at 1.5 m a stamped plate 0.25 x 0.15 m reading deck count, valve count and the turndown ratio, with two 0.05 m thermowells and a 0.025 m differential-pressure tapping pair across the deck stack under a painted service band, tubing dropped to the chassis rack at the lower flange",
+      "materials": [
+        "iron",
+        "stainless",
+        "blue",
+        "AirBand"
+      ],
+      "place": "the whole section, 0 to 2.6 m in section coordinates; plate and tappings on the south-west at 1.5 m, facing the south-west camera",
+      "connects_to": [
+        "Valve decks and segmental downcomers",
+        "Deck inspection hatches",
+        "Downcomer chambers and gauge glasses",
+        "Davit manway"
+      ]
+    },
+    {
+      "name": "Valve decks and segmental downcomers",
+      "function": "the six contacting stages, each holding its liquid seal from full rate down to a fifth of it and each handing its liquid to the deck immediately below",
+      "form": "six decks of 3 mm stainless plate at 0.42 m spacing, each with about 380 liftable valve units - 48 mm discs seating closed on 39 mm deck holes, lifted by the vapour and stopped at 8 to 10 mm by their own three legs, about 12 per cent of the deck open at full lift - plus a 50 mm outlet weir and a bolted centre panel; each deck has its own segmental downcomer, a plate chord 0.5 m across alternating side deck by deck and ending 35 mm above the deck below inside that deck's 60 mm inlet seal pan, so no deck is bypassed; only the lowest deck's downcomer takes a 0.1 m seal leg through the bottom flange. The field of discs, some seated and some lifted, is what an open hatch shows",
+      "materials": [
+        "stainless"
+      ],
+      "place": "inside the shell at 0.20 m, 0.62 m, 1.04 m, 1.46 m, 1.88 m and 2.30 m; downcomers alternating north-east and south-west",
+      "connects_to": [
+        "Section shell, cladding and paint collar",
+        "Downcomer chambers and gauge glasses",
+        "Side-draw pan and nozzle"
+      ]
+    },
+    {
+      "name": "Deck inspection hatches",
+      "function": "lets a deck be checked without opening the main manway; the section's outside signature",
+      "form": "six 0.35 m bolted hatches in a vertical row up the south face, one just above each deck, each on a raised 0.1 m boss with a six-bolt cover, a lifting handle and a red band on the cover rim warning that it must not be opened while the tower is up; the row is wide enough to break the cylinder's outline from the south-west camera",
+      "materials": [
+        "stainless",
+        "signal_red"
+      ],
+      "place": "south face at 0.30 m, 0.72 m, 1.14 m, 1.56 m, 1.98 m and 2.40 m, facing the south-west camera",
+      "connects_to": [
+        "Section shell, cladding and paint collar",
+        "Valve decks and segmental downcomers"
+      ]
+    },
+    {
+      "name": "Downcomer chambers and gauge glasses",
+      "function": "encloses each deck's own downcomer where it runs outboard of the shell and shows that stage's level on its own glass",
+      "form": "six welded chambers 0.35 m wide, 0.2 m deep and 0.55 m tall standing 0.3 m proud of the cladding, one per deck and alternating quadrant with the downcomer it serves, each with a 0.15 m gauge glass in a stainless frame, the deck number stamped on the frame and a drain plug; they step up the shell in a zig-zag rather than stacking, so a glass that is full names one deck and no other",
+      "materials": [
+        "stainless"
+      ],
+      "place": "outside the cladding, alternating north-east and south-west at 0.25 m, 0.67 m, 1.09 m, 1.51 m, 1.93 m and 2.35 m",
+      "connects_to": [
+        "Valve decks and segmental downcomers",
+        "Section shell, cladding and paint collar"
+      ]
+    },
+    {
+      "name": "Davit manway",
+      "function": "the way in to lift decks and replace valve units",
+      "form": "0.6 m manway with a raised-face cover on a 1.4 m davit post, sixteen swing bolts, and a yellow hazard band around the post and the cover rim",
+      "materials": [
+        "stainless",
+        "safety_yellow"
+      ],
+      "place": "north-west face at 1.30 m, post rising to 2.5 m, turned to the chassis stair landing",
+      "connects_to": [
+        "Section shell, cladding and paint collar",
+        "Valve decks and segmental downcomers"
+      ]
+    },
+    {
+      "name": "Side-draw pan and nozzle",
+      "function": "collects the cut off the bottom deck and hands it to the chassis side-draw manifold",
+      "form": "a 0.6 m half-moon draw pan under the bottom deck feeding a 0.15 m flanged nozzle through the shell and cladding, with an internal 0.1 m standpipe setting the pan level and a thermowell beside it",
+      "materials": [
+        "stainless"
+      ],
+      "place": "east face at 0.30 m, pan inside the shell at 0.15 to 0.25 m",
+      "connects_to": [
+        "Valve decks and segmental downcomers",
+        "Section shell, cladding and paint collar"
+      ]
+    }
+  ],
+  "circuits": [
+    "No edge ports: the section is bolted between two flanged joints. Vapour enters through the bottom flange, lifts the discs of the six Valve decks in turn and leaves through the top flange; liquid enters over the top flange, crosses the top deck, falls down that deck's segmental downcomer - enclosed outboard in its own chamber - into the inlet seal pan of the deck below, crosses it the other way and falls again, so all six stages are crossed in turn and only the lowest downcomer takes its seal leg through the bottom flange; the cut collected on the bottom deck leaves through the Side-draw pan and nozzle into the chassis Side-draw manifold and so to that slot's stub in the chassis out area. People reach the section by the chassis stair landing, the Davit manway and the six Deck inspection hatches, and read each stage at its own chamber glass; thermowell and differential-pressure tubing drops to the chassis rack at the lower flange."
+  ],
+  "paint": {
+    "painted": "the top 0.7 m of the cladding, above the highest deck band - the section's band of tower colour",
+    "plain": "the lower two-thirds of the cladding, the six downcomer chambers, the hatch row, davit and draw nozzle stay bare sheet and stainless"
+  },
+  "accents": [
+    "safety_yellow: the hazard band around the davit post and the manway cover rim on the north-west (TL4 cue)",
+    "signal_red: a band on each of the six deck-hatch cover rims, marking the covers that must not be opened while the tower is up",
+    "AirBand: the painted service band on the thermowell and differential-pressure tubing where it leaves the cladding"
+  ],
+  "moving_groups": [
+    {
+      "name": "ValveDiscs",
+      "pivot": "each disc seated on the deck plate over its 39 mm hole",
+      "motion": "sit flat and closed at rest; the vapour lifts them and their three legs stop them at 8 to 10 mm, so at low rate most are closed and at full rate most stand up. Seen through an open Deck inspection hatch, some up and some down"
+    },
+    {
+      "name": "ManwayDavit",
+      "pivot": "the davit socket on the north-west at 1.30 m",
+      "motion": "swings the cover clear and back; parked closed in play"
+    },
+    {
+      "name": "DowncomerLevel",
+      "pivot": "the liquid surface in each of the six downcomer chambers",
+      "motion": "rises and falls in its own gauge glass with the tower rate, the zig-zag lighting up from the bottom deck upward"
+    }
+  ],
+  "state_cues": {
+    "idle": "all six gauge glasses dry, every disc seated flat, cladding cold",
+    "running": "liquid in all six chamber glasses, cladding warm, a faint chatter of discs where a hatch is open; at a fifth of rate most discs are seated and the glasses still stand, which is the whole point of the rung",
+    "blocked": "all six glasses full to the top and still, discs held fully lifted"
+  },
+  "differs_from_previous": [
+    "hero changes count and mechanism: five fixed perforated decks at 0.5 m become six decks at 0.42 m carrying about 380 liftable valve units each, and the flush standpipe line becomes six chambers standing 0.3 m proud in a zig-zag, so the clad cylinder is no longer a smooth cylinder at all",
+    "accent count rises from three to four and the silhouette changes twice over: a row of six 0.35 m red-banded inspection hatches up the south face and the stepped downcomer chambers on both east and west quadrants, where G2 had a smooth clad wall and a single nameplate",
+    "the section stops being a fixed-geometry part: its one moving group, the valve discs, seats and lifts with the tower rate, which nothing below G3 does"
+  ],
+  "capital_components": [
+    "vessel",
+    "sheet",
+    "fastener",
+    "insulation",
+    "moving_parts"
+  ],
+  "slot_form": "",
+  "accent_waivers": [],
+  "open_questions": [
+    "G2 and G3 are both TL4 and stay that way: a 1960s valve tray is a TL4 machine, and moving it to TL5 would leave no TL4 tray at all and put two rungs of the same era at the top. The rungs are held apart by silhouette and accent count instead of material era - six proud downcomer chambers in a zig-zag and a row of 0.35 m hatches against G2's smooth wall. Confirm that two-of-three by silhouette rather than era is acceptable here, because it is the only tray pair in the ladder that has to do it that way.",
+    "The turndown a valve tray buys has no expression in the recipe rules. If it is to be more than a look, the owner needs to decide whether a column below some fraction of rate loses product grade, and whether G3 is what removes that penalty. This is the same decision G2's weeping question asks from the other side."
+  ]
+}

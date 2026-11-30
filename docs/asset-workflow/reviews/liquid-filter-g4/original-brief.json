@@ -1,0 +1,275 @@
+{
+  "id": "liquid_filter_g4",
+  "name": "Liquid Filter G4 \u00b7 Membrane",
+  "family": "liquid_filters",
+  "ladder": "liquid_filter",
+  "grade": 4,
+  "tech_level": 5,
+  "industry": "chemistry",
+  "kind": "module",
+  "role": "Separates at a scale no cloth reaches: pressure drives the liquid through a polymer skin with pores measured in nanometres, so dissolved salts and the finest colloids stay behind. This is the rung that makes ultrapure water for the fab, polishes brine before the Electrolyser and recovers product from streams the drum would pass straight through. Feed in on the west port; permeate and the concentrated reject leave together on the east, banked as two outlets of one class, because what a membrane rejects is dissolved and there is no cake on this rung at all.",
+  "real_world": "A spiral-wound reverse-osmosis and ultrafiltration skid of the kind built since the 1970s on the asymmetric membrane Loeb and Sourirajan made in 1960: pressure vessels racked in tiers, a high-pressure feed pump, cartridge prefilters, an energy-recovery device on the reject and a clean-in-place set. References: Loeb and Sourirajan's asymmetric cellulose acetate membrane (1960); Dow FilmTec spiral element data sheets; AWWA Manual M53, membrane treatment processes.",
+  "efficiency_story": "Every rung below strains by size down to about a micrometre and passes everything smaller, so anything dissolved leaves with the filtrate. A membrane works three orders of magnitude finer and rejects dissolved salts themselves, which is the difference between clean water and ultrapure water, and between brine and brine a cell can use. It is also the only rung that concentrates a product rather than only clarifying a liquid, which is why its reject is worth a connection of its own instead of a chute. What it costs is pressure and care: the feed must be prefiltered or the elements foul, cleaning is a scheduled chemical wash, and elements are replaced rather than repaired.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 8.0,
+  "ports": [
+    {
+      "id": "slurry_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water",
+        "sour_water",
+        "water"
+      ]
+    }
+  ],
+  "port_areas": [
+    {
+      "id": "filtrate_area",
+      "kind": "out",
+      "area": "pipe",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "connections": [
+        {
+          "id": "filtrate_out",
+          "transport_class": "liquid",
+          "carries": [
+            "water",
+            "ultrapure_water",
+            "acid"
+          ]
+        },
+        {
+          "id": "brine_out",
+          "transport_class": "liquid",
+          "carries": [
+            "new:brine",
+            "industrial_salt",
+            "acid"
+          ]
+        }
+      ]
+    }
+  ],
+  "hero": "Three tiers of membrane pressure vessels racked across the middle of the pad: eighteen white composite tubes 0.22 m across and 1.2 m long lying north-south in a stainless rack, six to a tier at 2.0, 3.0 and 4.0 m, their stainless caps and swing bolts facing the north walkway and their looping interconnectors and permeate take-offs facing south, so the south-west camera reads a grid of tube ends over the permeate manifold.",
+  "tall_element": "The vent and sampling mast at the north-east: a 0.4 m stainless column carrying the air break, the sample coupons and a teal light band, its slim beacon at 8.0 m.",
+  "components": [
+    {
+      "name": "Plinth and bund",
+      "function": "carries the rack and the skids, and contains a cleaning chemical spill as well as a water one",
+      "form": "concrete raft 5.6 x 5.6 x 0.35 m with a 0.2 m kerb all round, chemical-resistant lining under the cleaning skid and a fall to a grated sump at the south-west that is pumped back into the cleaning tank, since what collects there is wash liquor rather than solids",
+      "materials": [
+        "concrete"
+      ],
+      "place": "whole footprint less a 0.15 m margin"
+    },
+    {
+      "name": "Membrane racks",
+      "function": "the hero: hold the elements in series so the feed crosses every skin at working pressure, and let one be drawn without disturbing its neighbours",
+      "form": "stainless frame 4.6 x 1.6 m and 4.6 m tall carrying eighteen single-element composite pressure vessels 0.22 m x 1.2 m lying north-south on 0.75 m centres, six to a tier, each in white-grey composite with a swing-bolt cap and a lifting handle at its north end, a permeate take-off and a looping interconnector at its south end and a numbered tag; 1.3 m of clear pull in front of every cap, over the walkway; a painted header band along the top tier",
+      "materials": [
+        "stainless",
+        "blue",
+        "CasingGrey"
+      ],
+      "place": "centre, tubes north-south, tiers at 2.0, 3.0 and 4.0 m, caps on the north face",
+      "connects_to": [
+        "High-pressure feed pump",
+        "Permeate manifold and instrument rack",
+        "Reject loop and brine outlet"
+      ]
+    },
+    {
+      "name": "High-pressure feed pump",
+      "function": "makes the pressure the separation runs on, and is the only heavy machine on the pad",
+      "form": "multistage centrifugal pump with a 1.2 m light grey casing and a finned motor on a stainless bedplate, a guarded coupling, a suction strainer with a swing-bolt cover, and a discharge manifold with a colour band, a slow-opening valve at 1.3 m and a spring relief valve set above working pressure whose discharge is piped down to the bund in sight of the walkway",
+      "materials": [
+        "CasingGrey",
+        "stainless",
+        "safety_yellow",
+        "AirBand",
+        "cable_black"
+      ],
+      "place": "west end, 0.35-1.8 m",
+      "connects_to": [
+        "Prefilter housings",
+        "Membrane racks"
+      ]
+    },
+    {
+      "name": "Prefilter housings",
+      "function": "takes out anything coarse enough to cut or foul an element; the cheap part that protects the expensive part",
+      "form": "two stainless cartridge housings 0.35 m across and 1.4 m tall on a bracket, each holding wound white cartridges behind a swing-bolt lid, with a vent valve, a differential gauge between them and a drain to the bund",
+      "materials": [
+        "stainless",
+        "glass"
+      ],
+      "place": "west of the rack, 0.8-2.2 m",
+      "connects_to": [
+        "slurry_in",
+        "High-pressure feed pump"
+      ]
+    },
+    {
+      "name": "Permeate manifold and instrument rack",
+      "function": "collects permeate from every vessel and proves it is clean before it leaves: the one measurement that says a membrane has failed",
+      "form": "0.15 m stainless manifold along the south face at 1.8 m with eighteen small take-offs, sample cocks with glass funnels, a conductivity cell and a flow indicator on a light grey instrument rack at 1.4 m, and a flanged outlet on the east permeate stub at 0.65 m",
+      "materials": [
+        "stainless",
+        "CasingGrey",
+        "glass",
+        "led_teal"
+      ],
+      "place": "south face of the rack, 1.4-1.8 m, outlet to the middle of the east edge",
+      "connects_to": [
+        "Membrane racks",
+        "filtrate_area"
+      ]
+    },
+    {
+      "name": "Reject loop and brine outlet",
+      "function": "recovers the pressure in the reject stream and passes the concentrate out as a liquid, which is the only honest thing to do with dissolved salt",
+      "form": "an energy-recovery turbine 0.5 m coupled back to the pump shaft with a guarded jackshaft, a 0.12 m reject line with a colour band and a throttling valve with a scale at 1.3 m, a 0.8 m break tank 1.2 m tall with a level window, a conductivity cell and a sample cock, and a short outlet to the east brine stub at 1.25 m; no part of the reject returns to the pump suction, so what the membrane rejects leaves the module",
+      "materials": [
+        "stainless",
+        "CasingGrey",
+        "glass",
+        "safety_yellow",
+        "AirBand",
+        "cable_black"
+      ],
+      "place": "east of the rack, turbine 0.6-1.4 m, break tank 0.4-1.6 m, outlet along the east edge",
+      "connects_to": [
+        "Membrane racks",
+        "filtrate_area"
+      ]
+    },
+    {
+      "name": "Cleaning skid",
+      "function": "washes the elements chemically on a schedule, which is how a membrane plant stays alive",
+      "form": "bunded stainless skid 1.8 x 1.0 m with a 1.0 m mixing tank with a level window, a small circulation pump, two dosing drums with sight tubes behind a lockable light grey door and yellow hazard edging on the kerb",
+      "materials": [
+        "stainless",
+        "CasingGrey",
+        "safety_yellow",
+        "glass"
+      ],
+      "place": "north-west, 0.4-2.0 m",
+      "connects_to": [
+        "Membrane racks"
+      ]
+    },
+    {
+      "name": "Vent and sampling mast",
+      "function": "the tall element: breaks the vacuum on drain-down, vents the cleaning tank and carries sample coupons an operator can pull without opening a vessel",
+      "form": "0.4 m stainless column from the plinth to 7.4 m with an air break and a vent bonnet, two sample coupon holders at 2.0 m, a teal light band up the south face and a slim beacon at 8.0 m",
+      "materials": [
+        "stainless",
+        "led_teal",
+        "beacon_green",
+        "beacon_red"
+      ],
+      "place": "north-east corner, 0.4-8.0 m"
+    },
+    {
+      "name": "Walkway, stair and control cabinet",
+      "function": "access along all three tiers for cap opening, element changes and interconnectors, and the panel that holds pressure, flow and permeate quality",
+      "form": "stainless-grid walkway 4.6 x 0.9 m at 2.4 m on the north face with tubular rails and a yellow kick plate, a 45-degree stair of seven treads at the west end and a short upper landing at 4.4 m, both wide enough to draw a 1.0 m element straight out of its cap; a light grey cabinet 1.0 x 1.6 m at 1.5 m with a teal edge strip and three dials",
+      "materials": [
+        "stainless",
+        "CasingGrey",
+        "safety_yellow",
+        "led_teal",
+        "cable_black"
+      ],
+      "place": "north of the rack, cabinet at the west end facing the south-west camera"
+    }
+  ],
+  "circuits": [
+    "slurry_in (west, 0.65 m) -> Prefilter housings -> High-pressure feed pump (relief valve on the discharge manifold) -> first tier of the Membrane racks, then in series through the second and third tiers. A Separator's black_water_out or a Contactor's liquid outlet docks here, the two modules turned to face each other: Separator, Contactor and Liquid Filter are the brine prep of a chlor-alkali plant, as Crusher, Separator and Liquid Filter are the Washery.",
+    "Membrane racks: permeate leaves every vessel through its take-off -> Permeate manifold and instrument rack (conductivity cell and sample cocks) -> filtrate_area.filtrate_out (east, upper stub).",
+    "Membrane racks: reject leaves the last tier -> Reject loop and brine outlet -> energy-recovery turbine -> throttling valve -> break tank -> filtrate_area.brine_out (east, lower stub), which is the polished brine an Electrolyser takes.",
+    "Cleaning skid -> mixing tank and circulation pump -> Membrane racks on a wash cycle -> back to the skid; the Vent and sampling mast breaks the vacuum when the rack is drained down."
+  ],
+  "paint": {
+    "painted": "the header band along the top tier of the rack: one narrow high stripe across the widest face, about a tenth of the visible area, which keeps eighteen white tubes and stainless steel reading as what they are",
+    "plain": "vessels, rack frame, manifolds, pump casing, prefilters, cleaning skid, break tank, mast, walkway and plinth stay white composite, stainless, light grey and concrete"
+  },
+  "accents": [
+    "led_teal: the band up the south face of the mast, the edge strip on the control cabinet and the lit rim of the instrument rack",
+    "safety_yellow: the pump and jackshaft coupling guards, the walkway kick plate and the hazard edging on the cleaning bund, all more than a metre from any port",
+    "cable_black: motor cables in a stainless tray from the pump and the turbine along the rack base to the cabinet",
+    "AirBand: colour bands on the high-pressure discharge, the reject line and the cleaning return, so three duties read apart",
+    "beacon_green and beacon_red: the slim beacon at the top of the mast"
+  ],
+  "moving_groups": [
+    {
+      "name": "FeedPump",
+      "pivot": "pump shaft at 0.8 m on the bedplate",
+      "motion": "runs continuously; the slow-opening valve on its discharge takes several seconds to travel on start-up"
+    },
+    {
+      "name": "RecoveryTurbine",
+      "pivot": "jackshaft between the turbine and the pump at 0.9 m",
+      "motion": "turns with the reject flow, visibly coupled back to the pump"
+    },
+    {
+      "name": "CleaningPump",
+      "pivot": "circulation pump shaft on the skid at 0.6 m",
+      "motion": "runs only on a wash cycle, when the rack's flow reverses and the tank level falls"
+    },
+    {
+      "name": "VesselCaps",
+      "pivot": "swing bolts on the north cap of each vessel",
+      "motion": "one cap swings open and its element is drawn out over the walkway when an element is changed; shut and bolted while the rack is live"
+    }
+  ],
+  "state_cues": {
+    "idle": "pump still, no flow in the sample funnels, break tank level low, teal band dim, beacon dark, tubes dry-looking at their caps",
+    "running": "pump running, every sample cock trickling clear, the conductivity dial low and steady, a steady stream in the break tank window, teal band lit and the beacon green",
+    "blocked": "pump stopped against a closed valve, permeate funnels dry, the differential gauge across the prefilters pinned, the break tank full to its window and the beacon red"
+  },
+  "differs_from_previous": [
+    "hero changes from one 2.4 m drum in a trough to eighteen short pressure vessels in three tiers: the machine stops looking like a vessel and starts looking like a rack, and height goes 7.0 m to 8.0 m",
+    "material era moves from post-war painted steel with a vacuum plant (TL4) to stainless, white composite vessels, light grey casings, glass sight elements and teal light bands (TL5)",
+    "accent count goes from four to five, with a teal band and beacon replacing the stack light, and the paint shrinks to a single header stripe",
+    "the separation moves from cake filtration to pressure-driven membranes, so the trough, the doctor blade, the whole vacuum set and the cake chute itself are gone: this is the one rung of the ladder that sends nothing out as a solid"
+  ],
+  "capital_components": [
+    "filter_media",
+    "motor",
+    "piping",
+    "frame",
+    "vessel",
+    "electrical_components"
+  ],
+  "slot_form": "A 2.4 m stainless section with three short membrane vessels clamped horizontally around its outside, their swing-bolt caps facing the stair landing with pull space in front of them, a small permeate manifold with sample cocks and a conductivity cell at landing height, a brine take-off with a sight tube below it, a teal strip at the base of the manway and a cleaning-return quill beside it.",
+  "contract_delta": {
+    "added": [
+      "brine_out (liquid) as a second connection in filtrate_area (east, [2,1], pipe area)"
+    ],
+    "dropped": [
+      "cake_out (south, [1,2], bulk 0.8 m)"
+    ],
+    "reason": "The rung below sends solids south on a chute because it makes a cake. A membrane rejects dissolved salt, which has no solid phase: a thickening cone and an inclined screw put on this duty produce nothing, and the circuit that returned their overflow to the pump suction meant the rejected salt never left the module at all. The reject leaves as a concentrated brine beside the permeate: two outlets of one class, which bank into a pipe area on the very tile the rungs below use for their single filtrate port, so nothing new is added at the edge and the feed port opposite is unchanged. The south chute tile is left empty rather than blanked, because a rung that makes no solid should not show a chute mouth."
+  },
+  "open_questions": [
+    "Membrane elements are replaced, not cleaned forever. Should this rung consume Filter Media on a schedule (a real running cost that separates it from the cloth rungs), or is element life folded into maintenance like everything else?",
+    "brine_out carries new:brine, which the catalogue lacks, alongside industrial_salt and acid. Condenser G2's coolant connection wants the same good. Add brine once for both, or is concentrated brine simply Industrial Salt in solution?",
+    "Dropping cake_out leaves this rung without the ladder's bulk connection. If a G3 is ever replaced in place by a G4, the chute run the player had drawn has nowhere to land. Confirm that a rung may retire a connection, or the upgrade needs to warn before it is built."
+  ]
+}

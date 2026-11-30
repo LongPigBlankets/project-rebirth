@@ -1,0 +1,294 @@
+{
+  "status": "Installed visual library; gameplay fluid routing not implemented",
+  "review": "docs/asset-workflow/reviews/pipe-g1/validation.json",
+  "build": "build-v15",
+  "assets": [
+    {
+      "id": "adapter_upper",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/adapter_upper.glb",
+      "source_sha256": "56156fe9d4a2e8959eb6114e37f0689cd765f49b7435cd0bee6a9b449eb34bc3",
+      "asset": "res://assets/pipes/reviewed/adapter_upper.glb",
+      "installed_sha256": "e55303f8c29dcc93b5d782ed1a7cb61262f81f50c2db46f30e6a4e0afc919afd"
+    },
+    {
+      "id": "bank_rack",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/bank_rack.glb",
+      "source_sha256": "59a9b638cf8de817db7af51050761776723c31e23be80d5dc275a262bf537276",
+      "asset": "res://assets/pipes/reviewed/bank_rack.glb",
+      "installed_sha256": "cc0ae66b8cdfb97f65c5104e79f2954e746fac166680f95622e730196465d946"
+    },
+    {
+      "id": "clear_span_5m",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/clear_span_5m.glb",
+      "source_sha256": "9dfefd057fe7813de47592c0ffba620b7f4c355625a218b424e98f798dbea655",
+      "asset": "res://assets/pipes/reviewed/clear_span_5m.glb",
+      "installed_sha256": "7c840615c9beaeb86e36ed130ac15e410e9075747dba30dc611c596cefd9a5b3"
+    },
+    {
+      "id": "corner",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/corner.glb",
+      "source_sha256": "30cb02ca749e4225d2551b6358f2e4869cfe637788bc80b5b416d4603ae11a51",
+      "asset": "res://assets/pipes/reviewed/corner.glb",
+      "installed_sha256": "7b71fadac239c43eb241fcfb58590187aa031e1f808116b9be6b01177dd29ea7"
+    },
+    {
+      "id": "cross",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/cross.glb",
+      "source_sha256": "3c68026593051f4fca268775b9d2a4365e35cacb0f98e628edca244adf72d377",
+      "asset": "res://assets/pipes/reviewed/cross.glb",
+      "installed_sha256": "5037c7395427b04f025c625f6bdec780f3d30b3bdf7fa87b6ad0f3d98c0e7cf4"
+    },
+    {
+      "id": "endcap",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/endcap.glb",
+      "source_sha256": "9b5100ad46938246f8229a7d208f83008222406332aafcbd8bea69d05c429cb9",
+      "asset": "res://assets/pipes/reviewed/endcap.glb",
+      "installed_sha256": "d14611c7aa6695514befcc45531f072b7604e06e132795071306866a4244d427"
+    },
+    {
+      "id": "grade_g1_clay_lead",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/grade_g1_clay_lead.glb",
+      "source_sha256": "536daddbe392373f20012b4b11e551230b0845430f73d319ccedf4f00ef5d6ca",
+      "asset": "res://assets/pipes/reviewed/grade_g1_clay_lead.glb",
+      "installed_sha256": "3ded789d22c984b41799ba2c7817435128014ff4d5280ab9642ba83b61e98569"
+    },
+    {
+      "id": "grade_g2_copper",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/grade_g2_copper.glb",
+      "source_sha256": "51275d284da536756d7e531ea2fd4b1402097035c937ba24734c0281563dd6a2",
+      "asset": "res://assets/pipes/reviewed/grade_g2_copper.glb",
+      "installed_sha256": "73452ef046b199184e09f134036cd24f77d10e514ede95a20f8cbbb27d43f9af"
+    },
+    {
+      "id": "joint_tl2",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/joint_tl2.glb",
+      "source_sha256": "1807eb29377859bbfcfd7c27267aede6490fd216def505b849de7b356a035050",
+      "asset": "res://assets/pipes/reviewed/joint_tl2.glb",
+      "installed_sha256": "a5f91b16c68a70d4c74d6b7addcd3b16c8ad8493da6d7af9e7f7b455ddfc8778"
+    },
+    {
+      "id": "joint_tl3",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/joint_tl3.glb",
+      "source_sha256": "ea93b3f6ed9be39536b17fb71ef7fb892524ccd4909de906d35e2f116899b39c",
+      "asset": "res://assets/pipes/reviewed/joint_tl3.glb",
+      "installed_sha256": "0c6dc5014b308188a3d9ed40ab4201f235be7f78a16915d32e5f23248e8571ef"
+    },
+    {
+      "id": "joint_tl5",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/joint_tl5.glb",
+      "source_sha256": "a9f52d879481be402910d185d06ee38aef8d6e25f2c88b50d456deca504adf69",
+      "asset": "res://assets/pipes/reviewed/joint_tl5.glb",
+      "installed_sha256": "fc350a1875ee1006e8da2d7999fcfca630456a6190ed6cdb3e4f90b583ba7b18"
+    },
+    {
+      "id": "review_branching_network",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_branching_network.glb",
+      "source_sha256": "9028e759c868aef93ed1f097d0dace032b299d21150443365e9c45d9fc900f08",
+      "asset": "res://assets/pipes/reviewed/review_branching_network.glb",
+      "installed_sha256": "5836454e120c2099b8d2636d7a159c205c0f1b53514f15f9e463abcdd431e0d5"
+    },
+    {
+      "id": "review_connector_bank",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_connector_bank.glb",
+      "source_sha256": "1d26bfecc83c8b6bc51e8b2779aa649f65658086fd494392bbd6894a95061d7f",
+      "asset": "res://assets/pipes/reviewed/review_connector_bank.glb",
+      "installed_sha256": "0b18c164d01faceb5c652f77ead1478b2f9fc5f00c75484a7753e1ab3ad0d779"
+    },
+    {
+      "id": "review_corner",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_corner.glb",
+      "source_sha256": "29f97424dabeffacdd089441335f69b69589837063dc07dd4cecf266f6b8166f",
+      "asset": "res://assets/pipes/reviewed/review_corner.glb",
+      "installed_sha256": "a8b8abb445f8216dc56cad4585134d5f6e0dcf91c999f37cb24132177d001411"
+    },
+    {
+      "id": "review_cross",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_cross.glb",
+      "source_sha256": "35a491f192855806eeb461c7e3fb0e54cf900c9b069372436b2f74a41fa53757",
+      "asset": "res://assets/pipes/reviewed/review_cross.glb",
+      "installed_sha256": "3667ed3eeeae0f6d9065d5c74806efbfbaef9cfcf7ed1b6d5a5552e065df6e91"
+    },
+    {
+      "id": "review_isolated_crossing",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_isolated_crossing.glb",
+      "source_sha256": "ff46f8e45dbb9381a996303b6749831c8d9da62efd3bc69e1ecd7961356483f2",
+      "asset": "res://assets/pipes/reviewed/review_isolated_crossing.glb",
+      "installed_sha256": "531f97ad9c44fddb0cb95c67ef868001cccd644c1f359bd3ff49b396d1b6ae12"
+    },
+    {
+      "id": "review_pillars_1",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_pillars_1.glb",
+      "source_sha256": "2dad527aa5b11e1d586784cde0cc2c3ddf361dcf93d9676462a81abff76c1c6e",
+      "asset": "res://assets/pipes/reviewed/review_pillars_1.glb",
+      "installed_sha256": "137d929688d02a325f9804cf4ad7c5d7fdebab615c229cda9be553469a289375"
+    },
+    {
+      "id": "review_pillars_2",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_pillars_2.glb",
+      "source_sha256": "82e03b0192a81226beb04ef249aa9f352fc2781ba278e04c049f712963acdee6",
+      "asset": "res://assets/pipes/reviewed/review_pillars_2.glb",
+      "installed_sha256": "0ee2223712f541c1100048a2e9b19c7b28e3e11091027a04f61010d454e6726f"
+    },
+    {
+      "id": "review_pillars_3",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_pillars_3.glb",
+      "source_sha256": "53536a2f4d7828161bf7891d53a8e8256e347d2dc2073ff7d543fb10a48a4b30",
+      "asset": "res://assets/pipes/reviewed/review_pillars_3.glb",
+      "installed_sha256": "e8fe94449b0e2b26186c5b28eccff708ca7287c82a273f0e33c345e5489f21e3"
+    },
+    {
+      "id": "review_pillars_4",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_pillars_4.glb",
+      "source_sha256": "fc153466b4e276df8b65aea31fd8fd79d511c303fb2d7f1d73d2de084b8b1f89",
+      "asset": "res://assets/pipes/reviewed/review_pillars_4.glb",
+      "installed_sha256": "8ac8a7343899cea0601268042ff903a31ae5c2c5bb7a75786d82ed73b3163f0f"
+    },
+    {
+      "id": "review_pillars_5",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_pillars_5.glb",
+      "source_sha256": "52814da0aaac9fb4e9ffa1b959612ce4e78c970e192ae5e4d291e39d951df8ab",
+      "asset": "res://assets/pipes/reviewed/review_pillars_5.glb",
+      "installed_sha256": "feaa22a76d24a9f13d9fb46bffaf88e15e30d3791d38dddf4efbbb11e7768b02"
+    },
+    {
+      "id": "review_straight_200",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_straight_200.glb",
+      "source_sha256": "12042fbe614e3fc93775a3330804b9b3b9f9fbe1372ac6e9e10394b93d211460",
+      "asset": "res://assets/pipes/reviewed/review_straight_200.glb",
+      "installed_sha256": "c90440b1c71b976a7557dc251596b8a931d6f82eb684122ca9433bc19a40b9b7"
+    },
+    {
+      "id": "review_tee",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_tee.glb",
+      "source_sha256": "80ef958c0e4c0921c2360bf64c96654951faf710449a82eb85e1ad4c890f04e7",
+      "asset": "res://assets/pipes/reviewed/review_tee.glb",
+      "installed_sha256": "8d30332269c2ebd768b9ced94d881131f5ebf5446d16741e3699a307d822b42d"
+    },
+    {
+      "id": "review_upward_feed",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/review_upward_feed.glb",
+      "source_sha256": "bf95b9a0dc3f6fbbf7e02a99c8c6ef4881f4070b006e23ec8a5fb12fd6fce0a4",
+      "asset": "res://assets/pipes/reviewed/review_upward_feed.glb",
+      "installed_sha256": "ced1bee6b2fcb9c67794b52fb758e9e298a78c362497cd1d162e59fe226f3c09"
+    },
+    {
+      "id": "riser_1",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/riser_1.glb",
+      "source_sha256": "55d7dfb5f4c9d5c7336e06e851dcb18bbd0c907e06cbd68f681e286366df7173",
+      "asset": "res://assets/pipes/reviewed/riser_1.glb",
+      "installed_sha256": "778d559fa13affc0ee6722893d7f48b23042773fa4e83f324d0bd9b500793c01"
+    },
+    {
+      "id": "riser_2",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/riser_2.glb",
+      "source_sha256": "e28cf48600c7a4aba1686500d0f20f1e5e8330d581c2c15369791cc042c6dc26",
+      "asset": "res://assets/pipes/reviewed/riser_2.glb",
+      "installed_sha256": "bc67e9ffd17c5fccb0964e57a78ed6ea90c9e23f9cc762df1eb53577f5b57542"
+    },
+    {
+      "id": "riser_3",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/riser_3.glb",
+      "source_sha256": "bdf1cbdea2337819abc4017e025fd790db5250cc9b599b19a554557121f2ea22",
+      "asset": "res://assets/pipes/reviewed/riser_3.glb",
+      "installed_sha256": "14b1d083e9ce252ed61617e73333643428372fac11b5d567aa94dc1876ffcbdc"
+    },
+    {
+      "id": "riser_4",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/riser_4.glb",
+      "source_sha256": "57da4f460f2113cac9b70d9d5941da4e14c0f2a30d0eb369d59c94d4bc6b0b36",
+      "asset": "res://assets/pipes/reviewed/riser_4.glb",
+      "installed_sha256": "d271fdde5874c6b0ef8455fc4712e5171065c4edb5520466934e6c60e3062e2b"
+    },
+    {
+      "id": "riser_5",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/riser_5.glb",
+      "source_sha256": "d6d90f52e48bbf8bb48c01ba89644bedeee0e027afac409cc19ba46def7d5918",
+      "asset": "res://assets/pipes/reviewed/riser_5.glb",
+      "installed_sha256": "0c1f4031b9c102bd22b8300452808718caa96e97dc202a6795ed9227f3564e99"
+    },
+    {
+      "id": "riser_braces",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/riser_braces.glb",
+      "source_sha256": "89d0d84298df177b7992aeaa6e1dc51ef50f54b463136055488d5c77d91a18c5",
+      "asset": "res://assets/pipes/reviewed/riser_braces.glb",
+      "installed_sha256": "62f8accff6aa430c33b94e51e1be639fcd1442c7a5ca62bf70aa57ac69a35c3b"
+    },
+    {
+      "id": "straight_050",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/straight_050.glb",
+      "source_sha256": "f7d2edf4af52db5ee8b03fc091a29398dca032fb030aee3bd20afb986792b120",
+      "asset": "res://assets/pipes/reviewed/straight_050.glb",
+      "installed_sha256": "53841ae6f58691182ab5dafaf79728bc17d33a70c630ce9c02c1a03f7b411c76"
+    },
+    {
+      "id": "straight_100",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/straight_100.glb",
+      "source_sha256": "50a1608c765c5fe0f5c08237a1b553124702aa4ba7ac5b1422ccb256373ef47e",
+      "asset": "res://assets/pipes/reviewed/straight_100.glb",
+      "installed_sha256": "99d5b79016cdd29f9c8341e9a490b138bbdb00686f243a6dd59c7c7633ad472d"
+    },
+    {
+      "id": "straight_200",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/straight_200.glb",
+      "source_sha256": "753058314e51de5a0855bbcc14fba96a5fc206322ddcdc28ae168d70da56ce4f",
+      "asset": "res://assets/pipes/reviewed/straight_200.glb",
+      "installed_sha256": "37b164a03a866aa988de7a1617529c787e5403d5580da3946c5da24feafc82e9"
+    },
+    {
+      "id": "support_1",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/support_1.glb",
+      "source_sha256": "91151b8b23b83f6fb607ed59d585edae2720c20260990b713b966b79a777b93a",
+      "asset": "res://assets/pipes/reviewed/support_1.glb",
+      "installed_sha256": "3b8db4b7c06c316d639103b4df1a50cbfb560cc7569c113deff9da895e9772c4"
+    },
+    {
+      "id": "support_2",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/support_2.glb",
+      "source_sha256": "363efe9c531f0568909a75c6c921ed1148ef5ae8b4b16ed52ce3631b2a6e2238",
+      "asset": "res://assets/pipes/reviewed/support_2.glb",
+      "installed_sha256": "108db2004e197b88d83e549465ec3bb577b986562365943036d55ca3d875d015"
+    },
+    {
+      "id": "support_3",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/support_3.glb",
+      "source_sha256": "a8d0d79b1cbbb5c9e75711e6d1ec7637174fd267d7c8803635a48c3b8440db04",
+      "asset": "res://assets/pipes/reviewed/support_3.glb",
+      "installed_sha256": "f572b1e2730d47c6ebb79250fba52bb7119bf37eb3615830115eda8609914bba"
+    },
+    {
+      "id": "support_4",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/support_4.glb",
+      "source_sha256": "e8a95b87805d067e1b4a6a75f2a5e00fd457977b86a55d6d19a5914f350faa43",
+      "asset": "res://assets/pipes/reviewed/support_4.glb",
+      "installed_sha256": "0ee35f6808bcf826d1584aeeb0ea69e8c837ca8e21d8a8b832aac4ab2f68090f"
+    },
+    {
+      "id": "support_5",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/support_5.glb",
+      "source_sha256": "d3c1019b3ef58dc18f70b43a0097b96feefc57ab12f90ffbb66bbec495feaf44",
+      "asset": "res://assets/pipes/reviewed/support_5.glb",
+      "installed_sha256": "56ae45775d2df5aac0713ae468ccf9bb9db4729a95f9deb82eb3cf630050ec37"
+    },
+    {
+      "id": "support_low",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/support_low.glb",
+      "source_sha256": "c3a978e2a40132ab9c2544308e6613c02507100de7e01bffd950a285522f0e54",
+      "asset": "res://assets/pipes/reviewed/support_low.glb",
+      "installed_sha256": "4a0d739820872561d58d9d9c9db894d38201944a869da95e31410730c3250262"
+    },
+    {
+      "id": "tee",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/tee.glb",
+      "source_sha256": "5c84ca14b046e545ef05a211cb6b4f711c047018aa2d7927a2b1d4e378c371eb",
+      "asset": "res://assets/pipes/reviewed/tee.glb",
+      "installed_sha256": "16450ac22f3f4559ad171f0b82a2b885ba88cc6b8f43355a9ac3bcb30b6ef602"
+    },
+    {
+      "id": "valve",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g1/build-v15/valve.glb",
+      "source_sha256": "33750452733b3e1b59c035f8be1f6695c231e0b1ad1284610a9dff75d43139e5",
+      "asset": "res://assets/pipes/reviewed/valve.glb",
+      "installed_sha256": "6b5a8e7749d2090eabcc24f9c12dbac83bc08c06b1c33d33fc62e0241270b2eb"
+    }
+  ]
+}

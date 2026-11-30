@@ -1,0 +1,74 @@
+{
+  "id": "workshop_room_mechanical",
+  "name": "Mechanical Room G1",
+  "grade": 1,
+  "tech_level": 2,
+  "kind": "attachment",
+  "industry": "power",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 3.6,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "east_north",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 24000,
+    "medium": 16000,
+    "far": 10000,
+    "surfaces": 28
+  },
+  "design": {
+    "shell": "Existing shared brick plinth and timber frame with reclaimed mono-pitch metal roof; high side casements, burgundy power fascia, open front work doorway and two recessed steps.",
+    "hero": "Self-contained manual transmission demonstrator: equal-radius parallel pulley belt, countershaft and low-speed hand crank, spoked brake drum with 180-degree friction rope and two spring balances.",
+    "bench": "Timber fitting bench with iron vice, spare gears, shaft blocks and metrology plate, hand tools on supported board.",
+    "interfaces": "4x4m plot, floor .30m, original 1.6x2.15m host doorway; 1.06m centre aisle. No wall shaft slot or undeclared host power/water service.",
+    "materials": "Shared brick/concrete/timber, forged iron, working steel, burgundy paint, brass scales, existing leather belt. Scoped natural fibre rope finish.",
+    "animation": "Named static BeltRun, BrakeWheel, Countershaft and HandCrank groups; no working motion or output-power claims.",
+    "open_side": "Owner revision: left/test-rig side wall removed; timber corner posts extended to slab with iron feet. Roof beam and knee braces retained.",
+    "gearing": "Visible 32/22-tooth, module .025m involute gear pair on the lower drive shaft and separate supported layshaft. Centre distance .675m, face width .07m; static checked tooth phase, working animation remains deferred."
+  },
+  "overrides": [
+    "Current room ladder supersedes old electrical/mechanical merged chain. G1 TL2\u20133, G2 TL4\u20135.",
+    "Unspecified host shaft/water interfaces are deferred. Static manually driven low-load rig instead of imaginary wall belt and oversized outside cooling tank.",
+    "Open work entrance has two .15m steps inside the plot; local notch in concrete raft only.",
+    "No furnace, electric motor, chemical equipment, unreserved outside yard or new gameplay services."
+  ],
+  "sources": [
+    {
+      "url": "https://graces-guide-s3-live.s3.amazonaws.com/gracesguide/1/10/Er19060720b.pdf",
+      "use": "Historical two-spring-balance rope friction dynamometer layout; reduced manual demonstration interpretation."
+    },
+    {
+      "url": "https://www.firgelliauto.com/blogs/mechanisms/dynamometer-rope-strap-brake",
+      "use": "Brake rim, rope wrap and force measurement relationship; no performance numbers adopted."
+    }
+  ],
+  "supported_tech_levels": [
+    2,
+    3
+  ],
+  "base_source": ".asset-image/forge-g1/v4/workshop_room_forge.blend",
+  "base_source_sha256": "574831bc4365e9019cfcd9a291929ae95e1cb10f3a7ecba1dc96761468b0a4ef"
+}

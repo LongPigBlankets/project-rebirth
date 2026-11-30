@@ -1,0 +1,12 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-01",
+  "evidence": "ok, approved. Next do fractionating tray G1",
+  "stage": ".asset-image/separator-g4/v6",
+  "artifact_hashes": {
+    "separator_g4.blend": "6f1e199fda450ed31e16c48338586e9061d25bf89bd73dff236118507a035b55",
+    "separator_g4.glb": "773286ac3b7a809c7225388b299d3c1321287aef49f2baa48b129d3b57a13112"
+  },
+  "scope": "Appearance approval only; working animation, gameplay placement/upgrade integration and process-column slot form remain pending."
+}

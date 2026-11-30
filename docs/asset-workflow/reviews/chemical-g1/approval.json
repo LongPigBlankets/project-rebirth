@@ -1,0 +1,10 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "evidence": "cool, now do chemical G2 (at TL4-5)",
+  "stage": ".asset-image/chemical-g1/v11",
+  "artifact_hashes": {
+    "workshop_room_chemical.blend": "29e630238f63cd2ce8390c9906455628cfd9b0cfedf66bf969b9a011c801cc18",
+    "workshop_room_chemical.glb": "b6a9783bab4984e3ee152122258574c30c01818acdbb588217749d118405cbe4"
+  }
+}

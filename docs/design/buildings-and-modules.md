@@ -49,6 +49,8 @@ Throughput doubles per grade; energy rises by half, so **energy per unit output 
 ### Column chassis
 Grade = slot count. G1 two slots · G2 three · G3 four. Cost and pumping requirements rise with height.
 
+**Owner geometry revision, 1 October 2026:** 8m cylinder diameter; G1 frame 10m high at TL2–3, G2 15m at TL4 and G3 20m at TL5. The rounded dome requested in the 2 October revision has a 3.5m shell rise and adds 3.75m including its flange and vent: filled heights 13.75/18.75/23.75m, without moving slots. The empty review state keeps the cap removed. A 1m permanent filled bottom section supports 4m module slots separated by 1m pipe/service bays. Slot bottoms are fixed at 1/6/11/16m. Modules initially share a generic cylinder exterior; the column grade supplies floor, frame and access. G1 filled, empty and both one-module appearances are approved. G2 filled/empty now has 1.2m green bands. G3 filled/empty adds the fourth slot at TL5; scoped contracts are in `docs/asset-workflow/reviews/process-column-g2/` and `process-column-g3/`. The 12×12m overall floor is a pending layout proposal, not the cylinder diameter. The new v2-8m interface does not accept the old 2.4m v1 assets automatically.
+
 **What stacking buys**: no inter-module transport cost, shared shell and foundation, heat integration (one stage's overhead vapour warms the next stage's reboiler).
 **What it must not buy**: recipes that are otherwise impossible. If stacking is the only route to something, it is a hidden requirement rather than a choice.
 
@@ -107,7 +109,7 @@ Two kinds of slot, and mixing them is the point:
 | **Ventilation** | Mechanical → Electric → **Vacuum Pump** |
 | **Exhaust** | Smoke Tower → Exhaust Tower |
 | **Cooling** | Cooling Rack → Chemical Cooling Store |
-| **Casting Mould** | Casting Mould → Precision Casting Mould |
+| **Casting Mould** | G1 Casting Mould → G2 Precision Casting Mould → G3 Automated Precision Casting Cell (TL5) |
 | **Crusher** | Crusher → Fine Grinder |
 | **Water Pump** | Water Pump → Groundwater Pump → Air-Water Collector |
 | **Hydro** | Water Wheel → Hydro Turbine → High Power Hydro Turbine (dam-scale) |
@@ -171,8 +173,23 @@ Each attachment adds the recipes it can run without removing the ones below, con
 *This is the fourth user of the chassis-with-slots pattern, alongside Workshop, Farm and Process Column.*
 
 ### Workshop
-**Rudimentary Workshop → Workshop → Advanced Workshop**
+**Rudimentary Workshop G1 → Workshop G2 → Modern Workshop G3 (TL3–4) → Advanced Workshop G4 (TL5)**
 Attachment submodules: Forge · Chemical Room · Tools Room · Electrical Room · Computer Room · High Performance Computer Room · Mechanical Room
+
+Owner-confirmed room ladders (2026-09-29); room grade is independent of the host's grade:
+
+| Room chain | G1 | G2 | G3 |
+|---|---|---|---|
+| Forge | TL2 | TL3–4 | TL5 |
+| Mechanical Room | TL2–3 | TL4–5 | — |
+| Electrical Room | TL2–3 | TL4–5 | — |
+| Chemical Room | TL2–3 | TL4–5 | — |
+| Computer → HPC | Computer, TL3 | HPC, TL5 | — |
+
+Mechanical and Electrical remain separate attachments. Computer and HPC are two grades of one chain. Only Forge has three grades. Chemical Room follows G1 TL2–3 → G2 TL4–5 (owner confirmed). Tools remains listed; its technology ranges have not been newly assigned. The authoritative structured record is `data/catalog/workshop_room_ladders.json`.
+
+G2 has four generic side sockets; G3/G4 have six. A suggested room arrangement is not a fixed industry lock. A room keeps its equipment grade when its host upgrades; the host collar and any explicitly reserved stack clearance must still fit. G1's visual shelter has no implemented attachment sockets yet.
+
 
 *The Workshop is Assembly G1 with attachment slots. **Workshop, Farm, Cleanroom and Process Column all use the chassis-with-slots pattern** — four uses, so it is a general concept rather than a special case.*
 
@@ -187,7 +204,7 @@ Attachment submodules: Forge · Chemical Room · Tools Room · Electrical Room �
 | **Water Pump** | Basic Water Pump → Groundwater Pump | Well vs river intake give different water grades |
 | **Housing** | Communal Tents → Improvised Housing → **Simple House** (wood or brick; requires electricity) → **Modern House** (brick, concrete or wood; electricity + plumbing) | Where settler knowledge lives. Variants are cosmetic-plus-material, not separate ladders |
 | **Dense Housing** | Communal Apartments → Medium Apartment Building (electricity, plumbing) → Large Apartment Building (electricity, plumbing, **lifts**) | The Construction Equipment G3 gate lands here, not on the blast furnace |
-| **Rudimentary Workshop** | → Workshop → Advanced Workshop | Attachment slots; general assembly + research mode |
+| **Rudimentary Workshop** | → Workshop → Modern Workshop (TL3–4) → Advanced Workshop (TL5) | Attachment slots; general assembly + research mode |
 | **Heating** | Campfire → *(see Heat distribution below)* | No separate heating building — heat is piped or wired from existing sources |
 | **Kiln / oven** | — | Enclosed heat: brick, lime, pottery, charcoal, malt |
 | **Waste Sink** | Latrine → **Public Toilets** | *Demand falls once housing has plumbing* — Modern Houses and apartments absorb their own sanitation |

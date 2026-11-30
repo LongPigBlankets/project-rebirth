@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Package staged G4 with G1–G3 comparison views; never install live assets."""
+import argparse,hashlib,json,shutil,sys,zipfile
+from pathlib import Path
+from asset_provenance import append_event,digest
+ROOT=Path(__file__).resolve().parents[1]
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--stage',required=True);p.add_argument('--captures',required=True);a=p.parse_args();stage=Path(a.stage);captures=Path(a.captures)
+ doc=ROOT/'docs/asset-workflow/reviews/workshop-g4';dest=ROOT.parent/'review/water-system/workshop-g4';media=dest/'g4-v4';media.mkdir(parents=True,exist_ok=True)
+ read=lambda p:json.loads(p.read_text())
+ metrics=read(stage/'metrics.json');geometry=read(stage/'geometry-checks.json');review=read(captures/'review-checks.json');assert geometry['passed'] and review['passed']
+ sources=['tools/blender/workshop_mesh.py','tools/blender/advanced_workshop_builder.py','tools/blender/industrial_finishes.py','tools/blender/curved_shapes.py','tools/blender/contract_checks.py','tools/blender/tokens.py','tools/asset_motion.py','tools/asset_provenance.py','tests/workshop_g4_review.gd','scripts/workshop_factory.gd','scripts/workshop_attachment_visual.gd','scripts/asset_contract.gd','scripts/module_assembly.gd','scripts/lighting_controller.gd','scripts/building_finish.gd','data/catalog/style_tokens.json','data/catalog/workshop_attachment_contracts.json','docs/asset-workflow/reviews/workshop-g4/scoped-contract.json','docs/asset-workflow/reviews/workshop-g4/ENGINEERING.md','tools/package_workshop_g4_review.py']
+ sources += [str(p.relative_to(ROOT)) for p in (ROOT/'assets/materials/industrial').glob('*.png')]
+ source_hashes={n:digest(ROOT/n) for n in sources}
+ scoped=read(doc/'scoped-contract.json');assert scoped['grade']==4 and scoped['tech_level']==5
+ guards=read(stage/'retained-geometry.json');assert all(v['geometry_preserved'] and v['retained_uv_weathering_preserved'] for v in guards.values())
+ for lod,m in metrics.items():assert m['triangles']<=scoped['budget'][lod] and m['surfaces']<=scoped['budget']['surfaces']
+ prior={}
+ for name,path,approval in [('g1',ROOT/'.asset-image/workshop-finishes/g1-v2/rudimentary_workshop.glb',ROOT/'docs/asset-workflow/reviews/workshop-finishes/approval.json'),('g2',ROOT/'.asset-image/workshop-g2/v3/workshop.glb',ROOT/'docs/asset-workflow/reviews/workshop-g2/approval.json')]:
+  prior[name]=digest(path);approved=read(approval);assert prior[name] in json.dumps(approved),'Approved previous grade changed'
+ prior['g3']=digest(ROOT/'.asset-image/workshop-g3/v4/modern_workshop.glb')
+ assert prior['g3']==read(ROOT/'docs/asset-workflow/reviews/workshop-g3/manifest.json')['artifact_hashes']['modern_workshop.glb']
+ base=ROOT/read(doc/'scoped-contract.json')['base_source'];assert digest(base)==read(doc/'scoped-contract.json')['base_source_sha256']
+ source_hashes[str(base.relative_to(ROOT))]=digest(base)
+ manifest={'asset':'advanced_workshop_g4','name':'Advanced Workshop','grade':4,'tech_level':5,'supported_tech_levels':[5],'status':'staged appearance review; not game installed','source_hashes':source_hashes,'source_hash_timing':'Recorded after local builds; no external source or image API','artifact_hashes':{n:digest(stage/n) for n in ['advanced_workshop_g4.glb','advanced_workshop_g4.blend']},'prior_artifact_hashes':prior,'metrics':metrics,'retained_geometry_and_surfaces':guards,'geometry':geometry,'godot_checks':review,'production_surface_gate':{'limit':5,'actual':{k:v['surfaces'] for k,v in metrics.items()},'passed':False},'appearance_limits':read(doc/'scoped-contract.json')['budget'],'tools':{'blender':'5.2.0 LTS','godot':'4.6.2.stable.official.71f334935','renderer':'Compatibility / Apple M5 Pro'},'external_kit':None,'agent_usage':None,'child_agents':[],'image_api_requests':0,'reviewer':'author; not independent','animation':'Static gantry/carriage/guard/shutter groups; no working animation claim'}
+ for key,path in [('blender','/Applications/Blender.app/Contents/MacOS/Blender'),('godot','/Users/crisu/Desktop/Godot.app/Contents/MacOS/Godot')]:manifest['tools'][key+'_sha256']=digest(path)
+ for f in stage.iterdir():
+  if f.suffix in ['.glb','.blend','.json']:shutil.copy2(f,media/f.name)
+ for f in captures.iterdir():shutil.copy2(f,media/f.name)
+ for name in ['ENGINEERING.md','scoped-contract.json']:shutil.copy2(doc/name,media/name)
+ manifest['media_sha256']={f.name:digest(f) for f in media.glob('*.png')}
+ ledger=doc/'usage.jsonl'
+ if not ledger.exists():
+  for attempt,note in enumerate(['Built TL5 shell, curved rooflights and automated equipment on preserved G3 chassis','Added structural framing around riser and actual duct/roof intersection checks','Corrected neutral enamel tint, roof perimeter seal and roller shutter storage','Joined downpipes to gutters; verified retained source surface attributes'],1):
+   append_event(ledger,{'asset_id':'advanced_workshop_g4','run_id':'workshop-g4-direct','stage':'build' if attempt==1 else 'repair','actor':'agent','agent_id':'/root','attempt':attempt,'outcome':note,'usage':None,'child_agents':[]})
+  append_event(ledger,{'asset_id':'advanced_workshop_g4','run_id':'workshop-g4-direct','stage':'review','actor':'agent','agent_id':'/root','attempt':4,'outcome':'Author visual and contract review complete; production surface gate remains unresolved','usage':None,'artifacts_sha256':manifest['artifact_hashes'],'child_agents':[]})
+ shutil.copy2(ledger,media/'usage.jsonl')
+ lines=['# Advanced Workshop G4 — TL5','','[Open review](http://127.0.0.1:8734/workshop-g4/).','','| G1 | G2 | Modern Workshop G3 | Advanced Workshop G4 · TL5 |','|---|---|---|---|','| ![G1](g1.png) | ![G2](g2.png) | ![G3](g3.png) | ![G4](iso.png) |','','Same 8×8 m footprint, 0.30 m floor and all six G3 room sockets. New sealed panels, curved rooflights, air handler, machining/metrology stations and overhead gripper gantry.','','| LOD | Triangles | Surfaces |','|---|---:|---:|']
+ for lod,m in metrics.items():lines.append(f'| {lod} | {m["triangles"]:,} | {m["surfaces"]} |')
+ lines += ['',f'{sum(x["checks"] for x in geometry["lods"].values()):,} scoped Blender checks; {review["checks"]} Godot checks, zero failures.',f'Near-view visible draw-call delta: {review["runtime"]["visible_draw_call_delta"]}. Scene frame p50/p95: {review["runtime"]["scene_frame_p50_ms"]}/{review["runtime"]["scene_frame_p95_ms"]} ms; includes scene and synchronisation, not isolated GPU cost.','','Original five-surface production limit remains exceeded. Staged; no catalogue install, room gameplay or operating machinery animation.','', '[Engineering and scope](ENGINEERING.md).']
+ for folder in [doc,media]:(folder/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');(folder/'REVIEW.md').write_text('\n'.join(lines)+'\n')
+ # Markdown beside repository review uses stable served links rather than missing local images.
+ (doc/'REVIEW.md').write_text(('\n'.join(lines)+'\n').replace('](g1.png)','](http://127.0.0.1:8734/workshop-g4/g4-v4/g1.png)').replace('](g2.png)','](http://127.0.0.1:8734/workshop-g4/g4-v4/g2.png)').replace('](g3.png)','](http://127.0.0.1:8734/workshop-g4/g4-v4/g3.png)').replace('](iso.png)','](http://127.0.0.1:8734/workshop-g4/g4-v4/iso.png)'))
+ with zipfile.ZipFile(media/'source-and-glb.zip','w',zipfile.ZIP_DEFLATED,compresslevel=1) as z:
+  for n in ['advanced_workshop_g4.glb','advanced_workshop_g4.blend','manifest.json','scoped-contract.json','ENGINEERING.md','REVIEW.md','usage.jsonl']:z.write(media/n,n)
+  for n in sources:z.write(ROOT/n,n)
+  z.write(base,str(base.relative_to(ROOT)))
+ def card(title,name):return f'<article><h2>{title}</h2><a href="g4-v4/{name}.png"><img alt="{title}" src="g4-v4/{name}.png"></a></article>'
+ html='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Advanced Workshop G4 · TL5</title><style>body{background:#192720;color:#e4e8e2;font:16px/1.55 system-ui;max-width:1750px;margin:28px auto;padding:0 24px}a{color:#acddbf}.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{background:#25382d;padding:12px}img{width:100%;display:block}h2{font-size:20px}.note{background:#45432c;padding:14px}button{background:#345747;color:white;border:1px solid #87a792;padding:10px 16px;margin:0 8px 10px 0;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#527e62}@media(max-width:700px){.ladder,.row{grid-template-columns:1fr}}</style><h1>Advanced Workshop · G4 · TL5</h1><p>TL5 workshop with neutral insulated panels, twin curved rooflights, integrated ventilation, precision equipment and an overhead handling gantry. Same 8×8 m footprint, floor and six room connections as G3.</p><p><a href="g4-v4/REVIEW.md">Checks and cost</a> · <a href="g4-v4/ENGINEERING.md">Engineering</a> · <a href="g4-v4/scoped-contract.json">Scoped JSON</a> · <a href="g4-v4/source-and-glb.zip">Blender + GLB</a></p><div class="ladder">'''+card('G1 · approved','g1')+card('G2 · approved','g2')+card('G3 · Modern Workshop','g3')+card('G4 · Advanced Workshop · TL5','iso')+'''</div><h2>Inspect the structure and room connections</h2><p><button aria-pressed="true" onclick="mode('iso',this)">Complete building</button><button aria-pressed="false" onclick="mode('open-bays',this)">Open room bays</button><button aria-pressed="false" onclick="mode('cutaway',this)">Roof cutaway</button></p><img id="inspect" alt="Workshop inspection view" src="g4-v4/iso.png"><div class="row">'''+card('Entrance and equipment','entry')+card('North bays and ventilation','rear')+card('Handling gantry and gripper','gantry')+card('Machining enclosure · guard removed for inspection','machining')+card('Strategy scale','strategy')+'''</div><p class="note">TL5 appearance review only. G1–G3 retained. Gantry, fan and shutter geometry is static; room gameplay and working animation remain separate. The old five-surface production cap remains exceeded and is recorded in the report.</p><script>function mode(name,button){document.getElementById('inspect').src='g4-v4/'+name+'.png';document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===button));}</script></html>'''
+ (dest/'index.html').write_text(html);print(dest/'index.html')
+if __name__=='__main__':main()

@@ -1,0 +1,72 @@
+warning  burner_g1: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  burner_g2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  burner_g3: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  burner_g4: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  compressor_g1: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  compressor_g2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  compressor_g2: material waiver: Local_ComputerViolet outside its technology levels (owner 2026-09-17: a waist-high 1990s computer unit on the G2 station, G2 only)
+warning  compressor_g2: material waiver: Emissive_BeaconGreen outside its technology levels (owner 2026-09-17: a waist-high 1990s computer unit on the G2 station, G2 only)
+warning  compressor_g2: material waiver: Emissive_BeaconAmber outside its technology levels (owner 2026-09-17: a waist-high 1990s computer unit on the G2 station, G2 only)
+warning  compressor_g2: coverage override: accent_share [0.02, 0.16] (owner 2026-09-17: raised station with black guardrails and the computer unit; both are cable black)
+warning  compressor_g3: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  compressor_g3: coverage override: signal_red_max 0.16, paint_share [0.0, 0.45], accent_share [0.025, 0.12] (the red air receiver is the hero vessel of this rung (grade language: red pressure vessels and receivers at TL4); bare machinery carries little painted shell, and the power paint is itself dark red)
+warning  compressor_g4: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  forming.json: style_enforcement is "report": this family builds and previews with style problems; remove the flag once it is migrated
+warning  rolling_mill: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  drawing_extrusion: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  rolling_mill_g2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  rolling_mill_g3: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  drawing_extrusion_g2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  drawing_extrusion_g3: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  gas_storage_g1: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  gas_storage_g2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  gas_storage_g3: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  generators.json: style_enforcement is "report": this family builds and previews with style problems; remove the flag once it is migrated
+warning  generator_g2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  generator_g3: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  generator_g4: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  hydro.json: style_enforcement is "report": this family builds and previews with style problems; remove the flag once it is migrated
+warning  hydro_turbine: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  kaplan_turbine: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  hsw_turbine: on no ladder, although other candidates of this family are rungs: a new rung must name its ladder
+warning  hsw_turbine: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  dam_4x2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  dam_5x2: on no ladder, although other candidates of this family are rungs: a new rung must name its ladder
+warning  dam_5x2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  dam_6x2: on no ladder, although other candidates of this family are rungs: a new rung must name its ladder
+warning  dam_6x2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  dam_7x2: on no ladder, although other candidates of this family are rungs: a new rung must name its ladder
+warning  dam_7x2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  dam_8x2: on no ladder, although other candidates of this family are rungs: a new rung must name its ladder
+warning  dam_8x2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  lances.json: style_enforcement is "report": this family builds and previews with style problems; remove the flag once it is migrated
+warning  injection_lance: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  electric_injection_lance: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  machine_tool_g1: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  machine_tool_g2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  machine_tool_g3: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  machine_tool_g4: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  particulate_filter_g1: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  particulate_filter_g2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  particulate_filter_g3: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  particulate_filter_g4: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  process_chamber_g2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  process_chamber_g3: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  process_chamber_g4: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  retorts.json: style_enforcement is "report": this family builds and previews with style problems; remove the flag once it is migrated
+warning  brick_retort: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  alloy_retort: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  machine_works: on no ladder, although other candidates of this family are rungs: a new rung must name its ladder
+warning  machine_works: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  assembly_g1: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  assembly_g2: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  assembly_g3: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  assembly_g3: coverage override: paint_share [0.0, 0.45] (owner-directed cabinet-grey rebuild (checks/cabinet-grey-rebuild.md): the production line is grey guards and cabinets with little painted shell)
+warning  assembly_g4: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  steam_engine.json: style_enforcement is "report": this family builds and previews with style problems; remove the flag once it is migrated
+warning  steam_engine: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  turbines.json: style_enforcement is "report": this family builds and previews with style problems; remove the flag once it is migrated
+warning  steam_turbine: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  supercritical_turbine: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+warning  supercritical_co2_turbine: no "tall_elements" (far-zoom cue and roof cutouts; doc 02 and doc 08)
+validate_specs: 0 errors, 71 warnings

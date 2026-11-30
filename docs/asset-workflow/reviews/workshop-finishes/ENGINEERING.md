@@ -1,0 +1,15 @@
+# Workshop G1 and attachment review
+
+G1 is the existing open timber repair shelter (game ID `workshop`); G2 is `advanced_workshop`. Both occupy 8×8 m and stay below 4 m. This pass refreshes G1 surfaces and fixes the grinder/tool-rack support details. The builder also reproduces the unchanged G2 for compatibility checks.
+
+Dark ForgedIron matches the previously approved machining conveyor iron on vises, tools, crank and roof fixings. Roofing is reused iron sheet, with restrained oxidized grey mottling and rough highlights; a new ReclaimedSheet role avoids assigning TL3 stainless-like SheetGrey to TL1 salvage. The hand wheel receives granular nonmetallic AbrasiveStone instead of the brick pigment. These map-based roles are reusable in Blender, GLB and sprites. Brick footings stay brick; this timber floor has no concrete foundation to repaint. Wood retains the existing shared storage timber texture and grain.
+
+The wheel uses the shared curved-surface helper instead of a faceted twelve-sided silhouette. Two bearing blocks visibly seat the axle on its existing legs, cross-tie/feet stabilize the stand and two grounded posts carry the formerly floating tool board. These are localized geometry repairs; the shelter, footprint and roof remain unchanged. No powered mechanism is added; tools remain static. Material assignment has per-LOD geometry and retained-face UV/weathering guards. One extra near/medium surface separates grinding stone from masonry; the original four-surface production gate remains unresolved until optimization or an explicit budget decision.
+
+## Sequence and attachment contract gaps
+
+Proceed one grade at a time: G1 appearance review, then G2; then the new G3 chassis before the specialist rooms. Existing buildings have no exported mounting bays. The G3 brief proposes six 4 m-wide bays on the north/east/west walls, with the entire south edge reserved for the entrance. Room footprints are 4×4 m outside the host; their occupied cells cannot be treated as inside the 8×8 m chassis.
+
+The current room briefs describe wall plates at 3.2 / 4.0 / 5.4 m for the three chassis, while both installed shelters have a sloped roof and height below 4 m. These are not compatible fixed mounts. The G3 draft also places a 2.5 m apron outside its stated footprint and raises the chassis to 8.1 m; room stacks reach 9.2–9.6 m. Before building attachments, encode host-specific docking/roof adapters, reserved outside cells, entrance clearances and upgrade headroom. A grade change must preserve an installed room or explicitly block on a real clearance conflict.
+
+The brief places Forge west-south, Chemistry east-north, Tools east-south, Power north-west, Computing west-north and reserves north-east for Agriculture. Mechanical/Electrical are currently successive Power-room grades; Computer/HPC successive Computing grades. Treat these as draft proposals, not installed game contracts. Mechanical belt delivery is limited to the north wall. Higher room-grade research rules and the missing agriculture room remain design work. No bay map or research behavior is silently installed by this material pass.

@@ -145,7 +145,7 @@ def generate(project, candidate, family, metrics, ladders=None):
             ", ".join("%d %s" % (amount, goods.get(good, good)) for good, amount in cost.items())),
         "ports": candidate.get("ports", []),
     })
-    for field in ("port_areas", "kind", "mount", "sockets", "slot_form", "motion", "moving_groups", "animation"):
+    for field in ("port_areas", "kind", "mount", "sockets", "slot_form", "motion", "moving_groups", "animation", "spray_groups"):
         if field in candidate: entry[field] = candidate[field]
     if candidate.get("metrics"): entry["metrics"]=candidate["metrics"]
     entry["placeable"] = candidate.get("kind", "module") not in ("attachment", "slot_section")
@@ -198,7 +198,7 @@ def module_doc(entry, candidate, metrics, goods):
         for area in entry["port_areas"]:
             lines.append("- `%s`: %s %s bank on %s tile %s; connections: %s" %
                          (area["id"],area["kind"],area["area"],area["direction"],area["offset"],", ".join(c["id"] for c in area["connections"])))
-    for field in ("kind", "mount", "sockets", "slot_form", "motion", "moving_groups", "animation"):
+    for field in ("kind", "mount", "sockets", "slot_form", "motion", "moving_groups", "animation", "spray_groups"):
         if field in entry: lines += ["", "**%s:** `%s`" % (field,json.dumps(entry[field]))]
     note = (candidate.get("notes") or "").strip()
     if note:

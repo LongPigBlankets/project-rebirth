@@ -1,0 +1,12 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-01",
+  "evidence": "ok approved. Next lets do the process column. we need to think about this.",
+  "stage": ".asset-image/fractionating-tray-g4/v5",
+  "artifact_hashes": {
+    "fractionating_tray_g4.blend": "1d1fe38bf82df59fb29cfe810347e2194d5a75eca2773b50a64e0a82d5b3e9f5",
+    "fractionating_tray_g4.glb": "a35b225f9f781bccb804fdd8e061b60baeddbce0dde49f7591d82f1050d38e97"
+  },
+  "scope": "Appearance including green/white enamel split and exterior spiral braces. Full column hydraulics, gameplay integration and operating animation remain pending."
+}

@@ -1,0 +1,272 @@
+{
+  "id": "contactor_g2",
+  "name": "Contactor G2 \u00b7 Packed contactor",
+  "family": "process_column",
+  "ladder": "contactor",
+  "grade": 2,
+  "tech_level": 3,
+  "industry": "chemistry",
+  "kind": "module",
+  "role": "The same wash done properly. A steel tower filled with manufactured packing and a pump that circulates the liquor round and round instead of using it once, so the media leaves loaded rather than dilute. This is the benzole washer of a working gasworks and the module that gets Coal Gas to G3 purified.",
+  "real_world": "A riveted-steel packed absorber of about 1900 to 1935 with Raschig-ring packing on a grid support plate, a cast distributor plate, an external liquor circulating pump and a mist catcher in the outlet: the standard benzole and ammonia washer of the interwar gasworks. References: Raschig's ring packing papers (1914) and Ullmann's on benzole recovery by wash oil; Meade, 'Modern Gasworks Practice' (1916), washer-scrubbers and final washers; Chilton and Colburn's packed-tower correlations (1935).",
+  "efficiency_story": "G1 uses its water once: it falls through the coke, picks up what it can at the dilution the tower happens to give, and goes to the sump. G2 pumps the liquor back to the top many times before drawing it off, so the media leaves near saturation instead of near clean - the same absorption on a fraction of the liquid, and a spent liquor rich enough to be worth distilling. Manufactured rings also beat broken coke: a uniform ring bed has more surface and far more open area, so the tower can pass more gas for less resistance and stops channelling down a favourite path as a coke bed does within a month.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 8.6,
+  "ports": [
+    {
+      "id": "gas_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "air_gas"
+      ]
+    },
+    {
+      "id": "gas_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "air_gas"
+      ]
+    },
+    {
+      "id": "media_in",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "aromatics",
+        "solvent",
+        "amine"
+      ]
+    },
+    {
+      "id": "spent_out",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "ammonia_liquor",
+        "sour_water",
+        "oil_waste",
+        "aromatics"
+      ]
+    }
+  ],
+  "hero": "The riveted tower: a 1.8 m diameter steel shell 6.4 m tall on four braced columns, standing a little north of centre with its painted top course at 7.55 to 8.15 m and the ladder and gauge glasses down its south-west face.",
+  "tall_element": "The mist-catcher dome and the vent standpipe above it at 8.6 m, a step taller than G1's brick and hood and the far-zoom cue for the pair.",
+  "components": [
+    {
+      "name": "Slab, column frame and liquor tank",
+      "function": "carries the tower and holds the circulating liquor under it",
+      "form": "concrete slab 5.6 x 5.6 x 0.35 m; four braced riveted angle columns 0.18 m square, 1.4 m tall, on cast base plates; between them a riveted liquor tank 2.0 x 1.4 x 0.9 m with a bolted lid and a sight glass",
+      "materials": [
+        "concrete",
+        "iron"
+      ],
+      "place": "slab over the whole footprint less a 0.2 m margin, 0 to 0.35 m; frame and tank centred, 0.35 to 1.75 m",
+      "connects_to": [
+        "Tower shell",
+        "Circulating pump skid",
+        "Liquor seal and draw"
+      ]
+    },
+    {
+      "name": "Tower shell",
+      "function": "the absorber: holds packing, gas and falling liquor; carries the paint",
+      "form": "riveted steel cylinder 1.8 m diameter x 6.4 m in four bolted courses with a torispherical bottom head, a 0.5 m manway at 2.2 m facing south-west, three gauge-glass bosses down the south-west face, and the top 0.6 m course painted",
+      "materials": [
+        "iron",
+        "blue"
+      ],
+      "place": "centred 0.3 m north of the pad centre, 1.75 to 8.15 m",
+      "connects_to": [
+        "Slab, column frame and liquor tank",
+        "Ring packing and support plate",
+        "Mist catcher and vent",
+        "Gas bends"
+      ]
+    },
+    {
+      "name": "Ring packing and support plate",
+      "function": "the contacting surface: a uniform bed with far more open area than broken coke",
+      "form": "a 3.6 m deep bed of 0.05 m stoneware Raschig rings on a cast gas-injection support plate 1.75 m across with 0.1 m risers, and a bolted hold-down grid on top; the bed shows through the manway",
+      "materials": [
+        "dark",
+        "iron"
+      ],
+      "place": "inside the shell, 2.6 to 6.2 m",
+      "connects_to": [
+        "Tower shell",
+        "Distributor plate"
+      ]
+    },
+    {
+      "name": "Distributor plate",
+      "function": "spreads the returning liquor over the whole bed, which is what stops a packed tower channelling",
+      "form": "cast plate 1.75 m across with 64 drip nipples and twelve 0.1 m vapour risers with hats, fed by a 0.08 m feed ring off the circulating line",
+      "materials": [
+        "iron"
+      ],
+      "place": "inside the shell at 6.4 m, just above the bed",
+      "connects_to": [
+        "Ring packing and support plate",
+        "Circulating pump skid"
+      ]
+    },
+    {
+      "name": "Circulating pump skid",
+      "function": "sends the liquor round the tower many times before it is drawn off; the thing G1 has no equivalent of",
+      "form": "0.6 m ribbed motor belt-driving a centrifugal pump on a 1.4 x 0.8 m cast bedplate, suction from the liquor tank, a 0.1 m delivery riser up the south-east of the shell to the distributor at 6.4 m, a brass-cased pressure gauge, and a black cable on cleats to a cast junction box at 1.2 m",
+      "materials": [
+        "iron",
+        "brass",
+        "cable_black"
+      ],
+      "place": "south-east of the frame, bedplate 0.35 to 0.5 m, motor top 1.3 m",
+      "connects_to": [
+        "Slab, column frame and liquor tank",
+        "Distributor plate"
+      ]
+    },
+    {
+      "name": "Gas bends",
+      "function": "brings raw gas in low on the west and takes washed gas out on the east",
+      "form": "two 0.35 m riveted bends with flanges: the inlet rises from the west flange at 0.45 m to a tangential entry into the shell below the support plate at 2.2 m; the outlet leaves the mist catcher at 8.0 m and falls down the east face on four brackets to the east flange at 0.45 m, with a butterfly damper and quadrant lever at 1.3 m",
+      "materials": [
+        "iron"
+      ],
+      "place": "west face 0.45 to 2.2 m, east face 0.45 to 8.0 m",
+      "connects_to": [
+        "gas_in",
+        "Tower shell",
+        "Mist catcher and vent",
+        "gas_out"
+      ]
+    },
+    {
+      "name": "Mist catcher and vent",
+      "function": "takes the carried-over droplets out of the washed gas so the next module gets gas and not spray",
+      "form": "a 1.2 m diameter dome on the shell top with a 0.5 m deep wire-mesh knitted pad on a grid, a drain leg returning to the shell, and a 0.15 m vent standpipe with a weighted flap valve rising to 8.6 m",
+      "materials": [
+        "iron"
+      ],
+      "place": "on the shell top, 8.15 to 8.6 m",
+      "connects_to": [
+        "Tower shell",
+        "Gas bends"
+      ]
+    },
+    {
+      "name": "Liquor seal and draw",
+      "function": "lets loaded liquor out while keeping the gas in, and shows the level",
+      "form": "a 0.2 m seal leg from the shell bottom head dipping 0.5 m into the liquor tank, a 0.1 m draw line with a globe valve at 1.0 m to the north flange at 0.65 m, and a 0.6 m gauge glass in a brass frame on the tank face",
+      "materials": [
+        "iron",
+        "brass"
+      ],
+      "place": "north-west, shell bottom 1.9 m down into the tank at 0.9 m, draw line to the north edge at 0.65 m",
+      "connects_to": [
+        "Tower shell",
+        "Slab, column frame and liquor tank",
+        "spent_out"
+      ]
+    },
+    {
+      "name": "Ladder, platform and gauge board",
+      "function": "reaches the manway and the distributor hand-hole and carries the readings",
+      "form": "a straight iron ladder with a safety hoop from 0.8 m to a 1.6 x 0.8 m grated platform at 6.6 m with a plain handrail; at 1.4 m a cast board 0.5 x 0.8 m with a U-tube draught gauge in a brass case, a liquor thermometer and the media-strength hydrometer jar",
+      "materials": [
+        "iron",
+        "brass"
+      ],
+      "place": "south-west of the shell, ladder 0.8 to 6.6 m, board at 1.4 m facing the south-west camera",
+      "connects_to": [
+        "Tower shell"
+      ]
+    }
+  ],
+  "circuits": [
+    "gas_in (west [0,1], 0.45 m gas) -> west Gas bend -> tangential entry below the support plate at 2.2 m -> up through the Ring packing and support plate against the falling liquor -> Mist catcher and vent -> east Gas bend down the east face -> damper -> gas_out (east [2,1], 0.45 m). Docks a Retort gas_out (east [3,1], 0.45 m) on the west and the installed Condenser gas_in (west [0,1], 0.45 m) on the east.",
+    "media_in (south [1,2], 0.65 m liquid) -> 0.1 m line along the south edge -> liquor tank under the frame, where fresh media joins the circulating inventory.",
+    "Liquor tank -> Circulating pump skid suction -> centrifugal pump -> 0.1 m riser up the south-east of the shell -> Distributor plate at 6.4 m -> drip nipples -> down through the packing -> shell bottom head -> back to the tank through the seal leg. This is the loop that G1 does not have.",
+    "Shell bottom head -> Liquor seal leg into the tank -> globe valve on the draw line -> spent_out (north [0,0], 0.65 m), taking loaded liquor off the circulating inventory."
+  ],
+  "paint": {
+    "painted": "the top 0.6 m course of the tower shell, a band at 7.55 to 8.15 m that reads from every camera and sits above everything else on the module",
+    "plain": "the lower three courses, the column frame, liquor tank, pump skid, both gas bends, mist catcher, ladder and platform stay dark riveted iron and concrete"
+  },
+  "accents": [
+    "cable_black: the circulating-pump motor cable on cleats and its cast junction box at 1.2 m on the south-east column (TL3 cue, at the only drive)",
+    "brass: the pressure gauge on the pump discharge, the tank gauge-glass frame, the draught gauge case and the hydrometer jar mount on the board"
+  ],
+  "moving_groups": [
+    {
+      "name": "CirculatingPump",
+      "pivot": "pump shaft on the bedplate at 0.5 m",
+      "motion": "belt and motor pulley turn continuously while the tower is washing"
+    },
+    {
+      "name": "DamperLever",
+      "pivot": "damper spindle on the outlet bend at 1.3 m",
+      "motion": "swings against its quadrant when the gas path is opened or shut"
+    },
+    {
+      "name": "VentFlap",
+      "pivot": "the weighted flap hinge on the vent standpipe at 8.5 m",
+      "motion": "lifts and drops in a puff if the tower over-pressures"
+    }
+  ],
+  "state_cues": {
+    "idle": "pump still, gauge glasses dark, packing dry and pale through the manway hand-hole, no film on the distributor",
+    "running": "pump belt turning, liquor standing mid-glass in the tank, a steady draught reading on the board, wet packing and a visible drip curtain at the distributor hand-hole",
+    "blocked": "tank glass full to the cap, pump stopped, draw valve shut and the vent flap lifting on the standpipe"
+  },
+  "differs_from_previous": [
+    "hero changes material and shape: a 2.6 m square brick shaft 5.4 m tall becomes a 1.8 m riveted steel cylinder 6.4 m tall on a braced column frame, raised clear of the ground with a liquor tank underneath; overall height goes from 7.0 m to 8.6 m",
+    "material era moves from brick, oak grids and broken coke with brass cocks (TL2) to riveted steel, stoneware ring packing and the first electric drive with black cable on cleats (TL3)",
+    "accent count rises from one (brass) to two (brass plus the cable and junction box), and the module gains a circulating pump and a mist catcher, two assemblies G1 has no equivalent of"
+  ],
+  "capital_components": [
+    "vessel",
+    "piping",
+    "frame",
+    "motor",
+    "filter_media"
+  ],
+  "slot_form": "A 2.4 m section holding one ring bed: a riveted shell with a bolted media hatch 0.5 m square on the south face for charging rings, a cast distributor hand-hole with a small glass at the top collar, and a pair of gauge-glass bosses on the south-west showing the liquor running off the support plate. The slot form loses the circulating pump, the liquor tank and both gas bends, and the chassis supplies all three: the chassis reflux and pumparound circulate the liquor, the chassis skirt sump holds it, and the tower itself is the gas path. The section is therefore the same grade slotted as it is standing alone - it is the same bed doing the same work on services it no longer has to carry.",
+  "accent_waivers": [],
+  "open_questions": [
+    "The stand-alone G2 buys its circulation with its own pump and tank; a slotted one gets the same circulation from the chassis. If the chassis is ever allowed to be a grade below the section it holds - a G1 chassis carrying a G2 Contactor - the recipe rules have to say which one sets the circulation rate, because the section no longer carries a pump of its own to answer with."
+  ]
+}

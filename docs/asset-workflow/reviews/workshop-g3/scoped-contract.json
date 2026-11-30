@@ -1,0 +1,479 @@
+{
+  "asset": "modern_workshop",
+  "name": "Modern Workshop",
+  "grade": 3,
+  "tech_level": 3,
+  "supported_tech_levels": [
+    3,
+    4
+  ],
+  "source_brief": {
+    "id": "workshop_g3",
+    "name": "Workshop G3 \u00b7 Advanced workshop",
+    "family": "workshop_craft",
+    "ladder": "workshop",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "manufacturing",
+    "kind": "building",
+    "role": "The settlement's general shop and the chassis the tool rooms bolt onto. It is Assembly G1 with slots: settlers bring scrap, bar stock and part-finished work in through the gate and carry tools, parts and repaired equipment out, and research done in whichever rooms are fitted is what unlocks that industry's modules (docs/asset-workflow/promotion-rules.md \u00a71). Six bolting bays, each 4.0 m of wall with a doorway through it, are named north_west, north_east, east_north, east_south, west_north and west_south; together they take 24 m of the 32 m perimeter and leave the whole 8 m south gable to the goods gate and its apron. A bay with no room fitted carries a bolted blanking panel over its doorway. One bay serves each industry: north_west the Power Room (the only two bays the shop's line shaft reaches are the north pair), east_north the Chemical Room, east_south the Tools Room, west_south the Forge Room, west_north the Computer Room, and north_east is held for the agriculture room that is not yet written.",
+    "real_world": "A post-war British light-engineering machine shop: a bolted steel portal frame with brick infill to a sill band, profiled sheeting above, a glazed monitor on the ridge, a five-tonne overhead travelling crane on gantry girders bracketed to the stanchions, and a line shaft on the end wall for the belt-driven corner. References: Alfred Herbert Ltd, Edgwick Works, Coventry (machine-shop sheds, 1930s-1950s); the Ministry of Works standard light-engineering shed (1946), north-light and monitor roof variants; Steel Designers' Manual (BCSA), portal frames and crane gantry girders.",
+    "efficiency_story": "The two installed rungs are shelters: an open timber repair shed, then the same shed with one brick wall and a mini-kiln. Nothing over about eighty kilos can be lifted, nothing can be worked in the wet, and the whole shop is one room. G3 buys three things the rungs below cannot. The steel frame carries a crane, so a gearbox or a casting is turned and set down instead of levered; the closed shell and the monitor roof give daylight from above and a dry, warm floor, so precision work holds tolerance through winter; and the six bays turn one room into a shop plus specialist rooms, which is what lets research run alongside production instead of instead of it.",
+    "footprint": [
+      4,
+      4
+    ],
+    "height_max": 8.1,
+    "ports": [],
+    "hero": "The crane bay: a five-tonne single-girder travelling crane on plate gantry girders, 6.8 m span, box girder top at 5.0 m, seen straight down the length of the shop through the open south gate. The rail, the crab and the hook block are what say this is a heavy shop and not a shed.",
+    "tall_element": "The glazed roof monitor: a 2.6 m wide raised lantern running north-south along the ridge, its east cheek patent-glazed and its west cheek louvred and painted, monitor ridge at 7.4 m, with three rotary ventilators whose caps reach 8.1 m. It is the far-zoom cue and it reads from both cameras.",
+    "components": [
+      {
+        "name": "Ground slab and apron",
+        "function": "carries the frame and the crane loads, and gives the gate somewhere to load from",
+        "form": "reinforced concrete raft 8.0 x 8.0 x 0.3 m with thickened pads under each stanchion and under the gantry bracket at each end of both runways; a 2.5 m deep apron slab outside the gate falling 40 mm to a channel and a trapped gully, kerbed on its outer edge with four cast bollards 0.15 m across and 1.0 m tall at 1.5 m centres",
+        "materials": [
+          "concrete",
+          "iron",
+          "safety_yellow"
+        ],
+        "place": "whole footprint, top at 0.15 m above grade; apron outside the south gable in front of the gate"
+      },
+      {
+        "name": "Steel portal frame",
+        "function": "spans the shop without internal columns and carries the crane brackets",
+        "form": "five universal-column stanchions 0.30 x 0.30 m at 1.9 m centres on each of the east and west walls, their centres 0.55 m inside the wall line, so the line of five takes 7.6 m of an 8.0 m wall; lattice rafters spanning 6.9 m between stanchion centres at 17 degrees with a 0.55 m overhang to the eaves each side; cross-bracing in the end bays against the north and south gables, all bolted with visible gusset and base plates on the pads",
+        "materials": [
+          "iron"
+        ],
+        "place": "on the slab, east and west wall lines only; stanchion tops (eaves) at 5.4 m, rafter apex on the north-south ridge at 6.6 m",
+        "connects_to": [
+          "Ground slab and apron",
+          "Crane gantry girders",
+          "Monitor roof and ventilators"
+        ]
+      },
+      {
+        "name": "Shell walls, six attachment bays and the goods gate",
+        "function": "the weather shell, the bolting positions that make the Workshop a chassis, and the way everything gets in and out",
+        "form": "215 mm brickwork in English bond to a 3.0 m sill band with a precast cill course, profiled steel sheeting above to the eaves and up both gables, the sheeting painted manufacturing orange; six identical bays, each 4.0 m of wall with a 2.2 x 2.6 m doorway under a precast lintel, two cast cleats set in the brickwork at 2.8 m for the room's corner posts, a rolled angle bolted to the sheeting rails at 5.4 m carrying the room's wall plate, a threshold kerb, and a bolted sheet blanking panel over the doorway where no room is fitted; each of the two north bays also carries a 0.5 x 1.2 m belt slot from 1.7 to 2.9 m with a lined sill and a hinged flap; and in the south gable a 4.0 x 4.4 m goods gate of two sliding steel leaves on a top track under a rolled head beam, with a 0.9 x 2.1 m personnel door under a canopy at the south end of the west wall",
+        "materials": [
+          "brick",
+          "iron",
+          "MachinePaint",
+          "blue"
+        ],
+        "place": "perimeter 0.0-5.4 m with the two gables carried to 6.6 m; bays north_west over tiles [0,0]-[1,0], north_east [2,0]-[3,0], east_north [3,0]-[3,1], east_south [3,2]-[3,3], west_north [0,0]-[0,1], west_south [0,2]-[0,3]; the south wall carries no bay, the gate centred in it with 2.0 m of plain wall each side",
+        "connects_to": [
+          "Steel portal frame"
+        ]
+      },
+      {
+        "name": "Monitor roof and ventilators",
+        "function": "keeps the weather out, drops daylight onto the machines, pulls fume off at the ridge and carries the industry paint where no fitted room can cover it",
+        "form": "double-pitch sheeted roof at 17 degrees over the 8.0 m width with a continuous eaves gutter on the east and west and a downpipe at each of the four corners; on the ridge a raised monitor 2.6 m wide running north-south, east cheek patent-glazed in steel bars with wired panes that read as dark soot-filmed glass, west cheek sheeted with four louvred ventilation panels and painted manufacturing orange with both end panels; a monitor cap at 20 degrees over the 2.6 m; three rotary ventilators 0.7 m across on 0.4 m sheet necks with weather skirts along the monitor ridge",
+        "materials": [
+          "roof",
+          "iron",
+          "dark",
+          "blue"
+        ],
+        "place": "over the whole chassis: eaves 5.4 m, ridge 6.6 m; monitor cheeks 6.2-7.0 m, monitor ridge 7.4 m, ventilator caps to 8.1 m at quarter, half and three-quarter length",
+        "connects_to": [
+          "Steel portal frame"
+        ]
+      },
+      {
+        "name": "Crane gantry girders",
+        "function": "carries the crane the length of the shop and stops it at each end",
+        "form": "two welded plate girders 0.6 m deep with a 0.1 m crane rail on top, bolted to brackets on the east and west stanchions and running north-south the full length of the shop, with a bolted end-stop at each of the four ends and a hooped access ladder to the west rail",
+        "materials": [
+          "iron",
+          "safety_yellow"
+        ],
+        "place": "east and west stanchion lines, rails 6.8 m apart, girder top at 4.4 m and rail top at 4.5 m, a metre below the rafter feet",
+        "connects_to": [
+          "Steel portal frame",
+          "Overhead travelling crane"
+        ]
+      },
+      {
+        "name": "Overhead travelling crane",
+        "function": "lifts anything over about a hundred kilos between the gate threshold, the floor and the machines",
+        "form": "five-tonne single-girder crane: box girder 6.8 m span and 0.6 m deep, two end carriages with ribbed 0.3 m long-travel motors, a crab with hoist drum, rope reeving and hook block, and a pendant control hanging on a festoon cable along the girder",
+        "materials": [
+          "MachinePaint",
+          "iron",
+          "cable_black"
+        ],
+        "place": "spanning the two rails, girder top at 5.0 m with 0.4 m clear under the rafter feet; the end-stops hold the bridge 1.0 m clear of the north gable and 0.8 m clear of the south, so the hook serves the gate threshold but the crane never leaves the shell; parked at the north end when idle",
+        "connects_to": [
+          "Crane gantry girders"
+        ]
+      },
+      {
+        "name": "Line shaft and its drive",
+        "function": "the shop's mechanical distribution, and the drive a fitted room takes its belt from",
+        "form": "a 0.06 m line shaft in four split wall hangers running the length of the north gable wall 0.5 m off its face, carrying a 0.9 m flat-belt fast-and-loose pulley pair over each of the two north bays and a 0.35 m vee pulley at mid-length; below it a 0.4 m ribbed motor on a cast wall bracket driving that pulley through a set of three moulded vee-belts, with an open sheet-and-bar cage guard over the belts and a black cable on cleats to a cast junction box at 1.3 m",
+        "materials": [
+          "iron",
+          "MachinePaint",
+          "safety_yellow",
+          "cable_black"
+        ],
+        "place": "north gable wall, shaft centre at 2.9 m, motor bracket at 1.8 m, pulley pairs centred on the north_west and north_east bays; the whole run sits inside the 1.0 m strip the crane's north end-stop keeps clear, so no slung load crosses it",
+        "connects_to": [
+          "Shell walls, six attachment bays and the goods gate"
+        ]
+      },
+      {
+        "name": "Compressed-air receiver, service mains and signal mast",
+        "function": "the air and water every fitted room taps, and the light that tells the player what the shop is doing",
+        "form": "a vertical air receiver 0.8 m across and 2.4 m tall on three legs with a dished head, a lever relief valve, a drain cock over a small gully and a dial gauge at 1.4 m; a 50 mm air main and a 20 mm water main together on wall brackets with a stopcock box and a bib tap at every bay; a three-tier stack light 0.16 x 0.5 m on a 1.2 m bracket and two bulkhead lamps over the gate, fed by a black cable on cleats from a cast junction box at 1.3 m",
+        "materials": [
+          "MachinePaint",
+          "iron",
+          "cable_black",
+          "beacon_green",
+          "beacon_amber",
+          "beacon_red"
+        ],
+        "place": "receiver inside against the south gable in the 2.0 m of plain wall west of the gate, base 0.3 m and top 3.1 m; both mains at 2.6 m round the west, north and east walls past all six bays; stack light on the south-west corner stanchion at 5.6 m, lamps over the gate at 4.6 m",
+        "connects_to": [
+          "Shell walls, six attachment bays and the goods gate"
+        ]
+      }
+    ],
+    "circuits": [
+      "No ports: this is a building, and both installed rungs are portless, so G3 keeps the empty contract and drops into old saves. Scrap, bar stock and part-finished work cross the apron from the yard stack and come in through the 4.0 x 4.4 m sliding gate in the south gable; finished tools, parts and repaired equipment go out the same way. Anything over about a hundred kilos is taken by the crane, which travels north and south the length of the shop and sets a load down at the gate threshold for a cart standing on the apron. The crane stays inside the shell: a bridge of 6.8 m span cannot pass through a gable only 8.0 m wide without taking the whole wall with it.",
+      "The six attachment bays are internal doorways, not ports: a room bolted to a bay opens straight onto the shop floor, so everything a room consumes reaches it through the shop rather than from outside. Three services run the other way. Air from the receiver in the south-west corner and water from the 20 mm main run together on brackets at 2.6 m past every bay, each with a stopcock box and a bib tap. Mechanical power runs only on the north gable wall: the line shaft at 2.9 m carries a fast-and-loose pulley pair over each of the two north bays, and a room that takes a belt must be fitted to one of those two."
+    ],
+    "paint": {
+      "painted": "the profiled sheeting above the 3.0 m brick band on both gables, and the monitor's louvred west cheek and its two end panels, in manufacturing orange: about a sixth of what the cameras see",
+      "plain": "brick to the sill band, the steel frame, the crane and its gantry, the patent glazing, the gate leaves, the receiver, the line shaft, the apron and everything at ground level stay brick, steel, glass and concrete"
+    },
+    "accents": [
+      "safety_yellow: the four bolted end-stops on the gantry rails, the cage guard over the line shaft's vee-belt drive and the four apron bollards; each of them guards something and none is near a doorway",
+      "cable_black: the crane's festoon cable and pendant, the line-shaft motor's cable and the services cable, each on cleats from a cast junction box",
+      "beacon_green / beacon_amber / beacon_red: the three-tier stack light on the south-west corner stanchion at 5.6 m"
+    ],
+    "moving_groups": [
+      {
+        "name": "CraneLongTravel",
+        "pivot": "the four end-carriage wheels on the two north-south gantry rails",
+        "motion": "the whole crane runs north and south the length of the shop between its end-stops"
+      },
+      {
+        "name": "CraneCrabAndHoist",
+        "pivot": "crab wheels on the box girder; hoist drum axis in the crab",
+        "motion": "the crab crosses the girder east to west and the hook block rises and falls on its rope"
+      },
+      {
+        "name": "GateLeaves",
+        "pivot": "the top track over the gate opening in the south gable",
+        "motion": "two leaves slide apart to the full 4.0 m and shut again"
+      },
+      {
+        "name": "LineShaft",
+        "pivot": "the four split hangers on the north gable wall at 2.9 m",
+        "motion": "the shaft and its pulleys turn steadily while the shop works; the drive belt below runs in its cage"
+      },
+      {
+        "name": "RoofVentilators",
+        "pivot": "the vertical axis of each ventilator neck on the monitor ridge",
+        "motion": "the three cowls turn steadily while the shop is working"
+      }
+    ],
+    "state_cues": {
+      "idle": "crane parked at the north end with the hook block raised, gate shut, line shaft still, ventilators still, monitor dark, stack light green",
+      "running": "crane traversing with a load swinging slightly, gate leaves open onto the apron, line shaft turning with its vee-belts running in the cage, ventilators turning, light through the monitor glazing, stack light green",
+      "blocked": "gate open on a full apron with a pallet stalled at the threshold, hook block hanging loaded and still, line shaft stopped and its vee-belts slack, ventilators stopped, stack light amber then red"
+    },
+    "differs_from_previous": [
+      "the open timber shelter becomes a closed shed: eaves rise from under 4 m to 5.4 m and the ridge to 6.6 m under a monitor lantern topping at 7.4 m, roughly doubling the built volume on the same 4x4 footprint, where the rung below is a single mono-pitch slope",
+      "material era moves from timber posts with reclaimed sheeting and one brick wall (TL2-TL3) to a bolted steel portal frame with brick infill to 3.0 m, sheeted upper walls and patent glazing (TL4)",
+      "accent count goes from none to three (safety-yellow rail stops, belt cage and bollards, black cable on the crane and the shaft drive, a three-tier stack light) and it gains its first painted element, the orange gable sheeting and monitor cheek",
+      "the bench line and the mini-kiln leave the chassis: the kiln and its flue become the Forge room, and their place is taken by six bolting bays, a line shaft on the north wall and a five-tonne overhead travelling crane"
+    ],
+    "capital_components": [
+      "frame",
+      "steel",
+      "brick",
+      "concrete",
+      "sheet",
+      "motor",
+      "moving_parts",
+      "lighting"
+    ],
+    "accent_waivers": [],
+    "open_questions": [
+      "Room-to-industry mapping, written into these briefs for the owner to confirm or overturn. promotion-rules.md \u00a71 gives each industry one room, so the design document's seven attachments are re-cut as five room ladders, one per industry: Forge (metallurgy), Chemical (chemistry), Tools (manufacturing), Power (drives G1, electrical G2) and Computer (machine room G1, HPC G2). That leaves agriculture without a room, and digester_g1 and brewery_g1 in this same group are agriculture modules. The sixth bay, north_east, is held empty for a Seed and Soil room nobody has written. The residual choice is the owner's: write that room in a later batch, or state in \u00a71 that agriculture unlocks by practice only and give the sixth bay to something else. The ladder table in docs/design/buildings-and-modules.md needs the same re-cut either way.",
+      "Room grade, also written in rather than left open. \u00a71 needs room_grade 2 for TL3, 3 for TL4 and 4 for TL5, and a room grade tied to the chassis rung can never exceed 3, so these briefs take the other reading: room_grade is the room's own rung, each room ladder runs G1-G4, and what is written in this batch is G1 (and G2 where two rooms fold into one ladder). Confirm that reading before the higher rungs are written.",
+      "This brief needs a new game id. examples/workshops.md records the visible 'Workshop' as game id advanced_workshop and context.json already lists advanced_workshop among the installed portless buildings, so the third rung cannot take that id or the build menu and old saves show the wrong tier. Name the id the third rung takes.",
+      "The crane does not leave the building, which is neither of the two options the review offered. Both of those keep the bridge running out of a gable, and a 6.8 m bridge needs an opening at least 7.2 m wide in an 8.0 m gable, which leaves no wall to carry the gable above it. The crane therefore serves the gate threshold and the apron is worked from the gate. If the owner wants the crane out over the apron, the answer is a separate wall-mounted jib on the south gable, not a gantry extension.",
+      "Eaves at 5.4 m, a ridge at 6.6 m and ventilator caps at 8.1 m break the under-4 m height both installed workshops keep. Confirm the crane and the monitor are worth the silhouette change; otherwise the crane becomes an underslung jib on the gable and the shed stays low.",
+      "A fitted room is 2x2 tiles, so a shop with all six rooms fitted occupies 8x8 tiles, 16 x 16 m, with notches at the four corners and the south side clear for the apron. Does a fitted room reserve its own tiles, or may rooms overhang buildable ground the player has to keep clear? The bays are now fixed to named rooms, which settles the other half of the old question: the builder can pre-cut the belt slots to the two north bays only."
+    ]
+  },
+  "authoritative_overrides": {
+    "name": "Modern Workshop",
+    "tech_level": "TL3 module remains appropriate through TL4",
+    "height_max": 7.4,
+    "floor_height": 0.3,
+    "side_openings": "G2-compatible 1.6 x 2.15m; 0.30m threshold; six sockets, four preserved exactly",
+    "apron": "kept inside original footprint; no unreserved external slab",
+    "animation": "static engineering/appearance review only; moving assemblies separated, not working animation",
+    "line_shaft": "omitted: individually driven electric tools; future Power room service not claimed",
+    "crane": "supported single-girder static crane; no certified load rating"
+  },
+  "contract": {
+    "asset_id": "modern_workshop",
+    "game_id": "modern_workshop",
+    "grade": 3,
+    "tech_level": 3,
+    "footprint_metres": [
+      8,
+      8
+    ],
+    "height_max": 7.4,
+    "worker_slots": 4,
+    "entrance": "south +Z",
+    "ports": [],
+    "sockets": [
+      {
+        "id": "west_north",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          -4,
+          0.3,
+          -2
+        ],
+        "rotation_deg": [
+          0,
+          -90,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_west_north",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      },
+      {
+        "id": "west_south",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          -4,
+          0.3,
+          2
+        ],
+        "rotation_deg": [
+          0,
+          -90,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_west_south",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      },
+      {
+        "id": "east_north",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          4,
+          0.3,
+          -2
+        ],
+        "rotation_deg": [
+          0,
+          90,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_east_north",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      },
+      {
+        "id": "east_south",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          4,
+          0.3,
+          2
+        ],
+        "rotation_deg": [
+          0,
+          90,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_east_south",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      },
+      {
+        "id": "north_west",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          -2,
+          0.3,
+          -4
+        ],
+        "rotation_deg": [
+          0,
+          180,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_north_west",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      },
+      {
+        "id": "north_east",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          2,
+          0.3,
+          -4
+        ],
+        "rotation_deg": [
+          0,
+          180,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_north_east",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      }
+    ],
+    "bay_covers": "Separate named static groups, removed for attachment review; no animation claim",
+    "roof": "Steel portal frame and raised glazed monitor; crane rails below rafters",
+    "production_surface_limit": 5,
+    "appearance_surface_limit": 32,
+    "upgrade": "Four G2 side sockets and the 0.30m floor preserved. Two additional north bays. Height grows for crane clearance; existing overhead objects must be checked at eventual game integration.",
+    "name": "Modern Workshop",
+    "supported_tech_levels": [
+      3,
+      4
+    ]
+  },
+  "budget": {
+    "near": 50000,
+    "medium": 22000,
+    "far": 10000,
+    "surfaces": 32,
+    "triangle_multiplier": 1
+  },
+  "acceptance": "Scope: appearance, bounds, door access, crane-roof clearance, G2 socket compatibility and removal. Production surface cap 5 remains separate."
+}

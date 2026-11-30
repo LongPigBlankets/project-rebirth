@@ -1,0 +1,134 @@
+{
+  "id": "fractionating_tray_g1",
+  "name": "Fractionating Tray G1 \u00b7 Bubble cap",
+  "family": "process_column",
+  "ladder": "fractionating_tray",
+  "grade": 1,
+  "tech_level": 3,
+  "industry": "chemistry",
+  "kind": "slot_section",
+  "role": "The section that actually separates. Dropped into a Column slot it gives the tower three contacting stages: vapour from the section below bubbles up through a layer of liquid held on each tray, the liquid crosses that deck and falls down that deck's own downcomer onto the deck beneath it, and only the lowest deck's downcomer carries liquid out of the section. The cut that collects on the bottom deck leaves through the section's east nozzle into the chassis side-draw manifold. Two of these in a G1 chassis make the first crude or tar tower.",
+  "real_world": "A riveted bubble-cap tray section of the 1920s and 30s, the standard tower internal before sieve decks: cast iron caps on riveted risers, segmental downcomer, an adjustable outlet weir. References: Badger & McCabe, 'Elements of Chemical Engineering' (1936), bubble-cap plate construction; AIChE 'Bubble Tray Design Manual' (1958), cap and riser proportions; W. L. Nelson, 'Petroleum Refinery Engineering' (1936), tray spacing in crude towers.",
+  "efficiency_story": "There is no rung below: this is what a Column has instead of an empty shell. A single flash - which is all a Retort and Condenser give - takes one step of separation. Three bubble-cap trays take three, each one a fresh contact between rising vapour and falling liquid, so the cut that leaves the east nozzle is a far narrower boiling range for the same reboiler fire. The cap is what makes it work at low rates: the riser and its inverted cap hold a seal of liquid on the deck even when the tower is barely boiling, so an early plant that runs its column half-loaded still separates.",
+  "footprint": [
+    1,
+    1
+  ],
+  "height_max": 2.6,
+  "ports": [],
+  "hero": "The section shell: a 2.4 m diameter riveted cylinder 2.6 m tall with a 90 mm bolted flange ring at each end, its top 0.7 m painted and the bare iron below carrying three raised rivet bands - one per tray - so the player counts the stages from outside.",
+  "tall_element": "The section is a 2.6 m band of the chassis tower; its own vertical cue is the cleat rail carrying the thermometer-pocket cable, which runs the full height of the shell on the south-east quadrant and lines up with the rail on the section below.",
+  "components": [
+    {
+      "name": "Section shell, flange rings and paint collar",
+      "function": "the pressure boundary and the joint to the sections above and below; carries the tower's colour, the stage count and the one electrical item on the section",
+      "form": "riveted cylinder 2.4 m diameter x 2.6 m of 10 mm plate with a 90 mm flange ring and 32 bolts at each end; the top 0.7 m above the upper rivet band is painted, the rest bare; on the outside three raised rivet bands 0.1 m wide at the deck lines, a 0.06 m cleat rail up the south-east quadrant, two 0.05 m thermometer pockets tapped in at the top and bottom decks, and a black cable from the upper pocket head down the rail to the lower flange",
+      "materials": [
+        "iron",
+        "blue",
+        "cable_black"
+      ],
+      "place": "the whole section, 0 to 2.6 m in section coordinates; bands at 0.35 m, 1.10 m and 1.85 m, rail from 0.1 to 2.5 m on the south-east",
+      "connects_to": [
+        "Bubble-cap trays and segmental downcomers",
+        "Manway and cover",
+        "Downcomer standpipes and sight glasses"
+      ]
+    },
+    {
+      "name": "Bubble-cap trays and segmental downcomers",
+      "function": "the three contacting stages, each one a real stage: vapour bubbles through the liquid held on a deck, and that deck's liquid is delivered onto the deck below rather than past it",
+      "form": "three decks of 12 mm plate at 0.75 m spacing, each carrying about 150 cast bubble caps 0.1 m diameter with slotted skirts on 0.07 m risers laid on a 0.17 m triangular pitch, and a 50 mm adjustable outlet weir bolted to the deck edge; each deck has its own segmental downcomer, a plate chord 0.55 m across boxed off the shell wall, alternating side deck by deck so liquid crosses the deck below in the opposite direction, and each downcomer ends 40 mm above the deck beneath it inside that deck's 0.08 m inlet seal pan, which keeps the liquid seal that stops vapour short-circuiting up the downcomer; only the lowest deck's downcomer carries a 0.1 m seal leg through the bottom flange into the section below",
+      "materials": [
+        "iron"
+      ],
+      "place": "inside the shell at 0.35 m, 1.10 m and 1.85 m; downcomers on the north-east, south-west and north-east chords in turn",
+      "connects_to": [
+        "Section shell, flange rings and paint collar",
+        "Downcomer standpipes and sight glasses",
+        "Side-draw pan and nozzle"
+      ]
+    },
+    {
+      "name": "Downcomer standpipes and sight glasses",
+      "function": "shows from outside that each stage is holding liquid; three separate pipes, one per deck, so a full glass means that deck and no other",
+      "form": "three bolted-on standpipes 0.12 m bore and 0.45 m tall, each tapped off its own deck's downcomer just below the deck and blanked at the top, with a 0.15 m sight glass in a brass frame and a stamped deck number on the frame; they alternate sides with the downcomers, so they climb the shell in a zig-zag instead of stacking in one column",
+      "materials": [
+        "iron",
+        "brass"
+      ],
+      "place": "outside the shell at 0.40 m north-east, 1.15 m south-west and 1.90 m north-east",
+      "connects_to": [
+        "Bubble-cap trays and segmental downcomers",
+        "Section shell, flange rings and paint collar"
+      ]
+    },
+    {
+      "name": "Manway and cover",
+      "function": "the way in to change caps or clean decks; the reason the trays can be seen at all",
+      "form": "0.5 m bolted manway with a 16-bolt raised-face cover, a cast hinge lug on one side and a lifting eye above; when open it shows the middle deck, its caps and the lip of the downcomer that serves it",
+      "materials": [
+        "iron"
+      ],
+      "place": "north-west face at 1.30 m, turned to the chassis stair landing",
+      "connects_to": [
+        "Section shell, flange rings and paint collar",
+        "Bubble-cap trays and segmental downcomers"
+      ]
+    },
+    {
+      "name": "Side-draw pan and nozzle",
+      "function": "collects the cut off the bottom deck and hands it to the chassis side-draw manifold",
+      "form": "a 0.6 m half-moon draw pan under the bottom deck feeding a 0.15 m flanged nozzle through the shell, with a 0.1 m internal standpipe that sets the pan level",
+      "materials": [
+        "iron"
+      ],
+      "place": "east face at 0.30 m, pan inside the shell at 0.25 to 0.35 m",
+      "connects_to": [
+        "Bubble-cap trays and segmental downcomers",
+        "Section shell, flange rings and paint collar"
+      ]
+    }
+  ],
+  "circuits": [
+    "No edge ports: a slot section is bolted between two flanged joints. Vapour enters through the bottom flange from the spool ring or section below, passes up through the risers and caps of the three trays and leaves through the top flange; liquid enters over the top flange from above, crosses the top deck, falls down that deck's segmental downcomer into the inlet seal pan of the deck beneath, crosses that deck the other way and falls again, so every stage is crossed in turn; only the lowest deck's downcomer takes its seal leg through the bottom flange into the section below. The cut collected on the bottom deck leaves through the Side-draw pan and nozzle into the chassis Side-draw manifold and so to that slot's stub in the chassis out area. People reach the section by the chassis stair landing and the Manway, and read each stage at its own Downcomer standpipe; the thermometer cable joins the chassis cleat rail at the lower flange."
+  ],
+  "paint": {
+    "painted": "the top 0.7 m of the shell, above the upper rivet band - the section's own band of tower colour, so a stack of sections reads as a striped tower rather than one long pipe",
+    "plain": "the lower two-thirds of the shell, the three downcomer standpipes, manway, draw pan and rivet bands stay bare riveted iron"
+  },
+  "accents": [
+    "cable_black: the thermometer-pocket cable on the cleat rail up the south-east quadrant, the only electrical item on the section (TL3 cue)",
+    "brass: the three sight-glass frames on the downcomer standpipes"
+  ],
+  "moving_groups": [
+    {
+      "name": "ManwayCover",
+      "pivot": "the cast hinge lug on the north-west manway at 1.30 m",
+      "motion": "swings clear to show the middle deck when the section is being serviced; parked bolted shut in play"
+    },
+    {
+      "name": "DowncomerLevel",
+      "pivot": "the liquid surface inside each of the three downcomer standpipes",
+      "motion": "stands higher in its own sight glass as the tower is pushed harder, each deck independently of the others"
+    }
+  ],
+  "state_cues": {
+    "idle": "all three sight glasses dry and dark, shell cold, cable slack",
+    "running": "liquid standing a third of the way up each sight glass and visibly moving, a faint heat shimmer above the painted collar, the lowest glass darkest with the heaviest cut",
+    "blocked": "all three glasses full to the top and still, liquid backing up into the deck above"
+  },
+  "differs_from_previous": [],
+  "capital_components": [
+    "vessel",
+    "sheet",
+    "fastener",
+    "iron"
+  ],
+  "slot_form": "",
+  "accent_waivers": [],
+  "open_questions": [
+    "Tray count per section (three at G1, five at G2, six at G3) is the visible difference between the rungs, but the recipe rules speak of one slot as one separation step. Should the section's tray count multiply the slot's separation, or is it purely a visual cue?",
+    "The side-draw pan takes the cut off the bottom deck only. If a section is ever allowed to draw from an intermediate deck the shell needs a second nozzle, which would change the section outside on every rung."
+  ]
+}

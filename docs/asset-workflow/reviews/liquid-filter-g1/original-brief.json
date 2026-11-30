@@ -1,0 +1,243 @@
+{
+  "id": "liquid_filter_g1",
+  "name": "Liquid Filter G1 \u00b7 Sand and cloth",
+  "family": "liquid_filters",
+  "ladder": "liquid_filter",
+  "grade": 1,
+  "tech_level": 2,
+  "industry": "chemistry",
+  "kind": "module",
+  "role": "Separates a wet stream by size instead of density: dirty liquid comes in on the west port, is pumped up to a constant-head box, soaks down through a graded bed of gravel and sand, is polished through a rack of cloth bags and leaves clear on the east filtrate area, while the solids skimmed off the bed go south as cake. The clean-up end of the washery (black water back to usable water), and the module behind early tanning, brine preparation and pressed vegetable oil.",
+  "real_world": "A slow sand filter of the kind James Simpson built for the Chelsea Waterworks in 1829, with the cloth bag rack a chemical works of the same era hung after it: a brick tank on piers, a perforated underdrain, graded gravel under fine sand, a constant-head feed launder and a hand skim of the top layer. References: Simpson's Chelsea Waterworks filter beds; Baker, The Quest for Pure Water, on early sand filtration; Perry's Chemical Engineers' Handbook, filtration of liquids.",
+  "efficiency_story": "Before this module a settlement can only let a tank stand and decant it, which drops sand and loses days, and never takes out the fine stuff that makes water useless for boiler feed or brine. A sand bed strains by size, so it catches particles that would never settle, and the bags behind it catch what the sand passes. It is slow, the whole bed stops when it blinds and it must be skimmed by hand, which is exactly the pressure that makes the press at G2 worth building.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 4.2,
+  "ports": [
+    {
+      "id": "slurry_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water",
+        "sour_water",
+        "water"
+      ]
+    },
+    {
+      "id": "filtrate_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "acid"
+      ]
+    },
+    {
+      "id": "cake_out",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "spoil",
+        "new:filter_cake"
+      ]
+    }
+  ],
+  "hero": "The brick filter tank filling most of the pad: 4.4 x 2.6 m inside and 1.8 m deep with iron tie straps round it, holding 0.3 m of graded gravel under 0.7 m of pale sand with a standing head of liquid above, open to the sky so the skimmer can reach it.",
+  "tall_element": "The head tank and feed launder on four brick piers at the north-west: a timber launder with its weir lip at 3.9 m and a boarded head box whose rail stands at 4.2 m, the only thing that breaks the skyline.",
+  "components": [
+    {
+      "name": "Base slab and drain channel",
+      "function": "carries the tank and piers and takes every drip to the cake bay rather than into the ground",
+      "form": "concrete slab 5.6 x 5.6 x 0.25 m falling 1 in 80 to the south with a 0.1 m kerb and an open channel along the south edge",
+      "materials": [
+        "concrete"
+      ],
+      "place": "whole footprint less a 0.2 m margin"
+    },
+    {
+      "name": "Filter tank, gravel and sand bed",
+      "function": "the hero: holds the head of liquid and the graded bed that does the straining",
+      "form": "brick tank 4.4 x 2.6 m inside, 1.8 m deep, walls 0.35 m thick with four iron tie straps, a perforated cast-iron false floor on brick piers at 0.4 m, 0.3 m of graded gravel and 0.7 m of fine sand above it, water line at 1.55 m",
+      "materials": [
+        "brick",
+        "iron",
+        "Water"
+      ],
+      "place": "centre and north, 0-1.8 m, long axis east-west",
+      "connects_to": [
+        "Head tank and feed launder",
+        "Underdrain manifold and outlet"
+      ]
+    },
+    {
+      "name": "Head tank and feed launder",
+      "function": "the tall element: holds the pumped feed at a constant head so the bed sees a steady trickle instead of a surge, and spreads it without digging a hole in the sand",
+      "form": "four brick piers 3.4 m tall carrying a boarded head box 1.2 x 0.9 x 0.6 m with an overflow weir and a return leg down to the pump sump, and a timber launder 0.35 m wide falling east to a wide iron splash plate over the bed; rail at 4.2 m",
+      "materials": [
+        "brick",
+        "wood",
+        "iron"
+      ],
+      "place": "north-west, piers 0-3.4 m, box and launder 3.4-4.2 m, splash plate over the bed at 3.3 m",
+      "connects_to": [
+        "Feed pump and rising main",
+        "Filter tank, gravel and sand bed"
+      ]
+    },
+    {
+      "name": "Cloth bag rack",
+      "function": "polishes what the sand passes; the cloth half of the rung, and the part that is changed rather than washed",
+      "form": "iron frame 2.2 x 0.9 m at 1.6 m hanging twelve cloth bags 0.25 m across and 1.2 m long over an open timber trough, each on a brass throat ring with a hand clamp",
+      "materials": [
+        "iron",
+        "wood",
+        "brass"
+      ],
+      "place": "east of the tank, frame 1.6-2.5 m, trough 1.0-1.6 m",
+      "connects_to": [
+        "Underdrain manifold and outlet",
+        "filtrate_out"
+      ]
+    },
+    {
+      "name": "Underdrain manifold and outlet",
+      "function": "collects what comes through the false floor, carries it to the bag rack and then out east, with the cock that sets the rate",
+      "form": "0.15 m iron pipe from the underdrain plenum with a brass plug cock at 1.2 m, an open sight funnel so the filtrate can be seen running clear, and a flanged outlet to the east port at 0.65 m",
+      "materials": [
+        "iron",
+        "brass"
+      ],
+      "place": "east side, 0.4-1.6 m",
+      "connects_to": [
+        "Filter tank, gravel and sand bed",
+        "Cloth bag rack",
+        "filtrate_out"
+      ]
+    },
+    {
+      "name": "Skimming gear, cake bay and chute",
+      "function": "takes the blinded top layer off the bed by hand and sends it south as cake",
+      "form": "a hand-wound rake on two iron rails along the tank rim with a crank at 1.1 m, a brick bay 1.2 x 1.0 x 0.6 m with a drain slot, and a boarded chute 0.5 m wide falling at 38 degrees to the port mouth at 0.8 m",
+      "materials": [
+        "iron",
+        "brick",
+        "wood"
+      ],
+      "place": "rails on the tank rim at 1.8 m, bay and chute south of the tank, 0-1.2 m",
+      "connects_to": [
+        "Filter tank, gravel and sand bed",
+        "cake_out"
+      ]
+    },
+    {
+      "name": "Head gauge board",
+      "function": "shows how blinded the bed is, which is the one thing that decides when to skim: the difference between the head above the sand and the outlet level",
+      "form": "cast-iron board 0.5 x 0.7 m at 1.4 m with a brass float gauge on a cord and pulley reading the tank head, a brass scale plate and a second pointer at the outlet level",
+      "materials": [
+        "iron",
+        "brass"
+      ],
+      "place": "south-west corner of the tank, facing the south-west camera"
+    },
+    {
+      "name": "Working platform and steps",
+      "function": "lets the skimmer reach the middle of the bed and the bag clamps without standing in the filtrate",
+      "form": "planked platform 0.9 m wide at 1.9 m along the north and east sides of the tank on timber sleepers, with a plain rail on the outer edge and four steps at the east end",
+      "materials": [
+        "wood",
+        "iron"
+      ],
+      "place": "north and east of the tank, 1.9 m"
+    },
+    {
+      "name": "Feed pump and rising main",
+      "function": "lifts the feed from the port to the head box, because a launder four metres up cannot be filled by a pipe that arrives at knee height",
+      "form": "single-acting cast lift pump with a 0.25 m barrel and a brass-lined bucket on a timber bedplate, a two-handed rocking lever 1.6 m long with a counterweight at 1.1 m, a small sump box with a foot valve under the west port, and a 0.1 m rising main up the north-west pier to the head box at 4.0 m with a brass air vessel and a relief cock at 1.3 m",
+      "materials": [
+        "iron",
+        "wood",
+        "brass"
+      ],
+      "place": "west edge beside the piers, pump 0-1.3 m, rising main 0.65-4.0 m",
+      "connects_to": [
+        "slurry_in",
+        "Head tank and feed launder"
+      ]
+    }
+  ],
+  "circuits": [
+    "slurry_in (west, 0.65 m) -> sump box and foot valve -> Feed pump and rising main -> head box at 4.0 m -> Head tank and feed launder -> overflow weir (surplus returning to the sump) -> launder -> splash plate -> standing head over the Filter tank, gravel and sand bed. A Separator's black_water_out docks here, the two modules turned to face each other, which is the second half of the Washery pairing (Crusher, Separator, Liquid Filter).",
+    "Filter tank, gravel and sand bed -> perforated false floor -> Underdrain manifold and outlet -> Cloth bag rack -> trough -> outlet pipe -> filtrate_out (east, 0.65 m).",
+    "Blinded top sand raked off by the Skimming gear, cake bay and chute -> brick bay -> chute -> cake_out (south, 0.8 m bulk chute)."
+  ],
+  "paint": {
+    "painted": "",
+    "plain": "brick tank and piers, cast-iron underdrain and rake rails, timber launder, platform and trough, concrete slab",
+    "none_reason": "TL2 allows at most a tenth paint and a brick filter bed of this era carried none; the chemistry green arrives at G2 on the press castings, which is part of how the two rungs read apart."
+  },
+  "accents": [
+    "brass: the twelve bag throat rings and hand clamps on the cloth rack, the pump bucket and its air vessel, the outlet plug cock, and the float gauge and scale on the head board, all at working height on the south and east faces"
+  ],
+  "moving_groups": [
+    {
+      "name": "PumpLever",
+      "pivot": "rocking lever fulcrum on the pump bedplate at 1.1 m",
+      "motion": "worked down and up by hand in spells; the head box overflow runs while it is being worked and the bed head holds steady after it stops"
+    },
+    {
+      "name": "SkimmingRake",
+      "pivot": "crank shaft on the tank rim at 1.1 m",
+      "motion": "wound by hand along the rails a few times a shift, dragging a wave of grey sand to the bay end"
+    },
+    {
+      "name": "FloatGauge",
+      "pivot": "pulley on the head board at 1.9 m",
+      "motion": "the float and its cord creep up as the bed blinds, and drop back after a skim"
+    },
+    {
+      "name": "BagRack",
+      "pivot": "throat rings on the frame at 1.6 m",
+      "motion": "the twelve bags swell and hang heavier as they load, and sag flat when the flow stops"
+    }
+  ],
+  "state_cues": {
+    "idle": "pump lever parked up, flat still head, dry launder, bags hanging slack, float gauge at the bottom of its scale",
+    "running": "the lever working, a thin sheet of liquid off the splash plate, a clear stream visible in the sight funnel, bags swollen and dripping into the trough",
+    "blocked": "the head standing high and overflowing the weir back down the piers, the sight funnel barely trickling, the float gauge at the top of its scale and a heap at the chute mouth"
+  },
+  "differs_from_previous": [],
+  "capital_components": [
+    "vessel",
+    "filter_media",
+    "piping",
+    "frame",
+    "moving_parts"
+  ],
+  "slot_form": "A 2.4 m section packed as a downflow sand bed: a coarse gravel band and a sand band showing through two small sight glasses one above the other, a hinged media hatch at the top flange for recharging by hand, a perforated underdrain plate visible through the manway and a plain drain cock with a sight funnel on the east face.",
+  "open_questions": [
+    "The skimmed cake here is mostly spent sand, not process solids, so the south chute carries the filter medium away rather than a by-product. Should a sand-bed rung consume a sand or Filter Media input to stay honest, or is the loss folded into its efficiency?",
+    "Filtrate is listed as water and acid. If the ladder is also to serve the tannery and the oil press, this port's carries list grows quickly; confirm whether one liquid filter serves every clear-liquid recipe or whether food-grade work needs its own module.",
+    "The review asked for slurry_in to move to the north edge, on the ground that a Separator's south-facing black water can never meet a west-facing inlet. That half of the finding is void under DECISIONS.md section 2: both modules rotate, so the Liquid Filter is simply turned to face the Separator and the ladder keeps its west-in, east-out, south-cake contract on all four rungs. The other half stands and is done: the Washery pairing is now named in the circuits of all eight Separator and Liquid Filter briefs. Confirm that rotation is the intended answer to a docking clash, rather than moving ports to suit one neighbour."
+  ]
+}

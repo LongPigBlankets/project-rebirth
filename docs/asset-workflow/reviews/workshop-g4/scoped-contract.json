@@ -1,0 +1,267 @@
+{
+  "asset": "advanced_workshop_g4",
+  "name": "Advanced Workshop",
+  "grade": 4,
+  "tech_level": 5,
+  "contract": {
+    "asset_id": "advanced_workshop_g4",
+    "game_id": "advanced_workshop_g4",
+    "grade": 4,
+    "tech_level": 5,
+    "footprint_metres": [
+      8,
+      8
+    ],
+    "height_max": 7.4,
+    "worker_slots": 4,
+    "entrance": "south +Z",
+    "ports": [],
+    "sockets": [
+      {
+        "id": "west_north",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          -4,
+          0.3,
+          -2
+        ],
+        "rotation_deg": [
+          0,
+          -90,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_west_north",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      },
+      {
+        "id": "west_south",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          -4,
+          0.3,
+          2
+        ],
+        "rotation_deg": [
+          0,
+          -90,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_west_south",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      },
+      {
+        "id": "east_north",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          4,
+          0.3,
+          -2
+        ],
+        "rotation_deg": [
+          0,
+          90,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_east_north",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      },
+      {
+        "id": "east_south",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          4,
+          0.3,
+          2
+        ],
+        "rotation_deg": [
+          0,
+          90,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_east_south",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      },
+      {
+        "id": "north_west",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          -2,
+          0.3,
+          -4
+        ],
+        "rotation_deg": [
+          0,
+          180,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_north_west",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      },
+      {
+        "id": "north_east",
+        "interface": "workshop/room-door-v1",
+        "position": [
+          2,
+          0.3,
+          -4
+        ],
+        "rotation_deg": [
+          0,
+          180,
+          0
+        ],
+        "clearance": {
+          "min": [
+            -2,
+            0,
+            0
+          ],
+          "max": [
+            2,
+            6,
+            4
+          ]
+        },
+        "cover_group": "BayCover_north_east",
+        "opening_width": 1.6,
+        "opening_height": 2.15,
+        "threshold_height": 0.3,
+        "host_wall_distance": 0.57,
+        "reserved_footprint_metres": [
+          4,
+          4
+        ],
+        "note": "Room extends outward (+Z socket-local); independent support required. Host passage extends 1.30m inward; cover is removable. No transport port."
+      }
+    ],
+    "bay_covers": "Separate named static groups, removed for attachment review; no animation claim",
+    "roof": "Insulated roof with two curved rooflights and integrated ventilation plant",
+    "production_surface_limit": 5,
+    "appearance_surface_limit": 32,
+    "upgrade": "All six G3 sockets, 8x8m base, 0.30m floor and 7.4m maximum height retained.",
+    "name": "Advanced Workshop",
+    "supported_tech_levels": [
+      5
+    ]
+  },
+  "budget": {
+    "near": 50000,
+    "medium": 22000,
+    "far": 10000,
+    "surfaces": 32,
+    "triangle_multiplier": 1
+  },
+  "direction": "Owner: Move on to G4: Advanced Workshop. Make this a TL5 workshop.",
+  "base_source": ".asset-image/workshop-g3/v4/modern_workshop.blend",
+  "base_source_sha256": "287e9d0ab4a69d3d8d730db648ca6c4ce84af9c5f121786cf97f329dbace17e0",
+  "design": {
+    "structure": "G3 columns, supported runways and six docking locations preserved; sealed enamel sandwich-panel infill replaces masonry",
+    "roof": "Insulated shallow-fall roof, twin smooth vaulted rooflights in real roof apertures, central air-handling plant over supporting steel",
+    "equipment": "Enclosed machining centre and coordinate-measuring/assembly bench; twin girder overhead handler with screw-driven rigid ram and gripper; no fictitious load levitation",
+    "materials": "Shared concrete, enamel, sheet grey, satin steel, dark alloy and machined steel; clean manufacturing orange fascia and machine panels",
+    "entrance": "Front opening and approach retained; coiled slatted shutter above the opening, with supported shaft",
+    "attachments": "Same six independently removable covers and sockets; real specialist rooms still separate",
+    "animation": "Static authored assemblies, no functional animation claim"
+  },
+  "acceptance": "All-LOD host bounds and seven passage clearances; roof apertures, machine guarding and static gantry/roof clearance. Source/GLB hashes and actual Godot cost. Existing five-surface production limit remains visible."
+}

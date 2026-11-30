@@ -1,0 +1,262 @@
+{
+  "id": "liquid_filter_g3",
+  "name": "Liquid Filter G3 \u00b7 Rotary vacuum drum",
+  "family": "liquid_filters",
+  "ladder": "liquid_filter",
+  "grade": 3,
+  "tech_level": 4,
+  "industry": "chemistry",
+  "kind": "module",
+  "role": "Turns the batch into a continuous one: a cloth-covered drum dips through a trough of slurry, vacuum inside it pulls filtrate through the cloth and holds a cake on the outside, the cake is washed and dried as the drum turns and a blade scrapes it off into the chute. Slurry in on the west port, filtrate out on the east, cake south, running without stopping, which is what a refinery or a chlor-alkali plant needs behind a continuous reactor.",
+  "real_world": "An Oliver continuous rotary vacuum filter of the type Oliver United Filters and later Dorr-Oliver sold from the 1900s through the post-war decades: a horizontal drum in an agitated trough, a segmented rotary valve head giving each sector pick-up, wash, dry and blow-back in turn, vacuum receivers and a wet vacuum pump. References: the Oliver filter as described in Dorr-Oliver Eimco practice; Perry's Chemical Engineers' Handbook, continuous vacuum filtration; Svarovsky, Solid-Liquid Separation, on drum filters and cake washing.",
+  "efficiency_story": "The press filters hard but only in bursts: every cycle it must be opened, dropped, cloths cleaned and closed, and the cloths wear from handling. The drum does pick-up, wash, dry and discharge at four points around one turn, so every part of the cloth is working all the time and no one handles it. That is several times the throughput per square metre of cloth per day, with a cake washed to a set purity because the wash sprays sit at a fixed angle and the drum speed sets the contact time exactly. It costs a vacuum plant that must run whenever the filter does.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 7.0,
+  "ports": [
+    {
+      "id": "slurry_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water",
+        "sour_water",
+        "water"
+      ]
+    },
+    {
+      "id": "filtrate_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "acid"
+      ]
+    },
+    {
+      "id": "cake_out",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "spoil",
+        "new:filter_cake"
+      ]
+    }
+  ],
+  "hero": "The drum in its trough across the middle of the pad: a 2.4 m diameter cloth-covered drum 3.0 m wide on bearings at 2.2 m, half-buried in a painted trough with a swinging rake agitator, its wet lower quarter dark and its upper surface carrying a pale band of cake that thickens round to the blade.",
+  "tall_element": "The vacuum receivers on their stand at the north-east: two 0.8 m vessels side by side with sight glasses, their painted tops and vent bonnet at 7.0 m over the vacuum pump.",
+  "components": [
+    {
+      "name": "Plinth and bund",
+      "function": "carries the drum standards, the trough and the vacuum stand, and holds a spill",
+      "form": "concrete raft 5.6 x 5.6 x 0.35 m with a 0.2 m kerb, machined pads under the two drum standards and a fall to a grated sump at the south-west whose collection is drawn back into the trough by the slurry pump's flushing line",
+      "materials": [
+        "concrete"
+      ],
+      "place": "whole footprint less a 0.15 m margin"
+    },
+    {
+      "name": "Drum and trough",
+      "function": "the hero: the cloth surface that makes the cake, and the bath it picks up from",
+      "form": "drum 2.4 m diameter x 3.0 m wide, its shell divided into twelve sectors under a caulked filter cloth with wire winding, the cloth a pale woven grey that darkens where the cake rides on it, on two plate standards; a painted trough 3.4 x 1.4 m holding it to the axis, with a swinging rake agitator, an overflow weir and a drain valve",
+      "materials": [
+        "iron",
+        "blue",
+        "dark"
+      ],
+      "place": "centre, axis east-west at 2.2 m, trough 0.35-2.2 m, drum 1.0-3.4 m",
+      "connects_to": [
+        "Feed box and slurry pump",
+        "Drum drive and valve head",
+        "Doctor blade and cake chute"
+      ]
+    },
+    {
+      "name": "Drum drive and valve head",
+      "function": "turns the drum slowly and gives each sector vacuum, wash, dry and a blow-back in turn: the part that makes the machine continuous",
+      "form": "variable-speed geared drive 0.7 m on the east standard with a yellow mesh guard and a speed handwheel at 1.2 m; on the west trunnion a segmented rotary valve head 0.5 m across with a wear plate, four bridge settings and pipes to the receivers; black cables in conduit to the cabinet",
+      "materials": [
+        "iron",
+        "safety_yellow",
+        "cable_black"
+      ],
+      "place": "east and west ends of the drum axis at 2.2 m",
+      "connects_to": [
+        "Drum and trough",
+        "Vacuum receivers and pump"
+      ]
+    },
+    {
+      "name": "Vacuum receivers and pump",
+      "function": "the tall element: pulls the vacuum, separates filtrate from air and holds enough volume that the blow-back does not upset the line",
+      "form": "two 0.8 m vessels 2.2 m tall side by side on a steel stand from 4.0 m, each sealed, with a sight glass, a painted top, a float switch and a 0.1 m drain leg to the extraction pump below; a liquid-ring vacuum pump with a 0.75 m motor on a bedplate, a guarded coupling and a vent bonnet at 7.0 m",
+      "materials": [
+        "iron",
+        "blue",
+        "safety_yellow",
+        "AirBand",
+        "cable_black"
+      ],
+      "place": "north-east, pump 0.35-1.6 m, receivers 4.0-6.6 m, bonnet at 7.0 m",
+      "connects_to": [
+        "Drum drive and valve head",
+        "Filtrate manifold and outlet"
+      ]
+    },
+    {
+      "name": "Feed box and slurry pump",
+      "function": "keeps the trough at a constant level whatever the line does, because the cake thickness depends on how deep the drum dips",
+      "form": "rubber-lined slurry pump with a 0.55 m motor and a guarded coupling on the plinth taking suction from the west port, a 0.15 m rising main with a colour band and a hand valve at 1.2 m, into a steel feed box 0.9 x 0.7 m at 2.6 m with a float-operated overflow back to the pump suction, and a flushing branch to the floor sump",
+      "materials": [
+        "iron",
+        "AirBand",
+        "safety_yellow",
+        "cable_black"
+      ],
+      "place": "west side, pump 0.35-1.5 m, box 2.6-3.3 m",
+      "connects_to": [
+        "slurry_in",
+        "Drum and trough"
+      ]
+    },
+    {
+      "name": "Wash spray bar and cloth wash",
+      "function": "washes the soluble liquor out of the cake on the drum and washes the cloth clean after the blade so the next pick-up is even, using clarified filtrate taken back off the outlet manifold rather than the dirty feed",
+      "form": "two stainless spray bars 3.0 m long, one over the drum at 4.2 m with nine fan nozzles on a pivoting bracket with a scale, one under the drum after the blade at 1.6 m, each with a hand valve and a flow indicator, both fed from a 0.05 m wash branch off the filtrate manifold upstream of the outlet flange with a non-return valve and an isolating cock at 1.2 m",
+      "materials": [
+        "stainless",
+        "iron"
+      ],
+      "place": "over and under the drum, north side, 1.6 m and 4.2 m",
+      "connects_to": [
+        "Drum and trough",
+        "Filtrate manifold and outlet"
+      ]
+    },
+    {
+      "name": "Doctor blade and cake chute",
+      "function": "lifts the cake off the cloth at the end of the turn and drops it to the south port",
+      "form": "a 3.0 m blade in a hinged holder on a counterweighted arm with a hand screw for the gap at 1.3 m, a blow-back air line to the sector behind it, and a covered chute 0.7 m wide falling at 42 degrees from 2.4 m to the port mouth at 0.8 m with an inspection door",
+      "materials": [
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "south-east of the drum, blade at 2.4 m, chute to the middle of the south edge",
+      "connects_to": [
+        "Drum and trough",
+        "cake_out"
+      ]
+    },
+    {
+      "name": "Filtrate manifold and outlet",
+      "function": "takes the filtrate off the receivers, breaks the vacuum in a sealed pot with a level-controlled pump and passes it out east at pipe height",
+      "form": "0.2 m pipework with colour bands from both receiver drain legs into a 0.6 m sealed seal pot 1.2 m tall with a sight glass and a float control, a small extraction pump with a guarded coupling that keeps the pot at level against the vacuum above it, a wash branch with a non-return valve, and a flanged outlet on the east port at 0.65 m",
+      "materials": [
+        "iron",
+        "AirBand"
+      ],
+      "place": "east side, 0.4-2.0 m",
+      "connects_to": [
+        "Vacuum receivers and pump",
+        "Wash spray bar and cloth wash",
+        "filtrate_out"
+      ]
+    },
+    {
+      "name": "Platform, stair and control cabinet",
+      "function": "access to the valve head, the spray bar bracket and the receiver glasses, and the panel that sets drum speed and vacuum",
+      "form": "open-grid platform 4.4 x 0.9 m at 3.0 m with yellow handrails and kick plates, a 45-degree stair of eight treads at the west end and a caged ladder to the receiver stand; a grey cabinet 0.9 x 1.4 m at 1.5 m with a vacuum gauge, a speed dial and a two-tier stack light at 2.6 m",
+      "materials": [
+        "iron",
+        "safety_yellow",
+        "cabinet_grey",
+        "beacon_green",
+        "beacon_amber",
+        "cable_black"
+      ],
+      "place": "north of the drum, cabinet at the north-west corner facing the south-west camera, no rail within 1 m of a port"
+    }
+  ],
+  "circuits": [
+    "slurry_in (west, 0.65 m) -> Feed box and slurry pump -> feed box overflow -> Drum and trough, held at a constant level by the float. A Separator's black_water_out docks here, the two modules turned to face each other: Crusher, Separator, Liquid Filter is the Washery pairing.",
+    "Drum and trough: vacuum through the cloth builds a cake on the drum -> Drum drive and valve head (pick-up and dry sectors) -> Vacuum receivers and pump -> drain legs -> Filtrate manifold and outlet (sealed seal pot, level-controlled extraction pump) -> filtrate_out (east, 0.65 m).",
+    "Filtrate manifold and outlet -> wash branch with its non-return valve, upstream of the outlet flange -> Wash spray bar and cloth wash -> cake on the drum (wash sector) and the bare cloth under the blade -> the same valve head and receivers, so wash liquor leaves with the filtrate.",
+    "Drum and trough -> blow-back sector -> Doctor blade and cake chute -> cake_out (south, 0.8 m bulk chute)."
+  ],
+  "paint": {
+    "painted": "the trough sides and rim, the two receiver tops on the stand and the feed box: the vessel surfaces above the working line and the one high element, about a fifth of the visible area",
+    "plain": "drum shell and cloth, standards, valve head, pumps, blade arm, chutes, pipework, platform and plinth stay plain steel and concrete"
+  },
+  "accents": [
+    "safety_yellow: the drive guard, the pump coupling guards, the blade arm counterweight and the platform handrails and kick plates, all more than a metre from any port",
+    "cable_black: motor and valve cables in conduit from the drive and pumps to the grey cabinet at the north-west corner",
+    "AirBand: colour bands on the vacuum lines, the filtrate manifold and the slurry rising main, so three services read apart at a glance",
+    "beacon_green and beacon_amber: the two-tier stack light over the control cabinet"
+  ],
+  "moving_groups": [
+    {
+      "name": "Drum",
+      "pivot": "drum axis at 2.2 m on the two standards",
+      "motion": "turns slowly and continuously, about one revolution a minute, carrying a pale cake band up from the trough and round to the blade"
+    },
+    {
+      "name": "TroughAgitator",
+      "pivot": "rake shaft low in the trough at 0.9 m",
+      "motion": "a swinging rake sweeps to and fro through the slurry so the solids never settle out"
+    },
+    {
+      "name": "ValveHead",
+      "pivot": "wear plate on the west trunnion",
+      "motion": "the bridge ring stays still while the drum ports sweep past it, so each sector picks up, washes, dries and blows back in turn"
+    },
+    {
+      "name": "DoctorBlade",
+      "pivot": "counterweighted arm hinge at 2.4 m",
+      "motion": "held against the cloth by its counterweight; lifts clear on its hand screw when the cloth is changed"
+    }
+  ],
+  "state_cues": {
+    "idle": "drum still with a dry pale band stopped at the blade, no spray, receiver glasses empty, amber lamp lit",
+    "running": "drum turning, spray fans on the wash sector, the cake band thickening and breaking off at the blade in a steady fall, filtrate visible in both receiver glasses and the extraction pump running, green lamp lit",
+    "blocked": "drum stopped, spray off, receivers full to the top of their glasses and a heap standing at the chute mouth"
+  },
+  "differs_from_previous": [
+    "hero changes from a 4.0 m horizontal plate stack to a 2.4 m drum turning in a trough: the silhouette gains a vacuum stand at 7.0 m instead of a 5.4 m riser, and the machine becomes round rather than linear",
+    "material era moves from cast iron and a belt drive (TL3) to post-war painted steel with a variable-speed geared drive, rubber-lined pump, stainless spray bars, yellow guards, pipe colour bands and a stack light (TL4)",
+    "accent count goes from two to four, and the paint moves up from head castings at chest height to trough rim, feed box and receiver tops",
+    "the cycle becomes continuous: the press's closing screw, cake table and manual plate shifting are all replaced by one turning drum and a fixed blade"
+  ],
+  "capital_components": [
+    "vessel",
+    "motor",
+    "filter_media",
+    "moving_parts",
+    "piping",
+    "compressor"
+  ],
+  "slot_form": "A 2.4 m section with a short cloth-covered drum lying in a painted half-trough clamped to its outside, the segmented valve head and its four bridge pipes facing the stair landing, a doctor blade and a small cake chute under the drum feeding a leg down the outside to the chassis base, and a vacuum line with a colour band running up to the section above.",
+  "open_questions": [
+    "The vacuum pump is a real machine with a real power draw that never appears at the edge, because electricity is never a visible connection. Confirm that a module may contain a vacuum plant of this size without any hint at the edge, or whether it should be a separate Vacuum Pump module bolted alongside (the Ventilation ladder already ends in one).",
+    "Cake wash produces a wash liquor that is not the same thing as the mother filtrate, and both still leave through one port. If the recipes ever want them apart, a second filtrate outlet banks with this one into a pipe area on the east edge; the wash water itself is taken back off the manifold, so the rung needs no clean-water port."
+  ]
+}

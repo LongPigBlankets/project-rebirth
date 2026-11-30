@@ -1,0 +1,12 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-01",
+  "evidence": "ok, approved. Now G2",
+  "stage": ".asset-image/fractionating-tray-g1/v4",
+  "artifact_hashes": {
+    "fractionating_tray_g1.blend": "b43a1ed68c51fc19693352b2b651c72f286ce2585929a7d8f4c1858bc4e4131b",
+    "fractionating_tray_g1.glb": "388354e1d29294e8a38930538bb30be018e769b0909ed94d74baf2b7bad8e69e"
+  },
+  "scope": "Appearance approval only; full column hydraulics, operating animation and gameplay integration remain pending."
+}

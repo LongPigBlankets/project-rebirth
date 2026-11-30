@@ -8,6 +8,8 @@ import math
 import os
 import random
 import sys
+from pathlib import Path
+from types import SimpleNamespace
 import bpy
 from mathutils import Vector
 
@@ -17,6 +19,10 @@ p.add_argument('--project', required=True)
 p.add_argument('--kit', default='/Users/crisu/Price of Everything/blender-assets/sprite_kit.py')
 a = p.parse_args(sys.argv[sys.argv.index('--') + 1:])
 os.makedirs(a.output, exist_ok=True)
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import workshop_g2_shell
+import workshop_finishes
+import curved_shapes
 scope = {}
 with open(a.kit) as f: exec(compile(f.read(), a.kit, 'exec'), scope)
 Kit = scope['Kit']
@@ -40,6 +46,7 @@ def material(name, color, roughness=0.9, metallic=0):
 wood = material('Workshop_Timber', (0.31, 0.255, 0.19))
 metal = material('Workshop_Iron', (0.085, 0.095, 0.10), 0.66, 0.6)
 brick = material('Workshop_Brick', (0.235, 0.125, 0.085), 0.97)
+glass = material('Workshop_Monitor_Glass', (.055,.10,.11), .28, .05)
 roof = material('Workshop_Reclaimed_Roof', (0.16, 0.19, 0.175), 0.91, 0.15)
 embers = material('Workshop_Hot_Grate', (.12,.028,.004), .85)
 embers.node_tree.nodes.get('Principled BSDF').inputs['Emission Color'].default_value=(1,.065,.003,1)
@@ -80,7 +87,10 @@ def beam(K, name, start, end, width, lod, mat=wood):
     return ob
 
 def cylinder(K, name, pos, radius, depth, lod, mat=metal, axis='Z'):
-    return decorate(K.cyl(name, *pos, radius, depth, mat, axis=axis, segments=12 if lod=='near' else 8), 0.95)
+    count=curved_shapes.segments(radius,lod) if name=='Grinding_stone' else (12 if lod=='near' else 8)
+    ob=decorate(K.cyl(name, *pos, radius, depth, mat, axis=axis, segments=count), 0.95)
+    if name=='Grinding_stone': curved_shapes.smooth(ob)
+    return ob
 
 def bench(K, x, y, lod, improved=False):
     box(K,'Workbench_top',(x,y,1.03),(1.65,0.75,0.12),lod,tint=1.18)
@@ -104,7 +114,7 @@ def bench(K, x, y, lod, improved=False):
 def build(kind, lod):
     random.seed(892 + (10 if kind=='workshop' else 0))
     advanced = kind=='workshop'
-    col=bpy.data.collections.new(kind+'_'+lod+'_editable'); scene.collection.children.link(col); K=Kit(col)
+    col=bpy.data.collections.new(kind+'_'+lod+'_editable'); scene.collection.children.link(col); K=Kit(col); K.workshop_g1=not advanced
     B=lambda name,pos,size,**kw: box(K,name,pos,size,lod,**kw)
     # Low brick footings and timber floor, kept entirely inside the old footprint.
     if advanced:
@@ -177,6 +187,8 @@ def build(kind, lod):
     if lod!='far':
         # Tool rack and a hand-powered grinding wheel, no implied powered machinery.
         B('Tool_board',(2.45,.65,1.60),(1.50,.085,1.10),tint=.86)
+        if not advanced:
+            for x in [1.85,3.05]: B('Tool_rack_post',(x,.72,1.06),(.075,.075,1.52))
         for i in range(5):
             x=1.90+i*.26
             B('Hanging_handle',(x,.57,1.58),(.04,.04,.55),tint=1.12)
@@ -185,6 +197,11 @@ def build(kind, lod):
         cylinder(K,'Grinding_stone',(2.05,-1.50,1.14),.42,.18,lod,brick,axis='X')
         cylinder(K,'Grinder_axle',(2.05,-1.50,1.14),.045,.94,lod,axis='X')
         B('Hand_crank',(2.56,-1.50,1.03),(.05,.05,.28),mat=metal)
+        if not advanced:
+            for x in [1.70,2.42]:
+                B('Grinder_bearing',(x,-1.50,1.115),(.15,.16,.095),mat=metal)
+                B('Grinder_foot',(x,-1.50,.345),(.16,.64,.09))
+            B('Grinder_tie',(2.06,-1.50,.52),(.72,.10,.10))
         if advanced:
             # Manual drill press and hand lathe make the improved capability
             # readable without implying an engine/electricity upgrade.
@@ -282,29 +299,45 @@ def build(kind, lod):
             co=ob.matrix_world@v.co
             underside=3.11+co.y*slope-.029
             assert co.z<underside-.008, (kind,lod,ob.name,tuple(co),underside)
+    if advanced:
+        workshop_g2_shell.rebuild(col,lod,K,box,beam,cylinder,wood,metal,brick,roof,glass,a.project)
     return col
 
 report={}; source_collections=[]; runtime=[]
 for kind in ['rudimentary_workshop','workshop']:
-    report[kind]={}; objects=[]
+    report[kind]={}; objects=[]; parents={}
     for lod in ['near','medium','far']:
         col=build(kind,lod); source_collections.append(col)
-        bpy.ops.object.select_all(action='DESELECT'); copies=[]
-        for source in col.objects:
-            ob=source.copy(); ob.data=source.data.copy(); scene.collection.objects.link(ob); ob.select_set(True); copies.append(ob)
-        bpy.context.view_layer.objects.active=copies[0]; bpy.ops.object.join(); merged=bpy.context.object
-        merged.name=kind+'_'+lod; bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
-        merged.data.calc_loop_triangles()
-        report[kind][lod]={'triangles':len(merged.data.loop_triangles),'surfaces':len(merged.data.materials),'parts':len(col.objects)}
-        assert len(merged.data.loop_triangles)<{'near':30000,'medium':7000,'far':3500}[lod], (kind,lod,report[kind][lod])
-        objects.append(merged); runtime.append(merged)
+        workshop_finishes.apply(SimpleNamespace(col=col,lod=lod),a.project,a.output,kind)
+        groups=sorted(set(o.get('assembly','Static') for o in col.objects))
+        totals={'triangles':0,'surfaces':0,'parts':len(col.objects)}
+        for group in groups:
+            bpy.ops.object.select_all(action='DESELECT'); copies=[]
+            for source in col.objects:
+                if source.get('assembly','Static')!=group: continue
+                ob=source.copy(); ob.data=source.data.copy(); scene.collection.objects.link(ob); ob.select_set(True); copies.append(ob)
+            bpy.context.view_layer.objects.active=copies[0]; bpy.ops.object.join(); merged=bpy.context.object
+            merged.name=(kind if group=='Static' else group)+'_'+lod; bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+            merged.data.calc_loop_triangles()
+            totals['triangles']+=len(merged.data.loop_triangles);totals['surfaces']+=len(merged.data.materials)
+            if group!='Static':
+                if group not in parents:
+                    parent=bpy.data.objects.new(group,None);scene.collection.objects.link(parent);parents[group]=parent;objects.append(parent);runtime.append(parent)
+                merged.parent=parents[group]
+            objects.append(merged);runtime.append(merged)
+        report[kind][lod]=totals
+        assert totals['triangles']<{'near':30000,'medium':7000,'far':3500}[lod], (kind,lod,totals)
+    if kind=='workshop':
+        from contract_checks import anchors
+        contract=json.loads(Path(a.project,'data/catalog/workshop_attachment_contracts.json').read_text())['hosts']['advanced_workshop']
+        markers=[];anchors(contract,markers);objects+=markers;runtime+=markers
     bpy.ops.object.select_all(action='DESELECT')
     for ob in objects: ob.select_set(True)
     bpy.context.view_layer.objects.active=objects[0]
     bpy.ops.export_scene.gltf(filepath=os.path.join(a.output,kind+'.glb'),export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_animations=False,export_cameras=False,export_lights=False,export_vertex_color='NAME',export_vertex_color_name='Weathering')
 
 # Source has full wood PBR; runtime factory binds the existing shared maps.
-for mat in [wood,metal,brick,roof,embers]:
+for mat in [wood,metal,brick,roof,embers,glass]:
     mix=next(n for n in mat.node_tree.nodes if n.type=='MIX_RGB')
     mat.node_tree.links.new(mix.outputs[0],mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
 nodes=wood.node_tree.nodes; links=wood.node_tree.links; bs=nodes.get('Principled BSDF')
@@ -333,5 +366,7 @@ key.rotation_euler=(Vector((0,0,1.5))-key.location).to_track_quat('-Z','Y').to_e
 bpy.ops.object.camera_add(location=(11,-15,10)); camera=bpy.context.object; scene.camera=camera
 camera.rotation_euler=(Vector((0,0,1.5))-camera.location).to_track_quat('-Z','Y').to_euler(); camera.data.lens=48
 with open(os.path.join(a.output,'workshop_metrics.json'),'w') as f: json.dump(report,f,indent=2)
+contract_path=Path(a.project,'data/catalog/workshop_attachment_contracts.json')
+bpy.data.texts.new('Workshop_attachment_contract.json').write(contract_path.read_text())
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(a.output,'workshops.blend'))
 print('WORKSHOP_BUILD_COMPLETE',json.dumps(report))

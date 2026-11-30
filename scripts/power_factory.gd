@@ -19,7 +19,7 @@ static func create(kind:String) -> Node3D:
 	var folder:String="steelworks" if kind in CHAMBERS or kind in LANCES else "power"
 	var path:String="res://assets/buildings/"+folder+"/"+kind+".glb"
 	# Modules installed by asset-promote --new name their model in the catalog.
-	if kind not in SUPPORTED: path=Routes.asset(kind)
+	if not Routes.asset(kind).is_empty(): path=Routes.asset(kind)
 	return create_from(kind,path)
 static func create_from(kind:String,path:String) -> Node3D:
 	if not ResourceLoader.exists(path): return null

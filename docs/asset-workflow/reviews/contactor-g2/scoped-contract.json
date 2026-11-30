@@ -1,0 +1,115 @@
+{
+  "id": "contactor_g2",
+  "name": "Contactor G2 \u00b7 Packed contactor",
+  "family": "process_column",
+  "grade": 2,
+  "tech_level": 3,
+  "industry": "chemistry",
+  "kind": "module",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 8.6,
+  "ports": [
+    {
+      "id": "gas_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "air_gas"
+      ]
+    },
+    {
+      "id": "gas_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "air_gas"
+      ]
+    },
+    {
+      "id": "media_in",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "aromatics",
+        "solvent",
+        "amine"
+      ]
+    },
+    {
+      "id": "spent_out",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "ammonia_liquor",
+        "sour_water",
+        "oil_waste",
+        "aromatics"
+      ]
+    }
+  ],
+  "footprint_metres": [
+    6,
+    6
+  ],
+  "port_areas": [],
+  "budget": {
+    "near": 170000,
+    "medium": 100000,
+    "far": 60000,
+    "surfaces": 44
+  },
+  "base_source": ".asset-image/contactor-g1/v4/contactor_g1.blend",
+  "base_source_sha256": "732ddb7d98e6ec9ac32173b517717e367d54557262cb5b1bcf1ed61012d3104b",
+  "design": {
+    "scope": "Standalone TL3 recirculating packed absorber. Same four port positions as approved G1. Generic column enclosure remains separate.",
+    "materials": "Satin steel shell, working steel pipes, dark forged frame and bands, green upper course and pump motor, shared FineConcrete slab. Ceramic ring packing.",
+    "mechanism": "Manufactured hollow rings, open support grids, liquid distributor, demister, independent recirculation pump and sealed liquor tank.",
+    "limits": "Static appearance candidate with articulated pump pulley and damper. No operating animation or process simulation."
+  },
+  "overrides": [
+    "Fit 3x3 tiles as 6x6 metres.",
+    "Keep maximum 8.6m height; barrel starts2.1m and ends8.0m with a curved bottom head to1.6m, a0.38m top dome and short closed relief housing.",
+    "Demister sits inside the upper shell; outlet pickup is above it.",
+    "Use shared satin/working metals instead of an all-dark shell, preserving the established TL3 material progression.",
+    "Distributor uses visible open troughs and drip outlets instead of a solid plate that would obstruct the gas path.",
+    "No motor power gameplay connector is invented: electricity demand remains a catalogue/integration concern."
+  ],
+  "sources": [
+    {
+      "url": "https://www.epa.gov/air-emissions-monitoring-knowledge-base/monitoring-control-technique-wet-scrubber-gaseous-control",
+      "use": "Packed absorption, countercurrent gas/liquid contact and liquid recirculation monitoring."
+    }
+  ]
+}

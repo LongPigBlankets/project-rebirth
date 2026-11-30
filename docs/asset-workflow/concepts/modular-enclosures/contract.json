@@ -1,0 +1,43 @@
+{
+  "status": "concept only",
+  "units": "metres",
+  "wall_grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "roof_grades": [
+    1,
+    2,
+    3
+  ],
+  "wall_widths": [
+    1,
+    2
+  ],
+  "wall_lift_height": 5,
+  "clear_heights": [
+    5,
+    10
+  ],
+  "roof_footprint": [
+    5,
+    5
+  ],
+  "snap_step": 1,
+  "roof_underside_is_clear_height": true,
+  "roof_rise_proposals": {
+    "1": 1.2,
+    "2": 1.25,
+    "3": 0.8
+  },
+  "example_5m_edge": [
+    2,
+    2,
+    1
+  ],
+  "stacking": "two 5m lifts; continuous load path and explicit splice",
+  "shared_materials_required": true,
+  "automatic_enclosure_of_taller_modules": false
+}

@@ -83,15 +83,11 @@ contracts to dock with, the ladder registry, goods), `example-brief.json` (the s
 
 ## 3. Stacking: the Process Column (proposal for this batch)
 
-The Column chassis is a 3×3 module: a concrete base with the feed pump and the bottom-product draw, and a steel
-support frame with a stair tower on the north side. Stackable modules also exist as **slot sections**: a cylindrical
-section 2.4 m in diameter and 2.6 m tall with a flanged joint at each end, one side-draw nozzle facing east and a
-manway facing the stair landing. The chassis shows as many sections as it has slots filled (G1 two, G2 three, G3
-four), with a domed head on top carrying the overhead vapour line. A Fractionating Tray exists only as a slot
-section. Contactor, Condenser, Separator, Liquid Filter, Particulate Filter and Reactor each have a stand-alone module
-form (their own footprint and ports) **and** a slot-section form; describe the stand-alone form in full and give the
-slot form in `slot_form` (what the section shows on its outside so the player can tell sections apart: sight
-glasses, jacket, tray-count bands, media hatch). Overall tower height: G1 about 9 m, G2 12 m, G3 15 m.
+**Owner revision, 1 October 2026:** the current column plan uses an **8m-diameter cylinder** with 4m-high interchangeable external enclosures, a 1m permanent filled base and **1m pipe/service intervals between slots**. Frame height is 10m / 15m / 20m for G1 / G2 / G3 (2 / 3 / 4 slots). The owner-requested rounded dome (2 October revision) has a 3.5m shell rise and a 3.75m total dome/vent allowance: filled heights **13.75m / 18.75m / 23.75m**. The empty review state omits the dome. G1 spans TL2–3. Modules initially share a plain cylindrical exterior; the chassis grade owns the floor, structural frame and access equipment. Empty slots retain the chassis and permanent bottom section.
+
+The review layout reserves a proposed 12×12m floor (6×6 tiles) around the 8m body. Slot bottoms stay at 1, 6, 11 and 16m on every grade; upgrades add height without relocating lower slots. Use `column/process-section-v2-8m`. Existing 2.4m fractionating sections use v1 and remain approved historical assets; they cannot silently mount or scale into this interface. Process-specific internal adaptations, services and capacity are separate work.
+
+The authoritative scoped review contracts are in `docs/asset-workflow/reviews/process-column-g1/`. Earlier batch JSON/Markdown column dimensions are historical and superseded for this build. The external floor allowance is a layout proposal pending appearance review.
 
 ## 4. Chassis with slots: Workshop, Farm, Cleanroom
 

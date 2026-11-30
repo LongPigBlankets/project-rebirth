@@ -1,0 +1,10 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "evidence": "good now move to G2. G1 is approved",
+  "stage": ".asset-image/tools-g1/v5",
+  "artifact_hashes": {
+    "workshop_room_tools.blend": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+    "workshop_room_tools.glb": "dfd9f71fefcf42c33ae7992cf0e3bd9b84adce15f2844cb4053118635a005d54"
+  }
+}

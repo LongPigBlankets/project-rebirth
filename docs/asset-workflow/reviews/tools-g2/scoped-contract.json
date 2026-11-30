@@ -1,0 +1,67 @@
+{
+  "id": "workshop_room_tools_g2",
+  "name": "Tools Room G2",
+  "grade": 2,
+  "tech_level": 3,
+  "kind": "attachment",
+  "industry": "manufacturing",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 3.6,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "east_north",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 24000,
+    "medium": 16000,
+    "far": 10000,
+    "surfaces": 28
+  },
+  "design": {
+    "shell": "Independent steel frame with open counter side, insulated neutral panels, ribbon windows and a shallow barrel rooflight. Same envelope as G1.",
+    "hero": "Steel tool cabinets and open storage bins, visible hanging hand tools inside and forward-facing outside.",
+    "bench": "Guarded twin-wheel bench grinder on a cabinet; supported shaft, motor, tool rests, shields and contained catch trays. Separate vice and inspection plate with mechanical height gauge.",
+    "interfaces": "Approved G1 foundation and steps unchanged. 4x4m plot, .30m floor, 3.6m height and 1.06m through aisle, same workshop mount. No new services.",
+    "materials": "Shared satin steel, polished working tools, dark alloy, grey sheet, clean manufacturing orange and neutral enamel. Existing abrasive stone. No new textures.",
+    "animation": "Static GrindingWheels group. Idle unpowered review, no operating animation or power simulation."
+  },
+  "overrides": [
+    "Owner-confirmed Tools G1 TL1\u20132 and G2 TL3\u20134. G1 approved; build only G2 now.",
+    "Direct geometry follows the established room workflow.",
+    "Compact stylised tool room, not a replica or rated industrial installation."
+  ],
+  "sources": [
+    {
+      "url": "https://www.jettools.com/jwbg-8hs-8-in-bench-grinder",
+      "use": "Twin wheels, inner/outer guards, tool rests and eye shields establish component relationships. No manufacturer dimensions or performance adopted."
+    }
+  ],
+  "supported_tech_levels": [
+    3,
+    4
+  ],
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75"
+}

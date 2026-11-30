@@ -1,0 +1,146 @@
+{
+  "id": "fractionating_tray_g4",
+  "name": "Fractionating Tray G4 \u00b7 Structured packing",
+  "family": "process_column",
+  "ladder": "fractionating_tray",
+  "grade": 4,
+  "tech_level": 5,
+  "industry": "chemistry",
+  "kind": "slot_section",
+  "role": "Trays replaced by geometry. One deep bed of corrugated sheet gives the vapour a vast wetted surface at almost no pressure drop, so a single slot does the work of several trayed ones and a vacuum column becomes possible at all. This is the section a deep-cut lubricant or vacuum-residue tower needs, and the one that lets a four-slot chassis reach cuts a trayed tower cannot. It is one bed and not two because two beds, with a support grid, a redistributor and the clearance each needs, do not fit inside 2.6 m; a single 1.4 m bed under one distributor does, with room to spare.",
+  "real_world": "A structured-packing section of the 1980s on: corrugated stainless sheet elements in 0.2 m layers rotated 90 degrees between them, a trough-type liquid distributor over the bed, a support grid and a chimney-tray collector. References: Kister, 'Distillation Design' (1992), packed tower internals; Sulzer Chemtech Mellapak and Koch-Glitsch Flexipac bulletins; Billet, 'Packed Towers in Processing and Environmental Technology' (1995).",
+  "efficiency_story": "A tray forces all the vapour through a layer of liquid, which costs pressure on every stage; six trays cost six pressure drops. Structured packing makes the liquid run as a thin film down a corrugated sheet and lets the vapour pass along the channels, so a metre of packing gives several theoretical stages at a fraction of a single tray's drop. The 1.4 m bed in this section separates better than the six valve trays below it, and because the whole section barely resists flow, the tower above the reboiler can be run under vacuum - which drops boiling points far enough to cut heavy oil without cracking it. The catch is wetting: the bed only works if the distributor puts liquid on every square, which is why the distributor, not the packing, is the part under the glass port.",
+  "footprint": [
+    1,
+    1
+  ],
+  "height_max": 2.6,
+  "ports": [],
+  "hero": "The section shell: a 2.4 m welded cylinder 2.6 m tall in continuous stainless cladding with no deck bands at all - one tall smooth 1.4 m band over the bed, and above it the raised distributor collar standing inside the painted top, with the lit glass port set in the colour.",
+  "tall_element": "The distributor collar and its glass inspection port at 2.20 m, teal-lit from inside so the falling liquid curtain shows through it; with the davit post beside it, it is the section's whole silhouette, and it sits higher on the shell than any feature on the rungs below.",
+  "components": [
+    {
+      "name": "Section shell, cladding and paint collar",
+      "function": "the pressure boundary, its insulation and the section's band of tower colour",
+      "form": "welded cylinder 2.4 m diameter x 2.6 m of 12 mm plate with a flanged joint at each end, 60 mm insulation under continuous stainless cladding to 2.6 m outside diameter, one smooth 1.4 m band over the bed and a raised 0.4 m distributor collar above it, and the top 0.7 m painted so the collar reads as a rib in the colour",
+      "materials": [
+        "stainless",
+        "blue"
+      ],
+      "place": "the whole section, 0 to 2.6 m in section coordinates; collar 2.0 to 2.4 m",
+      "connects_to": [
+        "Packed bed and support grid",
+        "Liquid distributor",
+        "Davit manway and glass port"
+      ]
+    },
+    {
+      "name": "Packed bed and support grid",
+      "function": "the contacting surface: a thin liquid film on corrugated sheet with the vapour passing along the channels",
+      "form": "one bed 2.35 m diameter x 1.4 m of corrugated stainless sheet elements in seven 0.2 m layers rotated 90 degrees between layers, sitting on a welded gas-injection support grid 0.12 m deep with a hold-down grid above it; 0.15 m of clear height under the grid and 0.15 m over the bed, so nothing in the section touches anything else",
+      "materials": [
+        "stainless"
+      ],
+      "place": "inside the shell, support grid 0.40 to 0.52 m, bed 0.52 to 1.92 m",
+      "connects_to": [
+        "Section shell, cladding and paint collar",
+        "Liquid distributor",
+        "Side-draw collector and nozzle"
+      ]
+    },
+    {
+      "name": "Liquid distributor",
+      "function": "puts liquid evenly on every square of the bed below; the part that decides whether the packing works at all",
+      "form": "a trough-type distributor 2.3 m across and 0.25 m deep, a set of parallel troughs with about 415 drip tubes on a 0.1 m grid - a hundred points per square metre, the low end of what structured packing needs to wet - and a parting box fed from the centre, sitting under the raised collar with 0.15 m clear above the bed and 0.28 m clear to the top flange face",
+      "materials": [
+        "stainless"
+      ],
+      "place": "inside the shell at 2.07 to 2.32 m",
+      "connects_to": [
+        "Packed bed and support grid",
+        "Davit manway and glass port"
+      ]
+    },
+    {
+      "name": "Davit manway and glass port",
+      "function": "the way in to lift the bed out, and the window on the distributor that makes the section readable",
+      "form": "0.6 m manway with a raised-face cover on a 1.2 m davit post and a yellow hazard band; above it, set in the raised distributor collar, a 0.2 m glass inspection port in a stainless holder with a teal LED ring inside it lighting the falling liquid curtain",
+      "materials": [
+        "stainless",
+        "glass",
+        "led_teal",
+        "safety_yellow"
+      ],
+      "place": "manway on the north-west at 1.30 m turned to the chassis stair landing, glass port on the south-west at 2.20 m facing the south-west camera",
+      "connects_to": [
+        "Section shell, cladding and paint collar",
+        "Liquid distributor"
+      ]
+    },
+    {
+      "name": "Side-draw collector and nozzle",
+      "function": "catches everything running off the bed, hands it to the chassis side-draw manifold, and carries the one reading that says whether the bed is wetting or flooding",
+      "form": "a chimney-tray collector 2.35 m across with six 0.15 m vapour risers and hats, draining to a 0.15 m flanged nozzle through the shell and cladding, with a thermowell and a 0.025 m pressure tapping beside it under a painted service band; on the same bracket a lit transmitter head 0.2 x 0.15 m tubed above and below the bed, its face a teal bar that turns to a red band at the flood point, with tubing dropped to the chassis rack",
+      "materials": [
+        "stainless",
+        "AirBand",
+        "led_teal",
+        "signal_red"
+      ],
+      "place": "east face at 0.30 m, collector inside the shell at 0.15 to 0.25 m; transmitter head on the south-east of the bracket at 1.6 m, turned to the south-west camera",
+      "connects_to": [
+        "Packed bed and support grid",
+        "Section shell, cladding and paint collar"
+      ]
+    }
+  ],
+  "circuits": [
+    "No edge ports: the section is bolted between two flanged joints. Vapour enters through the bottom flange, passes up through the Side-draw collector's risers, along the channels of the Packed bed and out through the top flange; liquid enters over the top flange into the Liquid distributor under the collar, films down the bed and lands on the Side-draw collector, which drains through the nozzle into the chassis Side-draw manifold and so to that slot's stub in the chassis out area; what the collector does not draw falls through its downcomer into the section below. People reach the section by the chassis stair landing and the Davit manway, and read it through the glass port and the transmitter head on the collector bracket, whose tubing drops to the chassis rack at the lower flange."
+  ],
+  "paint": {
+    "painted": "the top 0.7 m of the cladding, which takes in the raised distributor collar and the glass port set in it - the section's band of tower colour, kept to the same height as every other section so a mixed stack still reads as one striped tower",
+    "plain": "the smooth 1.4 m bed band, davit, collector nozzle and instrument bracket stay stainless cladding"
+  },
+  "accents": [
+    "led_teal: the LED ring inside the glass inspection port lighting the distributor curtain, and the lit bar on the transmitter head at the collector (TL5 cue, both on the section's readable features)",
+    "glass: the 0.2 m inspection port in the distributor collar",
+    "safety_yellow: the hazard band on the davit post, on the north-west and clear of the draw nozzle",
+    "signal_red: the flood band at the top of the bed differential scale",
+    "AirBand: the painted service band where the collector tubing leaves the cladding"
+  ],
+  "moving_groups": [
+    {
+      "name": "DistributorCurtain",
+      "pivot": "the drip-tube row of the distributor at 2.07 m",
+      "motion": "a curtain of liquid threads falls from the tubes onto the bed, thickening with the tower rate; the only motion, seen through the glass port"
+    },
+    {
+      "name": "ManwayDavit",
+      "pivot": "the davit socket on the north-west at 1.30 m",
+      "motion": "swings the cover clear and back; parked closed in play"
+    }
+  ],
+  "state_cues": {
+    "idle": "glass port dark, LED ring off, transmitter bar unlit, cladding cold",
+    "running": "the LED ring lit and a steady curtain of liquid threads falling behind the glass, the differential bar lit teal and low, a faint shimmer above the painted collar",
+    "blocked": "the curtain gone to a flooded sheet of liquid standing in the distributor, the differential bar risen into its red flood band, the LED ring pulsing"
+  },
+  "differs_from_previous": [
+    "hero stops being a stack of decks: six valve trays at 0.42 m become one 1.4 m bed of corrugated sheet under a single distributor, so the shell loses its six deck bands, its six proud downcomer chambers and its row of hatches and becomes one smooth band under a raised collar - a completely different silhouette and a quarter of the parts",
+    "material era moves from welded steel with sheet cladding and mechanical gauge glasses (TL4) to continuous stainless cladding with a glass inspection port, an LED-lit distributor and a lit differential transmitter (TL5)",
+    "accent count rises from four to five and the section gains its first light: the teal ring behind the glass port is the only illuminated thing on any tray rung"
+  ],
+  "capital_components": [
+    "vessel",
+    "sheet",
+    "fastener",
+    "insulation",
+    "durable_alloy"
+  ],
+  "slot_form": "",
+  "accent_waivers": [],
+  "open_questions": [
+    "Packing is what makes a vacuum column possible, but nothing in the chassis provides vacuum. If deep cuts (lubricant base oil, vacuum residue) are to need one, the Column ladder needs an ejector or a vacuum pump somewhere - on the G3 chassis, as a fifth slot section, or as a separate module.",
+    "The packed section has one bed and no trays, so 'tray count' stops being the ladder's visual language at G4. Confirm the owner is happy for the top rung to break the counting cue rather than showing, say, eight notional stages as eight bands - and note that the counting cue could not survive two beds anyway, because two beds with their grids, a redistributor and clearance need 2.7 m in a 2.6 m section."
+  ]
+}

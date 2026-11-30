@@ -1,0 +1,179 @@
+{
+  "G1": {
+    "stage": ".asset-image/contactor-g1/rails-v2",
+    "levels": [
+      3.39,
+      5.74
+    ],
+    "artifacts": {
+      "contactor_g1.blend": "538bae5d4a070f53622df23841047acf2f1aea1fed2baf40bbe0fea0474891ab",
+      "contactor_g1.glb": "09461b16b66aa0a21771d42d5f0428e6d0fc311bf5c07713a7e1cbab368f70db"
+    },
+    "review": {
+      "checks": 98,
+      "failures": [],
+      "passed": true,
+      "runtime": {
+        "scene_frame_p50_ms": 6.9,
+        "scene_frame_p95_ms": 6.966,
+        "scope": "Compatibility scene including scene/vsync; not isolated GPU cost",
+        "visible_draw_call_delta": 60
+      }
+    },
+    "geometry": {
+      "passed": true,
+      "lods": {
+        "near": {
+          "checks": 28755,
+          "failures": [],
+          "scope": "All-LOD envelope and UVs, shared brick density, actual process pipe/wall/access triangle clearance and 16 sampled spray orientations. Intended flange/seal joints excluded; no fluid simulation or exhaustive collision certification."
+        },
+        "medium": {
+          "checks": 27139,
+          "failures": [],
+          "scope": "All-LOD envelope and UVs, shared brick density, actual process pipe/wall/access triangle clearance and 16 sampled spray orientations. Intended flange/seal joints excluded; no fluid simulation or exhaustive collision certification."
+        },
+        "far": {
+          "checks": 27139,
+          "failures": [],
+          "scope": "All-LOD envelope and UVs, shared brick density, actual process pipe/wall/access triangle clearance and 16 sampled spray orientations. Intended flange/seal joints excluded; no fluid simulation or exhaustive collision certification."
+        }
+      }
+    }
+  },
+  "G2": {
+    "stage": ".asset-image/contactor-g2/rails-v2",
+    "levels": [
+      2.22,
+      6.64
+    ],
+    "artifacts": {
+      "contactor_g2.blend": "5a83b597e61ca49bb251412c31cffe683981139454d3e7047f9ca0795a8100f4",
+      "contactor_g2.glb": "b8b15e4f296c195bcf40dbfc09461f62b313b890af0c225731343c9347f627ff"
+    },
+    "review": {
+      "checks": 123,
+      "failures": [],
+      "passed": true,
+      "runtime": {
+        "scene_frame_p50_ms": 6.899,
+        "scene_frame_p95_ms": 7.299,
+        "scope": "Compatibility scene including scene/vsync; not isolated GPU cost",
+        "visible_draw_call_delta": 86
+      }
+    },
+    "geometry": {
+      "passed": true,
+      "lods": {
+        "near": {
+          "checks": 1388,
+          "failures": [],
+          "scope": "All-LOD bounds and surface attributes; process pipe pairs and actual shell/access/frame/motor triangle clearances. Intended fitted joints excluded. Static engineering review, not exhaustive process or motion certification."
+        },
+        "medium": {
+          "checks": 1264,
+          "failures": [],
+          "scope": "All-LOD bounds and surface attributes; process pipe pairs and actual shell/access/frame/motor triangle clearances. Intended fitted joints excluded. Static engineering review, not exhaustive process or motion certification."
+        },
+        "far": {
+          "checks": 1264,
+          "failures": [],
+          "scope": "All-LOD bounds and surface attributes; process pipe pairs and actual shell/access/frame/motor triangle clearances. Intended fitted joints excluded. Static engineering review, not exhaustive process or motion certification."
+        }
+      }
+    }
+  },
+  "G3": {
+    "stage": ".asset-image/contactor-g3/rails-v2",
+    "levels": [
+      1.65,
+      2.95,
+      4.25,
+      5.55,
+      6.85,
+      8.15
+    ],
+    "artifacts": {
+      "contactor_g3.blend": "9480f5c1b984ab7157d347995ff991e3b99dfc860d3b62a25d392597b54a5929",
+      "contactor_g3.glb": "389b821b5e202bd74f2f169cad5dfcb31171a1e37d4d7fc74cf864fde61197d9"
+    },
+    "review": {
+      "checks": 135,
+      "failures": [],
+      "passed": true,
+      "runtime": {
+        "scene_frame_p50_ms": 6.9,
+        "scene_frame_p95_ms": 7.063,
+        "scope": "Compatibility scene including scene/vsync; not isolated GPU cost",
+        "visible_draw_call_delta": 104
+      }
+    },
+    "geometry": {
+      "passed": true,
+      "lods": {
+        "near": {
+          "checks": 3090,
+          "failures": [],
+          "scope": "All-LOD bounds and UV/weathering; main process pipe versus vessel shell, staircase, gallery and foundation mesh intersections. Fitted nozzles excluded; static rest pose, not exhaustive plant certification."
+        },
+        "medium": {
+          "checks": 3090,
+          "failures": [],
+          "scope": "All-LOD bounds and UV/weathering; main process pipe versus vessel shell, staircase, gallery and foundation mesh intersections. Fitted nozzles excluded; static rest pose, not exhaustive plant certification."
+        },
+        "far": {
+          "checks": 3090,
+          "failures": [],
+          "scope": "All-LOD bounds and UV/weathering; main process pipe versus vessel shell, staircase, gallery and foundation mesh intersections. Fitted nozzles excluded; static rest pose, not exhaustive plant certification."
+        }
+      }
+    }
+  },
+  "G4": {
+    "stage": ".asset-image/contactor-g4/rails-v2",
+    "levels": [
+      1.63,
+      2.91,
+      4.19,
+      5.79,
+      7.39,
+      8.99,
+      10.59
+    ],
+    "artifacts": {
+      "contactor_g4.blend": "a384b8453650f9b2cfd4a7cd819470d3a3dcabdf96f1677b281514e4764c5f3d",
+      "contactor_g4.glb": "2b29c3ff2e0e50800bab4920de9622bd0ec9016dbcd113f082ab09c8ffb3cca7"
+    },
+    "review": {
+      "checks": 143,
+      "failures": [],
+      "passed": true,
+      "runtime": {
+        "scene_frame_p50_ms": 6.897,
+        "scene_frame_p95_ms": 6.934,
+        "scope": "Compatibility scene including scene/vsync; not isolated GPU cost",
+        "visible_draw_call_delta": 130
+      }
+    },
+    "geometry": {
+      "passed": true,
+      "lods": {
+        "near": {
+          "checks": 2477,
+          "failures": [],
+          "scope": "All-LOD bounds and UV/weathering; main process pipe versus vessel shell, staircase, gallery and foundation mesh intersections. Fitted nozzles excluded; static rest pose, not exhaustive plant certification."
+        },
+        "medium": {
+          "checks": 2477,
+          "failures": [],
+          "scope": "All-LOD bounds and UV/weathering; main process pipe versus vessel shell, staircase, gallery and foundation mesh intersections. Fitted nozzles excluded; static rest pose, not exhaustive plant certification."
+        },
+        "far": {
+          "checks": 2477,
+          "failures": [],
+          "scope": "All-LOD bounds and UV/weathering; main process pipe versus vessel shell, staircase, gallery and foundation mesh intersections. Fitted nozzles excluded; static rest pose, not exhaustive plant certification."
+        }
+      }
+    }
+  }
+}

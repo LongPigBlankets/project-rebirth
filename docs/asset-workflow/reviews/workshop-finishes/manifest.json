@@ -1,0 +1,2996 @@
+{
+  "asset": "rudimentary_workshop",
+  "game_id": "workshop",
+  "grade": 1,
+  "approval": "Pending owner review; staged, not installed",
+  "glb_sha256": "00eb37802f99385056e3db6bf63ec0a14fb1f612606f3dc9ddf478b7b72ff08b",
+  "blend_sha256": "3a5f2cc1df4163726d2617347e6f06c1baa059218645f85e81675231bd072640",
+  "source_sha256": "89d5097909b7e57c6c050dedc9ede528f146085f37431b84c33061a40dcc725f",
+  "supplemental_source_hashes": {
+    "tools/blender/workshop_builder.py": "3278bf37a95949b7c4c2348f8b2194eb28759d6666713493e597e9e52540e7d4",
+    "tools/blender/workshop_finishes.py": "70a67d9bc4ec52fa8d70cf1d60c6a2dac867a9928efbfe5cedaa7f6d79f38bb7",
+    "tools/blender/workshop_finish_checks.py": "6d733a74cb0c704f1022ca8ff69dc2710fe31277fbbf75687ea9f6ee879eb1ac",
+    "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+    "tools/preview_workshop_finishes.py": "990bb185f5b7fcc8f29440208b9cb9cac254ec8173dfb185b354f565b069a259",
+    "tools/package_workshop_finish_review.py": "d2c81f00a599337d97d0c1b6ba940b4bc6f28b989b6d89b85158be9794b82044",
+    "tests/workshop_asset_test.gd": "50ab1641ad6727d17db68316ce308b3f683e6c6b010f4be9eeb30710fd215bd0",
+    "tests/workshop_finish_capture.gd": "c1b6f97f82d8aef38eb6311979d8a78cc393fff18e3699d82dd77642592da487",
+    "docs/asset-workflow/reviews/workshop-finishes/scoped-contract.json": "fd97636f5d665a2373e9b1273b9308435595488724767694afd6b4ccfbc616bb",
+    "docs/asset-workflow/reviews/workshop-finishes/ENGINEERING.md": "193a3ccd1df3cfe04cd60de2c4dd30601a2743a06bdf38668337790cc20ee4eb"
+  },
+  "lods": {
+    "near": {
+      "triangles": 10896,
+      "surfaces": 5,
+      "parts": 247
+    },
+    "medium": {
+      "triangles": 1424,
+      "surfaces": 5,
+      "parts": 110
+    },
+    "far": {
+      "triangles": 648,
+      "surfaces": 3,
+      "parts": 54
+    }
+  },
+  "geometry_checks": {
+    "passed": true,
+    "checks": 770,
+    "scope": "Reopened editable near/medium source: wheel segmentation, bearing/stone clearance, bearing-to-leg contact, grounded rack posts, grinder feet/tie, existing roof support clearance and packed finish channels. Intentional joints allowed; not all-pairs collision proof."
+  },
+  "material_guards": {
+    "near": {
+      "lod": "near",
+      "geometry_preserved": true,
+      "geometry_sha256": "d8c8821ea11e3f428bf7059181c66b4271096765d204e98c97a4af4ca2395d7a",
+      "retained_surfaces_preserved": true,
+      "retained_surfaces_sha256": "97c27a947870a3268acb90ba981bda4a76a71a24a7dcd341cb599cbd2bf0ff4f",
+      "changed_faces": 3083,
+      "assignments": [
+        {
+          "object": "Salvaged_brick_footing",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.012",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.013",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.014",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.015",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.016",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.017",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.018",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.019",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.020",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.021",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.022",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.023",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.024",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.025",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor_board.026",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Eave_beam",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Eave_beam.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.012",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.013",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.014",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.015",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.016",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.017",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.018",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.019",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_sheet",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.012",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.013",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.014",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.015",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.016",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.017",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.018",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.019",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.020",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.021",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.022",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.023",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.024",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.025",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.026",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.027",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.028",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.029",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.012",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.013",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.014",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.030",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.031",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.032",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.033",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.034",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.035",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.015",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.016",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.017",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.036",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.037",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.038",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.039",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.040",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.041",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.018",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.019",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.020",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.042",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.043",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.044",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.045",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.046",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Sheet_rib.047",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.021",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.022",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_fastener.023",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_edge",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_edge.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_drip_edge",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_drip_edge.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Workbench_top",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Vise_base",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_screw",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_handle",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hammer_handle",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hammer_head",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Workbench_top.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Vise_base.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_screw.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_handle.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hammer_handle.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hammer_head.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Workbench_top.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Vise_base.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_screw.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_handle.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hammer_handle.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hammer_head.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Workbench_top.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.012",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.013",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.014",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.015",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Vise_base.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_screw.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_handle.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hammer_handle.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hammer_head.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Metal_stock.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Entry_step",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Tool_board",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Tool_rack_post",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Tool_rack_post.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_handle",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_tool",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hanging_handle.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_tool.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hanging_handle.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_tool.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hanging_handle.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_tool.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hanging_handle.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_tool.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Grinder_leg",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Grinder_leg.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Grinding_stone",
+          "group": "Static",
+          "source_token": null,
+          "finish": "AbrasiveStone",
+          "decision": "assigned"
+        },
+        {
+          "object": "Grinder_axle",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hand_crank",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Grinder_bearing",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Grinder_foot",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Grinder_bearing.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Grinder_foot.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Grinder_tie",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvage_stock",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvage_stock.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvage_stock.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvage_stock.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        }
+      ]
+    },
+    "medium": {
+      "lod": "medium",
+      "geometry_preserved": true,
+      "geometry_sha256": "132d328a5b1e46074608fb424f81cfcf463139e1893b4647248fad835d80814b",
+      "retained_surfaces_preserved": true,
+      "retained_surfaces_sha256": "a69c1cb31a212e779474a3d16c8a99fe521151cc024ddb8485aadc674cac00f7",
+      "changed_faces": 278,
+      "assignments": [
+        {
+          "object": "Salvaged_brick_footing.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Knee_brace.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Eave_beam.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Eave_beam.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.020",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.021",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.022",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.023",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.024",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_sheet.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.012",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.013",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.014",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvaged_sheet.015",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_edge.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_edge.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_drip_edge.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_drip_edge.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Workbench_top.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.016",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.017",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.018",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.019",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Vise_base.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_screw.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Workbench_top.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.020",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.021",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.022",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.023",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Vise_base.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_screw.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Workbench_top.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.024",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.025",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.026",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.027",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Vise_base.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.012",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.013",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_screw.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Workbench_top.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.028",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.029",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.030",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.031",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Vise_base.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.014",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_jaw.015",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Vise_screw.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Entry_step.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Tool_board.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Tool_rack_post.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Tool_rack_post.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_handle.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_tool.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hanging_handle.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_tool.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hanging_handle.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_tool.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hanging_handle.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_tool.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hanging_handle.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Hanging_tool.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Grinder_leg.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Grinder_leg.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Grinding_stone.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "AbrasiveStone",
+          "decision": "assigned"
+        },
+        {
+          "object": "Grinder_axle.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Hand_crank.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Grinder_bearing.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Grinder_foot.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Grinder_bearing.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Grinder_foot.003",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Grinder_tie.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvage_stock.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvage_stock.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvage_stock.006",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        },
+        {
+          "object": "Salvage_stock.007",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ForgedIron",
+          "decision": "assigned"
+        }
+      ]
+    },
+    "far": {
+      "lod": "far",
+      "geometry_preserved": true,
+      "geometry_sha256": "04be633a2ca8bc894214b2155ebdccd41f4731e20c7215cdc034677275417356",
+      "retained_surfaces_preserved": true,
+      "retained_surfaces_sha256": "5962d1965a7fb90ed247bff9fb74ce8564e9e6b883efe49381ad2b29bc434c2c",
+      "changed_faces": 30,
+      "assignments": [
+        {
+          "object": "Salvaged_brick_footing.012",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.013",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.014",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.015",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.016",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_brick_footing.017",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Floor.001",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.012",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.013",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.014",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.015",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.016",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Upright.017",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Eave_beam.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Eave_beam.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.025",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.026",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.027",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.028",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Rear_splash_board.029",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Cross_beam.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Salvaged_sheet.016",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_edge.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_edge.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_drip_edge.004",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Roof_drip_edge.005",
+          "group": "Static",
+          "source_token": null,
+          "finish": "ReclaimedSheet",
+          "decision": "assigned"
+        },
+        {
+          "object": "Workbench_top.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.032",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.033",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.034",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.035",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher.008",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Workbench_top.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.036",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.037",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.038",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.039",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher.009",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Workbench_top.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.040",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.041",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.042",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.043",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher.010",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Workbench_top.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.044",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.045",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.046",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_leg.047",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Bench_stretcher.011",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        },
+        {
+          "object": "Entry_step.002",
+          "group": "Static",
+          "source_token": null,
+          "finish": null,
+          "decision": "retained"
+        }
+      ]
+    }
+  },
+  "tests": {
+    "workshop_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "WORKSHOP_ASSET_TEST: 169 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/workshop-finishes/preview-v2/workshop_asset_test.log",
+      "passed": true
+    }
+  },
+  "runtime": {
+    "scene_frame_p50_ms": 4.17,
+    "scene_frame_p95_ms": 14.985,
+    "scope": "Static isolated review scene; frame timing includes vsync/scene, not per-asset GPU cost",
+    "visible_draw_call_delta": 10
+  },
+  "production_surface_gate": {
+    "limit": 4,
+    "actual": {
+      "near": 5,
+      "medium": 5,
+      "far": 3
+    },
+    "passed": false
+  },
+  "image_api_requests": 0,
+  "child_agents": [],
+  "agent_tokens": null,
+  "independent_review": false,
+  "limitations": [
+    "G1 surface count 5/5/3 against production cap 4; review allowance is explicit, no automatic promotion.",
+    "Static machinery only. No new workshop-room attachment runtime or research mechanics.",
+    "Scoped support/roof checks, not exhaustive collision certification.",
+    "Godot 4.6.2 emits material cleanup diagnostics at model.free(); assertions and capture pass, including a repeat with the real renderer.",
+    "G3/room briefs require external footprint, mounting adapter and upgrade-headroom contracts before construction."
+  ],
+  "media_sha256": {
+    "before.png": "987ef767b57e28da5b100cb6e62d72b66f7bf994ca31667841e2243698ccecd5",
+    "strategy.png": "bfac105c04186ca2fcdbd121bed7633fd34b80105ab6622930a8d19bfead08d8",
+    "before-entry.png": "de5870bed2baf1827800fa87aa6605400a76a49f7b8d83e6d2865d0f627606a1",
+    "entry.png": "71b09ad770c470b596f63ddeafd60c8ab45208cefe2f33aed406835a76cd7de6",
+    "rear.png": "b17f0d5619fa68fa8a228884b4768e99ccc4baf7556485891231a498e3d03587",
+    "detail.png": "92f22659b09d3956ab127babd5365f37c3359cfcc54afbcaacec6b5e1e20d503",
+    "iso.png": "6a5dea02e561cace95c0ef483033c542634221a7a10eb7f12b24ea442d5968df"
+  }
+}

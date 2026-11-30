@@ -1,0 +1,89 @@
+...{
+  "status": "promoting",
+  "candidate": "burner_g2",
+  "project": "/var/folders/d8/48vbgp2s0lx7qzkqj3c7ws580000gn/T/tmpbcnz09m4/project",
+  "staging": "/var/folders/d8/48vbgp2s0lx7qzkqj3c7ws580000gn/T/tmpbcnz09m4/project/.asset-image/builds/burner_g2-v1",
+  "preview": "/var/folders/d8/48vbgp2s0lx7qzkqj3c7ws580000gn/T/tmpbcnz09m4/project/.asset-image/previews/burners",
+  "installs": {
+    "/var/folders/d8/48vbgp2s0lx7qzkqj3c7ws580000gn/T/tmpbcnz09m4/project/.asset-image/builds/burner_g2-v1/burner_g2.glb": "assets/buildings/power/burner_g2.glb",
+    "/var/folders/d8/48vbgp2s0lx7qzkqj3c7ws580000gn/T/tmpbcnz09m4/project/.asset-image/builds/burner_g2-v1/burner_g2_metrics.json": "art_source/power/burner_g2_metrics.json"
+  },
+  "provenance": {
+    "schema": 1,
+    "asset_id": "burner_g2",
+    "sources": {
+      "tools/blender/tokens.py": "bec826b983b85f85232b94f4c0eb866df8be9adad97cd6dc37713afa190ba670",
+      "tools/asset-build": "c467aaeeeb3aadb3ef618c3becfeeff35f8aa158e6e3ec7a88ebdc895ca54129",
+      "scripts/retort_factory.gd": "cbfabadc8e33083593b9a527be7c684be5f83ec2403789c934124bc0dbe60ee5",
+      "scripts/power_factory.gd": "1e108350214043e00ba895e946ccf9a9a8708389af19856b32e2394d11d115fd",
+      "scripts/workshop_factory.gd": "7a6fd80a16fb12ea2377ec8b447bf704c9a93e63676502eb1260f8d32d7e5326",
+      "data/catalog/style_tokens.json": "bb4dd4a83a6feaa3eb6cb6af6a0047e032c2e42b8b6623243d3ebe1c7338622e",
+      "tools/validate_specs.py": "f49a3950f70b2e550adfb43a4f610b95b8b851a33aaa2203ccb990f821a29565",
+      "tools/candidates/burners.json": "a4ad924774b801d136d4c8800367230b13d0f10f641aee52b7788daafc084c6d",
+      "tools/blender/burner_builder.py": "9e07c6334981530152327916e19e1ae14184535dfa444744a6e48487208c43e5"
+    },
+    "external_sources": {},
+    "candidate_family": "tools/candidates/burners.json",
+    "candidate_sha256": "922ba6c684b90828ef4de35c99939a7fba29af147835f70692065cac19ee789a",
+    "brief": null,
+    "brief_status": "no_batch_brief",
+    "external_kit": null,
+    "source_sha256": "b58bdf84f2c08c3f05a0604259568791cefee1fd135997cc13754f8fce7a61c0"
+  },
+  "usage": {
+    "events": [],
+    "agent_usage_complete": false,
+    "recorded_input_tokens": 0,
+    "recorded_output_tokens": 0,
+    "note": "Recorded totals only; shared ladder requests appear on each linked asset, so do not sum asset totals. Deduplicate by event_id. Unknown calls and omitted agents cannot be inferred. Reasoning is included in output.",
+    "preview_events": []
+  },
+  "runtime": {
+    "passed": true
+  },
+  "evidence_path": "art_source/power/burner_g2_acceptance.json",
+  "catalog_changes": {
+    "ladder": {
+      "from": null,
+      "to": "burner",
+      "was_present": false
+    },
+    "grade": {
+      "from": null,
+      "to": 2,
+      "was_present": false
+    },
+    "tech_level": {
+      "from": null,
+      "to": 3,
+      "was_present": false
+    },
+    "moving_groups": {
+      "from": null,
+      "to": [],
+      "was_present": false
+    }
+  },
+  "tests": [
+    "style_tokens_test",
+    "schema_test",
+    "catalog_validation_test",
+    "port_heights_test",
+    "generated_modules_test"
+  ],
+  "written": [
+    "art_source/power/burner_g2_acceptance.json",
+    "art_source/power/burner_g2_metrics.json",
+    "assets/buildings/power/burner_g2.glb",
+    "data/catalog/buildings.json"
+  ],
+  "documents": [
+    "art_source/power/burner_g2_acceptance.json"
+  ]
+}
+asset-promote: --execute needs --approved "who, when": existing assets stay until a replacement is approved.
+..........
+----------------------------------------------------------------------
+Ran 13 tests in 3.972s
+
+OK

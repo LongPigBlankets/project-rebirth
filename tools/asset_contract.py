@@ -158,6 +158,12 @@ def contract_problems(spec, family=None):
             box = anchor.get('clearance', {})
             if not vector(box.get('min')) or not vector(box.get('max')) or any(a >= b for a,b in zip(box.get('min', []), box.get('max', []))):
                 problems.append('socket needs a positive clearance box in socket-local metres')
+            for extension in anchor.get('component_clearances', []):
+                if not ID.fullmatch(str(extension.get('part_id', ''))) or not ID.fullmatch(str(extension.get('group', ''))):
+                    problems.append('component clearance needs explicit part_id and group')
+                if not vector(extension.get('min')) or not vector(extension.get('max')) or any(a >= b for a,b in zip(extension.get('min', []), extension.get('max', []))):
+                    problems.append('component clearance needs a positive box')
+                if not extension.get('reason'): problems.append('component clearance needs an engineering reason')
     motion = spec.get('motion', 'articulated' if spec.get('moving_groups') else 'static')
     if motion not in ('static', 'articulated', 'animated'): problems.append('motion must be static, articulated or animated')
     if motion == 'static' and spec.get('moving_groups'): problems.append('static asset declares moving groups')

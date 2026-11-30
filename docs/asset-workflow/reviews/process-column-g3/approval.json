@@ -1,0 +1,14 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-04",
+  "evidence": "cool, approved",
+  "stage": ".asset-image/process-column-g3/v7",
+  "artifact_hashes": {
+    "process_column_g3.blend": "717b60104e72257e294e0c1630d954b8ba132950754f2be876393f8f636effe5",
+    "process_column_g3_filled.glb": "f6f193fe74fb0a396a4fb3d4c89af1750dda3aa0422ced81aed54f77c5ca7f16",
+    "process_column_g3_empty.glb": "16dec848927d1da97a6311f9f214f0ba4a516ec0944bf632e78dbbd9c2020e25",
+    "process_column_section_v2.glb": "edadd44ffde361e83c74c4b81a7c3ae49a29ecf104382302c113e700f9c75f15"
+  },
+  "scope": "G3 filled and empty appearances with six-post hexagonal frame, half-height green bands, black dome-base ridge and revised access. Game integration and operating process simulation remain separate."
+}

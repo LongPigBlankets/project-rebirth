@@ -1,0 +1,194 @@
+{
+  "asset": "advanced_workshop_g4",
+  "name": "Advanced Workshop",
+  "grade": 4,
+  "tech_level": 5,
+  "supported_tech_levels": [
+    5
+  ],
+  "status": "staged appearance review; not game installed",
+  "source_hashes": {
+    "tools/blender/workshop_mesh.py": "e44e5644b8550ea67f58fcfd50f0fd589a10e176ec1701b6f974669bb8d41fee",
+    "tools/blender/advanced_workshop_builder.py": "5323b3a0fc2d0d00d6867eebaf4220655d8988274af09b3ffb54eeb64827ac9e",
+    "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+    "tools/blender/curved_shapes.py": "48f64f84b77b3e1d92ea447043dd3a9143583ec6f06cac07c3db0ff3bf8d72a8",
+    "tools/blender/contract_checks.py": "98e4e69336500338d360ee996aac136ac505451ec16c860e740b91fbbce32427",
+    "tools/blender/tokens.py": "bec826b983b85f85232b94f4c0eb866df8be9adad97cd6dc37713afa190ba670",
+    "tools/asset_motion.py": "1990851ea3bbe827cd845333a6ddd03e469d5e020b79cc88ef969902204eba7c",
+    "tools/asset_provenance.py": "04db7ea09b8fcc7e9b7264727dd338e4281099886ed0f7de2624553d23282e55",
+    "tests/workshop_g4_review.gd": "f707cdb2a6a9808a4ef907963b627c9e103bada5d00285219d3e293a49b1fe31",
+    "scripts/workshop_factory.gd": "0076cf5956f56f8ca1059762f1ffd2e5afa5c287a0fd889c5d9d4dbd87318a63",
+    "scripts/workshop_attachment_visual.gd": "efddd42e4af700e7e97e9fe4456a6461f3b5559aa1e7b381fd87b5c28c73028a",
+    "scripts/asset_contract.gd": "425435a837a662fa01220992f5ae8bad3c6ac1af699e726dba5edc04c0518226",
+    "scripts/module_assembly.gd": "f103c3945da837da51bc0ab3d658a3822b55b78ae6d874006ca3a556841a36be",
+    "scripts/lighting_controller.gd": "d7e15e72ff9893cd83b9a0bd377aca33bd53d02791ccce01a7672fc1128119eb",
+    "scripts/building_finish.gd": "8d6bcc25df4d683012624a58a59947cfab36149b9d96b6573e549e8e9c0d14df",
+    "data/catalog/style_tokens.json": "09cc1b92bd2e1b4bbe20e32ccc1aaf2b7d07f33499aafd45b32a81819bc3f97e",
+    "data/catalog/workshop_attachment_contracts.json": "0fa61c23f6c2dbd05549527da0cf5172bf7718dd42b830fea3f270859e11e78d",
+    "docs/asset-workflow/reviews/workshop-g4/scoped-contract.json": "d9b340bb9d613d2db2f1b58f36b4177bec538eca8f93de40a239b369158a4619",
+    "docs/asset-workflow/reviews/workshop-g4/ENGINEERING.md": "0945769fffdf3bdf1b2b98409c6b8dfdbbecdb76bba6971a508f3073a9054a22",
+    "tools/package_workshop_g4_review.py": "683cdf453bd371782cff8974f00a9a3d67564a0d2f516f7885d1ab02c709e7b3",
+    "assets/materials/industrial/FineConcrete_color.png": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+    "assets/materials/industrial/SheetGrey_color.png": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb",
+    "assets/materials/industrial/DarkAlloy_color.png": "3ddf5e4feeedd5222f4708ca9867781b091df875c1980446e6cc2fb66742453d",
+    "assets/materials/industrial/CoatedCabinet_color.png": "bc9c8fc2a512caf569e34fc4d1f84589aa8ccf37fe7b894e82dea775fe9d6efe",
+    "assets/materials/industrial/ReclaimedSheet_roughness.png": "c91f5aec17510ce8d4313fe1b95f3c3b0b9aa9395fd6e71588b3afb3aa9a9634",
+    "assets/materials/industrial/DarkAlloy_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+    "assets/materials/industrial/PolishedMetal_roughness.png": "c62861c10b946867bdae71088ec518aacc59b3c022617b358863b0fc53d2475b",
+    "assets/materials/industrial/SheetGrey_roughness.png": "0245229b96b7426fce645538da2521c74fe9b1a2d0386b76ff0b0d61338d2fcb",
+    "assets/materials/industrial/SatinSteel_color.png": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84",
+    "assets/materials/industrial/ForgedIron_roughness.png": "4d8fb7d0cb92dd9cd72e023fa2038edd57da8316fdae8e1c82acd71908cedeb3",
+    "assets/materials/industrial/SatinSteel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/WorkingSteel_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+    "assets/materials/industrial/SheetGrey_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/AbrasiveStone_color.png": "9fd4231bf0a76ccf3d660a578059abde5e8399a2cb2fa5ada36d8c71cdcc5768",
+    "assets/materials/industrial/CoatedCabinet_roughness.png": "ebc4966d4c5177bb57501d24b1d5b5bd8dfe4a3b8418bef559d65ccf4b1f97fe",
+    "assets/materials/industrial/CleanEnamel_roughness.png": "c594bb329e6e17b7953f49de52b6be12a21c0f568e4f25a81bf39dfc4351ba28",
+    "assets/materials/industrial/ForgedIron_normal.png": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844",
+    "assets/materials/industrial/SatinSteel_roughness.png": "d00842cbfeab8769461d4525b3ca50b6b4b68bc66d16f926e012d1acd16d2a8d",
+    "assets/materials/industrial/FineConcrete_normal.png": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+    "assets/materials/industrial/CleanEnamel_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/PolishedMetal_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+    "assets/materials/industrial/AbrasiveStone_roughness.png": "aa4f5dab52d3800aae786cace502172275148967036e22db78e3a1908168d916",
+    "assets/materials/industrial/FineConcrete_roughness.png": "5b73d72d64696f633030c0adc9fd632f4c41f32da107707b684a2fd0244415a2",
+    "assets/materials/industrial/CoatedCabinet_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/materials/industrial/PolishedMetal_color.png": "baf1006288712b1093901f1c6b35786fda604997a01325d95d80989d1658fd44",
+    "assets/materials/industrial/ForgedIron_color.png": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425",
+    "assets/materials/industrial/InsulationLagging_roughness.png": "a2131745d0d26b2438ab0cd42d7f22be258352ee2e182ae73ecb002f0d0f083c",
+    "assets/materials/industrial/WorkingSteel_roughness.png": "28e53d84aedc46d35ee031e507de33793f15b67a0c3fa24be43c9e2ae7151045",
+    "assets/materials/industrial/ReclaimedSheet_normal.png": "b3f92e3d6f77380b59bd53c6bc559a53f722e575f2486381d118fe7007f7aaee",
+    "assets/materials/industrial/InsulationLagging_color.png": "fc8b11697acddab4d5756b5ac3e973fe64b1212040dc2bd9a8e1eeea842bb81b",
+    "assets/materials/industrial/ReclaimedSheet_color.png": "6a08b149e7bb1c4ad6ad20f4f8b9337717958108eddd5fd2015b21739ce9b62a",
+    "assets/materials/industrial/DarkAlloy_roughness.png": "f156ba78fa5ac510829f834f980068f1d4c49127963e517a7d72421505580b47",
+    "assets/materials/industrial/reflection_clouds.png": "3c5b5773891da979d527b266d3836ef615e1daffacec24e8842669b1bb2c2cf2",
+    "assets/materials/industrial/InsulationLagging_normal.png": "76ae35984218162bc5bd8f0bdb229867e1b67a734535bb3eeb7623adb54757c4",
+    "assets/materials/industrial/AbrasiveStone_normal.png": "1ef84ffd1a9ec0e9b787849b9179d7545b02169ab28dc17059c4bf8e022cfad9",
+    "assets/materials/industrial/WorkingSteel_color.png": "24aa89cd9cddd76eda1ea3001c00bb28843aa7c0c2a9c6fa71af69b9a2785394",
+    "assets/materials/industrial/CleanEnamel_color.png": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc",
+    ".asset-image/workshop-g3/v4/modern_workshop.blend": "287e9d0ab4a69d3d8d730db648ca6c4ce84af9c5f121786cf97f329dbace17e0"
+  },
+  "source_hash_timing": "Recorded after local builds; no external source or image API",
+  "artifact_hashes": {
+    "advanced_workshop_g4.glb": "689775f8e8a668d212b46d9ec337bf1004b77176ec4e98871da9f10414f163df",
+    "advanced_workshop_g4.blend": "2a31f115341d46352dd9dfc42bba189e1e15fe730b71b825be1dcabb53c1450a"
+  },
+  "prior_artifact_hashes": {
+    "g1": "00eb37802f99385056e3db6bf63ec0a14fb1f612606f3dc9ddf478b7b72ff08b",
+    "g2": "e10ec0c2f3fdffa506053378915e99cdf24271027e9c638fb194c8b0cf9b1d17",
+    "g3": "7f3ce1ff7bd6a09d776c3f02d1347cbd6e68f89404ebef8f5f30809fe39a9c3e"
+  },
+  "metrics": {
+    "near": {
+      "triangles": 8000,
+      "surfaces": 32,
+      "parts": 481
+    },
+    "medium": {
+      "triangles": 6872,
+      "surfaces": 32,
+      "parts": 457
+    },
+    "far": {
+      "triangles": 6116,
+      "surfaces": 32,
+      "parts": 393
+    }
+  },
+  "retained_geometry_and_surfaces": {
+    "near": {
+      "retained_geometry_sha256": "b96523772b3bde5b7340f46288f6b4ae1db57cfd2590dda8eedf9b1a8b8bae34",
+      "retained_objects": 111,
+      "geometry_preserved": true,
+      "retained_surface_sha256": "be9635a0cfb1ba4d802e056d8ab3ba0baad710e41053ff3f6e34775592daf6d9",
+      "retained_uv_weathering_preserved": true
+    },
+    "medium": {
+      "retained_geometry_sha256": "6c8ae0438e80bd82070d5a977018dbab512132663ead0d5aa6a5c6c162e429c9",
+      "retained_objects": 87,
+      "geometry_preserved": true,
+      "retained_surface_sha256": "cc97ca1b32e64df4b61e6787669b00c2320956cad48e7b2b4d6460041192137e",
+      "retained_uv_weathering_preserved": true
+    },
+    "far": {
+      "retained_geometry_sha256": "10657dbb8b4fd0ebe01e4768d967b504437aedcb038d404dd3727bb5b335360f",
+      "retained_objects": 75,
+      "geometry_preserved": true,
+      "retained_surface_sha256": "d885ad46f25540328078e32eb66b81be467989b273126e54048fd2810218a617",
+      "retained_uv_weathering_preserved": true
+    }
+  },
+  "geometry": {
+    "passed": true,
+    "lods": {
+      "near": {
+        "checks": 3992,
+        "failures": [],
+        "gantry_roof_clearance_m": 0.135
+      },
+      "medium": {
+        "checks": 3800,
+        "failures": [],
+        "gantry_roof_clearance_m": 0.135
+      },
+      "far": {
+        "checks": 3288,
+        "failures": [],
+        "gantry_roof_clearance_m": 0.135
+      }
+    },
+    "scope": "All LOD bounds, seven passages, roof apertures, static gantry clearance. No animated swept-motion certification."
+  },
+  "godot_checks": {
+    "checks": 136,
+    "failures": [],
+    "passed": true,
+    "runtime": {
+      "scene_frame_p50_ms": 4.118,
+      "scene_frame_p95_ms": 14.681,
+      "scope": "Static Compatibility scene, includes scene/vsync; not isolated GPU cost",
+      "visible_draw_call_delta": 64
+    }
+  },
+  "production_surface_gate": {
+    "limit": 5,
+    "actual": {
+      "near": 32,
+      "medium": 32,
+      "far": 32
+    },
+    "passed": false
+  },
+  "appearance_limits": {
+    "near": 50000,
+    "medium": 22000,
+    "far": 10000,
+    "surfaces": 32,
+    "triangle_multiplier": 1
+  },
+  "tools": {
+    "blender": "5.2.0 LTS",
+    "godot": "4.6.2.stable.official.71f334935",
+    "renderer": "Compatibility / Apple M5 Pro",
+    "blender_sha256": "60ba7a9b6743f7acf101274361fa76409e382ae07cd2007ce07dea30f6b129f2",
+    "godot_sha256": "e6b5cfdc226ffb7ec4f4950b0b12ddba4f040624724cff1acce9ae1241cf0034"
+  },
+  "external_kit": null,
+  "agent_usage": null,
+  "child_agents": [],
+  "image_api_requests": 0,
+  "reviewer": "author; not independent",
+  "animation": "Static gantry/carriage/guard/shutter groups; no working animation claim",
+  "media_sha256": {
+    "cutaway.png": "d0d6387b9287a0d2fbbee3f6c1ae00ac61be998ca23f3615f6449700d38f41b6",
+    "g3.png": "d9829d559ef10b0dc8712a37440a03f38aa68ca82649caf743181cb7ab5f86d8",
+    "strategy.png": "6db3171d62cdff4a7913b5af66fd332793bf284d8d401b13d49ce8f466dbb101",
+    "g2.png": "de3669e27fcac4aedcae511aae63e9ebf1c19aac16310257d265aaf7ee6f8e93",
+    "g1.png": "cd6fa4e04c3d7d0cbcdc17aa7f9e79375bfdd98911dabbee5bf14c7ef1a251da",
+    "machining.png": "94272c3fbd5ad34bf18ff5a9ce0d4660b62dc04140416c497c4c3e41e59406c8",
+    "entry.png": "c75dd2938a89205399efe8fcebd3727a3767acbab5fb5190fd4fc9687ddfe1b1",
+    "rear.png": "ebb44465a8b36b0b6331e0263343e2db8a14ef6e543854be97a26c6852817cb7",
+    "open-bays.png": "4a40ca20aec5a08a2e474fc2e17a5890b590e0bbe1d354bea3a46598b7aa6e2c",
+    "gantry.png": "80bf7c7c5a0cdeef9c40605bc31fb63013d74ca0e2903965f6735f5bee107a68",
+    "iso.png": "64e6d70161e1bc2ddf8ff2dbdfe4dc05133edc681cc8ee602a2f1fe1be41347b"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-01",
+  "evidence": "ok, approved. Next is there a G4 for this or shall we move on to fractionating tray?",
+  "stage": ".asset-image/separator-g3/v5",
+  "artifact_hashes": {
+    "separator_g3.blend": "9c0230a6662d5af2bc73a107ff0679be9e190cfebbf6e0821f0150db215e2c56",
+    "separator_g3.glb": "2e9936ff1bc60167412b76e64b5a00de36b21ad0ca2e04182ecffbad1dc42650"
+  },
+  "scope": "Appearance approval only; animation, gameplay integration and process-column slot form remain pending."
+}

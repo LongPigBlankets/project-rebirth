@@ -1,0 +1,199 @@
+{
+  "id": "process_column_g1",
+  "name": "Process Column G1",
+  "family": "process_column",
+  "grade": 1,
+  "tech_level": 2,
+  "tech_level_range": [
+    2,
+    3
+  ],
+  "industry": "chemistry",
+  "kind": "module",
+  "footprint": [
+    6,
+    6
+  ],
+  "height_max": 13.75,
+  "ports": [],
+  "port_areas": [],
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+  "budget": {
+    "near": 300000,
+    "medium": 180000,
+    "far": 100000,
+    "surfaces": 30
+  },
+  "sockets": [
+    {
+      "id": "stage_1",
+      "interface": "column/process-section-v2-8m",
+      "position": [
+        0,
+        1,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "clearance": {
+        "min": [
+          -4.12,
+          0,
+          -4.12
+        ],
+        "max": [
+          4.12,
+          4,
+          4.12
+        ]
+      }
+    },
+    {
+      "id": "stage_2",
+      "interface": "column/process-section-v2-8m",
+      "position": [
+        0,
+        6,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "clearance": {
+        "min": [
+          -4.12,
+          0,
+          -4.12
+        ],
+        "max": [
+          4.12,
+          4,
+          4.12
+        ]
+      }
+    }
+  ],
+  "column": {
+    "diameter_m": 8,
+    "permanent_base_height_m": 1,
+    "module_height_m": 4,
+    "intermediary_height_m": 1,
+    "slot_pitch_m": 5,
+    "floor_size_m": [
+      12,
+      12
+    ],
+    "filled_height_m": 13.75,
+    "empty_height_m": 10,
+    "section_interface": "column/process-section-v2-8m",
+    "slot_count": 2,
+    "frame_height_m": 10,
+    "dome_allowance_m": 3.75,
+    "dome_owner": "column chassis; fitted only in filled preset",
+    "dome_shell_rise_m": 3.5,
+    "receiver": {
+      "center_xz_m": [
+        5.35,
+        2.4
+      ],
+      "diameter_m": 1.1,
+      "top_m": 2.605,
+      "pipe_outer_diameter_m": 0.32,
+      "liquid_stub_m": [
+        5.75,
+        0.46,
+        1.45
+      ],
+      "gas_stub_m": [
+        5.75,
+        2.1,
+        1.4
+      ],
+      "ownership": "Receiver and lower support rack are chassis-owned; overhead/downpipe and upper mast leave with dome in empty review state.",
+      "semantics": "Visual receiver with liquid drain and gas takeoff; fluid behaviour and operating port declarations remain pending."
+    },
+    "variants": {
+      "filled": {
+        "process_slots": [
+          "stage_1",
+          "stage_2"
+        ],
+        "bypass_slots": []
+      },
+      "bottom_only": {
+        "process_slots": [
+          "stage_1"
+        ],
+        "bypass_slots": [
+          "stage_2"
+        ]
+      },
+      "top_only": {
+        "process_slots": [
+          "stage_2"
+        ],
+        "bypass_slots": [
+          "stage_1"
+        ]
+      },
+      "empty": {
+        "process_slots": [],
+        "bypass_slots": []
+      }
+    }
+  },
+  "design": {
+    "scope": "Two G1 visual variants: empty chassis and same chassis fitted with two identical generic cylinder shells. Filled preset has a removable rounded 3.5m dome and short vent; empty stays open. Dome offtake descends to a small receiver beside the east outlet bank. New lower-only and upper-only configurations replace the unused cylinder with a narrow pipe bypass; keep the dome, receiver, frame and permanent bottom.",
+    "materials": "Shared brick foundation, forged-iron riveted frame, coated grey cylinder cladding, restrained chemistry-green bands and brass manual instrumentation. No concrete or electronic display.",
+    "module_semantics": "Generic external enclosure only; internal process modules and capacity remain undefined. No uniformly scaled copies of approved fractionating assets.",
+    "empty": "Permanent filled base, full-height frame, floors, stairs and 1m intermediary pipe bay remain. Slot pipes are blanked; empty is a construction/maintenance state, not operating.",
+    "limits": "Review assets only. New v2 mounting interface deliberately rejects v1 2.4m sections. No recipe, fluid simulation, placement or migration implementation."
+  },
+  "ladder_plan": [
+    {
+      "grade": 1,
+      "slots": 2,
+      "height_m": 13.75,
+      "slot_bottoms_m": [
+        1,
+        6
+      ],
+      "frame_height_m": 10
+    },
+    {
+      "grade": 2,
+      "slots": 3,
+      "height_m": 18.75,
+      "slot_bottoms_m": [
+        1,
+        6,
+        11
+      ],
+      "frame_height_m": 15
+    },
+    {
+      "grade": 3,
+      "slots": 4,
+      "height_m": 23.75,
+      "slot_bottoms_m": [
+        1,
+        6,
+        11,
+        16
+      ],
+      "frame_height_m": 20
+    }
+  ],
+  "overrides": [
+    "Owner specifies 8m cylinder, 10/15/20m chassis heights for 2/3/4 slots, TL2\u20133 G1, identical cylinder exteriors and 1m inter-slot pipework. Supersedes old 2.4m chassis section proposal.",
+    "12x12m footprint is an author layout proposal for access around the 8m cylinder. Later grades retain this reserved footprint and lower slot datums.",
+    "Owner requested a visibly rounded dome and permitted 3\u20134m rise on 2 October. Shell rises 3.5m; flange and vent give 3.75m added height. Filled G1/G2/G3 heights 13.75/18.75/23.75m. Frames, empty heights and slots unchanged.",
+    "Complete process-specific nozzles and recipes are deferred until the new chassis arrangement is accepted. Service stubs here are capped review plumbing, not authoritative gameplay ports."
+  ]
+}

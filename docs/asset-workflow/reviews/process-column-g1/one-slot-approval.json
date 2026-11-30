@@ -1,0 +1,17 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-02",
+  "evidence": "ok approved. Next do G2",
+  "stage": ".asset-image/process-column-g1/v12",
+  "artifact_hashes": {
+    "process_column_g1.blend": "4d20dd83858b665a12ad01f6ae21cb618c7e2e9e413d9e34b7223c5f5b1e7707",
+    "process_column_g1_filled.glb": "0a011f721bdd98d2d92e23b1ee90cb2331c6228de8b7a7167350f6d5e3579f8e",
+    "process_column_g1_empty.glb": "9f008149da35ac4a5a15d9a56080f2160ec03b6402adc55c7f000717b7e8c667",
+    "process_column_g1_bottom_only.glb": "cb65902f216d338cf68b90137bd1d63bde4ea7b2ca1758c7c6a2d0de7ef21b76",
+    "process_column_g1_top_only.glb": "9f897b41fc9fecde47167d1847fe965dc034d5724b79e2bad116b9196b571deb",
+    "process_column_section_v2.glb": "0d1afacb2d177875c3fef96c5fac86bb2892f26bf8bd07a35b6d2d9ee45cbb50",
+    "process_column_bypass_v2.glb": "15f2f136bda98f768cd454cca07440c4b4ae56b126597a2313dca5dfe3c26e98"
+  },
+  "scope": "G1 one-slot upper/lower variations with bypasses; G1 visual ladder approved. Game integration and process hydraulics remain separate."
+}

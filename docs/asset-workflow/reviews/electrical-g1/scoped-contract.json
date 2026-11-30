@@ -1,0 +1,72 @@
+{
+  "id": "workshop_room_electrical",
+  "name": "Electrical Room G1",
+  "grade": 1,
+  "tech_level": 2,
+  "kind": "attachment",
+  "industry": "power",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 3.6,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "east_north",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 24000,
+    "medium": 16000,
+    "far": 10000,
+    "surfaces": 28
+  },
+  "design": {
+    "shell": "Approved Mechanical G1 foundation, roof and timber/brick shell, with open test side; remove the mechanical spare pulley only.",
+    "hero": "Supported slate analogue instrument board, two brass-bezel meters, six unlit test lamps, open knife switch and porcelain fuse holders. Bench-mounted small twin-coil transformer, routed insulated leads.",
+    "bench": "Opposite timber winding bench with stripped copper-wound armature on supported shaft, hand crank, wire reel and hand tester. No automatic motion.",
+    "materials": "Shared concrete, brick, timber, dark forged iron, working steel, brass, copper, black cable and slate. New glazed electrical porcelain for insulating bobbins, fuse holders and instrument plates; no new masonry.",
+    "interfaces": "Same 4x4m plot, .30m floor, 3.6m height envelope, 1.6x2.15m workshop door and 1.06m centre aisle. No visible external power port.",
+    "animation": "Static WindingArmature, WindingCrank and KnifeSwitch groups. Idle unpowered review, no glowing lamps or energized exposed conductors.",
+    "roof_equipment": "Owner revision: low iron terminal enclosure with three capped porcelain bushings, separate hooded fuse box, linking conduit and sealed roof-entry conduit to the board. Iron roof rails and under-deck spreaders. Within original 3.6m height; no overhead wires or external port."
+  },
+  "overrides": [
+    "Owner-confirmed separate Electrical G1 TL2\u20133 / G2 TL4\u20135 replaces the old combined power-room ladder.",
+    "Compact bench transformer replaces the obsolete outside 7.6m utility pole and water-brake yard: no plot expansion, imaginary external services or mechanical-room duplication.",
+    "Direct geometry production follows approved room shell and material workflow; no paid image request."
+  ],
+  "sources": [
+    {
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8420274/switchboard",
+      "use": "Circa-1900 double-pole switch on insulating stone board with copper and steel hardware."
+    },
+    {
+      "url": "https://collection.sciencemuseumgroup.org.uk/search/categories/electricity-and-magnetism",
+      "use": "Historical analogue electrical test apparatus and hand-cranked insulation testers."
+    }
+  ],
+  "supported_tech_levels": [
+    2,
+    3
+  ],
+  "base_source": ".asset-image/mechanical-g1/v5/workshop_room_mechanical.blend",
+  "base_source_sha256": "a69fd896cda7363bb5aefd7414559b2399516f28f808bd5064b23af4635587f6"
+}

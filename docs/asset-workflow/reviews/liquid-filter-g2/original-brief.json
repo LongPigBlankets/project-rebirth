@@ -1,0 +1,239 @@
+{
+  "id": "liquid_filter_g2",
+  "name": "Liquid Filter G2 \u00b7 Plate-and-frame press",
+  "family": "liquid_filters",
+  "ladder": "liquid_filter",
+  "grade": 2,
+  "tech_level": 3,
+  "industry": "chemistry",
+  "kind": "module",
+  "role": "The same size separation done under pressure instead of gravity: a ram pump forces slurry into a closed stack of cloth-lined plates, the liquid escapes through the cloth to a launder and the solids build into cakes that are dropped out when the stack is opened. Slurry in on the west port, filtrate out on the east and cake south. The rung that makes a washery, a brine plant or an electrolytic refinery keep up with the machines feeding it.",
+  "real_world": "A hand-closed plate-and-frame press of the Dehne and Shriver pattern, as built for chemical works, sugar houses and mines between about 1900 and 1935: cast plates and frames on two side bars between a fixed head and a follower, closed by a screw, fed through the centre eye, with sight cocks on an open filtrate launder. References: Shriver & Company filter press catalogues; Dehne of Halle press practice; Perry's Chemical Engineers' Handbook, filter presses and cake washing.",
+  "efficiency_story": "A sand bed has only the weight of its own head pushing the liquid through, so it runs slowly and stops entirely when it blinds. A press puts several atmospheres behind the same cloth, so it filters many times faster per square metre and squeezes the cake far drier, which means less good liquid leaves with the solids. It also washes the cake in place, so a soluble product can be recovered instead of thrown away. The price is a batch cycle: the press must be opened, dropped and closed by hand, and that idle time is what the continuous drum at G3 removes.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 5.4,
+  "ports": [
+    {
+      "id": "slurry_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water",
+        "sour_water",
+        "water"
+      ]
+    },
+    {
+      "id": "filtrate_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "acid"
+      ]
+    },
+    {
+      "id": "cake_out",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "spoil",
+        "new:filter_cake"
+      ]
+    }
+  ],
+  "hero": "The press itself lying east-west across the middle of the pad: a fixed head and a follower on two 4.0 m side bars at 1.1 m, carrying a pack of twenty-four cast plates and frames 0.8 m square, the head and tail castings painted and the pack a ribbed grey-black stack with cloth edges showing between every plate.",
+  "tall_element": "The feed standpipe and pulsation bottle on the west end: a 0.25 m riser to an iron air bottle 0.5 m across whose relief bonnet stands at 5.4 m, with the feed gauge branch below it.",
+  "components": [
+    {
+      "name": "Plinth and drip trays",
+      "function": "carries the press and pump and catches everything that runs off a cloth when the pack is opened",
+      "form": "concrete slab 5.6 x 5.6 x 0.3 m with a 0.12 m kerb, two galvanised drip trays 4.2 x 0.6 m under the side bars and a fall to a grated sump at the south-east whose collection is tipped onto the cake table with the next drop, so no solids sit in the floor",
+      "materials": [
+        "concrete",
+        "iron"
+      ],
+      "place": "whole footprint less a 0.2 m margin"
+    },
+    {
+      "name": "Press frame and closing screw",
+      "function": "the hero's backbone: holds the stack shut against the feed pressure and opens it for the cake drop",
+      "form": "cast fixed head 1.0 x 1.0 m and a follower on two 0.12 m side bars 4.0 m long between two floor standards, closed by a 0.1 m square-thread screw with a four-arm handwheel at 1.2 m and a tell-tale spring indicator, the head and tail castings painted above their centrelines",
+      "materials": [
+        "iron",
+        "blue"
+      ],
+      "place": "centre, long axis east-west, bars at 1.1 m, standards 0-1.6 m",
+      "connects_to": [
+        "Plate and frame pack",
+        "Feed pump and pulsation bottle"
+      ]
+    },
+    {
+      "name": "Plate and frame pack",
+      "function": "the working surface: cloth over ribbed plates, with the frames making the space the cake grows in",
+      "form": "twenty-four alternating cast plates and frames 0.8 x 0.8 m and 0.05 m thick hanging by lugs on the side bars, each dressed with a heavy woven filter cloth and a corner eye; the cloth is unbleached jute, pale when new and quickly stained to a dark cake colour, with its edges and tie tapes showing all down the stack",
+      "materials": [
+        "iron",
+        "dark"
+      ],
+      "place": "between head and follower, 0.7-1.5 m",
+      "connects_to": [
+        "Filtrate launder and outlet",
+        "Cake table and chute"
+      ]
+    },
+    {
+      "name": "Feed pump and pulsation bottle",
+      "function": "pushes the slurry into the pack and keeps the pressure steady instead of hammering the cloths",
+      "form": "twin-ram pump on a bedplate with a 0.5 m ribbed motor and a guarded belt, a suction from the west port at 0.65 m, a 0.25 m riser to a 0.5 m air bottle with a relief bonnet at 5.4 m, a brass pressure gauge at 1.4 m and a black cable on cleats to a cast junction box",
+      "materials": [
+        "iron",
+        "brass",
+        "cable_black"
+      ],
+      "place": "west end, pump 0.3-1.4 m, riser and bottle 1.4-5.4 m",
+      "connects_to": [
+        "slurry_in",
+        "Press frame and closing screw"
+      ]
+    },
+    {
+      "name": "Filtrate launder and outlet",
+      "function": "carries the clear liquid away in the open, where a bad cloth shows itself at once as a cloudy cock",
+      "form": "open cast launder 0.25 m wide the length of the pack at 0.85 m with a brass sight cock per plate discharging into it, falling east to a 0.15 m outlet pipe and a flange on the east port at 0.65 m",
+      "materials": [
+        "iron",
+        "brass"
+      ],
+      "place": "south side of the press, 0.85 m, outlet to the middle of the east edge",
+      "connects_to": [
+        "Plate and frame pack",
+        "filtrate_out"
+      ]
+    },
+    {
+      "name": "Cake table and chute",
+      "function": "catches the cakes as the plates are drawn back one by one and sends them south",
+      "form": "hinged steel table 3.6 x 0.8 m at 0.7 m under the pack, tipping to a covered chute 0.6 m wide falling at 40 degrees to the port mouth at 0.8 m, with a scraper bar and an inspection door",
+      "materials": [
+        "iron"
+      ],
+      "place": "under the pack, table 0.7 m, chute running south to the middle of the south edge",
+      "connects_to": [
+        "Plate and frame pack",
+        "cake_out"
+      ]
+    },
+    {
+      "name": "Wash and blow-down header",
+      "function": "washes the cake in place and blows the last liquid out of it before the press is opened, so the cake leaves dry and the product is not lost",
+      "form": "0.05 m pipe along the north side at 1.6 m with two three-way cocks with lever handles, a small wash tank 0.6 x 0.5 m on a bracket at 2.4 m and a branch into the head casting",
+      "materials": [
+        "iron",
+        "brass"
+      ],
+      "place": "north side of the press, 1.6-2.4 m",
+      "connects_to": [
+        "Press frame and closing screw"
+      ]
+    },
+    {
+      "name": "Gauge board and control box",
+      "function": "the two numbers of the cycle, feed pressure and filtrate rate, beside the switch that starts the pump",
+      "form": "cast board 0.7 x 0.8 m at 1.4 m with two brass pressure gauges and a tell-tale flow indicator, and a grey control box 0.4 x 0.6 m beside it with a lever switch and the cable entering from below",
+      "materials": [
+        "iron",
+        "brass",
+        "cabinet_grey",
+        "cable_black"
+      ],
+      "place": "south-west, facing the south-west camera"
+    },
+    {
+      "name": "Plate-shifting rail and working platform",
+      "function": "lets one person draw twenty-four heavy plates back along the bars and stand clear of the cake drop",
+      "form": "0.08 m overhead rail 4.0 m long at 2.6 m on two standards with a plain trolley and a hook, and a chequer-plate walkway 3.6 x 0.8 m at 0.45 m along the north side with two steps",
+      "materials": [
+        "iron"
+      ],
+      "place": "over and north of the press, rail at 2.6 m, walkway at 0.45 m"
+    }
+  ],
+  "circuits": [
+    "slurry_in (west, 0.65 m) -> Feed pump and pulsation bottle -> riser and air bottle -> centre eye of the Press frame and closing screw -> feed channel through the Plate and frame pack. A Separator's black_water_out docks here, the two modules turned to face each other: Crusher, Separator, Liquid Filter is the Washery pairing.",
+    "Plate and frame pack: liquid passes the cloths and runs down the plate ribs -> sight cocks -> Filtrate launder and outlet -> filtrate_out (east, 0.65 m).",
+    "Wash and blow-down header -> head casting -> Plate and frame pack, at the end of a cycle, then out through the same launder.",
+    "Plate and frame pack opened on the Plate-shifting rail and working platform: cakes drop to the Cake table and chute -> cake_out (south, 0.8 m bulk chute)."
+  ],
+  "paint": {
+    "painted": "the head and tail castings above their centrelines and the pulsation bottle at the top of the riser: the two ends that frame the pack and the one high element, about a sixth of what is seen",
+    "plain": "side bars, plates and frames, launder, drip trays, cake table and chute, pump bedplate, rail and walkway stay dark iron"
+  },
+  "accents": [
+    "cable_black: the pump motor cable on cleats from the bedplate to the cast junction box under the grey control box (TL3 cue, at the only drive)",
+    "brass: the twenty-four sight cocks down the filtrate launder, the two pressure gauges on the board and the wash cocks"
+  ],
+  "moving_groups": [
+    {
+      "name": "ClosingScrew",
+      "pivot": "screw nut in the tail standard at 1.1 m",
+      "motion": "the four-arm handwheel is wound to drive the follower along the bars, closing and opening the pack"
+    },
+    {
+      "name": "FeedPump",
+      "pivot": "crankshaft on the pump bedplate at 0.6 m",
+      "motion": "twin rams stroke steadily and the air bottle takes the pulse out of the line"
+    },
+    {
+      "name": "CakeTable",
+      "pivot": "hinge along the south edge of the table at 0.7 m",
+      "motion": "tips down to shed the cakes into the chute, then springs back level"
+    }
+  ],
+  "state_cues": {
+    "idle": "pack closed, rams still, every sight cock dry, the table level and empty",
+    "running": "rams stroking, all twenty-four cocks running clear into the launder, cloth edges dark and swollen, gauge climbing as the cakes build",
+    "blocked": "pump stopped with the gauge pinned at the relief setting, cocks barely weeping, the table down and a heap standing at the chute mouth"
+  },
+  "differs_from_previous": [
+    "hero changes from a 4.4 m open brick tank to a closed cast-iron stack on 4.0 m side bars with a ram pump beside it: the silhouette goes from a low walled bed to a machine with a 5.4 m riser, 4.2 m to 5.4 m",
+    "material era moves from brick, timber and cast iron worked by hand (TL2) to painted castings with a belt-driven motor and a cast junction box (TL3)",
+    "accent count goes from one (brass) to two (brass and cable), and the module gains industry paint, which G1 has none of",
+    "the separation becomes a pressure batch instead of a gravity trickle, so the module gains a closing screw, a cake table and a wash header"
+  ],
+  "capital_components": [
+    "frame",
+    "motor",
+    "filter_media",
+    "piping",
+    "moving_parts"
+  ],
+  "slot_form": "A 2.4 m section carrying a short horizontal press pack on brackets against its outside, the ribbed plate edges and cloth tapes showing between them, a painted head casting facing the stair landing with its closing handwheel at landing height, a row of small sight cocks discharging into a launder that runs down the outside to the chassis base, and a hinged cake table under the pack.",
+  "open_questions": [
+    "Filter cloths are a consumable and the catalogue has Filter Media. Should a press consume Filter Media over time, giving the ladder a running cost that rises with grade, or is cloth wear abstracted into maintenance?",
+    "There is no cloth or media material in the kit, so the cloth here, the drum cover on G3, the membrane skins on G4 and the bags on Particulate Filter G3 all carry a base material with the colour written into the form (the lagging token they used before would have rendered pipe insulation on a filter cloth). A small cloth/media material with a woven finish would serve five components across four modules; is it worth adding to the kit?",
+    "The press is a batch machine: it stops to drop cake. If the simulation models only continuous throughput, G2 will read as simply slower than G3 rather than different in kind. Is a visible cycle (closed, filtering, open, dropping) wanted in the module's state cues, or should batch behaviour stay cosmetic?"
+  ]
+}

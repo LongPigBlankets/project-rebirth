@@ -1,0 +1,68 @@
+{
+  "id": "workshop_room_hpc",
+  "name": "HPC Room G2",
+  "grade": 2,
+  "tech_level": 5,
+  "kind": "attachment",
+  "industry": "civic",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 3.6,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "east_north",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 32000,
+    "medium": 22000,
+    "far": 14000,
+    "surfaces": 40
+  },
+  "design": {
+    "shell": "Retain approved G1 foundation, sealed walls, glazing, doorway and status screens exactly. Same footprint, aisle and 3.6m height.",
+    "hero": "Three taller dense compute racks with teal edge lighting, rows of green/red indicators and visible coolant return doors. Opposite window exposes stainless CDU with twin pumps, plate exchanger, filter and buffer vessel.",
+    "cooling": "Paired overhead flow/return manifold connects three rack hose pairs to the CDU. Separate primary loop feeds a compact four-fan roof heat-rejection skid through bored roof penetrations. Pipes have supported rounded bends and real couplings.",
+    "console": "Flat twin display workstation replaces CRT. Separate UPS cabinet.",
+    "materials": "Shared cream civic enamel, dark alloy, satin/polished steel, sheet grey, clear glazing, existing teal/green/red indicator finishes. No new textures.",
+    "animation": "Static service inspection. Named fans and pumps do not claim working motion.",
+    "wall_revision": "Owner request: louvred ventilation panels on both side walls below glazing, paired small metal service pipes above windows with clips and wall-entry blocks. Added surfaces only; retain G1 geometry, UV and weathering guard."
+  },
+  "overrides": [
+    "Owner-confirmed G2 HPC at TL5.",
+    "Direct geometry workflow continues from approved G1. No image generation.",
+    "Current 4x4m attachment and 3.6m height supersede legacy 7.6m rooftop deck. Warm-water dry cooler and compact packaged cooling loop are a game-scale design; no rated thermal performance claimed.",
+    "Increased budgets planned for third rack, CDU, manifold and four-fan roof equipment; guard all retained surfaces."
+  ],
+  "sources": [
+    {
+      "url": "https://www.vertiv.com/en-latam/insights/articles/educational-articles/understanding-coolant-distribution-units-cdus-for-liquid-cooling/",
+      "use": "CDU separates facility heat rejection from rack loop using heat exchanger and circulation pumps."
+    }
+  ],
+  "supported_tech_levels": [
+    5
+  ],
+  "base_source": ".asset-image/computing-g1/v4/workshop_room_computer.blend",
+  "base_source_sha256": "de8cddd9f89e381446d89ea0c248e4ebd9ba8f8a3c5c40186bef64e8662c0c81"
+}

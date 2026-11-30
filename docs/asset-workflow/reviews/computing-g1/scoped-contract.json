@@ -1,0 +1,70 @@
+{
+  "id": "workshop_room_computer",
+  "name": "Computer Room G1",
+  "grade": 1,
+  "tech_level": 3,
+  "kind": "attachment",
+  "industry": "civic",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 3.6,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "east_north",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 24000,
+    "medium": 16000,
+    "far": 10000,
+    "surfaces": 30
+  },
+  "design": {
+    "shell": "Sealed cream enamel and sheet steel room, broad framed viewing panes, gasketed exterior door and flat roof. Same foundation and doorway as approved attachments.",
+    "hero": "Two equipment racks with server drawers, vented fronts, patch panel and small individual status lamps; substantial CRT console and keyboard, UPS backup cabinet.",
+    "cooling": "Compact roof condensers on structural rails; paired insulated refrigerant circuits through sealed roof sleeves to room air handler. Overhead recirculation, no raised-floor step in central aisle.",
+    "materials": "Reuse shared concrete, steel, dark alloy, sheet grey, neutral and clean enamel, cable and laboratory viewing glass. Civic cream. Opaque dark-green screen with pale text, no TL5 LED-strip aesthetic.",
+    "interfaces": "4x4m, floor .30m, ceiling envelope 3.6m, same 1.6x2.15m workshop opening, 1.06m clear aisle. No external utility ports.",
+    "animation": "Stopped CondenserFans group; static inspection only.",
+    "indicators": "Owner revision: seven rows of five green/red lights per rack, facing viewing windows. Three wall screens beside exterior and workshop doors. Reuse green/red beacon colours with modest .85 emission, no dynamic lamps or animation."
+  },
+  "overrides": [
+    "Owner-defined Computer G1 TL3 and HPC G2 TL5 chain supersedes legacy grades.",
+    "Continue established direct geometry workflow with approved shared finishes; no image request.",
+    "Current attachment contract supersedes legacy 6.6m rooftop deck and protruding 4.4m slab. Compact supported roof plant inside 3.6m height.",
+    "Overhead cooled-air distribution substitutes for legacy raised floor to preserve step-free workshop interface.",
+    "Existing TL2-5 laboratory sash glass reused for sealed viewing panes; no new finish.",
+    "Owner explicitly requested green/red server lights at TL3. Scoped exception for existing TL4+ green/red beacon tokens in this room. Surface allowance increases from 28 to 30 for two batched indicator materials; triangle limits unchanged."
+  ],
+  "sources": [
+    {
+      "url": "https://www.ibm.com/docs/POWER7/p7ebe/p7ebe.pdf",
+      "use": "Equipment planning and separation of cooling distribution from equipment access; game scale adaptation."
+    }
+  ],
+  "supported_tech_levels": [
+    3
+  ],
+  "base_source": ".asset-image/electrical-g1/v7/workshop_room_electrical.blend",
+  "base_source_sha256": "320e8e31a1967795f70b0e32fddf8bb8aff329f4b8e18989a9966d5b8409082a"
+}

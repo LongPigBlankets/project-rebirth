@@ -1,0 +1,115 @@
+{
+  "id": "contactor_g1",
+  "name": "Contactor G1 \u00b7 Basic scrubber",
+  "family": "process_column",
+  "grade": 1,
+  "tech_level": 2,
+  "industry": "chemistry",
+  "kind": "module",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 7.0,
+  "ports": [
+    {
+      "id": "gas_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "air_gas"
+      ]
+    },
+    {
+      "id": "gas_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "air_gas"
+      ]
+    },
+    {
+      "id": "media_in",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "aromatics",
+        "solvent"
+      ]
+    },
+    {
+      "id": "spent_out",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "ammonia_liquor",
+        "black_water",
+        "sour_water"
+      ]
+    }
+  ],
+  "footprint_metres": [
+    6,
+    6
+  ],
+  "port_areas": [],
+  "budget": {
+    "near": 100000,
+    "medium": 60000,
+    "far": 35000,
+    "surfaces": 40
+  },
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+  "design": {
+    "scope": "Standalone basic scrubber, closed operating exterior and explanatory packing cutaway. Column uses existing generic v2-8m enclosure; no bespoke old v1 section.",
+    "foundation": "Shared brick plinth and stone equipment shoes; no concrete raft at TL2.",
+    "flow": "Gas rises through five coke beds; externally supplied pressurised wash water feeds header and reaction spray; spent liquor passes submerged seal to north outlet.",
+    "interfaces": "Four original edge ports retained for future ladder upgrades.",
+    "motion": "SprayArm and DamperLever carry pivots; rest-pose asset only. Sampled spray clearance does not certify fluid-driven motion.",
+    "materials": "Established shared brick UV density, workshop timber, forged iron, working steel, brass and chemistry-green enamel."
+  },
+  "overrides": [
+    "Treat 3x3 footprint as 6x6 metres, following existing tile scale.",
+    "Above-ground sealed liquor pot replaces below-ground sump so no excavation is required; submerged dip leg maintains liquid seal.",
+    "Closed cleaning doors during operation; cutaway is an inspection view.",
+    "Top hood is sealed: no open louvres venting process gas. The small standpipe is a closed relief housing, not a normal running gas discharge.",
+    "Wash water needs upstream pressure/elevated supply; the passive scrubber does not lift water by itself.",
+    "Five packing decks start at 1.3m to clear the inlet bore."
+  ],
+  "sources": [
+    {
+      "url": "https://www.epa.gov/air-emissions-monitoring-knowledge-base/monitoring-control-technique-wet-scrubber-gaseous-control",
+      "use": "Countercurrent packed-bed principle: gas rises, wash liquid enters above packing."
+    }
+  ]
+}

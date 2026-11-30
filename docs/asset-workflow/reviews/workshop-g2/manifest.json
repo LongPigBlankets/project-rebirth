@@ -1,0 +1,118 @@
+{
+  "asset": "workshop",
+  "game_id": "advanced_workshop",
+  "grade": 2,
+  "status": "Pending owner appearance review; staged, not installed",
+  "glb_sha256": "e10ec0c2f3fdffa506053378915e99cdf24271027e9c638fb194c8b0cf9b1d17",
+  "blend_sha256": "e3fa1e2d22b734b11a7aa81a061fa95bb32fe64424d09c95d23d504250c1370c",
+  "source_sha256": "9f7c0d97e2784e9b0e53004982d02d2cec9543a2799a51528e3288ffdc3aaa69",
+  "supplemental_source_hashes": {
+    "tools/blender/workshop_builder.py": "555c1b0a16b0f55a5aa84979d00cfa8880582c081b41100dd2834005e8fb4636",
+    "tools/blender/workshop_g2_shell.py": "5a9070f1089d1707481a8dadb1f84b74e5703f5721c2cfeb81fa9411909a4f8d",
+    "tools/blender/workshop_g2_checks.py": "034f4ec4942fcef4f01d3af05a7d9d20cff61a16bcc8749ba11db8029328021a",
+    "tools/blender/workshop_finishes.py": "c51bbead62473187f8c6f8c5232aaefdd21610cd57a26abd98d2582141144eff",
+    "tools/preview_workshop_g2.py": "ad236012e312d59462eaade917558f810bbb1b475508468fbc5a525a4e172af9",
+    "tools/package_workshop_g2_review.py": "71b11188264b73589a1e6ff942a6a3b9ff377122372f16d562d26e559a114420",
+    "scripts/workshop_attachment_visual.gd": "efddd42e4af700e7e97e9fe4456a6461f3b5559aa1e7b381fd87b5c28c73028a",
+    "tests/workshop_slots_test.gd": "de6521da844ba488695e757e38ceb43ba9296cbed197e48a90e16a11696aa08f",
+    "tests/workshop_g2_capture.gd": "65f1ed680d924afc32cb755181ff832d49b71513584e1f93bd5af77d31f94201",
+    "tests/workshop_asset_test.gd": "dc606a17aba90700a4df44959b9295d6a6c70376b5db504cd80f41221bca742c",
+    "data/catalog/workshop_attachment_contracts.json": "38c675b2e40745281cb5e353a19972272177f91c66ffa442e34e34f650f15faf"
+  },
+  "g1_unchanged": true,
+  "lods": {
+    "near": {
+      "triangles": 22750,
+      "surfaces": 12,
+      "parts": 648
+    },
+    "medium": {
+      "triangles": 5906,
+      "surfaces": 12,
+      "parts": 446
+    },
+    "far": {
+      "triangles": 2280,
+      "surfaces": 10,
+      "parts": 190
+    }
+  },
+  "geometry_checks": {
+    "passed": true,
+    "checks": 6467,
+    "failures": [],
+    "scope": "All-LOD host bounds, conservative passage envelopes with removable covers omitted, and actual triangle intersections of flue walls against roof sheets/seams. Intentional foundation/header/fitting contact allowed. Not exhaustive all-pairs collision proof."
+  },
+  "tests": {
+    "workshop_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "WORKSHOP_ASSET_TEST: 196 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/workshop-g2/preview-v3/workshop_asset_test.log",
+      "passed": true
+    },
+    "workshop_slots_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "WORKSHOP_SLOTS_TEST: 66 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/workshop-g2/preview-v3/workshop_slots_test.log",
+      "passed": true
+    }
+  },
+  "runtime": {
+    "scene_frame_p50_ms": 8.78,
+    "scene_frame_p95_ms": 14.899,
+    "scope": "Static isolated review scene; frame timing includes vsync/scene, not per-asset GPU cost",
+    "visible_draw_call_delta": 24
+  },
+  "production_surface_gate": {
+    "limit": 5,
+    "actual": {
+      "near": 12,
+      "medium": 12,
+      "far": 10
+    },
+    "passed": false
+  },
+  "material_guards": {
+    "near": {
+      "geometry_preserved": true,
+      "retained_surfaces_preserved": true,
+      "changed_faces": 4578
+    },
+    "medium": {
+      "geometry_preserved": true,
+      "retained_surfaces_preserved": true,
+      "changed_faces": 1289
+    },
+    "far": {
+      "geometry_preserved": true,
+      "retained_surfaces_preserved": true,
+      "changed_faces": 600
+    }
+  },
+  "agent_tokens": null,
+  "child_agents": [],
+  "independent_review": false,
+  "image_api_requests": 0,
+  "limits": [
+    "Original production cap 5 surfaces remains exceeded; review ceiling 14 only.",
+    "Draft sockets and removable covers are implemented visual contracts. Attachment placement, saving, recipes and research remain separate.",
+    "All-LOD sampled passage and roof/flue checks; not all-pairs collision certification.",
+    "Static kiln ember grate is decorative.",
+    "G3 and real tools/forge rooms are not built by this pass."
+  ],
+  "media_sha256": {
+    "before.png": "8f666d22a0bf38a2a13339128e6d1ab0ed6b5e877aa0e1d5886b14c1b0129bad",
+    "strategy.png": "c690ae49755da279811c6442739f7d2974f160304434f90d34baa0448ee29b9c",
+    "open-west.png": "31ac846a5089633225fdc7d09ada7e36d93d8366b993c0959d68e6fa644cd0cb",
+    "g1-iso.png": "3d4ac9357645191116fe7e6920b15908cfa81ce188145a3d940582f5bd2ecfaa",
+    "before-entry.png": "5dbdc233df4d791041573d396f53b3a66898252ecc73c98a69bcce98c7463c66",
+    "entry.png": "5d3aec597be0c3997aa9515372a531ec8b8f6c18a90a4ff78f56e7888cee39dc",
+    "rear.png": "5d6d9e7acdb56a0f876214267658a26816de5204a4ce67463db8d65e8d246173",
+    "open-bays.png": "3941599a4e4724ace693eb1b2ceedaca34bd75d2ffdeb30679c3f8d646f38981",
+    "room-footprints.png": "481db543c47ab65510146b6363d7bfaf525fcf86c3d24a2db0e0cb6498ec2aaa",
+    "detail.png": "3db3e0fe9d9a9dca469d19a5f3c440b5e06094b42a6f799f1f4240c014f3791b",
+    "iso.png": "6378f55cbd260874771179b129bc6ff6f3efdd03979a733f3c3939c9f6e16b9c"
+  }
+}

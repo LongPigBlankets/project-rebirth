@@ -17,6 +17,15 @@ class Contracts(unittest.TestCase):
         self.assertEqual(contract.fitting(ports[0],TOKENS)['fitting'],'flange')
         self.assertEqual(HOST['ports'],[])
         self.assertEqual(contract.port_problems(HOST,TOKENS),[])
+    def test_component_clearance_requires_identity_and_positive_box(self):
+        spec=copy.deepcopy(HOST)
+        extension={'part_id':'workshop_room_forge','group':'ForgeStack','min':[-1,0,2],'max':[0,8,3],'reason':'Open chimney above host roof'}
+        spec['sockets'][0]['component_clearances']=[extension]
+        self.assertEqual(contract.contract_problems(spec),[])
+        for change in [{'part_id':''},{'group':''},{'max':[-1,8,3]},{'reason':''},{'min':[float('nan'),0,2]}]:
+            bad=copy.deepcopy(spec);bad['sockets'][0]['component_clearances'][0].update(change)
+            self.assertTrue(contract.contract_problems(bad))
+
     def test_invalid_bank_contracts(self):
         for change,expected in [(lambda a:a['connections'][1].update(slot=0),'slot'),(lambda a:a['connections'][0].update(transport_class='heat'),'class'),(lambda a:a.update(offset=[0,1]),'edge'),(lambda a:a['connections'][0].update(height=.4),'geometry')]:
             spec=copy.deepcopy(HOST); change(spec['port_areas'][0]); self.assertTrue(any(expected in p for p in contract.port_problems(spec,TOKENS)))

@@ -1,0 +1,10 @@
+{
+  "asset_id": "workshop_room_forge_g2",
+  "grade": 2,
+  "status": "appearance approved; staged, not game installed",
+  "basis": "Owner: great. approved. Next go G3 which should use no brick at all.",
+  "artifact_hashes": {
+    "workshop_room_forge_g2.glb": "35dd649b429633b1bd7c2447807ee0535aff92ed54b03bbc76fa40680d130fd2",
+    "workshop_room_forge_g2.blend": "d258e5fae1a5c4b6f8b33f02ee1a5837e2190e7dc3be2f941b5a414f72b3f6ee"
+  }
+}

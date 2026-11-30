@@ -1,0 +1,99 @@
+{
+  "id": "fractionating_tray_g1",
+  "name": "Fractionating Tray G1 \u00b7 Bubble cap",
+  "family": "process_column",
+  "grade": 1,
+  "tech_level": 3,
+  "industry": "chemistry",
+  "kind": "slot_section",
+  "footprint": [
+    2,
+    2
+  ],
+  "placeable": false,
+  "height_max": 2.6,
+  "ports": [],
+  "port_areas": [],
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+  "budget": {
+    "near": 210000,
+    "medium": 120000,
+    "far": 65000,
+    "surfaces": 30
+  },
+  "mount": {
+    "interface": "column/process-section-v1",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "section": {
+    "shell_diameter_m": 2.4,
+    "height_m": 2.6,
+    "flange_outer_diameter_m": 2.58,
+    "joint_spool_m": 0.2,
+    "stack_pitch_m": 2.8,
+    "clearance": {
+      "min": [
+        -1.75,
+        -0.101,
+        -1.75
+      ],
+      "max": [
+        1.75,
+        2.601,
+        1.75
+      ]
+    },
+    "tray_elevations_m": [
+      0.35,
+      1.1,
+      1.85
+    ],
+    "side_draw": {
+      "id": "SideDraw",
+      "position": [
+        1.55,
+        0.3,
+        0
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "bore_m": 0.15
+    },
+    "liquid_transfer": "Independent alternating NE/SW downcomers within section. Bottom seal leg extends 0.1m into chassis spool; host collector/distributor must route it onto opposite inlet side of the next section. Mechanical stack preview does not implement this host fluid circuit."
+  },
+  "design": {
+    "scope": "Mounted three-tray section only. Closed pressure shell, inspection cutaway and mechanical two-slot fixture; no standalone ground module or full column build.",
+    "materials": "Shared satin steel shell and tray decks, dark forged-iron caps/rivet bands, clean chemistry-green upper collar, brass gauge frames, black thermometer cable.",
+    "mechanism": "Perforated decks under actual open risers and inverted slotted caps. Separate segmental downcomers end over the next tray inlet seal pan. Bottom-deck side draw connects to host manifold.",
+    "presentation": "Closed operating shell is default asset; hide front shell for explanatory cutaway only. No open pressure vessel operation claim.",
+    "limits": "Articulated manway has a hinge pivot but service animation and liquid/recipe simulation remain pending."
+  },
+  "overrides": [
+    "The 1\u00d71 tile brief placeholder is smaller than its own 2.4m barrel; mounted envelope and 2\u00d72 metadata supersede it, without making the section ground-placeable.",
+    "Cap population is laid out and counted within real active deck space, not the approximate 150-cap prose.",
+    "Adjacent section flow needs a chassis collector/distributor; three internal stages do not certify complete tower hydraulics."
+  ],
+  "sources": [
+    {
+      "url": "https://www.sulzer.com/en/shared/products/bubble-cap-trays",
+      "use": "Bubble-cap operating role and low-load range."
+    },
+    {
+      "url": "https://www.mte-process.com/mte-process-technology/column-trays/bubble_tunnel-cap-trays/",
+      "use": "Riser/cap vapour path and liquid seal."
+    }
+  ]
+}

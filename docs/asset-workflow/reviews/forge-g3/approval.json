@@ -1,0 +1,10 @@
+{
+  "asset_id": "workshop_room_forge_g3",
+  "grade": 3,
+  "status": "appearance approved; staged, not game installed",
+  "basis": "Owner: approved, move on to the chemical room",
+  "artifact_hashes": {
+    "workshop_room_forge_g3.glb": "6cc6736f92eb4f465c5a2e2e9c96219b391ba2fa7b7a0afe99d258b05f6d53d5",
+    "workshop_room_forge_g3.blend": "9c7a85d0d3f73925c71875e2d39a902ec69fe181b5323993b357ca508eafc2bb"
+  }
+}

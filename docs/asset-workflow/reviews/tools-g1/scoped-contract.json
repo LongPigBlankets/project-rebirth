@@ -1,0 +1,72 @@
+{
+  "id": "workshop_room_tools",
+  "name": "Tools Room G1",
+  "grade": 1,
+  "tech_level": 1,
+  "kind": "attachment",
+  "industry": "manufacturing",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 3.6,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "east_north",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 24000,
+    "medium": 16000,
+    "far": 10000,
+    "surfaces": 28
+  },
+  "design": {
+    "shell": "Shared rustic room shell with open left counter; masonry infills replaced with timber boarding. Existing independent concrete raft and sheet roof.",
+    "hero": "Hand-tool issue counter with pigeonholes, supported hanging tools, small tally slate and cupboard.",
+    "bench": "Timber fitting bench, iron vice, hand saw and small measuring tools. Separate treadle-driven natural grindstone on a braced stand; crank, connecting rod, pedal and wheel supports are visible.",
+    "interfaces": "4x4m plot, .30m floor, 3.6m height, existing workshop door and 1.06m through aisle. No service ports.",
+    "materials": "Reuse shared timber, dark forged iron, working steel, abrasive stone, slate and restrained manufacturing orange. No new texture sets.",
+    "animation": "Static Grindstone and Treadle groups. Crank linkage shown at rest only; no operating animation asserted.",
+    "exterior_tools": "Owner revision: a timber board on the parked left front door carries a hammer, file and open-jaw spanner on retained pegs, facing forward (+Z). Standoffs connect the board to the door. Within the existing footprint; entrance remains clear."
+  },
+  "overrides": [
+    "Owner correction: Tools G1 TL1\u20132 and G2 TL3\u20134. Only G1 built in this pass.",
+    "Legacy TL3 tools brief is superseded for grade and exterior services: no powered extractor, external bar rack or plot expansion.",
+    "Direct procedural geometry follows established approved room workflow."
+  ],
+  "sources": [
+    {
+      "url": "https://museum.wales/collections/online/object/85793b04-ee98-385a-9105-ec447f4ce8b2/Treadle-grindstone/",
+      "use": "Historical foot-driven sharpening equipment; stylised room is not a replica."
+    },
+    {
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co46333/wooden-turners-foot-lathe",
+      "use": "Timber framework with crank, pitman and treadle establishes low-tech foot drive precedent."
+    }
+  ],
+  "supported_tech_levels": [
+    1,
+    2
+  ],
+  "base_source": ".asset-image/mechanical-g1/v5/workshop_room_mechanical.blend",
+  "base_source_sha256": "a69fd896cda7363bb5aefd7414559b2399516f28f808bd5064b23af4635587f6"
+}

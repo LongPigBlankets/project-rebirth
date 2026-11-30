@@ -1,0 +1,13 @@
+# Computer Room G1 · TL3
+
+Purpose: the first computing attachment; HPC is its TL5 upgrade. Two air-cooled racks, a console and local backup-power cabinet occupy an insulated room. Small status lamps and a deep CRT enclosure distinguish this grade from HPC liquid cooling and dense LED strips.
+
+The approved electrical-room foundation is retained byte-for-byte in geometry, UV and weathering signatures. The room occupies 4×4 m, floor .30 m and height ≤3.6 m. The existing workshop mount and 1.06 m central aisle remain clear. Separate exterior gasketed double doors are closed in the normal view; the workshop opening remains available behind the host's attachment collar.
+
+The sealed viewing wall exposes the two vented rack backs. Front-only service drawers and patch sockets face the central aisle; the narrow space behind the racks is an exhaust plenum, not a service aisle. Vented drawer fronts, blanking plates, patch sockets and dressed cables distinguish computers from switchgear. A right-hand desk carries a deep monitor, keyboard and small workstation tower. UPS and air-handler cabinets stand beside it, outside the aisle.
+
+[IBM physical planning](https://www.ibm.com/docs/POWER7/p7ebe/p7ebe.pdf) informs equipment access and cooling vocabulary. The legacy oversized condenser deck and raised floor are adapted to compact roof condensers and overhead recirculation: this preserves the current attachment envelope and step-free entry. Roof plant sits on rails over the corner columns; flashed refrigerant penetrations connect to the air handler. This is visual engineering, not a sized HVAC system.
+
+Reuse existing industrial concrete and metal finishes, civic cream enamel and laboratory sash glass. No new texture or finish. No paid concept requests; continuing the owner-directed geometry workflow. Static review only; named fans do not claim working animation. No installation before appearance approval. Review is by the author, not an independent agent.
+
+Owner revision v4: each window-facing rack back carries seven rows of five status lenses (four green, one red), mounted in metal bezels on dark panels. Three computer screens sit beside the exterior doors and the workshop-side doorway. Text strokes and status lenses reuse the existing green/red beacon colours with modest .85 emission. They are static appearance cues, not simulated alarms; no real lights or blinking scripts are added. The owner request provides a scoped TL3 exception to the existing beacon material technology range. Two batched indicator surfaces raise the allowance from 28 to 30, with original triangle limits retained.

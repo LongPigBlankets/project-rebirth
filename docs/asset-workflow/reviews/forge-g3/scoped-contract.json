@@ -1,0 +1,78 @@
+{
+  "id": "workshop_room_forge_g3",
+  "name": "Forge Room G3",
+  "grade": 3,
+  "tech_level": 5,
+  "kind": "attachment",
+  "industry": "metallurgy",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 8.4,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "west_south",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 30000,
+    "medium": 22000,
+    "far": 14000,
+    "surfaces": 32
+  },
+  "design": {
+    "shell": "Metal framed and clad annex; no brick geometry or materials. Existing 4x4m plot, .30m floor, 1.6x2.15m doorway and host collar.",
+    "forge": "Electrically heated ceramic-lined chamber with open loading mouth, parked lifting door and real guide supports; former gas hardware removed.",
+    "equipment": "Electronically controlled hydraulic forging press with side guards, control console, closed service cabinet, precision die fixtures, anvil and quench retained.",
+    "stack": "Three real extraction pickups at furnace, press and quench rise through bored roof flashings to a supported overhead header. Wider flanged collector, damper actuator, inspection cover and metal stack retain 8.4m top and existing ForgeStack envelope.",
+    "collar": "Host-dependent supported doorway collar bridges the wall setback: .57m on G2, .28m on G3/G4",
+    "animation": "Static articulated review; PressRam and FurnaceDoor named groups, not working animation.",
+    "masonry": "None. Brick meshes deleted, including all wall plinths and the lower chimney. Existing refractory finish is limited to cast ceramic furnace lining.",
+    "materials": "Existing shared industrial metal and concrete finishes; neutral sheet metal on wall/control panels with limited metallurgy-blue accents, satin steel structure, working/polished steel on tooling and sliding parts; no Shared_Brick assigned anywhere.",
+    "roof": "Advanced Workshop-style curved glazed rooflight near shared wall Z=0; real 2.80x0.84m roof opening, metal curb/ribs, end glazing and trimmers between retained purlins. Established Workshop_Monitor_Glass finish. Extraction remains forward of rooflight."
+  },
+  "overrides": [
+    "Owner-approved G1 retained as a separate artifact.",
+    "Same 4x4m plot, .30m floor, Mount transform and narrow chimney allowance across G1 to G2.",
+    "Room grade is independent of host workshop grade.",
+    "Services remain supplied by the host; no new ground-edge ports or recipes are invented."
+  ],
+  "sources": [
+    {
+      "url": "https://nabertherm.com/en/products/industrie/thermprozesstechnik/prozesse-unter-luft/chamber-furnaces-bogie-hearth-furnaces-3",
+      "use": "Electrically heated forging chamber, ceramic-supported elements and lift door; compact game interpretation."
+    },
+    {
+      "url": "https://service.schulergroup.com/us/solutions/modernization/index.html",
+      "use": "Control-system upgrades to hydraulic/servo presses; visual mechanism only, no force rating."
+    },
+    {
+      "url": "https://www.plymovent.com/en/products/tev-50hz",
+      "use": "Common extraction systems serving multiple local pickups; no operating airflow or filtration rating claimed."
+    }
+  ],
+  "supported_tech_levels": [
+    5
+  ],
+  "base_source": ".asset-image/forge-g2/v9/workshop_room_forge_g2.blend",
+  "base_source_sha256": "d258e5fae1a5c4b6f8b33f02ee1a5837e2190e7dc3be2f941b5a414f72b3f6ee"
+}

@@ -1,0 +1,114 @@
+{
+  "date": "2026-10-11",
+  "branch": "asset-pilot/reviewed-modules-enclosures",
+  "base": "asset-pilot/pre-water-finishes",
+  "scope": "Asset-only isolated checkout; river simulation and Forward+ excluded.",
+  "tests": [
+    {
+      "check": "schema_test",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "seconds": 7.5,
+      "log": "pr-checks/schema_test.log",
+      "assertions": 1313,
+      "failures": 0
+    },
+    {
+      "check": "catalog_validation_test",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "seconds": 0.3,
+      "log": "pr-checks/catalog_validation_test.log",
+      "assertions": 848,
+      "failures": 0
+    },
+    {
+      "check": "asset_contract_test",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "seconds": 0.3,
+      "log": "pr-checks/asset_contract_test.log",
+      "assertions": 36,
+      "failures": 0
+    },
+    {
+      "check": "generated_modules_test",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "log": "pr-checks/generated_modules_test.log",
+      "note": "Re-run after restoring provisional hydro unlock metadata.",
+      "assertions": 1078,
+      "failures": 0
+    },
+    {
+      "check": "installed_assemblies_test",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "seconds": 5.3,
+      "log": "pr-checks/installed_assemblies_test.log",
+      "assertions": 1913,
+      "failures": 0
+    },
+    {
+      "check": "steel_integration_test",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "seconds": 7.4,
+      "log": "pr-checks/steel_integration_test.log",
+      "assertions": 30,
+      "failures": 0
+    },
+    {
+      "check": "retort_integration_test",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "seconds": 1.6,
+      "log": "pr-checks/retort_integration_test.log",
+      "assertions": 67,
+      "failures": 0
+    },
+    {
+      "check": "pipes/pipe_visual_test",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "seconds": 0.3,
+      "log": "pr-checks/pipes_pipe_visual_test.log",
+      "assertions": 1793,
+      "failures": 0
+    },
+    {
+      "check": "workshop_slots_test",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "seconds": 0.3,
+      "log": "pr-checks/workshop_slots_test.log",
+      "assertions": 66,
+      "failures": 0
+    },
+    {
+      "check": "specs",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "seconds": 0.1,
+      "log": "pr-checks/specs.log"
+    },
+    {
+      "check": "promotion",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "seconds": 4.0,
+      "log": "pr-checks/promotion.log"
+    },
+    {
+      "check": "installed_lod_render_test",
+      "exit_code": 0,
+      "runtime_errors": false,
+      "assertions": 24,
+      "failures": 0,
+      "log": "pr-checks/installed_lod_render_test.log"
+    }
+  ],
+  "total_godot_assertions": 7168,
+  "catalogue_sha256": "5f5d756c1534c90c09b3c0943e0ba49611f8ef8eb79e75702010245a5f245736",
+  "spec_warnings": 71
+}

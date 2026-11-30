@@ -1,0 +1,63 @@
+{
+  "id": "workshop_room_forge",
+  "name": "Forge Room G1",
+  "grade": 1,
+  "tech_level": 2,
+  "kind": "attachment",
+  "industry": "metallurgy",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 8.4,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "west_south",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 30000,
+    "medium": 12000,
+    "far": 6000,
+    "surfaces": 16
+  },
+  "design": {
+    "shell": "Self-supporting 4x4m brick/timber annex; opening to host 1.6x2.15m at floor .30m, open outward work face, pitched reclaimed sheet roof with real chimney opening",
+    "forge": "Bottom-blast hearth, hollow gathering hood connected into brick chimney, hand-crank blower on a stand, continuous blast pipe; no electric motor",
+    "equipment": "Anvil and stump, vice and tools, water trough, coal bunker, clinker pan; all inside the allocated room plot",
+    "stack": "Named ForgeStack group, 8.4m absolute top, explicit narrow clearance allowance; unchanged across host upgrades",
+    "collar": "Host-dependent supported doorway collar bridges the wall setback: .57m on G2, .28m on G3/G4",
+    "animation": "Static review; manually operated crank exported separately; no working animation yet",
+    "masonry": "Existing Shared_Brick token and committed colour/normal/roughness maps; established 0.24 UV repeats/metre, no new brick family"
+  },
+  "overrides": [
+    "Owner TL2 supersedes legacy TL3 motor-driven design.",
+    "All stock and equipment fit inside 4x4m; no unreserved outside yard or apron.",
+    "No new pipe/conveyor/heat ports or consumption mechanics are invented.",
+    "Fumes use a continuous open path; clearances are visual engineering checks, not a certified chimney calculation."
+  ],
+  "sources": [
+    {
+      "url": "https://www.centaurforge.com/Active-35-Hand-Crank-Blower/productinfo/PRI35/",
+      "use": "Manual blower and firepot coupling mechanism; no exact product replica."
+    }
+  ]
+}

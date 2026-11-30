@@ -9,6 +9,7 @@ func _init() -> void:
 	var material:Material
 	for kind in Factory.MODELS:
 		var model:=Factory.create(kind); var second:=Factory.create(kind)
+		var modular:=model.find_child("Socket_west_south",true,false)!=null
 		var prefix:String="rudimentary_workshop" if kind=="workshop" else "workshop"
 		var previous:=100000
 		for level in ["near","medium","far"]:
@@ -17,11 +18,14 @@ func _init() -> void:
 			if mesh==null: continue
 			var copy:=second.find_child(str(mesh.name),true,false) as MeshInstance3D
 			expect(copy.mesh==mesh.mesh,"Instances share mesh")
-			var triangles:=mesh.mesh.get_faces().size()/3
+			var triangles:=0
+			var surfaces:=0
+			for part in model.find_children("*","MeshInstance3D",true,false):
+				if str(part.name).ends_with("_"+level):triangles+=part.mesh.get_faces().size()/3;surfaces+=part.mesh.get_surface_count()
 			print("WORKSHOP_LOD ",prefix," ",level," triangles=",triangles," surfaces=",mesh.mesh.get_surface_count())
 			expect(triangles<previous and triangles< {"near":30000,"medium":7000,"far":3500}[level],"Decreasing LOD triangle budget")
 			previous=triangles
-			expect(mesh.mesh.get_surface_count()<= (5 if kind=="advanced_workshop" else 4),"Bounded material count including the hot grate")
+			expect(surfaces<= (14 if modular and "--finish-study" in OS.get_cmdline_user_args() else 5 if kind=="advanced_workshop" or "--finish-study" in OS.get_cmdline_user_args() else 4),"Bounded material count including the hot grate")
 			var bounds: AABB=mesh.transform*mesh.get_aabb()
 			expect(bounds.position.x>=-4 and bounds.end.x<=4 and bounds.position.z>=-4 and bounds.end.z<=4,"Fits 8m footprint")
 			expect(bounds.position.y>=-0.001 and bounds.end.y<=4,"Grounded and inside selection collider")
@@ -32,7 +36,7 @@ func _init() -> void:
 			for i in range(mesh.mesh.get_surface_count()):
 				var active:=mesh.get_active_material(i) as StandardMaterial3D
 				var vertices:PackedVector3Array=mesh.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
-				if active.resource_name=="Workshop_Reclaimed_Roof":
+				if not modular and (active.resource_name=="Workshop_Reclaimed_Roof" or active.resource_name.ends_with("ReclaimedSheet")):
 					var front:=Vector2.ZERO; var back:=Vector2.ZERO
 					for vertex in vertices:
 						var point:Vector3=mesh.transform*vertex
@@ -51,8 +55,12 @@ func _init() -> void:
 				if active.resource_name=="Workshop_Hot_Grate":
 					hot_grate_found=true
 					expect(kind=="advanced_workshop" and active.emission_enabled and active.emission.r>active.emission.b,"Only improved workshop has glowing grate")
-				if active.resource_name!="Workshop_Timber":
+				if active.resource_name!="Workshop_Timber" and active.albedo_texture==null:
 					expect(active.albedo_color.r<0.7 and active.albedo_color.g<0.7 and active.albedo_color.b<0.7,"Metal/brick/roof pigment survives export")
+				if active.resource_name.ends_with("ForgedIron") or active.resource_name.ends_with("ReclaimedSheet") or active.resource_name.ends_with("AbrasiveStone"):
+					for texture in [active.albedo_texture,active.normal_texture,active.roughness_texture]:
+						expect(texture!=null and texture.get_image().has_mipmaps(),"New finish has mipmapped PBR channels")
+					if active.resource_name.ends_with("AbrasiveStone"): expect(is_zero_approx(active.metallic),"Grinding stone is nonmetallic")
 				if active.resource_name!="Workshop_Timber": continue
 				if material==null: material=active
 				expect(active==material and active==copy.get_active_material(i),"Shared timber across tiers, LODs and instances")

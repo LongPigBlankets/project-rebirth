@@ -1,0 +1,12 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-05",
+  "evidence": "ok approved. Now lets take stock. What still left and not done?",
+  "stage": ".asset-image/liquid-filter-g4/v5",
+  "artifact_hashes": {
+    "liquid_filter_g4.blend": "2b9a93b99c6249ab1b0a969096b69c8919e254f12cca2cb756ab8f3b5c6b1865",
+    "liquid_filter_g4.glb": "0c1189632ca7f712b239107eb9fa827527bfd0e67d73c5763d79a97da8755ef3"
+  },
+  "scope": "Standalone G4 appearance. Animation, game integration and G3-to-G4 connection migration remain pending."
+}

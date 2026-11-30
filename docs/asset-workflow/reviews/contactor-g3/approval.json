@@ -1,0 +1,12 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-04",
+  "evidence": "Approved, is there a G4?",
+  "stage": ".asset-image/contactor-g3/v5",
+  "artifact_hashes": {
+    "contactor_g3.blend": "10c191bd56b9c2e62b2decd1ace58aa7001bf1d1eb2a84ede948a5e64c4ccca7",
+    "contactor_g3.glb": "bec7a303efa2c581176c2943251f9c0f9a6989e3bdb708cb70772656857e62db"
+  },
+  "scope": "Standalone Contactor G3 appearance. Operating animation, fluid behaviour and gameplay integration remain pending."
+}

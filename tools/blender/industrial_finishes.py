@@ -18,6 +18,8 @@ FINISHES={
  'FineConcrete':([.30,.29,.265],.90,0.0,.24),
  'ForgedIron':([.035,.042,.045],.72,.70,.20),
  'CoatedCabinet':([.15,.16,.16],.76,0.0,.16),
+ 'ReclaimedSheet':([.085,.095,.085],.82,.35,.24),
+ 'AbrasiveStone':([.25,.235,.20],.94,0.0,.32),
 }
 
 def generate(project):
@@ -37,10 +39,12 @@ def generate(project):
   im=bpy.data.images.new(path.stem,width=n,height=n);im.colorspace_settings.name='Non-Color';im.pixels.foreach_set(rgba.ravel());im.filepath_raw=str(path);im.file_format='PNG';im.save();bpy.data.images.remove(im)
  for name,(rgb,rough,metal,normal) in FINISHES.items():
   detail=grain if name in ('DarkAlloy','PolishedMetal','WorkingSteel') else micro
-  strength={'SatinSteel':.018,'DarkAlloy':.023,'PolishedMetal':.006,'SheetGrey':.028,'CleanEnamel':.008,'FineConcrete':.16,'ForgedIron':.12,'CoatedCabinet':.024,'WorkingSteel':.012,'InsulationLagging':.015}[name]
+  strength={'SatinSteel':.018,'DarkAlloy':.023,'PolishedMetal':.006,'SheetGrey':.028,'CleanEnamel':.008,'FineConcrete':.16,'ForgedIron':.12,'CoatedCabinet':.024,'WorkingSteel':.012,'InsulationLagging':.015,'ReclaimedSheet':.65,'AbrasiveStone':.22}[name]
   if name=='InsulationLagging':detail=fine*.15+.08*np.sin(2*np.pi*x*128)*np.sin(2*np.pi*y*128)
   if name=='FineConcrete':detail=micro*.5+.20*np.sin(2*np.pi*x*3)*np.sin(2*np.pi*y*4)
   if name=='ForgedIron':detail=micro*.6+.12*np.sin(2*np.pi*(x*7+y*9))
+  if name=='ReclaimedSheet':detail=micro*.6+.35*np.sin(2*np.pi*x*3)*np.sin(2*np.pi*y*5)
+  if name=='AbrasiveStone':detail=fine*.8+micro*.4
   color=np.array(rgb)[None,None,:]*(1+detail[:,:,None]*strength)
   r=np.clip(rough+detail*({'SheetGrey':.10,'PolishedMetal':.025}.get(name,.06)),.04,.95)
   dy,dx=np.gradient(detail);norm=np.stack((-dx*.22,-dy*.22,np.ones_like(dx)),axis=2);norm/=np.linalg.norm(norm,axis=2)[:,:,None]

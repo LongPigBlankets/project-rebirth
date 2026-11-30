@@ -1,0 +1,131 @@
+{
+  "id": "contactor_g3",
+  "name": "Contactor G3 \u00b7 Tray tower with regeneration",
+  "family": "process_column",
+  "grade": 3,
+  "tech_level": 4,
+  "industry": "chemistry",
+  "kind": "module",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 10.4,
+  "ports": [
+    {
+      "id": "gas_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "carbon_dioxide",
+        "air_gas"
+      ]
+    },
+    {
+      "id": "gas_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "gas",
+      "height": 0.45,
+      "carries": [
+        "coal_gas",
+        "fuel_gas",
+        "hydrogen",
+        "nitrogen"
+      ]
+    },
+    {
+      "id": "media_in",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "amine",
+        "water",
+        "alkali",
+        "solvent"
+      ]
+    },
+    {
+      "id": "spent_out",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "sour_water",
+        "ammonia_liquor",
+        "oil_waste",
+        "acid"
+      ]
+    },
+    {
+      "id": "heat_in",
+      "offset": [
+        1,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "heat",
+      "height": 1.05,
+      "carries": [
+        "medium_heat"
+      ]
+    }
+  ],
+  "footprint_metres": [
+    6,
+    6
+  ],
+  "port_areas": [],
+  "budget": {
+    "near": 230000,
+    "medium": 150000,
+    "far": 95000,
+    "surfaces": 72
+  },
+  "base_source": ".asset-image/contactor-g2/v4/contactor_g2.blend",
+  "base_source_sha256": "bfc54f76e7517bfdaceed9834e4a64a4309a03b07abee947d188467109240365",
+  "design": {
+    "scope": "Standalone TL4 twin-tower regeneration unit, preserving four G2 edge connectors and adding north-centre heat throat. Appearance candidate only.",
+    "mechanism": "Trayed absorber, shorter trayed regenerator, lean-rich exchanger, two close-coupled pump skids, heat-fed reboiler, overhead wash condenser/receiver and accessible platforms.",
+    "materials": "Shared satin cladding, polished working parts, rough sheet cabinets, dark alloy structure, green upper tower bands and yellow access rails. Shared FineConcrete base.",
+    "limits": "Static rest pose. Dedicated pump and gas actuator groups are not operating animation. No game installation or column insert."
+  },
+  "overrides": [
+    "Metre footprint6x6; absorber at(1.15,0.65), regenerator at(-1.35,-1.5).",
+    "0.35m shared slab with recessed low gas-connector corridors, preserving0.45m connection heights; curb interrupted only at service crossings.",
+    "Compact alternating stair flights and service galleries fit the existing pad; detailed layout supersedes the verbal stair arrangement.",
+    "Use medium_heat, the current game good, rather than obsolete heat. No external buildable heat pipe.",
+    "Overhead treatment is shown as a cooled receiver with liquid spent draw, for recipes whose recovered load can be collected as liquid. Separate dry acid-gas export and touching-burner/pipe routing remain integration design questions; not falsely modelled as gas condensing without a cooler.",
+    "Generic process-column slot enclosure remains independent of this standalone assembly."
+  ],
+  "sources": [
+    {
+      "url": "https://www.epa.gov/sites/production/files/2017-06/documents/robinson.pdf",
+      "use": "Absorber/regenerator circulation with lean-rich heat exchange, reboiler and overhead condenser/receiver."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-01",
+  "evidence": "cool, approved. Next whats left",
+  "stage": ".asset-image/fractionating-tray-g3/v4",
+  "artifact_hashes": {
+    "fractionating_tray_g3.blend": "d40fd724a0092dc4629f1b90d1965b67c9b59e018c3fd831364418a39b49542d",
+    "fractionating_tray_g3.glb": "c2b351f471c2d1c84f21b89380cc1fd84244fa78b3503b94b8e6d9f4ad33310e"
+  },
+  "scope": "Appearance approval including domed perimeter pillars; full column hydraulics, gameplay integration and operating animation remain pending."
+}

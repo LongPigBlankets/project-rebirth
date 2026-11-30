@@ -1,0 +1,113 @@
+{
+  "id": "liquid_filter_g3",
+  "name": "Liquid Filter G3 \u00b7 Rotary vacuum drum",
+  "family": "liquid_filters",
+  "ladder": "liquid_filter",
+  "grade": 3,
+  "tech_level": 4,
+  "industry": "chemistry",
+  "kind": "module",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 7.0,
+  "ports": [
+    {
+      "id": "slurry_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "black_water",
+        "sour_water",
+        "water"
+      ]
+    },
+    {
+      "id": "filtrate_out",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water",
+        "acid"
+      ]
+    },
+    {
+      "id": "cake_out",
+      "offset": [
+        1,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "spoil",
+        "new:filter_cake"
+      ]
+    }
+  ],
+  "footprint_metres": [
+    6,
+    6
+  ],
+  "port_areas": [],
+  "budget": {
+    "near": 150000,
+    "medium": 95000,
+    "far": 55000,
+    "surfaces": 80
+  },
+  "base_source": ".asset-image/liquid-filter-g2/v6/liquid_filter_g2.blend",
+  "base_source_sha256": "dd4851d9ea1f6cc890f8f444fc7861da37f83ed92757068712ab7565b48aebba",
+  "hero": {
+    "objects": [
+      "Drum_"
+    ],
+    "growth_axis": "y"
+  },
+  "accent_objects": [
+    "Safety_",
+    "Control_",
+    "Service_band"
+  ],
+  "design": {
+    "scope": "Static TL4 rotary vacuum drum; continuous operating concept, animation and game integration pending. Generic process-column enclosure unchanged.",
+    "mechanism": "3m long by 2.4m diameter cloth drum; close-clearance half trough, rotary valve, twin elevated receivers, liquid-ring vacuum pump, filtrate extraction pump, local low-pressure release blower, spray bars and doctor blade.",
+    "flow": "West feed pumped to an open feed box and trough. West rotary valve to twin receivers, then sealed extraction pot/pump to east liquid outlet. Scraper collects cake into a convergent south chute.",
+    "materials": "Shared steel, alloys, chemistry green clean enamel, concrete, sheet metal, safety yellow, filter cloth; scoped neutral rough mineral cake and dark slurry finishes."
+  },
+  "overrides": [
+    "Trough enlarged from impossible 1.4m width to 2.64m for 2.4m drum; all within unchanged 6x6m module.",
+    "Drum dips about 0.45m into the bath; trough lower arc leaves clearance around the rotating envelope.",
+    "Recirculated clarified filtrate rinses cloth but cannot guarantee soluble-impurity removal; no fresh wash-water inlet is invented.",
+    "Local low-pressure blower explicitly supplies scraper release air. Vacuum pump gas discharge remains separate.",
+    "Convergent full-width scraper chute falls from 2.9m to fixed 0.8m outlet, about 44 degrees along centre.",
+    "Lower north gallery reached by 12-step west stair; ladder and gated upper receiver gallery support sight-glass access.",
+    "Receiver bottoms and sealed pot remain under vacuum; flooded extraction pump raises filtrate pressure. No open vacuum-break claim.",
+    "Static author review only; no hydrodynamic, cake-release, worker-navigation or independent engineering certification."
+  ],
+  "sources": [
+    {
+      "url": "https://komline.com/product/rotary-drum-vacuum-filter/",
+      "use": "Continuous drum process, rotary valve, receiver and pumped filtrate; scraper with air release."
+    },
+    {
+      "url": "https://www.westechwater.com/products/vacuum-drum-filter",
+      "use": "Industrial drum filtration and cake-discharge variants."
+    }
+  ]
+}

@@ -55,3 +55,4 @@ def _guarded_apply(b, project, output, asset, tech_level, role, family="carbon_s
         'lod':b.lod,'geometry_preserved':True,'geometry_sha256':before,
         'retained_surfaces_preserved':True,'retained_surfaces_sha256':untouched,
         'changed_faces':changed,'assignments':assignments},indent=2)+'\n')
+

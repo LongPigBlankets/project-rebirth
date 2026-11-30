@@ -1,0 +1,14 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "date": "2026-10-02",
+  "evidence": "ok approved. Now do a variations where you only use one slot (either top or bottom) and you need to make the bottom use a slimmed down set of pipes rather than a full module",
+  "stage": ".asset-image/process-column-g1/v10",
+  "artifact_hashes": {
+    "process_column_g1.blend": "ca11133da1c22f7f92f03714ca93e582b1520fb0ab2ccf696abde1bce361d20c",
+    "process_column_g1_filled.glb": "0a011f721bdd98d2d92e23b1ee90cb2331c6228de8b7a7167350f6d5e3579f8e",
+    "process_column_g1_empty.glb": "9f008149da35ac4a5a15d9a56080f2160ec03b6402adc55c7f000717b7e8c667",
+    "process_column_section_v2.glb": "0d1afacb2d177875c3fef96c5fac86bb2892f26bf8bd07a35b6d2d9ee45cbb50"
+  },
+  "scope": "Two-slot G1, open empty variant, rounded dome and receiver piping at v10. New one-slot variants require separate appearance review; gameplay integration remains pending."
+}

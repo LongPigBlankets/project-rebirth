@@ -1,0 +1,78 @@
+{
+  "id": "workshop_room_forge_g2",
+  "name": "Forge Room G2",
+  "grade": 2,
+  "tech_level": 3,
+  "kind": "attachment",
+  "industry": "metallurgy",
+  "footprint_metres": [
+    4,
+    4
+  ],
+  "height_max": 8.4,
+  "floor_height": 0.3,
+  "ports": [],
+  "mount": {
+    "interface": "workshop/room-door-v1",
+    "position": [
+      0,
+      0.3,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sockets": [],
+  "review_host": "advanced_workshop",
+  "review_socket": "west_south",
+  "compatible_hosts": [
+    "advanced_workshop",
+    "modern_workshop",
+    "advanced_workshop_g4"
+  ],
+  "budget": {
+    "near": 30000,
+    "medium": 12000,
+    "far": 6000,
+    "surfaces": 22
+  },
+  "design": {
+    "shell": "Same steel frame and 4x4m annex, rear upper piers replaced by ribbed sheet infill over the existing Shared_Brick plinth style; fixed doorway and stack",
+    "forge": "Enclosed refractory-lined, twin atmospheric gas-burner reheat furnace; open loading face toward aisle, genuine burner bores and hollow exhaust entering existing chimney aperture",
+    "equipment": "Compact H-frame hydraulic forging press, separate rear power unit and connected hoses, control lever, anvil at front, quench trough; central aisle remains clear",
+    "stack": "Shared-brick lower stack to 4.45m; bolted bearing plate, open square-to-round transition and satin metal upper flue, joint bands and raised rain cap. Same 8.4m top and ForgeStack allowance.",
+    "collar": "Host-dependent supported doorway collar bridges the wall setback: .57m on G2, .28m on G3/G4",
+    "animation": "Static articulated review only. PressRam group exported separately; no running animation claimed",
+    "masonry": "Existing Shared_Brick token and committed colour/normal/roughness maps; established 0.24 UV repeats/metre, no new brick family",
+    "materials": "Existing Shared_Brick, Shared_Refractory and industrial metal finishes; lower inlet, side plinths and foundations protected by geometry/material/UV/weathering hash. Changed rear masonry uses established .24 UV repeats/metre. No new brick family."
+  },
+  "overrides": [
+    "Owner-approved G1 retained as a separate artifact.",
+    "Same 4x4m plot, .30m floor, Mount transform and narrow chimney allowance across G1 to G2.",
+    "Room grade is independent of host workshop grade.",
+    "Services remain supplied by the host; no new ground-edge ports or recipes are invented."
+  ],
+  "sources": [
+    {
+      "url": "https://coaliron.com/collections/hydraulic-presses/products/h-frame-press-builder",
+      "use": "Compact H-frame forging press, ram/dies and separate hydraulic power unit; no exact replica or force rating claimed"
+    },
+    {
+      "url": "https://nargesa.com/en/industrial-machinery/gas-forge-h2",
+      "use": "Twin gas-burner insulated forging chamber; mechanism reference, not a replica."
+    },
+    {
+      "url": "https://nabertherm.com/en/products/industry/advanced-materials/gas-fired-chamber/chamber-furnaces-gas-fired-1300-degc",
+      "use": "Enclosed gas-fired chamber and burner/exhaust arrangement; compact game geometry is an engineering interpretation, no rating claimed."
+    }
+  ],
+  "supported_tech_levels": [
+    3,
+    4
+  ],
+  "base_source": ".asset-image/forge-g1/v4/workshop_room_forge.blend",
+  "base_source_sha256": "574831bc4365e9019cfcd9a291929ae95e1cb10f3a7ecba1dc96761468b0a4ef"
+}

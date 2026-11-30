@@ -1,0 +1,96 @@
+{
+  "captures": [
+    {
+      "added_draw_calls": 204,
+      "added_primitives": 45358,
+      "baseline_draw_calls": 536,
+      "baseline_primitives": 1109510,
+      "description": "Existing operating steelworks; production regression produces haulable steel.",
+      "draw_calls": 740,
+      "name": "steelworks",
+      "rendered_primitives": 1154868
+    },
+    {
+      "added_draw_calls": 469,
+      "added_primitives": 75886,
+      "baseline_draw_calls": 578,
+      "baseline_primitives": 1180966,
+      "description": "Advanced heat, chamber, carbon, lance, casting and cooling. Docking verified; higher-grade processing recipes remain prototypes.",
+      "draw_calls": 1047,
+      "name": "advanced-thermal",
+      "rendered_primitives": 1256852
+    },
+    {
+      "added_draw_calls": 252,
+      "added_primitives": 56058,
+      "baseline_draw_calls": 374,
+      "baseline_primitives": 1200138,
+      "description": "Casting → rolling mill → machining. Matched transport classes, heights and visible endpoints; production is not configured.",
+      "draw_calls": 626,
+      "name": "manufacturing",
+      "rendered_primitives": 1256196
+    },
+    {
+      "added_draw_calls": 80,
+      "added_primitives": 41120,
+      "baseline_draw_calls": 313,
+      "baseline_primitives": 1127626,
+      "description": "Retort → condenser gas connection at 0.45m. Coolant/electric services still require routing.",
+      "draw_calls": 393,
+      "name": "retort-condenser",
+      "rendered_primitives": 1168746
+    },
+    {
+      "added_draw_calls": 865,
+      "added_primitives": 87966,
+      "baseline_draw_calls": 489,
+      "baseline_primitives": 1085438,
+      "description": "Six workshop rooms mounted on their exact exported sockets. Visual assembly test; room construction/research UI remains separate.",
+      "draw_calls": 1354,
+      "name": "workshop-attachments",
+      "rendered_primitives": 1173404
+    },
+    {
+      "added_draw_calls": 1086,
+      "added_primitives": 86102,
+      "baseline_draw_calls": 381,
+      "baseline_primitives": 1156346,
+      "description": "Rear room doors, roof plant and service clearances.",
+      "draw_calls": 1467,
+      "name": "workshop-reverse",
+      "rendered_primitives": 1242448
+    },
+    {
+      "added_draw_calls": 440,
+      "added_primitives": 124142,
+      "baseline_draw_calls": 528,
+      "baseline_primitives": 1040210,
+      "description": "Installed 2 / 3 / 4-slot columns. Headless test mounts every generic section; shells do not imply functioning process internals.",
+      "draw_calls": 968,
+      "name": "columns",
+      "rendered_primitives": 1164352
+    },
+    {
+      "added_draw_calls": 632,
+      "added_primitives": 149820,
+      "baseline_draw_calls": 414,
+      "baseline_primitives": 1195106,
+      "description": "Separator, membrane filter and contactor: clearance layout only. Connector banks remain separate, with no fictitious automatic links.",
+      "draw_calls": 1046,
+      "name": "chemical-banks",
+      "rendered_primitives": 1344926
+    },
+    {
+      "added_draw_calls": 231,
+      "added_primitives": 96908,
+      "baseline_draw_calls": 398,
+      "baseline_primitives": 1136338,
+      "description": "Installed reusable pipe visuals: branch, vertical feed, clear 5m span and 5m supports. Fluid simulation and construction controls remain separate.",
+      "draw_calls": 629,
+      "name": "pipe-kit",
+      "rendered_primitives": 1233246
+    }
+  ],
+  "checks": 87,
+  "failures": []
+}

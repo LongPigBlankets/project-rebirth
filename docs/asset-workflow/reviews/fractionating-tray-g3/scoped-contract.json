@@ -1,0 +1,139 @@
+{
+  "id": "fractionating_tray_g3",
+  "name": "Fractionating Tray G3 \u00b7 Valve tray",
+  "family": "process_column",
+  "grade": 3,
+  "tech_level": 4,
+  "industry": "chemistry",
+  "kind": "slot_section",
+  "footprint": [
+    2,
+    2
+  ],
+  "placeable": false,
+  "height_max": 2.6,
+  "ports": [],
+  "port_areas": [],
+  "base_source": ".asset-image/tools-g1/v5/workshop_room_tools.blend",
+  "base_source_sha256": "2e152c1d0a0782113145a20b844b6c619405bdcf15b109f3d1d51c6ad7f8ac75",
+  "budget": {
+    "near": 650000,
+    "medium": 500000,
+    "far": 350000,
+    "surfaces": 52
+  },
+  "mount": {
+    "interface": "column/process-section-v1",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "section": {
+    "shell_diameter_m": 2.4,
+    "height_m": 2.6,
+    "flange_outer_diameter_m": 2.58,
+    "joint_spool_m": 0.2,
+    "stack_pitch_m": 2.8,
+    "clearance": {
+      "min": [
+        -1.75,
+        -0.101,
+        -1.75
+      ],
+      "max": [
+        1.75,
+        2.601,
+        1.75
+      ]
+    },
+    "tray_elevations_m": [
+      0.2,
+      0.62,
+      1.04,
+      1.46,
+      1.88,
+      2.3
+    ],
+    "side_draw": {
+      "id": "SideDraw",
+      "position": [
+        1.55,
+        0.3,
+        0
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "bore_m": 0.15
+    },
+    "liquid_transfer": "Independent alternating NE/SW downcomers within section. Bottom seal leg extends 0.1m into chassis spool; host collector/distributor must route it onto opposite inlet side of the next section. Mechanical stack preview does not implement this host fluid circuit.",
+    "cladding_outer_diameter_m": 2.504,
+    "insulation_radial_m": 0.05,
+    "hole_diameter_m": 0.039,
+    "hole_pitch_m": 0.09,
+    "tray_thickness_m": 0.003,
+    "valve_diameter_m": 0.048,
+    "valve_lift_m": 0.009,
+    "inspection_hatch_centres_m": [
+      0.265,
+      0.675,
+      1.085,
+      1.495,
+      1.905,
+      2.315
+    ],
+    "external_pillars": {
+      "count": 6,
+      "angles_deg": [
+        20,
+        65,
+        110,
+        175,
+        260,
+        290
+      ],
+      "centre_radius_m": 1.39,
+      "body_radius_m": 0.08,
+      "bottom_m": 0.1,
+      "dome_equator_m": 2.37,
+      "top_m": 2.45,
+      "role": "Closed, domed structural guard posts tied to section end flanges; no fluid circuit."
+    }
+  },
+  "design": {
+    "scope": "Six-stage floating valve section; same column interface, 2.6m height and east side draw.",
+    "materials": "Shared satin steel, grey jacket, green chemistry collar, restrained red inspection-cover rims and yellow manway davit. Six satin-steel domed guard pillars, with dark mounting shoes.",
+    "mechanism": "Six perforated decks, 379 retained disc valves each, alternating internal downcomers and six independent external level chambers.",
+    "presentation": "Closed shell and seated valves by default; inspection cutaway, open-hatch view and 9mm lifted-valve demonstration.",
+    "limits": "Pose demonstration is not operating hydraulics or an installed gameplay animation."
+  },
+  "overrides": [
+    "Retain approved G1/G2 mount envelope and corrected 2.504m jacket diameter; old 1x1 and 2.6m insulated-diameter placeholders are inconsistent.",
+    "Six 350mm inspection bores use centres 0.265, 0.675, 1.085, 1.495, 1.905 and 2.315m. The 390mm rims leave 20mm between hatches, and the openings clear both end flanges; original 2.40m top centre cut into the upper flange region. Each spans its removable tray edge.",
+    "External boxes are independent two-tap level chambers for internal downcomers, not a second parallel stage-bypassing liquid route.",
+    "End level chambers shorten locally to remain between flanges; intermediate chambers retain 0.55m height.",
+    "379 valves per active deck are counted from placement, replacing the approximate 380. No unsupported universal 5:1 turndown, never-weeps claim or efficiency percentage.",
+    "Closer tray spacing and six stages are game-scale choices, not justified by the false assertion that valves never weep.",
+    "Host collection/distribution remains necessary across section joints, even with an even number of stages.",
+    "Owner requested external pillars along the cylinder perimeter to distinguish G3 from G2. Closed rounded posts occupy free sectors and preserve all mount/outlet datums."
+  ],
+  "sources": [
+    {
+      "url": "https://www.koch-glitsch.com/product-lines/trays/flexitray",
+      "use": "Floating valve tray purpose and operating range."
+    },
+    {
+      "url": "https://www.sulzer.com/en/shared/products/floating-valve-trays",
+      "use": "Round floating valves, legs, lift options and operating-range tradeoffs."
+    }
+  ]
+}

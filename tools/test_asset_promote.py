@@ -45,7 +45,7 @@ class PromoteTests(unittest.TestCase):
         rows = json.loads(catalog.read_text())
         for row in rows:
             if row['id'] == 'burner_g2':
-                for field in ['ladder', 'grade', 'tech_level']:
+                for field in ['ladder', 'grade', 'tech_level', 'moving_groups']:
                     row.pop(field, None)
         catalog.write_text(json.dumps(rows, indent=2) + '\n')
         (self.project / 'art_source/power').mkdir(parents=True, exist_ok=True)

@@ -10,11 +10,11 @@ def sheet(b,surface,name,points,material,thickness=.008):
     faces=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
     return surface(b,name,verts,faces,material,False)
 
-def ring(b,surface,name,center,axis,inner,outer,depth,material):
+def ring(b,surface,name,center,axis,inner,outer,depth,material,minimum_segments=16):
     """Hollow collar about any axis; flange faces retain a real open bore."""
     c=Vector(center);a=Vector(axis).normalized();u=a.cross(Vector((0,1,0)))
     if u.length<.01:u=a.cross(Vector((1,0,0)))
-    u.normalize();v=a.cross(u);n=segments(outer,b.lod,16)
+    u.normalize();v=a.cross(u);n=segments(outer,b.lod,minimum_segments)
     verts=[tuple(c+a*h+r*(u*math.cos(i*math.tau/n)+v*math.sin(i*math.tau/n))) for h,r in [(-depth/2,inner),(-depth/2,outer),(depth/2,outer),(depth/2,inner)] for i in range(n)]
     faces=[(j*n+i,j*n+(i+1)%n,((j+1)%4)*n+(i+1)%n,((j+1)%4)*n+i) for j in range(4) for i in range(n)]
     return surface(b,name,verts,faces,material,True)

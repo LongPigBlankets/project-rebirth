@@ -1,0 +1,10 @@
+{
+  "status": "appearance approved",
+  "approved_by": "Owner",
+  "evidence": "approved. Move on to electrical room G1",
+  "stage": ".asset-image/mechanical-g2/v4",
+  "artifact_hashes": {
+    "workshop_room_mechanical_g2.blend": "8a2236241aa9712068989ed4f1c3c8ea1d80489b2c6d786a3eb7b897a95ab578",
+    "workshop_room_mechanical_g2.glb": "0c72a5b3764d50cdd3451c79c8680da4d90781540da231fa9e36b94b680802a7"
+  }
+}
