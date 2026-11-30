@@ -17,7 +17,7 @@ kit = RB_ROOT / 'kit'
 for fn in ['sprite_kit.py', 'base_kit.py', 'ore_builders.py', 'legacy_batch.py', 'typography.py', 'goods_icon_kit.py',
            'pure_water_kit.py', 'power_kit.py', 'alkaline_kit.py', 'nitrogen_kit.py']:
     exec(compile((kit / fn).read_text(), str(kit / fn), 'exec'), globals())
-for path in [RB_ROOT / 'rebirth_standard.py', RB_PARTS_DIR / 'rebirth_parts.py', RB_PARTS_DIR / 'chemical_containers.py', RB_PARTS_DIR / 'tall_cylinders.py'] + sorted((RB_ROOT / 'goods').glob('*.py')):
+for path in [RB_ROOT / 'rebirth_standard.py', RB_PARTS_DIR / 'rebirth_parts.py', RB_PARTS_DIR / 'chemical_containers.py', RB_PARTS_DIR / 'tall_cylinders.py', RB_PARTS_DIR / 'metal_stock.py'] + sorted((RB_ROOT / 'goods').glob('*.py')):
     exec(compile(path.read_text(), str(path), 'exec'), globals())
 lines = (kit / 'render.py').read_text().split('\n')
 assert lines[3].startswith('for fn in ') and lines[4].startswith('args='), 'kit/render.py changed: update this loader'

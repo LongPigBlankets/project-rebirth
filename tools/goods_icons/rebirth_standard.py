@@ -37,6 +37,12 @@ RB_VIEWS = {
     'three_quarter': {'yaw': 35.0, 'elevation': 18.0},
     'turned':        {'yaw': 16.0, 'elevation': 10.0},     # head on, turned just enough to show a box's side
     'container':     {'yaw': 37.0, 'elevation': 18.0},     # long things that would fill only half an icon from the side
+    'stock':         {'yaw': 32.0, 'elevation': 32.0},     # bars and plates on the ground, running up to the right
+    'bars':          {'yaw': 42.5, 'elevation': 25.0},     # stacked bars, as the 2D Conductive Alloy
+    'cores':         {'yaw': 36.0, 'elevation': 30.0},     # standing frames, turned enough that they do not read as letters
+    'coil':          {'yaw': 0.0, 'elevation': 30.0},      # things lying on the ground, the view straight on
+    'vane':          {'yaw': 41.0, 'elevation': 22.0},     # a tall blade on its block
+    'block':         {'yaw': 43.0, 'elevation': 35.0},     # a block seen almost corner on
     'group':         {'yaw': 0.0, 'elevation': 20.0},      # several things on the ground: high enough to see how they are arranged
     'raised':        {'yaw': 0.0, 'elevation': 18.0},      # head on from higher up: lids, and puddles on the ground
 }
@@ -87,6 +93,11 @@ RB_STIPPLE = {
     'levels': [(0.68, 0.16), (0.47, 0.10)],
     'strength': 0.60,                              # ink dots on light materials
 }
+# Third level (owner, 2026-11-30): almost continuous dots, only where no direct light arrives at
+# all. All four positions of the two lattices are filled with dots that nearly touch. Always ink:
+# pale dots here would make the deepest shadow the lightest. They stop `edge_gap_px` (512 canvas)
+# short of an ink line, so two unlit faces that meet can still be told apart.
+RB_STIPPLE_UNLIT = {'dot_radius_fraction': 0.0053, 'strength': 0.75, 'edge_gap_px': 1.6}
 # The inside of a hollow part is in shadow: its lit value is lowered by this much, which puts
 # first-level dots on an inside face that looks at the camera.
 RB_RECESS_SHADOW = 0.33
@@ -127,6 +138,21 @@ RB_PALETTE = {
     'enamel_grey':       {'ramp': ((90, 98, 106), (132, 140, 148), (178, 186, 192)), 'gloss': True},
     'enamel_light_grey': {'ramp': ((140, 150, 158), (192, 199, 204), (228, 232, 234)), 'gloss': True},
     'enamel_dark_grey':  {'ramp': ((46, 52, 62), (78, 86, 96), (126, 134, 144)), 'gloss': True},
+    'alloy_grey':     {'ramp': ((98, 105, 124), (150, 157, 172), (198, 203, 214)), 'gloss': True},      # lighter than the 2D icons' metal, which fades on dark panels
+    'alloy_dark':     {'ramp': ((54, 57, 67), (80, 83, 94), (128, 131, 140)), 'gloss': True},      # hardened steel
+    'alloy_carbide':  {'ramp': ((70, 73, 84), (106, 109, 119), (156, 159, 167)), 'gloss': True},    # a step lighter, so that the insert stands out from the block
+    'alloy_silver':   {'ramp': ((118, 121, 130), (146, 146, 152), (176, 173, 177)), 'gloss': True},
+    'alloy_core':     {'ramp': ((74, 79, 91), (124, 129, 139), (152, 155, 163)), 'gloss': True},      # electrical steel
+    'alloy_strip':    {'ramp': ((86, 92, 110), (135, 138, 151), (151, 154, 166)), 'gloss': True},      # springy strip
+    'alloy_joint':    {'ramp': ((170, 100, 64), (195, 120, 78), (220, 155, 101)), 'gloss': True},      # copper shape-memory alloy
+    'alloy_hot':      {'ramp': ((66, 74, 87), (116, 119, 132), (130, 133, 147)), 'gloss': True},      # nickel superalloy
+    'alloy_duct':    {'ramp': ((90, 95, 109), (116, 119, 132), (130, 133, 147)), 'gloss': True},     # the same, with softer shade for round parts
+    'pallet_wood':    {'ramp': ((132, 100, 66), (176, 138, 94), (206, 172, 128)), 'gloss': False},    # props only
+    'alloy_copper':   {'ramp': ((178, 62, 36), (220, 96, 54), (238, 112, 62)), 'gloss': True},
+    'wire_gold':      {'ramp': ((238, 160, 6), (247, 186, 48), (251, 206, 92)), 'gloss': True},
+    'wire_copper':    {'ramp': ((214, 70, 30), (244, 106, 58), (252, 154, 108)), 'gloss': True},
+    'spool_dark':     {'ramp': ((46, 55, 66), (80, 91, 107), (126, 134, 148)), 'gloss': True},
+    'symbol_gold':    {'ramp': ((226, 146, 4), (253, 184, 8), (255, 222, 110)), 'gloss': True},
     'brass':          {'ramp': ((150, 96, 24), (214, 156, 52), (248, 212, 128)), 'gloss': True},
 }
 # Glass, stoppers and racks. A liquid's `lit` tone is its flat top surface.
