@@ -1,0 +1,69 @@
+{
+  "good": "gold",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 478,
+      "vertices": 472,
+      "height_m": 0.256,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 37440
+    },
+    {
+      "lod": 1,
+      "triangles": 146,
+      "vertices": 184,
+      "height_m": 0.256,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 12400
+    },
+    {
+      "lod": 2,
+      "triangles": 60,
+      "vertices": 44,
+      "height_m": 0.254,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 5692
+    }
+  ],
+  "weight": {
+    "pieces": 5,
+    "piece_kg": 17.1,
+    "pallet_kg": 9.5,
+    "total_kg": 95.1,
+    "estimated_as": "gold",
+    "pickup_load_kg": 285.3,
+    "pickup_payload_kg": 300
+  }
+}
