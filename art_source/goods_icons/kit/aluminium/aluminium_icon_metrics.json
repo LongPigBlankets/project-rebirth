@@ -1,0 +1,304 @@
+{
+  "revision": "aluminium_v1",
+  "objects": 61,
+  "structural_hosts": [
+    "rb_al_lower_0",
+    "rb_al_lower_1",
+    "rb_al_lower_2",
+    "rb_al_upper_0",
+    "rb_al_upper_1",
+    "rb_al_upper_2",
+    "rb_al_gap_0",
+    "rb_al_gap_2",
+    "rb_al_billet"
+  ],
+  "topology": "three aluminium ingots across three more, and a billet leaning on them",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "crossed",
+  "dimensions": {
+    "part": {
+      "lower": {
+        "foot": [
+          0.94,
+          3.0
+        ],
+        "top": [
+          0.66,
+          2.82
+        ],
+        "high": 0.5,
+        "round": 0.05
+      },
+      "upper": {
+        "foot": [
+          2.92,
+          0.94
+        ],
+        "top": [
+          2.74,
+          0.66
+        ],
+        "high": 0.5,
+        "round": 0.05,
+        "cap": 0.03
+      },
+      "lower_apart": 1.14,
+      "upper_apart": 0.94,
+      "gap_behind": 0.12,
+      "bands": [
+        [
+          [
+            0.3,
+            0.1
+          ],
+          [
+            0.42,
+            0.1
+          ],
+          [
+            0.5,
+            0.97
+          ],
+          [
+            0.38,
+            0.97
+          ]
+        ],
+        [
+          [
+            0.46,
+            0.1
+          ],
+          [
+            0.5,
+            0.1
+          ],
+          [
+            0.58,
+            0.97
+          ],
+          [
+            0.54,
+            0.97
+          ]
+        ]
+      ],
+      "glint": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.46,
+          0.1
+        ],
+        [
+          0.06,
+          0.94
+        ]
+      ],
+      "dots_lower": {
+        "end": [
+          [
+            0.4,
+            0.994
+          ],
+          [
+            0.994,
+            0.2
+          ],
+          [
+            0.994,
+            0.994
+          ]
+        ],
+        "side": [
+          [
+            0.1,
+            0.994
+          ],
+          [
+            0.994,
+            0.08
+          ],
+          [
+            0.994,
+            0.994
+          ]
+        ]
+      },
+      "dots_upper": {
+        "end": [
+          [
+            0.62,
+            0.994
+          ],
+          [
+            0.994,
+            0.12
+          ],
+          [
+            0.994,
+            0.994
+          ]
+        ],
+        "side": [
+          [
+            0.3,
+            0.994
+          ],
+          [
+            0.994,
+            0.14
+          ],
+          [
+            0.994,
+            0.994
+          ]
+        ]
+      },
+      "billet": {
+        "r": 0.36,
+        "long": 2.56,
+        "lean": 50.0,
+        "turn": 8.0,
+        "y": -0.94,
+        "round": 0.035
+      },
+      "tones": [
+        38.0,
+        100.0
+      ],
+      "streak": [
+        64.0,
+        20.0,
+        [
+          0.05,
+          0.93
+        ]
+      ]
+    }
+  },
+  "camera_degrees": [
+    67.99999733881295,
+    0.0,
+    36.00000100179127
+  ],
+  "validation": [
+    "bbox world 4.26 x 3.02 x 2.41"
+  ],
+  "mesh_checks": {
+    "rb_al_lower_0": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_al_lower_1": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_al_lower_2": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_al_upper_0": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_al_upper_1": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_al_upper_2": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_al_gap_0": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_al_gap_2": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_al_billet": {
+      "vertices": 3600,
+      "faces": 3458,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 5.543,
+    "target": [
+      -0.091,
+      -0.425,
+      0.846
+    ]
+  }
+}

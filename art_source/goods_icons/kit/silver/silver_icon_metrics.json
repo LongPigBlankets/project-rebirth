@@ -1,0 +1,525 @@
+{
+  "revision": "silver_v2",
+  "objects": 91,
+  "structural_hosts": [
+    "rb_bar",
+    "rb_spoon",
+    "rb_bead_00_1",
+    "rb_bead_00_0",
+    "rb_bead_01_1",
+    "rb_bead_01_0",
+    "rb_bead_02_1",
+    "rb_bead_02_0",
+    "rb_bead_03_1",
+    "rb_bead_03_0",
+    "rb_bead_04_1",
+    "rb_bead_04_0",
+    "rb_bead_05_1",
+    "rb_bead_05_0",
+    "rb_bead_06_1",
+    "rb_bead_06_0",
+    "rb_bead_07_1",
+    "rb_bead_07_0",
+    "rb_bead_08_1",
+    "rb_bead_08_0",
+    "rb_bead_09_1",
+    "rb_bead_09_0",
+    "rb_bead_10_1",
+    "rb_bead_10_0",
+    "rb_bead_11_1",
+    "rb_bead_11_0",
+    "rb_bead_12_1",
+    "rb_bead_12_0",
+    "rb_bead_13_1",
+    "rb_bead_13_0",
+    "rb_bead_14_1",
+    "rb_bead_14_0",
+    "rb_bead_15_1",
+    "rb_bead_15_0",
+    "rb_bead_16_1",
+    "rb_bead_16_0",
+    "rb_bead_middle",
+    "rb_pendant"
+  ],
+  "topology": "one long silver bar, a spoon and a necklace",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "bar",
+  "dimensions": {
+    "part": {
+      "bar": {
+        "size": {
+          "foot": [
+            1.0,
+            2.7
+          ],
+          "top": [
+            0.72,
+            2.22
+          ],
+          "high": 0.633,
+          "round": 0.055,
+          "cap": 0.018,
+          "shade_wins": 0.2
+        },
+        "bands": [
+          [
+            0.3,
+            0.52
+          ],
+          [
+            0.57,
+            0.62
+          ]
+        ],
+        "core": [
+          0.37,
+          0.45
+        ],
+        "lean": [
+          0.34,
+          -0.12
+        ],
+        "over_edge": -0.012,
+        "end_bands": [
+          [
+            [
+              0.46,
+              0.085
+            ],
+            [
+              0.74,
+              0.085
+            ],
+            [
+              0.4,
+              0.955
+            ],
+            [
+              0.12,
+              0.955
+            ]
+          ],
+          [
+            [
+              0.81,
+              0.085
+            ],
+            [
+              0.87,
+              0.085
+            ],
+            [
+              0.53,
+              0.955
+            ],
+            [
+              0.47,
+              0.955
+            ]
+          ]
+        ],
+        "dots": {
+          "end": [
+            [
+              0.62,
+              0.994
+            ],
+            [
+              0.994,
+              0.42
+            ],
+            [
+              0.994,
+              0.994
+            ]
+          ],
+          "side": [
+            [
+              0.46,
+              0.994
+            ],
+            [
+              0.994,
+              0.22
+            ],
+            [
+              0.994,
+              0.994
+            ]
+          ]
+        }
+      },
+      "spoon": {
+        "at": [
+          1.1,
+          -1.95
+        ],
+        "turn": 2.0,
+        "long": 2.06,
+        "bowl": [
+          0.82,
+          0.265,
+          -0.1
+        ],
+        "deep": 0.125,
+        "lip": 0.91,
+        "neck": 0.04,
+        "end": 0.105,
+        "thick": 0.056,
+        "side": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.45,
+            0.0
+          ],
+          [
+            0.78,
+            0.035
+          ],
+          [
+            1.02,
+            0.105
+          ],
+          [
+            1.3,
+            0.105
+          ],
+          [
+            1.66,
+            0.03
+          ],
+          [
+            2.06,
+            -0.04
+          ]
+        ],
+        "steps": [
+          0.3,
+          0.52,
+          0.8
+        ],
+        "rim": 0.03
+      },
+      "necklace": {
+        "at": [
+          1.8,
+          -0.79
+        ],
+        "turn": -40.0,
+        "half": [
+          0.98,
+          0.66
+        ],
+        "point": 0.42,
+        "beads": 17,
+        "sizes": [
+          0.088,
+          0.056
+        ],
+        "middle": 0.1,
+        "drop": [
+          0.8,
+          0.34,
+          0.23
+        ]
+      }
+    }
+  },
+  "camera_degrees": [
+    64.30000190314699,
+    0.0,
+    50.0000002530119
+  ],
+  "validation": [
+    "bbox world 3.75 x 3.60 x 0.63"
+  ],
+  "mesh_checks": {
+    "rb_bar": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_spoon": {
+      "vertices": 30066,
+      "faces": 30160,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_00_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_00_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_01_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_01_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_02_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_02_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_03_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_03_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_04_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_04_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_05_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_05_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_06_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_06_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_07_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_07_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_08_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_08_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_09_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_09_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_10_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_10_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_11_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_11_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_12_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_12_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_13_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_13_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_14_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_14_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_15_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_15_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_16_1": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_16_0": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bead_middle": {
+      "vertices": 762,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pendant": {
+      "vertices": 5714,
+      "faces": 5760,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.261,
+    "target": [
+      0.99,
+      -0.988,
+      0.342
+    ]
+  }
+}

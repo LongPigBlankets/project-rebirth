@@ -42,6 +42,12 @@ RB_VIEWS = {
     'cores':         {'yaw': 36.0, 'elevation': 30.0},     # standing frames, turned enough that they do not read as letters
     'coil':          {'yaw': 0.0, 'elevation': 30.0},      # things lying on the ground, the view straight on
     'vane':          {'yaw': 41.0, 'elevation': 22.0},     # a tall blade on its block
+    'ingots':        {'yaw': 28.0, 'elevation': 17.0},     # stacked ingots, worked back from the 2D Copper icon
+    'crossed':       {'yaw': 36.0, 'elevation': 22.0},     # Aluminium: both layers' directions show
+    'bar':           {'yaw': 50.0, 'elevation': 25.7},     # one long bar, worked back from the 2D Silver draft
+    'slabs':         {'yaw': 16.5, 'elevation': 11.5},     # wide slabs, nearly end on
+    'notched':       {'yaw': 36.0, 'elevation': 25.5},     # ingots side by side, as the 2D Titanium icon
+    'pipe':          {'yaw': 54.0, 'elevation': 30.0},     # Lead: high enough to see across a thin plate
     'block':         {'yaw': 43.0, 'elevation': 35.0},     # a block seen almost corner on
     'group':         {'yaw': 0.0, 'elevation': 20.0},      # several things on the ground: high enough to see how they are arranged
     'raised':        {'yaw': 0.0, 'elevation': 18.0},      # head on from higher up: lids, and puddles on the ground
@@ -147,6 +153,14 @@ RB_PALETTE = {
     'alloy_joint':    {'ramp': ((170, 100, 64), (195, 120, 78), (220, 155, 101)), 'gloss': True},      # copper shape-memory alloy
     'alloy_hot':      {'ramp': ((66, 74, 87), (116, 119, 132), (130, 133, 147)), 'gloss': True},      # nickel superalloy
     'alloy_duct':    {'ramp': ((90, 95, 109), (116, 119, 132), (130, 133, 147)), 'gloss': True},     # the same, with softer shade for round parts
+    'metal_copper':   {'ramp': ((116, 43, 28), (212, 99, 56), (224, 111, 65)), 'gloss': True},
+    'metal_tin':      {'ramp': ((36, 50, 70), (84, 93, 110), (137, 142, 151)), 'gloss': True},      # read off the early draft (owner: darker, like the draft)
+    'metal_zinc':     {'ramp': ((101, 120, 143), (160, 176, 190), (176, 190, 201)), 'gloss': True},
+    'metal_aluminium': {'ramp': ((133, 142, 152), (194, 196, 199), (214, 213, 210)), 'gloss': True},      # read off the early draft
+    'metal_silver':   {'ramp': ((122, 128, 136), (169, 174, 180), (184, 188, 194)), 'gloss': True},      # read off the early draft
+    'metal_gold':     {'ramp': ((184, 112, 4), (240, 169, 21), (250, 184, 33)), 'gloss': True},      # read off the early draft
+    'metal_titanium': {'ramp': ((46, 54, 64), (107, 110, 117), (137, 137, 141)), 'gloss': True},
+    'metal_lead':     {'ramp': ((45, 54, 72), (74, 76, 98), (96, 95, 116)), 'gloss': False},
     'pallet_wood':    {'ramp': ((132, 100, 66), (176, 138, 94), (206, 172, 128)), 'gloss': False},    # props only
     'alloy_copper':   {'ramp': ((178, 62, 36), (220, 96, 54), (238, 112, 62)), 'gloss': True},
     'wire_gold':      {'ramp': ((238, 160, 6), (247, 186, 48), (251, 206, 92)), 'gloss': True},

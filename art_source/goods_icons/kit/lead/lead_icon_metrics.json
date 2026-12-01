@@ -1,0 +1,260 @@
+{
+  "revision": "lead_v2",
+  "objects": 18,
+  "structural_hosts": [
+    "rb_pb_slab",
+    "rb_pb_plate",
+    "rb_pb_pipe"
+  ],
+  "topology": "straight lead slab, a thin uneven plate and a pipe bend",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "pipe",
+  "dimensions": {
+    "part": {
+      "slab": [
+        0.62,
+        2.5,
+        0.5
+      ],
+      "round": 0.045,
+      "plate": {
+        "at": [
+          0.84,
+          1.14
+        ],
+        "turn": -2.5,
+        "half": [
+          0.7,
+          1.28
+        ],
+        "thick": 0.125,
+        "round": 0.03,
+        "corner": 26.0,
+        "bends": [
+          [
+            0.5,
+            0.0,
+            0.56,
+            12.0,
+            0.035
+          ]
+        ],
+        "waves": [
+          [
+            0.07,
+            0.0,
+            -0.1,
+            18.0,
+            0.2,
+            0.45
+          ]
+        ],
+        "dents": [
+          [
+            0.012,
+            -0.1,
+            -0.6,
+            0.2,
+            0.085
+          ],
+          [
+            0.01,
+            0.56,
+            -0.62,
+            0.12,
+            0.058
+          ],
+          [
+            0.012,
+            0.28,
+            0.33,
+            0.18,
+            0.08
+          ]
+        ],
+        "edge": 0.022,
+        "steps": [
+          -0.16,
+          -0.06,
+          0.07
+        ]
+      },
+      "pipe": {
+        "turn": 9.2,
+        "at": [
+          2.43,
+          0.24
+        ],
+        "r": [
+          0.34,
+          0.286
+        ],
+        "leg": 0.77,
+        "bend": 0.408,
+        "riser": 0.06
+      },
+      "edge": [
+        192,
+        189,
+        196
+      ],
+      "edge_dim": [
+        146,
+        143,
+        159
+      ],
+      "rim": [
+        134,
+        131,
+        148
+      ],
+      "strip": 0.05,
+      "curve": 0.03,
+      "bands": [
+        [
+          [
+            0.965,
+            0.2
+          ],
+          [
+            0.965,
+            0.36
+          ],
+          [
+            0.06,
+            0.75
+          ],
+          [
+            0.06,
+            0.59
+          ]
+        ],
+        [
+          [
+            0.965,
+            0.41
+          ],
+          [
+            0.965,
+            0.46
+          ],
+          [
+            0.06,
+            0.85
+          ],
+          [
+            0.06,
+            0.8
+          ]
+        ]
+      ],
+      "dots": [
+        [
+          0.03,
+          0.994
+        ],
+        [
+          0.97,
+          0.03
+        ],
+        [
+          0.994,
+          0.994
+        ]
+      ],
+      "tones": [
+        30.0,
+        88.0
+      ],
+      "streak": [
+        49.0,
+        17.0,
+        [
+          0.06,
+          0.97
+        ]
+      ]
+    }
+  },
+  "camera_degrees": [
+    60.000001669652114,
+    0.0,
+    54.0000015026869
+  ],
+  "validation": [
+    "bbox world 3.39 x 2.67 x 0.81"
+  ],
+  "mesh_checks": {
+    "rb_pb_slab": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pb_plate": {
+      "vertices": 128162,
+      "faces": 128880,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pb_pipe": {
+      "vertices": 23296,
+      "faces": 23296,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.537,
+    "target": [
+      0.807,
+      0.937,
+      0.323
+    ]
+  }
+}
