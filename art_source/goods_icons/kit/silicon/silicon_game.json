@@ -1,0 +1,73 @@
+{
+  "good": "silicon",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 2810,
+      "vertices": 1725,
+      "height_m": 0.524,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 201204
+    },
+    {
+      "lod": 1,
+      "triangles": 1542,
+      "vertices": 1056,
+      "height_m": 0.524,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 131780
+    },
+    {
+      "lod": 2,
+      "triangles": 84,
+      "vertices": 59,
+      "height_m": 0.466,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 6236
+    }
+  ],
+  "weight": {
+    "pieces": 135,
+    "piece_kg": "about 0.6",
+    "load_kg": 84.4,
+    "bag_kg": 1.5,
+    "pallet_kg": 9.5,
+    "total_kg": 95.4,
+    "estimated_as": "silicon",
+    "pile_m": 0.366,
+    "bag_wall_m": 0.293,
+    "pickup_load_kg": 286.2,
+    "pickup_payload_kg": 300
+  }
+}
