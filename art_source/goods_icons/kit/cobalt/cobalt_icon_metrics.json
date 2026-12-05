@@ -1,0 +1,133 @@
+{
+  "revision": "cobalt_v3",
+  "objects": 10,
+  "structural_hosts": [
+    "rb_cob_bottom",
+    "rb_cob_middle",
+    "rb_cob_top"
+  ],
+  "topology": "three stacked cobalt cathode plates, each with a corner cut off",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "plates",
+  "dimensions": {
+    "part": {
+      "size": [
+        1.0,
+        1.5
+      ],
+      "plates": [
+        [
+          [
+            0.46,
+            -0.4
+          ],
+          "front_right"
+        ],
+        [
+          [
+            0.23,
+            -0.2
+          ],
+          null
+        ],
+        [
+          [
+            0.0,
+            0.0
+          ],
+          "back_right"
+        ]
+      ],
+      "thick": 0.1,
+      "cut": 0.22,
+      "round": 0.012,
+      "turn": 62.0,
+      "cream": 0.034,
+      "dots": [
+        0.5,
+        0.45
+      ]
+    }
+  },
+  "camera_degrees": [
+    45.00000125223908,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.80 x 2.25 x 0.30"
+  ],
+  "mesh_checks": {
+    "rb_cob_bottom": {
+      "vertices": 120,
+      "faces": 122,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_cob_middle": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_cob_top": {
+      "vertices": 120,
+      "faces": 122,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.019,
+    "target": [
+      0.903,
+      0.086,
+      0.262
+    ]
+  }
+}

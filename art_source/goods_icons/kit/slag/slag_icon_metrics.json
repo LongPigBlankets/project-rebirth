@@ -1,0 +1,99 @@
+{
+  "revision": "slag_v3",
+  "objects": 3,
+  "structural_hosts": [
+    "rb_slag_0",
+    "rb_slag_1",
+    "rb_slag_2"
+  ],
+  "topology": "furnace slag with bubble pits and a glassy crust, and two chips",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "group",
+  "dimensions": {
+    "part": {
+      "traced_from": "slag.png",
+      "foot": 469
+    }
+  },
+  "camera_degrees": [
+    69.99999967119774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.84 x 3.35 x 1.04"
+  ],
+  "mesh_checks": {
+    "rb_slag_0": {
+      "vertices": 13926,
+      "faces": 20588,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_slag_1": {
+      "vertices": 1727,
+      "faces": 3410,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_slag_2": {
+      "vertices": 2024,
+      "faces": 4020,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.055,
+    "target": [
+      -0.165,
+      1.581,
+      0.4
+    ]
+  }
+}

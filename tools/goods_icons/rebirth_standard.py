@@ -21,7 +21,13 @@ RB_STYLE = os.environ.get('RB_STYLE', 'flat')
 
 # Canvas (Goods icon spec: 512 x 512 RGBA, about 8% transparent padding at the widest extent).
 RB_CANVAS = 512
-RB_MARGIN = 0.08
+RB_MARGIN = 0.025
+# An icon comes within 2 px of all four edges of its frame at 60 px, and within 5 px at 110 px, or it looks too
+# small (owner, 2026-12-04; it was 5 px at 60 from 2026-12-01). The margin is 1.5 px at 60 (2.75 px at 110), so
+# the composition has to be nearly square. Fill it by moving or turning whole objects, resizing them evenly, or
+# turning the view. Never stretch or reshape an object (owner). The export prints the gaps. Icons built before
+# this, and not rebuilt since, do not meet it.
+RB_FILL = {'shown_at': 60, 'max_gap': 2.0, 'also': (110, 5.0)}
 # The kit draws its ink from yes/no masks (silhouette, part labels, openings), so at the final
 # size every curved line comes out in pixel steps. Everything is therefore made four times
 # larger and reduced at the very end: the render is RB_RENDER_RES square, the 2D export runs at
@@ -47,6 +53,17 @@ RB_VIEWS = {
     'bar':           {'yaw': 50.0, 'elevation': 25.7},     # one long bar, worked back from the 2D Silver draft
     'slabs':         {'yaw': 16.5, 'elevation': 11.5},     # wide slabs, nearly end on
     'notched':       {'yaw': 36.0, 'elevation': 25.5},     # ingots side by side, as the 2D Titanium icon
+    'scrap':         {'yaw': -8.0, 'elevation': 44.0},      # a loose pile, seen from above
+    'block_low':     {'yaw': 29.0, 'elevation': 27.0},      # a long block with things on it, after the 2D Tantalum draft
+    'rounds':        {'yaw': 0.0, 'elevation': 36.5},      # Nickel's rounds: high enough to see their tops
+    'crucible':      {'yaw': 50.0, 'elevation': 22.0},     # Platinum Group Metals: a bar's end on the left, as the 2D icon
+    'billets':       {'yaw': 50.0, 'elevation': 23.0},     # Lithium's billets: as 'crucible', a little higher so the group fills the frame
+    'plates':        {'yaw': 0.0, 'elevation': 45.0},      # Cobalt's stacked plates: high, so a flat stack fills the frame
+    'turnings':      {'yaw': 28.0, 'elevation': 34.0},     # Magnesium: its long bar turned toward us, so it runs up the picture and fills the frame
+    'lumps':         {'yaw': 0.0, 'elevation': 44.0},      # Ferromanganese: stacked lumps
+    'samples':       {'yaw': 0.0, 'elevation': 34.0},      # Rare Earths: solids and powder heaps on the ground
+    'crystal_bars':  {'yaw': 0.0, 'elevation': 45.0},      # Tungsten, the alternate: two crystal bars lying corner to corner
+    'rod':           {'yaw': 0.0, 'elevation': 55.0},      # Tungsten: long pieces lying corner to corner, seen from high enough to show their length
     'pipe':          {'yaw': 54.0, 'elevation': 30.0},     # Lead: high enough to see across a thin plate
     'block':         {'yaw': 43.0, 'elevation': 35.0},     # a block seen almost corner on
     'group':         {'yaw': 0.0, 'elevation': 20.0},      # several things on the ground: high enough to see how they are arranged
@@ -161,6 +178,26 @@ RB_PALETTE = {
     'metal_gold':     {'ramp': ((184, 112, 4), (240, 169, 21), (250, 184, 33)), 'gloss': True},      # read off the early draft
     'metal_titanium': {'ramp': ((46, 54, 64), (107, 110, 117), (137, 137, 141)), 'gloss': True},
     'metal_lead':     {'ramp': ((45, 54, 72), (74, 76, 98), (96, 95, 116)), 'gloss': False},
+    'slag_rock':      {'ramp': ((42, 42, 46), (80, 78, 78), (136, 130, 112)), 'gloss': False},      # read off the 2D icon
+    'slag_glass':     {'ramp': ((28, 53, 57), (60, 87, 92), (104, 130, 131)), 'gloss': True},
+    'scrap_sheet':    {'ramp': ((98, 106, 123), (146, 156, 174), (194, 201, 212)), 'gloss': True},      # Alloy Scrap's three pieces, read off the 2D icon
+    'scrap_gear':     {'ramp': ((38, 54, 74), (106, 139, 171), (148, 175, 201)), 'gloss': True},
+    'scrap_bar':      {'ramp': ((54, 56, 64), (92, 92, 100), (134, 134, 142)), 'gloss': True},
+    'metal_molybdenum': {'ramp': ((62, 68, 82), (109, 114, 122), (168, 168, 167)), 'gloss': True},      # read off the 2D draft
+    'metal_tantalum': {'ramp': ((94, 100, 112), (112, 117, 126), (127, 131, 138)), 'gloss': True},      # read off the 2D draft
+    'resin_gold':     {'ramp': ((206, 126, 14), (246, 174, 30), (254, 206, 92)), 'gloss': True},      # a tantalum capacitor's coating
+    'lamp_brass':     {'ramp': ((150, 92, 30), (212, 150, 52), (240, 190, 96)), 'gloss': True},      # the carbide lamp
+    'lamp_steel':     {'ramp': ((112, 126, 146), (164, 176, 190), (206, 213, 220)), 'gloss': True},
+    'metal_nickel':   {'ramp': ((52, 56, 64), (110, 107, 107), (167, 157, 148)), 'gloss': True},      # read off the 2D icon
+    'metal_platinum': {'ramp': ((104, 106, 117), (150, 148, 154), (172, 170, 176)), 'gloss': True},      # read off the 2D icon
+    'metal_lithium':  {'ramp': ((80, 60, 78), (150, 114, 130), (214, 172, 182)), 'gloss': True},      # pink as a gameplay cue (owner: lithium goods are pink), toward Lithium Salt's hue; steps after the approved mockup
+    'metal_cobalt':   {'ramp': ((21, 51, 82), (62, 85, 115), (103, 120, 147)), 'gloss': True},      # read off the 2D icon: blue-grey tops, deep navy sides
+    'metal_magnesium': {'ramp': ((105, 111, 125), (141, 142, 149), (187, 186, 191)), 'gloss': True},      # read off the 2D icon
+    'metal_ferromanganese': {'ramp': ((58, 59, 65), (110, 106, 110), (145, 138, 140)), 'gloss': False},      # read off the 2D icon; bronze where the light catches it
+    'metal_ferrochrome': {'ramp': ((58, 68, 93), (104, 113, 134), (170, 174, 186)), 'gloss': False},      # read off the 2D icon: pale blue-grey
+    'metal_silicon':  {'ramp': ((60, 68, 94), (100, 107, 132), (173, 174, 186)), 'gloss': False},      # read off the 2D icon
+    'oil_sodium':     {'ramp': ((68, 109, 130), (105, 170, 196), (164, 204, 224)), 'gloss': True},      # Sodium Metal's pale blue oil, read off the 2D icon
+    'cap_teal':       {'ramp': ((14, 58, 66), (28, 95, 101), (58, 132, 136)), 'gloss': True},      # Sodium Metal's cap
     'pallet_wood':    {'ramp': ((132, 100, 66), (176, 138, 94), (206, 172, 128)), 'gloss': False},    # props only
     'alloy_copper':   {'ramp': ((178, 62, 36), (220, 96, 54), (238, 112, 62)), 'gloss': True},
     'wire_gold':      {'ramp': ((238, 160, 6), (247, 186, 48), (251, 206, 92)), 'gloss': True},
@@ -215,6 +252,10 @@ RB_FLAT = {
     'cube_yellow_line': (254, 250, 226),
     'cube_purple': (146, 88, 168),
     'cube_purple_line': (190, 144, 206),
+    'slag_crack':  (226, 184, 117),     # the rusty edge where slag's glassy crust broke
+    'slag_crack_shade': (180, 148, 95),
+    'flame_orange': (246, 140, 34),     # the carbide lamp's flame
+    'flame_yellow': (255, 228, 132),
     'bore':        (16, 32, 56),        # openings, slots and bores: the ink colour
 }
 for _oil in ('oil_naphtha', 'oil_light', 'oil_medium', 'oil_heavy'):

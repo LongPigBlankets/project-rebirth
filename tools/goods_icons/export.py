@@ -86,4 +86,9 @@ if __name__ == '__main__':
     standard_lines.standard_export(a.raw, big, a.size * RB.RB_SUPERSAMPLE, RB.RB_MARGIN, 1.0, outline, stipple, icon_export.vibrance)
     from PIL import Image
     Image.open(big).convert('RGBa').resize((a.size, a.size), Image.Resampling.LANCZOS).convert('RGBA').save(a.out)
+    solid = np.array(Image.open(a.out).convert('RGBA'))[..., 3] > 128; ys, xs = np.where(solid); n = solid.shape[0]
+    gaps = [float(q) * RB.RB_FILL['shown_at'] / n for q in (xs.min(), ys.min(), n - 1 - xs.max(), n - 1 - ys.max())]
+    big_at, big_gap = RB.RB_FILL.get('also', (RB.RB_FILL['shown_at'], RB.RB_FILL['max_gap'])); worst = max(gaps)
+    fits = worst <= RB.RB_FILL['max_gap'] and worst * big_at / RB.RB_FILL['shown_at'] <= big_gap
+    print('gaps at %d px (left, top, right, bottom):' % RB.RB_FILL['shown_at'], [round(g, 2) for g in gaps], 'ok' if fits else 'TOO SMALL: more than %.0f px at %d, or %.0f px at %d' % (RB.RB_FILL['max_gap'], RB.RB_FILL['shown_at'], big_gap, big_at))
     print('exported', a.out, {k: round(v * RB.RB_CANVAS / 800.0, 2) for k, v in outline['standard_weights'].items()})

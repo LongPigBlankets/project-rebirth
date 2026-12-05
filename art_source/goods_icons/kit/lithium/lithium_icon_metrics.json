@@ -1,0 +1,376 @@
+{
+  "revision": "lithium_v3",
+  "objects": 30,
+  "structural_hosts": [
+    "rb_li_up",
+    "rb_li_big",
+    "rb_li_small"
+  ],
+  "topology": "three short pink lithium billets: one lying, one upright and a small one in front",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "billets",
+  "dimensions": {
+    "part": {
+      "up": {
+        "r": 0.52,
+        "long": 1.35
+      },
+      "big": {
+        "r": 0.5,
+        "long": 1.1,
+        "way": [
+          -1.0,
+          0.75
+        ]
+      },
+      "small": {
+        "r": 0.35,
+        "long": 0.62,
+        "way": [
+          -0.3,
+          1.0
+        ]
+      },
+      "turn": 30.0,
+      "round": {
+        "round": 0.04,
+        "strips": [
+          40.0,
+          92.0
+        ],
+        "dots": 76.0,
+        "end_lit": [
+          232,
+          202,
+          206
+        ],
+        "end_dim": [
+          206,
+          176,
+          184
+        ]
+      },
+      "streak": [
+        -18.0,
+        9.0,
+        [
+          0.03,
+          0.97
+        ]
+      ],
+      "marks": {
+        "big": [
+          [
+            "bolt",
+            1,
+            [
+              0.04,
+              2.0
+            ],
+            [
+              0.96,
+              18.0
+            ],
+            3,
+            4.8,
+            13.0,
+            0
+          ],
+          [
+            "wedge",
+            1,
+            [
+              1.0,
+              -16.0
+            ],
+            [
+              0.42,
+              -4.0
+            ],
+            14.0
+          ],
+          [
+            "bolt",
+            2,
+            [
+              0.0,
+              48.0
+            ],
+            [
+              0.9,
+              66.0
+            ],
+            3,
+            4.2,
+            17.0,
+            1
+          ],
+          [
+            "bolt",
+            2,
+            [
+              0.24,
+              80.0
+            ],
+            [
+              1.0,
+              72.0
+            ],
+            2,
+            3.0,
+            10.0,
+            0
+          ],
+          [
+            "wedge",
+            3,
+            [
+              0.98,
+              30.0
+            ],
+            [
+              0.46,
+              38.0
+            ],
+            7.0
+          ]
+        ],
+        "up": [
+          [
+            "bolt",
+            1,
+            [
+              0.04,
+              -6.0
+            ],
+            [
+              0.96,
+              8.0
+            ],
+            3,
+            4.8,
+            13.0,
+            0
+          ],
+          [
+            "wedge",
+            1,
+            [
+              1.0,
+              22.0
+            ],
+            [
+              0.48,
+              30.0
+            ],
+            12.0
+          ],
+          [
+            "bolt",
+            2,
+            [
+              0.0,
+              52.0
+            ],
+            [
+              0.86,
+              62.0
+            ],
+            3,
+            4.2,
+            16.0,
+            1
+          ],
+          [
+            "bolt",
+            2,
+            [
+              0.3,
+              80.0
+            ],
+            [
+              1.0,
+              74.0
+            ],
+            2,
+            3.0,
+            10.0,
+            0
+          ],
+          [
+            "bolt",
+            3,
+            [
+              0.1,
+              -26.0
+            ],
+            [
+              0.94,
+              -18.0
+            ],
+            3,
+            3.0,
+            6.0,
+            0
+          ]
+        ],
+        "small": [
+          [
+            "bolt",
+            1,
+            [
+              0.08,
+              8.0
+            ],
+            [
+              0.92,
+              20.0
+            ],
+            2,
+            4.2,
+            12.0,
+            0
+          ],
+          [
+            "bolt",
+            2,
+            [
+              0.04,
+              50.0
+            ],
+            [
+              0.96,
+              64.0
+            ],
+            2,
+            3.6,
+            16.0,
+            1
+          ]
+        ]
+      },
+      "core": 0.36,
+      "bands": {
+        "at": [
+          [
+            -0.56,
+            -0.24
+          ],
+          [
+            0.14,
+            0.42
+          ]
+        ],
+        "turn": 35.0,
+        "rgb": [
+          238,
+          211,
+          214
+        ]
+      },
+      "facing": {
+        "up": 51.2,
+        "big": 66.5,
+        "small": 66.5
+      },
+      "at": {
+        "up": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "big": [
+          -0.2518,
+          -0.6479,
+          0.5005
+        ],
+        "small": [
+          0.7972,
+          -1.0836,
+          0.3505
+        ]
+      }
+    }
+  },
+  "camera_degrees": [
+    67.00000300280972,
+    0.0,
+    50.0000002530119
+  ],
+  "validation": [
+    "bbox world 2.04 x 2.36 x 1.35"
+  ],
+  "mesh_checks": {
+    "rb_li_up": {
+      "vertices": 4176,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_li_big": {
+      "vertices": 4176,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_li_small": {
+      "vertices": 4176,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.407,
+    "target": [
+      0.271,
+      -0.949,
+      0.736
+    ]
+  }
+}
