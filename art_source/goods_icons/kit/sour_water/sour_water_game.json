@@ -71,5 +71,14 @@
       "base_z": 0.0,
       "bytes": 4256
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 200.0,
+    "container_kg": 18.0,
+    "total_kg": 218.0,
+    "estimated_as": "water in a 200 litre steel drum",
+    "pickup_load_kg": 1308.0,
+    "pickup_payload_kg": 2500
+  }
 }

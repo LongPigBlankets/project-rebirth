@@ -71,5 +71,14 @@
       "base_z": 0.0,
       "bytes": 4248
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 156.0,
+    "container_kg": 18.0,
+    "total_kg": 174.0,
+    "estimated_as": "white spirit in a 200 litre steel drum",
+    "pickup_load_kg": 1044.0,
+    "pickup_payload_kg": 2500
+  }
 }

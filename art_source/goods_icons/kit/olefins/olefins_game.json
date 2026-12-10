@@ -44,5 +44,14 @@
       "base_z": 0.0,
       "bytes": 4320
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 30.1,
+    "container_kg": 35.0,
+    "total_kg": 65.1,
+    "estimated_as": "propylene, liquefied in a gas bottle holding 70 litres of water (77 outside)",
+    "pickup_load_kg": 651.0,
+    "pickup_payload_kg": 2500
+  }
 }

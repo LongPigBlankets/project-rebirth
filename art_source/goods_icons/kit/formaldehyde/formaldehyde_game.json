@@ -495,33 +495,42 @@
   "lods": [
     {
       "lod": 0,
-      "triangles": 811,
-      "vertices": 469,
+      "triangles": 863,
+      "vertices": 495,
       "height_m": 0.293,
       "width_m": 0.206,
       "depth_m": 0.131,
       "base_z": 0.0,
-      "bytes": 30328
+      "bytes": 31468
     },
     {
       "lod": 1,
-      "triangles": 258,
-      "vertices": 143,
+      "triangles": 288,
+      "vertices": 158,
       "height_m": 0.293,
       "width_m": 0.204,
       "depth_m": 0.127,
       "base_z": 0.0,
-      "bytes": 13756
+      "bytes": 14620
     },
     {
       "lod": 2,
-      "triangles": 86,
-      "vertices": 51,
+      "triangles": 88,
+      "vertices": 52,
       "height_m": 0.293,
       "width_m": 0.203,
       "depth_m": 0.127,
       "base_z": 0.0,
-      "bytes": 6636
+      "bytes": 6720
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 5.45,
+    "container_kg": 0.25,
+    "total_kg": 5.7,
+    "estimated_as": "formalin, 37% in a 5 litre plastic can",
+    "pickup_load_kg": 530.1,
+    "pickup_payload_kg": 2500
+  }
 }

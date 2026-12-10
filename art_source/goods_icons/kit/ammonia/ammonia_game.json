@@ -44,5 +44,14 @@
       "base_z": 0.0,
       "bytes": 4320
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 37.1,
+    "container_kg": 42.0,
+    "total_kg": 79.1,
+    "estimated_as": "ammonia, liquefied in a gas bottle holding 70 litres of water (77 outside)",
+    "pickup_load_kg": 791.0,
+    "pickup_payload_kg": 2500
+  }
 }

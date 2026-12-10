@@ -60,6 +60,6 @@
     "pile_top_m": 0.556,
     "estimated_as": "steel scrap in a 1.5 mm steel bin",
     "pickup_load_kg": 292.1,
-    "pickup_payload_kg": 300
+    "pickup_payload_kg": 2500
   }
 }

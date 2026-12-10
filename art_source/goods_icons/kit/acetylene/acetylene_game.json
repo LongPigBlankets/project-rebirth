@@ -44,5 +44,14 @@
       "base_z": 0.0,
       "bytes": 4324
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 11.9,
+    "container_kg": 133.0,
+    "total_kg": 144.9,
+    "estimated_as": "acetylene, dissolved in acetone in a gas bottle holding 70 litres of water (77 outside)",
+    "pickup_load_kg": 1449.0,
+    "pickup_payload_kg": 2500
+  }
 }

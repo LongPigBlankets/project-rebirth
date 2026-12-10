@@ -495,33 +495,42 @@
   "lods": [
     {
       "lod": 0,
-      "triangles": 770,
-      "vertices": 425,
+      "triangles": 820,
+      "vertices": 450,
       "height_m": 0.293,
       "width_m": 0.206,
       "depth_m": 0.132,
       "base_z": 0.0,
-      "bytes": 28348
+      "bytes": 29584
     },
     {
       "lod": 1,
-      "triangles": 266,
-      "vertices": 152,
+      "triangles": 294,
+      "vertices": 166,
       "height_m": 0.293,
       "width_m": 0.204,
       "depth_m": 0.129,
       "base_z": 0.0,
-      "bytes": 14160
+      "bytes": 14940
     },
     {
       "lod": 2,
-      "triangles": 86,
-      "vertices": 51,
+      "triangles": 88,
+      "vertices": 52,
       "height_m": 0.293,
       "width_m": 0.203,
       "depth_m": 0.127,
       "base_z": 0.0,
-      "bytes": 6632
+      "bytes": 6716
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 4.4,
+    "container_kg": 0.25,
+    "total_kg": 4.7,
+    "estimated_as": "lubricating oil in a 5 litre plastic can",
+    "pickup_load_kg": 437.1,
+    "pickup_payload_kg": 2500
+  }
 }

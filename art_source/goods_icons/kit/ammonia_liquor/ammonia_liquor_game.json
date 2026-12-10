@@ -495,33 +495,42 @@
   "lods": [
     {
       "lod": 0,
-      "triangles": 812,
-      "vertices": 468,
+      "triangles": 860,
+      "vertices": 492,
       "height_m": 0.293,
       "width_m": 0.206,
       "depth_m": 0.131,
       "base_z": 0.0,
-      "bytes": 30156
+      "bytes": 31344
     },
     {
       "lod": 1,
-      "triangles": 258,
-      "vertices": 143,
+      "triangles": 288,
+      "vertices": 158,
       "height_m": 0.293,
       "width_m": 0.204,
       "depth_m": 0.127,
       "base_z": 0.0,
-      "bytes": 13760
+      "bytes": 14624
     },
     {
       "lod": 2,
-      "triangles": 86,
-      "vertices": 51,
+      "triangles": 88,
+      "vertices": 52,
       "height_m": 0.293,
       "width_m": 0.203,
       "depth_m": 0.127,
       "base_z": 0.0,
-      "bytes": 6640
+      "bytes": 6724
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 4.5,
+    "container_kg": 0.25,
+    "total_kg": 4.8,
+    "estimated_as": "ammonia solution, 25% in a 5 litre plastic can",
+    "pickup_load_kg": 446.4,
+    "pickup_payload_kg": 2500
+  }
 }

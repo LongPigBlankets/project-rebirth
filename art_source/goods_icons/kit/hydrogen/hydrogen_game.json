@@ -307,5 +307,14 @@
       "base_z": 0.0,
       "bytes": 7572
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 0.3,
+    "container_kg": 25.0,
+    "total_kg": 25.3,
+    "estimated_as": "hydrogen in a 20 litre steel cylinder for 200 bar, with its valve",
+    "pickup_load_kg": 1290.3,
+    "pickup_payload_kg": 2500
+  }
 }

@@ -71,5 +71,14 @@
       "base_z": 0.0,
       "bytes": 3376
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 240.0,
+    "container_kg": 18.0,
+    "total_kg": 258.0,
+    "estimated_as": "coal tar in a 200 litre steel drum",
+    "pickup_load_kg": 1548.0,
+    "pickup_payload_kg": 2500
+  }
 }

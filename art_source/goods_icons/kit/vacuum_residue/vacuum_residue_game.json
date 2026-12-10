@@ -71,5 +71,14 @@
       "base_z": 0.0,
       "bytes": 3400
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 206.0,
+    "container_kg": 18.0,
+    "total_kg": 224.0,
+    "estimated_as": "vacuum residue in a 200 litre steel drum",
+    "pickup_load_kg": 1344.0,
+    "pickup_payload_kg": 2500
+  }
 }

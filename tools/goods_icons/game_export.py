@@ -332,10 +332,15 @@ def canister(lod, body, cap, mark, P=None, **_):
     shape = rb_can_shape(P if lod == 0 else dict(P, swell=0.0))
     for v in bm.verts:
         v.co = shape(*v.co)
-    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(1.2), verts=bm.verts[:], edges=bm.edges[:])
-    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    # No dissolve_limit here: it merged nearly flat faces, but broke ties differently on each run, so no two exports matched.
+    # The steps above make the same triangles every run but list them in a different order, so they are added in a fixed
+    # one: each starting at its least corner (keeping its winding), sorted by those corners.
+    tris = []
     for f in bm.faces:
-        B.face([unit(*v.co) for v in f.verts], c_body)
+        p = [unit(*v.co) for v in f.verts]; key = [tuple(round(c, 6) for c in q) for q in p]; first = key.index(min(key))
+        tris.append((key[first:] + key[:first], p[first:] + p[:first]))
+    for _, p in sorted(tris, key=lambda t: t[0]):
+        B.face(p, c_body)
     bm.free()
     # Neck and tilted cap.
     ax = Vector((P['cap_axis'][0], 0.0, P['cap_axis'][1])).normalized(); c = Vector((P['cap_centre'][0], 0.0, P['cap_centre'][1])); u = Vector((ax.z, 0.0, -ax.x))
@@ -1730,6 +1735,11 @@ def scrap_piece(rnd, lod, P=SCRAP_PIECES):
     return faces, volume * P['kg_m3']
 
 
+# The bin and its scrap together (approved at this weight, when the pickup carried 300 kg). The pickup now carries
+# more, but the pile is the approved one.
+SCRAP_FILL_KG = 295.0
+
+
 def scrap_bin_kg(P=SCRAP_BIN):
     (hx, hy), p, H, M = P['half'], P['plate'], P['wall'], P['hump']; hw, hl, ht = hx - p - M['u'], M['v'][1] - M['v'][0], M['top']
     area = (2 * (hx - p)) * (2 * (hy - p)) - 2 * hw * hl + 2 * (2 * hy * H - hl * ht) + 2 * (2 * hx * H) + 2 * (hw * hl + hl * ht + 2 * hw * ht)
@@ -1777,7 +1787,7 @@ def scrap_bin(lod, P=SCRAP_BIN, S=SCRAP_PIECES):
             if abs(u) < hx - p - 0.002 and abs(v) < hy - p - 0.002:
                 H0[(i, j)] = M['top'] + p if abs(u) > M['u'] - 0.002 and M['v'][0] - p < v < M['v'][1] + p else P['lift'] + 0.01
     H = dict(H0); rnd = random.Random(S['seed']); sx, sy = S['spread']
-    tare = scrap_bin_kg(P); load = loads.PAYLOAD_KG['pickup'] - tare - 5.0
+    tare = scrap_bin_kg(P); load = SCRAP_FILL_KG - tare
     placed, mass = drop_pieces(scrap_piece, H, lambda r: (r.gauss(0.0, sx), r.gauss(0.0, sy)), S['tries'], load, rnd, S['tilt'])
     scrap_bin_shell(B, lod, P)
     if lod < 2:
@@ -1849,7 +1859,7 @@ def slag_heap(lod, P=SLAG_HEAP):
 # Owner, 2026-11-30: one layer, ten to a pickup, touching, all facing the same way. Decided for
 # Coal Gas; it applies to every good in the same bottle because the size is the same.
 GOODS = {good: {'part': gas_bottle, 'wall_width_m': 0.502,
-                'load': {'vehicle': 'pickup', 'count': 10, 'rows_from_cab': [3, 2, 2, 3], 'layers': 1},
+                'load': {'vehicle': 'pickup', 'count': 10, 'rows_from_cab': [3, 2, 2, 3], 'layers': 1}, 'container': 'bottle',
                 'kwargs': {'colours': spec['colours'], 'mark': spec['mark']}}
          for good, spec in list(RB_BOTTLED_GASES.items()) + list(RB_SHIPPING_BOTTLES.items())}
 
@@ -1922,6 +1932,8 @@ def chemical_goods():
                         'positions_m': [[round(x, 4), round(y, 4), layer] for x, y, layer in pts]}
         if spec['shape'] in ('can', 'tall'):
             spec['load']['rows_from_cab'] = [n for _, n in (loads.can_rows if spec['shape'] == 'can' else loads.tall_rows)()]
+        if spec['shape'] in loads.CONTAINERS:
+            spec['container'] = spec['shape']
     return out
 
 
@@ -1941,8 +1953,10 @@ if __name__ == '__main__':
             bpy.ops.wm.read_factory_settings(use_empty=True)
             tag = look.lstrip('_') + '_lod%d' % lod if look else 'lod%d' % lod
             built = spec['part'](lod, **spec['kwargs'], **looks[look])
-            if hasattr(built, 'weight'):
-                report['weight'] = dict(built.weight, pickup_load_kg=round(built.weight['total_kg'] * spec['load']['count'], 1), pickup_payload_kg=loads.PAYLOAD_KG['pickup'])
+            if spec.get('load'):                # every good with a pickup load is weighed, and the load must not pass the payload
+                weight = built.weight if hasattr(built, 'weight') else loads.weigh(good, spec['container'])
+                report['weight'] = dict(weight, pickup_load_kg=round(weight['total_kg'] * spec['load']['count'], 1), pickup_payload_kg=loads.PAYLOAD_KG['pickup'])
+                assert report['weight']['pickup_load_kg'] <= loads.PAYLOAD_KG['pickup'], (good, report['weight'])
             ob = built.finish('%s_%s' % (good, tag), spec['wall_width_m'])
             bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
             opts = dict(filepath=str(out / ('%s_%s.glb' % (good, tag))), export_format='GLB', use_selection=True, export_apply=True, export_yup=True)

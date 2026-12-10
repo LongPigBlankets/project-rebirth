@@ -312,5 +312,14 @@
     "good": "air_gas",
     "grade": 3,
     "gas": "neon"
+  },
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 3.2,
+    "container_kg": 25.0,
+    "total_kg": 28.2,
+    "estimated_as": "neon in a 20 litre steel cylinder for 200 bar, with its valve",
+    "pickup_load_kg": 1438.2,
+    "pickup_payload_kg": 2500
   }
 }

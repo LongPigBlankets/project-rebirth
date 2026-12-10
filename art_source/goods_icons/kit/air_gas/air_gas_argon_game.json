@@ -312,5 +312,14 @@
     "good": "air_gas",
     "grade": 2,
     "gas": "argon"
+  },
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 6.6,
+    "container_kg": 25.0,
+    "total_kg": 31.6,
+    "estimated_as": "argon in a 20 litre steel cylinder for 200 bar, with its valve",
+    "pickup_load_kg": 1611.6,
+    "pickup_payload_kg": 2500
   }
 }

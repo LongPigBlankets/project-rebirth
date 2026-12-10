@@ -495,33 +495,42 @@
   "lods": [
     {
       "lod": 0,
-      "triangles": 924,
-      "vertices": 629,
+      "triangles": 970,
+      "vertices": 652,
       "height_m": 0.293,
       "width_m": 0.206,
       "depth_m": 0.13,
       "base_z": 0.0,
-      "bytes": 36352
+      "bytes": 37460
     },
     {
       "lod": 1,
-      "triangles": 254,
-      "vertices": 143,
+      "triangles": 284,
+      "vertices": 158,
       "height_m": 0.293,
       "width_m": 0.203,
       "depth_m": 0.126,
       "base_z": 0.0,
-      "bytes": 13432
+      "bytes": 14296
     },
     {
       "lod": 2,
-      "triangles": 82,
-      "vertices": 51,
+      "triangles": 84,
+      "vertices": 52,
       "height_m": 0.293,
       "width_m": 0.199,
       "depth_m": 0.126,
       "base_z": 0.0,
-      "bytes": 6312
+      "bytes": 6396
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 9.2,
+    "container_kg": 0.25,
+    "total_kg": 9.5,
+    "estimated_as": "concentrated sulphuric acid in a 5 litre plastic can",
+    "pickup_load_kg": 883.5,
+    "pickup_payload_kg": 2500
+  }
 }

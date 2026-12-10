@@ -78,5 +78,14 @@
         "prop": "amine_fill20"
       }
     ]
+  },
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 1010.0,
+    "container_kg": 60.0,
+    "total_kg": 1070.0,
+    "estimated_as": "ethanolamine solution in a 1000 litre IBC tote with its cage and pallet",
+    "pickup_load_kg": 1070.0,
+    "pickup_payload_kg": 2500
   }
 }
