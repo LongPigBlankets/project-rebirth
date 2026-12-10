@@ -1,0 +1,147 @@
+{
+  "revision": "carbonated_beverage_v1",
+  "objects": 69,
+  "structural_hosts": [
+    "rb_soda_clear",
+    "rb_soda_clear_soda",
+    "rb_soda_clear_cap",
+    "rb_soda_orange",
+    "rb_soda_orange_soda",
+    "rb_soda_orange_cap",
+    "rb_soda_can",
+    "rb_soda_can_lid"
+  ],
+  "topology": "a stubby glass bottle of orange soda and a taller one of clear soda, both under crown caps, and a red drinks can with a cream band in front",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "part": {
+      "orange": [
+        0.0,
+        0.0
+      ],
+      "clear": [
+        1.209,
+        0.31
+      ],
+      "can": [
+        0.598,
+        -1.03
+      ]
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.26 x 8.29 x 3.18"
+  ],
+  "mesh_checks": {
+    "rb_soda_clear": {
+      "vertices": 24642,
+      "faces": 24800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_soda_clear_soda": {
+      "vertices": 9730,
+      "faces": 9856,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_soda_clear_cap": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_soda_orange": {
+      "vertices": 28482,
+      "faces": 28640,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_soda_orange_soda": {
+      "vertices": 9730,
+      "faces": 9856,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_soda_orange_cap": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_soda_can": {
+      "vertices": 2082,
+      "faces": 2240,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_soda_can_lid": {
+      "vertices": 1762,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.889,
+    "target": [
+      0.613,
+      -1.328,
+      1.749
+    ]
+  }
+}

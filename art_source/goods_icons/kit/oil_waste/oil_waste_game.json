@@ -1,0 +1,75 @@
+{
+  "good": "oil_waste",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 0.5498120300751879,
+  "load": {
+    "vehicle": "pickup",
+    "count": 6,
+    "layers": 1,
+    "layer_height_m": 0.876,
+    "positions_m": [
+      [
+        -0.2575,
+        0.6525,
+        0
+      ],
+      [
+        0.2575,
+        0.93,
+        0
+      ],
+      [
+        -0.2575,
+        1.2375,
+        0
+      ],
+      [
+        0.2575,
+        1.515,
+        0
+      ],
+      [
+        -0.2575,
+        1.8225,
+        0
+      ],
+      [
+        0.2575,
+        2.1,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 656,
+      "vertices": 399,
+      "height_m": 0.876,
+      "width_m": 0.585,
+      "depth_m": 0.576,
+      "base_z": 0.0,
+      "bytes": 29840
+    },
+    {
+      "lod": 1,
+      "triangles": 148,
+      "vertices": 87,
+      "height_m": 0.876,
+      "width_m": 0.563,
+      "depth_m": 0.572,
+      "base_z": 0.0,
+      "bytes": 7344
+    },
+    {
+      "lod": 2,
+      "triangles": 42,
+      "vertices": 25,
+      "height_m": 0.876,
+      "width_m": 0.571,
+      "depth_m": 0.494,
+      "base_z": 0.0,
+      "bytes": 4252
+    }
+  ]
+}

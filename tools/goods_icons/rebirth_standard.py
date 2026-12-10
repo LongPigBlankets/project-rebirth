@@ -68,6 +68,11 @@ RB_VIEWS = {
     'block':         {'yaw': 43.0, 'elevation': 35.0},     # a block seen almost corner on
     'group':         {'yaw': 0.0, 'elevation': 20.0},      # several things on the ground: high enough to see how they are arranged
     'raised':        {'yaw': 0.0, 'elevation': 18.0},      # head on from higher up: lids, and puddles on the ground
+    'bucket':        {'yaw': 0.0, 'elevation': 28.0},      # an open bucket: high enough to see what is in it
+    'pan':           {'yaw': 0.0, 'elevation': 38.0},      # a pan full to the brim: from high enough to see what is in it
+    'tray':          {'yaw': -14.0, 'elevation': 40.0},    # a shallow tray, as in the AI Oil Waste icon: high enough to see across what is in it, turned a little
+    'tin':           {'yaw': 14.0, 'elevation': 15.0},     # a rectangular tin's front, its narrow side and its top just showing
+    'jerrycan':      {'yaw': 26.0, 'elevation': 16.0},     # a jerry can's broad side, turned to show its narrow end and its top
 }
 
 
@@ -157,6 +162,36 @@ RB_PALETTE = {
     'enamel_teal':    {'ramp': ((6, 78, 92), (16, 120, 138), (98, 186, 198)), 'gloss': True},
     'enamel_olive':   {'ramp': ((80, 82, 34), (122, 124, 58), (178, 180, 110)), 'gloss': True},
     'enamel_royal':   {'ramp': ((32, 46, 126), (58, 84, 190), (120, 146, 230)), 'gloss': True},
+    'enamel_cobalt':  {'ramp': ((0, 52, 140), (0, 72, 182), (84, 138, 200)), 'gloss': True},      # Kerosene's safety can, read off its AI icon
+    'tin_teal':       {'ramp': ((0, 38, 54), (4, 68, 76), (14, 96, 104)), 'gloss': True},       # Solvent's tin, read off its AI icon
+    'tin_gold':       {'ramp': ((124, 94, 54), (162, 132, 86), (226, 188, 116)), 'gloss': True},    # a tin's lacquered seams and cap
+    'tin_plate':      {'ramp': ((122, 110, 94), (184, 170, 148), (204, 192, 170)), 'gloss': True},  # a tin's bare top, read off the AI Solvent icon
+    'galvanised':     {'ramp': ((86, 94, 108), (158, 158, 160), (190, 190, 192)), 'gloss': True},   # Tar's bucket, read off its AI icon
+    'tar_black':      {'ramp': ((6, 9, 12), (14, 19, 23), (26, 33, 39)), 'gloss': True},          # tar, read off the AI Tar icon
+    'pan_steel':      {'ramp': ((50, 70, 96), (96, 112, 134), (132, 146, 166)), 'gloss': True},     # Vacuum Residue's saucepan, read off its AI icon
+    'residue_brown':  {'ramp': ((40, 24, 18), (58, 34, 26), (82, 52, 40)), 'gloss': False},       # vacuum residue, read off the AI icon
+    'tray_blue':      {'ramp': ((44, 66, 96), (82, 112, 142), (112, 140, 166)), 'gloss': True},     # Oil Waste's drain pan, read off its AI icon
+    'oil_used':       {'ramp': ((22, 12, 6), (32, 18, 10), (44, 28, 18)), 'gloss': False},          # used oil, read off the AI Oil Waste icon
+    'milk':           {'ramp': ((149, 163, 152), (235, 224, 208), (242, 234, 220)), 'gloss': False},      # milk, read off the AI Milk icon (its surface: milk_top)
+    'glass_bottle':   {'ramp': ((120, 150, 146), (168, 196, 193), (214, 232, 228)), 'gloss': True},      # Milk's bottle and tumbler glass
+    'cap_milk':       {'ramp': ((46, 78, 120), (83, 123, 165), (150, 180, 210)), 'gloss': True},         # Milk's crimped cap
+    'vinegar_red':    {'ramp': ((64, 13, 25), (107, 8, 35), (145, 16, 40)), 'gloss': False},        # Vinegar: wine vinegar, read off its AI icon
+    'vinegar_amber':  {'ramp': ((150, 63, 9), (216, 118, 6), (226, 136, 12)), 'gloss': False},      # cider vinegar
+    'glass_clear':    {'ramp': ((146, 144, 136), (180, 177, 170), (214, 208, 192)), 'gloss': True},  # Vinegar's clear glass, as grey as in its AI icon
+    'cap_wine':       {'ramp': ((75, 15, 22), (160, 20, 41), (176, 28, 46)), 'gloss': True},
+    'cap_gold':       {'ramp': ((158, 97, 12), (238, 170, 38), (246, 182, 50)), 'gloss': True},
+    'label_paper':    {'ramp': ((233, 191, 121), (251, 227, 179), (252, 233, 192)), 'gloss': False},   # paper labels on food and drink
+    'oil_veg':        {'ramp': ((180, 109, 4), (244, 183, 4), (250, 198, 39)), 'gloss': False},      # Vegetable Oil, read off its AI icon
+    'cap_olive':      {'ramp': ((72, 85, 57), (118, 124, 51), (134, 140, 62)), 'gloss': True},       # its knurled cap
+    'soda_orange':    {'ramp': ((195, 65, 1), (249, 111, 1), (250, 124, 16)), 'gloss': False},     # Carbonated Beverage: orange soda, read off its AI icon
+    'soda_clear':     {'ramp': ((63, 114, 122), (143, 186, 185), (162, 198, 194)), 'gloss': False},  # clear soda
+    'cap_cream':      {'ramp': ((199, 184, 151), (238, 220, 191), (244, 228, 200)), 'gloss': True},  # the crown caps
+    'cap_soda_teal':  {'ramp': ((76, 129, 136), (156, 192, 191), (176, 206, 200)), 'gloss': True},
+    'can_red':        {'ramp': ((81, 14, 28), (166, 21, 34), (182, 36, 46)), 'gloss': True},        # the drinks can
+    'can_green':      {'ramp': ((8, 36, 20), (32, 72, 44), (44, 88, 56)), 'gloss': True},         # the beer can, read off the AI Beer icon
+    'foam':           {'ramp': ((232, 204, 146), (252, 240, 204), (252, 248, 236)), 'gloss': False},   # the beer's head
+    'oiler_green':    {'ramp': ((2, 60, 52), (10, 88, 66), (20, 108, 80)), 'gloss': True},         # Lubricant's oil can, read off its AI icon
+    'oiler_brass':    {'ramp': ((124, 76, 36), (196, 140, 58), (218, 164, 76)), 'gloss': True},    # the oiler's collar, pump and spout
     'enamel_white':   {'ramp': ((170, 182, 194), (236, 238, 234), (252, 251, 246)), 'gloss': True},
     'enamel_grey':       {'ramp': ((90, 98, 106), (132, 140, 148), (178, 186, 192)), 'gloss': True},
     'enamel_light_grey': {'ramp': ((140, 150, 158), (192, 199, 204), (228, 232, 234)), 'gloss': True},
@@ -228,6 +263,8 @@ RB_PALETTE.update({
     'cap_red':       {'ramp': ((146, 22, 22), (204, 42, 36), (232, 82, 70)), 'gloss': True},
     'drum_red':      {'ramp': ((136, 12, 18), (188, 26, 32), (218, 58, 54)), 'gloss': True},
     'drum_slate':    {'ramp': ((54, 82, 98), (80, 112, 132), (116, 150, 170)), 'gloss': True},
+    'drum_brown':    {'ramp': ((72, 40, 22), (108, 64, 36), (150, 98, 62)), 'gloss': True},      # Vacuum Residue's and Oil Waste's drums (owner: brown)
+    'drum_black':    {'ramp': ((22, 24, 28), (40, 44, 50), (80, 86, 94)), 'gloss': True},       # Tar's drum: black enamel, light enough for its beads to read
     'label_navy':    {'ramp': ((16, 32, 66), (26, 50, 98), (44, 74, 130)), 'gloss': False},
     'label_light_blue':  {'ramp': ((100, 160, 198), (146, 202, 232), (200, 230, 246)), 'gloss': False},
     'label_pink_purple': {'ramp': ((134, 66, 148), (184, 106, 196), (222, 168, 228)), 'gloss': False},
@@ -236,6 +273,154 @@ RB_PALETTE.update({
 RB_FLAT = {
     'cream_print': RB_CREAM,            # printed marks and labels
     'ink_print':   RB_INK_RGB,          # lettering and dark marks
+    'drop_yellow': (252, 188, 10),      # Kerosene's barrel: the droplet in its can's lever yellow
+    'milk_top':    (249, 241, 224),     # the top of the milk, lit from above (AI Milk icon)
+    'vinegar_red_top': (183, 30, 50),   # Vinegar (AI icon): each vinegar's top, its edge, and the light on it
+    'vinegar_red_edge': (64, 13, 25),
+    'vinegar_red_glint': (242, 156, 139),
+    'vinegar_amber_top': (225, 131, 4),
+    'vinegar_amber_edge': (150, 63, 9),
+    'vinegar_amber_glint': (251, 208, 105),
+    'grape_purple': (101, 39, 78),      # the label prints
+    'leaf_green':  (67, 98, 43),
+    'apple_red':   (197, 36, 32),
+    'apple_stem':  (90, 43, 28),
+    'oil_veg_top': (250, 200, 48),      # Vegetable Oil (AI icon): the oil's top, edge, half-shade, light and raised bottom
+    'oil_veg_edge': (180, 109, 4),
+    'oil_veg_deep': (215, 144, 5),
+    'oil_veg_glint': (255, 212, 54),
+    'oil_veg_base': (252, 209, 80),
+    'cap_olive_rib': (39, 45, 35),      # the cap's knurling and the light on its top
+    'cap_olive_glint': (160, 168, 100),
+    'sunflower_petal': (240, 171, 0),
+    'sunflower_centre': (110, 50, 20),
+    'soda_orange_top': (249, 171, 66),  # Carbonated Beverage (AI icon): the orange soda's top and the light on it
+    'soda_orange_glint': (252, 220, 174),
+    'soda_glass':  (176, 208, 200),     # the bottles' pale green glass, its shade side, its lit rim, and the bubbles' shadows
+    'soda_glass_shade': (59, 112, 122),
+    'soda_glass_rim': (168, 204, 197),
+    'soda_clear_top': (227, 236, 226),  # the clear soda's top, its far edge, its lit rim, its bubbles
+    'soda_clear_edge': (91, 137, 140),
+    'soda_clear_rim': (162, 198, 194),
+    'soda_bubble': (192, 218, 210),
+    'can_red_glint': (251, 170, 148),   # the can: the light on its paint above and below the band, the band and its shade
+    'can_red_glint_low': (221, 93, 92),
+    'can_band': (249, 230, 194),
+    'can_band_shade': (228, 203, 163),
+    'can_rim': (240, 228, 213),         # its seam, its lid, the lid's inner wall, its ring pull, its bare bottom
+    'can_lid': (178, 177, 176),
+    'can_lid_dark': (91, 103, 115),
+    'can_tab': (240, 222, 201),
+    'can_silver': (187, 192, 194),
+    'can_green_glint': (152, 180, 132),  # the beer can: the light down its paint; the opened mouth in its lid
+    'can_mouth': (28, 38, 50),
+    'beer_ridge': (252, 182, 2),        # beer, seen through the panelled mug: between the panels, in a panel, a panel's shaded wall,
+    'beer_orange': (233, 140, 0),       # under the head, the glint down the lit panel
+    'beer_panel_dark': (155, 76, 1),
+    'beer_top_band': (199, 108, 6),
+    'beer_glint': (251, 215, 118),
+    'foam_glass': (248, 220, 164),      # the head inside the glass
+    'beer_glass': (176, 176, 172),      # the mug's glass: its walls and handle, its thick base, the light through the base
+    'beer_glass_dark': (120, 128, 132),
+    'beer_base_light': (210, 204, 188),
+    'wine_bottle': (68, 74, 27),        # the wine bottle's green glass: lit, its shade, the pale light down it below the shoulder
+    'wine_bottle_shade': (20, 27, 44),
+    'wine_bottle_glint': (182, 170, 104),
+    'capsule_red': (138, 24, 48),       # the foil capsule over its cork: lit, shade, its glint
+    'capsule_dark': (82, 8, 32),
+    'capsule_glint': (228, 98, 104),
+    'wine_label': (236, 212, 176),      # its plain paper label
+    'wine_label_shade': (204, 180, 140),
+    'wine_glass': (146, 162, 176),      # the wine glass, and the light on its far side and foot
+    'wine_glass_light': (174, 186, 192),
+    'wine_red': (93, 0, 26),            # red wine, seen through the glass: its body, shade, surface and glint
+    'wine_dark': (62, 0, 18),
+    'wine_top': (164, 8, 42),
+    'wine_glint': (222, 4, 42),
+    'wine_top_glint': (242, 175, 172),  # the glass's glint where the wine's surface shows through it
+    'water_lit': (164, 219, 251),       # the water droplets (Water): the front one lit, mid and shaded; the two behind it
+    'water_mid': (134, 204, 245),
+    'water_shade': (63, 142, 206),
+    'water_back_lit': (146, 210, 244),
+    'water_back_mid': (96, 172, 227),
+    'water_back_shade': (40, 116, 184),
+    'bw_air': (180, 222, 238),          # the water-cooler bottle (Bottled Water): its plastic above the water, the water, its surface
+    'bw_water': (156, 207, 232),
+    'bw_surface': (220, 243, 250),
+    'bw_meniscus': (125, 188, 220),     # the surface's edge, and the band just under it
+    'bw_edge': (189, 232, 248),         # light down the left edge, then beside the cream stripe
+    'bw_left': (169, 215, 237),
+    'bw_shade': (88, 150, 185),         # the shade down the right, the lit rim beyond it
+    'bw_rim': (154, 210, 236),
+    'bw_ring_face': (144, 201, 229),    # a moulded ring: its face, the light along its top, its sloping top, its edge lines
+    'bw_ring_light': (170, 219, 240),
+    'bw_ring_bevel': (120, 186, 220),
+    'bw_ring_line': (66, 140, 185),
+    'bw_shoulder_shade': (115, 179, 209),
+    'bw_neck': (146, 200, 218),
+    'bw_neck_shade': (88, 157, 190),
+    'bw_collar_line': (42, 112, 154),
+    'bw_cap': (29, 122, 204),           # its cap: side, top, light, shade, ribs
+    'bw_cap_top': (50, 138, 208),
+    'bw_cap_light': (165, 214, 246),
+    'bw_cap_shade': (18, 94, 181),
+    'bw_cap_rib': (9, 62, 132),
+    'bw_left_dark': (131, 191, 222),    # the bottle again: the darker band inside the left edge, its plastic's rim above the water,
+    'bw_air_rim': (156, 208, 227),      # the collar, the deep water in the bottom ring and below it
+    'bw_collar': (161, 210, 229),
+    'bw_deep': (106, 175, 211),
+    'bw_bottom': (117, 182, 215),
+    'up_air': (232, 234, 227),          # the wash bottle (Ultrapure Water): its frosted plastic above the water, then by angle
+    'up_air_mid': (216, 226, 226),      # to screen right its middle tone, shade and lit rim
+    'up_air_shade': (180, 192, 196),
+    'up_air_rim': (209, 220, 219),
+    'up_crease': (184, 196, 199),       # the line where the shoulder meets the neck
+    'up_edge': (228, 230, 223),         # its wall's edge down the left, in the water
+    'up_water_left': (203, 224, 235),
+    'up_glint': (244, 247, 244),        # the light down the left, in the water
+    'up_water': (194, 218, 231),        # the water seen through it, by angle as above
+    'up_water_mid': (186, 214, 229),
+    'up_water_shade': (150, 181, 197),
+    'up_water_rim': (204, 219, 223),
+    'up_surface': (204, 227, 241),      # the water's top, its right part, its front edge
+    'up_surface_shade': (188, 216, 234),
+    'up_surface_edge': (230, 243, 247),
+    'up_floor': (206, 230, 242),        # the bottle's floor seen through the water, the band along its foot
+    'up_bottom': (193, 215, 221),
+    'up_tube': (211, 224, 223),         # the dip tube: in the air (body, edges, light), in the water, its cut end
+    'up_tube_edge': (192, 211, 217),
+    'up_tube_light': (253, 250, 237),
+    'up_tube_wet': (203, 223, 228),
+    'up_tube_wet_edge': (160, 195, 216),
+    'up_tube_wet_light': (240, 245, 241),
+    'up_tube_end': (149, 185, 206),
+    'up_spout': (216, 225, 224),        # the spout: its middle tone, shade, light, lit rim, the bore at its tip
+    'up_spout_shade': (193, 210, 214),
+    'up_spout_light': (253, 250, 236),
+    'up_spout_rim': (232, 237, 236),
+    'up_bore': (8, 40, 72),
+    'up_cap': (84, 168, 231),           # its cap: side, top, shade, grooves (lit and shaded side), top edge, its glint
+    'up_cap_top': (91, 174, 235),
+    'up_cap_shade': (72, 155, 217),
+    'up_cap_groove': (42, 113, 170),
+    'up_cap_groove_dark': (31, 98, 154),
+    'up_cap_edge': (154, 204, 239),
+    'hw_cream': (254, 243, 208),        # the radiator (Hot Water): its cream enamel by tone, and the rim where it turns away
+    'hw_cream_light': (253, 252, 232),
+    'hw_cream_shade': (213, 202, 176),
+    'hw_cream_rim': (222, 210, 185),
+    'hw_brass': (210, 146, 44),         # its valve's brass
+    'hw_brass_light': (253, 235, 153),
+    'hw_brass_shade': (131, 86, 21),
+    'hw_brass_rim': (225, 156, 46),
+    'hw_wheel': (236, 50, 48),          # the handwheel: its red, its gloss, its shade and the rim where it turns away
+    'hw_wheel_light': (252, 122, 76),
+    'hw_wheel_shade': (154, 20, 31),
+    'hw_wheel_rim': (234, 41, 51),
+    'hw_heat': (253, 144, 10),          # the heat lines and the light along them
+    'hw_heat_light': (254, 224, 150),
+    'oil_sheen':   (126, 78, 16),       # the amber sheen marbled through used oil (AI Oil Waste icon)
+    'oil_stream':  (222, 140, 10),      # the stream of oil from Lubricant's oiler
     'hazard_red':  (222, 28, 36),       # hazard signs use the industry's own colours: red, white and black
     'hazard_white': (255, 255, 255),
     'hazard_black': (0, 0, 0),
