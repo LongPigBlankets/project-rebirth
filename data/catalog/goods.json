@@ -594,7 +594,6 @@
   {"id": "naphtha", "name": "Naphtha", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
   {"id": "kerosene", "name": "Kerosene", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
   {"id": "diesel", "name": "Diesel", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
-  {"id": "motor_spirit", "name": "Motor Spirit", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
   {"id": "medium_oil_fraction", "name": "Medium Oil Fraction", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
   {"id": "heavy_oil_fraction", "name": "Heavy Oil Fraction", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
   {"id": "vacuum_residue", "name": "Vacuum Residue", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},

@@ -655,7 +655,6 @@
   {"good_id": "kerosene", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "diesel", "level": 1, "name": "Stale diesel", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "diesel", "level": 2, "name": "Diesel", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "motor_spirit", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "medium_oil_fraction", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "heavy_oil_fraction", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "vacuum_residue", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
