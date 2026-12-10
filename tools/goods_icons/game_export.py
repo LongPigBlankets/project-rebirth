@@ -345,16 +345,22 @@ def canister(lod, body, cap, mark, P=None, **_):
     B.lathe([(0.0, 0.0), (r, 0.0), (r, h), (0.0, h)], [c_cap] * 3, sides, place=tilt)
     # Label round the can, or the hazard sign on its flat front.
     wall = d * 1.35; front = lambda lift, zc: (lambda x, z: unit(x, -wall - lift, z + zc))
-    if 'formula' in mark:
+    if 'formula' in mark or 'drop' in mark:
         z0, z1 = P['label']; n = (2, 0, 0)[lod]; ring = []          # square corners where the can's own are square
         for cx, cy, start in ((0.65, 0.26, 0), (-0.65, 0.26, 90), (-0.65, -0.26, 180), (0.65, -0.26, 270)):
             ring += [((cx + 0.080 * math.cos(math.radians(a))), (cy + 0.080 * math.sin(math.radians(a))) * 1.35) for a in (start + 90 * j / max(n, 1) for j in range(n + 1))] if n else [(math.copysign(0.732, cx), math.copysign(wall + 0.012, cy))]
         for p, q in zip(ring, ring[1:] + ring[:1]):
             B.face([unit(*p, z0), unit(*q, z0), unit(*q, z1), unit(*p, z1)], tone('cream'))
-        if lod == 0:
+        if lod == 0 and 'formula' in mark:
             at = front(0.030, (z0 + z1) / 2)
             for tri in formula(mark['formula'], *P['formula']):
                 B.face([at(x, z) for x, z in tri], FLAT['ink_print'])
+        if 'drop' in mark and lod < 2:          # a droplet of the contents on the label, in place of a formula
+            height = (z1 - z0) * 0.72; zc = (z0 + z1) / 2
+            B.patch([(x, y) for x, y in rb_drop(height, n=(16, 8)[lod])], front(0.030, zc), FLAT[mark['drop'][0]], max_edge=9)
+            if lod == 0:
+                arc = [(height * 0.235 * math.cos(math.radians(a)), height * (-0.17 + 0.235 * math.sin(math.radians(a)))) for a in (165, 190, 220, 250)]
+                B.patch(rb_polyline_outline(arc, height * 0.065), front(0.040, zc), FLAT[mark['drop'][1]], max_edge=9)
     else:
         size = P['hazard']; zc = P['mark_z']
         for j, (rr, colour) in enumerate(((0.5, 'hazard_red'), (0.425, 'hazard_white'))):
@@ -366,18 +372,18 @@ def canister(lod, body, cap, mark, P=None, **_):
 
 
 # ------------------------------------------------------------------ the steel drum
-def steel_drum(lod, body, band, drop, rust=False, outline=None, P=None, **_):
+def steel_drum(lod, body, band, drop, rust=False, outline=None, top=None, P=None, **_):
     """The icon's drum (RB_DRUM) without its puddle. The icon draws it squatter than life to fill a
     square; the prop is stretched to a 200 litre drum's height, hoops and rims keeping their size.
     lod 0: beads, recessed lid, bungs, droplet, rust. lod 1: plain wall, lid, band and droplet. lod 2: a
-    six-sided can with its band."""
-    P = P or RB_DRUM; B = Builder(); R = P['R']; c_body, c_band = tone(body), tone(band)
+    six-sided can with its band. `band` None leaves the wall plain; `top` paints the lid and the inside of the top rim."""
+    P = P or RB_DRUM; B = Builder(); R = P['R']; c_body = tone(body); c_band = tone(band) if band else c_body; c_top = tone(top) if top else c_body
     wide = 2 * (R + P['rim'][1]); tall = loads.DRUM_H / (loads.DRUM_D / wide); flat_top = P['rims'][1] + P['rim'][0] / 2
     stretch = tall / flat_top; z = lambda v: v * stretch
     z0, z1 = z(P['band'][0]), z(P['band'][1]); inner = R - P['wall']; seg = (18, 12, 6)[lod]
     if lod == 2:
         rr = R + P['rim'][1] * 0.6
-        B.lathe([(rr, 0.0), (rr, z0), (rr, z1), (rr, tall), (0.0, tall)], [c_body, c_band, c_body, c_body], seg)
+        B.lathe([(rr, 0.0), (rr, z0), (rr, z1), (rr, tall), (0.0, tall)], [c_body, c_band, c_body, c_top], seg)
         return B
     lid = tall - (flat_top - P['lid'])
     if lod == 0:
@@ -391,7 +397,7 @@ def steel_drum(lod, body, band, drop, rust=False, outline=None, P=None, **_):
                     prof[-1] = (rr, zz)
     else:
         prof = [(R + 0.012, 0.0), (R + 0.012, z0), (R + 0.012, z1), (R + 0.012, tall)]; cols = [c_body, c_band, c_body]
-    prof += [(inner, tall), (inner, lid), (0.0, lid)]; cols += [c_body] * 3
+    prof += [(inner, tall), (inner, lid), (0.0, lid)]; cols += [c_top] * 3
     B.lathe(prof, cols, seg)
     zc = (z0 + z1) / 2; height = P['drop'] * 1.15 * (RB_DROP_OUTLINED if outline else 1.0); over = 0.006 if outline else 0.0
     if outline:
@@ -1851,6 +1857,28 @@ GOODS = {good: {'part': gas_bottle, 'wall_width_m': 0.502,
 # Canisters and drums (owner, 2026-11-30): about real size, the canister a 5 litre can. Both stand in one layer, and a
 # drum travels without the puddle its icon shows. Naphtha, the oil
 # fractions and the beaker goods travel in barrels too, and the tube-rack goods in caged cubes.
+# The fuel cans' goods travel in barrels (owner, 6 December): Kerosene blue with a yellow top and a yellow droplet
+# and no label; Solvent in its tin's teal with a brassy top like the tin's. Diesel follows the same scheme in its
+# can's yellow (mine: a plain steel top and a navy droplet), and Solvent keeps a cream band like its tin's label.
+FUEL_BARRELS = {
+    'diesel':   dict(body='enamel_yellow', band=None, top='steel', drop=('ink_print', 'cream_print')),
+    'kerosene': dict(body='enamel_cobalt', band=None, top='enamel_yellow', drop=('drop_yellow', 'cream_print')),
+    'solvent':  dict(body='tin_teal', band='cream', top='tin_gold', drop=('ink_print', 'cream_print')),
+}
+# The heavy oils (owner, 6 December): Vacuum Residue and Oil Waste in brown drums; Lubricant in green plastic cans like
+# the sodium hydroxide can (the canister). Mine: Tar black with a cream-edged droplet; Oil Waste told apart from
+# Vacuum Residue by a cream band and rust, as old drums hold used oil; Lubricant's cap in its oiler's brass and an amber
+# droplet of oil on its label.
+HEAVY_OIL_BARRELS = {
+    'tar':            dict(body='drum_black', band=None, top='drum_black', drop=('ink_print', 'cream_print'), outline='cream_print'),
+    'vacuum_residue': dict(body='drum_brown', band=None, top='steel', drop=('ink_print', 'cream_print')),
+    'oil_waste':      dict(body='drum_brown', band='cream', top='steel', drop=('ink_print', 'cream_print'), rust=True),
+}
+OIL_CANS = {
+    'lubricant': dict(body='oiler_green', cap='oiler_brass', mark={'drop': ('oil_stream', 'cream_print')}),
+}
+
+
 def chemical_goods():
     out = {}
     for good, (_, part, _, spec) in list(RB_CONTAINER_GOODS.items()) + list(RB_SHIPPING_BARRELS.items()):
@@ -1858,6 +1886,10 @@ def chemical_goods():
             out[good] = {'part': canister, 'wall_width_m': 0.1992, 'shape': 'can', 'kwargs': spec}
         elif part == 'rb_drum':
             out[good] = {'part': steel_drum, 'wall_width_m': loads.DRUM_D / (2 * (RB_DRUM['R'] + RB_DRUM['rim'][1])), 'shape': 'drum', 'kwargs': spec}
+    for good, spec in OIL_CANS.items():
+        out[good] = {'part': canister, 'wall_width_m': 0.1992, 'shape': 'can', 'kwargs': spec}
+    for good, spec in list(FUEL_BARRELS.items()) + list(HEAVY_OIL_BARRELS.items()):
+        out[good] = {'part': steel_drum, 'wall_width_m': loads.DRUM_D / (2 * (RB_DRUM['R'] + RB_DRUM['rim'][1])), 'shape': 'drum', 'kwargs': spec}
     for good, (_, part, _, spec) in RB_CONTAINER_GOODS.items():
         if part == 'rb_iso_tank':               # the bulk prop: 4 m to a unit; 6.1 m long, so it has no pickup load
             out[good + '_iso_tank'] = {'part': iso_tank, 'wall_width_m': 4.0, 'kwargs': {'body': spec['body'], 'formula_text': spec['formula']}}
