@@ -18,10 +18,13 @@ CAN_W, CAN_D, CAN_H = 0.206, 0.1310, 0.2937          # a 5 litre can (owner, 202
 CUBE_W, CUBE_D, CUBE_H = 1.00, 1.20, 1.16            # a 1000 litre IBC tote with its pallet
 
 PALLET_W, PALLET_D, PALLET_H, PALLET_KG = 0.80, 0.60, 0.144, 9.5      # a half-size Euro pallet (EUR 6)
-PALLET_MAX_KG = 100.0                                # with its load: three to a pickup, ten to a lorry
-# The pickup carries a full load of any good (owner, 10 December): the heaviest, 51 xenon cylinders, is about 2.3 t.
-# Was 300 kg, from the mine haulage work (PRs #21 and #22), whose game code still says 300.
-PAYLOAD_KG = {'pickup': 2500, 'lorry': 1000}
+PALLET_MAX_KG = 100.0                                # with its load (set when the pickup carried 300 kg and the lorry 1,000)
+# Owner, 10 December. Was 300 and 1,000 kg, from the mine haulage work (PRs #21 and #22), whose game code still says so.
+PAYLOAD_KG = {'pickup': 1000, 'lorry': 5000}
+# Owner, 11 December: a load is drawn as a share of what the vehicle carries, not as the real number of containers. A full
+# bay stands for a full payload whatever the good weighs, and a quarter of the payload (250 kg on the pickup, 1,250 on the
+# lorry) for a quarter of the bay. Each container stays one size for every good.
+FILL_STEPS = (0.25, 0.50, 0.75, 1.0)
 
 TALL_BODY, TALL_SHELL = 0.204, 0.800                 # tall gas cylinder, 20 litres: the body's width, and its height without the valve
 TALL_D, TALL_H = 0.2264, 0.932                       # across its foot ring; height with the valve and handwheel
@@ -90,14 +93,6 @@ def talls():
     return [((i - (n - 1) / 2) * TALL_D, y, 0) for y, n in tall_rows() for i in range(n)]
 
 
-def quarter(rows):
-    """The whole rows, from the cab back, that come nearest to a quarter load."""
-    totals = []; n = 0
-    for _, across in rows:
-        n += across; totals.append(n)
-    return min(totals, key=lambda t: abs(t - n / 4))
-
-
 def cubes():
     """One cube, its 1.0 m side across the bed (it clears the wheel arches by 5 cm a side), 5 cm from
     the cab so that most of its weight is ahead of the rear axle."""
@@ -131,17 +126,44 @@ def pallets():
 
 
 LAYOUTS = {
-    'bottle': {'positions': bottles, 'size': (BOTTLE_D, BOTTLE_D), 'round': True, 'layers': 1, 'layer_height': 0.663, 'quarter': 3},
-    'drum': {'positions': drums, 'size': (DRUM_D, DRUM_D), 'round': True, 'layers': 1, 'layer_height': DRUM_H, 'quarter': 2},
-    'can': {'positions': cans, 'size': (CAN_W, CAN_D), 'round': False, 'layers': 1, 'layer_height': CAN_H, 'quarter': quarter(can_rows())},
-    'tall': {'positions': talls, 'size': (TALL_D, TALL_D), 'round': True, 'layers': 1, 'layer_height': TALL_H, 'quarter': quarter(tall_rows())},
-    'pallet': {'positions': pallets, 'size': (PALLET_W, PALLET_D), 'round': False, 'layers': 1, 'layer_height': PALLET_H, 'quarter': 1},     # layer_height is the bare pallet; the stacks differ
-    'cube': {'positions': cubes, 'size': (CUBE_W, CUBE_D), 'round': False, 'layers': 1, 'layer_height': CUBE_H, 'quarter': 1},
-    'bay': {'positions': bay, 'size': (BAY['x'][1] - BAY['x'][0], BAY['y'][1] - BAY['y'][0]), 'round': False, 'layers': 1, 'layer_height': 0.0, 'quarter': 1, 'over_arches': True},
+    'bottle': {'positions': bottles, 'size': (BOTTLE_D, BOTTLE_D), 'round': True, 'layers': 1, 'layer_height': 0.663, 'rows': lambda: [3, 2, 2, 3]},
+    'drum': {'positions': drums, 'size': (DRUM_D, DRUM_D), 'round': True, 'layers': 1, 'layer_height': DRUM_H},
+    'can': {'positions': cans, 'size': (CAN_W, CAN_D), 'round': False, 'layers': 1, 'layer_height': CAN_H, 'rows': lambda: [n for _, n in can_rows()]},
+    'tall': {'positions': talls, 'size': (TALL_D, TALL_D), 'round': True, 'layers': 1, 'layer_height': TALL_H, 'rows': lambda: [n for _, n in tall_rows()]},
+    'pallet': {'positions': pallets, 'size': (PALLET_W, PALLET_D), 'round': False, 'layers': 1, 'layer_height': PALLET_H},     # layer_height is the bare pallet; the stacks differ
+    # One prop each: a step is drawn by a look of the prop (cube_look, bay_suffix), not by how many stand in the bay.
+    'cube': {'positions': cubes, 'size': (CUBE_W, CUBE_D), 'round': False, 'layers': 1, 'layer_height': CUBE_H, 'one_prop': True},
+    'bay': {'positions': bay, 'size': (BAY['x'][1] - BAY['x'][0], BAY['y'][1] - BAY['y'][0]), 'round': False, 'layers': 1, 'layer_height': 0.0, 'over_arches': True, 'one_prop': True},
 }
 
 
+def fill_step(kg, vehicle='pickup'):
+    """The step a load of kg is drawn at: the nearest quarter of the vehicle's payload (a tie takes the fuller), at least
+    a quarter. None for nothing. On the pickup: up to 375 kg a quarter, up to 625 a half, up to 875 three quarters."""
+    if kg <= 0:
+        return None
+    return FILL_STEPS[min(len(FILL_STEPS), max(1, math.floor(kg / PAYLOAD_KG[vehicle] * 4 + 0.5))) - 1]
+
+
+def step_count(shape, step):
+    """How many of a layout's places a step fills, from the cab back: the share of them, to the nearest whole row where
+    the layout stands in rows (a tie takes the fuller), at least one."""
+    spec = LAYOUTS[shape]; room = len(spec['positions']()); want = room * step
+    if spec.get('one_prop'):
+        return 1
+    if 'rows' in spec:
+        totals = [sum(spec['rows']()[:k + 1]) for k in range(len(spec['rows']()))]
+        return min(totals, key=lambda t: (abs(t - want), -t))
+    return max(1, math.floor(want + 0.5))
+
+
+def bay_suffix(step):
+    """The full heap is the plain prop, <good>_lod0.glb; the others are <good>_fill75_lod0.glb and so on."""
+    return '' if step == 1.0 else '_fill%d' % round(step * 100)
+
+
 # ------------------------------------------------------------------ weights
+# What one container really weighs, for reference: the load drawn does not depend on it (FILL_STEPS).
 # Every good with a pickup load is weighed the same way: the container empty, plus what it holds. The pallet
 # goods weigh their own pieces (game_export.py); the container goods are weighed here. Estimates, from
 # real containers of the same size: litres is what the container holds, tare_kg is its weight empty.
@@ -182,13 +204,16 @@ CONTENTS = {
 }
 
 
-def weigh(good, container):
-    """One container of `good`, full: the same record the pallet goods give."""
+def weigh(good, container, litres=None):
+    """One container of `good`, full (or holding `litres`): the same record the pallet goods give."""
     C = CONTAINERS[container]; per_litre, as_, *kind = CONTENTS[good]
     tare = C['litres'] * GAS_BOTTLE_TARE[kind[0]] if container == 'bottle' else C['tare_kg']
-    contents = C['litres'] * per_litre
-    return {'pieces': 1, 'contents_kg': round(contents, 2), 'container_kg': round(tare, 2), 'total_kg': round(contents + tare, 1),
-            'estimated_as': '%s in a %s' % (as_, C['as_'])}
+    contents = (litres or C['litres']) * per_litre
+    out = {'pieces': 1, 'contents_kg': round(contents, 2), 'container_kg': round(tare, 2), 'total_kg': round(contents + tare, 1),
+           'estimated_as': '%s in a %s' % (as_, C['as_'])}
+    if litres:
+        out['litres'] = litres
+    return out
 
 
 def problems(shape):
@@ -216,3 +241,4 @@ if __name__ == '__main__':
     for name, spec in LAYOUTS.items():
         pts = spec['positions'](); print(name, len(pts), 'in', spec['layers'], 'layer(s); top at %.2f m;' % (BAY['floor'] + spec['layers'] * spec['layer_height']), problems(name) or 'fits')
     print('can rows from the cab:', [n for _, n in can_rows()], '| tall cylinders:', [n for _, n in tall_rows()])
+    print('drawn at each step (%s):' % ', '.join('%d%%' % (s * 100) for s in FILL_STEPS), {k: [step_count(k, s) for s in FILL_STEPS] for k in LAYOUTS})

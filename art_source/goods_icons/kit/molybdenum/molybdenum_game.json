@@ -23,7 +23,34 @@
         1.99,
         0
       ]
-    ]
+    ],
+    "steps": [
+      {
+        "share": 0.25,
+        "pickup_kg": 250,
+        "lorry_kg": 1250,
+        "count": 1
+      },
+      {
+        "share": 0.5,
+        "pickup_kg": 500,
+        "lorry_kg": 2500,
+        "count": 2
+      },
+      {
+        "share": 0.75,
+        "pickup_kg": 750,
+        "lorry_kg": 3750,
+        "count": 2
+      },
+      {
+        "share": 1.0,
+        "pickup_kg": 1000,
+        "lorry_kg": 5000,
+        "count": 3
+      }
+    ],
+    "drawn_as": "the nearest step to its share of the payload, at least the first: loads.fill_step"
   },
   "lods": [
     {
@@ -62,8 +89,6 @@
     "piece_kg": 8.8,
     "pallet_kg": 9.5,
     "total_kg": 97.0,
-    "estimated_as": "molybdenum",
-    "pickup_load_kg": 291.0,
-    "pickup_payload_kg": 2500
+    "estimated_as": "molybdenum"
   }
 }

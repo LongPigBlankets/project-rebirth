@@ -330,9 +330,9 @@ a handwheel, a pressure gauge and a label all the way round. It uses three tones
   list them. With the valve it is 0.932 m, and 0.226 m across the foot. Only its wall is longer than
   the icon's. Hydrogen's label has navy edges, because cream hardly shows on white. Triangles:
   about 740, 256 and 66 (Hydrogen 795, 296 and 90).
-- **Load**: 51, standing, in rows of 7, 7, 7, 4, 4, 4, 4, 7, 7; two rows (14) are nearest to a
-  quarter. The top is at 1.76 m, below the cab roof (1.90 m). Suppliers list about 23 to 30 kg
-  empty, so 51 weigh about 1.3 to 2.3 tonnes with their gas (see [Weights](#weights)). Draw a full load
+- **Load**: 51, standing, in rows of 7, 7, 7, 4, 4, 4, 4, 7, 7; a quarter load is two rows (14), see
+  [Weights](#weights). The top is at 1.76 m, below the cab roof (1.90 m). Suppliers list about 23 to 30 kg
+  empty, so 51 would weigh about 1.3 to 2.3 tonnes with their gas; the load drawn is a share of the payload, not a count. Draw a full load
   as instances: it is about 38,000 triangles at the close level and 13,000 at the medium.
 
 ![Tall cylinder props, and their load](asset-workflow/reviews/goods-icons-2026-11-29/tall-cylinder-props.png)
@@ -451,8 +451,8 @@ does must pick the prop from the litres in the cube.
 - **Load: 93 in one full layer.** The owner had earlier asked for two layers, and then for about 50 to
   a pickup. 50 of these would be a 5 x 5 block two high by the cab, and two full layers would hold
   186, about 10 cm above the sides of the bed. One full layer was recommended with the 5 litre
-  size; the owner chose the size but did not mention the load. Three rows (21) are the nearest
-  whole rows to a quarter load.
+  size; the owner chose the size but did not mention the load. A quarter load is three rows (21),
+  see [Weights](#weights).
 - Canister exports used to differ slightly each time (a few triangles at the close and medium levels):
   `dissolve_limit` merged nearly flat faces but broke ties differently on each run. Since 10 December the
   canister skips that step and exports the same way every time, with a few more triangles.
@@ -463,7 +463,7 @@ does must pick the prop from the litres in the cube.
   the hoops and rims keep their size. Two drums do not fit side by side between the wheel arches
   (1.17 m into 1.10 m), so the columns are staggered.
 - The canisters stay below the sides of the bed (1.13 m against about 1.32 m); the drums stay below
-  the cab roof (1.71 m against 1.90 m). They were checked for space first; their weights are now in
+  the cab roof (1.71 m against 1.90 m). They were checked for space; how many are drawn is in
   [Weights](#weights).
 - The cube's 1.0 m side is across the bed, which clears the wheel arches by 5 cm on each side. Its
   top is at 1.99 m, 9 cm above the cab roof. Full, it weighs about a tonne, at or above what most
@@ -615,7 +615,7 @@ did not name a part for Lightweight Alloy, so its hollow section was chosen here
 - **Weight** decides how much metal a pallet holds. The mine haulage work (PRs #21 and #22, not merged)
   let a pickup carry 300 kg and a lorry 1,000 kg. So no loaded pallet may be over 100 kg, and the
   export stops if one is. Three were a pickup's limit and ten a lorry's; whether ten fit on the lorry
-  has not been checked. The pickup now carries 2,500 kg ([Weights](#weights)); the pallets keep their loads. Dense metals make small stacks. Flexible Alloy fills its pallet first.
+  has not been checked. The pickup now carries 1,000 kg and the lorry 5,000, and three pallets stand for a full payload ([Weights](#weights)); the pallets keep their stacks. Dense metals make small stacks. Flexible Alloy fills its pallet first.
 - **Weights are estimates** from each part's size and its metal's density. Most use an early grade's
   metal. Magnetic Core is weighed as grade 2 silicon steel, Flexible Alloy as grade 2
   beryllium-copper and High-Temperature Alloy as nickel alloy (grades 3 and 4). Durable Alloy is
@@ -1003,8 +1003,8 @@ own mesh: no triangle meets the pickup's at any LOD. The pickup was measured aga
 
 | Good | The load | Weight | On the pickup |
 | --- | --- | --- | --- |
-| Alloy Scrap | One olive steel bin (1.5 mm sheet, 75.5 kg) that fills the bay: 1.56 by 2.06 m, sides 0.32 m high with a lip and ribs, and a boxed hump over each wheel arch, open below. Inside, 57 pieces made again from the icon's three, at random: 35 bent, torn sheets with punched holes (3 mm), 13 cut bars with corners cut off, 9 broken pieces of gear. They fall about the middle into a heap 0.55 m high | 216.5 kg of scrap | 292.1 kg of 300 |
-| Slag | Loose, straight on the bay's floor: 91 chunky grey lumps (air-cooled slag, 2400 kg/m3), about a third with the icon's glassy teal crust and its rusty broken edge, settling over the arches too. A heap 0.37 m high | 289.2 kg | 289.2 kg of 300 |
+| Alloy Scrap | One olive steel bin (1.5 mm sheet, 75.5 kg) that fills the bay: 1.56 by 2.06 m, sides 0.32 m high with a lip and ribs, and a boxed hump over each wheel arch, open below. Inside, 57 pieces made again from the icon's three, at random: 35 bent, torn sheets with punched holes (3 mm), 13 cut bars with corners cut off, 9 broken pieces of gear. They fall about the middle into a heap 0.55 m high | 216.5 kg of scrap | 292.1 kg; drawn for a full payload |
+| Slag | Loose, straight on the bay's floor: 91 chunky grey lumps (air-cooled slag, 2400 kg/m3), about a third with the icon's glassy teal crust and its rusty broken edge, settling over the arches too. A heap 0.37 m high | 289.2 kg | 289.2 kg; drawn for a full payload |
 
 At the far LOD each pile is one surface that passes over everything under it. Two runs build byte-identical props,
 and the older props still rebuild byte-identical.
@@ -1652,42 +1652,57 @@ mockup's proportions; the owner asked for larger, thicker and taller heat lines.
 
 ## Weights
 
-Agreed with the owner on 10 December: the pickup carries a full load of any good, and every good is
-weighed the same way. `loads.PAYLOAD_KG['pickup']` is now **2,500 kg** (it was 300 kg, from the mine
-haulage work in PRs #21 and #22, whose game code still says 300).
+Agreed with the owner on 10 December: the pickup carries **1,000 kg** and the lorry **5,000 kg**
+(`loads.PAYLOAD_KG`). They were 300 and 1,000 kg, from the mine haulage work in PRs #21 and #22, whose
+game code still says so.
 
-- **Every good with a pickup load is weighed**, and the export stops if a full load passes the payload.
-  Each `_game.json` has a `weight` record: `total_kg` for one container or pallet, `pickup_load_kg` for a
-  full load and `pickup_payload_kg`, with `estimated_as` saying what it was weighed as.
-- **Pallet goods** weigh their own pieces from their size and density, as before (100 kg a pallet at most).
-- **Container goods** are weighed in `loads.py`: the container empty (`CONTAINERS`) plus what it holds
-  (`CONTENTS`, kg per litre of the container). Liquids fill the container. Gases are filled as a real
-  cylinder of that kind is at 15 °C: 200 bar for the compressed gases, by filling ratio for the liquefied
-  ones. The gas bottle, sized to the bay, holds about 70 litres of water; its steel depends on what it
-  must stand (`GAS_BOTTLE_TARE`), and an acetylene bottle includes its porous mass and acetone.
-- **Alloy Scrap** keeps its approved pile: the bin and scrap together weigh what the old payload allowed
-  (`SCRAP_FILL_KG`, 295 kg). Slag keeps its 290 kg heap. Both could be fuller now.
-- Methane's ISO tank has no pickup load.
+**A load is drawn as a share of the payload, not counted** (owner, 11 December). Each container is one
+size for every good, and a full bay stands for a full payload whatever the good weighs. A load is drawn at
+the nearest quarter of the vehicle's payload (`loads.fill_step`), never less than a quarter:
 
-The heaviest full loads (all are estimates):
+| On the pickup | On the lorry | Drawn as |
+| --- | --- | --- |
+| up to 375 kg | up to 1,875 kg | a quarter |
+| up to 625 kg | up to 3,125 kg | a half |
+| up to 875 kg | up to 4,375 kg | three quarters |
+| more | more | a full bay |
 
-| Good | Load | One | Full load |
-| --- | --- | --- | --- |
-| Krypton, Xenon | 51 tall cylinders | 45.0 kg (25 kg of steel, 20 kg of gas) | 2,295 kg |
-| Carbon Dioxide | 51 tall cylinders | 40.0 kg | 2,040 kg |
-| Argon | 51 tall cylinders | 31.6 kg | 1,612 kg |
-| Oxygen | 51 tall cylinders | 30.4 kg | 1,550 kg |
-| Tar | 6 drums | 258 kg | 1,548 kg |
-| Chlorine, Phosgene | 10 gas bottles | 150.5 kg | 1,505 kg |
-| Acetylene | 10 gas bottles | 144.9 kg | 1,449 kg |
-| Diesel | 6 drums | 186 kg | 1,116 kg |
-| Amine | 1 cube | 1,070 kg | 1,070 kg |
-| Acid | 93 canisters | 9.5 kg | 884 kg |
-| Lubricant | 93 canisters | 4.7 kg | 437 kg |
-| Metals | 3 pallets | 50 to 100 kg | 151 to 299 kg |
+A tie takes the fuller step. Each `_game.json` load record lists its `steps`: the share, the kilograms on
+each vehicle, and either how many of its `positions_m` to fill from the cab back (`count`) or which prop to
+show (`prop`). Only the pickup has a layout so far; the steps are shares, so they serve the lorry unchanged
+once it has one.
 
-Not done: the game's pickup (PR #21, `cart_logistics.gd`) still carries 300, and the lorry is still
-1,000 kg in both places, less than the pickup now.
+| Load | Room for | Quarter | Half | Three quarters | Full |
+| --- | --- | --- | --- | --- | --- |
+| Gas bottles | 10 | 3 | 5 | 7 | 10 |
+| Drums | 6 | 2 | 3 | 5 | 6 |
+| Canisters | 93 | 21 | 45 | 72 | 93 |
+| Tall cylinders | 51 | 14 | 25 | 37 | 51 |
+| Pallets | 3 | 1 | 2 | 2 | 3 |
+| Cube | 1 | the 20% look | the 60% look | the 80% look | the fullest look |
+| Alloy Scrap, Slag | the bay | a quarter of the heap | a half | three quarters | the full heap |
+
+Bottles, canisters and tall cylinders fill whole rows, the nearest to the share (`loads.step_count`);
+drums and pallets the nearest number. With three pallets a half and three quarters both show two. The
+smaller scrap and slag heaps (`<good>_fill25`, `_fill50`, `_fill75`) are the first pieces of the full
+one, from the same seed. The full heaps are the approved ones: the bin and scrap together 295 kg
+(`SCRAP_FILL_KG`), the slag 290 kg.
+
+**What one container weighs** is still recorded in each `_game.json` (`weight`, with `estimated_as`), for
+reference; the load drawn does not depend on it. Pallet goods weigh their own pieces from their size and
+density (100 kg a pallet at most). Container goods are weighed in `loads.py`: the container empty
+(`CONTAINERS`) plus what it holds (`CONTENTS`, kg per litre). Liquids fill the container. Gases are
+filled as a real cylinder of that kind is at 15 °C: 200 bar for the compressed gases, by filling ratio
+for the liquefied ones. The gas bottle, sized to the bay, holds about 70 litres of water; its steel
+depends on what it must stand (`GAS_BOTTLE_TARE`), and an acetylene bottle includes its porous mass and
+acetone. Methane's ISO tank has no pickup load.
+
+`preview_loads.py` draws each step on the pickup.
+
+![Each step of eight loads on the pickup](asset-workflow/reviews/goods-loads-2026-12-11/load-steps.png)
+
+Not done: the game's pickup and lorry (PR #21, `cart_logistics.gd`, and the text in `industrial_view.gd`)
+still say 300 and 1,000 kg, and the game does not yet pick a step.
 
 ## The prop
 
@@ -1710,7 +1725,7 @@ All three load in Godot 4.6.2 as one surface with vertex colour as the base colo
 The pickup's bay is 1.60 m wide and 2.05 m long inside, with 1.10 m between the wheel arches, so
 three canisters touch across the clear floor and two between the arches. A full load is **ten, in
 one layer**, in rows of 3, 2, 2, 3 from the cab, every canister touching its neighbours and facing
-the same way. A quarter load is three. The block is centred along the bay (`loads.py`): pushed up
+the same way. A quarter load is three ([Weights](#weights)). The block is centred along the bay (`loads.py`): pushed up
 against the cab, as first laid out, its last row stood about 1 cm into the wheel arches. Two layers fit physically (20) but stand above the cab roof
 and were rejected.
 
