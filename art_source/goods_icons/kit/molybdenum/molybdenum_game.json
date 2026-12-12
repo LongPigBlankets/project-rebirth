@@ -1,0 +1,69 @@
+{
+  "good": "molybdenum",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 1478,
+      "vertices": 804,
+      "height_m": 0.304,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 106096
+    },
+    {
+      "lod": 1,
+      "triangles": 396,
+      "vertices": 216,
+      "height_m": 0.301,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 27308
+    },
+    {
+      "lod": 2,
+      "triangles": 210,
+      "vertices": 92,
+      "height_m": 0.299,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 14812
+    }
+  ],
+  "weight": {
+    "pieces": 10,
+    "piece_kg": 8.8,
+    "pallet_kg": 9.5,
+    "total_kg": 97.0,
+    "estimated_as": "molybdenum",
+    "pickup_load_kg": 291.0,
+    "pickup_payload_kg": 300
+  }
+}

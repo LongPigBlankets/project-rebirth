@@ -1,0 +1,69 @@
+{
+  "good": "magnesium",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 570,
+      "vertices": 368,
+      "height_m": 0.273,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 45636
+    },
+    {
+      "lod": 1,
+      "triangles": 156,
+      "vertices": 104,
+      "height_m": 0.271,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 12612
+    },
+    {
+      "lod": 2,
+      "triangles": 130,
+      "vertices": 84,
+      "height_m": 0.271,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 10584
+    }
+  ],
+  "weight": {
+    "pieces": 12,
+    "piece_kg": 6.8,
+    "pallet_kg": 9.5,
+    "total_kg": 91.3,
+    "estimated_as": "magnesium",
+    "pickup_load_kg": 273.9,
+    "pickup_payload_kg": 300
+  }
+}

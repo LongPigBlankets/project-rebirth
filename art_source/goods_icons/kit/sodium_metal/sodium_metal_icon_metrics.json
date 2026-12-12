@@ -1,0 +1,245 @@
+{
+  "revision": "sodium_metal_v2",
+  "objects": 41,
+  "structural_hosts": [
+    "rb_na_jar",
+    "rb_na_band",
+    "rb_na_cap_skirt",
+    "rb_na_cap_core",
+    "rb_na_cap_lip",
+    "rb_na_cap_ribs",
+    "rb_na_liquid",
+    "rb_na_block"
+  ],
+  "topology": "a block of sodium under oil in a glass jar with a teal cap and an Na band",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "part": {
+      "R": 0.5,
+      "wall": 0.04,
+      "corner": 0.1,
+      "shoulder": [
+        0.6,
+        0.7
+      ],
+      "neck": 0.378,
+      "band": [
+        0.7,
+        0.83
+      ],
+      "cap": {
+        "r": 0.425,
+        "core": 0.405,
+        "z": [
+          0.83,
+          1.04
+        ],
+        "skirt": 0.03,
+        "lip": 0.045,
+        "dish": 0.36,
+        "ribs": 22,
+        "rib_share": 0.58
+      },
+      "level": 0.5,
+      "liquid_bottom": 0.075,
+      "block": {
+        "size": [
+          0.64,
+          0.4,
+          0.24
+        ],
+        "turn": 18.0,
+        "seed": 41,
+        "cuts": [
+          [
+            1,
+            -1,
+            1,
+            0.13
+          ],
+          [
+            -1,
+            -1,
+            1,
+            0.1
+          ],
+          [
+            -1,
+            1,
+            1,
+            0.12
+          ],
+          [
+            1,
+            1,
+            0,
+            0.11
+          ],
+          [
+            1,
+            -1,
+            -1,
+            0.06
+          ],
+          [
+            0,
+            -1,
+            1,
+            0.05
+          ],
+          [
+            -1,
+            0,
+            0,
+            0.07
+          ]
+        ],
+        "light": [
+          0.3,
+          0.45
+        ],
+        "tones": {
+          "top": [
+            231,
+            230,
+            230
+          ],
+          "lit": [
+            196,
+            199,
+            204
+          ],
+          "left": [
+            150,
+            157,
+            166
+          ],
+          "front": [
+            68,
+            80,
+            95
+          ]
+        }
+      },
+      "text": [
+        "Na",
+        0.3,
+        0.1
+      ]
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.00 x 6.84 x 2.09"
+  ],
+  "mesh_checks": {
+    "rb_na_jar": {
+      "vertices": 5282,
+      "faces": 5440,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_na_band": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_na_cap_skirt": {
+      "vertices": 482,
+      "faces": 640,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_na_cap_core": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_na_cap_lip": {
+      "vertices": 1122,
+      "faces": 1280,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_na_cap_ribs": {
+      "vertices": 440,
+      "faces": 396,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_na_liquid": {
+      "vertices": 2178,
+      "faces": 2304,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_na_block": {
+      "vertices": 20,
+      "faces": 12,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.306,
+    "target": [
+      0.0,
+      -3.448,
+      1.128
+    ]
+  }
+}

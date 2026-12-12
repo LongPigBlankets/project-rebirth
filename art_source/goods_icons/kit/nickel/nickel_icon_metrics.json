@@ -1,0 +1,166 @@
+{
+  "revision": "nickel_v1",
+  "objects": 16,
+  "structural_hosts": [
+    "rb_ni_front",
+    "rb_ni_stack_low",
+    "rb_ni_stack_high",
+    "rb_ni_leaning"
+  ],
+  "topology": "four nickel rounds: two stacked, one in front and one leaning on both",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "rounds",
+  "dimensions": {
+    "part": {
+      "r": 0.5,
+      "thick": 0.25,
+      "heading": 60.5,
+      "low": -0.1,
+      "round": {
+        "round": 0.05,
+        "strips": [
+          34.0,
+          94.0
+        ],
+        "dots": 64.0,
+        "end_lit": [
+          167,
+          157,
+          148
+        ],
+        "end_dim": [
+          110,
+          107,
+          107
+        ]
+      },
+      "rim": [
+        0.865,
+        0.925
+      ],
+      "shine": [
+        [
+          -0.805,
+          0.02
+        ],
+        [
+          -0.56,
+          0.2
+        ],
+        [
+          -0.34,
+          0.25
+        ],
+        [
+          -0.1,
+          0.21
+        ],
+        [
+          0.1,
+          0.36
+        ],
+        [
+          0.3,
+          0.47
+        ],
+        [
+          0.5,
+          0.46
+        ],
+        [
+          0.655,
+          0.47
+        ]
+      ],
+      "tilt": 23.34
+    }
+  },
+  "camera_degrees": [
+    53.500000919590704,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.49 x 1.87 x 0.85"
+  ],
+  "mesh_checks": {
+    "rb_ni_front": {
+      "vertices": 4176,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_ni_stack_low": {
+      "vertices": 4176,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_ni_stack_high": {
+      "vertices": 4176,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_ni_leaning": {
+      "vertices": 4176,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.671,
+    "target": [
+      0.246,
+      0.463,
+      0.23
+    ]
+  }
+}

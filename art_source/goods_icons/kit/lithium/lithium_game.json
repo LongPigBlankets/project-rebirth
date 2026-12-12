@@ -1,0 +1,69 @@
+{
+  "good": "lithium",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 5170,
+      "vertices": 2584,
+      "height_m": 0.445,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 368152
+    },
+    {
+      "lod": 1,
+      "triangles": 1476,
+      "vertices": 768,
+      "height_m": 0.443,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 96860
+    },
+    {
+      "lod": 2,
+      "triangles": 810,
+      "vertices": 428,
+      "height_m": 0.443,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 56432
+    }
+  ],
+  "weight": {
+    "pieces": 40,
+    "piece_kg": 1.2,
+    "pallet_kg": 9.5,
+    "total_kg": 55.8,
+    "estimated_as": "lithium",
+    "pickup_load_kg": 167.4,
+    "pickup_payload_kg": 300
+  }
+}

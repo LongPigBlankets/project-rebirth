@@ -102,6 +102,27 @@ def cubes():
     return [(0.0, BAY['y'][0] + 0.05 + CUBE_D / 2, 0)]
 
 
+# The wheel arches' height above the floor along the bay, as (y, height), cast down at |x| = 0.70 on the same pickup.
+# They rise from |x| = arch_x outward (their flanks from 0.50). The inside faces of its sides, cab and tailgate; the
+# ribs pressed into its sides every 0.1 m, which reach in further; and the top of its rails.
+ARCH_PROFILE = ((1.00, 0.0), (1.05, 0.023), (1.10, 0.065), (1.15, 0.094), (1.20, 0.115), (1.25, 0.128), (1.30, 0.136), (1.35, 0.140), (1.40, 0.142),
+                (1.45, 0.142), (1.50, 0.141), (1.55, 0.137), (1.60, 0.130), (1.65, 0.118), (1.70, 0.099), (1.75, 0.072), (1.80, 0.033), (1.85, 0.0))
+BAY_WALLS = {'x': 0.827, 'y': (0.329, 2.464), 'ribs': 0.804, 'rail': 1.31}
+
+
+def arch_height(y):
+    """How high a wheel arch stands above the floor at y along the bay: 0 clear of it."""
+    for (y0, h0), (y1, h1) in zip(ARCH_PROFILE, ARCH_PROFILE[1:]):
+        if y0 <= y <= y1:
+            return h0 + (h1 - h0) * (y - y0) / (y1 - y0)
+    return 0.0
+
+
+def bay():
+    """One prop that fills the whole bay, its middle at the bay's middle. It is shaped round the wheel arches itself."""
+    return [(0.0, sum(BAY['y']) / 2, 0)]
+
+
 def pallets():
     """Three pallets between the wheel arches, 0.8 m across the bed, 4 cm apart, the first 5 cm from the cab."""
     return [(0.0, BAY['y'][0] + 0.05 + PALLET_D / 2 + k * (PALLET_D + 0.04), 0) for k in range(3)]
@@ -114,6 +135,7 @@ LAYOUTS = {
     'tall': {'positions': talls, 'size': (TALL_D, TALL_D), 'round': True, 'layers': 1, 'layer_height': TALL_H, 'quarter': quarter(tall_rows())},
     'pallet': {'positions': pallets, 'size': (PALLET_W, PALLET_D), 'round': False, 'layers': 1, 'layer_height': PALLET_H, 'quarter': 1},     # layer_height is the bare pallet; the stacks differ
     'cube': {'positions': cubes, 'size': (CUBE_W, CUBE_D), 'round': False, 'layers': 1, 'layer_height': CUBE_H, 'quarter': 1},
+    'bay': {'positions': bay, 'size': (BAY['x'][1] - BAY['x'][0], BAY['y'][1] - BAY['y'][0]), 'round': False, 'layers': 1, 'layer_height': 0.0, 'quarter': 1, 'over_arches': True},
 }
 
 
@@ -124,7 +146,9 @@ def problems(shape):
         if abs(x) + w / 2 > BAY['x'][1] + eps or y - d / 2 < BAY['y'][0] - eps or y + d / 2 > BAY['y'][1] + eps:
             out.append('outside the bay: %s' % ((round(x, 3), round(y, 3), layer),))
         if abs(x) + w / 2 > BAY['arch_x'] + eps and y - d / 2 < BAY['arch_y'][1] - eps and y + d / 2 > BAY['arch_y'][0] + eps:
-            if not spec['round']:
+            if spec.get('over_arches'):
+                pass                                 # shaped round them
+            elif not spec['round']:
                 out.append('on a wheel arch: %s' % ((round(x, 3), round(y, 3), layer),))
             else:                                    # a round thing only reaches that far out near its middle
                 half = math.sqrt(max(0.0, (w / 2) ** 2 - (BAY['arch_x'] - abs(x)) ** 2))

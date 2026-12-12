@@ -1,0 +1,91 @@
+{
+  "revision": "tungsten_ore_v1",
+  "objects": 2,
+  "structural_hosts": [
+    "rb_tu_bar_0",
+    "rb_tu_bar_1"
+  ],
+  "topology": "two rough tungsten crystal bars crusted with crystals, some with specks of rainbow heat tint",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "crystal_bars",
+  "dimensions": {
+    "part": {
+      "form": "bars",
+      "turn": 62.0
+    }
+  },
+  "camera_degrees": [
+    45.00000125223908,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.04 x 2.65 x 0.64"
+  ],
+  "mesh_checks": {
+    "rb_tu_bar_0": {
+      "vertices": 7062,
+      "faces": 5874,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tu_bar_1": {
+      "vertices": 6467,
+      "faces": 5523,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.282,
+    "target": [
+      0.431,
+      -0.03,
+      0.297
+    ]
+  }
+}

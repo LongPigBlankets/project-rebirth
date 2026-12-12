@@ -30,6 +30,7 @@ marks), then rendered by the standard.
 | `tools/goods_icons/parts/metal_stock.py` | The alloys: metal stock, the rainbow sheen and the purpose symbols (`goods/alloys.py` builds them) |
 | `tools/goods_icons/parts/ingots.py` | The plain metals: ingots, slabs and bars, and Lead's and Aluminium's other pieces (`goods/metals.py` builds them) |
 | `tools/goods_icons/parts/silverware.py`, `gold_watch.py` | Silver's spoon and necklace, and Gold's watch |
+| `tools/goods_icons/parts/rocks.py`, `scrap.py`, `metal_pieces.py`, `carbide.py`, `crucible.py`, `trace_rock.py` | The other metals so far: traced rocks and Slag, Alloy Scrap, Molybdenum, Tantalum and Cobalt, Calcium Carbide with its lamp, Platinum Group Metals' crucible, and Lithium's billets |
 | `tools/goods_icons/parts/symbol_flame.json` | The flame mark, traced from the AI coal gas icon |
 | `tools/goods_icons/goods/` | Builders: `bottled_gases.py` (every good in the shared bottle), `olefins.py`, `glassware.py` (racks, sample bottles and beakers), `chemical_containers.py` (canisters, drums, Methane) |
 | `tools/goods_icons/render.py`, `export.py` | Icon: 3D passes, then stipple and ink in 2D |
@@ -65,6 +66,17 @@ takes about 8 seconds.
 
 Every value below is in `rebirth_standard.py` and applies to every good. Builders do not tune them.
 
+- **Fill the frame** (owner, 1 December; tightened 4 December). An icon comes within 2 px of all four edges
+  of its frame at 60 × 60 px, and within 5 px at 110 × 110 px (`RB_FILL`); it was 5 px at 60 until 4
+  December. The padding (`RB_MARGIN` 0.025) takes 1.5 px at 60, so a composition has to be nearly square
+  (within about 1.5%). The owner also said not to stretch icons, and then that rearranging is fine. So fill the frame by
+  moving or turning whole objects, resizing them evenly, or turning the view. **Never stretch or reshape
+  an object.** The icon's own proportions may differ from its 2D icon's. `export.py` prints the gaps and
+  says when one is too big. The 13 metals built in December were rebuilt to the 2 px rule and saved (sheet:
+  `frame-2px-sheet.png`); they needed no rearranging. The 44 icons approved before the first rule all miss it on at least one pair of
+  sides and have not been changed
+  ([how far off each one is](asset-workflow/reviews/metals-2026-12-01/fill-approved.png)). Review small sizes in
+  exact 60 × 60 px frames: extra space round them makes icons look smaller than they are.
 - **Canvas.** 512 × 512 RGBA with 8% padding. The render is 2048 px and the 2D pass works at four
   times the final size and reduces once at the end. The kit draws ink from yes/no masks, so drawing
   it at the final size put pixel steps into every curve
@@ -832,6 +844,445 @@ was offered, and the owner did not ask for one.
   same, and the total area and the area of each colour are within 0.004%. The saved files have not
   changed, and the cause has not been looked for.
 
+## The other metals
+
+The icon list has 16 more metals. All sixteen are approved and installed: Slag (version 3), Alloy Scrap (version 6:
+version 2 with its holes lined up and open, and a wide break between two teeth), Molybdenum, Tantalum,
+Calcium Carbide, Nickel, Platinum Group Metals (version 3: its lid leaning back on the crucible) and Lithium
+(version 3, from a new approved mockup), Cobalt (version 3), Magnesium, Ferromanganese (version 2) and
+Ferrochrome (version 2, traced) and Silicon (version 2, the rock alone). All thirteen were rebuilt and saved
+at the 2 px frame rule on 4 December. Sodium Metal (version 2: an irregular cut block in its jar) was approved
+and installed on 5 December. Rare Earths (version 3) and Tungsten (the electrode fan) were approved and installed the same day. Tungsten
+Ore (the crystal bars with specks of colour) was approved and saved in `kit/tungsten_ore/` only, as it is not
+a catalog good. The props have not been started.
+
+![The 16 references, grouped by shape](asset-workflow/reviews/metals-2026-12-01/references.png)
+
+![The three metals recommended for a change, with rough sketches](asset-workflow/reviews/metals-2026-12-01/other-forms.png)
+
+![Version 2 of all five, which fill their frames, beside version 1](asset-workflow/reviews/metals-2026-12-01/fill-v2.png)
+
+![Slag: the 2D icon, version 2 with its stretched lump, and version 3 without](asset-workflow/reviews/metals-2026-12-01/slag-v3-proof.png)
+
+![Slag: the 2D icon, version 3 (chosen), and version 4 with a second spongy rock](asset-workflow/reviews/metals-2026-12-01/slag-v4-proof.png)
+
+![Alloy Scrap: the 2D icon, version 2 (preferred by the owner), and version 3 with its original shapes](asset-workflow/reviews/metals-2026-12-01/alloy-scrap-v3-proof.png)
+
+![Alloy Scrap: the 2D icon, version 2, and version 4 with its holes lined up](asset-workflow/reviews/metals-2026-12-01/alloy-scrap-v4-proof.png)
+
+![Alloy Scrap: the 2D icon, version 4, and version 5 with open holes and a broken tooth](asset-workflow/reviews/metals-2026-12-01/alloy-scrap-v5-proof.png)
+
+![Alloy Scrap: version 5, and version 6 with the break between two teeth, 60% wider](asset-workflow/reviews/metals-2026-12-01/alloy-scrap-v6-proof.png)
+
+![Nickel: the 2D icon and the new one](asset-workflow/reviews/metals-2026-12-01/nickel-proof.png)
+
+![Platinum Group Metals: the 2D icon and version 1](asset-workflow/reviews/metals-2026-12-01/platinum-group-metals-proof.png)
+
+![Platinum Group Metals: the 2D icon, version 1 and version 2](asset-workflow/reviews/metals-2026-12-01/platinum-group-metals-v2-proof.png)
+
+![Platinum Group Metals: the 2D icon, version 2 and version 3](asset-workflow/reviews/metals-2026-12-01/platinum-group-metals-v3-proof.png)
+
+![Lithium: the approved mockup and version 1](asset-workflow/reviews/metals-2026-12-01/lithium-proof.png)
+
+![Lithium: the approved mockup, version 1 and version 2](asset-workflow/reviews/metals-2026-12-01/lithium-v2-proof.png)
+
+![Lithium: the approved mockup, version 2 and version 3](asset-workflow/reviews/metals-2026-12-01/lithium-v3-proof.png)
+
+![Cobalt: the 2D icon and version 1](asset-workflow/reviews/metals-2026-12-01/cobalt-proof.png)
+
+![Cobalt: the 2D icon, version 1 and version 2](asset-workflow/reviews/metals-2026-12-01/cobalt-v2-proof.png)
+
+![Cobalt: the 2D icon, version 2 and version 3](asset-workflow/reviews/metals-2026-12-01/cobalt-v3-proof.png)
+
+![Magnesium: the 2D icon and version 1](asset-workflow/reviews/metals-2026-12-01/magnesium-proof.png)
+
+![Ferromanganese: the 2D icon and version 1](asset-workflow/reviews/metals-2026-12-01/ferromanganese-proof.png)
+
+![Ferromanganese: the 2D icon, version 1 and version 2](asset-workflow/reviews/metals-2026-12-01/ferromanganese-v2-proof.png)
+
+![Ferrochrome: the 2D icon and version 1](asset-workflow/reviews/metals-2026-12-01/ferrochrome-proof.png)
+
+![Ferrochrome: the 2D icon, version 1 and version 2](asset-workflow/reviews/metals-2026-12-01/ferrochrome-v2-proof.png)
+
+![Silicon: the 2D icon and version 1](asset-workflow/reviews/metals-2026-12-01/silicon-proof.png)
+
+![Silicon: the 2D icon, version 1 and version 2](asset-workflow/reviews/metals-2026-12-01/silicon-v2-proof.png)
+
+![Sodium Metal: the 2D icon and version 1](asset-workflow/reviews/metals-2026-12-01/sodium-metal-proof.png)
+
+![Sodium Metal: the 2D icon, version 1 and version 2](asset-workflow/reviews/metals-2026-12-01/sodium-metal-v2-proof.png)
+
+![Rare Earths: the 2D icon and version 1](asset-workflow/reviews/metals-2026-12-01/rare-earths-proof.png)
+
+![Rare Earths: the 2D icon, version 1 and version 2](asset-workflow/reviews/metals-2026-12-01/rare-earths-v2-proof.png)
+
+![Rare Earths: the 2D icon, version 2 and version 3](asset-workflow/reviews/metals-2026-12-01/rare-earths-v3-proof.png)
+
+![Tungsten: the set's look-alikes](asset-workflow/reviews/metals-2026-12-01/tungsten-lookalikes.png)
+
+![Tungsten: the 2D icon and two options](asset-workflow/reviews/metals-2026-12-01/tungsten-options.png)
+
+![Tungsten Ore version 1, beside the banded bars and installed Tungsten](asset-workflow/reviews/metals-2026-12-01/tungsten-ore-proof.png)
+
+### How the other metals travel
+
+Agreed with the owner on 5 December (`goods.json` lists Slag as bulk, Calcium Carbide and Sodium Metal as
+hazardous, and the rest as palletized):
+
+- **On pallets** (the same half-size Euro pallet, 100 kg at most, three to a pickup): Molybdenum, Nickel,
+  Platinum Group Metals, Lithium, Cobalt, Magnesium and Rare Earths carry their icons' main pieces;
+  Ferromanganese, Ferrochrome and Silicon go in an open-topped bulk bag on a pallet, with new 3D lumps (the
+  traced rocks only look right from their icon's view); Tantalum and Tungsten go as boxed goods in the shared
+  freight crate with the icon printed on it.
+- **Alloy Scrap**: one bin the size of the pickup's whole bay, with the scrap piled at random inside it
+  (owner). The pickup's 300 kg payload limits how full it can be.
+- **Calcium Carbide and Sodium Metal**: square steel drums with rounded corners, not round ones (owner).
+- **Slag**: bulk, a loose heap. No prop for a bulk solid exists yet.
+
+![Metal pallets, batch 1](asset-workflow/reviews/metals-2026-12-01/metal-pallets-batch1.png)
+
+**Batch 1** (approved by the owner on 5 December and saved to `assets/goods/props/`, with each good's `_game.json` in its kit folder): `METAL_PALLETS_2`, `metal_pallet_2`, `round_piece` and
+`flat_piece` in `game_export.py`, which now also reads `parts/metal_pieces.py` and `parts/crucible.py` for the
+icons' measurements; Platinum Group Metals is a `METAL_PALLETS` pyramid. The older props rebuild
+byte-identical (checked on Copper, Gold, Zinc, Lightweight and Flexible Alloy and Coal Gas).
+
+| Good | On the pallet | Each | Pallet, loaded | Three pallets |
+| --- | --- | --- | --- | --- |
+| Molybdenum | 10 round bars in a strapped pyramid | 8.8 kg | 97.0 kg | 291 kg |
+| Nickel | 24 rounds in 6 touching columns of 4 | 3.0 kg | 80.8 kg | 242 kg |
+| Platinum Group Metals | 6 ingots in 2 pyramids, weighed as platinum | 13.9 kg | 92.8 kg | 278 kg |
+| Lithium | 40 pink billets standing in 2 layers; it is light, so the pallet is full before it is heavy | 1.2 kg | 55.8 kg | 167 kg |
+| Cobalt | 4 cut-corner plates in 2 stepped stacks, the icon's thickness | 20.5 kg | 91.6 kg | 275 kg |
+| Magnesium | 12 of the icon's sloped bars in 2 layers | 6.8 kg | 91.3 kg | 274 kg |
+
+![Metal pallets, batch 2](asset-workflow/reviews/metals-2026-12-01/metal-pallets-batch2.png)
+
+**Batch 2** (approved by the owner on 5 December and saved like batch 1): `square_drum_pallet` (`SQUARE_DRUM`, `SQUARE_DRUMS`) and
+`rare_earths_pallet` (`RARE_EARTHS_PALLET`, with `prism_piece` and `sack`) in `game_export.py`. The drums are on
+pallets too, two to a pallet, so the 100 kg pallet and three-to-a-pickup layout hold for them as well. Both goods
+react with water, so each drum carries the blue "dangerous when wet" diamond (UN class 4.3, flame and "4") under
+a cream label with the formula. The older props and batch 1 rebuild byte-identical.
+
+| Good | On the pallet | Each | Pallet, loaded | Three pallets |
+| --- | --- | --- | --- | --- |
+| Calcium Carbide | 2 square drums (0.38 m square, 0.50 m tall, rounded corners), slate steel with the lamp's brass lids, `CaC2` | 40 kg net, 45 kg filled | 99.5 kg | 299 kg |
+| Sodium Metal | the same drums in the teal of its jar's cap, steel lids, `Na` | 40 kg net, 45 kg filled | 99.5 kg | 299 kg |
+| Rare Earths | the icon's cube, sloped block and slab (0.28 m to an icon unit), each with its bolt, weighed as neodymium; its pink and ivory powders in 20 kg sacks of their own colour. No strap: over blocks of three heights it ran through the air | 4.1 to 20 kg | 85.1 kg | 255 kg |
+
+![Metal pallets, batch 3](asset-workflow/reviews/metals-2026-12-01/metal-pallets-batch3.png)
+
+**Batch 3** (approved by the owner and saved): `bulk_bag_pallet` (`BULK_BAG`, `BULK_LUMPS`, with `lump_shape` and
+`ribbon`) in `game_export.py`. New 3D lumps are poured into an open woven bag on the pallet, with a hem and four
+corner lifting loops. Each lump is dropped at the lowest of several places tried, leaning a little toward the
+middle, and rests on whatever is under it (a resting-height map on a 1 cm grid), so nothing floats. Lumps are
+added until the next would pass 85 kg. The bag's sides reach 80% of the pile's height, at least 0.10 m, so the
+lumps show above them. At the farthest LOD the pile is one surface. The lumps are the same in every LOD.
+
+| Good | Lumps | Lumps' weight | Pallet, loaded | Three pallets |
+| --- | --- | --- | --- | --- |
+| Ferromanganese | 42 rounded, slightly bent lumps like the icon's (rounded boxes, about 13 cm long) | 84.4 kg | 95.4 kg | 286 kg |
+| Ferrochrome | 73 pale blue-grey broken lumps (convex hulls of random points), some facets pale | 83.7 kg | 94.7 kg | 284 kg |
+| Silicon | 135 dark navy broken lumps with silver facets; silicon is light, so its pile is 0.37 m deep and its bag tall | 84.4 kg | 95.4 kg | 286 kg |
+
+The first loops twisted through themselves on their tight bend; their webbing now lies across the bend. Blender's
+sphere maker returns its faces in a different order on each run, so `lump_shape` sorts each lump's faces by
+position, and every build comes out byte for byte the same.
+
+![Metals, batch 4](asset-workflow/reviews/metals-2026-12-01/metal-loads-batch4.png)
+
+**Batch 4** (approved by the owner and saved): the two loads that fill the whole bay, as one prop each at the bay's
+middle (a new `bay` layout in `loads.py`, with the arches' measured profile `ARCH_PROFILE`, `arch_height` and the
+bay's walls `BAY_WALLS`). In `game_export.py`: `scrap_bin` (`SCRAP_BIN`, `SCRAP_PIECES`) and `slag_heap` (`SLAG_HEAP`),
+sharing `drop_pieces`, `tri_raster`, `lay_pieces` and `pile_surface`. Each piece is dropped onto a resting map on a
+2 cm grid. Every cell under the piece and every corner it has count, so it comes down until its underside meets
+what is already there and nothing floats or passes into anything else. Each prop is checked against the pickup's
+own mesh: no triangle meets the pickup's at any LOD. The pickup was measured again by casting rays. Its sides stand
+0.827 m from the middle, with pressed ribs every 0.1 m that reach in to 0.804 m. The arches' flanks start rising at
+0.50 m out and their tops are 0.142 m high, from 1.00 to 1.85 m along the bay.
+
+| Good | The load | Weight | On the pickup |
+| --- | --- | --- | --- |
+| Alloy Scrap | One olive steel bin (1.5 mm sheet, 75.5 kg) that fills the bay: 1.56 by 2.06 m, sides 0.32 m high with a lip and ribs, and a boxed hump over each wheel arch, open below. Inside, 57 pieces made again from the icon's three, at random: 35 bent, torn sheets with punched holes (3 mm), 13 cut bars with corners cut off, 9 broken pieces of gear. They fall about the middle into a heap 0.55 m high | 216.5 kg of scrap | 292.1 kg of 300 |
+| Slag | Loose, straight on the bay's floor: 91 chunky grey lumps (air-cooled slag, 2400 kg/m3), about a third with the icon's glassy teal crust and its rusty broken edge, settling over the arches too. A heap 0.37 m high | 289.2 kg | 289.2 kg of 300 |
+
+At the far LOD each pile is one surface that passes over everything under it. Two runs build byte-identical props,
+and the older props still rebuild byte-identical.
+
+**Tantalum and Tungsten** travel as boxed goods in the shared freight crate with their icons printed on it, as
+agreed. The crate (`scripts/freight_crate.gd`) is only on the `claude/tripo-studio-mcp-setup-a9c1ff` line so far,
+so nothing is built for them here. Once that line is merged, each needs one line in the crate's `ICONS`:
+`"tantalum": preload("res://assets/goods/tantalum.png")` and `"tungsten": preload("res://assets/goods/tungsten.png")`.
+
+The sheets below show version 1, before the owner's rule about filling the frame.
+
+![Slag: the 2D icon and the new one](asset-workflow/reviews/metals-2026-12-01/slag-proof.png)
+
+![Alloy Scrap: the 2D icon and the new one](asset-workflow/reviews/metals-2026-12-01/alloy-scrap-proof.png)
+
+![Molybdenum: the draft, leaning or level](asset-workflow/reviews/metals-2026-12-01/molybdenum-proof.png)
+
+![Tantalum: the draft and the new one](asset-workflow/reviews/metals-2026-12-01/tantalum-proof.png)
+
+![Calcium Carbide: the 2D icon and the new one, with a lamp](asset-workflow/reviews/metals-2026-12-01/calcium-carbide-proof.png)
+
+- **Which forms to show**: before building, each metal's real forms were looked up and compared with the
+  other goods at 60 and 26 px. Thirteen were recommended to stay as they are. Molybdenum's draft looked like
+  Rebar, Calcium Carbide looked like Coke, and Tantalum's draft did not show what it is for. Rebar is to become
+  a mesh or bent bars later (owner). That has not been started.
+- **Platinum Group Metals** is approved in the owner's icon list. Its picture changed after the AI icons were
+  collected, so the copy here and its draft status are out of date.
+- **Rocks** (`rb_rock` in `parts/rocks.py`) are traced from the 2D icon. Every corner also gets a depth, so each
+  rock is a closed solid that stands on the ground. Tone edges are mesh edges, so they stay sharp. Dots
+  stop just short of the next face. In version 1, Slag's outline overlapped its 2D icon's by 98%.
+  `rb_refit` (a rock's `fit`) resizes and moves the traced points before the rock is built, so pits stay real
+  hollows and the lines keep their width.
+- **Slag version 3** (chosen by the owner) has nothing stretched. Its lump is turned 24 degrees at its original
+  shape, and the chips are evenly bigger. In the picture, the lump looks propped on the right-hand chip,
+  which is 2.5 times its size and hides the gap below the raised side. They do not touch: the lump's foot is
+  on the ground further back, and runs back as it rises in the picture (`recedes`). `fit` has one size
+  for both directions, so it cannot stretch a rock. Version 4, with a second spongy rock and the lump
+  turned 14 degrees, was tried at the owner's request. Its code has been removed.
+- **Alloy Scrap keeps version 2's shapes and view** (owner). The taller end on its sheet and its shorter
+  bar are an exception to the rule against reshaping. Version 3 had the original shapes with the view
+  turned. Its code has been removed. **In version 4 the two holes are side by side**, as the owner asked. In
+  the 2D icon, the line through them is parallel to the sheet's front edge (19.0 degrees against 19.9). Their
+  middles are half that edge's length apart, 45% of the way from it to the bend. The left one passed
+  the edge of the dark patch under the sheet, and the background showed through, so the patch is bigger.
+- **Alloy Scrap version 5** (owner, 3 December): you see what is under the sheet through its holes, as in the
+  2D icon. Here that is the background. Each hole is projected along the view onto the ground and cut out of the
+  dark patch (`rb_cut_shape`). The gear has a fracture that shows at 60 px (owner). A crack drawn on its
+  surface was a 1 px line at that size, so the front tooth is broken right through. The break opens at the tip,
+  and its walls are dark. A crack then runs on across the gear's top, down the hub's step and across its ring
+  to the hole, with a pale edge on its lower right. At 60 px the tooth shows as two prongs, and a dark line
+  runs up the gear. The tooth's cream edge stops each side of the break, so it does not bridge it.
+- **Alloy Scrap version 6** (owner, 3 December; approved and installed): the break is between the two teeth that face us, not through
+  a tooth, and 60% wider (0.31 across where it opens, from 0.20). It runs from the rim almost to the hub, so
+  the crack on the gear's top is only a short piece, as wide as the break where they meet. A wider crack that
+  started beyond the break's point stuck out sideways as a dark spike. The break's dark walls are found as the
+  faces that lie on its outline. The dots on the gear's top stop either side of it, so none float over the gap.
+- **Nickel** (`rb_nickel`, with the same round piece as Molybdenum's bars) is four equal rounds: two
+  stacked at the back, one in front, and one leaning from the front one up onto the stack. `rb_nickel`
+  works out its tilt, 23 degrees, from where it touches both, rounded edges included. The wavy light and
+  cream rim on each top are the 2D icon's.
+- **Platinum Group Metals** (`parts/crucible.py`, the owner's newer approved 2D icon) is a crucible, its lid
+  and a small sloped bar. The crucible is turned from a profile, hollow, with a cream rim, a flat dark
+  inside and two cream streaks on its lit side. The lid is the round piece from Nickel. It is slid toward
+  the crucible until it touches it, its rounded edge included. The bar is the shared sloped ingot, slid
+  back along its length until it clears the lid if it would cross it. The view, `crucible` (50 degrees
+  round, 22 up), shows the bar's end on the left as the 2D icon does.
+  - Version 1 stood the lid nearly upright in front of the crucible (turned 60 degrees to our left, leaning
+    back 14 degrees), with a thin wall. The owner: the lid did not lean against the cup, and a crucible
+    would be thicker.
+  - Version 2 set the lid's face from how it looks in the 2D icon, so its face looked left and a little
+    down and its top tipped toward the crucible; the wall went from 0.06 to 0.13, the floor to 0.16, and
+    the rim got wider. The owner: in the mockup the lid leans against the crucible with one face angled
+    toward the ground, aiming left, so it had to turn about 90 to 120 degrees.
+  - Version 3 leans the lid like a plate on a wall. Its back is to the crucible and looks down and to the
+    left, and its top rests on the crucible's rim. Its outer face is turned 65 degrees to our right and
+    leans back 27 degrees. Turned further, that face goes into shadow and the lid turns dark, which the
+    mockup's lit lid does not. The contact search also samples the rim's own corners, because the lid
+    touches the rim where it is widest; without them the lid cut 0.001 into it. To fill the frame, the
+    crucible is 1.09 times as tall as in the 2D icon, and the camera is a little higher. Approved and installed.
+- **Lithium** (`parts/crucible.py`) has a new picture. Its 2D icon (an upright billet with a slice leaning
+  on it) was dropped: the owner asked for a new image that shows lithium better and cannot be mistaken for
+  another good.
+  - A first Sunburst mockup (a tarnished bar with a bright cut end and a curl peeling off it) was turned down.
+    The owner then sent a photo of three lithium billets and asked for that, in pink: unrealistic, but a
+    gameplay cue, because every lithium good in the game is pink. The second mockup was approved, with three
+    fixes: a stronger pink, fewer and straighter skin marks so they do not read as bark (Sawn Lumber is a
+    good), and filling the frame. Briefs, the owner's photo and both mockup sheets are in
+    `docs/asset-workflow/reviews/metals-2026-12-01/` (`lithium-brief*.md`, `lithium-owner-photo.png`,
+    `lithium-mockup-v1.png`, `lithium-mockup-v2.png`); the mockups themselves are in `.asset-image/lithium/`.
+  - Version 1: a tall billet stands in the middle. A big one lies on its side with its cut end toward us and
+    turned 30 degrees to our left, and a small one lies in front; each is slid in until it touches the
+    others (`rb_round_points`, `rb_in_round`). They are rounds from `rb_round_bar`. `metal_lithium` is pink,
+    between the mockup and Lithium Salt. Its own view, `billets` (50 degrees round, 23 up), fills the frame.
+    Its soft skin was one wavy edge between the lit and middle tones; the owner: the markings were not
+    quite the same as the mockup's.
+  - Version 2 copies the mockup's markings: on each billet, long flame-shaped marks with notched edges run
+    along it, darker ones (the middle tone) on its lit side and lighter ones (the lit tone) on its middle
+    side, some with a cream core, their notched edges set by a fixed seed. The cut ends and the upright's top carry two faint, wide diagonal bands, a
+    little lighter than the end, as in the mockup.
+  - The owner: use more angular, straight lines, almost lightning, or wedges at an angle. Version 3 draws
+    every mark from straight lines (`marks` in `RB_LITHIUM`): zigzag bolts with a few sharp turns, pointed
+    at both ends and slanting along the billet, and slanting wedges from a broad end to a point. The bolts'
+    turns step only a little aside, so they read as almost lightning and not as the lightning-bolt
+    symbol on Conductive Alloy. Approved and installed.
+- **Cobalt** (`parts/metal_pieces.py`, `rb_cobalt`) is three thin cathode plates, each with one corner cut
+  off, after its 2D icon: blue-grey tops, deep navy sides, and a cream line inside each top's front and
+  left edges.
+  - Version 1 made each lower plate bigger, so every plate rested fully on the one below (the Zinc rule).
+    The owner: the plates should all be the same length and width, whatever the 2D icon shows.
+  - Version 2: all three are 1 wide and 1.5 deep. Each steps back and to the left of the one below, as in
+    the 2D icon (by 0.08 across and 0.17 back), so it overhangs it a little with its middle well over it.
+    The 2D icon is wide (12.4 px gaps at 60 px); to fill the frame the plates are turned 64 degrees (their
+    depth runs more steeply up the picture than the 2D icon's 45 degrees) and seen from 40 degrees up
+    (`plates` view).
+  - The owner: move each plate a little further to the top left of the one below. Version 3 steps each
+    plate 0.23 left and 0.20 back of the one below (about three times as far left as before), turns them
+    62 degrees, and sees them from 45 degrees up, to fill the frame. Approved and installed.
+- **Magnesium** (`parts/metal_pieces.py`, `rb_magnesium`) is a long, slim sloped ingot (1 wide, 4.4 long)
+  with two wavy cream grain lines on its top, and four clippings beside its visible long side, after the
+  2D icon. Its clippings replaced a ribbon coil earlier, after a photo, so they stay clippings and not
+  coils (a corkscrew version looked like Flexible Alloy's spring): `rb_curl` bends a strip about its
+  lowest point so it lies flat, three of them gently and one rolled into a tube, bigger and a little
+  curlier than the 2D icon's. Each one slides away from whatever it would cut into until it is clear.
+  The 2D icon is wide (15.5 px gaps at 60 px), so its own view, `turnings` (28 degrees round, 34 up),
+  turns the bar's near end toward us and it runs up the picture. Approved and installed.
+- **Ferromanganese** (`parts/metal_pieces.py`, `rb_ferromanganese`, `rb_lump`) is three rounded, slab-like
+  lumps, two on the ground and one lowered onto both, after the 2D icon. Each lump is a rounded box (a
+  superellipsoid) made uneven by a fixed pattern, on a coarse grid so it has a few broad facets; each facet
+  takes one of three greys, or bronze where the light is strongest, from a light value stored on the facet
+  (`rb_stepped`, as Lead's plate). A fine grid with tones per face gave stair-stepped edges between tones,
+  and a fine grid with smooth tones looked like pebbles. The 2D icon is wide (14.3 px gaps at 60 px), so the
+  lumps are turned 66 degrees, running up the picture, seen from 44 degrees up (`lumps` view). The lower
+  two sit left and a little back, and right and a little forward, of the top one's middle, so it rests on
+  both.
+  - The owner on version 1: the texture on the tops could not be seen; it needs undulations with a few kinks
+    or crooked turns that catch the light, visible at least at 110 px. Version 2 raises three crooked ridges
+    along each top (`ridges`): straight runs between five kinks that wander across it, fading out at its
+    ends, on a finer grid. Its tones now go by the light at each point (`rb_stepped`): a flat top is a pale
+    middle tone, slopes turned toward the light are lit and slopes turned away a step darker, so each ridge
+    shows as a broken line of light beside a darker one, with bronze on the brightest bits. The top lump
+    rests on the left one (0.006 apart) and is 0.02 above the right one. Approved and installed.
+- **Ferrochrome** (`parts/metal_pieces.py`, `rb_ferrochrome`) is broken lumps in the 2D icon's pale
+  blue-grey.
+  - Version 1 built each lump as the convex hull of a fixed pattern of points, with flat-toned facets. The
+    owner: they have none of the detail or texture of the mockup.
+  - Version 2 is traced from the 2D icon with `rb_rock`, as Slag and Calcium Carbide, but automatically:
+    `tools/goods_icons/trace_rock.py` splits the icon into its rocks by the ink between them, grows each a
+    little into that ink (never into another rock), and splits each rock into flat regions of four tones
+    (shade, middle, lit, bright) after a median filter, plus the dark lines inside it. The outlines are
+    simplified (Douglas-Peucker) and stored as `RB_FERROCHROME_TRACE`. Each rock is a closed solid that
+    looks like the icon from the `group` view: every ledge, notch and bright ridge of the picture is kept,
+    with dots on its middle and shaded faces for grain. The big crag and its slab trace as one rock. To fill
+    the frame (8.8 px gaps in the 2D icon), all rocks turn 13 degrees together and grow 1.1 times
+    (`fit`); the left rock then slides back until it is clear of the front one. Approved and installed.
+- **Silicon** (`parts/metal_pieces.py`, `rb_silicon`) is a broken lump traced from its 2D icon like
+  Ferrochrome (both now go through `rb_traced_rocks`), and a polished wafer leaning against it. The tracer
+  now takes five tones (`[62,85,140,195]`: deep, shade, middle, lit, bright), because this rock's shaded
+  side has two darks; its colours are read off the icon's facets, and only its middle faces carry dots, so
+  the dark facets stay flat. The wafer is a real thin disc (`rb_round_bar`): the ellipse it makes in the 2D
+  icon (fitted from the traced wafer: its middle, axes and turn) gives its size and which way its face
+  looks, so from the `group` view it lands where the picture has it. It is lifted so its rim clears the
+  ground, then slid back along the ground, with its prints, until it rests on the rock; that moves it a
+  little up the picture. The whole is turned 0.2 degrees to fill the frame.
+  - The owner on version 1: maybe without the round plate, and more centred on the rock so it looks larger.
+    Version 2 is the rock alone. `trace_rock.py ... hull` keeps only the biggest piece and fills it where
+    the others hid it, out to its own convex outline, so the new lower-left edge is straight and its tones
+    come from the facets beside it (here a broad dark underside). Its ground points must also lie within
+    60 px of its lowest point (`foot`'s third number), or that new edge's upper end was taken for ground
+    and pulled into a spike. The wafer's code is gone. Turned -2 degrees to fill the frame. Approved and
+    installed.
+- **Sodium Metal** (`parts/metal_pieces.py`, `rb_sodium_jar`) keeps its 2D icon's jar (owner): a
+  wide-mouthed glass jar of pale blue oil (`oil_sodium`), a block of sodium on its floor, a cream band round
+  the neck with "Na", and a teal ribbed cap (`cap_teal`, the kit's `rb_ribbed_cap`). Glass, oil and
+  reflections are the kit's (`rb_clear_liquid`, `rb_strip`); the block is a solid on the floor in the tones it
+  takes through the oil, slid toward the camera between the floor and the surface, as the kit draws
+  things behind glass. The oil's far edge rises behind the narrow neck, so the band, lettering and cap are
+  slid further forward. A lone upright jar is taller than it is wide: it is 5.5 px from the sides at 60 px
+  (10.1 at 110), and the owner said not to worry about it; the 2D icon is 8.9.
+  - Version 2 (owner: more irregular, angles and a few cuts): the block is a box with seven corners and
+    edges sliced off by flat cuts at seeded angles (`cuts`). Its facets take tones by which way they look,
+    as in the 2D icon: the top near white, cuts that face up pale, the end toward the left mid grey, and the
+    front, right and underside dark.
+- **Rare Earths** (`parts/metal_pieces.py`, `rb_rare_earths`) keeps its 2D icon's five samples: a green cube, a
+  grey wedge (a tall block with a sloping top) and a blue slab as real solids (`rb_re_solid`: a cross-section
+  drawn out along its length, rounded edges, a flat tone on each face by which way it looks, pale edges where
+  they face us, dots growing toward each dotted face's right, and a cream shine), and an ivory and a pink
+  powder heap traced from it like Ferrochrome. The ivory heap is traced with `trace_rock.py ... hull=2`, which
+  fills that piece (not only the biggest) where the pink heap hid it; the filled edges are straight, so
+  `rb_rough_ring` makes the long ones that face up ragged, moving points only outward. The tracer's dark rim
+  along each heap's outline is only the ink and is dropped. The solids stand where the 2D icon puts them on the
+  ground (`rb_ground_px`, in the frame `rb_rock` builds in). `rb_traced_rocks` now takes one tone set and one
+  fit for each rock (a list), so the two heaps move on their own; Ferrochrome and Silicon rebuild
+  pixel-identical. The 2D icon is wide (11.8 px gaps at 60), so the group is closer together: the pink heap
+  further forward, the ivory heap and the cube further right, the slab tucked in, and a higher view
+  (`samples`, 34 degrees). The heaps are shallow behind (`half` 0.10), and the ivory heap's hidden back still
+  runs 0.055 into the wedge: powder piled against it.
+  - Version 2 (owner: closer together, the silver wedge less sharp, and check the light on the metal pieces):
+    the 2D icon's tones did not follow the kit's light (upper left, in front). The cube's left face gets light
+    (0.46 of full) but was its darkest green, and its shaded right face (-0.31) lighter; the slab's front side
+    (0.51) was paler than its lit top (0.83), and its top had dots. Each face now takes lit, mid or dark by how
+    much light it gets (above 0.70, above 0.20, else), and only faces under 0.60 carry dots, denser the less
+    light. A rounded edge is pale only on its lighter half, and only where a lit top meets a side we see that
+    faces the light (the cube's and slab's front-left top edges, the wedge's front crease), never at the
+    outline or at a corner; the edge's two faces are found from how its normal turns between them. The shines
+    are drawn on each top as we see it, so all three run the same way. The wedge's edges are rounded at 0.045
+    in four steps (the others 0.010) and its top slopes less (0.50 to 0.78 high). The cube and slab moved in
+    against the wedge. The ivory heap's hidden back runs 0.063 into the wedge.
+  - Version 3 (owner: the top less acute): the wedge's top slopes 23 degrees, not 35 (0.57 to 0.74 high), so
+    the corner where it meets the back is less sharp. Approved and installed.
+- **Tungsten** (`parts/metal_pieces.py`, `rb_tungsten`). The 2D icon (a long rough crystal bar with a rainbow
+  band and a long coiled filament) was researched before building (owner): its rainbow tint is already on
+  Durable Alloy and High Temperature Alloy, its coil reads like Wire's and Lighting's, and as a thin shallow
+  diagonal it is weak at 26 px. Tungsten is sold as sintered bars, rods, wire, TIG welding electrodes
+  (colour-coded tips; green is pure tungsten), crystal bars (the owner's photo) and dense cubes. The owner
+  asked for two options, chosen by `RB_TUNGSTEN['form']` (each with its own view), then took both: the fan
+  is Tungsten (approved and installed), and the bars, with specks of colour on the crystals in place of the
+  band, are Tungsten Ore (`tungsten_ore`, `'options': {'form': 'bars'}`):
+  - `electrodes` (view `rod`, 55 degrees): four TIG electrodes fanned out from their ground points at the
+    lower left, green-painted ends at the upper right; thin (about 20 to 1), a cream glint so they read as
+    polished metal rather than pencils.
+  - `bars` (view `crystal_bars`, 45 degrees): two rough crystal bars after the photo, shorter and thicker
+    (about 4 to 1): pitted, boxy bodies with angular crystal clusters fused on (MANIFOLD boolean union), never
+    on their undersides, which are flattened a hair to lie on; one bright, one with the heat tint and darker
+    past it. The front bar slides sideways until clear of the other's crystals.
+  - Tungsten Ore version 1: no band; 45% of the crystals carry one heat-tint hue (orange, purple or blue) on 40%
+    of their facets. Each crystal's facets keep their material through the fuse (`material_mode`
+    'TRANSFER'), and degenerate slivers the fuse leaves are dissolved. One body is pewter, one steel; turned 74
+    degrees to fill the frame. `tungsten_ore` is not a good in `data/catalog/goods.json`, and the ore session
+    has a different Tungsten Ore picked (wolframite and quartz crystals, in its own worktree), not installed.
+    Approved; saved in `art_source/goods_icons/kit/tungsten_ore/` (512, 2048, metrics), not in `assets/goods`.
+- **The round piece folded back on itself** when it is thin: its straight part started at a sixteenth of
+  its length, inside the rounded edge. The lid sank 0.006 into the ground. `rb_round_bar` has a `between`
+  option that keeps the straight part between the rounded edges, and the lid uses it. Fixing it for all
+  would change the approved Nickel icon (16% of its pixels), so Nickel and Molybdenum keep the old shape.
+- **Faces must point outward.** Blender's normal fix turned a whole round inward, so its top took the dim
+  tone. `rb_round_bar` now checks. The traced rocks also faced inward. This did not show in the icons, but
+  could make props look inside out, so `rb_rock` now checks too. The approved icons did not change.
+- **Version 2 fills the frame**, so its proportions are square and not those of the 2D icons: they were 1.56
+  times as wide as high for Slag, 1.27 for Alloy Scrap and Tantalum, 1.51 for Molybdenum and 1.55 for
+  Calcium Carbide. Slag's lump is 1.5 times taller, and its chips are bigger and further
+  forward. Calcium Carbide's lumps are closer together, and the big one is 1.46 times larger, so all
+  three show beside the lamp. Alloy Scrap has a taller flap, a shorter bar, and a camera turned 8
+  degrees and raised to 44. Tantalum's camera and Molybdenum's bars are turned a few degrees. The
+  largest gap is 4.98 px, on the 2048 px masters. Compare gaps before rounding: 5.04 px shows as 5.0.
+- **Slag's pits** are real round hollows. A point in one is lit if a line from it toward the light leaves
+  through the opening. Shallow hollows gave a straight edge between light and dark, so each pit looked
+  like a cut disc. Deeper ones (1.45 times their radius) give a curved shadow.
+- **Alloy Scrap** (`parts/scrap.py`) has three real objects, placed from the 2D icon's corners. Its three
+  pieces fit no single camera, so the `scrap` view is a compromise. The gear has to be broken where
+  the bar is. The sheet is bent along its length and lowered until it rests on the gear's hub and the
+  bar. Its two holes were apart at first, because side by side they looked like eyes, but the owner wants them
+  as in the 2D icon. The flat
+  navy patch under it is only for the icon, so leave it out of the prop.
+- **Molybdenum** (`parts/metal_pieces.py`) has two bars from top left to bottom right, and a third leaning
+  on both (owner). A straight bar on two equally thick ones lies level, so the back bar is thicker. The
+  third bar rises 25 degrees and has one end on the ground. The owner chose this over equal bars
+  with the third one level. That version has been removed, and the result did not change.
+- **Tantalum** is its draft's block with two tantalum capacitors on top (the owner asked to try this).
+  The draft is seen from 34 degrees round and 15 up. The `block_low` view is 29 round, to fill the frame, and 27 up, so that the top and
+  all four legs show. Each capacitor rests on its body and the tips of its legs.
+- **Calcium Carbide** (`parts/carbide.py`) is its three lumps and a miner's carbide lamp (owner). The lamp
+  is smaller than the pile. It has no dots, because they looked like dirt. The reflector must stay
+  clear of the grip ring, which poked through it at first. The ring shares the left lump's part
+  label, because only seven are allowed and the two are far apart.
+- **Checking contact**: the mesh checks do not find pieces that cut into each other, or that float.
+  Check the saved scenes for crossing faces, gaps and the lowest points. This found the sheet
+  0.001 units into the hub, the leaning bar 0.01 off the ground, and two lumps that met out of sight.
+- **Older icons**: after version 1, all 44 saved icons were built again and matched their files pixel for
+  pixel. After version 2 and the exporter's gap check, all 44 were exported again from those renders, and
+  four were fully rebuilt. They all matched. After the check's rounding was fixed, Copper was exported
+  once more and matched. After Slag version 3 and Nickel, all 44 were fully rebuilt and matched again, and
+  so did the other four approved icons from this group. After Slag version 4 and Alloy Scrap version 3, whose
+  only change to the standard is Alloy Scrap's own view, eight saved icons were rebuilt and matched. Those two
+  versions were then dropped, and the restored code gave Slag version 3 and the saved Alloy Scrap version 2
+  pixel for pixel. The headless import had no errors with Nickel and Slag version 3. No names clash. The headless import finished with no errors and imported all
+  five new icons. The props have not been exported again yet.
+- **Ink blobs** in the middle of a part mean that another part shows through a gap. Look for it in
+  `<good>_raw_id.png`.
+
 ## The prop
 
 ![Coal gas prop on the pickup](asset-workflow/reviews/goods-icons-2026-11-29/coal-gas-game-prop.png)
@@ -900,8 +1351,10 @@ geometry, and render that through the same standard.
   except radon. The canisters and
   drums have props, and so do Naphtha, the three oil fractions and the three beaker goods (as barrels), and
   Amine and Aromatics (as caged cubes). Methane has two: bottles and the ISO tank. Olefins has bottles.
-  The six alloy goods and the first eight plain metals have icons and pallet props. The other 16 metals
-  have not been started.
+  The six alloy goods and the first eight plain metals have icons and pallet props. Of the other 16
+  metals, all sixteen have approved, installed icons (at the 2 px frame rule); Tungsten Ore is
+  approved and saved in its kit folder only (not a catalog good), and none of
+  the 16 has a prop.
 - The Carbon and Capital kit's review loop (an adversarial reviewer before the owner sees an icon)
   was not run on any of them. The owner reviewed the first version
   of each; the changes made after that have not been reviewed.
