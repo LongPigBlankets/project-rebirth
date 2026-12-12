@@ -1,0 +1,69 @@
+{
+  "good": "durable_alloy",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 648,
+      "vertices": 396,
+      "height_m": 0.313,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 38404
+    },
+    {
+      "lod": 1,
+      "triangles": 278,
+      "vertices": 170,
+      "height_m": 0.313,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 18756
+    },
+    {
+      "lod": 2,
+      "triangles": 36,
+      "vertices": 28,
+      "height_m": 0.311,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 3900
+    }
+  ],
+  "weight": {
+    "pieces": 6,
+    "piece_kg": 14.8,
+    "pallet_kg": 9.5,
+    "total_kg": 98.3,
+    "estimated_as": "steel",
+    "pickup_load_kg": 294.9,
+    "pickup_payload_kg": 300
+  }
+}

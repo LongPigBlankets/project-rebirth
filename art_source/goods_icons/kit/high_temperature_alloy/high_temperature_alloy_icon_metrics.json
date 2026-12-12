@@ -1,0 +1,398 @@
+{
+  "revision": "high_temperature_alloy_v2",
+  "objects": 76,
+  "structural_hosts": [
+    "rb_ht_block",
+    "rb_ht_vane",
+    "rb_ht_duct",
+    "rb_symbol_border",
+    "rb_symbol_thermometer"
+  ],
+  "topology": "turbine vane on its block and a jet exhaust duct, with a thermometer",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36,
+    "unlit_below": 0.2
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "vane",
+  "dimensions": {
+    "part": {
+      "block": [
+        0.54,
+        0.98,
+        0.235
+      ],
+      "left": [
+        [
+          0.06,
+          0.12
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            28,
+            110
+          ],
+          [
+            65,
+            320
+          ],
+          [
+            100,
+            530
+          ],
+          [
+            125,
+            670
+          ],
+          [
+            155,
+            770
+          ],
+          [
+            202,
+            845
+          ],
+          [
+            290,
+            900
+          ]
+        ]
+      ],
+      "right": [
+        [
+          0.5,
+          0.88
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            14,
+            130
+          ],
+          [
+            42,
+            340
+          ],
+          [
+            72,
+            540
+          ],
+          [
+            108,
+            690
+          ],
+          [
+            150,
+            800
+          ],
+          [
+            212,
+            925
+          ],
+          [
+            285,
+            1060
+          ]
+        ]
+      ],
+      "section": [
+        0.11,
+        0.28
+      ],
+      "sheen_curves": [
+        [
+          [
+            0.0,
+            0.24
+          ],
+          [
+            0.1,
+            0.23
+          ],
+          [
+            0.3,
+            0.17
+          ],
+          [
+            0.5,
+            0.06
+          ],
+          [
+            0.75,
+            -0.03
+          ],
+          [
+            1.0,
+            -0.06
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.44
+          ],
+          [
+            0.1,
+            0.49
+          ],
+          [
+            0.3,
+            0.58
+          ],
+          [
+            0.5,
+            0.62
+          ],
+          [
+            0.75,
+            0.59
+          ],
+          [
+            1.0,
+            0.5
+          ]
+        ]
+      ],
+      "sheen_colours": [
+        [
+          0.0,
+          [
+            186,
+            152,
+            92
+          ]
+        ],
+        [
+          0.1,
+          [
+            212,
+            144,
+            62
+          ]
+        ],
+        [
+          0.22,
+          [
+            194,
+            114,
+            60
+          ]
+        ],
+        [
+          0.34,
+          [
+            152,
+            84,
+            76
+          ]
+        ],
+        [
+          0.45,
+          [
+            112,
+            70,
+            94
+          ]
+        ],
+        [
+          0.56,
+          [
+            78,
+            74,
+            114
+          ]
+        ],
+        [
+          0.68,
+          [
+            44,
+            82,
+            118
+          ]
+        ],
+        [
+          0.8,
+          [
+            62,
+            96,
+            126
+          ]
+        ],
+        [
+          0.9,
+          [
+            92,
+            110,
+            130
+          ]
+        ],
+        [
+          1.0,
+          [
+            112,
+            118,
+            134
+          ]
+        ]
+      ],
+      "sheen_bands": 19,
+      "duct": {
+        "at": [
+          0.845,
+          -0.16
+        ],
+        "flaps": 14,
+        "rests": [
+          0.27,
+          0.82
+        ],
+        "outside": [
+          [
+            0.0,
+            0.182
+          ],
+          [
+            0.08,
+            0.209
+          ],
+          [
+            0.16,
+            0.23
+          ],
+          [
+            0.235,
+            0.243
+          ],
+          [
+            0.236,
+            0.264
+          ],
+          [
+            0.3,
+            0.264
+          ],
+          [
+            0.301,
+            0.238
+          ],
+          [
+            0.795,
+            0.238
+          ],
+          [
+            0.796,
+            0.288
+          ],
+          [
+            0.85,
+            0.288
+          ]
+        ],
+        "bolts": 18
+      },
+      "symbol": {
+        "out": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "camera_degrees": [
+    67.99999733881295,
+    0.0,
+    41.00000000256408
+  ],
+  "validation": [
+    "bbox world 4.55 x 4.79 x 2.69"
+  ],
+  "mesh_checks": {
+    "rb_ht_block": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_ht_vane": {
+      "vertices": 6816,
+      "faces": 6722,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_ht_duct": {
+      "vertices": 1728,
+      "faces": 1728,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_border": {
+      "vertices": 172,
+      "faces": 88,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_thermometer": {
+      "vertices": 172,
+      "faces": 88,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.813,
+    "target": [
+      0.587,
+      0.322,
+      0.72
+    ]
+  }
+}

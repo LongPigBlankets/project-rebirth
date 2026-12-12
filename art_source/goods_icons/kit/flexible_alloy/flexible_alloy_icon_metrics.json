@@ -1,0 +1,542 @@
+{
+  "revision": "flexible_alloy_v2",
+  "objects": 95,
+  "structural_hosts": [
+    "rb_fa_coil",
+    "rb_fa_rib_0",
+    "rb_fa_rib_1",
+    "rb_fa_rib_2",
+    "rb_fa_rib_3",
+    "rb_fa_rib_4",
+    "rb_fa_rib_5",
+    "rb_fa_rib_6",
+    "rb_fa_rib_7",
+    "rb_fa_rib_8",
+    "rb_fa_cuff_0",
+    "rb_fa_cuff_1",
+    "rb_fa_cable",
+    "rb_fa_collar",
+    "rb_symbol_border_0",
+    "rb_symbol_spring_0",
+    "rb_symbol_border_1",
+    "rb_symbol_spring_1",
+    "rb_symbol_border_2",
+    "rb_symbol_spring_2",
+    "rb_symbol_tip_3",
+    "rb_symbol_border_3",
+    "rb_symbol_spring_3",
+    "rb_symbol_tip_4",
+    "rb_symbol_border_4",
+    "rb_symbol_spring_4",
+    "rb_symbol_tip_5",
+    "rb_symbol_border_5",
+    "rb_symbol_spring_5"
+  ],
+  "topology": "coiled strip with a loose end, bent copper bellows, and a seven-wire strand, with a spring",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36,
+    "unlit_below": 0.2
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "coil",
+  "dimensions": {
+    "part": {
+      "strip": {
+        "high": 0.47,
+        "thick": 0.075,
+        "wound": [
+          [
+            0,
+            0.5
+          ],
+          [
+            90,
+            0.54
+          ],
+          [
+            180,
+            0.56
+          ],
+          [
+            270,
+            0.58
+          ],
+          [
+            360,
+            0.62
+          ],
+          [
+            450,
+            0.72
+          ],
+          [
+            540,
+            0.74
+          ],
+          [
+            630,
+            0.76
+          ],
+          [
+            720,
+            0.84
+          ],
+          [
+            810,
+            0.98
+          ],
+          [
+            900,
+            1.0
+          ],
+          [
+            990,
+            1.0
+          ]
+        ],
+        "loose": [
+          [
+            0.955,
+            -0.33
+          ],
+          [
+            0.8,
+            -0.66
+          ],
+          [
+            0.58,
+            -0.93
+          ],
+          [
+            0.34,
+            -1.17
+          ],
+          [
+            0.1,
+            -1.4
+          ]
+        ]
+      },
+      "bellows": {
+        "path": [
+          [
+            -0.97,
+            -1.84
+          ],
+          [
+            -0.86,
+            -1.62
+          ],
+          [
+            -0.66,
+            -1.47
+          ],
+          [
+            -0.43,
+            -1.44
+          ],
+          [
+            -0.21,
+            -1.54
+          ],
+          [
+            -0.07,
+            -1.73
+          ],
+          [
+            0.0,
+            -1.9
+          ]
+        ],
+        "r": [
+          0.185,
+          0.128
+        ],
+        "ribs": 9,
+        "end": [
+          0.075,
+          0.135,
+          0.05,
+          0.168
+        ]
+      },
+      "cable": {
+        "path": [
+          [
+            -0.88,
+            -2.5
+          ],
+          [
+            -0.62,
+            -2.33
+          ],
+          [
+            -0.28,
+            -2.27
+          ],
+          [
+            0.05,
+            -2.22
+          ],
+          [
+            0.53,
+            -2.01
+          ],
+          [
+            1.06,
+            -1.65
+          ],
+          [
+            1.53,
+            -1.28
+          ]
+        ],
+        "r": 0.062,
+        "collar": [
+          0.08,
+          0.19
+        ],
+        "collar_r": 0.072
+      },
+      "sheen": [
+        0.06,
+        -0.5
+      ],
+      "sheen_colours": [
+        [
+          0.0,
+          [
+            176,
+            164,
+            128
+          ]
+        ],
+        [
+          0.08,
+          [
+            198,
+            162,
+            88
+          ]
+        ],
+        [
+          0.17,
+          [
+            202,
+            138,
+            74
+          ]
+        ],
+        [
+          0.26,
+          [
+            178,
+            104,
+            88
+          ]
+        ],
+        [
+          0.36,
+          [
+            132,
+            88,
+            118
+          ]
+        ],
+        [
+          0.46,
+          [
+            80,
+            86,
+            142
+          ]
+        ],
+        [
+          0.56,
+          [
+            56,
+            102,
+            148
+          ]
+        ],
+        [
+          0.66,
+          [
+            46,
+            106,
+            118
+          ]
+        ],
+        [
+          0.76,
+          [
+            52,
+            84,
+            108
+          ]
+        ],
+        [
+          0.87,
+          [
+            84,
+            62,
+            96
+          ]
+        ],
+        [
+          1.0,
+          [
+            108,
+            58,
+            84
+          ]
+        ]
+      ],
+      "sheen_bands": 19,
+      "symbol": {
+        "out": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "camera_degrees": [
+    60.000001669652114,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.69 x 7.29 x 3.23"
+  ],
+  "mesh_checks": {
+    "rb_fa_coil": {
+      "vertices": 1868,
+      "faces": 1866,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_rib_0": {
+      "vertices": 1632,
+      "faces": 1538,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_rib_1": {
+      "vertices": 1632,
+      "faces": 1538,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_rib_2": {
+      "vertices": 1632,
+      "faces": 1538,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_rib_3": {
+      "vertices": 1632,
+      "faces": 1538,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_rib_4": {
+      "vertices": 1632,
+      "faces": 1538,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_rib_5": {
+      "vertices": 1632,
+      "faces": 1538,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_rib_6": {
+      "vertices": 1632,
+      "faces": 1538,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_rib_7": {
+      "vertices": 1632,
+      "faces": 1538,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_rib_8": {
+      "vertices": 1632,
+      "faces": 1538,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_cuff_0": {
+      "vertices": 384,
+      "faces": 290,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_cuff_1": {
+      "vertices": 384,
+      "faces": 290,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_cable": {
+      "vertices": 4080,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fa_collar": {
+      "vertices": 240,
+      "faces": 194,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_border_0": {
+      "vertices": 504,
+      "faces": 254,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_spring_0": {
+      "vertices": 506,
+      "faces": 255,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_border_1": {
+      "vertices": 504,
+      "faces": 254,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_spring_1": {
+      "vertices": 506,
+      "faces": 255,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_border_2": {
+      "vertices": 504,
+      "faces": 254,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_spring_2": {
+      "vertices": 506,
+      "faces": 255,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_tip_3": {
+      "vertices": 132,
+      "faces": 68,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_border_3": {
+      "vertices": 520,
+      "faces": 262,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_spring_3": {
+      "vertices": 634,
+      "faces": 319,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_tip_4": {
+      "vertices": 132,
+      "faces": 68,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_border_4": {
+      "vertices": 520,
+      "faces": 262,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_spring_4": {
+      "vertices": 634,
+      "faces": 319,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_tip_5": {
+      "vertices": 132,
+      "faces": 68,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_border_5": {
+      "vertices": 700,
+      "faces": 352,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_spring_5": {
+      "vertices": 814,
+      "faces": 409,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.016,
+    "target": [
+      0.225,
+      -1.883,
+      0.896
+    ]
+  }
+}

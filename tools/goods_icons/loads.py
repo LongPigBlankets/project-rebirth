@@ -17,6 +17,10 @@ CAN_W, CAN_D, CAN_H = 0.206, 0.1310, 0.2937          # a 5 litre can (owner, 202
 
 CUBE_W, CUBE_D, CUBE_H = 1.00, 1.20, 1.16            # a 1000 litre IBC tote with its pallet
 
+PALLET_W, PALLET_D, PALLET_H, PALLET_KG = 0.80, 0.60, 0.144, 9.5      # a half-size Euro pallet (EUR 6)
+PALLET_MAX_KG = 100.0                                # with its load: three to a pickup, ten to a lorry
+PAYLOAD_KG = {'pickup': 300, 'lorry': 1000}          # from the mine haulage work (PRs #21 and #22)
+
 TALL_BODY, TALL_SHELL = 0.204, 0.800                 # tall gas cylinder, 20 litres: the body's width, and its height without the valve
 TALL_D, TALL_H = 0.2264, 0.932                       # across its foot ring; height with the valve and handwheel
 CUBE_LITRES = 1000
@@ -98,11 +102,17 @@ def cubes():
     return [(0.0, BAY['y'][0] + 0.05 + CUBE_D / 2, 0)]
 
 
+def pallets():
+    """Three pallets between the wheel arches, 0.8 m across the bed, 4 cm apart, the first 5 cm from the cab."""
+    return [(0.0, BAY['y'][0] + 0.05 + PALLET_D / 2 + k * (PALLET_D + 0.04), 0) for k in range(3)]
+
+
 LAYOUTS = {
     'bottle': {'positions': bottles, 'size': (BOTTLE_D, BOTTLE_D), 'round': True, 'layers': 1, 'layer_height': 0.663, 'quarter': 3},
     'drum': {'positions': drums, 'size': (DRUM_D, DRUM_D), 'round': True, 'layers': 1, 'layer_height': DRUM_H, 'quarter': 2},
     'can': {'positions': cans, 'size': (CAN_W, CAN_D), 'round': False, 'layers': 1, 'layer_height': CAN_H, 'quarter': quarter(can_rows())},
     'tall': {'positions': talls, 'size': (TALL_D, TALL_D), 'round': True, 'layers': 1, 'layer_height': TALL_H, 'quarter': quarter(tall_rows())},
+    'pallet': {'positions': pallets, 'size': (PALLET_W, PALLET_D), 'round': False, 'layers': 1, 'layer_height': PALLET_H, 'quarter': 1},     # layer_height is the bare pallet; the stacks differ
     'cube': {'positions': cubes, 'size': (CUBE_W, CUBE_D), 'round': False, 'layers': 1, 'layer_height': CUBE_H, 'quarter': 1},
 }
 

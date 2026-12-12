@@ -1,0 +1,69 @@
+{
+  "good": "magnetic_core",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 3258,
+      "vertices": 1684,
+      "height_m": 0.34,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 143568
+    },
+    {
+      "lod": 1,
+      "triangles": 660,
+      "vertices": 340,
+      "height_m": 0.338,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 33648
+    },
+    {
+      "lod": 2,
+      "triangles": 226,
+      "vertices": 164,
+      "height_m": 0.338,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 16212
+    }
+  ],
+  "weight": {
+    "pieces": 6,
+    "piece_kg": 14.7,
+    "pallet_kg": 9.5,
+    "total_kg": 97.8,
+    "estimated_as": "silicon steel",
+    "pickup_load_kg": 293.4,
+    "pickup_payload_kg": 300
+  }
+}

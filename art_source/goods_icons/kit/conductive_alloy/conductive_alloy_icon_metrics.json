@@ -1,0 +1,367 @@
+{
+  "revision": "conductive_alloy_v2",
+  "objects": 81,
+  "structural_hosts": [
+    "rb_co_grey",
+    "rb_co_copper",
+    "rb_co_gold_flange_0",
+    "rb_co_gold_flange_1",
+    "rb_co_gold_wire",
+    "rb_co_wire_flange_0",
+    "rb_co_wire_flange_1",
+    "rb_co_wire_wire",
+    "rb_symbol_border",
+    "rb_symbol_bolt"
+  ],
+  "topology": "copper and grey busbar blanks, and spools of gold-copper and copper wire, with a lightning bolt",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36,
+    "unlit_below": 0.2
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "bars",
+  "dimensions": {
+    "part": {
+      "copper": {
+        "x": [
+          -1.0,
+          0.0
+        ],
+        "y": [
+          0.0,
+          2.45
+        ],
+        "z": [
+          0.285,
+          0.57
+        ],
+        "edge": 0.022,
+        "hole": [
+          -0.58,
+          0.383,
+          0.19
+        ]
+      },
+      "grey": {
+        "x": [
+          -0.84,
+          0.34
+        ],
+        "y": [
+          -0.41,
+          2.0
+        ],
+        "z": [
+          0.0,
+          0.285
+        ],
+        "edge": 0.022
+      },
+      "gold_spool": [
+        "x",
+        [
+          0.53,
+          1.13
+        ],
+        -1.56,
+        [
+          0.4,
+          0.335,
+          0.2
+        ],
+        0.07,
+        5
+      ],
+      "copper_spool": [
+        "y",
+        [
+          -1.11,
+          -0.51
+        ],
+        1.01,
+        [
+          0.41,
+          0.345,
+          0.2
+        ],
+        0.07,
+        5
+      ],
+      "sheen": [
+        [
+          0.42,
+          1.03
+        ],
+        0.36,
+        0.1
+      ],
+      "sheen_colours": [
+        [
+          0.0,
+          [
+            172,
+            160,
+            92
+          ]
+        ],
+        [
+          0.18,
+          [
+            190,
+            152,
+            74
+          ]
+        ],
+        [
+          0.32,
+          [
+            196,
+            112,
+            66
+          ]
+        ],
+        [
+          0.42,
+          [
+            176,
+            88,
+            100
+          ]
+        ],
+        [
+          0.52,
+          [
+            112,
+            70,
+            136
+          ]
+        ],
+        [
+          0.64,
+          [
+            68,
+            84,
+            146
+          ]
+        ],
+        [
+          0.78,
+          [
+            56,
+            104,
+            150
+          ]
+        ],
+        [
+          0.92,
+          [
+            92,
+            124,
+            138
+          ]
+        ],
+        [
+          1.0,
+          [
+            112,
+            128,
+            138
+          ]
+        ]
+      ],
+      "sheen_bands": 17,
+      "streak": [
+        [
+          [
+            185,
+            440
+          ],
+          [
+            330,
+            384
+          ],
+          [
+            480,
+            346
+          ],
+          [
+            630,
+            310
+          ],
+          [
+            760,
+            260
+          ],
+          [
+            935,
+            180
+          ]
+        ],
+        [
+          [
+            935,
+            180
+          ],
+          [
+            780,
+            214
+          ],
+          [
+            615,
+            263
+          ]
+        ],
+        [
+          [
+            615,
+            263
+          ],
+          [
+            650,
+            226
+          ]
+        ],
+        [
+          [
+            650,
+            226
+          ],
+          [
+            185,
+            431
+          ]
+        ]
+      ],
+      "symbol": {
+        "out": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "camera_degrees": [
+    65.00000067042492,
+    0.0,
+    42.49999833675809
+  ],
+  "validation": [
+    "bbox world 5.79 x 6.16 x 2.73"
+  ],
+  "mesh_checks": {
+    "rb_co_grey": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_co_copper": {
+      "vertices": 344,
+      "faces": 688,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_co_gold_flange_0": {
+      "vertices": 864,
+      "faces": 864,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_co_gold_flange_1": {
+      "vertices": 864,
+      "faces": 864,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_co_gold_wire": {
+      "vertices": 576,
+      "faces": 576,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_co_wire_flange_0": {
+      "vertices": 864,
+      "faces": 864,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_co_wire_flange_1": {
+      "vertices": 864,
+      "faces": 864,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_co_wire_wire": {
+      "vertices": 576,
+      "faces": 576,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_border": {
+      "vertices": 124,
+      "faces": 64,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_bolt": {
+      "vertices": 14,
+      "faces": 9,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.866,
+    "target": [
+      0.455,
+      0.046,
+      0.535
+    ]
+  }
+}

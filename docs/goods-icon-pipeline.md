@@ -27,6 +27,7 @@ marks), then rendered by the standard.
 | `tools/goods_icons/parts/rebirth_parts.py` | Rig, materials and shared shapes (the gas bottle, its collar, printed marks) |
 | `tools/goods_icons/parts/chemical_containers.py` | Shared shapes for chemicals: tube rack, sample bottle, beaker, plastic canister, steel drum, ISO frame tank |
 | `tools/goods_icons/parts/tall_cylinders.py` | The tall gas cylinder, and the table of goods in it (`goods/tall_cylinders.py` builds them) |
+| `tools/goods_icons/parts/metal_stock.py` | The alloys: metal stock, the rainbow sheen and the purpose symbols (`goods/alloys.py` builds them) |
 | `tools/goods_icons/parts/symbol_flame.json` | The flame mark, traced from the AI coal gas icon |
 | `tools/goods_icons/goods/` | Builders: `bottled_gases.py` (every good in the shared bottle), `olefins.py`, `glassware.py` (racks, sample bottles and beakers), `chemical_containers.py` (canisters, drums, Methane) |
 | `tools/goods_icons/render.py`, `export.py` | Icon: 3D passes, then stipple and ink in 2D |
@@ -366,7 +367,7 @@ All the chemical icons now use three tones. The gas bottles and Olefins are stil
 The owner approved Ammonia Liquor, Formaldehyde, Crude Oil, Sour Water,
 the three beakers with their barrels, the second tube racks, the caged cubes with their fill levels, and
 the second Methane icon, the second sample bottles, the fraction barrels, the Olefins bottle, the
-five tall cylinders and Air & Noble Gases (30 November). Acid's new sign has not been approved yet.
+five tall cylinders, Air & Noble Gases and Acid's new sign (30 November).
 Ziegler-Natta could reuse the ISO tank when the
 catalysts move. Diesel, Kerosene, Solvent, Lubricant, Tar, Oil Waste and Vacuum Residue keep their
 own shapes.
@@ -454,6 +455,168 @@ does must pick the prop from the litres in the cube.
   pickups carry. Its faces are added facing outward (`Builder.wound`), because the automatic pass
   can turn thin strips such as the cage the wrong way.
 - Each good's `<good>_game.json` in `art_source/goods_icons/kit/` records every position.
+
+## The alloys
+
+Five alloys and Magnetic Core, after their AI icons. Each good has one picture for all its grades.
+All six icons and their props are approved and installed.
+
+![The six icons, with 60 and 26 px previews](asset-workflow/reviews/alloys-2026-11-30/alloy-set.png)
+
+![Lightweight Alloy: the AI icon and the new one](asset-workflow/reviews/alloys-2026-11-30/lightweight-alloy-proof.png)
+
+![Durable Alloy: the AI icon and the new one](asset-workflow/reviews/alloys-2026-11-30/durable-alloy-proof.png)
+
+![Conductive Alloy: the AI icon and the new one](asset-workflow/reviews/alloys-2026-11-30/conductive-alloy-proof.png)
+
+![Magnetic Core: the AI icon and the new one](asset-workflow/reviews/alloys-2026-11-30/magnetic-core-proof.png)
+
+![Flexible Alloy: the AI icon and the new one](asset-workflow/reviews/alloys-2026-11-30/flexible-alloy-proof.png)
+
+![Flexible Alloy: joint bars, copper bellows or ball joint](asset-workflow/reviews/alloys-2026-11-30/flexible-alloy-options.png)
+
+![High-Temperature Alloy: the AI icon and the new one](asset-workflow/reviews/alloys-2026-11-30/high-temperature-alloy-proof.png)
+
+![High-Temperature Alloy: the valve face on, a clearer valve or an engine duct](asset-workflow/reviews/alloys-2026-11-30/high-temperature-alloy-options.png)
+
+- **Symbol** (owner, 30 November): one gold purpose symbol over the bottom right corner. Every symbol
+  fits the same slot, whose area is one sixth of the whole composition area, drawn on or not. That
+  area is read as the canvas inside its 8% margins (430 x 430 px of 512), so the slot is 176 px
+  square. The symbol, with its border, is scaled to fit the slot and centred in it
+  (`rb_purpose_symbol`). The slot's corner is the bottom right corner of the metal's rectangle.
+  Earlier versions sized each symbol to cover one sixth of the drawn pixels, which made thin ones
+  such as the bolt far too tall. The symbols are traced from the AI icons.
+- **Metal** (owner): its rectangle should be about 80% of the same area. The metal fills the full
+  width, so its height decides: Lightweight 74%, Durable 86%, Conductive 93%, Magnetic Core 83%,
+  Flexible 81%. High-Temperature is tall, so it fills the full height instead: 81%.
+
+![The standard symbol slot on the first three alloys, before and after](asset-workflow/reviews/alloys-2026-11-30/symbol-slot.png)
+
+- **Sheen** (owner, 30 November): thin flat bands that run on over the edge between two faces. Each
+  icon's follows its own AI icon.
+  - **Lightweight Alloy** (`rb_sheen`): 13 bands, from straw through rose, teal and blue to purple.
+    They are rings round a point near the far top corner, so that corner is purple.
+  - **Durable Alloy** (`rb_wavy_sheen`): the owner asked for it to be bimodal, as in the AI icon, and
+    to carry over the right side. Both meanings were measured on the AI icon and copied: its edge has
+    two humps, and its colour goes warm, blue, warm (red minus blue, from the left corner to the
+    right: +30, -36, +81). So its right corner is orange, not purple. The 19 bands run between curves
+    placed by hand on the top and the right face, unfolded about their shared edge. The right face's
+    dots are drawn over the sheen. In the AI icon the sheen is on the top only.
+  - **Conductive Alloy** (`rb_wavy_sheen`): one sweep, as in its AI icon, along the grey bar's top and
+    side: straw, orange, rose, purple, blue, then back to grey.
+  - **Magnetic Core** (`rb_wavy_sheen`): straw, orange, rose, purple, blue, teal, then a faint second
+    yellow, as in its AI icon. There it is on the cut core's top right corner. Here that core lies
+    down, so it is on the closed core's: across the top, round the curve, down the side, and over the
+    front's outer three wraps. Both layers start from the same raised edge (`round_outside(s, -0.004)`),
+    or a line of bare metal shows between them.
+  - **Flexible Alloy** (`rb_wavy_sheen`): on the strip's loose end, as in its AI icon: straw, orange,
+    rose, purple, blue, teal, then maroon where the strip turns out of sight. It stops where the strip
+    does, because a sheen that goes on past there makes a bump in the outline.
+  - **High-Temperature Alloy** (`rb_wavy_sheen`): straw, orange, rose, purple, blue, then back to grey,
+    slanting across the vane below its tip. Its two edges were placed from where each colour lies on
+    the AI icon. Every layer on the vane comes down to meet the tip's edge, for the same reason as on
+    Magnetic Core. The AI icon's sheen fades out to the left; these bands are flat, so they narrow
+    there instead.
+- **Light**: the AI icons' direction is kept, so tops and faces that look at the camera are lit and
+  faces that look right are not. Long cream highlights go only on lit faces.
+- **Dots on flat faces**: light is even across a flat face, so its dots cannot fade. `rb_shaded`
+  sets how lit each point counts as.
+- **Third dot level**: the settings for the ore icons' nearly solid dots (`RB_STIPPLE_UNLIT`) are
+  copied from that work, which was uncommitted at the time; `export.py` draws them here. Only goods
+  that set `unlit_below` use it. It shows inside Lightweight Alloy's tube, and on the walls inside
+  Magnetic Core that face right. No ordinary dot may be centred in an unlit face: they used to spill
+  over its edge, which made edges look jagged. Fixing that also removed a few half dots in the tube.
+- **Greys**: Lightweight Alloy's light grey (`alloy_grey`) is lighter than its AI icon's. Durable
+  Alloy's steel was lighter than its AI icon's too, until the owner asked for a darker grey
+  (30 November). It (`alloy_dark`) is now close to the AI icon's neutral grey: the lit top is 128 131
+  140, against 138 138 144, and the left face is 80 83 94, against 71 74 83. The carbide insert
+  (`alloy_carbide`) is a step lighter, so that it stands out from the block.
+- **Durable Alloy's insert** was placed by working back from the AI icon through the camera: an
+  equilateral triangle with one side along the block. It has smooth corners, one flat cut at its front
+  point, a chamfer, straight sides with a darker band below, and a hole right through. The first
+  version had extra facets (owner): coarse corners, a grey sliver on the chamfer and an angled
+  undercut.
+- **Conductive Alloy's** camera, bars and spools were worked back from its AI icon: the copper bar is
+  1 x 2.45 x 0.285 and lies on the grey one. The gold spool's axis runs across the bars and the
+  copper one's along them. The bolt hole is cut right through. The AI icon's dots on the copper bar's
+  top are left off, because that face is lit. The bolt's
+  border has round corners (`rb_grow_round`), because a plain offset goes thin at sharp points.
+- **Magnetic Core's arrangement** differs from its AI icon on purpose. There the cut core, on its side,
+  reads as a 3 and the closed core beside it as a 0 or a D. Standing with its legs up, the cut core
+  read as a W. Now it lies flat with its legs toward us, so that its cut ends show as three striped
+  blocks, and the closed core stands behind it. It keeps the AI icon's build: three wraps round two
+  inner Us, with the small dark gap where those meet. The wraps also show on the cut ends.
+- **Flexible Alloy** has a coil of strip with its loose end pulled out, a copper part and a cable. The
+  coil is one strip wound from the inside out (`RB_FLEXIBLE['strip']`). A dark floor inside it fills
+  what would be see-through gaps. The cable is simplified to seven wires, which show at its cut end,
+  and three of them along its side. It bends, so that its cut end faces us.
+- **Flexible Alloy's copper part** (owner, 30 November) is a bent bellows. The AI icon's two joint bars
+  were built first, but the owner doubted them and asked for something meant to be really flexible:
+  the bars do not bend, only their pin turns. A ball joint was tried too, but its parts are rigid.
+  `asset-workflow/promotion-rules.md` lists bellows, hoses and seals for this alloy, and its grade 2 is
+  beryllium-copper. Each rib is its own part, with labels that alternate, so that the ink also follows
+  a rib that hides the next groove.
+- **The spring** (`rb_spring_strands`) is drawn as wire, not as one outline, so that its gaps stay
+  open. Each turn is a front strand over a back one, each with its own border. It has three turns, not
+  the AI icon's four: at 26 px four turns became a solid block.
+- **High-Temperature Alloy** has its AI icon's turbine vane on its block, and a second engine part. The
+  vane is slices with an aerofoil's shape between two edges traced from the AI icon (`RB_HOT['left']`
+  and `['right']`), thin at the left and round at the right. Its broad face looks toward us, so it is
+  lit, and only the block's right side is in shade. The thermometer's tube is shorter than the AI
+  icon's (by 360 of its pixels), so in the same slot it is 80 px wide, not 60, and reads better at
+  60 px and below.
+- **High-Temperature Alloy's second part** (owner, 30 November) is a straight jet exhaust duct, with
+  flaps round its mouth and a bolted flange. The AI icon's engine valve, seen face on, looked like a
+  pin to the owner, who asked for an engine valve or an engine duct. A valve seen from its stem's side
+  was tried too. The duct is clearer at 60 px, because of its dark mouth. It is straight because
+  Piping already has a flanged elbow in this alloy.
+- **Names are shared.** `render.py` runs the kit, every part file and every builder in one namespace,
+  so a helper with the same name as an older one replaces it without warning. A new helper here
+  briefly broke the barrels' puddles that way. Check for clashes, and rebuild every icon with the old
+  renders deleted, so that a failed build cannot be compared as a match.
+
+### Alloys on pallets
+
+![The six alloy pallets, and three of each on the pickup](asset-workflow/reviews/alloys-2026-11-30/alloy-pallets.png)
+
+**Each alloy travels on pallets as one part from its icon** (owner, 30 November): the vane, the copper
+sandwich with its hole to the front, the closed core ("the 0"), the triangle and the bellows. The owner
+did not name a part for Lightweight Alloy, so its hollow section was chosen here. **Grades come later**
+(owner): each good has one prop for all its grades. The owner approved the six pallets on 30 November.
+
+| Good | On the pallet | Each | Weighed as | Pallet, loaded | Three pallets | Triangles (close, medium, far) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Lightweight Alloy | 15 hollow square sections, open ends to the front | 5.8 kg | aluminium | 96 kg | 289 kg | 2,310, 140, 82 |
+| Durable Alloy | 6 triangular inserts in two stacks | 14.8 kg | steel | 98 kg | 295 kg | 648, 278, 36 |
+| Conductive Alloy | 2 sandwiches: a copper bar, its hole to the front, on a grey bar | 44.3 kg | copper and aluminium | 98 kg | 294 kg | 618, 176, 58 |
+| Magnetic Core | 6 closed cores, standing | 14.7 kg | silicon steel | 98 kg | 293 kg | 3,258, 660, 226 |
+| Flexible Alloy | 9 straight bellows lying in two rows, on chocks | 4.5 kg | beryllium-copper, 2 mm walls | 50 kg | 151 kg | 6,418, 1,472, 226 |
+| High-Temperature Alloy | 6 turbine vanes standing on their blocks | 14.7 kg | nickel alloy, blades 40% solid (they are hollow for cooling) | 97 kg | 292 kg | 1,154, 408, 130 |
+
+- **Pallet**: a half-size Euro pallet (EUR 6, 0.80 x 0.60 x 0.144 m, taken as 9.5 kg), the same for all
+  six (`wooden_pallet` in `game_export.py`). The stacks are `ALLOY_PALLETS`.
+- **Load**: three pallets stand in a line between the wheel arches, 0.8 m across the bed (`pallets()`
+  in `loads.py`).
+- **Weight** decides how much metal a pallet holds. The mine haulage work (PRs #21 and #22, not merged)
+  lets a pickup carry 300 kg and a lorry 1,000 kg. So no loaded pallet may be over 100 kg, and the
+  export stops if one is. Three are a pickup's limit and ten a lorry's; whether ten fit on the lorry
+  has not been checked. Dense metals make small stacks. Flexible Alloy fills its pallet first.
+- **Weights are estimates** from each part's size and its metal's density. Most use an early grade's
+  metal. Magnetic Core is weighed as grade 2 silicon steel, Flexible Alloy as grade 2
+  beryllium-copper and High-Temperature Alloy as nickel alloy (grades 3 and 4). Durable Alloy is
+  weighed as steel (grade 1); grade 2, tungsten carbide, is nearly twice as heavy. The bellows' 2 mm
+  walls and the vanes' 40% solid blades are assumptions. They go in each `<good>_game.json` under
+  `weight`, and need another look when the grades are sorted out.
+- **Shapes** use the icons' own measurements, so they match. Real sizes vary too much to copy: real
+  inserts are only a few centimetres across, for example. Each part is scaled to suit its pallet.
+  The vane's surface is shared with its icon (`rb_vane_surface`). The bellows are straight, and the
+  grey bars are the copper bars' size.
+- **Sheen** is vertex colour, where the icon's part has it: the sections, grey bars, cores and vanes.
+  At the far level only the vanes keep it. There is no purpose symbol.
+- No prop's triangle count is limited, but three close-up pallets of bellows (about 19,000) are far
+  fewer than a full load of canisters (about 80,000).
+- All 18 models load in Godot, headless, as one surface with vertex colour. No code in the game places
+  them yet.
 
 ## The prop
 
