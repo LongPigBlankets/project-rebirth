@@ -1,0 +1,69 @@
+{
+  "good": "tin",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 622,
+      "vertices": 484,
+      "height_m": 0.257,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 50544
+    },
+    {
+      "lod": 1,
+      "triangles": 156,
+      "vertices": 116,
+      "height_m": 0.255,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 13036
+    },
+    {
+      "lod": 2,
+      "triangles": 130,
+      "vertices": 96,
+      "height_m": 0.255,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 11004
+    }
+  ],
+  "weight": {
+    "pieces": 12,
+    "piece_kg": 7.3,
+    "pallet_kg": 9.5,
+    "total_kg": 96.8,
+    "estimated_as": "tin",
+    "pickup_load_kg": 290.4,
+    "pickup_payload_kg": 300
+  }
+}

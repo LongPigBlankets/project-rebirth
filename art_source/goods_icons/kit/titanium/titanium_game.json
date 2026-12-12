@@ -1,0 +1,69 @@
+{
+  "good": "titanium",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 476,
+      "vertices": 372,
+      "height_m": 0.264,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 35852
+    },
+    {
+      "lod": 1,
+      "triangles": 162,
+      "vertices": 172,
+      "height_m": 0.264,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 13368
+    },
+    {
+      "lod": 2,
+      "triangles": 64,
+      "vertices": 44,
+      "height_m": 0.262,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 5724
+    }
+  ],
+  "weight": {
+    "pieces": 3,
+    "piece_kg": 29.0,
+    "pallet_kg": 9.5,
+    "total_kg": 96.5,
+    "estimated_as": "titanium",
+    "pickup_load_kg": 289.5,
+    "pickup_payload_kg": 300
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "good": "aluminium",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 405,
+      "vertices": 297,
+      "height_m": 0.314,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 32004
+    },
+    {
+      "lod": 1,
+      "triangles": 108,
+      "vertices": 96,
+      "height_m": 0.314,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 9444
+    },
+    {
+      "lod": 2,
+      "triangles": 70,
+      "vertices": 52,
+      "height_m": 0.312,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 6480
+    }
+  ],
+  "weight": {
+    "pieces": 6,
+    "piece_kg": [
+      14.5,
+      14.9
+    ],
+    "pallet_kg": 9.5,
+    "total_kg": 97.8,
+    "estimated_as": "aluminium",
+    "pickup_load_kg": 293.4,
+    "pickup_payload_kg": 300
+  }
+}

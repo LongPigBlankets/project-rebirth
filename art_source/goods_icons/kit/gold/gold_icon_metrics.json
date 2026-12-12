@@ -1,0 +1,412 @@
+{
+  "revision": "gold_v2",
+  "objects": 90,
+  "structural_hosts": [
+    "rb_bar",
+    "rb_watch_case",
+    "rb_watch_lug_0_0",
+    "rb_watch_lug_0_1",
+    "rb_watch_lug_1_0",
+    "rb_watch_lug_1_1",
+    "rb_watch_crown",
+    "rb_watch_link_00",
+    "rb_watch_link_01",
+    "rb_watch_link_02",
+    "rb_watch_link_03",
+    "rb_watch_link_04",
+    "rb_watch_link_05",
+    "rb_watch_link_06",
+    "rb_watch_link_07",
+    "rb_watch_link_08",
+    "rb_watch_link_09",
+    "rb_watch_link_10",
+    "rb_watch_link_11",
+    "rb_watch_link_12",
+    "rb_watch_link_13",
+    "rb_watch_link_14",
+    "rb_watch_link_15",
+    "rb_watch_link_16",
+    "rb_watch_link_17",
+    "rb_watch_link_18",
+    "rb_watch_link_19"
+  ],
+  "topology": "one long gold bar and a gold watch",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "bar",
+  "dimensions": {
+    "part": {
+      "bar": {
+        "size": {
+          "foot": [
+            1.0,
+            2.7
+          ],
+          "top": [
+            0.72,
+            2.22
+          ],
+          "high": 0.633,
+          "round": 0.055,
+          "cap": 0.018,
+          "shade_wins": 0.2
+        },
+        "bands": [
+          [
+            0.3,
+            0.52
+          ],
+          [
+            0.57,
+            0.62
+          ]
+        ],
+        "core": [
+          0.37,
+          0.45
+        ],
+        "lean": [
+          0.34,
+          -0.12
+        ],
+        "over_edge": -0.012,
+        "end_bands": [
+          [
+            [
+              0.46,
+              0.085
+            ],
+            [
+              0.74,
+              0.085
+            ],
+            [
+              0.4,
+              0.955
+            ],
+            [
+              0.12,
+              0.955
+            ]
+          ],
+          [
+            [
+              0.81,
+              0.085
+            ],
+            [
+              0.87,
+              0.085
+            ],
+            [
+              0.53,
+              0.955
+            ],
+            [
+              0.47,
+              0.955
+            ]
+          ]
+        ],
+        "dots": {
+          "end": [
+            [
+              0.62,
+              0.994
+            ],
+            [
+              0.994,
+              0.42
+            ],
+            [
+              0.994,
+              0.994
+            ]
+          ],
+          "side": [
+            [
+              0.46,
+              0.994
+            ],
+            [
+              0.994,
+              0.22
+            ],
+            [
+              0.994,
+              0.994
+            ]
+          ]
+        }
+      },
+      "watch": {
+        "at": [
+          2.17,
+          -1.5
+        ],
+        "turn": -16.0,
+        "r": 0.56,
+        "thick": 0.28,
+        "bezel": 0.115,
+        "dial": 0.06,
+        "lug": [
+          0.232,
+          0.345,
+          0.615
+        ],
+        "crown": [
+          0.095,
+          0.125
+        ],
+        "loop": [
+          0.9,
+          0.62
+        ],
+        "back": -0.64,
+        "links": 20,
+        "wide": [
+          0.235,
+          0.145
+        ],
+        "deep": 0.095,
+        "round": 0.016,
+        "time": [
+          253.5,
+          162.0
+        ],
+        "dial_rgb": [
+          255,
+          226,
+          132
+        ],
+        "shine": -62.0
+      }
+    }
+  },
+  "camera_degrees": [
+    64.30000190314699,
+    0.0,
+    50.0000002530119
+  ],
+  "validation": [
+    "bbox world 3.21 x 3.25 x 1.23"
+  ],
+  "mesh_checks": {
+    "rb_bar": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_case": {
+      "vertices": 2114,
+      "faces": 2304,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_lug_0_0": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_lug_0_1": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_lug_1_0": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_lug_1_1": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_crown": {
+      "vertices": 144,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_00": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_01": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_02": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_03": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_04": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_05": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_06": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_07": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_08": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_09": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_10": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_11": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_12": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_13": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_14": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_15": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_16": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_17": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_18": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_watch_link_19": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.983,
+    "target": [
+      0.711,
+      -0.574,
+      0.317
+    ]
+  }
+}

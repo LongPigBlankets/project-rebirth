@@ -1,0 +1,72 @@
+{
+  "good": "zinc",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 3,
+    "layers": 1,
+    "layer_height_m": 0.144,
+    "positions_m": [
+      [
+        0.0,
+        0.71,
+        0
+      ],
+      [
+        0.0,
+        1.35,
+        0
+      ],
+      [
+        0.0,
+        1.99,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 394,
+      "vertices": 312,
+      "height_m": 0.238,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 30020
+    },
+    {
+      "lod": 1,
+      "triangles": 112,
+      "vertices": 112,
+      "height_m": 0.238,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 9168
+    },
+    {
+      "lod": 2,
+      "triangles": 50,
+      "vertices": 40,
+      "height_m": 0.236,
+      "width_m": 0.8,
+      "depth_m": 0.6,
+      "base_z": 0.0,
+      "bytes": 5056
+    }
+  ],
+  "weight": {
+    "pieces": 4,
+    "piece_kg": [
+      14.3,
+      28.5
+    ],
+    "pallet_kg": 9.5,
+    "total_kg": 95.2,
+    "estimated_as": "zinc",
+    "pickup_load_kg": 285.6,
+    "pickup_payload_kg": 300
+  }
+}

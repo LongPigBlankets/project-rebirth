@@ -23,7 +23,7 @@ RB_ROOT = Path(__file__).resolve().parent
 RB_PARTS_DIR = RB_ROOT / 'parts'
 sys.path.insert(0, str(RB_ROOT))
 import loads
-for path in (RB_ROOT / 'rebirth_standard.py', RB_PARTS_DIR / 'rebirth_parts.py', RB_PARTS_DIR / 'chemical_containers.py', RB_PARTS_DIR / 'tall_cylinders.py', RB_PARTS_DIR / 'metal_stock.py', RB_ROOT / 'goods' / 'chemical_containers.py'):
+for path in (RB_ROOT / 'rebirth_standard.py', RB_PARTS_DIR / 'rebirth_parts.py', RB_PARTS_DIR / 'chemical_containers.py', RB_PARTS_DIR / 'tall_cylinders.py', RB_PARTS_DIR / 'metal_stock.py', RB_PARTS_DIR / 'ingots.py', RB_ROOT / 'goods' / 'chemical_containers.py', RB_ROOT / 'goods' / 'metals.py'):
     exec(compile(path.read_text(), str(path), 'exec'), globals())          # dimensions and palette only; nothing is called
 
 
@@ -45,6 +45,7 @@ class Builder:
     """Faces with a colour each, merged into one mesh."""
     def __init__(self):
         self.bm = bmesh.new(); self.col = self.bm.loops.layers.float_color.new('Col')
+        self.sharp_deg = 38.0       # edges that bend further than this are sharp
         self.wound = False          # True: every face was added facing outward, so finish() leaves it alone (thin strips can be turned wrongly)
 
     def face(self, pts, colour):                                # colour: one for the face, or a list with one for each point
@@ -109,13 +110,13 @@ class Builder:
             if key in sides:
                 self.face(pts, colour)
 
-    def finish(self, name, scale, sharp_deg=38.0):
+    def finish(self, name, scale):
         bm = self.bm
         bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
         if not self.wound:
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
         bmesh.ops.scale(bm, vec=(scale, scale, scale), verts=bm.verts[:])
-        bm.normal_update(); limit = math.radians(sharp_deg)
+        bm.normal_update(); limit = math.radians(self.sharp_deg)
         for f in bm.faces:
             f.smooth = True
         for e in bm.edges:
@@ -952,6 +953,157 @@ def alloy_pallet(lod, good):
     return B
 
 
+# ------------------------------------------------------------------ plain metals on pallets
+# Each metal travels as the ingots, slabs or bars of its icon, on the alloys' pallet. What its icon
+# shows beside them (Lead's plate and pipe, Aluminium's billet, Silver's spoon and necklace, Gold's watch) stays on
+# the icon. `scale` is metres per unit of the icon's own measurements; `at` is where each stack is, in metres; `straps` is how
+# far along each stack its straps are, in the icon's units. A heavy metal makes a small load.
+METAL_PALLETS = {
+    'copper': {'stack': 'pyramid', 'scale': 0.1015, 'at': [(x, y) for x in (-0.160, 0.160) for y in (-0.130, 0.130)], 'straps': (0.0,), 'kg_m3': 8960},
+    'tin': {'stack': 'pyramid', 'scale': 0.1085, 'at': [(x, y) for x in (-0.170, 0.170) for y in (-0.137, 0.137)], 'straps': (0.0,), 'kg_m3': 7310},
+    'zinc': {'stack': 'steps', 'scale': 0.2250, 'at': [(-0.165, 0.0), (0.165, 0.0)], 'straps': (-0.36, 0.56), 'kg_m3': 7140},
+    'titanium': {'stack': 'notched', 'scale': 0.1970, 'at': [(0.0, 0.0)], 'straps': (-0.90, 0.90), 'kg_m3': 4506},
+    'lead': {'stack': 'slabs', 'scale': 0.1350, 'across': 4, 'apart': 1.15, 'at': [(0.0, 0.0)], 'straps': (-0.70, 0.70), 'kg_m3': 11340},
+    'aluminium': {'stack': 'crossed', 'scale': 0.1680, 'at': [(0.0, 0.0)], 'straps': (-0.94, 0.94), 'kg_m3': 2700},
+    'silver': {'stack': 'bars', 'scale': 0.1270, 'across': 3, 'apart': 1.50, 'at': [(0.0, 0.0)], 'straps': (-0.78, 0.78), 'kg_m3': 10490},
+    'gold': {'stack': 'crossed_bars', 'scale': 0.0870, 'at': [(0.0, 0.0)], 'straps': (-0.5, 0.5), 'kg_m3': 19320},
+}
+
+
+def mixed(a, b, k):
+    return lin(tuple(x + (y - x) * k for x, y in zip(a, b)))
+
+
+def cast_piece(B, lod, levels, radius, put, colours):
+    """A cast piece through rectangles (width, length, height), from the foot up, without its
+    underside. put(point) places it; colours = its top, its sides and its upper edges. Near to, its edges are cut off."""
+    n = len(levels) - 1; top, side, edge = colours; bm = bmesh.new()
+    vs = [bm.verts.new((sx * w / 2, sy * l / 2, z)) for w, l, z in levels for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for f in [(3, 2, 1, 0), tuple(4 * n + i for i in range(4))] + [(4 * k + i, 4 * k + (i + 1) % 4, 4 * k + 4 + (i + 1) % 4, 4 * k + 4 + i) for k in range(n) for i in range(4)]:
+        bm.faces.new([vs[i] for i in f])
+    bm.normal_update(); flat = [f.normal.copy() for f in bm.faces]; high = levels[-1][2]
+    if lod == 0:
+        bmesh.ops.bevel(bm, geom=[e for e in bm.edges if any(v.co.z > 1e-9 for v in e.verts)], offset=radius, offset_type='OFFSET', segments=1, affect='EDGES', clamp_overlap=True); bm.normal_update()
+    for f in bm.faces:
+        if f.normal.z < -0.9:
+            continue
+        cut = max(q.dot(f.normal) for q in flat) < 0.9995; zs = [v.co.z for v in f.verts]
+        B.face([put(v.co) for v in f.verts], edge if cut and max(zs) > high - 1e-5 else top if f.normal.z > 0.9 else side)
+    bm.free()
+
+
+def piece_faces(levels):
+    """The corners of a piece's top, near end and two long sides, in the order the icon's marks use.
+    `lip` is the right side of its upper step."""
+    c = [Vector((sx * w / 2, sy * l / 2, z)) for w, l, z in levels for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; t = len(c) - 4
+    return {'top': (c[t], c[t + 1], c[t + 2], c[t + 3]), 'lip': (c[t + 1], c[t + 2], c[t - 2], c[t - 3]), 'end': (c[4], c[5], c[1], c[0]), 'side': (c[5], c[6], c[2], c[1]), 'left': (c[4], c[7], c[3], c[0])}
+
+
+def face_mark(B, corners, outline, put, colour, lift, radius):
+    """A mark on a piece's flat face, its outline in the face's own shares. It stops where the edges are cut off."""
+    a, b, _, d = corners; mu, mv = radius * 1.1 / (b - a).length, radius * 1.1 / (d - a).length
+    outline = [(min(max(u, mu), 1 - mu), max(v, mv) if colour is OPENING else min(max(v, mv), 1 - mv)) for u, v in outline]; share = rb_quad(*corners); n = (b - a).cross(d - a).normalized(); out = n if n.dot(sum(corners, Vector()) / 4 - Vector((0, 0, 0.5 * max(q.z for q in corners)))) > 0 else -n
+    sign = 1 if out.dot(n) > 0 else -1
+    B.patch([(u, v * sign) for u, v in outline], lambda u, v: put(share(u, v * sign) + out * lift), colour, max_edge=9.0)
+
+
+def strap_path(pts, deck, off=0.002):
+    """A strap pulled tight over the points (x, z): up from the deck, over them and back down."""
+    lo, hi = min(x for x, _ in pts), max(x for x, _ in pts); path = []
+    for p in sorted(set(pts) | {(lo, deck)}):
+        while len(path) > 1 and (path[-1][0] - path[-2][0]) * (p[1] - path[-2][1]) - (path[-1][1] - path[-2][1]) * (p[0] - path[-2][0]) >= -1e-9:
+            path.pop()
+        path.append(p)
+    path = [q for q in path if q[1] > deck + 1e-6]; mid = (lo + hi) / 2
+    return [(lo - off, deck)] + [(x + (off if x > mid else -off), z + off) for x, z in path] + [(hi + off, deck)]
+
+
+def metal_tones(good):
+    """Its top and its sides. They are darker than its icon's, because the game's light brightens them."""
+    shade, middle, _ = RB_PALETTE[RB_METAL_GOODS[good]['metal']]['ramp']
+    return middle, tuple((a + b) / 2 for a, b in zip(shade, middle))
+
+
+def metal_stack(good, S):
+    """What one stack holds, in the icon's units: [(levels, radius, (x, y, z), turned a quarter, its marks)].
+    marks = [(face, outline, colour, the furthest level that shows it, its layer)]."""
+    spec = RB_METAL_GOODS[good]; top, side = metal_tones(good); cream = RB_FLAT['cream_print']; pale = mixed(top, RB_PALE_RGB, 0.55); kind = S['stack']
+    plain = lambda P: ((*P['foot'], 0.0), (*P['top'], P['high']))
+    if kind == 'pyramid':
+        I = RB_INGOT; marks = [('top', ((0.0, 0.0), (0.48, 0.0), (0.0, 0.72)), mixed(top, cream, 0.45), 0, 0), ('end', RB_INGOT_SHINE['end'], mixed(side, cream, 0.45), 0, 0)]      # its highlights, simpler than the icon's
+        return [(plain(I), I['round'], at, False, marks) for at in ((-0.5, 0.0, 0.0), (0.5, 0.0, 0.0), (0.0, 0.0, I['high']))]
+    if kind == 'steps':
+        out = []
+        for name, at in (('lower', (-RB_ZINC['at'][0] / 2, -RB_ZINC['at'][1] / 2, 0.0)), ('upper', (RB_ZINC['at'][0] / 2, RB_ZINC['at'][1] / 2, RB_ZINC['lower']['high']))):
+            P = RB_ZINC[name]; x, r, _ = P['notch']; wide = lambda z: P['foot'][0] + (P['top'][0] - P['foot'][0]) * z / P['high']
+            hole = [((x + r * math.cos(math.pi * k / 8)) / wide(r * math.sin(math.pi * k / 8)) + 0.5, 1 - r * math.sin(math.pi * k / 8) / P['high']) for k in range(9)]
+            out.append((plain(P), P['round'] * 0.6, at, False, [('end', hole, OPENING, 1, 0)] + ([('top', b, pale, 1, 0) for b in RB_ZINC_BANDS] if name == 'upper' else [])))
+        return out
+    if kind == 'notched':
+        T = RB_TITANIUM; (fw, fl, _), (sw, sl, sh), _ = T['levels']; (n0, n1), nh = T['notch']; ys, (a0, a1) = T['across']
+        cut = lambda mid, w0, w1, l0, l1: [(0.5 + (mid + a) / (l0 + (l1 - l0) * z / sh), 1 - z / sh) for a, z in ((-w0, 0.0), (w0, 0.0), (w1, nh), (-w1, nh))]
+        marks = [('end', cut(0.0, n0, n1, fw, sw), OPENING, 1, 1)] + [(f, cut(y, a0, a1, fl, sl), OPENING, 1, 1) for f in ('side', 'left') for y in ys]
+        # The sheen, on one ingot as on the icon: slanted bands over its top and down its right side.
+        table = T['sheen_over_colours']; bands = 7; sheen = []
+        for q in range(bands):
+            mid = (q + 0.5) / bands; (k0, a), (k1, b) = next((u, v) for u, v in zip(table, table[1:]) if mid <= v[0]); rgb = tuple(x + (y - x) * (mid - k0) / (k1 - k0) for x, y in zip(a, b))
+            strength = T['sheen_strength'] * min(1.0, 0.45 * (q + 1), 0.45 * (bands - q)); v0, v1 = (0.36 + 0.40 * w / bands for w in (q, q + 1))
+            sheen += [('top', [(0.0, v0 - 0.06), (1.0, v0), (1.0, v1), (0.0, v1 - 0.06)], mixed(top, rgb, strength), 1, 0), ('lip', [(v0, 0.0), (v1, 0.0), (v1 + 0.02, 1.0), (v0 + 0.02, 1.0)], mixed(side, rgb, strength), 1, 0),
+                      ('side', [(v0 + 0.02, 0.0), (v1 + 0.02, 0.0), (v1 + 0.08, 1.0), (v0 + 0.08, 1.0)], mixed(side, rgb, strength), 1, 0)]
+        return [(T['levels'], T['round'], ((q - 1) * T['spread'], 0.0, 0.0), False, marks + (sheen if q == 2 else [])) for q in range(3)]
+    if kind == 'slabs':
+        w, l, h = RB_LEAD['slab']; faint = mixed(top, RB_LEAD['edge_dim'], 0.40)
+        marks = [('top', [(0.0, v), (1.0, v + 0.10), (1.0, v + wide + 0.10), (0.0, v + wide)], faint, 0, 0) for v, wide in ((0.36, 0.09), (0.49, 0.03))]
+        return [(((w, l, 0.0), (w, l, h)), RB_LEAD['round'], ((q - (S['across'] - 1) / 2) * S['apart'], 0.0, 0.0), False, marks) for q in range(S['across'])]
+    if kind == 'crossed':
+        A = RB_ALUMINIUM; low, up = A['lower'], A['upper']; turned = {'foot': up['foot'][::-1], 'top': up['top'][::-1], 'high': up['high']}; light = mixed(top, RB_PALE_RGB, 0.65)
+        out = [(plain(low), low['round'], ((k - 1) * A['lower_apart'], 0.0, 0.0), False, [('end', A['glint'], light, 0, 0)]) for k in range(3)]
+        across = [[(v, 1 - u) for u, v in b] for b in A['bands']]      # an upper ingot is turned, so its marks are too
+        return out + [(plain(turned), up['round'], (0.0, (k - 1) * A['upper_apart'], low['high']), True, [('top', b, light, 1, 0) for b in across]) for k in range(3)]
+    I, o = RB_BAR['size'], spec['options']; glow = o['glow']; warm, side_warm = o.get('warm', glow), o.get('side_warm', glow); up, down = RB_BAR['lean']; marks = []
+    for a, b, on_top, on_side, far, over in [(*q, mixed(top, warm, 0.55), mixed(side, side_warm, 0.45), 1, 0) for q in RB_BAR['bands']] + [(*RB_BAR['core'], lin(glow), mixed(side, side_warm, 0.85), 0, 1)]:
+        marks += [('top', [(0.97, a + 0.03 * up), (0.97, b + 0.03 * up), (0.03, b + 0.97 * up), (0.03, a + 0.97 * up)], on_top, far, over),
+                  ('side', [(a, 0.04), (b, 0.04), (b + down, 0.96), (a + down, 0.96)], on_side, far, over), ('left', [(a + up, 0.04), (b + up, 0.04), (b + up + down, 0.96), (a + up + down, 0.96)], on_side, far, over)]
+    marks += [('end', b, mixed(side, warm, 0.45), 0, 0) for b in RB_BAR['end_bands']]
+    bar = lambda at, turned=False: (plain(I), I['round'], at, turned, marks)
+    if kind == 'bars':
+        return [bar(((k - (S['across'] - 1) / 2) * S['apart'], 0.0, 0.0)) for k in range(S['across'])]
+    return [bar((x, 0.0, 0.0)) for x in (-1.0, 0.0, 1.0)] + [bar((0.0, y, I['high']), True) for y in (-0.55, 0.55)]
+
+
+def metal_pallet(lod, good):
+    B = Builder(); B.wound = True; B.sharp_deg = 2.0; S = METAL_PALLETS[good]; k = S['scale']; deck = wooden_pallet(B, lod)
+    spec = RB_METAL_GOODS[good]; top, side = metal_tones(good); glow = RB_LEAD['edge_dim'] if good == 'lead' else spec.get('options', {}).get('glow', RB_FLAT['cream_print'])
+    colours = (lin(top), lin(side), mixed(top, glow, 0.50)); stack = metal_stack(good, S); weights = []
+    for levels, radius, (x, y, z), turned, marks in stack:
+        sized = [(w * k, l * k, h * k) for w, l, h in levels]; faces = piece_faces(sized)
+        for gx, gy in S['at']:
+            put = (lambda p, gx=gx, gy=gy: (gx + x * k - p[1], gy + y * k + p[0], deck + z * k + p[2])) if turned else (lambda p, gx=gx, gy=gy: (gx + x * k + p[0], gy + y * k + p[1], deck + z * k + p[2]))
+            cast_piece(B, lod, sized, radius * k, put, colours)
+            for face, outline, colour, far, over in marks:
+                if lod <= far:
+                    face_mark(B, faces[face], outline, put, colour, (0.0010 + 0.0005 * over) * (1 + lod), radius * k if lod == 0 else 0.0)
+        size = sum((z1 - z0) / 6 * (w0 * l0 + (w0 + w1) * (l0 + l1) + w1 * l1) for (w0, l0, z0), (w1, l1, z1) in zip(sized, sized[1:]))
+        if S['stack'] == 'notched':                             # less its three notches, each across the ingot's width halfway up it
+            T = RB_TITANIUM; (n0, n1), nh = T['notch']; ys, (a0, a1) = T['across']; (fw, _, _), (sw, _, sh), _ = T['levels']
+            size -= ((n0 + n1) * nh * T['near_deep'] + len(ys) * (a0 + a1) * nh * (fw + (sw - fw) * nh / 2 / sh)) * k ** 3
+        weights.append(size * S['kg_m3'])
+    if lod == 0:                                                # straps, each pulled tight over its stack
+        for gx, gy in S['at']:
+            for at in S['straps']:
+                pts = []
+                for levels, _, (x, y, z), turned, _ in stack:
+                    for w, l, h in levels:
+                        w, l = (l, w) if turned else (w, l)
+                        if abs(at - y) <= l / 2 + 1e-9:
+                            pts += [(x + s * w / 2, z + h) for s in (-1, 1)]
+                strap(B, strap_path([(gx + a * k, deck + b * k) for a, b in pts], deck), gy + at * k, wide=0.018)
+    each = sorted({round(w, 1) for w in weights}); total = sum(weights) * len(S['at'])
+    B.weight = {'pieces': len(stack) * len(S['at']), 'piece_kg': each[0] if len(each) == 1 else each, 'pallet_kg': loads.PALLET_KG, 'total_kg': round(total + loads.PALLET_KG, 1), 'estimated_as': good}
+    assert B.weight['total_kg'] <= loads.PALLET_MAX_KG, (good, B.weight)
+    return B
+
+
 # Size in the world: the width of the bottle's wall, in metres. Real bottles of this form are about
 # 0.30 to 0.38 m across; the game's is larger so that a load reads from the camera and tiles the
 # pickup's bay (1.60 m wide, 1.10 m between the wheel arches): 0.53 m across the rings puts three
@@ -989,6 +1141,8 @@ def chemical_goods():
                      'looks': {loads.cube_suffix(shown): {'shown': shown} for _, shown in loads.CUBE_FILLS}}
     for good in ALLOY_PALLETS:
         out[good] = {'part': alloy_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
+    for good in METAL_PALLETS:
+        out[good] = {'part': metal_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
     for spec in (v for v in out.values() if 'shape' in v):
         layout = loads.LAYOUTS[spec['shape']]; pts = layout['positions']()
         spec['load'] = {'vehicle': 'pickup', 'count': len(pts), 'layers': layout['layers'], 'layer_height_m': layout['layer_height'],

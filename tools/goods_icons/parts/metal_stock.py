@@ -354,13 +354,14 @@ def rb_sheen(K, name, faces, along, radii, span, label):
                 pw_clean_water(ob); ob['part_label'] = label; ob.pass_index = 73
 
 
-def rb_wavy_sheen(K, name, faces, curves, colours, bands, label):
+def rb_wavy_sheen(K, name, faces, curves, colours, bands, label, strength_=RB_SHEEN_STRENGTH, fade_out=False, keep=None):
     """A sheen whose flat bands run between `curves`, so that its edge can have humps. `curves` =
     [(k, points)], k rising from 0 to 1 across the sheen, every list of (s, t) points the same length;
     `colours` = [(k, colour)]. They lie on two faces unfolded about the edge they share: s along it,
     t away from it, positive on the first face and negative on the second, so each band carries over.
     `faces` = [(place(s, t) with t from 0 up, sign of t, width, (s from, to), the face's tone,
-    value(point) for its dots or None)]."""
+    value(point) for its dots or None)]. `strength_` = how far each band goes to its colour; `fade_out`
+    weakens the last bands as well as the first; keep(face, s, t) leaves out the pieces it is false for."""
     rows = [(k, rb_smooth(pts, 10)) for k, pts in curves]
 
     def between(table, k, mix):
@@ -372,7 +373,9 @@ def rb_wavy_sheen(K, name, faces, curves, colours, bands, label):
     shade = lambda k: between(colours, k, lambda a, b, f: tuple(u + (v - u) * f for u, v in zip(a, b)))
     for f, (place, sign, width, span, tone, value) in enumerate(faces):
         for n in range(bands):
-            k0, k1 = n / bands, (n + 1) / bands; strength = RB_SHEEN_STRENGTH * min(1.0, 0.55 + 0.15 * n)      # the first bands are weaker, so it fades in
+            k0, k1 = n / bands, (n + 1) / bands; strength = strength_ * min(1.0, 0.55 + 0.15 * n)      # the first bands are weaker, so it fades in
+            if fade_out:
+                strength = strength_ * min(1.0, 0.25 * (n + 1), 0.20 * (bands - n))
             rgb = tuple(x + (y - x) * strength for x, y in zip(tone, shade((k0 + k1) / 2))); vs, fs = [], []
             for q in range(4):
                 lower, upper = curve(k0 + (k1 - k0) * q / 4), curve(k0 + (k1 - k0) * (q + 1) / 4)
@@ -381,7 +384,7 @@ def rb_wavy_sheen(K, name, faces, curves, colours, bands, label):
                         cell = [(u.x, u.y * sign) for u in cell]
                         for axis, limit, below in ((0, span[1], True), (0, span[0], False), (1, width, True), (1, 0.0, False)):
                             cell = rb_trim_cell(cell, axis, limit, below) if cell else cell
-                        if len(cell) > 2:
+                        if len(cell) > 2 and (not keep or keep(f, sum(q_[0] for q_ in cell) / len(cell), sum(q_[1] for q_ in cell) / len(cell))):
                             fs.append(tuple(range(len(vs), len(vs) + len(cell)))); vs += [tuple(place(u, v)) for u, v in cell]
             if fs:
                 ob = noink(mesh(K, '%s_%d_%d' % (name, f, n), vs, fs, pw_flat('rb_sheen_%d_%d_%d' % tuple(round(v) for v in rgb), rb_lin(rgb)), False))

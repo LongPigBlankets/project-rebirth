@@ -28,6 +28,8 @@ marks), then rendered by the standard.
 | `tools/goods_icons/parts/chemical_containers.py` | Shared shapes for chemicals: tube rack, sample bottle, beaker, plastic canister, steel drum, ISO frame tank |
 | `tools/goods_icons/parts/tall_cylinders.py` | The tall gas cylinder, and the table of goods in it (`goods/tall_cylinders.py` builds them) |
 | `tools/goods_icons/parts/metal_stock.py` | The alloys: metal stock, the rainbow sheen and the purpose symbols (`goods/alloys.py` builds them) |
+| `tools/goods_icons/parts/ingots.py` | The plain metals: ingots, slabs and bars, and Lead's and Aluminium's other pieces (`goods/metals.py` builds them) |
+| `tools/goods_icons/parts/silverware.py`, `gold_watch.py` | Silver's spoon and necklace, and Gold's watch |
 | `tools/goods_icons/parts/symbol_flame.json` | The flame mark, traced from the AI coal gas icon |
 | `tools/goods_icons/goods/` | Builders: `bottled_gases.py` (every good in the shared bottle), `olefins.py`, `glassware.py` (racks, sample bottles and beakers), `chemical_containers.py` (canisters, drums, Methane) |
 | `tools/goods_icons/render.py`, `export.py` | Icon: 3D passes, then stipple and ink in 2D |
@@ -618,6 +620,218 @@ did not name a part for Lightweight Alloy, so its hollow section was chosen here
 - All 18 models load in Godot, headless, as one surface with vertex colour. No code in the game places
   them yet.
 
+## The plain metals
+
+The first eight are the ones the icon list describes as ingots. Copper, Zinc,
+Titanium, Lead, Tin, Aluminium, Silver and Gold are approved and installed. So are their
+pallet props.
+
+![The eight icons, with 60 and 26 px previews](asset-workflow/reviews/metals-2026-11-30/metal-set.png)
+
+![The eight references](asset-workflow/reviews/metals-2026-11-30/references.png)
+
+![Copper: the AI icon and the new one](asset-workflow/reviews/metals-2026-11-30/copper-proof.png)
+
+![Zinc: the AI icon and the new one](asset-workflow/reviews/metals-2026-11-30/zinc-proof.png)
+
+![Zinc's top: streak, shine bands or sunken panel](asset-workflow/reviews/metals-2026-11-30/zinc-top-options.png)
+
+![Titanium: the AI icon and the new one](asset-workflow/reviews/metals-2026-11-30/titanium-proof.png)
+
+![Lead: the AI icon, the first version, and the second with and without its pipe](asset-workflow/reviews/metals-2026-11-30/lead-proof.png)
+
+![Tin: the early draft and the new icon, with the approved metals](asset-workflow/reviews/metals-2026-11-30/tin-proof.png)
+
+![Aluminium: the early draft and the new icon, with the other metals](asset-workflow/reviews/metals-2026-11-30/aluminium-proof.png)
+
+![Silver: the early draft, the bead necklace (chosen) and the chain, with the approved metals](asset-workflow/reviews/metals-2026-11-30/silver-proof.png)
+
+![Gold: the early draft and the new icon, with all eight metals](asset-workflow/reviews/metals-2026-11-30/gold-proof.png)
+
+| Shape | Metals |
+| --- | --- |
+| Sloped ingot: three in a pyramid | Copper (approved reference), Tin (draft) |
+| Sloped ingot: three across three, with a leaning billet | Aluminium (draft changed by the owner) |
+| Sloped ingot: one long bar, with a spoon and a necklace | Silver (draft changed by the owner) |
+| Sloped ingot: one long bar, with a wristwatch | Gold (draft changed by the owner) |
+| Two wide slabs, each with a half-round notch | Zinc (approved reference) |
+| Three narrow ingots with square notches | Titanium (approved reference) |
+| Straight slab, a thin uneven plate and a pipe bend | Lead (reference changed by the owner) |
+
+- **Telling them apart**: the grey metals (Tin, Aluminium, Silver, Zinc, Titanium and Lead) each have
+  their own outline. Copper and Tin share one, so only their colour separates them. Tin is as
+  dark as its draft (owner), so it is close to Titanium and Lead in tone, but not in shape.
+- **One shared ingot** (`rb_ingot` in `parts/ingots.py`, goods in `goods/metals.py`). Its slopes, the
+  camera (`ingots`: turned 28 degrees, 17 up) and the stack were worked back from the corners of the 2D
+  Copper icon. They match to about 1.6% of its width, because the drawing has some perspective and
+  this camera has none. `RB_INGOT` can be changed for the longer bars.
+- **Rounded edges** (owner, 30 November: "round the corners slightly"): every edge of the ingot has a
+  small radius (`RB_INGOT['round']`, 5% of its width), so it applies to every metal that uses this
+  ingot. Each piece of a rounded edge takes the tone of the flat face it is nearest to. Highlights and
+  dots are drawn on the flat face, so that straight lines stay straight, then wrapped onto the metal
+  (`rb_drape`). They need a fine mesh, or specks of metal show through at the corners.
+- **Copper's upper ingot** stands 0.12 of an ingot's width further back than the lower two, so that it
+  rests squarely on both. The closest match to the drawing has it at 0.46. The gap between the lower
+  two is filled with a dark wedge, as in the AI icon, or it would be see-through.
+- **Shading**: the top is lit, the near end is the middle tone and the right side is in shade, with a
+  lighter part toward its far bottom corner. The colours come from the AI icon, in flat tones. Dots
+  grow toward a corner (`rb_past_line`). There is no rainbow sheen and no symbol.
+- **Highlights** (`RB_INGOT_SHINE`) are read off the AI icon as shares of each face. Layers sit very
+  close to the metal, or they make steps in the outline. Where two highlights meet on an edge, both go
+  just past it, or a hairline of bare metal shows.
+- **Zinc** (`rb_zinc_slabs`) is two slabs made with `rb_ingot`, the upper one narrower. Its AI icon
+  fits no real camera well: its near edges are almost level, but its sides climb steeply. The closest
+  match needed very long slabs, with the upper one set far back. The `slabs` view (turned 16.5
+  degrees, 11.5 up) is a compromise, so its near edges slope a little more.
+- **Zinc's lower slab is longer** (owner, 30 November), so that the whole of the upper one rests on its
+  flat top. In the AI icon, and in the first version here, the upper one hung over the back.
+- **Zinc's top** (owner, 30 November) has two slanted bands of light (`RB_ZINC_BANDS`), in a paler zinc
+  rather than cream. The AI icon's pale angular reflections were copied first, but in flat colours it
+  was not clear what they were, above all on the lower slab. Plain tops looked unfinished. A streak
+  like Copper's and a sunken panel were tried too. The lower slab has a slim tapered highlight along
+  each strip of its top that shows. Short shapes there did not read.
+- **Notches** (`rb_cut_shape`) are really cut out. The cut uses Blender's `MANIFOLD` solver: `EXACT`
+  left holes in the mesh, because the notch's axis lies on the plane of the foot. A thin dark floor
+  (`rb_notch_floor`) keeps the outline straight across each notch. The AI icon breaks its outline
+  there. Keep dots clear of a notch, or `rb_drape` wraps them into it.
+- **Titanium** (`rb_titanium_ingots`) is three ingots side by side. Each has a narrow top, a steep lip,
+  then sides that slope out to the foot. The camera and all the sizes were worked back from the 2D
+  icon's corners, to within 1% of its width, with the three in line. `rb_cast_solid` builds it and the
+  other ingots.
+- **Titanium's notches** go right across each ingot, with one more into its near end, deep enough that
+  we look through it to the ground. So the outline goes in and out round them, as in the AI icon.
+  The walls that show are dark. Dots and sheen are left out where they would fall in a notch, and a
+  cream rim covers the cut edge of both. The rim is wider where the outline covers part of it.
+- **Titanium's sheen** is on the front ingot only, as in the AI icon. It is the one plain metal so far
+  whose reference has a sheen. It is in two parts, with colours based on the AI icon's: one curves
+  round on the side (straw, orange, rose, purple), and one crosses onto the top (straw, green, blue,
+  purple, rose). It is weaker than the alloys' (0.40, not 0.58) and fades out as well as in
+  (`rb_wavy_sheen`'s `strength_` and `fade_out`). Each side is one flat tone, so that the sheen fades
+  into it. At full strength it looked like a painted rainbow.
+- **Lead** (`rb_lead_pieces`) is a straight slab with a thin, uneven plate beside it (owner, 1
+  December). The first version had the 2D icon's plain block. The plate shows that lead is soft, and
+  the slab beside it makes its bends easier to see. The `pipe` view (turned 54 degrees, 30 up) is
+  higher than the 2D icon's, which would hide most of a thin plate's top.
+- **Lead's pipe bend** stays (owner, 1 December, who chose it over a version without). It is 15%
+  smaller than in the first version, and further forward so that the plate shows. It is one hollow
+  wall of real thickness, resting on the ground, and shows what lead was used for. It is not a game
+  good of its own.
+- **Lead's plate** (`rb_plate_shape`) is one thickness throughout, with its lowest points on the
+  ground. One end bends up along a crease, a ridge gets higher toward us, its edges wander and it has
+  three shallow dents. Softer, taller folds looked like cloth, and bending up the near corner spoiled
+  the outline. Keep the plate close to the slab, or the background shows between them.
+- **The plate's tones** change with how much its top turns toward the light. `rb_stepped` finds their
+  edges for each pixel, so they stay smooth on a curved surface. The dents are dark at the upper left
+  and lit at the lower right, as we see them. The other way round, they looked like bumps.
+- **Lead's light**: lead is dull, so its highlights are the 2D icon's pale grey-lavender, not cream. The
+  slab's top has two faint bands that lean as Zinc's do, but the 2D icon has none. The pipe's lit,
+  middle and shaded strips follow the bend (`rb_pipe_frame`), because ordinary shading made a kink
+  where the straight part meets it. The light inside each mouth is judged at that mouth, so that its
+  edge runs straight in.
+- **Tin** is Copper's pyramid (`rb_ingot_pyramid`) in its early draft's dark blue-greys (owner, 1
+  December). Real tin is pale, so the first version was a pale silver, but the owner wanted it as dark
+  as the draft. The lighter part of its side goes further toward the middle tone (0.62, not 0.38), as
+  in the draft.
+- **Aluminium** (`rb_aluminium_stack`) has three ingots front to back, three side to side across them,
+  and a round billet leaning on the stack (owner, 1 December). Its colours are based on the early
+  draft's, which had a pile of five, with the middle tone a little darker so that the tops stand out.
+  The lower three are spaced out so that all of each upper ingot rests on their flat tops. The gaps
+  between the lower three are filled in dark.
+- **Aluminium's view** (`crossed`: turned 36 degrees, 22 up) shows both layers' directions. Each top has
+  two slanted bands of light, in a paler aluminium rather than cream. Each lower ingot's near end has
+  a soft light, as in the draft. `cap` puts a small cream dot over the corner of each upper ingot where
+  three highlights meet, because bare metal showed there.
+- **The billet** (`rb_billet`) slides toward the stack until it just touches the top edge of the front
+  ingot, and its lower rim is on the ground. Keep its middle below where it touches, or it would
+  tip over. It leans on the left, so that the stack's crossed layers stay in view, its foot shows and
+  its cut end faces us. Further back, its foot was hidden and it seemed to float. The cut end has two
+  pale wedges, as light falls on turned metal, and a cream rim.
+- **Silver** (`rb_metal_bar`) is one long bar, as in its early draft. The camera (`bar`: turned 50
+  degrees, 25.7 up) and the bar were worked back from the draft's corners, to within 0.9% of its
+  width. Gold uses the same part and camera in its own colours (`glow` is the colour of the light).
+- **Silver's light** is the draft's soft glow drawn as strong flat bands. They cross the top, then carry
+  on down the side from the same points on the edge between them, as reflections do on polished metal.
+  They move a little over the rounded edge (`over_edge`), or they kink there. The brightest band and
+  the edges are a warm white, as in the draft, not cream, which looked like a yellow stripe. The side's
+  shade is a little lighter than the draft's darkest grey. `shade_wins` gives more of the rounded
+  edges the side's shade, which removes a pale speck beside the corner.
+- **Silver's spoon and necklace** (owner, 1 December; `parts/silverware.py`, put together by
+  `rb_silver_set`) lie on the ground in front of the bar, and do not cover it. The bar, camera and
+  colours have not changed, but the bar is about 10% smaller in the icon. If the bar is 30 cm long, the
+  spoon is about 22 cm. The necklace is thicker than a real one, so that it shows at 60 px.
+- **The spoon** is hollowed out. Its top and underside are joined by a round edge of even thickness. The
+  first version was built from cross-sections, which pinched to nothing at its ends and made the
+  outline wobble. The bowl's highlight is on its far side, because the rim hides the near side.
+- **The necklace** is beads (owner, 1 December). A chain was tried too, but it looked busy at 60 px and
+  more like hardware. The beads get bigger toward the pendant, a round drop that hangs from a middle
+  bead. A smaller loop looked like a bracelet, and a small ring for the drop did not read. These pieces
+  have no dots, because only one or two fit on each bead and they looked like dirt.
+- **Gold** is Silver's bar with a gold watch (owner, 1 December; `parts/gold_watch.py`, put together by
+  `rb_gold_set`). The outlines of the two drafts overlap by 99%. The colours are based on Gold's
+  draft, with the top a little brighter than the near end, so that the light comes from the upper
+  left. The bands would turn pale if they all went toward cream, so `rb_metal_bar` takes other colours
+  for them (`bands`): pale yellow on the top and near end, and amber on the side. The brightest band
+  and the edges are cream, as in the draft.
+- **The watch** is a wristwatch with its metal bracelet closed, lying on its side. It rests on the edge
+  of its case and the back of its bracelet. The bracelet is narrower than the case, which tips the face
+  up toward us. `rb_watch` works out how far, with the rounded edges included. Its crown points up. It
+  is to the scale of a 1 kg gold bar, about 11 cm long. It covers part of the bar's long side in the
+  view, but does not touch the bar.
+- **The watch's face** has plain marks, with no numbers or lettering. The hands say
+  27 minutes past 8 (owner), read with the crown at 3 o'clock. The hour hand is nearly halfway from 8
+  to 9. The watch lies on its side, so in the picture they look like about 5:13. Two pale bands cross the glass.
+  The case's flat and sloping rims have pointed highlights and shade, because ordinary shading left
+  blocky steps. Each rounded edge on the bracelet takes the tone of its nearest flat face. The watch
+  has no dots. The first lugs were too long, and looked like antennae.
+
+### Plain metals on pallets
+
+![The eight metal pallets, and three of each on the pickup](asset-workflow/reviews/metals-2026-11-30/metal-pallets.png)
+
+The owner approved the eight pallets on 1 December. `goods.json` lists all eight as palletized. They use
+the alloys' pallet, its 100 kg limit and its place on the pickup. Each carries the ingots, slabs or bars of its icon,
+built from the icon's measurements. The objects beside them stay on the icons: Lead's plate and pipe,
+Aluminium's billet, Silver's spoon and necklace, and Gold's watch. A locked crate for silver and gold
+was offered, and the owner did not ask for one.
+
+| Good | On the pallet | Each | Pallet, loaded | Three pallets | Triangles (close, medium, far) |
+| --- | --- | --- | --- | --- | --- |
+| Copper | 12 ingots in four pyramids of three | 7.3 kg | 97 kg | 291 kg | 622, 156, 130 |
+| Tin | 12 ingots in four pyramids of three | 7.3 kg | 97 kg | 290 kg | 622, 156, 130 |
+| Zinc | 4 slabs in two stepped pairs | 14.3 or 28.5 kg | 95 kg | 286 kg | 394, 112, 50 |
+| Titanium | 3 notched ingots side by side | 29.0 kg | 97 kg | 290 kg | 476, 162, 64 |
+| Lead | 4 straight slabs | 21.6 kg | 96 kg | 288 kg | 346, 76, 50 |
+| Aluminium | 3 ingots, with 3 more across them | 14.5 or 14.9 kg | 98 kg | 293 kg | 405, 108, 70 |
+| Silver | 3 bars side by side | 28.9 kg | 96 kg | 289 kg | 366, 102, 40 |
+| Gold | 3 bars, with 2 more across them | 17.1 kg | 95 kg | 285 kg | 478, 146, 60 |
+
+- **Code**: `METAL_PALLETS`, `metal_stack` and `metal_pallet` in `game_export.py`. Building the props twice gave
+  identical files.
+- **Size**: each metal is scaled so that its pallet comes close to 100 kg. A heavy metal makes a small load: gold's
+  is about 4.4 litres. So sizes cannot be compared between metals. Silver's bars are 34 cm
+  long and 29 kg, near a real 1,000 ounce bar. Gold's are 23 cm and 17 kg, against 12.4 kg for a real large bar.
+  Weights come from each shape and its metal's density, less Titanium's notches. They leave out
+  rounded edges and Zinc's notches, so they are slightly high.
+- **Colours** are darker than the icons': the icon's middle tone on top, and halfway to its shade on the
+  sides. With its lighter tones, Zinc, Aluminium and Silver looked washed out and alike, and Tin was too
+  light. The previews' light is not the game's.
+- **Near to**, edges are cut off at an angle and the upper ones are light. Highlights are plain shapes just above
+  the metal, and Copper's and Tin's are simpler than their icons'. The notches are painted on. Faces
+  are shaded flat (`sharp_deg`): smooth shading blurred Titanium's shoulder.
+- **Straps** are pulled tight over each stack (`strap_path`), and keep clear of Titanium's sheen, which is on one
+  ingot, as on its icon. Only the nearest level has straps.
+- **Support**: Gold's and Aluminium's upper layers rest fully on the bars below. Copper's and Tin's
+  upper ingots reach about 1.5 cm past the tops below them at each end, because they are the same
+  length, as on the icons.
+- All 24 models load headless, as one surface with vertex colour. They have not been seen in the game,
+  and no code in the game places them yet.
+- **Shared code**: all 174 saved prop models (24 of them the metals') were exported again, and 165 match
+  their saved files exactly. The other nine are the canister's three levels for Acid, Ammonia Liquor and Formaldehyde.
+  **The canister does not export the same way twice**, and did not before the metals either: builds
+  from the code as it was then differ too (Acid has 918 to 926 triangles up close). It is harmless. The size is the
+  same, and the total area and the area of each colour are within 0.004%. The saved files have not
+  changed, and the cause has not been looked for.
+
 ## The prop
 
 ![Coal gas prop on the pickup](asset-workflow/reviews/goods-icons-2026-11-29/coal-gas-game-prop.png)
@@ -686,6 +900,8 @@ geometry, and render that through the same standard.
   except radon. The canisters and
   drums have props, and so do Naphtha, the three oil fractions and the three beaker goods (as barrels), and
   Amine and Aromatics (as caged cubes). Methane has two: bottles and the ISO tank. Olefins has bottles.
+  The six alloy goods and the first eight plain metals have icons and pallet props. The other 16 metals
+  have not been started.
 - The Carbon and Capital kit's review loop (an adversarial reviewer before the owner sees an icon)
   was not run on any of them. The owner reviewed the first version
   of each; the changes made after that have not been reviewed.
