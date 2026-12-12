@@ -36,7 +36,7 @@ Goods the game already had keep their rows and only gained missing grades; a pla
 | `iron`, `steel` | Iron G1–G3, Steel G1–G4 | the game's grade names differ (Cast / Forgeable / Refined / High-Purity; Basic / Standard / High-Quality / Precision) and iron has a fourth grade; left as they are |
 | `parts`, `iron_parts`, `steel_parts`, `basic_tools` | the nine part goods, Tool G1–G6 | both exist |
 | `plastic` | Thermoset, Thermoplastic, Salvaged Plastic | both exist |
-| `fuels` | Diesel, Naphtha, Motor Spirit, Kerosene | both exist |
+| `fuels` | Diesel, Naphtha, Kerosene | both exist (Motor Spirit was removed from the game by the owner, 6 December 2026) |
 | `weapons`, `blunt_weapons` | Melee Weapons | both exist |
 | `pickup_truck`, `motorised_cart`, `car_engine` | Truck G2, Locomotive G1, Engine G1 | both exist |
 | `wood` | Solid Biofuel G3, Sawn Lumber | both exist |

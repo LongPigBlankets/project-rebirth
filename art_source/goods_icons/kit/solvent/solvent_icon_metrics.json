@@ -1,0 +1,155 @@
+{
+  "revision": "solvent_v1",
+  "objects": 42,
+  "structural_hosts": [
+    "rb_tin_body",
+    "rb_tin_seam_top",
+    "rb_tin_top",
+    "rb_tin_seam_foot",
+    "rb_tin_neck",
+    "rb_tin_cap"
+  ],
+  "topology": "a dark teal rectangular tin with gold seams, a gold screw cap, and a cream label with a drop over a wiping stroke",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "tin",
+  "dimensions": {
+    "part": {
+      "depth": 0.65,
+      "height": 1.5,
+      "corner": 0.07,
+      "seam": [
+        0.022,
+        0.055,
+        0.028
+      ],
+      "cap": {
+        "at": [
+          -0.25,
+          -0.06
+        ],
+        "neck": [
+          0.115,
+          0.035
+        ],
+        "cap": [
+          0.15,
+          0.125
+        ],
+        "ribs": 26
+      },
+      "label": {
+        "u": 0.36,
+        "v": [
+          0.33,
+          1.13
+        ],
+        "round": 0.04,
+        "drop": [
+          0.0,
+          0.84,
+          0.19
+        ],
+        "stroke": 0.52
+      }
+    }
+  },
+  "camera_degrees": [
+    74.99999867197056,
+    0.0,
+    14.000000104994276
+  ],
+  "validation": [
+    "bbox world 1.04 x 0.70 x 1.63"
+  ],
+  "mesh_checks": {
+    "rb_tin_body": {
+      "vertices": 72,
+      "faces": 38,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tin_seam_top": {
+      "vertices": 576,
+      "faces": 576,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tin_top": {
+      "vertices": 72,
+      "faces": 38,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tin_seam_foot": {
+      "vertices": 576,
+      "faces": 576,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tin_neck": {
+      "vertices": 146,
+      "faces": 216,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tin_cap": {
+      "vertices": 290,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.931,
+    "target": [
+      0.057,
+      -0.228,
+      0.839
+    ]
+  }
+}

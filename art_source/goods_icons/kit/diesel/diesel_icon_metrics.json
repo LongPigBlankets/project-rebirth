@@ -1,0 +1,141 @@
+{
+  "revision": "diesel_v2",
+  "objects": 38,
+  "structural_hosts": [
+    "rb_jerrycan_body",
+    "rb_jerrycan_handle",
+    "rb_jerrycan_neck",
+    "rb_jerrycan_cap"
+  ],
+  "topology": "a yellow jerry can with one handle, a screw cap on its cut-off corner and a pressed X round a square",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "jerrycan",
+  "dimensions": {
+    "part": {
+      "depth": 0.478,
+      "height": 1.174,
+      "round": 0.15,
+      "edge": 0.07,
+      "cut": 0.3,
+      "x": {
+        "inset": 0.23,
+        "square": 0.115,
+        "flat": 0.038,
+        "wide": 0.068,
+        "deep": 0.042,
+        "island": [
+          0.075,
+          0.02
+        ]
+      },
+      "handle": {
+        "x": [
+          -0.02,
+          0.4
+        ],
+        "rise": 0.24,
+        "r": 0.052,
+        "bend": 0.1
+      },
+      "cap": {
+        "neck": [
+          0.085,
+          0.05
+        ],
+        "cap": [
+          0.118,
+          0.105
+        ],
+        "ribs": 22
+      }
+    }
+  },
+  "camera_degrees": [
+    73.99999750577815,
+    0.0,
+    25.999999585151052
+  ],
+  "validation": [
+    "bbox world 1.03 x 0.48 x 1.47"
+  ],
+  "mesh_checks": {
+    "rb_jerrycan_body": {
+      "vertices": 75630,
+      "faces": 75628,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_jerrycan_handle": {
+      "vertices": 640,
+      "faces": 610,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_jerrycan_neck": {
+      "vertices": 194,
+      "faces": 288,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_jerrycan_cap": {
+      "vertices": 290,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.668,
+    "target": [
+      -0.004,
+      0.008,
+      0.681
+    ]
+  }
+}

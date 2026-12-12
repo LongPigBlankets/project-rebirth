@@ -490,38 +490,72 @@
       7,
       7,
       7
-    ]
+    ],
+    "steps": [
+      {
+        "share": 0.25,
+        "pickup_kg": 250,
+        "lorry_kg": 1250,
+        "count": 21
+      },
+      {
+        "share": 0.5,
+        "pickup_kg": 500,
+        "lorry_kg": 2500,
+        "count": 45
+      },
+      {
+        "share": 0.75,
+        "pickup_kg": 750,
+        "lorry_kg": 3750,
+        "count": 72
+      },
+      {
+        "share": 1.0,
+        "pickup_kg": 1000,
+        "lorry_kg": 5000,
+        "count": 93
+      }
+    ],
+    "drawn_as": "the nearest step to its share of the payload, at least the first: loads.fill_step"
   },
   "lods": [
     {
       "lod": 0,
-      "triangles": 924,
-      "vertices": 629,
+      "triangles": 970,
+      "vertices": 652,
       "height_m": 0.293,
       "width_m": 0.206,
       "depth_m": 0.13,
       "base_z": 0.0,
-      "bytes": 36352
+      "bytes": 37460
     },
     {
       "lod": 1,
-      "triangles": 254,
-      "vertices": 143,
+      "triangles": 284,
+      "vertices": 158,
       "height_m": 0.293,
       "width_m": 0.203,
       "depth_m": 0.126,
       "base_z": 0.0,
-      "bytes": 13432
+      "bytes": 14296
     },
     {
       "lod": 2,
-      "triangles": 82,
-      "vertices": 51,
+      "triangles": 84,
+      "vertices": 52,
       "height_m": 0.293,
       "width_m": 0.199,
       "depth_m": 0.126,
       "base_z": 0.0,
-      "bytes": 6312
+      "bytes": 6396
     }
-  ]
+  ],
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 9.2,
+    "container_kg": 0.25,
+    "total_kg": 9.5,
+    "estimated_as": "concentrated sulphuric acid in a 5 litre plastic can"
+  }
 }

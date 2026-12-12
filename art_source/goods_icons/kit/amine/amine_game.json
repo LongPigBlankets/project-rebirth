@@ -13,7 +13,34 @@
         1.01,
         0
       ]
-    ]
+    ],
+    "steps": [
+      {
+        "share": 0.25,
+        "pickup_kg": 250,
+        "lorry_kg": 1250,
+        "prop": "amine_fill20"
+      },
+      {
+        "share": 0.5,
+        "pickup_kg": 500,
+        "lorry_kg": 2500,
+        "prop": "amine_fill60"
+      },
+      {
+        "share": 0.75,
+        "pickup_kg": 750,
+        "lorry_kg": 3750,
+        "prop": "amine_fill80"
+      },
+      {
+        "share": 1.0,
+        "pickup_kg": 1000,
+        "lorry_kg": 5000,
+        "prop": "amine"
+      }
+    ],
+    "drawn_as": "the nearest step to its share of the payload, at least the first: loads.fill_step"
   },
   "lods": [
     {
@@ -78,5 +105,12 @@
         "prop": "amine_fill20"
       }
     ]
+  },
+  "weight": {
+    "pieces": 1,
+    "contents_kg": 1010.0,
+    "container_kg": 60.0,
+    "total_kg": 1070.0,
+    "estimated_as": "ethanolamine solution in a 1000 litre IBC tote with its cage and pallet"
   }
 }

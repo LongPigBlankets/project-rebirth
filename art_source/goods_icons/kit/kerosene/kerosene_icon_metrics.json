@@ -1,0 +1,204 @@
+{
+  "revision": "kerosene_v1",
+  "objects": 18,
+  "structural_hosts": [
+    "rb_safety_can_body",
+    "rb_safety_can_foot",
+    "rb_safety_can_seam",
+    "rb_safety_can_neck",
+    "rb_safety_can_lid",
+    "rb_safety_can_lever",
+    "rb_safety_can_stem",
+    "rb_safety_can_bracket_0",
+    "rb_safety_can_bracket_1",
+    "rb_safety_can_handle"
+  ],
+  "topology": "a blue round steel safety can with a domed top, one handle, a spout whose yellow lever opens its lid, and a flame label",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "raised",
+  "dimensions": {
+    "part": {
+      "wall": 0.85,
+      "dome": 0.17,
+      "top": 0.2,
+      "bead": [
+        0.016,
+        0.034
+      ],
+      "spout": {
+        "at": [
+          -0.285,
+          -0.2
+        ],
+        "neck": [
+          0.095,
+          0.125
+        ],
+        "lid": [
+          0.128,
+          0.075
+        ]
+      },
+      "lever": {
+        "toward": [
+          1.0,
+          0.3
+        ],
+        "width": 0.1,
+        "thick": 0.034,
+        "stem": 0.055,
+        "angle": 22.0,
+        "pivot": 0.15,
+        "long": 0.42,
+        "bracket": 0.15
+      },
+      "handle": {
+        "x": [
+          -0.02,
+          0.33
+        ],
+        "y": 0.07,
+        "rise": 0.19,
+        "thick": 0.062,
+        "wide": 0.05,
+        "bend": 0.07,
+        "tab": 0.085
+      },
+      "label": {
+        "u": 0.29,
+        "v": [
+          0.22,
+          0.63
+        ],
+        "round": 0.045,
+        "flame": 0.35
+      }
+    }
+  },
+  "camera_degrees": [
+    72.00000200358254,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.03 x 1.03 x 1.45"
+  ],
+  "mesh_checks": {
+    "rb_safety_can_body": {
+      "vertices": 3202,
+      "faces": 3360,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_safety_can_foot": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_safety_can_seam": {
+      "vertices": 802,
+      "faces": 960,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_safety_can_neck": {
+      "vertices": 146,
+      "faces": 216,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_safety_can_lid": {
+      "vertices": 290,
+      "faces": 360,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_safety_can_lever": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_safety_can_stem": {
+      "vertices": 66,
+      "faces": 96,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_safety_can_bracket_0": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_safety_can_bracket_1": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_safety_can_handle": {
+      "vertices": 448,
+      "faces": 453,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.677,
+    "target": [
+      0.0,
+      -0.223,
+      0.695
+    ]
+  }
+}

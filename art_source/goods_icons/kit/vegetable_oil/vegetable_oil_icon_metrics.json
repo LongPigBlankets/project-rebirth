@@ -1,0 +1,228 @@
+{
+  "revision": "vegetable_oil_v1",
+  "objects": 34,
+  "structural_hosts": [
+    "rb_oil_bottle",
+    "rb_oil_bottle_liquid",
+    "rb_oil_bottle_cap"
+  ],
+  "topology": "a clear glass bottle of golden vegetable oil with a knurled olive cap and a sunflower label",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "part": {
+      "at": [
+        0.0,
+        0.0
+      ],
+      "r": 0.5,
+      "foot": 0.1,
+      "shoulder": [
+        [
+          0.5,
+          1.27
+        ],
+        [
+          0.495,
+          1.33
+        ],
+        [
+          0.487,
+          1.38
+        ],
+        [
+          0.474,
+          1.42
+        ],
+        [
+          0.455,
+          1.46
+        ],
+        [
+          0.429,
+          1.5
+        ],
+        [
+          0.4,
+          1.55
+        ],
+        [
+          0.361,
+          1.59
+        ],
+        [
+          0.311,
+          1.63
+        ],
+        [
+          0.255,
+          1.68
+        ],
+        [
+          0.226,
+          1.72
+        ],
+        [
+          0.216,
+          1.76
+        ],
+        [
+          0.216,
+          1.84
+        ]
+      ],
+      "lip": [
+        [
+          0.228,
+          1.86
+        ],
+        [
+          0.23,
+          1.9
+        ],
+        [
+          0.218,
+          1.93
+        ],
+        [
+          0.214,
+          1.95
+        ]
+      ],
+      "cap": [
+        1.93,
+        2.15,
+        0.247
+      ],
+      "level": 1.68,
+      "label": [
+        0.46,
+        1.25
+      ],
+      "liquid": "oil_veg",
+      "cap_colour": "cap_olive",
+      "glint": "oil_veg_glint",
+      "glint_above": "cream_print",
+      "lights": {
+        "above": [
+          24.0,
+          55.0
+        ],
+        "below": null,
+        "neck": [
+          25.0,
+          45.0
+        ]
+      },
+      "shade": {
+        "liquid": 47.0,
+        "label": 47.0,
+        "cap": 24.0
+      },
+      "deep": [
+        28.0,
+        "oil_veg_deep"
+      ],
+      "edge": [
+        76.0,
+        "oil_veg_deep"
+      ],
+      "punt": [
+        0.34,
+        0.07,
+        "oil_veg_base"
+      ],
+      "foot_band": [
+        0.05,
+        "oil_veg_deep"
+      ],
+      "ribs": [
+        28,
+        "cap_olive_rib"
+      ],
+      "cap_glint": "cap_olive_glint",
+      "wall": 0.006,
+      "base": 0.006
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.01 x 3.02 x 2.15"
+  ],
+  "mesh_checks": {
+    "rb_oil_bottle": {
+      "vertices": 15842,
+      "faces": 16000,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_oil_bottle_liquid": {
+      "vertices": 7170,
+      "faces": 7296,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_oil_bottle_cap": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.497,
+    "target": [
+      0.001,
+      -0.773,
+      1.196
+    ]
+  }
+}

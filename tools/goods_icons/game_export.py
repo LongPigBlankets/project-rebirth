@@ -332,10 +332,15 @@ def canister(lod, body, cap, mark, P=None, **_):
     shape = rb_can_shape(P if lod == 0 else dict(P, swell=0.0))
     for v in bm.verts:
         v.co = shape(*v.co)
-    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(1.2), verts=bm.verts[:], edges=bm.edges[:])
-    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    # No dissolve_limit here: it merged nearly flat faces, but broke ties differently on each run, so no two exports matched.
+    # The steps above make the same triangles every run but list them in a different order, so they are added in a fixed
+    # one: each starting at its least corner (keeping its winding), sorted by those corners.
+    tris = []
     for f in bm.faces:
-        B.face([unit(*v.co) for v in f.verts], c_body)
+        p = [unit(*v.co) for v in f.verts]; key = [tuple(round(c, 6) for c in q) for q in p]; first = key.index(min(key))
+        tris.append((key[first:] + key[:first], p[first:] + p[:first]))
+    for _, p in sorted(tris, key=lambda t: t[0]):
+        B.face(p, c_body)
     bm.free()
     # Neck and tilted cap.
     ax = Vector((P['cap_axis'][0], 0.0, P['cap_axis'][1])).normalized(); c = Vector((P['cap_centre'][0], 0.0, P['cap_centre'][1])); u = Vector((ax.z, 0.0, -ax.x))
@@ -345,16 +350,22 @@ def canister(lod, body, cap, mark, P=None, **_):
     B.lathe([(0.0, 0.0), (r, 0.0), (r, h), (0.0, h)], [c_cap] * 3, sides, place=tilt)
     # Label round the can, or the hazard sign on its flat front.
     wall = d * 1.35; front = lambda lift, zc: (lambda x, z: unit(x, -wall - lift, z + zc))
-    if 'formula' in mark:
+    if 'formula' in mark or 'drop' in mark:
         z0, z1 = P['label']; n = (2, 0, 0)[lod]; ring = []          # square corners where the can's own are square
         for cx, cy, start in ((0.65, 0.26, 0), (-0.65, 0.26, 90), (-0.65, -0.26, 180), (0.65, -0.26, 270)):
             ring += [((cx + 0.080 * math.cos(math.radians(a))), (cy + 0.080 * math.sin(math.radians(a))) * 1.35) for a in (start + 90 * j / max(n, 1) for j in range(n + 1))] if n else [(math.copysign(0.732, cx), math.copysign(wall + 0.012, cy))]
         for p, q in zip(ring, ring[1:] + ring[:1]):
             B.face([unit(*p, z0), unit(*q, z0), unit(*q, z1), unit(*p, z1)], tone('cream'))
-        if lod == 0:
+        if lod == 0 and 'formula' in mark:
             at = front(0.030, (z0 + z1) / 2)
             for tri in formula(mark['formula'], *P['formula']):
                 B.face([at(x, z) for x, z in tri], FLAT['ink_print'])
+        if 'drop' in mark and lod < 2:          # a droplet of the contents on the label, in place of a formula
+            height = (z1 - z0) * 0.72; zc = (z0 + z1) / 2
+            B.patch([(x, y) for x, y in rb_drop(height, n=(16, 8)[lod])], front(0.030, zc), FLAT[mark['drop'][0]], max_edge=9)
+            if lod == 0:
+                arc = [(height * 0.235 * math.cos(math.radians(a)), height * (-0.17 + 0.235 * math.sin(math.radians(a)))) for a in (165, 190, 220, 250)]
+                B.patch(rb_polyline_outline(arc, height * 0.065), front(0.040, zc), FLAT[mark['drop'][1]], max_edge=9)
     else:
         size = P['hazard']; zc = P['mark_z']
         for j, (rr, colour) in enumerate(((0.5, 'hazard_red'), (0.425, 'hazard_white'))):
@@ -366,18 +377,18 @@ def canister(lod, body, cap, mark, P=None, **_):
 
 
 # ------------------------------------------------------------------ the steel drum
-def steel_drum(lod, body, band, drop, rust=False, outline=None, P=None, **_):
+def steel_drum(lod, body, band, drop, rust=False, outline=None, top=None, P=None, **_):
     """The icon's drum (RB_DRUM) without its puddle. The icon draws it squatter than life to fill a
     square; the prop is stretched to a 200 litre drum's height, hoops and rims keeping their size.
     lod 0: beads, recessed lid, bungs, droplet, rust. lod 1: plain wall, lid, band and droplet. lod 2: a
-    six-sided can with its band."""
-    P = P or RB_DRUM; B = Builder(); R = P['R']; c_body, c_band = tone(body), tone(band)
+    six-sided can with its band. `band` None leaves the wall plain; `top` paints the lid and the inside of the top rim."""
+    P = P or RB_DRUM; B = Builder(); R = P['R']; c_body = tone(body); c_band = tone(band) if band else c_body; c_top = tone(top) if top else c_body
     wide = 2 * (R + P['rim'][1]); tall = loads.DRUM_H / (loads.DRUM_D / wide); flat_top = P['rims'][1] + P['rim'][0] / 2
     stretch = tall / flat_top; z = lambda v: v * stretch
     z0, z1 = z(P['band'][0]), z(P['band'][1]); inner = R - P['wall']; seg = (18, 12, 6)[lod]
     if lod == 2:
         rr = R + P['rim'][1] * 0.6
-        B.lathe([(rr, 0.0), (rr, z0), (rr, z1), (rr, tall), (0.0, tall)], [c_body, c_band, c_body, c_body], seg)
+        B.lathe([(rr, 0.0), (rr, z0), (rr, z1), (rr, tall), (0.0, tall)], [c_body, c_band, c_body, c_top], seg)
         return B
     lid = tall - (flat_top - P['lid'])
     if lod == 0:
@@ -391,7 +402,7 @@ def steel_drum(lod, body, band, drop, rust=False, outline=None, P=None, **_):
                     prof[-1] = (rr, zz)
     else:
         prof = [(R + 0.012, 0.0), (R + 0.012, z0), (R + 0.012, z1), (R + 0.012, tall)]; cols = [c_body, c_band, c_body]
-    prof += [(inner, tall), (inner, lid), (0.0, lid)]; cols += [c_body] * 3
+    prof += [(inner, tall), (inner, lid), (0.0, lid)]; cols += [c_top] * 3
     B.lathe(prof, cols, seg)
     zc = (z0 + z1) / 2; height = P['drop'] * 1.15 * (RB_DROP_OUTLINED if outline else 1.0); over = 0.006 if outline else 0.0
     if outline:
@@ -1724,6 +1735,11 @@ def scrap_piece(rnd, lod, P=SCRAP_PIECES):
     return faces, volume * P['kg_m3']
 
 
+# The bin and its scrap together, as approved when the pickup carried 300 kg. It is drawn for a full payload whatever
+# that is (loads.FILL_STEPS); the smaller steps hold that share of this scrap.
+SCRAP_FILL_KG = 295.0
+
+
 def scrap_bin_kg(P=SCRAP_BIN):
     (hx, hy), p, H, M = P['half'], P['plate'], P['wall'], P['hump']; hw, hl, ht = hx - p - M['u'], M['v'][1] - M['v'][0], M['top']
     area = (2 * (hx - p)) * (2 * (hy - p)) - 2 * hw * hl + 2 * (2 * hy * H - hl * ht) + 2 * (2 * hx * H) + 2 * (hw * hl + hl * ht + 2 * hw * ht)
@@ -1761,7 +1777,7 @@ def scrap_bin_shell(B, lod, P=SCRAP_BIN):
                 B.box((u - wide / 2, u + wide / 2), tuple(sorted((s * (hy - 0.003), s * (hy + out)))), (z0 + 0.004, H - 0.006), body, sides=SHUT)
 
 
-def scrap_bin(lod, P=SCRAP_BIN, S=SCRAP_PIECES):
+def scrap_bin(lod, share=1.0, P=SCRAP_BIN, S=SCRAP_PIECES):
     import random
     B = Builder(); B.wound = True; B.sharp_deg = 30.0; (hx, hy), p, M, g = P['half'], P['plate'], P['hump'], BAY_GRID
     H0 = {}
@@ -1771,7 +1787,7 @@ def scrap_bin(lod, P=SCRAP_BIN, S=SCRAP_PIECES):
             if abs(u) < hx - p - 0.002 and abs(v) < hy - p - 0.002:
                 H0[(i, j)] = M['top'] + p if abs(u) > M['u'] - 0.002 and M['v'][0] - p < v < M['v'][1] + p else P['lift'] + 0.01
     H = dict(H0); rnd = random.Random(S['seed']); sx, sy = S['spread']
-    tare = scrap_bin_kg(P); load = loads.PAYLOAD_KG['pickup'] - tare - 5.0
+    tare = scrap_bin_kg(P); load = (SCRAP_FILL_KG - tare) * share       # the same seed, so a smaller pile is the first pieces of the full one
     placed, mass = drop_pieces(scrap_piece, H, lambda r: (r.gauss(0.0, sx), r.gauss(0.0, sy)), S['tries'], load, rnd, S['tilt'])
     scrap_bin_shell(B, lod, P)
     if lod < 2:
@@ -1784,7 +1800,6 @@ def scrap_bin(lod, P=SCRAP_BIN, S=SCRAP_PIECES):
     top = max(H.values()); total = mass + tare
     B.weight = {'pieces': len(placed), 'of_each': kinds, 'load_kg': round(mass, 1), 'bin_kg': round(tare, 1), 'total_kg': round(total, 1), 'pile_top_m': round(top, 3),
                 'estimated_as': 'steel scrap in a %.1f mm steel bin' % P['steel_mm']}
-    assert total <= loads.PAYLOAD_KG['pickup'], B.weight
     return B
 
 
@@ -1815,7 +1830,7 @@ def slag_lump(rnd, lod, P=SLAG_HEAP):
     return out, vol * P['kg_m3']
 
 
-def slag_heap(lod, P=SLAG_HEAP):
+def slag_heap(lod, share=1.0, P=SLAG_HEAP):
     import random
     B = Builder(); B.wound = True; B.sharp_deg = 35.0; g = BAY_GRID; wx = loads.BAY_WALLS['ribs'] - 0.01
     vy = (BAY_MIDDLE - loads.BAY_WALLS['y'][1] + 0.02, BAY_MIDDLE - loads.BAY_WALLS['y'][0] - 0.02); H0 = {}
@@ -1825,14 +1840,13 @@ def slag_heap(lod, P=SLAG_HEAP):
             if abs(u) < wx and vy[0] < v < vy[1]:
                 H0[(i, j)] = loads.arch_height(BAY_MIDDLE - v) if abs(u) > SLAG_HEAP['arch_from'] else 0.0
     H = dict(H0); rnd = random.Random(P['seed']); sx, sy = P['spread']
-    placed, mass = drop_pieces(slag_lump, H, lambda r: (r.gauss(0.0, sx), r.gauss(0.0, sy)), P['tries'], P['load_kg'], rnd, P['tilt'])
+    placed, mass = drop_pieces(slag_lump, H, lambda r: (r.gauss(0.0, sx), r.gauss(0.0, sy)), P['tries'], P['load_kg'] * share, rnd, P['tilt'])
     if lod < 2:
         lay_pieces(B, slag_lump, placed, lod, rnd)
     else:
         pile_surface(B, H, H0, (-wx, wx, vy[0], vy[1]), (8, 10), lin(P['tones']['top']))
     B.weight = {'pieces': len(placed), 'piece_kg': 'about %.1f' % (mass / len(placed)), 'load_kg': round(mass, 1), 'total_kg': round(mass, 1),
                 'heap_top_m': round(max(H.values()), 3), 'estimated_as': 'air-cooled slag lumps, %d kg/m3' % P['kg_m3']}
-    assert mass <= loads.PAYLOAD_KG['pickup'], B.weight
     return B
 
 
@@ -1843,7 +1857,7 @@ def slag_heap(lod, P=SLAG_HEAP):
 # Owner, 2026-11-30: one layer, ten to a pickup, touching, all facing the same way. Decided for
 # Coal Gas; it applies to every good in the same bottle because the size is the same.
 GOODS = {good: {'part': gas_bottle, 'wall_width_m': 0.502,
-                'load': {'vehicle': 'pickup', 'count': 10, 'rows_from_cab': [3, 2, 2, 3], 'layers': 1},
+                'shape': 'bottle',
                 'kwargs': {'colours': spec['colours'], 'mark': spec['mark']}}
          for good, spec in list(RB_BOTTLED_GASES.items()) + list(RB_SHIPPING_BOTTLES.items())}
 
@@ -1851,6 +1865,28 @@ GOODS = {good: {'part': gas_bottle, 'wall_width_m': 0.502,
 # Canisters and drums (owner, 2026-11-30): about real size, the canister a 5 litre can. Both stand in one layer, and a
 # drum travels without the puddle its icon shows. Naphtha, the oil
 # fractions and the beaker goods travel in barrels too, and the tube-rack goods in caged cubes.
+# The fuel cans' goods travel in barrels (owner, 6 December): Kerosene blue with a yellow top and a yellow droplet
+# and no label; Solvent in its tin's teal with a brassy top like the tin's. Diesel follows the same scheme in its
+# can's yellow (mine: a plain steel top and a navy droplet), and Solvent keeps a cream band like its tin's label.
+FUEL_BARRELS = {
+    'diesel':   dict(body='enamel_yellow', band=None, top='steel', drop=('ink_print', 'cream_print')),
+    'kerosene': dict(body='enamel_cobalt', band=None, top='enamel_yellow', drop=('drop_yellow', 'cream_print')),
+    'solvent':  dict(body='tin_teal', band='cream', top='tin_gold', drop=('ink_print', 'cream_print')),
+}
+# The heavy oils (owner, 6 December): Vacuum Residue and Oil Waste in brown drums; Lubricant in green plastic cans like
+# the sodium hydroxide can (the canister). Mine: Tar black with a cream-edged droplet; Oil Waste told apart from
+# Vacuum Residue by a cream band and rust, as old drums hold used oil; Lubricant's cap in its oiler's brass and an amber
+# droplet of oil on its label.
+HEAVY_OIL_BARRELS = {
+    'tar':            dict(body='drum_black', band=None, top='drum_black', drop=('ink_print', 'cream_print'), outline='cream_print'),
+    'vacuum_residue': dict(body='drum_brown', band=None, top='steel', drop=('ink_print', 'cream_print')),
+    'oil_waste':      dict(body='drum_brown', band='cream', top='steel', drop=('ink_print', 'cream_print'), rust=True),
+}
+OIL_CANS = {
+    'lubricant': dict(body='oiler_green', cap='oiler_brass', mark={'drop': ('oil_stream', 'cream_print')}),
+}
+
+
 def chemical_goods():
     out = {}
     for good, (_, part, _, spec) in list(RB_CONTAINER_GOODS.items()) + list(RB_SHIPPING_BARRELS.items()):
@@ -1858,6 +1894,10 @@ def chemical_goods():
             out[good] = {'part': canister, 'wall_width_m': 0.1992, 'shape': 'can', 'kwargs': spec}
         elif part == 'rb_drum':
             out[good] = {'part': steel_drum, 'wall_width_m': loads.DRUM_D / (2 * (RB_DRUM['R'] + RB_DRUM['rim'][1])), 'shape': 'drum', 'kwargs': spec}
+    for good, spec in OIL_CANS.items():
+        out[good] = {'part': canister, 'wall_width_m': 0.1992, 'shape': 'can', 'kwargs': spec}
+    for good, spec in list(FUEL_BARRELS.items()) + list(HEAVY_OIL_BARRELS.items()):
+        out[good] = {'part': steel_drum, 'wall_width_m': loads.DRUM_D / (2 * (RB_DRUM['R'] + RB_DRUM['rim'][1])), 'shape': 'drum', 'kwargs': spec}
     for good, (_, part, _, spec) in RB_CONTAINER_GOODS.items():
         if part == 'rb_iso_tank':               # the bulk prop: 4 m to a unit; 6.1 m long, so it has no pickup load
             out[good + '_iso_tank'] = {'part': iso_tank, 'wall_width_m': 4.0, 'kwargs': {'body': spec['body'], 'formula_text': spec['formula']}}
@@ -1884,16 +1924,39 @@ def chemical_goods():
         out[good] = {'part': bulk_bag_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
     out['alloy_scrap'] = {'part': scrap_bin, 'wall_width_m': 1.0, 'shape': 'bay', 'kwargs': {}}      # already in metres
     out['slag'] = {'part': slag_heap, 'wall_width_m': 1.0, 'shape': 'bay', 'kwargs': {}}
-    for spec in (v for v in out.values() if 'shape' in v):
-        layout = loads.LAYOUTS[spec['shape']]; pts = layout['positions']()
-        spec['load'] = {'vehicle': 'pickup', 'count': len(pts), 'layers': layout['layers'], 'layer_height_m': layout['layer_height'],
-                        'positions_m': [[round(x, 4), round(y, 4), layer] for x, y, layer in pts]}
-        if spec['shape'] in ('can', 'tall'):
-            spec['load']['rows_from_cab'] = [n for _, n in (loads.can_rows if spec['shape'] == 'can' else loads.tall_rows)()]
+    for spec in (v for v in out.values() if v.get('shape') == 'bay'):         # a heap for each step: a quarter of the full one and so on
+        spec['looks'] = {loads.bay_suffix(step): {'share': step} for step in reversed(loads.FILL_STEPS)}
     return out
 
 
+def pickup_load(good, shape):
+    """Where the load stands on the pickup, and what each step of it shows (loads.FILL_STEPS): a full bay is a full payload
+    for every good, a quarter of the payload the first quarter of the bay from the cab back, or the look of the one prop."""
+    layout = loads.LAYOUTS[shape]; pts = layout['positions']()
+    load = {'vehicle': 'pickup', 'count': len(pts), 'layers': layout['layers'], 'layer_height_m': layout['layer_height'],
+            'positions_m': [[round(x, 4), round(y, 4), layer] for x, y, layer in pts]}
+    if 'rows' in layout:
+        load['rows_from_cab'] = layout['rows']()
+    load['steps'] = []
+    for step in loads.FILL_STEPS:
+        row = {'share': step, **{'%s_kg' % v: round(kg * step) for v, kg in loads.PAYLOAD_KG.items()}}
+        if shape == 'cube':
+            row['prop'] = good + loads.cube_suffix(loads.cube_look(step * loads.CUBE_LITRES))
+        elif shape == 'bay':
+            row['prop'] = good + loads.bay_suffix(step)
+        else:
+            row['count'] = loads.step_count(shape, step)
+        load['steps'].append(row)
+    load['drawn_as'] = 'the nearest step to its share of the payload, at least the first: loads.fill_step'
+    return load
+
+
 GOODS.update(chemical_goods())
+for _good, _spec in GOODS.items():
+    if 'shape' in _spec:
+        _spec['load'] = pickup_load(_good, _spec['shape'])
+        if _spec['shape'] in loads.CONTAINERS:
+            _spec['container'] = _spec['shape']
 
 if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--') + 1:]; out = Path(args[0]).resolve(); out.mkdir(parents=True, exist_ok=True)
@@ -1902,15 +1965,15 @@ if __name__ == '__main__':
         spec = GOODS[good]; looks = spec.get('looks', {'': {}}); report = {'good': good, 'standard': RB_STANDARD_REVISION, 'wall_width_m': spec['wall_width_m'], 'load': spec.get('load'), 'lods': []}
         if 'of' in spec:
             report['of'] = spec['of']
-        if 'looks' in spec:
+        if spec.get('shape') == 'cube':
             report['fill'] = {'capacity': loads.CUBE_LITRES, 'unit': 'L', 'empty': 'no prop',
                               'looks': [{'at_least_share': least, 'shown_share': shown, 'prop': good + loads.cube_suffix(shown)} for least, shown in loads.CUBE_FILLS]}
         for look, lod in ((look, lod) for look in looks for lod in (0, 1, 2)):
             bpy.ops.wm.read_factory_settings(use_empty=True)
             tag = look.lstrip('_') + '_lod%d' % lod if look else 'lod%d' % lod
             built = spec['part'](lod, **spec['kwargs'], **looks[look])
-            if hasattr(built, 'weight'):
-                report['weight'] = dict(built.weight, pickup_load_kg=round(built.weight['total_kg'] * spec['load']['count'], 1), pickup_payload_kg=loads.PAYLOAD_KG['pickup'])
+            if spec.get('load') and not look:   # what one of it really weighs, for reference; the load drawn does not depend on it
+                report['weight'] = built.weight if hasattr(built, 'weight') else loads.weigh(good, spec['container'])
             ob = built.finish('%s_%s' % (good, tag), spec['wall_width_m'])
             bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
             opts = dict(filepath=str(out / ('%s_%s.glb' % (good, tag))), export_format='GLB', use_selection=True, export_apply=True, export_yup=True)

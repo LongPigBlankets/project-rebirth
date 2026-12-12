@@ -94,7 +94,6 @@ GOODS = [
     ('phosgene', 'Phosgene', 'gas', 'petrochemical', None), ('formaldehyde', 'Formaldehyde', 'liquid', 'petrochemical', None),
     # Salvage is the G1 rung: stale fuel is Diesel G1 and Naphtha G1, recovered to G2.
     ('naphtha', 'Naphtha', 'liquid', 'petrochemical', G('Stale naphtha', 'Naphtha')), ('kerosene', 'Kerosene', 'liquid', 'petrochemical', None), ('diesel', 'Diesel', 'liquid', 'petrochemical', G('Stale diesel', 'Diesel')),
-    ('motor_spirit', 'Motor Spirit', 'liquid', 'petrochemical', None),
     ('medium_oil_fraction', 'Medium Oil Fraction', 'liquid', 'petrochemical', None),
     ('heavy_oil_fraction', 'Heavy Oil Fraction', 'liquid', 'petrochemical', None), ('vacuum_residue', 'Vacuum Residue', 'liquid', 'petrochemical', None),
     ('methanol', 'Methanol', 'liquid', 'petrochemical', None), ('ethanol', 'Ethanol', 'liquid', 'petrochemical', None),

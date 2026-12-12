@@ -1,0 +1,314 @@
+{
+  "revision": "hot_water_v2",
+  "objects": 39,
+  "structural_hosts": [
+    "rb_radiator_section_0",
+    "rb_radiator_section_1",
+    "rb_radiator_section_2",
+    "rb_radiator_section_3",
+    "rb_radiator_section_4",
+    "rb_radiator_section_5",
+    "rb_radiator_section_6",
+    "rb_radiator_neck_0_0",
+    "rb_radiator_neck_0_1",
+    "rb_radiator_neck_1_0",
+    "rb_radiator_neck_1_1",
+    "rb_radiator_neck_2_0",
+    "rb_radiator_neck_2_1",
+    "rb_radiator_neck_3_0",
+    "rb_radiator_neck_3_1",
+    "rb_radiator_neck_4_0",
+    "rb_radiator_neck_4_1",
+    "rb_radiator_neck_5_0",
+    "rb_radiator_neck_5_1",
+    "rb_radiator_plug",
+    "rb_radiator_boss",
+    "rb_radiator_valve_nut",
+    "rb_radiator_valve_union",
+    "rb_radiator_valve_body",
+    "rb_radiator_valve_bonnet",
+    "rb_radiator_valve_stem",
+    "rb_radiator_wheel",
+    "rb_radiator_wheel_hub",
+    "rb_radiator_wheel_spoke_0",
+    "rb_radiator_wheel_spoke_1",
+    "rb_radiator_wheel_spoke_2",
+    "rb_radiator_wheel_spoke_3",
+    "rb_radiator_valve_cap"
+  ],
+  "topology": "a cream cast-iron column radiator of seven sections on two feet, a brass valve with a red handwheel, three orange heat lines rising",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "part": {
+      "radiator": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 8.20 x 2.07 x 8.14"
+  ],
+  "mesh_checks": {
+    "rb_radiator_section_0": {
+      "vertices": 2370,
+      "faces": 2432,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_section_1": {
+      "vertices": 2626,
+      "faces": 2688,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_section_2": {
+      "vertices": 2626,
+      "faces": 2688,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_section_3": {
+      "vertices": 2626,
+      "faces": 2688,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_section_4": {
+      "vertices": 2626,
+      "faces": 2688,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_section_5": {
+      "vertices": 2626,
+      "faces": 2688,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_section_6": {
+      "vertices": 2370,
+      "faces": 2432,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_0_0": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_0_1": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_1_0": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_1_1": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_2_0": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_2_1": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_3_0": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_3_1": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_4_0": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_4_1": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_5_0": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_neck_5_1": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_plug": {
+      "vertices": 642,
+      "faces": 704,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_boss": {
+      "vertices": 642,
+      "faces": 704,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_valve_nut": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_valve_union": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_valve_body": {
+      "vertices": 450,
+      "faces": 512,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_valve_bonnet": {
+      "vertices": 194,
+      "faces": 256,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_valve_stem": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_wheel": {
+      "vertices": 2304,
+      "faces": 2304,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_wheel_hub": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_wheel_spoke_0": {
+      "vertices": 48,
+      "faces": 26,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_wheel_spoke_1": {
+      "vertices": 48,
+      "faces": 26,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_wheel_spoke_2": {
+      "vertices": 48,
+      "faces": 26,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_wheel_spoke_3": {
+      "vertices": 48,
+      "faces": 26,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_radiator_valve_cap": {
+      "vertices": 194,
+      "faces": 256,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 9.324,
+    "target": [
+      -0.67,
+      0.299,
+      4.11
+    ]
+  }
+}

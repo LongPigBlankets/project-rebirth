@@ -31,6 +31,7 @@ marks), then rendered by the standard.
 | `tools/goods_icons/parts/ingots.py` | The plain metals: ingots, slabs and bars, and Lead's and Aluminium's other pieces (`goods/metals.py` builds them) |
 | `tools/goods_icons/parts/silverware.py`, `gold_watch.py` | Silver's spoon and necklace, and Gold's watch |
 | `tools/goods_icons/parts/rocks.py`, `scrap.py`, `metal_pieces.py`, `carbide.py`, `crucible.py`, `trace_rock.py` | The other metals so far: traced rocks and Slag, Alloy Scrap, Molybdenum, Tantalum and Cobalt, Calcium Carbide with its lamp, Platinum Group Metals' crucible, and Lithium's billets |
+| `tools/goods_icons/parts/jerrycan.py` | The jerry can (Diesel); `parts/safety_can.py`, the safety can (Kerosene); `parts/tin_can.py`, the tin (Solvent); `parts/tar_bucket.py`, the bucket (Tar); `parts/saucepan.py`, the saucepan (Vacuum Residue); `parts/drain_pan.py`, the drain pan (Oil Waste); `parts/oil_can.py`, the pump oiler (Lubricant); `parts/milk_bottle.py`, the milk bottle and tumbler (Milk); `parts/vinegar_bottles.py`, the shared labelled glass bottle (`rb_label_bottle`) and the two vinegar bottles (Vinegar), with their label prints traced into `parts/prints_vinegar.json`; `parts/oil_bottle.py`, the bottle of vegetable oil (Vegetable Oil), its sunflower in `parts/prints_vegetable_oil.json`; `parts/soda.py`, the two soda bottles and the drinks can (Carbonated Beverage); `parts/beer.py`, the green can and the mug of beer (Beer); `parts/wine.py`, the wine bottle and the glass of red (Wine); `parts/droplets.py`, the three droplets (Water), their glints traced into `parts/prints_water.json`; `parts/water_bottle.py`, the water-cooler bottle (Bottled Water); `parts/wash_bottle.py`, the laboratory wash bottle (Ultrapure Water); `parts/radiator.py`, the column radiator (Hot Water), its heat line traced into `parts/prints_hot_water.json`; `goods/liquids.py` builds the liquids |
 | `tools/goods_icons/parts/symbol_flame.json` | The flame mark, traced from the AI coal gas icon |
 | `tools/goods_icons/goods/` | Builders: `bottled_gases.py` (every good in the shared bottle), `olefins.py`, `glassware.py` (racks, sample bottles and beakers), `chemical_containers.py` (canisters, drums, Methane) |
 | `tools/goods_icons/render.py`, `export.py` | Icon: 3D passes, then stipple and ink in 2D |
@@ -329,9 +330,9 @@ a handwheel, a pressure gauge and a label all the way round. It uses three tones
   list them. With the valve it is 0.932 m, and 0.226 m across the foot. Only its wall is longer than
   the icon's. Hydrogen's label has navy edges, because cream hardly shows on white. Triangles:
   about 740, 256 and 66 (Hydrogen 795, 296 and 90).
-- **Load**: 51, standing, in rows of 7, 7, 7, 4, 4, 4, 4, 7, 7; two rows (14) are nearest to a
-  quarter. The top is at 1.76 m, below the cab roof (1.90 m). Suppliers list about 23 to 30 kg
-  empty, so 51 weigh about 1.2 to 1.5 tonnes, more than a pickup usually carries. Draw a full load
+- **Load**: 51, standing, in rows of 7, 7, 7, 4, 4, 4, 4, 7, 7; a quarter load is two rows (14), see
+  [Weights](#weights). The top is at 1.76 m, below the cab roof (1.90 m). Suppliers list about 23 to 30 kg
+  empty, so 51 would weigh about 1.3 to 2.3 tonnes with their gas; the load drawn is a share of the payload, not a count. Draw a full load
   as instances: it is about 38,000 triangles at the close level and 13,000 at the medium.
 
 ![Tall cylinder props, and their load](asset-workflow/reviews/goods-icons-2026-11-29/tall-cylinder-props.png)
@@ -439,7 +440,7 @@ does must pick the prop from the litres in the cube.
 
 | Prop | Size | Real one | Triangles (close, medium, far) | Full load |
 | --- | --- | --- | --- | --- |
-| Canister | 0.206 x 0.131 x 0.294 m, holds about 5 litres | 5 litre can: from about 0.175 x 0.125 x 0.285 m to 0.186 x 0.137 x 0.285 m | about 810 to 920, 260, 85 | 93, in 15 rows: five of 7, six of 5, four of 7 |
+| Canister | 0.206 x 0.131 x 0.294 m, holds about 5 litres | 5 litre can: from about 0.175 x 0.125 x 0.285 m to 0.186 x 0.137 x 0.285 m | about 820 to 970, 284 to 294, 84 to 88 | 93, in 15 rows: five of 7, six of 5, four of 7 |
 | Drum | 0.585 m across, 0.876 m tall | 200 litre drum: 0.584 m at the rims, 0.597 m at the hoops, 0.876 m tall | about 620 to 720, 150 to 170, 42 | 6, in two staggered columns of three |
 | Caged cube | 1.00 x 1.20 x 1.16 m with its pallet | 1000 litre IBC tote: the same | 934, 286, 100 | 1, behind the cab, valve toward the tailgate |
 
@@ -450,11 +451,11 @@ does must pick the prop from the litres in the cube.
 - **Load: 93 in one full layer.** The owner had earlier asked for two layers, and then for about 50 to
   a pickup. 50 of these would be a 5 x 5 block two high by the cab, and two full layers would hold
   186, about 10 cm above the sides of the bed. One full layer was recommended with the 5 litre
-  size; the owner chose the size but did not mention the load. Three rows (21) are the nearest
-  whole rows to a quarter load.
-- Canister exports differ slightly each time (a few triangles at the close and medium levels): the
-  mesh tool splits flat faces differently. The size and shape do not change. Three exports of Acid and
-  Ammonia Liquor were compared.
+  size; the owner chose the size but did not mention the load. A quarter load is three rows (21),
+  see [Weights](#weights).
+- Canister exports used to differ slightly each time (a few triangles at the close and medium levels):
+  `dissolve_limit` merged nearly flat faces but broke ties differently on each run. Since 10 December the
+  canister skips that step and exports the same way every time, with a few more triangles.
 - The canister keeps the icon's shape, which is slimmer front to back than most real cans.
 - A full load of 93 is about 80,000 triangles at the close level, 24,000 at the medium and 8,000 at
   the far. Draw it as instances.
@@ -462,8 +463,8 @@ does must pick the prop from the litres in the cube.
   the hoops and rims keep their size. Two drums do not fit side by side between the wheel arches
   (1.17 m into 1.10 m), so the columns are staggered.
 - The canisters stay below the sides of the bed (1.13 m against about 1.32 m); the drums stay below
-  the cab roof (1.71 m against 1.90 m). They were checked for space, not weight: roughly 0.5 tonnes
-  in 93 canisters, and 1.2 in six drums, which is more than a pickup usually carries.
+  the cab roof (1.71 m against 1.90 m). They were checked for space; how many are drawn is in
+  [Weights](#weights).
 - The cube's 1.0 m side is across the bed, which clears the wheel arches by 5 cm on each side. Its
   top is at 1.99 m, 9 cm above the cab roof. Full, it weighs about a tonne, at or above what most
   pickups carry. Its faces are added facing outward (`Builder.wound`), because the automatic pass
@@ -612,9 +613,9 @@ did not name a part for Lightweight Alloy, so its hollow section was chosen here
 - **Load**: three pallets stand in a line between the wheel arches, 0.8 m across the bed (`pallets()`
   in `loads.py`).
 - **Weight** decides how much metal a pallet holds. The mine haulage work (PRs #21 and #22, not merged)
-  lets a pickup carry 300 kg and a lorry 1,000 kg. So no loaded pallet may be over 100 kg, and the
-  export stops if one is. Three are a pickup's limit and ten a lorry's; whether ten fit on the lorry
-  has not been checked. Dense metals make small stacks. Flexible Alloy fills its pallet first.
+  let a pickup carry 300 kg and a lorry 1,000 kg. So no loaded pallet may be over 100 kg, and the
+  export stops if one is. Three were a pickup's limit and ten a lorry's; whether ten fit on the lorry
+  has not been checked. The pickup now carries 1,000 kg and the lorry 5,000, and three pallets stand for a full payload ([Weights](#weights)); the pallets keep their stacks. Dense metals make small stacks. Flexible Alloy fills its pallet first.
 - **Weights are estimates** from each part's size and its metal's density. Most use an early grade's
   metal. Magnetic Core is weighed as grade 2 silicon steel, Flexible Alloy as grade 2
   beryllium-copper and High-Temperature Alloy as nickel alloy (grades 3 and 4). Durable Alloy is
@@ -935,7 +936,7 @@ hazardous, and the rest as palletized):
   traced rocks only look right from their icon's view); Tantalum and Tungsten go as boxed goods in the shared
   freight crate with the icon printed on it.
 - **Alloy Scrap**: one bin the size of the pickup's whole bay, with the scrap piled at random inside it
-  (owner). The pickup's 300 kg payload limits how full it can be.
+  (owner). It was filled to the pickup's old 300 kg payload, bin included, and stays at that (`SCRAP_FILL_KG`).
 - **Calcium Carbide and Sodium Metal**: square steel drums with rounded corners, not round ones (owner).
 - **Slag**: bulk, a loose heap. No prop for a bulk solid exists yet.
 
@@ -1002,8 +1003,8 @@ own mesh: no triangle meets the pickup's at any LOD. The pickup was measured aga
 
 | Good | The load | Weight | On the pickup |
 | --- | --- | --- | --- |
-| Alloy Scrap | One olive steel bin (1.5 mm sheet, 75.5 kg) that fills the bay: 1.56 by 2.06 m, sides 0.32 m high with a lip and ribs, and a boxed hump over each wheel arch, open below. Inside, 57 pieces made again from the icon's three, at random: 35 bent, torn sheets with punched holes (3 mm), 13 cut bars with corners cut off, 9 broken pieces of gear. They fall about the middle into a heap 0.55 m high | 216.5 kg of scrap | 292.1 kg of 300 |
-| Slag | Loose, straight on the bay's floor: 91 chunky grey lumps (air-cooled slag, 2400 kg/m3), about a third with the icon's glassy teal crust and its rusty broken edge, settling over the arches too. A heap 0.37 m high | 289.2 kg | 289.2 kg of 300 |
+| Alloy Scrap | One olive steel bin (1.5 mm sheet, 75.5 kg) that fills the bay: 1.56 by 2.06 m, sides 0.32 m high with a lip and ribs, and a boxed hump over each wheel arch, open below. Inside, 57 pieces made again from the icon's three, at random: 35 bent, torn sheets with punched holes (3 mm), 13 cut bars with corners cut off, 9 broken pieces of gear. They fall about the middle into a heap 0.55 m high | 216.5 kg of scrap | 292.1 kg; drawn for a full payload |
+| Slag | Loose, straight on the bay's floor: 91 chunky grey lumps (air-cooled slag, 2400 kg/m3), about a third with the icon's glassy teal crust and its rusty broken edge, settling over the arches too. A heap 0.37 m high | 289.2 kg | 289.2 kg; drawn for a full payload |
 
 At the far LOD each pile is one surface that passes over everything under it. Two runs build byte-identical props,
 and the older props still rebuild byte-identical.
@@ -1283,6 +1284,426 @@ The sheets below show version 1, before the owner's rule about filling the frame
 - **Ink blobs** in the middle of a part mean that another part shows through a gap. Look for it in
   `<good>_raw_id.png`.
 
+## The liquids
+
+The 16 catalogue liquids, built from their approved AI icons in families (plan:
+[liquids-2026-12-05/plan.md](asset-workflow/reviews/liquids-2026-12-05/plan.md)). The owner asked for physically
+real shapes in the WPA look, without copying a reference's bad angles or illogical placements (5 December). Builders
+are in `goods/liquids.py` (`RB_LIQUID_GOODS`).
+
+![Diesel: the AI icon, version 1 and the approved version 2](asset-workflow/reviews/liquids-2026-12-05/diesel-v2.png)
+
+**Diesel** (approved 5 December, `diesel_v2`): one yellow jerry can (`parts/jerrycan.py`, `RB_JERRYCAN`, view
+`jerrycan`, 26 degrees round and 16 up). It is 165 mm deep for 345 mm wide, so 0.478 of its width.
+
+- **Shape:** well-rounded corners seen head on, and rounded edges round the broad sides. The top front corner is
+  cut off at 45 degrees, and an ivory ribbed screw cap stands square to that face on a short neck. One thick handle
+  runs along the top at the back end. A weld seam runs down the narrow end.
+- **Pressing:** an X whose arms start well in from the corners and meet a pressed square in the middle. A raised
+  island inside the square gives it its own walls. Thin ink lines follow the pressing's rim, and the light catches
+  its upper-left walls.
+- **Version 1** was a real 20 L steel can with three handles and a cam-lever cap, two to the icon so that it filled
+  the square frame. The owner chose the AI icon's design instead: one can, one handle, a smaller X with a square in
+  the middle, rounder corners, and an angled corner for the cap.
+- **Frame:** a single upright can is about 1.4 times as tall as it is wide, so it leaves 9.6 px at each side at
+  60 px. That breaks the 2 px rule, and the owner accepted it in exchange for a single can.
+
+![Kerosene: the AI icon, version 2 and the approved version 3](asset-workflow/reviews/liquids-2026-12-05/kerosene-v3.png)
+
+**Kerosene** (approved 6 December, `kerosene_v3`): a round steel safety can (`parts/safety_can.py`,
+`RB_SAFETY_CAN`, view `raised`), the Type I can whose spout has a spring lid.
+
+- **Body:** a wall 0.85 of the can's width, a domed top, and rolled beads at the foot and at the seam.
+- **Colour:** cobalt blue (`enamel_cobalt`, measured off the AI icon), the usual colour for kerosene cans.
+- **Handle:** one flat strap over the top, each foot bent out into a tab riveted to the dome.
+- **Lid clamp:** the real mechanism, as the AI draws it. A yellow lever pivots on a pin between two bracket ears
+  beside the spout, with the pin's cream head on the front ear. Its short front end is joined to the middle of the
+  lid by a stem, so pressing its long end, under the thumb of the hand on the handle, lifts the lid.
+- **Label:** a cream panel with an inked edge and the fuel-gas flame, filling the label's height.
+- **Earlier versions:** the owner rejected version 1 on its colour (royal blue), its round-tube handle with no
+  visible fixing, and its lever, which rested on the lid without a clamp. Version 2 fixed those; version 3 enlarged
+  the flame.
+- **Frame:** about 10 px at each side at 60 px, as a single upright can.
+
+![Solvent: the AI icon, version 1 and the approved version 2](asset-workflow/reviews/liquids-2026-12-05/solvent-v2.png)
+
+**Solvent** (approved 6 December, `solvent_v2`): a rectangular tinplate can of the F-style kind paint thinner comes
+in, the 1 gallon size (6.5 x 4.25 x 9.75 in; `parts/tin_can.py`, `RB_TIN`, view `tin`, 14 degrees round and 15 up).
+
+- **Colours** (all measured off the AI icon): a dark teal painted body (`tin_teal`), gold lacquered double seams at
+  the top and bottom and a gold screw cap (`tin_gold`), and a top of bare tinplate (`tin_plate`). The owner asked for
+  the top's colour in version 1, which had left it teal.
+- **Details:** rounded upright edges; the top sits a little below its seam; the cap stands on a short spout near the
+  front left corner, with dark grip grooves.
+- **Label:** a cream panel with an inked edge, a large drop with a cream shine on its lit side, and a heavy brush
+  stroke with two dashes under it.
+- **Frame:** about 11 px at each side at 60 px, as a single upright tin.
+
+![The fuel cans' barrels on the pickup](asset-workflow/reviews/liquids-2026-12-05/fuel-barrels.png)
+
+**How the fuel cans travel** (approved 6 December, saved): in barrels, not their own cans. `FUEL_BARRELS` in
+`game_export.py` gives each one `steel_drum`, which now also takes a `top` colour (the lid and the inside of the top
+rim) and `band=None` for a plain wall. The other barrel goods rebuild byte-identical. They load six to a pickup like
+the other barrel goods. Six full 200 litre drums are about a tonne; see [Weights](#weights).
+
+| Good | Barrel |
+| --- | --- |
+| Diesel | yellow, a plain steel top, a navy droplet, no label (following the owner's scheme for the other two) |
+| Kerosene | cobalt blue, a yellow top and a yellow droplet (`drop_yellow`) on its middle, no label (owner) |
+| Solvent | its tin's teal and a brassy top like the tin's (owner), and a cream band with a navy droplet like its label |
+
+![Tar: the AI icon and the approved version 1](asset-workflow/reviews/liquids-2026-12-05/tar-v1.png)
+
+**Tar** (approved 6 December, `tar_v1`): a galvanised steel bucket full of tar (`parts/tar_bucket.py`,
+`RB_TAR_BUCKET`, view `bucket`, head on and 28 degrees up), the 10 litre size: about 30 cm across the top, 22 cm
+across the foot and 26 cm tall.
+
+- **Bucket:** a rolled rim and two pressed beads, their crests inked; greys measured off the AI icon (`galvanised`).
+- **Tar:** to 3 cm under the rim, glossy black (`tar_black`, measured), with two cream crescent reflections. The tar
+  carries no dots, like the AI's; dots on the black came out pale.
+- **Drip:** over the rolled rim and down the outside wall to a drop, its sections turning from facing up on the tar
+  to facing out on the wall.
+- **Handle:** a wire bail on riveted ears at the sides. The build swings it down until it meets the tapered wall, so
+  it rests where gravity leaves it.
+- **Blob:** a small flat blob of tar on the ground beside it.
+- **Frame:** the bucket and blob together fill the square, at 1.5 px to the sides and 2.0 px to the top and bottom.
+
+![Vacuum Residue: the AI icon, version 1 and the approved version 2](asset-workflow/reviews/liquids-2026-12-05/vacuum-residue-v2.png)
+
+**Vacuum Residue** (approved 6 December, `vacuum_residue_v2`): a dark steel saucepan, about 16 cm across and 6.5 cm
+deep, full to the brim of the thick residue left at the bottom of the vacuum column (`parts/saucepan.py`,
+`RB_SAUCEPAN`, view `pan`, 38 degrees up). Colours measured off the AI icon: `pan_steel`, `residue_brown`.
+
+- **Spill:** one smooth, thick sheet of residue laid over what it flowed across. It rises out of the surface with no
+  ridge, curves over the rolled lip and lies flat down the outside wall, with a straight side and a round foot. It is
+  a closed solid (top, an underside on the surfaces it covers, and thin edge walls), because the kit checks that every
+  part is. A thin cream crescent marks where it turns over the lip's edge.
+- **Residue:** one flat brown, as in the AI icon, with no dots.
+- **Edge light:** a cream band round the top of the rolled lip; on the handle, a cream band along its lit edge and
+  round its fully rounded end, a thin light line along the far edge, and an inked rim round the real hang hole.
+- **Version 1** was rejected: its spill was a lumpy tube and the rim and handle had no edge light. The lesson: compare
+  close crops of the reference's key features before sending a version.
+- **Frame:** the handle is turned to 130 degrees round from screen right so the pan and handle fill the square
+  (1.5 px and 1.9 px).
+
+![Oil Waste: the AI icon and the approved version 1](asset-workflow/reviews/liquids-2026-12-05/oil-waste-v1.png)
+
+**Oil Waste** (approved 6 December, `oil_waste_v1`): a pressed steel oil drain pan of used oil (`parts/drain_pan.py`,
+`RB_DRAIN_PAN`, view `tray`, turned 14 degrees and 40 up), about 40 x 30 x 10 cm.
+
+- **Pan:** cut-off corners, walls sloping out to a flat turned-out rim, one flat blue (`tray_blue`, measured off the
+  AI icon) with no dots, as in the AI. A cream band runs round the rim's inner edge.
+- **Notch:** a V pouring notch in the middle of the front rim. The oil stands 1.2 cm under its bottom: any higher and
+  it would run out.
+- **Slots:** pressed slots stiffen the long walls, drawn as inked arches with their ends turning down: two on the
+  outer front wall, one on the inner back wall above the oil.
+- **Oil:** dark and flat (`oil_used`), with an amber sheen (`oil_sheen`) swirling in from the back wall to a tail, and
+  a cream highlight at the back left.
+- **Frame:** about 11 px above and below at 60 px. A shallow tray cannot fill a square without a near top-down view;
+  turned 38 degrees and seen from 60 degrees up it still missed by 6 px and no longer looked like the AI icon.
+
+![Lubricant: the AI icon, version 1 and the approved version 2](asset-workflow/reviews/liquids-2026-12-05/lubricant-v2.png)
+
+**Lubricant** (approved 6 December, `lubricant_v1`): a green steel pump oiler (`parts/oil_can.py`, `RB_OIL_CAN`, view
+`raised`), tipped 32 degrees to pour, as it is held in use.
+
+- **Can:** a domed shoulder, one green (`oiler_green`) in three tones, with a loop handle on the side away from the
+  spout. A wide rolled ring runs round the foot and a raised ring where the wall meets the shoulder, each its own
+  inked part with a cream light line; a broad cream band lights the shoulder and cream glints run down the lit wall.
+- **Pump:** a brass (`oiler_brass`) knurled collar, pump head, plunger and mushroom button.
+- **Spout:** long and tapered, leaving the pump head's side, its opening inked at the tip.
+- **Stream:** a thin stream of oil (`oil_stream`) leaves the tip along the spout and falls away in a gravity curve.
+- **Version 1** had no rings at the foot and shoulder and no light on the shoulder; the owner asked for the AI's.
+- **Frame:** about 10 px above and below at 60 px: a tipped can with a long spout is wider than it is tall.
+
+![The heavy oils' props, close and on the pickup](asset-workflow/reviews/liquids-2026-12-05/heavy-oils-props.png)
+
+**How the heavy oils travel** (approved 6 December, saved): `HEAVY_OIL_BARRELS` and `OIL_CANS` in `game_export.py`.
+The canister now takes `mark={'drop': (fill, highlight)}`: a cream label band with a droplet on it in place of a
+formula. Two drum colours are new in the palette, `drum_brown` and `drum_black`. The drums load six to a pickup and
+the cans 93, like the other drum and canister goods.
+
+| Good | Prop |
+| --- | --- |
+| Tar | a black drum and lid, a dark droplet edged in cream (mine: the owner named the other three) |
+| Vacuum Residue | a plain brown drum, a steel top, a dark droplet (owner: brown drums) |
+| Oil Waste | the same brown drum with a cream band and rust (owner: brown; the band and rust, mine, tell it apart) |
+| Lubricant | a green plastic canister like the sodium hydroxide one (owner), a brass cap and an amber droplet on its label |
+
+The canister's export differs slightly from run to run (a few vertices), as it did before this change, so the saved
+Lubricant files are the reviewed ones, not a rebuild. The drums rebuild byte-identical.
+
+![Milk: the AI icon and the approved version 1](asset-workflow/reviews/liquids-2026-12-05/milk-v1.png)
+
+**Milk** (approved 6 December, `milk_v1`): a glass milk bottle and a tumbler of milk (`parts/milk_bottle.py`,
+`RB_MILK_BOTTLE`, view `front`).
+
+- **Bottle:** squat, a third of a pint, its outline read off the AI icon: straight body, long shoulder, neck. Glass in
+  `glass_bottle`, cream light on the neck and foot.
+- **Cap:** a blue (`cap_milk`) crimped crown cap with 21 pleats, inked folds along its lower edge and a cream glint.
+- **Milk:** into the shoulder, three tones (`milk`) with its top in `milk_top` and cream streaks down the left. It is
+  drawn in front of the glass shell, as the other glass goods' liquids are.
+- **Tumbler:** tapered, three-quarters full, with a thick base and its inner rim inked all round. It stands 0.66 D in
+  front of the bottle so the two do not pass through each other, then is slid toward the camera past the bottle's
+  milk so it draws in front; the camera is orthographic, so it does not move in the picture.
+- **No dots,** as in the AI icon. **Frame:** about 10 px at each side at 60 px; the AI icon is as narrow.
+
+![Vinegar: the AI icon and the approved version 1](asset-workflow/reviews/liquids-2026-12-05/vinegar-v1.png)
+
+**Vinegar** (approved 7 December, `vinegar_v1`): a bottle of red wine vinegar with a bottle of cider vinegar in front
+of it (`parts/vinegar_bottles.py`, `RB_VINEGAR`, view `front`).
+
+- **Bottles:** the outlines are read off the AI icon. The red one is tall, with a long tapering shoulder, a bead
+  under a wine-red (`cap_wine`) screw cap. The amber one is a round-shouldered Boston round, 1.15 times as wide, with
+  a gold (`cap_gold`) cap. The glass is clear (`glass_clear`, grey as in the AI icon) and shows only above the
+  liquid; below that the vinegar reaches the outline.
+- **Vinegar:** filled into the neck (`vinegar_red`) and into the shoulder (`vinegar_amber`). Each has a flat top
+  (`*_top`), a shade-coloured line at its front edge (`*_edge`) and light strips down the left (`*_glint`; cream
+  above the amber's label).
+- **Labels:** cream paper bands (`label_paper`) on the bottle's own part label, so no ink line is drawn round them.
+  The grapes, apple, stems and leaves are traced off the AI icon (`parts/prints_vinegar.json`, label coordinates) and
+  printed flat.
+- **Shade:** one flat band down the right of each liquid, label and cap, in the material's shade tone, starting where
+  the AI icon's starts (22 to 44 degrees right of centre).
+- **Placement:** the amber bottle stands 0.42 D in front, not the AI icon's 0.25, so the bottles do not pass through
+  each other. Everything of it is then slid 6.0 toward the camera, as Milk's tumbler is.
+- **No dots,** as in the AI icon. **Frame:** 12 px at each side at 60 px (AI icon: 14).
+
+![Vegetable Oil: the AI icon and the approved version 1](asset-workflow/reviews/liquids-2026-12-05/vegetable-oil-v1.png)
+
+**Vegetable Oil** (approved 7 December, `vegetable_oil_v1`): a clear glass bottle of golden oil
+(`parts/oil_bottle.py`, `RB_OIL_BOTTLE`, view `front`), built with Vinegar's bottle. That bottle is now a shared
+function, `rb_label_bottle` in `parts/vinegar_bottles.py`, and Vinegar still builds byte-identical.
+
+- **Bottle:** the outline is read off the AI icon: a straight body, a round shoulder and a short neck under a
+  knurled olive cap (`cap_olive`). The cap has 28 dark ribs (`cap_olive_rib`; those facing the camera are drawn) and a
+  pale glint on its top.
+- **Oil:** `oil_veg`, filled to where the shoulder meets the neck. Down the right it has a half-shade band
+  (`oil_veg_deep`) from 28 degrees and the shade from 47. The same half-shade runs down the left edge and across the
+  foot. A cream wedge sits on the lit shoulder.
+- **Base:** the raised bottom (punt) shows through the oil as a pale oval (`oil_veg_base`). It lies inside the oil,
+  so it is slid toward the camera past the oil's front.
+- **Label:** `label_paper`, the same paper as Vinegar's. The sunflower (`sunflower_petal`, `sunflower_centre`) is
+  traced off the AI icon into `parts/prints_vegetable_oil.json`.
+- **No dots,** as in the AI icon. **Frame:** 17 px at each side at 60 px (AI icon: 19); it is one upright bottle.
+
+![Carbonated Beverage: the AI icon and the approved version 1](asset-workflow/reviews/liquids-2026-12-05/carbonated-beverage-v1.png)
+
+**Carbonated Beverage** (approved 7 December, `carbonated_beverage_v1`): two crown-capped glass bottles of soda and a
+red drinks can (`parts/soda.py`, `RB_SODA`, view `front`).
+
+- **Placement:** read off where the three stand in the AI icon (bottle widths D, the orange bottle's being 1): the
+  clear bottle 0.31 D behind the orange, the can 1.03 D in front. Nothing intersects.
+- **Orange bottle:** a stubby, slightly waisted bottle (outline read off the AI icon) filled into the shoulder with
+  `soda_orange`; two cream-lit pieces down its left, a shade band from 38 degrees and a darker foot band. Cream crown
+  cap (`cap_cream`).
+- **Clear bottle:** taller, with a long sloping shoulder, filled with `soda_clear`. It has the AI icon's three
+  bubbles (a disc with a cream glint crescent and a dark shadow on its lower right), a dark back-edge line at the
+  surface and the thick glass foot showing through. Pale teal crown cap (`cap_soda_teal`; `cap_teal` was already
+  Sodium Metal's).
+- **Glass:** the bottles are flat `soda_glass` with the liquid lathe slid 1.2 toward the camera, as in Milk; the
+  shade, rim and light strips sit on the liquid's front, the neck strips on the glass.
+- **Caps:** Milk's crown cap (`rb_crown_cap`): 21 ink folds round a flat skirt, a cream glint arc on the top.
+- **Can:** a mini can 1.5 D tall (`can_red`, flat lit with shade, rim, light and flare strips), a cream band whose
+  path is traced off the AI icon (lit before 34 degrees, shaded after), a bare aluminium bottom, a seamed lid
+  (`can_rim`, `can_lid`, `can_lid_dark`) and a ring pull printed on the lid. The AI icon draws the can from about
+  23 degrees; here it shares the 10-degree camera, so its lid is a thin ellipse.
+- **No dots,** as in the AI icon. **Frame:** 11 px at each side at 60 px (AI icon: 14).
+
+![Beer: the AI icon and the approved version 2](asset-workflow/reviews/liquids-2026-12-05/beer-v2.png)
+
+**Beer** (approved 8 December, `beer_v2`): an opened green drinks can behind a panelled glass mug of beer with a head
+of foam (`parts/beer.py`, `RB_BEER`, view `front`).
+
+- **Can:** Carbonated Beverage's can (`rb_soda_can`, now with a paint, extra strips, an optional band and an opened
+  mouth printed on the lid), painted `can_green` with pale glints. Version 1 kept the AI icon's tall can; the owner
+  asked for it 25% shorter, so it is 1.8 can widths tall (the bottom, neck and lid unchanged).
+- **Mug:** a glass cup lathe (`beer_glass`) with the beer lathe slid 1.2 toward the camera, eight panels with dark
+  ridges, a thick base with a pale light, a top band, a lip strip and side glints. The handle is a sweep along a D
+  path with a cream streak on its camera-facing side.
+- **Placement:** the mug stands in front of the can with its foot 0.026 can widths clear of it. To fill the frame
+  after the can was shortened, the mug moved left (overlapping more of the can on screen) and turned 30 degrees, so
+  the handle points back to the right. Nothing was stretched.
+- **Foam:** a squashed cake over the rim and five lathe caps cut at the rim (the left one runs down over the glass as
+  a drip). Two-step `rb_foam_soft`, with the lit tone only on the front-left lobe; the foam is slid 2.5 so it draws
+  over the can. It mounds lower than in the AI icon, so it sits on the beer rather than floating.
+- **No dots,** as in the AI icon. **Frame:** 1.5 px at the sides and 1.9 at top and bottom at 60 px.
+
+![Wine: the AI icon and the approved version 1](asset-workflow/reviews/liquids-2026-12-05/wine-v1.png)
+
+**Wine** (approved 8 December, `wine_v1`): a green wine bottle with a red foil capsule and a plain cream label, and a
+stemmed glass of red wine in front of it to the right (`parts/wine.py`, `RB_WINE`, view `front`).
+
+- **Placement:** the glass stands 0.82 bottle widths in front of the bottle, read off how much lower its foot stands
+  in the AI icon; its bowl clears the bottle by 0.07 D.
+- **Bottle:** opaque olive glass (`wine_bottle`), a navy shade band (`wine_bottle_shade`) from about 19 degrees with
+  a lit rim beyond it, and a light down the left: pale (`wine_bottle_glint`) below the label, cream above, widening
+  over the shoulder as in the AI icon. Only the shoulder of the profile is smoothed: run through the long straight
+  body, the Catmull-Rom curve overshoots and leaves a seam across the strips.
+- **Capsule:** a foil sleeve over the neck and a wider top over the lip (`capsule_red`), a pink glint, its shade,
+  and a thin shadow under the top's overhang. Its own part, so it is outlined.
+- **Label:** plain cream paper wrapped 52 degrees round each side of the front, its own part so it is outlined, with
+  its shade from 15 degrees. Its right end is hidden by the glass.
+- **Glass:** a thin shell (`wine_glass`) with the wine lathe slid 1.2 toward the camera, 0.018 D short of the wall so
+  the glass shows at its edges. The wine has a flat lighter surface, a shade whose edge curves round the bowl and a
+  red glint. The glass's broad left glint is cream above the wine's far edge and pink (`wine_top_glint`) where the
+  wine's surface shows through it, as in the AI icon. The far side, the lip, the thick bottom of the bowl, the stem
+  and the foot carry cream or pale light.
+- **No dots,** as in the AI icon. **Frame:** 14.8 px at each side at 60 px (AI icon: about 13.5); it is one tall
+  bottle.
+
+![Water: the approved mockup and the approved version 1](asset-workflow/reviews/liquids-2026-12-05/water-v1.png)
+
+**Water** (approved 8 December, `water_v1`): three water droplets, a big one in front and two smaller ones behind it
+to either side (`parts/droplets.py`, `RB_DROPLETS`, view `front`). Built from an approved Sunburst mockup
+([water-mockup-v2.png](asset-workflow/reviews/liquids-2026-12-05/water-mockup-v2.png)): Water has no AI icon.
+
+- **Shape:** upright solids of revolution at the mockup's sizes (0.69 and 0.62 of the front one) and places, the two
+  behind 0.8 D further back, so nothing passes through anything; moved 0.012 D further out than in the mockup to fill
+  the frame's width. The outline is a curve fitted to the mockup's (a half ellipse below the widest point, then
+  r = 0.5 cos(90 deg x s) ** 1.33 to the point): the measured points' small bumps rippled the tone edges.
+- **Tones:** three flat tones by the cosine between the surface normal and the set's light, worked out in the
+  material (`rb_droplet_toon`), not from the renderer's lighting, whose ambient term is noisy enough to break up a
+  toon edge on a smooth round surface. Edges at cosines 0.23 and 0.62 on the front droplet (0.74 behind), where the
+  mockup's fall; the two behind are a shade darker (`water_back_*`).
+- **Glints:** the mockup's cream highlights, traced into `parts/prints_water.json` in each droplet's screen
+  coordinates and laid flat just in front of it.
+- **No dots;** the set's line weights, thinner than the mockup's. **Frame:** 1.9 px at the sides and 1.5 at top and
+  bottom at 60 px.
+
+![Bottled Water: the approved mockup and the approved version 2](asset-workflow/reviews/liquids-2026-12-05/bottled-water-v2.png)
+
+**Bottled Water** (approved 8 December, `bottled_water_v2`): a big water-cooler bottle of clear pale blue plastic, three
+moulded rings round its body, full of water into the shoulder, under a blue ribbed cap (`parts/water_bottle.py`,
+`RB_WATER_BOTTLE`, view `front`). Built from the approved Sunburst mockup
+([water-mockup-v1.png](asset-workflow/reviews/liquids-2026-12-05/water-mockup-v1.png)), first drawn for Water; the
+owner gave it to Bottled Water, which until now had only the game's code-drawn silhouette.
+
+- **Shape:** one lathe, its profile read off the mockup's outline, with the rings as bumps on it; the rings are evenly
+  spaced (the mockup's are not). The owner asked for a thinner bottle than the mockup's (version 2): the body is made
+  0.33 D taller between the bottom ring and the shoulder (`'taller'`, `rb_water_bottle_taller`), the rings spread
+  over it, and the shoulder, neck, collar and cap kept as they were; width to height 0.52 to 0.46.
+- **Plastic and water:** the plastic is flat in the colour of the air behind it; the water is a lathe a wall's
+  thickness inside it, drawn in front of it, with a pale top, a darker meniscus along its front edge and round the
+  back of its surface. Every band on the plastic (the light down the left, the cream stripe, the shade and lit rim
+  down the right, the rings' lines, lit tops and faces) is drawn in front of the water. The bottom ring and the water
+  below it are darker, as in the mockup.
+- **Rings seen through:** the back of each ring shows through the bottle as a darker band arching over the front one
+  (on the front, raised by twice the 10 degree sag); the mockup draws it under the lower two rings only.
+- **Cap:** its own part, so it is outlined; a light band on its left, its shade from 10 degrees right, a pale rim
+  along its top edge, and its ribs as grooves narrowing to a point.
+- **No dots;** the set's line weights. **Frame:** 17 px at each side at 60 px; it is one tall bottle, like Wine.
+
+![Ultrapure Water: the approved mockup and the approved version 1](asset-workflow/reviews/liquids-2026-12-05/ultrapure-water-v1.png)
+
+**Ultrapure Water** (approved 8 December, `ultrapure_water_v1`): a laboratory wash bottle of frosted white plastic,
+a little over half full of clear water, under a ribbed blue screw cap, with a dip tube inside and a bent spout
+(`parts/wash_bottle.py`, `RB_WASH_BOTTLE`, view `front`). Built from an approved Sunburst mockup
+([ultrapure-water-mockup-v1.png](asset-workflow/reviews/liquids-2026-12-05/ultrapure-water-mockup-v1.png)):
+Ultrapure Water has no AI icon.
+
+- **Shape:** one lathe, its shoulder and neck read off the mockup's outline, with a rounded foot. The dip tube runs
+  on the bottle's axis from inside the cap to just above the floor. The spout rises from a small raised fitting in
+  the middle of the cap, bends over and runs down and to the right. Its path is set where the mockup draws it on the
+  screen, and it turns 45 degrees toward the camera as it reaches out, so the bore of its cut tip shows (the mockup
+  shows it; a spout square to the camera would hide it).
+- **Drawing order:** the plastic is flat in its frosted colour. The water is a lathe a wall's thickness inside it.
+  The tones on the plastic in the water are drawn over the water; the water's top is drawn over them, as the mockup
+  shows it, a shade darker to the right, with a pale line along its front edge. The floor shows through the water
+  as a pale ellipse. The dip tube is drawn over all of these. It turns from its dry to its wet colours at the
+  middle of the water's top, where it really enters the water. The light down the left (white in the water, cream
+  above it) and the band along the foot are drawn over everything.
+- **Spout:** shaded from its own surface, as the droplets are: shade, middle tone and light by the cosine between
+  its surface and the set's light, and a pale rim where it turns away from the camera (`rb_wash_toon`). The light
+  starts at a higher cosine on its run down, which faces the light more, so it stays a narrow line there as in the
+  mockup (a per-point `light_step` attribute).
+- **Cap:** its own part, outlined; grooves every 19.8 degrees, darker in its shade, a pale top edge with a cream
+  glint on the left.
+- **No dots;** the set's line weights. **Frame:** 14.7 px at each side at 60 px; it is one tall bottle.
+
+
+![Hot Water: the approved mockup and the approved version 2](asset-workflow/reviews/liquids-2026-12-05/hot-water-v2.png)
+
+**Hot Water** (approved 10 December, `hot_water_v2`): a cream cast-iron column radiator of seven sections on two
+legs, a brass angle valve with a red handwheel at its lower left, and three orange heat lines rising over it
+(`parts/radiator.py`, `RB_RADIATOR`, view `front`). Built from an approved Sunburst mockup
+([hot-water-mockup-v2.png](asset-workflow/reviews/liquids-2026-12-05/hot-water-mockup-v2.png)): Hot Water has no
+AI icon. Version 1 ([hot-water-v1.png](asset-workflow/reviews/liquids-2026-12-05/hot-water-v1.png)) followed the
+mockup's proportions; the owner asked for larger, thicker and taller heat lines.
+
+- **Sections:** seven identical columns with domed ends (oval in section, wider than deep), evenly spaced; the
+  mockup draws its end ones wider. The two end sections are cast with their legs: a flared pad, a narrow ankle,
+  widening into the column. The plug at the top of the left end and the boss the valve screws into at its bottom
+  are in that section's label, so they read as part of the casting, like the mockup's curl at the top.
+- **Necks:** short oval necks between the sections at the top and the bottom, flatter front to back than tall, so
+  each meets its rounded column along a near-upright line; round ones met it along a pointed curve.
+- **Valve:** an upright angle valve: a union nut out of the boss into its brass body, a bonnet and stem up to a red
+  handwheel (a ring on four spokes round a hub) with a brass cap. The wheel stands clear of the column (the mockup
+  overlaps them); seen from 10 degrees it shows as a thin ellipse.
+- **Shading:** each part is shaded from its own surface (`rb_rad_toon`): shade and middle tone by the cosine to the
+  set's light, a rim tone where it turns from the camera, and the light where the surface reflects the light into
+  the camera (the cosine to the half-way direction), so the cream stripe down each column falls where the enamel
+  really catches it. The columns carry rings every 0.25 up their straight part, or the stripe tapers.
+- **Heat lines:** the mockup's middle one traced (its orange grown to the ink's centre), printed flat three times,
+  1.45 times the mockup's size, evenly over the middle of the radiator, with their light line traced too.
+- **Proportions:** the larger heat lines made the picture taller, so the radiator is a lower one than the mockup's
+  (its columns about 17% shorter), which fills the frame without stretching anything.
+- **No dots;** the set's line weights. **Frame:** 1.88 px at each side and 1.52 at the top and bottom at 60 px.
+
+## Weights
+
+Agreed with the owner on 10 December: the pickup carries **1,000 kg** and the lorry **5,000 kg**
+(`loads.PAYLOAD_KG`). They were 300 and 1,000 kg, from the mine haulage work in PRs #21 and #22, whose
+game code still says so.
+
+**A load is drawn as a share of the payload, not counted** (owner, 11 December). Each container is one
+size for every good, and a full bay stands for a full payload whatever the good weighs. A load is drawn at
+the nearest quarter of the vehicle's payload (`loads.fill_step`), never less than a quarter:
+
+| On the pickup | On the lorry | Drawn as |
+| --- | --- | --- |
+| up to 375 kg | up to 1,875 kg | a quarter |
+| up to 625 kg | up to 3,125 kg | a half |
+| up to 875 kg | up to 4,375 kg | three quarters |
+| more | more | a full bay |
+
+A tie takes the fuller step. Each `_game.json` load record lists its `steps`: the share, the kilograms on
+each vehicle, and either how many of its `positions_m` to fill from the cab back (`count`) or which prop to
+show (`prop`). Only the pickup has a layout so far; the steps are shares, so they serve the lorry unchanged
+once it has one.
+
+| Load | Room for | Quarter | Half | Three quarters | Full |
+| --- | --- | --- | --- | --- | --- |
+| Gas bottles | 10 | 3 | 5 | 7 | 10 |
+| Drums | 6 | 2 | 3 | 5 | 6 |
+| Canisters | 93 | 21 | 45 | 72 | 93 |
+| Tall cylinders | 51 | 14 | 25 | 37 | 51 |
+| Pallets | 3 | 1 | 2 | 2 | 3 |
+| Cube | 1 | the 20% look | the 60% look | the 80% look | the fullest look |
+| Alloy Scrap, Slag | the bay | a quarter of the heap | a half | three quarters | the full heap |
+
+Bottles, canisters and tall cylinders fill whole rows, the nearest to the share (`loads.step_count`);
+drums and pallets the nearest number. With three pallets a half and three quarters both show two. The
+smaller scrap and slag heaps (`<good>_fill25`, `_fill50`, `_fill75`) are the first pieces of the full
+one, from the same seed. The full heaps are the approved ones: the bin and scrap together 295 kg
+(`SCRAP_FILL_KG`), the slag 290 kg.
+
+**What one container weighs** is still recorded in each `_game.json` (`weight`, with `estimated_as`), for
+reference; the load drawn does not depend on it. Pallet goods weigh their own pieces from their size and
+density (100 kg a pallet at most). Container goods are weighed in `loads.py`: the container empty
+(`CONTAINERS`) plus what it holds (`CONTENTS`, kg per litre). Liquids fill the container. Gases are
+filled as a real cylinder of that kind is at 15 °C: 200 bar for the compressed gases, by filling ratio
+for the liquefied ones. The gas bottle, sized to the bay, holds about 70 litres of water; its steel
+depends on what it must stand (`GAS_BOTTLE_TARE`), and an acetylene bottle includes its porous mass and
+acetone. Methane's ISO tank has no pickup load.
+
+`preview_loads.py` draws each step on the pickup.
+
+![Each step of eight loads on the pickup](asset-workflow/reviews/goods-loads-2026-12-11/load-steps.png)
+
+Not done: the game's pickup and lorry (PR #21, `cart_logistics.gd`, and the text in `industrial_view.gd`)
+still say 300 and 1,000 kg, and the game does not yet pick a step.
+
 ## The prop
 
 ![Coal gas prop on the pickup](asset-workflow/reviews/goods-icons-2026-11-29/coal-gas-game-prop.png)
@@ -1304,7 +1725,7 @@ All three load in Godot 4.6.2 as one surface with vertex colour as the base colo
 The pickup's bay is 1.60 m wide and 2.05 m long inside, with 1.10 m between the wheel arches, so
 three canisters touch across the clear floor and two between the arches. A full load is **ten, in
 one layer**, in rows of 3, 2, 2, 3 from the cab, every canister touching its neighbours and facing
-the same way. A quarter load is three. The block is centred along the bay (`loads.py`): pushed up
+the same way. A quarter load is three ([Weights](#weights)). The block is centred along the bay (`loads.py`): pushed up
 against the cab, as first laid out, its last row stood about 1 cm into the wheel arches. Two layers fit physically (20) but stand above the cab roof
 and were rejected.
 
