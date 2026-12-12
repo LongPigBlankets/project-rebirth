@@ -1,0 +1,699 @@
+{
+  "revision": "air_gas_v2",
+  "objects": 316,
+  "structural_hosts": [
+    "rb_tall_shell",
+    "rb_tall_band",
+    "rb_tall_foot",
+    "rb_tall_neck",
+    "rb_tall_valve_0",
+    "rb_tall_valve_1",
+    "rb_tall_valve_2",
+    "rb_tall_valve_3",
+    "rb_tall_outlet_0",
+    "rb_tall_wheel",
+    "rb_tall_shell.001",
+    "rb_tall_band.001",
+    "rb_tall_foot.001",
+    "rb_tall_neck.001",
+    "rb_tall_valve_0.001",
+    "rb_tall_valve_1.001",
+    "rb_tall_valve_2.001",
+    "rb_tall_valve_3.001",
+    "rb_tall_outlet_0.001",
+    "rb_tall_wheel.001",
+    "rb_tall_shell.002",
+    "rb_tall_band.002",
+    "rb_tall_foot.002",
+    "rb_tall_neck.002",
+    "rb_tall_valve_0.002",
+    "rb_tall_valve_1.002",
+    "rb_tall_valve_2.002",
+    "rb_tall_valve_3.002",
+    "rb_tall_outlet_0.002",
+    "rb_tall_wheel.002",
+    "rb_tall_shell.003",
+    "rb_tall_band.003",
+    "rb_tall_foot.003",
+    "rb_tall_neck.003",
+    "rb_tall_valve_0.003",
+    "rb_tall_valve_1.003",
+    "rb_tall_valve_2.003",
+    "rb_tall_valve_3.003",
+    "rb_tall_outlet_0.003",
+    "rb_tall_wheel.003",
+    "rb_tall_shell.004",
+    "rb_tall_band.004",
+    "rb_tall_foot.004",
+    "rb_tall_neck.004",
+    "rb_tall_valve_0.004",
+    "rb_tall_valve_1.004",
+    "rb_tall_valve_2.004",
+    "rb_tall_valve_3.004",
+    "rb_tall_outlet_0.004",
+    "rb_tall_wheel.004",
+    "rb_tall_shell.005",
+    "rb_tall_band.005",
+    "rb_tall_foot.005",
+    "rb_tall_neck.005",
+    "rb_tall_valve_0.005",
+    "rb_tall_valve_1.005",
+    "rb_tall_valve_2.005",
+    "rb_tall_valve_3.005",
+    "rb_tall_outlet_0.005",
+    "rb_tall_wheel.005",
+    "rb_tall_shell.006",
+    "rb_tall_band.006",
+    "rb_tall_foot.006",
+    "rb_tall_neck.006",
+    "rb_tall_valve_0.006",
+    "rb_tall_valve_1.006",
+    "rb_tall_valve_2.006",
+    "rb_tall_valve_3.006",
+    "rb_tall_outlet_0.006",
+    "rb_tall_wheel.006"
+  ],
+  "topology": "seven tall gas cylinders in rows of two, three and two: compressed_air, helium, neon, argon, krypton, xenon, radon",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "group",
+  "dimensions": {
+    "part": {
+      "R": 0.5,
+      "z_body": 0.06,
+      "z_shoulder": 2.604,
+      "z_top": 2.979,
+      "r_top": 0.15,
+      "foot": [
+        0.555,
+        0.0,
+        0.195,
+        0.022
+      ],
+      "foot_slots": [
+        0.265,
+        0.185,
+        0.062,
+        0.128
+      ],
+      "band": [
+        1.985,
+        2.575,
+        0.005
+      ],
+      "split": 2.2800000000000002,
+      "neck": [
+        0.222,
+        2.964,
+        3.089
+      ],
+      "valve": [
+        [
+          0.122,
+          3.084,
+          3.149
+        ],
+        [
+          0.082,
+          3.149,
+          3.354
+        ],
+        [
+          0.11,
+          3.349,
+          3.404
+        ],
+        [
+          0.058,
+          3.399,
+          3.494
+        ]
+      ],
+      "wheel": [
+        0.285,
+        3.482,
+        3.626,
+        9,
+        0.8
+      ],
+      "outlet": [
+        3.249,
+        [
+          [
+            0.072,
+            0.06,
+            0.205
+          ],
+          [
+            0.046,
+            0.195,
+            0.33
+          ]
+        ]
+      ],
+      "gauge": [
+        0.515,
+        3.284,
+        0.218,
+        0.178,
+        0.1
+      ],
+      "mark": [
+        0.58,
+        0.395,
+        0.0
+      ]
+    },
+    "group": {
+      "revision": "air_gas_v2",
+      "rows": [
+        [
+          "compressed_air",
+          "helium"
+        ],
+        [
+          "neon",
+          "argon",
+          "krypton"
+        ],
+        [
+          "xenon",
+          "radon"
+        ]
+      ],
+      "apart": [
+        1.28,
+        3.15
+      ],
+      "labels": [
+        [
+          5,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "band": [
+        1.985,
+        2.575,
+        0.005
+      ],
+      "mark": [
+        0.58,
+        0.395,
+        0.0
+      ]
+    }
+  },
+  "camera_degrees": [
+    69.99999967119774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 3.67 x 7.41 x 3.63"
+  ],
+  "mesh_checks": {
+    "rb_tall_shell": {
+      "vertices": 5762,
+      "faces": 5920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_band": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_foot": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_neck": {
+      "vertices": 386,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_0": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_1": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_2": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_3": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_outlet_0": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_wheel": {
+      "vertices": 1794,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_shell.001": {
+      "vertices": 5762,
+      "faces": 5920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_band.001": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_foot.001": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_neck.001": {
+      "vertices": 386,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_0.001": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_1.001": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_2.001": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_3.001": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_outlet_0.001": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_wheel.001": {
+      "vertices": 1794,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_shell.002": {
+      "vertices": 5762,
+      "faces": 5920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_band.002": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_foot.002": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_neck.002": {
+      "vertices": 386,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_0.002": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_1.002": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_2.002": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_3.002": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_outlet_0.002": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_wheel.002": {
+      "vertices": 1794,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_shell.003": {
+      "vertices": 5762,
+      "faces": 5920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_band.003": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_foot.003": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_neck.003": {
+      "vertices": 386,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_0.003": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_1.003": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_2.003": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_3.003": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_outlet_0.003": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_wheel.003": {
+      "vertices": 1794,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_shell.004": {
+      "vertices": 5762,
+      "faces": 5920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_band.004": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_foot.004": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_neck.004": {
+      "vertices": 386,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_0.004": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_1.004": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_2.004": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_3.004": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_outlet_0.004": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_wheel.004": {
+      "vertices": 1794,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_shell.005": {
+      "vertices": 5762,
+      "faces": 5920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_band.005": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_foot.005": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_neck.005": {
+      "vertices": 386,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_0.005": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_1.005": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_2.005": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_3.005": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_outlet_0.005": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_wheel.005": {
+      "vertices": 1794,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_shell.006": {
+      "vertices": 5762,
+      "faces": 5920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_band.006": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_foot.006": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_neck.006": {
+      "vertices": 386,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_0.006": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_1.006": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_2.006": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_3.006": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_outlet_0.006": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_wheel.006": {
+      "vertices": 1794,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 6.532,
+    "target": [
+      0.0,
+      -0.486,
+      1.94
+    ]
+  }
+}

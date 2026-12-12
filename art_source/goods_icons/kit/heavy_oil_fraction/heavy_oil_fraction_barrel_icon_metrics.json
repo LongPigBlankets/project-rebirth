@@ -1,0 +1,188 @@
+{
+  "revision": "heavy_oil_fraction_barrel_v1",
+  "objects": 29,
+  "structural_hosts": [
+    "rb_drum",
+    "rb_hoops_0",
+    "rb_hoops_1",
+    "rb_rims_0",
+    "rb_rim_top",
+    "rb_lid",
+    "rb_bung_0",
+    "rb_bung_1",
+    "rb_drum_band"
+  ],
+  "topology": "rb_drum: {'body': 'oil_heavy', 'band': 'cream', 'drop': ('oil_heavy_print', 'cream_print')}",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ]
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "raised",
+  "dimensions": {
+    "part": {
+      "R": 0.5,
+      "H": 1.24,
+      "wall": 0.034,
+      "lid": 1.195,
+      "hoops": [
+        0.335,
+        0.905
+      ],
+      "hoop": [
+        0.06,
+        0.028
+      ],
+      "rims": [
+        0.032,
+        1.215
+      ],
+      "rim": [
+        0.064,
+        0.032
+      ],
+      "under": 0.03,
+      "band": [
+        0.386,
+        0.854
+      ],
+      "band_proud": 0.004,
+      "drop": 0.34,
+      "bungs": [
+        [
+          0.215,
+          -0.02,
+          0.083,
+          0.04
+        ],
+        [
+          -0.235,
+          0.12,
+          0.048,
+          0.028
+        ]
+      ],
+      "puddle": [
+        0.53,
+        -0.37,
+        0.43,
+        0.47,
+        0.03
+      ]
+    }
+  },
+  "camera_degrees": [
+    72.00000200358254,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.06 x 1.06 x 1.25"
+  ],
+  "mesh_checks": {
+    "rb_drum": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_hoops_0": {
+      "vertices": 3042,
+      "faces": 3200,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_hoops_1": {
+      "vertices": 3042,
+      "faces": 3200,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_rims_0": {
+      "vertices": 3042,
+      "faces": 3200,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_rim_top": {
+      "vertices": 3360,
+      "faces": 3360,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lid": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bung_0": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bung_1": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_drum_band": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.678,
+    "target": [
+      0.0,
+      -0.079,
+      0.649
+    ]
+  }
+}

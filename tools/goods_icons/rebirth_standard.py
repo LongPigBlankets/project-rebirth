@@ -9,7 +9,7 @@ not: the camera, the light, the reflective materials and the stipple below are R
 """
 import os
 
-RB_STANDARD_REVISION = 'rebirth_goods_v9'
+RB_STANDARD_REVISION = 'rebirth_goods_v11'
 
 # Style. 'stepped': a gloss material takes two flat tones (shade and mid) and its relief lines
 # take a third. 'flat': one flat tone per material, with every reflection in the paper cream, so
@@ -35,6 +35,10 @@ RB_SUPERSAMPLE = 4
 RB_VIEWS = {
     'front':         {'yaw': 0.0, 'elevation': 10.0},
     'three_quarter': {'yaw': 35.0, 'elevation': 18.0},
+    'turned':        {'yaw': 16.0, 'elevation': 10.0},     # head on, turned just enough to show a box's side
+    'container':     {'yaw': 37.0, 'elevation': 18.0},     # long things that would fill only half an icon from the side
+    'group':         {'yaw': 0.0, 'elevation': 20.0},      # several things on the ground: high enough to see how they are arranged
+    'raised':        {'yaw': 0.0, 'elevation': 18.0},      # head on from higher up: lids, and puddles on the ground
 }
 
 
@@ -87,18 +91,91 @@ RB_STIPPLE = {
 # first-level dots on an inside face that looks at the camera.
 RB_RECESS_SHADOW = 0.33
 # On dark materials ink dots would not show, so the dots are pale.
+# A good may set its own luma for this (`dots_dark_below`), as saturated reds look chalky under pale dots.
 RB_STIPPLE_ON_DARK = {'below_luma': 72, 'rgb': (158, 166, 178), 'strength': 0.62}
 
 # Palette: 8-bit sRGB. Matte materials take three flat steps (shade, mid, lit). Gloss materials
 # take two (shade, mid) and use `lit` for the reflection halo, with the cream core on top.
 RB_GLOSS_SHADE_BELOW = 0.66
+RB_THREE_TONE = (0.66, 0.935)           # three-tone materials: shade below the first value, lit above the second
 RB_PALETTE = {
     'enamel_black': {'ramp': ((14, 21, 33), (22, 30, 44), (66, 76, 94)), 'gloss': True},
     'steel':        {'ramp': ((112, 122, 138), (158, 168, 182), (214, 220, 226)), 'gloss': True},
     'steel_dark':   {'ramp': ((50, 58, 74), (76, 86, 104), (134, 144, 160)), 'gloss': True},
     'cream':        {'ramp': ((206, 192, 160), (236, 224, 194), (253, 244, 218)), 'gloss': False},
+    # Enamels for gas containers. Each keeps its own hue so containers that share a shape stay
+    # apart at 60 px.
+    'enamel_yellow': {'ramp': ((206, 140, 8), (252, 188, 10), (255, 222, 120)), 'gloss': True},
+    'enamel_brown':  {'ramp': ((84, 46, 26), (122, 70, 38), (182, 128, 88)), 'gloss': True},
+    'enamel_green':  {'ramp': ((50, 104, 34), (82, 148, 46), (158, 206, 112)), 'gloss': True},
+    'enamel_blue':   {'ramp': ((10, 88, 148), (20, 126, 194), (116, 190, 232)), 'gloss': True},
+    'enamel_orange': {'ramp': ((180, 76, 14), (236, 112, 26), (252, 178, 112)), 'gloss': True},
+    'enamel_lime':   {'ramp': ((140, 150, 18), (188, 200, 34), (226, 234, 128)), 'gloss': True},
+    'enamel_lavender': {'ramp': ((124, 108, 158), (170, 152, 204), (216, 204, 236)), 'gloss': True},
+    'enamel_aqua':   {'ramp': ((84, 150, 160), (128, 196, 202), (196, 232, 232)), 'gloss': True},
+    'enamel_wine':    {'ramp': ((80, 24, 42), (118, 38, 58), (152, 58, 78)), 'gloss': True},
+    'enamel_red':     {'ramp': ((150, 26, 26), (218, 50, 40), (242, 116, 96)), 'gloss': True},
+    'enamel_sky':     {'ramp': ((98, 154, 190), (152, 200, 228), (206, 230, 244)), 'gloss': True},
+    'enamel_emerald': {'ramp': ((10, 92, 58), (30, 146, 92), (112, 204, 156)), 'gloss': True},
+    'enamel_violet':  {'ramp': ((88, 46, 124), (134, 80, 172), (188, 144, 216)), 'gloss': True},
+    'enamel_gold':    {'ramp': ((176, 116, 10), (226, 162, 30), (250, 212, 112)), 'gloss': True},
+    'enamel_magenta': {'ramp': ((148, 30, 92), (212, 62, 134), (244, 142, 188)), 'gloss': True},
+    'enamel_teal':    {'ramp': ((6, 78, 92), (16, 120, 138), (98, 186, 198)), 'gloss': True},
+    'enamel_olive':   {'ramp': ((80, 82, 34), (122, 124, 58), (178, 180, 110)), 'gloss': True},
+    'enamel_royal':   {'ramp': ((32, 46, 126), (58, 84, 190), (120, 146, 230)), 'gloss': True},
+    'enamel_white':   {'ramp': ((170, 182, 194), (236, 238, 234), (252, 251, 246)), 'gloss': True},
+    'enamel_grey':       {'ramp': ((90, 98, 106), (132, 140, 148), (178, 186, 192)), 'gloss': True},
+    'enamel_light_grey': {'ramp': ((140, 150, 158), (192, 199, 204), (228, 232, 234)), 'gloss': True},
+    'enamel_dark_grey':  {'ramp': ((46, 52, 62), (78, 86, 96), (126, 134, 144)), 'gloss': True},
+    'brass':          {'ramp': ((150, 96, 24), (214, 156, 52), (248, 212, 128)), 'gloss': True},
 }
+# Glass, stoppers and racks. A liquid's `lit` tone is its flat top surface.
+RB_PALETTE.update({
+    'cap_steel':     {'ramp': ((82, 96, 112), (130, 146, 158), (188, 200, 204)), 'gloss': True},   # ribbed screw caps: light enough to stand clear of ink grooves
+    'glass':         {'ramp': ((158, 178, 188), (196, 212, 218), (232, 240, 242)), 'gloss': True},
+    'cork':          {'ramp': ((170, 108, 50), (216, 150, 80), (242, 196, 136)), 'gloss': False},
+    'rack_teal':     {'ramp': ((26, 60, 66), (46, 92, 98), (118, 160, 162)), 'gloss': True},
+    'liquid_straw':  {'ramp': ((196, 168, 84), (228, 202, 116), (246, 232, 176)), 'gloss': True},
+    'liquid_plum':   {'ramp': ((98, 54, 118), (140, 84, 160), (188, 142, 204)), 'gloss': True},
+    'liquid_aqua':     {'ramp': ((132, 184, 186), (182, 222, 216), (224, 242, 236)), 'gloss': True},
+    'liquid_lavender': {'ramp': ((146, 116, 208), (194, 168, 236), (226, 210, 250)), 'gloss': True},
+    'liquid_black':    {'ramp': ((8, 12, 20), (20, 26, 36), (46, 57, 72)), 'gloss': True},      # coal-wash water
+    'oil_naphtha':   {'ramp': ((226, 206, 122), (248, 232, 154), (255, 246, 204)), 'gloss': True},
+    'oil_light':     {'ramp': ((178, 116, 22), (224, 158, 36), (246, 200, 96)), 'gloss': True},
+    'oil_medium':    {'ramp': ((122, 44, 8), (166, 68, 14), (214, 118, 52)), 'gloss': True},
+    'oil_heavy':     {'ramp': ((36, 10, 8), (62, 20, 12), (116, 54, 36)), 'gloss': True},
+    # Plastic canisters, drums and the methane tank.
+    'plastic_ivory': {'ramp': ((178, 160, 122), (222, 205, 168), (243, 232, 204)), 'gloss': True},
+    'plastic_sage':  {'ramp': ((104, 138, 98), (140, 174, 128), (180, 208, 166)), 'gloss': True},
+    'plastic_amber': {'ramp': ((132, 64, 10), (184, 100, 20), (220, 142, 52)), 'gloss': True},
+    'cap_red':       {'ramp': ((146, 22, 22), (204, 42, 36), (232, 82, 70)), 'gloss': True},
+    'drum_red':      {'ramp': ((136, 12, 18), (188, 26, 32), (218, 58, 54)), 'gloss': True},
+    'drum_slate':    {'ramp': ((54, 82, 98), (80, 112, 132), (116, 150, 170)), 'gloss': True},
+    'label_navy':    {'ramp': ((16, 32, 66), (26, 50, 98), (44, 74, 130)), 'gloss': False},
+    'label_light_blue':  {'ramp': ((100, 160, 198), (146, 202, 232), (200, 230, 246)), 'gloss': False},
+    'label_pink_purple': {'ramp': ((134, 66, 148), (184, 106, 196), (222, 168, 228)), 'gloss': False},
+    'label_black':       {'ramp': ((8, 9, 12), (26, 27, 31), (74, 78, 86)), 'gloss': False},
+})
 RB_FLAT = {
     'cream_print': RB_CREAM,            # printed marks and labels
+    'ink_print':   RB_INK_RGB,          # lettering and dark marks
+    'hazard_red':  (222, 28, 36),       # hazard signs use the industry's own colours: red, white and black
+    'hazard_white': (255, 255, 255),
+    'hazard_black': (0, 0, 0),
+    'crude_brown': (58, 32, 20),        # crude oil: its droplet and its puddle
+    'crude_edge':  (34, 18, 14),        # the puddle's rim and the drum's shadow on it
+    'crude_sheen': (156, 106, 70),
+    'milky_white': (240, 241, 234),     # sour water: its droplet and its puddle
+    'milky_edge':  (186, 198, 202),
+    'milky_sheen': (255, 255, 255),
+    'rust':        (170, 86, 44),
+    'cube_white':  (242, 243, 238),     # the caged cube: its top, the empty plastic above the liquid, and the liquids seen through it
+    'cube_frosted': (220, 227, 226),
+    'cube_yellow': (248, 238, 190),
+    'cube_yellow_line': (254, 250, 226),
+    'cube_purple': (146, 88, 168),
+    'cube_purple_line': (190, 144, 206),
     'bore':        (16, 32, 56),        # openings, slots and bores: the ink colour
 }
+for _oil in ('oil_naphtha', 'oil_light', 'oil_medium', 'oil_heavy'):
+    RB_FLAT[_oil + '_print'] = RB_PALETTE[_oil]['ramp'][1]      # a fraction's droplet: the same colour as its barrel and its liquid

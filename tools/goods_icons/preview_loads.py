@@ -1,23 +1,20 @@
-"""Preview: the exported coal gas prop on the game's pickup. Full, quarter and single loads.
+"""Preview: exported props loaded on the game's pickup. Full, quarter and single loads.
 
-    blender -b --factory-startup --python tools/goods_icons/preview_loads.py -- <prop glb dir> <pickup_regular.glb> <out dir>
+    blender -b --factory-startup --python tools/goods_icons/preview_loads.py -- <prop glb dir> <pickup_regular.glb> <out dir> <good>[=bottle|can|drum|cube|tall] ...
 
-A proportion check rendered outside the game with plain lighting, not an in-game capture.
-
-The pickup is assets/vehicles/pickups/pickup_regular.glb from the machine-tool-g4-direct
-worktree, at its own size. Its bay was measured by casting rays down onto the model: 1.60 m wide
-and 2.05 m long inside, floor 0.83 m up, sides 0.49 m high, with a low wheel arch each side.
-The canister is sized to tile that bay; every one touches its neighbours and faces the same way.
+A proportion check rendered outside the game with plain lighting, not an in-game capture. The
+pickup is assets/vehicles/pickups/pickup_regular.glb from the machine-tool-g4-direct worktree, at
+its own size. The bay and the layouts are in loads.py. Several goods share a load if joined with
+'+', for example acid+formaldehyde=can.
 """
 import bpy, sys, math, json
 from pathlib import Path
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import loads
 args = sys.argv[sys.argv.index('--') + 1:]; glb_dir = Path(args[0]); pickup_glb = args[1]; out = Path(args[2]); out.mkdir(parents=True, exist_ok=True)
-# The bay, in the pickup's own coordinates (front of the truck is -Y).
-BAY_X, BAY_Y, FLOOR = (-0.80, 0.80), (0.36, 2.44), 0.832
-ARCH_Y, ARCH_X = (1.04, 1.82), 0.55               # the wheel arches run between these Y and reach in to |x| = 0.55
-DIAMETER = 0.53                                    # across the rings: three touching across the bay, two between the arches
+jobs = [(a.split('=') + ['bottle'])[:2] for a in args[3:]]
 
 
 def scene_base():
@@ -55,19 +52,19 @@ def pickup():
             ob.data.materials.clear(); ob.data.materials.append(m)
 
 
-def load_prop(tag):
-    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(glb_dir / ('coal_gas_%s.glb' % tag)))
+def load_prop(good, tag):
+    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(glb_dir / ('%s_%s.glb' % (good, tag))))
     ob = next(o for o in set(bpy.data.objects) - before if o.type == 'MESH'); me = ob.data
-    m = vertex_colour_material('prop_' + tag, me, 0.45); me.materials.clear(); me.materials.append(m)
+    m = vertex_colour_material('prop_%s_%s' % (good, tag), me, 0.45); m.use_backface_culling = True; me.materials.clear(); me.materials.append(m)
     for o in set(bpy.data.objects) - before:
         bpy.data.objects.remove(o, do_unlink=True)
     return me
 
 
-def place(me, positions):
-    for x, y in positions:
-        ob = bpy.data.objects.new('bottle', me); bpy.context.scene.collection.objects.link(ob)
-        ob.location = (x, y, FLOOR); ob.rotation_euler = (0, 0, math.pi)                 # all the same way: mark toward the tailgate
+def place(meshes, positions, layer_height):
+    for k, (x, y, layer) in enumerate(positions):
+        ob = bpy.data.objects.new('prop', meshes[k * len(meshes) // len(positions)]); bpy.context.scene.collection.objects.link(ob)
+        ob.location = (x, y, loads.BAY['floor'] + layer * layer_height); ob.rotation_euler = (0, 0, math.pi)     # all the same way: mark toward the tailgate
 
 
 def camera(loc, target, lens=50):
@@ -75,28 +72,17 @@ def camera(loc, target, lens=50):
     cam.data.lens = lens; cam.location = loc; cam.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 
 
-# Rows from the cab back, every canister touching its neighbours: three across on the clear
-# floor, two between the wheel arches, the rows nested into each other where the count changes.
-d = DIAMETER; nest = d * math.sqrt(3) / 2
-ys = [BAY_Y[0] + d / 2]; ys.append(ys[-1] + nest); ys.append(ys[-1] + d); ys.append(ys[-1] + nest)
-across = [3, 2, 2, 3]
-assert ys[-1] + d / 2 <= BAY_Y[1] and 3 * d <= BAY_X[1] - BAY_X[0] + 1e-6 and 2 * d <= 2 * ARCH_X + 1e-6
-grid = [[((i - (n - 1) / 2) * d, y) for i in range(n)] for n, y in zip(across, ys)]
-one = [(x, y) for row in grid for x, y in row]                # one layer only (owner, 2026-11-30)
-loads = {'full': one, 'quarter': one[:3], 'single': [one[1]]}
-report = {'bay_inside_m': [round(BAY_Y[1] - BAY_Y[0], 2), round(BAY_X[1] - BAY_X[0], 2)], 'rows': across, 'counts': {k: len(v) for k, v in loads.items()},
-          'spare_at_tailgate_m': round(BAY_Y[1] - ys[-1] - d / 2, 2)}
 REAR, SIDE = ((-3.6, 6.4, 4.3), (0.0, 0.75, 0.95), 52), ((-11.5, 0.2, 2.1), (0.0, 0.2, 1.15), 62)
-for name, positions in loads.items():
-    sc = scene_base(); pickup(); place(load_prop('lod0'), positions)
-    for view, (loc, target, lens) in (('', REAR), ('_side', SIDE)):
-        if view and name != 'full':
-            continue
-        camera(loc, target, lens)
-        sc.render.filepath = str(out / ('load_%s%s.png' % (name, view))); bpy.ops.render.render(write_still=True)
-sc = scene_base(); sc.render.resolution_x, sc.render.resolution_y = 1100, 420
-for k, tag in enumerate(('lod0', 'lod1', 'lod2')):
-    ob = bpy.data.objects.new(tag, load_prop(tag)); sc.collection.objects.link(ob); ob.location = ((k - 1) * 0.85, 0, 0); ob.rotation_euler = (0, 0, math.radians(-25))
-camera((0.0, -5.4, 1.5), (0.0, 0.0, 0.32), lens=85)
-sc.render.filepath = str(out / 'lods.png'); bpy.ops.render.render(write_still=True)
+report = {}
+for goods, shape in jobs:
+    names = goods.split('+'); layout = loads.LAYOUTS[shape]; full = layout['positions'](); assert not loads.problems(shape), loads.problems(shape)
+    sets = {'full': full, 'quarter': full[:layout['quarter']], 'single': [(0.0, 1.60, 0) if shape in ('can', 'tall') else full[min(1, len(full) - 1)]]}       # one canister by the cab would be hidden by the side
+    report[goods] = {k: len(v) for k, v in sets.items()}
+    for name, positions in sets.items():
+        sc = scene_base(); pickup(); place([load_prop(g, 'lod0') for g in (names if name != 'single' else names[:1])], positions, layout['layer_height'])
+        for view, (loc, target, lens) in (('', REAR), ('_side', SIDE)):
+            if view and name != 'full':
+                continue
+            camera(loc, target, lens)
+            sc.render.filepath = str(out / ('%s_%s%s.png' % (names[0], name, view))); bpy.ops.render.render(write_still=True)
 (out / 'loads.json').write_text(json.dumps(report)); print('LOADS', json.dumps(report))

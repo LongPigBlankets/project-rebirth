@@ -25,16 +25,19 @@ marks), then rendered by the standard.
 | --- | --- |
 | `tools/goods_icons/rebirth_standard.py` | The standard: camera views, light, canvas, line weights, ink, palette, reflections, stipple, style |
 | `tools/goods_icons/parts/rebirth_parts.py` | Rig, materials and shared shapes (the gas bottle, its collar, printed marks) |
+| `tools/goods_icons/parts/chemical_containers.py` | Shared shapes for chemicals: tube rack, sample bottle, beaker, plastic canister, steel drum, ISO frame tank |
+| `tools/goods_icons/parts/tall_cylinders.py` | The tall gas cylinder, and the table of goods in it (`goods/tall_cylinders.py` builds them) |
 | `tools/goods_icons/parts/symbol_flame.json` | The flame mark, traced from the AI coal gas icon |
-| `tools/goods_icons/goods/coal_gas.py` | One builder per good |
+| `tools/goods_icons/goods/` | Builders: `bottled_gases.py` (every good in the shared bottle), `olefins.py`, `glassware.py` (racks, sample bottles and beakers), `chemical_containers.py` (canisters, drums, Methane) |
 | `tools/goods_icons/render.py`, `export.py` | Icon: 3D passes, then stipple and ink in 2D |
 | `tools/goods_icons/game_export.py` | Prop: light meshes at three levels of detail |
+| `tools/goods_icons/loads.py` | How each shape is loaded on the pickup, with a check that nothing overlaps or stands on a wheel arch |
 | `tools/goods_icons/preview_loads.py` | Proportion check: the prop loaded on the pickup |
-| `tools/goods_icons/tools/` | `trace_symbol.py` (trace a mark from a 2D icon), `collect_ai_icons.py` (bring the AI set into the repo) |
+| `tools/goods_icons/tools/` | `trace_symbol.py` (trace a mark from a 2D icon), `draw_corrosive_symbol.py` (the GHS05 symbol), `collect_ai_icons.py` (bring the AI set into the repo) |
 | `tools/goods_icons/kit/` | The Carbon and Capital goods-icon kit, copied unchanged except one line (ink colour is read from the render contract) |
-| `assets/goods/coal_gas.png` | The 512 px icon |
-| `assets/goods/props/coal_gas_lod{0,1,2}.glb` | The prop |
-| `art_source/goods_icons/kit/coal_gas/` | 2048 px masters in both styles, build metrics |
+| `assets/goods/<good>.png` | The 512 px icon |
+| `assets/goods/props/<good>_lod{0,1,2}.glb` | The prop (the bottled gases; Olefins has none) |
+| `art_source/goods_icons/kit/<good>/` | 2048 px master in the flat style (Coal Gas also has the stepped one), build metrics |
 | `art_source/goods_icons/ai/` | The AI icons, latest version of each, with `manifest.json`, the prompt record and the style references |
 
 Nothing in the game loads these yet. `scripts/good_icons.gd` still draws its vector placeholders;
@@ -48,7 +51,7 @@ From the repository root, with Blender 5.2 and Python 3 with Pillow, NumPy and S
 blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/render.py -- <out> coal_gas
 python3 tools/goods_icons/export.py <out>/coal_gas_raw.png <out>/coal_gas.png
 blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/game_export.py -- <out> coal_gas
-blender -b --factory-startup --python tools/goods_icons/preview_loads.py -- <out> <pickup_regular.glb> <previews>
+blender -b --factory-startup --python tools/goods_icons/preview_loads.py -- <out> <pickup_regular.glb> <previews> coal_gas=bottle
 ```
 
 `export.py` writes `coal_gas.png` (512 px, the game file) and `coal_gas_super.png` (2048 px, the one
@@ -85,7 +88,7 @@ Every value below is in `rebirth_standard.py` and applies to every good. Builder
 
 `rb_gas_bottle` is the shared squat gas bottle, measured on the AI butane canister: two deep domes
 with a short wall between, a raised ring on each seam, a broad foot ring with two slots, a one-piece
-collar and a valve with a ridged cap. Fuel Gas is the same part in yellow.
+collar and a valve with a ridged cap. The other goods that use it are in the next section.
 
 Decisions the owner made while Coal Gas was built, in the order they came:
 
@@ -100,6 +103,358 @@ Decisions the owner made while Coal Gas was built, in the order they came:
    with relief.
 6. Icons are judged at 2048 px; the 512 px file is the game asset.
 
+## The gas containers
+
+![The gas containers in both styles, with their props](asset-workflow/reviews/goods-icons-2026-11-29/gas-containers-proof.png)
+
+Eight goods share the bottle. Their colours and marks are one table, `RB_BOTTLED_GASES` in
+`parts/rebirth_parts.py`, which the icon and the prop both read.
+
+| Good | Body | Mark |
+| --- | --- | --- |
+| Coal Gas | black | cream flame |
+| Fuel Gas (grade 1 is LPG: butane and propane) | yellow, with silver rings and a yellow foot | navy flame |
+| Acetylene | brown | C₂H₂ |
+| Ammonia | green | NH₃ |
+| Ethane | blue | C₂H₆ |
+| Chlorine | lime | Cl₂ |
+| Fluorine | lavender | F₂ |
+| Phosgene | orange | COCl₂ |
+
+Every body is one solid colour and every collar is the same dark grey. The rings and foot are dark
+grey too, except on Fuel Gas. At 60 px only the body colour and the mark separate the goods: fuels
+carry a flame and chemicals a formula on a cream label. The flames run from ring to ring: they are
+drawn taller than the gap and cut off level at each ring, so each end meets its ring with a wide edge.
+
+The owner chose these (30 November), including the solid Chlorine and Phosgene bodies, which
+replaced a grey body with a coloured shoulder, and the navy Fuel Gas flame, which replaced a white
+one with a blue outline. The exact lime and Ethane's blue were proposed and have not been changed.
+Coal Gas keeps its cream flame, since navy would not show on black.
+
+Chlorine is in the bottle because it ships as a liquefied gas in steel (100 and 150 lb cylinders and
+one-ton containers), not in plastic. Fluorine also ships in metal cylinders, not in the
+plastic jug of its AI icon; the owner moved it to the bottle and chose lavender.
+
+**Olefins** is a storage sphere on six short legs (`rb_storage_sphere`), with a girdle, a flanged
+outlet and one pipe. Its mark is an R on a single bond to a double bond, drawn as a chemist would:
+R is hydrogen in ethylene and methyl in propylene. The owner chose it over C=C, which
+`OLEFINS_MARK = 'cc'` still gives. The
+sphere is plant-sized, so it has no prop; Olefins travel in bottles (see How gases travel).
+
+Nitrogen, oxygen, hydrogen, carbon monoxide and carbon dioxide were out of scope for these icons
+(owner), and now have tall cylinders (see The tall cylinder). Methane and Air & Noble Gases have their own icons, but Methane travels in this bottle too. The catalogue tags all of these gases `pipe_only`,
+but no script reads that tag. See How gases travel for what stops them being hauled.
+
+## The chemical containers
+
+![The chemical containers: AI icons above, kit-built icons below](asset-workflow/reviews/goods-icons-2026-11-29/chemical-containers-proof.png)
+
+| Shape | Goods | Notes |
+| --- | --- | --- |
+| Rack of three tubes | Amine (straw, –NH₂), Aromatics (plum, ring) | For families of chemicals |
+| Beaker | Ethanol (pale aqua), Methanol (lavender), Black Water (near black, sediment) | Measuring marks on the two alcohols |
+| Sample bottle | Naphtha, Light Oil, Medium Oil Fraction, Heavy Oil Fraction | Told apart by colour, pale to dark |
+| Plastic canister | Acid (ivory, red cap, corrosive diamond), Ammonia Liquor (sage, NH₄OH), Formaldehyde (amber, CH₂O) | Harsh water-based chemicals |
+| Steel drum with a lid | Crude Oil (red, cream label, dark brown droplet), Sour Water (slate with rust, navy label, white droplet) | A puddle to one side in the droplet's colour: dark brown crude, milky white sour water |
+| ISO frame tank | Methane (wine red, CH₄) | Turned, to show its length and one end |
+
+The owner chose the shapes and which good goes in which, NH₄OH for Ammonia Liquor (it shared NH₃ with
+Ammonia), amber for Formaldehyde, and the drums' lids, puddles and Sour Water's navy label with a
+white droplet (30 November). An earlier version had open drums and a green droplet.
+
+**More detail (30 November).** The owner found the first versions low on detail beside the AI icons.
+The canisters and drums were redone first, then the sample bottles, the tube racks and Methane.
+What changed on the canisters and drums:
+
+- **Three tones per material** (`rb_toon(..., tones=3)`): shade, mid and lit, with hard edges, in
+  either style. These five therefore differ from the one-tone flat style of the other icons.
+- **Canister from Carbon and Capital.** `rb_can` uses the shape of its approved sodium hydroxide can
+  (chemical_cans v19, in the Codex `blender-good-icons` worktree): one moulded body with a real tunnel
+  for the handle, a sloped shoulder and a tilted cap. Changed here: a swollen foot and shoulder, seams, a fluted cap with a sealing ring, and wrapped labels. The body is rebuilt as an
+  even mesh, because long thin triangles made the edges between tones ragged.
+- **Corrosive sign.** Acid carries the industry's own sign, GHS05: black on white with a red border,
+  two test tubes dripping onto a metal bar and a hand (owner). An earlier version copied the AI
+  icon's, which has one tube and no hand. The only official copy to hand is 186 x 173 px, too small
+  to trace, so `draw_corrosive_symbol.py` redraws it from positions read off that copy and reports
+  the match (overlap 0.83, ink area 0.93, correlation 0.95). The symbol is centred and sized to fill
+  the diamond. At 60 px the red diamond reads but the symbol's parts do not.
+- **Drum details**: recessed lid with a pressed ring and two bungs, a shadow under most hoops and
+  rims, and rust on Sour Water.
+- **Views**: canisters use `turned` (16 degrees round) to show their side; drums use `raised` (18
+  degrees up) so that the lid and puddle show.
+- **Owner's corrections to these five**: canisters 20% taller for their width (the wall only, which
+  brings it back to about the original can's height); no lines printed along the label edges; the
+  puddle on one side of the drum only.
+- **Dots** can be kept in ink on darker colours per good (`dots_dark_below`): pale dots look chalky
+  on red.
+
+**Sample bottles, second version (30 November).** The owner asked for clearer ridges, and for liquid
+clear enough to show the back and bottom of the bottle.
+
+- **Cap**: 16 raised ribs with gaps in the ink colour, so about six show as separate bands at 60 px.
+  Each rib has one flat tone, set by where it faces, with a lighter left edge. Plain bands run above
+  and below the ribs, and the top is dished.
+- **Clear liquid** is a drawing method, not real transparency (the kit draws only solid colours).
+  Each thing behind the liquid is drawn in the colour it takes through it (`rb_blend`) and slid in
+  front (`rb_toward`). In order from the back: the liquid, reflections on the back wall, the floor
+  with its raised middle, the surface, and the reflections on the front glass. Heavy Oil uses the
+  same mix and is still the darkest.
+- **Glass**: a bright line inside both sides, reflections on the shoulders and neck rings, and cream
+  and slate patches in the thick base. The glass has one tone so that the cream shows against it;
+  the cap and the liquid have three.
+- **View**: `raised`, so that the top of the cap and the surface of the liquid show. The cap's
+  height and the bottle's width were set close to the AI bottle's.
+
+**Beakers (30 November).** After the approved AI Ethanol, Methanol and Black Water icons
+(`rb_beaker`).
+
+![Beakers: AI icons above, kit-built icons below](asset-workflow/reviews/goods-icons-2026-11-29/beakers-proof.png)
+
+- **Shape**: a flared wall, a rolled rim and a pouring spout (`rb_spout`, `rb_spouted`). The open top
+  shows the far wall, with its reflections.
+- **Liquid**: the sample bottle's clear liquid, now a shared part (`rb_clear_liquid`). Black Water is
+  murky instead (`clear=False`), with two banks of settled fines, and is filled higher.
+- **View**: `front` (10 degrees up), close to the AI beakers. The bottles use `raised`.
+- **No lettering.** The first version had C₂H₅OH and CH₃OH on the glass; the owner had both removed
+  (30 November). Colour tells the three apart.
+
+**Tube racks, second version (30 November).** Amine and Aromatics, rebuilt after the AI Amine icon.
+
+![Tube racks: the AI icon, the new racks and the previous one](asset-workflow/reviews/goods-icons-2026-11-29/tube-racks-proof.png)
+
+- **Rack**: each tube stands in a whole ring. The rail now runs behind the tubes; before, it passed
+  through them. The label is lower, in a teal frame, so the clear glass shows above it. The base has
+  a darker top with a shadow under each tube. The base's front and the posts have light and shade.
+- **Clear liquid**: the far side of each ring shows through it, in the colour it takes through the
+  liquid. The highlights follow the round bottom. The surface is now a part shared by the tubes,
+  bottles and beakers (`rb_liquid_surface`).
+- **Glass and cork**: bright rims, broken highlights, and speckled corks with paler tops.
+- **Label**: kept deeper than the AI's, so that the mark reads at 60 px. The rim of each tube shares
+  the holder's part label, because all seven part labels are in use and the two never touch.
+
+- **Medium Oil Fraction** became a good on 30 November at the owner's request
+  (`medium_oil_fraction`, between Light Oil and Heavy Oil Fraction). It is in the table in
+  `tools/seed_design_goods.py` and in the catalogue data. No recipe makes or uses it yet.
+- **Methane, second version (30 November), approved.** The owner found the first one short, not
+  touching its frame, and was not convinced by its purple.
+  - **Shape**: a twenty-foot tank container (6.058 x 2.438 x 2.591 m) instead of a ten-foot one. The
+    new `container` view (turned 37 degrees, 18 up) shows its length and one end. Side on, a tank
+    this long would fill only about half of a square icon.
+  - **How it is held**: a collar round each end is fixed to the end frame and its corner plates. Two
+    saddles stand on the bottom rails, with a strap over the tank at each. It follows the "full frame
+    collar tank" of a real methane tank; the collars, plates and saddles are our own design, because
+    no drawing of them was found. The hatch stays below the frame's top, so tanks can stack.
+  - **Colour**: wine red (`enamel_wine`), chosen from grey-purple (the AI icon's), white, wine red and
+    dusty rose. The owner pointed out that nothing else industrial uses it, so keep it for Methane.
+  - **Bulk prop**: the same tank, `methane_iso_tank` (`iso_tank` in `game_export.py`), at real size
+    with the label on both long sides: 1174, 454 and 152 triangles. It does not fit the pickup.
+  - **Pickup prop**: wine red gas bottles marked CH₄, ten to a pickup (`methane_lod0.glb` and so on).
+    The owner confirmed small bottles for the pickup. The bottle is the one the other gases share, and its colours and mark are in `RB_SHIPPING_BOTTLES`. The closest
+    other colour is Acetylene's brown, and they can be told apart even at the far level. In life,
+    methane is carried as a compressed gas in taller, thicker cylinders or as a very cold liquid in
+    insulated tanks; like Coal Gas, the squat bottle is a simplification.
+
+![Methane colour options](asset-workflow/reviews/goods-icons-2026-11-29/methane-colour-options.png)
+
+![Methane bulk prop beside the pickup](asset-workflow/reviews/goods-icons-2026-11-29/methane-prop.png)
+
+![Methane bottles beside the closest colours](asset-workflow/reviews/goods-icons-2026-11-29/methane-bottles.png)
+
+### How gases travel
+
+Owner's rules, 30 November:
+
+- **By truck or train, every gas travels in an ISO tank.** Only Methane's is built
+  (`methane_iso_tank`); the others wait until the game has those vehicles.
+- **The pickup is the only vehicle for now, so gases travel in the small bottles**, ten to a
+  load. The five tall-cylinder gases and Air & Noble Gases travel in small tall cylinders instead,
+  51 to a load.
+- **Olefins**: a good that is a gas at room temperature and 1 atm goes in bottles, otherwise in
+  barrels. Ethylene, propylene and butadiene are all gases, so Olefins travel in aqua bottles with the
+  R mark of the sphere icon. Both draw the mark from `RB_OLEFIN_MARK`.
+
+![All ten gas bottles](asset-workflow/reviews/goods-icons-2026-11-29/all-gas-bottles.png)
+
+**None of these goods can be hauled yet, gases or liquids.** Nothing in `scripts/` reads the
+`pipe_only` tag. What stops them is `carry_capacity()` in `scripts/data/settler_data.gd`: without the
+`haulable` tag (or `food`, or a place in its short list of goods) it returns 0, so settlers cannot pick
+them up, and carts are loaded from what settlers carry. This covers every good with a prop here.
+Adding the tag would let a settler carry the good by hand in the usual amounts, not a whole bottle,
+barrel or cube, so how containers are loaded needs its own rule.
+
+Ten gases have a bottle: Coal Gas, Fuel Gas, Methane, Ethane, Acetylene, Olefins, Ammonia, Chlorine,
+Fluorine and Phosgene. Five have a tall cylinder: Oxygen, Nitrogen, Hydrogen, Carbon Monoxide and
+Carbon Dioxide. Air & Noble Gases travels in the same
+cylinder, one colour for each gas. No gas is left without a container. Semiconductor
+Gases is in this catalogue but not in the newer one. Steam is for pipes only.
+
+### The tall cylinder
+
+![The five tall cylinders beside the AI Oxygen and Nitrogen](asset-workflow/reviews/goods-icons-2026-11-29/tall-cylinders-proof.png)
+
+The owner chose tall cylinders over molecules for all five (30 November). The shape
+(`rb_tall_cylinder`) follows the AI Oxygen and Nitrogen icons: a foot ring with slots, a brass valve,
+a handwheel, a pressure gauge and a label all the way round. It uses three tones and the `front` view.
+
+| Good | Body | Mark |
+| --- | --- | --- |
+| Oxygen | red | O₂ |
+| Nitrogen | royal blue | N₂ |
+| Hydrogen | white | H₂ |
+| Carbon Monoxide | light grey below, darker grey above | CO |
+| Carbon Dioxide | mid grey | CO₂ |
+
+- **Colours** are the owner's choice, not real cylinder codes (in Europe oxygen is white, hydrogen
+  red and nitrogen black). CO's two greys meet behind its label.
+- **Height**: the owner asked for 20% more than the first version. It all went into the straight
+  wall. This was read as the icon; the prop was already taller for its width than that.
+- **Shoulder**: a superellipse, so the edges between tones do not turn sharply where it meets the
+  wall. The lettering sits slightly left, away from most of the dots; on the prop it is centred.
+- **Prop**: a 20 litre cylinder, 0.204 m across and 0.80 m to the top of its shell, as suppliers
+  list them. With the valve it is 0.932 m, and 0.226 m across the foot. Only its wall is longer than
+  the icon's. Hydrogen's label has navy edges, because cream hardly shows on white. Triangles:
+  about 740, 256 and 66 (Hydrogen 795, 296 and 90).
+- **Load**: 51, standing, in rows of 7, 7, 7, 4, 4, 4, 4, 7, 7; two rows (14) are nearest to a
+  quarter. The top is at 1.76 m, below the cab roof (1.90 m). Suppliers list about 23 to 30 kg
+  empty, so 51 weigh about 1.2 to 1.5 tonnes, more than a pickup usually carries. Draw a full load
+  as instances: it is about 38,000 triangles at the close level and 13,000 at the medium.
+
+![Tall cylinder props, and their load](asset-workflow/reviews/goods-icons-2026-11-29/tall-cylinder-props.png)
+
+### Air & Noble Gases
+
+![Air & Noble Gases: the AI icon and the new one](asset-workflow/reviews/goods-icons-2026-11-29/air-gas-proof.png)
+
+One group icon (`rb_air_group`). The owner asked for a diamond, then for seven cylinders, so that no
+cylinder stands for several gases (30 November).
+
+| Gas | Grade | Colour | Mark |
+| --- | --- | --- | --- |
+| Compressed air | G1 | sky blue | wind |
+| Argon | G2 | teal | Ar |
+| Neon | G3 | magenta | Ne |
+| Krypton | G3 | emerald | Kr |
+| Xenon | G3 | violet | Xe |
+| Helium | G4 | gold | He |
+| Radon | none | olive | Rn |
+
+- **Radon** is the seventh: compressed air and the six noble gases make seven. The catalogue has no
+  radon grade, so it is only in the icon. The owner approved it.
+- **Layout**: rows of two, three and two. Seven cannot make a four-pointed diamond (four or nine
+  can). The rows are just far enough apart for every mark to clear the shoulders in front,
+  and the marks are narrow enough to show between the handwheels. The `group` view is 20 degrees up.
+- **Shape**: the approved full-height cylinder with its valve and handwheel, but without the gauge,
+  which would cover its neighbours' marks. The label is just under the shoulder. An earlier version
+  had short bodies and ribbed caps, as in the AI icon; the owner found they looked like drinks
+  bottles. The colours read at 60 px; the marks do not.
+- **Colours**: four follow the AI icon. Its blue argon and red neon are now too close to Nitrogen
+  and Oxygen, so argon is teal and neon magenta.
+- **Part labels**: each row uses two of the kit's seven. Cylinders in one row never overlap, so they
+  share them.
+- **Props**: one for each gas in the catalogue, `air_gas_<gas>_lod0.glb` and so on, in the full-size
+  cylinder with its valve and gauge. Each `<prop>_game.json` gives the good, grade and gas under
+  `of`. Grade 3 holds three gases, so its load can mix neon, krypton and xenon. How the game splits
+  them is not decided.
+
+![Air & Noble Gases props, and their loads](asset-workflow/reviews/goods-icons-2026-11-29/air-gas-props.png)
+
+- **Glass.** The kit draws only solid surfaces. Glass is a solid shell in one pale tone; the liquid
+  is a real solid slid straight toward the camera (`rb_toward`) until it is drawn in front of the
+  shell. The camera has no perspective, so it does not move in the picture.
+
+All the chemical icons now use three tones. The gas bottles and Olefins are still one-tone.
+The owner approved Ammonia Liquor, Formaldehyde, Crude Oil, Sour Water,
+the three beakers with their barrels, the second tube racks, the caged cubes with their fill levels, and
+the second Methane icon, the second sample bottles, the fraction barrels, the Olefins bottle, the
+five tall cylinders and Air & Noble Gases (30 November). Acid's new sign has not been approved yet.
+Ziegler-Natta could reuse the ISO tank when the
+catalysts move. Diesel, Kerosene, Solvent, Lubricant, Tar, Oil Waste and Vacuum Residue keep their
+own shapes.
+
+### Canisters and drums in the world
+
+![Canister and drum props, and their loads](asset-workflow/reviews/goods-icons-2026-11-29/chemical-props.png)
+
+Acid, Ammonia Liquor, Formaldehyde, Crude Oil and Sour Water travel in the containers their icons
+show; drums travel without the puddle. Drums are at real size; so is the
+canister, a 5 litre can. Both stand in one layer.
+
+**Naphtha and the oil fractions travel in barrels** (owner, 30 November): each in its own colour,
+with a cream label and a droplet in that colour. Naphtha's droplet is pale, so it has a navy outline
+and is slightly smaller to clear the hoop. They are `RB_SHIPPING_BARRELS` in
+`goods/chemical_containers.py`. The sample bottle is still each good's game icon. `render.py` also
+draws each barrel as an icon (`<good>_barrel`), kept as source artwork only.
+
+**Ethanol, Methanol and Black Water travel in barrels like Sour Water's** (owner, 30 November): rusty
+slate with a white droplet and a wraparound strip in light blue, pink-purple or black. They are in
+the same table. Ethanol's droplet has the navy outline, because white is hard to see on light blue.
+
+![Barrels for the beaker goods](asset-workflow/reviews/goods-icons-2026-11-29/beaker-barrels.png)
+
+**Amine and Aromatics travel in caged plastic cubes**, one to a pickup (owner, 30 November). These
+are 1000 litre IBC totes with a white top, a metal cage and the liquid's colour showing through the
+sides: pale yellow for Amine, purple for Aromatics. Their liquids are in `RB_SHIPPING_CUBES` and the
+shape is `caged_cube` in `game_export.py`. There is no cube icon; the icons are still the tube racks.
+The colours are painted on; the plastic is not transparent.
+
+![Caged cubes for Amine and Aromatics](asset-workflow/reviews/goods-icons-2026-11-29/caged-cubes.png)
+
+**A part-full cube shows how full it is** (owner, 30 November), in five steps of its 1000 litres:
+
+| Litres in the cube | Drawn | Prop |
+| --- | --- | --- |
+| 900 to 1000 | 95% | `<good>_lod0.glb` |
+| 700 up to 900 | 80% | `<good>_fill80_lod0.glb` |
+| 500 up to 700 | 60% | `<good>_fill60_lod0.glb` |
+| 300 up to 500 | 40% | `<good>_fill40_lod0.glb` |
+| more than 0, up to 300 | 20% | `<good>_fill20_lod0.glb` |
+
+Each prop has all three levels of detail. The owner gave the 40% step as "30-70", read here as 30 to
+50 because 50 to 70 is the 60% step. An amount on a boundary takes the fuller look (900 litres is
+drawn 95% full), and an empty cube has no prop. Both are choices made here. 100% is the tank's
+shoulder. The cage's tubes are spaced so that none is level with a liquid line.
+
+The rule is `CUBE_FILLS` and `cube_look()` in `loads.py`, and the export writes it to each good's
+`<good>_game.json` under `fill`. **The game does not use it yet**: no code places props, so whatever
+does must pick the prop from the litres in the cube.
+
+![The five fill levels](asset-workflow/reviews/goods-icons-2026-11-29/cube-fill-levels.png)
+
+![Fraction bottles and barrels](asset-workflow/reviews/goods-icons-2026-11-29/fraction-bottles-and-barrels.png)
+
+| Prop | Size | Real one | Triangles (close, medium, far) | Full load |
+| --- | --- | --- | --- | --- |
+| Canister | 0.206 x 0.131 x 0.294 m, holds about 5 litres | 5 litre can: from about 0.175 x 0.125 x 0.285 m to 0.186 x 0.137 x 0.285 m | about 810 to 920, 260, 85 | 93, in 15 rows: five of 7, six of 5, four of 7 |
+| Drum | 0.585 m across, 0.876 m tall | 200 litre drum: 0.584 m at the rims, 0.597 m at the hoops, 0.876 m tall | about 620 to 720, 150 to 170, 42 | 6, in two staggered columns of three |
+| Caged cube | 1.00 x 1.20 x 1.16 m with its pallet | 1000 litre IBC tote: the same | 934, 286, 100 | 1, behind the cab, valve toward the tailgate |
+
+- **Canister size: 5 litres** (owner, 30 November, after comparing 3 and 5). Earlier versions were
+  0.31 m wide (84 in two layers, too big), 0.155 m (366, too small) and 0.275 m (50 in one layer,
+  about 12 litres). Outside, the canister measures 13.1 litres at 0.275 m wide; the 5 litre size
+  allows 5.5 litres outside, 10% for the plastic and headroom.
+- **Load: 93 in one full layer.** The owner had earlier asked for two layers, and then for about 50 to
+  a pickup. 50 of these would be a 5 x 5 block two high by the cab, and two full layers would hold
+  186, about 10 cm above the sides of the bed. One full layer was recommended with the 5 litre
+  size; the owner chose the size but did not mention the load. Three rows (21) are the nearest
+  whole rows to a quarter load.
+- Canister exports differ slightly each time (a few triangles at the close and medium levels): the
+  mesh tool splits flat faces differently. The size and shape do not change. Three exports of Acid and
+  Ammonia Liquor were compared.
+- The canister keeps the icon's shape, which is slimmer front to back than most real cans.
+- A full load of 93 is about 80,000 triangles at the close level, 24,000 at the medium and 8,000 at
+  the far. Draw it as instances.
+- The drum icon is squatter than life to fill a square. The prop is stretched to a real drum's height;
+  the hoops and rims keep their size. Two drums do not fit side by side between the wheel arches
+  (1.17 m into 1.10 m), so the columns are staggered.
+- The canisters stay below the sides of the bed (1.13 m against about 1.32 m); the drums stay below
+  the cab roof (1.71 m against 1.90 m). They were checked for space, not weight: roughly 0.5 tonnes
+  in 93 canisters, and 1.2 in six drums, which is more than a pickup usually carries.
+- The cube's 1.0 m side is across the bed, which clears the wheel arches by 5 cm on each side. Its
+  top is at 1.99 m, 9 cm above the cab roof. Full, it weighs about a tonne, at or above what most
+  pickups carry. Its faces are added facing outward (`Builder.wound`), because the automatic pass
+  can turn thin strips such as the cage the wrong way.
+- Each good's `<good>_game.json` in `art_source/goods_icons/kit/` records every position.
+
 ## The prop
 
 ![Coal gas prop on the pickup](asset-workflow/reviews/goods-icons-2026-11-29/coal-gas-game-prop.png)
@@ -110,7 +465,7 @@ call), origin on the ground.
 
 | Level | Triangles | What it keeps |
 | --- | --- | --- |
-| 0 | 755 | Every part; hand holes, foot slots and the flame painted on |
+| 0 | 774 to 827 | Every part; hand holes, foot slots and the mark painted on |
 | 1 | 210 | Fewer sides, flush rings, plain collar, one cylinder for the valve |
 | 2 | 54 | A six-sided silhouette |
 
@@ -121,7 +476,8 @@ All three load in Godot 4.6.2 as one surface with vertex colour as the base colo
 The pickup's bay is 1.60 m wide and 2.05 m long inside, with 1.10 m between the wheel arches, so
 three canisters touch across the clear floor and two between the arches. A full load is **ten, in
 one layer**, in rows of 3, 2, 2, 3 from the cab, every canister touching its neighbours and facing
-the same way. A quarter load is three. Two layers fit physically (20) but stand above the cab roof
+the same way. A quarter load is three. The block is centred along the bay (`loads.py`): pushed up
+against the cab, as first laid out, its last row stood about 1 cm into the wheel arches. Two layers fit physically (20) but stand above the cab roof
 and were rejected.
 
 The bay was measured on `assets/vehicles/pickups/pickup_regular.glb`, which is on the
@@ -149,7 +505,8 @@ python3 tools/goods_icons/tools/collect_ai_icons.py "<Icons folder>" art_source/
 2. Reuse a shared part if one fits; otherwise add the shape to `rebirth_parts.py` with its
    dimensions in a table, in units of the object's own width.
 3. Write `goods/<good_id>.py`: call `rb_setup(view)`, build, return `rb_contract(...)`.
-4. Add the good to `GOODS` in `game_export.py` with its real width and how it loads.
+   A good in the shared bottle needs only a row in `RB_BOTTLED_GASES`; skip step 4 too.
+4. Add the good to `GOODS` in `game_export.py` with its width and how it loads.
 5. Render, export, look at the 2048 px file beside the AI icon and at 60 px on a dark panel.
 
 Tripo is not part of this for goods built from simple shapes. It may be useful for goods whose
@@ -160,6 +517,12 @@ geometry, and render that through the same standard.
 
 - No in-game capture: the prop has not been placed in a scene with the game's lighting.
 - The game does not load `assets/goods/` yet, and no vehicle or building places props.
-- Only Coal Gas is built. The style choice (flat or stepped) is open until a colourful good exists.
+- The style choice (flat or stepped) is open. The gas containers now show both on colourful goods.
+- Built so far: the nine gas goods, the fifteen chemical goods and the five tall-cylinder goods above,
+  and Air & Noble Gases. The tall cylinders have props, with one for each gas of Air & Noble Gases
+  except radon. The canisters and
+  drums have props, and so do Naphtha, the three oil fractions and the three beaker goods (as barrels), and
+  Amine and Aromatics (as caged cubes). Methane has two: bottles and the ISO tank. Olefins has bottles.
 - The Carbon and Capital kit's review loop (an adversarial reviewer before the owner sees an icon)
-  was not run on Coal Gas; the owner reviewed each version directly.
+  was not run on any of them. The owner reviewed the first version
+  of each; the changes made after that have not been reviewed.

@@ -1,0 +1,209 @@
+{
+  "revision": "chlorine_v2",
+  "objects": 40,
+  "structural_hosts": [
+    "rb_foot_ring",
+    "rb_shell",
+    "rb_band_0",
+    "rb_band_1",
+    "rb_collar",
+    "rb_valve_stem",
+    "rb_valve_nut",
+    "rb_valve_knob"
+  ],
+  "topology": "shared squat gas bottle, band steel_dark, guard steel_dark, foot steel_dark, valve steel, body enamel_lime, marked Cl2",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ]
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "bottle": {
+      "R": 0.5,
+      "foot": [
+        0.4075,
+        0.37,
+        0.0,
+        0.17
+      ],
+      "foot_slots": [
+        0.203,
+        0.18,
+        0.006,
+        0.07
+      ],
+      "z_dome": 0.134,
+      "r_dome": 0.41,
+      "z_body": 0.358,
+      "z_shoulder": 0.716,
+      "z_top": 0.966,
+      "r_top": 0.3,
+      "bands": [
+        0.358,
+        0.716
+      ],
+      "band_bead": [
+        0.054,
+        0.028
+      ],
+      "collar": [
+        0.385,
+        0.347,
+        0.88,
+        1.32
+      ],
+      "collar_gap": 25.5,
+      "collar_flare": 0.034,
+      "collar_corner": 0.055,
+      "collar_lip": [
+        0.5,
+        0.64,
+        0.045
+      ],
+      "hand_holes": [
+        [
+          49.5,
+          -49.5,
+          180.0
+        ],
+        0.225,
+        0.985,
+        1.24,
+        0.036
+      ],
+      "valve": {
+        "nut": [
+          0.078,
+          0.96,
+          1.075
+        ],
+        "stem": [
+          0.046,
+          0.96,
+          1.17
+        ],
+        "knob": [
+          0.11,
+          1.162,
+          1.25
+        ],
+        "ridges": [
+          9,
+          0.012
+        ]
+      }
+    },
+    "mark": {
+      "formula": "Cl2"
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.06 x 1.06 x 1.32"
+  ],
+  "mesh_checks": {
+    "rb_foot_ring": {
+      "vertices": 768,
+      "faces": 768,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_shell": {
+      "vertices": 4482,
+      "faces": 4640,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_band_0": {
+      "vertices": 2082,
+      "faces": 2240,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_band_1": {
+      "vertices": 2082,
+      "faces": 2240,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_collar": {
+      "vertices": 2938,
+      "faces": 2618,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_valve_stem": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_valve_nut": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_valve_knob": {
+      "vertices": 386,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.632,
+    "target": [
+      0.0,
+      -0.125,
+      0.69
+    ]
+  }
+}

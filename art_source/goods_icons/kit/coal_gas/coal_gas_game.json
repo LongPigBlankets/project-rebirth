@@ -1,6 +1,6 @@
 {
   "good": "coal_gas",
-  "standard": "rebirth_goods_v9",
+  "standard": "rebirth_goods_v11",
   "wall_width_m": 0.502,
   "load": {
     "vehicle": "pickup",
@@ -16,12 +16,13 @@
   "lods": [
     {
       "lod": 0,
-      "triangles": 755,
-      "vertices": 473,
+      "triangles": 774,
+      "vertices": 487,
       "height_m": 0.663,
       "width_m": 0.53,
+      "depth_m": 0.53,
       "base_z": 0.0,
-      "bytes": 29568
+      "bytes": 30184
     },
     {
       "lod": 1,
@@ -29,6 +30,7 @@
       "vertices": 131,
       "height_m": 0.663,
       "width_m": 0.502,
+      "depth_m": 0.477,
       "base_z": 0.0,
       "bytes": 11892
     },
@@ -38,6 +40,7 @@
       "vertices": 31,
       "height_m": 0.663,
       "width_m": 0.502,
+      "depth_m": 0.435,
       "base_z": 0.0,
       "bytes": 4324
     }

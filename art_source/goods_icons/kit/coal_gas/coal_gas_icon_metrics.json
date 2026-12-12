@@ -1,5 +1,5 @@
 {
-  "revision": "coal_gas_v24",
+  "revision": "coal_gas_v25",
   "objects": 38,
   "structural_hosts": [
     "rb_foot_ring",
@@ -11,7 +11,7 @@
     "rb_valve_nut",
     "rb_valve_knob"
   ],
-  "topology": "black enamel gas bottle: foot ring with two slots, domed shell, two raised dark grey rings, dark grey one-piece collar with a front gap, an outward lip and three hand holes, steel valve with a hexagon nut and a ridged cap, cream flame mark",
+  "topology": "shared squat gas bottle, band steel_dark, guard steel_dark, foot steel_dark, valve steel, body enamel_black, marked flame",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -58,7 +58,7 @@
       ]
     ]
   },
-  "standard": "rebirth_goods_v9",
+  "standard": "rebirth_goods_v11",
   "view": "front",
   "dimensions": {
     "bottle": {
@@ -136,10 +136,11 @@
         ]
       }
     },
-    "flame": [
-      0.3,
-      0.537
-    ]
+    "mark": {
+      "symbol": "flame",
+      "height": 0.345,
+      "fill": "cream_print"
+    }
   },
   "camera_degrees": [
     79.99999767274336,
@@ -203,8 +204,8 @@
     "span": 1.632,
     "target": [
       0.0,
-      -0.026,
-      0.672
+      -0.027,
+      0.673
     ]
   }
 }

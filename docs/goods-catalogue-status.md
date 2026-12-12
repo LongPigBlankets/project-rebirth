@@ -19,7 +19,7 @@ The promoted burners fit a generalist for gas: `fuel_in` is a `gas` port on ever
 
 ## What was added
 
-`python3 tools/seed_design_goods.py --write` maintains 217 catalogue goods and their grade rows in `data/catalog/goods.json` and `data/catalog/grades.json` (272 goods and 615 grade rows in total). The script's table is authoritative for every good tagged `catalogue`: a rerun rebuilds those rows, so removing or renaming a line there removes or renames it in the game data, while the game's own hand-formatted rows stay byte for byte.
+`python3 tools/seed_design_goods.py --write` maintains 218 catalogue goods and their grade rows in `data/catalog/goods.json` and `data/catalog/grades.json` (273 goods and 617 grade rows in total). The script's table is authoritative for every good tagged `catalogue`: a rerun rebuilds those rows, so removing or renaming a line there removes or renames it in the game data, while the game's own hand-formatted rows stay byte for byte.
 
 - Every new good carries the tag `catalogue` plus a section tag (`fuel`, `metal`, `chemical`, `polymer`, `consumable`, `catalyst`, `petrochemical`, `construction`, `equipment`, `vehicle`, `alloy`, `part`, `electronics`, `crop`, `livestock`, `preserved_food`, `processed_food`, `fermentation`, `residue`, `textile`, `medical`, `robot`, `defence`).
 - They are **inert**: no recipe makes or uses them, no deposit holds them, no settler need reads them. None carries the `food` tag, because that tag alone makes settlers eat a good.

@@ -1,0 +1,167 @@
+{
+  "revision": "medium_oil_fraction_v2",
+  "objects": 52,
+  "structural_hosts": [
+    "rb_bottle",
+    "rb_bottle_ring_0",
+    "rb_bottle_ring_1",
+    "rb_bottle_cap_skirt",
+    "rb_bottle_cap_core",
+    "rb_bottle_cap_lip",
+    "rb_bottle_cap_ribs",
+    "rb_bottle_liquid"
+  ],
+  "topology": "glass sample bottle with a ribbed cap, oil_medium",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "raised",
+  "dimensions": {
+    "part": {
+      "R": 0.5,
+      "wall": 0.056,
+      "corner": 0.13,
+      "z_shoulder": 0.88,
+      "z_neck": 1.075,
+      "r_neck": 0.272,
+      "rings": [
+        [
+          0.298,
+          1.112,
+          1.142
+        ],
+        [
+          0.322,
+          1.154,
+          1.226
+        ]
+      ],
+      "cap": {
+        "r": 0.336,
+        "core": 0.319,
+        "z": [
+          1.24,
+          1.56
+        ],
+        "skirt": 0.034,
+        "lip": 0.062,
+        "dish": 0.268,
+        "ribs": 16,
+        "rib_share": 0.58
+      },
+      "level": 0.825,
+      "liquid_bottom": 0.095
+    }
+  },
+  "camera_degrees": [
+    72.00000200358254,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.00 x 6.04 x 2.45"
+  ],
+  "mesh_checks": {
+    "rb_bottle": {
+      "vertices": 6402,
+      "faces": 6560,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bottle_ring_0": {
+      "vertices": 2434,
+      "faces": 2560,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bottle_ring_1": {
+      "vertices": 2434,
+      "faces": 2560,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bottle_cap_skirt": {
+      "vertices": 482,
+      "faces": 640,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bottle_cap_core": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bottle_cap_lip": {
+      "vertices": 1122,
+      "faces": 1280,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bottle_cap_ribs": {
+      "vertices": 320,
+      "faces": 288,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_bottle_liquid": {
+      "vertices": 2178,
+      "faces": 2304,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.908,
+    "target": [
+      0.0,
+      -0.789,
+      1.025
+    ]
+  }
+}

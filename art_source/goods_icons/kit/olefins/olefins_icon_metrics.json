@@ -1,0 +1,243 @@
+{
+  "revision": "olefins_v1",
+  "objects": 21,
+  "structural_hosts": [
+    "rb_ball",
+    "rb_girdle",
+    "rb_leg_0",
+    "rb_pad_0",
+    "rb_leg_1",
+    "rb_pad_1",
+    "rb_leg_2",
+    "rb_pad_2",
+    "rb_leg_3",
+    "rb_pad_3",
+    "rb_leg_4",
+    "rb_pad_4",
+    "rb_leg_5",
+    "rb_pad_5",
+    "rb_outlet_neck",
+    "rb_outlet_flange",
+    "rb_pipe",
+    "rb_pipe_foot"
+  ],
+  "topology": "storage sphere on six short legs: girdle, flanged outlet on top, one pipe down the side, double-bond mark (r)",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ]
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "sphere": {
+      "R": 0.5,
+      "zc": 0.575,
+      "leg_lat": 36.0,
+      "leg_az": [
+        0.0,
+        60.0,
+        120.0,
+        180.0,
+        240.0,
+        300.0
+      ],
+      "leg_r": 0.042,
+      "pad": [
+        0.082,
+        0.045
+      ],
+      "girdle": [
+        0.07,
+        0.052
+      ],
+      "outlet": {
+        "neck": [
+          0.075,
+          1.045,
+          1.155
+        ],
+        "flange": [
+          0.125,
+          1.105,
+          1.155
+        ]
+      },
+      "pipe": [
+        0.036,
+        0.562,
+        1.215,
+        0.1
+      ]
+    },
+    "mark": "r"
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.13 x 1.01 x 1.25"
+  ],
+  "mesh_checks": {
+    "rb_ball": {
+      "vertices": 9442,
+      "faces": 9600,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_girdle": {
+      "vertices": 2082,
+      "faces": 2240,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_leg_0": {
+      "vertices": 98,
+      "faces": 144,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pad_0": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_leg_1": {
+      "vertices": 98,
+      "faces": 144,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pad_1": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_leg_2": {
+      "vertices": 98,
+      "faces": 144,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pad_2": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_leg_3": {
+      "vertices": 98,
+      "faces": 144,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pad_3": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_leg_4": {
+      "vertices": 98,
+      "faces": 144,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pad_4": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_leg_5": {
+      "vertices": 98,
+      "faces": 144,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pad_5": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_outlet_neck": {
+      "vertices": 194,
+      "faces": 288,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_outlet_flange": {
+      "vertices": 194,
+      "faces": 288,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pipe": {
+      "vertices": 1344,
+      "faces": 1298,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pipe_foot": {
+      "vertices": 130,
+      "faces": 192,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.475,
+    "target": [
+      0.063,
+      -0.068,
+      0.595
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "good": "aromatics",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 1,
+    "layers": 1,
+    "layer_height_m": 1.16,
+    "positions_m": [
+      [
+        0.0,
+        1.01,
+        0
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 934,
+      "vertices": 684,
+      "height_m": 1.16,
+      "width_m": 1.0,
+      "depth_m": 1.2,
+      "base_z": 0.0,
+      "bytes": 50236
+    },
+    {
+      "lod": 1,
+      "triangles": 286,
+      "vertices": 288,
+      "height_m": 1.16,
+      "width_m": 1.0,
+      "depth_m": 1.2,
+      "base_z": 0.0,
+      "bytes": 22076
+    },
+    {
+      "lod": 2,
+      "triangles": 100,
+      "vertices": 120,
+      "height_m": 1.16,
+      "width_m": 1.0,
+      "depth_m": 1.2,
+      "base_z": 0.0,
+      "bytes": 8932
+    }
+  ],
+  "fill": {
+    "capacity": 1000,
+    "unit": "L",
+    "empty": "no prop",
+    "looks": [
+      {
+        "at_least_share": 0.9,
+        "shown_share": 0.95,
+        "prop": "aromatics"
+      },
+      {
+        "at_least_share": 0.7,
+        "shown_share": 0.8,
+        "prop": "aromatics_fill80"
+      },
+      {
+        "at_least_share": 0.5,
+        "shown_share": 0.6,
+        "prop": "aromatics_fill60"
+      },
+      {
+        "at_least_share": 0.3,
+        "shown_share": 0.4,
+        "prop": "aromatics_fill40"
+      },
+      {
+        "at_least_share": 0.0,
+        "shown_share": 0.2,
+        "prop": "aromatics_fill20"
+      }
+    ]
+  }
+}

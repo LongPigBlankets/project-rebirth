@@ -1,0 +1,255 @@
+{
+  "revision": "oxygen_v1",
+  "objects": 57,
+  "structural_hosts": [
+    "rb_tall_shell",
+    "rb_tall_band",
+    "rb_tall_foot",
+    "rb_tall_neck",
+    "rb_tall_valve_0",
+    "rb_tall_valve_1",
+    "rb_tall_valve_2",
+    "rb_tall_valve_3",
+    "rb_tall_outlet_0",
+    "rb_tall_outlet_1",
+    "rb_tall_wheel",
+    "rb_tall_gauge",
+    "rb_tall_dial"
+  ],
+  "topology": "tall gas cylinder, enamel_red, marked O2",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "part": {
+      "R": 0.5,
+      "z_body": 0.06,
+      "z_shoulder": 2.604,
+      "z_top": 2.979,
+      "r_top": 0.15,
+      "foot": [
+        0.555,
+        0.0,
+        0.195,
+        0.022
+      ],
+      "foot_slots": [
+        0.265,
+        0.185,
+        0.062,
+        0.128
+      ],
+      "band": [
+        1.32,
+        1.88,
+        0.005
+      ],
+      "split": 1.6,
+      "neck": [
+        0.222,
+        2.964,
+        3.089
+      ],
+      "valve": [
+        [
+          0.122,
+          3.084,
+          3.149
+        ],
+        [
+          0.082,
+          3.149,
+          3.354
+        ],
+        [
+          0.11,
+          3.349,
+          3.404
+        ],
+        [
+          0.058,
+          3.399,
+          3.494
+        ]
+      ],
+      "wheel": [
+        0.285,
+        3.482,
+        3.626,
+        9,
+        0.8
+      ],
+      "outlet": [
+        3.249,
+        [
+          [
+            0.072,
+            0.06,
+            0.205
+          ],
+          [
+            0.046,
+            0.195,
+            0.33
+          ]
+        ]
+      ],
+      "gauge": [
+        0.515,
+        3.284,
+        0.218,
+        0.178,
+        0.1
+      ],
+      "mark": [
+        0.73,
+        0.385,
+        -0.035
+      ]
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.29 x 1.11 x 3.63"
+  ],
+  "mesh_checks": {
+    "rb_tall_shell": {
+      "vertices": 5762,
+      "faces": 5920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_band": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_foot": {
+      "vertices": 642,
+      "faces": 800,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_neck": {
+      "vertices": 386,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_0": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_1": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_2": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_valve_3": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_outlet_0": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_outlet_1": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_wheel": {
+      "vertices": 1794,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_gauge": {
+      "vertices": 514,
+      "faces": 640,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tall_dial": {
+      "vertices": 258,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 4.152,
+    "target": [
+      0.089,
+      -0.269,
+      1.836
+    ]
+  }
+}

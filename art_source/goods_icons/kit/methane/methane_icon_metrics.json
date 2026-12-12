@@ -1,0 +1,411 @@
+{
+  "revision": "methane_v2",
+  "objects": 81,
+  "structural_hosts": [
+    "rb_iso_tank",
+    "rb_iso_collar_-1",
+    "rb_iso_strap_-1",
+    "rb_iso_saddle_-1",
+    "rb_iso_collar_1",
+    "rb_iso_strap_1",
+    "rb_iso_saddle_1",
+    "rb_iso_hatch_neck",
+    "rb_iso_hatch_cap",
+    "rb_iso_valve_neck",
+    "rb_iso_valve_cap",
+    "rb_iso_front_rail_0",
+    "rb_iso_front_rail_1",
+    "rb_iso_front_post_-1",
+    "rb_iso_front_post_1",
+    "rb_iso_back_rail_0",
+    "rb_iso_back_rail_1",
+    "rb_iso_back_post_-1",
+    "rb_iso_back_post_1",
+    "rb_iso_cross_-1_0",
+    "rb_iso_gusset_-1_0_-1",
+    "rb_iso_gusset_-1_0_1",
+    "rb_iso_cross_-1_1",
+    "rb_iso_gusset_-1_1_-1",
+    "rb_iso_gusset_-1_1_1",
+    "rb_iso_cross_1_0",
+    "rb_iso_gusset_1_0_-1",
+    "rb_iso_gusset_1_0_1",
+    "rb_iso_cross_1_1",
+    "rb_iso_gusset_1_1_-1",
+    "rb_iso_gusset_1_1_1",
+    "rb_iso_corner_0",
+    "rb_iso_corner_1",
+    "rb_iso_corner_2",
+    "rb_iso_corner_3",
+    "rb_iso_corner_4",
+    "rb_iso_corner_5",
+    "rb_iso_corner_6",
+    "rb_iso_corner_7"
+  ],
+  "topology": "rb_iso_tank: {'body': 'enamel_wine', 'formula': 'CH4', 'dots_dark_below': 36}",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "container",
+  "dimensions": {
+    "part": {
+      "frame": [
+        1.5145,
+        0.6095,
+        0.6478
+      ],
+      "rail": 0.06,
+      "post": 0.072,
+      "corner": 0.098,
+      "r": 0.268,
+      "half_length": 0.7,
+      "dish": 0.115,
+      "zc": 0.326,
+      "collar": [
+        0.286,
+        0.244,
+        0.6,
+        0.728
+      ],
+      "gusset": [
+        0.125,
+        0.7,
+        0.738
+      ],
+      "saddle": [
+        0.405,
+        0.085,
+        0.058,
+        0.03,
+        0.205,
+        0.278
+      ],
+      "strap": [
+        0.016,
+        0.006
+      ],
+      "hatch": [
+        -0.13,
+        0.07,
+        0.09,
+        0.597,
+        0.643
+      ],
+      "valve": [
+        0.12,
+        0.028,
+        0.04,
+        0.608,
+        0.643
+      ],
+      "panel": [
+        0.6,
+        0.312,
+        0.03,
+        0.52,
+        0.232
+      ],
+      "panel_tilt": 7.0,
+      "stretch": 1.2
+    }
+  },
+  "camera_degrees": [
+    72.00000200358254,
+    0.0,
+    36.99999875288908
+  ],
+  "validation": [
+    "bbox world 1.53 x 0.63 x 0.66"
+  ],
+  "mesh_checks": {
+    "rb_iso_tank": {
+      "vertices": 5762,
+      "faces": 5920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_collar_-1": {
+      "vertices": 640,
+      "faces": 640,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_strap_-1": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_saddle_-1": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_collar_1": {
+      "vertices": 640,
+      "faces": 640,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_strap_1": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_saddle_1": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_hatch_neck": {
+      "vertices": 194,
+      "faces": 288,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_hatch_cap": {
+      "vertices": 290,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_valve_neck": {
+      "vertices": 194,
+      "faces": 288,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_valve_cap": {
+      "vertices": 290,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_front_rail_0": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_front_rail_1": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_front_post_-1": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_front_post_1": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_back_rail_0": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_back_rail_1": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_back_post_-1": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_back_post_1": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_cross_-1_0": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_gusset_-1_0_-1": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_gusset_-1_0_1": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_cross_-1_1": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_gusset_-1_1_-1": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_gusset_-1_1_1": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_cross_1_0": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_gusset_1_0_-1": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_gusset_1_0_1": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_cross_1_1": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_gusset_1_1_-1": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_gusset_1_1_1": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_corner_0": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_corner_1": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_corner_2": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_corner_3": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_corner_4": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_corner_5": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_corner_6": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_iso_corner_7": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.781,
+    "target": [
+      0.038,
+      -0.05,
+      0.348
+    ]
+  }
+}
