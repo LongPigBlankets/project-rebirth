@@ -1,0 +1,94 @@
+{
+  "revision": "silicon_v2",
+  "objects": 1,
+  "structural_hosts": [
+    "rb_si_0"
+  ],
+  "topology": "a broken lump of silicon, traced from the 2D icon",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "group",
+  "dimensions": {
+    "part": {
+      "traced_from": "silicon.png",
+      "fit": [
+        [
+          256,
+          256
+        ],
+        1.0,
+        [
+          0,
+          0
+        ],
+        -2.0
+      ]
+    }
+  },
+  "camera_degrees": [
+    69.99999967119774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.04 x 2.12 x 1.78"
+  ],
+  "mesh_checks": {
+    "rb_si_0": {
+      "vertices": 12593,
+      "faces": 25020,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.284,
+    "target": [
+      0.034,
+      0.666,
+      0.843
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "revision": "bottled_water_v2",
+  "objects": 50,
+  "structural_hosts": [
+    "rb_water_bottle",
+    "rb_water_bottle_water",
+    "rb_water_bottle_cap"
+  ],
+  "topology": "a large ringed water-cooler bottle of clear pale blue plastic, full of water into the shoulder, under a blue cap",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "part": {
+      "bottle": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.08 x 2.31 x 2.57"
+  ],
+  "mesh_checks": {
+    "rb_water_bottle": {
+      "vertices": 105410,
+      "faces": 105600,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_water_bottle_water": {
+      "vertices": 38786,
+      "faces": 38976,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_water_bottle_cap": {
+      "vertices": 962,
+      "faces": 1152,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.702,
+    "target": [
+      0.0,
+      -0.48,
+      1.233
+    ]
+  }
+}

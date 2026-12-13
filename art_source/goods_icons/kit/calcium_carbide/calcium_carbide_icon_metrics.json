@@ -1,0 +1,363 @@
+{
+  "revision": "calcium_carbide_v2",
+  "objects": 16,
+  "structural_hosts": [
+    "rb_carbide_0",
+    "rb_carbide_1",
+    "rb_carbide_2",
+    "rb_lamp_can",
+    "rb_lamp_tank",
+    "rb_lamp_ring",
+    "rb_lamp_valve",
+    "rb_lamp_lever",
+    "rb_lamp_dish",
+    "rb_lamp_burner",
+    "rb_lamp_flame"
+  ],
+  "topology": "three lumps of calcium carbide and a miner's carbide lamp",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "group",
+  "dimensions": {
+    "part": {
+      "traced_from": "calcium_carbide.png",
+      "lamp": {
+        "at": [
+          402,
+          440
+        ],
+        "r": 66,
+        "turn": -32.0,
+        "can": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.92,
+            0.0
+          ],
+          [
+            0.98,
+            0.03
+          ],
+          [
+            1.0,
+            0.09
+          ],
+          [
+            1.0,
+            0.94
+          ],
+          [
+            0.0,
+            0.94
+          ]
+        ],
+        "ring": [
+          [
+            0.0,
+            0.94
+          ],
+          [
+            1.06,
+            0.94
+          ],
+          [
+            1.1,
+            0.98
+          ],
+          [
+            1.1,
+            1.12
+          ],
+          [
+            1.06,
+            1.16
+          ],
+          [
+            0.0,
+            1.16
+          ]
+        ],
+        "tank": [
+          [
+            0.0,
+            1.16
+          ],
+          [
+            0.84,
+            1.16
+          ],
+          [
+            0.86,
+            1.2
+          ],
+          [
+            0.86,
+            1.8
+          ],
+          [
+            0.83,
+            1.92
+          ],
+          [
+            0.74,
+            2.02
+          ],
+          [
+            0.6,
+            2.07
+          ],
+          [
+            0.0,
+            2.07
+          ]
+        ],
+        "valve": [
+          [
+            0.0,
+            2.07
+          ],
+          [
+            0.2,
+            2.07
+          ],
+          [
+            0.2,
+            2.2
+          ],
+          [
+            0.11,
+            2.22
+          ],
+          [
+            0.11,
+            2.42
+          ],
+          [
+            0.0,
+            2.42
+          ]
+        ],
+        "lever": [
+          0.085,
+          0.62,
+          2.36
+        ],
+        "dish": [
+          [
+            0.0,
+            0.12
+          ],
+          [
+            0.06,
+            0.39
+          ],
+          [
+            0.18,
+            0.72
+          ],
+          [
+            0.32,
+            0.96
+          ],
+          [
+            0.37,
+            0.985
+          ],
+          [
+            0.41,
+            0.96
+          ],
+          [
+            0.38,
+            0.905
+          ],
+          [
+            0.24,
+            0.7
+          ],
+          [
+            0.13,
+            0.39
+          ],
+          [
+            0.08,
+            0.12
+          ]
+        ],
+        "dish_at": [
+          1.08,
+          1.62
+        ],
+        "burner": [
+          0.09,
+          0.2
+        ],
+        "flame": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.13,
+            0.04
+          ],
+          [
+            0.25,
+            0.17
+          ],
+          [
+            0.29,
+            0.33
+          ],
+          [
+            0.25,
+            0.52
+          ],
+          [
+            0.14,
+            0.76
+          ],
+          [
+            0.0,
+            1.08
+          ]
+        ]
+      }
+    }
+  },
+  "camera_degrees": [
+    69.99999967119774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.23 x 3.26 x 1.47"
+  ],
+  "mesh_checks": {
+    "rb_carbide_0": {
+      "vertices": 11400,
+      "faces": 22740,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_carbide_1": {
+      "vertices": 1473,
+      "faces": 2908,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_carbide_2": {
+      "vertices": 2008,
+      "faces": 3966,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lamp_can": {
+      "vertices": 578,
+      "faces": 720,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lamp_tank": {
+      "vertices": 866,
+      "faces": 1008,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lamp_ring": {
+      "vertices": 578,
+      "faces": 720,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lamp_valve": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lamp_lever": {
+      "vertices": 96,
+      "faces": 74,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lamp_dish": {
+      "vertices": 1440,
+      "faces": 1440,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lamp_burner": {
+      "vertices": 128,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lamp_flame": {
+      "vertices": 2242,
+      "faces": 2304,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.517,
+    "target": [
+      -0.023,
+      1.269,
+      0.762
+    ]
+  }
+}

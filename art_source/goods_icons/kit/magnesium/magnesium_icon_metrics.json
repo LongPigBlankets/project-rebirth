@@ -1,0 +1,217 @@
+{
+  "revision": "magnesium_v1",
+  "objects": 14,
+  "structural_hosts": [
+    "rb_mg_bar",
+    "rb_mg_curl_0",
+    "rb_mg_curl_1",
+    "rb_mg_curl_2",
+    "rb_mg_curl_3"
+  ],
+  "topology": "a long magnesium ingot with grain lines, and curled turnings in front of it",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "turnings",
+  "dimensions": {
+    "part": {
+      "bar": {
+        "foot": [
+          1.0,
+          4.4
+        ],
+        "top": [
+          0.78,
+          4.2
+        ],
+        "high": 0.5,
+        "round": 0.05,
+        "cap": 0.016
+      },
+      "dots": {
+        "end": [
+          [
+            0.4,
+            0.994
+          ],
+          [
+            0.994,
+            0.2
+          ],
+          [
+            0.994,
+            0.994
+          ]
+        ],
+        "side": [
+          [
+            0.3,
+            0.994
+          ],
+          [
+            0.994,
+            0.1
+          ],
+          [
+            0.994,
+            0.994
+          ]
+        ]
+      },
+      "grain": [
+        [
+          0.38,
+          [
+            0.18,
+            0.88
+          ],
+          0.045,
+          2.5,
+          0.03
+        ],
+        [
+          0.6,
+          [
+            0.3,
+            0.95
+          ],
+          0.035,
+          3.0,
+          0.024
+        ]
+      ],
+      "curls": [
+        [
+          0.92,
+          -1.45,
+          80.0,
+          0.2,
+          0.46,
+          320.0,
+          0.1
+        ],
+        [
+          1.38,
+          -1.02,
+          10.0,
+          0.36,
+          0.48,
+          110.0,
+          0.0
+        ],
+        [
+          1.48,
+          -1.62,
+          -50.0,
+          0.34,
+          0.44,
+          120.0,
+          0.0
+        ],
+        [
+          0.95,
+          -0.72,
+          60.0,
+          0.4,
+          0.4,
+          95.0,
+          0.0
+        ]
+      ],
+      "thick": 0.04
+    }
+  },
+  "camera_degrees": [
+    56.000000419977106,
+    0.0,
+    28.000000209988553
+  ],
+  "validation": [
+    "bbox world 2.39 x 4.38 x 0.50"
+  ],
+  "mesh_checks": {
+    "rb_mg_bar": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mg_curl_0": {
+      "vertices": 388,
+      "faces": 386,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mg_curl_1": {
+      "vertices": 388,
+      "faces": 386,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mg_curl_2": {
+      "vertices": 388,
+      "faces": 386,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mg_curl_3": {
+      "vertices": 388,
+      "faces": 386,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.235,
+    "target": [
+      0.218,
+      -0.41,
+      0.418
+    ]
+  }
+}

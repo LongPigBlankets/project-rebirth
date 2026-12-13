@@ -23,7 +23,7 @@ RB_ROOT = Path(__file__).resolve().parent
 RB_PARTS_DIR = RB_ROOT / 'parts'
 sys.path.insert(0, str(RB_ROOT))
 import loads
-for path in (RB_ROOT / 'rebirth_standard.py', RB_PARTS_DIR / 'rebirth_parts.py', RB_PARTS_DIR / 'chemical_containers.py', RB_PARTS_DIR / 'tall_cylinders.py', RB_ROOT / 'goods' / 'chemical_containers.py'):
+for path in (RB_ROOT / 'rebirth_standard.py', RB_PARTS_DIR / 'rebirth_parts.py', RB_PARTS_DIR / 'chemical_containers.py', RB_PARTS_DIR / 'tall_cylinders.py', RB_PARTS_DIR / 'metal_stock.py', RB_PARTS_DIR / 'ingots.py', RB_PARTS_DIR / 'metal_pieces.py', RB_PARTS_DIR / 'crucible.py', RB_ROOT / 'goods' / 'chemical_containers.py', RB_ROOT / 'goods' / 'metals.py'):
     exec(compile(path.read_text(), str(path), 'exec'), globals())          # dimensions and palette only; nothing is called
 
 
@@ -45,15 +45,17 @@ class Builder:
     """Faces with a colour each, merged into one mesh."""
     def __init__(self):
         self.bm = bmesh.new(); self.col = self.bm.loops.layers.float_color.new('Col')
+        self.sharp_deg = 38.0       # edges that bend further than this are sharp
         self.wound = False          # True: every face was added facing outward, so finish() leaves it alone (thin strips can be turned wrongly)
 
-    def face(self, pts, colour):
+    def face(self, pts, colour):                                # colour: one for the face, or a list with one for each point
         try:
             f = self.bm.faces.new([self.bm.verts.new(p) for p in pts])
         except ValueError:
             return
-        for loop in f.loops:
-            loop[self.col] = colour
+        each = colour if isinstance(colour, list) else [colour] * len(pts)
+        for loop, c in zip(f.loops, each):
+            loop[self.col] = c
 
     def lathe(self, profile, colours, seg, a0=0.0, a1=2 * math.pi, place=None):
         """Revolve (r, z) points about Z. colours[i] paints the band between point i and i + 1.
@@ -108,13 +110,13 @@ class Builder:
             if key in sides:
                 self.face(pts, colour)
 
-    def finish(self, name, scale, sharp_deg=38.0):
+    def finish(self, name, scale):
         bm = self.bm
         bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
         if not self.wound:
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
         bmesh.ops.scale(bm, vec=(scale, scale, scale), verts=bm.verts[:])
-        bm.normal_update(); limit = math.radians(sharp_deg)
+        bm.normal_update(); limit = math.radians(self.sharp_deg)
         for f in bm.faces:
             f.smooth = True
         for e in bm.edges:
@@ -330,10 +332,15 @@ def canister(lod, body, cap, mark, P=None, **_):
     shape = rb_can_shape(P if lod == 0 else dict(P, swell=0.0))
     for v in bm.verts:
         v.co = shape(*v.co)
-    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(1.2), verts=bm.verts[:], edges=bm.edges[:])
-    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    # No dissolve_limit here: it merged nearly flat faces, but broke ties differently on each run, so no two exports matched.
+    # The steps above make the same triangles every run but list them in a different order, so they are added in a fixed
+    # one: each starting at its least corner (keeping its winding), sorted by those corners.
+    tris = []
     for f in bm.faces:
-        B.face([unit(*v.co) for v in f.verts], c_body)
+        p = [unit(*v.co) for v in f.verts]; key = [tuple(round(c, 6) for c in q) for q in p]; first = key.index(min(key))
+        tris.append((key[first:] + key[:first], p[first:] + p[:first]))
+    for _, p in sorted(tris, key=lambda t: t[0]):
+        B.face(p, c_body)
     bm.free()
     # Neck and tilted cap.
     ax = Vector((P['cap_axis'][0], 0.0, P['cap_axis'][1])).normalized(); c = Vector((P['cap_centre'][0], 0.0, P['cap_centre'][1])); u = Vector((ax.z, 0.0, -ax.x))
@@ -343,16 +350,22 @@ def canister(lod, body, cap, mark, P=None, **_):
     B.lathe([(0.0, 0.0), (r, 0.0), (r, h), (0.0, h)], [c_cap] * 3, sides, place=tilt)
     # Label round the can, or the hazard sign on its flat front.
     wall = d * 1.35; front = lambda lift, zc: (lambda x, z: unit(x, -wall - lift, z + zc))
-    if 'formula' in mark:
+    if 'formula' in mark or 'drop' in mark:
         z0, z1 = P['label']; n = (2, 0, 0)[lod]; ring = []          # square corners where the can's own are square
         for cx, cy, start in ((0.65, 0.26, 0), (-0.65, 0.26, 90), (-0.65, -0.26, 180), (0.65, -0.26, 270)):
             ring += [((cx + 0.080 * math.cos(math.radians(a))), (cy + 0.080 * math.sin(math.radians(a))) * 1.35) for a in (start + 90 * j / max(n, 1) for j in range(n + 1))] if n else [(math.copysign(0.732, cx), math.copysign(wall + 0.012, cy))]
         for p, q in zip(ring, ring[1:] + ring[:1]):
             B.face([unit(*p, z0), unit(*q, z0), unit(*q, z1), unit(*p, z1)], tone('cream'))
-        if lod == 0:
+        if lod == 0 and 'formula' in mark:
             at = front(0.030, (z0 + z1) / 2)
             for tri in formula(mark['formula'], *P['formula']):
                 B.face([at(x, z) for x, z in tri], FLAT['ink_print'])
+        if 'drop' in mark and lod < 2:          # a droplet of the contents on the label, in place of a formula
+            height = (z1 - z0) * 0.72; zc = (z0 + z1) / 2
+            B.patch([(x, y) for x, y in rb_drop(height, n=(16, 8)[lod])], front(0.030, zc), FLAT[mark['drop'][0]], max_edge=9)
+            if lod == 0:
+                arc = [(height * 0.235 * math.cos(math.radians(a)), height * (-0.17 + 0.235 * math.sin(math.radians(a)))) for a in (165, 190, 220, 250)]
+                B.patch(rb_polyline_outline(arc, height * 0.065), front(0.040, zc), FLAT[mark['drop'][1]], max_edge=9)
     else:
         size = P['hazard']; zc = P['mark_z']
         for j, (rr, colour) in enumerate(((0.5, 'hazard_red'), (0.425, 'hazard_white'))):
@@ -364,18 +377,18 @@ def canister(lod, body, cap, mark, P=None, **_):
 
 
 # ------------------------------------------------------------------ the steel drum
-def steel_drum(lod, body, band, drop, rust=False, outline=None, P=None, **_):
+def steel_drum(lod, body, band, drop, rust=False, outline=None, top=None, P=None, **_):
     """The icon's drum (RB_DRUM) without its puddle. The icon draws it squatter than life to fill a
     square; the prop is stretched to a 200 litre drum's height, hoops and rims keeping their size.
     lod 0: beads, recessed lid, bungs, droplet, rust. lod 1: plain wall, lid, band and droplet. lod 2: a
-    six-sided can with its band."""
-    P = P or RB_DRUM; B = Builder(); R = P['R']; c_body, c_band = tone(body), tone(band)
+    six-sided can with its band. `band` None leaves the wall plain; `top` paints the lid and the inside of the top rim."""
+    P = P or RB_DRUM; B = Builder(); R = P['R']; c_body = tone(body); c_band = tone(band) if band else c_body; c_top = tone(top) if top else c_body
     wide = 2 * (R + P['rim'][1]); tall = loads.DRUM_H / (loads.DRUM_D / wide); flat_top = P['rims'][1] + P['rim'][0] / 2
     stretch = tall / flat_top; z = lambda v: v * stretch
     z0, z1 = z(P['band'][0]), z(P['band'][1]); inner = R - P['wall']; seg = (18, 12, 6)[lod]
     if lod == 2:
         rr = R + P['rim'][1] * 0.6
-        B.lathe([(rr, 0.0), (rr, z0), (rr, z1), (rr, tall), (0.0, tall)], [c_body, c_band, c_body, c_body], seg)
+        B.lathe([(rr, 0.0), (rr, z0), (rr, z1), (rr, tall), (0.0, tall)], [c_body, c_band, c_body, c_top], seg)
         return B
     lid = tall - (flat_top - P['lid'])
     if lod == 0:
@@ -389,7 +402,7 @@ def steel_drum(lod, body, band, drop, rust=False, outline=None, P=None, **_):
                     prof[-1] = (rr, zz)
     else:
         prof = [(R + 0.012, 0.0), (R + 0.012, z0), (R + 0.012, z1), (R + 0.012, tall)]; cols = [c_body, c_band, c_body]
-    prof += [(inner, tall), (inner, lid), (0.0, lid)]; cols += [c_body] * 3
+    prof += [(inner, tall), (inner, lid), (0.0, lid)]; cols += [c_top] * 3
     B.lathe(prof, cols, seg)
     zc = (z0 + z1) / 2; height = P['drop'] * 1.15 * (RB_DROP_OUTLINED if outline else 1.0); over = 0.006 if outline else 0.0
     if outline:
@@ -656,6 +669,1187 @@ def tall_cylinder(lod, body, mark, top=None, pale=False, P=None):
     return B
 
 
+# ------------------------------------------------------------------ alloys on pallets
+# Each alloy travels as one part from its icon (owner, 2026-11-30), stacked on the same half-size
+# Euro pallet. In metres; the front, with its holes and openings, is -Y. `scale` is metres per unit
+# of the icon's own measurements. Weights are estimates: kg_m3 is grade 1's metal unless `as_` says
+# otherwise (grades are to be sorted out later).
+ALLOY_PALLETS = {
+    'lightweight_alloy': {'piece': 'tubes', 'scale': 0.100, 'long': 0.57, 'grid': (5, 3), 'kg_m3': 2700, 'as_': 'aluminium'},
+    'durable_alloy': {'piece': 'triangles', 'scale': 0.398, 'at': 0.190, 'high': 3, 'kg_m3': 7850, 'as_': 'steel'},
+    'conductive_alloy': {'piece': 'sandwiches', 'scale': 0.178, 'at': 0.130, 'high': 1, 'kg_m3': (8960, 2700), 'as_': 'copper and aluminium'},
+    'magnetic_core': {'piece': 'cores', 'scale': 0.185, 'grid': (3, 2), 'pitch': (0.210, 0.170), 'kg_m3': 7650, 'as_': 'silicon steel'},
+    'flexible_alloy': {'piece': 'bellows', 'scale': 0.400, 'rows': (5, 4), 'wall': 0.002, 'kg_m3': 8250, 'as_': 'beryllium-copper, 2 mm walls'},
+    'high_temperature_alloy': {'piece': 'vanes', 'scale': 0.213, 'grid': (3, 2), 'pitch': (0.235, 0.245), 'solid': 0.40, 'kg_m3': 8200, 'as_': 'nickel alloy, blades 40% solid (they are hollow for cooling)'},
+}
+
+
+def shade_of(name, i):
+    return lin(RB_PALETTE[name]['ramp'][i])
+
+
+def sheen_at(name, table, k):
+    """The sheen's colour over a material's mid tone, k of the way through `table`; the plain tone outside it."""
+    base = RB_PALETTE[name]['ramp'][1]
+    if not 0.0 <= k <= 1.0:
+        return lin(base)
+    (k0, a), (k1, b) = next(((p, q) for p, q in zip(table, table[1:]) if k <= q[0]), (table[-2], table[-1])); f = (k - k0) / (k1 - k0)
+    fade = RB_SHEEN_STRENGTH * min(1.0, k / 0.08, (1.0 - k) / 0.08)
+    return lin(tuple(x + (u + (v - u) * f - x) * fade for x, u, v in zip(base, a, b)))
+
+
+def along_y(B, loop, ys, colour, caps=(True, True), cap_colour=None):
+    """A solid with the same outline all along Y. `loop` = (x, z), anticlockwise seen from the front;
+    colour(y) or one colour."""
+    tint = colour if callable(colour) else (lambda y: colour)
+    for y0, y1 in zip(ys, ys[1:]):
+        a, b = tint(y0), tint(y1)
+        for (x0, z0), (x1, z1) in zip(loop, loop[1:] + loop[:1]):
+            B.face([(x0, y0, z0), (x0, y1, z0), (x1, y1, z1), (x1, y0, z1)], [a, b, b, a])
+    for on, y, pts in ((caps[0], ys[0], loop), (caps[1], ys[-1], loop[::-1])):
+        if on:
+            B.face([(x, y, z) for x, z in pts], cap_colour or tint(y))
+
+
+def upright(B, loop, z0, z1, colour, inset0=None, inset1=None, top=None):
+    """Upright walls between two matching outlines (anticlockwise from above), and a lid if `top`."""
+    low, high = inset0 or loop, inset1 or loop
+    for (a, b), (c, d) in zip(zip(low, low[1:] + low[:1]), zip(high, high[1:] + high[:1])):
+        B.face([(*a, z0), (*b, z0), (*d, z1), (*c, z1)], colour)
+    if top:
+        B.face([(*p, z1) for p in high], top)
+
+
+def bevelled(x0, x1, z0, z1, c):
+    return [(x0 + c, z0), (x1 - c, z0), (x1, z0 + c), (x1, z1 - c), (x1 - c, z1), (x0 + c, z1), (x0, z1 - c), (x0, z0 + c)]
+
+
+def wooden_pallet(B, lod):
+    """Returns the height of its deck."""
+    hx, hy, top = loads.PALLET_W / 2, loads.PALLET_D / 2, loads.PALLET_H; wood, dark = shade_of('pallet_wood', 1), shade_of('pallet_wood', 0)
+    if lod == 2:
+        B.box((-hx, hx), (-hy, hy), (0.0, top), wood, 'xXyYZ')
+        return top
+    if lod == 1:
+        B.box((-hx, hx), (-hy, hy), (0.100, top), wood, 'xXyYzZ')
+        for x in (-hx + 0.05, 0.0, hx - 0.05):
+            B.box((x - 0.05, x + 0.05), (-hy, hy), (0.0, 0.100), dark, 'xXyY')
+        return top
+    boards = 5; gap = 0.028; w = (2 * hy - gap * (boards - 1)) / boards
+    for k in range(boards):
+        y = -hy + k * (w + gap); B.box((-hx, hx), (y, y + w), (0.122, top), wood, 'xXyYZz')
+    for x in (-hx + 0.05, 0.0, hx - 0.05):
+        B.box((x - 0.05, x + 0.05), (-hy, hy), (0.100, 0.122), dark, 'xXyYZz'); B.box((x - 0.05, x + 0.05), (-hy, hy), (0.0, 0.022), dark, 'xXyYZ')
+        for y in (-hy + 0.05, 0.0, hy - 0.05):
+            B.box((x - 0.05, x + 0.05), (y - 0.05, y + 0.05), (0.022, 0.100), dark, 'xXyY')
+    return top
+
+
+def strap(B, path, y, wide=0.026):
+    """A steel strap `wide` across at y, along `path`: (x, z) points up the left side, over the top and down the right."""
+    c = tone('steel_dark'); a, b = y - wide / 2, y + wide / 2
+    for (x0, z0), (x1, z1) in zip(path, path[1:]):
+        B.face([(x0, a, z0), (x1, a, z1), (x1, b, z1), (x0, b, z0)], c)
+
+
+def strap_over(B, x0, x1, y, z0, z1, wide=0.026, corner=0.0, off=0.002):
+    """A strap over something with square corners, or round ones of radius `corner`."""
+    x0, x1, z1 = x0 - off, x1 + off, z1 + off; arc = lambda cx, t0: [(cx + corner * math.cos(math.radians(t0 - 30 * k)), z1 - corner + corner * math.sin(math.radians(t0 - 30 * k))) for k in range(4)]
+    strap(B, [(x0, z0)] + (arc(x0 + corner, 180) + arc(x1 - corner, 90) if corner else [(x0, z1), (x1, z1)]) + [(x1, z0)], y, wide)
+
+
+def tubes(B, lod, z, S):
+    """Hollow square sections, open ends to the front."""
+    T = RB_LIGHTWEIGHT['tube']; w, wall = S['scale'], T['wall'] * S['scale']; nx, nz = S['grid']; y0, y1 = -S['long'] / 2, S['long'] / 2; name = 'alloy_grey'
+    table = [(k / (len(RB_SHEEN) - 1), c) for k, c in enumerate(RB_SHEEN)]; span = (y0 + 0.50 * S['long'], y1 - 0.02)
+    tint = lambda y: sheen_at(name, table, (y - span[0]) / (span[1] - span[0])); seams = [span[0] + (span[1] - span[0]) * q for q in ((0, 0.10, 0.40, 0.70, 1) if lod == 0 else (0, 0.10, 0.5, 1))]
+    ys = [y0] + seams + [y1]; half = nx * w / 2
+    if lod:
+        along_y(B, [(-half, z), (half, z), (half, z + nz * w), (-half, z + nz * w)], ys if lod == 1 else [y0, y1], tint if lod == 1 else shade_of(name, 1), cap_colour=shade_of(name, 2))
+    for i in range(nx):
+        for k in range(nz):
+            x, zz = -half + i * w, z + k * w; hole = [(x + wall, zz + wall), (x + w - wall, zz + wall), (x + w - wall, zz + w - wall), (x + wall, zz + w - wall)]
+            if lod:
+                for y, pts in ((y0 - 0.003, hole), (y1 + 0.003, hole[::-1])):
+                    B.face([(a, y, b) for a, b in pts], INSIDE)
+                continue
+            e = 0.0006; outer = bevelled(x + e, x + w - e, zz + e, zz + w - e, 0.010); along_y(B, outer, ys, tint, caps=(False, False))
+            for y, deep, turn in ((y0, y0 + 0.10, False), (y1, y1 - 0.10, True)):
+                flip = (lambda pts: pts[::-1]) if turn else (lambda pts: pts); light = shade_of(name, 2)
+                for q in range(4):                              # the cut end, then a little way into the bore
+                    a, b = outer[2 * q], outer[(2 * q + 1) % 8]; c, d, nxt = hole[(q + 1) % 4], hole[q], outer[(2 * q + 2) % 8]
+                    B.face(flip([(*[a[0]], y, a[1]), (b[0], y, b[1]), (c[0], y, c[1]), (d[0], y, d[1])]), light); B.face(flip([(b[0], y, b[1]), (nxt[0], y, nxt[1]), (c[0], y, c[1])]), light)
+                    B.face(flip([(d[0], y, d[1]), (c[0], y, c[1]), (c[0], deep, c[1]), (d[0], deep, d[1])]), INSIDE)
+                B.face(flip([(a, deep, b) for a, b in hole]), OPENING)
+    if lod == 0:
+        for y in (-S['long'] * 0.26, S['long'] * 0.26):
+            strap_over(B, -half, half, y, z, z + nz * w)
+    area = w ** 2 - (w - 2 * wall) ** 2
+    return nx * nz, area * S['long'] * S['kg_m3']
+
+
+def triangles(B, lod, z, S):
+    """Two stacks of triangular inserts, their flat points to the front."""
+    I, k = RB_DURABLE['insert'], S['scale']; thick = I['z'][3] * k; name = 'alloy_carbide'; face, side, light = shade_of(name, 2), shade_of(name, 1), lin((190, 193, 200))
+    mid = I['middle']
+    base = rb_insert_loop(I, 0.0, n=6); keep = [base.index(q) for q in simplify(base, (0.004, 0.012, 0.030)[lod])]; pick = lambda inset: [((x - mid[0]) * k, (y - mid[1]) * k) for x, y in (rb_insert_loop(I, inset, n=6)[q] for q in keep)]
+    full = pick(0.0); area = lambda pts: sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])) / 2
+    turn = (lambda pts: pts[::-1]) if area(full) < 0 else (lambda pts: pts); cut = pick(0.016); shallow = 0.016 * k
+    shift = -(max(y for _, y in full) + min(y for _, y in full)) / 2      # centred front to back
+    for sx in (-1, 1):
+        at = lambda pts: turn([(x + sx * S['at'], y + shift) for x, y in pts]); zs = z
+        if lod == 2:
+            upright(B, at(full), z, z + S['high'] * thick, side, top=face)
+        for n in range(S['high'] if lod < 2 else 0):
+            last = n == S['high'] - 1; z1 = zs + thick
+            if lod == 0:
+                upright(B, at(full), zs, zs + shallow, side, inset0=at(cut)); upright(B, at(full), zs + shallow, z1 - shallow, side); upright(B, at(full), z1 - shallow, z1, light, inset1=at(cut), top=face if last else None)
+            else:
+                upright(B, at(full), zs, z1 - 0.010, side); upright(B, at(full), z1 - 0.010, z1, light, top=face if last else None)
+            zs = z1
+        if lod < 2:
+            r, sides = I['hole'] * k, (14, 8)[lod]; B.face([(sx * S['at'] + r * math.cos(2 * math.pi * q / sides), shift + r * math.sin(2 * math.pi * q / sides), z + S['high'] * thick + 0.0015) for q in range(sides)], OPENING)
+    if lod == 0:
+        back = max(y for _, y in full) - 0.052                  # in front of the round corners, clear of the hole
+        wide = max(x0 + (x1 - x0) * (back - y0) / (y1 - y0) for (x0, y0), (x1, y1) in zip(full, full[1:] + full[:1]) if min(y0, y1) <= back <= max(y0, y1) and y0 != y1)
+        for sx in (-1, 1):
+            strap_over(B, sx * S['at'] - wide, sx * S['at'] + wide, back + shift, z, z + S['high'] * thick, wide=0.022)
+    solid = abs(area([((x - mid[0]) * k, (y - mid[1]) * k) for x, y in rb_insert_loop(I, 0.0)])) - math.pi * (I['hole'] * k) ** 2
+    return 2 * S['high'], solid * thick * S['kg_m3']
+
+
+def sandwiches(B, lod, z, S):
+    """Sandwiches side by side: a copper bar on a grey one, its bolt hole to the front."""
+    C, k = RB_CONDUCTIVE['copper'], S['scale']; w, long, thick = ((C[a][1] - C[a][0]) * k for a in 'xyz'); hx, hy, hr = (C['hole'][0] - C['x'][0]) * k - w / 2, C['hole'][1] * k - long / 2, C['hole'][2] * k
+    (s0, s1) = RB_CONDUCTIVE['sheen'][0]; table = RB_CONDUCTIVE['sheen_colours']; g = RB_CONDUCTIVE['grey']['y']; scale_y = long / (g[1] - g[0])
+    tint = lambda y: sheen_at('alloy_silver', table, ((y + long / 2) / scale_y + g[0] - s0) / (s1 - s0)); seam = [(s0 + (s1 - s0) * q - g[0]) * scale_y - long / 2 for q in (0, 0.08, 0.25, 0.42, 0.6, 0.78, 0.92, 1)]
+    for sx in (-1, 1):
+        x = sx * S['at']; zz = z
+        for n in range(2 * S['high']):
+            copper = n % 2 == 1; e = 0.0 if copper else 0.002; loop = bevelled(x - w / 2 + e, x + w / 2 - e, zz, zz + thick, 0.004) if lod == 0 else [(x - w / 2, zz), (x + w / 2, zz), (x + w / 2, zz + thick), (x - w / 2, zz + thick)]
+            ys = [-long / 2, long / 2] if copper or lod == 2 else [-long / 2] + [q for q in (seam if lod == 0 else seam[::2] + seam[-1:]) if -long / 2 < q < long / 2 - 1e-6] + [long / 2]
+            along_y(B, loop, ys, shade_of('alloy_copper', 1) if copper else (tint if lod < 2 else shade_of('alloy_silver', 1)), cap_colour=None if copper else shade_of('alloy_silver', 1)); zz += thick
+        sides = (16, 8, 4)[lod]; B.face([(x + hx + hr * math.cos(2 * math.pi * q / sides), hy + hr * math.sin(2 * math.pi * q / sides), zz + 0.0015) for q in range(sides)], OPENING)
+    if lod == 0:
+        for x in (-S['at'], S['at']):
+            for y in (0.0, 0.34 * long):
+                strap_over(B, x - w / 2, x + w / 2, y, z, z + 2 * S['high'] * thick, wide=0.022)
+    bar = w * long * thick; hole = math.pi * hr ** 2 * thick
+    return 2 * S['high'], (bar - hole) * S['kg_m3'][0] + bar * S['kg_m3'][1]
+
+
+def cores(B, lod, z, S):
+    """Closed wound cores, standing, their windows to the front."""
+    C, k = RB_MAGNETIC['closed'], S['scale']; w, d, h = ((C[a][1] - C[a][0]) * k for a in 'xyz'); th, r = C['thick'] * k, C['round'] * k; name = 'alloy_core'; nx, ny = S['grid']; px, py = S['pitch']
+    steps = (4, 2, 1)[lod]; table = RB_MAGNETIC['sheen_colours']; s0, s1 = RB_MAGNETIC['sheen'][0]; flat = w - 2 * r; bend = r * math.pi / 2
+
+    def ring(x, zz, inset):                                     # anticlockwise from the front, starting on the right
+        rr = max(r - inset, 0.002); hx, hz = w / 2 - inset, h / 2 - inset; out = []
+        for cx, cz, a0 in ((hx - rr, hz - rr, 0), (-hx + rr, hz - rr, 90), (-hx + rr, -hz + rr, 180), (hx - rr, -hz + rr, 270)):
+            out += [(x + cx + rr * math.cos(math.radians(a0 + 90 * q / steps)), zz + cz + rr * math.sin(math.radians(a0 + 90 * q / steps))) for q in range(steps + 1)]
+            if a0 == 0:                                         # one more point along the top, where the sheen fades out
+                out.append((x + w / 2 - r - flat * 0.5, zz + hz))
+        return out
+
+    def tint(q, x, zz):                                         # how far round the outside from where the top starts, as on the icon
+        u, v = q[0] - x + w / 2, q[1] - zz + h / 2
+        if v > h - r and u > w - r:
+            s_ = flat + r * math.atan2(u - (w - r), v - (h - r))
+        elif u > w - r:
+            s_ = flat + bend + (h - r - v) if v >= r else 1e3
+        else:
+            s_ = u - r if v > h / 2 else 1e3
+        return sheen_at(name, table, (s_ / k - s0) / (s1 - s0))
+    grooves = (0.0, 0.36, 0.43, 0.68, 0.75, 1.0) if lod == 0 else (0.0, 1.0)
+    for i in range(nx):
+        for j in range(ny):
+            x, y, zz = (i - (nx - 1) / 2) * px, (j - (ny - 1) / 2) * py, z + h / 2; y0, y1 = y - d / 2, y + d / 2; outer, inner = ring(x, zz, 0.0), ring(x, zz, th)
+            if lod == 2:                                        # solid, with its window painted on
+                along_y(B, outer, [y0, y1], shade_of(name, 1), cap_colour=shade_of(name, 2)); ix, iz = w / 2 - th, h / 2 - th
+                for yy, pts in ((y0 - 0.004, [(-ix, -iz), (ix, -iz), (ix, iz), (-ix, iz)]), (y1 + 0.004, [(ix, -iz), (-ix, -iz), (-ix, iz), (ix, iz)])):
+                    B.face([(x + u, yy, zz + v) for u, v in pts], OPENING)
+                continue
+            for a, b in zip(outer, outer[1:] + outer[:1]):
+                ca, cb = tint(a, x, zz), tint(b, x, zz)
+                B.face([(a[0], y0, a[1]), (a[0], y1, a[1]), (b[0], y1, b[1]), (b[0], y0, b[1])], [ca, ca, cb, cb])
+            for a, b in zip(inner, inner[1:] + inner[:1]):
+                B.face([(b[0], y0, b[1]), (b[0], y1, b[1]), (a[0], y1, a[1]), (a[0], y0, a[1])], shade_of(name, 0))
+            for n, (g0, g1) in enumerate(zip(grooves, grooves[1:])):
+                lo, hi = ring(x, zz, th * g0), ring(x, zz, th * g1); c = INSIDE if n % 2 else shade_of(name, 2)
+                for (a, b), (e, f) in zip(zip(lo, lo[1:] + lo[:1]), zip(hi, hi[1:] + hi[:1])):
+                    B.face([(a[0], y0, a[1]), (b[0], y0, b[1]), (f[0], y0, f[1]), (e[0], y0, e[1])], c); B.face([(e[0], y1, e[1]), (f[0], y1, f[1]), (b[0], y1, b[1]), (a[0], y1, a[1])], c)
+    if lod == 0:
+        reach = (nx - 1) / 2 * px + w / 2
+        for j in range(ny):
+            strap_over(B, -reach, reach, (j - (ny - 1) / 2) * py, z, z + h, wide=0.020, corner=r)
+    rounded = lambda a, b, q: a * b - (4 - math.pi) * q ** 2
+    return nx * ny, (rounded(w, h, r) - rounded(w - 2 * th, h - 2 * th, r - th)) * d * S['kg_m3']
+
+
+def bellows_stack(B, lod, z, S):
+    """Straight bellows lying in two rows, their mouths to the front, held by wooden chocks and straps."""
+    W, k = RB_FLEXIBLE['bellows'], S['scale']; ro, ri = (q * k for q in W['r']); end, re, lip, rl = (q * k for q in W['end']); pts = rb_smooth(W['path'], 12); long = sum((b - a).length for a, b in zip(pts, pts[1:])) * k
+    name = 'alloy_joint'; mid, light, low = (shade_of(name, q) for q in (1, 2, 0)); ribs = (W['ribs'], 4, 0)[lod]; seg = (10, 6, 6)[lod]; bore = rl * 0.74; pitch = (long - 2 * end) / max(ribs, 1)
+    if lod == 0:                                                # each rib: up, a rounded crest, down to the next groove
+        profile, cols = [(0.0, 0.0), (bore, 0.0), (rl, 0.0), (rl, lip), (ri, end)], [OPENING, light, mid, low]
+        for q in range(ribs):
+            profile += [(ro, end + pitch * (q + 0.28)), (ro, end + pitch * (q + 0.72)), (ri, end + pitch * (q + 1))]; cols += [low, light, low]
+        profile += [(rl, long - lip), (rl, long), (bore, long), (0.0, long)]; cols += [low, mid, light, OPENING]
+    elif lod == 1:
+        profile, cols = [(0.0, 0.0), (bore, 0.0), (ri, 0.0), (ri, end)], [OPENING, light, mid]
+        for q in range(ribs):
+            profile += [(ro, end + pitch * (q + 0.5)), (ri, end + pitch * (q + 1))]; cols += [low, light]
+        profile += [(ri, long), (bore, long), (0.0, long)]; cols += [mid, light, OPENING]
+    else:
+        profile, cols = [(0.0, 0.0), (ro, 0.0), (ro, long), (0.0, long)], [OPENING, mid, OPENING]
+    rest = max(ro, rl); gap = 2 * rest + 0.002; rise = gap * math.sqrt(3) / 2; count = 0
+    for row, n in enumerate(S['rows']):
+        for q in range(n):
+            x, zz = (q - (n - 1) / 2) * gap, z + rest + row * rise; count += 1
+            B.lathe(profile, cols, seg, place=lambda a, b, c, x=x, zz=zz: (x + a, c - long / 2, zz - b))
+    reach = (S['rows'][0] - 1) / 2 * gap; wood = shade_of('pallet_wood', 0)
+    if lod < 2:
+        for sx in (-1, 1):                                      # a chock under the curve of each outside one
+            for y in (-long * 0.28, long * 0.28):
+                tri = [(sx * (reach + rest * 0.42), z), (sx * (reach + rest * 1.02), z), (sx * (reach + rest * 0.98), z + rest * 0.55)]
+                along_y(B, tri if sx > 0 else [tri[1], tri[0], tri[2]], [y - 0.03, y + 0.03], wood)
+    if lod == 0:                                                # two straps over the stack, from the deck, resting on it
+        top = (S['rows'][1] - 1) / 2 * gap; zt = z + rest + rise; arc = lambda cx, cz, a0, a1: [(cx + (rest + 0.002) * math.cos(math.radians(a0 + (a1 - a0) * q / 3)), cz + (rest + 0.002) * math.sin(math.radians(a0 + (a1 - a0) * q / 3))) for q in range(4)]
+        path = [(-reach - rest - 0.002, z)] + arc(-reach, z + rest, 180, 150) + arc(-top, zt, 150, 90) + arc(top, zt, 90, 30) + arc(reach, z + rest, 30, 0) + [(reach + rest + 0.002, z)]
+        for y in (-long * 0.18, long * 0.18):
+            strap(B, path, y, wide=0.022)
+    sheet = 2 * math.pi * (ro + ri) / 2 * math.hypot(ro - ri, (long - 2 * end) / W['ribs'] / 2) * 2 * W['ribs'] + 2 * math.pi * re * 2 * end
+    return count, sheet * S['wall'] * S['kg_m3']
+
+
+def vanes(B, lod, z, S):
+    """Turbine vanes standing on their blocks, turned as on the icon."""
+    k = S['scale']; bx, by, bz = RB_HOT['block']; view = RB_VIEWS['vane']; yaw = math.radians(view['yaw']); name = 'alloy_hot'
+    ends, half, on_vane, _ = rb_vane_surface(RB_HOT, Vector((math.cos(yaw), math.sin(yaw), 0.0)), math.cos(math.radians(view['elevation'])))
+    c0, c1 = RB_HOT['sheen_curves']; table = RB_HOT['sheen_colours']; level = lambda curve, u: next(a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]) for a, b in zip(curve, curve[1:]) if u <= b[0] + 1e-9)
+    tint = lambda u, v: sheen_at(name, table, (v - level(c0, u)) / (level(c1, u) - level(c0, u)))
+    us, vv = (((0.0, 0.25, 0.55, 0.82, 0.96, 1.0), (1.0, 0.62, 0.50, 0.40, 0.30, 0.20, 0.10, 0.0)), ((0.0, 0.5, 0.9, 1.0), (1.0, 0.60, 0.40, 0.20, 0.0)), ((0.0, 0.8, 1.0), (1.0, 0.0)))[lod]
+    around = [(u, -1) for u in us] + [(u, 1) for u in us[-2:0:-1]]; nx, ny = S['grid']; px, py = S['pitch']
+    loop = [on_vane(u, 0.0, f) for u, f in around]
+    if sum(a.x * b.y - b.x * a.y for a, b in zip(loop, loop[1:] + loop[:1])) < 0:
+        around.reverse()                                        # anticlockwise from above
+    for i in range(nx):
+        for j in range(ny):
+            ox, oy = (i - (nx - 1) / 2) * px, (j - (ny - 1) / 2) * py
+            put = lambda q: (ox + (q[0] - bx / 2) * k, oy + (q[1] - by / 2) * k, z + q[2] * k)
+            B.box((ox - bx / 2 * k, ox + bx / 2 * k), (oy - by / 2 * k, oy + by / 2 * k), (z, z + bz * k), shade_of(name, 1), 'xXyYZ')
+            for v0, v1 in zip(vv, vv[1:]):
+                for (u0, f0), (u1, f1) in zip(around, around[1:] + around[:1]):
+                    B.face([put(on_vane(u0, 1 - v0, f0)), put(on_vane(u1, 1 - v0, f1)), put(on_vane(u1, 1 - v1, f1)), put(on_vane(u0, 1 - v1, f0))],
+                           [tint(u0, v0), tint(u1, v0), tint(u1, v1), tint(u0, v1)] if lod < 2 else [shade_of(name, 1)] * 2 + [tint(u1, 0.16), tint(u0, 0.30)])
+            B.face([put(on_vane(u, 1.0, f)) for u, f in around], shade_of(name, 2))
+    if lod == 0:                                                # a strap round the blocks
+        hx, hy = (nx - 1) / 2 * px + bx / 2 * k + 0.002, (ny - 1) / 2 * py + by / 2 * k + 0.002
+        upright(B, [(hx, -hy), (hx, hy), (-hx, hy), (-hx, -hy)], z + bz * k * 0.25, z + bz * k * 0.75, tone('steel_dark'))
+    blade = 0.0; n = 60
+    for q in range(n):                                          # slice by slice: an aerofoil's area is about 0.685 x thickness x width squared
+        (a0, b0), (a1, b1) = ends(q / n), ends((q + 1) / n); wide = ((b0 - a0).xy.length + (b1 - a1).xy.length) / 2
+        blade += 0.685 * RB_HOT['section'][1] * wide ** 2 * ((a1.z + b1.z) - (a0.z + b0.z)) / 2
+    return nx * ny, (bx * by * bz + blade * S['solid']) * k ** 3 * S['kg_m3']
+
+
+PALLET_PIECES = {'tubes': tubes, 'triangles': triangles, 'sandwiches': sandwiches, 'cores': cores, 'bellows': bellows_stack, 'vanes': vanes}
+
+
+def alloy_pallet(lod, good):
+    B = Builder(); B.wound = True; S = ALLOY_PALLETS[good]
+    count, each = PALLET_PIECES[S['piece']](B, lod, wooden_pallet(B, lod), S)
+    B.weight = {'pieces': count, 'piece_kg': round(each, 1), 'pallet_kg': loads.PALLET_KG, 'total_kg': round(count * each + loads.PALLET_KG, 1), 'estimated_as': S['as_']}
+    assert B.weight['total_kg'] <= loads.PALLET_MAX_KG, (good, B.weight)
+    return B
+
+
+# ------------------------------------------------------------------ plain metals on pallets
+# Each metal travels as the ingots, slabs or bars of its icon, on the alloys' pallet. What its icon
+# shows beside them (Lead's plate and pipe, Aluminium's billet, Silver's spoon and necklace, Gold's watch) stays on
+# the icon. `scale` is metres per unit of the icon's own measurements; `at` is where each stack is, in metres; `straps` is how
+# far along each stack its straps are, in the icon's units. A heavy metal makes a small load.
+METAL_PALLETS = {
+    'copper': {'stack': 'pyramid', 'scale': 0.1015, 'at': [(x, y) for x in (-0.160, 0.160) for y in (-0.130, 0.130)], 'straps': (0.0,), 'kg_m3': 8960},
+    'tin': {'stack': 'pyramid', 'scale': 0.1085, 'at': [(x, y) for x in (-0.170, 0.170) for y in (-0.137, 0.137)], 'straps': (0.0,), 'kg_m3': 7310},
+    'zinc': {'stack': 'steps', 'scale': 0.2250, 'at': [(-0.165, 0.0), (0.165, 0.0)], 'straps': (-0.36, 0.56), 'kg_m3': 7140},
+    'titanium': {'stack': 'notched', 'scale': 0.1970, 'at': [(0.0, 0.0)], 'straps': (-0.90, 0.90), 'kg_m3': 4506},
+    'lead': {'stack': 'slabs', 'scale': 0.1350, 'across': 4, 'apart': 1.15, 'at': [(0.0, 0.0)], 'straps': (-0.70, 0.70), 'kg_m3': 11340},
+    'aluminium': {'stack': 'crossed', 'scale': 0.1680, 'at': [(0.0, 0.0)], 'straps': (-0.94, 0.94), 'kg_m3': 2700},
+    'silver': {'stack': 'bars', 'scale': 0.1270, 'across': 3, 'apart': 1.50, 'at': [(0.0, 0.0)], 'straps': (-0.78, 0.78), 'kg_m3': 10490},
+    'gold': {'stack': 'crossed_bars', 'scale': 0.0870, 'at': [(0.0, 0.0)], 'straps': (-0.5, 0.5), 'kg_m3': 19320},
+    'platinum_group_metals': {'stack': 'pyramid', 'scale': 0.0940, 'at': [(-0.16, 0.0), (0.16, 0.0)], 'straps': (0.0,), 'kg_m3': 21450},      # weighed as platinum; the crucible and lid stay on the icon
+}
+
+
+def mixed(a, b, k):
+    return lin(tuple(x + (y - x) * k for x, y in zip(a, b)))
+
+
+def cast_piece(B, lod, levels, radius, put, colours):
+    """A cast piece through rectangles (width, length, height), from the foot up, without its
+    underside. put(point) places it; colours = its top, its sides and its upper edges. Near to, its edges are cut off."""
+    n = len(levels) - 1; top, side, edge = colours; bm = bmesh.new()
+    vs = [bm.verts.new((sx * w / 2, sy * l / 2, z)) for w, l, z in levels for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for f in [(3, 2, 1, 0), tuple(4 * n + i for i in range(4))] + [(4 * k + i, 4 * k + (i + 1) % 4, 4 * k + 4 + (i + 1) % 4, 4 * k + 4 + i) for k in range(n) for i in range(4)]:
+        bm.faces.new([vs[i] for i in f])
+    bm.normal_update(); flat = [f.normal.copy() for f in bm.faces]; high = levels[-1][2]
+    if lod == 0:
+        bmesh.ops.bevel(bm, geom=[e for e in bm.edges if any(v.co.z > 1e-9 for v in e.verts)], offset=radius, offset_type='OFFSET', segments=1, affect='EDGES', clamp_overlap=True); bm.normal_update()
+    for f in bm.faces:
+        if f.normal.z < -0.9:
+            continue
+        cut = max(q.dot(f.normal) for q in flat) < 0.9995; zs = [v.co.z for v in f.verts]
+        B.face([put(v.co) for v in f.verts], edge if cut and max(zs) > high - 1e-5 else top if f.normal.z > 0.9 else side)
+    bm.free()
+
+
+def piece_faces(levels):
+    """The corners of a piece's top, near end and two long sides, in the order the icon's marks use.
+    `lip` is the right side of its upper step."""
+    c = [Vector((sx * w / 2, sy * l / 2, z)) for w, l, z in levels for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; t = len(c) - 4
+    return {'top': (c[t], c[t + 1], c[t + 2], c[t + 3]), 'lip': (c[t + 1], c[t + 2], c[t - 2], c[t - 3]), 'end': (c[4], c[5], c[1], c[0]), 'side': (c[5], c[6], c[2], c[1]), 'left': (c[4], c[7], c[3], c[0])}
+
+
+def face_mark(B, corners, outline, put, colour, lift, radius):
+    """A mark on a piece's flat face, its outline in the face's own shares. It stops where the edges are cut off."""
+    a, b, _, d = corners; mu, mv = radius * 1.1 / (b - a).length, radius * 1.1 / (d - a).length
+    outline = [(min(max(u, mu), 1 - mu), max(v, mv) if colour is OPENING else min(max(v, mv), 1 - mv)) for u, v in outline]; share = rb_quad(*corners); n = (b - a).cross(d - a).normalized(); out = n if n.dot(sum(corners, Vector()) / 4 - Vector((0, 0, 0.5 * max(q.z for q in corners)))) > 0 else -n
+    sign = 1 if out.dot(n) > 0 else -1
+    B.patch([(u, v * sign) for u, v in outline], lambda u, v: put(share(u, v * sign) + out * lift), colour, max_edge=9.0)
+
+
+def strap_path(pts, deck, off=0.002):
+    """A strap pulled tight over the points (x, z): up from the deck, over them and back down."""
+    lo, hi = min(x for x, _ in pts), max(x for x, _ in pts); path = []
+    for p in sorted(set(pts) | {(lo, deck)}):
+        while len(path) > 1 and (path[-1][0] - path[-2][0]) * (p[1] - path[-2][1]) - (path[-1][1] - path[-2][1]) * (p[0] - path[-2][0]) >= -1e-9:
+            path.pop()
+        path.append(p)
+    path = [q for q in path if q[1] > deck + 1e-6]; mid = (lo + hi) / 2
+    return [(lo - off, deck)] + [(x + (off if x > mid else -off), z + off) for x, z in path] + [(hi + off, deck)]
+
+
+def metal_tones(good):
+    """Its top and its sides. They are darker than its icon's, because the game's light brightens them."""
+    shade, middle, _ = RB_PALETTE[RB_METAL_GOODS[good]['metal']]['ramp']
+    return middle, tuple((a + b) / 2 for a, b in zip(shade, middle))
+
+
+def metal_stack(good, S):
+    """What one stack holds, in the icon's units: [(levels, radius, (x, y, z), turned a quarter, its marks)].
+    marks = [(face, outline, colour, the furthest level that shows it, its layer)]."""
+    spec = RB_METAL_GOODS[good]; top, side = metal_tones(good); cream = RB_FLAT['cream_print']; pale = mixed(top, RB_PALE_RGB, 0.55); kind = S['stack']
+    plain = lambda P: ((*P['foot'], 0.0), (*P['top'], P['high']))
+    if kind == 'pyramid':
+        I = RB_INGOT; marks = [('top', ((0.0, 0.0), (0.48, 0.0), (0.0, 0.72)), mixed(top, cream, 0.45), 0, 0), ('end', RB_INGOT_SHINE['end'], mixed(side, cream, 0.45), 0, 0)]      # its highlights, simpler than the icon's
+        return [(plain(I), I['round'], at, False, marks) for at in ((-0.5, 0.0, 0.0), (0.5, 0.0, 0.0), (0.0, 0.0, I['high']))]
+    if kind == 'steps':
+        out = []
+        for name, at in (('lower', (-RB_ZINC['at'][0] / 2, -RB_ZINC['at'][1] / 2, 0.0)), ('upper', (RB_ZINC['at'][0] / 2, RB_ZINC['at'][1] / 2, RB_ZINC['lower']['high']))):
+            P = RB_ZINC[name]; x, r, _ = P['notch']; wide = lambda z: P['foot'][0] + (P['top'][0] - P['foot'][0]) * z / P['high']
+            hole = [((x + r * math.cos(math.pi * k / 8)) / wide(r * math.sin(math.pi * k / 8)) + 0.5, 1 - r * math.sin(math.pi * k / 8) / P['high']) for k in range(9)]
+            out.append((plain(P), P['round'] * 0.6, at, False, [('end', hole, OPENING, 1, 0)] + ([('top', b, pale, 1, 0) for b in RB_ZINC_BANDS] if name == 'upper' else [])))
+        return out
+    if kind == 'notched':
+        T = RB_TITANIUM; (fw, fl, _), (sw, sl, sh), _ = T['levels']; (n0, n1), nh = T['notch']; ys, (a0, a1) = T['across']
+        cut = lambda mid, w0, w1, l0, l1: [(0.5 + (mid + a) / (l0 + (l1 - l0) * z / sh), 1 - z / sh) for a, z in ((-w0, 0.0), (w0, 0.0), (w1, nh), (-w1, nh))]
+        marks = [('end', cut(0.0, n0, n1, fw, sw), OPENING, 1, 1)] + [(f, cut(y, a0, a1, fl, sl), OPENING, 1, 1) for f in ('side', 'left') for y in ys]
+        # The sheen, on one ingot as on the icon: slanted bands over its top and down its right side.
+        table = T['sheen_over_colours']; bands = 7; sheen = []
+        for q in range(bands):
+            mid = (q + 0.5) / bands; (k0, a), (k1, b) = next((u, v) for u, v in zip(table, table[1:]) if mid <= v[0]); rgb = tuple(x + (y - x) * (mid - k0) / (k1 - k0) for x, y in zip(a, b))
+            strength = T['sheen_strength'] * min(1.0, 0.45 * (q + 1), 0.45 * (bands - q)); v0, v1 = (0.36 + 0.40 * w / bands for w in (q, q + 1))
+            sheen += [('top', [(0.0, v0 - 0.06), (1.0, v0), (1.0, v1), (0.0, v1 - 0.06)], mixed(top, rgb, strength), 1, 0), ('lip', [(v0, 0.0), (v1, 0.0), (v1 + 0.02, 1.0), (v0 + 0.02, 1.0)], mixed(side, rgb, strength), 1, 0),
+                      ('side', [(v0 + 0.02, 0.0), (v1 + 0.02, 0.0), (v1 + 0.08, 1.0), (v0 + 0.08, 1.0)], mixed(side, rgb, strength), 1, 0)]
+        return [(T['levels'], T['round'], ((q - 1) * T['spread'], 0.0, 0.0), False, marks + (sheen if q == 2 else [])) for q in range(3)]
+    if kind == 'slabs':
+        w, l, h = RB_LEAD['slab']; faint = mixed(top, RB_LEAD['edge_dim'], 0.40)
+        marks = [('top', [(0.0, v), (1.0, v + 0.10), (1.0, v + wide + 0.10), (0.0, v + wide)], faint, 0, 0) for v, wide in ((0.36, 0.09), (0.49, 0.03))]
+        return [(((w, l, 0.0), (w, l, h)), RB_LEAD['round'], ((q - (S['across'] - 1) / 2) * S['apart'], 0.0, 0.0), False, marks) for q in range(S['across'])]
+    if kind == 'crossed':
+        A = RB_ALUMINIUM; low, up = A['lower'], A['upper']; turned = {'foot': up['foot'][::-1], 'top': up['top'][::-1], 'high': up['high']}; light = mixed(top, RB_PALE_RGB, 0.65)
+        out = [(plain(low), low['round'], ((k - 1) * A['lower_apart'], 0.0, 0.0), False, [('end', A['glint'], light, 0, 0)]) for k in range(3)]
+        across = [[(v, 1 - u) for u, v in b] for b in A['bands']]      # an upper ingot is turned, so its marks are too
+        return out + [(plain(turned), up['round'], (0.0, (k - 1) * A['upper_apart'], low['high']), True, [('top', b, light, 1, 0) for b in across]) for k in range(3)]
+    I, o = RB_BAR['size'], spec['options']; glow = o['glow']; warm, side_warm = o.get('warm', glow), o.get('side_warm', glow); up, down = RB_BAR['lean']; marks = []
+    for a, b, on_top, on_side, far, over in [(*q, mixed(top, warm, 0.55), mixed(side, side_warm, 0.45), 1, 0) for q in RB_BAR['bands']] + [(*RB_BAR['core'], lin(glow), mixed(side, side_warm, 0.85), 0, 1)]:
+        marks += [('top', [(0.97, a + 0.03 * up), (0.97, b + 0.03 * up), (0.03, b + 0.97 * up), (0.03, a + 0.97 * up)], on_top, far, over),
+                  ('side', [(a, 0.04), (b, 0.04), (b + down, 0.96), (a + down, 0.96)], on_side, far, over), ('left', [(a + up, 0.04), (b + up, 0.04), (b + up + down, 0.96), (a + up + down, 0.96)], on_side, far, over)]
+    marks += [('end', b, mixed(side, warm, 0.45), 0, 0) for b in RB_BAR['end_bands']]
+    bar = lambda at, turned=False: (plain(I), I['round'], at, turned, marks)
+    if kind == 'bars':
+        return [bar(((k - (S['across'] - 1) / 2) * S['apart'], 0.0, 0.0)) for k in range(S['across'])]
+    return [bar((x, 0.0, 0.0)) for x in (-1.0, 0.0, 1.0)] + [bar((0.0, y, I['high']), True) for y in (-0.55, 0.55)]
+
+
+def metal_pallet(lod, good):
+    B = Builder(); B.wound = True; B.sharp_deg = 2.0; S = METAL_PALLETS[good]; k = S['scale']; deck = wooden_pallet(B, lod)
+    spec = RB_METAL_GOODS[good]; top, side = metal_tones(good); glow = RB_LEAD['edge_dim'] if good == 'lead' else spec.get('options', {}).get('glow', RB_FLAT['cream_print'])
+    colours = (lin(top), lin(side), mixed(top, glow, 0.50)); stack = metal_stack(good, S); weights = []
+    for levels, radius, (x, y, z), turned, marks in stack:
+        sized = [(w * k, l * k, h * k) for w, l, h in levels]; faces = piece_faces(sized)
+        for gx, gy in S['at']:
+            put = (lambda p, gx=gx, gy=gy: (gx + x * k - p[1], gy + y * k + p[0], deck + z * k + p[2])) if turned else (lambda p, gx=gx, gy=gy: (gx + x * k + p[0], gy + y * k + p[1], deck + z * k + p[2]))
+            cast_piece(B, lod, sized, radius * k, put, colours)
+            for face, outline, colour, far, over in marks:
+                if lod <= far:
+                    face_mark(B, faces[face], outline, put, colour, (0.0010 + 0.0005 * over) * (1 + lod), radius * k if lod == 0 else 0.0)
+        size = sum((z1 - z0) / 6 * (w0 * l0 + (w0 + w1) * (l0 + l1) + w1 * l1) for (w0, l0, z0), (w1, l1, z1) in zip(sized, sized[1:]))
+        if S['stack'] == 'notched':                             # less its three notches, each across the ingot's width halfway up it
+            T = RB_TITANIUM; (n0, n1), nh = T['notch']; ys, (a0, a1) = T['across']; (fw, _, _), (sw, _, sh), _ = T['levels']
+            size -= ((n0 + n1) * nh * T['near_deep'] + len(ys) * (a0 + a1) * nh * (fw + (sw - fw) * nh / 2 / sh)) * k ** 3
+        weights.append(size * S['kg_m3'])
+    if lod == 0:                                                # straps, each pulled tight over its stack
+        for gx, gy in S['at']:
+            for at in S['straps']:
+                pts = []
+                for levels, _, (x, y, z), turned, _ in stack:
+                    for w, l, h in levels:
+                        w, l = (l, w) if turned else (w, l)
+                        if abs(at - y) <= l / 2 + 1e-9:
+                            pts += [(x + s * w / 2, z + h) for s in (-1, 1)]
+                strap(B, strap_path([(gx + a * k, deck + b * k) for a, b in pts], deck), gy + at * k, wide=0.018)
+    each = sorted({round(w, 1) for w in weights}); total = sum(weights) * len(S['at'])
+    B.weight = {'pieces': len(stack) * len(S['at']), 'piece_kg': each[0] if len(each) == 1 else each, 'pallet_kg': loads.PALLET_KG, 'total_kg': round(total + loads.PALLET_KG, 1), 'estimated_as': good}
+    assert B.weight['total_kg'] <= loads.PALLET_MAX_KG, (good, B.weight)
+    return B
+
+
+# The other plain metals (2026-12-05), on the same pallet: each carries its icon's main piece, in metres.
+# Molybdenum's round bars in a strapped pyramid, Nickel's rounds in columns, Lithium's billets standing in two
+# layers, Cobalt's cut-corner plates in two stepped stacks, and Magnesium's sloped bars in two layers.
+METAL_PALLETS_2 = {
+    'molybdenum': {'piece': 'rods', 'r': 0.022, 'long': 0.56, 'rows': (4, 3, 2, 1), 'straps': (-0.18, 0.18), 'kg_m3': 10280},
+    'nickel': {'piece': 'discs', 'r': 0.060, 'thick': RB_NICKEL['thick'] / RB_NICKEL['r'] * 0.060, 'grid': (3, 2), 'pitch': (0.121, 0.121), 'high': 4, 'straps': (-0.0605, 0.0605), 'kg_m3': 8908},      # columns touching, strapped as one block
+    'lithium': {'piece': 'billets', 'r': 0.068, 'long': 0.068 * RB_LITHIUM['big']['long'] / RB_LITHIUM['big']['r'], 'grid': (5, 4), 'layers': 2, 'straps': (-0.14, 0.14), 'kg_m3': 534},
+    'cobalt': {'piece': 'plates', 'scale': 0.25, 'thick': 0.025, 'stacks': (-0.15, 0.15), 'high': 2, 'straps': (0.0,), 'kg_m3': 8900},
+    'magnesium': {'piece': 'bars', 'scale': 0.127, 'across': 6, 'layers': 2, 'straps': (-0.16, 0.16), 'kg_m3': 1738},
+}
+
+
+def facing_out(B, pts, colour, centre):
+    """A face of a convex piece, turned to face away from its middle."""
+    n = (pts[1] - pts[0]).cross(pts[2] - pts[0])
+    B.face(list(pts) if n.dot(sum(pts, Vector()) / len(pts) - centre) >= 0 else list(pts)[::-1], colour)
+
+
+def round_piece(B, lod, a, b, r, colours, chamfer=0.0):
+    """A solid round piece from a to b, radius r: its side, its two ends and, near to, a narrow cut-off
+    edge round each end. colours = its ends, its side and its edges."""
+    end, side, edge = colours; a, b = Vector(a), Vector(b); axis = (b - a).normalized(); u = axis.cross(Vector((0, 0, 1)) if abs(axis.z) < 0.9 else Vector((1, 0, 0))).normalized(); v = axis.cross(u)
+    seg = (16, 10, 6)[lod]; c = chamfer if lod == 0 else 0.0; mid = (a + b) / 2
+    ring = lambda at, rr: [at + (u * math.cos(2 * math.pi * k / seg) + v * math.sin(2 * math.pi * k / seg)) * rr for k in range(seg)]
+    rows = [(ring(a, r - c), None), (ring(a + axis * c, r), edge), (ring(b - axis * c, r), side), (ring(b, r - c), edge)] if c else [(ring(a, r), None), (ring(b, r), side)]
+    for (p, _), (q, col) in zip(rows, rows[1:]):
+        for k in range(seg):
+            facing_out(B, [p[k], p[(k + 1) % seg], q[(k + 1) % seg], q[k]], col, mid)
+    facing_out(B, rows[0][0], end, mid); facing_out(B, rows[-1][0], end, mid)
+    return math.pi * r * r * (b - a).length
+
+
+def flat_piece(B, outline, z0, z1, colours, put=lambda p: p):
+    """A flat piece: a convex outline (x, y) from z0 to z1. colours = its top and its sides."""
+    top, side = colours; low = [put(Vector((x, y, z0))) for x, y in outline]; high = [put(Vector((x, y, z1))) for x, y in outline]; mid = sum(low + high, Vector()) / (2 * len(low)); n = len(outline)
+    for k in range(n):
+        facing_out(B, [low[k], low[(k + 1) % n], high[(k + 1) % n], high[k]], side, mid)
+    facing_out(B, high, top, mid); facing_out(B, low, side, mid)
+    area = 0.5 * abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(outline, outline[1:] + outline[:1])))
+    return area * (z1 - z0)
+
+
+def metal_pallet_2(lod, good):
+    B = Builder(); B.wound = True; B.sharp_deg = 2.0; S = METAL_PALLETS_2[good]; deck = wooden_pallet(B, lod); top, side = metal_tones(good)
+    colours = (lin(top), lin(side), mixed(top, RB_FLAT['cream_print'], 0.50)); sizes = []; ties = []      # ties: (y, [(x, z)]) for the straps
+    kind = S['piece']
+    if kind == 'rods':                                  # lying along y, in rows that sit in the hollows of the row below
+        r, L = S['r'], S['long']
+        for row, n in enumerate(S['rows']):
+            z = deck + r + row * r * math.sqrt(3)
+            for k in range(n):
+                x = (k - (n - 1) / 2) * 2 * r; sizes.append(round_piece(B, lod, (x, -L / 2, z), (x, L / 2, z), r, colours, chamfer=r * 0.25))
+                ties += [(y, [(x + r * math.cos(t), z + r * math.sin(t)) for t in (math.pi * q / 6 for q in range(7))]) for y in S['straps']]
+    elif kind == 'discs':                               # rounds lying flat in columns
+        r, t = S['r'], S['thick']; nx, ny = S['grid']; px, py = S['pitch']
+        for i in range(nx):
+            for j in range(ny):
+                x, y = (i - (nx - 1) / 2) * px, (j - (ny - 1) / 2) * py
+                for h in range(S['high']):
+                    sizes.append(round_piece(B, lod, (x, y, deck + h * t), (x, y, deck + (h + 1) * t - 0.0005), r, (colours[0], colours[1], colours[2]), chamfer=t * 0.2))
+                ties.append((y, [(x - r, deck + S['high'] * t), (x + r, deck + S['high'] * t)]))
+    elif kind == 'billets':                             # standing, their sawn ends up, in two layers
+        r, L = S['r'], S['long']; nx, ny = S['grid']
+        for layer in range(S['layers']):
+            for i in range(nx):
+                for j in range(ny):
+                    x, y = (i - (nx - 1) / 2) * 2 * r, (j - (ny - 1) / 2) * 2 * r; z = deck + layer * L
+                    sizes.append(round_piece(B, lod, (x, y, z), (x, y, z + L - 0.0005), r, (lin(RB_LITHIUM['round']['end_dim']), colours[1], colours[2]), chamfer=r * 0.12))
+        ties += [(y, [(-nx * r, deck + S['layers'] * L), (nx * r, deck + S['layers'] * L)]) for y in S['straps']]
+    elif kind == 'plates':                              # the icon's plate, a corner cut off, in stepped stacks as on the icon
+        C = RB_COBALT; k = S['scale']; W, D = C['size'][0] * k, C['size'][1] * k; c = C['cut'] * k; t = S['thick']
+        outline = [(-W / 2, -D / 2), (W / 2 - c, -D / 2), (W / 2, -D / 2 + c), (W / 2, D / 2), (-W / 2, D / 2)]      # its front-right corner cut off
+        for x in S['stacks']:
+            for h in range(S['high']):
+                dx, dy = -0.04 * h, 0.035 * h; z0 = deck + h * (t + 0.0005)
+                sizes.append(flat_piece(B, [(px + x + dx, py + dy) for px, py in outline], z0, z0 + t, colours[:2]))      # its length along the pallet's depth
+            ties.append((0.0, [(x - W / 2 - 0.04, deck + S['high'] * t), (x + W / 2, deck + S['high'] * t)]))
+    elif kind == 'bars':                                # the icon's sloped bar, lying along y, in layers
+        P = RB_MAGNESIUM['bar']; k = S['scale']; levels = [(P['foot'][0] * k, P['foot'][1] * k, 0.0), (P['top'][0] * k, P['top'][1] * k, P['high'] * k)]; w = P['foot'][0] * k
+        for layer in range(S['layers']):
+            for i in range(S['across']):
+                x = (i - (S['across'] - 1) / 2) * w; z = deck + layer * levels[1][2]
+                cast_piece(B, lod, levels, P['round'] * k, lambda p, x=x, z=z: (x + p[0], p[1], z + p[2]), colours)
+                sizes.append(sum((z1 - z0) / 6 * (w0 * l0 + (w0 + w1) * (l0 + l1) + w1 * l1) for (w0, l0, z0), (w1, l1, z1) in zip(levels, levels[1:])))
+        top_z = deck + S['layers'] * levels[1][2]; half = S['across'] * w / 2
+        ties += [(y, [(-half, top_z), (half, top_z)]) for y in S['straps']]
+    if lod == 0:                                        # straps, each pulled tight over what is under it
+        for y in sorted({y for y, _ in ties}):
+            pts = [q for yy, qs in ties if abs(yy - y) < 1e-9 for q in qs]
+            strap(B, strap_path(pts, deck), y, wide=0.018)
+    weights = [v * S['kg_m3'] for v in sizes]; each = sorted({round(w, 1) for w in weights}); total = sum(weights)
+    B.weight = {'pieces': len(weights), 'piece_kg': each[0] if len(each) == 1 else each, 'pallet_kg': loads.PALLET_KG, 'total_kg': round(total + loads.PALLET_KG, 1), 'estimated_as': good}
+    assert B.weight['total_kg'] <= loads.PALLET_MAX_KG, (good, B.weight)
+    return B
+
+
+# ------------------------------------------------------------------ square drums on a pallet
+# Calcium Carbide and Sodium Metal (owner, 2026-12-05): square steel drums with rounded corners, not the round
+# 200 litre drum. Both react with water, so each carries the blue "dangerous when wet" diamond (UN class 4.3)
+# and a label with its formula. Two to a pallet, so a loaded pallet stays under 100 kg like the metals'.
+SQUARE_DRUM = {
+    'side': 0.38, 'corner': 0.05, 'tall': 0.50,         # across, the radius of its upright corners, its height
+    'chime': (0.008, 0.022),                            # the rolled rims at top and bottom: how far proud, how tall
+    'lid': (0.016, 0.010),                              # how far in from the rim the lid starts, how far down it sits
+    'bung': (0.075, 0.024, 0.016),                      # out from the middle, radius, height
+    'label': (0.22, 0.10, 0.36), 'text': (0.17, 0.060),     # the label: width, height, centre height; the formula's box
+    'diamond': (0.080, 0.073, 0.165),                   # the sign: white edge's and blue field's half diagonal, centre height
+    'net_kg': 40.0, 'tare_kg': 5.0,                     # carbide is sold in 50 and 100 kg drums; 40 keeps the pallet under 100 kg
+    'gap': 0.010,                                       # between the two drums
+}
+SQUARE_DRUMS = {
+    'calcium_carbide': {'body': 'cap_steel', 'lid': 'lamp_brass', 'formula': 'CaC2'},      # the lamp's brass on the lid
+    'sodium_metal': {'body': 'cap_teal', 'lid': 'steel', 'formula': 'Na'},                 # its jar cap's teal
+}
+HAZARD_BLUE = lin((0, 92, 170))         # the industry's blue for class 4.3
+
+
+def ring_wall(B, loop0, z0, loop1, z1, colour):
+    """A band between two matching loops, anticlockwise from above, facing outward."""
+    for i in range(len(loop0)):
+        j = (i + 1) % len(loop0)
+        B.face([(*loop0[i], z0), (*loop0[j], z0), (*loop1[j], z1), (*loop1[i], z1)], colour)
+
+
+def square_drum(B, lod, cx, cy, z0, spec, P=SQUARE_DRUM):
+    h, r, tall = P['side'] / 2, P['corner'], P['tall']; proud, ch = P['chime']; inset, drop = P['lid']
+    body, lid = tone(spec['body']), tone(spec['lid']); steps = (3, 1, 0)[lod]
+    loop = lambda off: [(cx + x, cy + y) for x, y in (rounded_loop(h + off, h + off, r + off, steps) if steps else [(h + off, -h - off), (h + off, h + off), (-h - off, h + off), (-h - off, -h - off)])]
+    if lod == 0:
+        prof = [(-0.004, 0.0), (proud, 0.004), (proud, ch - 0.006), (0.0, ch), (0.0, tall - ch), (proud, tall - ch + 0.006), (proud, tall - 0.002), (0.004, tall), (-inset, tall), (-inset, tall - drop)]
+        cols = [body] * 7 + [lid] * 2
+    else:
+        prof = [(0.0, 0.0), (0.0, tall), (-inset, tall)] if lod == 1 else [(0.0, 0.0), (0.0, tall)]; cols = [body, lid] if lod == 1 else [body]
+    for (o0, za), (o1, zb), c in zip(prof, prof[1:], cols):
+        ring_wall(B, loop(o0), z0 + za, loop(o1), z0 + zb, c)
+    B.face([(*p, z0 + prof[-1][1]) for p in loop(prof[-1][0])], lid if lod < 2 else body)
+    B.face([(*p, z0) for p in loop(prof[0][0])][::-1], body)
+    top = z0 + prof[-1][1]
+    if lod == 0:                                        # the filler bung, toward the outside of the pallet
+        out, br, bh = P['bung']
+        B.lathe([(br, top), (br, top + bh), (0.0, top + bh)], [tone('steel')] * 2, 8, place=lambda a, b, c: (a + cx + math.copysign(out, cx), b + cy, c))
+    # Its marks, on the front (-y): the label with the formula over the sign.
+    on = lambda lift: (lambda u, v: (cx + u, cy - h - lift, z0 + v))
+    lw, lh, lz = P['label']
+    B.patch(rect(-lw / 2, lw / 2, lz - lh / 2, lz + lh / 2, 0.012), on(0.002), FLAT['cream_print'], max_edge=9)
+    o, i, dz = P['diamond']
+    diamond = lambda s: [(0, dz - s), (s, dz), (0, dz + s), (-s, dz)]
+    if lod < 2:
+        B.patch(diamond(o), on(0.002), FLAT['hazard_white'], max_edge=9)
+    B.patch(diamond(i), on(0.003 if lod < 2 else 0.002), HAZARD_BLUE, max_edge=9)
+    if lod == 0:
+        ccw = lambda t: t if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(t, t[1:] + t[:1])) > 0 else t[::-1]
+        for tri in formula(spec['formula'], *P['text']):
+            B.face([on(0.004)(x, lz + y) for x, y in ccw(tri)], FLAT['ink_print'])
+        flame = json.loads((RB_PARTS_DIR / 'symbol_flame.json').read_text())['outline']; fh = i * 0.72
+        B.patch([(x * fh, dz - 0.004 + y * fh) for x, y in simplify(flame, 0.006)], on(0.004), FLAT['hazard_white'], max_edge=9)
+        for tri in formula('4', i * 0.26, i * 0.30):
+            B.face([on(0.004)(x, dz - i * 0.68 + y) for x, y in ccw(tri)], FLAT['hazard_white'])
+    return top
+
+
+def square_drum_pallet(lod, good, P=SQUARE_DRUM):
+    B = Builder(); B.wound = True; B.sharp_deg = 30.0; deck = wooden_pallet(B, lod); spec = SQUARE_DRUMS[good]; x = (P['side'] + P['gap']) / 2
+    for cx in (-x, x):
+        top = square_drum(B, lod, cx, 0.0, deck, spec)
+    if lod == 0:                                        # two straps over both drums
+        reach = x + P['side'] / 2 + P['chime'][0]
+        for y in (-0.10, 0.10):
+            strap(B, strap_path([(-reach, deck + P['tall']), (reach, deck + P['tall'])], deck), y, wide=0.018)
+    each = P['net_kg'] + P['tare_kg']
+    B.weight = {'pieces': 2, 'piece_kg': each, 'net_kg_each': P['net_kg'], 'pallet_kg': loads.PALLET_KG, 'total_kg': round(2 * each + loads.PALLET_KG, 1), 'estimated_as': good}
+    assert B.weight['total_kg'] <= loads.PALLET_MAX_KG, (good, B.weight)
+    return B
+
+
+# ------------------------------------------------------------------ Rare Earths on a pallet
+# The icon's three metal blocks (in its colours, each with its pale bolt on top) loose at the front (a strap
+# over blocks of three heights would run through the air), and its two
+# powders in sacks of their own colour behind them.
+RARE_EARTHS_PALLET = {
+    'scale': 0.28,                                      # icon units to metres: the cube is 0.118 m
+    'blocks': {'cube': (-0.25, -0.15), 'wedge': (-0.045, -0.15), 'slab': (0.205, -0.15)},     # where each block's middle stands
+    'kg_m3': 7000,                                      # neodymium, the commonest
+    'sacks': ((-0.195, 0.150), (0.195, 0.150)),         # the pink one, then the ivory one
+    'sack': (0.38, 0.27, 0.13, 0.025, 20.0),            # across, deep, tall, its seam's height, kg of powder
+}
+
+
+def prism_piece(B, section, L, put, colours):
+    """A convex cross-section (y, z) drawn out along x for L. colours = its top faces and its sides."""
+    top, side = colours; n = len(section); a = [put(Vector((-L / 2, y, z))) for y, z in section]; b = [put(Vector((L / 2, y, z))) for y, z in section]
+    mid = sum(a + b, Vector()) / (2 * n)
+    for k in range(n):
+        q = [a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]]; up = (q[1] - q[0]).cross(q[3] - q[0]).normalized()
+        facing_out(B, q, top if abs(up.z) > 0.5 and (sum(q, Vector()) / 4).z > mid.z else side, mid)
+    facing_out(B, a, side, mid); facing_out(B, b, side, mid)
+    return 0.5 * abs(sum(y0 * z1 - y1 * z0 for (y0, z0), (y1, z1) in zip(section, section[1:] + section[:1]))) * L
+
+
+def sack(B, lod, cx, cy, z0, colour, seam_colour, S):
+    W, D, H, seam, _ = S; n = (10, 4, 1)[lod]; m = (8, 3, 1)[lod]
+    g = lambda s: max(0.0, 1 - abs(s) ** 4) ** 0.5
+    xy = lambda s, t: (cx + s * W / 2, cy + t * D / 2)
+    zt = lambda s, t: z0 + seam + (H - seam) * g(s) * g(t)
+    ss = [-1 + 2 * i / n for i in range(n + 1)]; ts = [-1 + 2 * j / m for j in range(m + 1)]
+    if lod == 2:
+        B.box((cx - W / 2, cx + W / 2), (cy - D / 2, cy + D / 2), (z0, z0 + H * 0.8), colour, 'xXyYZ'); return
+    for i in range(n):
+        for j in range(m):
+            B.face([(*xy(s, t), zt(s, t)) for s, t in ((ss[i], ts[j]), (ss[i + 1], ts[j]), (ss[i + 1], ts[j + 1]), (ss[i], ts[j + 1]))], colour)
+    rim = [(s, -1) for s in ss[:-1]] + [(1, t) for t in ts[:-1]] + [(s, 1) for s in ss[:0:-1]] + [(-1, t) for t in ts[:0:-1]]
+    ring_wall(B, [xy(s, t) for s, t in rim], z0, [xy(s, t) for s, t in rim], z0 + seam, seam_colour)
+    B.face([(*xy(s, t), z0) for s, t in rim][::-1], seam_colour)
+
+
+def rare_earths_pallet(lod, good='rare_earths', P=RARE_EARTHS_PALLET):
+    B = Builder(); B.wound = True; B.sharp_deg = 30.0; deck = wooden_pallet(B, lod); k = P['scale']; sizes = []
+    for S in RB_RARE_EARTHS['solids']:
+        T = S['tones']; x, y = P['blocks'][S['name']]; L = S['long'] * k; section = [(b * k, z * k) for b, z in S['section']]
+        top = mixed(T['lit'], T['mid'], 0.5); side = lin(T['mid'])
+        put = lambda p, x=x, y=y: Vector((x + p.x, y + p.y, deck + p.z))
+        sizes.append(prism_piece(B, section, L, put, (top, side)))
+        y0, y1 = section[0][0], section[1][0]; zf, zb = section[-1][1], section[2][1]      # its top runs from the front edge (y0) to the back (y1)
+        height = lambda yy, zf=zf, zb=zb, y0=y0, y1=y1: zf + (zb - zf) * (yy - y0) / (y1 - y0)
+        if lod < 2:                                     # the bolt on its top, as on the icon
+            lift = 0.0015
+            B.patch([(u, v) for u, v in RB_RARE_EARTHS['shine']], lambda u, v, x=x, y=y, L=L, y0=y0, y1=y1, height=height:
+                    (x - L / 2 + u * L, y + y0 + v * (y1 - y0), deck + height(y0 + v * (y1 - y0)) + lift), mixed(T['shine'], T['lit'], 0.35), max_edge=9)
+    for (cx, cy), H in zip(P['sacks'], RB_RARE_EARTHS['heaps']['tones']):
+        sack(B, lod, cx, cy, deck, lin(H['mid']), mixed(H['mid'], (60, 50, 50), 0.25), P['sack'])
+    weights = [v * P['kg_m3'] for v in sizes] + [P['sack'][4]] * 2; total = sum(weights)
+    B.weight = {'pieces': len(weights), 'piece_kg': sorted(round(w, 1) for w in weights), 'pallet_kg': loads.PALLET_KG, 'total_kg': round(total + loads.PALLET_KG, 1), 'estimated_as': 'neodymium blocks, 20 kg sacks'}
+    assert B.weight['total_kg'] <= loads.PALLET_MAX_KG, (good, B.weight)
+    return B
+
+
+# ------------------------------------------------------------------ lumps in an open bulk bag on a pallet
+# Ferromanganese, Ferrochrome and Silicon: new 3D lumps (the icons' traced rocks only look right from their own
+# view), poured into an open-topped woven bag on the pallet. Each lump comes to rest on what is under it, so the
+# pile has no gaps under it and nothing floats. They are heavy for their size, so the 100 kg pallet holds a low
+# pile: the bag's sides stand a little lower than the lumps, as if rolled down to the load.
+BULK_BAG = {
+    'half': (0.33, 0.25), 'corner': 0.06, 'cloth': 0.006, 'bulge': 0.012,     # the bag inside the pallet's edge, its cloth and how far its sides belly out
+    'wall': (0.80, 0.10),                               # its sides reach this share of the pile's height, and at least this high
+    'hem': 0.022, 'loop': (0.050, 0.085, 0.032, 0.005),     # the hem round its top; each corner's lifting loop: feet out from the corner, rise, width, thickness
+    'tones': {'cloth': (196, 190, 172), 'hem': (160, 154, 138), 'inside': (150, 145, 130), 'loop': (172, 166, 150)},
+    'bag_kg': 1.5, 'load_kg': 85.0,                     # lumps are added while they come to less than this
+    'grid': 0.01, 'tries': 14, 'centre': 0.025,         # the resting map's cell; places tried for each lump; how much it prefers the middle
+}
+BULK_LUMPS = {
+    'ferromanganese': {'shape': 'pillow', 'size': (0.130, 0.068, 0.046), 'round': 0.62, 'kg_m3': 7300, 'seed': 31,
+                       'tones': {'top': (110, 106, 110), 'side': (84, 82, 88), 'glint': None}},       # the icon's rounded lumps
+    'ferrochrome': {'shape': 'broken', 'size': (0.120, 0.090, 0.070), 'points': (14, 8), 'kg_m3': 6900, 'seed': 37,
+                    'tones': {'top': (131, 136, 151), 'side': (95, 103, 121), 'glint': ((170, 171, 178), 0.15)}},      # pale blue-grey crags
+    'silicon': {'shape': 'broken', 'size': (0.150, 0.115, 0.085), 'points': (12, 8), 'kg_m3': 2330, 'seed': 41,
+                'tones': {'top': (78, 86, 114), 'side': (55, 63, 88), 'glint': ((173, 174, 186), 0.22)}},           # dark navy with silver facets
+}
+
+
+def lump_shape(rnd, L, lod):
+    """One lump at the origin, its foot at z = 0: [(points, normal)] faces, facing out, and its volume. Each LOD
+    uses the same random numbers, so a lump keeps its size and turn."""
+    a, b, c = (s * rnd.uniform(0.8, 1.2) for s in L['size']); bm = bmesh.new()
+    if L['shape'] == 'pillow':
+        bmesh.ops.create_uvsphere(bm, u_segments=(10, 6, 6)[lod], v_segments=(6, 4, 4)[lod], radius=1.0); e = L['round']
+        bend = rnd.uniform(-0.15, 0.15)
+        for v in bm.verts:
+            x, y, z = (math.copysign(abs(q) ** e, q) for q in v.co)
+            v.co = Vector((x * a / 2, y * b / 2, z * c / 2 + bend * c * (x * x)))
+    else:
+        pts = [Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) for _ in range(L['points'][0])]
+        pts = [Vector((p.x * a / 2, p.y * b / 2, p.z * c / 2)) for p in pts[:L['points'][min(lod, 1)]]]
+        for p in pts:
+            p.z = max(p.z, -c * 0.35)                   # a flat-ish underside to sit on
+        vs = [bm.verts.new(p) for p in pts]; bmesh.ops.convex_hull(bm, input=vs)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); z0 = min(v.co.z for v in bm.verts)
+    for v in bm.verts:
+        v.co.z -= z0
+    out = [([v.co.copy() for v in f.verts], f.normal.copy()) for f in bm.faces]; vol = bm.calc_volume(); bm.free()
+    out.sort(key=lambda fn: [round(c, 6) for p in fn[0] for c in p])   # the sphere comes back in a different order each run
+    return out, vol
+
+
+def bulk_bag_pallet(lod, good, P=BULK_BAG):
+    import random
+    B = Builder(); B.wound = True; B.sharp_deg = 35.0; deck = wooden_pallet(B, lod); L = BULK_LUMPS[good]; T = L['tones']
+    hx, hy = P['half']; inner = (hx - P['cloth'] - 0.004, hy - P['cloth'] - 0.004); g = P['grid']
+    nx, ny = int(2 * inner[0] / g) + 1, int(2 * inner[1] / g) + 1; H = [[0.0] * ny for _ in range(nx)]
+    cell = lambda x, y: (min(nx - 1, max(0, int((x + inner[0]) / g))), min(ny - 1, max(0, int((y + inner[1]) / g))))
+    rnd = random.Random(L['seed']); placed = []; mass = 0.0
+    while True:
+        state = rnd.getstate(); faces, vol = lump_shape(rnd, L, 0); kg = vol * L['kg_m3']
+        if mass + kg > P['load_kg']:
+            break
+        turn = rnd.uniform(0, 2 * math.pi); tilt = (rnd.uniform(-0.25, 0.25), rnd.uniform(-0.25, 0.25))
+        from mathutils import Euler
+        R = Euler((tilt[0], tilt[1], turn)).to_matrix(); pts = [R @ p for p in {tuple(q) for f, _ in faces for q in f} for p in [Vector(p)]]
+        zmin = min(p.z for p in pts); pts = [p - Vector((0, 0, zmin)) for p in pts]
+        rx, ry = max(abs(p.x) for p in pts), max(abs(p.y) for p in pts); best = None
+        for _ in range(P['tries']):
+            x, y = rnd.uniform(-inner[0] + rx, inner[0] - rx), rnd.uniform(-inner[1] + ry, inner[1] - ry)
+            base = max(H[i][j] - p.z for p in pts for i, j in [cell(x + p.x, y + p.y)])
+            base = max(0.0, base - 0.12 * max(p.z for p in pts))         # settles a little into the gaps
+            score = base + P['centre'] * math.hypot(x / inner[0], y / inner[1])
+            if best is None or score < best[0]:
+                best = (score, x, y, base)
+        _, x, y, base = best; top = max(p.z for p in pts)
+        x0, x1 = x - rx, x + rx; y0, y1 = y - ry, y + ry
+        for i in range(nx):
+            cx = -inner[0] + (i + 0.5) * g
+            if not x0 <= cx <= x1:
+                continue
+            for j in range(ny):
+                cy = -inner[1] + (j + 0.5) * g
+                if y0 <= cy <= y1:
+                    d = math.hypot((cx - x) / rx, (cy - y) / ry)
+                    if d < 1.0:                 # what it now covers: high at its middle, lower at its edge
+                        H[i][j] = max(H[i][j], base + top * (0.9 - 0.5 * d * d))
+        placed.append((state, R, zmin, x, y, base)); mass += kg
+    pile = sorted(max(row) for row in H)[int(0.9 * nx)]; wall = max(P['wall'][1], P['wall'][0] * pile)
+    # The lumps, the same in each LOD.
+    top_c, side_c = lin(T['top']), lin(T['side']); glint = T['glint']
+    if lod < 2:
+        for state, R, zmin, x, y, base in placed:
+            rnd.setstate(state); faces, _ = lump_shape(rnd, L, lod); fr = random.Random(hash((x, y)) & 0xffff)
+            for f, n in faces:
+                n2 = R @ n; c = top_c if n2.z > 0.45 else side_c
+                if glint and n2.z > 0.25 and fr.random() < glint[1]:
+                    c = lin(glint[0])
+                B.face([R @ p - Vector((0, 0, zmin)) + Vector((x, y, deck + base)) for p in f], c)
+    else:                                               # the pile as one surface
+        k = 6; m = 4
+        for i in range(k):
+            for j in range(m):
+                q = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
+                pt = lambda a, b: (-inner[0] + 2 * inner[0] * a / k, -inner[1] + 2 * inner[1] * b / m, deck + min(wall * 1.1, max(H[min(nx - 1, int(a / k * nx))][min(ny - 1, int(b / m * ny))], 0.02)))
+                B.face([pt(a, b) for a, b in q], top_c)
+    # The bag: its cloth wall, bellied out, with a hem round the top; a floor inside; and its four lifting loops.
+    steps = (3, 1, 0)[lod]; cloth = lin(P['tones']['cloth']); hem = lin(P['tones']['hem']); inside = lin(P['tones']['inside'])
+    loop = lambda off: rounded_loop(hx + off, hy + off, P['corner'] + off, steps) if steps else [(hx + off, -hy - off), (hx + off, hy + off), (-hx - off, hy + off), (-hx - off, -hy - off)]
+    zs = [0.0, wall * 0.5, wall - P['hem'], wall] if lod == 0 else [0.0, wall]
+    bel = lambda z: P['bulge'] * math.sin(math.pi * z / wall) if lod == 0 else 0.0
+    for k2 in range(len(zs) - 1):
+        ring_wall(B, loop(bel(zs[k2])), deck + zs[k2], loop(bel(zs[k2 + 1])), deck + zs[k2 + 1], hem if k2 == len(zs) - 2 and lod == 0 else cloth)
+    ring_wall(B, loop(0.0), deck + wall, loop(-P['cloth']), deck + wall, hem)                 # its top edge
+    ring_wall(B, loop(-P['cloth']), deck + wall, loop(-P['cloth']), deck + 0.004, inside)        # inside, facing in
+    B.face([(*p, deck + 0.004) for p in loop(-P['cloth'])], inside)
+    if lod == 0:
+        out, rise, w, t = P['loop']
+        for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+            ca = Vector((sx * (hx - P['corner'] * 0.29), sy * (hy - P['corner'] * 0.29), 0.0))     # on the rounded corner
+            a = Vector((sx * hx, sy * (hy - out), 0.0)); b = Vector((sx * (hx - out), sy * hy, 0.0))
+            path = []
+            for s in range(9):
+                u = s / 8; base_p = a.lerp(b, u); lift = math.sin(math.pi * u) * rise
+                mid_push = (ca - (a + b) / 2) * math.sin(math.pi * u) * 0.6
+                path.append(base_p + mid_push + Vector((0, 0, deck + wall - 0.012 + lift)))
+            ribbon(B, path, w, t, lin(P['tones']['loop']), (b - a).cross(Vector((0, 0, 1))))
+    total = mass + P['bag_kg'] + loads.PALLET_KG
+    B.weight = {'pieces': len(placed), 'piece_kg': 'about %.1f' % (mass / len(placed)), 'load_kg': round(mass, 1), 'bag_kg': P['bag_kg'], 'pallet_kg': loads.PALLET_KG,
+                'total_kg': round(total, 1), 'estimated_as': good, 'pile_m': round(pile, 3), 'bag_wall_m': round(wall, 3)}
+    assert B.weight['total_kg'] <= loads.PALLET_MAX_KG, (good, B.weight)
+    return B
+
+
+def ribbon(B, path, w, t, colour, side):
+    """A flat strap along `path`, `w` wide along `side` (the same all the way, so it cannot twist) and `t` thick,
+    as a closed strip. Its width lies across the bend, so a tight bend cannot fold it through itself."""
+    rows = []; side = side.normalized()
+    for i, p in enumerate(path):
+        d = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized(); up = side.cross(d).normalized()
+        rows.append([p + up * (t / 2) + side * (w / 2), p - up * (t / 2) + side * (w / 2), p - up * (t / 2) - side * (w / 2), p + up * (t / 2) - side * (w / 2)])
+    for r0, r1, p0, p1 in zip(rows, rows[1:], path, path[1:]):
+        mid = (p0 + p1) / 2
+        for k in range(4):
+            facing_out(B, [r0[k], r0[(k + 1) % 4], r1[(k + 1) % 4], r1[k]], colour, mid)
+    facing_out(B, rows[0], colour, path[1]); facing_out(B, rows[-1], colour, path[-2])
+
+
+# ------------------------------------------------------------------ loads that fill the whole bay
+# Alloy Scrap (owner: one bin the size of the whole bay, with the scrap piled at random inside it) and Slag (bulk: a
+# loose heap on the bay's floor). Each is one prop at the bay's middle, turned like every load (its -y toward the
+# tailgate), so a place y along the bay is v = BAY_MIDDLE - y in the prop's own axes. Both are weighed against the
+# pickup's payload. Pieces are dropped one at a time onto a resting map: each comes down until its underside meets
+# what is already there anywhere under it, so nothing floats and nothing passes into anything else.
+BAY_GRID = 0.02                                         # the resting map's cell
+BAY_MIDDLE = sum(loads.BAY['y']) / 2
+
+
+def face_tris(pts):
+    """A face as triangles; a face of more than four points may be concave."""
+    if len(pts) == 3:
+        return [tuple(pts)]
+    if len(pts) == 4:
+        return [(pts[0], pts[1], pts[2]), (pts[0], pts[2], pts[3])]
+    from mathutils.geometry import tessellate_polygon
+    return [tuple(pts[i] for i in t) for t in tessellate_polygon([[tuple(p) for p in pts]])]
+
+
+def tri_raster(tris, g=BAY_GRID):
+    """The cells (i, j) whose middles, ((i + 0.5) g, (j + 0.5) g), lie under the triangles, or that hold one of their
+    corners: the lowest and the highest the triangles are there."""
+    out = {}
+    for a, b, c in tris:
+        d = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)
+        if abs(d) < 1e-12:
+            continue
+        for i in range(math.floor(min(a.x, b.x, c.x) / g - 0.5), math.ceil(max(a.x, b.x, c.x) / g - 0.5) + 1):
+            x = (i + 0.5) * g
+            for j in range(math.floor(min(a.y, b.y, c.y) / g - 0.5), math.ceil(max(a.y, b.y, c.y) / g - 0.5) + 1):
+                y = (j + 0.5) * g
+                w1 = ((b.x - x) * (c.y - y) - (c.x - x) * (b.y - y)) / d; w2 = ((c.x - x) * (a.y - y) - (a.x - x) * (c.y - y)) / d
+                if min(w1, w2, 1 - w1 - w2) < -1e-9:
+                    continue
+                z = w1 * a.z + w2 * b.z + (1 - w1 - w2) * c.z; lo, hi = out.get((i, j), (z, z)); out[(i, j)] = (min(lo, z), max(hi, z))
+    for p in {tuple(p) for t in tris for p in t}:        # and each corner in its own cell, so none dips between the middles
+        key = (math.floor(p[0] / g), math.floor(p[1] / g)); lo, hi = out.get(key, (p[2], p[2])); out[key] = (min(lo, p[2]), max(hi, p[2]))
+    return out
+
+
+def drop_pieces(make, H, pick, tries, load_kg, rnd, tilt):
+    """Drops pieces made by make(rnd, lod) -> (faces, kg) until the next would pass load_kg. Each is turned at random,
+    tried at `tries` places pick(rnd) offers and left at the lowest. H maps each cell a piece may cover to the height of
+    what is there. Returns [(random state, turn, offset)], to make each piece again in any LOD, and their weight."""
+    from mathutils import Euler
+    placed, mass, misses, g = [], 0.0, 0, BAY_GRID
+    while misses < 200:
+        state = rnd.getstate(); faces, kg = make(rnd, 0)
+        if mass + kg > load_kg:
+            break
+        turn = Euler((rnd.uniform(-tilt, tilt), rnd.uniform(-tilt, tilt), rnd.uniform(0, 2 * math.pi))).to_matrix()
+        cells = tri_raster([tuple(turn @ p for p in t) for f, _ in faces for t in face_tris(f)]); best = None
+        for _ in range(tries):
+            x, y = pick(rnd); di, dj = round(x / g), round(y / g)
+            if all((i + di, j + dj) in H for i, j in cells):
+                base = max(H[(i + di, j + dj)] - lo for (i, j), (lo, _) in cells.items())
+                if best is None or base < best[0]:
+                    best = (base, di, dj)
+        if best is None:
+            misses += 1; continue
+        base, di, dj = best; misses = 0
+        for (i, j), (_, hi) in cells.items():
+            H[(i + di, j + dj)] = max(H[(i + di, j + dj)], base + hi)
+        placed.append((state, turn, Vector((di * g, dj * g, base)))); mass += kg
+    return placed, mass
+
+
+def lay_pieces(B, make, placed, lod, rnd):
+    """The dropped pieces, each made again in this LOD. A face takes its first colour where it faces up, else its second."""
+    from mathutils.geometry import normal
+    for state, turn, off in placed:
+        rnd.setstate(state); faces, _ = make(rnd, lod)
+        for f, (top, side) in faces:
+            pts = [turn @ p + off for p in f]; B.face(pts, top if normal(pts).z > 0.45 else side)
+
+
+def pile_surface(B, H, H0, box, steps, colour):
+    """The pile as one surface over box = (u0, u1, v0, v1), wherever it stands above the floor under it (the far LOD)."""
+    (u0, u1, v0, v1), (k, m), g = box, steps, BAY_GRID; du, dv = (u1 - u0) / k, (v1 - v0) / m
+
+    def near(a, b):                                     # the cells round a corner, as far as halfway to the next
+        x, y = u0 + du * a, v0 + dv * b
+        return [c for i in range(math.floor((x - du / 2) / g), math.floor((x + du / 2) / g) + 1) for j in range(math.floor((y - dv / 2) / g), math.floor((y + dv / 2) / g) + 1)
+                for c in [(i, j)] if c in H0]
+    lift = lambda a, b: max((H[c] - H0[c] for c in near(a, b)), default=0.0)
+    put = lambda a, b: (u0 + du * a, v0 + dv * b, max((H[c] for c in near(a, b)), default=0.0) + 0.003)      # the highest thing round it, so the surface passes over all
+    for a in range(k):
+        for b in range(m):
+            q = [(a, b), (a + 1, b), (a + 1, b + 1), (a, b + 1)]
+            if max(lift(*c) for c in q) > 0.02:
+                B.face([put(*c) for c in q], colour)
+
+
+def towards(pts, way):
+    """A face's points in the order that makes it face `way`."""
+    from mathutils.geometry import normal
+    return list(pts) if normal(pts).dot(way) >= 0 else list(pts)[::-1]
+
+
+def closed_solid(B, faces, colour):
+    """The faces of one closed solid, turned to face outward whatever order their points came in."""
+    bm = bmesh.new(); vs = {}
+
+    def v(p):
+        key = tuple(round(c, 6) for c in p)
+        if key not in vs:
+            vs[key] = bm.verts.new(p)
+        return vs[key]
+    made = [bm.faces.new([v(p) for p in f]) for f in faces]; bmesh.ops.recalc_face_normals(bm, faces=made)
+    for f in bm.faces:
+        B.face([q.co.copy() for q in f.verts], colour)
+    bm.free()
+
+
+def prism(B, outline, put, t0, t1, colour):
+    """A closed solid: the 2D outline (may be concave) carried from t0 to t1, put(a, b, t) -> its point."""
+    lo, hi = [Vector(put(a, b, t0)) for a, b in outline], [Vector(put(a, b, t1)) for a, b in outline]; n = len(outline)
+    closed_solid(B, [lo, hi] + [[lo[k], lo[(k + 1) % n], hi[(k + 1) % n], hi[k]] for k in range(n)], colour)
+
+
+# ---- Alloy Scrap: the icon's three kinds of piece (bent sheet with punched holes and a torn end, a broken piece of
+# gear, a cut bar), each made again at random, dropped into a steel bin that fills the bay.
+SCRAP_BIN = {
+    'half': (0.78, 1.03), 'plate': 0.02, 'wall': 0.32,  # outside, to the lip's foot; the plates as drawn; its sides' height above the bay's floor
+    'lift': 0.006,                                      # clear of the ribs on the bay's floor
+    # The bay's sides are 0.827 m from its middle, their ribs 0.804 m; they narrow a little toward the tailgate. Over each wheel arch (its flank
+    # rises from |x| = 0.50, its top is 0.142 m high, from 1.00 to 1.85 m along the bay) the bin has a boxed hump, open below.
+    'hump': {'u': 0.46, 'v': (-0.48, 0.43), 'top': 0.16},
+    'lip': (0.012, 0.030), 'ribs': ((-0.85, -0.65, 0.65, 0.85), (-0.45, 0.0, 0.45), 0.05, 0.015),     # the lip's overhang and height; ribs along the sides, across the ends, wide, standing out
+    'paint': (96, 106, 70), 'paint_lit': (128, 136, 96), 'paint_shade': (70, 78, 52),      # a worn olive green: not grey, so the scrap shows against it
+    'steel_mm': 1.5, 'extra': 0.15,                     # its sheet, and its lip and ribs as a share of its plates' weight
+}
+SCRAP_PIECES = {
+    'mix': (('sheet', 0.65), ('gear', 0.15), ('bar', 0.20)), 'kg_m3': 7850, 'seed': 53,
+    'sheet': {'long': (0.28, 0.46), 'wide': (0.20, 0.32), 'thick': 0.003, 'bend': (0.35, 1.05), 'radius': 0.035, 'tear': 0.045, 'hole_r': (0.022, 0.032)},
+    'gear': {'r': (0.14, 0.22), 'thick': (0.040, 0.060), 'span': (75, 130), 'pitch': 0.050},
+    'bar': {'long': (0.26, 0.52), 'wide': (0.045, 0.065), 'cut': 0.25},
+    'spread': (0.30, 0.45), 'tries': 5, 'tilt': 0.30,    # where pieces fall: about the middle, this far either way; places tried; their lean
+}
+
+
+def scrap_tones(name):
+    """A piece's top, its sides and its cut faces."""
+    shade, middle, lit = RB_PALETTE[name]['ramp']
+    return lin(middle), mixed(shade, middle, 0.5), mixed(middle, lit, 0.55)
+
+
+def scrap_sheet(rnd, lod, S):
+    L, W = rnd.uniform(*S['long']), rnd.uniform(*S['wide']); a0 = rnd.uniform(0.30, 0.55) * L
+    bend = rnd.uniform(*S['bend']) * rnd.choice((-1, 1)); r, t = S['radius'], S['thick']; tear = [rnd.uniform(0.0, S['tear']) for _ in range(7)]
+    holes = rnd.randint(0, 2); hr = rnd.uniform(*S['hole_r']); spot = (rnd.uniform(0.0, 1.0), rnd.uniform(0.25, 0.75))
+    top, side, cut = scrap_tones('scrap_sheet'); arc = r * abs(bend); sgn = 1 if bend > 0 else -1
+
+    def at(s):                                          # (x, z) along its middle, and its slope there
+        if s <= a0:
+            return Vector((s, 0.0)), 0.0
+        if s <= a0 + arc:
+            f = (s - a0) / r
+            return Vector((a0 + r * math.sin(f), sgn * r * (1 - math.cos(f)))), sgn * f
+        e = Vector((a0 + r * math.sin(abs(bend)), sgn * r * (1 - math.cos(abs(bend)))))
+        return e + Vector((math.cos(bend), math.sin(bend))) * (s - a0 - arc), bend
+    rows = [0.0, a0] + [a0 + arc * k / (3, 1, 1)[lod] for k in range(1, (3, 1, 1)[lod] + 1)] + [L - 0.06]
+    C = (4, 2, 2)[lod]; cols = [W * j / C for j in range(C + 1)]; mid = Vector((L / 2, W / 2, 0.0))
+
+    def point(s, y, lift):
+        q, ang = at(s); return Vector((q.x - math.sin(ang) * lift, y, q.y + math.cos(ang) * lift)) - mid
+    grid = [[(s, y) for y in cols] for s in rows] + [[(L - tear[round(j * 6 / C)], y) for j, y in enumerate(cols)]]
+    T = [[point(s, y, t / 2) for s, y in row] for row in grid]; U = [[point(s, y, -t / 2) for s, y in row] for row in grid]; n = len(grid) - 1; faces = []
+    for i in range(n):
+        for j in range(C):
+            faces.append(([T[i][j], T[i + 1][j], T[i + 1][j + 1], T[i][j + 1]], (top, side)))
+            faces.append(([U[i][j], U[i][j + 1], U[i + 1][j + 1], U[i + 1][j]], (top, side)))
+        for j, way in ((0, Vector((0, -1, 0))), (C, Vector((0, 1, 0)))):
+            faces.append((towards([T[i][j], T[i + 1][j], U[i + 1][j], U[i][j]], way), (side, side)))
+    for j in range(C):
+        faces.append((towards([T[0][j], T[0][j + 1], U[0][j + 1], U[0][j]], Vector((-1, 0, 0))), (side, side)))
+        q, ang = at(L); faces.append((towards([T[n][j], T[n][j + 1], U[n][j + 1], U[n][j]], Vector((math.cos(ang), 0, math.sin(ang)))), (cut, cut)))
+    # Its punched holes, painted on both faces of the flat part, side by side across it as in the icon.
+    room = a0 - 2 * hr - 0.04
+    if holes and room > 0:
+        s0 = hr + 0.02 + room * spot[0]
+        for y0 in ((W * spot[1],) if holes == 1 else (W * 0.3, W * 0.7)):
+            ring = [(s0 + hr * math.cos(2 * math.pi * k / (10, 6, 6)[lod]), y0 + hr * math.sin(2 * math.pi * k / (10, 6, 6)[lod])) for k in range((10, 6, 6)[lod])]
+            faces.append(([point(s, y, t / 2 + 0.002) for s, y in ring], (OPENING, OPENING)))
+            faces.append(([point(s, y, -t / 2 - 0.002) for s, y in ring[::-1]], (OPENING, OPENING)))
+    area = L * W - holes * math.pi * hr * hr * (room > 0)
+    return faces, area * t
+
+
+def scrap_gear(rnd, lod, S):
+    R, th = rnd.uniform(*S['r']), rnd.uniform(*S['thick']); step = S['pitch'] / R
+    n = max(2, int(math.radians(rnd.uniform(*S['span'])) / step)); jag = [rnd.uniform(-0.25, 0.25) * step for _ in range(4)]
+    ri, rr = 0.45 * R, 0.80 * R; h0, h1 = 0.30 * step, 0.17 * step; span = n * step; top, side, cut = scrap_tones('scrap_gear')
+    pol = lambda r, a: Vector((r * math.cos(a), r * math.sin(a), 0.0)); mid_r = lambda f: rr + (ri - rr) * f
+    out = [pol(rr, 0.0)]
+    for k in range(n):
+        c = (k + 0.5) * step; out += [pol(rr, c - h0), pol(R, c - h1), pol(R, c + h1), pol(rr, c + h0)]
+    out += [pol(rr, span), pol(mid_r(0.33), span + jag[0]), pol(mid_r(0.66), span + jag[1])]
+    m = (8, 4, 4)[lod]; out += [pol(ri, span - span * k / m) for k in range(m + 1)]
+    out += [pol(mid_r(0.66), jag[2]), pol(mid_r(0.33), jag[3])]
+    c = sum(out, Vector()) / len(out); out = [p - c for p in out]; up = Vector((0, 0, th))
+    area = 0.5 * sum(a.x * b.y - b.x * a.y for a, b in zip(out, out[1:] + out[:1]))
+    faces = [([p + up for p in out], (top, side)), (out[::-1], (top, side))]
+    faces += [([a, b, b + up, a + up], (side, side)) for a, b in zip(out, out[1:] + out[:1])]
+    return faces, area * th
+
+
+def scrap_bar(rnd, lod, S):
+    Lb, w = rnd.uniform(*S['long']), rnd.uniform(*S['wide']); c = S['cut'] * w
+    slant = (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4)); torn = [rnd.uniform(0.0, 0.012) for _ in range(8)]
+    top, side, cut = scrap_tones('scrap_bar'); h = w / 2
+    ring = [(-h + c, -h), (h - c, -h), (h, -h + c), (h, h - c), (h - c, h), (-h + c, h), (-h, h - c), (-h, -h + c)]
+    near = [Vector((-Lb / 2, y, z)) for y, z in ring]; far = [Vector((Lb / 2 + slant[0] * y + slant[1] * z - torn[k], y, z)) for k, (y, z) in enumerate(ring)]
+    faces = []
+    for k in range(8):
+        a, b = k, (k + 1) % 8; way = Vector((0, (ring[a][0] + ring[b][0]) / 2, (ring[a][1] + ring[b][1]) / 2))
+        faces.append((towards([near[a], near[b], far[b], far[a]], way), (top, side)))
+    faces.append((towards(near, Vector((-1, 0, 0))), (cut, cut)))
+    tip = sum(far, Vector()) / 8
+    faces += [(towards([far[k], far[(k + 1) % 8], tip], Vector((1, 0, 0))), (cut, cut)) for k in range(8)]
+    return faces, (w * w - 2 * c * c) * Lb
+
+
+def scrap_kind(pick, P=SCRAP_PIECES):
+    k = 0.0
+    for kind, share in P['mix']:
+        k += share
+        if pick < k:
+            return kind
+    return P['mix'][-1][0]
+
+
+def scrap_piece(rnd, lod, P=SCRAP_PIECES):
+    kind = scrap_kind(rnd.random(), P)
+    faces, volume = {'sheet': scrap_sheet, 'gear': scrap_gear, 'bar': scrap_bar}[kind](rnd, lod, P[kind])
+    return faces, volume * P['kg_m3']
+
+
+# The bin and its scrap together, as approved when the pickup carried 300 kg. It is drawn for a full payload whatever
+# that is (loads.FILL_STEPS); the smaller steps hold that share of this scrap.
+SCRAP_FILL_KG = 295.0
+
+
+def scrap_bin_kg(P=SCRAP_BIN):
+    (hx, hy), p, H, M = P['half'], P['plate'], P['wall'], P['hump']; hw, hl, ht = hx - p - M['u'], M['v'][1] - M['v'][0], M['top']
+    area = (2 * (hx - p)) * (2 * (hy - p)) - 2 * hw * hl + 2 * (2 * hy * H - hl * ht) + 2 * (2 * hx * H) + 2 * (hw * hl + hl * ht + 2 * hw * ht)
+    return area * P['steel_mm'] / 1000 * 7850 * (1 + P['extra'])
+
+
+SHUT = 'xXyYzZ'                                      # a box with its underside too
+
+
+def scrap_bin_shell(B, lod, P=SCRAP_BIN):
+    """The bin: notched long sides, ends, a floor round the humps, the humps, a lip round its top and ribs outside."""
+    (hx, hy), p, H, M = P['half'], P['plate'], P['wall'], P['hump']; hu, (hv0, hv1), ht = M['u'], M['v'], M['top']; e = 0.002; z0 = P['lift']
+    body, lit, shade = lin(P['paint']), lin(P['paint_lit']), lin(P['paint_shade'])
+    side = [(-hy, z0), (hv0, z0), (hv0, ht), (hv1, ht), (hv1, z0), (hy, z0), (hy, H), (-hy, H)]
+    for s in (1, -1):
+        prism(B, side, lambda a, b, t: (t, a, b), s * (hx - p), s * hx, body)
+        B.box((-hx + p - e, hx - p + e), tuple(sorted((s * (hy - p), s * hy))), (z0, H), body, sides=SHUT)
+        L = [(hu, z0), (hu + p, z0), (hu + p, ht), (hx - p + e, ht), (hx - p + e, ht + p), (hu, ht + p)]
+        prism(B, [(s * a, b) for a, b in L], lambda a, b, t: (a, t, b), hv0, hv1, shade)          # the humps in the floor's colour: the floor stepping up
+        for y in ((hv0 - p, hv0 + e), (hv1 - e, hv1 + p)):
+            B.box(tuple(sorted((s * hu, s * (hx - p + e)))), y, (z0, ht + p), shade, sides=SHUT)
+    X, Y, n0, n1, nu = hx - p + e, hy - p + e, hv0 - p / 2, hv1 + p / 2, hu + p / 2
+    floor = [(-X, -Y), (X, -Y), (X, n0), (nu, n0), (nu, n1), (X, n1), (X, Y), (-X, Y), (-X, n1), (-nu, n1), (-nu, n0), (-X, n0)]
+    prism(B, floor, lambda a, b, t: (a, b, t), z0, z0 + 0.01, shade)
+    over, high = P['lip']
+    for s in (1, -1):
+        B.box(tuple(sorted((s * (hx - p - e), s * (hx + over)))), (-hy - over, hy + over), (H - 0.005, H + high), lit, sides=SHUT)
+        B.box((-hx + 0.001, hx - 0.001), tuple(sorted((s * (hy - p - e), s * (hy + over - 0.001)))), (H - 0.005, H + high), lit, sides=SHUT)
+    if lod < 2:
+        along, across, wide, out = P['ribs']
+        for s in (1, -1):
+            for v in along:
+                B.box(tuple(sorted((s * (hx - 0.003), s * (hx + out)))), (v - wide / 2, v + wide / 2), (z0 + 0.004, H - 0.006), body, sides=SHUT)
+            for u in across:
+                B.box((u - wide / 2, u + wide / 2), tuple(sorted((s * (hy - 0.003), s * (hy + out)))), (z0 + 0.004, H - 0.006), body, sides=SHUT)
+
+
+def scrap_bin(lod, share=1.0, P=SCRAP_BIN, S=SCRAP_PIECES):
+    import random
+    B = Builder(); B.wound = True; B.sharp_deg = 30.0; (hx, hy), p, M, g = P['half'], P['plate'], P['hump'], BAY_GRID
+    H0 = {}
+    for i in range(math.floor((-hx + p) / g), math.ceil((hx - p) / g)):
+        for j in range(math.floor((-hy + p) / g), math.ceil((hy - p) / g)):
+            u, v = (i + 0.5) * g, (j + 0.5) * g
+            if abs(u) < hx - p - 0.002 and abs(v) < hy - p - 0.002:
+                H0[(i, j)] = M['top'] + p if abs(u) > M['u'] - 0.002 and M['v'][0] - p < v < M['v'][1] + p else P['lift'] + 0.01
+    H = dict(H0); rnd = random.Random(S['seed']); sx, sy = S['spread']
+    tare = scrap_bin_kg(P); load = (SCRAP_FILL_KG - tare) * share       # the same seed, so a smaller pile is the first pieces of the full one
+    placed, mass = drop_pieces(scrap_piece, H, lambda r: (r.gauss(0.0, sx), r.gauss(0.0, sy)), S['tries'], load, rnd, S['tilt'])
+    scrap_bin_shell(B, lod, P)
+    if lod < 2:
+        lay_pieces(B, scrap_piece, placed, lod, rnd)
+    else:
+        pile_surface(B, H, H0, (-hx + p, hx - p, -hy + p, hy - p), (8, 10), scrap_tones('scrap_sheet')[0])
+    kinds = {}
+    for state, _, _ in placed:
+        rnd.setstate(state); kind = scrap_kind(rnd.random(), S); kinds[kind] = kinds.get(kind, 0) + 1
+    top = max(H.values()); total = mass + tare
+    B.weight = {'pieces': len(placed), 'of_each': kinds, 'load_kg': round(mass, 1), 'bin_kg': round(tare, 1), 'total_kg': round(total, 1), 'pile_top_m': round(top, 3),
+                'estimated_as': 'steel scrap in a %.1f mm steel bin' % P['steel_mm']}
+    return B
+
+
+# ---- Slag: bulk, a loose heap straight on the bay's floor, its lumps settling over the wheel arches too. Pitted grey
+# rock, some lumps with the icon's glassy teal crust and its rusty broken edge.
+SLAG_HEAP = {
+    'size': (0.15, 0.115, 0.09), 'scale': (1.0, 2.0), 'points': (16, 9), 'kg_m3': 2400, 'seed': 59,      # air-cooled slag is full of bubbles
+    'load_kg': 290.0, 'spread': (0.28, 0.40), 'tries': 6, 'tilt': 0.25, 'arch_from': 0.48,     # the arches' flanks start rising 0.50 m out
+    'crust': (0.35, 0.55, 0.45),                         # the share of lumps with a crust; how far a face leans toward it to be glass, or its rusty edge
+    'tones': {'top': (88, 86, 84), 'side': (62, 61, 64), 'glass': (60, 87, 92), 'glass_side': (40, 64, 69), 'crack': (180, 148, 95)},
+}
+
+
+def slag_lump(rnd, lod, P=SLAG_HEAP):
+    s = rnd.uniform(*P['scale']); L = {'shape': 'broken', 'size': tuple(v * s for v in P['size']), 'points': P['points']}
+    if lod:                                             # a far lump has fewer corners, so its foot is higher: stand it where the near one stands
+        import random
+        near = random.Random(); near.setstate(rnd.getstate()); full = {(round(p.x, 6), round(p.y, 6)): p.z for f, _ in lump_shape(near, L, 0)[0] for p in f}
+    faces, vol = lump_shape(rnd, L, lod)
+    if lod:
+        dz = next((full[k] - p.z for f, _ in faces for p in f for k in [(round(p.x, 6), round(p.y, 6))] if k in full), 0.0)      # a corner both share
+        faces = [([p + Vector((0, 0, dz)) for p in f], n) for f, n in faces]
+    crust = rnd.random() < P['crust'][0]; d = Vector((rnd.uniform(-0.7, 0.7), rnd.uniform(-0.7, 0.7), 1.0)).normalized(); T = {k: lin(v) for k, v in P['tones'].items()}
+    out = []
+    for f, n in faces:
+        k = n.dot(d) if crust else -1.0
+        out.append((f, (T['glass'], T['glass_side']) if k > P['crust'][1] else (T['crack'], T['crack']) if k > P['crust'][2] else (T['top'], T['side'])))
+    return out, vol * P['kg_m3']
+
+
+def slag_heap(lod, share=1.0, P=SLAG_HEAP):
+    import random
+    B = Builder(); B.wound = True; B.sharp_deg = 35.0; g = BAY_GRID; wx = loads.BAY_WALLS['ribs'] - 0.01
+    vy = (BAY_MIDDLE - loads.BAY_WALLS['y'][1] + 0.02, BAY_MIDDLE - loads.BAY_WALLS['y'][0] - 0.02); H0 = {}
+    for i in range(math.floor(-wx / g), math.ceil(wx / g)):
+        for j in range(math.floor(vy[0] / g), math.ceil(vy[1] / g)):
+            u, v = (i + 0.5) * g, (j + 0.5) * g
+            if abs(u) < wx and vy[0] < v < vy[1]:
+                H0[(i, j)] = loads.arch_height(BAY_MIDDLE - v) if abs(u) > SLAG_HEAP['arch_from'] else 0.0
+    H = dict(H0); rnd = random.Random(P['seed']); sx, sy = P['spread']
+    placed, mass = drop_pieces(slag_lump, H, lambda r: (r.gauss(0.0, sx), r.gauss(0.0, sy)), P['tries'], P['load_kg'] * share, rnd, P['tilt'])
+    if lod < 2:
+        lay_pieces(B, slag_lump, placed, lod, rnd)
+    else:
+        pile_surface(B, H, H0, (-wx, wx, vy[0], vy[1]), (8, 10), lin(P['tones']['top']))
+    B.weight = {'pieces': len(placed), 'piece_kg': 'about %.1f' % (mass / len(placed)), 'load_kg': round(mass, 1), 'total_kg': round(mass, 1),
+                'heap_top_m': round(max(H.values()), 3), 'estimated_as': 'air-cooled slag lumps, %d kg/m3' % P['kg_m3']}
+    return B
+
+
 # Size in the world: the width of the bottle's wall, in metres. Real bottles of this form are about
 # 0.30 to 0.38 m across; the game's is larger so that a load reads from the camera and tiles the
 # pickup's bay (1.60 m wide, 1.10 m between the wheel arches): 0.53 m across the rings puts three
@@ -663,7 +1857,7 @@ def tall_cylinder(lod, body, mark, top=None, pale=False, P=None):
 # Owner, 2026-11-30: one layer, ten to a pickup, touching, all facing the same way. Decided for
 # Coal Gas; it applies to every good in the same bottle because the size is the same.
 GOODS = {good: {'part': gas_bottle, 'wall_width_m': 0.502,
-                'load': {'vehicle': 'pickup', 'count': 10, 'rows_from_cab': [3, 2, 2, 3], 'layers': 1},
+                'shape': 'bottle',
                 'kwargs': {'colours': spec['colours'], 'mark': spec['mark']}}
          for good, spec in list(RB_BOTTLED_GASES.items()) + list(RB_SHIPPING_BOTTLES.items())}
 
@@ -671,6 +1865,28 @@ GOODS = {good: {'part': gas_bottle, 'wall_width_m': 0.502,
 # Canisters and drums (owner, 2026-11-30): about real size, the canister a 5 litre can. Both stand in one layer, and a
 # drum travels without the puddle its icon shows. Naphtha, the oil
 # fractions and the beaker goods travel in barrels too, and the tube-rack goods in caged cubes.
+# The fuel cans' goods travel in barrels (owner, 6 December): Kerosene blue with a yellow top and a yellow droplet
+# and no label; Solvent in its tin's teal with a brassy top like the tin's. Diesel follows the same scheme in its
+# can's yellow (mine: a plain steel top and a navy droplet), and Solvent keeps a cream band like its tin's label.
+FUEL_BARRELS = {
+    'diesel':   dict(body='enamel_yellow', band=None, top='steel', drop=('ink_print', 'cream_print')),
+    'kerosene': dict(body='enamel_cobalt', band=None, top='enamel_yellow', drop=('drop_yellow', 'cream_print')),
+    'solvent':  dict(body='tin_teal', band='cream', top='tin_gold', drop=('ink_print', 'cream_print')),
+}
+# The heavy oils (owner, 6 December): Vacuum Residue and Oil Waste in brown drums; Lubricant in green plastic cans like
+# the sodium hydroxide can (the canister). Mine: Tar black with a cream-edged droplet; Oil Waste told apart from
+# Vacuum Residue by a cream band and rust, as old drums hold used oil; Lubricant's cap in its oiler's brass and an amber
+# droplet of oil on its label.
+HEAVY_OIL_BARRELS = {
+    'tar':            dict(body='drum_black', band=None, top='drum_black', drop=('ink_print', 'cream_print'), outline='cream_print'),
+    'vacuum_residue': dict(body='drum_brown', band=None, top='steel', drop=('ink_print', 'cream_print')),
+    'oil_waste':      dict(body='drum_brown', band='cream', top='steel', drop=('ink_print', 'cream_print'), rust=True),
+}
+OIL_CANS = {
+    'lubricant': dict(body='oiler_green', cap='oiler_brass', mark={'drop': ('oil_stream', 'cream_print')}),
+}
+
+
 def chemical_goods():
     out = {}
     for good, (_, part, _, spec) in list(RB_CONTAINER_GOODS.items()) + list(RB_SHIPPING_BARRELS.items()):
@@ -678,6 +1894,10 @@ def chemical_goods():
             out[good] = {'part': canister, 'wall_width_m': 0.1992, 'shape': 'can', 'kwargs': spec}
         elif part == 'rb_drum':
             out[good] = {'part': steel_drum, 'wall_width_m': loads.DRUM_D / (2 * (RB_DRUM['R'] + RB_DRUM['rim'][1])), 'shape': 'drum', 'kwargs': spec}
+    for good, spec in OIL_CANS.items():
+        out[good] = {'part': canister, 'wall_width_m': 0.1992, 'shape': 'can', 'kwargs': spec}
+    for good, spec in list(FUEL_BARRELS.items()) + list(HEAVY_OIL_BARRELS.items()):
+        out[good] = {'part': steel_drum, 'wall_width_m': loads.DRUM_D / (2 * (RB_DRUM['R'] + RB_DRUM['rim'][1])), 'shape': 'drum', 'kwargs': spec}
     for good, (_, part, _, spec) in RB_CONTAINER_GOODS.items():
         if part == 'rb_iso_tank':               # the bulk prop: 4 m to a unit; 6.1 m long, so it has no pickup load
             out[good + '_iso_tank'] = {'part': iso_tank, 'wall_width_m': 4.0, 'kwargs': {'body': spec['body'], 'formula_text': spec['formula']}}
@@ -691,16 +1911,52 @@ def chemical_goods():
     for good, spec in RB_SHIPPING_CUBES.items():
         out[good] = {'part': caged_cube, 'wall_width_m': 1.0, 'shape': 'cube', 'kwargs': spec,      # already in metres
                      'looks': {loads.cube_suffix(shown): {'shown': shown} for _, shown in loads.CUBE_FILLS}}
-    for spec in (v for v in out.values() if 'shape' in v):
-        layout = loads.LAYOUTS[spec['shape']]; pts = layout['positions']()
-        spec['load'] = {'vehicle': 'pickup', 'count': len(pts), 'layers': layout['layers'], 'layer_height_m': layout['layer_height'],
-                        'positions_m': [[round(x, 4), round(y, 4), layer] for x, y, layer in pts]}
-        if spec['shape'] in ('can', 'tall'):
-            spec['load']['rows_from_cab'] = [n for _, n in (loads.can_rows if spec['shape'] == 'can' else loads.tall_rows)()]
+    for good in ALLOY_PALLETS:
+        out[good] = {'part': alloy_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
+    for good in METAL_PALLETS:
+        out[good] = {'part': metal_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
+    for good in METAL_PALLETS_2:
+        out[good] = {'part': metal_pallet_2, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
+    for good in SQUARE_DRUMS:
+        out[good] = {'part': square_drum_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
+    out['rare_earths'] = {'part': rare_earths_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {}}      # already in metres
+    for good in BULK_LUMPS:
+        out[good] = {'part': bulk_bag_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
+    out['alloy_scrap'] = {'part': scrap_bin, 'wall_width_m': 1.0, 'shape': 'bay', 'kwargs': {}}      # already in metres
+    out['slag'] = {'part': slag_heap, 'wall_width_m': 1.0, 'shape': 'bay', 'kwargs': {}}
+    for spec in (v for v in out.values() if v.get('shape') == 'bay'):         # a heap for each step: a quarter of the full one and so on
+        spec['looks'] = {loads.bay_suffix(step): {'share': step} for step in reversed(loads.FILL_STEPS)}
     return out
 
 
+def pickup_load(good, shape):
+    """Where the load stands on the pickup, and what each step of it shows (loads.FILL_STEPS): a full bay is a full payload
+    for every good, a quarter of the payload the first quarter of the bay from the cab back, or the look of the one prop."""
+    layout = loads.LAYOUTS[shape]; pts = layout['positions']()
+    load = {'vehicle': 'pickup', 'count': len(pts), 'layers': layout['layers'], 'layer_height_m': layout['layer_height'],
+            'positions_m': [[round(x, 4), round(y, 4), layer] for x, y, layer in pts]}
+    if 'rows' in layout:
+        load['rows_from_cab'] = layout['rows']()
+    load['steps'] = []
+    for step in loads.FILL_STEPS:
+        row = {'share': step, **{'%s_kg' % v: round(kg * step) for v, kg in loads.PAYLOAD_KG.items()}}
+        if shape == 'cube':
+            row['prop'] = good + loads.cube_suffix(loads.cube_look(step * loads.CUBE_LITRES))
+        elif shape == 'bay':
+            row['prop'] = good + loads.bay_suffix(step)
+        else:
+            row['count'] = loads.step_count(shape, step)
+        load['steps'].append(row)
+    load['drawn_as'] = 'the nearest step to its share of the payload, at least the first: loads.fill_step'
+    return load
+
+
 GOODS.update(chemical_goods())
+for _good, _spec in GOODS.items():
+    if 'shape' in _spec:
+        _spec['load'] = pickup_load(_good, _spec['shape'])
+        if _spec['shape'] in loads.CONTAINERS:
+            _spec['container'] = _spec['shape']
 
 if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--') + 1:]; out = Path(args[0]).resolve(); out.mkdir(parents=True, exist_ok=True)
@@ -709,13 +1965,16 @@ if __name__ == '__main__':
         spec = GOODS[good]; looks = spec.get('looks', {'': {}}); report = {'good': good, 'standard': RB_STANDARD_REVISION, 'wall_width_m': spec['wall_width_m'], 'load': spec.get('load'), 'lods': []}
         if 'of' in spec:
             report['of'] = spec['of']
-        if 'looks' in spec:
+        if spec.get('shape') == 'cube':
             report['fill'] = {'capacity': loads.CUBE_LITRES, 'unit': 'L', 'empty': 'no prop',
                               'looks': [{'at_least_share': least, 'shown_share': shown, 'prop': good + loads.cube_suffix(shown)} for least, shown in loads.CUBE_FILLS]}
         for look, lod in ((look, lod) for look in looks for lod in (0, 1, 2)):
             bpy.ops.wm.read_factory_settings(use_empty=True)
             tag = look.lstrip('_') + '_lod%d' % lod if look else 'lod%d' % lod
-            ob = spec['part'](lod, **spec['kwargs'], **looks[look]).finish('%s_%s' % (good, tag), spec['wall_width_m'])
+            built = spec['part'](lod, **spec['kwargs'], **looks[look])
+            if spec.get('load') and not look:   # what one of it really weighs, for reference; the load drawn does not depend on it
+                report['weight'] = built.weight if hasattr(built, 'weight') else loads.weigh(good, spec['container'])
+            ob = built.finish('%s_%s' % (good, tag), spec['wall_width_m'])
             bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
             opts = dict(filepath=str(out / ('%s_%s.glb' % (good, tag))), export_format='GLB', use_selection=True, export_apply=True, export_yup=True)
             if 'export_vertex_color' in keys:

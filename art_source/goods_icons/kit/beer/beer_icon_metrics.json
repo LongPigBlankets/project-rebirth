@@ -1,0 +1,162 @@
+{
+  "revision": "beer_v2",
+  "objects": 41,
+  "structural_hosts": [
+    "rb_beer_can",
+    "rb_beer_can_lid",
+    "rb_beer_mug",
+    "rb_beer_mug_beer",
+    "rb_beer_mug_handle",
+    "rb_beer_foam",
+    "rb_beer_foam_lobe_0",
+    "rb_beer_foam_lobe_1",
+    "rb_beer_foam_lobe_2",
+    "rb_beer_foam_lobe_3",
+    "rb_beer_foam_lobe_4"
+  ],
+  "topology": "a green drinks can, opened, behind a panelled glass mug of beer with a thick base and a handle, its head of foam mounding over the rim",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "part": {
+      "can": [
+        0.0,
+        0.0
+      ],
+      "mug": [
+        0.68,
+        -0.922
+      ]
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.13 x 4.48 x 2.43"
+  ],
+  "mesh_checks": {
+    "rb_beer_can": {
+      "vertices": 2082,
+      "faces": 2240,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beer_can_lid": {
+      "vertices": 1762,
+      "faces": 1920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beer_mug": {
+      "vertices": 9122,
+      "faces": 9280,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beer_mug_beer": {
+      "vertices": 12962,
+      "faces": 13120,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beer_mug_handle": {
+      "vertices": 1032,
+      "faces": 1010,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beer_foam": {
+      "vertices": 770,
+      "faces": 896,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beer_foam_lobe_0": {
+      "vertices": 1538,
+      "faces": 1600,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beer_foam_lobe_1": {
+      "vertices": 1474,
+      "faces": 1536,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beer_foam_lobe_2": {
+      "vertices": 1538,
+      "faces": 1600,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beer_foam_lobe_3": {
+      "vertices": 1538,
+      "faces": 1600,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_beer_foam_lobe_4": {
+      "vertices": 1474,
+      "faces": 1536,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.382,
+    "target": [
+      0.563,
+      -1.92,
+      1.142
+    ]
+  }
+}

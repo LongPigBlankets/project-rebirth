@@ -1,0 +1,107 @@
+{
+  "revision": "tungsten_v1",
+  "objects": 4,
+  "structural_hosts": [
+    "rb_tu_rod_0",
+    "rb_tu_rod_1",
+    "rb_tu_rod_2",
+    "rb_tu_rod_3"
+  ],
+  "topology": "four TIG welding electrodes with green tips, fanned out",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "rod",
+  "dimensions": {
+    "part": {
+      "form": "electrodes",
+      "turn": 62.0
+    }
+  },
+  "camera_degrees": [
+    34.99999983559887,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.73 x 3.24 x 0.15"
+  ],
+  "mesh_checks": {
+    "rb_tu_rod_0": {
+      "vertices": 1466,
+      "faces": 1488,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tu_rod_1": {
+      "vertices": 1466,
+      "faces": 1488,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tu_rod_2": {
+      "vertices": 1466,
+      "faces": 1488,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tu_rod_3": {
+      "vertices": 1466,
+      "faces": 1488,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.059,
+    "target": [
+      1.089,
+      1.379,
+      0.242
+    ]
+  }
+}

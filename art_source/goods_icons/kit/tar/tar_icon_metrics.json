@@ -1,0 +1,187 @@
+{
+  "revision": "tar_v1",
+  "objects": 18,
+  "structural_hosts": [
+    "rb_tar_bucket_wall",
+    "rb_tar_bucket_rim",
+    "rb_tar_bucket_tar",
+    "rb_tar_bucket_drip",
+    "rb_tar_bucket_ear_0",
+    "rb_tar_bucket_ear_1",
+    "rb_tar_bucket_bail",
+    "rb_tar_bucket_blob"
+  ],
+  "topology": "a galvanised bucket full of tar, tar run over the rim and down its side, its handle resting against it, and a blob of tar beside it",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "bucket",
+  "dimensions": {
+    "part": {
+      "top": 0.5,
+      "foot": 0.37,
+      "height": 0.86,
+      "wall": 0.012,
+      "beads": [
+        [
+          0.7,
+          0.013,
+          0.022
+        ],
+        [
+          0.13,
+          0.011,
+          0.02
+        ]
+      ],
+      "rim": 0.02,
+      "tar": 0.03,
+      "ears": {
+        "z": 0.7,
+        "size": [
+          0.07,
+          0.1,
+          0.014
+        ]
+      },
+      "bail": {
+        "r": 0.013,
+        "tall": 1.05
+      },
+      "drip": {
+        "az": 22.0,
+        "end": 0.5,
+        "widths": [
+          0.075,
+          0.066,
+          0.056,
+          0.052,
+          0.09
+        ]
+      },
+      "blob": {
+        "at": [
+          0.56,
+          -0.3
+        ],
+        "size": [
+          0.125,
+          0.085,
+          0.032
+        ]
+      }
+    }
+  },
+  "camera_degrees": [
+    61.99999717184774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.21 x 1.07 x 0.94"
+  ],
+  "mesh_checks": {
+    "rb_tar_bucket_wall": {
+      "vertices": 23682,
+      "faces": 23840,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tar_bucket_rim": {
+      "vertices": 3220,
+      "faces": 3202,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tar_bucket_tar": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tar_bucket_drip": {
+      "vertices": 465,
+      "faces": 465,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tar_bucket_ear_0": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tar_bucket_ear_1": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tar_bucket_bail": {
+      "vertices": 784,
+      "faces": 770,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_tar_bucket_blob": {
+      "vertices": 642,
+      "faces": 704,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.359,
+    "target": [
+      0.078,
+      -0.023,
+      0.483
+    ]
+  }
+}

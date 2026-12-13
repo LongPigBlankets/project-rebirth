@@ -1,0 +1,195 @@
+{
+  "revision": "tantalum_v2",
+  "objects": 16,
+  "structural_hosts": [
+    "rb_ta_block",
+    "rb_ta_capacitor_0",
+    "rb_ta_capacitor_1"
+  ],
+  "topology": "a tantalum block with two tantalum capacitors on it",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "block_low",
+  "dimensions": {
+    "part": {
+      "block": {
+        "foot": [
+          1.0,
+          2.37
+        ],
+        "top": [
+          1.0,
+          2.37
+        ],
+        "high": 0.68,
+        "round": 0.055,
+        "cap": 0.022
+      },
+      "dots": {
+        "end": [
+          [
+            0.3,
+            0.994
+          ],
+          [
+            0.994,
+            0.12
+          ],
+          [
+            0.994,
+            0.994
+          ]
+        ],
+        "side": [
+          [
+            0.08,
+            0.994
+          ],
+          [
+            0.994,
+            0.1
+          ],
+          [
+            0.994,
+            0.994
+          ]
+        ]
+      },
+      "body": [
+        [
+          0.0,
+          0.13
+        ],
+        [
+          0.05,
+          0.172
+        ],
+        [
+          0.13,
+          0.226
+        ],
+        [
+          0.24,
+          0.278
+        ],
+        [
+          0.36,
+          0.295
+        ],
+        [
+          0.47,
+          0.258
+        ],
+        [
+          0.55,
+          0.162
+        ],
+        [
+          0.59,
+          0.0
+        ]
+      ],
+      "flat": 0.84,
+      "legs": {
+        "r": 0.027,
+        "in": 0.092,
+        "out": 0.112,
+        "long": 0.44
+      },
+      "at": [
+        [
+          0.2,
+          -0.43,
+          50.0
+        ],
+        [
+          -0.1,
+          0.82,
+          108.0
+        ]
+      ]
+    }
+  },
+  "camera_degrees": [
+    62.99999833804013,
+    0.0,
+    28.99999966863366
+  ],
+  "validation": [
+    "bbox world 1.00 x 2.37 x 1.18"
+  ],
+  "mesh_checks": {
+    "rb_ta_block": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_ta_capacitor_0": {
+      "vertices": 5378,
+      "faces": 5472,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_ta_capacitor_1": {
+      "vertices": 5378,
+      "faces": 5472,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.222,
+    "target": [
+      0.116,
+      -0.209,
+      0.611
+    ]
+  }
+}

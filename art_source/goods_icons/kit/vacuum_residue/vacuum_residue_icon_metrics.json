@@ -1,0 +1,143 @@
+{
+  "revision": "vacuum_residue_v1",
+  "objects": 12,
+  "structural_hosts": [
+    "rb_saucepan_pan",
+    "rb_saucepan_lip",
+    "rb_saucepan_residue",
+    "rb_saucepan_spill",
+    "rb_saucepan_handle"
+  ],
+  "topology": "a dark steel saucepan with a long holed handle, full to the brim of thick brown residue, a heavy lobe of it slumped over the lip",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "pan",
+  "dimensions": {
+    "part": {
+      "top": 0.5,
+      "foot": 0.46,
+      "height": 0.4,
+      "wall": 0.016,
+      "lip": 0.016,
+      "handle": {
+        "az": 130.0,
+        "tilt": 14.0,
+        "long": 0.8,
+        "wide": [
+          0.2,
+          0.19
+        ],
+        "thick": 0.035,
+        "hole": [
+          0.69,
+          0.036
+        ],
+        "light": 0.026
+      },
+      "spill": {
+        "az": -58.0,
+        "start": 0.16,
+        "end": 0.07,
+        "half_width": [
+          0.13,
+          0.21
+        ],
+        "thick": 0.042,
+        "crest": 0.011
+      }
+    }
+  },
+  "camera_degrees": [
+    51.999999170302104,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.35 x 1.50 x 0.59"
+  ],
+  "mesh_checks": {
+    "rb_saucepan_pan": {
+      "vertices": 9442,
+      "faces": 9600,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_saucepan_lip": {
+      "vertices": 2576,
+      "faces": 2562,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_saucepan_residue": {
+      "vertices": 322,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_saucepan_spill": {
+      "vertices": 3294,
+      "faces": 3292,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_saucepan_handle": {
+      "vertices": 412,
+      "faces": 769,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.508,
+    "target": [
+      -0.165,
+      0.088,
+      0.438
+    ]
+  }
+}

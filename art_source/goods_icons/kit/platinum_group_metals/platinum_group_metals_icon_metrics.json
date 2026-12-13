@@ -1,0 +1,275 @@
+{
+  "revision": "platinum_group_metals_v3",
+  "objects": 14,
+  "structural_hosts": [
+    "rb_pgm_crucible",
+    "rb_pgm_lid",
+    "rb_pgm_bar"
+  ],
+  "topology": "a thick-walled platinum crucible with its lid leaning back on it, and a small bar",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "crucible",
+  "dimensions": {
+    "part": {
+      "cup": {
+        "outer": [
+          [
+            0.56,
+            0.03
+          ],
+          [
+            0.62,
+            0.35
+          ],
+          [
+            0.71,
+            0.7
+          ],
+          [
+            0.82,
+            1.0
+          ],
+          [
+            0.92,
+            1.18
+          ],
+          [
+            1.0,
+            1.28
+          ]
+        ],
+        "lip": [
+          [
+            1.032,
+            1.305
+          ],
+          [
+            1.046,
+            1.33
+          ],
+          [
+            1.034,
+            1.352
+          ],
+          [
+            0.96,
+            1.362
+          ],
+          [
+            0.89,
+            1.356
+          ],
+          [
+            0.868,
+            1.336
+          ],
+          [
+            0.866,
+            1.29
+          ]
+        ],
+        "wall": 0.13,
+        "floor": 0.16,
+        "tall": 1.09,
+        "strips": [
+          40.0,
+          100.0
+        ],
+        "dots": 82.0,
+        "inside": [
+          66,
+          68,
+          78
+        ],
+        "streak": [
+          [
+            40.0,
+            52.0
+          ],
+          [
+            0.2,
+            1.22
+          ]
+        ],
+        "thin": [
+          [
+            60.0,
+            63.0
+          ],
+          [
+            0.3,
+            1.16
+          ]
+        ]
+      },
+      "lid": {
+        "r": 0.95,
+        "thick": 0.12,
+        "side": [
+          0.55,
+          0.83
+        ],
+        "face": -65.0,
+        "lean": 27.0,
+        "round": {
+          "round": 0.04,
+          "strips": [
+            34.0,
+            94.0
+          ],
+          "dots": 64.0,
+          "end_lit": [
+            176,
+            174,
+            178
+          ],
+          "end_dim": [
+            108,
+            109,
+            118
+          ]
+        },
+        "rim": [
+          0.84,
+          0.92
+        ]
+      },
+      "bar": {
+        "size": {
+          "foot": [
+            0.9,
+            1.95
+          ],
+          "top": [
+            0.66,
+            1.71
+          ],
+          "high": 0.46,
+          "round": 0.045,
+          "cap": 0.016
+        },
+        "at": [
+          1.05,
+          -1.05
+        ],
+        "dots": {
+          "end": [
+            [
+              0.4,
+              0.994
+            ],
+            [
+              0.994,
+              0.2
+            ],
+            [
+              0.994,
+              0.994
+            ]
+          ],
+          "side": [
+            [
+              0.3,
+              0.994
+            ],
+            [
+              0.994,
+              0.1
+            ],
+            [
+              0.994,
+              0.994
+            ]
+          ]
+        }
+      },
+      "lid_at": [
+        1.5564,
+        -0.1765,
+        0.8337
+      ],
+      "bar_back": 0.0
+    }
+  },
+  "camera_degrees": [
+    67.99999733881295,
+    0.0,
+    50.0000002530119
+  ],
+  "validation": [
+    "bbox world 3.24 x 3.06 x 1.72"
+  ],
+  "mesh_checks": {
+    "rb_pgm_crucible": {
+      "vertices": 16514,
+      "faces": 16704,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pgm_lid": {
+      "vertices": 4176,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pgm_bar": {
+      "vertices": 296,
+      "faces": 294,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.962,
+    "target": [
+      0.707,
+      -0.35,
+      0.768
+    ]
+  }
+}

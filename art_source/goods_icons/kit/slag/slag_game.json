@@ -1,0 +1,85 @@
+{
+  "good": "slag",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 1,
+    "layers": 1,
+    "layer_height_m": 0.0,
+    "positions_m": [
+      [
+        0.0,
+        1.4,
+        0
+      ]
+    ],
+    "steps": [
+      {
+        "share": 0.25,
+        "pickup_kg": 250,
+        "lorry_kg": 1250,
+        "prop": "slag_fill25"
+      },
+      {
+        "share": 0.5,
+        "pickup_kg": 500,
+        "lorry_kg": 2500,
+        "prop": "slag_fill50"
+      },
+      {
+        "share": 0.75,
+        "pickup_kg": 750,
+        "lorry_kg": 3750,
+        "prop": "slag_fill75"
+      },
+      {
+        "share": 1.0,
+        "pickup_kg": 1000,
+        "lorry_kg": 5000,
+        "prop": "slag"
+      }
+    ],
+    "drawn_as": "the nearest step to its share of the payload, at least the first: loads.fill_step"
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 1878,
+      "vertices": 1121,
+      "height_m": 0.372,
+      "width_m": 1.43,
+      "depth_m": 2.087,
+      "base_z": 0.0,
+      "bytes": 127528
+    },
+    {
+      "lod": 1,
+      "triangles": 1102,
+      "vertices": 733,
+      "height_m": 0.371,
+      "width_m": 1.43,
+      "depth_m": 2.043,
+      "base_z": 0.0,
+      "bytes": 90864
+    },
+    {
+      "lod": 2,
+      "triangles": 152,
+      "vertices": 95,
+      "height_m": 0.372,
+      "width_m": 1.588,
+      "depth_m": 2.095,
+      "base_z": 0.003,
+      "bytes": 6044
+    }
+  ],
+  "weight": {
+    "pieces": 91,
+    "piece_kg": "about 3.2",
+    "load_kg": 289.2,
+    "total_kg": 289.2,
+    "heap_top_m": 0.372,
+    "estimated_as": "air-cooled slag lumps, 2400 kg/m3"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "revision": "magnetic_core_v1",
+  "objects": 83,
+  "structural_hosts": [
+    "rb_mc_closed",
+    "rb_mc_cut",
+    "rb_symbol_border",
+    "rb_symbol_magnet"
+  ],
+  "topology": "cut wound core lying with its legs toward us and closed wound core standing behind it, with a horseshoe magnet",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36,
+    "unlit_below": 0.2
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "cores",
+  "dimensions": {
+    "part": {
+      "cut": {
+        "x": [
+          0.0,
+          1.0
+        ],
+        "back": 0.7,
+        "legs": 0.7,
+        "high": 0.36,
+        "round": 0.2,
+        "wrap": 0.045,
+        "inner": 0.06,
+        "slot_round": 0.05,
+        "gap": 0.075
+      },
+      "closed": {
+        "x": [
+          0.28,
+          1.4
+        ],
+        "y": [
+          0.84,
+          1.24
+        ],
+        "z": [
+          0.0,
+          1.05
+        ],
+        "thick": 0.25,
+        "round": 0.3,
+        "wraps": 5
+      },
+      "sheen": [
+        [
+          0.12,
+          1.34
+        ],
+        -0.25,
+        0.3
+      ],
+      "sheen_colours": [
+        [
+          0.0,
+          [
+            176,
+            160,
+            100
+          ]
+        ],
+        [
+          0.14,
+          [
+            200,
+            152,
+            74
+          ]
+        ],
+        [
+          0.26,
+          [
+            204,
+            134,
+            84
+          ]
+        ],
+        [
+          0.39,
+          [
+            164,
+            92,
+            118
+          ]
+        ],
+        [
+          0.5,
+          [
+            112,
+            82,
+            146
+          ]
+        ],
+        [
+          0.66,
+          [
+            66,
+            106,
+            166
+          ]
+        ],
+        [
+          0.79,
+          [
+            82,
+            124,
+            138
+          ]
+        ],
+        [
+          0.91,
+          [
+            146,
+            142,
+            84
+          ]
+        ],
+        [
+          1.0,
+          [
+            126,
+            130,
+            116
+          ]
+        ]
+      ],
+      "sheen_bands": 19,
+      "sheen_wraps": 3,
+      "symbol": {
+        "out": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "camera_degrees": [
+    60.000001669652114,
+    0.0,
+    36.00000100179127
+  ],
+  "validation": [
+    "bbox world 4.53 x 4.81 x 3.41"
+  ],
+  "mesh_checks": {
+    "rb_mc_closed": {
+      "vertices": 400,
+      "faces": 400,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mc_cut": {
+      "vertices": 248,
+      "faces": 126,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_border": {
+      "vertices": 252,
+      "faces": 128,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_magnet": {
+      "vertices": 252,
+      "faces": 128,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.085,
+    "target": [
+      0.877,
+      0.376,
+      0.677
+    ]
+  }
+}

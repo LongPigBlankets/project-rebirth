@@ -1,0 +1,178 @@
+{
+  "revision": "zinc_v2",
+  "objects": 22,
+  "structural_hosts": [
+    "rb_zinc_lower",
+    "rb_zinc_floor_lower",
+    "rb_zinc_upper",
+    "rb_zinc_floor_upper"
+  ],
+  "topology": "two stepped zinc slabs with half-round notches",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "slabs",
+  "dimensions": {
+    "part": {
+      "lower": {
+        "foot": [
+          1.0,
+          1.86
+        ],
+        "top": [
+          0.886,
+          1.77
+        ],
+        "high": 0.205,
+        "round": 0.03,
+        "notch": [
+          -0.045,
+          0.118,
+          0.055
+        ],
+        "notch_rim": 0.014
+      },
+      "upper": {
+        "foot": [
+          0.65,
+          1.49
+        ],
+        "top": [
+          0.536,
+          1.4
+        ],
+        "high": 0.205,
+        "round": 0.03,
+        "notch": [
+          -0.03,
+          0.092,
+          0.055
+        ],
+        "notch_rim": 0.014
+      },
+      "at": [
+        0.0,
+        0.105
+      ],
+      "dots": {
+        "end": [
+          [
+            0.625,
+            0.994
+          ],
+          [
+            0.93,
+            0.02
+          ],
+          [
+            0.994,
+            0.1
+          ],
+          [
+            0.994,
+            0.994
+          ]
+        ],
+        "side": [
+          [
+            0.01,
+            0.994
+          ],
+          [
+            0.985,
+            0.01
+          ],
+          [
+            0.994,
+            0.994
+          ]
+        ],
+        "gain": 3.2
+      }
+    }
+  },
+  "camera_degrees": [
+    78.49999933854936,
+    0.0,
+    16.500000459154332
+  ],
+  "validation": [
+    "bbox world 0.99 x 1.86 x 0.41"
+  ],
+  "mesh_checks": {
+    "rb_zinc_lower": {
+      "vertices": 374,
+      "faces": 333,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_zinc_floor_lower": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_zinc_upper": {
+      "vertices": 374,
+      "faces": 333,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_zinc_floor_upper": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.631,
+    "target": [
+      0.059,
+      -0.2,
+      0.229
+    ]
+  }
+}

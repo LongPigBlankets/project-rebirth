@@ -365,7 +365,7 @@ Nineteen goods covering the whole gas, liquid and chemical-feedstock layer. Two 
 
 | Good | Grades | Made by | Consumed by |
 |---|---|---|---|
-| **Naphtha** | G1 stale (salvaged, light ends lost) · G2 fresh | G2: crude column, plastic pyrolysis, delayed coking, Fischer-Tropsch; G1 → G2 by stale fuel recovery | Cracker feed, solvent, motor spirit blending |
+| **Naphtha** | G1 stale (salvaged, light ends lost) · G2 fresh | G2: crude column, plastic pyrolysis, delayed coking, Fischer-Tropsch; G1 → G2 by stale fuel recovery | Cracker feed, solvent |
 | **Kerosene** | — | Crude column middle cut | Lamps, jet fuel, heating, Gas Turbine fuel, solvent |
 | **Diesel** | G1 stale (salvaged: water, microbes, gums) · G2 fresh | G2: crude column, FT; G1 → G2 by stale fuel recovery | Engines, trucks, locomotives, Gas Turbine fuel |
 | **Medium oil fraction** | — | Not decided | Not decided |
@@ -393,11 +393,11 @@ Nothing consumes crude except a Column, so the "higher satisfies lower" rule nev
 *Crude grade does not change **what** you build at the end — it changes how much plant sits in front of it. The last four nodes (cracker, compressor, cryogenic condenser, polymerisation reactor) are identical on every route.*
 
 ### Stale fuel recovery
-Decades-old stored fuel fails two different ways: **diesel** grows water, microbes and dissolved gums but keeps its boiling range; **naphtha and petrol** lose their light ends to evaporation, so distillation cleans them but cannot restore volatility.
+Decades-old stored fuel fails two different ways: **diesel** grows water, microbes and dissolved gums but keeps its boiling range; **naphtha** loses its light ends to evaporation, so distillation cleans them but cannot restore volatility.
 
 - Diesel G1 (stale) → Separator (outside) → Column, 2 slots: Contactor above, **Burner below** → Diesel G2 + Oil waste
 - Naphtha G1 (stale) → same shape at higher tray grade → Naphtha G2 + Oil waste
-- As **cracker feed** naphtha is finished at that point; as **motor spirit** it needs butane blended back in
+- As **cracker feed** naphtha is finished at that point
 - **Oil waste** absorbs water bottoms, bio sludge, filter cake, spent media and gum residue. Sinks: burn dirty in a Burner, landfill, or coke it later
 - Antioxidant (phenol, via Aromatics) is an **optional input** raising shelf life or output grade
 - Gum residue is effectively Tar G1 — so salvage feeds the tar line before any coal chemistry exists
@@ -588,7 +588,7 @@ A Truck G4 can be built as ICE, hybrid, electric or hydrogen. These are **separa
 | Tag | Fuel drawn | Infrastructure implied |
 |---|---|---|
 | Steam | Fuel Coal / Solid Biofuel | Water stops, ash disposal |
-| ICE | Diesel or Motor spirit | Refinery or FT plant, fuel depots |
+| ICE | Diesel | Refinery or FT plant, fuel depots |
 | Hybrid | Diesel + Battery | Both, plus battery supply |
 | Electric | Electricity | Grid reach, chargers, battery supply |
 | Hydrogen | Compressed hydrogen | Electrolyser, Compressor G4, tank farm |

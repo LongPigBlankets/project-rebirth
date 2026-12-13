@@ -1,0 +1,137 @@
+{
+  "revision": "molybdenum_v2",
+  "objects": 9,
+  "structural_hosts": [
+    "rb_mo_front",
+    "rb_mo_back",
+    "rb_mo_top"
+  ],
+  "topology": "two round molybdenum bars, and a third leaning on both",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "coil",
+  "dimensions": {
+    "part": {
+      "heading": -44.0,
+      "long": 3.1,
+      "r": [
+        0.36,
+        0.56,
+        0.41
+      ],
+      "stagger": [
+        0.22,
+        -0.16
+      ],
+      "skew": -10.0,
+      "over": 0.62,
+      "bar": {
+        "round": 0.03,
+        "strips": [
+          34.0,
+          82.0
+        ],
+        "dots": 74.0,
+        "streak": [
+          4.0,
+          7.0,
+          [
+            0.07,
+            0.9
+          ]
+        ],
+        "end_lit": [
+          197,
+          196,
+          195
+        ],
+        "end_dim": [
+          150,
+          152,
+          158
+        ]
+      },
+      "tilt": 25.11
+    }
+  },
+  "camera_degrees": [
+    60.000001669652114,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 3.29 x 4.08 x 2.28"
+  ],
+  "mesh_checks": {
+    "rb_mo_front": {
+      "vertices": 4176,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mo_back": {
+      "vertices": 4176,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mo_top": {
+      "vertices": 4176,
+      "faces": 4034,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.691,
+    "target": [
+      0.357,
+      0.201,
+      0.919
+    ]
+  }
+}

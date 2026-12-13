@@ -1,0 +1,114 @@
+{
+  "revision": "rare_earths_v3",
+  "objects": 8,
+  "structural_hosts": [
+    "rb_re_heap_0",
+    "rb_re_heap_1",
+    "rb_re_cube",
+    "rb_re_wedge",
+    "rb_re_slab"
+  ],
+  "topology": "a green cube, a grey wedge, a blue slab and ivory and pink oxide powder heaps",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "samples",
+  "dimensions": {
+    "part": {
+      "traced_from": "rare_earths.png"
+    }
+  },
+  "camera_degrees": [
+    56.000000419977106,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.71 x 2.46 x 0.73"
+  ],
+  "mesh_checks": {
+    "rb_re_heap_0": {
+      "vertices": 2317,
+      "faces": 4522,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_re_heap_1": {
+      "vertices": 2222,
+      "faces": 4348,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_re_cube": {
+      "vertices": 56,
+      "faces": 54,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_re_wedge": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_re_slab": {
+      "vertices": 56,
+      "faces": 54,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.923,
+    "target": [
+      -0.013,
+      1.018,
+      0.349
+    ]
+  }
+}

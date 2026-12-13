@@ -1,0 +1,175 @@
+{
+  "revision": "lightweight_alloy_v2",
+  "objects": 48,
+  "structural_hosts": [
+    "rb_lw_plate",
+    "rb_lw_tube",
+    "rb_lw_hollow",
+    "rb_lw_rod",
+    "rb_symbol_border",
+    "rb_symbol_feather"
+  ],
+  "topology": "hollow square section, flat plate and round rod, with a feather",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36,
+    "unlit_below": 0.2
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "stock",
+  "dimensions": {
+    "part": {
+      "tube": {
+        "x": [
+          -0.5,
+          0.5
+        ],
+        "z": [
+          0.0,
+          1.0
+        ],
+        "y": [
+          0.0,
+          3.25
+        ],
+        "wall": 0.105,
+        "corner": [
+          0.1,
+          0.055
+        ]
+      },
+      "plate": {
+        "x": [
+          -1.95,
+          -0.6
+        ],
+        "z": [
+          0.0,
+          0.2
+        ],
+        "y": [
+          0.35,
+          3.55
+        ]
+      },
+      "rod": {
+        "x": 0.8,
+        "r": 0.205,
+        "y": [
+          -0.05,
+          2.0
+        ]
+      },
+      "sheen": [
+        3.95,
+        [
+          2.25,
+          0.75
+        ]
+      ],
+      "symbol": {
+        "out": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "camera_degrees": [
+    57.99999933726732,
+    0.0,
+    31.999999752116263
+  ],
+  "validation": [
+    "bbox world 6.18 x 7.56 x 4.19"
+  ],
+  "mesh_checks": {
+    "rb_lw_plate": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lw_tube": {
+      "vertices": 112,
+      "faces": 112,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lw_hollow": {
+      "vertices": 896,
+      "faces": 896,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lw_rod": {
+      "vertices": 386,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_border": {
+      "vertices": 672,
+      "faces": 338,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_symbol_feather": {
+      "vertices": 672,
+      "faces": 338,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 4.038,
+    "target": [
+      -0.106,
+      0.824,
+      0.818
+    ]
+  }
+}

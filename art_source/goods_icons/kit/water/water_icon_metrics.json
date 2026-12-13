@@ -1,0 +1,112 @@
+{
+  "revision": "water_v1",
+  "objects": 7,
+  "structural_hosts": [
+    "rb_water_front",
+    "rb_water_left",
+    "rb_water_right"
+  ],
+  "topology": "three water droplets, a big one in front and two smaller ones behind it to either side",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "part": {
+      "front": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left": [
+        -0.397,
+        0.867,
+        0.455
+      ],
+      "right": [
+        0.469,
+        0.863,
+        0.461
+      ]
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.52 x 1.74 x 1.41"
+  ],
+  "mesh_checks": {
+    "rb_water_front": {
+      "vertices": 68738,
+      "faces": 69120,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_water_left": {
+      "vertices": 68738,
+      "faces": 69120,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_water_right": {
+      "vertices": 68738,
+      "faces": 69120,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.729,
+    "target": [
+      0.019,
+      0.55,
+      0.678
+    ]
+  }
+}

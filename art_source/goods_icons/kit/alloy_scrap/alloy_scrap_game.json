@@ -1,0 +1,90 @@
+{
+  "good": "alloy_scrap",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": {
+    "vehicle": "pickup",
+    "count": 1,
+    "layers": 1,
+    "layer_height_m": 0.0,
+    "positions_m": [
+      [
+        0.0,
+        1.4,
+        0
+      ]
+    ],
+    "steps": [
+      {
+        "share": 0.25,
+        "pickup_kg": 250,
+        "lorry_kg": 1250,
+        "prop": "alloy_scrap_fill25"
+      },
+      {
+        "share": 0.5,
+        "pickup_kg": 500,
+        "lorry_kg": 2500,
+        "prop": "alloy_scrap_fill50"
+      },
+      {
+        "share": 0.75,
+        "pickup_kg": 750,
+        "lorry_kg": 3750,
+        "prop": "alloy_scrap_fill75"
+      },
+      {
+        "share": 1.0,
+        "pickup_kg": 1000,
+        "lorry_kg": 5000,
+        "prop": "alloy_scrap"
+      }
+    ],
+    "drawn_as": "the nearest step to its share of the payload, at least the first: loads.fill_step"
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 7474,
+      "vertices": 4365,
+      "height_m": 0.55,
+      "width_m": 1.59,
+      "depth_m": 2.09,
+      "base_z": 0.006,
+      "bytes": 343008
+    },
+    {
+      "lod": 1,
+      "triangles": 4226,
+      "vertices": 2589,
+      "height_m": 0.55,
+      "width_m": 1.59,
+      "depth_m": 2.09,
+      "base_z": 0.006,
+      "bytes": 234600
+    },
+    {
+      "lod": 2,
+      "triangles": 418,
+      "vertices": 258,
+      "height_m": 0.553,
+      "width_m": 1.584,
+      "depth_m": 2.084,
+      "base_z": 0.006,
+      "bytes": 26772
+    }
+  ],
+  "weight": {
+    "pieces": 57,
+    "of_each": {
+      "sheet": 35,
+      "bar": 13,
+      "gear": 9
+    },
+    "load_kg": 216.5,
+    "bin_kg": 75.5,
+    "total_kg": 292.1,
+    "pile_top_m": 0.556,
+    "estimated_as": "steel scrap in a 1.5 mm steel bin"
+  }
+}

@@ -1,11 +1,12 @@
-"""Preview: exported props loaded on the game's pickup. Full, quarter and single loads.
+"""Preview: exported props loaded on the game's pickup, at each step of the payload (loads.FILL_STEPS), and one alone.
 
     blender -b --factory-startup --python tools/goods_icons/preview_loads.py -- <prop glb dir> <pickup_regular.glb> <out dir> <good>[=bottle|can|drum|cube|tall] ...
 
 A proportion check rendered outside the game with plain lighting, not an in-game capture. The
 pickup is assets/vehicles/pickups/pickup_regular.glb from the machine-tool-g4-direct worktree, at
 its own size. The bay and the layouts are in loads.py. Several goods share a load if joined with
-'+', for example acid+formaldehyde=can.
+'+', for example acid+formaldehyde=can. A cube or a bay load (scrap, slag) shows each step by the
+prop's look for it, so give one good for those.
 """
 import bpy, sys, math, json
 from pathlib import Path
@@ -76,10 +77,15 @@ REAR, SIDE = ((-3.6, 6.4, 4.3), (0.0, 0.75, 0.95), 52), ((-11.5, 0.2, 2.1), (0.0
 report = {}
 for goods, shape in jobs:
     names = goods.split('+'); layout = loads.LAYOUTS[shape]; full = layout['positions'](); assert not loads.problems(shape), loads.problems(shape)
-    sets = {'full': full, 'quarter': full[:layout['quarter']], 'single': [(0.0, 1.60, 0) if shape in ('can', 'tall') else full[min(1, len(full) - 1)]]}       # one canister by the cab would be hidden by the side
-    report[goods] = {k: len(v) for k, v in sets.items()}
-    for name, positions in sets.items():
-        sc = scene_base(); pickup(); place([load_prop(g, 'lod0') for g in (names if name != 'single' else names[:1])], positions, layout['layer_height'])
+    sets = {}
+    for step in loads.FILL_STEPS:                       # (positions, which look of the prop)
+        look = (loads.cube_suffix(loads.cube_look(step * loads.CUBE_LITRES)) if shape == 'cube' else loads.bay_suffix(step) if shape == 'bay' else '')
+        sets['full' if step == 1.0 else 'fill%d' % round(step * 100)] = (full[:loads.step_count(shape, step)], look)
+    if not layout.get('one_prop'):
+        sets['single'] = ([(0.0, 1.60, 0) if shape in ('can', 'tall') else full[min(1, len(full) - 1)]], '')       # one canister by the cab would be hidden by the side
+    report[goods] = {k: len(v) for k, (v, _) in sets.items()}
+    for name, (positions, look) in sets.items():
+        sc = scene_base(); pickup(); place([load_prop(g + look, 'lod0') for g in (names if name != 'single' else names[:1])], positions, layout['layer_height'])
         for view, (loc, target, lens) in (('', REAR), ('_side', SIDE)):
             if view and name != 'full':
                 continue
