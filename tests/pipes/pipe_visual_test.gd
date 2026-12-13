@@ -1,6 +1,7 @@
 extends SceneTree
 const V=preload("res://scripts/pipes/pipe_visual.gd")
 const Underground=preload("res://scripts/pipes/underground_pipe.gd")
+var clay_grade:=false
 var checks:=0
 var failures:=0
 func expect(value:bool,message:String) -> void:
@@ -23,6 +24,7 @@ func run() -> void:
 	var build:="build-v15"
 	var asset_dir:="res://assets/pipes/reviewed"
 	for arg in OS.get_cmdline_user_args():
+		if arg=="--clay":clay_grade=true
 		if arg.begins_with("--build="):
 			build=arg.trim_prefix("--build=")
 			asset_dir="res://../review/water-system/pipes-g1/"+build
@@ -47,7 +49,7 @@ func run() -> void:
 		for mesh in first.find_children("*","MeshInstance3D",true,false):
 			if mesh.visible:visible+=1;expect(str(mesh.name).ends_with("_"+lod),"Requested LOD visible")
 			for surface in mesh.mesh.get_surface_count():
-				if mesh.get_surface_override_material(surface)==V.contents_material("water"):band_overrides+=1
+				if mesh.get_surface_override_material(surface)==(V.cloth_material("water") if clay_grade else V.material_for(mesh,"water")):band_overrides+=1
 		expect(visible==1,"Exactly one LOD visible")
 		expect(band_overrides==3,"Contents update reaches all three LODs")
 	first.free();second.free()
@@ -61,6 +63,11 @@ func run() -> void:
 		for mesh in junction.find_children("*","MeshInstance3D",true,false):
 			for surface in mesh.mesh.get_surface_count():
 				var mat:Material=mesh.mesh.surface_get_material(surface)
+				if mat.resource_name=="Pipe_HempString":
+					expect(mesh.get_surface_override_material(surface)==null,"String keeps neutral colour when contents change")
+				if mat.resource_name=="Pipe_ContentsCloth" and clay_grade:
+					expect(mesh.get_surface_override_material(surface)==V.cloth_material("oxygen"),"Junction cloth accepts gas identity")
+					continue
 				if mat.resource_name!="Pipe_Contents":continue
 				var uv:PackedVector2Array=mesh.mesh.surface_get_arrays(surface)[Mesh.ARRAY_TEX_UV]
 				var lo:=INF;var hi:=-INF

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "exhaust_tower",
+    "name": "Rudimentary Exhaust",
+    "footprint": [
+      3,
+      3
+    ],
+    "module": true,
+    "worker_slots": 0,
+    "color": "656a65",
+    "research": "steelmaking",
+    "allowed_recipes": [],
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48,
+    "exhaust_capacity": 12,
+    "exhaust_accepts": [
+      "smoke",
+      "steam",
+      "other"
+    ],
+    "description": "Passive three-stack exhaust tower. One south intake connects only to Ventilation. Accepts Smoke, Steam and Other exhausts supplied by that ventilation system. Up to 12 exhaust units/hour; no workers, filtration or speed bonus.",
+    "ports": [
+      {
+        "id": "exhaust_in",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "exhaust",
+        "height": 3.2
+      }
+    ]
+  },
+  {
+    "id": "exhaust_chimneys",
+    "name": "Exhaust Chimneys",
+    "footprint": [
+      3,
+      3
+    ],
+    "module": true,
+    "worker_slots": 0,
+    "color": "b9c4c9",
+    "research": "steelmaking",
+    "allowed_recipes": [],
+    "construction_cost": {
+      "brick": 10,
+      "iron": 10,
+      "concrete": 10
+    },
+    "construction_hours": 48,
+    "exhaust_capacity": 12,
+    "exhaust_accepts": [
+      "smoke",
+      "steam",
+      "other"
+    ],
+    "description": "Three tall, tapered polished-steel chimneys with lightly sooted open tops. One south intake connects only to Ventilation. Passive outlet for Smoke, Steam and Other exhausts, with the same 12 units/hour capacity as Rudimentary Exhaust; no workers, filtration or speed bonus.",
+    "ports": [
+      {
+        "id": "exhaust_in",
+        "offset": [
+          1,
+          2
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "exhaust",
+        "height": 3.2
+      }
+    ]
+  }
+]

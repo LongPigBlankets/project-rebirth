@@ -1,0 +1,1 @@
+G1 electrochemical host finishes. Generated locally by tools/blender/electrolyser_finishes.py; seed11426,512px colour/roughness/normal maps. Colour is sRGB; data maps linear. No image API or baked lighting.

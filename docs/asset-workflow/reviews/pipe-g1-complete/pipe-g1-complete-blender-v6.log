@@ -1,0 +1,25 @@
+17:10:16 | INFO: Data are loaded, start creating Blender stuff
+17:10:16 | INFO: Blender create Mesh node Swept_elbow_rough_clay.007
+17:10:16 | INFO: Blender create Mesh node Straight_rough_clay.035
+17:10:16 | INFO: Blender create Mesh node Straight_rough_clay.036
+17:10:16 | INFO: Blender create Mesh node Straight_rough_clay.037
+17:10:16 | INFO: Blender create Mesh node Curved_saddle.167
+17:10:16 | INFO: Blender create Mesh node Curved_saddle.168
+17:10:16 | INFO: Blender create Mesh node Curved_saddle.169
+17:10:16 | INFO: Blender create Mesh node Curved_saddle.170
+17:10:16 | INFO: Blender create Mesh node Rough_cast_clay.020
+17:10:16 | INFO: glTF import finished in 0.09s
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:99: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m.use_nodes and TOKENS.token_for_name(m.name) == 'Port_Band':
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:133: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/review_render.py:167: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+00:00.853  render           | Saved: '../review/water-system/pipes-g1-complete/blender-v6/review_branching_network-sw.png'
+00:01.232  render           | Saved: '../review/water-system/pipes-g1-complete/blender-v6/review_branching_network-ne.png'
+REVIEW_RENDER ../review/water-system/pipes-g1-complete/blender-v6/review_branching_network-sw.png
+REVIEW_RENDER ../review/water-system/pipes-g1-complete/blender-v6/review_branching_network-ne.png
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

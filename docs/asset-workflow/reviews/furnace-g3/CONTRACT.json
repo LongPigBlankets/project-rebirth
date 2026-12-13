@@ -1,0 +1,192 @@
+{
+  "status": "Twin EAF appearance candidate; not installed",
+  "units": "metres; Godot Y up",
+  "grades": {
+    "furnace_g3": {
+      "grade": 3,
+      "tech_level": 4,
+      "footprint_m": [
+        12,
+        10
+      ],
+      "height_max": 8,
+      "markers_godot_metres": {
+        "Port_air": [
+          6,
+          1.05,
+          0
+        ],
+        "Port_charge_in": [
+          -3,
+          0.8,
+          -5
+        ],
+        "Port_carbon_in": [
+          -1,
+          1.2,
+          -5
+        ],
+        "Port_flux_in": [
+          1,
+          0.8,
+          -5
+        ],
+        "Port_exhaust_out": [
+          4,
+          3.2,
+          -5
+        ],
+        "Port_coolant_in": [
+          -2,
+          0.65,
+          5
+        ],
+        "Port_coolant_out": [
+          -3.4,
+          0.65,
+          5
+        ],
+        "Port_slag_out": [
+          -6,
+          1.3,
+          0
+        ],
+        "Port_molten_out": [
+          0,
+          0.8,
+          5
+        ]
+      },
+      "pivots_godot_metres": {
+        "A_FurnaceTilt": [
+          -2.4,
+          1.0270000000000001,
+          0.0
+        ],
+        "A_LidLiftSwing": [
+          -0.18900000000000006,
+          5.152,
+          -1.749
+        ],
+        "A_ElectrodeArm0": [
+          -0.18900000000000006,
+          5.449000000000001,
+          -1.419
+        ],
+        "A_Electrode0": [
+          -2.8289999999999997,
+          5.0662,
+          -0.2508
+        ],
+        "A_ElectrodeArm1": [
+          -0.18900000000000006,
+          5.864800000000002,
+          -1.419
+        ],
+        "A_Electrode1": [
+          -1.971,
+          5.0662,
+          -0.2508
+        ],
+        "A_ElectrodeArm2": [
+          -0.18900000000000006,
+          6.280600000000001,
+          -1.419
+        ],
+        "A_Electrode2": [
+          -2.4,
+          5.0662,
+          0.495
+        ],
+        "A_ChargeSkip": [
+          -4.55,
+          0.8,
+          -3.42
+        ],
+        "B_FurnaceTilt": [
+          2.4,
+          1.0270000000000001,
+          0.0
+        ],
+        "B_LidLiftSwing": [
+          4.611,
+          5.152,
+          -1.749
+        ],
+        "B_ElectrodeArm0": [
+          4.611,
+          5.449000000000001,
+          -1.419
+        ],
+        "B_Electrode0": [
+          1.971,
+          5.0662,
+          -0.2508
+        ],
+        "B_ElectrodeArm1": [
+          4.611,
+          5.864800000000002,
+          -1.419
+        ],
+        "B_Electrode1": [
+          2.8289999999999997,
+          5.0662,
+          -0.2508
+        ],
+        "B_ElectrodeArm2": [
+          4.611,
+          6.280600000000001,
+          -1.419
+        ],
+        "B_Electrode2": [
+          2.4,
+          5.0662,
+          0.495
+        ],
+        "B_ChargeSkip": [
+          0.25,
+          0.8,
+          -3.42
+        ]
+      },
+      "animation_status": "Rest pose only; no certified motion"
+    }
+  },
+  "ladder": [
+    {
+      "id": "furnace",
+      "grade": 1,
+      "tech_level": 2,
+      "footprint_m": [
+        10,
+        10
+      ]
+    },
+    {
+      "id": "furnace_g2",
+      "grade": 2,
+      "tech_level": 3,
+      "footprint_m": [
+        10,
+        10
+      ],
+      "design": "Hot-blast furnace; model pending"
+    },
+    {
+      "id": "furnace_g3",
+      "grade": 3,
+      "tech_level": 4,
+      "footprint_m": [
+        12,
+        10
+      ],
+      "design": "Two compact EAFs; common services"
+    }
+  ],
+  "upgrade": {
+    "G1_to_G2": "Same 10x10 footprint; preserve existing G1 connections when building G2",
+    "G2_to_G3": "Expand 2 m west; centre shifts 1 m west to retain east ventilation anchor",
+    "all_ports_preserved_from_single_EAF": true,
+    "placement_and_save_migration": "Pending; no installed furnace asset overwritten"
+  }
+}

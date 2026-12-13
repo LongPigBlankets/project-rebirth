@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-12",
+  "build": "build-v2",
+  "grade": 3,
+  "checks": [
+    {
+      "name": "geometry",
+      "checks": 64476,
+      "failures": 0
+    },
+    {
+      "name": "runtime",
+      "checks": 1793,
+      "failures": 0
+    },
+    {
+      "name": "G2 regression",
+      "checks": 1793,
+      "failures": 0
+    },
+    {
+      "name": "grade contract",
+      "checks": 471,
+      "failures": 0
+    },
+    {
+      "name": "alloy markings",
+      "checks": 198,
+      "failures": 0
+    }
+  ],
+  "captures": 78,
+  "scope": "Geometry candidate only. No fluid compatibility, hydraulic delivery or placement integration. Author review, no independent reviewer.",
+  "geometry_audit": {
+    "checks": 64476,
+    "failures": [],
+    "scope": "exported near-LOD fluid-path probes, fitting envelope, rotations, LOD counts, supported tier bounds; not structural certification or all-pairs collision proof"
+  },
+  "source_hashes": {
+    "tools/blender/pipe_builder.py": "f6c4b25a72d19a40b020fcdc1a6d6cc87c2264c971e99d6a8a189af7487188f9",
+    "tools/blender/pipe_shapes.py": "185f8adf39a5636287aa1c3ab533b660c5e1e0f9e7c2202456c51a1f20067034",
+    "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+    "data/catalog/pipe_visuals.json": "84486b5afa551a3631ce00f9554b4511dba94f81b25739d7137d8ef23c36eafb"
+  },
+  "runtime_source_hashes": {
+    "scripts/pipes/pipe_visual.gd": "538efed01285a1567234e5888db842b595c19643103abae37acb4de7298de24b",
+    "shaders/pipe_contents.gdshader": "d81ce5621b42c39241e432ba13aff4f3c3dadd41c6fee964ddf0bffa0b94ff07",
+    "tests/pipes/pipe_visual_capture.gd": "933b71a4f49a8115980bbfa38f81259a8a9cbf400b8536bda329974e4cd0cbbf",
+    "tests/pipes/pipe_g3_material_test.gd": "1638e1da2d40c6e89342b1daab3a5cc7e1358734e8b33681abe3b5865433112b",
+    "tests/pipes/pipe_grade_contract_test.py": "c7ed1894a9d17006d890ebb456e99243f11d1812824afe64551313c4622d10a1"
+  },
+  "artifact_hashes": {
+    "valve.glb": "2acd4f63edb62eeb7d31b5d77bd5267bd7956b9f70718d6b1acff67426ad3f25",
+    "straight_200.glb": "f9fc29ec0058343f2b92059572fc87282e0fb875b4eef2e6ad35b5c48bd71ccb",
+    "review_connector_bank.glb": "af40df53f8883643e8e5b7c4fffa254edc0cfd3a4134f6b3000f98ffcd92f3ef",
+    "clear_span_5m.glb": "c482a959aed581101ae46f4b1301c13701d67d99de5dade6012db9783b9a29ed",
+    "endcap.glb": "9aeaadade9fc74e03c338e2aea488a3fa3603a76390629f6be39f8382063b7c8",
+    "review_upward_feed.glb": "c839f6cee54e88a589961165a1bc7a46436a4170d491938ef3ed117b4d179a58",
+    "cross.glb": "ba514a34943fd9e4317fb3c248fefa01327428627a5e92234adc6e471f27d0dd",
+    "adapter_upper.glb": "5a126cecdd1d8af5f29961e8c5f6ea1fcde9ba483419bbf96d980db205f8feb9",
+    "review_straight_200.glb": "1763f397e3bb3a837f14fe45ae1cd8abccbed81f8972f0190f2d312bda744bac",
+    "review_pillars_4.glb": "1bea06bd5964f6313c4195a238bdc2cc77c3b24a5018d1214dac64ccbd77c80c",
+    "review_pillars_5.glb": "1ef14f8c622243b9b92b40ae0d99c9b67ee874cd0a54e21141306b1fa4e89c24",
+    "riser_1.glb": "87168741ff188c6f32383e0c2d5bc1b390a9bd41aa443548489c4a57425be214",
+    "straight_100.glb": "b9b0314f5176faac1f94a255976ea782be91f760c2a8fc34aad1922d35f367ce",
+    "riser_3.glb": "f3b8c9061871a3ea4480638f5e7ea5d67a664da05785e0841bd2855d3abba5f1",
+    "corner.glb": "31ca6ccf20bc793a6e3c7359da85f5a92eaa8d9e1b6621306440de31341966eb",
+    "riser_2.glb": "3b2faddd2e7946adfdddc8dda222b0fc5db55dd1dd66949f60177f018666bbcd",
+    "tee.glb": "b49774dac7c6b67cb30bd5c57ad258a5ed9753ef900415315e7414f403461c41",
+    "review_cross.glb": "9b0166bd4260983e2a1138b7fcf07918af6ee355170720ca2ffe072e082228f9",
+    "review_pillars_2.glb": "6d1d07a56337ceae0490fa85e6bb99cffe6f7d00941ff79ffd967e514a127874",
+    "review_pillars_3.glb": "74224894d5a34f4896e2d97ec6f2990ffb96fcc4f4b700300914e3d108d30a7a",
+    "review_corner.glb": "0bedf7fffb2090517fe582ae9f5bb3450b24df7d3acfdd921c3d62aeba46f0b9",
+    "riser_braces.glb": "89d52a1b7d67aeeb6caecb6e0e9a312d3216fb2d347c931c534c271193276dba",
+    "riser_5.glb": "51c101f7379419f3daf309b8c0db744b35010721a2c7317dc4d0c2df4cf32e30",
+    "review_pillars_1.glb": "fa250993e47657908ee52c48f0d622d7ef61c5d77b3d35782950f0c93fb88d70",
+    "riser_4.glb": "277e494b1885beeca2e7425c31280d4925b89eb84ad25d3cdf252f15b8d980b8",
+    "joint_tl5.glb": "38d1e50624c2814b904147ec128ea7bb80d66d5a422dbd05d405787742cb7d34",
+    "review_branching_network.glb": "af127657246c3cdec533d24a1c8bb2db1520777f8ad37752b4bfd831b1c0e34b",
+    "review_isolated_crossing.glb": "954fc8ebecef2ae942162349deea57f957c3c74897147057c3ddc9a7e06c448d",
+    "joint_tl2.glb": "8d8452023cdcf3467071be8deb499bf5c3b78901305638839c38de020ffd2a6a",
+    "joint_tl3.glb": "a2f6a454f4783601d0bd41f49728a8c30c8e5ee46fb8c1fadc7b3f0f783753d3",
+    "pipe_g3_sources.blend": "67338c734b716aef2b65cf1d1b8180303a7aea25e30d008b0c697dd88b4a91cf",
+    "straight_050.glb": "c33f9abd84117bc32c8d0bbcf7bb67d9ec62326059b13bfd2a5e958b20dce3f7",
+    "grade_g2_copper.glb": "2dedb26619036435ab39ffce390e0a6e45a1cc595788d483e8a19ad7804f07b4",
+    "bank_rack.glb": "0c093a5453703cc2d129f4ed9e4ea9e7ce40a3a9e04d90911fa1aa3a51e429f4",
+    "support_2.glb": "c365dca5a621502a8c641c72b7f4125468b568701c323c7b8d44900b96573b1b",
+    "support_3.glb": "7da9f7424da6c27244aadbdc50de9224388cb698fd24f7456664bac64a67ed47",
+    "review_tee.glb": "b63ac5f1da910a303a494955ef4f071f1810df07dea0cd1877ba1a63262f3967",
+    "support_1.glb": "47687edf096f2a8e3c2f034bd17a5ff5d52af20599d447154e95c8f3849edf45",
+    "support_4.glb": "2fe4abac81a39a3efe46c5ca580cb50d87e08e1950f7e0deee96513a76833ffc",
+    "grade_g1_clay_lead.glb": "756b62ce0cd7e30e1f730f97d798ddaa6ec350d6aa61f7a7205524eb3f5c0d54",
+    "support_low.glb": "4fe1b6112e8a2dfbc5b994f43e0bc4c4fb6d7b269819e8091eda29bfb18cdb7a",
+    "support_5.glb": "e172cd47d3285a81b86da2c6b82276840d6c7c7040fa1619d5fbdb21cfa759b9"
+  },
+  "usage": {
+    "builder": "primary assistant",
+    "child_agents": [],
+    "token_usage": null,
+    "note": "Exact per-turn token telemetry unavailable; not estimated."
+  }
+}

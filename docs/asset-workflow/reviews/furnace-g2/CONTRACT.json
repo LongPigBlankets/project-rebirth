@@ -1,0 +1,78 @@
+{
+  "status": "New hot-blast G2 appearance candidate; not the archived single EAF",
+  "units": "metres; Godot Y up",
+  "grades": {
+    "furnace_g2": {
+      "grade": 2,
+      "tech_level": 3,
+      "footprint_m": [
+        10,
+        10
+      ],
+      "height_max": 9,
+      "markers_godot_metres": {
+        "Port_air": [
+          5,
+          1.05,
+          0
+        ],
+        "TapOutlet": [
+          0.95,
+          0.28,
+          2.85
+        ],
+        "ChargingThroat": [
+          0.95,
+          8.243584473912836,
+          0
+        ],
+        "ExhaustTakeoff": [
+          1.97,
+          7.883584473912835,
+          0
+        ],
+        "ExhaustSideOutlet": [
+          2.65,
+          7.883584473912835,
+          0
+        ],
+        "ExhaustReturn": [
+          4.53,
+          1.43,
+          0
+        ],
+        "LiftDischarge": [
+          0.43748616604036905,
+          7.953584473912835,
+          0.2959
+        ],
+        "LiftAxisBase": [
+          -3.9186216149953577,
+          0.77,
+          2.8108999999999997
+        ],
+        "LiftAxisMid": [
+          -2.384435899487599,
+          3.3,
+          1.925137464164717
+        ],
+        "ReceivingBin": [
+          -3.3436216149953575,
+          1.28,
+          3.806829214352104
+        ]
+      },
+      "pivots_godot_metres": {},
+      "animation_status": "Rest pose; retained charging lift, no certified motion",
+      "budgets": {
+        "triangles": {
+          "near": 55000,
+          "medium": 30000,
+          "far": 16000
+        },
+        "surfaces": 20
+      }
+    }
+  },
+  "upgrade": "G1 to G2: identical 10x10 bounds and all ten G1 marker positions. G3 keeps separate westward expansion contract."
+}

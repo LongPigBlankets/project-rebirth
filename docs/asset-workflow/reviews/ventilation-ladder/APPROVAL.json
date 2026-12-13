@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-13",
+  "instruction": "Cool, approve them. Then move to Exhaust G1 and G2",
+  "scope": "Ventilation G1-G3 appearance approval; installation and new-grade animation/gameplay remain separate",
+  "assets": [
+    {
+      "id": "ventilation_g1",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v6/ventilation_g1/ventilation_g1.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v6/ventilation_g1/ventilation_g1.glb",
+      "artifacts": {
+        ".glb": "b48caaded6bbe789027507602a7d020064365b6a7d3b0685f3496eef7b44efd7",
+        ".blend": "944ae249a01e9ceb7be90a74063efd74e2409c4caa65aa0d7e0c430666c1cf40"
+      }
+    },
+    {
+      "id": "ventilation_g2",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g2/ventilation_g2.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g2/ventilation_g2.glb",
+      "artifacts": {
+        ".glb": "29f03e28bd53d6d2f52cc02f92c1f3b9c0050527d6db335374d3d8606ecad6f4",
+        ".blend": "c950b73ce991dad0012531a801b35a47d307899ed28d3bdbcfbe3f4160457d32"
+      }
+    },
+    {
+      "id": "ventilation_g3",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g3/ventilation_g3.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g3/ventilation_g3.glb",
+      "artifacts": {
+        ".glb": "01fbf9566c0415e9e27ab990e34f7142df6113cb24ba8a90aa037d29f511c0ad",
+        ".blend": "933213edca5184ccb3c62775b54480803517a60ebcfb4c6dd2dfae8bb0a84aad"
+      }
+    }
+  ]
+}

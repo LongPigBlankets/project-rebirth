@@ -1,0 +1,618 @@
+{
+  "status": "appearance approval pending; not installed",
+  "assets": [
+    {
+      "id": "furnace_g1",
+      "grade": 1,
+      "tech_level": 2,
+      "surface_cap": 8,
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-finishes/build-v3/furnace_g1/furnace_g1.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-finishes/build-v3/furnace_g1/furnace_g1.blend",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-finishes/build-v3/furnace_g1/manifest.json",
+      "manifest_sha256": "5128333a2b2be60c54dfc9d5dd1c7c790e6b19ecb98e64ee6a871fcc393e1d97",
+      "artifacts": {
+        ".blend": "41638f5bf8d692d7f79e0b230e5ea44e7384f5c0a1dd1c035c53515a103da1d4",
+        ".glb": "a1e8aacf38395c39a59e3cfe7416af9c5ebeda18cd7c4d59627eb472239417ef"
+      },
+      "metrics": {
+        "near": {
+          "triangles": 14884,
+          "surfaces": 7,
+          "assemblies": {
+            "Steel": {
+              "triangles": 14884,
+              "surfaces": 7
+            }
+          }
+        },
+        "medium": {
+          "triangles": 7328,
+          "surfaces": 7,
+          "assemblies": {
+            "Steel": {
+              "triangles": 7328,
+              "surfaces": 7
+            }
+          }
+        },
+        "far": {
+          "triangles": 3686,
+          "surfaces": 6,
+          "assemblies": {
+            "Steel": {
+              "triangles": 3686,
+              "surfaces": 6
+            }
+          }
+        }
+      },
+      "surface_guards": {
+        "near": {
+          "protected_faces": 1001,
+          "changed_faces": 7037,
+          "material_pass_geometry_unchanged": true
+        },
+        "medium": {
+          "protected_faces": 381,
+          "changed_faces": 3247,
+          "material_pass_geometry_unchanged": true
+        },
+        "far": {
+          "protected_faces": 281,
+          "changed_faces": 1545,
+          "material_pass_geometry_unchanged": true
+        }
+      },
+      "blender_version": "5.2.0 LTS",
+      "glb_bytes": 7497484,
+      "embedded_textures": [
+        {
+          "name": "FineConcrete_normal",
+          "mime": "image/png",
+          "bytes": 338591,
+          "sha256": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556"
+        },
+        {
+          "name": "FineConcrete_color",
+          "mime": "image/png",
+          "bytes": 270830,
+          "sha256": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e"
+        },
+        {
+          "name": "FineConcrete_roughness",
+          "mime": "image/png",
+          "bytes": 198484,
+          "sha256": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00"
+        },
+        {
+          "name": "heat_source_octagonal_Pilot_Kiln_Brick_normal",
+          "mime": "image/png",
+          "bytes": 424383,
+          "sha256": "cfe6358fe51b399cfe52dba9a72069e31a2df04b5067e128e5e5de2006c1a15d"
+        },
+        {
+          "name": "heat_source_octagonal_Pilot_Kiln_Brick_color",
+          "mime": "image/png",
+          "bytes": 2150244,
+          "sha256": "96f6593aedbfedfc91c4f395ec30c4204227183ce059b14ed13c92c7dceb89c1"
+        },
+        {
+          "name": "heat_source_octagonal_Pilot_Kiln_Brick_roughness",
+          "mime": "image/png",
+          "bytes": 67902,
+          "sha256": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_normal",
+          "mime": "image/png",
+          "bytes": 496868,
+          "sha256": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_color",
+          "mime": "image/png",
+          "bytes": 1104718,
+          "sha256": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_roughness",
+          "mime": "image/png",
+          "bytes": 67902,
+          "sha256": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d"
+        },
+        {
+          "name": "ForgedIron_normal",
+          "mime": "image/png",
+          "bytes": 353563,
+          "sha256": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844"
+        },
+        {
+          "name": "ForgedIron_color",
+          "mime": "image/png",
+          "bytes": 214121,
+          "sha256": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425"
+        },
+        {
+          "name": "ForgedIron_roughness",
+          "mime": "image/png",
+          "bytes": 209680,
+          "sha256": "34178e6d538b50e3504a1656a3a3223f87c36877cf4c9ddba0e04415739a70f3"
+        },
+        {
+          "name": "WorkingSteel_normal",
+          "mime": "image/png",
+          "bytes": 36890,
+          "sha256": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9"
+        },
+        {
+          "name": "WorkingSteel_color",
+          "mime": "image/png",
+          "bytes": 10148,
+          "sha256": "24aa89cd9cddd76eda1ea3001c00bb28843aa7c0c2a9c6fa71af69b9a2785394"
+        },
+        {
+          "name": "WorkingSteel_roughness",
+          "mime": "image/png",
+          "bytes": 18198,
+          "sha256": "fa29380165b38d0227c8e1de59fbc8e5247d6529585d10170d1a3716f350c79b"
+        }
+      ],
+      "captures": {
+        "godot-final/furnace_g1-near.png": "186314d7ad9abe0aa3f3fb2991aa29b8d781a7c2c4893d7a12ec43ba6d270633",
+        "godot-final/furnace_g1-reverse.png": "c6065fe700a597ed5289f8d27281e8c80d96f75ec1935299cee71d6b01a5682a",
+        "godot-final/furnace_g1-top.png": "82ee54df52e5a8485ad021dae8dc67d0bf5624bb45cebc5edb1ed2f26f36e92e",
+        "godot-final/furnace_g1-medium.png": "21f13830bf0f618581775107395bed68b3e070ad47de9c6f0f28390891b5fdcc",
+        "godot-final/furnace_g1-far.png": "7a96bad047c05309dfde997a0ba964ae4e7197a81448219f90e841e33a41b9d8",
+        "godot-final/furnace_g1-connected.png": "a5f2832537e52002e2cc7235d05a7366be10db6d22da25d79cb9c8724c13d17e",
+        "blender-final/furnace_g1-sw.png": "4d31d19f034df6e64b92385d158f59706c88fd2895718b703a7131f04087e5ae",
+        "blender-final/furnace_g1-ne.png": "e1dc81708aeeddba77336f7d283b64b6c88937eae03c88d2e76c586cbfe7e226",
+        "blender-final/furnace_g1-top.png": "5c14d4e073a1eb56acc2ebc4dd5b5e426471007cc9af3ed377c3c2e3780c9548"
+      }
+    },
+    {
+      "id": "furnace_g2",
+      "grade": 2,
+      "tech_level": 4,
+      "surface_cap": 40,
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-finishes/build-v5/furnace_g2/furnace_g2.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-finishes/build-v5/furnace_g2/furnace_g2.blend",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-finishes/build-v5/furnace_g2/manifest.json",
+      "manifest_sha256": "34b3cae7692843973c55384444a3ea79b36f4813a6afa5f6d3d719ddbd30446a",
+      "artifacts": {
+        ".blend": "3acf0658e4d15b26d16026c7c1dc458e18681d783c19a67b6f885efe77160a46",
+        ".glb": "17a7c04239caa262e58d6797fd323b65690fee1bec22f8b46c69735df38fcfc0"
+      },
+      "metrics": {
+        "near": {
+          "triangles": 50867,
+          "surfaces": 36,
+          "assemblies": {
+            "ChargeSkip": {
+              "triangles": 16,
+              "surfaces": 1
+            },
+            "Electrode0": {
+              "triangles": 124,
+              "surfaces": 1
+            },
+            "Electrode1": {
+              "triangles": 124,
+              "surfaces": 1
+            },
+            "Electrode2": {
+              "triangles": 124,
+              "surfaces": 1
+            },
+            "ElectrodeArm0": {
+              "triangles": 408,
+              "surfaces": 3
+            },
+            "ElectrodeArm1": {
+              "triangles": 408,
+              "surfaces": 3
+            },
+            "ElectrodeArm2": {
+              "triangles": 408,
+              "surfaces": 3
+            },
+            "FurnaceTilt": {
+              "triangles": 2997,
+              "surfaces": 5
+            },
+            "LidLiftSwing": {
+              "triangles": 4366,
+              "surfaces": 4
+            },
+            "Steel": {
+              "triangles": 41892,
+              "surfaces": 14
+            }
+          }
+        },
+        "medium": {
+          "triangles": 23275,
+          "surfaces": 35,
+          "assemblies": {
+            "ChargeSkip": {
+              "triangles": 16,
+              "surfaces": 1
+            },
+            "Electrode0": {
+              "triangles": 76,
+              "surfaces": 1
+            },
+            "Electrode1": {
+              "triangles": 76,
+              "surfaces": 1
+            },
+            "Electrode2": {
+              "triangles": 76,
+              "surfaces": 1
+            },
+            "ElectrodeArm0": {
+              "triangles": 216,
+              "surfaces": 3
+            },
+            "ElectrodeArm1": {
+              "triangles": 216,
+              "surfaces": 3
+            },
+            "ElectrodeArm2": {
+              "triangles": 216,
+              "surfaces": 3
+            },
+            "FurnaceTilt": {
+              "triangles": 1497,
+              "surfaces": 5
+            },
+            "LidLiftSwing": {
+              "triangles": 2502,
+              "surfaces": 4
+            },
+            "Steel": {
+              "triangles": 18384,
+              "surfaces": 13
+            }
+          }
+        },
+        "far": {
+          "triangles": 11061,
+          "surfaces": 35,
+          "assemblies": {
+            "ChargeSkip": {
+              "triangles": 16,
+              "surfaces": 1
+            },
+            "Electrode0": {
+              "triangles": 44,
+              "surfaces": 1
+            },
+            "Electrode1": {
+              "triangles": 44,
+              "surfaces": 1
+            },
+            "Electrode2": {
+              "triangles": 44,
+              "surfaces": 1
+            },
+            "ElectrodeArm0": {
+              "triangles": 120,
+              "surfaces": 3
+            },
+            "ElectrodeArm1": {
+              "triangles": 120,
+              "surfaces": 3
+            },
+            "ElectrodeArm2": {
+              "triangles": 120,
+              "surfaces": 3
+            },
+            "FurnaceTilt": {
+              "triangles": 917,
+              "surfaces": 5
+            },
+            "LidLiftSwing": {
+              "triangles": 1384,
+              "surfaces": 4
+            },
+            "Steel": {
+              "triangles": 8252,
+              "surfaces": 13
+            }
+          }
+        }
+      },
+      "surface_guards": {
+        "near": {
+          "targeted_triangle_pairs": 281,
+          "new_geometry": true,
+          "concrete_mapping": "Shared metre UV; concrete only",
+          "weathering": "All new surfaces clean at TL4"
+        },
+        "medium": {
+          "targeted_triangle_pairs": 249,
+          "new_geometry": true,
+          "concrete_mapping": "Shared metre UV; concrete only",
+          "weathering": "All new surfaces clean at TL4"
+        },
+        "far": {
+          "targeted_triangle_pairs": 237,
+          "new_geometry": true,
+          "concrete_mapping": "Shared metre UV; concrete only",
+          "weathering": "All new surfaces clean at TL4"
+        }
+      },
+      "blender_version": "5.2.0 LTS",
+      "glb_bytes": 11360584,
+      "embedded_textures": [
+        {
+          "name": "DarkAlloy_normal",
+          "mime": "image/png",
+          "bytes": 36890,
+          "sha256": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9"
+        },
+        {
+          "name": "DarkAlloy_color",
+          "mime": "image/png",
+          "bytes": 10211,
+          "sha256": "3ddf5e4feeedd5222f4708ca9867781b091df875c1980446e6cc2fb66742453d"
+        },
+        {
+          "name": "DarkAlloy_roughness",
+          "mime": "image/png",
+          "bytes": 18241,
+          "sha256": "0dae564cedca7e93cd3d904f38776c29eb604688cb540e8a06bb80771ae1554e"
+        },
+        {
+          "name": "CleanEnamel_normal",
+          "mime": "image/png",
+          "bytes": 406683,
+          "sha256": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b"
+        },
+        {
+          "name": "CleanEnamel_color",
+          "mime": "image/png",
+          "bytes": 125704,
+          "sha256": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc"
+        },
+        {
+          "name": "CleanEnamel_roughness",
+          "mime": "image/png",
+          "bytes": 240377,
+          "sha256": "dec43461336491e4c832d95521fe58cdb4809ba576df798027bdb0d0f05a637c"
+        },
+        {
+          "name": "SatinSteel_normal",
+          "mime": "image/png",
+          "bytes": 406683,
+          "sha256": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b"
+        },
+        {
+          "name": "SatinSteel_color",
+          "mime": "image/png",
+          "bytes": 205311,
+          "sha256": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84"
+        },
+        {
+          "name": "SatinSteel_roughness",
+          "mime": "image/png",
+          "bytes": 240485,
+          "sha256": "75ec1b4fb65aa89c2e97210572d2a7563f7ff8e80235d4f0b697407c45d78294"
+        },
+        {
+          "name": "SheetGrey_normal",
+          "mime": "image/png",
+          "bytes": 406683,
+          "sha256": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b"
+        },
+        {
+          "name": "SheetGrey_color",
+          "mime": "image/png",
+          "bytes": 181266,
+          "sha256": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb"
+        },
+        {
+          "name": "SheetGrey_roughness",
+          "mime": "image/png",
+          "bytes": 268428,
+          "sha256": "d02ca58137736e2220aaf8e9a2890797180759c6dfd840f8ecf91fb1a6201b64"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_normal",
+          "mime": "image/png",
+          "bytes": 496868,
+          "sha256": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_color",
+          "mime": "image/png",
+          "bytes": 1104718,
+          "sha256": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_roughness",
+          "mime": "image/png",
+          "bytes": 67902,
+          "sha256": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d"
+        },
+        {
+          "name": "FineConcrete_normal",
+          "mime": "image/png",
+          "bytes": 338591,
+          "sha256": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556"
+        },
+        {
+          "name": "FineConcrete_color",
+          "mime": "image/png",
+          "bytes": 270830,
+          "sha256": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e"
+        },
+        {
+          "name": "FineConcrete_roughness",
+          "mime": "image/png",
+          "bytes": 198484,
+          "sha256": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00"
+        },
+        {
+          "name": "PolishedMetal_normal",
+          "mime": "image/png",
+          "bytes": 36890,
+          "sha256": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9"
+        },
+        {
+          "name": "PolishedMetal_color",
+          "mime": "image/png",
+          "bytes": 10494,
+          "sha256": "baf1006288712b1093901f1c6b35786fda604997a01325d95d80989d1658fd44"
+        },
+        {
+          "name": "PolishedMetal_roughness",
+          "mime": "image/png",
+          "bytes": 12658,
+          "sha256": "8c7d987bdf568efd15aed760104b560540841ba069fc2396da85b341a4ff500e"
+        },
+        {
+          "name": "CoatedCabinet_normal",
+          "mime": "image/png",
+          "bytes": 406683,
+          "sha256": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b"
+        },
+        {
+          "name": "CoatedCabinet_color",
+          "mime": "image/png",
+          "bytes": 124680,
+          "sha256": "bc9c8fc2a512caf569e34fc4d1f84589aa8ccf37fe7b894e82dea775fe9d6efe"
+        },
+        {
+          "name": "CoatedCabinet_roughness",
+          "mime": "image/png",
+          "bytes": 240204,
+          "sha256": "5b733897ee9fcd473fb907e02f64e95a2e873c80caf63865ed0103b014db9037"
+        },
+        {
+          "name": "InsulationLagging_normal",
+          "mime": "image/png",
+          "bytes": 313977,
+          "sha256": "76ae35984218162bc5bd8f0bdb229867e1b67a734535bb3eeb7623adb54757c4"
+        },
+        {
+          "name": "InsulationLagging_color",
+          "mime": "image/png",
+          "bytes": 135864,
+          "sha256": "fc8b11697acddab4d5756b5ac3e973fe64b1212040dc2bd9a8e1eeea842bb81b"
+        },
+        {
+          "name": "InsulationLagging_roughness",
+          "mime": "image/png",
+          "bytes": 161468,
+          "sha256": "51e151b9551e5a7f1b3527fa7e0415681fa481c5c85ac49e60b310d233dfab72"
+        },
+        {
+          "name": "ForgedIron_normal",
+          "mime": "image/png",
+          "bytes": 353563,
+          "sha256": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844"
+        },
+        {
+          "name": "ForgedIron_color",
+          "mime": "image/png",
+          "bytes": 214121,
+          "sha256": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425"
+        },
+        {
+          "name": "ForgedIron_roughness",
+          "mime": "image/png",
+          "bytes": 209680,
+          "sha256": "34178e6d538b50e3504a1656a3a3223f87c36877cf4c9ddba0e04415739a70f3"
+        }
+      ],
+      "captures": {
+        "godot-final/furnace_g2-near.png": "17f7b9cce6256a83d5d3031b87c3df5208cfe440968d93fd6f3f330dda510deb",
+        "godot-final/furnace_g2-reverse.png": "411fc6cb130d3116a1264a253eaa74b0533ff003185f7c699ff5353dfa8de3f8",
+        "godot-final/furnace_g2-top.png": "d8a81e6313a744d406cf2c4a54609c090c42c3c128b1831d79721f69aaeabf61",
+        "godot-final/furnace_g2-medium.png": "ece9b17180db2747ee56e6ebe71d6a3fd59a20d4d365dd0ae5168ac05c76e7d7",
+        "godot-final/furnace_g2-far.png": "508a0b84cd6956276d6e37bc2860680a3506f0f221dc0befb3815b2841db0103",
+        "godot-final/furnace_g2-connected.png": "64d4e4734c38491d027bab3d0f967dba0fcfb572b2097465e91498ce12d11ac5",
+        "blender-final/furnace_g2-sw.png": "776abb2f444fe21f44370095df07a54d0fbd09fd7641cf8536185739f6233d8f",
+        "blender-final/furnace_g2-ne.png": "a3b8850a93e1de06849577883cbaec1ae0793640a7bad1b3fd56b7e93d7e5312",
+        "blender-final/furnace_g2-top.png": "b96177452157feb9c061c79998b3460680665c8a99c6b847f8310567e32bef08"
+      }
+    }
+  ],
+  "runtime": {
+    "checks": 569,
+    "costs": {
+      "furnace_g1/far": {
+        "surfaces": 6,
+        "triangles": 3686
+      },
+      "furnace_g1/medium": {
+        "surfaces": 7,
+        "triangles": 7328
+      },
+      "furnace_g1/near": {
+        "surfaces": 7,
+        "triangles": 14884
+      },
+      "furnace_g2/far": {
+        "surfaces": 35,
+        "triangles": 11061
+      },
+      "furnace_g2/medium": {
+        "surfaces": 35,
+        "triangles": 23275
+      },
+      "furnace_g2/near": {
+        "surfaces": 36,
+        "triangles": 50867
+      }
+    },
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    }
+  },
+  "style_token_tests": 7,
+  "sources": {
+    "tools/blender/furnace_square_g1.py": "0a5e05f3385ee4021f9f443d526cff37b17782b8110a7383a76d75a463d3bab3",
+    "tools/blender/furnace_arc_g2.py": "954af76abd61eadb1f98c98c13b4015235b308874ff903e0551a7ccda97f1abc",
+    "tools/blender/furnace_export.py": "326c1b97137be1127577358cdc143cf7fff759ae5cf5bea71c5ddb1000fe41b8",
+    "tools/blender/furnace_finishes.py": "e320d531b29aad5b638d0fb4a97d7af82e8ef738cbaafaef05299566da1fd877",
+    "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+    "tests/furnace_finishes_review.gd": "5673e637d79eac2f51393e9cce1f3153ddbadc061ae2c8388935a806070894c6",
+    "scripts/steel_factory.gd": "eda05d2ebdcb8a221ef6d4d4de9ebf8983e6d786b64c29cfc2c50ae8031d6d68",
+    "scripts/building_finish.gd": "8d6bcc25df4d683012624a58a59947cfab36149b9d96b6573e549e8e9c0d14df",
+    "scripts/lighting_controller.gd": "d7e15e72ff9893cd83b9a0bd377aca33bd53d02791ccce01a7672fc1128119eb",
+    "tools/package_furnace_review.py": "265f1b7d27214297ecb16284f29d6153cc4d0be9a1282201525bf6e2026f225e",
+    "docs/asset-workflow/reviews/furnace-finishes/BRIEF.md": "cc984858578a49bbd1aa79dc18492b124d0b4293741fecca0ba2c8b03959016b",
+    "docs/asset-workflow/reviews/furnace-finishes/CONTRACT.json": "ceaacdca0798da36d7c021d073976e125025ad72086350af9a401dc5afdd602e",
+    "data/catalog/style_tokens.json": "20476a45826c5c83ad9e15cb0c5e4a47976eb98c49380e67ac8bed115f3de89d"
+  },
+  "reviewer": "Primary author; not independent",
+  "usage": {
+    "child_agents": [],
+    "image_api_calls": 0,
+    "exact_tokens": null,
+    "reason": "Per-asset token accounting unavailable",
+    "saved_build_revisions": {
+      "G1": 2,
+      "G2": 5
+    },
+    "repairs": [
+      "G1 lift rotation and west bound adjustment",
+      "G2 hydraulic cylinder origin and pipe/charge boundary checks",
+      "G2 coolant return moved away from stair foot",
+      "Lid hangers, flux penetration, launder and duct supports seated",
+      "Grey outer plates differentiated from dark cradle in game lighting"
+    ],
+    "failed_build_attempts": "Recorded in session; initial G2 origin and boundary assertions failed before first saved build."
+  }
+}

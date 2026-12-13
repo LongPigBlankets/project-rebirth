@@ -1,0 +1,152 @@
+17:49:20 | INFO: Data are loaded, start creating Blender stuff
+17:49:20 | INFO: Blender create Mesh node Straight_rough_clay.005
+17:49:20 | INFO: Blender create Mesh node Straight_rough_clay.003
+17:49:20 | INFO: Blender create Mesh node Straight_rough_clay.001
+17:49:20 | INFO: glTF import finished in 0.01s
+17:49:20 | INFO: Data are loaded, start creating Blender stuff
+17:49:20 | INFO: Blender create Mesh node Straight_rough_clay.011
+17:49:20 | INFO: Blender create Mesh node Straight_rough_clay.009
+17:49:20 | INFO: Blender create Mesh node Straight_rough_clay.007
+17:49:20 | INFO: glTF import finished in 0.04s
+17:49:20 | INFO: Data are loaded, start creating Blender stuff
+17:49:20 | INFO: Blender create Mesh node Straight_rough_clay.017
+17:49:20 | INFO: Blender create Mesh node Straight_rough_clay.015
+17:49:20 | INFO: Blender create Mesh node Straight_rough_clay.013
+17:49:20 | INFO: glTF import finished in 0.04s
+17:49:20 | INFO: Data are loaded, start creating Blender stuff
+17:49:20 | INFO: Blender create Mesh node Swept_elbow_rough_clay.005
+17:49:20 | INFO: Blender create Mesh node Swept_elbow_rough_clay.003
+17:49:20 | INFO: Blender create Mesh node Swept_elbow_rough_clay.001
+17:49:20 | INFO: glTF import finished in 0.04s
+17:49:21 | INFO: Data are loaded, start creating Blender stuff
+17:49:21 | INFO: Blender create Mesh node Rough_cast_clay.008
+17:49:21 | INFO: Blender create Mesh node Rough_cast_clay.005
+17:49:21 | INFO: Blender create Mesh node Rough_cast_clay.002
+17:49:21 | INFO: glTF import finished in 0.10s
+17:49:21 | INFO: Data are loaded, start creating Blender stuff
+17:49:21 | INFO: Blender create Mesh node Rough_cast_clay.017
+17:49:21 | INFO: Blender create Mesh node Rough_cast_clay.014
+17:49:21 | INFO: Blender create Mesh node Rough_cast_clay.011
+17:49:21 | INFO: glTF import finished in 0.13s
+17:49:22 | INFO: Data are loaded, start creating Blender stuff
+17:49:22 | INFO: Blender create Mesh node End_run_rough_clay.005
+17:49:22 | INFO: Blender create Mesh node End_run_rough_clay.003
+17:49:22 | INFO: Blender create Mesh node End_run_rough_clay.001
+17:49:22 | INFO: glTF import finished in 0.04s
+17:49:22 | INFO: Data are loaded, start creating Blender stuff
+17:49:22 | INFO: Blender create Mesh node Valve_line_rough_clay.005
+17:49:22 | INFO: Blender create Mesh node Valve_line_rough_clay.003
+17:49:22 | INFO: Blender create Mesh node Valve_line_rough_clay.001
+17:49:22 | INFO: glTF import finished in 0.04s
+17:49:22 | INFO: Data are loaded, start creating Blender stuff
+17:49:22 | INFO: Blender create Mesh node Exact_upper_row_offset_rough_clay.005
+17:49:22 | INFO: Blender create Mesh node Exact_upper_row_offset_rough_clay.003
+17:49:22 | INFO: Blender create Mesh node Exact_upper_row_offset_rough_clay.001
+17:49:22 | INFO: glTF import finished in 0.04s
+17:49:22 | INFO: Data are loaded, start creating Blender stuff
+17:49:22 | INFO: Blender create Mesh node Vehicle_crossing_pipe_rough_clay.005
+17:49:22 | INFO: Blender create Mesh node Vehicle_crossing_pipe_rough_clay.003
+17:49:22 | INFO: Blender create Mesh node Vehicle_crossing_pipe_rough_clay.001
+17:49:22 | INFO: glTF import finished in 0.12s
+17:49:22 | INFO: Data are loaded, start creating Blender stuff
+17:49:22 | INFO: Blender create Mesh node Low_offset_rough_clay.005
+17:49:22 | INFO: Blender create Mesh node Low_offset_rough_clay.003
+17:49:22 | INFO: Blender create Mesh node Low_offset_rough_clay.001
+17:49:23 | INFO: glTF import finished in 0.05s
+17:49:23 | INFO: Data are loaded, start creating Blender stuff
+17:49:23 | INFO: Blender create Mesh node Upright_feed_rough_clay.005
+17:49:23 | INFO: Blender create Mesh node Upright_feed_rough_clay.003
+17:49:23 | INFO: Blender create Mesh node Upright_feed_rough_clay.001
+17:49:23 | INFO: glTF import finished in 0.05s
+17:49:23 | INFO: Data are loaded, start creating Blender stuff
+17:49:23 | INFO: Blender create Mesh node Upright_feed_rough_clay.011
+17:49:23 | INFO: Blender create Mesh node Upright_feed_rough_clay.009
+17:49:23 | INFO: Blender create Mesh node Upright_feed_rough_clay.007
+17:49:23 | INFO: glTF import finished in 0.08s
+17:49:24 | INFO: Data are loaded, start creating Blender stuff
+17:49:24 | INFO: Blender create Mesh node Upright_feed_rough_clay.017
+17:49:24 | INFO: Blender create Mesh node Upright_feed_rough_clay.015
+17:49:24 | INFO: Blender create Mesh node Upright_feed_rough_clay.013
+17:49:24 | INFO: glTF import finished in 0.08s
+17:49:24 | INFO: Data are loaded, start creating Blender stuff
+17:49:24 | INFO: Blender create Mesh node Upright_feed_rough_clay.023
+17:49:24 | INFO: Blender create Mesh node Upright_feed_rough_clay.021
+17:49:24 | INFO: Blender create Mesh node Upright_feed_rough_clay.019
+17:49:24 | INFO: glTF import finished in 0.11s
+17:49:25 | INFO: Data are loaded, start creating Blender stuff
+17:49:25 | INFO: Blender create Mesh node Upright_feed_rough_clay.024
+17:49:25 | INFO: Blender create Mesh node Riser_clamp.012
+17:49:25 | INFO: Blender create Mesh node Straight_rough_clay.034
+17:49:25 | INFO: Blender create Mesh node Curved_saddle.165
+17:49:25 | INFO: Blender create Mesh node Curved_saddle.166
+17:49:25 | INFO: Blender create Mesh node Curved_saddle.164
+17:49:25 | INFO: glTF import finished in 0.09s
+17:49:25 | INFO: Data are loaded, start creating Blender stuff
+17:49:25 | INFO: Blender create Mesh node Straight_rough_clay.018
+17:49:25 | INFO: Blender create Mesh node Curved_saddle.138
+17:49:25 | INFO: Blender create Mesh node Curved_saddle.139
+17:49:25 | INFO: glTF import finished in 0.03s
+17:49:26 | INFO: Data are loaded, start creating Blender stuff
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.142
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.143
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.144
+17:49:26 | INFO: Blender create Mesh node Rough_cast_clay.018
+17:49:26 | INFO: glTF import finished in 0.05s
+17:49:26 | INFO: Data are loaded, start creating Blender stuff
+17:49:26 | INFO: Blender create Mesh node Swept_elbow_rough_clay.006
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.140
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.141
+17:49:26 | INFO: glTF import finished in 0.03s
+17:49:26 | INFO: Data are loaded, start creating Blender stuff
+17:49:26 | INFO: Blender create Mesh node Rough_cast_clay.019
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.145
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.146
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.147
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.148
+17:49:26 | INFO: glTF import finished in 0.07s
+17:49:26 | INFO: Data are loaded, start creating Blender stuff
+17:49:26 | INFO: Blender create Mesh node Swept_elbow_rough_clay.007
+17:49:26 | INFO: Blender create Mesh node Straight_rough_clay.035
+17:49:26 | INFO: Blender create Mesh node Straight_rough_clay.036
+17:49:26 | INFO: Blender create Mesh node Straight_rough_clay.037
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.167
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.168
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.169
+17:49:26 | INFO: Blender create Mesh node Curved_saddle.170
+17:49:26 | INFO: Blender create Mesh node Rough_cast_clay.020
+17:49:26 | INFO: glTF import finished in 0.14s
+17:49:26 | INFO: Data are loaded, start creating Blender stuff
+17:49:26 | INFO: Blender create Mesh node Rack_pad.024
+17:49:26 | INFO: Blender create Mesh node Straight_rough_clay.042
+17:49:26 | INFO: Blender create Mesh node Straight_rough_clay.043
+17:49:26 | INFO: Blender create Mesh node Straight_rough_clay.044
+17:49:27 | INFO: Blender create Mesh node Straight_rough_clay.045
+17:49:27 | INFO: Blender create Mesh node Straight_rough_clay.046
+17:49:27 | INFO: Blender create Mesh node Straight_rough_clay.047
+17:49:27 | INFO: glTF import finished in 0.14s
+17:49:27 | INFO: Data are loaded, start creating Blender stuff
+17:49:27 | INFO: Blender create Mesh node Upright_feed_rough_clay.024
+17:49:27 | INFO: Blender create Mesh node Riser_clamp.012
+17:49:27 | INFO: Blender create Mesh node Straight_rough_clay.034
+17:49:27 | INFO: Blender create Mesh node Curved_saddle.165
+17:49:27 | INFO: Blender create Mesh node Curved_saddle.166
+17:49:27 | INFO: Blender create Mesh node Curved_saddle.164
+17:49:27 | INFO: glTF import finished in 0.09s
+17:49:27 | INFO: Data are loaded, start creating Blender stuff
+17:49:27 | INFO: Blender create Mesh node Straight_rough_clay.022
+17:49:27 | INFO: Blender create Mesh node Straight_rough_clay.023
+17:49:27 | INFO: Blender create Mesh node Straight_rough_clay.024
+17:49:27 | INFO: Blender create Mesh node Curved_saddle.152
+17:49:27 | INFO: Blender create Mesh node Curved_saddle.153
+17:49:27 | INFO: Blender create Mesh node Curved_saddle.154
+17:49:27 | INFO: glTF import finished in 0.07s
+17:49:27 | INFO: Data are loaded, start creating Blender stuff
+17:49:27 | INFO: Blender create Mesh node Vehicle_crossing_pipe_rough_clay.005
+17:49:27 | INFO: Blender create Mesh node Vehicle_crossing_pipe_rough_clay.003
+17:49:27 | INFO: Blender create Mesh node Vehicle_crossing_pipe_rough_clay.001
+17:49:27 | INFO: glTF import finished in 0.12s
+PIPE_CLAY_GEOMETRY_TEST: 517984 checks, 0 failures
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

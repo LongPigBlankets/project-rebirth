@@ -18,7 +18,7 @@
   ],
   "extension_step_m": 0.5,
   "max_centerline_m": 5,
-  "height_meaning": "Pipe centreline above local ground; saddle and pillar fit below it. Flanges and clamps extend above the centreline.",
+  "height_meaning": "Pipe centreline above local ground. Supports, clamps and enclosing G4 frames extend above it; use grade asset bounds for placement clearance.",
   "band_width_m": 0.27,
   "band_repeat_m": 1.0,
   "gas_band_width_m": 0.09,

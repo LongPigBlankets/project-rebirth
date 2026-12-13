@@ -1,14 +1,10 @@
 # Reviewed assets installed — 5 October 2026
 
-PR packaging (11 October): this asset-only branch excludes the river simulator and Forward+ changes. The 5 October logs below are historical evidence from the combined working tree. G2/G3 hydro are visual prototypes here; current isolated-branch checks are recorded in `pr-validation.json`.
-
 Owner authorization: install everything available so far, then test assembling chains on the map. Enclosures are concepts only.
 
 **97 exact-source-hash building GLBs installed**, representing **88 catalogue models plus 9 column variants/sections**. **41 pipe GLBs** installed as a reusable visual library (includes demonstration assemblies). Original reviewed sources remain intact. Pre-install catalogue backups are under `.asset-image/installations/2026-10-approved-backup`.
 
-[Map review](../../review-pages/installed-chains/index.html) · [Wall and roof concepts](../../review-pages/enclosure-concepts/index.html)
-
-Reviewed GLBs are stored in Git LFS. Run `git lfs pull` after checkout before importing in Godot. The bundled HTML and images can be served locally from `docs/asset-workflow/review-pages/`.
+[Map review](http://127.0.0.1:8734/installed-chains/) · [Wall and roof concepts](http://127.0.0.1:8734/enclosure-concepts/)
 
 ## Integration changes
 
@@ -50,7 +46,7 @@ The 39 attachment/host combinations and all four port rotations pass. Workshop r
 
 ## Reproduce
 
-From the repository root, use the configured `godot` shim. Re-running the installers requires the original local review staging sources named in `selection.json`; those source exports are not duplicated in Git. The installed GLBs and their external textures are included and can be imported/tested directly:
+From the repository root, use the configured `godot` shim:
 
 ```sh
 python3 tools/install_reviewed_assets.py             # verify/prepare exact selection

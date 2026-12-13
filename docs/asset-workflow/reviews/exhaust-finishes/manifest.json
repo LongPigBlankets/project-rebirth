@@ -1,0 +1,330 @@
+{
+  "status": "owner-approved appearance; not installed",
+  "assets": [
+    {
+      "id": "exhaust_tower",
+      "grade": 1,
+      "surface_cap": 6,
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_tower/exhaust_tower.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_tower/exhaust_tower.blend",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_tower/manifest.json",
+      "baseline": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/steelworks/exhaust/exhaust_tower.glb",
+      "manifest_sha256": "58a8ef4f8404de685e63e3bb2b75a9ece57aaf6e26dafa4e0f96fe30f8b4c7be",
+      "artifacts": {
+        ".blend": "e7db947d938405ad1b31c2ecf72587a22629e373043f5e00a04761be73ac9721",
+        ".glb": "9370c7638ed6f3eec71451f539527859f6da5aba7de335381047be20bc05426b"
+      },
+      "metrics": {
+        "near": {
+          "triangles": 12138,
+          "surfaces": 5
+        },
+        "medium": {
+          "triangles": 5878,
+          "surfaces": 5
+        },
+        "far": {
+          "triangles": 2218,
+          "surfaces": 4
+        }
+      },
+      "blender_version": "5.2.0 LTS",
+      "glb_bytes": 7329364,
+      "embedded_textures": [
+        {
+          "name": "FineConcrete_normal",
+          "mime": "image/png",
+          "bytes": 338591,
+          "sha256": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556"
+        },
+        {
+          "name": "FineConcrete_color",
+          "mime": "image/png",
+          "bytes": 270830,
+          "sha256": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e"
+        },
+        {
+          "name": "FineConcrete_roughness",
+          "mime": "image/png",
+          "bytes": 198484,
+          "sha256": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00"
+        },
+        {
+          "name": "heat_source_octagonal_Pilot_Kiln_Brick_normal",
+          "mime": "image/png",
+          "bytes": 424383,
+          "sha256": "cfe6358fe51b399cfe52dba9a72069e31a2df04b5067e128e5e5de2006c1a15d"
+        },
+        {
+          "name": "heat_source_octagonal_Pilot_Kiln_Brick_color",
+          "mime": "image/png",
+          "bytes": 2150244,
+          "sha256": "96f6593aedbfedfc91c4f395ec30c4204227183ce059b14ed13c92c7dceb89c1"
+        },
+        {
+          "name": "heat_source_octagonal_Pilot_Kiln_Brick_roughness",
+          "mime": "image/png",
+          "bytes": 67902,
+          "sha256": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d"
+        },
+        {
+          "name": "ForgedIron_normal",
+          "mime": "image/png",
+          "bytes": 353563,
+          "sha256": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844"
+        },
+        {
+          "name": "ForgedIron_color",
+          "mime": "image/png",
+          "bytes": 214121,
+          "sha256": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425"
+        },
+        {
+          "name": "ForgedIron_roughness",
+          "mime": "image/png",
+          "bytes": 209680,
+          "sha256": "34178e6d538b50e3504a1656a3a3223f87c36877cf4c9ddba0e04415739a70f3"
+        },
+        {
+          "name": "WorkingSteel_normal",
+          "mime": "image/png",
+          "bytes": 36890,
+          "sha256": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9"
+        },
+        {
+          "name": "WorkingSteel_color",
+          "mime": "image/png",
+          "bytes": 10148,
+          "sha256": "24aa89cd9cddd76eda1ea3001c00bb28843aa7c0c2a9c6fa71af69b9a2785394"
+        },
+        {
+          "name": "WorkingSteel_roughness",
+          "mime": "image/png",
+          "bytes": 18198,
+          "sha256": "fa29380165b38d0227c8e1de59fbc8e5247d6529585d10170d1a3716f350c79b"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_normal",
+          "mime": "image/png",
+          "bytes": 496868,
+          "sha256": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_color",
+          "mime": "image/png",
+          "bytes": 1104718,
+          "sha256": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a"
+        },
+        {
+          "name": "process_chamber_industrial_Pilot_Chamber_Refractory_roughness",
+          "mime": "image/png",
+          "bytes": 67902,
+          "sha256": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d"
+        }
+      ],
+      "captures": {
+        "godot-v3/exhaust_tower-near.png": "ae7b0ee97f05c3a1e026d218078abf48c4ab9ba0fc7df62990e5454b83191d86",
+        "godot-v3/exhaust_tower-reverse.png": "09bea5580837d0bfa26af9f7602175c7771cc10942d81c623f6b222058f39d47",
+        "godot-v3/exhaust_tower-top.png": "bd6cc46102cf422e145a2611e2e3dec6276ceebc74dfe4c9dacdf92f68f13a90",
+        "godot-v3/exhaust_tower-medium.png": "84991b272bb5ee541f5b94cc9b4012bca71a725350761402aa587d63aa455d78",
+        "godot-v3/exhaust_tower-far.png": "558bb1f4ef008829bd4beb171e682ba36bd5704af723f9a846a307f61d66c1bf",
+        "godot-v3/exhaust_tower-comparison.png": "1f07fe9ed0a55bbe3a1498137a3ce0f9ce6ae8b1123289bef2cde1a6dc87b52c",
+        "godot-v3/exhaust_tower-connected.png": "7042beb5ac7f21a9fe5f4c0739ddb87d916d015ea3466da4b931ca29e4fe02bc",
+        "blender-v2/exhaust_tower-sw.png": "353874bbedc159228a06a4d61082df0da4f1d68c9004339b9338e234c74a1fc7",
+        "blender-v2/exhaust_tower-ne.png": "69baaf0061913e743f907870867c40ff11b96f5504577e00c7569aa194bb245e",
+        "blender-v2/exhaust_tower-top.png": "af9e7dac17f81127cab58a9a0c785e27cb4c1992d78cf60898cda5c38ccc678f"
+      }
+    },
+    {
+      "id": "exhaust_chimneys",
+      "grade": 2,
+      "surface_cap": 7,
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_chimneys/exhaust_chimneys.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_chimneys/exhaust_chimneys.blend",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/exhaust-finishes/build-v2/exhaust_chimneys/manifest.json",
+      "baseline": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/steelworks/exhaust/exhaust_chimneys.glb",
+      "manifest_sha256": "e3c43a513df9a1ba821f7a13d3742a31fe6f00ae0c19bd8e760abe003b7b597e",
+      "artifacts": {
+        ".blend": "1efcbbca52eac0ac9bb65fb6497819906a9e8bae9f42fcedc0e01afa0430862a",
+        ".glb": "1e0e7179fb4b026380186a220abebd7e3bb5fd95830ab38d2085ce5b7466a5f7"
+      },
+      "metrics": {
+        "near": {
+          "triangles": 9824,
+          "surfaces": 6
+        },
+        "medium": {
+          "triangles": 4996,
+          "surfaces": 6
+        },
+        "far": {
+          "triangles": 2160,
+          "surfaces": 6
+        }
+      },
+      "blender_version": "5.2.0 LTS",
+      "glb_bytes": 2921332,
+      "embedded_textures": [
+        {
+          "name": "FineConcrete_normal",
+          "mime": "image/png",
+          "bytes": 338591,
+          "sha256": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556"
+        },
+        {
+          "name": "FineConcrete_color",
+          "mime": "image/png",
+          "bytes": 270830,
+          "sha256": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e"
+        },
+        {
+          "name": "FineConcrete_roughness",
+          "mime": "image/png",
+          "bytes": 198484,
+          "sha256": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00"
+        },
+        {
+          "name": "DarkAlloy_normal",
+          "mime": "image/png",
+          "bytes": 36890,
+          "sha256": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9"
+        },
+        {
+          "name": "DarkAlloy_color",
+          "mime": "image/png",
+          "bytes": 10211,
+          "sha256": "3ddf5e4feeedd5222f4708ca9867781b091df875c1980446e6cc2fb66742453d"
+        },
+        {
+          "name": "DarkAlloy_roughness",
+          "mime": "image/png",
+          "bytes": 18241,
+          "sha256": "0dae564cedca7e93cd3d904f38776c29eb604688cb540e8a06bb80771ae1554e"
+        },
+        {
+          "name": "SatinSteel_normal",
+          "mime": "image/png",
+          "bytes": 406683,
+          "sha256": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b"
+        },
+        {
+          "name": "SatinSteel_color",
+          "mime": "image/png",
+          "bytes": 205311,
+          "sha256": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84"
+        },
+        {
+          "name": "SatinSteel_roughness",
+          "mime": "image/png",
+          "bytes": 240485,
+          "sha256": "75ec1b4fb65aa89c2e97210572d2a7563f7ff8e80235d4f0b697407c45d78294"
+        },
+        {
+          "name": "exhaust_satin_soot_color",
+          "mime": "image/png",
+          "bytes": 133920,
+          "sha256": "2ed38360bc732cffe6f9cd266763037703b757dc270aa2eb5ea8ad84da07231e"
+        },
+        {
+          "name": "exhaust_satin_soot_orm",
+          "mime": "image/png",
+          "bytes": 79301,
+          "sha256": "d885dcf8b8ddd7a9f7735f446c626b75b839b417edbd0fb979b3901d735a94f9"
+        },
+        {
+          "name": "PolishedMetal_normal",
+          "mime": "image/png",
+          "bytes": 36890,
+          "sha256": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9"
+        },
+        {
+          "name": "PolishedMetal_color",
+          "mime": "image/png",
+          "bytes": 10494,
+          "sha256": "baf1006288712b1093901f1c6b35786fda604997a01325d95d80989d1658fd44"
+        },
+        {
+          "name": "PolishedMetal_roughness",
+          "mime": "image/png",
+          "bytes": 12658,
+          "sha256": "8c7d987bdf568efd15aed760104b560540841ba069fc2396da85b341a4ff500e"
+        }
+      ],
+      "captures": {
+        "godot-v3/exhaust_chimneys-near.png": "bd109abefb3f1ac715e6c068644ee2c189834ab36d0909c79be16bd644d04905",
+        "godot-v3/exhaust_chimneys-reverse.png": "66121db05612887d370344da32304e2f08dbce20d2f2e23cc75bbffbae56c503",
+        "godot-v3/exhaust_chimneys-top.png": "cdd3c374ac4dbdacbcf7df534342934e62b54ea1b8f9878ec2af60f1d4a3b980",
+        "godot-v3/exhaust_chimneys-medium.png": "33894ba12278baf9b6f31056a00d2d883c7a0254ae48c1d3fa4289802485a847",
+        "godot-v3/exhaust_chimneys-far.png": "77b19423922f09bd926d5599af848de614f46c92546700da0a9ee22627af041b",
+        "godot-v3/exhaust_chimneys-comparison.png": "3ddd208d15705e6e6080c9bca118a1ac76a5b2604ba79059452e8200634c76e7",
+        "godot-v3/exhaust_chimneys-connected.png": "aebaed4918069fd02e6fb4e56f93cfc3d98225f28c341d1dc6367a397b821403",
+        "blender-v2/exhaust_chimneys-sw.png": "b2a6039040f504c264c7674a12688c3b4a81f9d4cad6b853a4793bdd0eada0d0",
+        "blender-v2/exhaust_chimneys-ne.png": "72d6d15cfa1aad142dfdac5aa1e3d1cff893b67308380945b33524af47d40191",
+        "blender-v2/exhaust_chimneys-top.png": "8856c0ce7a403332ddb3ee7fab307172749b082d6e74269c0ea3a37624696f8e"
+      }
+    }
+  ],
+  "runtime": {
+    "checks": 141,
+    "costs": {
+      "exhaust_chimneys/far": {
+        "surfaces": 6,
+        "triangles": 2160
+      },
+      "exhaust_chimneys/medium": {
+        "surfaces": 6,
+        "triangles": 4996
+      },
+      "exhaust_chimneys/near": {
+        "surfaces": 6,
+        "triangles": 9824
+      },
+      "exhaust_tower/far": {
+        "surfaces": 4,
+        "triangles": 2218
+      },
+      "exhaust_tower/medium": {
+        "surfaces": 5,
+        "triangles": 5878
+      },
+      "exhaust_tower/near": {
+        "surfaces": 5,
+        "triangles": 12138
+      }
+    },
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    }
+  },
+  "style_token_tests": 7,
+  "sources": {
+    "tools/blender/exhaust_finishes.py": "6fc71b7769d2f6c401cb88a7435743a401035d0dd4a703125f7b26511cbb8738",
+    "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+    "tools/blender/chamber_gasholder_finishes.py": "5d5a7ce368831364edf4cac074869b9017228d51762a7bf8eb3c288e53d96eed",
+    "tests/exhaust_finishes_review.gd": "7012432bf236a8464333a1aa6d37e6ba69c1b46f99d073cbd5693fa3914c6c6a",
+    "scripts/steel_factory.gd": "eda05d2ebdcb8a221ef6d4d4de9ebf8983e6d786b64c29cfc2c50ae8031d6d68",
+    "scripts/lighting_controller.gd": "d7e15e72ff9893cd83b9a0bd377aca33bd53d02791ccce01a7672fc1128119eb",
+    "tools/package_exhaust_review.py": "2345cbcdad1a983f2b105e0c11ab5c855b5bc5cb45a6739ba3fd35602bf475e2",
+    "docs/asset-workflow/reviews/exhaust-finishes/BRIEF.md": "83bf1564960a30c9fdd0511a0c6558ccae6834cc69a7c91bc25697c0126fed52",
+    "data/catalog/style_tokens.json": "dd8b05abfc3d9578f754b4691e664dc42a100eb4285055250a58c6b4d9e88caf"
+  },
+  "reviewer": "Primary author, not independent",
+  "usage": {
+    "child_agents": [],
+    "image_api_calls": 0,
+    "exact_tokens": null,
+    "reason": "Per-asset token accounting unavailable",
+    "build_revisions": 2,
+    "game_capture_revisions": 3,
+    "repair": "G2 polished shells changed to satin after renderer comparison; localized soot matched to satin; legacy factory soot-polishing override fixed."
+  }
+}

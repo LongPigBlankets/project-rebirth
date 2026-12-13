@@ -2108,5 +2108,41 @@
     "remembered": true,
     "research": "steelmaking",
     "labour": []
+  },
+  {
+    "id": "hydro_power",
+    "name": "Dam water \u2192 mechanical power",
+    "building_type": "hydro_turbine",
+    "consumes": [],
+    "produces": [
+      {
+        "good": "mechanical_power",
+        "qty": 0.01,
+        "grade": 1
+      }
+    ],
+    "duration": 3600,
+    "knowledge_domain": "mechanical",
+    "remembered": true,
+    "research": "workshop_upgrade",
+    "labour": []
+  },
+  {
+    "id": "kaplan_power",
+    "name": "Dam water \u2192 mechanical power",
+    "building_type": "kaplan_turbine",
+    "consumes": [],
+    "produces": [
+      {
+        "good": "mechanical_power",
+        "qty": 0.01,
+        "grade": 1
+      }
+    ],
+    "duration": 3600,
+    "knowledge_domain": "mechanical",
+    "remembered": true,
+    "research": "workshop_upgrade",
+    "labour": []
   }
 ]

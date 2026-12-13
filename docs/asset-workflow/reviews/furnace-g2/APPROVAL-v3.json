@@ -1,0 +1,16 @@
+{
+  "status": "appearance approved; not installed",
+  "revision": "build-v3",
+  "owner_statement": "approved. Next change the loading bay at the base of the lift to a hopper",
+  "scope": "Ceramic furnace revision before hopper modification",
+  "artifacts": {
+    "blend": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g2/build-v3/furnace_g2/furnace_g2.blend",
+      "sha256": "9e8b1a500cf6c176dd57d02a488c2c6b549cde00f4fc9317c5a9d4c320a26b23"
+    },
+    "glb": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g2/build-v3/furnace_g2/furnace_g2.glb",
+      "sha256": "4538069fa4c6342b32a59a24f878e43ddd2e8ec70b34152a0980e0811986527d"
+    }
+  }
+}

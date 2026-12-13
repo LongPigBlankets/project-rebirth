@@ -1,0 +1,45 @@
+{
+  "supersedes": "The earlier two-grade appearance plan",
+  "owner_request": "2026-10-14: G2 same size as G1; twin EAF G3 at previous 12x10 size",
+  "grades": [
+    {
+      "id": "furnace",
+      "grade": 1,
+      "tech_level": 2,
+      "footprint_m": [
+        10,
+        10
+      ]
+    },
+    {
+      "id": "furnace_g2",
+      "grade": 2,
+      "tech_level": 3,
+      "footprint_m": [
+        10,
+        10
+      ],
+      "design": "Hot-blast furnace; two domed regenerative stoves",
+      "status": "appearance approved; not installed",
+      "contract": "docs/asset-workflow/reviews/furnace-g2/CONTRACT.json",
+      "review": "docs/asset-workflow/reviews/furnace-g2/manifest.json",
+      "approval": "docs/asset-workflow/reviews/furnace-g2/APPROVAL.json"
+    },
+    {
+      "id": "furnace_g3",
+      "grade": 3,
+      "tech_level": 4,
+      "footprint_m": [
+        12,
+        10
+      ],
+      "design": "Two compact EAFs; common services",
+      "status": "appearance approved; not installed",
+      "contract": "docs/asset-workflow/reviews/furnace-g3/CONTRACT.json"
+    }
+  ],
+  "current_contracts": {
+    "furnace_g2": "docs/asset-workflow/reviews/furnace-g2/CONTRACT.json",
+    "furnace_g3": "docs/asset-workflow/reviews/furnace-g3/CONTRACT.json"
+  }
+}

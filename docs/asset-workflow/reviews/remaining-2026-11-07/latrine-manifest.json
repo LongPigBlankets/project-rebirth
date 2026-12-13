@@ -1,0 +1,117 @@
+{
+  "id": "latrine",
+  "date": "2026-11-07",
+  "status": "ready for owner review",
+  "integration_status": "staged only; procedural runtime remains installed",
+  "source_design": "scripts/latrine_factory.gd",
+  "source_design_sha256": "e5b6493ed108600b15c7570e99639109f16200285008b64caa96a2312e12717c",
+  "builder": "tools/blender/latrine_source_builder.py",
+  "spec": "tools/candidates/latrine_source.json",
+  "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/latrine/build-v4/latrine.blend",
+  "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/latrine/build-v4/latrine.glb",
+  "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/latrine/build-v4/latrine_metrics.json",
+  "preview_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/latrine/preview-v5/preview-report.json",
+  "review_sheet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/latrine/preview-v5/review-sheet.png",
+  "review": "docs/asset-workflow/reviews/remaining-2026-11-07/latrine-review.md",
+  "hashes": {
+    "latrine.blend": "c352b883bf0bfb9cb74ca55c51ae73c4221d925ff9b08233d5ed8fb79a09818f",
+    "latrine.glb": "52f32462a06ecdaa613a35046f4cae0f167a986a763b2a189cb42e4f99ab526f",
+    "latrine_metrics.json": "e2eeac377fba09b132e7a9be7b3c6fd6e1690ab6af1e1d2abb603648115b0696"
+  },
+  "source_sha256": "0cd28d22d1db3e50bee5dc29975223d8d958f40619d0229e6200674c72381c5b",
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 77,
+      "medium": 59,
+      "far": 41
+    },
+    "packed_images": 15
+  },
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 38 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 5 checks, 0 failures"
+  },
+  "lods": {
+    "near": {
+      "triangles": 3388,
+      "surfaces": 2,
+      "bounds": {
+        "min": [
+          -0.877,
+          0.0,
+          -0.928
+        ],
+        "max": [
+          0.877,
+          2.644,
+          0.97
+        ]
+      }
+    },
+    "medium": {
+      "triangles": 708,
+      "surfaces": 2,
+      "bounds": {
+        "min": [
+          -0.877,
+          0.0,
+          -0.93
+        ],
+        "max": [
+          0.877,
+          2.647,
+          0.97
+        ]
+      }
+    },
+    "far": {
+      "triangles": 492,
+      "surfaces": 2,
+      "bounds": {
+        "min": [
+          -0.877,
+          0.0,
+          -0.93
+        ],
+        "max": [
+          0.877,
+          2.647,
+          0.97
+        ]
+      }
+    }
+  },
+  "runtime": {
+    "latrine": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 6.897,
+      "frame_p95_ms": 8.277,
+      "hidden_draws": 847,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 857,
+      "scene_primitives_max": 8660022.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 444385420.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 10,
+      "visible_draws": 857
+    }
+  },
+  "changes": [
+    "Recovered existing plank/post/door/roof geometry as editable three-LOD source.",
+    "Added four roof-bearing pieces and extended rear posts to remove inherited support gap.",
+    "Shared timber token retained through generic static loader, avoiding workshop-specific timber override; strict contrast passes."
+  ],
+  "source_provenance_verified": true
+}

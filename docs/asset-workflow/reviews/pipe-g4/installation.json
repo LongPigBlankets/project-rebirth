@@ -1,0 +1,18 @@
+{
+  "status": "owner approved and installed",
+  "grade": 4,
+  "source_build": "build-v4",
+  "installed_assets": 36,
+  "catalog": "data/catalog/pipe_assets.json",
+  "loader": "scripts/pipes/pipe_visual.gd",
+  "selection": "create(piece, contents, lod, 4)",
+  "runtime_checks": 182,
+  "map_capture_checks": 5,
+  "capture": "review/water-system/pipes-g4/installed/g4-on-map.png",
+  "scope": "Installed runtime visual library; fluid routing and player construction remain separate",
+  "source_hashes": {
+    "tools/install_pipe_grade.py": "365f25082ea36a5dd3299adbb182e2e8df02f67ce8d61c6fc90241e4d4517f88",
+    "scripts/pipes/pipe_visual.gd": "85a944934fb3a60f6e218420ca9ce84f4905d2b6dfbc8081bec1a855eda1e2fe",
+    "data/catalog/pipe_assets.json": "8002b690820852b969a58965ce0bbb067047b5d9b22f7f78c73f1c914bb000c4"
+  }
+}

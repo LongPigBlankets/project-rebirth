@@ -1,0 +1,13 @@
+{
+  "status": "owner-approved; installed",
+  "assets": {
+    "furnace": {
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-finishes/build-v3/furnace_g1/furnace_g1.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-finishes/build-v3/furnace_g1/furnace_g1.blend",
+      "review": "docs/asset-workflow/reviews/furnace-finishes/manifest.json"
+    }
+  },
+  "superseded_arc_candidate": "Previous single-vessel EAF archived; G2 is now the planned 10x10 hot-blast furnace. Current EAF is furnace_g3.",
+  "approval_date": "2026-11-03",
+  "installation": "docs/asset-workflow/installations/2026-11-owner-approved/installed.json"
+}

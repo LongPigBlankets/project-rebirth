@@ -1818,7 +1818,7 @@
           "tech_level": 5,
           "type_name": "Four-container helium bank",
           "contract_delta": {
-            "reason": "Owner-requested four-container bank plus Dewar needs an 8\u00d78 m site. Keep northwest placement anchor and north connection tile; extra east/south tiles must be clear before upgrade.",
+            "reason": "Owner-requested four-container bank plus Dewar needs an 8×8 m site. Keep northwest placement anchor and north connection tile; extra east/south tiles must be clear before upgrade.",
             "footprint": [
               4,
               4
@@ -2066,6 +2066,127 @@
         }
       ],
       "anchor": "Preserve north/south product ports at 0.8m. G2 adds west coolant service, pits and 5.6m headroom."
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer",
+      "role": "power.voltage_conversion",
+      "industry": "power",
+      "archetype": "transformer",
+      "contract": {
+        "footprint": [
+          4,
+          4
+        ],
+        "ports": []
+      },
+      "anchor": "Fixed west/east logical electrical anchors; future voltage network, not ordinary tile-centred goods ports.",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "transformer_g1",
+          "tech_level": 4,
+          "type_name": "100–400 kV",
+          "status": "installed prototype"
+        },
+        {
+          "grade": 2,
+          "building": "transformer_g2",
+          "tech_level": 5,
+          "type_name": "400–800 kV",
+          "status": "installed prototype"
+        }
+      ]
+    },
+    {
+      "id": "flat_conveyor_single",
+      "name": "Flat conveyor · single",
+      "role": "transport.flat",
+      "industry": "manufacturing",
+      "archetype": "conveyor",
+      "contract": {
+        "footprint": [
+          1,
+          2
+        ],
+        "ports": []
+      },
+      "anchor": "Fixed logical centreline anchors Z ±2m, Y 0.8m. Network integration deferred.",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "flat_conveyor_g1_single",
+          "tech_level": 2,
+          "type_name": "single",
+          "status": "installed prototype"
+        },
+        {
+          "grade": 2,
+          "building": "flat_conveyor_g2_single",
+          "tech_level": 3,
+          "type_name": "single",
+          "status": "installed prototype"
+        },
+        {
+          "grade": 3,
+          "building": "flat_conveyor_g3_single",
+          "tech_level": 4,
+          "type_name": "single",
+          "status": "installed prototype"
+        },
+        {
+          "grade": 4,
+          "building": "flat_conveyor_g4_single",
+          "tech_level": 5,
+          "type_name": "single",
+          "status": "installed prototype"
+        }
+      ]
+    },
+    {
+      "id": "flat_conveyor_double",
+      "name": "Flat conveyor · double",
+      "role": "transport.flat",
+      "industry": "manufacturing",
+      "archetype": "conveyor",
+      "contract": {
+        "footprint": [
+          2,
+          2
+        ],
+        "ports": []
+      },
+      "anchor": "Fixed logical centreline anchors Z ±2m, Y 0.8m. Network integration deferred.",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "flat_conveyor_g1_double",
+          "tech_level": 2,
+          "type_name": "double",
+          "status": "installed prototype"
+        },
+        {
+          "grade": 2,
+          "building": "flat_conveyor_g2_double",
+          "tech_level": 3,
+          "type_name": "double",
+          "status": "installed prototype"
+        },
+        {
+          "grade": 3,
+          "building": "flat_conveyor_g3_double",
+          "tech_level": 4,
+          "type_name": "double",
+          "status": "installed prototype"
+        },
+        {
+          "grade": 4,
+          "building": "flat_conveyor_g4_double",
+          "tech_level": 5,
+          "type_name": "double",
+          "status": "installed prototype"
+        }
+      ]
     }
   ]
 }

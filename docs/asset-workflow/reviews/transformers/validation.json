@@ -1,0 +1,389 @@
+{
+  "status": "owner-approved intact models; installed",
+  "build": "build-v4",
+  "artifact_manifest": {
+    "spec": {
+      "schema_version": 1,
+      "id": "transformer",
+      "status": "visual design candidates; not installed",
+      "industry": "power",
+      "footprint_m": [
+        8,
+        8
+      ],
+      "pivot": "footprint centre at ground level",
+      "front": "south (+Z)",
+      "technology_levels": "G1 TL4; G2 TL5 \u2014 visual and candidate design contract, pending gameplay integration",
+      "grades": [
+        {
+          "id": "transformer_g1",
+          "grade": 1,
+          "input_kv": 100,
+          "output_kv": 400,
+          "height_limit_m": 6.5,
+          "mechanism": "Oil-filled transformer with natural air radiator banks and conservator",
+          "technology_level": 4
+        },
+        {
+          "id": "transformer_g2",
+          "grade": 2,
+          "input_kv": 400,
+          "output_kv": 800,
+          "height_limit_m": 9.5,
+          "mechanism": "Oil-filled transformer with forced-air louvred cooling cassettes, taller bushings, corona rings and digital monitoring",
+          "technology_level": 5
+        }
+      ],
+      "interfaces": [
+        {
+          "id": "electric_in",
+          "position_m": [
+            -4,
+            0.65,
+            0
+          ],
+          "side": "west"
+        },
+        {
+          "id": "electric_out",
+          "position_m": [
+            4,
+            0.65,
+            0
+          ],
+          "side": "east"
+        }
+      ],
+      "interface_semantics": "Logical electricity network anchors; roof bushings represent three-phase terminals. No exposed wire crosses the plot edge in the unconnected asset. Voltage is grade-specific; footprint compatibility does not imply live 100kV->400kV input upgrade compatibility.",
+      "operating_contract": {
+        "voltage_unit": "kV",
+        "current_unit": "A",
+        "frequency_change": false,
+        "generates_power": false,
+        "rated_mva": null,
+        "efficiency": null,
+        "losses_kw": null,
+        "untransformed_route_limit_m": 1000,
+        "limit_status": "requested design rule, not yet wired into runtime",
+        "topology_options": [
+          "Explicit electrical links, length measured along each route, transformer boundary resets distance; geometric generation-zone overlap must not bypass it",
+          "Pre-existing repairable transformer stations unlock power exchange between separate zones/off-map links"
+        ],
+        "active_topology": null,
+        "voltage_upgrade_rule": "Changing grade requires a compatible upstream voltage or an explicit game abstraction; do not silently accept 100 kV at G2."
+      },
+      "visual_contract": {
+        "shared_materials": true,
+        "category_accents": "G1 restrained burgundy band; G2 broad burgundy tank band with burgundy cooling cassette frames and circular fan-duct lips",
+        "foundation": "shared FineConcrete",
+        "access_clearance_m": 0.8,
+        "moving_parts": "Fans modelled at rest; no functioning animation claimed",
+        "physical_scope": "Compressed strategy-game equipment on an 8x8 plot, not scale-certified 400/800kV air-insulated switchyard clearances. Off-plot safety exclusion and upstream/downstream switchgear are not included."
+      },
+      "budget": {
+        "near": 160000,
+        "medium": 90000,
+        "far": 45000,
+        "surfaces": 16
+      },
+      "references": [
+        "https://www.hitachienergy.com/us/en/products-and-solutions/insulation-and-components/transformer-insulation-components/transformer-bushings/bushings-product-selection/ac-bushing-type-goe",
+        "https://www.siemens-energy.com/global/en/home/products-services/product/power-transformers.html"
+      ]
+    },
+    "grades": {
+      "1": {
+        "metrics": {
+          "near": {
+            "triangles": 32494,
+            "surfaces": 11
+          },
+          "medium": {
+            "triangles": 13770,
+            "surfaces": 11
+          },
+          "far": {
+            "triangles": 7382,
+            "surfaces": 11
+          }
+        },
+        "checks": {
+          "near": {
+            "checks": 315,
+            "failures": []
+          },
+          "medium": {
+            "checks": 195,
+            "failures": []
+          },
+          "far": {
+            "checks": 145,
+            "failures": []
+          }
+        },
+        "terminals": [
+          {
+            "id": "input_1",
+            "position": [
+              -1.52,
+              4.8500000000000005,
+              -0.94
+            ]
+          },
+          {
+            "id": "input_2",
+            "position": [
+              0,
+              4.8500000000000005,
+              -0.94
+            ]
+          },
+          {
+            "id": "input_3",
+            "position": [
+              1.52,
+              4.8500000000000005,
+              -0.94
+            ]
+          },
+          {
+            "id": "output_1",
+            "position": [
+              -1.52,
+              5.930000000000001,
+              0.43
+            ]
+          },
+          {
+            "id": "output_2",
+            "position": [
+              0,
+              5.930000000000001,
+              0.43
+            ]
+          },
+          {
+            "id": "output_3",
+            "position": [
+              1.52,
+              5.930000000000001,
+              0.43
+            ]
+          }
+        ],
+        "artifacts": {
+          "transformer_g1.glb": "5eb9ea7ce0e9343dff318a84ab368c2b752f3571aeb274c5beca6cf399b96377",
+          "transformer_g1.blend": "56084766bda6b45185d74719108ee62239d5874c057fe5e87a4b7f071f07da40"
+        }
+      },
+      "2": {
+        "metrics": {
+          "near": {
+            "triangles": 68978,
+            "surfaces": 11
+          },
+          "medium": {
+            "triangles": 30786,
+            "surfaces": 11
+          },
+          "far": {
+            "triangles": 16346,
+            "surfaces": 11
+          }
+        },
+        "checks": {
+          "near": {
+            "checks": 516,
+            "failures": []
+          },
+          "medium": {
+            "checks": 370,
+            "failures": []
+          },
+          "far": {
+            "checks": 282,
+            "failures": []
+          }
+        },
+        "terminals": [
+          {
+            "id": "input_1",
+            "position": [
+              -1.52,
+              6.4799999999999995,
+              -0.94
+            ]
+          },
+          {
+            "id": "input_2",
+            "position": [
+              0,
+              6.4799999999999995,
+              -0.94
+            ]
+          },
+          {
+            "id": "input_3",
+            "position": [
+              1.52,
+              6.4799999999999995,
+              -0.94
+            ]
+          },
+          {
+            "id": "output_1",
+            "position": [
+              -1.52,
+              8.110000000000001,
+              0.43
+            ]
+          },
+          {
+            "id": "output_2",
+            "position": [
+              0,
+              8.110000000000001,
+              0.43
+            ]
+          },
+          {
+            "id": "output_3",
+            "position": [
+              1.52,
+              8.110000000000001,
+              0.43
+            ]
+          }
+        ],
+        "artifacts": {
+          "transformer_g2.glb": "01cb17e4e21ed9cf18def62bf688467bffc21d2fe13a578f37cbb9c9d1c7c8f8",
+          "transformer_g2.blend": "565f216ee72652aac0b6cc62d973ff49200b30b8ff5d5e44c1b89844132df7d9"
+        }
+      }
+    },
+    "usage": {
+      "builder": "primary assistant",
+      "child_agents": [],
+      "tokens": null
+    },
+    "sources": {
+      "tools/blender/transformer_builder.py": "8f1aa9e807ce2780c294d0779f039117a52ee16a2387512c2661dbb9541d7b8f",
+      "tools/blender/workshop_mesh.py": "5ef0c6245d2bc043724fe3c03e7755ecce445b2f2bf7df52b7a4d7015d484eb4",
+      "tools/blender/electrical_shapes.py": "054b2e43548cebc659971d081cfa42f86bde2a43e8632e33e25c561f70d85ed1",
+      "tools/blender/shared_materials.py": "9e6dccff48c43137ec6ba26f6331836ca34c8edc9b92a9219b58eaab43a23adf",
+      "tools/blender/curved_shapes.py": "48f64f84b77b3e1d92ea447043dd3a9143583ec6f06cac07c3db0ff3bf8d72a8",
+      "docs/asset-workflow/reviews/transformers/scoped-contract.json": "fbd40b72286cb74ad238c4a7998394ee50b5698c0d467d04a0117472396949c3"
+    },
+    "textures": {},
+    "blender_version": "5.2.0 LTS"
+  },
+  "runtime": {
+    "checks": 268,
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    },
+    "grades": {
+      "1": {
+        "far": {
+          "scene_draw_calls": 24,
+          "surfaces": 11,
+          "triangles": 7382
+        },
+        "medium": {
+          "scene_draw_calls": 24,
+          "surfaces": 11,
+          "triangles": 13770
+        },
+        "near": {
+          "scene_draw_calls": 24,
+          "surfaces": 11,
+          "triangles": 32494
+        }
+      },
+      "2": {
+        "far": {
+          "scene_draw_calls": 24,
+          "surfaces": 11,
+          "triangles": 16346
+        },
+        "medium": {
+          "scene_draw_calls": 24,
+          "surfaces": 11,
+          "triangles": 30786
+        },
+        "near": {
+          "scene_draw_calls": 24,
+          "surfaces": 11,
+          "triangles": 68978
+        }
+      }
+    },
+    "scope": "Godot Compatibility preview costs including ground; not installed gameplay"
+  },
+  "geometry": {
+    "checks": 3244,
+    "failures": [],
+    "scope": "Conservative AABB clearance and load-support contacts for selected assemblies; not electrical safety or swept-motion validation."
+  },
+  "review_sources": {
+    "tests/transformer_review.gd": "220f7ca580c880a4079452622d63c8b9293ef007a36a7f9cacef649d10b61c11",
+    "tests/transformer_geometry.py": "024ec4d5b9df4391741793d0160e55f69f273c938ec239fc1adb4d2013913d33",
+    "tools/blender/review_render.py": "2e8264300f164715d07570a0d69935fdc59d4de05c9345de130f16bae73f401d",
+    "tools/blender/pipe_shapes.py": "261db38837ed52fe806fb8935586937a6616965300b469e94950fedf5ed83879",
+    "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+    "docs/asset-workflow/reviews/transformers/BRIEF.md": "bec7775720e44b28ccb6df3c7c8146c6c8e1db2af56659475ce6ef51c3fc5ca3",
+    "docs/asset-workflow/reviews/transformers/ENGINEERING.md": "0333a07a8e7e31b810d60b62c30967b84e80ac5a03a15706f58a18f976927b03"
+  },
+  "review_images": {
+    "renders/transformer_g1-ne.png": "7f05d4560d9c6809295046b20483e86f5421f6a36189a1dbfb0ccec2de4947d1",
+    "renders/transformer_g1-iso.png": "27768aa88471d0560b29f348bed04d590f63928748fdebabcaaf17f8bc2420d1",
+    "renders/transformer_g2-iso.png": "f423be6d5a07de463c5f6b9a48c4ae71962a6fc5fda678482f5c1615db7e8f40",
+    "renders/transformer_g2-ne.png": "686ca3e03cc0b03bf80cd82038d2dd9c2d1157e19cdfb1c15d7f8628128b812e",
+    "godot/g2-far.png": "343ba31b33a6ea9d9e6286a58b0e9c999ac8d4ea8afb2040bfa018cc62fe1734",
+    "godot/g2-medium.png": "64ce143cbe3f51b51477ef63a2f5f0289d686226a8c4635d7a1a254f53e20d70",
+    "godot/g2-plan.png": "7b4f32ad3aa43b2556d5ac0f8744064d5714506b01f6e0d55584645ea0ec917f",
+    "godot/g2-reverse.png": "1e1ae0a2a79b679445c06d082fc26128647a04b4ea5a3416e3e4bf1559ba2a93",
+    "godot/g2-near.png": "9ff0ef840e9f5039ccb6215ef7486d7a1e54e1f86a95e566234b166157372103",
+    "godot/g1-reverse.png": "a14502a1cdc5b326c2a90a8d5507c1c4c1d6618f4777e35449aaf17b11768e2d",
+    "godot/g1-far.png": "f37f68a6449ed16858013f9f9f6dffae6989c154c4e190842045f02d27c57771",
+    "godot/g1-near.png": "0fa03cd4bc40cccae6f8bf2d32a5ea4e089609da4d488ac1013d6c11f77f0e62",
+    "godot/g1-plan.png": "5ba8241bef621c6fd8a9973b36dd9485ecec65c1f23b4d0cd74a3dd8473efec8",
+    "godot/g1-service.png": "abd1649b1a26b92d36fdd8d1c9685df3a6fbdc81f03242d5388ea00c4189cd9e",
+    "godot/g2-service.png": "e8755ff740a670706d90a990fdb807804ef5b63dd65268f020829296eba23c6e",
+    "godot/g1-medium.png": "84e878ba35e04ce18d27f85a8a6c1c1bb4be653d7f8f4824fb8ea7733045424a"
+  },
+  "installation": "docs/asset-workflow/installations/transformers/installed.json",
+  "gameplay": "1 km rule documented; electrical topology and transformer gameplay not implemented",
+  "limitations": [
+    "Selected geometry clearance checks, not exhaustive collision or engineering certification.",
+    "Fans modelled at rest; no animation validation.",
+    "Scene draw calls include ground; no GPU timing measured.",
+    "8x8 footprint is a stylised equipment representation, not a full high-voltage switchyard."
+  ],
+  "usage": {
+    "builder_and_reviewer": "primary assistant",
+    "child_agents": [],
+    "image_api_requests": 0,
+    "build_attempts": 4,
+    "repair": "Earlier support gaps corrected; revised TL5 cooling cassettes have open front fan apertures.",
+    "token_usage": null,
+    "token_usage_note": "Asset-linked token accounting unavailable in this session."
+  },
+  "review_page_sha256": "eba49d19128cd10956ee8ec4f5cc4345c81d3291750663be19043f08ee9603f5",
+  "g1_preview_reuse": "G1 GLB SHA256 identical to build-v2; studio images reused. Fresh Godot captures for both grades.",
+  "installation_checks": {
+    "focused": 56,
+    "schema": 1313,
+    "catalog": 873,
+    "failures": []
+  }
+}

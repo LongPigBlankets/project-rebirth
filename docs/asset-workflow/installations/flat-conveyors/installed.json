@@ -1,0 +1,55 @@
+{
+  "authorization": "Owner: add them to the game then move on to trough conveyor",
+  "accepted_build": "build-v5",
+  "artifacts": [
+    {
+      "id": "flat_conveyor_g1_single",
+      "source_sha256": "d3e4722f722e41b3f9de3210a77792b565dc50d28c42d4442bf126bd2eff6d14",
+      "installed": "assets/conveyors/flat/flat_conveyor_g1_single.glb",
+      "installed_sha256": "cd193c4c52f6e8d926960e839b6f9b9c9a34fc135b8568f034455cee6ed56644"
+    },
+    {
+      "id": "flat_conveyor_g1_double",
+      "source_sha256": "4f087ea5339bb9a024135d1b417ca4ffd6479a7b85706029cdd57582ff1233dc",
+      "installed": "assets/conveyors/flat/flat_conveyor_g1_double.glb",
+      "installed_sha256": "95286de7f6edf6bc0e9b67ef74779acefb5f361e22a19d53993eb60f5b03e0ef"
+    },
+    {
+      "id": "flat_conveyor_g2_single",
+      "source_sha256": "370fbbc9609fd0e072aa4844019ad99a7ec3e474498c2225cc954d31afe901e2",
+      "installed": "assets/conveyors/flat/flat_conveyor_g2_single.glb",
+      "installed_sha256": "e2806da914bab5f994ec015700c548f9e8bbaccf6e8eff8b1e5c65d3672fb196"
+    },
+    {
+      "id": "flat_conveyor_g2_double",
+      "source_sha256": "736d6bb37d2946aca29a66d2bb3f3ca1c3b7307c266257331c103ef15d91d789",
+      "installed": "assets/conveyors/flat/flat_conveyor_g2_double.glb",
+      "installed_sha256": "0560bf687b8c38ac8fbdd608a479b67ede90c675fc1647a6a37ae0a70dde6a99"
+    },
+    {
+      "id": "flat_conveyor_g3_single",
+      "source_sha256": "e3d61a2a0e1da7749f65238e210607aa5aeea1be403139017c5b4eb9b1a2dfff",
+      "installed": "assets/conveyors/flat/flat_conveyor_g3_single.glb",
+      "installed_sha256": "c7f9ebe82306834725632ca1832d5c91c1044f7263ddd23c906cf15321cac5ce"
+    },
+    {
+      "id": "flat_conveyor_g3_double",
+      "source_sha256": "b78f3975ba895097c0c7e6030bab52c83ad41ca5fa3e94cce1f1f4617f18d238",
+      "installed": "assets/conveyors/flat/flat_conveyor_g3_double.glb",
+      "installed_sha256": "d6d10f5c380a39faea74b9553a3e269581945bca8d1a3467705741930beeb17f"
+    },
+    {
+      "id": "flat_conveyor_g4_single",
+      "source_sha256": "91bb9578573c8a48b66e92044b2d202bb5e30187bbf9c7c07d14a9019cb7d135",
+      "installed": "assets/conveyors/flat/flat_conveyor_g4_single.glb",
+      "installed_sha256": "087a2e2a6c83d915631d5d4d35a0178306bca884554d72ed5535caf663a3dd22"
+    },
+    {
+      "id": "flat_conveyor_g4_double",
+      "source_sha256": "1fbd1da181ed0a0a2938d976ee451e4dab0489c48bd548cf8d11f7188c28ac79",
+      "installed": "assets/conveyors/flat/flat_conveyor_g4_double.glb",
+      "installed_sha256": "137e0ae226b35572233a0f2d52818136c259a4b34d5c23978e4991442b7927f2"
+    }
+  ],
+  "scope": "Eight placeable Transport menu prototypes. Goods movement, route construction and capacity balancing remain deferred."
+}

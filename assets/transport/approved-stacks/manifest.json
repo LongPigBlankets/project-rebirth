@@ -1,0 +1,534 @@
+{
+  "contract": {
+    "schema_version": 1,
+    "status": "visual review candidate; gameplay placement pending",
+    "levels_m": [
+      0.8,
+      2.8,
+      4.8,
+      6.8
+    ],
+    "maximum_routes": 4,
+    "length_m": 4,
+    "height_datum": "Conveyor carrying surface; pipe centreline. Exactly 2m between adjacent slots.",
+    "occupancy": "One route per slot. Paired flat is one route. Empty slots remain empty; no fifth route underneath.",
+    "variants": {
+      "flat": [
+        "single",
+        "double"
+      ],
+      "trough": [
+        "single"
+      ],
+      "pipe": [
+        "single"
+      ]
+    },
+    "grades": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "footprints_m": {
+      "single": [
+        2,
+        4
+      ],
+      "double": [
+        4,
+        4
+      ]
+    },
+    "ports": "Each occupied slot: in (0, level, -2), out (0, level, 2). Flow +Z; only same-height ports connect directly.",
+    "supports": "One common rack sized to the widest route and highest occupied slot; removable individual carriers. Side bracing and short knees clear lower routes. Never stack standalone full-height trestles.",
+    "pipe_extension": "6.8m centreline is supported by this shared rack only. Standalone pipe supports still stop at 5m. Legacy ground pipe centreline 0.65m requires a 0.15m transition to this rack.",
+    "cargo_clearance_m": {
+      "single": 0.6,
+      "double": 0.8
+    },
+    "scope": "Straight parallel route combinations, not junctions, crossings, lifts, gameplay occupancy or structural load certification.",
+    "lod_budget": {
+      "near": 100000,
+      "medium": 65000,
+      "far": 40000,
+      "surfaces": 64
+    },
+    "scenarios": [
+      {
+        "id": "mixed_utilities",
+        "label": "Alternating belts and pipes",
+        "routes": [
+          {
+            "tier": 0,
+            "family": "flat",
+            "variant": "single",
+            "grade": 2
+          },
+          {
+            "tier": 1,
+            "family": "pipe",
+            "variant": "single",
+            "grade": 2,
+            "contents": "water"
+          },
+          {
+            "tier": 2,
+            "family": "trough",
+            "variant": "single",
+            "grade": 3
+          },
+          {
+            "tier": 3,
+            "family": "pipe",
+            "variant": "single",
+            "grade": 4,
+            "contents": "hydrogen"
+          }
+        ]
+      },
+      {
+        "id": "four_conveyors",
+        "label": "Four conveyors \u00b7 G1\u2013G4",
+        "routes": [
+          {
+            "tier": 0,
+            "family": "flat",
+            "variant": "single",
+            "grade": 1
+          },
+          {
+            "tier": 1,
+            "family": "trough",
+            "variant": "single",
+            "grade": 2
+          },
+          {
+            "tier": 2,
+            "family": "flat",
+            "variant": "single",
+            "grade": 3
+          },
+          {
+            "tier": 3,
+            "family": "trough",
+            "variant": "single",
+            "grade": 4
+          }
+        ]
+      },
+      {
+        "id": "wide_mixed",
+        "label": "Paired flat with narrower routes",
+        "routes": [
+          {
+            "tier": 0,
+            "family": "flat",
+            "variant": "double",
+            "grade": 3
+          },
+          {
+            "tier": 1,
+            "family": "pipe",
+            "variant": "single",
+            "grade": 4,
+            "contents": "oxygen"
+          },
+          {
+            "tier": 2,
+            "family": "trough",
+            "variant": "single",
+            "grade": 3
+          },
+          {
+            "tier": 3,
+            "family": "flat",
+            "variant": "double",
+            "grade": 4
+          }
+        ]
+      },
+      {
+        "id": "pipes_below_belts",
+        "label": "Pipes beneath conveyors",
+        "routes": [
+          {
+            "tier": 0,
+            "family": "pipe",
+            "variant": "single",
+            "grade": 2,
+            "contents": "water"
+          },
+          {
+            "tier": 1,
+            "family": "trough",
+            "variant": "single",
+            "grade": 2
+          },
+          {
+            "tier": 2,
+            "family": "pipe",
+            "variant": "single",
+            "grade": 4,
+            "contents": "steam"
+          },
+          {
+            "tier": 3,
+            "family": "flat",
+            "variant": "single",
+            "grade": 4
+          }
+        ]
+      },
+      {
+        "id": "four_pipes",
+        "label": "Four separate pipe routes",
+        "routes": [
+          {
+            "tier": 0,
+            "family": "pipe",
+            "variant": "single",
+            "grade": 2,
+            "contents": "water"
+          },
+          {
+            "tier": 1,
+            "family": "pipe",
+            "variant": "single",
+            "grade": 2,
+            "contents": "oxygen"
+          },
+          {
+            "tier": 2,
+            "family": "pipe",
+            "variant": "single",
+            "grade": 4,
+            "contents": "steam"
+          },
+          {
+            "tier": 3,
+            "family": "pipe",
+            "variant": "single",
+            "grade": 4,
+            "contents": "hydrogen"
+          }
+        ]
+      },
+      {
+        "id": "sparse_stack",
+        "label": "Empty middle levels",
+        "routes": [
+          {
+            "tier": 0,
+            "family": "flat",
+            "variant": "single",
+            "grade": 2
+          },
+          {
+            "tier": 3,
+            "family": "pipe",
+            "variant": "single",
+            "grade": 4,
+            "contents": "water"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": {
+    "mixed_utilities": {
+      "routes": [
+        {
+          "tier": 0,
+          "family": "flat",
+          "variant": "single",
+          "grade": 2
+        },
+        {
+          "tier": 1,
+          "family": "pipe",
+          "variant": "single",
+          "grade": 2,
+          "contents": "water"
+        },
+        {
+          "tier": 2,
+          "family": "trough",
+          "variant": "single",
+          "grade": 3
+        },
+        {
+          "tier": 3,
+          "family": "pipe",
+          "variant": "single",
+          "grade": 4,
+          "contents": "hydrogen"
+        }
+      ],
+      "metrics": {
+        "near": {
+          "triangles": 44792,
+          "surfaces": 25
+        },
+        "medium": {
+          "triangles": 25500,
+          "surfaces": 25
+        },
+        "far": {
+          "triangles": 15468,
+          "surfaces": 24
+        }
+      },
+      "artifacts": {
+        "mixed_utilities.glb": "b12373ab08b9125a3a60e03c7beb182f84e5c9f34d5a513da83a3cffaffb453e",
+        "mixed_utilities.blend": "a6fb3ef7f153f2a637bd51cb3dc45e46d93d6fdc149bca3a4c0dd415fd380792"
+      }
+    },
+    "four_conveyors": {
+      "routes": [
+        {
+          "tier": 0,
+          "family": "flat",
+          "variant": "single",
+          "grade": 1
+        },
+        {
+          "tier": 1,
+          "family": "trough",
+          "variant": "single",
+          "grade": 2
+        },
+        {
+          "tier": 2,
+          "family": "flat",
+          "variant": "single",
+          "grade": 3
+        },
+        {
+          "tier": 3,
+          "family": "trough",
+          "variant": "single",
+          "grade": 4
+        }
+      ],
+      "metrics": {
+        "near": {
+          "triangles": 14216,
+          "surfaces": 28
+        },
+        "medium": {
+          "triangles": 9196,
+          "surfaces": 28
+        },
+        "far": {
+          "triangles": 6980,
+          "surfaces": 28
+        }
+      },
+      "artifacts": {
+        "four_conveyors.glb": "a2cf55ba8a9e7937a6a0bc41096015be63bc4cdbfc51c3ca363b4a1033b188d8",
+        "four_conveyors.blend": "5bcb66f47df3343ac01c0d5bb3e8169fc34cbb6b76e97fbfa6739ae618cac126"
+      }
+    },
+    "wide_mixed": {
+      "routes": [
+        {
+          "tier": 0,
+          "family": "flat",
+          "variant": "double",
+          "grade": 3
+        },
+        {
+          "tier": 1,
+          "family": "pipe",
+          "variant": "single",
+          "grade": 4,
+          "contents": "oxygen"
+        },
+        {
+          "tier": 2,
+          "family": "trough",
+          "variant": "single",
+          "grade": 3
+        },
+        {
+          "tier": 3,
+          "family": "flat",
+          "variant": "double",
+          "grade": 4
+        }
+      ],
+      "metrics": {
+        "near": {
+          "triangles": 39144,
+          "surfaces": 30
+        },
+        "medium": {
+          "triangles": 21092,
+          "surfaces": 30
+        },
+        "far": {
+          "triangles": 13052,
+          "surfaces": 30
+        }
+      },
+      "artifacts": {
+        "wide_mixed.glb": "4af27aba61868abae0f48573539467dc465e798e29d1b40403cd90dea0ecfd96",
+        "wide_mixed.blend": "e67187da72572fc452aa86dca573cfc894fe0c23f5d8afc839b0dac19ffbad4c"
+      }
+    },
+    "pipes_below_belts": {
+      "routes": [
+        {
+          "tier": 0,
+          "family": "pipe",
+          "variant": "single",
+          "grade": 2,
+          "contents": "water"
+        },
+        {
+          "tier": 1,
+          "family": "trough",
+          "variant": "single",
+          "grade": 2
+        },
+        {
+          "tier": 2,
+          "family": "pipe",
+          "variant": "single",
+          "grade": 4,
+          "contents": "steam"
+        },
+        {
+          "tier": 3,
+          "family": "flat",
+          "variant": "single",
+          "grade": 4
+        }
+      ],
+      "metrics": {
+        "near": {
+          "triangles": 44560,
+          "surfaces": 26
+        },
+        "medium": {
+          "triangles": 25540,
+          "surfaces": 26
+        },
+        "far": {
+          "triangles": 15460,
+          "surfaces": 25
+        }
+      },
+      "artifacts": {
+        "pipes_below_belts.glb": "ed24a2535396cba2d669fd9aeb2cdb15a22ba530ec28b3ae63e1a840fe2d5718",
+        "pipes_below_belts.blend": "c0cb94fd340e7d72754d7cdb7ebc5f29ecd5a7e50baf2117cc3e14d619c7fdd8"
+      }
+    },
+    "four_pipes": {
+      "routes": [
+        {
+          "tier": 0,
+          "family": "pipe",
+          "variant": "single",
+          "grade": 2,
+          "contents": "water"
+        },
+        {
+          "tier": 1,
+          "family": "pipe",
+          "variant": "single",
+          "grade": 2,
+          "contents": "oxygen"
+        },
+        {
+          "tier": 2,
+          "family": "pipe",
+          "variant": "single",
+          "grade": 4,
+          "contents": "steam"
+        },
+        {
+          "tier": 3,
+          "family": "pipe",
+          "variant": "single",
+          "grade": 4,
+          "contents": "hydrogen"
+        }
+      ],
+      "metrics": {
+        "near": {
+          "triangles": 74960,
+          "surfaces": 23
+        },
+        "medium": {
+          "triangles": 41744,
+          "surfaces": 23
+        },
+        "far": {
+          "triangles": 24016,
+          "surfaces": 21
+        }
+      },
+      "artifacts": {
+        "four_pipes.glb": "c8c6c2adae089c17d9247f8de97867c6beabc6c6a8155b5590b635a9c902b079",
+        "four_pipes.blend": "6d512f5e7324d6cf07cbaa5339b58aebe0c9c9e5cc8cbf3a4039debadb7adda3"
+      }
+    },
+    "sparse_stack": {
+      "routes": [
+        {
+          "tier": 0,
+          "family": "flat",
+          "variant": "single",
+          "grade": 2
+        },
+        {
+          "tier": 3,
+          "family": "pipe",
+          "variant": "single",
+          "grade": 4,
+          "contents": "water"
+        }
+      ],
+      "metrics": {
+        "near": {
+          "triangles": 28252,
+          "surfaces": 13
+        },
+        "medium": {
+          "triangles": 15808,
+          "surfaces": 13
+        },
+        "far": {
+          "triangles": 8888,
+          "surfaces": 13
+        }
+      },
+      "artifacts": {
+        "sparse_stack.glb": "1720ee438bf917c338cd1a219b5f66568a4019606ccbdef0bd7f29ae62d59b7e",
+        "sparse_stack.blend": "e1480d83e46be6764d366f857e96bee4a7330d98a949050962f542fc522246e1"
+      }
+    }
+  },
+  "blender_version": "5.2.0 LTS",
+  "usage": {
+    "builder": "primary assistant",
+    "reviewer": "primary assistant (not independent)",
+    "child_agents": [],
+    "tokens": null,
+    "image_api_calls": 0
+  },
+  "sources": {
+    "tools/blender/transport_stack_builder.py": "2011aa26e00bfdeb71c1333f49bc87bb3b065db5697c95504585fe847454f5df",
+    "tools/blender/flat_conveyor_builder.py": "fb46f16a07542de9d0cdd4465035a85959ed986b17bf799bccad09f425488d6b",
+    "tools/blender/trough_conveyor_builder.py": "10105c98ff2f69a10d4c5fcb0c161727385b6f325d4d0489d496bdae3339e4fe",
+    "tools/blender/pipe_shapes.py": "261db38837ed52fe806fb8935586937a6616965300b469e94950fedf5ed83879",
+    "tools/blender/workshop_mesh.py": "5ef0c6245d2bc043724fe3c03e7755ecce445b2f2bf7df52b7a4d7015d484eb4",
+    "tools/blender/shared_materials.py": "9e6dccff48c43137ec6ba26f6331836ca34c8edc9b92a9219b58eaab43a23adf",
+    "data/catalog/transport_stack_visuals.json": "a595d65a0f5d1534b3be4228c787db64b5fd8ab8b1ff4a713cea9a625c9dbfaa",
+    "assets/pipes/reviewed/straight_200.glb": "37b164a03a866aa988de7a1617529c787e5403d5580da3946c5da24feafc82e9",
+    "assets/pipes/g4/straight_200.glb": "ad8a36d016112136e1eb0d8b5a8794fc62e09fe14203ec9bdc175f3da8b86e7e"
+  },
+  "textures": {}
+}

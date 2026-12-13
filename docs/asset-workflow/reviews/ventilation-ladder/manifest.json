@@ -1,0 +1,503 @@
+{
+  "status": "owner-approved appearance; not installed",
+  "assets": [
+    {
+      "id": "ventilation_g1",
+      "grade": 1,
+      "tech_level": 2,
+      "surface_cap": 9,
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v6/ventilation_g1/ventilation_g1.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v6/ventilation_g1/ventilation_g1.blend",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v6/ventilation_g1/manifest.json",
+      "baseline": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/steelworks/ventilation/ventilation_salvaged.glb",
+      "manifest_sha256": "db1396550f701f0df048fdb597a4f712252fc29d39646eeed32cf0201f97d0ae",
+      "artifacts": {
+        ".glb": "b48caaded6bbe789027507602a7d020064365b6a7d3b0685f3496eef7b44efd7",
+        ".blend": "944ae249a01e9ceb7be90a74063efd74e2409c4caa65aa0d7e0c430666c1cf40"
+      },
+      "metrics": {
+        "near": {
+          "triangles": 12844,
+          "surfaces": 9,
+          "parts": 348,
+          "assemblies": {
+            "MountedEngine": {
+              "triangles": 1780,
+              "surfaces": 2
+            },
+            "Steel": {
+              "triangles": 9092,
+              "surfaces": 3
+            },
+            "VentilationCoupling": {
+              "triangles": 528,
+              "surfaces": 1
+            },
+            "VentilationCrank": {
+              "triangles": 1052,
+              "surfaces": 2
+            },
+            "VentilationPinion": {
+              "triangles": 392,
+              "surfaces": 1
+            }
+          }
+        },
+        "medium": {
+          "triangles": 6660,
+          "surfaces": 9,
+          "parts": 158,
+          "assemblies": {
+            "MountedEngine": {
+              "triangles": 1092,
+              "surfaces": 2
+            },
+            "Steel": {
+              "triangles": 4300,
+              "surfaces": 3
+            },
+            "VentilationCoupling": {
+              "triangles": 368,
+              "surfaces": 1
+            },
+            "VentilationCrank": {
+              "triangles": 668,
+              "surfaces": 2
+            },
+            "VentilationPinion": {
+              "triangles": 232,
+              "surfaces": 1
+            }
+          }
+        },
+        "far": {
+          "triangles": 3356,
+          "surfaces": 9,
+          "parts": 120,
+          "assemblies": {
+            "MountedEngine": {
+              "triangles": 276,
+              "surfaces": 2
+            },
+            "Steel": {
+              "triangles": 2348,
+              "surfaces": 3
+            },
+            "VentilationCoupling": {
+              "triangles": 136,
+              "surfaces": 1
+            },
+            "VentilationCrank": {
+              "triangles": 444,
+              "surfaces": 2
+            },
+            "VentilationPinion": {
+              "triangles": 152,
+              "surfaces": 1
+            }
+          }
+        }
+      },
+      "build_checks": 12,
+      "builder_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/source-v6/ventilation_ladder_builder.py",
+      "builder_sha256": "1d4a2cd3344e34989898a8bd9aefb1b5bf6574695687d6f0ee2ddb5ca12ff83e",
+      "capture_hashes": {
+        "godot-v5/ventilation_g1-near.png": "0889e8b3e9d0b81ee15366d0397aa0f9a45ef0e1424f37773ce0f3fe736393d9",
+        "godot-v5/ventilation_g1-reverse.png": "adce210bc5e43a0a1bd65320e09bc40f9622a83e6ee69ce6d38664469c2c0a7d",
+        "godot-v5/ventilation_g1-top.png": "d5e08939aa857393623118b66a0f41b19e30b27a76ad33b5dfc86ce5c65fe075",
+        "godot-v5/ventilation_g1-medium.png": "61ffafe86ce56ecc442f3be5bcc6028670ecc24d876835b3d9165fbe0012ab36",
+        "godot-v5/ventilation_g1-far.png": "398613df67b140e662638b46d71e20c171ed7874c61f6f96e7448fe1e72b8e6a",
+        "blender-v7/ventilation_g1-sw.png": "721cb624b8e289c527bd808e7f7d310c8002ab5ae883eba57a285d0210705d0d",
+        "blender-v7/ventilation_g1-ne.png": "b139d8928ad7c90756890a2d371a138601ba76d04aee35fb4131e5baac5ae054",
+        "blender-v7/ventilation_g1-top.png": "3728bfca8ed01833f8afaddb39611e18361d9381a7de85d2583642001d7bfffa"
+      }
+    },
+    {
+      "id": "ventilation_g2",
+      "grade": 2,
+      "tech_level": 4,
+      "surface_cap": 24,
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g2/ventilation_g2.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g2/ventilation_g2.blend",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g2/manifest.json",
+      "baseline": null,
+      "manifest_sha256": "1bacb71f1c4cba3b6b51a91f873e3f0303b2a97ccb96cdb2f157548d1e551723",
+      "artifacts": {
+        ".glb": "29f03e28bd53d6d2f52cc02f92c1f3b9c0050527d6db335374d3d8606ecad6f4",
+        ".blend": "c950b73ce991dad0012531a801b35a47d307899ed28d3bdbcfbe3f4160457d32"
+      },
+      "metrics": {
+        "near": {
+          "triangles": 19322,
+          "surfaces": 23,
+          "parts": 395,
+          "assemblies": {
+            "CanopyDamper": {
+              "triangles": 120,
+              "surfaces": 2
+            },
+            "ExhaustRotor": {
+              "triangles": 272,
+              "surfaces": 1
+            },
+            "InletVane_0": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_1": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_2": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_3": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_4": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_5": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_6": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_7": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "Steel": {
+              "triangles": 18642,
+              "surfaces": 11
+            },
+            "SupplyRotor": {
+              "triangles": 272,
+              "surfaces": 1
+            }
+          }
+        },
+        "medium": {
+          "triangles": 7542,
+          "surfaces": 22,
+          "parts": 274,
+          "assemblies": {
+            "CanopyDamper": {
+              "triangles": 56,
+              "surfaces": 2
+            },
+            "ExhaustRotor": {
+              "triangles": 168,
+              "surfaces": 1
+            },
+            "InletVane_0": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_1": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_2": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_3": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_4": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_5": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_6": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_7": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "Steel": {
+              "triangles": 7134,
+              "surfaces": 10
+            },
+            "SupplyRotor": {
+              "triangles": 168,
+              "surfaces": 1
+            }
+          }
+        },
+        "far": {
+          "triangles": 4142,
+          "surfaces": 22,
+          "parts": 200,
+          "assemblies": {
+            "CanopyDamper": {
+              "triangles": 40,
+              "surfaces": 2
+            },
+            "ExhaustRotor": {
+              "triangles": 106,
+              "surfaces": 1
+            },
+            "InletVane_0": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_1": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_2": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_3": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_4": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_5": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_6": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "InletVane_7": {
+              "triangles": 2,
+              "surfaces": 1
+            },
+            "Steel": {
+              "triangles": 3874,
+              "surfaces": 10
+            },
+            "SupplyRotor": {
+              "triangles": 106,
+              "surfaces": 1
+            }
+          }
+        }
+      },
+      "build_checks": 92,
+      "builder_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/ventilation_ladder_builder.py",
+      "builder_sha256": "df35df98c47f828d3695eee4ae8a6a630d6dc773794d039375c98d095dacb1b2",
+      "capture_hashes": {
+        "godot-v5/ventilation_g2-near.png": "4c96da063ac599277385ee06e54169b79c245fbe6e836a4a71b4308da2500439",
+        "godot-v5/ventilation_g2-reverse.png": "a10378093b6eb42e6367de867df2c5df50b0d8e0eccbf04ac3ef44a225a181cd",
+        "godot-v5/ventilation_g2-top.png": "dfae71ac7de2601038f99f5a87ec2a4f7a58b6ea8fac51597fc2664427278c90",
+        "godot-v5/ventilation_g2-medium.png": "249d240ba97166069a7bef7506d540ca3730d26f3290eca578e72ef4c0d86625",
+        "godot-v5/ventilation_g2-far.png": "76b8c8d664c5b38c5c99b056432190bb3f2137dce9acf9a5ec97e0c2a37ef555",
+        "blender-v7/ventilation_g2-sw.png": "e7cbcb25994f0d88fb2a4e59c58e997467ae9300efb70701019fa1a10c706a4e",
+        "blender-v7/ventilation_g2-ne.png": "f47def7936068641f8ba1e254c1177fd5ca3d1c03be26f29836e92dfc5aad219",
+        "blender-v7/ventilation_g2-top.png": "dad0fa04871bd2d1898f904533da5b4fad95438a87443a2a6fb8a8824954229d"
+      }
+    },
+    {
+      "id": "ventilation_g3",
+      "grade": 3,
+      "tech_level": 5,
+      "surface_cap": 24,
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g3/ventilation_g3.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g3/ventilation_g3.blend",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/ventilation-ladder/build-v7/ventilation_g3/manifest.json",
+      "baseline": null,
+      "manifest_sha256": "8e559f196bd8d9e30eba0cc27163e6aff7666fd1b30ccb8cc093c9f18591df67",
+      "artifacts": {
+        ".glb": "01fbf9566c0415e9e27ab990e34f7142df6113cb24ba8a90aa037d29f511c0ad",
+        ".blend": "933213edca5184ccb3c62775b54480803517a60ebcfb4c6dd2dfae8bb0a84aad"
+      },
+      "metrics": {
+        "near": {
+          "triangles": 31222,
+          "surfaces": 15,
+          "parts": 522,
+          "assemblies": {
+            "BackingRotor": {
+              "triangles": 152,
+              "surfaces": 1
+            },
+            "BoosterRotor": {
+              "triangles": 152,
+              "surfaces": 1
+            },
+            "CanopyDamper": {
+              "triangles": 120,
+              "surfaces": 2
+            },
+            "ExhaustRotor": {
+              "triangles": 272,
+              "surfaces": 1
+            },
+            "Steel": {
+              "triangles": 30450,
+              "surfaces": 9
+            },
+            "SupplyRotor": {
+              "triangles": 76,
+              "surfaces": 1
+            }
+          }
+        },
+        "medium": {
+          "triangles": 11746,
+          "surfaces": 14,
+          "parts": 345,
+          "assemblies": {
+            "BackingRotor": {
+              "triangles": 88,
+              "surfaces": 1
+            },
+            "BoosterRotor": {
+              "triangles": 88,
+              "surfaces": 1
+            },
+            "CanopyDamper": {
+              "triangles": 56,
+              "surfaces": 2
+            },
+            "ExhaustRotor": {
+              "triangles": 168,
+              "surfaces": 1
+            },
+            "Steel": {
+              "triangles": 11302,
+              "surfaces": 8
+            },
+            "SupplyRotor": {
+              "triangles": 44,
+              "surfaces": 1
+            }
+          }
+        },
+        "far": {
+          "triangles": 6528,
+          "surfaces": 14,
+          "parts": 282,
+          "assemblies": {
+            "BackingRotor": {
+              "triangles": 56,
+              "surfaces": 1
+            },
+            "BoosterRotor": {
+              "triangles": 56,
+              "surfaces": 1
+            },
+            "CanopyDamper": {
+              "triangles": 40,
+              "surfaces": 2
+            },
+            "ExhaustRotor": {
+              "triangles": 106,
+              "surfaces": 1
+            },
+            "Steel": {
+              "triangles": 6242,
+              "surfaces": 8
+            },
+            "SupplyRotor": {
+              "triangles": 28,
+              "surfaces": 1
+            }
+          }
+        }
+      },
+      "build_checks": 186,
+      "builder_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/ventilation_ladder_builder.py",
+      "builder_sha256": "df35df98c47f828d3695eee4ae8a6a630d6dc773794d039375c98d095dacb1b2",
+      "capture_hashes": {
+        "godot-v5/ventilation_g3-near.png": "7ad4632092b7b341fc8378d632e64635ca7b14fd145d8a0221901a18e0896c85",
+        "godot-v5/ventilation_g3-reverse.png": "98d42e77d5b0fae0d7f5f2b335f6ccef3d028d8813b52acc1d199a926bde058f",
+        "godot-v5/ventilation_g3-top.png": "761df94cf574ec138c5c8010fead92f13f7760d9d21d6653d78b92b44ebc56d2",
+        "godot-v5/ventilation_g3-medium.png": "e7d71cb3a1b20b50a9f32931588e149785d70bb3e2d5829caae7e5d258a40821",
+        "godot-v5/ventilation_g3-far.png": "769ca956734cddf751a667f07fefb4261bd843b09d4933a1662acbbf27841595",
+        "blender-v7/ventilation_g3-sw.png": "44a26c370c73a6f824e96986e6e7043c8c1bed724e7cdd1ff72d29e3267e7953",
+        "blender-v7/ventilation_g3-ne.png": "d9f56fda947d56c9adadf6a89bc6e228da52f004ea01d765412cc5e6cf89e222",
+        "blender-v7/ventilation_g3-top.png": "408b13615c4733ab4f57a30cbdfad1c218c5e17cf86166de19c41a988c46c53d"
+      }
+    }
+  ],
+  "runtime": {
+    "checks": 489,
+    "costs": {
+      "ventilation_g1/far": {
+        "surfaces": 9,
+        "triangles": 3356
+      },
+      "ventilation_g1/medium": {
+        "surfaces": 9,
+        "triangles": 6660
+      },
+      "ventilation_g1/near": {
+        "surfaces": 9,
+        "triangles": 12844
+      },
+      "ventilation_g2/far": {
+        "surfaces": 22,
+        "triangles": 4142
+      },
+      "ventilation_g2/medium": {
+        "surfaces": 22,
+        "triangles": 7542
+      },
+      "ventilation_g2/near": {
+        "surfaces": 23,
+        "triangles": 19322
+      },
+      "ventilation_g3/far": {
+        "surfaces": 14,
+        "triangles": 6528
+      },
+      "ventilation_g3/medium": {
+        "surfaces": 14,
+        "triangles": 11746
+      },
+      "ventilation_g3/near": {
+        "surfaces": 15,
+        "triangles": 31222
+      }
+    },
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    }
+  },
+  "style_token_unit_tests": 7,
+  "scope": "Visual assets and source contracts; no live installation or new airflow/vacuum gameplay. G1 source geometry preserved; G2/G3 newly authored.",
+  "reviewer": "Primary author; not independent",
+  "usage": {
+    "builder": "primary assistant",
+    "child_agents": [],
+    "image_api_calls": 0,
+    "tokens": null,
+    "tokens_note": "Exact per-asset assistant usage unavailable"
+  },
+  "sources": {
+    "tools/blender/ventilation_ladder_builder.py": "df35df98c47f828d3695eee4ae8a6a630d6dc773794d039375c98d095dacb1b2",
+    "tests/ventilation_ladder_review.gd": "24b43d3140a50b43e003ef785a928c627885954206a4359e9d80186996e82834",
+    "tools/package_ventilation_review.py": "df95c9b755738e548365b689a46726ce500dd52d1c6d99479e74f7744d7c69b4",
+    "docs/asset-workflow/reviews/ventilation-ladder/BRIEF.md": "64a6f75b188110eac9e2bcd1dea7667265a5349e0ccb6fe783fae34aa74a0305"
+  }
+}

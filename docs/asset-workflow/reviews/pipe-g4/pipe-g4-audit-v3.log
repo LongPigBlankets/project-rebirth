@@ -1,0 +1,246 @@
+16:25:01 | INFO: Data are loaded, start creating Blender stuff
+16:25:01 | INFO: Blender create Mesh node Straight.005
+16:25:01 | INFO: Blender create Mesh node Straight.003
+16:25:01 | INFO: Blender create Mesh node Straight.001
+16:25:01 | INFO: glTF import finished in 0.02s
+16:25:01 | INFO: Data are loaded, start creating Blender stuff
+16:25:01 | INFO: Blender create Mesh node Straight.011
+16:25:01 | INFO: Blender create Mesh node Straight.009
+16:25:01 | INFO: Blender create Mesh node Straight.007
+16:25:01 | INFO: glTF import finished in 0.02s
+16:25:01 | INFO: Data are loaded, start creating Blender stuff
+16:25:01 | INFO: Blender create Mesh node Straight.017
+16:25:01 | INFO: Blender create Mesh node Straight.015
+16:25:01 | INFO: Blender create Mesh node Straight.013
+16:25:01 | INFO: glTF import finished in 0.02s
+16:25:01 | INFO: Data are loaded, start creating Blender stuff
+16:25:01 | INFO: Blender create Mesh node Swept_elbow.005
+16:25:01 | INFO: Blender create Mesh node Swept_elbow.003
+16:25:01 | INFO: Blender create Mesh node Swept_elbow.001
+16:25:01 | INFO: glTF import finished in 0.02s
+16:25:01 | INFO: Data are loaded, start creating Blender stuff
+16:25:01 | INFO: Blender create Mesh node Cylinder.278
+16:25:01 | INFO: Blender create Mesh node Cylinder.261
+16:25:01 | INFO: Blender create Mesh node Cylinder.220
+16:25:01 | INFO: glTF import finished in 0.03s
+16:25:01 | INFO: Data are loaded, start creating Blender stuff
+16:25:01 | INFO: Blender create Mesh node Cylinder.389
+16:25:01 | INFO: Blender create Mesh node Cylinder.368
+16:25:01 | INFO: Blender create Mesh node Cylinder.315
+16:25:01 | INFO: glTF import finished in 0.04s
+16:25:01 | INFO: Data are loaded, start creating Blender stuff
+16:25:01 | INFO: Blender create Mesh node End_run.005
+16:25:01 | INFO: Blender create Mesh node End_run.003
+16:25:01 | INFO: Blender create Mesh node End_run.001
+16:25:01 | INFO: glTF import finished in 0.02s
+16:25:01 | INFO: Data are loaded, start creating Blender stuff
+16:25:01 | INFO: Blender create Mesh node Valve_line.005
+16:25:01 | INFO: Blender create Mesh node Valve_line.003
+16:25:01 | INFO: Blender create Mesh node Valve_line.001
+16:25:01 | INFO: glTF import finished in 0.05s
+16:25:01 | INFO: Data are loaded, start creating Blender stuff
+16:25:01 | INFO: Blender create Mesh node Exact_upper_row_offset.005
+16:25:01 | INFO: Blender create Mesh node Exact_upper_row_offset.003
+16:25:01 | INFO: Blender create Mesh node Exact_upper_row_offset.001
+16:25:02 | INFO: glTF import finished in 0.02s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.005
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.003
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.001
+16:25:02 | INFO: glTF import finished in 0.01s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Rack_pad.020
+16:25:02 | INFO: Blender create Mesh node Rack_pad.012
+16:25:02 | INFO: Blender create Mesh node Rack_pad.004
+16:25:02 | INFO: glTF import finished in 0.02s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Riser_clamp.010
+16:25:02 | INFO: Blender create Mesh node Riser_clamp.006
+16:25:02 | INFO: Blender create Mesh node Riser_clamp.002
+16:25:02 | INFO: glTF import finished in 0.00s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Vehicle_crossing_pipe.005
+16:25:02 | INFO: Blender create Mesh node Vehicle_crossing_pipe.003
+16:25:02 | INFO: Blender create Mesh node Vehicle_crossing_pipe.001
+16:25:02 | INFO: glTF import finished in 0.04s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Joint_test_pipe.010
+16:25:02 | INFO: Blender create Mesh node Joint_test_pipe.006
+16:25:02 | INFO: Blender create Mesh node Joint_test_pipe.002
+16:25:02 | INFO: glTF import finished in 0.02s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Joint_test_pipe.022
+16:25:02 | INFO: Blender create Mesh node Joint_test_pipe.018
+16:25:02 | INFO: Blender create Mesh node Joint_test_pipe.014
+16:25:02 | INFO: glTF import finished in 0.02s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Joint_test_pipe.034
+16:25:02 | INFO: Blender create Mesh node Joint_test_pipe.030
+16:25:02 | INFO: Blender create Mesh node Joint_test_pipe.026
+16:25:02 | INFO: glTF import finished in 0.03s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Brown_clay_shell.005
+16:25:02 | INFO: Blender create Mesh node Brown_clay_shell.003
+16:25:02 | INFO: Blender create Mesh node Brown_clay_shell.001
+16:25:02 | INFO: glTF import finished in 0.03s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Copper_body.005
+16:25:02 | INFO: Blender create Mesh node Copper_body.003
+16:25:02 | INFO: Blender create Mesh node Copper_body.001
+16:25:02 | INFO: glTF import finished in 0.01s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Low_offset.005
+16:25:02 | INFO: Blender create Mesh node Low_offset.003
+16:25:02 | INFO: Blender create Mesh node Low_offset.001
+16:25:02 | INFO: glTF import finished in 0.03s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Upright_feed.005
+16:25:02 | INFO: Blender create Mesh node Upright_feed.003
+16:25:02 | INFO: Blender create Mesh node Upright_feed.001
+16:25:02 | INFO: glTF import finished in 0.03s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Upright_feed.011
+16:25:02 | INFO: Blender create Mesh node Upright_feed.009
+16:25:02 | INFO: Blender create Mesh node Upright_feed.007
+16:25:02 | INFO: glTF import finished in 0.03s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Upright_feed.017
+16:25:02 | INFO: Blender create Mesh node Upright_feed.015
+16:25:02 | INFO: Blender create Mesh node Upright_feed.013
+16:25:02 | INFO: glTF import finished in 0.03s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Upright_feed.023
+16:25:02 | INFO: Blender create Mesh node Upright_feed.021
+16:25:02 | INFO: Blender create Mesh node Upright_feed.019
+16:25:02 | INFO: glTF import finished in 0.03s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.113
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.111
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.109
+16:25:02 | INFO: glTF import finished in 0.01s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.119
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.117
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.115
+16:25:02 | INFO: glTF import finished in 0.01s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.125
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.123
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.121
+16:25:02 | INFO: glTF import finished in 0.01s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.131
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.129
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.127
+16:25:02 | INFO: glTF import finished in 0.01s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.137
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.135
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.133
+16:25:02 | INFO: glTF import finished in 0.01s
+16:25:02 | INFO: Data are loaded, start creating Blender stuff
+16:25:02 | INFO: Blender create Mesh node Straight.018
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.138
+16:25:02 | INFO: Blender create Mesh node Curved_saddle.139
+16:25:02 | INFO: glTF import finished in 0.02s
+16:25:03 | INFO: Data are loaded, start creating Blender stuff
+16:25:03 | INFO: Blender create Mesh node Swept_elbow.006
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.140
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.141
+16:25:03 | INFO: glTF import finished in 0.02s
+16:25:03 | INFO: Data are loaded, start creating Blender stuff
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.142
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.143
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.144
+16:25:03 | INFO: Blender create Mesh node Cylinder.1386
+16:25:03 | INFO: glTF import finished in 0.03s
+16:25:03 | INFO: Data are loaded, start creating Blender stuff
+16:25:03 | INFO: Blender create Mesh node Cylinder.1387
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.145
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.146
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.147
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.148
+16:25:03 | INFO: glTF import finished in 0.03s
+16:25:03 | INFO: Data are loaded, start creating Blender stuff
+16:25:03 | INFO: Blender create Mesh node Straight.019
+16:25:03 | INFO: Blender create Mesh node Straight.020
+16:25:03 | INFO: Blender create Mesh node Straight.021
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.149
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.150
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.151
+16:25:03 | INFO: glTF import finished in 0.04s
+16:25:03 | INFO: Data are loaded, start creating Blender stuff
+16:25:03 | INFO: Blender create Mesh node Straight.022
+16:25:03 | INFO: Blender create Mesh node Straight.023
+16:25:03 | INFO: Blender create Mesh node Straight.024
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.152
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.153
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.154
+16:25:03 | INFO: glTF import finished in 0.04s
+16:25:03 | INFO: Data are loaded, start creating Blender stuff
+16:25:03 | INFO: Blender create Mesh node Straight.025
+16:25:03 | INFO: Blender create Mesh node Straight.026
+16:25:03 | INFO: Blender create Mesh node Straight.027
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.155
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.156
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.157
+16:25:03 | INFO: glTF import finished in 0.04s
+16:25:03 | INFO: Data are loaded, start creating Blender stuff
+16:25:03 | INFO: Blender create Mesh node Straight.028
+16:25:03 | INFO: Blender create Mesh node Straight.029
+16:25:03 | INFO: Blender create Mesh node Straight.030
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.158
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.159
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.160
+16:25:03 | INFO: glTF import finished in 0.04s
+16:25:03 | INFO: Data are loaded, start creating Blender stuff
+16:25:03 | INFO: Blender create Mesh node Straight.031
+16:25:03 | INFO: Blender create Mesh node Straight.032
+16:25:03 | INFO: Blender create Mesh node Straight.033
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.161
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.162
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.163
+16:25:03 | INFO: glTF import finished in 0.04s
+16:25:03 | INFO: Data are loaded, start creating Blender stuff
+16:25:03 | INFO: Blender create Mesh node Upright_feed.024
+16:25:03 | INFO: Blender create Mesh node Riser_clamp.012
+16:25:03 | INFO: Blender create Mesh node Straight.034
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.165
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.166
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.164
+16:25:03 | INFO: glTF import finished in 0.03s
+16:25:03 | INFO: Data are loaded, start creating Blender stuff
+16:25:03 | INFO: Blender create Mesh node Swept_elbow.007
+16:25:03 | INFO: Blender create Mesh node Straight.035
+16:25:03 | INFO: Blender create Mesh node Straight.036
+16:25:03 | INFO: Blender create Mesh node Straight.037
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.167
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.168
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.169
+16:25:03 | INFO: Blender create Mesh node Curved_saddle.170
+16:25:03 | INFO: Blender create Mesh node Cylinder.1388
+16:25:03 | INFO: glTF import finished in 0.07s
+16:25:03 | INFO: Data are loaded, start creating Blender stuff
+16:25:03 | INFO: Blender create Mesh node Straight.038
+16:25:03 | INFO: Blender create Mesh node Straight.039
+16:25:03 | INFO: Blender create Mesh node Straight.040
+16:25:04 | INFO: Blender create Mesh node Straight.041
+16:25:04 | INFO: Blender create Mesh node Curved_saddle.173
+16:25:04 | INFO: Blender create Mesh node Curved_saddle.174
+16:25:04 | INFO: Blender create Mesh node Curved_saddle.171
+16:25:04 | INFO: Blender create Mesh node Curved_saddle.172
+16:25:04 | INFO: glTF import finished in 0.05s
+16:25:04 | INFO: Data are loaded, start creating Blender stuff
+16:25:04 | INFO: Blender create Mesh node Rack_pad.024
+16:25:04 | INFO: Blender create Mesh node Straight.042
+16:25:04 | INFO: Blender create Mesh node Straight.043
+16:25:04 | INFO: Blender create Mesh node Straight.044
+16:25:04 | INFO: Blender create Mesh node Straight.045
+16:25:04 | INFO: Blender create Mesh node Straight.046
+16:25:04 | INFO: Blender create Mesh node Straight.047
+16:25:04 | INFO: glTF import finished in 0.07s
+PIPE_GEOMETRY_AUDIT: 64476 checks, 0 failures
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

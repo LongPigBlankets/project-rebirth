@@ -1,0 +1,449 @@
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+16:31:37 | INFO: Starting glTF 2.0 export
+16:31:37 | INFO: Extracting primitive: Straight.005
+16:31:37 | INFO: Primitives created: 4
+16:31:37 | INFO: Extracting primitive: Straight.003
+16:31:37 | INFO: Primitives created: 4
+16:31:37 | INFO: Extracting primitive: Straight.001
+16:31:37 | INFO: Primitives created: 4
+16:31:37 | INFO: Finished glTF 2.0 export in 0.04859423637390137 s
+
+16:31:37 | INFO: Starting glTF 2.0 export
+16:31:37 | INFO: Extracting primitive: Straight.011
+16:31:37 | INFO: Primitives created: 4
+16:31:37 | INFO: Extracting primitive: Straight.009
+16:31:37 | INFO: Primitives created: 4
+16:31:37 | INFO: Extracting primitive: Straight.007
+16:31:37 | INFO: Primitives created: 4
+16:31:37 | INFO: Finished glTF 2.0 export in 0.028200149536132812 s
+
+16:31:37 | INFO: Starting glTF 2.0 export
+16:31:37 | INFO: Extracting primitive: Straight.017
+16:31:37 | INFO: Primitives created: 4
+16:31:37 | INFO: Extracting primitive: Straight.015
+16:31:37 | INFO: Primitives created: 4
+16:31:37 | INFO: Extracting primitive: Straight.013
+16:31:37 | INFO: Primitives created: 4
+16:31:37 | INFO: Finished glTF 2.0 export in 0.029168128967285156 s
+
+16:31:38 | INFO: Starting glTF 2.0 export
+16:31:38 | INFO: Extracting primitive: Swept_elbow.005
+16:31:38 | INFO: Primitives created: 4
+16:31:38 | INFO: Extracting primitive: Swept_elbow.003
+16:31:38 | INFO: Primitives created: 4
+16:31:38 | INFO: Extracting primitive: Swept_elbow.001
+16:31:38 | INFO: Primitives created: 4
+16:31:38 | INFO: Finished glTF 2.0 export in 0.03340911865234375 s
+
+16:31:38 | INFO: Starting glTF 2.0 export
+16:31:38 | INFO: Extracting primitive: Cylinder.278
+16:31:38 | INFO: Primitives created: 4
+16:31:38 | INFO: Extracting primitive: Cylinder.261
+16:31:38 | INFO: Primitives created: 4
+16:31:38 | INFO: Extracting primitive: Cylinder.220
+16:31:38 | INFO: Primitives created: 4
+16:31:38 | INFO: Finished glTF 2.0 export in 0.03698468208312988 s
+
+16:31:39 | INFO: Starting glTF 2.0 export
+16:31:39 | INFO: Extracting primitive: Cylinder.389
+16:31:39 | INFO: Primitives created: 4
+16:31:39 | INFO: Extracting primitive: Cylinder.368
+16:31:39 | INFO: Primitives created: 4
+16:31:39 | INFO: Extracting primitive: Cylinder.315
+16:31:39 | INFO: Primitives created: 4
+16:31:39 | INFO: Finished glTF 2.0 export in 0.04669499397277832 s
+
+16:31:39 | INFO: Starting glTF 2.0 export
+16:31:39 | INFO: Extracting primitive: End_run.005
+16:31:39 | INFO: Primitives created: 4
+16:31:39 | INFO: Extracting primitive: End_run.003
+16:31:39 | INFO: Primitives created: 4
+16:31:39 | INFO: Extracting primitive: End_run.001
+16:31:39 | INFO: Primitives created: 4
+16:31:39 | INFO: Finished glTF 2.0 export in 0.034854888916015625 s
+
+16:31:40 | INFO: Starting glTF 2.0 export
+16:31:40 | INFO: Extracting primitive: Valve_line.005
+16:31:40 | INFO: Primitives created: 5
+16:31:40 | INFO: Extracting primitive: Valve_line.003
+16:31:40 | INFO: Primitives created: 5
+16:31:40 | INFO: Extracting primitive: Valve_line.001
+16:31:40 | INFO: Primitives created: 5
+16:31:40 | INFO: Finished glTF 2.0 export in 0.06667494773864746 s
+
+16:31:40 | INFO: Starting glTF 2.0 export
+16:31:40 | INFO: Extracting primitive: Exact_upper_row_offset.005
+16:31:40 | INFO: Primitives created: 4
+16:31:40 | INFO: Extracting primitive: Exact_upper_row_offset.003
+16:31:40 | INFO: Primitives created: 4
+16:31:40 | INFO: Extracting primitive: Exact_upper_row_offset.001
+16:31:40 | INFO: Primitives created: 4
+16:31:40 | INFO: Finished glTF 2.0 export in 0.03882002830505371 s
+
+16:31:40 | INFO: Starting glTF 2.0 export
+16:31:40 | INFO: Extracting primitive: G4_full_bearing_collar.005
+16:31:40 | INFO: Primitives created: 3
+16:31:40 | INFO: Extracting primitive: G4_full_bearing_collar.003
+16:31:40 | INFO: Primitives created: 3
+16:31:40 | INFO: Extracting primitive: G4_full_bearing_collar.001
+16:31:40 | INFO: Primitives created: 3
+16:31:40 | INFO: Finished glTF 2.0 export in 0.047731876373291016 s
+
+16:31:41 | INFO: Starting glTF 2.0 export
+16:31:41 | INFO: Extracting primitive: Rack_pad.020
+16:31:41 | INFO: Primitives created: 3
+16:31:41 | INFO: Extracting primitive: Rack_pad.012
+16:31:41 | INFO: Primitives created: 3
+16:31:41 | INFO: Extracting primitive: Rack_pad.004
+16:31:41 | INFO: Primitives created: 3
+16:31:41 | INFO: Finished glTF 2.0 export in 0.048210859298706055 s
+
+16:31:41 | INFO: Starting glTF 2.0 export
+16:31:41 | INFO: Extracting primitive: Riser_clamp.010
+16:31:41 | INFO: Primitives created: 2
+16:31:41 | INFO: Extracting primitive: Riser_clamp.006
+16:31:41 | INFO: Primitives created: 2
+16:31:41 | INFO: Extracting primitive: Riser_clamp.002
+16:31:41 | INFO: Primitives created: 2
+16:31:41 | INFO: Finished glTF 2.0 export in 0.029747962951660156 s
+
+16:31:43 | INFO: Starting glTF 2.0 export
+16:31:43 | INFO: Extracting primitive: Vehicle_crossing_pipe.005
+16:31:43 | INFO: Primitives created: 6
+16:31:43 | INFO: Extracting primitive: Vehicle_crossing_pipe.003
+16:31:43 | INFO: Primitives created: 6
+16:31:43 | INFO: Extracting primitive: Vehicle_crossing_pipe.001
+16:31:43 | INFO: Primitives created: 6
+16:31:43 | INFO: Finished glTF 2.0 export in 0.07989978790283203 s
+
+16:31:43 | INFO: Starting glTF 2.0 export
+16:31:43 | INFO: Extracting primitive: Joint_test_pipe.010
+16:31:43 | INFO: Primitives created: 3
+16:31:43 | INFO: Extracting primitive: Joint_test_pipe.006
+16:31:43 | INFO: Primitives created: 4
+16:31:43 | INFO: Extracting primitive: Joint_test_pipe.002
+16:31:43 | INFO: Primitives created: 4
+16:31:43 | INFO: Finished glTF 2.0 export in 0.0476229190826416 s
+
+16:31:44 | INFO: Starting glTF 2.0 export
+16:31:44 | INFO: Extracting primitive: Joint_test_pipe.022
+16:31:44 | INFO: Primitives created: 2
+16:31:44 | INFO: Extracting primitive: Joint_test_pipe.018
+16:31:44 | INFO: Primitives created: 2
+16:31:44 | INFO: Extracting primitive: Joint_test_pipe.014
+16:31:44 | INFO: Primitives created: 2
+16:31:44 | INFO: Finished glTF 2.0 export in 0.0313417911529541 s
+
+16:31:44 | INFO: Starting glTF 2.0 export
+16:31:44 | INFO: Extracting primitive: Joint_test_pipe.034
+16:31:44 | INFO: Primitives created: 4
+16:31:44 | INFO: Extracting primitive: Joint_test_pipe.030
+16:31:44 | INFO: Primitives created: 4
+16:31:44 | INFO: Extracting primitive: Joint_test_pipe.026
+16:31:44 | INFO: Primitives created: 4
+16:31:44 | INFO: Finished glTF 2.0 export in 0.05120086669921875 s
+
+16:31:45 | INFO: Starting glTF 2.0 export
+16:31:45 | INFO: Extracting primitive: Brown_clay_shell.005
+16:31:45 | INFO: Primitives created: 3
+16:31:45 | INFO: Extracting primitive: Brown_clay_shell.003
+16:31:45 | INFO: Primitives created: 3
+16:31:45 | INFO: Extracting primitive: Brown_clay_shell.001
+16:31:45 | INFO: Primitives created: 3
+16:31:45 | INFO: Finished glTF 2.0 export in 0.03550124168395996 s
+
+16:31:45 | INFO: Starting glTF 2.0 export
+16:31:45 | INFO: Extracting primitive: Copper_body.005
+16:31:45 | INFO: Primitives created: 3
+16:31:45 | INFO: Extracting primitive: Copper_body.003
+16:31:45 | INFO: Primitives created: 3
+16:31:45 | INFO: Extracting primitive: Copper_body.001
+16:31:45 | INFO: Primitives created: 3
+16:31:45 | INFO: Finished glTF 2.0 export in 0.03278613090515137 s
+
+16:31:45 | INFO: Starting glTF 2.0 export
+16:31:45 | INFO: Extracting primitive: Low_offset.005
+16:31:45 | INFO: Primitives created: 4
+16:31:45 | INFO: Extracting primitive: Low_offset.003
+16:31:45 | INFO: Primitives created: 4
+16:31:45 | INFO: Extracting primitive: Low_offset.001
+16:31:45 | INFO: Primitives created: 4
+16:31:45 | INFO: Finished glTF 2.0 export in 0.04867911338806152 s
+
+16:31:46 | INFO: Starting glTF 2.0 export
+16:31:46 | INFO: Extracting primitive: Upright_feed.005
+16:31:46 | INFO: Primitives created: 4
+16:31:46 | INFO: Extracting primitive: Upright_feed.003
+16:31:46 | INFO: Primitives created: 4
+16:31:46 | INFO: Extracting primitive: Upright_feed.001
+16:31:46 | INFO: Primitives created: 4
+16:31:46 | INFO: Finished glTF 2.0 export in 0.057698726654052734 s
+
+16:31:46 | INFO: Starting glTF 2.0 export
+16:31:46 | INFO: Extracting primitive: Upright_feed.011
+16:31:46 | INFO: Primitives created: 4
+16:31:46 | INFO: Extracting primitive: Upright_feed.009
+16:31:46 | INFO: Primitives created: 4
+16:31:46 | INFO: Extracting primitive: Upright_feed.007
+16:31:46 | INFO: Primitives created: 4
+16:31:46 | INFO: Finished glTF 2.0 export in 0.04987692832946777 s
+
+16:31:47 | INFO: Starting glTF 2.0 export
+16:31:47 | INFO: Extracting primitive: Upright_feed.017
+16:31:47 | INFO: Primitives created: 4
+16:31:47 | INFO: Extracting primitive: Upright_feed.015
+16:31:47 | INFO: Primitives created: 4
+16:31:47 | INFO: Extracting primitive: Upright_feed.013
+16:31:47 | INFO: Primitives created: 4
+16:31:47 | INFO: Finished glTF 2.0 export in 0.05238008499145508 s
+
+16:31:47 | INFO: Starting glTF 2.0 export
+16:31:47 | INFO: Extracting primitive: Upright_feed.023
+16:31:47 | INFO: Primitives created: 4
+16:31:47 | INFO: Extracting primitive: Upright_feed.021
+16:31:47 | INFO: Primitives created: 4
+16:31:47 | INFO: Extracting primitive: Upright_feed.019
+16:31:47 | INFO: Primitives created: 4
+16:31:47 | INFO: Finished glTF 2.0 export in 0.06119990348815918 s
+
+16:31:48 | INFO: Starting glTF 2.0 export
+16:31:48 | INFO: Extracting primitive: G4_full_bearing_collar.113
+16:31:48 | INFO: Primitives created: 3
+16:31:48 | INFO: Extracting primitive: G4_full_bearing_collar.111
+16:31:48 | INFO: Primitives created: 3
+16:31:48 | INFO: Extracting primitive: G4_full_bearing_collar.109
+16:31:48 | INFO: Primitives created: 3
+16:31:48 | INFO: Finished glTF 2.0 export in 0.05290794372558594 s
+
+16:31:48 | INFO: Starting glTF 2.0 export
+16:31:48 | INFO: Extracting primitive: G4_full_bearing_collar.119
+16:31:48 | INFO: Primitives created: 3
+16:31:48 | INFO: Extracting primitive: G4_full_bearing_collar.117
+16:31:48 | INFO: Primitives created: 3
+16:31:48 | INFO: Extracting primitive: G4_full_bearing_collar.115
+16:31:48 | INFO: Primitives created: 3
+16:31:48 | INFO: Finished glTF 2.0 export in 0.05272483825683594 s
+
+16:31:49 | INFO: Starting glTF 2.0 export
+16:31:49 | INFO: Extracting primitive: G4_full_bearing_collar.125
+16:31:49 | INFO: Primitives created: 3
+16:31:49 | INFO: Extracting primitive: G4_full_bearing_collar.123
+16:31:49 | INFO: Primitives created: 3
+16:31:49 | INFO: Extracting primitive: G4_full_bearing_collar.121
+16:31:49 | INFO: Primitives created: 3
+16:31:49 | INFO: Finished glTF 2.0 export in 0.0543060302734375 s
+
+16:31:49 | INFO: Starting glTF 2.0 export
+16:31:49 | INFO: Extracting primitive: G4_full_bearing_collar.131
+16:31:49 | INFO: Primitives created: 3
+16:31:49 | INFO: Extracting primitive: G4_full_bearing_collar.129
+16:31:49 | INFO: Primitives created: 3
+16:31:49 | INFO: Extracting primitive: G4_full_bearing_collar.127
+16:31:49 | INFO: Primitives created: 3
+16:31:49 | INFO: Finished glTF 2.0 export in 0.05392813682556152 s
+
+16:31:50 | INFO: Starting glTF 2.0 export
+16:31:50 | INFO: Extracting primitive: G4_full_bearing_collar.137
+16:31:50 | INFO: Primitives created: 3
+16:31:50 | INFO: Extracting primitive: G4_full_bearing_collar.135
+16:31:50 | INFO: Primitives created: 3
+16:31:50 | INFO: Extracting primitive: G4_full_bearing_collar.133
+16:31:50 | INFO: Primitives created: 3
+16:31:50 | INFO: Finished glTF 2.0 export in 0.0649421215057373 s
+
+16:31:50 | INFO: Starting glTF 2.0 export
+16:31:50 | INFO: Extracting primitive: Straight.018
+16:31:50 | INFO: Primitives created: 4
+16:31:50 | INFO: Extracting primitive: G4_full_bearing_collar.138
+16:31:50 | INFO: Primitives created: 3
+16:31:50 | INFO: Extracting primitive: G4_full_bearing_collar.139
+16:31:50 | INFO: Primitives created: 3
+16:31:50 | INFO: Finished glTF 2.0 export in 0.07395601272583008 s
+
+16:31:51 | INFO: Starting glTF 2.0 export
+16:31:51 | INFO: Extracting primitive: Swept_elbow.006
+16:31:51 | INFO: Primitives created: 4
+16:31:51 | INFO: Extracting primitive: G4_full_bearing_collar.140
+16:31:51 | INFO: Primitives created: 3
+16:31:51 | INFO: Extracting primitive: G4_full_bearing_collar.141
+16:31:51 | INFO: Primitives created: 3
+16:31:51 | INFO: Finished glTF 2.0 export in 0.07332396507263184 s
+
+16:31:51 | INFO: Starting glTF 2.0 export
+16:31:51 | INFO: Extracting primitive: G4_full_bearing_collar.142
+16:31:51 | INFO: Primitives created: 3
+16:31:51 | INFO: Extracting primitive: G4_full_bearing_collar.143
+16:31:51 | INFO: Primitives created: 3
+16:31:51 | INFO: Extracting primitive: G4_full_bearing_collar.144
+16:31:51 | INFO: Primitives created: 3
+16:31:51 | INFO: Extracting primitive: Cylinder.1386
+16:31:51 | INFO: Primitives created: 4
+16:31:51 | INFO: Finished glTF 2.0 export in 0.08416914939880371 s
+
+16:31:51 | INFO: Starting glTF 2.0 export
+16:31:51 | INFO: Extracting primitive: Cylinder.1387
+16:31:51 | INFO: Primitives created: 4
+16:31:51 | INFO: Extracting primitive: G4_full_bearing_collar.145
+16:31:51 | INFO: Primitives created: 3
+16:31:51 | INFO: Extracting primitive: G4_full_bearing_collar.146
+16:31:51 | INFO: Primitives created: 3
+16:31:51 | INFO: Extracting primitive: G4_full_bearing_collar.147
+16:31:51 | INFO: Primitives created: 3
+16:31:51 | INFO: Extracting primitive: G4_full_bearing_collar.148
+16:31:51 | INFO: Primitives created: 3
+16:31:51 | INFO: Finished glTF 2.0 export in 0.07814908027648926 s
+
+16:31:52 | INFO: Starting glTF 2.0 export
+16:31:52 | INFO: Extracting primitive: Straight.019
+16:31:52 | INFO: Primitives created: 4
+16:31:52 | INFO: Extracting primitive: Straight.020
+16:31:52 | INFO: Primitives created: 4
+16:31:52 | INFO: Extracting primitive: Straight.021
+16:31:52 | INFO: Primitives created: 4
+16:31:52 | INFO: Extracting primitive: G4_full_bearing_collar.149
+16:31:52 | INFO: Primitives created: 3
+16:31:52 | INFO: Extracting primitive: G4_full_bearing_collar.150
+16:31:52 | INFO: Primitives created: 3
+16:31:52 | INFO: Extracting primitive: G4_full_bearing_collar.151
+16:31:52 | INFO: Primitives created: 3
+16:31:52 | INFO: Finished glTF 2.0 export in 0.0816640853881836 s
+
+16:31:52 | INFO: Starting glTF 2.0 export
+16:31:52 | INFO: Extracting primitive: Straight.022
+16:31:52 | INFO: Primitives created: 4
+16:31:52 | INFO: Extracting primitive: Straight.023
+16:31:52 | INFO: Primitives created: 4
+16:31:52 | INFO: Extracting primitive: Straight.024
+16:31:52 | INFO: Primitives created: 4
+16:31:52 | INFO: Extracting primitive: G4_full_bearing_collar.152
+16:31:52 | INFO: Primitives created: 3
+16:31:52 | INFO: Extracting primitive: G4_full_bearing_collar.153
+16:31:52 | INFO: Primitives created: 3
+16:31:52 | INFO: Extracting primitive: G4_full_bearing_collar.154
+16:31:52 | INFO: Primitives created: 3
+16:31:52 | INFO: Finished glTF 2.0 export in 0.09319496154785156 s
+
+16:31:52 | INFO: Starting glTF 2.0 export
+16:31:52 | INFO: Extracting primitive: Straight.025
+16:31:52 | INFO: Primitives created: 4
+16:31:52 | INFO: Extracting primitive: Straight.026
+16:31:52 | INFO: Primitives created: 4
+16:31:52 | INFO: Extracting primitive: Straight.027
+16:31:52 | INFO: Primitives created: 4
+16:31:52 | INFO: Extracting primitive: G4_full_bearing_collar.155
+16:31:52 | INFO: Primitives created: 3
+16:31:52 | INFO: Extracting primitive: G4_full_bearing_collar.156
+16:31:52 | INFO: Primitives created: 3
+16:31:52 | INFO: Extracting primitive: G4_full_bearing_collar.157
+16:31:52 | INFO: Primitives created: 3
+16:31:52 | INFO: Finished glTF 2.0 export in 0.08181977272033691 s
+
+16:31:53 | INFO: Starting glTF 2.0 export
+16:31:53 | INFO: Extracting primitive: Straight.028
+16:31:53 | INFO: Primitives created: 4
+16:31:53 | INFO: Extracting primitive: Straight.029
+16:31:53 | INFO: Primitives created: 4
+16:31:53 | INFO: Extracting primitive: Straight.030
+16:31:53 | INFO: Primitives created: 4
+16:31:53 | INFO: Extracting primitive: G4_full_bearing_collar.158
+16:31:53 | INFO: Primitives created: 3
+16:31:53 | INFO: Extracting primitive: G4_full_bearing_collar.159
+16:31:53 | INFO: Primitives created: 3
+16:31:53 | INFO: Extracting primitive: G4_full_bearing_collar.160
+16:31:53 | INFO: Primitives created: 3
+16:31:53 | INFO: Finished glTF 2.0 export in 0.08166003227233887 s
+
+16:31:53 | INFO: Starting glTF 2.0 export
+16:31:53 | INFO: Extracting primitive: Straight.031
+16:31:53 | INFO: Primitives created: 4
+16:31:53 | INFO: Extracting primitive: Straight.032
+16:31:53 | INFO: Primitives created: 4
+16:31:53 | INFO: Extracting primitive: Straight.033
+16:31:53 | INFO: Primitives created: 4
+16:31:53 | INFO: Extracting primitive: G4_full_bearing_collar.161
+16:31:53 | INFO: Primitives created: 3
+16:31:53 | INFO: Extracting primitive: G4_full_bearing_collar.162
+16:31:53 | INFO: Primitives created: 3
+16:31:53 | INFO: Extracting primitive: G4_full_bearing_collar.163
+16:31:53 | INFO: Primitives created: 3
+16:31:53 | INFO: Finished glTF 2.0 export in 0.08194422721862793 s
+
+16:31:53 | INFO: Starting glTF 2.0 export
+16:31:53 | INFO: Extracting primitive: Upright_feed.024
+16:31:53 | INFO: Primitives created: 4
+16:31:53 | INFO: Extracting primitive: Riser_clamp.012
+16:31:53 | INFO: Primitives created: 2
+16:31:54 | INFO: Extracting primitive: Straight.034
+16:31:54 | INFO: Primitives created: 4
+16:31:54 | INFO: Extracting primitive: G4_full_bearing_collar.165
+16:31:54 | INFO: Primitives created: 3
+16:31:54 | INFO: Extracting primitive: G4_full_bearing_collar.166
+16:31:54 | INFO: Primitives created: 3
+16:31:54 | INFO: Extracting primitive: G4_full_bearing_collar.164
+16:31:54 | INFO: Primitives created: 3
+16:31:54 | INFO: Finished glTF 2.0 export in 0.09415769577026367 s
+
+16:31:54 | INFO: Starting glTF 2.0 export
+16:31:54 | INFO: Extracting primitive: Swept_elbow.007
+16:31:54 | INFO: Primitives created: 4
+16:31:54 | INFO: Extracting primitive: Straight.035
+16:31:54 | INFO: Primitives created: 4
+16:31:54 | INFO: Extracting primitive: Straight.036
+16:31:54 | INFO: Primitives created: 4
+16:31:54 | INFO: Extracting primitive: Straight.037
+16:31:54 | INFO: Primitives created: 4
+16:31:54 | INFO: Extracting primitive: G4_full_bearing_collar.167
+16:31:54 | INFO: Primitives created: 3
+16:31:54 | INFO: Extracting primitive: G4_full_bearing_collar.168
+16:31:54 | INFO: Primitives created: 3
+16:31:54 | INFO: Extracting primitive: G4_full_bearing_collar.169
+16:31:54 | INFO: Primitives created: 3
+16:31:54 | INFO: Extracting primitive: G4_full_bearing_collar.170
+16:31:54 | INFO: Primitives created: 3
+16:31:54 | INFO: Extracting primitive: Cylinder.1388
+16:31:54 | INFO: Primitives created: 4
+16:31:54 | INFO: Finished glTF 2.0 export in 0.09747982025146484 s
+
+16:31:54 | INFO: Starting glTF 2.0 export
+16:31:54 | INFO: Extracting primitive: Straight.038
+16:31:54 | INFO: Primitives created: 4
+16:31:54 | INFO: Extracting primitive: Straight.039
+16:31:54 | INFO: Primitives created: 4
+16:31:54 | INFO: Extracting primitive: Straight.040
+16:31:54 | INFO: Primitives created: 4
+16:31:54 | INFO: Extracting primitive: Straight.041
+16:31:54 | INFO: Primitives created: 4
+16:31:54 | INFO: Extracting primitive: G4_full_bearing_collar.173
+16:31:54 | INFO: Primitives created: 3
+16:31:54 | INFO: Extracting primitive: G4_full_bearing_collar.174
+16:31:54 | INFO: Primitives created: 3
+16:31:54 | INFO: Extracting primitive: G4_full_bearing_collar.171
+16:31:54 | INFO: Primitives created: 3
+16:31:54 | INFO: Extracting primitive: G4_full_bearing_collar.172
+16:31:54 | INFO: Primitives created: 3
+16:31:54 | INFO: Finished glTF 2.0 export in 0.08784604072570801 s
+
+16:31:55 | INFO: Starting glTF 2.0 export
+16:31:55 | INFO: Extracting primitive: Rack_pad.024
+16:31:55 | INFO: Primitives created: 3
+16:31:55 | INFO: Extracting primitive: Straight.042
+16:31:55 | INFO: Primitives created: 4
+16:31:55 | INFO: Extracting primitive: Straight.043
+16:31:55 | INFO: Primitives created: 4
+16:31:55 | INFO: Extracting primitive: Straight.044
+16:31:55 | INFO: Primitives created: 4
+16:31:55 | INFO: Extracting primitive: Straight.045
+16:31:55 | INFO: Primitives created: 4
+16:31:55 | INFO: Extracting primitive: Straight.046
+16:31:55 | INFO: Primitives created: 4
+16:31:55 | INFO: Extracting primitive: Straight.047
+16:31:55 | INFO: Primitives created: 4
+16:31:55 | INFO: Finished glTF 2.0 export in 0.10387086868286133 s
+
+Info: Saved as "pipe_g4_sources.blend"
+PIPE_BUILD_COMPLETE 41 assets; 12 bore checks
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

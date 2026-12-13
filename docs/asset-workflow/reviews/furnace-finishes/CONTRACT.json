@@ -1,0 +1,185 @@
+{
+  "status": "Appearance candidates; not installed",
+  "units": "metres; Godot Y up, north -Z",
+  "precedence": "Owner footprint revision and this resolved layout override the archived source-brief-g2.json geometry. Recipe text in the archived brief is not implemented.",
+  "grades": {
+    "furnace_g1": {
+      "grade": 1,
+      "tech_level": 2,
+      "footprint_m": [
+        10,
+        10
+      ],
+      "height_max": 9,
+      "markers_godot_metres": {
+        "Port_air": [
+          5,
+          1.05,
+          0
+        ],
+        "TapOutlet": [
+          0.95,
+          0.28,
+          2.85
+        ],
+        "ChargingThroat": [
+          0.95,
+          8.243584473912836,
+          0
+        ],
+        "ExhaustTakeoff": [
+          1.97,
+          7.883584473912835,
+          0
+        ],
+        "ExhaustSideOutlet": [
+          2.65,
+          7.883584473912835,
+          0
+        ],
+        "ExhaustReturn": [
+          4.53,
+          1.43,
+          0
+        ],
+        "LiftDischarge": [
+          0.43748616604036905,
+          7.953584473912835,
+          0.2959
+        ],
+        "LiftAxisBase": [
+          -3.9186216149953577,
+          0.77,
+          2.8108999999999997
+        ],
+        "LiftAxisMid": [
+          -2.384435899487599,
+          3.3,
+          1.925137464164717
+        ],
+        "ReceivingBin": [
+          -3.3436216149953575,
+          1.28,
+          3.806829214352104
+        ]
+      },
+      "pivots_godot_metres": {},
+      "animation_status": "Rest pose only; no certified motion"
+    },
+    "furnace_g2": {
+      "grade": 2,
+      "tech_level": 4,
+      "footprint_m": [
+        12,
+        10
+      ],
+      "height_max": 12,
+      "markers_godot_metres": {
+        "Port_air": [
+          6,
+          1.05,
+          0
+        ],
+        "Port_charge_in": [
+          -3,
+          0.8,
+          -5
+        ],
+        "Port_carbon_in": [
+          -1,
+          1.2,
+          -5
+        ],
+        "Port_flux_in": [
+          1,
+          0.8,
+          -5
+        ],
+        "Port_exhaust_out": [
+          4,
+          3.2,
+          -5
+        ],
+        "Port_coolant_in": [
+          -2,
+          0.65,
+          5
+        ],
+        "Port_coolant_out": [
+          -3.4,
+          0.65,
+          5
+        ],
+        "Port_slag_out": [
+          -6,
+          1.3,
+          0
+        ],
+        "Port_molten_out": [
+          0,
+          0.8,
+          5
+        ]
+      },
+      "pivots_godot_metres": {
+        "FurnaceTilt": [
+          -0.3,
+          1.35,
+          0
+        ],
+        "LidLiftSwing": [
+          3.05,
+          7.6,
+          -2.65
+        ],
+        "ElectrodeArm0": [
+          3.05,
+          8.05,
+          -2.15
+        ],
+        "Electrode0": [
+          -0.95,
+          7.47,
+          -0.38
+        ],
+        "ElectrodeArm1": [
+          3.05,
+          8.680000000000001,
+          -2.15
+        ],
+        "Electrode1": [
+          0.35,
+          7.47,
+          -0.38
+        ],
+        "ElectrodeArm2": [
+          3.05,
+          9.31,
+          -2.15
+        ],
+        "Electrode2": [
+          -0.3,
+          7.47,
+          0.75
+        ],
+        "ChargeSkip": [
+          -3.75,
+          0.9,
+          -3.7
+        ]
+      },
+      "animation_status": "Rest pose only; no certified motion"
+    }
+  },
+  "upgrade": {
+    "alignment": "east boundary centre",
+    "g2_centre_relative_to_g1": [
+      -1,
+      0,
+      0
+    ],
+    "preserved_marker": "Port_air",
+    "additional_area": "2 m strip west of G1",
+    "requires": "Check new occupancy before upgrade. Versioned placement/save migration required; no automatic replacement of installed long/compact G1."
+  }
+}

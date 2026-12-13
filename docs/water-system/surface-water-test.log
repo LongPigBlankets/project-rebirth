@@ -1,0 +1,5 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+
+ROUNDTRIP maximum depth difference: 0.0; pending difference: 0.0
+SURFACE_WATER_TEST: 7171 checks, 0 failures
+{"branches":{"balance_m3":0.0000000000336513039655983,"left_m3":95.9361315447598,"outflow_m3":1706.21328211957,"right_m3":95.9361315447598},"checks":7171,"failures":0,"grid":[40,56],"lake":{"balance_m3":0.0000000000250111042987555,"drained_m3":216.843713218212,"rain_gain_m3":17.9200000000138},"river":{"balance_m3":0.00000000000818545231595635,"diverted_m3":86.3382849878254,"outflow_m3":979.673977873942},"scenario_test_wall_seconds":39.239238,"step_seconds":0.2}

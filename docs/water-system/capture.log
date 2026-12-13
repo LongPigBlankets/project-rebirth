@@ -1,0 +1,14 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5 Pro
+
+CAPTURED 01-river
+CAPTURED 02-dammed
+CAPTURED 03-diversion
+CAPTURED 04-branches
+CAPTURED 05-branch-blocked
+CAPTURED 06-lake-start
+CAPTURED 07-rain-lake
+CAPTURED 08-lake-breach
+CAPTURED 09-current-split
+CAPTURED 10-outlet-plume
+WATER_LAB_CAPTURE: ten rendered states; UI save/load, malformed-save preservation, rain, grade and terrain-edit controls passed

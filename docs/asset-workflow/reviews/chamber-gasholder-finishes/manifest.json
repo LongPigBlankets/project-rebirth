@@ -1,0 +1,284 @@
+{
+  "status": "owner-approved appearance; not installed",
+  "assets": [
+    {
+      "id": "process_chamber_industrial",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/process_chamber_industrial/process_chamber_industrial.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/process_chamber_industrial/process_chamber_industrial.blend",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/process_chamber_industrial/manifest.json",
+      "baseline": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/baseline/process_chamber_industrial/process_chamber_industrial.glb",
+      "industry": "metallurgy",
+      "tech_level": 2,
+      "manifest_sha256": "6ad15d4b0b9ca06f9f9991b8c06b7e3165ae7a26781e822355fa8a57b80cc007",
+      "metrics": {
+        "near": {
+          "triangles": 11864,
+          "surfaces": 10
+        },
+        "medium": {
+          "triangles": 6496,
+          "surfaces": 10
+        },
+        "far": {
+          "triangles": 3952,
+          "surfaces": 9
+        }
+      },
+      "geometry_parity": {
+        "near": {
+          "baseline_triangles": 11864,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        },
+        "medium": {
+          "baseline_triangles": 6496,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        },
+        "far": {
+          "baseline_triangles": 3952,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        }
+      },
+      "artifacts": {
+        ".blend": "3e4bae0d94d887d8fe8f5ecceb01e270b1a28d50dfc71278ef24aa3717769628",
+        ".glb": "c32cb8bc16b193e8115bfc42297f59fcf8a46889f3eb87e5d09f85bd13fbc72a"
+      },
+      "production_surface_gate": null
+    },
+    {
+      "id": "gas_storage_g1",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g1/gas_storage_g1.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g1/gas_storage_g1.blend",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g1/manifest.json",
+      "baseline": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/baseline/gas_storage_g1/gas_storage_g1.glb",
+      "industry": "chemistry",
+      "tech_level": 2,
+      "manifest_sha256": "e7d9fd9278c6ef726c7c19943e5c2db218811cc25dccb9f36d7ce5e4603d6973",
+      "metrics": {
+        "near": {
+          "triangles": 11314,
+          "surfaces": 17
+        },
+        "medium": {
+          "triangles": 4742,
+          "surfaces": 17
+        },
+        "far": {
+          "triangles": 2454,
+          "surfaces": 15
+        }
+      },
+      "geometry_parity": {
+        "near": {
+          "baseline_triangles": 11314,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        },
+        "medium": {
+          "baseline_triangles": 4742,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        },
+        "far": {
+          "baseline_triangles": 2454,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        }
+      },
+      "artifacts": {
+        ".blend": "4d32632283ae56374e70f1ab8d83b9c358d2ffd270b8dd70ee9a2ff7001f7f83",
+        ".glb": "a58dce541530a17292bb44d7d4c134fafa3b70f2cb2fdf23e275bd619bf0eaef"
+      },
+      "production_surface_gate": true
+    },
+    {
+      "id": "gas_storage_g2",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g2/gas_storage_g2.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g2/gas_storage_g2.blend",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g2/manifest.json",
+      "baseline": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/baseline/gas_storage_g2/gas_storage_g2.glb",
+      "industry": "chemistry",
+      "tech_level": 3,
+      "manifest_sha256": "c53faaa342f4d56eb49e96667c62d312840d4234e99abeb531ddbfed64778640",
+      "metrics": {
+        "near": {
+          "triangles": 14254,
+          "surfaces": 23
+        },
+        "medium": {
+          "triangles": 6118,
+          "surfaces": 23
+        },
+        "far": {
+          "triangles": 3054,
+          "surfaces": 22
+        }
+      },
+      "geometry_parity": {
+        "near": {
+          "baseline_triangles": 14254,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        },
+        "medium": {
+          "baseline_triangles": 6118,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        },
+        "far": {
+          "baseline_triangles": 3054,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        }
+      },
+      "artifacts": {
+        ".blend": "852dd64b33e15f8412c4161e19ef8f3a4a750983d3aa6fab1bccc1d03954c8bc",
+        ".glb": "61038c0721a4d06503e823ebacfa9bc0fc4bc2fb18b9a2b08f28b464787c17df"
+      },
+      "production_surface_gate": true
+    },
+    {
+      "id": "gas_storage_g3",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g3/gas_storage_g3.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g3/gas_storage_g3.blend",
+      "manifest": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g3/manifest.json",
+      "baseline": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/baseline/gas_storage_g3/gas_storage_g3.glb",
+      "industry": "chemistry",
+      "tech_level": 4,
+      "manifest_sha256": "ba4cd747838d89068a0dac346cf55bbf1ccc619f1c0b0359e1567c7a5e848e60",
+      "metrics": {
+        "near": {
+          "triangles": 16304,
+          "surfaces": 18
+        },
+        "medium": {
+          "triangles": 7792,
+          "surfaces": 18
+        },
+        "far": {
+          "triangles": 3808,
+          "surfaces": 18
+        }
+      },
+      "geometry_parity": {
+        "near": {
+          "baseline_triangles": 16304,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        },
+        "medium": {
+          "baseline_triangles": 7792,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        },
+        "far": {
+          "baseline_triangles": 3808,
+          "max_vertex_error_m": 0.0,
+          "geometry_preserved": true
+        }
+      },
+      "artifacts": {
+        ".blend": "f5bee7ce42e277116562c362b55613980e8a19b883033e3fd14da9a737bb78e0",
+        ".glb": "2770a93a59b40afb473319e0bdc66880f3458cf4da3e6273a72a43320da6750b"
+      },
+      "production_surface_gate": true
+    }
+  ],
+  "runtime": {
+    "checks": 374,
+    "costs": {
+      "gas_storage_g1/far": {
+        "surfaces": 15,
+        "triangles": 2454
+      },
+      "gas_storage_g1/medium": {
+        "surfaces": 17,
+        "triangles": 4742
+      },
+      "gas_storage_g1/near": {
+        "surfaces": 17,
+        "triangles": 11314
+      },
+      "gas_storage_g2/far": {
+        "surfaces": 22,
+        "triangles": 3054
+      },
+      "gas_storage_g2/medium": {
+        "surfaces": 23,
+        "triangles": 6118
+      },
+      "gas_storage_g2/near": {
+        "surfaces": 23,
+        "triangles": 14254
+      },
+      "gas_storage_g3/far": {
+        "surfaces": 18,
+        "triangles": 3808
+      },
+      "gas_storage_g3/medium": {
+        "surfaces": 18,
+        "triangles": 7792
+      },
+      "gas_storage_g3/near": {
+        "surfaces": 18,
+        "triangles": 16304
+      },
+      "process_chamber_industrial/far": {
+        "surfaces": 9,
+        "triangles": 3952
+      },
+      "process_chamber_industrial/medium": {
+        "surfaces": 10,
+        "triangles": 6496
+      },
+      "process_chamber_industrial/near": {
+        "surfaces": 10,
+        "triangles": 11864
+      }
+    },
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    }
+  },
+  "retained_faces_guarded": 7927,
+  "sources": {
+    "tools/blender/chamber_gasholder_finishes.py": "5d5a7ce368831364edf4cac074869b9017228d51762a7bf8eb3c288e53d96eed",
+    "tools/blender/chamber_gasholder_render.py": "59022ac4ffc4858087a17188473022307b12d56f8d1509c9465461066abcb9df",
+    "tools/blender/industrial_finishes.py": "314423e68ca4304675303079369fe1ca44c4dacef565f9b22f64b5bd452f0eb6",
+    "tools/blender/candidate_kit.py": "613316da7267225f523ce6c4a0faab9361fcf021b823235eddc12a48d20d52eb",
+    "tools/blender/power_builder.py": "36d82e31e8d09a99df1151f85796e697d58aa8960a0e47bbcc9f3c8affc977b8",
+    "tools/blender/exhaust_builder.py": "4d08df84cfa22e6fa80aff2515572293a355b7658ba55932f6f7526de4b14c7e",
+    "tools/blender/steel_builder.py": "b6987f44d6a4eaa5dc182c209f29f517c82e4f790eaaecb3bfda27d6a8c38907",
+    "tools/blender/heat_pilot_builder.py": "fd49660148e3e209e6caa6f008cc260f1564c33d67931bcd3e4a864ceed74aa8",
+    "tools/blender/ventilation_builder.py": "c8baf38df89e40776153906bcbaab8ba924e70c6dd980d2876ca53667c725bd8",
+    "tools/candidates/gas_storage.json": "fc4596df7a76bd8810d0862efa0a1ac75b3c0daa0138e9024c259da01c09d860",
+    "data/catalog/style_tokens.json": "15d824eab76c1f0322c75f2e66b4d7625b413219340cb44de0ab10b0876ec156",
+    "tests/chamber_gasholder_finish_review.gd": "067202f52ea2083f78cd2d4155ea30937409de3c96a3eb512848a39f9be2045c",
+    "tools/package_chamber_gasholder_review.py": "bf38d94bfc222c363b26388146499fc94ab9ca440f6808a408485bc5d47cbccf",
+    "art_source/recovered-pilots/gas_storage/tools/blender/gas_storage_builder.py": "9659370621e9d7dce0505a197898e8e9d5513f7768212b961c779159b5e83695"
+  },
+  "recovered_gas_builder_commit": "2f98b17994e6eb674896030c908d7e9c727f4c82",
+  "usage": {
+    "builder": "primary assistant",
+    "reviewer": "primary assistant, not independent",
+    "child_agents": [],
+    "tokens": null,
+    "image_api_calls": 0
+  },
+  "limits": "Material-only pass, not a new engineering/kinematic certification. No installation. Geometry matched baseline; UV/weathering only changed on selected material faces.",
+  "approval": {
+    "date": "2026-10-13",
+    "source": "User: ok approved"
+  }
+}

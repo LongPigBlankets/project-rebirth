@@ -1,0 +1,89 @@
+{
+  "checks": 1254,
+  "costs": {
+    "four_conveyors/far": {
+      "surfaces": 28,
+      "triangles": 6980
+    },
+    "four_conveyors/medium": {
+      "surfaces": 28,
+      "triangles": 9196
+    },
+    "four_conveyors/near": {
+      "surfaces": 28,
+      "triangles": 14216
+    },
+    "four_pipes/far": {
+      "surfaces": 21,
+      "triangles": 24016
+    },
+    "four_pipes/medium": {
+      "surfaces": 23,
+      "triangles": 41744
+    },
+    "four_pipes/near": {
+      "surfaces": 23,
+      "triangles": 74960
+    },
+    "mixed_utilities/far": {
+      "surfaces": 24,
+      "triangles": 15468
+    },
+    "mixed_utilities/medium": {
+      "surfaces": 25,
+      "triangles": 25500
+    },
+    "mixed_utilities/near": {
+      "surfaces": 25,
+      "triangles": 44792
+    },
+    "pipes_below_belts/far": {
+      "surfaces": 25,
+      "triangles": 15460
+    },
+    "pipes_below_belts/medium": {
+      "surfaces": 26,
+      "triangles": 25540
+    },
+    "pipes_below_belts/near": {
+      "surfaces": 26,
+      "triangles": 44560
+    },
+    "sparse_stack/far": {
+      "surfaces": 13,
+      "triangles": 8888
+    },
+    "sparse_stack/medium": {
+      "surfaces": 13,
+      "triangles": 15808
+    },
+    "sparse_stack/near": {
+      "surfaces": 13,
+      "triangles": 28252
+    },
+    "wide_mixed/far": {
+      "surfaces": 30,
+      "triangles": 13052
+    },
+    "wide_mixed/medium": {
+      "surfaces": 30,
+      "triangles": 21092
+    },
+    "wide_mixed/near": {
+      "surfaces": 30,
+      "triangles": 39144
+    }
+  },
+  "failures": [],
+  "godot_version": {
+    "build": "official",
+    "hash": "71f334935c000924d403448e698df4441130df18",
+    "hex": 263682,
+    "major": 4,
+    "minor": 6,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.6.2-stable (official)",
+    "timestamp": 0
+  }
+}

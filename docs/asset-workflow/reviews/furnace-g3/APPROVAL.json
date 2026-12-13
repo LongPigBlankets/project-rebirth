@@ -1,0 +1,16 @@
+{
+  "status": "appearance approved; not installed",
+  "date": "2026-10-14",
+  "owner_statement": "cool. approved in that case. Lets look back at G2 then",
+  "revision": "build-v6",
+  "artifacts": {
+    "blend": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g3/build-v6/furnace_g3/furnace_g3.blend",
+      "sha256": "0b6455675901769765aa5dc4086e770ba7ff75c25cc0a9c5cc02ce17ced201f6"
+    },
+    "glb": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/furnace-g3/build-v6/furnace_g3/furnace_g3.glb",
+      "sha256": "af5ec8334ae747291080992a289da643664d98bb168f03b01c2538168d20b7e7"
+    }
+  }
+}

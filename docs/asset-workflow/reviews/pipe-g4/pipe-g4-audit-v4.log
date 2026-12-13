@@ -1,0 +1,246 @@
+16:33:39 | INFO: Data are loaded, start creating Blender stuff
+16:33:39 | INFO: Blender create Mesh node Straight.005
+16:33:39 | INFO: Blender create Mesh node Straight.003
+16:33:39 | INFO: Blender create Mesh node Straight.001
+16:33:39 | INFO: glTF import finished in 0.02s
+16:33:39 | INFO: Data are loaded, start creating Blender stuff
+16:33:39 | INFO: Blender create Mesh node Straight.011
+16:33:39 | INFO: Blender create Mesh node Straight.009
+16:33:39 | INFO: Blender create Mesh node Straight.007
+16:33:39 | INFO: glTF import finished in 0.02s
+16:33:39 | INFO: Data are loaded, start creating Blender stuff
+16:33:39 | INFO: Blender create Mesh node Straight.017
+16:33:39 | INFO: Blender create Mesh node Straight.015
+16:33:39 | INFO: Blender create Mesh node Straight.013
+16:33:39 | INFO: glTF import finished in 0.03s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Swept_elbow.005
+16:33:40 | INFO: Blender create Mesh node Swept_elbow.003
+16:33:40 | INFO: Blender create Mesh node Swept_elbow.001
+16:33:40 | INFO: glTF import finished in 0.02s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Cylinder.278
+16:33:40 | INFO: Blender create Mesh node Cylinder.261
+16:33:40 | INFO: Blender create Mesh node Cylinder.220
+16:33:40 | INFO: glTF import finished in 0.03s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Cylinder.389
+16:33:40 | INFO: Blender create Mesh node Cylinder.368
+16:33:40 | INFO: Blender create Mesh node Cylinder.315
+16:33:40 | INFO: glTF import finished in 0.04s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node End_run.005
+16:33:40 | INFO: Blender create Mesh node End_run.003
+16:33:40 | INFO: Blender create Mesh node End_run.001
+16:33:40 | INFO: glTF import finished in 0.02s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Valve_line.005
+16:33:40 | INFO: Blender create Mesh node Valve_line.003
+16:33:40 | INFO: Blender create Mesh node Valve_line.001
+16:33:40 | INFO: glTF import finished in 0.04s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Exact_upper_row_offset.005
+16:33:40 | INFO: Blender create Mesh node Exact_upper_row_offset.003
+16:33:40 | INFO: Blender create Mesh node Exact_upper_row_offset.001
+16:33:40 | INFO: glTF import finished in 0.02s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node G4_full_bearing_collar.005
+16:33:40 | INFO: Blender create Mesh node G4_full_bearing_collar.003
+16:33:40 | INFO: Blender create Mesh node G4_full_bearing_collar.001
+16:33:40 | INFO: glTF import finished in 0.01s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Rack_pad.020
+16:33:40 | INFO: Blender create Mesh node Rack_pad.012
+16:33:40 | INFO: Blender create Mesh node Rack_pad.004
+16:33:40 | INFO: glTF import finished in 0.03s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Riser_clamp.010
+16:33:40 | INFO: Blender create Mesh node Riser_clamp.006
+16:33:40 | INFO: Blender create Mesh node Riser_clamp.002
+16:33:40 | INFO: glTF import finished in 0.00s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Vehicle_crossing_pipe.005
+16:33:40 | INFO: Blender create Mesh node Vehicle_crossing_pipe.003
+16:33:40 | INFO: Blender create Mesh node Vehicle_crossing_pipe.001
+16:33:40 | INFO: glTF import finished in 0.04s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Joint_test_pipe.010
+16:33:40 | INFO: Blender create Mesh node Joint_test_pipe.006
+16:33:40 | INFO: Blender create Mesh node Joint_test_pipe.002
+16:33:40 | INFO: glTF import finished in 0.02s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Joint_test_pipe.022
+16:33:40 | INFO: Blender create Mesh node Joint_test_pipe.018
+16:33:40 | INFO: Blender create Mesh node Joint_test_pipe.014
+16:33:40 | INFO: glTF import finished in 0.02s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Joint_test_pipe.034
+16:33:40 | INFO: Blender create Mesh node Joint_test_pipe.030
+16:33:40 | INFO: Blender create Mesh node Joint_test_pipe.026
+16:33:40 | INFO: glTF import finished in 0.04s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Brown_clay_shell.005
+16:33:40 | INFO: Blender create Mesh node Brown_clay_shell.003
+16:33:40 | INFO: Blender create Mesh node Brown_clay_shell.001
+16:33:40 | INFO: glTF import finished in 0.02s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Copper_body.005
+16:33:40 | INFO: Blender create Mesh node Copper_body.003
+16:33:40 | INFO: Blender create Mesh node Copper_body.001
+16:33:40 | INFO: glTF import finished in 0.01s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Low_offset.005
+16:33:40 | INFO: Blender create Mesh node Low_offset.003
+16:33:40 | INFO: Blender create Mesh node Low_offset.001
+16:33:40 | INFO: glTF import finished in 0.02s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Upright_feed.005
+16:33:40 | INFO: Blender create Mesh node Upright_feed.003
+16:33:40 | INFO: Blender create Mesh node Upright_feed.001
+16:33:40 | INFO: glTF import finished in 0.02s
+16:33:40 | INFO: Data are loaded, start creating Blender stuff
+16:33:40 | INFO: Blender create Mesh node Upright_feed.011
+16:33:40 | INFO: Blender create Mesh node Upright_feed.009
+16:33:41 | INFO: Blender create Mesh node Upright_feed.007
+16:33:41 | INFO: glTF import finished in 0.03s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node Upright_feed.017
+16:33:41 | INFO: Blender create Mesh node Upright_feed.015
+16:33:41 | INFO: Blender create Mesh node Upright_feed.013
+16:33:41 | INFO: glTF import finished in 0.03s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node Upright_feed.023
+16:33:41 | INFO: Blender create Mesh node Upright_feed.021
+16:33:41 | INFO: Blender create Mesh node Upright_feed.019
+16:33:41 | INFO: glTF import finished in 0.03s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.113
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.111
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.109
+16:33:41 | INFO: glTF import finished in 0.01s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.119
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.117
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.115
+16:33:41 | INFO: glTF import finished in 0.01s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.125
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.123
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.121
+16:33:41 | INFO: glTF import finished in 0.01s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.131
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.129
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.127
+16:33:41 | INFO: glTF import finished in 0.01s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.137
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.135
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.133
+16:33:41 | INFO: glTF import finished in 0.01s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node Straight.018
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.138
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.139
+16:33:41 | INFO: glTF import finished in 0.02s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node Swept_elbow.006
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.140
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.141
+16:33:41 | INFO: glTF import finished in 0.02s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.142
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.143
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.144
+16:33:41 | INFO: Blender create Mesh node Cylinder.1386
+16:33:41 | INFO: glTF import finished in 0.03s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node Cylinder.1387
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.145
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.146
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.147
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.148
+16:33:41 | INFO: glTF import finished in 0.03s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node Straight.019
+16:33:41 | INFO: Blender create Mesh node Straight.020
+16:33:41 | INFO: Blender create Mesh node Straight.021
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.149
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.150
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.151
+16:33:41 | INFO: glTF import finished in 0.04s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node Straight.022
+16:33:41 | INFO: Blender create Mesh node Straight.023
+16:33:41 | INFO: Blender create Mesh node Straight.024
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.152
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.153
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.154
+16:33:41 | INFO: glTF import finished in 0.04s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node Straight.025
+16:33:41 | INFO: Blender create Mesh node Straight.026
+16:33:41 | INFO: Blender create Mesh node Straight.027
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.155
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.156
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.157
+16:33:41 | INFO: glTF import finished in 0.04s
+16:33:41 | INFO: Data are loaded, start creating Blender stuff
+16:33:41 | INFO: Blender create Mesh node Straight.028
+16:33:41 | INFO: Blender create Mesh node Straight.029
+16:33:41 | INFO: Blender create Mesh node Straight.030
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.158
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.159
+16:33:41 | INFO: Blender create Mesh node G4_full_bearing_collar.160
+16:33:41 | INFO: glTF import finished in 0.04s
+16:33:42 | INFO: Data are loaded, start creating Blender stuff
+16:33:42 | INFO: Blender create Mesh node Straight.031
+16:33:42 | INFO: Blender create Mesh node Straight.032
+16:33:42 | INFO: Blender create Mesh node Straight.033
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.161
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.162
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.163
+16:33:42 | INFO: glTF import finished in 0.04s
+16:33:42 | INFO: Data are loaded, start creating Blender stuff
+16:33:42 | INFO: Blender create Mesh node Upright_feed.024
+16:33:42 | INFO: Blender create Mesh node Riser_clamp.012
+16:33:42 | INFO: Blender create Mesh node Straight.034
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.165
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.166
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.164
+16:33:42 | INFO: glTF import finished in 0.03s
+16:33:42 | INFO: Data are loaded, start creating Blender stuff
+16:33:42 | INFO: Blender create Mesh node Swept_elbow.007
+16:33:42 | INFO: Blender create Mesh node Straight.035
+16:33:42 | INFO: Blender create Mesh node Straight.036
+16:33:42 | INFO: Blender create Mesh node Straight.037
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.167
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.168
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.169
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.170
+16:33:42 | INFO: Blender create Mesh node Cylinder.1388
+16:33:42 | INFO: glTF import finished in 0.07s
+16:33:42 | INFO: Data are loaded, start creating Blender stuff
+16:33:42 | INFO: Blender create Mesh node Straight.038
+16:33:42 | INFO: Blender create Mesh node Straight.039
+16:33:42 | INFO: Blender create Mesh node Straight.040
+16:33:42 | INFO: Blender create Mesh node Straight.041
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.173
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.174
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.171
+16:33:42 | INFO: Blender create Mesh node G4_full_bearing_collar.172
+16:33:42 | INFO: glTF import finished in 0.05s
+16:33:42 | INFO: Data are loaded, start creating Blender stuff
+16:33:42 | INFO: Blender create Mesh node Rack_pad.024
+16:33:42 | INFO: Blender create Mesh node Straight.042
+16:33:42 | INFO: Blender create Mesh node Straight.043
+16:33:42 | INFO: Blender create Mesh node Straight.044
+16:33:42 | INFO: Blender create Mesh node Straight.045
+16:33:42 | INFO: Blender create Mesh node Straight.046
+16:33:42 | INFO: Blender create Mesh node Straight.047
+16:33:42 | INFO: glTF import finished in 0.07s
+PIPE_GEOMETRY_AUDIT: 64481 checks, 0 failures
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

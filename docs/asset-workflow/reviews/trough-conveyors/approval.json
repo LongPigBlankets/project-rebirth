@@ -1,0 +1,17 @@
+{
+  "status": "owner approved",
+  "accepted_build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/trough-conveyors/build-v5",
+  "manifest_sha256": "71b5563c0723257546e6320d9f38663c360a1c480298a23f8c43abbb4178b09c",
+  "authorization": "cool, approved. Now we need a raised version...",
+  "artifacts": {
+    "trough_conveyor_g1_single.blend": "51b441cc44b4af59ca83e5a907d7fd41c718e867f7dde9380ca4c143b7dd238b",
+    "trough_conveyor_g2_single.glb": "0d9edd649a22eaff93d6c5b2e50976032f015708be545087ec41b06598793b76",
+    "bulk-motion.mp4": "ee8544353181f611fb8f7bda292e4b097ef00622acd659ec7a1cd75241a63219",
+    "trough_conveyor_g3_single.glb": "d9bab1d68105956de888f59ab4908c205491bc25bb7e8f674a3b8e65315fba10",
+    "trough_conveyor_g2_single.blend": "000289fc032c4c7cb85a3c7ab9d9ceac7486b06b76903cb602e3804eb7f283c2",
+    "trough_conveyor_g4_single.glb": "bc86f3e0238c5d22472aba437ede83252507cf1e117e4ba35e91ec41e9faa67e",
+    "trough_conveyor_g3_single.blend": "aff9c92e7bdbcb074ce15081aebdd3941c6b142218ddf10188877a8f4cd2902b",
+    "trough_conveyor_g4_single.blend": "acc85c2ea207fffd2c1aa88663af9b0db6ec67a2494b5ab0474d038a6096ce6c",
+    "trough_conveyor_g1_single.glb": "ba09452cd52cd70ff9ab11cd05abbcea319a37610b12316d3d4f23fb9f2e31c3"
+  }
+}

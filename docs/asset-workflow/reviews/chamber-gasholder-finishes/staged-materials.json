@@ -1,0 +1,29 @@
+{
+  "status": "owner-approved",
+  "assets": {
+    "process_chamber": {
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/process_chamber_industrial/process_chamber_industrial.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/process_chamber_industrial/process_chamber_industrial.blend",
+      "review": "docs/asset-workflow/reviews/chamber-gasholder-finishes/manifest.json"
+    },
+    "gas_storage_g1": {
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g1/gas_storage_g1.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g1/gas_storage_g1.blend",
+      "review": "docs/asset-workflow/reviews/chamber-gasholder-finishes/manifest.json"
+    },
+    "gas_storage_g2": {
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g2/gas_storage_g2.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g2/gas_storage_g2.blend",
+      "review": "docs/asset-workflow/reviews/chamber-gasholder-finishes/manifest.json"
+    },
+    "gas_storage_g3": {
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g3/gas_storage_g3.glb",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/chamber-gasholder-finishes/build-v4/gas_storage_g3/gas_storage_g3.blend",
+      "review": "docs/asset-workflow/reviews/chamber-gasholder-finishes/manifest.json"
+    }
+  },
+  "approval": {
+    "date": "2026-10-13",
+    "instruction": "ok approved. next do ventilation G1 and also create ventilation G2 and G3"
+  }
+}

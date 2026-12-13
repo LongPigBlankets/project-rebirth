@@ -1,0 +1,70 @@
+{
+  "status": "owner approved; saved asset library",
+  "date": "2026-10-13",
+  "authorization": "User: cool. save these assets and then move onto what modules still lack updated textures and which ones lack sprites entirely",
+  "source_build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/transport-stacks/build-v2",
+  "manifest_sha256": "a0667dbfe28f20f4211490e97f67e0d60b8e45125685ae7037364959f4ff9ab5",
+  "artifacts": [
+    {
+      "path": "assets/transport/approved-stacks/mixed_utilities.glb",
+      "sha256": "b12373ab08b9125a3a60e03c7beb182f84e5c9f34d5a513da83a3cffaffb453e"
+    },
+    {
+      "path": "assets/transport/approved-stacks/mixed_utilities.blend",
+      "sha256": "a6fb3ef7f153f2a637bd51cb3dc45e46d93d6fdc149bca3a4c0dd415fd380792"
+    },
+    {
+      "path": "assets/transport/approved-stacks/four_conveyors.glb",
+      "sha256": "a2cf55ba8a9e7937a6a0bc41096015be63bc4cdbfc51c3ca363b4a1033b188d8"
+    },
+    {
+      "path": "assets/transport/approved-stacks/four_conveyors.blend",
+      "sha256": "5bcb66f47df3343ac01c0d5bb3e8169fc34cbb6b76e97fbfa6739ae618cac126"
+    },
+    {
+      "path": "assets/transport/approved-stacks/wide_mixed.glb",
+      "sha256": "4af27aba61868abae0f48573539467dc465e798e29d1b40403cd90dea0ecfd96"
+    },
+    {
+      "path": "assets/transport/approved-stacks/wide_mixed.blend",
+      "sha256": "e67187da72572fc452aa86dca573cfc894fe0c23f5d8afc839b0dac19ffbad4c"
+    },
+    {
+      "path": "assets/transport/approved-stacks/pipes_below_belts.glb",
+      "sha256": "ed24a2535396cba2d669fd9aeb2cdb15a22ba530ec28b3ae63e1a840fe2d5718"
+    },
+    {
+      "path": "assets/transport/approved-stacks/pipes_below_belts.blend",
+      "sha256": "c0cb94fd340e7d72754d7cdb7ebc5f29ecd5a7e50baf2117cc3e14d619c7fdd8"
+    },
+    {
+      "path": "assets/transport/approved-stacks/four_pipes.glb",
+      "sha256": "c8c6c2adae089c17d9247f8de97867c6beabc6c6a8155b5590b635a9c902b079"
+    },
+    {
+      "path": "assets/transport/approved-stacks/four_pipes.blend",
+      "sha256": "6d512f5e7324d6cf07cbaa5339b58aebe0c9c9e5cc8cbf3a4039debadb7adda3"
+    },
+    {
+      "path": "assets/transport/approved-stacks/sparse_stack.glb",
+      "sha256": "1720ee438bf917c338cd1a219b5f66568a4019606ccbdef0bd7f29ae62d59b7e"
+    },
+    {
+      "path": "assets/transport/approved-stacks/sparse_stack.blend",
+      "sha256": "e1480d83e46be6764d366f857e96bee4a7330d98a949050962f542fc522246e1"
+    },
+    {
+      "path": "assets/transport/approved-stacks/manifest.json",
+      "sha256": "a0667dbfe28f20f4211490e97f67e0d60b8e45125685ae7037364959f4ff9ab5"
+    },
+    {
+      "path": "assets/transport/approved-stacks/geometry-checks.json",
+      "sha256": "ef561084688d6f3b79dfd0cb653817d00387fdca2cbb08f1374d026b10a1b586"
+    },
+    {
+      "path": "assets/transport/approved-stacks/godot/runtime-checks.json",
+      "sha256": "cecae2a2133ef4819e41df3e64d746a5a5eb428c141572f56a082aeb46b3f68d"
+    }
+  ],
+  "scope": "Six mixed-stack examples, each editable Blender plus three-LOD GLB. Library excluded from automatic Godot import; no gameplay placement or route simulation installation."
+}

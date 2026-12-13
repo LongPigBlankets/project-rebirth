@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "visual review candidate; gameplay placement pending",
+  "levels_m": [0.8, 2.8, 4.8, 6.8],
+  "maximum_routes": 4,
+  "length_m": 4,
+  "height_datum": "Conveyor carrying surface; pipe centreline. Exactly 2m between adjacent slots.",
+  "occupancy": "One route per slot. Paired flat is one route. Empty slots remain empty; no fifth route underneath.",
+  "variants": {"flat": ["single", "double"], "trough": ["single"], "pipe": ["single"]},
+  "grades": [1, 2, 3, 4],
+  "footprints_m": {"single": [2, 4], "double": [4, 4]},
+  "ports": "Each occupied slot: in (0, level, -2), out (0, level, 2). Flow +Z; only same-height ports connect directly.",
+  "supports": "One common rack sized to the widest route and highest occupied slot; removable individual carriers. Side bracing and short knees clear lower routes. Never stack standalone full-height trestles.",
+  "pipe_extension": "6.8m centreline is supported by this shared rack only. Standalone pipe supports still stop at 5m. Legacy ground pipe centreline 0.65m requires a 0.15m transition to this rack.",
+  "cargo_clearance_m": {"single": 0.6, "double": 0.8},
+  "scope": "Straight parallel route combinations, not junctions, crossings, lifts, gameplay occupancy or structural load certification.",
+  "lod_budget": {"near": 100000, "medium": 65000, "far": 40000, "surfaces": 64},
+  "scenarios": [
+    {"id":"mixed_utilities", "label":"Alternating belts and pipes", "routes":[{"tier":0,"family":"flat","variant":"single","grade":2},{"tier":1,"family":"pipe","variant":"single","grade":2,"contents":"water"},{"tier":2,"family":"trough","variant":"single","grade":3},{"tier":3,"family":"pipe","variant":"single","grade":4,"contents":"hydrogen"}]},
+    {"id":"four_conveyors", "label":"Four conveyors · G1–G4", "routes":[{"tier":0,"family":"flat","variant":"single","grade":1},{"tier":1,"family":"trough","variant":"single","grade":2},{"tier":2,"family":"flat","variant":"single","grade":3},{"tier":3,"family":"trough","variant":"single","grade":4}]},
+    {"id":"wide_mixed", "label":"Paired flat with narrower routes", "routes":[{"tier":0,"family":"flat","variant":"double","grade":3},{"tier":1,"family":"pipe","variant":"single","grade":4,"contents":"oxygen"},{"tier":2,"family":"trough","variant":"single","grade":3},{"tier":3,"family":"flat","variant":"double","grade":4}]},
+    {"id":"pipes_below_belts", "label":"Pipes beneath conveyors", "routes":[{"tier":0,"family":"pipe","variant":"single","grade":2,"contents":"water"},{"tier":1,"family":"trough","variant":"single","grade":2},{"tier":2,"family":"pipe","variant":"single","grade":4,"contents":"steam"},{"tier":3,"family":"flat","variant":"single","grade":4}]},
+    {"id":"four_pipes", "label":"Four separate pipe routes", "routes":[{"tier":0,"family":"pipe","variant":"single","grade":2,"contents":"water"},{"tier":1,"family":"pipe","variant":"single","grade":2,"contents":"oxygen"},{"tier":2,"family":"pipe","variant":"single","grade":4,"contents":"steam"},{"tier":3,"family":"pipe","variant":"single","grade":4,"contents":"hydrogen"}]},
+    {"id":"sparse_stack", "label":"Empty middle levels", "routes":[{"tier":0,"family":"flat","variant":"single","grade":2},{"tier":3,"family":"pipe","variant":"single","grade":4,"contents":"water"}]}
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "raised visual candidates; not installed",
+  "heights_m": [
+    2,
+    4,
+    6
+  ],
+  "height_definition": "Absolute carrying surface above ground, not extra lift or clear vehicle height.",
+  "grades": [
+    {
+      "grade": 1,
+      "tech_level": 2
+    },
+    {
+      "grade": 2,
+      "tech_level": 3
+    },
+    {
+      "grade": 3,
+      "tech_level": 4
+    },
+    {
+      "grade": 4,
+      "tech_level": 5
+    }
+  ],
+  "length_m": 4,
+  "variants": {
+    "flat_single": {
+      "family": "flat",
+      "variant": "single",
+      "footprint_tiles": [
+        1,
+        2
+      ],
+      "allowed_sizes": [
+        "regular"
+      ]
+    },
+    "flat_double": {
+      "family": "flat",
+      "variant": "double",
+      "footprint_tiles": [
+        2,
+        2
+      ],
+      "allowed_sizes": [
+        "regular",
+        "large"
+      ]
+    },
+    "trough_single": {
+      "family": "trough",
+      "variant": "single",
+      "footprint_tiles": [
+        1,
+        2
+      ],
+      "allowed_sizes": [
+        "regular"
+      ]
+    }
+  },
+  "ports": "Input (0,height,-2), output (0,height,+2); local +Z travel.",
+  "support_contract": "Ground-anchored four-post trestle with braced bays at most 2m tall. Ground pivot. Raised deck and return loop; no floating base or legs. Supports occupy space underneath; no road/rail clearance is promised.",
+  "lod_budget": {
+    "near": 24000,
+    "medium": 14000,
+    "far": 7000,
+    "surfaces": 12
+  },
+  "scope": "Straight elevated visual modules only. No height-changing ramps, elevators, bends, routes or goods simulation in this pass."
+}

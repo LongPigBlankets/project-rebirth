@@ -38,6 +38,12 @@ var cells: Dictionary = {}
 var caches: Array = []
 var events: Array = []
 var ground_goods: Array[Dictionary] = []
+const GameWater = preload("res://scripts/water/game_water.gd")
+var surface_water
+const WaterSupply=preload("res://scripts/water/water_supply.gd")
+var groundwater_used:Dictionary={}
+var legacy_water_withdrawn:=0.0
+var water_revision := 0
 var water_tiles: Dictionary = {}
 var stock: Dictionary = {"wood": 12, "coal": 6, "scrap": 10, "glass": 0, "clay": 8, "berries": 50, "mushrooms": 0, "fish": 0, "hides": 0, "brick": 0, "parts": 0, "water": 20, "hot_water": 0}
 const Elevation=preload("res://scripts/terrain_elevation.gd")
@@ -193,6 +199,8 @@ func walking_surface_height(position: Vector3) -> float:
 	var tile := Definitions.world_tile(position)
 	for building in buildings:
 		if building.kind == "bridge" and usable_building(building) and Rect2i(building.tile, building.footprint()).has_point(tile): return 0.27
+	var water_ground := GameWater.sample(surface_water,position)
+	if not water_ground.is_empty(): return water_ground.bed
 	return Elevation.height_at(terrain_heights,position)
 
 func terrain_edge_allowed(a: Vector2i,b: Vector2i) -> bool:
@@ -240,16 +248,19 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 		var height: float=Elevation.level(terrain_heights,tile)
 		for z in range(rect.position.y-1,rect.end.y+1):
 			for x in range(rect.position.x-1,rect.end.x+1):
+				if kind in ["hydro_turbine","kaplan_turbine"] and not rect.has_point(Vector2i(x,z)): continue
+				if kind in ["water_wheel","hydro_turbine","kaplan_turbine"] and water_tiles.has(Vector2i(x,z)): continue
 				if not is_equal_approx(height,Elevation.level(terrain_heights,Vector2i(x,z))): return "Buildings need level ground for their footprint and access areas."
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			var cell := Vector2i(x, y)
-			if water_tiles.has(cell) and kind not in ["bridge","water_wheel"]:
+			if water_tiles.has(cell) and kind not in ["bridge","water_wheel","hydro_turbine","kaplan_turbine"]:
 				return "Build on dry land."
 			for r in resources:
 				if r.cell == cell and int(r.quantity)>0:
 					return "Clear resources before building here."
 	for b in buildings:
+		if b.id!=ignore_id and b.kind in ["hydro_turbine","kaplan_turbine"] and rect.has_point(preload("res://scripts/water/hydro_power.gd").outlet_tile(b)): return "Keep the turbine tailwater outlet clear."
 		if b.id != ignore_id:
 			if Industry.is_connectable(candidate) and Industry.is_connectable(b):
 				if rect.intersects(Rect2i(b.tile,b.footprint())): return "A module occupies this space."
@@ -269,6 +280,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	if kind=="water_wheel":
 		var shore_error:=preload("res://scripts/power_network.gd").shore_error(self,candidate)
 		if not shore_error.is_empty(): return shore_error
+	if kind in ["hydro_turbine","kaplan_turbine"] and preload("res://scripts/water/hydro_power.gd").mount(self,candidate).is_empty(): return "Mount the west inlet directly against a dam outlet."
 	if Industry.is_connectable(candidate): return Industry.placement_error(self,candidate,ignore_id)
 	var entrance := candidate.entrance_tile()
 	if kind == "bridge":
@@ -792,6 +804,7 @@ func advance(delta: float) -> void:
 				deposit.quantity += deposit.regen_rate * step / Definitions.DAY_SECONDS
 				if deposit.capacity>0: deposit.quantity=minf(deposit.quantity,deposit.capacity)
 				deposit.depletion_state = "available" if deposit.quantity >= 1.0 else "depleted"
+		GameWater.advance(self,step)
 		combat.plan(self)
 		Movement.advance(self,step)
 		for s in settlers:
@@ -1024,10 +1037,17 @@ func _production_tick(b: BuildingData) -> void:
 		s.working=true; s.activity="Working at "+b.display_name
 		Skills.record(self,s,recipe.knowledge_domain,Definitions.TICK)
 		if b.kind=="furnace": s.furnace_seconds+=Definitions.TICK
+	if b.kind=="pump" and not WaterSupply.pump(self,b,4,false):
+		b.status="No usable water · river dry/polluted or groundwater exhausted"; return
 	b.progress+=Definitions.TICK*Skills.crew_speed(workers,recipe.knowledge_domain)*b.condition
 	if b.kind=="kiln": research.record("kiln_seconds",int(Definitions.TICK))
 	b.status="Producing · %d worker%s"%[workers.size(),"s" if workers.size()>1 else ""]
 	if b.progress<recipe.duration-0.000001: return
+	if b.kind=="pump":
+		var water_goods:=0.0
+		for output in recipe.produces:
+			if output.good=="water": water_goods+=output.qty*output_multiplier
+		if not WaterSupply.pump(self,b,water_goods,true): return
 	b.progress-=recipe.duration
 	for token in chosen.items:
 		var good:=Inventory.good(token); var grade:=Inventory.grade(token); var amount: float=chosen.items[token]
@@ -1050,7 +1070,9 @@ func _production_tick(b: BuildingData) -> void:
 	b.batches+=1; run_counts[recipe.id]=completed+1; b.stats.recipe_runs=run_counts
 	if not recipe.emits.is_empty():
 		var cell:=get_cell(b.pollution_cell())
-		for emission in recipe.emits: cell.pollution_fields[emission.field]=DataSchema.number(cell.pollution_fields.get(emission.field))+emission.qty
+		for emission in recipe.emits:
+			if emission.field=="surface_water" and WaterSupply.emit(self,b.pollution_cell(),emission.qty): continue
+			cell.pollution_fields[emission.field]=DataSchema.number(cell.pollution_fields.get(emission.field))+emission.qty
 		cells[b.pollution_cell()]=cell
 	DebugLog.write("INFO","production_batch",{"building":b.id,"kind":b.kind,"inputs":chosen.items,"outputs":recipe.produces,"batches":b.batches},elapsed)
 

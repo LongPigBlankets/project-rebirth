@@ -1,0 +1,247 @@
+{
+  "status": "ruined appearance candidates awaiting visual review",
+  "build": {
+    "state": "ruined",
+    "grades": {
+      "1": {
+        "grade": 1,
+        "technology_level": 4,
+        "metrics": {
+          "near": {
+            "triangles": 37261,
+            "surfaces": 15
+          },
+          "medium": {
+            "triangles": 17257,
+            "surfaces": 15
+          },
+          "far": {
+            "triangles": 12313,
+            "surfaces": 15
+          }
+        },
+        "checks": [
+          {
+            "lod": "near",
+            "removed_source_parts": 72,
+            "real_tank_aperture": true,
+            "source_grade": 1
+          },
+          {
+            "lod": "medium",
+            "removed_source_parts": 52,
+            "real_tank_aperture": true,
+            "source_grade": 1
+          },
+          {
+            "lod": "far",
+            "removed_source_parts": 22,
+            "real_tank_aperture": true,
+            "source_grade": 1
+          }
+        ],
+        "artifacts": {
+          "transformer_g1_ruined.glb": "8bce054d8ac12bad27ddf6952d4ab4f6e817563e8c1e56df88d50eaa84fc43c4",
+          "transformer_g1_ruined.blend": "a72bd9b8cb4e6f11505f92cd90d911ede114d9ec3fcdaf00dc7d0b2fe8678d40"
+        }
+      },
+      "2": {
+        "grade": 2,
+        "technology_level": 5,
+        "metrics": {
+          "near": {
+            "triangles": 65037,
+            "surfaces": 15
+          },
+          "medium": {
+            "triangles": 30537,
+            "surfaces": 15
+          },
+          "far": {
+            "triangles": 19421,
+            "surfaces": 15
+          }
+        },
+        "checks": [
+          {
+            "lod": "near",
+            "removed_source_parts": 112,
+            "real_tank_aperture": true,
+            "source_grade": 2
+          },
+          {
+            "lod": "medium",
+            "removed_source_parts": 85,
+            "real_tank_aperture": true,
+            "source_grade": 2
+          },
+          {
+            "lod": "far",
+            "removed_source_parts": 48,
+            "real_tank_aperture": true,
+            "source_grade": 2
+          }
+        ],
+        "artifacts": {
+          "transformer_g2_ruined.glb": "994504d44bdd5810c1a94ae31dcdb225c0dd0fd038d8fd7b2370b5fd64e424be",
+          "transformer_g2_ruined.blend": "6195b1d9f2ce988b1bbbf515254a9ea106be18eaaa2de3a5d7326bd1d5270e56"
+        }
+      }
+    },
+    "source_build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/transformers/build-v4",
+    "source_sha256": {
+      "transformer_g1.blend": "56084766bda6b45185d74719108ee62239d5874c057fe5e87a4b7f071f07da40",
+      "transformer_g2.blend": "565f216ee72652aac0b6cc62d973ff49200b30b8ff5d5e44c1b89844132df7d9"
+    },
+    "scope": "Static appearance variants of the same grades; no extra technology tiers or functioning terminals.",
+    "builder_sha256": "e6cbdbbc8cf86092646cca7995543e32d64e485e52c11973a7da9050b35e6498",
+    "blender_version": "5.2.0 LTS"
+  },
+  "runtime": {
+    "checks": 310,
+    "failures": [],
+    "godot_version": {
+      "build": "official",
+      "hash": "71f334935c000924d403448e698df4441130df18",
+      "hex": 263682,
+      "major": 4,
+      "minor": 6,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.6.2-stable (official)",
+      "timestamp": 0
+    },
+    "grades": {
+      "1": {
+        "far": {
+          "scene_draw_calls": 32,
+          "surfaces": 15,
+          "triangles": 12313
+        },
+        "medium": {
+          "scene_draw_calls": 32,
+          "surfaces": 15,
+          "triangles": 17257
+        },
+        "near": {
+          "scene_draw_calls": 32,
+          "surfaces": 15,
+          "triangles": 37261
+        }
+      },
+      "2": {
+        "far": {
+          "scene_draw_calls": 32,
+          "surfaces": 15,
+          "triangles": 19421
+        },
+        "medium": {
+          "scene_draw_calls": 32,
+          "surfaces": 15,
+          "triangles": 30537
+        },
+        "near": {
+          "scene_draw_calls": 32,
+          "surfaces": 15,
+          "triangles": 65037
+        }
+      }
+    },
+    "scope": "Godot Compatibility preview costs including ground; not installed gameplay",
+    "variant": "ruined"
+  },
+  "sources": {
+    "tools/blender/transformer_ruins_builder.py": "e6cbdbbc8cf86092646cca7995543e32d64e485e52c11973a7da9050b35e6498",
+    "tools/blender/workshop_mesh.py": "5ef0c6245d2bc043724fe3c03e7755ecce445b2f2bf7df52b7a4d7015d484eb4",
+    "tools/blender/electrical_shapes.py": "054b2e43548cebc659971d081cfa42f86bde2a43e8632e33e25c561f70d85ed1",
+    "tools/blender/curved_shapes.py": "48f64f84b77b3e1d92ea447043dd3a9143583ec6f06cac07c3db0ff3bf8d72a8",
+    "tools/blender/pipe_shapes.py": "261db38837ed52fe806fb8935586937a6616965300b469e94950fedf5ed83879",
+    "tools/blender/review_render.py": "2e8264300f164715d07570a0d69935fdc59d4de05c9345de130f16bae73f401d",
+    "tests/transformer_review.gd": "5a2c60f958f4999a31217bc2338d7978ca98fe31fcf9feaea82c2695c203a654",
+    "docs/asset-workflow/reviews/transformers/ruined-contract.json": "069937b30968074330df6d84d4d2f4c740276a2c9498a466636368cfa054401b"
+  },
+  "embedded_texture_sha256": {
+    "transformer_g1_ruined.glb": {
+      "FineConcrete_normal": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+      "FineConcrete_color": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+      "FineConcrete_roughness": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00",
+      "SheetGrey_normal": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "SheetGrey_color": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb",
+      "SheetGrey_roughness": "d02ca58137736e2220aaf8e9a2890797180759c6dfd840f8ecf91fb1a6201b64",
+      "DarkAlloy_normal": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+      "Ruin_Workshop_DarkAlloy_Patina": "1321c4c1ba65b317b3e7a4c932ee6b3aa75230c4b5bb2810c1689886686afae5",
+      "SatinSteel_normal": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "Ruin_Workshop_SatinSteel_Patina": "2ab20a7949d21b8f6f03e21b227c1e4fcff47de66e2907b40f272385b9471c69",
+      "CleanEnamel_normal": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "Ruin_Burgundy_Remnant_Patina": "32b6d3c495a55979500ab166dfd0f8be09f1a46ee1ee929105a4a9eb46cd1293",
+      "Ruin_Workshop_SheetGrey_Patina": "2ab20a7949d21b8f6f03e21b227c1e4fcff47de66e2907b40f272385b9471c69",
+      "Ruin_Chipped_Enamel_Patina": "6fa667d040cdde20294a7804227ad36e43bbeecd75332e8b5ebfe40c9ef1b6d5",
+      "Porcelain_Soot_Runoff_Cracks": "98784592490b5415bf466e535cb900934ab7dc2372bac4df34c1e0ea55d62acf",
+      "PolishedMetal_normal": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+      "Ruin_Workshop_PolishedMetal_Patina": "2ab20a7949d21b8f6f03e21b227c1e4fcff47de66e2907b40f272385b9471c69",
+      "Ruin_Workshop_SafetyYellow_Patina": "2ab20a7949d21b8f6f03e21b227c1e4fcff47de66e2907b40f272385b9471c69",
+      "Ruin_Oxidised_Steel_Patina": "2ec02a941ca6897222412780a6110b71a6a7ff05b02985a7c0f022942c78802f",
+      "Ruin_Torn_Steel_Patina": "fae9940f12604eb1fa84f2c9209c7a7258009e45b0c34538b7c79908df31d2c8"
+    },
+    "transformer_g2_ruined.glb": {
+      "FineConcrete_normal": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+      "FineConcrete_color": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+      "FineConcrete_roughness": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00",
+      "SheetGrey_normal": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "SheetGrey_color": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb",
+      "SheetGrey_roughness": "d02ca58137736e2220aaf8e9a2890797180759c6dfd840f8ecf91fb1a6201b64",
+      "DarkAlloy_normal": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+      "Ruin_Workshop_DarkAlloy_Patina": "1321c4c1ba65b317b3e7a4c932ee6b3aa75230c4b5bb2810c1689886686afae5",
+      "SatinSteel_normal": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "Ruin_Workshop_SatinSteel_Patina": "2ab20a7949d21b8f6f03e21b227c1e4fcff47de66e2907b40f272385b9471c69",
+      "CleanEnamel_normal": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+      "Ruin_Burgundy_Remnant_Patina": "32b6d3c495a55979500ab166dfd0f8be09f1a46ee1ee929105a4a9eb46cd1293",
+      "Ruin_Workshop_SheetGrey_Patina": "2ab20a7949d21b8f6f03e21b227c1e4fcff47de66e2907b40f272385b9471c69",
+      "Ruin_Chipped_Enamel_Patina": "6fa667d040cdde20294a7804227ad36e43bbeecd75332e8b5ebfe40c9ef1b6d5",
+      "Porcelain_Soot_Runoff_Cracks": "98784592490b5415bf466e535cb900934ab7dc2372bac4df34c1e0ea55d62acf",
+      "PolishedMetal_normal": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+      "Ruin_Workshop_PolishedMetal_Patina": "2ab20a7949d21b8f6f03e21b227c1e4fcff47de66e2907b40f272385b9471c69",
+      "Ruin_Workshop_SafetyYellow_Patina": "2ab20a7949d21b8f6f03e21b227c1e4fcff47de66e2907b40f272385b9471c69",
+      "Ruin_Oxidised_Steel_Patina": "2ec02a941ca6897222412780a6110b71a6a7ff05b02985a7c0f022942c78802f",
+      "Ruin_Torn_Steel_Patina": "fae9940f12604eb1fa84f2c9209c7a7258009e45b0c34538b7c79908df31d2c8"
+    }
+  },
+  "renders": {
+    "renders/transformer_g2_ruined-iso.png": "66f10db998dc1d88a40d773eaa3dca8e9d89df05ec71336a7b00c89efa7f2d4b",
+    "renders/transformer_g1_ruined-iso.png": "d3796a5a4dc4c0242ede2e9b9582da3a1b6d3bbf73fecdf6abdc63d6ca157c20",
+    "renders/transformer_g1_ruined-ne.png": "04cff598ab0d9afe8e23d0da2c5c6befd079c74fe4c4176741c9d2b88b54bec9",
+    "renders/transformer_g2_ruined-ne.png": "5f332bfeec2fd6c57aa5add0a500011c144b3b0610d950315b318d03b1d9e078",
+    "godot/g2-far.png": "ed5491f50e85ef9bcdc73e2f33bfafe54d302f9b3d0c634bbccff9863ebb543e",
+    "godot/g2-medium.png": "ef3f323e82f9fbdf46f17fbe47be0427e10b37115f51cdf7ff423b8e85d59f90",
+    "godot/g2-plan.png": "76dadcc00e1fe6f70d98a45f3303dee7dbe026b0de0abc6af88b0b7ef08d007e",
+    "godot/g2-reverse.png": "c5cab99f6cc9cf740ecc58a3f2e3878f8fbeef8f8b0b3adb2c53c7e9f34f0cb5",
+    "godot/g2-near.png": "31fc0522d8a20da74566d50cb643482bf8c547c25297458093c51729fbf1b397",
+    "godot/g1-reverse.png": "4fc2fcd5db85b47626d22787c4b03f7c6bdcb9c5b828400788fdf86bcb0b8064",
+    "godot/g1-far.png": "517c90691bcf7a7ae5234959172b1ca4e5c107b9e173dc88294a00da41144864",
+    "godot/g1-near.png": "aca32c34482f91cffd4729bc246b27fd93d951c3ea038739fdfd26de0aadabed",
+    "godot/g1-plan.png": "4d060d07a96df1efff597763b1236c4686590454a925b0d9f95d71e7c66f2d05",
+    "godot/g1-service.png": "568a3d69074071e55584b75b2da47b58111c1fe270f9f22c762eecc94cee5617",
+    "godot/g2-service.png": "40584ec1f410217cdfcee47e5b7191f210d057d54a9bfefd5b8a6ed33b3a584e",
+    "godot/g1-medium.png": "be24fd2a0682d5fe049f4f0a6a110e589252ccfdc973f2ba8143a083027f17e6"
+  },
+  "usage": {
+    "builder": "primary assistant",
+    "reviewer": "primary assistant",
+    "child_agents": [],
+    "tokens": null,
+    "image_api_requests": 0,
+    "build_attempts": 5,
+    "repairs": [
+      "LOD-appropriate removed-part count",
+      "Replace blockwise corrosion with mottled texture",
+      "Remove directional texture pattern and improve surviving finish readability",
+      "Correct pristine porcelain: soot/runoff/cracks and geometric chips on surviving sheds."
+    ]
+  },
+  "limitations": [
+    "Static ruins, not a destruction simulation.",
+    "No repair costs, repair action, map spawns or zone unlock logic implemented.",
+    "Intact models installed; ruined models staged for appearance approval.",
+    "No exhaustive all-pairs collision or swept-motion guarantee."
+  ]
+}

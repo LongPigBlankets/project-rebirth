@@ -289,6 +289,760 @@
       "source_sha256": "33750452733b3e1b59c035f8be1f6695c231e0b1ad1284610a9dff75d43139e5",
       "asset": "res://assets/pipes/reviewed/valve.glb",
       "installed_sha256": "6b5a8e7749d2090eabcc24f9c12dbac83bc08c06b1c33d33fc62e0241270b2eb"
+    },
+    {
+      "id": "straight_050",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/straight_050.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/straight_050.glb",
+      "source_sha256": "bc31b8a76925c4f71ba9f3cc38c6eae6fa2095e2ea442efe9aa40d2a678b0936",
+      "installed_sha256": "d82c9b5752b5a3376c1cfe480e28313bb1d9fd87245927181b6248717aa23e93",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "straight_100",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/straight_100.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/straight_100.glb",
+      "source_sha256": "67c3b0cda6807f39c198afcb627ed3cb21db97c9b6108ce1e5302af7e886efd9",
+      "installed_sha256": "4755270a5e630ce98afbb2ad21a123053ed48519b631f67a6cd73794d4b6d4db",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "straight_200",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/straight_200.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/straight_200.glb",
+      "source_sha256": "1ebd17c2529b4f11f8f2bdf63c18a39e7c6274c24a841f21e16bc8565f0f4c08",
+      "installed_sha256": "ad8a36d016112136e1eb0d8b5a8794fc62e09fe14203ec9bdc175f3da8b86e7e",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "corner",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/corner.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/corner.glb",
+      "source_sha256": "6c7c11ae65a79fa3e5b5e3d0ffb130538aefcfa97fb41298c723fc14ae2a4164",
+      "installed_sha256": "ddee84284af77f04623db176a749155fc3787f43e3a0b298281f13b96c08a08f",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "tee",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/tee.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/tee.glb",
+      "source_sha256": "82037a99e049f49783d81606bd759dce30cfc75da9ce5b70aede53d861f5faa5",
+      "installed_sha256": "1fb4e7507c56258531bfcb55f925df820f3d57209f029f73d1f75294d4212a92",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "cross",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/cross.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/cross.glb",
+      "source_sha256": "ec7471f83c2649c39cb907e7c7996b41414e88a112e9672d7bfb377dbfa28255",
+      "installed_sha256": "590d202665f2f7bb32813c82fb93e3219125661b1314aeb5efe8946ee0e87b19",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "endcap",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/endcap.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/endcap.glb",
+      "source_sha256": "6e0b1f1f3a17e1fc6d27c79d6e2d76396d70ac6dd89095430c014bedaf19cb18",
+      "installed_sha256": "d21954ea9174fd9335d4f98f9c330a7f657f972ab651f1b3f902adc7ad556fd4",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "valve",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/valve.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/valve.glb",
+      "source_sha256": "895b03a82b1a6a718d35a9069c386963655ecef80a869fbab5da6146ef7e874d",
+      "installed_sha256": "50db232eb60658772a4a9cfaad6f58f0a1e7154eaa24e5d72a9dbe3192c76a13",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "adapter_upper",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/adapter_upper.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/adapter_upper.glb",
+      "source_sha256": "a10c929db19270edd695da00568d0992c45ec35da76118033c9abe1da781fead",
+      "installed_sha256": "0660544df62abd1546fb6f2c6f1b729b94f9ca7a0b41e1db5df43e8ed39d6ef1",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "support_low",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/support_low.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/support_low.glb",
+      "source_sha256": "7b3d3c5f2d12228ac35b0d83a93b2c4101d9b25e1bc30ee06afebf371683b496",
+      "installed_sha256": "e9548e8dab014b8ab8a61b6c72228846e7bb04f4f289caffb740d049fb346818",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "bank_rack",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/bank_rack.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/bank_rack.glb",
+      "source_sha256": "76e71ec514656ea9b9c6ba7618e81153a816dff76e6422022af2633ab8ea4a85",
+      "installed_sha256": "08898e0b81dc472d1443ee27a850e6d2661079d17719b90e93bcbef6c3453639",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "riser_braces",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/riser_braces.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/riser_braces.glb",
+      "source_sha256": "e10ceb29825da7cca0b3a58bca65877677a581f333f1c2f652b174ce789b41a7",
+      "installed_sha256": "74d80bb2a3bd8b0b5d7aef1ed2abc26759d233d62e5e55378e4aa50b86e0031d",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "clear_span_5m",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/clear_span_5m.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/clear_span_5m.glb",
+      "source_sha256": "0f3749ffd6dfa116887c970c3fddee93d998298cee49cbf8dac1c925748566cc",
+      "installed_sha256": "4bf632005639653a4100988a52aaf7b023cae807c6f814e46c935651d5382075",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "riser_1",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/riser_1.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/riser_1.glb",
+      "source_sha256": "d5949b4fd0ff29b0a49db8d8131d8d2ebd43b2aafbbebb4bb95c598d8bcc88ad",
+      "installed_sha256": "d15c405b816b02992b7c8fdda2ed66de9efed7b7882305332b353edb9bfa4e7d",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "riser_2",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/riser_2.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/riser_2.glb",
+      "source_sha256": "679ad83670cd81146d4222c1609913baeb044d55bda9ef1bff1aa7bb46b375fa",
+      "installed_sha256": "c65553d155e4768900ab4b9081e317723b46e2b424ca8b76190c078e43387d29",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "riser_3",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/riser_3.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/riser_3.glb",
+      "source_sha256": "76045e912c9d10b351357c92fd23480b38a55f44dd25c46d9312dbad8c039de6",
+      "installed_sha256": "9ef6f394b6ffcfa5652f27b0d093e92678e7889cd28eb63d9e241afc731e25eb",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "riser_4",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/riser_4.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/riser_4.glb",
+      "source_sha256": "e7e55543687199648fb42cd1530bfae43bcdcee84079d033d46f55caa8214377",
+      "installed_sha256": "b252a97569e8db0a3fd04bb884ec667c96050e098cea38c63f200d443b2a7d05",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "riser_5",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/riser_5.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/riser_5.glb",
+      "source_sha256": "4f871594f5e9411ee34bd94165bc0629ee6e107f3f1e2f492fbe1905a82e81a4",
+      "installed_sha256": "f506871871ac0c44e6458bdca317e356a82ce75264c88f90d34e6ddf4862a607",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "support_1",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/support_1.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/support_1.glb",
+      "source_sha256": "d1d35463ab455eda78fc0e806d20fda5b6a0b647fd94f624ff1e35a91f2efe73",
+      "installed_sha256": "6eb15c844445b41aaf798452fc4e7201310ff3e8ff3b96e52433794c0fec96ce",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "support_2",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/support_2.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/support_2.glb",
+      "source_sha256": "446bb8a6a09fb8d02fe0fdda02a1be28334d51d777887386c9f1d686ae80ce59",
+      "installed_sha256": "b6844e205855c6f6694a233de3beed561553851ca96ef91b2f9a8931eb2bc3c9",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "support_3",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/support_3.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/support_3.glb",
+      "source_sha256": "24d26cc5a98fae698d8dec744e28a435d1d65039e06aac4f22a8b0b574beee3e",
+      "installed_sha256": "0b518c9464a554f849c2a85f1202d5f75b9d22403b7a414ed0b84b5720a901d4",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "support_4",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/support_4.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/support_4.glb",
+      "source_sha256": "115f1286c3607aede51d9914449cbdd0173a823379d18d342d8d81ece513ab7c",
+      "installed_sha256": "c109f034fe6deca8b39dd5640b4a50739ae432fe7e91d1290a001519d617004f",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "support_5",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/support_5.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/support_5.glb",
+      "source_sha256": "aee5c9b873e4c8ebb06c885f033b1db6f98b66cf05c51f823ba98a52171b5021",
+      "installed_sha256": "f57baca7624cb308afb67def931a46f1184b5861cf7ea7e8dc44a512d5fcd951",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_straight_200",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_straight_200.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_straight_200.glb",
+      "source_sha256": "2dcf300ea958d4137d3bd4efcb4cb4b8e00f767f474eb76462358fe0d4156e8e",
+      "installed_sha256": "5c541525a692fe26398bbc3ac4219c568e21a5710c84b088efe4995ef84ae7d3",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_corner",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_corner.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_corner.glb",
+      "source_sha256": "0b265e02fedeaa744cf488c26b0da5b532e367559a1373f44ccd6f885a53798f",
+      "installed_sha256": "d18908d24e34f00c28d5b7e792e9bce14cc8ac6c71d7cb546a74c36aa7167431",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_tee",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_tee.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_tee.glb",
+      "source_sha256": "609c867f2e5ad08f093460f64bb788dcf7a9f9540e7936d44346d048981ece96",
+      "installed_sha256": "e76d38cd2d0b7db6eb7243df3d13c6dcbd83aea69a57ccab2703217747b1fbb9",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_cross",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_cross.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_cross.glb",
+      "source_sha256": "b2e0b922515275219de2a904301435772c265c43b1eaa6ce7069e0a19f641228",
+      "installed_sha256": "b2432ae97f0f54993d9623a9cf057e15676724ac2c00df11522638a65e0fdbb6",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_pillars_1",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_pillars_1.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_pillars_1.glb",
+      "source_sha256": "b08777b9e157baf58e5f20b884b0b46a5f83573da50f54bf8023aafb396859d5",
+      "installed_sha256": "15bd7b07818fecc8e10e9840302e535e4d357dcf9d1e88eae39b5a81fdbbb28f",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_pillars_2",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_pillars_2.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_pillars_2.glb",
+      "source_sha256": "eddf524b75df174b34745e362890a5f613babe5934ba355b5046d34fbc2de449",
+      "installed_sha256": "80fa8b2284cdd1d6041e96a538b402c60f652631e18c87631c9570ad9bfdfeb4",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_pillars_3",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_pillars_3.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_pillars_3.glb",
+      "source_sha256": "1a1050fb9f062b258660f7a3f3e67bb4c790fa6fe480e397a4cf0136f5bbfed2",
+      "installed_sha256": "ce6b8d9cc63e8d5b1c2e6a2f5ea183bc1dba777a929d9c4a81b4f8920512b0ec",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_pillars_4",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_pillars_4.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_pillars_4.glb",
+      "source_sha256": "17904968724c3b16f53747525d714589b1e8290c83b74e94b4d9834c32b92d78",
+      "installed_sha256": "aac43ded3061cb79652129f6bd9a33bb8cb1db084bec803e9ab00234d626b87e",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_pillars_5",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_pillars_5.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_pillars_5.glb",
+      "source_sha256": "4c70b6db6483b35af9840ff9af5cd06b706d871b0bc5b1d967bfd8f85b08e00f",
+      "installed_sha256": "091784f0d34ca6ac7e68852f6eb65135aa40ebc60ed407b4b8d336c99bbf978b",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_upward_feed",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_upward_feed.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_upward_feed.glb",
+      "source_sha256": "3ff9c6385075e937c32833272c5f25985953d307a89c4173eab7755e96b2f7b8",
+      "installed_sha256": "f240190c2dbeb7ec4c1fb7703048aa27dca196069f396099c531f7fc588fda93",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_branching_network",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_branching_network.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_branching_network.glb",
+      "source_sha256": "d76960f973aecb86b42a3271941960d500b0533bfa53ecdfb575dfdecb220b7a",
+      "installed_sha256": "2e996ef9d036c76e2cefdb997ced83663417117f5259909085713e0f3de2f8b2",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_isolated_crossing",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_isolated_crossing.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_isolated_crossing.glb",
+      "source_sha256": "abdea0959439d5ef6a5ee8a11772c599c258f196a017c26601caae15e2e30812",
+      "installed_sha256": "a71dce002b613149db97fa15c1d543712323214b291637c3f63aeb0883fecee5",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
+    },
+    {
+      "id": "review_connector_bank",
+      "grade": 4,
+      "asset": "res://assets/pipes/g4/review_connector_bank.glb",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/water-system/pipes-g4/build-v4/review_connector_bank.glb",
+      "source_sha256": "688dced18eb80488870f0dbaa6ef1313a798e8ff473b54a0e38406660bf01de9",
+      "installed_sha256": "14f45e31f1d243e46e53cf8493d4a9f369ad2a21827d4aa25db83a548af16efe",
+      "review": "docs/asset-workflow/reviews/pipe-g4/validation.json"
     }
-  ]
+  ],
+  "grades": {
+    "4": {
+      "status": "owner approved; installed visual kit",
+      "build": "build-v4",
+      "contract": {
+        "schema_version": 1,
+        "id": "pipe_g4",
+        "status": "visual candidate; awaiting owner review",
+        "grade": 4,
+        "units": "metres; Godot X east, Y up, Z south",
+        "tile_m": 2,
+        "outer_radius_m": 0.09,
+        "bore_radius_m": 0.074,
+        "bend_radius_m": 0.4,
+        "base_centerline_m": 0.65,
+        "elevated_centerlines_m": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "extension_step_m": 0.5,
+        "max_centerline_m": 5,
+        "height_meaning": "Pipe centreline above local ground; saddle and pillar fit below it. Flanges and clamps extend above the centreline.",
+        "band_width_m": 0.27,
+        "band_repeat_m": 1.0,
+        "gas_band_width_m": 0.09,
+        "gas_band_gap_m": 0.09,
+        "port_area": {
+          "column_pitch_m": 0.6,
+          "row_heights_m": [
+            0.65,
+            1.25
+          ],
+          "stub_radius_m": 0.09
+        },
+        "contents_note": "Gameplay identification colours, not literal fluid appearance or an industrial safety standard. Every catalogued gas/liquid has an indicator; G1 material service compatibility is separate.",
+        "indicators": {
+          "water": {
+            "name": "Water",
+            "phase": "liquid",
+            "color": "58B9DC",
+            "pattern": "single"
+          },
+          "hot_water": {
+            "name": "Hot Water",
+            "phase": "liquid",
+            "color": "F09A59",
+            "pattern": "single"
+          },
+          "steam": {
+            "name": "Steam",
+            "phase": "gas",
+            "color": "E8EBED",
+            "pattern": "paired"
+          },
+          "tar": {
+            "name": "Tar",
+            "phase": "liquid",
+            "color": "716879",
+            "pattern": "single"
+          },
+          "coal_gas": {
+            "name": "Coal Gas",
+            "phase": "gas",
+            "color": "53B8A7",
+            "pattern": "paired"
+          },
+          "ammonia_liquor": {
+            "name": "Ammonia Liquor",
+            "phase": "liquid",
+            "color": "C88B42",
+            "pattern": "single"
+          },
+          "black_water": {
+            "name": "Black Water",
+            "phase": "liquid",
+            "color": "8E8864",
+            "pattern": "single"
+          },
+          "light_oil": {
+            "name": "Light Oil",
+            "phase": "liquid",
+            "color": "6EE969",
+            "pattern": "single"
+          },
+          "acid": {
+            "name": "Acid",
+            "phase": "liquid",
+            "color": "B83D66",
+            "pattern": "single"
+          },
+          "chlorine": {
+            "name": "Chlorine",
+            "phase": "gas",
+            "color": "C2D56D",
+            "pattern": "paired"
+          },
+          "fluorine": {
+            "name": "Fluorine",
+            "phase": "gas",
+            "color": "CFD962",
+            "pattern": "paired"
+          },
+          "oxygen": {
+            "name": "Oxygen",
+            "phase": "gas",
+            "color": "8FD4EC",
+            "pattern": "paired"
+          },
+          "nitrogen": {
+            "name": "Nitrogen",
+            "phase": "gas",
+            "color": "A4ACD5",
+            "pattern": "paired"
+          },
+          "air_gas": {
+            "name": "Air Gas",
+            "phase": "gas",
+            "color": "C8715A",
+            "pattern": "paired"
+          },
+          "solvent": {
+            "name": "Solvent",
+            "phase": "liquid",
+            "color": "4854D9",
+            "pattern": "single"
+          },
+          "amine": {
+            "name": "Amine",
+            "phase": "liquid",
+            "color": "ABE985",
+            "pattern": "single"
+          },
+          "fuel_gas": {
+            "name": "Fuel Gas",
+            "phase": "gas",
+            "color": "D6AE55",
+            "pattern": "paired"
+          },
+          "methane": {
+            "name": "Methane",
+            "phase": "gas",
+            "color": "42C3C8",
+            "pattern": "paired"
+          },
+          "ethane": {
+            "name": "Ethane",
+            "phase": "gas",
+            "color": "D9C17C",
+            "pattern": "paired"
+          },
+          "olefins": {
+            "name": "Olefins",
+            "phase": "gas",
+            "color": "A369E9",
+            "pattern": "paired"
+          },
+          "acetylene": {
+            "name": "Acetylene",
+            "phase": "gas",
+            "color": "3DB851",
+            "pattern": "paired"
+          },
+          "hydrogen": {
+            "name": "Hydrogen",
+            "phase": "gas",
+            "color": "EB8DB8",
+            "pattern": "paired"
+          },
+          "carbon_monoxide": {
+            "name": "Carbon Monoxide",
+            "phase": "gas",
+            "color": "6294D9",
+            "pattern": "paired"
+          },
+          "carbon_dioxide": {
+            "name": "Carbon Dioxide",
+            "phase": "gas",
+            "color": "AFB5B5",
+            "pattern": "paired"
+          },
+          "ammonia": {
+            "name": "Ammonia",
+            "phase": "gas",
+            "color": "B769B8",
+            "pattern": "paired"
+          },
+          "phosgene": {
+            "name": "Phosgene",
+            "phase": "gas",
+            "color": "5AC8A8",
+            "pattern": "paired"
+          },
+          "formaldehyde": {
+            "name": "Formaldehyde",
+            "phase": "liquid",
+            "color": "D98448",
+            "pattern": "single"
+          },
+          "naphtha": {
+            "name": "Naphtha",
+            "phase": "liquid",
+            "color": "9185E9",
+            "pattern": "single"
+          },
+          "kerosene": {
+            "name": "Kerosene",
+            "phase": "liquid",
+            "color": "64B853",
+            "pattern": "single"
+          },
+          "diesel": {
+            "name": "Diesel",
+            "phase": "liquid",
+            "color": "C84280",
+            "pattern": "single"
+          },
+          "motor_spirit": {
+            "name": "Motor Spirit",
+            "phase": "liquid",
+            "color": "7CC2D9",
+            "pattern": "single"
+          },
+          "heavy_oil_fraction": {
+            "name": "Heavy Oil Fraction",
+            "phase": "liquid",
+            "color": "E9E369",
+            "pattern": "single"
+          },
+          "vacuum_residue": {
+            "name": "Vacuum Residue",
+            "phase": "liquid",
+            "color": "8E3DB8",
+            "pattern": "single"
+          },
+          "methanol": {
+            "name": "Methanol",
+            "phase": "liquid",
+            "color": "72C892",
+            "pattern": "single"
+          },
+          "ethanol": {
+            "name": "Ethanol",
+            "phase": "liquid",
+            "color": "D96B62",
+            "pattern": "single"
+          },
+          "lubricant": {
+            "name": "Lubricant",
+            "phase": "liquid",
+            "color": "4D6EE9",
+            "pattern": "single"
+          },
+          "sour_water": {
+            "name": "Sour Water",
+            "phase": "liquid",
+            "color": "90B869",
+            "pattern": "single"
+          },
+          "aromatics": {
+            "name": "Aromatics",
+            "phase": "liquid",
+            "color": "C85AB2",
+            "pattern": "single"
+          },
+          "crude_oil": {
+            "name": "Crude Oil",
+            "phase": "liquid",
+            "color": "A78957",
+            "pattern": "single"
+          },
+          "oil_waste": {
+            "name": "Oil Waste",
+            "phase": "liquid",
+            "color": "E9C385",
+            "pattern": "single"
+          },
+          "semiconductor_gases": {
+            "name": "Semiconductor Gases",
+            "phase": "gas",
+            "color": "7453B8",
+            "pattern": "paired"
+          },
+          "ultrapure_water": {
+            "name": "Ultrapure Water",
+            "phase": "liquid",
+            "color": "42C847",
+            "pattern": "single"
+          },
+          "milk": {
+            "name": "Milk",
+            "phase": "liquid",
+            "color": "D97C93",
+            "pattern": "single"
+          },
+          "vinegar": {
+            "name": "Vinegar",
+            "phase": "liquid",
+            "color": "69AFE9",
+            "pattern": "single"
+          },
+          "vegetable_oil": {
+            "name": "Vegetable Oil",
+            "phase": "liquid",
+            "color": "A4B83D",
+            "pattern": "single"
+          },
+          "carbonated_beverage": {
+            "name": "Carbonated Beverage",
+            "phase": "liquid",
+            "color": "BD72C8",
+            "pattern": "single"
+          },
+          "beer": {
+            "name": "Beer",
+            "phase": "liquid",
+            "color": "62D9A6",
+            "pattern": "single"
+          },
+          "wine": {
+            "name": "Wine",
+            "phase": "liquid",
+            "color": "E97A4D",
+            "pattern": "single"
+          }
+        },
+        "scenarios": [
+          "straight",
+          "corner",
+          "tee",
+          "cross",
+          "branching_network",
+          "isolated_crossing",
+          "upward_feed",
+          "pillars_1m",
+          "pillars_2m",
+          "pillars_3m",
+          "pillars_4m",
+          "pillars_5m",
+          "connector_bank",
+          "contents_legend"
+        ],
+        "band_border_m": 0,
+        "clear_span": {
+          "clear_width_m": 5,
+          "minimum_clear_height_m": 4.5,
+          "pipe_centerline_m": 5,
+          "overall_width_m": 6,
+          "support_centres_x_m": [
+            -2.75,
+            2.75
+          ],
+          "note": "End foundations outside the 5 m opening; overhead truss has no intermediate pillars. Vehicle envelope must fit the actual 4.5 m headroom."
+        },
+        "joint_styles": {
+          "tl1_2": "Uneven external weld beads at flange necks; rough forged collars and chunky bolts. Mating faces remain bolted and aligned.",
+          "tl3": "Regular narrow weld, machined neck and gasket land.",
+          "tl4_5": "Precision weld-neck coupling, satin finish, fine regular fasteners and concentric machined lands.",
+          "TL4-5": "Chamfered satin precision flanges; three black ribs at quarter arc-lengths per section; fine fasteners."
+        },
+        "display_modes": [
+          "surface",
+          "elevated",
+          "underground"
+        ],
+        "underground": {
+          "style": "Simplified grey emissive tubes; opaque non-emissive contents bands; grey halo is interrupted at every band.",
+          "radial_segments": 12,
+          "default_depth_m": 1,
+          "gameplay_status": "Visual route representation only; buried placement and excavation rules pending hydraulic integration."
+        },
+        "material_ladder": {
+          "authority": "Owner clarification 2026-09-27; visual module grades, not production-good grades",
+          "G1": {
+            "materials": [
+              "brown clay exterior",
+              "lead inner lining"
+            ],
+            "service": "gravity drainage, no pressure",
+            "joints": [
+              "clay sockets over continuous lead lining"
+            ],
+            "contents_indicator": "Gathered woven ring with a compact tucked knot and integral triangular point on top, directed along flow; no painted bands or long dangling strips",
+            "clay_inner_radius_m": 0.079,
+            "lead_bore_radius_m": 0.074
+          },
+          "G2": {
+            "materials": [
+              "copper pipe bodies",
+              "iron flanges and supports"
+            ],
+            "joints": [
+              "rough iron welds and flanges",
+              "brazed copper sockets"
+            ]
+          },
+          "G3": {
+            "materials": [
+              "machined alloys"
+            ],
+            "joints": [
+              "machined necks and regular welds"
+            ]
+          },
+          "G4+": {
+            "materials": [
+              "precision alloys"
+            ],
+            "joints": [
+              "chamfered flanges",
+              "three evenly spaced external black ribs per section"
+            ]
+          },
+          "catalogue_note": "Piping goods retain G2 steel/thermoplastic, G3 copper, G4 high-temperature alloy. Do not rewrite recipe grades from this visual ladder."
+        },
+        "flow_indicators": {
+          "shape": "ring with triangular point spanning the full upper semicircle; triangle base begins at the two exact side edges",
+          "direction": "authored route start to end; tee west arm is inlet; outgoing arms point away",
+          "integration": "review-assigned flow only; live zero-flow/reversal binding remains pending hydraulic integration",
+          "tip_length_m": 0.18,
+          "arrow_span_degrees": 180,
+          "outline": "none; colour ring and triangular point form one continuous marking"
+        },
+        "body_role": "SatinSteel"
+      },
+      "scope": "Reusable runtime visuals. Player routing and fluid simulation are separate."
+    }
+  }
 }

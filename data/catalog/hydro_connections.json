@@ -1,6 +1,6 @@
 {
   "id": "hydro-adjustable-heights-v1",
-  "status": "runtime data and modular visual assembly; water simulation and site approval pending",
+  "status": "runtime data, modular visuals and direct dam-mounted turbine checks; routed pipes pending",
   "scope": "Ordinary river dam intake and discharge connection elevations; Mountain Dam requires its own range contract.",
   "datum": "Both elevations use the same stored dam-local bed datum. Never compare heights relative to separate upstream/downstream beds.",
   "unit": "metres",
@@ -55,7 +55,7 @@
     "river_dam_g1": {
       "grade": 1,
       "role": "dam",
-      "status": "draft; not a placement unlock",
+      "status": "direct dam-mounted runtime turbine; routed pipes pending",
       "ports": {
         "water_in": {
           "field": "input",
@@ -91,7 +91,7 @@
     "river_dam_g2": {
       "grade": 2,
       "role": "dam",
-      "status": "draft; not a placement unlock",
+      "status": "direct dam-mounted runtime turbine; routed pipes pending",
       "ports": {
         "water_in": {
           "field": "input",
@@ -127,7 +127,7 @@
     "river_dam_g3": {
       "grade": 3,
       "role": "dam",
-      "status": "draft; not a placement unlock",
+      "status": "direct dam-mounted runtime turbine; routed pipes pending",
       "ports": {
         "water_in": {
           "field": "input",
@@ -163,7 +163,7 @@
     "hydro_turbine": {
       "grade": 2,
       "role": "turbine",
-      "status": "draft; not a placement unlock",
+      "status": "direct dam-mounted runtime turbine; routed pipes pending",
       "ports": {
         "water_in": {
           "field": "input",
@@ -199,7 +199,7 @@
     "kaplan_turbine": {
       "grade": 3,
       "role": "turbine",
-      "status": "draft; not a placement unlock",
+      "status": "direct dam-mounted runtime turbine; routed pipes pending",
       "ports": {
         "water_in": {
           "field": "input",

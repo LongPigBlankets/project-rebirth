@@ -19,6 +19,9 @@ var last_detail_projection:=Projection()
 var last_detail_viewport:=Vector2.ZERO
 var detail_camera_initialized:=false
 var last_cull_usec:int=0
+var dynamic_water_view
+var water_seen_revision := -1
+var water_mesh_timer := 0.0
 var river_details
 
 func _process(_delta:float) -> void:
@@ -68,6 +71,21 @@ func _baked_texture(id: String) -> ImageTexture:
 	var baked:=ImageTexture.create_from_image(image)
 	material_textures[id]=baked
 	return baked
+
+func _surface_maps() -> Texture2DArray:
+	# Layer order matches ground.gdshader. One binding instead of four leaves
+	# room for the renderer's shadow and environment textures in Compatibility.
+	var images:Array[Image]=[]
+	for id in ["grass_surface","soil_surface","rock_surface","dirt_surface"]:
+		var image:Image=BAKED[id].get_image()
+		if image.is_compressed(): image.decompress()
+		image.convert(Image.FORMAT_RGBA8)
+		if not image.has_mipmaps(): image.generate_mipmaps()
+		images.append(image)
+	var texture:=Texture2DArray.new()
+	var result:=texture.create_from_images(images)
+	assert(result==OK,"Terrain surface texture array could not be created")
+	return texture
 
 func wetness(x: float, z: float) -> float:
 	# Continue the endpoint cross-section through the non-playable landscape apron.
@@ -148,8 +166,9 @@ func build(model) -> void:
 	ground.mesh = surface.commit()
 	var ground_material := ShaderMaterial.new()
 	ground_material.shader = preload("res://shaders/ground.gdshader")
-	for id in ["grass_color","grass_surface","meadow_color","soil_color","soil_surface","rock_color","rock_surface","ground_mosaic","dirt_color","dirt_surface"]:
+	for id in ["grass_color","meadow_color","soil_color","rock_color","ground_mosaic","dirt_color"]:
 		ground_material.set_shader_parameter(id,_baked_texture(id))
+	ground_material.set_shader_parameter("surface_maps",_surface_maps())
 	ground.material_override = ground_material
 	add_child(ground)
 	_build_hill_shadows()
@@ -185,6 +204,8 @@ func build(model) -> void:
 	water.material_override = water_material
 	add_child(water)
 	_details(model)
+	if river_details==null: water_material.set_shader_parameter("interaction_strength",0.0)
+	sync_water(model,true)
 
 func _build_hill_shadows() -> void:
 	var cells: Dictionary={}
@@ -248,8 +269,9 @@ func _details(model) -> void:
 	var outcrop_mesh:=ArrayMesh.new()
 	outcrop_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,rock_arrays)
 	add_detail_batch("HillOutcrops",outcrop_mesh,null,get_node("Ground").material_override,positions,600)
-	river_details=preload("res://scripts/river_details.gd").new()
-	river_details.build(self,model)
+	if model.water_frame.is_empty():
+		river_details=preload("res://scripts/river_details.gd").new()
+		river_details.build(self,model)
 	update_clearings(model)
 
 func update_clearings(model) -> void:
@@ -298,3 +320,31 @@ func _building_at(model, tile: Vector2i) -> bool:
 	for building in model.buildings:
 		if Rect2i(building.tile,building.footprint()).has_point(tile): return true
 	return false
+
+func sync_water(model,force: bool=false) -> void:
+	if model.water_frame.is_empty(): return
+	var record: Dictionary=model.water_frame
+	if water_seen_revision==int(record.revision): return
+	if not force and Time.get_ticks_msec()/1000.0-water_mesh_timer<0.15: return
+	water_mesh_timer=Time.get_ticks_msec()/1000.0
+	var game=preload("res://scripts/water/game_water.gd")
+	if dynamic_water_view==null:
+		dynamic_water_view=preload("res://scripts/water/water_lab_view.gd").new()
+		dynamic_water_view.position=Vector3(game.ORIGIN.x*2,0,game.ORIGIN.y*2)
+		add_child(dynamic_water_view)
+		for node in [get_node("Ground"),get_node("SurroundingHills"),get_node("Water")]:
+			node.material_override.set_shader_parameter("dynamic_water_rect",Vector4(32,0,72,200))
+		# Static decorative contacts would float over changed water elevations.
+		for label in ["RiverBoulders","ShoreDriftwood"]:
+			var debris=get_node_or_null(label)
+			if debris!=null: debris.hide()
+	var protected:Dictionary={}
+	for building in model.buildings:
+		for z in range(building.tile.y-1,building.tile.y+building.footprint().y+1):
+			for x in range(building.tile.x-1,building.tile.x+building.footprint().x+1):
+				var local:Vector2i=Vector2i(x,z)-game.ORIGIN
+				if Rect2i(Vector2i.ZERO,game.SIZE).has_point(local): protected[local.y*game.SIZE.x+local.x]=true
+	if protected!=dynamic_water_view.protected_cells:
+		dynamic_water_view.protected_cells=protected; dynamic_water_view.last_revision=-1
+	dynamic_water_view.refresh(game.display_model(record),false)
+	water_seen_revision=int(record.revision)
