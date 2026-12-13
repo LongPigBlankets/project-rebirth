@@ -19,6 +19,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--output', required=True)
 parser.add_argument('--kit', default='/Users/crisu/Price of Everything/blender-assets/sprite_kit.py')
 parser.add_argument('--skip-renders', action='store_true')
+parser.add_argument('--design', choices=('original','rustic'), default='original')
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
 OUT = os.path.abspath(args.output)
 os.makedirs(OUT, exist_ok=True)
@@ -76,6 +77,10 @@ noise = rng.random((n, n)).astype(np.float32) - 0.5
 height = grain + cloud * 0.5 + noise * 0.006 - knots * 0.016
 tone = grain + cloud + weather + noise * 0.018 - knots * 0.048
 albedo = image('Storage_Timber_Color', np.stack([0.43 + tone, 0.365 + tone * 0.92, 0.285 + tone * 0.75], axis=-1))
+if args.design == 'rustic':
+    # Brown heartwood and darker grain marks on the split boards.
+    rustic_tone = tone * 1.7
+    albedo = image('Storage_SplitTimber_Color',np.stack([.29+rustic_tone,.17+rustic_tone*.70,.089+rustic_tone*.43],axis=-1))
 roughness = image('Storage_Timber_Roughness', np.repeat(np.clip(0.83 + tone * 0.8, 0.65, 0.96)[:, :, None], 3, axis=2), True)
 gx = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * 6
 gy = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * 6
@@ -301,6 +306,12 @@ def build(lod):
     return col
 
 
+if args.design == 'rustic':
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from storage_rustic import RusticStore, bind_godot_colours
+    rustic_store = RusticStore(Kit, timber, material, image, block, decorate)
+    build = rustic_store.build
+
 report = {}
 collections, runtime = [], []
 for lod in ['near','medium','far']:
@@ -318,7 +329,10 @@ for lod in ['near','medium','far']:
 bpy.ops.object.select_all(action='DESELECT')
 for ob in runtime: ob.select_set(True)
 bpy.context.view_layer.objects.active=runtime[0]
-bpy.ops.export_scene.gltf(filepath=os.path.join(OUT,'timber_storage.glb'),export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_animations=False,export_cameras=False,export_lights=False)
+# Godot consumes COLOR_0. Force the authored tints into that slot for the new design.
+colour_export = dict(export_vertex_color='MATERIAL',export_all_vertex_colors=True) if args.design=='rustic' else {}
+bpy.ops.export_scene.gltf(**colour_export,filepath=os.path.join(OUT,'timber_storage.glb'),export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_animations=False,export_cameras=False,export_lights=False)
+if args.design=='rustic': bind_godot_colours(os.path.join(OUT,'timber_storage.glb'))
 for ob in runtime: bpy.data.objects.remove(ob,do_unlink=True)
 for col in collections[1:]: col.hide_render=True; col.hide_viewport=True
 ground=material('Review_ground',(0.105,0.125,0.095),0.96)
@@ -329,10 +343,34 @@ bpy.ops.object.light_add(type='SUN'); bpy.context.object.data.energy=1.6; bpy.co
 bpy.ops.object.camera_add(location=(9,-12,8)); camera=bpy.context.object; scene.camera=camera
 camera.rotation_euler=(Vector((0,0,1.7))-camera.location).to_track_quat('-Z','Y').to_euler(); camera.data.lens=48
 for img in [albedo,roughness,normal]: img.pack()
+if args.design == 'rustic':
+    for img in rustic_store.textures: img.pack()
+    for lod,r in report.items():
+        low,high=r['bounds_blender']
+        assert min(low[0], low[1])>=-3 and max(high[0],high[1])<=3
+        assert low[2]>=-.001 and high[2]<=4.0
+        assert r['materials']==(2 if lod=='far' else 4), (lod,r)
+        assert r['triangles']<=dict(near=30000,medium=7000,far=3500)[lod], (lod,r)
+    ground.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.26,.243,.221,1)
+    world=scene.world.node_tree.nodes['Background']
+    world.inputs[0].default_value=(.67,.70,.73,1); world.inputs[1].default_value=.65
+    for location,power,size in [((1,-6.4,3.35),830,5),((4,5,6),1050,6)]:
+        bpy.ops.object.light_add(type='AREA',location=location)
+        fill=bpy.context.object;fill.data.energy=power;fill.data.size=size
+        fill.rotation_euler=(Vector((0,.4,1.55))-fill.location).to_track_quat('-Z','Y').to_euler()
+    camera.location=(-7.6,-10.0,5.2)
+    camera.rotation_euler=(Vector((0,0,1.75))-camera.location).to_track_quat('-Z','Y').to_euler()
+    camera.data.type='ORTHO'; camera.data.ortho_scale=9.35
 with open(os.path.join(OUT,'storage_metrics.json'),'w') as target: json.dump(report,target,indent=2)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT,'timber_storage.blend'))
 if not args.skip_renders:
-    for name,pos,target,lens in [('overview',(9,-12,8),(0,0,1.7),48),('entry',(4,-9,3.5),(0,-0.7,1.6),48)]:
+    views = [('overview',(9,-12,8),(0,0,1.7),48),('entry',(4,-9,3.5),(0,-0.7,1.6),48)]
+    if args.design=='rustic':
+        views=[('overview',(-7.6,-10,5.2),(0,0,1.75),48),
+               ('reverse',(8,10,5.5),(0,0,1.75),48),
+               ('entry',(-2.6,-11,3.2),(0,-.70,1.55),48)]
+    for name,pos,target,lens in views:
+        if args.design=='rustic': camera.data.ortho_scale=7.1 if name=='entry' else 9.35
         camera.location=pos; camera.rotation_euler=(Vector(target)-camera.location).to_track_quat('-Z','Y').to_euler(); camera.data.lens=lens
         scene.render.filepath=os.path.join(OUT,'review_'+name+'.png'); bpy.ops.render.render(write_still=True)
 print('STORAGE_BUILD_COMPLETE',json.dumps(report))

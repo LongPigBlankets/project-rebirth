@@ -1,0 +1,247 @@
+{
+  "families": {
+    "additive_works": [
+      {
+        "id": "additive_works_g1",
+        "name": "Additive Works G1 \u00b7 Press and sinter"
+      },
+      {
+        "id": "additive_works_g2",
+        "name": "Additive Works G2 \u00b7 Wire-arc deposition"
+      },
+      {
+        "id": "additive_works_g3",
+        "name": "Additive Works G3 \u00b7 Laser powder-bed fusion"
+      },
+      {
+        "id": "additive_works_g4",
+        "name": "Additive Works G4 \u00b7 Electron beam and powder recovery"
+      }
+    ],
+    "crusher": [
+      {
+        "id": "crusher_g1",
+        "name": "Crusher G1 \u00b7 Jaw crusher"
+      },
+      {
+        "id": "crusher_g2",
+        "name": "Crusher G2 \u00b7 Fine grinder"
+      }
+    ],
+    "joining": [
+      {
+        "id": "joining_g1",
+        "name": "Joining G1 \u00b7 Riveting"
+      },
+      {
+        "id": "joining_g2",
+        "name": "Joining G2 \u00b7 Forge welding"
+      },
+      {
+        "id": "joining_g3",
+        "name": "Joining G3 \u00b7 Arc welding"
+      },
+      {
+        "id": "joining_g4",
+        "name": "Joining G4 \u00b7 Vacuum brazing"
+      }
+    ],
+    "liquid_reactor": [
+      {
+        "id": "liquid_reactor_g1",
+        "name": "Liquid Reactor G1 \u00b7 Hydroprocessing with recycle"
+      }
+    ],
+    "press": [
+      {
+        "id": "press_g1",
+        "name": "Press G1 \u00b7 Hand hammer and helve"
+      },
+      {
+        "id": "press_g2",
+        "name": "Press G2 \u00b7 Board drop hammer"
+      },
+      {
+        "id": "press_g3",
+        "name": "Press G3 \u00b7 Hydraulic forging press"
+      },
+      {
+        "id": "press_g4",
+        "name": "Press G4 \u00b7 Hot isostatic press"
+      }
+    ],
+    "surface_treatment": [
+      {
+        "id": "surface_treatment_g1",
+        "name": "Surface Treatment G1 \u00b7 Pickling"
+      },
+      {
+        "id": "surface_treatment_g2",
+        "name": "Surface Treatment G2 \u00b7 Plating"
+      },
+      {
+        "id": "surface_treatment_g3",
+        "name": "Surface Treatment G3 \u00b7 Anodising"
+      },
+      {
+        "id": "surface_treatment_g4",
+        "name": "Surface Treatment G4 \u00b7 Coating"
+      }
+    ]
+  },
+  "remaining_module_grades": 19,
+  "recommended_next": [
+    "liquid_reactor",
+    "liquid_storage",
+    "crusher",
+    "press",
+    "joining",
+    "surface_treatment"
+  ],
+  "scope": "Remaining non-agricultural, non-military modules; new work not started.",
+  "other_missing_asset_families": {
+    "bridge": [
+      {
+        "id": "bridge",
+        "name": "Wooden bridge",
+        "kind": "legacy-building"
+      }
+    ],
+    "cleanroom": [
+      {
+        "id": "cleanroom_g1",
+        "name": "Cleanroom G1 \u00b7 Filtered room",
+        "kind": "building"
+      },
+      {
+        "id": "cleanroom_g2",
+        "name": "Cleanroom G2 \u00b7 HEPA and positive pressure",
+        "kind": "building"
+      },
+      {
+        "id": "cleanroom_g3",
+        "name": "Cleanroom G3 \u00b7 ULPA, airlocks and gowning",
+        "kind": "building"
+      },
+      {
+        "id": "cleanroom_g4",
+        "name": "Cleanroom G4 \u00b7 ISO class 1 and vibration isolation",
+        "kind": "building"
+      }
+    ],
+    "crucible": [
+      {
+        "id": "crucible",
+        "name": "Crucible",
+        "kind": "legacy-building"
+      }
+    ],
+    "dense_housing": [
+      {
+        "id": "dense_housing_g1",
+        "name": "Dense Housing G1 \u00b7 Communal apartments",
+        "kind": "building"
+      },
+      {
+        "id": "dense_housing_g2",
+        "name": "Dense Housing G2 \u00b7 Medium apartment building",
+        "kind": "building"
+      },
+      {
+        "id": "dense_housing_g3",
+        "name": "Dense Housing G3 \u00b7 Large apartment building",
+        "kind": "building"
+      }
+    ],
+    "dry_storage": [
+      {
+        "id": "storage_g2",
+        "name": "Dry Storage G2 \u00b7 Large dry storage",
+        "kind": "building"
+      },
+      {
+        "id": "storage_g3",
+        "name": "Dry Storage G3 \u00b7 Industrial dry storage",
+        "kind": "building"
+      }
+    ],
+    "frozen_storage": [
+      {
+        "id": "frozen_storage_g1",
+        "name": "Frozen Storage G1 \u00b7 Cold store",
+        "kind": "building"
+      }
+    ],
+    "housing": [
+      {
+        "id": "housing_g2",
+        "name": "Housing G2 \u00b7 Improvised housing",
+        "kind": "building"
+      },
+      {
+        "id": "housing_g3",
+        "name": "Housing G3 \u00b7 Simple house",
+        "kind": "building"
+      },
+      {
+        "id": "housing_g4",
+        "name": "Housing G4 \u00b7 Modern house",
+        "kind": "building"
+      }
+    ],
+    "liquid_storage": [
+      {
+        "id": "liquid_storage_g1",
+        "name": "Liquid Storage G1 \u00b7 Riveted tank",
+        "kind": "building"
+      },
+      {
+        "id": "liquid_storage_g2",
+        "name": "Liquid Storage G2 \u00b7 Large tank farm",
+        "kind": "building"
+      },
+      {
+        "id": "liquid_storage_g3",
+        "name": "Liquid Storage G3 \u00b7 Industrial floating-roof tank",
+        "kind": "building"
+      }
+    ],
+    "mechanical_power": [
+      {
+        "id": "weir_gate",
+        "name": "Weir Gate \u00b7 Sluice and spillway",
+        "kind": "building"
+      }
+    ],
+    "medical_station": [
+      {
+        "id": "medical_station",
+        "name": "Improvised Medical Station",
+        "kind": "legacy-building"
+      }
+    ],
+    "smithy": [
+      {
+        "id": "smithy",
+        "name": "Smithy G1 \u00b7 Crude smithy and anvil",
+        "kind": "building"
+      }
+    ],
+    "waste_sink": [
+      {
+        "id": "public_toilets",
+        "name": "Waste Sink G2 \u00b7 Public toilets",
+        "kind": "building"
+      }
+    ]
+  },
+  "recommended_next_module": "liquid_reactor_g1",
+  "recommended_module_family_order": [
+    "liquid_reactor",
+    "crusher",
+    "press",
+    "joining",
+    "surface_treatment",
+    "additive_works"
+  ]
+}

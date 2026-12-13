@@ -1,0 +1,26 @@
+{
+	"liquid_reactor_g1": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 11.618,
+		"frame_p95_ms": 12.82,
+		"hidden_draws": 2653,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 2709,
+		"scene_primitives_max": 9489214.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 447356373.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 56,
+		"visible_draws": 2709
+	}
+}

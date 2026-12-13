@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-14",
+  "assets": [
+    {
+      "id": "heat_battery_g1",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g1-v3/heat_battery_g1.blend",
+      "source_sha256": "9af5cc947432a55b95844b8c50719cf958ab4b085c176ddc17f3d13761a9a797",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/heat_battery/heat_battery_g1.glb",
+      "installed_sha256": "d08b0f8f19ab0c7c011f37d29479daaa5ddd7e544b65153bf47211c3b860f034",
+      "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/heat_battery/heat_battery_g1_acceptance.json",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/heat_battery/heat_battery_g1_metrics.json",
+      "embedded_images": 0,
+      "prototype": true
+    },
+    {
+      "id": "heat_battery_g2",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g2-v3/heat_battery_g2.blend",
+      "source_sha256": "70234705bf48d5b5ffb8ac8d6ef85ed45057097118b11c3f9c24c3d37e35af0e",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/heat_battery/heat_battery_g2.glb",
+      "installed_sha256": "85bd29b2342311871754e5a0f03d2e5cb4ee8efd486b4af7bd34ea68e7436a26",
+      "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/heat_battery/heat_battery_g2_acceptance.json",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/heat_battery/heat_battery_g2_metrics.json",
+      "embedded_images": 0,
+      "prototype": true
+    },
+    {
+      "id": "heat_battery_g3",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g3-v3/heat_battery_g3.blend",
+      "source_sha256": "79e18105cd6d5edbc8fdf58abc522f23702db582b28330ad46a73a0f9c09a2e6",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/heat_battery/heat_battery_g3.glb",
+      "installed_sha256": "12931637ed66e9509d020643e2e04f412c2e7e497ded3f602522b4dc5b6befe5",
+      "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/heat_battery/heat_battery_g3_acceptance.json",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/heat_battery/heat_battery_g3_metrics.json",
+      "embedded_images": 0,
+      "prototype": true
+    },
+    {
+      "id": "heat_battery_g4",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g4-v3/heat_battery_g4.blend",
+      "source_sha256": "ffbea6fe131f4cf611fb89425b1ea7af5d1e23e3d4ed53410ab32f62267ba827",
+      "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/heat_battery/heat_battery_g4.glb",
+      "installed_sha256": "1fcbe2747582ce69abd4176d82892633182e679ca85b8a65724910ada1f1ae00",
+      "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/heat_battery/heat_battery_g4_acceptance.json",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/heat_battery/heat_battery_g4_metrics.json",
+      "embedded_images": 0,
+      "prototype": true
+    }
+  ],
+  "passed": true,
+  "approval": "Owner 2026-11-14: yep approved, install all four. What modules are next? Approved Heat Battery G1–G4 access-revision v3 renders.",
+  "promotion_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/heat_batteries_g1_g4-20261114-150200/promotion.json",
+  "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/heat_batteries_g1_g4-20261114-150200/backup",
+  "results": {
+    "import": 0,
+    "schema_test": 0,
+    "catalog_validation_test": 0,
+    "port_heights_test": 0,
+    "generated_modules_test": 0,
+    "asset_contract_test": 0,
+    "shaft_network_test": 0
+  },
+  "known_baseline_failure": "style_tokens_test: burner_g3 is painted as metallurgy",
+  "behavior": "Placeable asset prototypes; storage/dispatch simulation, animation and argon supply integration remain unconfigured. All four approved 8×8m assets installed; editable Blender sources retained in staging.",
+  "installed": true,
+  "independent_geometry_checks": 5516,
+  "installed_candidate_test": {
+    "candidate": {
+      "passed": true,
+      "summary": "CANDIDATE_ASSET_TEST: 754 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/installation/installed-candidate.log"
+    },
+    "capture": {
+      "passed": true,
+      "summary": "ASSET_PREVIEW_CAPTURE: 4 captured, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/installation/installed-capture.log"
+    },
+    "passed": true,
+    "captures": {
+      "heat_battery_g2-ne.png": "2945016ece7e4f5bf0f581642846c29e8c7e250e353d3c98603ea528a781d951",
+      "heat_battery_g1-sw.png": "ff70521bf119a8e1d7babddfe62c9ad2f67540f85dc29cd99ca310058cd4afac",
+      "heat_battery_g3-sw.png": "3fa3857707ee06a141c43d3203151223abbf9aed58a1d7588be98c8ecc897201",
+      "heat_battery_g1-strategy.png": "8e7ddc4e6d42d0108e2458221f5dedb6d878f7caacde9f30911519a318070203",
+      "heat_battery_g4-ne.png": "b8abfb42e79385448e4f9cfb28f9e073bd80b40c9010cf760a464af4f192d9f6",
+      "heat_battery_g2-strategy.png": "c5b5724ec0048c7303bcca491631e9f7a8d89e1749312e64841d8f5fe22030b9",
+      "heat_battery_g2-strategy-mask.png": "b9feb3f67b4154842cd435324436fcbc115804e7faaf5d3a528ca2e5b4fa4076",
+      "heat_battery_g3-ne.png": "cb295a4be42886cf6a127e21c43462579efe2ff44c1ab9121abe0b450d77bde6",
+      "heat_battery_g1-ne.png": "34a2abace0f3a8c3cc7d2728e766bb6157ce9ade26b4f868ff01b38352cfe19c",
+      "heat_battery_g4-strategy.png": "820f1d4a817d27c950a51bc8acdc40ff06d442fe961b7a7c415bdb3a5fbeeb6c",
+      "heat_battery_g3-strategy-mask.png": "30c1c443391ad411d4d36d875ed13e90e7301f8da1f7ce34383dd2ebb9aab46d",
+      "heat_battery_g3-strategy.png": "587f10ce130d2c4af38c98445c4dc7c43c4d37d7cbb1f28351a16cf22768b8ff",
+      "heat_battery_g2-sw.png": "74f66084e7192695bfae2ec97cbe6b8efa2937530c3f63792c60673690cfa812",
+      "heat_battery_g4-sw.png": "86f97faf3bab09069cff4c269a36f91ea6453138e0dfd1908de97f686a6d72df",
+      "heat_battery_g1-strategy-mask.png": "4aea2d5e9161dad8289cb1457539c6e7877cea431987fa8a10c1c2d3ef62af81",
+      "heat_battery_g4-strategy-mask.png": "18ace59df914b3b9dc3d888ad5c60e4814a9fe5810d95895c493ce59ea262649"
+    }
+  }
+}

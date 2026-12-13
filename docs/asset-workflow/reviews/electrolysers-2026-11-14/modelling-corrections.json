@@ -1,0 +1,14 @@
+{
+  "status": "pending-owner-concept-approval",
+  "corrections": [
+    "Enforce exact8\u00d76m/8\u00d76m/12\u00d76m footprints andTL2/TL3/TL5; raster perspective is not dimensional evidence.",
+    "G1 fit actual divided inserts and separated collection covers for gas duty; show at most one dry maintenance insert, not open bubbling reactive cells.",
+    "G2 put electrical cabinet in reserved east bay and keep west stair landing unobstructed.",
+    "G3 put electrical/cooling package in reserved NE bay, preserving stair, control, feed and tapping routes.",
+    "Use visibly closed process riser connections onG2/G3, not chimney-like mushroom outlets.",
+    "Prove independent cathode/anode gas headers, separators, returns and relief routes; do not copy ambiguous crossing raster pipes.",
+    "G3 low bulk receiver must reach the cell feed through the real enclosed screw lift; keep covered refractory tapping separate from liquid pipe outlets.",
+    "Walkway top/midrails0.525/0.265m, black stairs/ladders, through-exit landings with extended handholds, realistic pipe elbows and supported equipment."
+  ],
+  "no_extra_generation_required": true
+}

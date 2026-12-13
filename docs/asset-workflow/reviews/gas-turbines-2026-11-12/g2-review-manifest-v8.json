@@ -1,0 +1,154 @@
+{
+  "id": "gas_turbine_g2",
+  "status": "built and awaiting owner visual approval",
+  "installed": false,
+  "installation_approved": false,
+  "tech_level": 5,
+  "footprint_metres": [
+    8,
+    6
+  ],
+  "height_metres": 12,
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v8/gas_turbine_g2.blend",
+  "source_sha256": "62dd3404f9f8d6fa9b16e61271b2da6b8b973119231b9823c382e4fc91287a92",
+  "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/builds/gas_turbine_g2-v8/gas_turbine_g2.glb",
+  "glb_sha256": "892b68a114e859eba8aa5aa1e7ba1a92d80365cb97d7401b0e0028df2b92465e",
+  "builder": "tools/blender/gas_turbine_g2_builder.py",
+  "builder_sha256": "fd5f9ee708d6552eaaf0e1ab123b53ef30c09158be35f9bd9a5cc371f38fb8eb",
+  "renders": {
+    "front": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/renders/v8/gas_turbine_g2-iso.png",
+      "sha256": "1b8738bb5a797c8e60c1d596bbd1522e1d5aee3ab57ca2404f8e70a48625b922"
+    },
+    "reverse": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/renders/v8/gas_turbine_g2-reverse-iso.png",
+      "sha256": "3b7b13b24e147992759138c8f9d3bd9ad9baa8fe44513cf8d58d2a0a368a7fb5"
+    },
+    "turbine_side": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/renders/v8/gas_turbine_g2-southeast-iso.png",
+      "sha256": "7d0e8fd2e34a375b1a36af523b147e8a208607d5ef77102d902c5bd8b8fd8bc6"
+    }
+  },
+  "checks": {
+    "independent_geometry_checks": 4212,
+    "saved_source_reopen": {
+      "status": "passed",
+      "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+      "editable_objects": {
+        "near": 1247,
+        "medium": 1121,
+        "far": 1053
+      },
+      "packed_images": 33
+    },
+    "coverage": {
+      "classes": {
+        "base.stainless": "000055",
+        "base.iron": "0000aa",
+        "base.masonry": "0000ff",
+        "base.lagging": "005500",
+        "base.painted_steel": "005555",
+        "paint": "0055aa",
+        "accent.cable_black": "0055ff",
+        "accent.glass": "00aa00",
+        "accent.safety_yellow": "00aa55",
+        "accent.led_teal": "00aaaa",
+        "accent.cabinet_grey": "00aaff",
+        "port_band": "00ff00"
+      },
+      "views": {
+        "sw": {
+          "pixels": 303647,
+          "unclassified": 0,
+          "shares": {
+            "accent.cabinet_grey": 0.0453,
+            "accent.cable_black": 0.0285,
+            "accent.led_teal": 0.0009,
+            "accent.safety_yellow": 0.0213,
+            "base.iron": 0.0645,
+            "base.lagging": 0.1404,
+            "base.masonry": 0.0326,
+            "base.painted_steel": 0.1714,
+            "base.stainless": 0.4097,
+            "paint": 0.0725,
+            "port_band": 0.013
+          }
+        },
+        "ne": {
+          "pixels": 292099,
+          "unclassified": 0,
+          "shares": {
+            "accent.cabinet_grey": 0.0186,
+            "accent.cable_black": 0.0045,
+            "accent.glass": 0.0004,
+            "accent.safety_yellow": 0.0143,
+            "base.iron": 0.0377,
+            "base.lagging": 0.0507,
+            "base.masonry": 0.0304,
+            "base.painted_steel": 0.3069,
+            "base.stainless": 0.4322,
+            "paint": 0.0992,
+            "port_band": 0.0053
+          }
+        },
+        "strategy": {
+          "pixels": 78960,
+          "unclassified": 0,
+          "shares": {
+            "accent.cabinet_grey": 0.0275,
+            "accent.cable_black": 0.0256,
+            "accent.glass": 0.001,
+            "accent.led_teal": 0.0004,
+            "accent.safety_yellow": 0.0328,
+            "base.iron": 0.0887,
+            "base.lagging": 0.1058,
+            "base.masonry": 0.0173,
+            "base.painted_steel": 0.1131,
+            "base.stainless": 0.4007,
+            "paint": 0.1805,
+            "port_band": 0.0065
+          }
+        }
+      },
+      "summary": {
+        "paint": 0.0858,
+        "accent": 0.0669,
+        "signal_red": 0.0,
+        "port_band": 0.0092,
+        "emissive": 0.0,
+        "unknown": 0.0,
+        "strategy_paint": 0.1805,
+        "strategy_accent": 0.0873,
+        "dominant_accents": [],
+        "overrides": {},
+        "port_band_expected": 0.0116,
+        "port_band_min": 0.0058
+      },
+      "problems": []
+    },
+    "lods": {
+      "near": {
+        "triangles": 64658,
+        "surfaces": 24
+      },
+      "medium": {
+        "triangles": 40250,
+        "surfaces": 24
+      },
+      "far": {
+        "triangles": 25748,
+        "surfaces": 24
+      }
+    },
+    "godot": {
+      "asset_contract_test": true,
+      "candidate_asset_test": true,
+      "legibility_test": true,
+      "ladder_test": true
+    }
+  },
+  "preview_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-13/preview-v8/preview-report.json",
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-turbines-2026-11-12/g2-independent-review-v8.json",
+  "scope": "Editable source and three LODs; articulated rest pose only. G2 remains staged for owner review, with no installation or new simulation/animation behavior. G1 is already installed.",
+  "concept": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g2-v2.png"
+}

@@ -1,0 +1,110 @@
+{
+  "asset": "housing_g5",
+  "status": "approved-installed",
+  "installed": true,
+  "concept": ".asset-image/low-density-housing-2026-11-21/concepts/housing_g5-v1.png",
+  "builder": "tools/blender/luxury_housing_g5.py",
+  "source": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/housing_g5.blend",
+  "runtime_candidate": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/housing_g5.glb",
+  "source_sha256": "73a61bf7cb8f3ac924b91d4b19f785dfa07d341a4aa14a176fd4d40434f6122e",
+  "glb_sha256": "aa230de5c656c48deed051b2f433546d699efcfe91f0a5708a6171a6ea22c949",
+  "source_check": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/source-test.log",
+  "godot_review": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/godot-test.log",
+  "renders": {
+    "overview": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/overview.png",
+    "courtyard": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/courtyard.png",
+    "reverse": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/reverse.png",
+    "ground-floor": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/ground-floor.png",
+    "upper-floor": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/upper-floor.png",
+    "solar-roof": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/solar-roof.png"
+  },
+  "plot_m": [
+    20,
+    16
+  ],
+  "bedrooms": 8,
+  "sleep_capacity": 15,
+  "beds_per_floor": [
+    9,
+    6
+  ],
+  "bathrooms": 3,
+  "dining_places": 15,
+  "lods": {
+    "near": {
+      "triangles": 99952,
+      "bounds": [
+        [
+          -9.91,
+          -7.91,
+          0.0
+        ],
+        [
+          9.91,
+          7.999,
+          8.476
+        ]
+      ],
+      "parts": 275
+    },
+    "medium": {
+      "triangles": 23640,
+      "bounds": [
+        [
+          -9.91,
+          -7.91,
+          0.0
+        ],
+        [
+          9.91,
+          7.999,
+          8.476
+        ]
+      ],
+      "parts": 99
+    },
+    "far": {
+      "triangles": 16882,
+      "bounds": [
+        [
+          -9.91,
+          -7.91,
+          0.0
+        ],
+        [
+          9.91,
+          7.999,
+          8.476
+        ]
+      ],
+      "parts": 99
+    }
+  },
+  "roof": {
+    "upper_pavilion": "asymmetric standing-seam zinc gable",
+    "lower_wings": "flat",
+    "solar_modules": 15,
+    "array_pitch_degrees": 17.5,
+    "module_face_above_roof_mm": 62
+  },
+  "installed_source": "art_source/housing/housing_g5.blend",
+  "installed_model": "assets/buildings/housing/housing_g5.glb",
+  "owner_approval_date": "2026-11-22",
+  "provisional_construction": {
+    "cost": {
+      "concrete": 36,
+      "sawn_lumber": 18,
+      "insulation": 14,
+      "window_frame": 8,
+      "window_glazing": 12,
+      "sheet": 8,
+      "piping": 8
+    },
+    "hours": 64
+  },
+  "live_checks": {
+    "import_log": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/live-import.log",
+    "model_and_menu": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/live-model.log",
+    "sleep": ".asset-image/low-density-housing-2026-11-21/builds/g5-v2/live-sleep.log"
+  }
+}

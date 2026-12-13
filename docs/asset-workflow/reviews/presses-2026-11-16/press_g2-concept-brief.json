@@ -1,0 +1,300 @@
+{
+  "id": "press_g2",
+  "name": "Press G2 \u00b7 Board drop hammer",
+  "tech_level": 3,
+  "height_max_m": 6.0,
+  "role": "Closed-die drop forging on the same pad and the same contract as G1. Billets arrive west, are brought to heat in a slot furnace, are forged between a die pair in three or four blows of a dropped tup, have their flash trimmed on a crank press and leave east. Same goods as G1, but the shape comes from the die instead of from the smith's eye, so Fastener, Moving Parts and Tool blanks come out to a repeatable size.",
+  "hero": "The board drop hammer: two cast-iron standards 5.2 m tall bolted to a stepped anvil block 3.0 x 1.8 m, a 500 kg tup running in machined ways between them on a 2.6 m hardwood board gripped by two friction rolls at 3.6 m. Set just west of centre, standards turned broadside to the south-west camera so the tup, the die gap and the board all read from outside.",
+  "ports": [
+    {
+      "id": "stock_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "steel",
+        "iron",
+        "lightweight_alloy",
+        "durable_alloy",
+        "high_temperature_alloy"
+      ]
+    },
+    {
+      "id": "heat_in",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "heat",
+      "height": 1.05,
+      "carries": []
+    },
+    {
+      "id": "mechanical_in",
+      "offset": [
+        4,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "mechanical",
+      "height": 1.05,
+      "carries": [
+        "mechanical_power"
+      ]
+    },
+    {
+      "id": "product_out",
+      "offset": [
+        5,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "frame",
+        "sheet",
+        "vessel",
+        "fastener",
+        "moving_parts",
+        "tool",
+        "insulator"
+      ]
+    },
+    {
+      "id": "scrap_out",
+      "offset": [
+        4,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "waste_metal",
+        "scrap"
+      ]
+    }
+  ],
+  "moving_groups": [
+    {
+      "name": "Tup",
+      "pivot": "slides vertically in the standard ways, centre at x -1.2 m",
+      "motion": "rises 1.2 m on the board and drops free onto the die, three or four blows a part, then is held up between parts"
+    },
+    {
+      "name": "FrictionRolls",
+      "pivot": "two roll axes at 3.6 m in the head housing",
+      "motion": "turn continuously; they pinch the board to lift it and release it to drop"
+    },
+    {
+      "name": "TrimSlide",
+      "pivot": "crank pin on the flywheel shaft at 2.1 m",
+      "motion": "runs 0.25 m down and back once per stroke, punching the flash ring out"
+    },
+    {
+      "name": "CoolingBelt",
+      "pivot": "head drum axis at the east end, 0.80 m",
+      "motion": "creeps east carrying forgings while the module runs"
+    }
+  ],
+  "original_components": [
+    {
+      "name": "Pad, anvil block and oak grillage",
+      "function": "carries the hammer and keeps its blow out of the surrounding ground",
+      "form": "concrete raft 11.6 x 5.6 x 0.35 m with a separate stepped cast-iron anvil block 3.0 x 1.8 x 1.6 m on an oak grillage in a 2.0 m pit, felt packing all round the block",
+      "materials": [
+        "concrete",
+        "iron",
+        "wood"
+      ],
+      "place": "whole footprint less a 0.20 m margin; anvil block centred at x -1.2 m on the work line",
+      "connects_to": [
+        "Board drop hammer and operator stand"
+      ]
+    },
+    {
+      "name": "Slot reheating furnace and heat throat",
+      "function": "holds twenty billets at forging heat in a row so the hammer never waits on the fire, and takes that heat from a Burner standing north of the pad's north-west corner",
+      "form": "brick furnace 3.2 x 2.2 x 2.4 m with a refractory slot chamber 2.4 x 0.5 m, a counterweighted vertical door 0.9 x 0.5 m in a cast frame on the south face, a shuttered sight port; a 0.60 m square refractory throat from the north port at 1.05 m into the north wall with a sliding damper on a rack-and-pinion lever at 1.20 m and a pyrometer head whose lead runs on cleats",
+      "materials": [
+        "brick",
+        "refractory",
+        "iron",
+        "cable_black"
+      ],
+      "place": "north-west quarter with its north wall standing on the north edge tile [0,0], base 0.0 m to brick top 2.4 m, slot door facing south into the work line; throat entering that wall at 1.05 m",
+      "connects_to": [
+        "heat_in",
+        "Charging table, billet rack and tongs",
+        "Board drop hammer and operator stand"
+      ]
+    },
+    {
+      "name": "Furnace upper casing and vent stack",
+      "function": "closes the top of the furnace, takes scale smoke off the door mouth, and carries the module's paint",
+      "form": "welded steel casing 3.2 x 2.2 x 0.6 m over the brick with a sheet hood at the door, and a 0.6 m square steel vent stack from 3.0 m to a cowl at 4.6 m",
+      "materials": [
+        "blue",
+        "iron"
+      ],
+      "place": "over the furnace at the north-west, casing 2.4-3.0 m, stack 3.0-4.6 m",
+      "connects_to": [
+        "Slot reheating furnace and heat throat"
+      ]
+    },
+    {
+      "name": "Charging table, billet rack and tongs",
+      "function": "brings billets off the west conveyor to the furnace slot and holds the tools the heater works with",
+      "form": "roller table 3.0 x 0.80 m of iron rollers at 0.80 m on welded trestles, a sloping rack for twelve billets and a rack of four long tongs",
+      "materials": [
+        "iron"
+      ],
+      "place": "from the west edge tile [0,1] east 3.0 m, then north to the furnace slot door",
+      "connects_to": [
+        "stock_in",
+        "Slot reheating furnace and heat throat"
+      ]
+    },
+    {
+      "name": "Board drop hammer and operator stand",
+      "function": "the hero; drops the tup into the die impression, three or four blows a part, with the driver at the treadle beside it",
+      "form": "two cast-iron standards 5.2 m tall and 0.55 m wide on 1.0 m feet with machined V ways, a 500 kg tup 0.8 x 0.6 x 0.9 m on a 1.2 m stroke, four tie bolts to the anvil block, a trip rod down the south standard to a foot plate at 0.10 m, and a chequer-plate stand 1.2 x 0.9 m at 0.15 m with a pipe rail, a six-tong rack, a swab bucket and a sawdust box",
+      "materials": [
+        "iron",
+        "MachinePaint",
+        "wood"
+      ],
+      "place": "hammer centred at x -1.2 m on the work line, standards 0.0-5.2 m, tup travelling 0.9-2.1 m; stand south of it at z +1.2 m facing the die gap",
+      "connects_to": [
+        "Pad, anvil block and oak grillage",
+        "Board, friction rolls and roll drive",
+        "Die set, keys and die rack"
+      ]
+    },
+    {
+      "name": "Board, friction rolls and roll drive",
+      "function": "raises the tup and lets it go - the mechanism the rung is named for - and brings shaft power from the north port up to the roll housing",
+      "form": "hardwood board 2.6 x 0.20 x 0.09 m bolted into the tup, two 0.45 m friction rolls in a housing at 3.6 m with screw adjustment, a board clamp, a lift arm and a link rod to the treadle; a half coupling at the north port at 1.05 m into a cast bevel box, a 0.09 m lay shaft running west 4.2 m in three pedestals along the north edge at 1.05 m, a second bevel and a vertical shaft up the north standard, a guarded bevel pair at 3.6 m into the roll housing and a hand clutch lever at 1.30 m",
+      "materials": [
+        "wood",
+        "iron"
+      ],
+      "place": "board between the standards, spanning 1.80-4.40 m with the tup down and 3.00-5.60 m with the tup up, through a top guide on the standard caps at 5.20 m; drive from the north edge tile [4,0] west along the north edge, then up the north face of the north standard to the roll housing at 3.6 m",
+      "connects_to": [
+        "mechanical_in",
+        "Board drop hammer and operator stand"
+      ]
+    },
+    {
+      "name": "Die set, keys and die rack",
+      "function": "holds the impression that makes the shape, and the spares that make the module worth a run",
+      "form": "upper and lower die blocks 0.70 x 0.50 x 0.35 m on dovetail seats with taper keys, a sledge and key drift on a hook, and a steel die rack 2.0 x 0.6 x 1.4 m holding six die pairs",
+      "materials": [
+        "iron"
+      ],
+      "place": "dies in the hammer at 0.90-1.60 m; rack against the north edge at x +0.4 m",
+      "connects_to": [
+        "Board drop hammer and operator stand",
+        "Crank trimming press and motor drive"
+      ]
+    },
+    {
+      "name": "Crank trimming press and motor drive",
+      "function": "shears the flash ring off the forging in one stroke; the second machine of the rung and the only motor on the pad, which is what makes it read as electrified",
+      "form": "inclined C-frame crank press 1.6 x 1.0 x 2.6 m with a 1.1 m flywheel, a 0.25 m stroke slide, a trim die and punch, a foot trip and a scrap lip; a 0.45 m ribbed motor on a slide base with a guarded 0.15 m belt to the flywheel, a black cable on porcelain cleats up the frame to a cast junction box at 1.30 m and a second cable to a drop light on a swan neck over the dies",
+      "materials": [
+        "iron",
+        "MachinePaint",
+        "cable_black"
+      ],
+      "place": "south-east of the hammer at x +1.6 m, z +1.4 m; frame 0.0-2.6 m, flywheel axis at 2.1 m, junction box facing the south-west camera",
+      "connects_to": [
+        "Die set, keys and die rack",
+        "Scale and flash hopper",
+        "Cooling conveyor and product table"
+      ]
+    },
+    {
+      "name": "Scale and flash hopper",
+      "function": "collects the scale knocked off in the die and the trimmed flash rings, and sends both out as waste metal",
+      "form": "welded steel hopper 1.6 x 1.1 m under a grating between the hammer and the press falling to a 0.35 m outlet, then a covered chute 0.50 m wide at 35 degrees to the south port mouth at 0.80 m with a rack-and-pinion slide gate",
+      "materials": [
+        "iron"
+      ],
+      "place": "from under the hammer and press south-east to the south edge tile [4,2]",
+      "connects_to": [
+        "Crank trimming press and motor drive",
+        "scrap_out"
+      ]
+    },
+    {
+      "name": "Cooling conveyor and product table",
+      "function": "lets forgings lose their heat in the open before the conveyor, and holds a batch when the line downstream stops",
+      "form": "open link-mesh cooling conveyor 3.0 x 0.8 m creeping at 0.80 m with a steel stillage beside it and a stop bar at the port",
+      "materials": [
+        "iron"
+      ],
+      "place": "east third on the work line, from x +2.6 m to the east edge tile [5,1]",
+      "connects_to": [
+        "Crank trimming press and motor drive",
+        "product_out"
+      ]
+    }
+  ],
+  "direction": {
+    "silhouette": "Tall narrow twin-standard board drop hammer with a clearly visible vertical hardwood board; smaller C-frame trimming press to one side.",
+    "features": [
+      "Machined guides, heavy ram and die pair above isolated stepped anvil",
+      "Friction-roll lift housing, board clamp, shaft drive and guards",
+      "Slot reheating furnace, die rack, cooling conveyor and trim scrap handling"
+    ],
+    "material": "Cast iron, dark machine grey, restrained orange upper furnace casing, black cabling and small period motor.",
+    "engineering_corrections": [
+      "Use corrected1.2m ram stroke and2.6m board; highest board position5.6m within6.0m envelope.",
+      "A board passes between friction rolls and through a clear upper guide, never through solid crown metal.",
+      "Separate stock, finished work and scrap routes."
+    ]
+  },
+  "shared": {
+    "use_case": "stylized-concept",
+    "purpose": "Detailed realistic industrial game asset concepts for owner review before Blender modelling. One standalone image per grade.",
+    "footprint_m": [
+      12,
+      6
+    ],
+    "footprint_tiles": [
+      6,
+      3
+    ],
+    "camera": "Landscape three-quarter view from the open working side, entire long rectangular module visible with generous border, neutral background and soft daylight.",
+    "palette": "Manufacturing orange (#b8611b) on restrained designated upper casings; era-appropriate iron, wood, brick, steel and alloy elsewhere. Avoid chemical green and power burgundy.",
+    "human_scale": "Adult controls around1.1\u20131.5m; clear operator stations, die access, maintenance space and unblocked entrances.",
+    "general_geometry": "Load paths and bearing seats visible; shafts seated in real bearings, gears/pulleys aligned, guarded drives where appropriate, pipes end in normal-axis nozzles with flanges and proper curved elbows.",
+    "avoid": [
+      "Roofs or enclosing shed hiding the machine",
+      "Floating machinery, unsupported pipes, free-ended belts",
+      "Glowing coils, holograms or gratuitous sci-fi effects",
+      "Tall process-tank cluster replacing the actual press mechanism",
+      "Mostly white floor",
+      "Any agricultural or military production props"
+    ],
+    "runtime_budget": "To be specified and validated at modelling stage; do not infer geometry correctness from generated concept.",
+    "references_upload": "None in initial request; use written project style and machine descriptions.",
+    "provider": "Built-in image generation, as previously directed by owner; no API key or paid CLI wrapper.",
+    "requested_count": 4,
+    "automatic_retries": 0,
+    "modelling_authorized": false
+  },
+  "state": "proposed-concept-not-modelled"
+}

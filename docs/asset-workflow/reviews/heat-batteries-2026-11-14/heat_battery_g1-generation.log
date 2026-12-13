@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "model": "gpt-image-2.5-sunburst-2026-09-08",
+  "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g1-v1.png",
+  "record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/concepts/heat_battery_g1-v1.png.json",
+  "usage": {
+    "input_tokens": 4217,
+    "input_tokens_details": {
+      "image_tokens": 2944,
+      "text_tokens": 1273
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 4560
+  }
+}

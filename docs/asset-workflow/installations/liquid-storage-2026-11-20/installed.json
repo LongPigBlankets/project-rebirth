@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-20",
+  "assets": [
+    "liquid_storage_g1",
+    "liquid_storage_g2",
+    "liquid_storage_g3"
+  ],
+  "passed": true,
+  "approval": "Owner approved installation of Liquid Storage G1\u2013G3 swap2 on 2026-11-20, including the disclosed G1/G2 silhouette result (15% against 20%).",
+  "promotion_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/liquid-storage-20261120-173248/promotion.json",
+  "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/liquid-storage-20261120-173248/backup",
+  "results": {
+    "import": 0,
+    "schema_test": 0,
+    "catalog_validation_test": 0,
+    "port_heights_test": 0,
+    "generated_modules_test": 0,
+    "asset_contract_test": 0
+  },
+  "accepted_sha256": {
+    "assets/buildings/liquid_storage/liquid_storage_g1.glb": "e5f134ae4e3654ffb2aa6a9f747ef46e38a9912899190f5197e63e798fec9bbd",
+    "art_source/liquid_storage/liquid_storage_g1_metrics.json": "b028b7f3ddc4e20a7b118c1fdaccf4922652ce60dd71abd0b3d47b255690fa3a",
+    "assets/buildings/liquid_storage/liquid_storage_g2.glb": "73d0ed7d7c1480364525d6d2e20f58abe36c29e6c3908976aa632337ca1e8cd3",
+    "art_source/liquid_storage/liquid_storage_g2_metrics.json": "9f80d2258463ec381a2422c0dcbc8a1f3572338586cc5acfb6a78a0e6485ce4a",
+    "assets/buildings/liquid_storage/liquid_storage_g3.glb": "ce87b9ba6525d3e392775015a60a60a50c77fa8e71ae079acf7a9d1fa03394ba",
+    "art_source/liquid_storage/liquid_storage_g3_metrics.json": "4f39eddc22a4d57b7f4a1e04419afa2878cf014e319b66ff23a933545f551f6c"
+  },
+  "archived_source_drift": {
+    "liquid_storage_g1": [],
+    "liquid_storage_g2": [],
+    "liquid_storage_g3": []
+  },
+  "owner_approved_exception": {
+    "pair": [
+      "liquid_storage_g1",
+      "liquid_storage_g2"
+    ],
+    "test": "ladder_test",
+    "measured_percent": 15,
+    "target_percent": 20,
+    "approval": "Owner approved installation of Liquid Storage G1\u2013G3 swap2 on 2026-11-20, including the disclosed G1/G2 silhouette result (15% against 20%)."
+  },
+  "behavior": "Placeable storage asset prototypes with posed equipment. Editable Blender sources are retained in staging.",
+  "acceptances": {
+    "liquid_storage_g1": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/liquid_storage/liquid_storage_g1_acceptance.json",
+    "liquid_storage_g2": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/liquid_storage/liquid_storage_g2_acceptance.json",
+    "liquid_storage_g3": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/liquid_storage/liquid_storage_g3_acceptance.json"
+  },
+  "post_install_verification": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/installation/post-install-checks.json",
+  "installed_captures": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/installation/captures",
+  "installed_capture_summary": "3 captured, 0 failures"
+}

@@ -72,7 +72,7 @@ func sphere(parent: Node3D, radius: float, pos: Vector3, color: Color) -> MeshIn
 	parent.add_child(instance)
 	return instance
 
-func _collider(parent: Node3D, size: Vector3, pos: Vector3, category: String, id: int) -> void:
+func _collider(parent: Node3D, size: Vector3, pos: Vector3, category: String, id: int, yaw: float=0) -> void:
 	var body = StaticBody3D.new()
 	body.set_meta("category", category)
 	body.set_meta("entity_id", id)
@@ -81,6 +81,7 @@ func _collider(parent: Node3D, size: Vector3, pos: Vector3, category: String, id
 	geometry.size = size
 	shape.shape = geometry
 	shape.position = pos
+	shape.rotation.y = yaw
 	body.add_child(shape)
 	parent.add_child(body)
 
@@ -385,6 +386,7 @@ func refresh_buildings() -> void:
 		visual.rotation.y = -b.quarter_turns * PI * 0.5
 		node.add_child(visual)
 		var size: Vector2i = Definitions.BUILDINGS[b.kind].size
+		if b.stats.get("survey_layout") == 1: size = Vector2i(2,1)
 		if b.kind=="furnace" and b.furnace_layout==1: size=Vector2i(3,3)
 		var width: float = size.x * 2.0 - 0.3
 		var depth: float = size.y * 2.0 - 0.3
@@ -419,8 +421,8 @@ func refresh_buildings() -> void:
 					campfire.set_burning(state.usable_building(b))
 					visual.add_child(campfire)
 					node.set_meta("campfire_model",campfire)
-				"tent":
-					visual.add_child(TentFactory.create())
+				"tent", "housing_g2", "housing_g3", "housing_g4", "housing_g5", "dense_housing_g1", "dense_housing_g2", "dense_housing_g3":
+					visual.add_child(TentFactory.create(b.kind))
 				"kiln":
 					visual.add_child(preload("res://scripts/kiln_factory.gd").create())
 				"furnace":

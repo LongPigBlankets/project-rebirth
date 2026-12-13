@@ -1,0 +1,114 @@
+{
+  "id": "boiler_g2",
+  "date": "2026-11-03",
+  "status": "model awaiting owner review",
+  "integration_status": "staged only",
+  "reviewer": "Codex self-review",
+  "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/build-v7/boiler_g2.blend",
+  "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/build-v7/boiler_g2.glb",
+  "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/build-v7/boiler_g2_metrics.json",
+  "builder": "tools/blender/electric_boiler_builder.py",
+  "spec": "tools/candidates/boilers.json",
+  "preview_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/preview-v7/preview-report.json",
+  "review_sheet": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/preview-v7/review-sheet.png",
+  "hashes": {
+    "boiler_g2.blend": "971f5c8c84f4b707e57de891cab3d563a96f3d55fbad51df77833eea974da953",
+    "boiler_g2.glb": "f4190f458c7b9fcaab3dffc0187d9dc6ddd3a7d0ad940ec9071c1184fee04256",
+    "boiler_g2_metrics.json": "59d39cb85065309f8a0548a1ab53a1e640f6bc98d0500a3d4f4a32c2d0bb09c9"
+  },
+  "source_sha256": "de9743512785fa5465ab86e264d2767bf84e632ef998fb2037497e7313a0c029",
+  "lods": {
+    "near": {
+      "triangles": 21440,
+      "surfaces": 15,
+      "bounds": {
+        "min": [
+          -3.0,
+          0.0,
+          -2.0
+        ],
+        "max": [
+          2.8,
+          4.1,
+          2.005
+        ]
+      }
+    },
+    "medium": {
+      "triangles": 9460,
+      "surfaces": 14,
+      "bounds": {
+        "min": [
+          -3.0,
+          0.0,
+          -2.0
+        ],
+        "max": [
+          2.8,
+          4.1,
+          2.0
+        ]
+      }
+    },
+    "far": {
+      "triangles": 5808,
+      "surfaces": 14,
+      "bounds": {
+        "min": [
+          -3.0,
+          0.0,
+          -2.0
+        ],
+        "max": [
+          2.8,
+          4.1,
+          2.0
+        ]
+      }
+    }
+  },
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 190 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 7 checks, 0 failures"
+  },
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 377,
+      "medium": 231,
+      "far": 194
+    },
+    "packed_images": 33
+  },
+  "contact_audit": {
+    "unexpected": 0,
+    "scope": "selected route surface intersections, all authored meshes; tagged dock fittings excluded; not containment or motion certification"
+  },
+  "motion": "articulated",
+  "runtime_measurement": {
+    "boiler_g2": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 6.9,
+      "frame_p95_ms": 6.939,
+      "hidden_draws": 965,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1040,
+      "scene_primitives_max": 9321910.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 454652707.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 75,
+      "visible_draws": 1040
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "asset": "electrolyser_g2",
+  "date": "2026-11-14",
+  "status": "reviewed-installed",
+  "build_authorized": true,
+  "appearance_approved": true,
+  "installation_authorized": true,
+  "installed": true,
+  "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-detail/build-v7",
+  "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-detail/build-v7/electrolyser_g2.blend",
+  "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-detail/build-v7/electrolyser_g2.glb",
+  "renders": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-detail/studio-v7/electrolyser_g2-front.png",
+    "detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-detail/studio-v7/electrolyser_g2-detail.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-detail/studio-v7/electrolyser_g2-reverse.png"
+  },
+  "geometry_checks": {
+    "passed": true,
+    "count": 15,
+    "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-detail/geometry-v7.json"
+  },
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 1218,
+      "medium": 748,
+      "far": 717
+    },
+    "packed_images": 30
+  },
+  "triangles": {
+    "near": 85960,
+    "medium": 40692,
+    "far": 23988
+  },
+  "surfaces": 16,
+  "runtime": {
+    "import_passed": true,
+    "candidate_checks": 211,
+    "candidate_failures": 0,
+    "contract_checks": 36,
+    "contract_failures": 0,
+    "failed_gate": "Terrain luminance contrast 0.00 versus required 0.10; no G2 exception authorized.",
+    "report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-detail/runtime-v7/preview-report.json",
+    "ladder_comparison": "21 checks passed; G1\u2192G2 silhouette22%, hero4.69\u21927.65m",
+    "owner_exception": {
+      "gate": "terrain_luminance_contrast",
+      "observed": 0.0,
+      "required": 0.1,
+      "basis": "Owner 2026-11-14: looks good, install then move on to G3. Installation requested after disclosure of G2 terrain contrast below target. Preserve approved G2 appearance with an asset-specific contrast exception; retain failed evidence and unchanged global thresholds.",
+      "scope": "This approved G2 appearance only; failed legibility report retained and global thresholds unchanged."
+    }
+  },
+  "independent_review": {
+    "reviewer": "/root/electrolyser_g1_review",
+    "verdict": "ready-for-owner-appearance-review",
+    "critical": 0,
+    "major": 0,
+    "scope": "Final source, front/detail/reverse renders and 15 passing bounded actual-mesh checks. Earlier pipe/support/access findings resolved. Runtime acceptance separate."
+  },
+  "limitations": [
+    "Articulated parked lid-lift and pump assemblies; no lifting sweep animation or process simulation.",
+    "G2 remains staged for appearance review; terrain contrast and ladder validation remain promotion work.",
+    "Shared electrochemical abstraction; recipe-dependent internals and actual gas chemistry are gameplay decisions."
+  ],
+  "paid_image_requests_this_pass": 0,
+  "hashes": {
+    "electrolyser_g2.blend": "b1ac2bcdc1edd5a85c51bf94ca323aed24196ce2a5c8bcc9c698113938bcad7e",
+    "electrolyser_g2.glb": "3a042c98ea5f4109d2746028640deca2ba98d909e5850b3692c5e101408617c6"
+  },
+  "installation_receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/electrolyser-g2-2026-11-14/installed.json",
+  "installed_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g2-install/build-v9/electrolyser_g2.blend",
+  "installed_sha256": "09340702e173fdef5af608de97c91d828892c548ab04b814901f8b9c50d40bb6",
+  "connector_repair": "Final gas elbows use actual0.65m connector row and normal approach; approved overall design retained."
+}

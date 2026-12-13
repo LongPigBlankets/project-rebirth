@@ -1,0 +1,92 @@
+{
+  "date": "2026-10-13",
+  "source": "User identified 025b198; gas-storage authored branch located in shared Git history. 025b197 does not resolve locally.",
+  "scope": "Exact committed source snapshots; not regenerated assets, not merged into live builders and not installed. Additional kit/material dependencies can be restored from the pinned commits.",
+  "families": [
+    {
+      "family": "particulate_filter",
+      "commit": "025b198d7462e910fbc459494b858c58aa6ebd76",
+      "asset_ids": [
+        "particulate_filter_g1",
+        "particulate_filter_g2",
+        "particulate_filter_g3",
+        "particulate_filter_g4"
+      ],
+      "files": [
+        {
+          "original_path": "tools/blender/particulate_filter_builder.py",
+          "saved_path": "art_source/recovered-pilots/particulate_filter/tools/blender/particulate_filter_builder.py",
+          "sha256": "601fa4936f860ec88b0b03cc7f8bf1ebfddfd46b282d7ddc86f3f877b3e341b9"
+        },
+        {
+          "original_path": "tools/candidates/particulate_filter.json",
+          "saved_path": "art_source/recovered-pilots/particulate_filter/tools/candidates/particulate_filter.json",
+          "sha256": "130d95493bc690e311999e2dd1b36511a3c29996e8362067bd75f1d428f8e159"
+        },
+        {
+          "original_path": "docs/asset-workflow/batches/modules-2/pilot/particulate_filter.json",
+          "saved_path": "art_source/recovered-pilots/particulate_filter/docs/asset-workflow/batches/modules-2/pilot/particulate_filter.json",
+          "sha256": "42cf92c6cd3dd1d52b9cecc446af21f885d7a89ed095959315fae27b7bbd12d9"
+        },
+        {
+          "original_path": "docs/asset-workflow/batches/modules-2/pilot/particulate_filter.md",
+          "saved_path": "art_source/recovered-pilots/particulate_filter/docs/asset-workflow/batches/modules-2/pilot/particulate_filter.md",
+          "sha256": "0b44a699c125ef65228f9342eaa18666f32517295c61e6a2ed27bb2e6b922d17"
+        },
+        {
+          "original_path": "tools/blender/candidate_kit.py",
+          "saved_path": "art_source/recovered-pilots/particulate_filter/tools/blender/candidate_kit.py",
+          "sha256": "9db702bea4b8e12538beee3287672913e20e89ed6eaff05dafcf7472dd49bb33"
+        },
+        {
+          "original_path": "data/catalog/style_tokens.json",
+          "saved_path": "art_source/recovered-pilots/particulate_filter/data/catalog/style_tokens.json",
+          "sha256": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a"
+        }
+      ],
+      "exported_blend_glb_in_commit": false
+    },
+    {
+      "family": "gas_storage",
+      "commit": "2f98b17994e6eb674896030c908d7e9c727f4c82",
+      "asset_ids": [
+        "gas_storage_g1",
+        "gas_storage_g2",
+        "gas_storage_g3"
+      ],
+      "files": [
+        {
+          "original_path": "tools/blender/gas_storage_builder.py",
+          "saved_path": "art_source/recovered-pilots/gas_storage/tools/blender/gas_storage_builder.py",
+          "sha256": "9659370621e9d7dce0505a197898e8e9d5513f7768212b961c779159b5e83695"
+        },
+        {
+          "original_path": "tools/candidates/gas_storage.json",
+          "saved_path": "art_source/recovered-pilots/gas_storage/tools/candidates/gas_storage.json",
+          "sha256": "fc4596df7a76bd8810d0862efa0a1ac75b3c0daa0138e9024c259da01c09d860"
+        },
+        {
+          "original_path": "docs/asset-workflow/batches/modules-2/pilot/gas_storage.json",
+          "saved_path": "art_source/recovered-pilots/gas_storage/docs/asset-workflow/batches/modules-2/pilot/gas_storage.json",
+          "sha256": "fba8b6c9c6efa3d898d1a16a363d3a592837a26f7ac5543413daedb806963352"
+        },
+        {
+          "original_path": "docs/asset-workflow/batches/modules-2/pilot/gas_storage.md",
+          "saved_path": "art_source/recovered-pilots/gas_storage/docs/asset-workflow/batches/modules-2/pilot/gas_storage.md",
+          "sha256": "234244dc08e1111758528af09c05417cc9ff18098f4d37d1141a72e72d7cc2b8"
+        },
+        {
+          "original_path": "tools/blender/candidate_kit.py",
+          "saved_path": "art_source/recovered-pilots/gas_storage/tools/blender/candidate_kit.py",
+          "sha256": "9db702bea4b8e12538beee3287672913e20e89ed6eaff05dafcf7472dd49bb33"
+        },
+        {
+          "original_path": "data/catalog/style_tokens.json",
+          "saved_path": "art_source/recovered-pilots/gas_storage/data/catalog/style_tokens.json",
+          "sha256": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a"
+        }
+      ],
+      "exported_blend_glb_in_commit": false
+    }
+  ]
+}

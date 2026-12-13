@@ -1,0 +1,196 @@
+{
+  "date": "2026-11-14",
+  "status": "reviewed-installed",
+  "owner_instruction": "lets do gas reactor G1-G3 then",
+  "scope": "Three separate concepts before modelling; retain TL3,TL4,TL4 and 3x3 tile contracts.",
+  "image_requests": {
+    "count": 3,
+    "quality": "medium",
+    "size": "1024x1536",
+    "automatic_retries": 0,
+    "extra_variants": 0,
+    "model": "gpt-image-2.5-sunburst-2026-09-08"
+  },
+  "references": [
+    {
+      "path": ".asset-image/electrolysers-2026-11-14/g2-detail/studio-v7/electrolyser_g2-front.png",
+      "sha256": "ced2936e04a07fc88df79b8cdfd56d512f9eace2562720691fcf95e4e2222311"
+    },
+    {
+      "path": ".asset-image/heat-batteries-2026-11-14/renders/final-v3/heat_battery_g3/heat_battery_g3-front-iso.png",
+      "sha256": "8d85c599f19744e47dede38faa73b7d5d02bffef0ec5d9bd104aef1e3883ab77"
+    }
+  ],
+  "reference_upload_destination": "https://api.openai.com/v1",
+  "approval": {
+    "paid_requests": "approved: exactly 3 medium-quality concepts, 1024x1536, one per grade; no retries or extra variants",
+    "reference_upload": "approved: Electrolyser G2 and Heat Battery G3 renders to OpenAI image API",
+    "owner_reply": "Approve 3 medium-quality concepts",
+    "question_id": "call_8473d7c9b62044a6877cc78cffc67d43",
+    "date": "2026-11-14"
+  },
+  "requests": [
+    {
+      "asset": "gas_reactor_g1",
+      "label": "TL3 fixed-bed converter",
+      "height_m": 7.2,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "brief": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g1-brief.txt",
+      "command": [
+        "./tools/asset-image",
+        "generate",
+        "--brief",
+        ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g1-brief.txt",
+        "--style",
+        "docs/asset-workflow/style.md",
+        "--reference",
+        ".asset-image/electrolysers-2026-11-14/g2-detail/studio-v7/electrolyser_g2-front.png",
+        "--reference",
+        ".asset-image/heat-batteries-2026-11-14/renders/final-v3/heat_battery_g3/heat_battery_g3-front-iso.png",
+        "--output",
+        ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g1-v1.png",
+        "--size",
+        "1024x1536",
+        "--quality",
+        "medium"
+      ],
+      "status": "complete-awaiting-owner-concept-review",
+      "brief_sha256": "41de48ea7c7118272b288decbd748336d1624c8586cd7eadd72f64a214bbb2b1",
+      "attempts": 1,
+      "output": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g1-v1.png",
+      "output_sha256": "a72e06bd6e0d3f0e67a3b56e2e4f4a2a6f64aef870f04c4f6fc3f7b71480669e",
+      "record": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g1-v1.png.json"
+    },
+    {
+      "asset": "gas_reactor_g2",
+      "label": "TL4 circulating reactor and regenerator",
+      "height_m": 10.4,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "brief": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g2-brief.txt",
+      "command": [
+        "./tools/asset-image",
+        "generate",
+        "--brief",
+        ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g2-brief.txt",
+        "--style",
+        "docs/asset-workflow/style.md",
+        "--reference",
+        ".asset-image/electrolysers-2026-11-14/g2-detail/studio-v7/electrolyser_g2-front.png",
+        "--reference",
+        ".asset-image/heat-batteries-2026-11-14/renders/final-v3/heat_battery_g3/heat_battery_g3-front-iso.png",
+        "--output",
+        ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g2-v1.png",
+        "--size",
+        "1024x1536",
+        "--quality",
+        "medium"
+      ],
+      "status": "complete-awaiting-owner-concept-review",
+      "brief_sha256": "de9c2e9b4b0b43530ecdd921095c44d1bbb5ec497d9f71e468af2e54c6a2176d",
+      "attempts": 1,
+      "output": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g2-v1.png",
+      "output_sha256": "f186240f622c6523d6c4e48b127e7c6bd23e11a5f551ca42a24414853697c303",
+      "record": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g2-v1.png.json"
+    },
+    {
+      "asset": "gas_reactor_g3",
+      "label": "TL4 high-pressure synthesis package",
+      "height_m": 11.6,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "brief": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g3-brief.txt",
+      "command": [
+        "./tools/asset-image",
+        "generate",
+        "--brief",
+        ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g3-brief.txt",
+        "--style",
+        "docs/asset-workflow/style.md",
+        "--reference",
+        ".asset-image/electrolysers-2026-11-14/g2-detail/studio-v7/electrolyser_g2-front.png",
+        "--reference",
+        ".asset-image/heat-batteries-2026-11-14/renders/final-v3/heat_battery_g3/heat_battery_g3-front-iso.png",
+        "--output",
+        ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g3-v1.png",
+        "--size",
+        "1024x1536",
+        "--quality",
+        "medium"
+      ],
+      "status": "complete-awaiting-owner-concept-review",
+      "brief_sha256": "669629618174cbbb0d5d630ec071264efe9b1fec7a80303219e53e1af2cc6e91",
+      "attempts": 1,
+      "output": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g3-v1.png",
+      "output_sha256": "c0b104b52cb63c1fb60b8b4aad7e75ced91fcabca3983e5773aebedc4a82f41d",
+      "record": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g3-v1.png.json"
+    }
+  ],
+  "modelling_authorized": true,
+  "installation_authorized": true,
+  "canonical_brief_status": "Original component briefs preserved in original-briefs.json. Standalone concept prompts resolve the reviewed issues and govern these three requests. Propagate accepted design changes into canonical JSON/MD and revalidate before geometry.",
+  "dry_runs": "passed; no API requests",
+  "design_notes": "docs/asset-workflow/reviews/gas-reactors-2026-11-14/research-and-corrections.md",
+  "independent_review": {
+    "path": "docs/asset-workflow/reviews/gas-reactors-2026-11-14/design-review.md",
+    "verdict": "ready for owner review of concept-generation scope",
+    "open_critical": 0,
+    "open_major": 0,
+    "open_minor": 0
+  },
+  "results": [
+    {
+      "asset": "gas_reactor_g1",
+      "output": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g1-v1.png",
+      "sha256": "a72e06bd6e0d3f0e67a3b56e2e4f4a2a6f64aef870f04c4f6fc3f7b71480669e",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "record": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g1-v1.png.json"
+    },
+    {
+      "asset": "gas_reactor_g2",
+      "output": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g2-v1.png",
+      "sha256": "f186240f622c6523d6c4e48b127e7c6bd23e11a5f551ca42a24414853697c303",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "record": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g2-v1.png.json"
+    },
+    {
+      "asset": "gas_reactor_g3",
+      "output": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g3-v1.png",
+      "sha256": "c0b104b52cb63c1fb60b8b4aad7e75ced91fcabca3983e5773aebedc4a82f41d",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "record": ".asset-image/gas-reactors-2026-11-14/concepts/gas_reactor_g3-v1.png.json"
+    }
+  ],
+  "requests_used": 3,
+  "requests_remaining": 0,
+  "extra_requests": 0,
+  "concept_review": {
+    "path": "docs/asset-workflow/reviews/gas-reactors-2026-11-14/concept-image-review.md",
+    "appearance_verdict": "ready to show owner",
+    "geometry_verdict": "apply recorded corrections before asset approval",
+    "critical": 1,
+    "major": 4,
+    "minor": 1,
+    "extra_generation_required": false
+  },
+  "owner_build_approval": "yep approved, build all three with those corrections and match the detail in the concepts. Show me the Blender renders",
+  "blender_build_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/gas-reactors-2026-11-16-shapes/blender-review.json",
+  "installed": true,
+  "installation_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/gas-reactors-2026-11-16/installed.json"
+}

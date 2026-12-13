@@ -3,7 +3,14 @@
     "id": "housing",
     "name": "Housing",
     "buildings": [
-      "tent"
+      "tent",
+      "housing_g2",
+      "housing_g3",
+      "housing_g4",
+      "housing_g5",
+      "dense_housing_g1",
+      "dense_housing_g2",
+      "dense_housing_g3"
     ]
   },
   {

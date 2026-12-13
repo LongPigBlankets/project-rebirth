@@ -1,0 +1,60 @@
+{
+  "id": "gas_turbine_g1",
+  "status": "owner-approved and installed",
+  "installed": true,
+  "installation_approved": true,
+  "tech_level": 4,
+  "footprint_metres": [
+    8,
+    6
+  ],
+  "height_metres": 9,
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v7/gas_turbine_g1.blend",
+  "source_sha256": "4ef324ee7596abd7b10474bd427a4209a04755cfda12de3dcb0c6bd70028e393",
+  "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v7/gas_turbine_g1.glb",
+  "glb_sha256": "e80e6f8fae84491c3ff1ffea4d81cdb2146ef81916d5c1b4f068302f30355c7e",
+  "builder": "tools/blender/gas_turbine_builder.py",
+  "builder_sha256": "92925ccbb228ed259489e122703c5042a292ac0145fc65f1f58bfdbb6c53dd19",
+  "renders": {
+    "front": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/renders/v7/gas_turbine_g1-iso.png",
+      "sha256": "e70546ad9f93010940d25cb3313dd22b2b1f6bb38ebe9dc92023d7e29d4dc7b1"
+    },
+    "reverse": {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/renders/v7/gas_turbine_g1-reverse-iso.png",
+      "sha256": "c18cae5cee144c7fdc24c9843945513ca5f16d3819e107a0caec1fc70a35312e"
+    }
+  },
+  "checks": {
+    "build": "strict pass",
+    "saved_source_reopen": "pass",
+    "independent_geometry_checks": 2496,
+    "godot": {
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 252 checks, 0 failures",
+      "legibility_test": "LEGIBILITY_TEST: 7 checks, 0 failures",
+      "ladder_test": "LADDER_TEST: 8 checks, 0 failures"
+    },
+    "runtime_budget": "pass",
+    "terrain_contrast": 0.15,
+    "paint_share": 0.0954,
+    "lods": {
+      "near": {
+        "triangles": 27946,
+        "surfaces": 20
+      },
+      "medium": {
+        "triangles": 17324,
+        "surfaces": 20
+      },
+      "far": {
+        "triangles": 12562,
+        "surfaces": 20
+      }
+    }
+  },
+  "preview_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/preview-v7/preview-report.json",
+  "independent_review": "g1-independent-review-v7.json",
+  "scope": "Owner-approved editable source and three LODs, installed as an articulated rest-pose art prototype on2026-11-13. No new simulation or animation behavior. G2 is being built separately for review.",
+  "installation_receipt": "docs/asset-workflow/installations/gas-turbine-g1-2026-11-13/installed.json"
+}

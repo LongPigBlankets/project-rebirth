@@ -1,0 +1,91 @@
+{
+  "asset": "housing_g2",
+  "grade": 2,
+  "family": "housing",
+  "concept": ".asset-image/low-density-housing-2026-11-21/concepts/housing_g2-v1.png",
+  "owner_revision": "Clean corrugated-metal walls and roof. Sleeps ten, the same as G1.",
+  "status": "approved-installed",
+  "installed": true,
+  "builder": "tools/blender/communal_shack_g2.py",
+  "build": ".asset-image/low-density-housing-2026-11-21/builds/g2-v2",
+  "sleep_capacity": 10,
+  "plot_m": [
+    12,
+    8
+  ],
+  "lods": {
+    "near": {
+      "triangles": 18301,
+      "bounds": [
+        [
+          -5.875,
+          -3.91,
+          0.0
+        ],
+        [
+          5.875,
+          3.91,
+          4.195
+        ]
+      ],
+      "beds": 10,
+      "editable_parts": 788
+    },
+    "medium": {
+      "triangles": 13526,
+      "bounds": [
+        [
+          -5.875,
+          -3.91,
+          0.0
+        ],
+        [
+          5.875,
+          3.91,
+          4.195
+        ]
+      ],
+      "beds": 10,
+      "editable_parts": 627
+    },
+    "far": {
+      "triangles": 11622,
+      "bounds": [
+        [
+          -5.875,
+          -3.91,
+          0.0
+        ],
+        [
+          5.875,
+          3.91,
+          4.195
+        ]
+      ],
+      "beds": 10,
+      "editable_parts": 627
+    }
+  },
+  "renders": {
+    "overview": ".asset-image/low-density-housing-2026-11-21/builds/g2-v2/overview.png",
+    "porch": ".asset-image/low-density-housing-2026-11-21/builds/g2-v2/porch.png",
+    "reverse": ".asset-image/low-density-housing-2026-11-21/builds/g2-v2/reverse.png",
+    "sleeping-layout": ".asset-image/low-density-housing-2026-11-21/builds/g2-v2/sleeping-layout.png"
+  },
+  "source": ".asset-image/low-density-housing-2026-11-21/builds/g2-v2/housing_g2.blend",
+  "runtime_candidate": ".asset-image/low-density-housing-2026-11-21/builds/g2-v2/housing_g2.glb",
+  "source_sha256": "f45c605b6ffe006852a11fa2ac4eacea1fc5d757b0ec6a34adb239bd2fab7824",
+  "glb_sha256": "88dac8054824889802dead05511254564c2dcf2d3e603c22781cc8867f700d96",
+  "godot_review": ".asset-image/low-density-housing-2026-11-21/builds/g2-v2/godot-test.log",
+  "installed_source": "art_source/housing/housing_g2.blend",
+  "installed_model": "assets/buildings/housing/housing_g2.glb",
+  "live_checks": {
+    "model_and_menu": ".asset-image/low-density-housing-2026-11-21/builds/g2-v2/live-model.log",
+    "bed_reservations_and_save_load": ".asset-image/low-density-housing-2026-11-21/builds/g2-v2/live-sleep.log"
+  },
+  "provisional_construction": {
+    "wood": 10,
+    "scrap": 10,
+    "hours": 12
+  }
+}

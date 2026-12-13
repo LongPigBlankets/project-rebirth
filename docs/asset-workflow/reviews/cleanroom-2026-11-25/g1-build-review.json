@@ -1,0 +1,78 @@
+{
+  "asset": "cleanroom_g1",
+  "status": "installed",
+  "review_date": "2026-11-25",
+  "installed": true,
+  "tech_level": 4,
+  "footprint_m": [
+    12,
+    12
+  ],
+  "footprint_tiles": [
+    6,
+    6
+  ],
+  "concept": ".asset-image/cleanroom/concepts/cleanroom_g1-v2.png",
+  "source": ".asset-image/cleanroom/builds/g1-v5/cleanroom_g1.blend",
+  "runtime_candidate": ".asset-image/cleanroom/builds/g1-v5/cleanroom_g1.glb",
+  "metrics": ".asset-image/cleanroom/builds/g1-v5/cleanroom_g1_metrics.json",
+  "renders": {
+    "overview": ".asset-image/cleanroom/builds/g1-v5/overview.png",
+    "reverse": ".asset-image/cleanroom/builds/g1-v5/reverse.png",
+    "east-hatch": ".asset-image/cleanroom/builds/g1-v5/east-hatch.png",
+    "entry": ".asset-image/cleanroom/builds/g1-v5/entry.png",
+    "hatch-open": ".asset-image/cleanroom/builds/g1-v5/hatch-open.png"
+  },
+  "source_check": ".asset-image/cleanroom/builds/g1-v5/source-check.json",
+  "engineering_check": ".asset-image/cleanroom/builds/g1-v5/hatch-check.json",
+  "preview": ".asset-image/cleanroom/review-g1-v5/preview-report.json",
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 8011 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 7 checks, 0 failures"
+  },
+  "design": "East discharge hatch, three supported sections of roller bed to the east plot edge and separate south entry ramp. The west receiving shutter slides vertically to stay inside the footprint.",
+  "files_sha256": {
+    ".asset-image/cleanroom/builds/g1-v5/cleanroom_g1.blend": "fc31c6dda3c98efdcd0e1fc06fc7be1cc052e404776e5e65eb540a87ca48a8c0",
+    ".asset-image/cleanroom/builds/g1-v5/cleanroom_g1.glb": "b9788e9a8c09562aa4de02bb7acded00751809350fe63f1622914518cd50348f",
+    ".asset-image/cleanroom/builds/g1-v5/cleanroom_g1_metrics.json": "7b8f595ff3ea31f687bccaa64ab95bcc82c207c759bfc834b6a7e1f4d9e9a48b",
+    ".asset-image/cleanroom/builds/g1-v5/hatch-check.json": "c4dda9e72571f6170a351cc66c36cf1ff46eaaffba1f78585dcf141b594d58a6",
+    ".asset-image/cleanroom/builds/g1-v5/source-check.json": "7dc781c84dc28dda86455da22c07a573972618d3c23b457b67a687d5ff08c512",
+    ".asset-image/cleanroom/concepts/cleanroom_g1-v2.png": "be97c4741effd971475a2881421617a062643d837922f2a425087fa12ffc34aa",
+    ".asset-image/cleanroom/review-g1-v5/preview-report.json": "76ab0ce2f4516dea4469c9ca3315ace77f61687f772093e4a91653391b064728",
+    ".asset-image/cleanroom/builds/g1-v5/overview.png": "8d32212a7ad9c08ba6b61492a7ec9daa01c6c49aaeb378df2ca79e731c33fa70",
+    ".asset-image/cleanroom/builds/g1-v5/reverse.png": "85ac044cf8d843e4c6e3abffdc45991fb7e765e3499e695e86bd8d3f3b409ef1",
+    ".asset-image/cleanroom/builds/g1-v5/east-hatch.png": "31871c7ca2ba0073cc52946a7883ba02478f974bb97d1a7e88fa8838b82fbdc0",
+    ".asset-image/cleanroom/builds/g1-v5/entry.png": "8777de48e536dc4cf5d3b46501a60bbc773eb0c8d9628cd78bbc0452da5b22e9",
+    ".asset-image/cleanroom/builds/g1-v5/hatch-open.png": "d6bb2e159c179ee66bd5ebab8788d847a8d329509d6d91a91b68c00637b440d6"
+  },
+  "installed_source": "art_source/cleanroom/cleanroom_g1.blend",
+  "installed_runtime": "res://assets/buildings/cleanroom/cleanroom_g1.glb",
+  "acceptance": "art_source/cleanroom/cleanroom_g1_acceptance.json",
+  "owner_approval": "Owner approved the revised TL4 Cleanroom G1 filtered room and requested installation on 2026-11-25.",
+  "installed_glb_sha256": "20fa321f4ae4fe299d08b6893be625eaac0f22d0d64226ee9393c42777a82240",
+  "installation_checks": {
+    "record": ".asset-image/promotions/cleanroom_g1-20261125-195952/promotion.json",
+    "installed_assets": [
+      "cleanroom_g1 matches approved scene, mesh streams and 12 texture images"
+    ],
+    "preexisting_test_failures": [
+      "ERROR: burner_g3 is painted as metallurgy",
+      "ERROR: Connectable building has a detailed model housing_g3",
+      "ERROR: Connectable building has a detailed model housing_g4",
+      "ERROR: Connectable building has a detailed model housing_g5",
+      "ERROR: Connectable building has a detailed model dense_housing_g1",
+      "ERROR: Connectable building has a detailed model dense_housing_g2",
+      "ERROR: Connectable building has a detailed model dense_housing_g3"
+    ],
+    "summaries": {
+      "style_tokens_test": "STYLE_TOKENS_TEST: 845 checks, 1 failures",
+      "schema_test": "SCHEMA_TESTS: 1313 checks, 0 failures",
+      "catalog_validation_test": "CATALOG_VALIDATION_TEST: 1483 checks, 0 failures",
+      "port_heights_test": "PORT_HEIGHTS_TEST: 1521 checks, 6 failures",
+      "generated_modules_test": "GENERATED_MODULES_TEST: 2204 checks, 0 failures (164 routed modules)",
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 8011 checks, 0 failures"
+    }
+  }
+}

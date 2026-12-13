@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "asset_id": "pump_g2",
+  "authority": "brief is copied without rewriting; prose is not the build spec",
+  "source": {
+    "file": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+    "file_sha256": "525ca9abd32fa1f6e2c85024f44d38a86cb3dfe1906c0b72becef2876b479c57",
+    "brief_sha256": "4b76a99305648c231f4af2e5bf0c85b5770f6c5c3048a95b45818ecee6eb7f51",
+    "tokens_sha256": "c5d7e14e24f7021fce665c029194f3c64d1878a8969bbbc5206ca1cd160fcdf8"
+  },
+  "brief": {
+    "id": "pump_g2",
+    "name": "Water Pump G2 \u00b7 Groundwater pump",
+    "family": "mechanical_power",
+    "ladder": "water_pump",
+    "grade": 2,
+    "tech_level": 3,
+    "industry": "civic",
+    "kind": "building",
+    "role": "Draws clean water from a bored well instead of a bucket and a windlass, and is the first water source in the game with a port: it feeds pipes, so housing plumbing, boilers, coolant loops and washing recipes can be supplied from one building instead of being hand-carried. It also keeps a spout for settlers who walk to it, which is what it is for in the first winter.",
+    "real_world": "A deep-well vertical turbine pump of about 1915-1940: a stack of bronze bowls hung on a column pipe down the bore, driven by an enclosed line shaft from a hollow-shaft motor on a cast discharge head, with a surge vessel and a sounding tube at the well head. References: Layne & Bowler deep-well turbine pump catalogues and setting diagrams; Byron Jackson vertical turbine bowl assemblies; the Hydraulic Institute's vertical-turbine setting and thrust-bearing practice.",
+    "efficiency_story": "The surface suction hand pump is limited by practical suction lift and human effort. G2 puts staged impellers below the water level and pushes water up the column, so it can use a deeper source without asking atmospheric pressure to lift the whole water column. Bowl stages and motor power determine the available head; actual depth, flow and output are not inferred from the art.",
+    "footprint": [
+      2,
+      2
+    ],
+    "height_max": 4.4,
+    "ports": [
+      {
+        "id": "water_out",
+        "offset": [
+          1,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65,
+        "carries": [
+          "water"
+        ]
+      }
+    ],
+    "hero": "The discharge head and its motor: a cast head 0.8 m across on the well casing at the centre-north of the pad, carrying a 0.6 m hollow-shaft motor under a limewashed bonnet, the stack standing 0.9-2.3 m and facing the south-west camera across the apron.",
+    "tall_element": "The surge vessel: a riveted 0.7 m diameter cylinder 2.4 m tall on a bracket at the north-east corner, with the vent and sounding pipe carried up beside it to a bird cap at 4.4 m.",
+    "components": [
+      {
+        "name": "Well-head slab, kerb, casing stub and apron",
+        "function": "a sealed, drained top to the bore so surface water can never run back into the aquifer, and a dry place to stand while drawing from it",
+        "form": "concrete slab 3.6 x 3.6 x 0.25 m with a 0.15 m fall to an east gully, a brick kerb 0.35 m high round the bore, and a 0.35 m steel casing stub rising 0.5 m out of a grouted seal with a bolted flange; the slab's south and west margins finished as a brushed apron 1.4 m wide with a rounded nose, with three 0.15 m iron bollards on the west side, one carrying the building nameplate",
+        "materials": [
+          "concrete",
+          "brick",
+          "iron"
+        ],
+        "place": "whole footprint less a 0.2 m margin; casing stub at the centre-north, apron and bollards on the south and west margins 0.0-0.9 m",
+        "connects_to": [
+          "Bowl assembly and enclosed line shaft"
+        ]
+      },
+      {
+        "name": "Bowl assembly and enclosed line shaft",
+        "function": "the pump itself, hanging in the water far below the pad; only its top is above ground",
+        "form": "A 0.3 m column pipe continues through the sealed casing into the bore. Inside it the enclosed line shaft drives submerged bowl impellers; only the upper column, shaft enclosure, tension nut and a guarded inspection window are visible above ground. The discharge head supports the suspended assembly. A nameplate identifies it as a vertical turbine pump; no surface suction impeller or invented depth rating is shown.",
+        "materials": [
+          "iron"
+        ],
+        "place": "centre-north, visible 0.5-0.9 m; the bowls and column run below ground",
+        "connects_to": [
+          "Well-head slab, kerb, casing stub and apron",
+          "Discharge head, motor and bonnet"
+        ]
+      },
+      {
+        "name": "Discharge head, motor and bonnet",
+        "function": "the hero: carries the whole hanging weight, turns the shaft and throws the water sideways into the delivery main",
+        "form": "A cast head 0.8 m across and 0.6 m deep, with an east-facing horizontal discharge nozzle at about 1.30 m, stuffing box and grease cup. Above it sits a 0.6 m hollow-shaft motor with top thrust bearing and non-reverse device under a bolted limewashed bonnet 0.9 m across. The shaft adjusting nut is behind a removable cover; there is no user-operated handwheel on the motor top. A guarded opening makes the shaft connection legible.",
+        "materials": [
+          "iron",
+          "blue"
+        ],
+        "place": "centre-north on the casing stub, 0.9-2.3 m",
+        "connects_to": [
+          "Bowl assembly and enclosed line shaft",
+          "Delivery main and valve group"
+        ]
+      },
+      {
+        "name": "Delivery main and valve group",
+        "function": "takes the water east to the port, stops it running back down the well and lets the trapped air out",
+        "form": "A 0.2 m main leaves the head coaxially at about 1.30 m, passes a swing check valve, then a tee serving the surge vessel and hand spout, then the outlet isolating valve. Supported circular elbows carry it down to the unchanged east flange at 0.65 m. Put the valve handwheel and pressure gauge at 1.0-1.5 m above their standing surface; use a direct gauge tapping on this cold-water line. An air-release fitting sits at the hydraulic high point and is separate from the sealed surge-vessel gas space.",
+        "materials": [
+          "iron",
+          "brass"
+        ],
+        "place": "East of the head, routed around rather than across the south operator apron, ending at tile [1,1] on the east edge at 0.65 m.",
+        "connects_to": [
+          "Discharge head, motor and bonnet",
+          "water_out",
+          "Surge vessel, vent and sounding tube"
+        ]
+      },
+      {
+        "name": "Surge vessel, vent and sounding tube",
+        "function": "A sealed gas-cushioned branch vessel reduces delivery pressure fluctuations; a separate bore sounding tube provides a groundwater-level service point.",
+        "form": "A riveted 0.7 m diameter, 2.4 m tall pressure vessel on a dedicated braced frame anchored to the slab, with supported bottom water branch to the delivery-main tee. Its trapped gas space has a normally closed charging valve, level glass, drain cock and spring relief fitting; it has no continuously open vent. The relief discharge is separately supported and terminates downward over the slab gully. No pressure rating or relief setting is invented. A separate 25 mm bore vent/sounding service tube has a capped service connection and datum board accessible near 1.3 m; the screened vent termination may rise to 4.4 m. The vent is not connected to the surge-vessel gas space.",
+        "materials": [
+          "iron",
+          "brass"
+        ],
+        "place": "North-east corner, vessel 1.2-3.6 m on its own frame; bore vent termination to 4.4 m. Normal readings and drain/isolation controls face the ground apron. Crown fittings are service-only and need temporary maintenance access, not imaginary ground reach.",
+        "connects_to": [
+          "Delivery main and valve group"
+        ]
+      },
+      {
+        "name": "Starter cabinet and cable run",
+        "function": "the motor's local control; the electrification that makes this rung possible at all",
+        "form": "a grey cast starter cabinet 0.5 x 0.3 x 1.1 m on a post at 1.0 m with a handle and a padlock hasp, black cable on porcelain cleats up the post and across a short bracket to the motor terminal box, and a cast junction box at 1.3 m",
+        "materials": [
+          "cabinet_grey",
+          "cable_black",
+          "iron"
+        ],
+        "place": "south-west corner, facing south-west"
+      },
+      {
+        "name": "Standpipe and drinking spout",
+        "function": "A hand-drawn branch of the delivery main, available while the pump or charged surge vessel supplies pressure, with its own self-closing tap.",
+        "form": "a 0.15 m standpipe on the delivery main with a self-closing lever tap at 1.0 m over a 0.9 x 0.6 m stone-edged drain grating, a bucket shelf and a chained cup ring",
+        "materials": [
+          "iron",
+          "concrete",
+          "brass"
+        ],
+        "place": "south edge, facing south, 0.0-1.2 m",
+        "connects_to": [
+          "Delivery main and valve group"
+        ]
+      }
+    ],
+    "circuits": [
+      "Aquifer -> submerged bowl impellers -> column around the enclosed rotating line shaft -> discharge head -> swing check valve -> tee for sealed surge vessel and south hand spout -> outlet isolation valve -> water_out at tile [1,1], east, liquid 0.65 m. The pressure main and its branch remain separate from the bore vent/sounding tube. A boiler inlet at 1.05 m requires the Pipe network riser; a Coolant Valve is a source, not a consumer.",
+      "Ground access enters from the south or west onto the apron, reaches the starter, tap, main valve and visible gauges without crossing pipework or stepping onto the well-head kerb. Routine controls are 1.0-1.5 m above their standing surface. The guarded motor-top adjustment and vessel crown fittings are maintenance-only and require temporary service access; they are not claimed reachable from the apron."
+    ],
+    "paint": {
+      "painted": "the bolted bonnet over the motor, the only rounded surface high on the building and the piece a passer-by sees first",
+      "plain": "slab, kerb, casing, column, discharge head casting, delivery pipe, surge vessel, standpipe and bollards stay concrete, brick and dark iron"
+    },
+    "accents": [
+      "cable_black: the cleated run from the starter cabinet up its post to the motor terminal box, the one electrified thing on the building",
+      "brass: the air-release valve and pressure gauge on the delivery main, the level board case on the sounding tube and the tap lever on the standpipe"
+    ],
+    "moving_groups": [
+      {
+        "name": "PumpShaft",
+        "pivot": "vertical shaft through the discharge head at 1.6 m",
+        "motion": "turns whenever the pump runs; the coupling in the gap under the head shows it"
+      },
+      {
+        "name": "GuardedDriveHub",
+        "pivot": "vertical motor/head shaft axis inside the bonnet at about 2.3 m",
+        "motion": "Turns with the powered shaft behind its cover; the non-reverse device prevents backspin after shutdown. The adjusting nut is a service item, not a hand-operated running control."
+      },
+      {
+        "name": "TapLever",
+        "pivot": "self-closing tap on the standpipe at 1.0 m",
+        "motion": "pressed down and springs back up; water runs only while it is held"
+      }
+    ],
+    "state_cues": {
+      "idle": "shaft still, pressure gauge at zero, level glass on the surge vessel low, nothing at the spout",
+      "running": "shaft turning, the gauge needle up and trembling, the surge vessel glass showing its cushion and a wet patch spreading on the drain grating",
+      "blocked": "shaft still with the gauge needle pinned high, a slow weep at the air-release valve and the delivery flange dry"
+    },
+    "differs_from_previous": [
+      "Hero scale: the rebuilt low timber hand pump over a sealed shallow wetwell becomes a 2.3 m cast discharge-head and motor stack above a bore, beside a taller framed surge vessel.",
+      "material era moves from TL1 timber, stone and a leather bucket-valve to TL3 concrete slab, riveted steel, a grey cast starter and cleated black cable",
+      "accent count goes from none to two: black cable with a junction box, and brass on the air valve, gauge, level board and tap",
+      "the building gains a port: G1 has none and water is carried, G2 delivers into the pipe network at the liquid tier while keeping a hand spout"
+    ],
+    "capital_components": [
+      "motor",
+      "piping",
+      "moving_parts",
+      "vessel",
+      "concrete",
+      "electrical_components"
+    ],
+    "slot_form": "",
+    "open_questions": [
+      "The current installed pump already supports automatic, river and finite-groundwater source modes. G2 remains a staged art asset; any future game routing, upgrades or source rules require separate gameplay work.",
+      "The hand spout is visual civic equipment. No new settler interaction, water grade, consumable, storage capacity or production rate is introduced by this asset."
+    ]
+  },
+  "derived_endpoints": [
+    {
+      "id": "water_out",
+      "offset": [
+        1,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "liquid",
+      "height": 0.65,
+      "carries": [
+        "water"
+      ]
+    }
+  ],
+  "context": {
+    "tile_m": 2.0,
+    "materials": {
+      "cabinet_grey": {
+        "token": "Accent_CabinetGrey",
+        "tech_levels": [
+          3,
+          5
+        ],
+        "class": "accent.cabinet_grey"
+      },
+      "brick": {
+        "token": "Shared_Brick",
+        "tech_levels": [
+          1,
+          5
+        ],
+        "class": "base.masonry"
+      },
+      "blue": {
+        "token": "Shared_BlueShell",
+        "tech_levels": [
+          2,
+          5
+        ],
+        "class": "paint"
+      },
+      "brass": {
+        "token": "Accent_Brass",
+        "tech_levels": [
+          2,
+          3
+        ],
+        "class": "accent.brass"
+      },
+      "iron": {
+        "token": "Shared_Iron",
+        "tech_levels": [
+          1,
+          5
+        ],
+        "class": "base.iron"
+      },
+      "cable_black": {
+        "token": "Accent_CableBlack",
+        "tech_levels": [
+          3,
+          5
+        ],
+        "class": "accent.cable_black"
+      },
+      "concrete": {
+        "token": "Shared_Concrete",
+        "tech_levels": [
+          1,
+          5
+        ],
+        "class": "base.masonry"
+      }
+    },
+    "tech_level": {
+      "era": "electrified industrial, 1880-1940",
+      "required_accents": [
+        "cable_black"
+      ],
+      "paint_share": [
+        0.0,
+        0.25
+      ],
+      "accent_share": [
+        0.02,
+        0.08
+      ]
+    },
+    "industry": {
+      "paint_color": "#e6e1d2",
+      "hue": "limewash"
+    },
+    "port_classes": {
+      "liquid": {
+        "heights_m": [
+          0.65,
+          1.05
+        ],
+        "fitting": "flange_pair",
+        "direction_cue": "spigot_socket"
+      }
+    },
+    "port_areas": {},
+    "goods": {
+      "moving_parts": "Moving Parts",
+      "electrical_components": "Electrical Components",
+      "vessel": "Vessel",
+      "concrete": "Concrete",
+      "water": "Water",
+      "motor": "Motor",
+      "piping": "Piping"
+    },
+    "ladder": null,
+    "siblings": [
+      {
+        "id": "pump_g2",
+        "grade": 2,
+        "tech_level": 3,
+        "hero": "The discharge head and its motor: a cast head 0.8 m across on the well casing at the centre-north of the pad, carrying a 0.6 m hollow-shaft motor under a limewashed bonnet, the stack standing 0.9-2.3 m and facing the south-west camera across the apron.",
+        "differs_from_previous": [
+          "Hero scale: the rebuilt low timber hand pump over a sealed shallow wetwell becomes a 2.3 m cast discharge-head and motor stack above a bore, beside a taller framed surge vessel.",
+          "material era moves from TL1 timber, stone and a leather bucket-valve to TL3 concrete slab, riveted steel, a grey cast starter and cleated black cable",
+          "accent count goes from none to two: black cable with a junction box, and brass on the air valve, gauge, level board and tap",
+          "the building gains a port: G1 has none and water is carried, G2 delivers into the pipe network at the liquid tier while keeping a hand spout"
+        ]
+      },
+      {
+        "id": "pump_g3",
+        "grade": 3,
+        "tech_level": 5,
+        "hero": "The desiccant rotor: a 1.3 m diameter honeycomb wheel in a light casing at the centre-north of the skid, its face turned to the south-west camera behind a glass inspection panel, the housing standing 0.6-2.2 m with the regeneration duct crossing over it.",
+        "differs_from_previous": [
+          "hero scale: a 0.8 m cast discharge head over a bore becomes a 1.3 m rotor wheel in a packaged machine block, and the building has nothing below ground at all",
+          "material era moves from TL3 concrete, riveted steel, cast starter and cleated cable to TL5 machined casing grey, stainless, glass inspection panels and a flush control cabinet",
+          "accent count changes from black cable and brass fittings to a teal LED strip, four glass windows and hidden cable in a floor trunk; the brass disappears entirely",
+          "the building loses its site condition: G2 needs a well and a surge vessel, G3 needs only air, and the silhouette changes from a slim vessel-and-sounding-pipe pair to a solid block under a single 4.8 m cowl"
+        ]
+      }
+    ]
+  }
+}

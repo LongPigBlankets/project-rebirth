@@ -1,0 +1,2115 @@
+{
+  "kind": "gas_turbine_g2",
+  "height_max": 12,
+  "review_state": "ready_for_saved_source_audit",
+  "routes": [
+    {
+      "label": "HRSG first ladder ground approach",
+      "points": [
+        [
+          -1.15,
+          0,
+          3.2
+        ],
+        [
+          -1.15,
+          0,
+          2.42
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "HRSG floor3 receiving to next flight",
+      "points": [
+        [
+          -1.95,
+          3,
+          2.42
+        ],
+        [
+          -3.15,
+          3,
+          2.42
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "HRSG floor6 receiving to next flight",
+      "points": [
+        [
+          -2.35,
+          6,
+          2.42
+        ],
+        [
+          -1.15,
+          6,
+          2.42
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "HRSG door route at 3",
+      "points": [
+        [
+          -2.1,
+          3,
+          2.42
+        ],
+        [
+          -2.1,
+          3,
+          0.95
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "HRSG door route at 6",
+      "points": [
+        [
+          -2.1,
+          6,
+          2.42
+        ],
+        [
+          -2.1,
+          6,
+          0.95
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "HRSG drum service route",
+      "points": [
+        [
+          -1.95,
+          9.4,
+          2.42
+        ],
+        [
+          -2.1,
+          9.4,
+          2.42
+        ],
+        [
+          -2.1,
+          9.4,
+          1.3
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "Intake ladder ground approach",
+      "points": [
+        [
+          2.5,
+          0,
+          -3.1
+        ],
+        [
+          2.5,
+          0,
+          -2.37
+        ]
+      ],
+      "facing": "south"
+    },
+    {
+      "label": "Intake landing to service door",
+      "points": [
+        [
+          1.75,
+          4.4,
+          -2.37
+        ],
+        [
+          1.6,
+          4.4,
+          -2.37
+        ],
+        [
+          1.6,
+          4.4,
+          -1.05
+        ]
+      ],
+      "facing": "south"
+    },
+    {
+      "label": "Feed unit ground approach",
+      "points": [
+        [
+          -0.05,
+          0,
+          3.0
+        ],
+        [
+          -0.05,
+          0,
+          2.55
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "Oil console ground approach",
+      "points": [
+        [
+          0,
+          0,
+          -3.3
+        ],
+        [
+          0,
+          0,
+          -2.9
+        ]
+      ],
+      "facing": "south"
+    },
+    {
+      "label": "Cabinet ground approach",
+      "points": [
+        [
+          2.15,
+          0,
+          3.4
+        ],
+        [
+          2.15,
+          0,
+          3.05
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "Turning gear ground approach",
+      "points": [
+        [
+          3.75,
+          0,
+          -2.8
+        ],
+        [
+          3.75,
+          0,
+          -1.1
+        ]
+      ],
+      "facing": "west"
+    },
+    {
+      "label": "Diverter ground selector approach",
+      "points": [
+        [
+          -1.85,
+          0,
+          3.5
+        ],
+        [
+          -1.85,
+          0,
+          3.25
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "Export selector ground approach",
+      "points": [
+        [
+          -1.77,
+          0,
+          -3.5
+        ],
+        [
+          -1.77,
+          0,
+          -3.15
+        ]
+      ],
+      "facing": "south"
+    },
+    {
+      "label": "Gas controls ground route",
+      "points": [
+        [
+          -2.95,
+          0,
+          3.4
+        ],
+        [
+          -2.95,
+          0,
+          3.05
+        ],
+        [
+          -2.6,
+          0,
+          3.05
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "Liquid control ground route",
+      "points": [
+        [
+          -2.15,
+          0,
+          3.5
+        ],
+        [
+          -2.15,
+          0,
+          3.25
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "Feed pump controls ground route",
+      "points": [
+        [
+          -0.3,
+          0,
+          2.55
+        ],
+        [
+          0.2,
+          0,
+          2.55
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "Upper routine service positions",
+      "points": [
+        [
+          -2.45,
+          9.4,
+          1.3
+        ],
+        [
+          -1.95,
+          9.4,
+          1.3
+        ]
+      ],
+      "facing": "north"
+    }
+  ],
+  "poses": [
+    {
+      "label": "HRSG floor3 turn space",
+      "feet": [
+        -2.1,
+        3,
+        2.1
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "HRSG floor6 turn space",
+      "feet": [
+        -2.1,
+        6,
+        2.1
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "HRSG floor9.4 turn space",
+      "feet": [
+        -2.1,
+        9.4,
+        2.1
+      ],
+      "facing": "turn"
+    }
+  ],
+  "controls": [
+    {
+      "label": "Inlet door handle",
+      "feet": [
+        1.6,
+        4.4,
+        -1.05
+      ],
+      "facing": "south",
+      "prefix": "FilterDoor_Handle",
+      "allow_crouch": false
+    },
+    {
+      "label": "Turning gear release",
+      "feet": [
+        3.75,
+        0,
+        -1.1
+      ],
+      "facing": "west",
+      "prefix": "Starter_ReleaseLever",
+      "allow_crouch": false
+    },
+    {
+      "label": "Diverter ground selector",
+      "feet": [
+        -1.85,
+        0,
+        3.25
+      ],
+      "facing": "north",
+      "prefix": "Diverter_GroundHandle",
+      "allow_crouch": false
+    },
+    {
+      "label": "Stack export selector",
+      "feet": [
+        -1.77,
+        0,
+        -3.15
+      ],
+      "facing": "south",
+      "prefix": "ExhaustSelector_GroundHandle",
+      "allow_crouch": false
+    },
+    {
+      "label": "Gas first block control",
+      "feet": [
+        -2.95,
+        0,
+        3.05
+      ],
+      "facing": "north",
+      "prefix": "Fuel_GasDoubleBlock_handwheel",
+      "allow_crouch": false
+    },
+    {
+      "label": "Gas second block control",
+      "feet": [
+        -2.6,
+        0,
+        3.05
+      ],
+      "facing": "north",
+      "prefix": "Fuel_GasDoubleBlock_handwheel",
+      "allow_crouch": false
+    },
+    {
+      "label": "Liquid remote selector",
+      "feet": [
+        -2.15,
+        0,
+        3.25
+      ],
+      "facing": "north",
+      "prefix": "Fuel_LiquidGroundHandle",
+      "allow_crouch": false
+    },
+    {
+      "label": "Feed pump A remote control",
+      "feet": [
+        -0.3,
+        0,
+        2.55
+      ],
+      "facing": "north",
+      "prefix": "FeedPumpA_RemoteHandle",
+      "allow_crouch": false
+    },
+    {
+      "label": "Feed pump B remote control",
+      "feet": [
+        0.2,
+        0,
+        2.55
+      ],
+      "facing": "north",
+      "prefix": "FeedPumpB_RemoteHandle",
+      "allow_crouch": false
+    },
+    {
+      "label": "Oil ground fill",
+      "feet": [
+        -0.1,
+        0,
+        -2.9
+      ],
+      "facing": "south",
+      "prefix": "Oil_GroundFill",
+      "allow_crouch": false
+    },
+    {
+      "label": "Local cabinet handles",
+      "feet": [
+        2.15,
+        0,
+        3.05
+      ],
+      "facing": "north",
+      "prefix": "Controls_GroundHandle",
+      "allow_crouch": false
+    },
+    {
+      "label": "Steam main stop control",
+      "feet": [
+        -1.95,
+        9.4,
+        1.3
+      ],
+      "facing": "north",
+      "prefix": "Steam_UpperServiceHandle",
+      "allow_crouch": false
+    },
+    {
+      "label": "Drum level glass west",
+      "feet": [
+        -2.45,
+        9.4,
+        1.3
+      ],
+      "facing": "north",
+      "prefix": "Accent_03_LevelGlass_Drum",
+      "allow_crouch": false
+    },
+    {
+      "label": "Drum level glass east",
+      "feet": [
+        -2.05,
+        9.4,
+        1.3
+      ],
+      "facing": "north",
+      "prefix": "Accent_03_LevelGlass_Drum",
+      "allow_crouch": false
+    },
+    {
+      "label": "HRSG service door at3",
+      "feet": [
+        -2.1,
+        3,
+        0.95
+      ],
+      "facing": "north",
+      "prefix": "HRSG_DoorHandle",
+      "allow_crouch": false
+    },
+    {
+      "label": "HRSG service door at6",
+      "feet": [
+        -2.1,
+        6,
+        0.95
+      ],
+      "facing": "north",
+      "prefix": "HRSG_DoorHandle",
+      "allow_crouch": false
+    }
+  ],
+  "aisles": [
+    {
+      "label": "HRSG level3 unobstructed central aisle",
+      "min": [
+        -2.5,
+        3.08,
+        1.55
+      ],
+      "max": [
+        -1.8,
+        4.84,
+        2.35
+      ],
+      "width_axis": 2
+    },
+    {
+      "label": "HRSG level6 unobstructed central aisle",
+      "min": [
+        -2.5,
+        6.08,
+        1.55
+      ],
+      "max": [
+        -1.8,
+        7.84,
+        2.35
+      ],
+      "width_axis": 2
+    },
+    {
+      "label": "HRSG level9.4 unobstructed central aisle",
+      "min": [
+        -2.5,
+        9.48,
+        1.55
+      ],
+      "max": [
+        -1.8,
+        11.24,
+        2.35
+      ],
+      "width_axis": 2
+    }
+  ],
+  "stairs": [],
+  "ladders": [
+    {
+      "label": "HRSG flight1",
+      "facing": "north",
+      "bottom": 0,
+      "top": 3,
+      "climb_position": [
+        -1.15,
+        0,
+        2.42
+      ],
+      "exit_points": [
+        [
+          -1.15,
+          3,
+          2.42
+        ],
+        [
+          -1.95,
+          3,
+          2.42
+        ]
+      ],
+      "rung_prefix": "HRSGAccess01_Rung",
+      "handhold_prefix": "HRSGAccess01_Handhold"
+    },
+    {
+      "label": "HRSG flight2",
+      "facing": "north",
+      "bottom": 3,
+      "top": 6,
+      "climb_position": [
+        -3.15,
+        3,
+        2.42
+      ],
+      "exit_points": [
+        [
+          -3.15,
+          6,
+          2.42
+        ],
+        [
+          -2.35,
+          6,
+          2.42
+        ]
+      ],
+      "rung_prefix": "HRSGAccess02_Rung",
+      "handhold_prefix": "HRSGAccess02_Handhold"
+    },
+    {
+      "label": "HRSG flight3",
+      "facing": "north",
+      "bottom": 6,
+      "top": 9.4,
+      "climb_position": [
+        -1.15,
+        6,
+        2.42
+      ],
+      "exit_points": [
+        [
+          -1.15,
+          9.4,
+          2.42
+        ],
+        [
+          -1.95,
+          9.4,
+          2.42
+        ]
+      ],
+      "rung_prefix": "HRSGAccess03_Rung",
+      "handhold_prefix": "HRSGAccess03_Handhold"
+    },
+    {
+      "label": "Intake fixed ladder",
+      "facing": "south",
+      "bottom": 0,
+      "top": 4.4,
+      "climb_position": [
+        2.5,
+        0,
+        -2.37
+      ],
+      "exit_points": [
+        [
+          2.5,
+          4.4,
+          -2.37
+        ],
+        [
+          1.75,
+          4.4,
+          -2.37
+        ]
+      ],
+      "rung_prefix": "FilterLadder_Rung",
+      "handhold_prefix": "FilterLadder_Handhold"
+    }
+  ],
+  "shafts": [
+    {
+      "label": "High rotor through independent intake tunnel",
+      "prefixes": [
+        "Rotor_HighShaft"
+      ],
+      "axis": 0,
+      "center": [
+        0,
+        1.9,
+        0
+      ],
+      "start": 1.65,
+      "end": 2.3
+    },
+    {
+      "label": "Low reduction shaft to east docking face",
+      "prefixes": [
+        "Output_LowShaft",
+        "PortFitting_mechanical_out_out_coupling",
+        "PortFitting_mechanical_out_out_body"
+      ],
+      "axis": 0,
+      "center": [
+        0,
+        1.05,
+        0
+      ],
+      "start": 3.52,
+      "end": 4
+    }
+  ],
+  "bores": [
+    {
+      "label": "Independent cold inlet shaft bore",
+      "prefix": "Intake_CentrebodyBore",
+      "axis": 0,
+      "center": [
+        1.93,
+        1.9,
+        0
+      ],
+      "minimum_radius": 0.1
+    },
+    {
+      "label": "High reduction input bore",
+      "prefix": "Reduction_HighInputBore",
+      "axis": 0,
+      "center": [
+        2.205,
+        1.9,
+        0
+      ],
+      "minimum_radius": 0.1
+    },
+    {
+      "label": "Low reduction output bore",
+      "prefix": "Reduction_LowOutputBore",
+      "axis": 0,
+      "center": [
+        3.51,
+        1.05,
+        0
+      ],
+      "minimum_radius": 0.1
+    }
+  ],
+  "part_bounds": [],
+  "joins": [
+    {
+      "label": "Machine soleplates on ground pads",
+      "a": "Machine_Soleplate",
+      "b": "Machine_Pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Machine crossmembers on soleplates",
+      "a": "Machine_Crossmember",
+      "b": "Machine_Soleplate",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Long skid on crossmembers",
+      "a": "Machine_Skid",
+      "b": "Machine_Crossmember",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Core pedestals on crossmembers",
+      "a": "Turbine_Pedestal",
+      "b": "Machine_Crossmember",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Core saddles on pedestals",
+      "a": "Turbine_Saddle",
+      "b": "Turbine_Pedestal",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Hot core on actual saddle",
+      "a": "Turbine_HotLagging",
+      "b": "Turbine_Saddle",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Compressor on actual saddle",
+      "a": "Turbine_Compressor",
+      "b": "Turbine_Saddle",
+      "tolerance": 0.004
+    },
+    {
+      "label": "High gearbox on base",
+      "a": "Reduction_HighCase",
+      "b": "Reduction_Base",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Low gearbox on base",
+      "a": "Reduction_LowCase",
+      "b": "Reduction_Base",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Gearbox base on crossmembers",
+      "a": "Reduction_Base",
+      "b": "Machine_Crossmember",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Starter mount on pad",
+      "a": "Starter_Mount",
+      "b": "Starter_Pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Starter motor on mount",
+      "a": "Starter_Motor",
+      "b": "Starter_Mount",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Filter legs on pads",
+      "a": "Filter_Leg",
+      "b": "Filter_Pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Filter outriggers on legs",
+      "a": "Filter_Outrigger",
+      "b": "Filter_Leg",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Filter crossheads to outriggers",
+      "a": "Filter_Crosshead",
+      "b": "Filter_Outrigger",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Filter longitudinal beams on legs",
+      "a": "Filter_LongBeam",
+      "b": "Filter_Leg",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Filter corners on crossheads",
+      "a": "Filter_CornerFrame",
+      "b": "Filter_Crosshead",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Filter hood seats on house",
+      "a": "Filter_HoodSeat",
+      "b": [
+        "Filter_CornerFrame",
+        "Filter_Media"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Filter hoods on actual seats",
+      "a": "Filter_WeatherHood",
+      "b": "Filter_HoodSeat",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform01 floor bears on cantilevers",
+      "a": "HRSGPlatform01_Deck",
+      "b": "HRSGPlatform01_Cantilever",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform01 transverse beams contact cantilevers",
+      "a": "HRSGPlatform01_TransverseBeam",
+      "b": "HRSGPlatform01_Cantilever",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform01 door bridge meets platform floor",
+      "a": "HRSGPlatform01_DoorBridge",
+      "b": "HRSGPlatform01_Deck",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform02 floor bears on cantilevers",
+      "a": "HRSGPlatform02_Deck",
+      "b": "HRSGPlatform02_Cantilever",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform02 transverse beams contact cantilevers",
+      "a": "HRSGPlatform02_TransverseBeam",
+      "b": "HRSGPlatform02_Cantilever",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform02 knees meet cantilevers",
+      "a": "HRSGPlatform02_Knee",
+      "b": "HRSGPlatform02_Cantilever",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform02 door bridge meets platform floor",
+      "a": "HRSGPlatform02_DoorBridge",
+      "b": "HRSGPlatform02_Deck",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 feet supported on previous floor",
+      "a": "HRSGAccess02_Foot",
+      "b": "HRSGPlatform01_Deck",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 back feet supported on previous floor",
+      "a": "HRSGAccess02_BackFoot",
+      "b": "HRSGPlatform01_Deck",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform03 floor bears on cantilevers",
+      "a": "HRSGPlatform03_Deck",
+      "b": "HRSGPlatform03_Cantilever",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform03 transverse beams contact cantilevers",
+      "a": "HRSGPlatform03_TransverseBeam",
+      "b": "HRSGPlatform03_Cantilever",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform03 knees meet cantilevers",
+      "a": "HRSGPlatform03_Knee",
+      "b": "HRSGPlatform03_Cantilever",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 feet supported on previous floor",
+      "a": "HRSGAccess03_Foot",
+      "b": "HRSGPlatform02_Deck",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 back feet supported on previous floor",
+      "a": "HRSGAccess03_BackFoot",
+      "b": "HRSGPlatform02_Deck",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess01 stiles meet feet",
+      "a": "HRSGAccess01_Stile",
+      "b": "HRSGAccess01_Foot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess01 handholds meet stiles",
+      "a": "HRSGAccess01_Handhold",
+      "b": "HRSGAccess01_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess01 rungs connect to stiles",
+      "a": "HRSGAccess01_Rung",
+      "b": "HRSGAccess01_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess01 back posts meet feet",
+      "a": "HRSGAccess01_BackPost",
+      "b": "HRSGAccess01_BackFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess01 standoffs meet stiles",
+      "a": "HRSGAccess01_Standoff",
+      "b": "HRSGAccess01_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess01 standoffs meet back posts",
+      "a": "HRSGAccess01_Standoff",
+      "b": "HRSGAccess01_BackPost",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess01 crosshead bears on back posts",
+      "a": "HRSGAccess01_TopCrosshead",
+      "b": "HRSGAccess01_BackPost",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess01 seat meets crosshead",
+      "a": "HRSGAccess01_PlatformSeat",
+      "b": "HRSGAccess01_TopCrosshead",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess01 seat meets receiving structure",
+      "a": "HRSGAccess01_PlatformSeat",
+      "b": [
+        "HRSGPlatform01_Deck",
+        "HRSGPlatform01_Cantilever",
+        "HRSGPlatform01_LongBeam"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 stiles meet feet",
+      "a": "HRSGAccess02_Stile",
+      "b": "HRSGAccess02_Foot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 handholds meet stiles",
+      "a": "HRSGAccess02_Handhold",
+      "b": "HRSGAccess02_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 rungs connect to stiles",
+      "a": "HRSGAccess02_Rung",
+      "b": "HRSGAccess02_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 back posts meet feet",
+      "a": "HRSGAccess02_BackPost",
+      "b": "HRSGAccess02_BackFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 standoffs meet stiles",
+      "a": "HRSGAccess02_Standoff",
+      "b": "HRSGAccess02_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 standoffs meet back posts",
+      "a": "HRSGAccess02_Standoff",
+      "b": "HRSGAccess02_BackPost",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 crosshead bears on back posts",
+      "a": "HRSGAccess02_TopCrosshead",
+      "b": "HRSGAccess02_BackPost",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 seat meets crosshead",
+      "a": "HRSGAccess02_PlatformSeat",
+      "b": "HRSGAccess02_TopCrosshead",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 seat meets receiving structure",
+      "a": "HRSGAccess02_PlatformSeat",
+      "b": [
+        "HRSGPlatform02_Deck",
+        "HRSGPlatform02_Cantilever",
+        "HRSGPlatform02_LongBeam"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 stiles meet feet",
+      "a": "HRSGAccess03_Stile",
+      "b": "HRSGAccess03_Foot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 handholds meet stiles",
+      "a": "HRSGAccess03_Handhold",
+      "b": "HRSGAccess03_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 rungs connect to stiles",
+      "a": "HRSGAccess03_Rung",
+      "b": "HRSGAccess03_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 back posts meet feet",
+      "a": "HRSGAccess03_BackPost",
+      "b": "HRSGAccess03_BackFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 standoffs meet stiles",
+      "a": "HRSGAccess03_Standoff",
+      "b": "HRSGAccess03_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 standoffs meet back posts",
+      "a": "HRSGAccess03_Standoff",
+      "b": "HRSGAccess03_BackPost",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 crosshead bears on back posts",
+      "a": "HRSGAccess03_TopCrosshead",
+      "b": "HRSGAccess03_BackPost",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 seat meets crosshead",
+      "a": "HRSGAccess03_PlatformSeat",
+      "b": "HRSGAccess03_TopCrosshead",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 seat meets receiving structure",
+      "a": "HRSGAccess03_PlatformSeat",
+      "b": [
+        "HRSGPlatform03_Deck",
+        "HRSGPlatform03_Cantilever",
+        "HRSGPlatform03_LongBeam"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "FilterLadder stiles meet feet",
+      "a": "FilterLadder_Stile",
+      "b": "FilterLadder_Foot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FilterLadder handholds meet stiles",
+      "a": "FilterLadder_Handhold",
+      "b": "FilterLadder_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FilterLadder rungs connect to stiles",
+      "a": "FilterLadder_Rung",
+      "b": "FilterLadder_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FilterLadder back posts meet feet",
+      "a": "FilterLadder_BackPost",
+      "b": "FilterLadder_BackFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FilterLadder standoffs meet stiles",
+      "a": "FilterLadder_Standoff",
+      "b": "FilterLadder_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FilterLadder standoffs meet back posts",
+      "a": "FilterLadder_Standoff",
+      "b": "FilterLadder_BackPost",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FilterLadder crosshead bears on back posts",
+      "a": "FilterLadder_TopCrosshead",
+      "b": "FilterLadder_BackPost",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FilterLadder seat meets crosshead",
+      "a": "FilterLadder_PlatformSeat",
+      "b": "FilterLadder_TopCrosshead",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FilterLadder seat meets receiving structure",
+      "a": "FilterLadder_PlatformSeat",
+      "b": [
+        "FilterLanding_Deck",
+        "FilterLanding_Cantilever",
+        "FilterLanding_LongBeam"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Filter landing legs on pads",
+      "a": "FilterLanding_Leg",
+      "b": "FilterLanding_Pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Filter landing beams bear on legs",
+      "a": "FilterLanding_LongBeam",
+      "b": "FilterLanding_Leg",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Filter landing deck bears on beams",
+      "a": "FilterLanding_Deck",
+      "b": "FilterLanding_LongBeam",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Filter landing braces connect to legs",
+      "a": "FilterLanding_Brace",
+      "b": "FilterLanding_Leg",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Collector bottom to shell",
+      "a": "Stack_CollectorBottom",
+      "b": "Stack_CommonCollector",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Collector seat to bottom",
+      "a": "Stack_CollectorSeat",
+      "b": "Stack_CollectorBottom",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Collector seats on portal beams",
+      "a": "Stack_CollectorSeat",
+      "b": "Stack_SupportBeam",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Portal beams on columns",
+      "a": "Stack_SupportBeam",
+      "b": "Stack_LowerPortal",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Portal columns on ground feet",
+      "a": "Stack_LowerPortal",
+      "b": "Stack_Foot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Stack stays touch stay bands",
+      "a": "Stack_HRSGStay",
+      "b": "Stack_StayBand",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Stack stays meet real HRSG frame",
+      "a": "Stack_HRSGStay",
+      "b": [
+        "HRSG_FrameGirt",
+        "HRSG_StackStayGirt"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSG columns bear on foundations",
+      "a": "HRSG_MainColumn",
+      "b": "HRSG_Foundation",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSG girts meet columns or crossheads",
+      "a": "HRSG_FrameGirt",
+      "b": [
+        "HRSG_MainColumn",
+        "HRSG_FrameCrosshead",
+        "HRSG_FrontOutrigger"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Stack cowl supports meet shell",
+      "a": "Stack_CowlStandoff",
+      "b": "Stack_OpenShell",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Stack cowl supports meet cap",
+      "a": "Stack_CowlStandoff",
+      "b": "Stack_RainCap",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess01 cage attaches to stiles",
+      "a": "HRSGAccess01_CageAttachment",
+      "b": "HRSGAccess01_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess01 cage attaches to hoops",
+      "a": "HRSGAccess01_CageAttachment",
+      "b": "HRSGAccess01_LowerCageHoop",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform01 cantilever anchors to frame",
+      "a": "HRSGPlatform01_Cantilever",
+      "b": "HRSG_FrameGirt",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 cage attaches to stiles",
+      "a": "HRSGAccess02_CageAttachment",
+      "b": "HRSGAccess02_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess02 cage attaches to hoops",
+      "a": "HRSGAccess02_CageAttachment",
+      "b": "HRSGAccess02_LowerCageHoop",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform02 cantilever anchors to frame",
+      "a": "HRSGPlatform02_Cantilever",
+      "b": "HRSG_FrameGirt",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform02 knee anchors to frame",
+      "a": "HRSGPlatform02_Knee",
+      "b": "HRSG_KneeGirt",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 cage attaches to stiles",
+      "a": "HRSGAccess03_CageAttachment",
+      "b": "HRSGAccess03_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGAccess03 cage attaches to hoops",
+      "a": "HRSGAccess03_CageAttachment",
+      "b": "HRSGAccess03_LowerCageHoop",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform03 cantilever anchors to frame",
+      "a": "HRSGPlatform03_Cantilever",
+      "b": "HRSG_FrameGirt",
+      "tolerance": 0.004
+    },
+    {
+      "label": "HRSGPlatform03 knee anchors to frame",
+      "a": "HRSGPlatform03_Knee",
+      "b": "HRSG_KneeGirt",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Intake cage attaches to stiles",
+      "a": "FilterLadder_CageAttachment",
+      "b": "FilterLadder_Stile",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Intake cage attaches to hoops",
+      "a": "FilterLadder_CageAttachment",
+      "b": "FilterLadder_LowerCageHoop",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Riser mounting channels to frame",
+      "a": "HotRiser_MountingChannel",
+      "b": [
+        "HRSG_FrameGirt",
+        "HRSG_KneeGirt"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Riser brackets to mounting channels",
+      "a": "HotRiser_WallBracket",
+      "b": "HotRiser_MountingChannel",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Riser brackets to actual duct",
+      "a": "HotRiser_WallBracket",
+      "b": "HotRiser_Vertical",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Drum pressure shell to saddles",
+      "a": "Drum_PressureShell",
+      "b": "Drum_SaddleBand",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Drum saddles to feet",
+      "a": "Drum_SaddleBand",
+      "b": "Drum_SaddleFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Drum feet to actual roof",
+      "a": "Drum_SaddleFoot",
+      "b": "Hero_HRSGCasing_Upper_y+",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Bank suspension rods to rail",
+      "a": "HRSG_BankSuspensionRod",
+      "b": "HRSG_BankSuspensionRail",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Bank suspension rail to crossheads",
+      "a": "HRSG_BankSuspensionRail",
+      "b": "HRSG_BankTopCrosshead",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Bank crossheads to main frame",
+      "a": "HRSG_BankTopCrosshead",
+      "b": "HRSG_FrameGirt",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Steam arms anchor to actual filter frame",
+      "a": "Steam_LowSupportArm",
+      "b": "Filter_Leg",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Steam arms bear pipe",
+      "a": "Steam_LowSupportArm",
+      "b": "Steam_MainDrop",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Contained pot bears on foot",
+      "a": "Blowdown_ContainedPot",
+      "b": "Blowdown_PotFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Fuel frame on pad",
+      "a": "Fuel_SkidFrame",
+      "b": "Fuel_SkidPad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Fuel liquid motor bears on mount",
+      "a": "Fuel_LiquidMotor",
+      "b": "Fuel_LiquidMotorMount",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Fuel liquid pump bears on mount",
+      "a": "Fuel_LiquidPump",
+      "b": "Fuel_LiquidPumpMount",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Liquid control support grounded",
+      "a": "Fuel_LiquidRemoteSupport",
+      "b": [
+        "Fuel_SkidPad",
+        "Fuel_LiquidRemoteFoot"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Oil tank bears on pad",
+      "a": "=Oil_Tank",
+      "b": "Oil_Pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Oil pump feet grounded",
+      "a": "Oil_PumpFoot",
+      "b": "Oil_Pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Oil pumps on feet",
+      "a": "=Oil_Pump",
+      "b": "Oil_PumpFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Oil cooler foot grounded",
+      "a": "Oil_CoolerFoot",
+      "b": "Oil_Pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Oil cooler on foot",
+      "a": "Oil_CoolerCase",
+      "b": "Oil_CoolerFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Oil filters on bridge",
+      "a": "Oil_DuplexFilter",
+      "b": "Oil_FilterMount",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Cabinet base on pad",
+      "a": "Controls_Base",
+      "b": "Controls_Pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Cabinet on base",
+      "a": "Controls_Cabinet",
+      "b": "Controls_Base",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Economiser tubes join headers",
+      "a": "Economiser_HeatedTube",
+      "b": "Economiser_Header",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Economiser brackets support headers",
+      "a": "Economiser_SuspensionBracket",
+      "b": "Economiser_Header",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Economiser brackets connect suspension rods",
+      "a": "Economiser_SuspensionBracket",
+      "b": "HRSG_BankSuspensionRod",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Evaporator tubes join headers",
+      "a": "Evaporator_HeatedTube",
+      "b": "Evaporator_Header",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Evaporator brackets support headers",
+      "a": "Evaporator_SuspensionBracket",
+      "b": "Evaporator_Header",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Evaporator brackets connect suspension rods",
+      "a": "Evaporator_SuspensionBracket",
+      "b": "HRSG_BankSuspensionRod",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Superheater tubes join headers",
+      "a": "Superheater_HeatedTube",
+      "b": "Superheater_Header",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Superheater brackets support headers",
+      "a": "Superheater_SuspensionBracket",
+      "b": "Superheater_Header",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Superheater brackets connect suspension rods",
+      "a": "Superheater_SuspensionBracket",
+      "b": "HRSG_BankSuspensionRod",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpA base to ground pad",
+      "a": "FeedPumpA_Base",
+      "b": "FeedPumps_Pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpA case to real foot",
+      "a": "FeedPumpA_PumpCase",
+      "b": "FeedPumpA_PumpFeet",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpA motor to feet",
+      "a": "FeedPumpA_MotorCase",
+      "b": "FeedPumpA_MotorFeet",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpA motor feet to base",
+      "a": "FeedPumpA_MotorFeet",
+      "b": "FeedPumpA_Base",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpB base to ground pad",
+      "a": "FeedPumpB_Base",
+      "b": "FeedPumps_Pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpB case to real foot",
+      "a": "FeedPumpB_PumpCase",
+      "b": "FeedPumpB_PumpFeet",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpB motor to feet",
+      "a": "FeedPumpB_MotorCase",
+      "b": "FeedPumpB_MotorFeet",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpB motor feet to base",
+      "a": "FeedPumpB_MotorFeet",
+      "b": "FeedPumpB_Base",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Premix nozzles have actual fuel feed",
+      "a": "Premix_Nozzle_",
+      "b": "Premix_FuelFeed_",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpA pump feet to base",
+      "a": "FeedPumpA_PumpFeet",
+      "b": "FeedPumpA_Base",
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpB pump feet to base",
+      "a": "FeedPumpB_PumpFeet",
+      "b": "FeedPumpB_Base",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Internal export branch joins fitting tail",
+      "a": "Exhaust_ExportBranch",
+      "b": "PortFitting_exhaust_out",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Premix feeds connect staging manifold",
+      "a": "Premix_FuelFeed_",
+      "b": "Combustor_StagingManifold",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Cooled gas window beams connect columns",
+      "a": "HRSG_CooledOutletSplitGirt",
+      "b": "HRSG_MainColumn",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Cooled gas window jambs connect split girts",
+      "a": "HRSG_CooledOutletJamb",
+      "b": "HRSG_CooledOutletSplitGirt",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Cooled gas window bridge connects jambs",
+      "a": "HRSG_CooledOutletBridge",
+      "b": "HRSG_CooledOutletJamb",
+      "tolerance": 0.004
+    }
+  ],
+  "circuit_chains": [
+    {
+      "label": "Hot gas to HRSG riser",
+      "members": [
+        "Exhaust_SealedDiffuser",
+        "Exhaust_DiverterCase_x+",
+        "Exhaust_DiverterCase",
+        "HotBranch_Horizontal",
+        "HotBranch_FirstTurn",
+        "HotBranch_SouthLeg",
+        "HotBranch_RisingTurn",
+        "HotRiser_Vertical",
+        "HotRiser_InletTurn",
+        "Hero_HRSGCasing_Upper"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Independent bypass to common collector",
+      "members": [
+        "Exhaust_DiverterCase_z-",
+        "Bypass_DiverterSocket",
+        "Bypass_SealedDuct",
+        "Bypass_CollectorSocket",
+        "Stack_CommonCollector"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Cooled HRSG gas to common stack",
+      "members": [
+        "HRSG_CollectionWell_z-",
+        "CooledGas_SealedCollar",
+        "CooledGas_Outlet",
+        "CooledGas_SealedCollar",
+        "Stack_CommonCollector",
+        "Stack_OpenShell"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Common collector to exhaust docking",
+      "members": [
+        "Stack_CommonCollector",
+        "Export_CollectorSocket",
+        "PortFitting_exhaust_out"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpA feedwater pressure path",
+      "members": [
+        "Water_IndependentBankRun",
+        "FeedPumpA_Suction",
+        "FeedPumpA_PumpCase",
+        "FeedPumpA_Discharge",
+        "Feedwater_EconomiserInlet",
+        "Economiser_Header",
+        "Economiser_HeatedTube",
+        "Economiser_Header",
+        "Economiser_DrumFeed",
+        "Drum_FeedNozzle",
+        "Drum_PressureShell"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "FeedPumpB feedwater pressure path",
+      "members": [
+        "Water_IndependentBankRun",
+        "FeedPumpB_Suction",
+        "FeedPumpB_PumpCase",
+        "FeedPumpB_Discharge",
+        "Feedwater_EconomiserInlet",
+        "Economiser_Header",
+        "Economiser_HeatedTube",
+        "Economiser_Header",
+        "Economiser_DrumFeed",
+        "Drum_FeedNozzle",
+        "Drum_PressureShell"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Natural circulation",
+      "members": [
+        "Drum_PressureShell",
+        "Drum_CirculationNozzle",
+        "Drum_UnheatedDowncomer",
+        "Evaporator_Header",
+        "Evaporator_HeatedTube",
+        "Evaporator_Header",
+        "Evaporator_MixtureReturn",
+        "Drum_CirculationNozzle",
+        "Drum_PressureShell"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Superheated steam to south export",
+      "members": [
+        "Drum_PressureShell",
+        "Steam_DrumTakeoffNozzle",
+        "Steam_DrumToSuperheater",
+        "Superheater_Header",
+        "Superheater_HeatedTube",
+        "Superheater_Header",
+        "Steam_SuperheaterOutlet",
+        "Steam_MainDrop",
+        "PortFitting_steam_out"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Contained drum blowdown",
+      "members": [
+        "Drum_PressureShell",
+        "Drum_BlowdownNozzle",
+        "Drum_ContainedBlowdown",
+        "Blowdown_ContainedPot"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Contained warmup drain",
+      "members": [
+        "Steam_StopValveBody",
+        "Steam_WarmupDrain",
+        "Blowdown_ContainedPot"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "gas independent fuel feed",
+      "members": [
+        "PortFitting_fuel_area__fuel_gas_in",
+        "Fuel_GasInlet",
+        "Fuel_ChangeoverFeed_fuel_gas_in",
+        "Fuel_ChangeoverManifold",
+        "Fuel_CombustorDelivery",
+        "Combustor_StagingManifold"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "liquid independent fuel feed",
+      "members": [
+        "PortFitting_fuel_area__fuel_liquid_in",
+        "Fuel_LiquidInlet",
+        "Fuel_ChangeoverManifold",
+        "Fuel_CombustorDelivery",
+        "Combustor_StagingManifold"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Closed oil supply circuit",
+      "members": [
+        "=Oil_Tank",
+        "Oil_TankSuctionManifold",
+        "Oil_PumpSuction",
+        "=Oil_Pump",
+        "Oil_PumpToFilter",
+        "Oil_DuplexFilter",
+        "Oil_FilterToHeader",
+        "Oil_FilteredToCooler",
+        "Oil_CoolerCase",
+        "Oil_CoolerToSupply",
+        "Oil_PressureHeader"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Closed bearing oil return",
+      "members": [
+        "Oil_PressureHeader",
+        "Oil_BearingFeed",
+        "Oil_BearingFeedBlock",
+        "Oil_BearingDrain",
+        "Oil_ReturnHeader",
+        "Oil_ReturnToTank",
+        "=Oil_Tank"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Closed gearbox oil return",
+      "members": [
+        "Oil_PressureHeader",
+        "Oil_GearboxFeed",
+        "Reduction_HighCase",
+        "Oil_GearboxDrain",
+        "Oil_ReturnHeader",
+        "Oil_ReturnToTank",
+        "=Oil_Tank"
+      ],
+      "tolerance": 0.004
+    }
+  ],
+  "separations": [
+    {
+      "label": "High shaft clear of inlet structure",
+      "a": "Rotor_HighShaft",
+      "b": [
+        "Intake_CentrebodyBore",
+        "Intake_CentrebodyStrut",
+        "Intake_FixedGuideVane"
+      ]
+    },
+    {
+      "label": "Output shaft clear of guard",
+      "a": "Output_LowShaft",
+      "b": [
+        "Output_NeutralGuard",
+        "Output_GuardEnd",
+        "Output_GuardFrame"
+      ]
+    },
+    {
+      "label": "Cooler fan clear of housing",
+      "a": "OilCoolerFan_",
+      "b": "Oil_CoolerCase"
+    },
+    {
+      "label": "Cooler fan clear of guard",
+      "a": "OilCoolerFan_",
+      "b": "Oil_CoolerGuard"
+    },
+    {
+      "label": "Main steam clear of ladder frame",
+      "a": "Steam_MainDrop",
+      "b": [
+        "HRSGAccess01_BackPost",
+        "HRSGAccess01_Stile"
+      ]
+    },
+    {
+      "label": "Downcomer clear of upper deck",
+      "a": "Drum_UnheatedDowncomer",
+      "b": "HRSGPlatform03_Deck"
+    },
+    {
+      "label": "Return pipe clear of upper deck",
+      "a": "Evaporator_MixtureReturn",
+      "b": "HRSGPlatform03_Deck"
+    },
+    {
+      "label": "Blowdown clear of turbine core",
+      "a": "Drum_ContainedBlowdown",
+      "b": [
+        "Turbine_HotLagging",
+        "Turbine_AnnularCombustor",
+        "Turbine_Compressor"
+      ]
+    },
+    {
+      "label": "Riser clear of structural girts",
+      "a": "HotRiser_Vertical",
+      "b": [
+        "HRSG_FrameGirt",
+        "HRSG_KneeGirt"
+      ]
+    }
+  ],
+  "clear_rays": [
+    {
+      "label": "High gearbox face hole",
+      "start": [
+        2.1,
+        1.9,
+        0
+      ],
+      "end": [
+        2.28,
+        1.9,
+        0
+      ],
+      "obstacle_prefixes": [
+        "Reduction_HighCase"
+      ]
+    },
+    {
+      "label": "Low gearbox face hole",
+      "start": [
+        3.45,
+        1.05,
+        0
+      ],
+      "end": [
+        3.65,
+        1.05,
+        0
+      ],
+      "obstacle_prefixes": [
+        "Reduction_LowCase"
+      ]
+    },
+    {
+      "label": "Cold air down throat into plenum",
+      "start": [
+        1.93,
+        3.12,
+        0
+      ],
+      "end": [
+        1.93,
+        2.3,
+        0
+      ],
+      "obstacle_prefixes": [
+        "Intake_AnnularPlenum"
+      ]
+    },
+    {
+      "label": "HRSG branch first corner clear",
+      "start": [
+        -3.4,
+        1.9,
+        0
+      ],
+      "end": [
+        -3.4,
+        1.9,
+        0.5
+      ],
+      "obstacle_prefixes": [
+        "HotBranch_Horizontal",
+        "HotBranch_FirstTurn",
+        "HotBranch_SouthLeg"
+      ]
+    },
+    {
+      "label": "HRSG vertical turn clear",
+      "start": [
+        -3.4,
+        1.9,
+        0.9
+      ],
+      "end": [
+        -3.4,
+        2.5,
+        0.9
+      ],
+      "obstacle_prefixes": [
+        "HotBranch_SouthLeg",
+        "HotBranch_RisingTurn",
+        "HotRiser_Vertical"
+      ]
+    },
+    {
+      "label": "HRSG upper inlet opening clear",
+      "start": [
+        -3.4,
+        8.95,
+        0.95
+      ],
+      "end": [
+        -3.4,
+        8.95,
+        0.35
+      ],
+      "obstacle_prefixes": [
+        "HotRiser_InletTurn",
+        "Hero_HRSGCasing_Upper_z+"
+      ]
+    },
+    {
+      "label": "Collection well joins lower plenum",
+      "start": [
+        -3.25,
+        2.55,
+        -1.2
+      ],
+      "end": [
+        -3.25,
+        3.15,
+        -1.2
+      ],
+      "obstacle_prefixes": [
+        "HRSG_CollectionWell",
+        "HRSG_LowerCollectionPlenum"
+      ]
+    },
+    {
+      "label": "Collector bypass bore open",
+      "start": [
+        -2.4,
+        1.9,
+        -2.25
+      ],
+      "end": [
+        -2.9,
+        1.9,
+        -2.25
+      ],
+      "obstacle_prefixes": [
+        "Stack_CommonCollector"
+      ]
+    },
+    {
+      "label": "Collector cooled gas bore open",
+      "start": [
+        -3.1,
+        2.78,
+        -1.5
+      ],
+      "end": [
+        -3.1,
+        2.78,
+        -2.1
+      ],
+      "obstacle_prefixes": [
+        "Stack_CommonCollector"
+      ]
+    },
+    {
+      "label": "Collector export bore open",
+      "start": [
+        -3,
+        3.2,
+        -2.5
+      ],
+      "end": [
+        -3,
+        3.2,
+        -2.95
+      ],
+      "obstacle_prefixes": [
+        "Stack_CommonCollector"
+      ]
+    },
+    {
+      "label": "Cooled gas passage clear of structural frame",
+      "start": [
+        -3.1,
+        2.78,
+        -1.3
+      ],
+      "end": [
+        -3.1,
+        2.78,
+        -2.1
+      ],
+      "obstacle_prefixes": [
+        "HRSG_FrameGirt",
+        "HRSG_FrameCrosshead",
+        "HRSG_MainColumn",
+        "HRSG_CooledOutlet"
+      ]
+    }
+  ],
+  "lod_counts": [
+    {
+      "label": "18 distinct premix nozzle bodies",
+      "prefix": "Premix_Nozzle_",
+      "expected": 18
+    },
+    {
+      "label": "One high turbine shaft",
+      "prefix": "Rotor_HighShaft",
+      "expected": 1
+    },
+    {
+      "label": "One low output shaft",
+      "prefix": "Output_LowShaft",
+      "expected": 1
+    },
+    {
+      "label": "18 physical nozzle fuel feeds",
+      "prefix": "Premix_FuelFeed_",
+      "expected": 18
+    }
+  ]
+}

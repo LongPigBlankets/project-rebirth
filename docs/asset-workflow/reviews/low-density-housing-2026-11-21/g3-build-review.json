@@ -1,0 +1,109 @@
+{
+  "asset": "housing_g3",
+  "status": "approved-installed",
+  "installed": true,
+  "concept": ".asset-image/low-density-housing-2026-11-21/concepts/housing_g3-v1.png",
+  "builder": "tools/blender/shared_house_g3.py",
+  "source": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/housing_g3.blend",
+  "runtime_candidate": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/housing_g3.glb",
+  "source_sha256": "756b814ae002ea2683d2d7d8afb6748d616f102ac5cdcb4c13b53e5413b6bbc5",
+  "glb_sha256": "4398bbfc5d2184d43c0e7084eb7bf8c2e1abf1a8312908a937c2bef38f08b0bc",
+  "godot_review": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/godot-test.log",
+  "renders": {
+    "overview": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/overview.png",
+    "reverse": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/reverse.png",
+    "ground-floor": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/ground-floor.png",
+    "upper-floor": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/upper-floor.png",
+    "kitchen": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/kitchen.png",
+    "washroom": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/washroom.png"
+  },
+  "sleep_capacity": 15,
+  "beds_per_floor": [
+    5,
+    10
+  ],
+  "plot_m": [
+    16,
+    10
+  ],
+  "lods": {
+    "near": {
+      "triangles": 88440,
+      "bounds": [
+        [
+          -7.95,
+          -4.94,
+          0.0
+        ],
+        [
+          7.95,
+          4.992,
+          7.396
+        ]
+      ],
+      "parts": 268
+    },
+    "medium": {
+      "triangles": 24542,
+      "bounds": [
+        [
+          -7.95,
+          -4.94,
+          0.0
+        ],
+        [
+          7.95,
+          4.992,
+          7.396
+        ]
+      ],
+      "parts": 114
+    },
+    "far": {
+      "triangles": 11904,
+      "bounds": [
+        [
+          -7.95,
+          -4.94,
+          0.0
+        ],
+        [
+          7.95,
+          4.992,
+          7.396
+        ]
+      ],
+      "parts": 106
+    }
+  },
+  "dining_places": 15,
+  "house_m": [
+    12.4,
+    7.6
+  ],
+  "individual_beds": 15,
+  "bathrooms": 2,
+  "toilets": 2,
+  "handbasins": 2,
+  "baths": 2,
+  "kitchen_sinks": 1,
+  "installed_source": "art_source/housing/housing_g3.blend",
+  "installed_model": "assets/buildings/housing/housing_g3.glb",
+  "owner_approval_date": "2026-11-22",
+  "live_checks": {
+    "sleep": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/live-sleep.log",
+    "model_and_menu": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/live-model.log",
+    "import": ".asset-image/low-density-housing-2026-11-21/builds/g3-v2/live-import.log"
+  },
+  "provisional_construction": {
+    "cost": {
+      "brick": 24,
+      "sawn_lumber": 12,
+      "roof_tiles": 8,
+      "window_frame": 4,
+      "window_glazing": 4,
+      "piping": 4
+    },
+    "hours": 36
+  }
+}

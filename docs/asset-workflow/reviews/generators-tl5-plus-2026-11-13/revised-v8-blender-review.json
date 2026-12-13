@@ -1,0 +1,188 @@
+{
+  "date": "2026-11-14",
+  "revision": "paired-v8",
+  "status": "owner-approved and installed",
+  "authorization": "Owner: Revise and show new renders",
+  "installed": true,
+  "installation_authorized_for_revision": true,
+  "footprint_m": [
+    10,
+    8
+  ],
+  "changes": [
+    "Actual axial casing lengths5.4m and6.8m, excluding ancillary hardware, compared with measuredG4 4.30m.",
+    "Brighter family-local light-grey casings and G6 gantry; narrower red curved service panels; charcoal access surfaces and yellow safety details retained.",
+    "West drive relocated, cabinets movedoutboard, compactG6exciter and normal-entry field lead; actual connected oil-level glass addsonefunctionalaccentgroup."
+  ],
+  "tests": {
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 495 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 13 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 38 checks, 0 failures"
+  },
+  "godot_preview": {
+    "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/preview-v8-growth-contrast/preview-report.json",
+    "sha256": "35247426d71ae5bed08d8849865953c387988f38b5b11aff008ec798b7a92c49",
+    "passed": true,
+    "scope": "NewG4->G5->G6 steps; historicalG4metrics injected only into isolated preview catalog from measured source."
+  },
+  "historical_ladder_limit": "The installedG2->G3 silhouette remains10%vs20%target, previously measured in preview-v6-rendered. Current scoped run capturesG4/G5/G6 only; absentG1-G3masks are logged and not interpreted as measured passes. No historicasset or threshold changed.",
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/paired-v8-independent-review.json",
+  "geometry_checks": 4380,
+  "motion": "Articulated rest pose only; no operating simulation or animation certification.",
+  "assets": {
+    "generator_g5": {
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/generator_g5.blend",
+      "source_sha256": "ccc9eb8008881f81a64e8f0c7dfff43c8616fb0810332aa0fb577a849c91f448",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/generator_g5.glb",
+      "glb_sha256": "4263e189b72bf212a830f2c92ac90c6f4db57546ec347916a0845c64f173281a",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v8/generator_g5_metrics.json",
+      "metrics_sha256": "f20957d5c9cad6c97167b8ebfd10dab22e6f2f931c77fee03c33261845973e05",
+      "design": {
+        "hero": {
+          "min": [
+            -3.450000047683716,
+            0.29999950528144836,
+            -2.3000001907348633
+          ],
+          "max": [
+            1.9499999284744263,
+            1.8000001907348633,
+            2.3000001907348633
+          ],
+          "size": [
+            5.399999976158142,
+            1.500000685453415,
+            4.600000381469727
+          ],
+          "objects": [
+            "A_Hero_MainShell",
+            "B_Hero_MainShell"
+          ],
+          "measure_m": 5.399999976158142
+        },
+        "accent_count": 4
+      },
+      "coverage": {
+        "paint": 0.2394,
+        "accent": 0.0309,
+        "signal_red": 0.0,
+        "port_band": 0.0018,
+        "emissive": 0.0,
+        "unknown": 0.0,
+        "strategy_paint": 0.2729,
+        "strategy_accent": 0.0334,
+        "dominant_accents": [],
+        "overrides": {},
+        "port_band_expected": 0.002,
+        "port_band_min": 0.001
+      },
+      "lods": {
+        "near": {
+          "triangles": 49732,
+          "surfaces": 23
+        },
+        "medium": {
+          "triangles": 21840,
+          "surfaces": 22
+        },
+        "far": {
+          "triangles": 13592,
+          "surfaces": 22
+        }
+      },
+      "renders": {
+        "iso": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g5-revised-iso.png",
+          "sha256": "63c6d1b244ec3532c9a5665562d9947da8279c22928fcc6349887d32c35a660d"
+        },
+        "ne": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g5-revised-ne.png",
+          "sha256": "d836272b05a01bc8067d7ff8fc1c30e272ae4dfd7d2f3124b70f59510557d875"
+        },
+        "top": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g5-revised-top.png",
+          "sha256": "60ff84997c0442fc9c9c1bba795d0df9d86684f9888db86d17a4edab2981d378"
+        }
+      }
+    },
+    "generator_g6": {
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/generator_g6.blend",
+      "source_sha256": "b0a36243cbca28355c7aaa98c962f890286ad75bade06f3b03b3d5875455a71b",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/generator_g6.glb",
+      "glb_sha256": "482fd4bcf05f176ca2a2653a73d96838e5b322f52ae41faceacd7e96d812b4d3",
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v8/generator_g6_metrics.json",
+      "metrics_sha256": "e299d9f7095a6f01afdf5b9e870d9522964c1baf21c3af0bbb988ff7d866ed1a",
+      "design": {
+        "hero": {
+          "min": [
+            -3.450000286102295,
+            0.09999947994947433,
+            -2.5
+          ],
+          "max": [
+            3.3500001430511475,
+            2.000000476837158,
+            2.5
+          ],
+          "size": [
+            6.800000429153442,
+            1.9000009968876839,
+            5.0
+          ],
+          "objects": [
+            "A_Hero_MainShell",
+            "B_Hero_MainShell"
+          ],
+          "measure_m": 6.800000429153442
+        },
+        "accent_count": 5
+      },
+      "coverage": {
+        "paint": 0.2332,
+        "accent": 0.0503,
+        "signal_red": 0.0,
+        "port_band": 0.0014,
+        "emissive": 0.0,
+        "unknown": 0.0,
+        "strategy_paint": 0.2619,
+        "strategy_accent": 0.0467,
+        "dominant_accents": [],
+        "overrides": {},
+        "port_band_expected": 0.002,
+        "port_band_min": 0.001
+      },
+      "lods": {
+        "near": {
+          "triangles": 63332,
+          "surfaces": 33
+        },
+        "medium": {
+          "triangles": 28392,
+          "surfaces": 32
+        },
+        "far": {
+          "triangles": 18180,
+          "surfaces": 32
+        }
+      },
+      "renders": {
+        "iso": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g6-revised-iso.png",
+          "sha256": "21bde1f991672ae5df7f46c720fb66fd019779fa3d5d6ca4bebb2cce33680ada"
+        },
+        "ne": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g6-revised-ne.png",
+          "sha256": "aad76de5c519ff09b4b1bcdf9b9c29f0f8d990129f417294965b0823b573a3bb"
+        },
+        "top": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v8/generator_g6-revised-top.png",
+          "sha256": "2e6a3980a391decb86b0bfdc549f34675ca46c708898da1ca79c888e04106af7"
+        }
+      }
+    }
+  },
+  "independent_review_sha256": "e247eb83373ff7350e600e5a00f667cbb2921949431680930dedf5b65c070a6a",
+  "installation_status": "owner-approved paired-v8 installed2026-11-14",
+  "installation_authorized": true,
+  "installation_receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/generators-g5-g6-2026-11-14/installed.json"
+}

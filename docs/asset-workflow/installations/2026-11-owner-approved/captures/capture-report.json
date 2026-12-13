@@ -1,0 +1,51 @@
+{
+  "captures": [
+    {
+      "assets": [
+        "assembly_g1",
+        "assembly_g2",
+        "assembly_g3",
+        "assembly_g4",
+        "drawing_extrusion",
+        "drawing_extrusion_g2",
+        "drawing_extrusion_g3",
+        "machine_works"
+      ],
+      "image": "res://docs/asset-workflow/installations/2026-11-owner-approved/captures/manufacturing.png",
+      "placed": 8
+    },
+    {
+      "assets": [
+        "furnace",
+        "process_heat_recovery",
+        "process_heat_recovery_g2",
+        "dam_4x2"
+      ],
+      "image": "res://docs/asset-workflow/installations/2026-11-owner-approved/captures/thermal-and-dam.png",
+      "placed": 4
+    },
+    {
+      "assets": [
+        "boiler",
+        "coking_furnace",
+        "heat_source",
+        "campfire",
+        "kiln",
+        "oven",
+        "pump",
+        "storage",
+        "tent"
+      ],
+      "image": "res://docs/asset-workflow/installations/2026-11-owner-approved/captures/legacy-buildings.png",
+      "placed": 9
+    },
+    {
+      "assets": [
+        "digsite"
+      ],
+      "image": "res://docs/asset-workflow/installations/2026-11-owner-approved/captures/digsite.png",
+      "placed": 1
+    }
+  ],
+  "failures": []
+}

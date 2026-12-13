@@ -1,0 +1,96 @@
+{
+  "asset": "additive_works_g3",
+  "status": "installed",
+  "review_date": "2026-11-25",
+  "installed": true,
+  "tech_level": 5,
+  "footprint_m": [
+    10,
+    10
+  ],
+  "footprint_tiles": [
+    5,
+    5
+  ],
+  "concept": ".asset-image/additive-works/concepts/additive_works_g3-v1.png",
+  "source": ".asset-image/additive-works/builds/g3-v7/additive_works_g3.blend",
+  "runtime_candidate": ".asset-image/additive-works/builds/g3-v7/additive_works_g3.glb",
+  "metrics": ".asset-image/additive-works/builds/g3-v7/additive_works_g3_metrics.json",
+  "renders": {
+    "cycle-inspection": ".asset-image/additive-works/builds/g3-v7/cycle-inspection.png",
+    "cycle-recoat": ".asset-image/additive-works/builds/g3-v7/cycle-recoat.png",
+    "fibre_detail": ".asset-image/additive-works/builds/g3-v7/fibre_detail.png",
+    "inspection-and-recoat": ".asset-image/additive-works/builds/g3-v7/inspection-and-recoat.png",
+    "mechanism": ".asset-image/additive-works/builds/g3-v7/mechanism.png",
+    "overview": ".asset-image/additive-works/builds/g3-v7/overview.png",
+    "reverse": ".asset-image/additive-works/builds/g3-v7/reverse.png"
+  },
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 1046,
+      "medium": 793,
+      "far": 670
+    },
+    "packed_images": 33
+  },
+  "preview": ".asset-image/additive-works/review-motion-g3-v7/preview-report.json",
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 947 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 19 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 28 checks, 0 failures"
+  },
+  "design": "10 \u00d7 10 m (5 \u00d7 5 tiles). Sealed build chamber with a visible recoater and build piston, separate circulation ducts, roof optics, recovery station and transfer trolley.",
+  "files_sha256": {
+    ".asset-image/additive-works/builds/g3-v7/additive_works_g3.blend": "b2876baac39cb8802abe91579aa13d07a2b2ea4b4b9541d9802e3dfc4d8a1f6f",
+    ".asset-image/additive-works/builds/g3-v7/additive_works_g3.glb": "878b9e5a03c314c8699c1c507f2644a67f3480b1cf20dc4d095423ab1bfc2585",
+    ".asset-image/additive-works/builds/g3-v7/additive_works_g3_metrics.json": "5873a278ee4ccc4226761654bd7a7f80a8bd97777d7f11d0db6e9eeb8677b80f",
+    ".asset-image/additive-works/review-motion-g3-v7/preview-report.json": "9aa99065e35d72e2b7ae5562762a03f67d75f5472b6c5f9808c882ba5fc72173",
+    ".asset-image/additive-works/builds/g3-v7/engineering-check.json": "86292448cbfa42063423d760453eeb936c817757796505289f0406c81ed65c65",
+    ".asset-image/additive-works/builds/g3-v7/service-mesh-audit.json": "baaafbd8551caebc5b6dcb783e4394705ffd258ab93ccbe4badf4e8f6f37cc21",
+    ".asset-image/additive-works/builds/g3-v7/motion-clearance.json": "73933aed4e84000f595c32c61695befd40158bd1d477c14b9ca3b82c10e165a4",
+    ".asset-image/additive-works/concepts/additive_works_g3-v1.png": "f53e80d4fd2568ce4db823c9bc930fe2d6462bf29506ca6ff1089a9939441225",
+    ".asset-image/additive-works/builds/g3-v7/cycle-inspection.png": "385e4df19ddb8935e3fa87db292b70a4ba700f364d4e75826c8fb4940c607271",
+    ".asset-image/additive-works/builds/g3-v7/cycle-recoat.png": "ef759df6e56da2c55d1469c8574c8606e809cc6b3da40c59830c0368e3c69e71",
+    ".asset-image/additive-works/builds/g3-v7/fibre_detail.png": "eab573c058604382653d4b4d722c6ae86376aa506f2b6c2f0cb968ca7123847d",
+    ".asset-image/additive-works/builds/g3-v7/inspection-and-recoat.png": "e06abb7333d2c628b8c81229d409c824c2ffc9285f0826871f9fdd134671f960",
+    ".asset-image/additive-works/builds/g3-v7/mechanism.png": "4f3c93f35ab3f76f60c8c7476326723f32e5473c5bfd3bd53f362b38d8fd23a3",
+    ".asset-image/additive-works/builds/g3-v7/overview.png": "b528184193ec680baa1e4dd4380ec9a4b19aef96555fe95ede6165d0af8d1255",
+    ".asset-image/additive-works/builds/g3-v7/reverse.png": "8df60ee1e1d80af5ce06fdbf44c6f18037a5ceba5afc3e445ac20433aaa30339"
+  },
+  "engineering_check": ".asset-image/additive-works/builds/g3-v7/engineering-check.json",
+  "route_contacts": ".asset-image/additive-works/builds/g3-v7/service-mesh-audit.json",
+  "engineering_scope": "Triangle contact and solid-containment checks at 213 sampled poses per LOD for the recoater, build piston, dispenser piston, blower and sieve. Independent static service routing check on 17 runs at every LOD. Inspection poses are staged, with lighter glazing in the cycle detail images.",
+  "motion_clearance": ".asset-image/additive-works/builds/g3-v7/motion-clearance.json",
+  "installed_source": "art_source/additive_works/additive_works_g3.blend",
+  "installed_runtime": "res://assets/buildings/additive_works/additive_works_g3.glb",
+  "acceptance": "art_source/additive_works/additive_works_g3_acceptance.json",
+  "owner_approval": "Owner approved the revised TL5 Additive Works G3 motion revision and requested installation on 2026-11-25.",
+  "installed_glb_sha256": "cd5e2e74273a6ea7a9188a1114dfa21fcae2361cf6d564a1f31c0eea131961fa",
+  "installation_checks": {
+    "record": ".asset-image/promotions/additive_works_g3-20261125-182926/promotion.json",
+    "installed_assets": [
+      "additive_works_g3 matches approved scene, mesh streams and 21 texture images"
+    ],
+    "preexisting_test_failures": [
+      "ERROR: burner_g3 is painted as metallurgy",
+      "ERROR: Connectable building has a detailed model housing_g3",
+      "ERROR: Connectable building has a detailed model housing_g4",
+      "ERROR: Connectable building has a detailed model housing_g5",
+      "ERROR: Connectable building has a detailed model dense_housing_g1",
+      "ERROR: Connectable building has a detailed model dense_housing_g2",
+      "ERROR: Connectable building has a detailed model dense_housing_g3"
+    ],
+    "summaries": {
+      "style_tokens_test": "STYLE_TOKENS_TEST: 835 checks, 1 failures",
+      "schema_test": "SCHEMA_TESTS: 1313 checks, 0 failures",
+      "catalog_validation_test": "CATALOG_VALIDATION_TEST: 1456 checks, 0 failures",
+      "port_heights_test": "PORT_HEIGHTS_TEST: 1498 checks, 6 failures",
+      "generated_modules_test": "GENERATED_MODULES_TEST: 2173 checks, 0 failures (162 routed modules)",
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 338 checks, 0 failures"
+    }
+  }
+}

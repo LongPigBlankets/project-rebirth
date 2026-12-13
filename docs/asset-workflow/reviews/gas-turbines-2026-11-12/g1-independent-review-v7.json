@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-12",
+  "asset": "gas_turbine_g1",
+  "revision": "v7",
+  "reviewer": "batch_design_review",
+  "verdict": "ready_for_owner_blender_review",
+  "critical_findings": 0,
+  "major_findings": 0,
+  "scope": "Saved Blender geometry/access/mechanism and final Blender front/reverse views. Runtime gates owned by coordinator; no installation or operating certification.",
+  "source": {
+    "path": ".asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v7/gas_turbine_g1.blend",
+    "sha256": "4ef324ee7596abd7b10474bd427a4209a04755cfda12de3dcb0c6bd70028e393"
+  },
+  "runtime_artifact": {
+    "path": ".asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v7/gas_turbine_g1.glb",
+    "sha256": "e80e6f8fae84491c3ff1ffea4d81cdb2146ef81916d5c1b4f068302f30355c7e"
+  },
+  "builder": {
+    "path": "tools/blender/gas_turbine_builder.py",
+    "sha256": "92925ccbb228ed259489e122703c5042a292ac0145fc65f1f58bfdbb6c53dd19"
+  },
+  "audit_tool": {
+    "path": "tools/blender/gas_turbine_access_audit.py",
+    "sha256": "3ae78de0acdee4ce6ecd81635499596d49b22b13bea79359c5c7195742fb9e76"
+  },
+  "layout": {
+    "path": "docs/asset-workflow/reviews/gas-turbines-2026-11-12/gas_turbine_g1-audit-layout.json",
+    "sha256": "63e1c285b5c4552565bd88fdb3a6d5468c441aa772bf60849b523272178b4ebb"
+  },
+  "checks_total": 2496,
+  "audits": [
+    {
+      "path": ".asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v7/access-audit-near.json",
+      "sha256": "cab66a78ede91ac15a3ef1474f7bf54f31f56e3a06ee2a5598175c8e901c8ee6",
+      "lod": "near",
+      "checks": 832,
+      "passed": true,
+      "source_sha256": "4ef324ee7596abd7b10474bd427a4209a04755cfda12de3dcb0c6bd70028e393",
+      "layout_sha256": "63e1c285b5c4552565bd88fdb3a6d5468c441aa772bf60849b523272178b4ebb"
+    },
+    {
+      "path": ".asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v7/access-audit-medium.json",
+      "sha256": "8baf7808711da311b595395589a0b4f5311e7e9d459b96b37fc6cdce8da508fe",
+      "lod": "medium",
+      "checks": 832,
+      "passed": true,
+      "source_sha256": "4ef324ee7596abd7b10474bd427a4209a04755cfda12de3dcb0c6bd70028e393",
+      "layout_sha256": "63e1c285b5c4552565bd88fdb3a6d5468c441aa772bf60849b523272178b4ebb"
+    },
+    {
+      "path": ".asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v7/access-audit-far.json",
+      "sha256": "dcce456bf9b5b698fb085d8d3a3d785556a9009a58639e5d592cb31072f18db3",
+      "lod": "far",
+      "checks": 832,
+      "passed": true,
+      "source_sha256": "4ef324ee7596abd7b10474bd427a4209a04755cfda12de3dcb0c6bd70028e393",
+      "layout_sha256": "63e1c285b5c4552565bd88fdb3a6d5468c441aa772bf60849b523272178b4ebb"
+    }
+  ],
+  "visuals": [
+    {
+      "path": ".asset-image/gas-turbines-2026-11-12/renders/v7/gas_turbine_g1-iso.png",
+      "sha256": "e70546ad9f93010940d25cb3313dd22b2b1f6bb38ebe9dc92023d7e29d4dc7b1",
+      "inspected": true
+    },
+    {
+      "path": ".asset-image/gas-turbines-2026-11-12/renders/v7/gas_turbine_g1-reverse-iso.png",
+      "sha256": "c18cae5cee144c7fdc24c9843945513ca5f16d3819e107a0caec1fc70a35312e",
+      "inspected": true
+    }
+  ],
+  "supersedes": "g1-independent-review-v6.json",
+  "revision_note": "Material-only lighter scoped iron finish following v6 neutral lagging adjustment. Both final views retain readable dark grey structure, silver cold core, white insulation and red filter. Exact v7 geometry/access re-audited.",
+  "coordinator_runtime_status": "Coordinator reports v7 full Godot preview passed; this receipt independently covers saved Blender source and final Blender views."
+}

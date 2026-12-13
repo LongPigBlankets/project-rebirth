@@ -1,0 +1,62 @@
+{
+  "asset": "electrolyser_g1",
+  "date": "2026-11-14",
+  "status": "reviewed-installed",
+  "build_authorized": true,
+  "appearance_approved": true,
+  "installation_authorized": true,
+  "installed": true,
+  "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/build-v4",
+  "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/build-v4/electrolyser_g1.blend",
+  "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/build-v4/electrolyser_g1.glb",
+  "renders": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/studio-v4/electrolyser_g1-front.png",
+    "detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/studio-v4/electrolyser_g1-detail.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/studio-v4/electrolyser_g1-reverse.png"
+  },
+  "geometry_checks": {
+    "passed": true,
+    "count": 23,
+    "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/geometry-checks-v4.json"
+  },
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 1580,
+      "medium": 1016,
+      "far": 938
+    },
+    "packed_images": 24
+  },
+  "triangles": {
+    "near": 79522,
+    "medium": 37464,
+    "far": 21756
+  },
+  "runtime": {
+    "import_passed": true,
+    "candidate_checks": 177,
+    "contract_checks": 36,
+    "failed_gate": "Terrain luminance contrast0.02, required0.10; appearance draft only, not promotion ready.",
+    "report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g1-detail/runtime-v4/preview-report.json"
+  },
+  "limitations": [
+    "Articulated parked front-row hoist; no full-bank lifting animation or process simulation.",
+    "Owner-directed installation retains approved appearance with recorded terrain-contrast exception."
+  ],
+  "paid_image_requests_this_pass": 0,
+  "hashes": {
+    "electrolyser_g1.blend": "9422f0903b15e5beec876bdbe5d47897ba9800eab3f0e59afec9285edcf97abd",
+    "electrolyser_g1.glb": "ea5b830d2fa65ca402fc9e6521c2f9b8e351a21e43ace6b3af0a00ba8c6d5d1b"
+  },
+  "independent_review": {
+    "reviewer": "/root/electrolyser_g1_review",
+    "verdict": "ready-for-owner-appearance-review",
+    "critical": 0,
+    "major": 0,
+    "minor": 0,
+    "scope": "Updated source,23 bounded mesh checks and final front render; all prior bounded findings resolved; installation contrast requirement remains."
+  },
+  "installation_receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/electrolyser-g1-2026-11-14/installed.json"
+}

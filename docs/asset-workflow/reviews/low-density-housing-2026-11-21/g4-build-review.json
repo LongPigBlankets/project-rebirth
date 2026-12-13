@@ -1,0 +1,105 @@
+{
+  "asset": "housing_g4",
+  "status": "approved-installed",
+  "installed": true,
+  "concept": ".asset-image/low-density-housing-2026-11-21/concepts/housing_g4-v1.png",
+  "builder": "tools/blender/generous_housing_g4.py",
+  "source": ".asset-image/low-density-housing-2026-11-21/builds/g4-v1/housing_g4.blend",
+  "runtime_candidate": ".asset-image/low-density-housing-2026-11-21/builds/g4-v1/housing_g4.glb",
+  "source_sha256": "618dd9f406d7f664eb80a1cced8c95fc8f7d65c138003f1d1d300f73f9a8620b",
+  "glb_sha256": "92f4c894deaf74ad21b1a58ef1d39fe8b901c5777dd72546f4b28e6c08e1a30d",
+  "godot_review": ".asset-image/low-density-housing-2026-11-21/builds/g4-v1/godot-test.log",
+  "renders": {
+    "overview": ".asset-image/low-density-housing-2026-11-21/builds/g4-v1/overview.png",
+    "terrace": ".asset-image/low-density-housing-2026-11-21/builds/g4-v1/terrace.png",
+    "reverse": ".asset-image/low-density-housing-2026-11-21/builds/g4-v1/reverse.png",
+    "ground-floor": ".asset-image/low-density-housing-2026-11-21/builds/g4-v1/ground-floor.png",
+    "upper-floor": ".asset-image/low-density-housing-2026-11-21/builds/g4-v1/upper-floor.png"
+  },
+  "plot_m": [
+    18,
+    12
+  ],
+  "house_m": [
+    13.6,
+    7.63
+  ],
+  "sleep_capacity": 15,
+  "beds_per_floor": [
+    3,
+    12
+  ],
+  "bedrooms": 5,
+  "bathrooms": 2,
+  "dining_places": 15,
+  "lods": {
+    "near": {
+      "triangles": 70812,
+      "bounds": [
+        [
+          -8.94,
+          -5.94,
+          0.0
+        ],
+        [
+          8.94,
+          5.94,
+          7.98
+        ]
+      ],
+      "parts": 281
+    },
+    "medium": {
+      "triangles": 27440,
+      "bounds": [
+        [
+          -8.94,
+          -5.94,
+          0.0
+        ],
+        [
+          8.94,
+          5.94,
+          7.98
+        ]
+      ],
+      "parts": 111
+    },
+    "far": {
+      "triangles": 17404,
+      "bounds": [
+        [
+          -8.94,
+          -5.94,
+          0.0
+        ],
+        [
+          8.94,
+          5.94,
+          7.98
+        ]
+      ],
+      "parts": 109
+    }
+  },
+  "installed_source": "art_source/housing/housing_g4.blend",
+  "installed_model": "assets/buildings/housing/housing_g4.glb",
+  "owner_approval_date": "2026-11-22",
+  "provisional_construction": {
+    "cost": {
+      "concrete": 28,
+      "sawn_lumber": 14,
+      "insulation": 10,
+      "window_frame": 5,
+      "window_glazing": 6,
+      "sheet": 6,
+      "piping": 6
+    },
+    "hours": 48
+  },
+  "live_checks": {
+    "import": ".asset-image/low-density-housing-2026-11-21/builds/g4-v1/live-import.log",
+    "model_and_menu": ".asset-image/low-density-housing-2026-11-21/builds/g4-v1/live-model.log",
+    "sleep": ".asset-image/low-density-housing-2026-11-21/builds/g4-v1/live-sleep.log"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "asset": "surface_treatment_g3",
+  "status": "owner-approved-and-installed",
+  "installed": true,
+  "version": "v11",
+  "footprint_m": [
+    10,
+    6
+  ],
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/builds/g3-v11/surface_treatment_g3.blend",
+  "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/builds/g3-v11/surface_treatment_g3.glb",
+  "renders": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/renders/g3-v11/surface_treatment_g3-front.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/renders/g3-v11/surface_treatment_g3-reverse.png",
+    "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/renders/g3-v11/surface_treatment_g3-mechanism.png",
+    "top": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/renders/g3-v11/surface_treatment_g3-top.png"
+  },
+  "tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/g3-runtime-v11/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 1029 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/g3-runtime-v11/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 18 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/g3-runtime-v11/legibility_test.log",
+      "passed": true
+    },
+    "ladder_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LADDER_TEST: 33 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/g3-runtime-v11/ladder_test.log",
+      "passed": true
+    }
+  },
+  "runtime": {
+    "budget": {},
+    "budget_status": "measured_only",
+    "device": "Apple M5 Pro",
+    "draw_measurement": "viewport counters after explicit visible/hidden renders",
+    "frame_p50_ms": 6.899,
+    "frame_p95_ms": 7.916,
+    "hidden_draws": 1052,
+    "passed": true,
+    "renderer": "gl_compatibility",
+    "samples": 60,
+    "scene_draw_calls_max": 1210,
+    "scene_primitives_max": 9410678.0,
+    "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+    "texture_memory_bytes": 474531947.0,
+    "viewport": [
+      1600,
+      900
+    ],
+    "visible_draw_call_delta": 158,
+    "visible_draws": 1210
+  },
+  "preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/g3-runtime-v11/preview-report.json",
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 2091,
+      "medium": 1396,
+      "far": 1137
+    },
+    "packed_images": 28
+  },
+  "mesh_lods": {
+    "near": {
+      "triangles": 116066,
+      "fitting_triangles": 2908,
+      "surfaces": 32,
+      "groups": {
+        "Static": 107154,
+        "HoistCarriage": 4404,
+        "HoistMast": 4196,
+        "CondenserFan": 160,
+        "ScrubberPump": 76,
+        "SumpPump": 76
+      },
+      "bounds": {
+        "min": [
+          -5.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.0,
+          7.174,
+          3.005
+        ]
+      }
+    },
+    "medium": {
+      "triangles": 59458,
+      "fitting_triangles": 1912,
+      "surfaces": 31,
+      "groups": {
+        "Static": 54866,
+        "HoistCarriage": 2092,
+        "HoistMast": 2284,
+        "CondenserFan": 128,
+        "ScrubberPump": 44,
+        "SumpPump": 44
+      },
+      "bounds": {
+        "min": [
+          -5.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.0,
+          7.169,
+          3.0
+        ]
+      }
+    },
+    "far": {
+      "triangles": 30924,
+      "fitting_triangles": 560,
+      "surfaces": 31,
+      "groups": {
+        "Static": 28492,
+        "HoistCarriage": 1188,
+        "HoistMast": 1076,
+        "CondenserFan": 112,
+        "ScrubberPump": 28,
+        "SumpPump": 28
+      },
+      "bounds": {
+        "min": [
+          -5.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.0,
+          7.172,
+          3.0
+        ]
+      }
+    }
+  },
+  "motion_scope": "Articulated working pose; complete cycle not animated.",
+  "review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/surface-treatment-2026-11-19/g3-build/independent-review.md",
+  "files_sha256": {
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/renders/g3-v11/surface_treatment_g3-front.png": "bf5ae22a226ee3019d0865356c2f3dc0677e960acbce6cae90ad003c33aa782f",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/renders/g3-v11/surface_treatment_g3-reverse.png": "d96cf0c1e37ba3ba6eb78d559da850d749f8af87963041372881a6abb4496cd8",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/renders/g3-v11/surface_treatment_g3-mechanism.png": "3a633d020b7c791e6612cf5e7966f11b8313a2a94839c797a9b59522296e962d",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/renders/g3-v11/surface_treatment_g3-top.png": "dfc3d97cbb80de2ccd0ce5486a7c97eb8691fabbfd8b588a48ed2b2f57f301ae",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/builds/g3-v11/surface_treatment_g3.blend": "b615133a8b468ae7fdab31a286e0c629c858d5477da6b93bb5d8edbf2942b224",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/builds/g3-v11/surface_treatment_g3.glb": "fe0b62f0bb416e24544531d09620fabed5a6223f306265c14dc9eb3ac98e4afc",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/builds/g3-v11/surface_treatment_g3_metrics.json": "8aa9a0317beed42b5998841d911160044eee393c83bcb351d66214b076d4bc03",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/surface-treatment-2026-11-19/g3-runtime-v11/preview-report.json": "738fa590e149efa4f7f08e4f32f2db2b792cd5efd94f936b1e2a5b5bfc932929"
+  },
+  "installation": "docs/asset-workflow/installations/surface-treatment-g3-2026-11-19/installed.json"
+}

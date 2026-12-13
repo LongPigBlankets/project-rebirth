@@ -1,0 +1,177 @@
+{
+  "asset": "liquid_reactor_g1",
+  "date": "2026-11-16",
+  "status": "owner-approved-installed",
+  "installed": true,
+  "footprint_m": [
+    14,
+    20
+  ],
+  "footprint_tiles": [
+    7,
+    10
+  ],
+  "height_m": 13.097,
+  "numeric_tech_level": 5,
+  "visual_profile": "tl5_plus",
+  "concept": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-tl5plus-14x20-v1.png",
+  "staging": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/builds/v10",
+  "owner_authorization": "Build approved 14x20m concept with stair corrections and TL5+ detail, then show Blender renders. Installation pending owner approval.",
+  "design_notes": [
+    "Four green-capped process columns in2x2 cluster, shared grated top deck.",
+    "Four1.2m-wide outer stair flights,0.175m risers,23.5\u201325.8degree pitches; corner landings open and top stairwell guarded.",
+    "Twin exchangers, separators, cooler, compressor/enclosed drive, control cabinets, instrumentation, valve/flange assemblies, supported piping, cable trays and drainage.",
+    "Interstage, heat, feed, recycle, relief, product and waste connections explicitly routed; review corrections remove unwanted intersections."
+  ],
+  "verification": {
+    "editable_source": {
+      "status": "passed",
+      "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+      "editable_objects": {
+        "near": 4910,
+        "medium": 2025,
+        "far": 1521
+      },
+      "packed_images": 28
+    },
+    "runtime_tests": {
+      "asset_contract_test": {
+        "exit": 0,
+        "script_errors": 0,
+        "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/runtime-v10/asset_contract_test.log",
+        "passed": true
+      },
+      "candidate_asset_test": {
+        "exit": 0,
+        "script_errors": 0,
+        "summary": "CANDIDATE_ASSET_TEST: 252 checks, 0 failures",
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/runtime-v10/candidate_asset_test.log",
+        "passed": true
+      },
+      "legibility_test": {
+        "exit": 0,
+        "script_errors": 0,
+        "summary": "LEGIBILITY_TEST: 7 checks, 0 failures",
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/runtime-v10/legibility_test.log",
+        "passed": true
+      },
+      "ladder_test": {
+        "exit": 0,
+        "script_errors": 0,
+        "summary": "LADDER_TEST: 8 checks, 0 failures",
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/runtime-v10/ladder_test.log",
+        "passed": true
+      }
+    },
+    "coverage_problems": [],
+    "lods": {
+      "near": {
+        "triangles": 250776,
+        "fitting_triangles": 2700,
+        "surfaces": 15,
+        "groups": {
+          "Static": 250776
+        },
+        "bounds": {
+          "min": [
+            -7.0,
+            0.0,
+            -10.005
+          ],
+          "max": [
+            6.9,
+            13.097,
+            10.0
+          ]
+        }
+      },
+      "medium": {
+        "triangles": 107312,
+        "fitting_triangles": 1812,
+        "surfaces": 14,
+        "groups": {
+          "Static": 107312
+        },
+        "bounds": {
+          "min": [
+            -7.0,
+            0.0,
+            -10.0
+          ],
+          "max": [
+            6.9,
+            13.097,
+            10.0
+          ]
+        }
+      },
+      "far": {
+        "triangles": 45996,
+        "fitting_triangles": 584,
+        "surfaces": 14,
+        "groups": {
+          "Static": 45996
+        },
+        "bounds": {
+          "min": [
+            -7.0,
+            0.0,
+            -10.0
+          ],
+          "max": [
+            6.9,
+            13.041,
+            10.0
+          ]
+        }
+      }
+    },
+    "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/liquid-reactors-2026-11-16/build/independent-review.md",
+    "independent_access": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/batches/modules-1/liquid_reactor_g1/reviewer-scratch/v9-access-mesh.json",
+    "visual_review": "Author inspected final front and Godot sheet. Independent reviewer inspected v10 front/reverse and appended floor-specific review; v9 access/pipe review retained because layout is identical.",
+    "terrain_contrast": "SW luminance0.41 vs ground0.30; strategy0.41 vs0.31. Strict legibility test passes."
+  },
+  "limits": [
+    "Access audit samples human body volumes; it is not a navigation simulation.",
+    "Full exchanger tube-bundle withdrawal not demonstrated; normal service access shown.",
+    "Existing global industry-palette warnings persist; asset-specific strict checks pass."
+  ],
+  "artifacts": [
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/builds/v10/liquid_reactor_g1.blend",
+      "sha256": "9528ddb7a1d54e72fab1746632a83d3e3f32336323c18f6d3f076abdb0b5dd69"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/builds/v10/liquid_reactor_g1.glb",
+      "sha256": "122bd3c2d8f2822a3a514c05a2c7e26cfec49851bb3efbc7b7c5320848a874e6"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/builds/v10/liquid_reactor_g1_metrics.json",
+      "sha256": "6e02794f63e9a0a81c5d9206c649dc47f1d0a7b4fcd4c13532cad6e075dd3bef"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/renders/v10/liquid_reactor_g1-front.png",
+      "sha256": "faf94bc66f913016c0e50522075257931c761c31a67873cd5cecf3cf745dab1f"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/renders/v10/liquid_reactor_g1-process-detail.png",
+      "sha256": "7f254b2229ee1a957ea9c93b520d8a406f2b8ca62dba956235086de21645ac0a"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/renders/v10/liquid_reactor_g1-reverse.png",
+      "sha256": "74a4302ec98df8b313feceda330c8490c80e45f1fefb5a4c9e85514380af3644"
+    },
+    {
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/renders/v10/liquid_reactor_g1-stairs.png",
+      "sha256": "fb14debec5d1ec4fad09d149f4f6979a590a62a604460d4009945d04221eb991"
+    }
+  ],
+  "floor_revision": {
+    "request": "Reduce white at base; use dark metal anti-slip plates.",
+    "version": "v10",
+    "details": "70 gunmetal panels with narrow joints, flush fasteners and4mm raised diamond tread in near LOD. Dark metal edge fascia; drainage and aisle lines retained.",
+    "scope_check": "AST comparison: slab is the only changed geometry function. Saved engineering layout matches v9 exactly."
+  },
+  "installation_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/liquid-reactor-2026-11-16/installed.json"
+}

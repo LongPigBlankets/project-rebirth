@@ -1,0 +1,152 @@
+{
+  "date": "2026-11-07",
+  "status": "installed; scoped validation passed; unrelated baseline failure retained",
+  "installation": {
+    "date": "2026-11-07",
+    "receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/installation-2026-11-07/receipt.json",
+    "promotion_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/boiler_g2-20261107-232114/promotion.json",
+    "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/boiler_g2-20261107-232114/backup",
+    "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/power/boiler_g2.glb",
+    "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/power/boiler_g2_metrics.json",
+    "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/power/boiler_g2_acceptance.json",
+    "post_install_candidate": "190 checks, 0 failures",
+    "baseline_failure": {
+      "test": "style_tokens_test",
+      "assertion": "burner_g3 is painted as metallurgy",
+      "restored_baseline": "539 checks, 1 failures",
+      "with_boiler": "545 checks, 1 failures",
+      "baseline_log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/installation-2026-11-07/restored-baseline-style.log",
+      "first_failed_suite": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/boiler_g2-20261107-231929/promotion.json",
+      "disposition": "Preserved as an unresolved baseline failure. Boiler-scoped tests and all other promotion tests are required."
+    },
+    "mipmap_corrections": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/installation-2026-11-07/mipmap-corrections.json",
+    "catalog_capture": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/installation-2026-11-07/installed-captures/boiler_g2-sw.png",
+    "source_drift_after_install": [
+      "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json"
+    ],
+    "scoped_brief_unchanged": true
+  },
+  "runtime": {
+    "boiler": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.552,
+      "frame_p95_ms": 8.82,
+      "hidden_draws": 965,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 998,
+      "scene_primitives_max": 9292068.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 427127611.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 33,
+      "visible_draws": 998
+    },
+    "boiler_g2": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 8.599,
+      "frame_p95_ms": 8.883,
+      "hidden_draws": 965,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 1040,
+      "scene_primitives_max": 9347890.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 447050536.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 75,
+      "visible_draws": 1040
+    }
+  },
+  "accepted_sha256": {
+    "assets/buildings/power/boiler_g2.glb": "702896d57a917d0767af6bd658c9589dc9c41d601b9bea512cfbe8bff0a97ea6",
+    "art_source/power/boiler_g2_metrics.json": "1a891e7c74d696c1bc410922dd9dcd66328b76d4ebdcde8fec3396c01cd2c1b6"
+  },
+  "validation_results": {
+    "import": 0,
+    "schema_test": 0,
+    "catalog_validation_test": 0,
+    "port_heights_test": 0,
+    "generated_modules_test": 0,
+    "asset_contract_test": 0,
+    "boiler_asset_test": 0
+  },
+  "mipmap_corrections": {
+    "changed_imports": [
+      "assets/buildings/reviewed/condenser_g2_InsulationLagging_normal.png.import",
+      "assets/buildings/reviewed/condenser_g2_InsulationLagging_color.png.import",
+      "assets/buildings/reviewed/condenser_g2_InsulationLagging_roughness.png.import",
+      "assets/buildings/reviewed/compressor_g2_CoatedCabinet_color.png.import",
+      "assets/buildings/reviewed/compressor_g2_CoatedCabinet_roughness.png.import"
+    ],
+    "change": "Enable mipmaps on existing shared textures; pixels and geometry unchanged",
+    "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/installation-2026-11-07/mipmap-backup",
+    "final_import_hashes": {
+      "assets/buildings/reviewed/condenser_g2_InsulationLagging_normal.png.import": "90261ce7bb43a2fb5cfdd2b507ddde69cb601210590f2500af8ef7e2e0ee3674",
+      "assets/buildings/reviewed/condenser_g2_InsulationLagging_color.png.import": "4e8a33e7fd23db1b50e71ebb46bc499f0e6761a2035b18e8e2e5f306d2e6a96a",
+      "assets/buildings/reviewed/condenser_g2_InsulationLagging_roughness.png.import": "ee641c99e3823a1de01f07f0429c857a74d8249dda51f0bdd59e098af8550752",
+      "assets/buildings/reviewed/compressor_g2_CoatedCabinet_color.png.import": "dc141cf422917c39fc81a87a95bf762e389ea5afa1f5e2dc633f27e37ebbe06f",
+      "assets/buildings/reviewed/compressor_g2_CoatedCabinet_roughness.png.import": "6aabe4f819f284efa5f2f4999936f511f95add5ee4cd59a077f692168d714a22"
+    },
+    "runtime_after_correction": {
+      "boiler": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.552,
+        "frame_p95_ms": 8.82,
+        "hidden_draws": 965,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 998,
+        "scene_primitives_max": 9292068.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 427127611.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 33,
+        "visible_draws": 998
+      },
+      "boiler_g2": {
+        "budget": {},
+        "budget_status": "measured_only",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.599,
+        "frame_p95_ms": 8.883,
+        "hidden_draws": 965,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1040,
+        "scene_primitives_max": 9347890.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 447050536.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 75,
+        "visible_draws": 1040
+      }
+    }
+  }
+}

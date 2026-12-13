@@ -556,6 +556,34 @@
               }
             ]
           }
+        },
+        {
+          "grade": 5,
+          "building": "generator_g5",
+          "tech_level": 5,
+          "type_name": "Permanent-magnet package",
+          "contract_delta": {
+            "footprint": [
+              5,
+              4
+            ],
+            "remove_ports": [
+              "electricity_out",
+              "coolant_in"
+            ],
+            "change_ports": {
+              "mechanical_in": {
+                "height": 1.05
+              }
+            },
+            "reason": "Owner enlarged G5/G6 to10x8m (G4 plus2m in each plan dimension), paired machines on single west1.05m drive dock; closed local cooling and no electrical edge port."
+          }
+        },
+        {
+          "grade": 6,
+          "building": "generator_g6",
+          "tech_level": 5,
+          "type_name": "Brushless wound-field package"
         }
       ]
     },
@@ -1064,7 +1092,8 @@
           "grade": 1,
           "building": "drawing_extrusion",
           "tech_level": 2,
-          "type_name": "Draw bench and screw press"
+          "type_name": "Draw bench and screw press",
+          "status": "installed prototype"
         },
         {
           "grade": 2,
@@ -1089,13 +1118,15 @@
                 "height": 1.05
               }
             ]
-          }
+          },
+          "status": "installed prototype"
         },
         {
           "grade": 3,
           "building": "drawing_extrusion_g3",
           "tech_level": 5,
-          "type_name": "Automated extrusion line"
+          "type_name": "Automated extrusion line",
+          "status": "installed prototype"
         }
       ]
     },
@@ -1162,25 +1193,29 @@
           "grade": 1,
           "building": "assembly_g1",
           "tech_level": 2,
-          "type_name": "Bench"
+          "type_name": "Bench",
+          "status": "installed prototype"
         },
         {
           "grade": 2,
           "building": "assembly_g2",
           "tech_level": 3,
-          "type_name": "Fitting shop"
+          "type_name": "Fitting shop",
+          "status": "installed prototype"
         },
         {
           "grade": 3,
           "building": "assembly_g3",
           "tech_level": 4,
-          "type_name": "Production line"
+          "type_name": "Production line",
+          "status": "installed prototype"
         },
         {
           "grade": 4,
           "building": "assembly_g4",
           "tech_level": 5,
-          "type_name": "Clean / precision"
+          "type_name": "Clean / precision",
+          "status": "installed prototype"
         }
       ]
     },
@@ -1647,7 +1682,7 @@
       "role": "power.prime_mover",
       "industry": "power",
       "archetype": "water_works",
-      "status": "draft",
+      "status": "installed visual prototype",
       "contract": {
         "footprint": [
           4,
@@ -1665,11 +1700,8 @@
           "grade": 1,
           "building": "dam_4x2",
           "tech_level": 4,
-          "type_name": "Mountain dam with Pelton machinery",
-          "status": "draft",
-          "requires": [
-            "hsw_turbine"
-          ]
+          "type_name": "Legacy arch",
+          "status": "installed prototype"
         }
       ]
     },
@@ -2185,6 +2217,2448 @@
           "tech_level": 5,
           "type_name": "double",
           "status": "installed prototype"
+        }
+      ]
+    },
+    {
+      "id": "process_heat_recovery",
+      "name": "Process Heat Recovery",
+      "role": "thermal.heat_recovery",
+      "industry": "metallurgy",
+      "archetype": "process_vessel",
+      "contract": {
+        "footprint": [
+          3,
+          3
+        ],
+        "ports": [
+          {
+            "id": "heat_w",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "out",
+            "transport_class": "heat",
+            "height": 1.05,
+            "carries": [
+              "heat"
+            ]
+          },
+          {
+            "id": "heat_s",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "heat",
+            "height": 1.05,
+            "carries": [
+              "heat"
+            ]
+          },
+          {
+            "id": "heat_e",
+            "offset": [
+              2,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "heat",
+            "height": 1.05,
+            "carries": [
+              "heat"
+            ]
+          }
+        ]
+      },
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "process_heat_recovery",
+          "tech_level": 2,
+          "type_name": "Buried-header heat connector",
+          "status": "installed prototype"
+        },
+        {
+          "grade": 2,
+          "building": "process_heat_recovery_g2",
+          "tech_level": 3,
+          "type_name": "Induced-draught heat main",
+          "status": "installed prototype"
+        }
+      ]
+    },
+    {
+      "id": "boiler",
+      "name": "Boiler",
+      "industry": "power",
+      "role": "thermal.steam_and_hot_water",
+      "contract": {
+        "footprint": [
+          3,
+          2
+        ],
+        "ports": [
+          {
+            "id": "fuel_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "bulk",
+            "height": 1.3
+          },
+          {
+            "id": "water_in",
+            "offset": [
+              2,
+              1
+            ],
+            "direction": "south",
+            "kind": "in",
+            "transport_class": "liquid",
+            "height": 1.05
+          },
+          {
+            "id": "steam_out",
+            "offset": [
+              0,
+              0
+            ],
+            "direction": "west",
+            "kind": "out",
+            "transport_class": "steam",
+            "height": 3.08,
+            "storage_capacity": 8
+          },
+          {
+            "id": "hot_water_out",
+            "offset": [
+              1,
+              0
+            ],
+            "direction": "north",
+            "kind": "out",
+            "transport_class": "hot_water",
+            "height": 1.05
+          }
+        ]
+      },
+      "anchor": "west steam header 3.08 m, south feed and north hot water 1.05 m",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "boiler",
+          "tech_level": 2,
+          "type_name": "Internally fired shell"
+        },
+        {
+          "grade": 2,
+          "building": "boiler_g2",
+          "tech_level": 4,
+          "type_name": "Horizontal electric immersion boiler",
+          "contract_delta": {
+            "reason": "Electric heating replaces the fuel inlet; all fluid connections are retained.",
+            "remove_ports": [
+              "fuel_in"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "water_pump",
+      "name": "Water Pump",
+      "role": "civic.water_supply",
+      "industry": "civic",
+      "archetype": "water_lift_tower",
+      "contract": {
+        "footprint": [
+          2,
+          2
+        ],
+        "ports": []
+      },
+      "anchor": "Ground collection approach; G2 adds the low east liquid flange",
+      "tall_element": "Functional lift or atmospheric processing tower",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "pump",
+          "tech_level": 1,
+          "type_name": "Timber force-pump tower"
+        },
+        {
+          "grade": 2,
+          "building": "pump_g2",
+          "tech_level": 3,
+          "type_name": "Groundwater header tower",
+          "contract_delta": {
+            "reason": "The powered pump adds a piped water outlet while G1 retains hauled collection only.",
+            "add_ports": [
+              {
+                "id": "water_out",
+                "offset": [
+                  1,
+                  1
+                ],
+                "direction": "east",
+                "kind": "out",
+                "transport_class": "liquid",
+                "height": 0.65,
+                "carries": [
+                  "water"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "grade": 3,
+          "building": "pump_g3",
+          "tech_level": 5,
+          "type_name": "Atmospheric collection tower"
+        }
+      ]
+    },
+    {
+      "id": "mechanical_transmission",
+      "name": "Mechanical transmission",
+      "industry": "power",
+      "role": "mechanical.transfer",
+      "archetype": "guarded_shaft",
+      "contract": {
+        "footprint": [
+          3,
+          3
+        ],
+        "ports": [
+          {
+            "id": "shaft_west",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "two_way",
+            "transport_class": "mechanical",
+            "height": 1.05
+          },
+          {
+            "id": "shaft_east",
+            "offset": [
+              2,
+              1
+            ],
+            "direction": "east",
+            "kind": "two_way",
+            "transport_class": "mechanical",
+            "height": 1.05
+          }
+        ]
+      },
+      "anchor": "Collinear two-way west/east mechanical couplings at1.05m",
+      "tall_element": "lubrication stand or instrument mast",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "piston_chamber",
+          "tech_level": 3,
+          "type_name": "Straight shaft"
+        },
+        {
+          "grade": 2,
+          "building": "transmission_g2",
+          "tech_level": 3,
+          "type_name": "Shaft drive"
+        },
+        {
+          "grade": 3,
+          "building": "transmission_g3",
+          "tech_level": 4,
+          "type_name": "Direct drive"
+        }
+      ],
+      "notes": "InstalledG1TL3 retained. G1visual, hit_height and gameplay unchanged. New G2/G3 straight-only art candidates; legacy G1measurement is reference evidence, not a rebuild."
+    },
+    {
+      "id": "mechanical_transmission_corner",
+      "name": "Mechanical transmission corner",
+      "industry": "power",
+      "role": "mechanical.transfer",
+      "archetype": "guarded_corner",
+      "contract": {
+        "footprint": [
+          3,
+          3
+        ],
+        "ports": [
+          {
+            "id": "shaft_west",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "two_way",
+            "transport_class": "mechanical",
+            "height": 1.05
+          },
+          {
+            "id": "shaft_south",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "kind": "two_way",
+            "transport_class": "mechanical",
+            "height": 1.05
+          }
+        ]
+      },
+      "anchor": "2 radial mechanical half-couplings at1.05m",
+      "tall_element": "G2 lubrication reservoir; G3 tee/cross instrument mast; G3corner ground controls",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "shaft_corner",
+          "tech_level": 3,
+          "type_name": "Legacy corner"
+        },
+        {
+          "grade": 2,
+          "building": "transmission_g2_corner",
+          "tech_level": 3,
+          "type_name": "Iron distribution corner"
+        },
+        {
+          "grade": 3,
+          "building": "transmission_g3_corner",
+          "tech_level": 4,
+          "type_name": "Silver spindle corner"
+        }
+      ],
+      "notes": "Existing G1 unchanged. New G2/G3 placeable art prototypes, no simulation behavior added. Owner approved concepts and installation 2026-11-12."
+    },
+    {
+      "id": "mechanical_transmission_tee",
+      "name": "Mechanical transmission tee",
+      "industry": "power",
+      "role": "mechanical.transfer",
+      "archetype": "guarded_tee",
+      "contract": {
+        "footprint": [
+          3,
+          3
+        ],
+        "ports": [
+          {
+            "id": "shaft_west",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "two_way",
+            "transport_class": "mechanical",
+            "height": 1.05
+          },
+          {
+            "id": "shaft_east",
+            "offset": [
+              2,
+              1
+            ],
+            "direction": "east",
+            "kind": "two_way",
+            "transport_class": "mechanical",
+            "height": 1.05
+          },
+          {
+            "id": "shaft_south",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "kind": "two_way",
+            "transport_class": "mechanical",
+            "height": 1.05
+          }
+        ]
+      },
+      "anchor": "3 radial mechanical half-couplings at1.05m",
+      "tall_element": "G2 lubrication reservoir; G3 tee/cross instrument mast; G3corner ground controls",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "shaft_tee",
+          "tech_level": 3,
+          "type_name": "Legacy tee"
+        },
+        {
+          "grade": 2,
+          "building": "transmission_g2_tee",
+          "tech_level": 3,
+          "type_name": "Iron distribution tee"
+        },
+        {
+          "grade": 3,
+          "building": "transmission_g3_tee",
+          "tech_level": 4,
+          "type_name": "Silver spindle tee"
+        }
+      ],
+      "notes": "Existing G1 unchanged. New G2/G3 placeable art prototypes, no simulation behavior added. Owner approved concepts and installation 2026-11-12."
+    },
+    {
+      "id": "mechanical_transmission_cross",
+      "name": "Mechanical transmission cross",
+      "industry": "power",
+      "role": "mechanical.transfer",
+      "archetype": "guarded_cross",
+      "contract": {
+        "footprint": [
+          3,
+          3
+        ],
+        "ports": [
+          {
+            "id": "shaft_west",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "two_way",
+            "transport_class": "mechanical",
+            "height": 1.05
+          },
+          {
+            "id": "shaft_east",
+            "offset": [
+              2,
+              1
+            ],
+            "direction": "east",
+            "kind": "two_way",
+            "transport_class": "mechanical",
+            "height": 1.05
+          },
+          {
+            "id": "shaft_north",
+            "offset": [
+              1,
+              0
+            ],
+            "direction": "north",
+            "kind": "two_way",
+            "transport_class": "mechanical",
+            "height": 1.05
+          },
+          {
+            "id": "shaft_south",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "kind": "two_way",
+            "transport_class": "mechanical",
+            "height": 1.05
+          }
+        ]
+      },
+      "anchor": "4 radial mechanical half-couplings at1.05m",
+      "tall_element": "G2 lubrication reservoir; G3 tee/cross instrument mast; G3corner ground controls",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "shaft_cross",
+          "tech_level": 3,
+          "type_name": "Legacy cross"
+        },
+        {
+          "grade": 2,
+          "building": "transmission_g2_cross",
+          "tech_level": 3,
+          "type_name": "Iron distribution cross"
+        },
+        {
+          "grade": 3,
+          "building": "transmission_g3_cross",
+          "tech_level": 4,
+          "type_name": "Silver spindle cross"
+        }
+      ],
+      "notes": "Existing G1 unchanged. New G2/G3 placeable art prototypes, no simulation behavior added. Owner approved concepts and installation 2026-11-12."
+    },
+    {
+      "id": "gas_turbine",
+      "name": "Gas Turbine",
+      "role": "power.mechanical",
+      "industry": "power",
+      "archetype": "rotary_machine",
+      "contract": {
+        "footprint": [
+          4,
+          3
+        ],
+        "ports": [
+          {
+            "id": "exhaust_out",
+            "offset": [
+              0,
+              0
+            ],
+            "direction": "north",
+            "kind": "out",
+            "transport_class": "exhaust",
+            "height": 3.2,
+            "carries": [
+              "new:flue_gas"
+            ]
+          },
+          {
+            "id": "mechanical_out",
+            "offset": [
+              3,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "mechanical",
+            "height": 1.05,
+            "carries": [
+              "mechanical_power"
+            ]
+          }
+        ],
+        "port_areas": [
+          {
+            "id": "fuel_area",
+            "kind": "in",
+            "area": "pipe",
+            "offset": [
+              0,
+              2
+            ],
+            "direction": "west",
+            "connections": [
+              {
+                "id": "fuel_gas_in",
+                "transport_class": "gas",
+                "carries": [
+                  "fuel_gas",
+                  "coal_gas",
+                  "methane"
+                ]
+              },
+              {
+                "id": "fuel_liquid_in",
+                "transport_class": "liquid",
+                "carries": [
+                  "kerosene",
+                  "diesel",
+                  "naphtha"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "East low mechanical coupling at1.05m; north exhaust branch3.2m; west dualfuel bank",
+      "tall_element": "Northwest exhaust stack",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "gas_turbine_g1",
+          "tech_level": 4,
+          "type_name": "Open-cycle industrial turbine"
+        },
+        {
+          "grade": 2,
+          "building": "gas_turbine_g2",
+          "tech_level": 5,
+          "type_name": "Modern heat-recovery turbine",
+          "contract_delta": {
+            "reason": "Heat recovery adds south steam export and an independent feedwater service in the existing west bank.",
+            "add_ports": [
+              {
+                "id": "steam_out",
+                "offset": [
+                  2,
+                  2
+                ],
+                "direction": "south",
+                "kind": "out",
+                "transport_class": "steam",
+                "height": 3.08,
+                "carries": [
+                  "steam"
+                ]
+              }
+            ],
+            "port_areas": [
+              {
+                "id": "fuel_area",
+                "kind": "in",
+                "area": "pipe",
+                "offset": [
+                  0,
+                  2
+                ],
+                "direction": "west",
+                "connections": [
+                  {
+                    "id": "fuel_gas_in",
+                    "transport_class": "gas",
+                    "carries": [
+                      "fuel_gas",
+                      "coal_gas",
+                      "methane",
+                      "hydrogen"
+                    ]
+                  },
+                  {
+                    "id": "fuel_liquid_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "kerosene",
+                      "diesel",
+                      "naphtha"
+                    ]
+                  },
+                  {
+                    "id": "water_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "water"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "G1 approved and installed2026-11-13. G2 approved for modelling and staged review only; separate Steam Turbine completes combined cycle. No gameplay changes."
+    },
+    {
+      "id": "heat_battery",
+      "name": "Heat Battery",
+      "role": "thermal.heat_storage",
+      "industry": "power",
+      "archetype": "thermal_store",
+      "contract": {
+        "footprint": [
+          4,
+          4
+        ],
+        "ports": [
+          {
+            "id": "heat_out",
+            "offset": [
+              3,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "heat",
+            "height": 1.05,
+            "carries": []
+          }
+        ],
+        "port_areas": []
+      },
+      "anchor": "East heat aperture centred(4,1.05,-1); 1.10 m square opening.",
+      "tall_element": "Cowl → square relief → ullage vent → sealed purge mast",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "heat_battery_g1",
+          "tech_level": 3,
+          "type_name": "Crushed-rock bin"
+        },
+        {
+          "grade": 2,
+          "building": "heat_battery_g2",
+          "tech_level": 4,
+          "type_name": "Firebrick checker stack"
+        },
+        {
+          "grade": 3,
+          "building": "heat_battery_g3",
+          "tech_level": 4,
+          "type_name": "Two-tank molten salt"
+        },
+        {
+          "grade": 4,
+          "building": "heat_battery_g4",
+          "tech_level": 5,
+          "type_name": "Sealed graphite block",
+          "contract_delta": {
+            "reason": "Sealed graphite core requires regulated argon, separate from evacuated insulation annulus. Additional north air-class connector carries argon only; heat port unchanged.",
+            "add_ports": [
+              {
+                "id": "inert_gas_in",
+                "offset": [
+                  1,
+                  0
+                ],
+                "direction": "north",
+                "kind": "in",
+                "transport_class": "air",
+                "height": 1.05,
+                "carries": [
+                  "new:argon"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "All four concepts owner-approved for modelling2026-11-14. No installation or gameplay approval implied."
+    },
+    {
+      "id": "electrolyser",
+      "name": "Electrolyser",
+      "role": "chemical.electrochemical_processing",
+      "industry": "chemistry",
+      "archetype": "process_cell_bank",
+      "contract": {
+        "footprint": [
+          4,
+          3
+        ],
+        "ports": [
+          {
+            "id": "brine_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "liquid",
+            "height": 1.05,
+            "carries": [
+              "new:brine",
+              "water",
+              "acid"
+            ]
+          },
+          {
+            "id": "liquor_out",
+            "offset": [
+              3,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "liquid",
+            "height": 0.65,
+            "carries": [
+              "alkali",
+              "water"
+            ]
+          }
+        ],
+        "port_areas": [
+          {
+            "id": "gas_area",
+            "kind": "out",
+            "area": "pipe",
+            "offset": [
+              1,
+              0
+            ],
+            "direction": "north",
+            "connections": [
+              {
+                "id": "hydrogen_out",
+                "transport_class": "gas",
+                "carries": [
+                  "hydrogen"
+                ]
+              },
+              {
+                "id": "anode_gas_out",
+                "transport_class": "gas",
+                "carries": [
+                  "chlorine",
+                  "oxygen"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "West liquid feed, east liquor outlet, two independent north gas connections.",
+      "tall_element": "Braced closed process risers",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "electrolyser_g1",
+          "tech_level": 2,
+          "type_name": "Early cell bank"
+        },
+        {
+          "grade": 2,
+          "building": "electrolyser_g2",
+          "tech_level": 3,
+          "type_name": "Industrial paired cell bank"
+        },
+        {
+          "grade": 3,
+          "building": "electrolyser_g3",
+          "tech_level": 5,
+          "type_name": "Automated process-cell line",
+          "contract_delta": {
+            "reason": "Owner expands G3 to12×6m, adding distinct recipe-dependent bulk, inert, fume and covered tapping interfaces.",
+            "footprint": [
+              6,
+              3
+            ],
+            "change_ports": {
+              "liquor_out": {
+                "offset": [
+                  5,
+                  0
+                ]
+              }
+            },
+            "port_areas": [
+              {
+                "id": "gas_area",
+                "kind": "out",
+                "area": "pipe",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "connections": [
+                  {
+                    "id": "hydrogen_out",
+                    "transport_class": "gas",
+                    "carries": [
+                      "hydrogen"
+                    ]
+                  },
+                  {
+                    "id": "anode_gas_out",
+                    "transport_class": "gas",
+                    "carries": [
+                      "chlorine",
+                      "oxygen"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "add_ports": [
+              {
+                "id": "feed_in",
+                "offset": [
+                  0,
+                  0
+                ],
+                "direction": "west",
+                "kind": "in",
+                "transport_class": "bulk",
+                "height": 1.3,
+                "carries": [
+                  "new:alumina",
+                  "industrial_salt",
+                  "lithium_salt",
+                  "mineral_salts"
+                ]
+              },
+              {
+                "id": "offgas_out",
+                "offset": [
+                  4,
+                  0
+                ],
+                "direction": "north",
+                "kind": "out",
+                "transport_class": "exhaust",
+                "height": 3.2,
+                "carries": [
+                  "carbon_dioxide",
+                  "new:hydrogen_fluoride",
+                  "chlorine"
+                ]
+              },
+              {
+                "id": "inert_gas_in",
+                "offset": [
+                  4,
+                  2
+                ],
+                "direction": "south",
+                "kind": "in",
+                "transport_class": "air",
+                "height": 1.05,
+                "carries": [
+                  "new:argon"
+                ]
+              },
+              {
+                "id": "molten_out",
+                "offset": [
+                  5,
+                  1
+                ],
+                "direction": "east",
+                "kind": "out",
+                "transport_class": "molten_steel",
+                "height": 0.8,
+                "carries": [
+                  "aluminium",
+                  "magnesium",
+                  "lithium",
+                  "sodium_metal"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "G1 owner-authorised detailed build. G2/G3 concepts remain pending modelling; register them when built. No installation approval."
+    },
+    {
+      "id": "gas_reactor",
+      "name": "Gas Reactor",
+      "role": "chemical.gas_reaction",
+      "industry": "chemistry",
+      "archetype": "reactor",
+      "contract": {
+        "footprint": [
+          3,
+          3
+        ],
+        "ports": [
+          {
+            "id": "feed_in",
+            "offset": [
+              1,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "gas",
+            "height": 0.45,
+            "carries": [
+              "coal_gas",
+              "fuel_gas",
+              "carbon_monoxide",
+              "air_gas"
+            ]
+          },
+          {
+            "id": "heat_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "heat",
+            "height": 1.05,
+            "carries": []
+          },
+          {
+            "id": "product_out",
+            "offset": [
+              2,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "gas",
+            "height": 0.45,
+            "carries": [
+              "olefins",
+              "hydrogen",
+              "fuel_gas",
+              "carbon_dioxide"
+            ]
+          },
+          {
+            "id": "liquid_out",
+            "offset": [
+              2,
+              2
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "liquid",
+            "height": 0.65,
+            "carries": [
+              "acid",
+              "sour_water",
+              "ethanol",
+              "methanol"
+            ]
+          }
+        ]
+      },
+      "anchor": "North gas feed, west heat, east gas product, south liquid draw.",
+      "tall_element": "Closed converter / reactor shell",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "gas_reactor_g1",
+          "tech_level": 3,
+          "type_name": "Fixed bed"
+        },
+        {
+          "grade": 2,
+          "building": "gas_reactor_g2",
+          "tech_level": 4,
+          "type_name": "Fluidised regenerating bed",
+          "contract_delta": {
+            "reason": "Circulating regenerator adds separate combustion exhaust.",
+            "add_ports": [
+              {
+                "id": "exhaust_out",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "kind": "out",
+                "transport_class": "exhaust",
+                "height": 3.2,
+                "carries": [
+                  "new:flue_gas",
+                  "carbon_dioxide"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "grade": 3,
+          "building": "gas_reactor_g3",
+          "tech_level": 4,
+          "type_name": "High-pressure synthesis",
+          "contract_delta": {
+            "reason": "Synthesis loop has no regeneration combustion exhaust.",
+            "remove_ports": [
+              "exhaust_out"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "liquid_reactor",
+      "name": "Liquid Reactor",
+      "role": "chemical.liquid_reaction",
+      "industry": "chemistry",
+      "archetype": "reactor",
+      "contract": {
+        "footprint": [
+          7,
+          10
+        ],
+        "ports": [
+          {
+            "id": "heat_in",
+            "offset": [
+              0,
+              6
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "heat",
+            "height": 1.05,
+            "carries": []
+          }
+        ],
+        "port_areas": [
+          {
+            "id": "feed_area",
+            "kind": "in",
+            "area": "pipe",
+            "offset": [
+              3,
+              0
+            ],
+            "direction": "north",
+            "connections": [
+              {
+                "id": "oil_feed",
+                "transport_class": "liquid",
+                "carries": [
+                  "heavy_oil_fraction",
+                  "vacuum_residue",
+                  "diesel",
+                  "kerosene"
+                ]
+              },
+              {
+                "id": "process_gas",
+                "transport_class": "gas",
+                "carries": [
+                  "fuel_gas",
+                  "coal_gas",
+                  "olefins"
+                ]
+              },
+              {
+                "id": "hydrogen_makeup",
+                "transport_class": "gas",
+                "carries": [
+                  "hydrogen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "product_area",
+            "kind": "out",
+            "area": "pipe",
+            "offset": [
+              3,
+              9
+            ],
+            "direction": "south",
+            "connections": [
+              {
+                "id": "distillate",
+                "transport_class": "liquid",
+                "carries": [
+                  "diesel",
+                  "kerosene",
+                  "naphtha"
+                ]
+              },
+              {
+                "id": "sour_water",
+                "transport_class": "liquid",
+                "carries": [
+                  "sour_water"
+                ]
+              },
+              {
+                "id": "purge_gas",
+                "transport_class": "gas",
+                "carries": [
+                  "fuel_gas",
+                  "hydrogen",
+                  "carbon_dioxide"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "North separate liquid/gas feed bank; west heat; south product, sour-water and purge bank.",
+      "tall_element": "Four staged process columns",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "liquid_reactor_g1",
+          "tech_level": 5,
+          "type_name": "Four-stage hydroprocessing with recycle"
+        }
+      ]
+    },
+    {
+      "id": "press",
+      "name": "Press",
+      "role": "manufacturing.forging",
+      "industry": "manufacturing",
+      "archetype": "forming",
+      "contract": {
+        "footprint": [
+          6,
+          3
+        ],
+        "ports": [
+          {
+            "id": "stock_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "steel",
+              "iron",
+              "lightweight_alloy",
+              "durable_alloy",
+              "high_temperature_alloy"
+            ]
+          },
+          {
+            "id": "heat_in",
+            "offset": [
+              0,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "heat",
+            "height": 1.05,
+            "carries": []
+          },
+          {
+            "id": "mechanical_in",
+            "offset": [
+              4,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "mechanical",
+            "height": 1.05,
+            "carries": [
+              "mechanical_power"
+            ]
+          },
+          {
+            "id": "product_out",
+            "offset": [
+              5,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "frame",
+              "sheet",
+              "vessel",
+              "fastener",
+              "moving_parts",
+              "tool",
+              "insulator"
+            ]
+          },
+          {
+            "id": "scrap_out",
+            "offset": [
+              4,
+              2
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "bulk",
+            "height": 0.8,
+            "carries": [
+              "waste_metal",
+              "scrap"
+            ]
+          }
+        ]
+      },
+      "anchor": "West stock, east product, north heat and early mechanical drive; south scrap.",
+      "tall_element": "Helve drive, drop hammer standards, hydraulic crown, HIP yoke.",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "press_g1",
+          "tech_level": 2,
+          "type_name": "Hand hammer and helve"
+        },
+        {
+          "grade": 2,
+          "building": "press_g2",
+          "tech_level": 3,
+          "type_name": "Board drop hammer"
+        },
+        {
+          "grade": 3,
+          "building": "press_g3",
+          "tech_level": 4,
+          "type_name": "Hydraulic forging press",
+          "contract_delta": {
+            "reason": "Motor-driven hydraulic power pack replaces line shaft. Upgrade requires retiring mechanical connection.",
+            "remove_ports": [
+              "mechanical_in"
+            ]
+          }
+        },
+        {
+          "grade": 4,
+          "building": "press_g4",
+          "tech_level": 5,
+          "type_name": "Hot isostatic press"
+        }
+      ]
+    },
+    {
+      "id": "joining",
+      "name": "Joining",
+      "role": "manufacturing.joining",
+      "industry": "manufacturing",
+      "archetype": "forming",
+      "contract": {
+        "footprint": [
+          4,
+          3
+        ],
+        "ports": [
+          {
+            "id": "heat_in",
+            "offset": [
+              0,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "heat",
+            "height": 1.05,
+            "carries": []
+          },
+          {
+            "id": "mechanical_in",
+            "offset": [
+              0,
+              2
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "mechanical",
+            "height": 1.05,
+            "carries": [
+              "mechanical_power"
+            ]
+          },
+          {
+            "id": "exhaust_out",
+            "offset": [
+              3,
+              0
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "exhaust",
+            "height": 3.2,
+            "carries": [
+              "flue_gas"
+            ]
+          },
+          {
+            "id": "assembly_out",
+            "offset": [
+              3,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "vessel",
+              "frame",
+              "piping",
+              "parts",
+              "steel_parts"
+            ]
+          },
+          {
+            "id": "scrap_out",
+            "offset": [
+              3,
+              2
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "bulk",
+            "height": 0.8,
+            "carries": [
+              "waste_metal",
+              "scrap"
+            ]
+          }
+        ],
+        "port_areas": [
+          {
+            "id": "parts_area",
+            "kind": "in",
+            "area": "conveyor",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "connections": [
+              {
+                "id": "parts_in",
+                "transport_class": "palletized",
+                "carries": [
+                  "sheet",
+                  "frame",
+                  "piping",
+                  "steel_parts",
+                  "iron_parts"
+                ],
+                "slot": 0
+              },
+              {
+                "id": "filler_in",
+                "transport_class": "palletized",
+                "carries": [
+                  "fastener",
+                  "wire",
+                  "flux"
+                ],
+                "slot": 2
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "West parts/filler and early mechanical input; north heat; east assembly and exhaust; south scrap.",
+      "tall_element": "Accumulator, brick flue, welding column, quench riser.",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "joining_g1",
+          "tech_level": 2,
+          "type_name": "Riveting"
+        },
+        {
+          "grade": 2,
+          "building": "joining_g2",
+          "tech_level": 2,
+          "type_name": "Forge welding"
+        },
+        {
+          "grade": 3,
+          "building": "joining_g3",
+          "tech_level": 3,
+          "type_name": "Arc welding",
+          "contract_delta": {
+            "reason": "Internal motor drives replace the early shop shaft; no visible electricity port.",
+            "remove_ports": [
+              "mechanical_in"
+            ]
+          }
+        },
+        {
+          "grade": 4,
+          "building": "joining_g4",
+          "tech_level": 5,
+          "type_name": "Vacuum brazing"
+        }
+      ]
+    },
+    {
+      "id": "surface_treatment",
+      "name": "Surface Treatment",
+      "role": "manufacturing.surface_treatment",
+      "industry": "manufacturing",
+      "archetype": "forming",
+      "contract": {
+        "ports": [
+          {
+            "id": "parts_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "parts",
+              "iron_parts",
+              "steel_parts",
+              "sheet"
+            ]
+          },
+          {
+            "id": "parts_out",
+            "offset": [
+              4,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "parts",
+              "iron_parts",
+              "steel_parts",
+              "sheet"
+            ]
+          },
+          {
+            "id": "spent_out",
+            "offset": [
+              4,
+              0
+            ],
+            "direction": "north",
+            "kind": "out",
+            "transport_class": "liquid",
+            "height": 0.65,
+            "carries": [
+              "new:spent_liquor"
+            ]
+          },
+          {
+            "id": "fume_out",
+            "offset": [
+              2,
+              0
+            ],
+            "direction": "north",
+            "kind": "out",
+            "transport_class": "exhaust",
+            "height": 3.2,
+            "carries": [
+              "new:acid_fume"
+            ]
+          }
+        ],
+        "footprint": [
+          5,
+          3
+        ],
+        "port_areas": [
+          {
+            "id": "liquor_area",
+            "kind": "in",
+            "area": "pipe",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "connections": [
+              {
+                "id": "acid_in",
+                "transport_class": "liquid",
+                "carries": [
+                  "acid"
+                ]
+              },
+              {
+                "id": "water_in",
+                "transport_class": "liquid",
+                "carries": [
+                  "water"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "anchor": "Treatment line",
+      "tall_element": "Handling gantry or recovery column",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "surface_treatment_g1",
+          "tech_level": 2,
+          "type_name": "Pickling"
+        },
+        {
+          "grade": 2,
+          "building": "surface_treatment_g2",
+          "tech_level": 3,
+          "type_name": "Plating",
+          "contract_delta": {
+            "reason": "Separate chemical and rinse connections for this process.",
+            "port_areas": [
+              {
+                "id": "liquor_area",
+                "kind": "in",
+                "area": "pipe",
+                "offset": [
+                  1,
+                  2
+                ],
+                "direction": "south",
+                "connections": [
+                  {
+                    "id": "acid_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "acid"
+                    ]
+                  },
+                  {
+                    "id": "salts_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "mineral_salts"
+                    ]
+                  },
+                  {
+                    "id": "water_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "water"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "grade": 3,
+          "building": "surface_treatment_g3",
+          "tech_level": 4,
+          "type_name": "Anodising",
+          "contract_delta": {
+            "reason": "Separate chemical and rinse connections for this process.",
+            "port_areas": [
+              {
+                "id": "liquor_area",
+                "kind": "in",
+                "area": "pipe",
+                "offset": [
+                  1,
+                  2
+                ],
+                "direction": "south",
+                "connections": [
+                  {
+                    "id": "acid_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "acid"
+                    ]
+                  },
+                  {
+                    "id": "alkali_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "alkali"
+                    ]
+                  },
+                  {
+                    "id": "dye_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "pigment"
+                    ]
+                  },
+                  {
+                    "id": "water_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "water"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "grade": 4,
+          "building": "surface_treatment_g4",
+          "tech_level": 5,
+          "type_name": "Coating",
+          "contract_delta": {
+            "reason": "The coating line needs two more tiles along the process flow and one across it for the robot, door swing and tooling racks.",
+            "footprint": [
+              7,
+              4
+            ],
+            "change_ports": {
+              "parts_out": {
+                "offset": [
+                  6,
+                  1
+                ]
+              },
+              "spent_out": {
+                "offset": [
+                  6,
+                  0
+                ]
+              },
+              "fume_out": {
+                "offset": [
+                  3,
+                  0
+                ]
+              }
+            },
+            "port_areas": [
+              {
+                "id": "liquor_area",
+                "kind": "in",
+                "area": "pipe",
+                "offset": [
+                  1,
+                  3
+                ],
+                "direction": "south",
+                "connections": [
+                  {
+                    "id": "alkali_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "alkali"
+                    ]
+                  },
+                  {
+                    "id": "solvent_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "solvent"
+                    ]
+                  },
+                  {
+                    "id": "water_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "water"
+                    ]
+                  },
+                  {
+                    "id": "ultrapure_water_in",
+                    "transport_class": "liquid",
+                    "carries": [
+                      "ultrapure_water"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "liquid_storage",
+      "name": "Liquid Storage",
+      "role": "liquid_storage",
+      "industry": "chemistry",
+      "archetype": "plant",
+      "contract": {
+        "footprint": [
+          3,
+          3
+        ],
+        "ports": [
+          {
+            "id": "liquid_in",
+            "offset": [
+              1,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "liquid",
+            "height": 0.65,
+            "carries": [
+              "water",
+              "tar",
+              "crude_oil",
+              "acid",
+              "diesel"
+            ]
+          },
+          {
+            "id": "liquid_out",
+            "offset": [
+              1,
+              2
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "liquid",
+            "height": 0.65,
+            "carries": [
+              "water",
+              "tar",
+              "crude_oil",
+              "acid",
+              "diesel"
+            ]
+          }
+        ]
+      },
+      "anchor": "Storage vessel",
+      "tall_element": "Vent or gauge head",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "liquid_storage_g1",
+          "tech_level": 2,
+          "type_name": "Riveted tank"
+        },
+        {
+          "grade": 2,
+          "building": "liquid_storage_g2",
+          "tech_level": 4,
+          "type_name": "Industrial floating-roof tank",
+          "contract_delta": {
+            "reason": "The broad floating roof, spiral stair and perimeter catchment occupy a square 12 m pad.",
+            "footprint": [
+              6,
+              6
+            ],
+            "change_ports": {
+              "liquid_in": {
+                "id": "liquid_in",
+                "offset": [
+                  1,
+                  0
+                ],
+                "direction": "north",
+                "kind": "in",
+                "transport_class": "liquid",
+                "height": 0.65,
+                "carries": [
+                  "crude_oil",
+                  "diesel",
+                  "naphtha",
+                  "water",
+                  "acid"
+                ]
+              },
+              "liquid_out": {
+                "id": "liquid_out",
+                "offset": [
+                  1,
+                  5
+                ],
+                "direction": "south",
+                "kind": "out",
+                "transport_class": "liquid",
+                "height": 0.65,
+                "carries": [
+                  "crude_oil",
+                  "diesel",
+                  "naphtha",
+                  "water",
+                  "acid"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "grade": 3,
+          "building": "liquid_storage_g3",
+          "tech_level": 5,
+          "type_name": "Automated twin-tank farm",
+          "contract_delta": {
+            "reason": "The two independently selected 5 m tanks share a transfer station, guarded bridge and containment liner on a 16 × 12 m pad. Both connections keep their edge, tile column and elevation.",
+            "footprint": [
+              8,
+              6
+            ],
+            "change_ports": {
+              "liquid_in": {
+                "id": "liquid_in",
+                "offset": [
+                  1,
+                  0
+                ],
+                "direction": "north",
+                "kind": "in",
+                "transport_class": "liquid",
+                "height": 0.65,
+                "carries": [
+                  "water",
+                  "tar",
+                  "crude_oil",
+                  "acid",
+                  "diesel",
+                  "naphtha"
+                ]
+              },
+              "liquid_out": {
+                "id": "liquid_out",
+                "offset": [
+                  1,
+                  5
+                ],
+                "direction": "south",
+                "kind": "out",
+                "transport_class": "liquid",
+                "height": 0.65,
+                "carries": [
+                  "water",
+                  "tar",
+                  "crude_oil",
+                  "acid",
+                  "diesel",
+                  "naphtha"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dry_storage",
+      "name": "Dry Storage",
+      "role": "dry_storage",
+      "industry": "civic",
+      "archetype": "building",
+      "contract": {
+        "footprint": [
+          3,
+          3
+        ],
+        "ports": []
+      },
+      "anchor": "Covered goods store",
+      "tall_element": "Gabled sack hoist",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "storage",
+          "tech_level": 1,
+          "type_name": "Timber storehouse"
+        },
+        {
+          "grade": 2,
+          "building": "storage_g2",
+          "tech_level": 2,
+          "type_name": "Hoist granary"
+        },
+        {
+          "grade": 3,
+          "building": "storage_g3",
+          "tech_level": 4,
+          "type_name": "Industrial dry storage",
+          "contract_delta": {
+            "reason": "Clear-span racking and two powered pallet transfers require an 8 × 10 m plot.",
+            "footprint": [
+              4,
+              5
+            ],
+            "add_ports": [
+              {
+                "id": "goods_in",
+                "offset": [
+                  0,
+                  2
+                ],
+                "direction": "west",
+                "kind": "in",
+                "transport_class": "palletized",
+                "height": 0.8,
+                "carries": [
+                  "parts",
+                  "steel_parts",
+                  "basic_tools",
+                  "fertiliser",
+                  "preserved_vegetables"
+                ]
+              },
+              {
+                "id": "goods_out",
+                "offset": [
+                  3,
+                  2
+                ],
+                "direction": "east",
+                "kind": "out",
+                "transport_class": "palletized",
+                "height": 0.8,
+                "carries": [
+                  "parts",
+                  "steel_parts",
+                  "basic_tools",
+                  "fertiliser",
+                  "preserved_vegetables"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "grade": 4,
+          "building": "storage_g4",
+          "tech_level": 5,
+          "type_name": "Automated high-bay warehouse",
+          "contract_delta": {
+            "reason": "A 12 × 15 m automated pallet warehouse occupies six by eight whole tiles. Both transfer tables align with the dispatch hall.",
+            "footprint": [
+              6,
+              8
+            ],
+            "change_ports": {
+              "goods_in": {
+                "offset": [
+                  0,
+                  5
+                ]
+              },
+              "goods_out": {
+                "offset": [
+                  5,
+                  5
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "crusher",
+      "name": "Crusher",
+      "role": "mechanical.crushing",
+      "industry": "metallurgy",
+      "archetype": "shaft_processing",
+      "contract": {
+        "footprint": [
+          8,
+          5
+        ],
+        "ports": [
+          {
+            "id": "mechanical_in",
+            "offset": [
+              0,
+              2
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "mechanical",
+            "height": 1.05
+          },
+          {
+            "id": "ore_in",
+            "offset": [
+              5,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "bulk",
+            "height": 0.8
+          },
+          {
+            "id": "crushed_out",
+            "offset": [
+              3,
+              4
+            ],
+            "direction": "south",
+            "kind": "out",
+            "transport_class": "bulk",
+            "height": 0.8
+          }
+        ]
+      },
+      "anchor": "West line shaft at 1.05 m. North and south bulk at 0.80 m.",
+      "tall_element": "Bucket elevator or classifier",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "crusher_g1",
+          "tech_level": 2,
+          "type_name": "Jaw crusher"
+        },
+        {
+          "grade": 2,
+          "building": "crusher_g2",
+          "tech_level": 3,
+          "type_name": "Fine grinder",
+          "contract_delta": {
+            "reason": "Approved 30 × 20 m fine-grinding and classification line.",
+            "footprint": [
+              15,
+              10
+            ],
+            "change_ports": {
+              "mechanical_in": {
+                "offset": [
+                  0,
+                  5
+                ]
+              },
+              "ore_in": {
+                "offset": [
+                  4,
+                  0
+                ]
+              },
+              "crushed_out": {
+                "offset": [
+                  9,
+                  9
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "additive_works",
+      "name": "Additive Works",
+      "role": "manufacturing.additive",
+      "industry": "manufacturing",
+      "archetype": "forming",
+      "contract": {
+        "footprint": [
+          4,
+          3
+        ],
+        "ports": [
+          {
+            "id": "feedstock_in",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "palletized",
+            "height": 0.8
+          },
+          {
+            "id": "gas_in",
+            "offset": [
+              2,
+              0
+            ],
+            "direction": "north",
+            "kind": "in",
+            "transport_class": "gas",
+            "height": 0.45
+          },
+          {
+            "id": "parts_out",
+            "offset": [
+              3,
+              1
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "palletized",
+            "height": 0.8
+          }
+        ]
+      },
+      "anchor": "West feedstock, east parts and north gas.",
+      "tall_element": "Furnace entry stack",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "additive_works_g1",
+          "tech_level": 3,
+          "type_name": "Press and sinter"
+        },
+        {
+          "grade": 2,
+          "building": "additive_works_g2",
+          "tech_level": 4,
+          "type_name": "Wire-arc deposition",
+          "contract_delta": {
+            "reason": "Two independent shielding-gas feeds replace the sintering furnace fuel connection.",
+            "remove_ports": [
+              "gas_in"
+            ],
+            "port_areas": [
+              {
+                "id": "gas_area",
+                "kind": "in",
+                "area": "pipe",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "connections": [
+                  {
+                    "id": "shield_argon",
+                    "transport_class": "gas",
+                    "carries": [
+                      "new:argon"
+                    ]
+                  },
+                  {
+                    "id": "shield_carbon_dioxide",
+                    "transport_class": "gas",
+                    "carries": [
+                      "carbon_dioxide"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "grade": 3,
+          "building": "additive_works_g3",
+          "tech_level": 5,
+          "type_name": "Laser powder-bed fusion",
+          "contract_delta": {
+            "reason": "The sealed build chamber, powder handling and service aisle require a 10 × 10 m plot. The north manifold supplies argon and nitrogen.",
+            "footprint": [
+              5,
+              5
+            ],
+            "change_ports": {
+              "feedstock_in": {
+                "offset": [
+                  0,
+                  2
+                ]
+              },
+              "parts_out": {
+                "offset": [
+                  4,
+                  2
+                ]
+              }
+            },
+            "port_areas": [
+              {
+                "id": "gas_area",
+                "kind": "in",
+                "area": "pipe",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "connections": [
+                  {
+                    "id": "shield_argon",
+                    "transport_class": "gas",
+                    "carries": [
+                      "new:argon"
+                    ]
+                  },
+                  {
+                    "id": "purge_nitrogen",
+                    "transport_class": "gas",
+                    "carries": [
+                      "nitrogen"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "grade": 4,
+          "building": "additive_works_g4",
+          "tech_level": 5,
+          "type_name": "Electron beam and powder recovery",
+          "contract_delta": {
+            "reason": "A vertical recovery tower and an enclosed handling cell fit the compact 8 × 6 m plot. Separate argon and helium stubs serve the vacuum chamber.",
+            "footprint": [
+              4,
+              3
+            ],
+            "change_ports": {
+              "feedstock_in": {
+                "offset": [
+                  0,
+                  1
+                ]
+              },
+              "parts_out": {
+                "offset": [
+                  3,
+                  1
+                ]
+              }
+            },
+            "port_areas": [
+              {
+                "id": "gas_area",
+                "kind": "in",
+                "area": "pipe",
+                "offset": [
+                  2,
+                  0
+                ],
+                "direction": "north",
+                "connections": [
+                  {
+                    "id": "backfill_argon",
+                    "transport_class": "gas",
+                    "carries": [
+                      "new:argon"
+                    ]
+                  },
+                  {
+                    "id": "cooling_helium",
+                    "transport_class": "gas",
+                    "carries": [
+                      "new:helium"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cleanroom",
+      "name": "Cleanroom",
+      "role": "manufacturing.cleanroom",
+      "industry": "manufacturing",
+      "archetype": "forming",
+      "contract": {
+        "footprint": [
+          6,
+          6
+        ],
+        "ports": [
+          {
+            "id": "parts_in",
+            "offset": [
+              0,
+              2
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "palletized",
+            "height": 0.8
+          },
+          {
+            "id": "parts_out",
+            "offset": [
+              5,
+              3
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "palletized",
+            "height": 0.8
+          },
+          {
+            "id": "air_in",
+            "offset": [
+              5,
+              1
+            ],
+            "direction": "east",
+            "kind": "in",
+            "transport_class": "air",
+            "height": 1.05
+          }
+        ]
+      },
+      "anchor": "West material intake, east output and east make-up air.",
+      "tall_element": "Relief stack",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "cleanroom_g1",
+          "tech_level": 4,
+          "type_name": "Filtered room"
+        },
+        {
+          "grade": 2,
+          "building": "cleanroom_g2",
+          "tech_level": 5,
+          "type_name": "HEPA and positive pressure",
+          "contract_delta": {
+            "reason": "Enlarged 18 × 18 m plot supports the rooftop plant and expanded production room.",
+            "footprint": [
+              9,
+              9
+            ],
+            "change_ports": {
+              "parts_out": {
+                "offset": [
+                  8,
+                  3
+                ]
+              },
+              "air_in": {
+                "offset": [
+                  8,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        {
+          "grade": 3,
+          "building": "cleanroom_g3",
+          "tech_level": 5,
+          "type_name": "ULPA, airlocks and gowning",
+          "contract_delta": {
+            "reason": "24 × 24 m plot with a full fan-filter deck, gowning suite and east service stairs.",
+            "footprint": [
+              12,
+              12
+            ],
+            "change_ports": {
+              "parts_out": {
+                "offset": [
+                  11,
+                  3
+                ]
+              },
+              "air_in": {
+                "offset": [
+                  11,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        {
+          "grade": 4,
+          "building": "cleanroom_g4",
+          "tech_level": 5,
+          "type_name": "Vibration-isolated fab",
+          "contract_delta": {
+            "reason": "30 × 30 m fab with spring-isolated tool floor and three separately mounted air handlers.",
+            "footprint": [
+              15,
+              15
+            ],
+            "change_ports": {
+              "parts_out": {
+                "offset": [
+                  14,
+                  3
+                ],
+                "carries": [
+                  "chips",
+                  "optics"
+                ]
+              },
+              "air_in": {
+                "offset": [
+                  14,
+                  1
+                ]
+              }
+            }
+          }
         }
       ]
     }

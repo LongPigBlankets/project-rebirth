@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-16",
+  "status": "four-concepts-generated-awaiting-owner-review",
+  "user_request": "next move to presses",
+  "existing_assets": "Four briefs present; no press candidate spec, installed catalogue entry or Blender asset located in current inventory.",
+  "shared": {
+    "use_case": "stylized-concept",
+    "purpose": "Detailed realistic industrial game asset concepts for owner review before Blender modelling. One standalone image per grade.",
+    "footprint_m": [
+      12,
+      6
+    ],
+    "footprint_tiles": [
+      6,
+      3
+    ],
+    "camera": "Landscape three-quarter view from the open working side, entire long rectangular module visible with generous border, neutral background and soft daylight.",
+    "palette": "Manufacturing orange (#b8611b) on restrained designated upper casings; era-appropriate iron, wood, brick, steel and alloy elsewhere. Avoid chemical green and power burgundy.",
+    "human_scale": "Adult controls around1.1\u20131.5m; clear operator stations, die access, maintenance space and unblocked entrances.",
+    "general_geometry": "Load paths and bearing seats visible; shafts seated in real bearings, gears/pulleys aligned, guarded drives where appropriate, pipes end in normal-axis nozzles with flanges and proper curved elbows.",
+    "avoid": [
+      "Roofs or enclosing shed hiding the machine",
+      "Floating machinery, unsupported pipes, free-ended belts",
+      "Glowing coils, holograms or gratuitous sci-fi effects",
+      "Tall process-tank cluster replacing the actual press mechanism",
+      "Mostly white floor",
+      "Any agricultural or military production props"
+    ],
+    "runtime_budget": "To be specified and validated at modelling stage; do not infer geometry correctness from generated concept.",
+    "references_upload": "None in initial request; use written project style and machine descriptions.",
+    "provider": "Built-in image generation, as previously directed by owner; no API key or paid CLI wrapper.",
+    "requested_count": 4,
+    "automatic_retries": 0,
+    "modelling_authorized": false
+  },
+  "grades": [
+    {
+      "id": "press_g1",
+      "name": "Press G1 \u00b7 Hand hammer and helve",
+      "tech_level": 2,
+      "height_max_m": 5.0,
+      "direction": {
+        "silhouette": "Broad low timber helve and large cam wheel beside a brick reheating forge; an exposed mechanical forge bay.",
+        "features": [
+          "Strapped oak helve with cast hammer head over isolated anvil",
+          "Two-stage countershaft reduction and realistic flat belts",
+          "Small Oliver treadle hammer, hand shear, water trough and tong rack",
+          "Gravity infeed/outfeed rollers and accessible manual scale collection"
+        ],
+        "material": "Dark oak and weathered iron with brick/refractory furnace; restrained orange hood and brass oil cups/gauge; no modern cabinets.",
+        "engineering_corrections": [
+          "Preserve reviewed roughly6.8:1 reduction and four-lobe cam, not a pulley step-up.",
+          "Do not route an impossible gravity chute uphill from a below-grade scale pit: show operator-accessible collection and a separate raised discharge hopper.",
+          "Keep foundation isolation visually expressed above ground; no terrain-intersecting open pit in the eventual asset."
+        ]
+      }
+    },
+    {
+      "id": "press_g2",
+      "name": "Press G2 \u00b7 Board drop hammer",
+      "tech_level": 3,
+      "height_max_m": 6.0,
+      "direction": {
+        "silhouette": "Tall narrow twin-standard board drop hammer with a clearly visible vertical hardwood board; smaller C-frame trimming press to one side.",
+        "features": [
+          "Machined guides, heavy ram and die pair above isolated stepped anvil",
+          "Friction-roll lift housing, board clamp, shaft drive and guards",
+          "Slot reheating furnace, die rack, cooling conveyor and trim scrap handling"
+        ],
+        "material": "Cast iron, dark machine grey, restrained orange upper furnace casing, black cabling and small period motor.",
+        "engineering_corrections": [
+          "Use corrected1.2m ram stroke and2.6m board; highest board position5.6m within6.0m envelope.",
+          "A board passes between friction rolls and through a clear upper guide, never through solid crown metal.",
+          "Separate stock, finished work and scrap routes."
+        ]
+      }
+    },
+    {
+      "id": "press_g3",
+      "name": "Press G3 \u00b7 Hydraulic forging press",
+      "tech_level": 4,
+      "height_max_m": 7.0,
+      "direction": {
+        "silhouette": "Large open four-column hydraulic press with broad crown, visible ram and working die gap; rail-mounted manipulator beside it.",
+        "features": [
+          "Crown prefill tank and large prefill valve",
+          "Motor/pump power pack, reservoir, accumulator bank and supported hydraulic manifolds",
+          "Counterweighted billet manipulator, die-change car and compact trim station",
+          "Yellow access guards, local controls, black hoses and a small stack light"
+        ],
+        "material": "Steel and satin alloy load-bearing parts with orange crown/furnace upper casing, dark floor, yellow safety details; retain TL4.",
+        "engineering_corrections": [
+          "Preserve corrected0.80m main ram, suitable large prefill route and separate return/relief plumbing.",
+          "Route flex hoses outside full crosshead stroke and rail travel.",
+          "Keep guard gates out of operator/maintenance access and more than1m from connector mouths."
+        ]
+      }
+    },
+    {
+      "id": "press_g4",
+      "name": "Press G4 \u00b7 Hot isostatic press",
+      "tech_level": 5,
+      "height_max_m": 7.5,
+      "direction": {
+        "silhouette": "Compact barrel-like wire-wound HIP vessel held in a heavy prestressed yoke, with loading carriage and guarded robot cell; visually different from the open forging press.",
+        "features": [
+          "Distinct wire-winding bands, end-closure mechanism and load basket",
+          "Compact compressor/recovery skid and restrained upright argon cylinder rack",
+          "Bake-out/canning station, short input/output conveyors, small grey control cabinets",
+          "Small teal status cues, orange handling robot and dark anti-slip service floor"
+        ],
+        "material": "TL5 clean satin alloy and restrained light-grey cabinets with orange manufacturing upper shroud; modest status lights, no large neon mast.",
+        "engineering_corrections": [
+          "Retain corrected0.6m working bore rather than impossible thin-walled1m bore.",
+          "Resolve contradictory original below-grade vessel heights and loading route before modelling. Proposed concept shows an above-grade supported bottom-loading vessel with a lower closure/load carriage and clear travel.",
+          "No open pressurised vessel or simultaneous pressing/loading; depict a cold idle/loading state.",
+          "Gas cylinder storage is visibly restrained and plumbed to recovery skid; no decorative disconnected pipes."
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sheffieldmuseums.org.uk/visit-us/abbeydale-industrial-hamlet/site-history/",
+      "use": "Historic tilt-hammer forging reference"
+    },
+    {
+      "url": "https://ajaxerie.com/parts/",
+      "use": "Manufacturer board-drop-hammer mechanism family"
+    },
+    {
+      "url": "https://www.schulergroup.com/major/us/technologien/produkte/anlagen_warmumformung_schmiedepressen_hydraulisch/index.html",
+      "use": "Hydraulic forging and trimming process"
+    },
+    {
+      "url": "https://quintustechnologies.com/faq/material-densification/",
+      "use": "HIP wire-wound vessel and pressure/thermal process"
+    }
+  ],
+  "deferred_contract_decisions": [
+    "Keep existing briefs: mechanical drive on G1/G2; no dummy shaft on G3/G4. Confirm upgrade warning during model contract review.",
+    "No new scale good, gas recipe, worker count or economy change in concept work."
+  ],
+  "approval_rule": "docs/asset-workflow/README.md instruction4: Agree the number/quality of concept requests before using --execute. Owner has overridden provider choice with built-in image generation; this request-count agreement is retained.",
+  "authorization": "Owner approved four concepts on 2026-11-16: built-in image generation, default quality, no reference uploads, no automatic retries.",
+  "generated_images": [
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-16/concepts/press_g1-concept-v1.png",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-16/concepts/press_g2-concept-v1.png",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-16/concepts/press_g3-concept-v1.png",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-16/concepts/press_g4-concept-v1.png"
+  ],
+  "image_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-16/concept-image-review.json"
+}

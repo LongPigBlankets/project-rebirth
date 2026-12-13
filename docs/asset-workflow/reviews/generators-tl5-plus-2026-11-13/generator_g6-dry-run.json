@@ -1,0 +1,11 @@
+{
+  "status": "dry_run",
+  "model": "gpt-image-2.5-sunburst-2026-09-08",
+  "endpoint": "/images/edits",
+  "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/concepts/generator_g6-v1.png",
+  "prompt_characters": 5729,
+  "reference_count": 2,
+  "size": "1536x1024",
+  "quality": "medium",
+  "message": "No files written, no API call. Add --execute to make ONE paid request."
+}

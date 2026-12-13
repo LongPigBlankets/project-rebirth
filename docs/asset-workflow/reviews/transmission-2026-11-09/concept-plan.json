@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-09",
+  "status": "Owner approved both concepts for modelling2026-11-11",
+  "count": 2,
+  "quality": "medium",
+  "size": "1536x1024",
+  "background": "opaque",
+  "automatic_retries": 0,
+  "extra_variants": 0,
+  "reference": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/review/dark-iron-retort/piston_chamber-iso.png",
+  "reference_sha256": "00fde8c4a64c0656b3c00e8761c6dff58435654caaab156b0fb8d8c9e9e7b527",
+  "source_briefs": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+  "source_brief_sha256": "bb7fd578a1f9cfcd6e583134b30f23a901cfd0ee9174efb2efea77e2e029d078",
+  "requests": [
+    {
+      "id": "transmission_g2",
+      "brief": "docs/asset-workflow/reviews/transmission-2026-11-09/transmission_g2-concept.md",
+      "output": ".asset-image/transmission-2026-11-09/concepts/transmission_g2-v1.png",
+      "image_sha256": "27e95def8754e19914fd40efa4b1e2c86db5c6bbdcc87a3c30d8279d7500833a",
+      "record": ".asset-image/transmission-2026-11-09/concepts/transmission_g2-v1.png.json"
+    },
+    {
+      "id": "transmission_g3",
+      "brief": "docs/asset-workflow/reviews/transmission-2026-11-09/transmission_g3-concept.md",
+      "output": ".asset-image/transmission-2026-11-09/concepts/transmission_g3-v1.png",
+      "image_sha256": "1cedc9883f15fe7ee9b65dc1a52369a8cf1ef866260fa3f011177f4442d16a52",
+      "record": ".asset-image/transmission-2026-11-09/concepts/transmission_g3-v1.png.json"
+    }
+  ],
+  "scope": "straight transmission only; no corner/tee/cross variants, no modelling, no gameplay changes",
+  "coordinator_action_before_modelling": "Apply T01\u2013T06 design-review corrections to authoritative briefs/spec/registry without altering installed G1 gameplay.",
+  "approval_question_sent": true,
+  "owner_approval": "2026-11-09: Approve 2 medium-quality concepts",
+  "paid_requests_attempted": 2,
+  "paid_requests_completed": 2,
+  "paid_requests_remaining": 0,
+  "modelling_started": false,
+  "model_approval": "yep approved, build both with those corrections and show me the Blender renders"
+}

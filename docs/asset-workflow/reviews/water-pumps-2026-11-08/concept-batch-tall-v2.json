@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-08",
+  "scope": "Water Pump G1\u2013G3 tall concept revisions",
+  "status": "owner-approved for modelling with recorded pipe and ladder corrections",
+  "owner_direction": "Retain the three concepts\u2019 elements; use columns/tall wells at least 10 m tall",
+  "minimum_height_m": 10,
+  "height_targets_m": {
+    "G1": 10.5,
+    "G2": 11,
+    "G3": 11
+  },
+  "footprint_m": [
+    4,
+    4
+  ],
+  "operation": "edit",
+  "proposed_requests": 3,
+  "proposed_quality": "medium",
+  "size": "1024x1536",
+  "model": "gpt-image-2.5-sunburst-2026-09-08",
+  "approved_requests": 3,
+  "paid_requests_made": 3,
+  "automatic_retries": false,
+  "additional_variations_authorized": false,
+  "geometry_started": false,
+  "dry_runs_passed": [
+    1,
+    2,
+    3
+  ],
+  "prompts": {
+    "G1": {
+      "path": "docs/asset-workflow/reviews/water-pumps-2026-11-08/concept-g1-tall-v2.md",
+      "sha256": "6927661ce27bafec8a2ca8fb3a7da32dcb6684d4a56b13b90a45a8fa4ff8af88",
+      "reference": ".asset-image/water-pumps-2026-11-08/concepts/g1-v1.png",
+      "reference_sha256": "7a71fc5e4aaa87d90f0e9d0ce3be7510ff2aecfe697a5dbbf235cad9974f9e74",
+      "output": ".asset-image/water-pumps-2026-11-08/concepts/g1-tall-v2.png",
+      "record": ".asset-image/water-pumps-2026-11-08/concepts/g1-tall-v2.png.json",
+      "image_sha256": "e8fd1747fe6064cea7238b23d3acc211ff63ae1b16d1bc49329bb40e106ec44e",
+      "usage": {
+        "input_tokens": 2799,
+        "input_tokens_details": {
+          "image_tokens": 1536,
+          "text_tokens": 1263
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 3142
+      }
+    },
+    "G2": {
+      "path": "docs/asset-workflow/reviews/water-pumps-2026-11-08/concept-g2-tall-v2.md",
+      "sha256": "92ca40e5bebf28b52e8dbcf9a16ef9883bc79cfd4eb2ca2804acf6a459a5119a",
+      "reference": ".asset-image/water-pumps-2026-11-08/concepts/g2-v1.png",
+      "reference_sha256": "c355a15d9f03d58cc40c6e2fa4bc1c836003bde49e3f30f7ac832c27f944ef91",
+      "output": ".asset-image/water-pumps-2026-11-08/concepts/g2-tall-v2.png",
+      "record": ".asset-image/water-pumps-2026-11-08/concepts/g2-tall-v2.png.json",
+      "image_sha256": "55f82c125e7dc40709ad52aa5e2179415967148e40b02c3e92e2c51e47b56ce0",
+      "usage": {
+        "input_tokens": 2813,
+        "input_tokens_details": {
+          "image_tokens": 1536,
+          "text_tokens": 1277
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 3156
+      }
+    },
+    "G3": {
+      "path": "docs/asset-workflow/reviews/water-pumps-2026-11-08/concept-g3-tall-v2.md",
+      "sha256": "e79539c9467831d2497ae89a9b504ba5ea29ed1bbdc0c40141a0703604f3a92c",
+      "reference": ".asset-image/water-pumps-2026-11-08/concepts/g3-v1.png",
+      "reference_sha256": "064e5fa30ae6cf35ec515f3fe18d1d665667389112b03c409a0408c358744094",
+      "output": ".asset-image/water-pumps-2026-11-08/concepts/g3-tall-v2.png",
+      "record": ".asset-image/water-pumps-2026-11-08/concepts/g3-tall-v2.png.json",
+      "image_sha256": "c9e0a84f55c29fb9a2fabb86f7904dddf3879e09431aec36af0086d494b30de5",
+      "usage": {
+        "input_tokens": 3066,
+        "input_tokens_details": {
+          "image_tokens": 1536,
+          "text_tokens": 1530
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 3409
+      }
+    }
+  },
+  "independent_review": {
+    "path": "docs/asset-workflow/reviews/water-pumps-2026-11-08/height-revision-review.md",
+    "result": "ready for owner review; zero unresolved concept flow/access contradictions",
+    "reviewed_prompt_hashes_verified": true
+  },
+  "approved_quality": "medium",
+  "approval": {
+    "text": "Approve 3 medium-quality edits",
+    "date": "2026-11-08"
+  },
+  "requests_started": [
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "requests_completed": [
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "visual_review": {
+    "type": "author self-review of all three generated images",
+    "path": "docs/asset-workflow/reviews/water-pumps-2026-11-08/tall-v2-visual-review.md",
+    "approval_scope": "overall silhouette and retained equipment; listed engineering details must be corrected and checked in subsequent geometry"
+  },
+  "visual_approval": {
+    "text": "yep approved, build all three with the pipe and ladder corrections and show me the Blender renders",
+    "date": "2026-11-08"
+  }
+}

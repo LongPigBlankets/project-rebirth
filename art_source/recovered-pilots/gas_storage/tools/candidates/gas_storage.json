@@ -1,0 +1,267 @@
+{
+  "family": "gas_storage",
+  "builder": "gas_storage_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/gas_storage",
+  "source_dir": "art_source/gas_storage",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "gas_storage_g1",
+      "name": "Gas Storage G1 \u00b7 Gasholder",
+      "ladder": "gas_storage",
+      "grade": 1,
+      "tech_level": 2,
+      "industry": "chemistry",
+      "kind": "building",
+      "footprint": [
+        5,
+        5
+      ],
+      "height_max": 7.8,
+      "ports": [
+        {
+          "id": "gas_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "fuel_gas"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            4
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "fuel_gas"
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 24000,
+        "medium": 12000,
+        "far": 6000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "Bell",
+        "GuideRollers",
+        "GovernorLever",
+        "CrownLadder"
+      ],
+      "motion": "articulated",
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_"
+      ],
+      "accent_brief_map": {
+        "Accent_01_": "brass: the pressure gauge cases on the governor box and the valve house board, the grease cups on the twelve roller pins and the water gauge cock on the coping - the TL2 fitting cue, on every instrument and every bearing"
+      },
+      "enclosable": false,
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+    },
+    {
+      "id": "gas_storage_g2",
+      "name": "Gas Storage G2 \u00b7 Large telescopic holder",
+      "ladder": "gas_storage",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "chemistry",
+      "kind": "building",
+      "footprint": [
+        6,
+        6
+      ],
+      "height_max": 14.2,
+      "ports": [
+        {
+          "id": "gas_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "fuel_gas",
+            "methane"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            5
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "coal_gas",
+            "fuel_gas",
+            "methane"
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 32000,
+        "medium": 16000,
+        "far": 8000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "InnerLift",
+        "OuterLift",
+        "MakeUpPump",
+        "BoardingLadder",
+        "RecorderChart"
+      ],
+      "motion": "articulated",
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_"
+      ],
+      "accent_brief_map": {
+        "Accent_01_": "cable_black: the cleated cable from the grey cast junction box in the valve house to the make-up pump motor and the lamp over the door - the TL3 cue, on the holder's only drive",
+        "Accent_02_": "cabinet_grey: the junction box and the chart recorder case on the valve house board",
+        "Accent_03_": "brass: the pressure gauge cases on the governor and the board, and the water gauge cock on the coping"
+      },
+      "enclosable": false,
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions."
+    },
+    {
+      "id": "gas_storage_g3",
+      "name": "Gas Storage G3 \u00b7 Industrial pressure spheres",
+      "ladder": "gas_storage",
+      "grade": 3,
+      "tech_level": 4,
+      "industry": "chemistry",
+      "kind": "building",
+      "footprint": [
+        6,
+        6
+      ],
+      "height_max": 14.8,
+      "ports": [
+        {
+          "id": "gas_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "fuel_gas",
+            "methane",
+            "hydrogen",
+            "oxygen",
+            "carbon_dioxide"
+          ]
+        },
+        {
+          "id": "gas_out",
+          "offset": [
+            2,
+            5
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "fuel_gas",
+            "methane",
+            "hydrogen",
+            "oxygen",
+            "carbon_dioxide"
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 32000,
+        "medium": 16000,
+        "far": 8000,
+        "surfaces": 24
+      },
+      "moving_groups": [
+        "CompressorFlywheel",
+        "ReliefValves",
+        "RegulatorDiaphragm",
+        "MOVActuator"
+      ],
+      "motion": "articulated",
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_",
+        "Accent_04_"
+      ],
+      "accent_brief_map": {
+        "Accent_01_": "signal_red: a 1.0 m girth band round the equator of each sphere at 5.5 m, the six relief-valve bonnets and the vent header - about 40 square metres in all. Signal red is reserved at TL4 for real red pressure vessels, and the owner confirmed these are that; the band is the capped form of the allowance, a third of the whole upper hemispheres the first draft painted, so the cue reads at distance without swamping the accent share",
+        "Accent_02_": "safety_yellow: the stair and catwalk handrails and kick plates, the six bollards at the two skids, the compressor's belt guard and the hazard-banded exclusion kerb at the mast foot - none of it within 1 m of the two gas ports on the north and south kerb",
+        "Accent_03_": "beacon_red: the obstruction lamp under the vent cap at 14.8 m",
+        "Accent_04_": "cable_black: the tray run from the compressor control cabinet to its motor and from the detector heads to the panel"
+      },
+      "enclosable": false,
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "notes": "Pilot geometry gate only. Named groups are not validated animation. Shared thresholds are frozen; see pilot worker instructions.",
+      "pressure_vessel": true
+    }
+  ]
+}

@@ -1145,6 +1145,23 @@
     ]
   },
   {
+    "id": "waste_rock",
+    "name": "Waste Rock",
+    "category": "mass",
+    "unit": "kg",
+    "display_unit": "kg",
+    "transport_class": "bulk",
+    "tags": ["haulable"]
+  },
+  {
+    "id": "dimension_stone_block",
+    "name": "Dimension Stone Block",
+    "category": "count",
+    "unit": "block",
+    "display_unit": "blocks",
+    "transport_class": "bulk"
+  },
+  {
     "id": "limestone",
     "name": "Limestone",
     "category": "mass",

@@ -1,0 +1,151 @@
+{
+  "id": "generator_g4",
+  "status": "read-only reconstructed design reference; not a historical strict approval",
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generator-finishes/g4-v2/generator_g4.blend",
+  "source_sha256": "5ba3ba035531368e3b058167cc7c9e682d2adab22d18c2833f4c96606bbc79f3",
+  "measurement_evidence": ".asset-image/generators-tl5-plus-2026-11-13/revision-v7-review/g4-source-measurements.json",
+  "measurement_evidence_sha256": "b95c0a67436a62ad4fcfab651ddbac5d1aec5c5a4c5b8a2e3b37d4c624bb3b9c",
+  "equivalence_evidence": ".asset-image/generators-tl5-plus-2026-11-13/revision-v7-review/historical-installed-geometry-equivalence.json",
+  "equivalence_evidence_sha256": "d687032e9016eb042e3eb559fff8a399e0f53335b37192c02d8337acfebac98b",
+  "design": {
+    "hero": {
+      "name": "Stator_casing",
+      "min": [
+        -2.75,
+        1.3500001430511475,
+        -1.0499999523162842
+      ],
+      "max": [
+        1.5500000715255737,
+        3.450000047683716,
+        1.0499999523162842
+      ],
+      "size": [
+        4.300000071525574,
+        2.0999999046325684,
+        2.0999999046325684
+      ],
+      "materials": [
+        {
+          "name": "Power_SatinSteel",
+          "token": "Local_SatinSteel",
+          "finish_role": "SatinSteel",
+          "class": null
+        },
+        {
+          "name": "Power_CleanEnamel",
+          "token": "Local_CleanEnamel",
+          "finish_role": "CleanEnamel",
+          "class": null
+        }
+      ],
+      "objects": [
+        "Stator_casing"
+      ],
+      "growth_axis": "x",
+      "measure_m": 4.300000071525574
+    },
+    "accent_count": 3
+  },
+  "accent_grouping_rule": "Count distinct functional visual accent families once across repeated modules/indicators, consistent with new LocalStatus and ControlCable grouping. Exclude main neutral satin structure, category paint, repeated instances, mounting posts and normal base materials. Grey control enclosures are the inherited CabinetGrey functional cue retained as SheetGrey by the approved finish pass. This is a retrospective explicit semantic declaration, not metadata present in the historical build.",
+  "accent_groups": [
+    {
+      "id": "GlassCouplingGuard",
+      "exact_names_without_numeric_suffix": [
+        "Coupling_guard_glass_top",
+        "Coupling_guard_glass_side"
+      ],
+      "lod_members": {
+        "near": [
+          "Coupling_guard_glass_top",
+          "Coupling_guard_glass_side",
+          "Coupling_guard_glass_side.001"
+        ],
+        "medium": [
+          "Coupling_guard_glass_top.001",
+          "Coupling_guard_glass_side.002",
+          "Coupling_guard_glass_side.003"
+        ],
+        "far": [
+          "Coupling_guard_glass_top.002",
+          "Coupling_guard_glass_side.004",
+          "Coupling_guard_glass_side.005"
+        ]
+      }
+    },
+    {
+      "id": "StatusIndicatorSuite",
+      "exact_names_without_numeric_suffix": [
+        "RTD_status_led",
+        "Cubicle_status_led",
+        "HMI_screen",
+        "Gas_cabinet_led",
+        "Seal_oil_panel_led"
+      ],
+      "lod_members": {
+        "near": [
+          "RTD_status_led",
+          "RTD_status_led.001",
+          "Cubicle_status_led",
+          "Cubicle_status_led.001",
+          "HMI_screen",
+          "Gas_cabinet_led",
+          "Seal_oil_panel_led"
+        ],
+        "medium": [
+          "RTD_status_led.002",
+          "RTD_status_led.003",
+          "Cubicle_status_led.002",
+          "Cubicle_status_led.003",
+          "HMI_screen.001",
+          "Gas_cabinet_led.001",
+          "Seal_oil_panel_led.001"
+        ],
+        "far": [
+          "Cubicle_status_led.004",
+          "Cubicle_status_led.005",
+          "HMI_screen.002",
+          "Gas_cabinet_led.002",
+          "Seal_oil_panel_led.002"
+        ]
+      }
+    },
+    {
+      "id": "CabinetControlEnclosureSuite",
+      "exact_names_without_numeric_suffix": [
+        "RTD_junction_box",
+        "Generator_terminal_cubicle",
+        "Gas_control_cabinet",
+        "Seal_oil_panel"
+      ],
+      "lod_members": {
+        "near": [
+          "RTD_junction_box",
+          "RTD_junction_box.001",
+          "Generator_terminal_cubicle",
+          "Gas_control_cabinet",
+          "Seal_oil_panel"
+        ],
+        "medium": [
+          "RTD_junction_box.002",
+          "RTD_junction_box.003",
+          "Generator_terminal_cubicle.001",
+          "Gas_control_cabinet.001",
+          "Seal_oil_panel.001"
+        ],
+        "far": [
+          "RTD_junction_box.004",
+          "RTD_junction_box.005",
+          "Generator_terminal_cubicle.002",
+          "Gas_control_cabinet.002",
+          "Seal_oil_panel.002"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Installed GLB texture image payloads differ from historical staging although decoded geometry, material definitions and nodes match. Use installed GLBs in the live preview; historical appearance is not assumed byte-identical.",
+    "This record does not make the entire historic ladder pass current strict thresholds.",
+    "No manufacturing, rotor dynamics, electromagnetic output or operational clearance certification."
+  ]
+}

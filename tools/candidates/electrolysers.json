@@ -1,0 +1,134 @@
+{
+  "family": "electrolyser",
+  "builder": "electrolyser_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/electrolyser",
+  "source_dir": "art_source/electrolyser",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "electrolyser_g1",
+      "name": "Electrolyser G1 \u00b7 Early cell bank",
+      "ladder": "electrolyser",
+      "grade": 1,
+      "tech_level": 2,
+      "industry": "chemistry",
+      "kind": "module",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 7,
+      "ports": [
+        {
+          "id": "brine_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 1.05,
+          "carries": [
+            "new:brine",
+            "water",
+            "acid"
+          ]
+        },
+        {
+          "id": "liquor_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "alkali",
+            "water"
+          ]
+        }
+      ],
+      "port_areas": [
+        {
+          "id": "gas_area",
+          "kind": "out",
+          "area": "pipe",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "connections": [
+            {
+              "id": "hydrogen_out",
+              "transport_class": "gas",
+              "carries": [
+                "hydrogen"
+              ]
+            },
+            {
+              "id": "anode_gas_out",
+              "transport_class": "gas",
+              "carries": [
+                "chlorine",
+                "oxygen"
+              ]
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "near": 100000,
+        "medium": 55000,
+        "far": 26000,
+        "surfaces": 18
+      },
+      "budget_rationale": "Prebuild detail allocation for six separately framed cells, individually modelled masonry, twin process tower, actual chain links and copper/ceramic electrical hardware; finer details removed at distant LODs.",
+      "moving_groups": [
+        "ManualElectrodeLift"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "hero": {
+        "objects": [
+          "Hero_Cell"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Dials",
+        "Accent_Copper",
+        "Accent_Insulator"
+      ],
+      "components": [
+        "vessel",
+        "frame",
+        "brick",
+        "piping",
+        "copper_plates"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "concept_review": "docs/asset-workflow/reviews/electrolysers-2026-11-14/g1-detail/review.md",
+      "tall_elements": [
+        {
+          "name": "Twin closed service risers",
+          "x": -2.9,
+          "z": -1.9,
+          "radius": 0.85,
+          "height": 5.4
+        }
+      ],
+      "lineup": []
+    }
+  ]
+}

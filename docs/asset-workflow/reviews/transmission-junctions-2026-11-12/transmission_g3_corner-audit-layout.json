@@ -1,0 +1,375 @@
+{
+  "kind": "transmission_g3_corner",
+  "height_max": 2.2,
+  "review_state": "V3: .80m aisle stops at Z-1.10, beyond actual service stance shoulder edge Z-1.15. Retains identical route/body/control tests and full aisle width; excludes unused casing-side corner following case growth.",
+  "routes": [
+    {
+      "label": "NE ground service approach",
+      "points": [
+        [
+          1.55,
+          0,
+          -3.1
+        ],
+        [
+          1.55,
+          0,
+          -1.4
+        ]
+      ],
+      "facing": "east"
+    }
+  ],
+  "poses": [],
+  "aisles": [
+    {
+      "label": "NE ground service aisle",
+      "min": [
+        0.94,
+        0.08,
+        -2.9
+      ],
+      "max": [
+        1.74,
+        1.84,
+        -1.1
+      ],
+      "width_axis": 0
+    }
+  ],
+  "stairs": [],
+  "controls": [
+    {
+      "label": "Service_reset_handle",
+      "feet": [
+        1.55,
+        0,
+        -1.4
+      ],
+      "facing": "east",
+      "prefix": "Service_reset_handle",
+      "allow_crouch": false
+    },
+    {
+      "label": "Service_isolation_handle",
+      "feet": [
+        1.55,
+        0,
+        -1.4
+      ],
+      "facing": "east",
+      "prefix": "Service_isolation_handle",
+      "allow_crouch": false
+    },
+    {
+      "label": "Service_low_fill_cap",
+      "feet": [
+        1.55,
+        0,
+        -1.4
+      ],
+      "facing": "east",
+      "prefix": "Service_low_fill_cap",
+      "allow_crouch": false
+    }
+  ],
+  "arms": [
+    {
+      "side": "west",
+      "core_prefix": "Arm_west_TorqueCore",
+      "coupling_prefix": "PortFitting_shaft_west_two_coupling",
+      "guard_prefix": "Arm_west_Guard_",
+      "hub_interface": 0.72,
+      "guard_start": 0.825,
+      "minimum_core_radius": 0.1,
+      "bores": [
+        {
+          "prefix": "Hub_west_bearing_bore",
+          "radial_position": 0.84,
+          "shaft_radius": 0.08
+        },
+        {
+          "prefix": "Arm_west_BearingBore",
+          "radial_position": 2.5,
+          "shaft_radius": 0.08
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "core_prefix": "Arm_south_TorqueCore",
+      "coupling_prefix": "PortFitting_shaft_south_two_coupling",
+      "guard_prefix": "Arm_south_Guard_",
+      "hub_interface": 0.72,
+      "guard_start": 0.825,
+      "minimum_core_radius": 0.1,
+      "bores": [
+        {
+          "prefix": "Hub_south_bearing_bore",
+          "radial_position": 0.84,
+          "shaft_radius": 0.08
+        },
+        {
+          "prefix": "Arm_south_BearingBore",
+          "radial_position": 2.5,
+          "shaft_radius": 0.08
+        }
+      ]
+    }
+  ],
+  "all_core_prefixes": {
+    "west": "Arm_west_TorqueCore",
+    "east": "Arm_east_TorqueCore",
+    "north": "Arm_north_TorqueCore",
+    "south": "Arm_south_TorqueCore"
+  },
+  "joins": [
+    {
+      "label": "west pedestal to sole",
+      "a": "Arm_west_BearingPedestal",
+      "b": "Arm_west_BearingSole",
+      "tolerance": 0.004
+    },
+    {
+      "label": "west bearing supported by pedestal",
+      "a": "Arm_west_BearingBore",
+      "b": "Arm_west_BearingPedestal",
+      "tolerance": 0.004
+    },
+    {
+      "label": "west sole to bed",
+      "a": "Arm_west_BearingSole",
+      "b": "Arm_west_SkidTop",
+      "tolerance": 0.004
+    },
+    {
+      "label": "west feed meets manifold",
+      "a": "Arm_west_Feed",
+      "b": "FeedManifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "west feed meets bearing",
+      "a": "Arm_west_Feed",
+      "b": "Arm_west_BearingBore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "west drain meets manifold",
+      "a": "Arm_west_Drain",
+      "b": "DrainManifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "west drain meets bearing",
+      "a": "Arm_west_Drain",
+      "b": "Arm_west_BearingBore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "west pipe supports grounded",
+      "a": "Arm_west_PipeSupport",
+      "b": "Arm_west_PipeSupportFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "west bearing vent to manifold",
+      "a": "=Arm_west_Vent",
+      "b": "Bearing_vent_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "west bearing vent origin",
+      "a": "=Arm_west_Vent",
+      "b": "Arm_west_BearingBore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "west vent uprights supported",
+      "a": "Arm_west_VentUpright",
+      "b": [
+        "Arm_west_VentUprightFoot"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "south pedestal to sole",
+      "a": "Arm_south_BearingPedestal",
+      "b": "Arm_south_BearingSole",
+      "tolerance": 0.004
+    },
+    {
+      "label": "south bearing supported by pedestal",
+      "a": "Arm_south_BearingBore",
+      "b": "Arm_south_BearingPedestal",
+      "tolerance": 0.004
+    },
+    {
+      "label": "south sole to bed",
+      "a": "Arm_south_BearingSole",
+      "b": "Arm_south_SkidTop",
+      "tolerance": 0.004
+    },
+    {
+      "label": "south feed meets manifold",
+      "a": "Arm_south_Feed",
+      "b": "FeedManifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "south feed meets bearing",
+      "a": "Arm_south_Feed",
+      "b": "Arm_south_BearingBore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "south drain meets manifold",
+      "a": "Arm_south_Drain",
+      "b": "DrainManifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "south drain meets bearing",
+      "a": "Arm_south_Drain",
+      "b": "Arm_south_BearingBore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "south pipe supports grounded",
+      "a": "Arm_south_PipeSupport",
+      "b": "Arm_south_PipeSupportFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "south bearing vent to manifold",
+      "a": "=Arm_south_Vent",
+      "b": "Bearing_vent_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "south bearing vent origin",
+      "a": "=Arm_south_Vent",
+      "b": "Arm_south_BearingBore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "south vent uprights supported",
+      "a": "Arm_south_VentUpright",
+      "b": [
+        "Arm_south_VentUprightFoot"
+      ],
+      "tolerance": 0.004
+    },
+    {
+      "label": "Collection pot on pad",
+      "a": "Scavenge_collection_pot",
+      "b": "Scavenge_pot_pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Scavenge pump on foot",
+      "a": "Scavenge_pump",
+      "b": "Scavenge_pump_foot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Scavenge motor on foot",
+      "a": "Scavenge_motor",
+      "b": "Scavenge_motor_foot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Service cabinet on back support",
+      "a": "Accent_03_Instrument_cabinet",
+      "b": "Instrument_back_support",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Service support on enclosure",
+      "a": "Instrument_back_support",
+      "b": "Local_compressor_enclosure",
+      "tolerance": 0.004
+    },
+    {
+      "label": "west vent gland attached to crown",
+      "a": "Arm_west_VentCrownGland",
+      "b": "Arm_west_Guard_Terminal_crown_1",
+      "tolerance": 0.004
+    },
+    {
+      "label": "south vent gland attached to crown",
+      "a": "Arm_south_VentCrownGland",
+      "b": "Arm_south_Guard_Terminal_crown_1",
+      "tolerance": 0.004
+    }
+  ],
+  "separations": [
+    {
+      "label": "west core clears guards",
+      "a": "Arm_west_TorqueCore",
+      "b": "Arm_west_Guard_"
+    },
+    {
+      "label": "west coupling clears guards",
+      "a": "Arm_west_Coupling",
+      "b": "Arm_west_Guard_"
+    },
+    {
+      "label": "south core clears guards",
+      "a": "Arm_south_TorqueCore",
+      "b": "Arm_south_Guard_"
+    },
+    {
+      "label": "south coupling clears guards",
+      "a": "Arm_south_Coupling",
+      "b": "Arm_south_Guard_"
+    },
+    {
+      "label": "west bearing housing clears guard panels",
+      "a": "Arm_west_BearingBore",
+      "b": "Arm_west_Guard_"
+    },
+    {
+      "label": "west vent has real guard passage",
+      "a": "=Arm_west_Vent",
+      "b": "Arm_west_Guard_"
+    },
+    {
+      "label": "south bearing housing clears guard panels",
+      "a": "Arm_south_BearingBore",
+      "b": "Arm_south_Guard_"
+    },
+    {
+      "label": "south vent has real guard passage",
+      "a": "=Arm_south_Vent",
+      "b": "Arm_south_Guard_"
+    },
+    {
+      "label": "west vent clears gland bore",
+      "a": "=Arm_west_Vent",
+      "b": "Arm_west_VentCrownGland"
+    },
+    {
+      "label": "south vent clears gland bore",
+      "a": "=Arm_south_Vent",
+      "b": "Arm_south_VentCrownGland"
+    }
+  ],
+  "rings": {
+    "prefix": "WestSleeve_RedRing_",
+    "x_centres": [
+      -0.955,
+      -1.13333,
+      -1.31167,
+      -1.49
+    ],
+    "min_inner_radius": 0.3,
+    "material_contains": "Blue"
+  },
+  "forbidden_prefixes": [
+    "Deck_",
+    "Stair_",
+    "Beacon_",
+    "Accent_04_StackLight"
+  ]
+}

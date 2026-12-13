@@ -1,0 +1,714 @@
+{
+  "family": "mechanical_transmission",
+  "builder": "transmission_junction_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/transmission",
+  "source_dir": "art_source/transmission",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "transmission_g2_corner",
+      "name": "Transmission G2 \u00b7 Corner",
+      "ladder": "mechanical_transmission_corner",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 2.6,
+      "ports": [
+        {
+          "id": "shaft_west",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_south",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 26000,
+        "medium": 15000,
+        "far": 9000,
+        "surfaces": 18
+      },
+      "moving_groups": [
+        "ShaftWest",
+        "ShaftSouth"
+      ],
+      "motion": "articulated",
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_CentralHousing"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_"
+      ],
+      "components": [
+        "moving_parts",
+        "frame",
+        "motor",
+        "concrete",
+        "piping"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "concept_review": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/concept-review.md",
+      "notes": "Owner approved 2026-11-12 build and install. G3corner no platform/stairs/mast; G3cross four true radial arms. Articulated rest pose only.",
+      "budget_rationale": "Prebuild allocation scales with2/3/4 guarded radial shaft arms, bored bearings, supported lubrication and G3 sleeves/rings/access. Strict thresholds unchanged.",
+      "lineup": [
+        {
+          "kind": "shaft_corner",
+          "offset": [
+            0,
+            -5
+          ]
+        }
+      ],
+      "tall_elements": [
+        {
+          "name": "Lubrication reservoir",
+          "x": 1.8,
+          "z": -1.8,
+          "radius": 0.4,
+          "height": 2.6
+        }
+      ]
+    },
+    {
+      "id": "transmission_g3_corner",
+      "name": "Transmission G3 \u00b7 Corner",
+      "ladder": "mechanical_transmission_corner",
+      "grade": 3,
+      "tech_level": 4,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 2.2,
+      "ports": [
+        {
+          "id": "shaft_west",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_south",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 34000,
+        "medium": 20000,
+        "far": 12000,
+        "surfaces": 18
+      },
+      "moving_groups": [
+        "ShaftWest",
+        "ShaftSouth"
+      ],
+      "motion": "articulated",
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_CentralHousing"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_"
+      ],
+      "components": [
+        "moving_parts",
+        "frame",
+        "piping",
+        "electrical_components",
+        "durable_alloy",
+        "motor",
+        "compressor"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "concept_review": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/concept-review.md",
+      "notes": "Owner approved 2026-11-12 build and install. G3corner no platform/stairs/mast; G3cross four true radial arms. Articulated rest pose only.",
+      "budget_rationale": "Prebuild allocation scales with2/3/4 guarded radial shaft arms, bored bearings, supported lubrication and G3 sleeves/rings/access. Strict thresholds unchanged.",
+      "lineup": [
+        {
+          "kind": "shaft_corner",
+          "offset": [
+            0,
+            -5
+          ]
+        }
+      ],
+      "tall_elements": [
+        {
+          "name": "Ground instrument",
+          "x": 2.0,
+          "z": -1.8,
+          "radius": 0.4,
+          "height": 2.2
+        }
+      ]
+    },
+    {
+      "id": "transmission_g2_tee",
+      "name": "Transmission G2 \u00b7 Tee",
+      "ladder": "mechanical_transmission_tee",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 2.6,
+      "ports": [
+        {
+          "id": "shaft_west",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_east",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_south",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 34000,
+        "medium": 20000,
+        "far": 12000,
+        "surfaces": 18
+      },
+      "moving_groups": [
+        "ShaftWest",
+        "ShaftEast",
+        "ShaftSouth"
+      ],
+      "motion": "articulated",
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_CentralHousing"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_"
+      ],
+      "components": [
+        "moving_parts",
+        "frame",
+        "motor",
+        "concrete",
+        "piping"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "concept_review": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/concept-review.md",
+      "notes": "Owner approved 2026-11-12 build and install. G3corner no platform/stairs/mast; G3cross four true radial arms. Articulated rest pose only.",
+      "budget_rationale": "Prebuild allocation scales with2/3/4 guarded radial shaft arms, bored bearings, supported lubrication and G3 sleeves/rings/access. Strict thresholds unchanged.",
+      "lineup": [
+        {
+          "kind": "shaft_tee",
+          "offset": [
+            0,
+            -5
+          ]
+        }
+      ],
+      "tall_elements": [
+        {
+          "name": "Lubrication reservoir",
+          "x": 1.8,
+          "z": -1.8,
+          "radius": 0.4,
+          "height": 2.6
+        }
+      ]
+    },
+    {
+      "id": "transmission_g3_tee",
+      "name": "Transmission G3 \u00b7 Tee",
+      "ladder": "mechanical_transmission_tee",
+      "grade": 3,
+      "tech_level": 4,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 3.2,
+      "ports": [
+        {
+          "id": "shaft_west",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_east",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_south",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 42000,
+        "medium": 25000,
+        "far": 15000,
+        "surfaces": 18
+      },
+      "moving_groups": [
+        "ShaftWest",
+        "ShaftEast",
+        "ShaftSouth"
+      ],
+      "motion": "articulated",
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_CentralHousing"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_",
+        "Accent_04_"
+      ],
+      "components": [
+        "moving_parts",
+        "frame",
+        "piping",
+        "electrical_components",
+        "durable_alloy",
+        "motor",
+        "compressor"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "concept_review": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/concept-review.md",
+      "notes": "Owner approved 2026-11-12 build and install. G3corner no platform/stairs/mast; G3cross four true radial arms. Articulated rest pose only.",
+      "budget_rationale": "Prebuild allocation scales with2/3/4 guarded radial shaft arms, bored bearings, supported lubrication and G3 sleeves/rings/access. Strict thresholds unchanged.",
+      "lineup": [
+        {
+          "kind": "shaft_tee",
+          "offset": [
+            0,
+            -5
+          ]
+        }
+      ],
+      "tall_elements": [
+        {
+          "name": "Instrument beacon",
+          "x": 2.0,
+          "z": -1.8,
+          "radius": 0.4,
+          "height": 3.2
+        }
+      ]
+    },
+    {
+      "id": "transmission_g2_cross",
+      "name": "Transmission G2 \u00b7 Cross",
+      "ladder": "mechanical_transmission_cross",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 2.6,
+      "ports": [
+        {
+          "id": "shaft_west",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_east",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_north",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_south",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 42000,
+        "medium": 25000,
+        "far": 15000,
+        "surfaces": 18
+      },
+      "moving_groups": [
+        "ShaftWest",
+        "ShaftEast",
+        "ShaftNorth",
+        "ShaftSouth"
+      ],
+      "motion": "articulated",
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_CentralHousing"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_"
+      ],
+      "components": [
+        "moving_parts",
+        "frame",
+        "motor",
+        "concrete",
+        "piping"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "concept_review": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/concept-review.md",
+      "notes": "Owner approved 2026-11-12 build and install. G3corner no platform/stairs/mast; G3cross four true radial arms. Articulated rest pose only.",
+      "budget_rationale": "Prebuild allocation scales with2/3/4 guarded radial shaft arms, bored bearings, supported lubrication and G3 sleeves/rings/access. Strict thresholds unchanged.",
+      "lineup": [
+        {
+          "kind": "shaft_cross",
+          "offset": [
+            0,
+            -5
+          ]
+        }
+      ],
+      "tall_elements": [
+        {
+          "name": "Lubrication reservoir",
+          "x": 1.8,
+          "z": -1.8,
+          "radius": 0.4,
+          "height": 2.6
+        }
+      ]
+    },
+    {
+      "id": "transmission_g3_cross",
+      "name": "Transmission G3 \u00b7 Cross",
+      "ladder": "mechanical_transmission_cross",
+      "grade": 3,
+      "tech_level": 4,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 3.2,
+      "ports": [
+        {
+          "id": "shaft_west",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_east",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_north",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_south",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 50000,
+        "medium": 30000,
+        "far": 18000,
+        "surfaces": 18
+      },
+      "moving_groups": [
+        "ShaftWest",
+        "ShaftEast",
+        "ShaftNorth",
+        "ShaftSouth"
+      ],
+      "motion": "articulated",
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_CentralHousing"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_",
+        "Accent_04_"
+      ],
+      "components": [
+        "moving_parts",
+        "frame",
+        "piping",
+        "electrical_components",
+        "durable_alloy",
+        "motor",
+        "compressor"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/transmission_junctions.json",
+      "concept_review": "docs/asset-workflow/reviews/transmission-junctions-2026-11-12/concept-review.md",
+      "notes": "Owner approved 2026-11-12 build and install. G3corner no platform/stairs/mast; G3cross four true radial arms. Articulated rest pose only.",
+      "budget_rationale": "Prebuild allocation scales with2/3/4 guarded radial shaft arms, bored bearings, supported lubrication and G3 sleeves/rings/access. Strict thresholds unchanged.",
+      "lineup": [
+        {
+          "kind": "shaft_cross",
+          "offset": [
+            0,
+            -5
+          ]
+        }
+      ],
+      "tall_elements": [
+        {
+          "name": "Instrument beacon",
+          "x": 2.0,
+          "z": -1.8,
+          "radius": 0.4,
+          "height": 3.2
+        }
+      ]
+    }
+  ]
+}

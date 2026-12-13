@@ -1,0 +1,81 @@
+{
+  "asset": "cleanroom_g3",
+  "status": "installed",
+  "review_date": "2026-11-25",
+  "installed": true,
+  "tech_level": 5,
+  "footprint_m": [
+    24,
+    24
+  ],
+  "footprint_tiles": [
+    12,
+    12
+  ],
+  "concept": ".asset-image/cleanroom/concepts/cleanroom_g3-v2.png",
+  "source": ".asset-image/cleanroom/builds/g3-v6/cleanroom_g3.blend",
+  "runtime_candidate": ".asset-image/cleanroom/builds/g3-v6/cleanroom_g3.glb",
+  "metrics": ".asset-image/cleanroom/builds/g3-v6/cleanroom_g3_metrics.json",
+  "renders": {
+    "overview": ".asset-image/cleanroom/builds/g3-v6/overview.png",
+    "reverse": ".asset-image/cleanroom/builds/g3-v6/reverse.png",
+    "deck": ".asset-image/cleanroom/builds/g3-v6/deck.png",
+    "east-stair": ".asset-image/cleanroom/builds/g3-v6/east-stair.png",
+    "entrance": ".asset-image/cleanroom/builds/g3-v6/entrance.png",
+    "gowning-cutaway": ".asset-image/cleanroom/builds/g3-v6/gowning-cutaway.png"
+  },
+  "source_check": ".asset-image/cleanroom/builds/g3-v6/source-check.json",
+  "engineering_check": ".asset-image/cleanroom/builds/g3-v6/deck-access-check.json",
+  "preview": ".asset-image/cleanroom/review-g3-v6/preview-report.json",
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 46500 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 19 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 28 checks, 0 failures"
+  },
+  "design": "A raised TL5 production hall with a 12 \u00d7 12 field of independently modelled fan-filter cassettes, four uninterrupted glass roof lanes and a separate condenser platform. The east service stair has 28 treads and a clear walk-off at deck level. One exterior personnel door feeds three successive compartments for changing shoes, gowning and air showering. The four sliding leaves interlock in sequence. Roller hatches handle material transfers on the west and east walls. The slab corners step back around the service yard and the dark deck separates the silver fan housings from the skylight strips. The Blender cutaway hides the suite roof and canopy for inspection.",
+  "files_sha256": {
+    ".asset-image/cleanroom/builds/g3-v6/cleanroom_g3.blend": "12c8b93904a236b4b33dcb1403d445dc57048786f7cbc534cdd2f226d493fdcc",
+    ".asset-image/cleanroom/builds/g3-v6/cleanroom_g3.glb": "616b8ad51ed560ac9aabe6946846273bc261eadd0a71c2943258d52f4d789a13",
+    ".asset-image/cleanroom/builds/g3-v6/cleanroom_g3_metrics.json": "fa9e8bff9bae7a1105a9feeef91db2c66c85127177a59356b43f340a2e23123c",
+    ".asset-image/cleanroom/builds/g3-v6/deck-access-check.json": "2d1694d9d23085b6b389a80b97b08bb64719066ac5621a37e473cf84eb8e461c",
+    ".asset-image/cleanroom/builds/g3-v6/source-check.json": "04565e892f2e3d47e03e448f97986da05910af9557e2615e883a64def23b5374",
+    ".asset-image/cleanroom/concepts/cleanroom_g3-v2.png": "e69d268ce1e156cb88b2429ae357c4d25387531689d2bd47b2c94b03ff1c5cb9",
+    ".asset-image/cleanroom/review-g3-v6/preview-report.json": "457d87234306bd19d9a0b60591eab2c578372bee0adae0eb72921d007fcf57d0",
+    ".asset-image/cleanroom/builds/g3-v6/overview.png": "d3419102b6b05f9ad71ece9e044973e05f331a3b25d14fb6bb09f96c6271b6c2",
+    ".asset-image/cleanroom/builds/g3-v6/reverse.png": "307350496e8032e8bac40220f136e5a27fb8253bb251e2283d39f5dca0f25f16",
+    ".asset-image/cleanroom/builds/g3-v6/deck.png": "c32fa71b689f04b1177dfad9ef63792c3d80a9e84c202aaf7b3f2745025f489b",
+    ".asset-image/cleanroom/builds/g3-v6/east-stair.png": "5244ab82add278f81dbefddb99f3cd14d208f28c045e30c64c3062c586f50902",
+    ".asset-image/cleanroom/builds/g3-v6/entrance.png": "82839095794b945d4f4dd20c242e613693a64fcadfd2653d689114a043a50e96",
+    ".asset-image/cleanroom/builds/g3-v6/gowning-cutaway.png": "9f06381e2999891721ade3f88a8631cb460f9a16be162c2aef01e68b18194078"
+  },
+  "installed_source": "art_source/cleanroom/cleanroom_g3.blend",
+  "installed_runtime": "res://assets/buildings/cleanroom/cleanroom_g3.glb",
+  "acceptance": "art_source/cleanroom/cleanroom_g3_acceptance.json",
+  "owner_approval": "Owner approved the revised TL5 Cleanroom G3 fan-filter deck and gowning suite and requested installation on 2026-11-25.",
+  "installed_glb_sha256": "fa5e9d73bd2c29330fc6b200cb170522e68c8d1b8da32f21b7c898bcf4a98870",
+  "installation_checks": {
+    "record": ".asset-image/promotions/cleanroom_g3-20261125-210457/promotion.json",
+    "installed_assets": [
+      "cleanroom_g3 matches approved scene, mesh streams and 12 texture images"
+    ],
+    "preexisting_test_failures": [
+      "ERROR: burner_g3 is painted as metallurgy",
+      "ERROR: Connectable building has a detailed model housing_g3",
+      "ERROR: Connectable building has a detailed model housing_g4",
+      "ERROR: Connectable building has a detailed model housing_g5",
+      "ERROR: Connectable building has a detailed model dense_housing_g1",
+      "ERROR: Connectable building has a detailed model dense_housing_g2",
+      "ERROR: Connectable building has a detailed model dense_housing_g3"
+    ],
+    "summaries": {
+      "style_tokens_test": "STYLE_TOKENS_TEST: 857 checks, 1 failures",
+      "schema_test": "SCHEMA_TESTS: 1313 checks, 0 failures",
+      "catalog_validation_test": "CATALOG_VALIDATION_TEST: 1504 checks, 0 failures",
+      "port_heights_test": "PORT_HEIGHTS_TEST: 1541 checks, 6 failures",
+      "generated_modules_test": "GENERATED_MODULES_TEST: 2234 checks, 0 failures (166 routed modules)",
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 31488 checks, 0 failures"
+    }
+  }
+}

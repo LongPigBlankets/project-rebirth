@@ -1,0 +1,312 @@
+{
+  "id": "press_g3",
+  "name": "Press G3 \u00b7 Hydraulic forging press",
+  "tech_level": 4,
+  "height_max_m": 7.0,
+  "role": "Squeeze forging in place of impact. Stock arrives west, is heated in a box furnace, is placed in the die by a rail manipulator and shaped by one slow stroke of a four-column hydraulic press, then trimmed, laid on a cooling bed and sent east. Same goods as the rungs below at better tolerance and far heavier sections: Frame, Vessel shells, Moving Parts, Tool blanks and the thick Sheet a Rolling Mill cannot reduce.",
+  "hero": "The press itself, filling the middle third of the pad: four 0.42 m tie columns 5.4 m tall carrying a crown with a single 0.80 m main cylinder and its prefill tank over a 2.2 x 1.6 m bolster, the moving crosshead and its die shoe parked at 2.4 m. Turned so the open die gap faces the south-west camera and the whole load path - crown, columns, bed - reads in one look.",
+  "ports": [
+    {
+      "id": "stock_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "steel",
+        "iron",
+        "lightweight_alloy",
+        "durable_alloy",
+        "high_temperature_alloy"
+      ]
+    },
+    {
+      "id": "heat_in",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "heat",
+      "height": 1.05,
+      "carries": []
+    },
+    {
+      "id": "product_out",
+      "offset": [
+        5,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "frame",
+        "sheet",
+        "vessel",
+        "fastener",
+        "moving_parts",
+        "tool",
+        "insulator"
+      ]
+    },
+    {
+      "id": "scrap_out",
+      "offset": [
+        4,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "waste_metal",
+        "scrap"
+      ]
+    }
+  ],
+  "moving_groups": [
+    {
+      "name": "Crosshead",
+      "pivot": "slides vertically on the four columns, centre at x -0.6 m",
+      "motion": "falls the first 1.7 m in about three seconds on the open prefill valve, then presses the last 0.3 m slowly at full load, dwells, and is pulled back up by the side cylinders"
+    },
+    {
+      "name": "Manipulator",
+      "pivot": "carriage on the rail at z -0.2 m, tong pivot at 1.05 m",
+      "motion": "runs east and west along the 4.0 m rail; the tongs open, grip and rotate the piece between strokes"
+    },
+    {
+      "name": "FurnaceDoor",
+      "pivot": "counterweight sheave at 3.0 m on the door frame",
+      "motion": "lifts 1.0 m each time the manipulator takes a piece out"
+    },
+    {
+      "name": "DieCar",
+      "pivot": "car axles on the two south rails",
+      "motion": "runs 2.8 m south out of the press and back when a die pair is changed"
+    },
+    {
+      "name": "FlashConveyor",
+      "pivot": "drive sprocket axis at the east end of the trough, 0.55 m",
+      "motion": "drag links scrape east along the trough while the press is working"
+    }
+  ],
+  "original_components": [
+    {
+      "name": "Pad, press foundation and oil kerb",
+      "function": "carries the press load into the ground and keeps spilled oil off the rest of the pad",
+      "form": "concrete raft 11.6 x 5.6 x 0.40 m with a thickened 4.4 x 3.0 x 1.2 m block under the press bed, a 0.15 m kerb round the power pack bay and a sump grating at its low corner",
+      "materials": [
+        "concrete",
+        "iron"
+      ],
+      "place": "whole footprint less a 0.20 m margin; thick block centred at x -0.6 m, kerbed bay at the north-east"
+    },
+    {
+      "name": "Press frame: columns, crown, bed and crosshead",
+      "function": "the hero; takes the whole forging load in tension through four columns",
+      "form": "four 0.42 m tie columns 5.4 m between crown and bed with 0.6 m nuts, a cast crown 2.8 x 2.0 x 0.9 m, a bed 2.8 x 2.0 x 1.1 m, a moving crosshead 2.4 x 1.7 x 0.8 m on bronze gibs and a 2.2 x 1.6 m bolster with T-slots",
+      "materials": [
+        "iron",
+        "MachinePaint",
+        "blue"
+      ],
+      "place": "centred at x -0.6 m on the work line; bed 0.0-1.1 m, crosshead travelling 1.4-3.4 m, crown 5.4-6.4 m with its painted casing on top",
+      "connects_to": [
+        "Main cylinder, prefill tank and pull-back cylinders",
+        "Die set, die-change car and rack"
+      ]
+    },
+    {
+      "name": "Main cylinder, prefill tank and pull-back cylinders",
+      "function": "makes the stroke: the crosshead falls on the open prefill valve for the approach, the main cylinder presses the last of the travel at working pressure, and the two side cylinders pull it back up",
+      "form": "main cylinder 0.80 m bore with a forged head, gland and a 0.80 m plunger ram working at about 300 bar, which is 1500 tonnes on the bolster; a prefill (filling) tank 1.6 x 1.0 x 0.8 m on the crown deck with a 0.35 m prefill valve body bolted to the cylinder head, so the 1.7 m approach is filled by gravity instead of through the pressure lines; two 0.28 m pull-back cylinders with rod covers on the north and south faces of the crosshead; stroke 2.0 m of which the last 0.3 m is under load, about 0.05 cubic metres a second through the 0.10 m main at roughly 6 m/s; a lagged drain line off the gland",
+      "materials": [
+        "iron",
+        "MachinePaint",
+        "Lagging"
+      ],
+      "place": "main cylinder through the crown with its head at 6.40 m and the prefill tank beside it on the crown deck at 5.40-6.20 m; pull-backs alongside the columns at 2.0-5.0 m",
+      "connects_to": [
+        "Press frame: columns, crown, bed and crosshead",
+        "High-pressure pipework, valve stand and colour bands"
+      ]
+    },
+    {
+      "name": "Hydraulic power pack and accumulators",
+      "function": "makes and stores the pressure the press works on, and is the reason the rung has no drive port",
+      "form": "skid 3.2 x 1.8 m with three motor-and-pump sets 0.9 m long, a 2.4 x 1.2 x 1.0 m oil reservoir with a sight gauge and filler, two duplex filters, a shell-and-tube oil cooler in stainless, cable runs on a tray to each motor; beside it four nitrogen-charged accumulator bottles 0.36 m across and 2.4 m tall in a cradle with a manifold and red isolating valve handles",
+      "materials": [
+        "iron",
+        "MachinePaint",
+        "stainless",
+        "cable_black",
+        "signal_red"
+      ],
+      "place": "north-east bay behind the kerb, x +2.2 to +5.0 m, z -2.4 to -0.6 m; skid top 1.6 m, bottles standing 0.6-3.0 m",
+      "connects_to": [
+        "High-pressure pipework, valve stand and colour bands"
+      ]
+    },
+    {
+      "name": "High-pressure pipework, valve stand and colour bands",
+      "function": "carries oil between pack, accumulators and cylinders, says at a glance what is in each line, and gives the operator the two levers that work the press",
+      "form": "a 0.35 m seamless main from the accumulator manifold up the north-east column to the crown block, and 0.10 m and 0.05 m seamless lines for the pull-backs, the controls and the pressing feed, all on pipe stands with flanged joints at every machine, 0.12 m identification bands at bends and flanges, a relief valve returning to the reservoir, two guarded flexible hoses at the moving crosshead, and a valve stand 1.0 x 0.6 m with two hand levers at 1.10 m, three dial gauges and a pressure switch head",
+      "materials": [
+        "iron",
+        "AirBand",
+        "MachinePaint"
+      ],
+      "place": "along the north edge at 0.9 m then up the north-east column to the crown; valve stand at the north-west corner of the press facing the south-west camera",
+      "connects_to": [
+        "Hydraulic power pack and accumulators",
+        "Main cylinder, prefill tank and pull-back cylinders"
+      ]
+    },
+    {
+      "name": "Box reheating furnace and heat throat",
+      "function": "brings billets and heavy sections to forging heat beside the press, on heat taken from a Burner standing north of the pad's north-west corner",
+      "form": "steel-cased refractory box 3.0 x 2.4 x 2.6 m with a vertical lift door 1.2 x 1.0 m on a counterweight frame, a refractory block hearth at 0.9 m, a shuttered sight port and a thermocouple head; a 0.60 m square refractory throat from the north port at 1.05 m into the north wall with a motorised damper and a hand override wheel at 1.20 m, leads on a cable tray",
+      "materials": [
+        "refractory",
+        "iron",
+        "blue",
+        "cable_black"
+      ],
+      "place": "north-west quarter with its north wall standing on the north edge tile [0,0], base 0.0 m to casing top 2.6 m, door facing south-east onto the manipulator rail; throat entering that wall at 1.05 m",
+      "connects_to": [
+        "heat_in",
+        "Charging table and bar manipulator"
+      ]
+    },
+    {
+      "name": "Charging table and bar manipulator",
+      "function": "takes stock off the conveyor and puts hot pieces into the die without a worker near the press mouth",
+      "form": "roller table 3.0 x 0.80 m at 0.80 m, and a rail manipulator: a 2.0 m carriage on a 4.0 m rail with a counterweighted boom and hydraulic tongs opening to 0.45 m, tong centre at 1.05 m",
+      "materials": [
+        "iron",
+        "MachinePaint",
+        "safety_yellow"
+      ],
+      "place": "rail along the work line from x -4.6 m to x -0.6 m at z -0.2 m; table from the west edge tile [0,1] east 3.0 m",
+      "connects_to": [
+        "stock_in",
+        "Box reheating furnace and heat throat",
+        "Press frame: columns, crown, bed and crosshead"
+      ]
+    },
+    {
+      "name": "Die set, die-change car and rack",
+      "function": "holds the impression, and lets a die pair be changed in minutes instead of a shift",
+      "form": "upper and lower dies 0.9 x 0.7 x 0.4 m on clamped die shoes, a low rail car 1.6 x 1.2 x 0.5 m running out south on two rails, and a die rack 2.4 x 0.8 x 1.2 m holding four die pairs",
+      "materials": [
+        "iron"
+      ],
+      "place": "dies at 1.1-1.9 m in the press; car rails run south from the bed to z +2.2 m; rack at the south-west",
+      "connects_to": [
+        "Press frame: columns, crown, bed and crosshead",
+        "Trim station and flash conveyor"
+      ]
+    },
+    {
+      "name": "Guarding, hazard bands and stack light",
+      "function": "keeps people out of the die area and off the manipulator rail while the press is live, and tells the yard the state of the press from far away",
+      "form": "welded pipe guard rails 1.10 m tall on three sides of the press and along the rail, two hinged gates with limit switches, 0.10 m hazard bands on gate posts and rail ends, a red pull-wire post at each end of the rail, and a 0.09 m mast 0.6 m tall on the crown carrying a three-lens stack light 0.18 m across with its cable clipped down the crown and the north-east column",
+      "materials": [
+        "safety_yellow",
+        "iron",
+        "signal_red",
+        "beacon_green",
+        "beacon_amber",
+        "beacon_red",
+        "cable_black"
+      ],
+      "place": "rails and gates round the press and the rail, standing back at least 1.2 m from every port so no yellow comes within 1 m of a port mouth; stack light lenses at 6.6-7.0 m",
+      "connects_to": [
+        "Press frame: columns, crown, bed and crosshead"
+      ]
+    },
+    {
+      "name": "Trim station and flash conveyor",
+      "function": "shears the flash off the forging and moves it away as waste metal",
+      "form": "a 300-tonne hydraulic trim press 1.4 x 1.2 x 2.6 m fed from the same manifold, a grating below it, and a drag-link flash conveyor 3.0 m long in a 0.6 m trough falling to a covered chute at 35 degrees to the south port mouth at 0.80 m",
+      "materials": [
+        "iron",
+        "MachinePaint"
+      ],
+      "place": "south-east of the press at x +1.8 m, z +1.4 m; conveyor running east to the south edge tile [4,2]",
+      "connects_to": [
+        "Die set, die-change car and rack",
+        "scrap_out",
+        "Cooling bed and product table"
+      ]
+    },
+    {
+      "name": "Cooling bed and product table",
+      "function": "lets heavy forgings lose heat lying flat, then feeds the east conveyor",
+      "form": "walking-beam cooling bed 3.2 x 1.4 m of steel skids at 0.80 m with a fixed and a lifting beam set, then a short roller table to the port with a stop bar",
+      "materials": [
+        "iron"
+      ],
+      "place": "east third on the work line, from x +2.4 m to the east edge tile [5,1]",
+      "connects_to": [
+        "Trim station and flash conveyor",
+        "product_out"
+      ]
+    }
+  ],
+  "direction": {
+    "silhouette": "Large open four-column hydraulic press with broad crown, visible ram and working die gap; rail-mounted manipulator beside it.",
+    "features": [
+      "Crown prefill tank and large prefill valve",
+      "Motor/pump power pack, reservoir, accumulator bank and supported hydraulic manifolds",
+      "Counterweighted billet manipulator, die-change car and compact trim station",
+      "Yellow access guards, local controls, black hoses and a small stack light"
+    ],
+    "material": "Steel and satin alloy load-bearing parts with orange crown/furnace upper casing, dark floor, yellow safety details; retain TL4.",
+    "engineering_corrections": [
+      "Preserve corrected0.80m main ram, suitable large prefill route and separate return/relief plumbing.",
+      "Route flex hoses outside full crosshead stroke and rail travel.",
+      "Keep guard gates out of operator/maintenance access and more than1m from connector mouths."
+    ]
+  },
+  "shared": {
+    "use_case": "stylized-concept",
+    "purpose": "Detailed realistic industrial game asset concepts for owner review before Blender modelling. One standalone image per grade.",
+    "footprint_m": [
+      12,
+      6
+    ],
+    "footprint_tiles": [
+      6,
+      3
+    ],
+    "camera": "Landscape three-quarter view from the open working side, entire long rectangular module visible with generous border, neutral background and soft daylight.",
+    "palette": "Manufacturing orange (#b8611b) on restrained designated upper casings; era-appropriate iron, wood, brick, steel and alloy elsewhere. Avoid chemical green and power burgundy.",
+    "human_scale": "Adult controls around1.1\u20131.5m; clear operator stations, die access, maintenance space and unblocked entrances.",
+    "general_geometry": "Load paths and bearing seats visible; shafts seated in real bearings, gears/pulleys aligned, guarded drives where appropriate, pipes end in normal-axis nozzles with flanges and proper curved elbows.",
+    "avoid": [
+      "Roofs or enclosing shed hiding the machine",
+      "Floating machinery, unsupported pipes, free-ended belts",
+      "Glowing coils, holograms or gratuitous sci-fi effects",
+      "Tall process-tank cluster replacing the actual press mechanism",
+      "Mostly white floor",
+      "Any agricultural or military production props"
+    ],
+    "runtime_budget": "To be specified and validated at modelling stage; do not infer geometry correctness from generated concept.",
+    "references_upload": "None in initial request; use written project style and machine descriptions.",
+    "provider": "Built-in image generation, as previously directed by owner; no API key or paid CLI wrapper.",
+    "requested_count": 4,
+    "automatic_retries": 0,
+    "modelling_authorized": false
+  },
+  "state": "proposed-concept-not-modelled"
+}

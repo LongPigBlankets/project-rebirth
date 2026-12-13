@@ -1,0 +1,227 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "batch_design_review",
+  "verdict": "ready_for_owner_Blender_review",
+  "passed": true,
+  "independent_checks": 5516,
+  "unresolved_critical": 0,
+  "unresolved_major": 0,
+  "builder_sha256": "dc66f7755d91d7ef5c758fe5aaebaaa0a8e7172c22dd912c7addaa4c59b50b57",
+  "audit_helper": {
+    "path": "tools/blender/heat_battery_access_audit.py",
+    "sha256": "568c6659dbdc042e26fa9d8a89bef55365d30ee8db117dfe9da9aa3d2ef7eebc"
+  },
+  "assets": [
+    {
+      "id": "heat_battery_g1",
+      "source": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g1-v3/heat_battery_g1.blend",
+      "source_sha256": "9af5cc947432a55b95844b8c50719cf958ab4b085c176ddc17f3d13761a9a797",
+      "glb": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g1-v3/heat_battery_g1.glb",
+      "glb_sha256": "4b319705208fb2656b28ecbb7626d80d9c420b80669f22c4dd45f27119c423b8",
+      "layout": {
+        "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g1-audit-layout.json",
+        "sha256": "c8d462f66cf68e81d197e2b44b3a3d7826dc85d8758777f48934731350146143"
+      },
+      "audits": [
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g1-v3/access-audit-near.json",
+          "sha256": "6858a7ba6567f95ed767ea143992e5f3adfc7e8be25c9d334f406420ad110c1c",
+          "lod": "near",
+          "checks": 738,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g1-v3/access-audit-medium.json",
+          "sha256": "9b75a133df6265d73daab7bf073512a197afb13261cf977b2c0bc1aa39327d20",
+          "lod": "medium",
+          "checks": 491,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g1-v3/access-audit-far.json",
+          "sha256": "421bbad61beb1c3bd3b5191d2513d161539803b5b3fcc14eb9f40b83ff3588ff",
+          "lod": "far",
+          "checks": 491,
+          "passed": true
+        }
+      ],
+      "frames": [
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/final-v3/heat_battery_g1/heat_battery_g1-front-iso.png",
+          "sha256": "68f81b64b8de132eb2bcfd9dfbd377e7ac81af691c6bed0b297d87a764f79945"
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/final-v3/heat_battery_g1/heat_battery_g1-reverse-iso.png",
+          "sha256": "661b0cd27ea67d625f6c5ced7e6ca2ffa42c7ea129476a82eba28a2e1b2fb2f1"
+        }
+      ],
+      "access_detail": {
+        "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/access-v3/heat_battery_g1/heat_battery_g1-access-iso.png",
+        "sha256": "82167a06801dfa213d43c3df3611c31699dd442755c94afed07130cb97158d6d"
+      }
+    },
+    {
+      "id": "heat_battery_g2",
+      "source": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g2-v3/heat_battery_g2.blend",
+      "source_sha256": "70234705bf48d5b5ffb8ac8d6ef85ed45057097118b11c3f9c24c3d37e35af0e",
+      "glb": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g2-v3/heat_battery_g2.glb",
+      "glb_sha256": "45f5e34a8c994af554bd5fb058258ae918dea0a343980ecdb4be075237d3536d",
+      "layout": {
+        "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g2-audit-layout.json",
+        "sha256": "c81153980e37531fcc9a63cc1b04f3863e8d27366a4af5f43a35c025fd77be17"
+      },
+      "audits": [
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g2-v3/access-audit-near.json",
+          "sha256": "fe102b4a6140d2e3be7e82edb7eab9c73dd25cca0939353fbf8311f2455ae48d",
+          "lod": "near",
+          "checks": 577,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g2-v3/access-audit-medium.json",
+          "sha256": "921700546bfd68d9d638885e9ecb8e255ab4d4e56083671d63801d7c87105558",
+          "lod": "medium",
+          "checks": 412,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g2-v3/access-audit-far.json",
+          "sha256": "20b9b53d38f7531de091d5748da7c52e6d6fc5db68038e590f28caa23bb04ca4",
+          "lod": "far",
+          "checks": 412,
+          "passed": true
+        }
+      ],
+      "frames": [
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/final-v3/heat_battery_g2/heat_battery_g2-front-iso.png",
+          "sha256": "56a9c2f831f890c6e8d73dfdf92baf487349e435ecd75239cd98ea5d2d2c6efc"
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/final-v3/heat_battery_g2/heat_battery_g2-reverse-iso.png",
+          "sha256": "36229c22fefa7b8cdf834b6034dee5459acf08658a9f8a248e0fa74adfa13d96"
+        }
+      ],
+      "access_detail": {
+        "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/access-v3/heat_battery_g2/heat_battery_g2-access-iso.png",
+        "sha256": "a12491a68d345acf8b4d4df70749c0f963fcddba65406d094e4233c6f33116a6"
+      }
+    },
+    {
+      "id": "heat_battery_g3",
+      "source": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g3-v3/heat_battery_g3.blend",
+      "source_sha256": "79e18105cd6d5edbc8fdf58abc522f23702db582b28330ad46a73a0f9c09a2e6",
+      "glb": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g3-v3/heat_battery_g3.glb",
+      "glb_sha256": "b1575c590da5700203d7f06b0faa4da6591eb6a8977b0cbd0a6e18624d82ae35",
+      "layout": {
+        "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g3-audit-layout.json",
+        "sha256": "e6f7e9b3a01dec2dea6048601bb97bf7871c10c38de23fc10e77cd700ddcfa7a"
+      },
+      "audits": [
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g3-v3/access-audit-near.json",
+          "sha256": "92fa225c80ba89e82df113a6e66c82586af6d0b21033d256f5eb04f77972999f",
+          "lod": "near",
+          "checks": 543,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g3-v3/access-audit-medium.json",
+          "sha256": "8949301d2c9a59e3bdf51335e5e47428bd2de5d4e9eb8535949326354ad67c44",
+          "lod": "medium",
+          "checks": 395,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g3-v3/access-audit-far.json",
+          "sha256": "bf4a1511b235e4303fcf0fb2829fb14c63c799c4db3810b321d26ceb3a34b194",
+          "lod": "far",
+          "checks": 395,
+          "passed": true
+        }
+      ],
+      "frames": [
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/final-v3/heat_battery_g3/heat_battery_g3-front-iso.png",
+          "sha256": "51a25b04ca8233128329b6e85fef59f64f8b3ec8408a4324f7964e8894cd76c5"
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/final-v3/heat_battery_g3/heat_battery_g3-reverse-iso.png",
+          "sha256": "e91cd11dc4dd0da81a135c4c84657cce04671ae3e51b7e0826ae49bf12ae0a03"
+        }
+      ],
+      "access_detail": {
+        "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/access-v3/heat_battery_g3/heat_battery_g3-access-iso.png",
+        "sha256": "cc01bc6d2f21845ba388fdf78baba32c4e92407eebba05d2ab7211f1e34bc505"
+      }
+    },
+    {
+      "id": "heat_battery_g4",
+      "source": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g4-v3/heat_battery_g4.blend",
+      "source_sha256": "ffbea6fe131f4cf611fb89425b1ea7af5d1e23e3d4ed53410ab32f62267ba827",
+      "glb": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g4-v3/heat_battery_g4.glb",
+      "glb_sha256": "92414714d06da15a91dab912ab062854b592ad026297e8e08a19ecfdaee2664e",
+      "layout": {
+        "path": "docs/asset-workflow/reviews/heat-batteries-2026-11-14/heat_battery_g4-audit-layout.json",
+        "sha256": "1a0931fe8ce9f7ebd61c5e431e2d5df0c2396e2ab7c75900366a8c28cc911ff8"
+      },
+      "audits": [
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g4-v3/access-audit-near.json",
+          "sha256": "e048076f4dc5f85844363cbb009f8f4ef0a1c7f4044448957e43d0fa15c6735a",
+          "lod": "near",
+          "checks": 428,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g4-v3/access-audit-medium.json",
+          "sha256": "7bce0b6e5af803053101ac694cc27c55109ed6abb27fda16506ad8c3bafbdc45",
+          "lod": "medium",
+          "checks": 317,
+          "passed": true
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/builds/heat_battery_g4-v3/access-audit-far.json",
+          "sha256": "4e9d56d532692697c9cec04fe3b080e276877b6e02d186a32f816bd1a25f8d7a",
+          "lod": "far",
+          "checks": 317,
+          "passed": true
+        }
+      ],
+      "frames": [
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/final-v3/heat_battery_g4/heat_battery_g4-front-iso.png",
+          "sha256": "e5ce69365dbd61eb83a9a282dedf7f23a90445521589c557ef179fa0ce84955a"
+        },
+        {
+          "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/final-v3/heat_battery_g4/heat_battery_g4-reverse-iso.png",
+          "sha256": "5a8c55ef7293fc21aca908ba719d0147035496104a29bbc3416c590636355c85"
+        }
+      ],
+      "access_detail": {
+        "path": ".asset-image/heat-batteries-2026-11-14/access-revision/renders/access-v3/heat_battery_g4/heat_battery_g4-access-iso.png",
+        "sha256": "832bc66909fdbcaf1c2c0371d845b8d8d743ce67714430ba979d9dcf9eb1229e"
+      }
+    }
+  ],
+  "runtime_coordinator_evidence": {
+    "path": ".asset-image/heat-batteries-2026-11-14/access-revision/previews/final-v3/preview-report.json",
+    "sha256": "243113ebe2dd1a1ca741e69fe516d1d8b257f669e7cdc0c0c5860b4f79e95193",
+    "passed": true,
+    "independently_rerun": false
+  },
+  "scope": "Fresh saved-source near/medium/far geometry audits for owner-requested half-height guardrails and east-facing straight-through ladder exits. Final eight full renders independently inspected; final G1 access detail additionally inspected. Rest-pose visual/mechanical review, not structural, operational or regulatory certification. No installation.",
+  "resolved_findings": [
+    "Both ladder planes now face the eastward climb and exit; receiving thresholds, handhold openings, rung stops and body/head traversal verified.",
+    "Widened G1\u2013G3 middle decks provide north bypass around upper ladder.",
+    "G1 mixer-spur guard moved outside the actual shared 1.05m join; 0.90m clear path tested.",
+    "G1 ground-dial stance moved to clear the new support; actual reach 0.528m passes.",
+    "Guardrail top/mid heights are 0.525/0.265m per owner direction; ladder handholds remain full height."
+  ],
+  "limits": [
+    "Near grating sole support uses distributed actual-mesh contacts; medium/far foot support uses floor assembly envelopes rather than interpreting simplified grate gaps as physical flooring.",
+    "Existing 0.02m tolerance applies only to named standard port fittings; fixed process hardware remains inside the 8x8m plot."
+  ],
+  "baseline": "Previous 5082-check side-exit baseline preserved under independent-review/baseline-before-forward-ladders; superseded for this access revision by these 5516 fresh checks."
+}

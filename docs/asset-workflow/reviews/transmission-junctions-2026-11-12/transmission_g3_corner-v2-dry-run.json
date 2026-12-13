@@ -1,0 +1,11 @@
+{
+  "status": "dry_run",
+  "model": "gpt-image-2.5-sunburst-2026-09-08",
+  "endpoint": "/images/edits",
+  "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-junctions-2026-11-12/concepts/transmission_g3_corner-v2.png",
+  "prompt_characters": 4205,
+  "reference_count": 3,
+  "size": "1536x1024",
+  "quality": "medium",
+  "message": "No files written, no API call. Add --execute to make ONE paid request."
+}

@@ -1,0 +1,12 @@
+{
+  "assets": [
+    "gas_turbine_g1"
+  ],
+  "captures": [
+    "res://docs/asset-workflow/installations/gas-turbine-g1-2026-11-13/captures/gas_turbine_g1-front.png",
+    "res://docs/asset-workflow/installations/gas-turbine-g1-2026-11-13/captures/gas_turbine_g1-reverse.png",
+    "res://docs/asset-workflow/installations/gas-turbine-g1-2026-11-13/captures/lineup.png"
+  ],
+  "failures": [],
+  "source": "actual installed world-view routes"
+}

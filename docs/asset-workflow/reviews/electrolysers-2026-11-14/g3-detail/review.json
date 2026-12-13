@@ -1,0 +1,102 @@
+{
+  "asset": "electrolyser_g3",
+  "date": "2026-11-14",
+  "status": "reviewed-installed",
+  "build_authorized": true,
+  "appearance_approved": true,
+  "installation_authorized": true,
+  "installed": true,
+  "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/build-v8",
+  "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/build-v8/electrolyser_g3.blend",
+  "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/build-v8/electrolyser_g3.glb",
+  "renders": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/studio-v8/electrolyser_g3-front.png",
+    "detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/studio-v8/electrolyser_g3-detail.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/studio-v8/electrolyser_g3-reverse.png"
+  },
+  "geometry_checks": {
+    "passed": true,
+    "count": 21,
+    "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/geometry-v8.json",
+    "script": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/geometry_checks.py"
+  },
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 1394,
+      "medium": 891,
+      "far": 850
+    },
+    "packed_images": 30
+  },
+  "triangles": {
+    "near": 87464,
+    "medium": 44246,
+    "far": 26398
+  },
+  "surfaces": 20,
+  "coverage": {
+    "paint": 0.0944,
+    "accent": 0.0435,
+    "signal_red": 0.0,
+    "port_band": 0.0069,
+    "emissive": 0.0,
+    "unknown": 0.0,
+    "strategy_paint": 0.1258,
+    "strategy_accent": 0.0512,
+    "dominant_accents": [],
+    "overrides": {},
+    "port_band_expected": 0.0105,
+    "port_band_min": 0.0052
+  },
+  "runtime": {
+    "import_passed": true,
+    "runtime_passed": true,
+    "candidate_checks": 682,
+    "candidate_failures": 0,
+    "contract_checks": 36,
+    "contract_failures": 0,
+    "ladder_checks": 28,
+    "ladder_failures": 0,
+    "g2_to_g3_silhouette_difference": 0.29,
+    "g2_to_g3_hero_extent_m": [
+      7.65,
+      11.54
+    ],
+    "g2_to_g3_accent_assemblies": [
+      3,
+      5
+    ],
+    "failed_gate": "Historical measured G3 terrain contrast0.08 versus0.10; owner subsequently requested installation of this approved appearance. Asset-specific exception recorded; original failure retained.",
+    "family_preview_status": "Asset and ladder checks pass; all3 terrain contrast checks fail at unchanged thresholds.",
+    "report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/runtime-v8/preview-report.json",
+    "owner_installation_exception": {
+      "gate": "terrain_luminance_contrast",
+      "observed": 0.08,
+      "required": 0.1,
+      "basis": "Owner 2026-11-14: yep approved, install G3. Installation requested after explicit disclosure of terrain contrast0.08 versus0.10. Preserve the approved G3 appearance with this asset-specific contrast exception; retain failed evidence and unchanged global thresholds.",
+      "scope": "This approved G3 appearance only; failed legibility report retained and global thresholds unchanged."
+    }
+  },
+  "independent_review": {
+    "reviewer": "/root/electrolyser_g1_review",
+    "verdict": "ready-for-owner-appearance-review",
+    "critical": 0,
+    "major": 0,
+    "scope": "V8 front/detail/reverse, final source and21 passing bounded actual-mesh checks; all earlier geometry findings resolved. Runtime evidence reviewed by primary agent separately."
+  },
+  "limitations": [
+    "Articulated parked cassette lift, feed motor and closed tapping cover; no working motion sweep or process simulation claimed.",
+    "Aqueous and hot-process services represent alternative recipe-specific inserts, not simultaneous universal chemistry.",
+    "Owner-approved installation preserves the appearance with a recorded terrain-contrast exception."
+  ],
+  "paid_image_requests_this_pass": 0,
+  "hashes": {
+    "electrolyser_g3.blend": "b8a7247a174d5d0db147aaecb735e68c2c7c00e78e5bfa56a3387158cb14e294",
+    "electrolyser_g3.glb": "dee5f487f53ed48daeeee895427c9c11d0313d3818f4c434d18a81437a7cea15"
+  },
+  "installation_receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/electrolyser-g3-2026-11-14/installed.json",
+  "installed_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/g3-detail/build-v8/electrolyser_g3.blend",
+  "installed_sha256": "c5be96462625461f216625eb5bd95043e3c4ef9157358dff9a4ccf15183c0152"
+}

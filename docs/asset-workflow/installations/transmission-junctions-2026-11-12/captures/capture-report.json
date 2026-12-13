@@ -1,0 +1,27 @@
+{
+  "assets": [
+    "transmission_g2_corner",
+    "transmission_g3_corner",
+    "transmission_g2_tee",
+    "transmission_g3_tee",
+    "transmission_g2_cross",
+    "transmission_g3_cross"
+  ],
+  "captures": [
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g2_corner-front.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g2_corner-reverse.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g3_corner-front.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g3_corner-reverse.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g2_tee-front.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g2_tee-reverse.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g3_tee-front.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g3_tee-reverse.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g2_cross-front.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g2_cross-reverse.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g3_cross-front.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/transmission_g3_cross-reverse.png",
+    "res://docs/asset-workflow/installations/transmission-junctions-2026-11-12/captures/lineup.png"
+  ],
+  "failures": [],
+  "source": "actual installed world-view routes"
+}

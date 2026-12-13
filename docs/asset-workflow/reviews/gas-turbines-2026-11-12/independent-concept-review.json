@@ -1,0 +1,26 @@
+{
+  "reviewer": "/root/batch_design_review",
+  "coordinator_self_review": true,
+  "stage": "concept only",
+  "verdict": "owner visual review with recorded modelling corrections",
+  "images": [
+    {
+      "id": "gas_turbine_g1",
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g1-v1.png",
+      "sha256": "d2e15733542ab2c7d50411473ed3073c93a0c5553ac6a73e07679e1a9077f1e8"
+    },
+    {
+      "id": "gas_turbine_g2",
+      "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/gas-turbines-2026-11-12/concepts/gas_turbine_g2-v1.png",
+      "sha256": "b3be91edbae9c38400fda0e80940adcffd22d41112d62d784ced66438dfab10b"
+    }
+  ],
+  "not_verified": [
+    "dimensions",
+    "hidden flow/shaft continuity",
+    "source access/clearance",
+    "runtime or LOD budgets",
+    "gameplay behavior"
+  ],
+  "modelling_started": false
+}

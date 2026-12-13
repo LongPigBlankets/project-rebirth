@@ -50,7 +50,7 @@ old buildings and the scenario bridge start completed, not as new sites.
 Unspecified quantities are initial defaults: Digsite/Storage 10 Wood, Palisade
 5 Wood, plus the final seven rows above. The map's pre-existing bridge is scenario
 infrastructure, not charged to the founders. Only tents use Plastic/Leather as
-construction materials. A tent hosts six sleepers; approaching sleepers reserve
+construction materials. A tent hosts ten sleepers; approaching sleepers reserve
 beds, and the inspector reports reservations/occupancy. Old overcrowded saves move
 overflow settlers to distinct reachable spots outside, without deleting people.
 

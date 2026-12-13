@@ -1,0 +1,158 @@
+{
+  "status": "installed",
+  "installed": true,
+  "godot_preview": ".asset-image/crusher/review-v6-runtime/preview-report.json",
+  "isolated_import": "Game loads runtime GLBs. The isolated review uses art_source/crusher/.gdignore to keep the Godot editor from importing the duplicate editable Blender sources.",
+  "tests": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 421 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 11 checks, 0 failures",
+    "ladder_test": "LADDER_TEST: 18 checks, 0 failures"
+  },
+  "silhouette_difference_percent": 25,
+  "mean_colour_difference_delta_e": 4.6,
+  "mean_colour_advisory_target": 12,
+  "assets": {
+    "crusher_g1": {
+      "footprint_east_west_north_south_m": [
+        15,
+        10
+      ],
+      "reservation_tiles": [
+        8,
+        5
+      ],
+      "near_lod_bounds": {
+        "min": [
+          -8.0,
+          0.0,
+          -5.0
+        ],
+        "max": [
+          7.0,
+          6.456,
+          5.0
+        ]
+      },
+      "concept": ".asset-image/crusher/concepts/crusher_g1-v1.png",
+      "source": ".asset-image/crusher/builds/g1-v5/crusher_g1.blend",
+      "source_sha256": "c7aeeb386896243830b337e05491d2088599e9de009cd089d218e6eca9c40791",
+      "runtime_candidate": ".asset-image/crusher/builds/g1-v5/crusher_g1.glb",
+      "runtime_sha256": "05064283aae385b790bcbcc2493944bd8fd0abf381c08d84c58ba23e7c73217d",
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 525,
+          "medium": 480,
+          "far": 420
+        },
+        "packed_images": 21
+      },
+      "metrics": ".asset-image/crusher/builds/g1-v5/crusher_g1_metrics.json",
+      "renders": {
+        "overview": ".asset-image/crusher/builds/g1-v5/overview.png",
+        "mechanism": ".asset-image/crusher/builds/g1-v5/mechanism.png",
+        "reverse": ".asset-image/crusher/builds/g1-v5/reverse.png"
+      },
+      "installed_source": "art_source/crusher/crusher_g1.blend",
+      "installed_runtime": "res://assets/buildings/crusher/crusher_g1.glb",
+      "acceptance": "art_source/crusher/crusher_g1_acceptance.json",
+      "installed_glb_sha256": "aa581796cd41e1426c1dc44e623da527a9937cc6a9919b24ca81578c6341c7da"
+    },
+    "crusher_g2": {
+      "footprint_east_west_north_south_m": [
+        30,
+        20
+      ],
+      "reservation_tiles": [
+        15,
+        10
+      ],
+      "near_lod_bounds": {
+        "min": [
+          -15.0,
+          0.0,
+          -10.0
+        ],
+        "max": [
+          15.0,
+          6.93,
+          10.0
+        ]
+      },
+      "concept": ".asset-image/crusher/concepts/crusher_g2-v1.png",
+      "source": ".asset-image/crusher/builds/g2-v6/crusher_g2.blend",
+      "source_sha256": "60bb2920ab0fd049743f8179181c16091f712c97e0bc788b3ec44e2251ee2d7a",
+      "runtime_candidate": ".asset-image/crusher/builds/g2-v6/crusher_g2.glb",
+      "runtime_sha256": "d474f147f376ea1e81e7aa684653f55713a9eebf425628d92d28b5824b52bab5",
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 1088,
+          "medium": 856,
+          "far": 665
+        },
+        "packed_images": 21
+      },
+      "metrics": ".asset-image/crusher/builds/g2-v6/crusher_g2_metrics.json",
+      "renders": {
+        "overview": ".asset-image/crusher/builds/g2-v6/overview.png",
+        "mechanism": ".asset-image/crusher/builds/g2-v6/mechanism.png",
+        "reverse": ".asset-image/crusher/builds/g2-v6/reverse.png",
+        "drum-comparison": ".asset-image/crusher/builds/g2-v6/drum-comparison.png"
+      },
+      "drum_measurement": {
+        "near": {
+          "shell_length_m": 9.88,
+          "shell_diameter_m": 4.68,
+          "axis_height_m": 3.832,
+          "gear_centre_distance_m": 3.05
+        },
+        "medium": {
+          "shell_length_m": 9.88,
+          "shell_diameter_m": 4.68,
+          "axis_height_m": 3.832,
+          "gear_centre_distance_m": 3.05
+        },
+        "far": {
+          "shell_length_m": 9.88,
+          "shell_diameter_m": 4.68,
+          "axis_height_m": 3.832,
+          "gear_centre_distance_m": 3.05
+        }
+      },
+      "installed_source": "art_source/crusher/crusher_g2.blend",
+      "installed_runtime": "res://assets/buildings/crusher/crusher_g2.glb",
+      "acceptance": "art_source/crusher/crusher_g2_acceptance.json",
+      "installed_glb_sha256": "dfc843da2d6ad7ebdfa6e38297f317e883737d3e904123a498309d9c2d81df33"
+    }
+  },
+  "owner_approval": "Owner approved Crusher G1 and the revised Crusher G2, 2026-11-23.",
+  "installation_checks": {
+    "record": ".asset-image/promotions/crusher_g1-g2-20261123-214044/promotion.json",
+    "installed_assets": [
+      "crusher_g1 matches approved scene, mesh streams and 21 texture images",
+      "crusher_g2 matches approved scene, mesh streams and 12 texture images"
+    ],
+    "preexisting_test_failures": [
+      "ERROR: burner_g3 is painted as metallurgy",
+      "ERROR: Connectable building has a detailed model housing_g3",
+      "ERROR: Connectable building has a detailed model housing_g4",
+      "ERROR: Connectable building has a detailed model housing_g5",
+      "ERROR: Connectable building has a detailed model dense_housing_g1",
+      "ERROR: Connectable building has a detailed model dense_housing_g2",
+      "ERROR: Connectable building has a detailed model dense_housing_g3"
+    ],
+    "summaries": {
+      "style_tokens_test": "STYLE_TOKENS_TEST: 821 checks, 1 failures",
+      "schema_test": "SCHEMA_TESTS: 1313 checks, 0 failures",
+      "catalog_validation_test": "CATALOG_VALIDATION_TEST: 1421 checks, 0 failures",
+      "port_heights_test": "PORT_HEIGHTS_TEST: 1462 checks, 6 failures",
+      "generated_modules_test": "GENERATED_MODULES_TEST: 2126 checks, 0 failures (159 routed modules)",
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 421 checks, 0 failures"
+    }
+  }
+}

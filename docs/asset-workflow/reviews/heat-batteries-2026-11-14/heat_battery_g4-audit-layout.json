@@ -1,0 +1,347 @@
+{
+  "kind": "heat_battery_g4",
+  "review_state": "ready_for_saved_source_audit",
+  "height_max": 11.4,
+  "routes": [
+    {
+      "label": "Landing to protected cover",
+      "points": [
+        [
+          -2.45,
+          2.2,
+          3.3
+        ],
+        [
+          -1.5,
+          2.2,
+          3.3
+        ],
+        [
+          -1.5,
+          2.2,
+          2.2
+        ],
+        [
+          -0.5,
+          2.2,
+          2.2
+        ]
+      ]
+    },
+    {
+      "label": "Landing to receiver actuator",
+      "points": [
+        [
+          -0.5,
+          2.2,
+          2.2
+        ],
+        [
+          1.7,
+          2.2,
+          2.2
+        ],
+        [
+          1.7,
+          2.2,
+          0.95
+        ]
+      ]
+    },
+    {
+      "label": "East-side argon control approach",
+      "facing": "west",
+      "points": [
+        [
+          0.8,
+          0,
+          -3.55
+        ],
+        [
+          -0.25,
+          0,
+          -3.55
+        ]
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "label": "Protected cover",
+      "feet": [
+        -0.5,
+        2.2,
+        2.2
+      ],
+      "facing": "north",
+      "prefix": "ProtectedSight_handle"
+    },
+    {
+      "label": "Sealed shutter control",
+      "feet": [
+        1.7,
+        2.2,
+        0.95
+      ],
+      "facing": "north",
+      "prefix": "Shutter_ReachableHandwheel"
+    },
+    {
+      "label": "Argon isolation",
+      "feet": [
+        -0.25,
+        0,
+        -3.55
+      ],
+      "facing": "west",
+      "prefix": "Accent_Isolator_OrangeHandle"
+    },
+    {
+      "label": "Ground cabinet",
+      "feet": [
+        2.55,
+        0,
+        3.55
+      ],
+      "facing": "north",
+      "prefix": "Control_Handle"
+    }
+  ],
+  "aisles": [
+    {
+      "label": "Main service clear aisle",
+      "min": [
+        -1.6,
+        2.2800000000000002,
+        2.15
+      ],
+      "max": [
+        1.1,
+        4.04,
+        3.05
+      ],
+      "width_axis": 2,
+      "support_prefixes": [
+        "Access_0"
+      ]
+    },
+    {
+      "label": "Actuator spur clear aisle",
+      "min": [
+        1.36,
+        2.2800000000000002,
+        1.0
+      ],
+      "max": [
+        2.26,
+        4.04,
+        2.8
+      ],
+      "width_axis": 0,
+      "support_prefixes": [
+        "Actuator_ServiceSpur"
+      ]
+    }
+  ],
+  "ladders": [
+    {
+      "label": "Low service flight",
+      "facing": "east",
+      "bottom": 0.12,
+      "top": 2.2,
+      "climb_position": [
+        -3.5500000000000003,
+        0.12,
+        3.3
+      ],
+      "rung_prefix": "Access_Flight0_rung",
+      "handhold_prefix": "Access_Flight0_handhold",
+      "exit_points": [
+        [
+          -3.5500000000000003,
+          2.2,
+          3.3
+        ],
+        [
+          -2.45,
+          2.2,
+          3.3
+        ]
+      ],
+      "receiving_floor_prefixes": [
+        "Access_Flight0_forward_step"
+      ]
+    }
+  ],
+  "circuit_chains": [
+    {
+      "label": "Argon supply",
+      "members": [
+        "Argon_Inlet",
+        "Argon_Receiver",
+        "Argon_RegulatedCoreFeed",
+        "Internal_ArgonPressureBoundary"
+      ]
+    },
+    {
+      "label": "Vacuum service",
+      "members": [
+        "Vacuum_Pump",
+        "Vacuum_TrapToPump",
+        "Vacuum_ColdTrap",
+        "Vacuum_AnnulusOnly",
+        "Internal_EvacuatedAnnulus"
+      ]
+    },
+    {
+      "label": "Receiver external air",
+      "members": [
+        "ReceiverAir_Volute",
+        "ReceiverAir_Discharge",
+        "Air_ReceiverSupply",
+        "Receiver_GasTightHousing",
+        "Air_ReceiverDischarge",
+        "Heat_ContinuousTransition"
+      ]
+    },
+    {
+      "label": "Cooling supply",
+      "members": [
+        "ServiceCooling_Case",
+        "ServiceCooling_CoolerOutletNozzle",
+        "Coolant_Supply",
+        "Receiver_GasTightHousing"
+      ]
+    },
+    {
+      "label": "Cooling return",
+      "members": [
+        "Receiver_GasTightHousing",
+        "Coolant_Return",
+        "ServiceCooling_Expansion",
+        "ServiceCooling_ReturnToPump",
+        "ServiceCooling_Pump",
+        "ServiceCooling_PumpToCooler",
+        "ServiceCooling_Case"
+      ]
+    },
+    {
+      "label": "Actuator cooling feed",
+      "members": [
+        "Coolant_Supply",
+        "Coolant_ActuatorFeed",
+        "Shutter_Feedthrough"
+      ]
+    },
+    {
+      "label": "Actuator cooling return",
+      "members": [
+        "Shutter_Feedthrough",
+        "Coolant_ActuatorReturn",
+        "Coolant_Return"
+      ]
+    },
+    {
+      "label": "Receiver sealed inlet connection",
+      "members": [
+        "Air_ReceiverSupply",
+        "Internal_ReceiverInletFeed",
+        "Internal_ReceiverInletManifold"
+      ]
+    },
+    {
+      "label": "Receiver sealed outlet connection",
+      "members": [
+        "Internal_ReceiverOutletManifold",
+        "Internal_ReceiverOutletFeed",
+        "Internal_ReceiverOutletFeed_Transition",
+        "Air_ReceiverDischarge"
+      ]
+    },
+    {
+      "label": "Connected flow indicator branch",
+      "members": [
+        "Coolant_Return",
+        "Coolant_FlowBypass",
+        "ServiceCooling_Expansion"
+      ]
+    },
+    {
+      "label": "Receiver tube circuit 0",
+      "members": [
+        "Internal_ReceiverInletManifold",
+        "Internal_ReceiverTube0",
+        "Internal_ReceiverOutletManifold"
+      ]
+    },
+    {
+      "label": "Receiver tube circuit 1",
+      "members": [
+        "Internal_ReceiverInletManifold",
+        "Internal_ReceiverTube1",
+        "Internal_ReceiverOutletManifold"
+      ]
+    },
+    {
+      "label": "Receiver tube circuit 2",
+      "members": [
+        "Internal_ReceiverInletManifold",
+        "Internal_ReceiverTube2",
+        "Internal_ReceiverOutletManifold"
+      ]
+    },
+    {
+      "label": "Receiver tube circuit 3",
+      "members": [
+        "Internal_ReceiverInletManifold",
+        "Internal_ReceiverTube3",
+        "Internal_ReceiverOutletManifold"
+      ]
+    },
+    {
+      "label": "Receiver tube circuit 4",
+      "members": [
+        "Internal_ReceiverInletManifold",
+        "Internal_ReceiverTube4",
+        "Internal_ReceiverOutletManifold"
+      ]
+    }
+  ],
+  "part_bounds": [],
+  "joins": [],
+  "lod_counts": [
+    {
+      "label": "Actual refractory shutter blade",
+      "prefix": "Internal_RefractoryShutterBlade",
+      "expected": 1
+    }
+  ],
+  "revision": "Owner forward-facing ladders and half-height guardrails",
+  "poses": [
+    {
+      "label": "Flight0 receiving turn",
+      "feet": [
+        -2.45,
+        2.2,
+        3.3
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "Flight0 approach turn",
+      "feet": [
+        -3.5500000000000003,
+        0.12,
+        3.3
+      ],
+      "facing": "turn"
+    }
+  ],
+  "guardrails": [
+    {
+      "label": "Platform0 half-height south guard",
+      "prefix": "Accent_Access_SouthGuard0_rail",
+      "floor": 2.2
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-17",
+  "asset_id": "press_g2",
+  "status": "awaiting-owner-visual-review",
+  "installed": false,
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v17/press_g2.blend",
+  "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v17/press_g2.glb",
+  "footprint_m": [
+    12,
+    6
+  ],
+  "references": [
+    "Approved G1 v14 workshop detailing",
+    ".asset-image/presses-2026-11-16/concepts/press_g2-concept-v1.png"
+  ],
+  "changes": [
+    "Darker forged iron casting and structural surfaces; working steel limited to roll/guide/shaft/tool interfaces.",
+    "Fitted column webs, bolted guard flanges, lifting eyes, lubrication cups, die locating shoulders and tup faceplate.",
+    "Supported cross-drive bearings, gearbox covers/couplings, guarded-drive access hatch and braced supports.",
+    "Furnace casing hardware, door balance weights/chains and supported rear shaft.",
+    "Edge-routed clutch linkage with deck pedestal, tread/grating detail and open stair/landing.",
+    "Wheeled tool trolley with screw vice, orange die-fitting cabinet, cooling-table bearings and rear control-cabinet access."
+  ],
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 1193,
+      "medium": 797,
+      "far": 714
+    },
+    "packed_images": 28
+  },
+  "tests": {
+    "asset_contract_test": {
+      "passed": true,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures"
+    },
+    "candidate_asset_test": {
+      "passed": true,
+      "summary": "CANDIDATE_ASSET_TEST: 529 checks, 0 failures"
+    },
+    "legibility_test": {
+      "passed": false,
+      "summary": "LEGIBILITY_TEST: 12 checks, 2 failures"
+    },
+    "ladder_test": {
+      "passed": false,
+      "summary": "LADDER_TEST: 23 checks, 1 failures"
+    }
+  },
+  "runtime_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/runtime-g2-v17/preview-report.json",
+  "remaining_promotion_gates": [
+    "Owner appearance approval of detailed G2.",
+    "G2 terrain contrast0.06 is below0.10; approved G1 also0.06 in this comparison.",
+    "G1/G2 silhouette separation still fails strict20% target (rounded log displays20%); no threshold changed. Later G3/G4 silhouette gates remain from prior family review."
+  ],
+  "motion_scope": "Separate editable posed assemblies; no production-cycle animation or full kinematic sweep claimed.",
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/g2-revision/independent-review.md",
+  "renders": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v17/press_g2-front.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v17/press_g2-reverse.png",
+    "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v17/press_g2-mechanism.png"
+  },
+  "metrics": {
+    "near": {
+      "triangles": 42574,
+      "fitting_triangles": 480,
+      "surfaces": 20,
+      "groups": {
+        "Static": 40846,
+        "Tup": 288,
+        "FrictionRolls": 1200,
+        "TrimSlide": 24,
+        "CoolingBelt": 216
+      },
+      "bounds": {
+        "min": [
+          -6.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.991,
+          5.585,
+          3.0
+        ]
+      }
+    },
+    "medium": {
+      "triangles": 22254,
+      "fitting_triangles": 408,
+      "surfaces": 19,
+      "groups": {
+        "Static": 21406,
+        "Tup": 96,
+        "FrictionRolls": 608,
+        "TrimSlide": 24,
+        "CoolingBelt": 120
+      },
+      "bounds": {
+        "min": [
+          -6.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.991,
+          5.585,
+          3.0
+        ]
+      }
+    },
+    "far": {
+      "triangles": 13678,
+      "fitting_triangles": 272,
+      "surfaces": 19,
+      "groups": {
+        "Static": 13194,
+        "Tup": 96,
+        "FrictionRolls": 304,
+        "TrimSlide": 24,
+        "CoolingBelt": 60
+      },
+      "bounds": {
+        "min": [
+          -6.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.991,
+          5.585,
+          3.0
+        ]
+      }
+    }
+  },
+  "files_sha256": {
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v17/press_g2.blend": "5dde3a0893dc4efbf30abd611435363bcbbb143c2eeae69a42af49f6fbb86593",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v17/press_g2.glb": "72b405b4bd1345b98d865842e838c423f9b71db6068778662fce3cc98916c84c",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v17/press_g2_metrics.json": "5ce041425e860605bc6bd71924a2808ddc022e9dcca4aab78cd3ae348f94929f",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v17/press_g2-reverse.png": "91f7e76bce0ae9a88cb9ae940fc294844bd53cc9060234809eaca3ac65faf078",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v17/press_g2-mechanism.png": "48517b7fd6cf74c7baff6f9d78fbbff20b6cacdea754797d9b470f15210135af",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v17/press_g2-front.png": "7829e3bc31f1f14e399d8806955ef9f00f86970dc08b810343a52b081c4e0937"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "family": "additive_works",
+  "builder": "additive_works_g1.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/additive_works",
+  "source_dir": "art_source/additive_works",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "candidates": [
+    {
+      "id": "additive_works_g1",
+      "name": "Additive Works G1 · Press and sinter",
+      "ladder": "additive_works",
+      "grade": 1,
+      "tech_level": 3,
+      "industry": "manufacturing",
+      "kind": "module",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 5.6,
+      "ports": [
+        {
+          "id": "feedstock_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "new:metal_powder"
+          ]
+        },
+        {
+          "id": "gas_in",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "gas",
+          "height": 0.45,
+          "carries": [
+            "fuel_gas",
+            "coal_gas",
+            "methane"
+          ]
+        },
+        {
+          "id": "parts_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "parts",
+            "moving_parts"
+          ]
+        }
+      ],
+      "budget": {
+        "near": 85000,
+        "medium": 50000,
+        "far": 24000,
+        "surfaces": 40
+      },
+      "body_size_m": [
+        8,
+        6
+      ],
+      "motion": "articulated",
+      "moving_groups": [
+        "Flywheel",
+        "Ram",
+        "TransferSlide",
+        "FurnaceBelt"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "enclosable": true,
+      "components": [
+        "frame",
+        "motor",
+        "moving_parts",
+        "piping",
+        "tool",
+        "vessel",
+        "insulation",
+        "lighting"
+      ],
+      "tall_elements": [
+        {
+          "name": "Burn-off stack",
+          "x": -0.96,
+          "z": 0.18,
+          "radius": 0.24,
+          "height": 5.6
+        }
+      ],
+      "lineup": []
+    }
+  ]
+}

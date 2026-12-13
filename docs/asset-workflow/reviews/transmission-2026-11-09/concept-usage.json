@@ -1,0 +1,44 @@
+{
+  "approved_requests": 2,
+  "completed_requests": 2,
+  "retries": 0,
+  "quality": "medium",
+  "size": "1536x1024",
+  "requests": [
+    {
+      "asset_id": "transmission_g2",
+      "record": ".asset-image/transmission-2026-11-09/concepts/transmission_g2-v1.png.json",
+      "usage": {
+        "input_tokens": 2322,
+        "input_tokens_details": {
+          "image_tokens": 910,
+          "text_tokens": 1412
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2665
+      }
+    },
+    {
+      "asset_id": "transmission_g3",
+      "record": ".asset-image/transmission-2026-11-09/concepts/transmission_g3-v1.png.json",
+      "usage": {
+        "input_tokens": 2503,
+        "input_tokens_details": {
+          "image_tokens": 910,
+          "text_tokens": 1593
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2846
+      }
+    }
+  ],
+  "agent_token_usage": null
+}

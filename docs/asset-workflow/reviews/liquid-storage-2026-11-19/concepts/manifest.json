@@ -1,0 +1,52 @@
+{
+  "source_brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+  "concepts": [
+    {
+      "id": "liquid_storage_g1",
+      "tech_level": 2,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "image": ".asset-image/liquid-storage-2026-11-19/concepts/liquid_storage_g1-v1.png",
+      "sha256": "156cef9f10f3c37738f3cc8af091b23e51f5d9a3e1787d288d1737ba6bef6d48",
+      "status": "owner-approved-for-modelling",
+      "model_status": "owner-approved-and-installed",
+      "model_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/liquid-storage-2026-11-19/build-review.json",
+      "original_concept_id": "liquid_storage_g1"
+    },
+    {
+      "id": "liquid_storage_g2",
+      "tech_level": 4,
+      "footprint_m": [
+        12,
+        12
+      ],
+      "image": ".asset-image/liquid-storage-2026-11-19/concepts/liquid_storage_g3-v1.png",
+      "sha256": "87be33203b541b977dd5fe2ebfa65bda487c4d1f081c2fd00b5fc1f9b59b694d",
+      "status": "owner-approved-for-modelling",
+      "model_status": "owner-approved-and-installed",
+      "model_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/liquid-storage-2026-11-19/build-review.json",
+      "original_concept_id": "liquid_storage_g3"
+    },
+    {
+      "id": "liquid_storage_g3",
+      "tech_level": 5,
+      "footprint_m": [
+        16,
+        12
+      ],
+      "image": ".asset-image/liquid-storage-2026-11-19/concepts/liquid_storage_g2-v1.png",
+      "sha256": "787cfab8c8435873260759b6c090cf8c67f3418db5733965c085878466cf086a",
+      "status": "owner-approved-for-modelling",
+      "model_status": "owner-approved-and-installed",
+      "model_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/liquid-storage-2026-11-19/build-review.json",
+      "original_concept_id": "liquid_storage_g2"
+    }
+  ],
+  "engineering_corrections": [
+    "G1 ladder meets its roof landing.",
+    "G2 rolling ladder runs from fixed landing to floating roof tracks.",
+    "G3 access stairs cross the continuous bund; twin shells enlarged to 5 m with radar and automated valves."
+  ]
+}

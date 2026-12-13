@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-14",
+  "owner_instruction": "cylinder should be on its side. like this",
+  "applies_to": [
+    "electrolyser_g2",
+    "electrolyser_g3"
+  ],
+  "reference": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/references/owner-horizontal-electrolyser-reference.png",
+  "reference_sha256": "355388721647208cfd429d2f02cef24fb4730fab73f1b02f01508db9dde95881",
+  "orientation": "Horizontal cylinder, long axis parallel to the rectangular bank; supported from below on grounded cradle/feet.",
+  "reference_features": [
+    "Circular cell-stack end plates",
+    "Closely spaced cell plates around the barrel",
+    "Longitudinal tie rods with end nuts",
+    "Grounded base frame and supports"
+  ],
+  "retain": [
+    "G2TL3/G3TL5",
+    "G2 8×6m/G3 12×6m",
+    "G3 rectangle and cylinder larger and more detailed thanG2",
+    "Connected insulated conductor wrap from the paired concepts, distinct from structural tie rods",
+    "Separate recipe-dependent gas/liquid/tapping paths",
+    "Half-height walkway rails and clear access"
+  ],
+  "supersedes": "Vertical cylinder orientation and associated cylinder-centre/service-bay reservations in both v2 concept images and their prompts. These images remain material/style references only.",
+  "geometry_note": "Re-plan cylinder supports, axial end-terminal clearance, pipework and access before modelling; earlier vertical-cylinder footprint coordinates are not an approved horizontal layout.",
+  "new_paid_requests": 0,
+  "modelling_authorized": false,
+  "installation_authorized": false
+}

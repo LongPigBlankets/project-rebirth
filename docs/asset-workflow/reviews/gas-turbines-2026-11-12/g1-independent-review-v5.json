@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-12",
+  "asset": "gas_turbine_g1",
+  "revision": "v5",
+  "reviewer": "batch_design_review",
+  "verdict": "ready_for_owner_blender_review",
+  "critical_findings": 0,
+  "major_findings": 0,
+  "scope": "Saved Blender geometry/access/mechanism and final Blender front/reverse views. Runtime gates owned by coordinator; no installation or operating certification.",
+  "source": {
+    "path": ".asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v5/gas_turbine_g1.blend",
+    "sha256": "55f041d78eda9d6ce50c1077eed5638cfa1e6f15005aef09ed893244bda4c758"
+  },
+  "runtime_artifact": {
+    "path": ".asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v5/gas_turbine_g1.glb",
+    "sha256": "f512b8862a87c191c3221c9b721b7298473134b831b6c5b056fc9d1ca00719b9"
+  },
+  "builder": {
+    "path": "tools/blender/gas_turbine_builder.py",
+    "sha256": "06a4a9d97e928806fb0f86385592fcef7c83e658be83717e0cf7be90bd54d521"
+  },
+  "audit_tool": {
+    "path": "tools/blender/gas_turbine_access_audit.py",
+    "sha256": "3ae78de0acdee4ce6ecd81635499596d49b22b13bea79359c5c7195742fb9e76"
+  },
+  "layout": {
+    "path": "docs/asset-workflow/reviews/gas-turbines-2026-11-12/gas_turbine_g1-audit-layout.json",
+    "sha256": "63e1c285b5c4552565bd88fdb3a6d5468c441aa772bf60849b523272178b4ebb"
+  },
+  "checks_total": 2496,
+  "audits": [
+    {
+      "path": ".asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v5/access-audit-near.json",
+      "sha256": "4675c1574ad05506ef0f1300655bcf8bf3ec73b50f8088e5f2c3ae2bd431a4fa",
+      "lod": "near",
+      "checks": 832,
+      "passed": true,
+      "source_sha256": "55f041d78eda9d6ce50c1077eed5638cfa1e6f15005aef09ed893244bda4c758",
+      "layout_sha256": "63e1c285b5c4552565bd88fdb3a6d5468c441aa772bf60849b523272178b4ebb"
+    },
+    {
+      "path": ".asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v5/access-audit-medium.json",
+      "sha256": "134e636fd95b808a942a2b0d2a94b56e53feec254940d91558e64dd95b2a968c",
+      "lod": "medium",
+      "checks": 832,
+      "passed": true,
+      "source_sha256": "55f041d78eda9d6ce50c1077eed5638cfa1e6f15005aef09ed893244bda4c758",
+      "layout_sha256": "63e1c285b5c4552565bd88fdb3a6d5468c441aa772bf60849b523272178b4ebb"
+    },
+    {
+      "path": ".asset-image/gas-turbines-2026-11-12/builds/gas_turbine_g1-v5/access-audit-far.json",
+      "sha256": "ec5ef391473f2ba90da008ae4dfb1e098f3b0c5a9b818b2ba3943ef9eb2bd815",
+      "lod": "far",
+      "checks": 832,
+      "passed": true,
+      "source_sha256": "55f041d78eda9d6ce50c1077eed5638cfa1e6f15005aef09ed893244bda4c758",
+      "layout_sha256": "63e1c285b5c4552565bd88fdb3a6d5468c441aa772bf60849b523272178b4ebb"
+    }
+  ],
+  "visuals": [
+    {
+      "path": ".asset-image/gas-turbines-2026-11-12/renders/v5/gas_turbine_g1-iso.png",
+      "sha256": "2bf4e14673158d2c029f7200fd747e4332cc2ad5bc8abafdc13e8eab49df72c2",
+      "inspected": true
+    },
+    {
+      "path": ".asset-image/gas-turbines-2026-11-12/renders/v5/gas_turbine_g1-reverse-iso.png",
+      "sha256": "e7eb1bd10fa3fde6ed3d72611fefaca1f94936e2ca8c69c0528b72bf4e50eaba",
+      "inspected": true
+    }
+  ]
+}

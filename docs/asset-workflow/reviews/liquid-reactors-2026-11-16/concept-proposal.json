@@ -1,0 +1,122 @@
+{
+  "date": "2026-11-16",
+  "status": "tl5plus-14x20-concept-awaiting-owner-review",
+  "user_request": "Develop Liquid Reactor G1 concept first; verify G2/G3 and distinguish from other tall process tanks.",
+  "current_definition": {
+    "id": "liquid_reactor_g1",
+    "tech_level": 5,
+    "name": "Hydroprocessing with recycle",
+    "footprint_m": [
+      6,
+      6
+    ],
+    "max_height_m": 13.4,
+    "defined_grades": [
+      1
+    ],
+    "source": "docs/asset-workflow/batches/modules-2/briefs/process_column.json",
+    "decision": "docs/asset-workflow/batches/modules-2/DECISIONS.md#8-the-reactor-splits-into-two-ladders"
+  },
+  "proposed_progression_not_yet_authorized": [
+    {
+      "grade": 1,
+      "tech_level": 3,
+      "mechanism": "Jacketed stirred batch reactor",
+      "shape": "Broad squat vessel, top agitator and low service deck"
+    },
+    {
+      "grade": 2,
+      "tech_level": 4,
+      "mechanism": "Once-through trickle-bed reactor",
+      "shape": "To be designed; distinct from G1 and installed gas reactors"
+    },
+    {
+      "grade": 3,
+      "tech_level": 5,
+      "mechanism": "Hydroprocessing with hydrogen recycle",
+      "source": "Existing G1 duty; rename only after owner ladder approval",
+      "shape": "To be redesigned with a legible exchange/recycle train; avoid copying gas G3 gantry and elevated fan bank"
+    }
+  ],
+  "comparison": {
+    "images_inspected": [
+      ".asset-image/gas-reactors-2026-11-16-shapes/revised-vs-contactors.png",
+      ".asset-image/gas-reactors-2026-11-16-comparison/03-tanks-retorts-boilers.png",
+      ".asset-image/gas-reactors-2026-11-16-comparison/04-batteries-electrolysers-pumps.png"
+    ],
+    "limits": "Second and third sheets contain superseded gas reactor shapes; first sheet provides current gas G1/G3. Visual concept-level assessment, no candidate silhouette score yet.",
+    "findings": [
+      "Tall narrow cylinders with adjacent stacked access decks recur in contactors and gas reactors.",
+      "Tall square access frames recur in water pumps.",
+      "Horizontal cylinders recur in boilers and electrolyser packages; rotation alone is insufficient differentiation.",
+      "Proposed squat mixing-vessel outline needs visible mechanical agitator and jacket connections to distinguish it from simple coolant/storage tanks."
+    ]
+  },
+  "proposed_g1_concept_direction": {
+    "footprint_m": [
+      6,
+      6
+    ],
+    "tentative_vessel_diameter_m": 2.8,
+    "tentative_overall_height_m": 5.0,
+    "hero": "Broad jacketed steel vessel with dished heads, short straight shell, bolted head flange and centrally mounted geared agitator drive.",
+    "secondary": "Small offset condenser and receiver, bottom-discharge pump, jacket-service manifold, low partial service deck and real stairs.",
+    "materials": "Chemistry category accents, satin/working steel vessel, dark structural legs and drive guard, yellow handrails, analogue gauges; no TL5 lighting strips.",
+    "access": "Open south approach, minimum 0.8m service path, controls around 1.2m above walking surface, stairs discharge straight onto clear deck.",
+    "connections": "Independent liquid feed, liquid product, process-gas/vent and jacket-service runs; define exact new grade ports after ladder approval. Normal nozzle entries, continuous elbows, real pipe supports; no blind terminations.",
+    "avoid": [
+      "Tall tower with repeated bed rings and stacked platforms",
+      "Gas G3 lifting gantry plus elevated fan array",
+      "Boiler-like horizontal drum and chimney",
+      "Electrolyser-like wire-wrapped cylinder",
+      "Invented visible internal impellers through opaque shell",
+      "Arbitrary glowing strips or geometry added solely for height"
+    ],
+    "engineering_limit": "Stirred batch chemistry is a new duty and must not inherit the TL5 hydrocracker performance or recipe claims."
+  },
+  "primary_sources": [
+    {
+      "url": "https://www.gmmpfaudler.com/glass-lined-equipment-1/glass-lined-reactors/products-1/din-reactors",
+      "use": "Jacketed stirred-vessel forms, top drive and head/access arrangement; industrial form reference, not claim of identical metallurgy or pressure duty."
+    },
+    {
+      "url": "https://www.parrinst.com/products/stirred-reactors/design-features/",
+      "use": "Stirred pressure-reactor construction options."
+    }
+  ],
+  "concept_requests": {
+    "executed": 4,
+    "budget_approved": true,
+    "planned_after_ladder_choice": {
+      "count": 1,
+      "quality": "medium",
+      "size": "1536x1024",
+      "automatic_retries": 0
+    },
+    "successful_images": 3
+  },
+  "catalog_or_brief_changes_applied": false,
+  "owner_ladder_decision": "Keep the existing single TL5 G1",
+  "proposed_progression_not_yet_authorized_status": "rejected by owner; do not implement",
+  "proposed_g1_concept_direction_status": "superseded; stirred TL3 concept rejected with ladder expansion",
+  "selected_g1_concept_direction": {
+    "grade": 1,
+    "tech_level": 5,
+    "vessel_count": 4,
+    "arrangement": "2x2",
+    "caps": "green",
+    "stairs": "outside combined cluster",
+    "top_platform": "shared",
+    "dimensional_validation": "pending Blender layout; owner confirmed metres",
+    "visual_profile": "tl5_plus",
+    "footprint_m": [
+      14,
+      20
+    ],
+    "footprint_tiles": [
+      7,
+      10
+    ]
+  },
+  "selected_concept_image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/concepts/liquid_reactor_g1-tl5plus-14x20-v1.png"
+}

@@ -15,7 +15,7 @@ static func update(world, s: SettlerData) -> void:
 		if cooked_total(world)>0 or not viable:
 			world.assign(s,"Idle")
 		else: return
-	if s.auto_task in ["fire","tent"]:
+	if s.auto_task in ["fire","tent","shack","house"]:
 		s.job = "Idle"
 	if s.job != "Idle": return
 	if not s.path.is_empty() and s.auto_task.is_empty(): return
@@ -54,9 +54,12 @@ static func update(world, s: SettlerData) -> void:
 	var desired := "fire" if DataSchema.number(s.health_components.get("warmth"),1)<1 else "tent"
 	for kind in (["campfire","tent"] if desired=="fire" else ["tent"]):
 		for b in world.buildings:
-			if b.kind!=kind or not world.usable_building(b): continue
+			if not world.usable_building(b): continue
+			if kind=="tent" and world.Access.sleep_capacity(b)==0: continue
+			if kind=="campfire" and b.kind!="campfire": continue
 			var anchor: Vector3 = b.world_position() if kind=="campfire" else Definitions.tile_center(b.entrance_tile())
-			if s.auto_task==desired:
+			var idle_task: String = {"housing_g2":"shack","housing_g3":"house","housing_g4":"house","housing_g5":"house","dense_housing_g1":"house","dense_housing_g2":"house","dense_housing_g3":"house"}.get(b.kind,desired) if desired=="tent" else desired
+			if s.auto_task==idle_task:
 				if kind=="campfire" and s.position.distance_to(anchor)<5.0:
 					s.path.clear()
 					return
@@ -75,8 +78,8 @@ static func update(world, s: SettlerData) -> void:
 					if other==s or other.inside_building>=0: continue
 					if other.position.distance_to(Definitions.tile_center(tile))<1.0 or (not other.path.is_empty() and other.path[-1].distance_to(Definitions.tile_center(tile))<1.0): reserved=true
 				if not reserved and world.command_move(s,tile,false):
-					s.auto_task=desired
-					s.activity="Staying by the fire" if desired=="fire" else "Staying by the tent"
+					s.auto_task=idle_task
+					s.activity="Staying by the "+idle_task
 					return
 
 static func cooked_total(world) -> float:

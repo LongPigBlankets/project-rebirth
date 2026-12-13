@@ -1,0 +1,155 @@
+{
+  "date": "2026-11-17",
+  "asset_id": "press_g3",
+  "status": "owner-approved-appearance",
+  "installed": false,
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v20/press_g3.blend",
+  "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v20/press_g3.glb",
+  "footprint_m": [
+    12,
+    6
+  ],
+  "references": [
+    "Approved G1 v14 and detailed G2 v17",
+    ".asset-image/presses-2026-11-16/concepts/press_g3-concept-v1.png"
+  ],
+  "changes": [
+    "Ram gland/seal bolts, crosshead guide caps, crown gussets, tie-column threads/nuts, tank strap feet and hatch/breather detail.",
+    "Three pump mounting assemblies, guarded couplings, flanges, manifold supports, reservoir fittings, filter and cooler detail.",
+    "Accumulator header moved outside reservoir and connected to pressure circuit around the west side. Independent support posts and standoff clamps avoid pipes/equipment.",
+    "Machined tooling shoulders, die-car axle boxes and retention details. Manipulator rail wheels, pin covers, exposed chrome rods/glands and hoses.",
+    "Trim ram now bridges to slide; supported valve block with routed pressure/return lines beneath conveyor framing.",
+    "Furnace lift drums and bearing-supported rear balance shaft with guided counterweights; detailed panel and door hardware.",
+    "Detailed console, crown platform roots and black ladder feet, orange maintenance cabinet; open die-car channel and top ladder landing preserved."
+  ],
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 1653,
+      "medium": 967,
+      "far": 873
+    },
+    "packed_images": 30
+  },
+  "tests": {
+    "asset_contract_test": {
+      "passed": true,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures"
+    },
+    "candidate_asset_test": {
+      "passed": true,
+      "summary": "CANDIDATE_ASSET_TEST: 818 checks, 0 failures"
+    },
+    "legibility_test": {
+      "passed": false,
+      "summary": "LEGIBILITY_TEST: 18 checks, 3 failures"
+    },
+    "ladder_test": {
+      "passed": false,
+      "summary": "LADDER_TEST: 33 checks, 2 failures"
+    }
+  },
+  "runtime_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/runtime-g3-v20/preview-report.json",
+  "remaining_promotion_gates": [
+    "G3 terrain contrast0.01 is below0.10; G1/G2 also fail at0.06 in this comparison.",
+    "G2/G3 strategy silhouettes differ10% versus20% target; G1/G2 exact separation also remains below20%. No thresholds waived."
+  ],
+  "motion_scope": "Separate editable posed assemblies; no production-cycle animation or full dynamic sweep certified.",
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/g3-revision/independent-review.md",
+  "renders": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v20/press_g3-front.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v20/press_g3-reverse.png",
+    "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v20/press_g3-mechanism.png"
+  },
+  "metrics": {
+    "near": {
+      "triangles": 100674,
+      "fitting_triangles": 276,
+      "surfaces": 29,
+      "groups": {
+        "Static": 89034,
+        "FurnaceDoor": 196,
+        "Crosshead": 5236,
+        "DieCar": 2368,
+        "Manipulator": 3624,
+        "FlashConveyor": 216
+      },
+      "bounds": {
+        "min": [
+          -6.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.989,
+          6.327,
+          3.0
+        ]
+      }
+    },
+    "medium": {
+      "triangles": 48930,
+      "fitting_triangles": 268,
+      "surfaces": 27,
+      "groups": {
+        "Static": 43466,
+        "FurnaceDoor": 36,
+        "Crosshead": 2596,
+        "DieCar": 1248,
+        "Manipulator": 1464,
+        "FlashConveyor": 120
+      },
+      "bounds": {
+        "min": [
+          -6.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.989,
+          6.327,
+          3.0
+        ]
+      }
+    },
+    "far": {
+      "triangles": 26826,
+      "fitting_triangles": 196,
+      "surfaces": 27,
+      "groups": {
+        "Static": 23862,
+        "FurnaceDoor": 36,
+        "Crosshead": 1340,
+        "DieCar": 672,
+        "Manipulator": 856,
+        "FlashConveyor": 60
+      },
+      "bounds": {
+        "min": [
+          -6.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          5.989,
+          6.327,
+          3.0
+        ]
+      }
+    }
+  },
+  "files_sha256": {
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v20/press_g3.blend": "4eee796df3f0049ee14c8abcd045d147a027de59c0497c94720b87499be79c39",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v20/press_g3.glb": "aac03689ff3ecb3c1a8df9b428cac064cc4ffdf3d82817fd05ebb80385849319",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v20/press_g3_metrics.json": "ced5c434b70d6ee9c7695652ec3f92d715a3094e7044e220cd3678614edc4403",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v20/press_g3-mechanism.png": "bc6d1b6ece5291ae362e599d97e84bdc6a64cd051511c07232c8db86640d37e8",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v20/press_g3-front.png": "ec1e41ef39137ea3b004bdbecc8e47486f23d3103a8d17a3c31dbbef87029f10",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v20/press_g3-reverse.png": "b16709a59dce2241a1eb4c7c49b1912c46b55b0d7bad4f3de951ae96d4659d10"
+  },
+  "owner_approval": {
+    "date": "2026-11-17",
+    "instruction": "looks goodm G4 next at TL5",
+    "scope": "G3 v20 appearance approved; installation not requested or performed."
+  }
+}

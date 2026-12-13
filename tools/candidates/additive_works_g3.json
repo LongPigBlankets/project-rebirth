@@ -1,0 +1,142 @@
+{
+  "family": "additive_works",
+  "builder": "additive_works_g3_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/additive_works",
+  "source_dir": "art_source/additive_works",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "candidates": [
+    {
+      "id": "additive_works_g3",
+      "name": "Additive Works G3 · Laser powder-bed fusion",
+      "ladder": "additive_works",
+      "grade": 3,
+      "tech_level": 5,
+      "industry": "manufacturing",
+      "kind": "module",
+      "footprint": [
+        5,
+        5
+      ],
+      "height_max": 7.4,
+      "ports": [
+        {
+          "id": "feedstock_in",
+          "offset": [
+            0,
+            2
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "new:metal_powder"
+          ]
+        },
+        {
+          "id": "parts_out",
+          "offset": [
+            4,
+            2
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "parts",
+            "moving_parts"
+          ]
+        }
+      ],
+      "budget": {
+        "near": 140000,
+        "medium": 80000,
+        "far": 42000,
+        "surfaces": 63
+      },
+      "body_size_m": [
+        10,
+        10
+      ],
+      "motion": "articulated",
+      "moving_groups": [
+        "Recoater",
+        "BuildPiston",
+        "DispenserPiston",
+        "GasBlower",
+        "SieveDeck"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Pane",
+        "Accent_Optics",
+        "Accent_Powder",
+        "Accent_Utility",
+        "Accent_Status"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "enclosable": true,
+      "components": [
+        "frame",
+        "motor",
+        "moving_parts",
+        "piping",
+        "optics",
+        "filter_media",
+        "compressor",
+        "electrical_components",
+        "lighting"
+      ],
+      "tall_elements": [
+        {
+          "name": "Argon filter vent",
+          "x": 2.76,
+          "z": -2.56,
+          "radius": 0.57,
+          "height": 7.4
+        }
+      ],
+      "lineup": [],
+      "port_areas": [
+        {
+          "id": "gas_area",
+          "kind": "in",
+          "area": "pipe",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "connections": [
+            {
+              "id": "shield_argon",
+              "transport_class": "gas",
+              "carries": [
+                "new:argon"
+              ]
+            },
+            {
+              "id": "purge_nitrogen",
+              "transport_class": "gas",
+              "carries": [
+                "nitrogen"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

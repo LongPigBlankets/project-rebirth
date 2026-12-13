@@ -11,11 +11,11 @@ func settle() -> void:
 func run() -> void:
 	var groups:=Menu.grouped_buildings()
 	expect(groups.keys()==["housing","storage","amenities","extraction","production","transport","defence"],"Seven sections including Defence")
-	expect(groups.housing==["tent"],"Housing contains only tent")
+	expect(groups.housing==["tent","housing_g2","housing_g3","housing_g4","housing_g5","dense_housing_g1","dense_housing_g2","dense_housing_g3"],"Housing offers the five houses and all three apartment grades")
 	expect(groups.storage==["storage"],"Storage contains only storage")
 	expect(groups.amenities==["campfire","oven","medical_station","latrine"],"Amenities includes medical care and sanitation")
 	expect(groups.defence==["trap","palisade","fortification","watchtower","armoury"],"Defence contains five requested structures")
-	expect(groups.extraction==["pump","digsite"],"Extraction contains pump and digsite")
+	expect(groups.extraction==["pump","digsite","mine_control_g1","mine_control_g2","mine_control_g3","mine_control_g4","pit_development_g1","shaft_development_g1","shaft_depth_works_g1","underground_ventilation_g1","quarry_development_g1","block_handling_g1","block_processing_station_g1","survey_and_assay_g1","survey_and_assay_g2","survey_and_assay_g3","tunnel_support_g1","quarry_wall_support_g1","rehabilitation_yard_g1","ore_sorter_g1","ore_sorter_g2","ore_sorter_g3","concentrate_beneficiation_g1","concentrate_beneficiation_g2","concentrate_beneficiation_g3","mine_waste_handling_g1","haulage_loadout_g1"],"Extraction includes the mining modules")
 	expect(groups.transport.is_empty(),"Transport is deliberately empty")
 	expect("bridge" in groups.production,"Everything else, including bridge, is in Production")
 	var all: Array=[]

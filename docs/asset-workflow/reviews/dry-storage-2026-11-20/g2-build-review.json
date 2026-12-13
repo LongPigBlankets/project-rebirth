@@ -1,0 +1,35 @@
+{
+  "asset": "storage_g2",
+  "grade": 2,
+  "art_direction": "TL1–TL2",
+  "tech_level": 2,
+  "status": "installed",
+  "installed": true,
+  "footprint_m": [
+    6,
+    6
+  ],
+  "height_m": 6.602,
+  "source": ".asset-image/dry-storage-2026-11-20/builds/g2-v9/storage_g2.blend",
+  "glb": ".asset-image/dry-storage-2026-11-20/builds/g2-v9/storage_g2.glb",
+  "renders": {
+    "overview": ".asset-image/dry-storage-2026-11-20/builds/g2-v9/overview.png",
+    "loading": ".asset-image/dry-storage-2026-11-20/builds/g2-v9/loading.png",
+    "reverse": ".asset-image/dry-storage-2026-11-20/builds/g2-v9/reverse.png"
+  },
+  "same_scale_comparison": ".asset-image/dry-storage-2026-11-20/builds/g2-v9/grade-comparison.jpg",
+  "comparison_g1": "g1-v7",
+  "source_check": ".asset-image/dry-storage-2026-11-20/builds/g2-v9/source-check.json",
+  "godot_preview": ".asset-image/dry-storage-2026-11-20/g2-preview-v9/preview-report.json",
+  "strategy_luminance": {
+    "asset": 0.42,
+    "ground": 0.3,
+    "target_difference": 0.1
+  },
+  "motion": "Articulated at rest",
+  "scoped_validation": "0 errors, 0 warnings",
+  "exterior": "Dark riveted wrought-iron frame, red fired-brick loft and rough cast-concrete block ground floor.",
+  "installed_source": "art_source/storage/storage_g2.blend",
+  "installed_runtime": "res://assets/buildings/storage/storage_g2.glb",
+  "acceptance": "art_source/storage/storage_g2_acceptance.json"
+}

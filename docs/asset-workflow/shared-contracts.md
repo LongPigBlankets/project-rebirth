@@ -8,7 +8,7 @@ The batch-2 pipeline preserves connector banks, supports all three factories, an
 python3 tools/component_briefs.py packet cleanroom_g1 > /tmp/cleanroom_g1-packet.json
 ```
 
-Use an actual ID from the index. The packet copies that asset's JSON verbatim, adds derived endpoint positions and the relevant material/TL/industry/ladder context, and hashes the source brief and style tokens. The original `briefs/*.json` remains authoritative. The rendered Markdown includes connector-area tables and slot-form prose; the index counts single ports, areas and total connections separately. Cleanrooms use the JSON's 6×6 footprint.
+Use an actual ID from the index. The packet copies that asset's JSON verbatim, adds derived endpoint positions and the relevant material/TL/industry/ladder context, and hashes the source brief and style tokens. The original `briefs/*.json` remains authoritative. The rendered Markdown includes connector-area tables and slot-form prose; the index counts single ports, areas and total connections separately. Cleanroom footprints in the JSON grow from 6×6 tiles at G1 to 9×9, 12×12 and 15×15 tiles.
 
 Workers read their packet, this contract and the kit API; they do not need to repeatedly ingest all nine group files. Register the resulting candidate and ladder before building. `validate_specs.py` refuses batch-2 candidates whose footprint, ports/banks, kind, height, TL, industry, slot form or moving-group names drift from their authoritative brief. A prose moving-group description still needs an explicit executable motion contract.
 

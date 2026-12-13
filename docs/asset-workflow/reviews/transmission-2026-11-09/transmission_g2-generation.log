@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "model": "gpt-image-2.5-sunburst-2026-09-08",
+  "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-09/concepts/transmission_g2-v1.png",
+  "record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-09/concepts/transmission_g2-v1.png.json",
+  "usage": {
+    "input_tokens": 2322,
+    "input_tokens_details": {
+      "image_tokens": 910,
+      "text_tokens": 1412
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2665
+  }
+}

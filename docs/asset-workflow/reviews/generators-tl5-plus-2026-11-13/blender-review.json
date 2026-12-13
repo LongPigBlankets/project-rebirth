@@ -1,0 +1,248 @@
+{
+  "date": "2026-11-13",
+  "status": "built; awaiting owner Blender appearance review",
+  "visual_profile": "TL5+",
+  "numeric_tech_level": 5,
+  "owner_authorization": "yep approved, build both with those corrections and show me the Blender renders",
+  "installation_authorized": false,
+  "installed": false,
+  "godot_preview": "not run for this Blender review; required before promotion",
+  "motion": "articulated rest pose only",
+  "independent_reviewer": "batch_design_review",
+  "saved_geometry_checks": 1158,
+  "assets": {
+    "generator_g5": {
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/generator_g5.blend",
+      "source_sha256": "ebe5d0d29a26d55d17808b4040b5be6e9a64ca33f68e6c03982d41967adb74cc",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/generator_g5.glb",
+      "staged_glb_sha256": "f50fb0d83c841fff38b4b8184325d2b03f608b059bae06c7a93cac4eb9c392a5",
+      "build_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/build-report.json",
+      "source_checks": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/source-check.json",
+      "lods": {
+        "near": {
+          "triangles": 19140,
+          "fitting_triangles": 204,
+          "surfaces": 13,
+          "groups": {
+            "Static": 18780,
+            "Rotor": 92,
+            "Coupling": 92,
+            "CoolerFan": 176
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              -0.008,
+              -1.945
+            ],
+            "max": [
+              2.865,
+              3.312,
+              2.146
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 8520,
+          "fitting_triangles": 140,
+          "surfaces": 13,
+          "groups": {
+            "Static": 8256,
+            "Rotor": 60,
+            "Coupling": 60,
+            "CoolerFan": 144
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              -0.008,
+              -1.945
+            ],
+            "max": [
+              2.865,
+              3.312,
+              2.146
+            ]
+          }
+        },
+        "far": {
+          "triangles": 5216,
+          "fitting_triangles": 76,
+          "surfaces": 13,
+          "groups": {
+            "Static": 5024,
+            "Rotor": 36,
+            "Coupling": 36,
+            "CoolerFan": 120
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              -0.008,
+              -1.945
+            ],
+            "max": [
+              2.865,
+              3.312,
+              2.146
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "paint": 0.149,
+        "accent": 0.0351,
+        "signal_red": 0.0,
+        "port_band": 0.0109,
+        "emissive": 0.0,
+        "unknown": 0.0,
+        "strategy_paint": 0.1713,
+        "strategy_accent": 0.0174,
+        "dominant_accents": [],
+        "overrides": {},
+        "port_band_expected": 0.0045,
+        "port_band_min": 0.0022
+      },
+      "renders": {
+        "sw": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g5-sw.png",
+          "sha256": "5bebe72a04a7378e92a102010fecfc054b4d4af13a83acc56972f7e7957c719f"
+        },
+        "ne": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g5-reverse-iso.png",
+          "sha256": "889b1b30af716fedfa88781a3963492bd9b1947afeb4fdf4051750a3f5d86b08",
+          "camera": "NE orthographic, 10 m horizontal frame"
+        },
+        "top": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g5-top.png",
+          "sha256": "ec63ea40f731c13cac4634aa38fe0a98ed06103bfeb07ae766a43910a8ba2f2d"
+        }
+      },
+      "engineering_audits": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/independent-audit-near.json",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/independent-audit-medium.json",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g5-v3/independent-audit-far.json"
+      ]
+    },
+    "generator_g6": {
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/generator_g6.blend",
+      "source_sha256": "3f851bca22a2d543211344dbd807fee132c6d98e4a990dd22573ff0ac7479d8a",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/generator_g6.glb",
+      "staged_glb_sha256": "cb27f03a88c5ae16c935f867491d82a4ecffca0eeefd9f87d15b39690758c2e9",
+      "build_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/build-report.json",
+      "source_checks": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/source-check.json",
+      "lods": {
+        "near": {
+          "triangles": 26372,
+          "fitting_triangles": 204,
+          "surfaces": 18,
+          "groups": {
+            "Static": 24952,
+            "Rotor": 92,
+            "ExciterArmature": 92,
+            "Coupling": 92,
+            "CoolerFans": 352,
+            "LiftingTrolley": 792
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              -0.015,
+              -2.64
+            ],
+            "max": [
+              1.99,
+              4.12,
+              2.13
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 11852,
+          "fitting_triangles": 140,
+          "surfaces": 18,
+          "groups": {
+            "Static": 10804,
+            "Rotor": 60,
+            "ExciterArmature": 60,
+            "Coupling": 60,
+            "CoolerFans": 288,
+            "LiftingTrolley": 580
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              -0.015,
+              -2.64
+            ],
+            "max": [
+              1.99,
+              4.12,
+              2.13
+            ]
+          }
+        },
+        "far": {
+          "triangles": 7574,
+          "fitting_triangles": 76,
+          "surfaces": 18,
+          "groups": {
+            "Static": 6792,
+            "Rotor": 36,
+            "ExciterArmature": 36,
+            "Coupling": 36,
+            "CoolerFans": 240,
+            "LiftingTrolley": 434
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              -0.015,
+              -2.64
+            ],
+            "max": [
+              1.99,
+              4.12,
+              2.13
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "paint": 0.1253,
+        "accent": 0.0345,
+        "signal_red": 0.0,
+        "port_band": 0.0063,
+        "emissive": 0.0,
+        "unknown": 0.0,
+        "strategy_paint": 0.1868,
+        "strategy_accent": 0.0429,
+        "dominant_accents": [],
+        "overrides": {},
+        "port_band_expected": 0.0045,
+        "port_band_min": 0.0022
+      },
+      "renders": {
+        "sw": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g6-sw.png",
+          "sha256": "e6c18ee17a476179db08e9504b113d180c66cc473d5b0c333b5b346e077b33d1"
+        },
+        "ne": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g6-reverse-wide-iso.png",
+          "sha256": "7fa114ec11da0c83449e20d583912331176e2d15c9e041d17a6bf1ccb8af2086",
+          "camera": "NE orthographic, 12 m horizontal frame"
+        },
+        "top": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/renders/v3/generator_g6-top.png",
+          "sha256": "dbf346eccf092c8a5e1bf9f4a8d1aa9672f3c22da5add2fcc31191ca7e652a54"
+        }
+      },
+      "engineering_audits": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/independent-audit-near.json",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/independent-audit-medium.json",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/generators-tl5-plus-2026-11-13/builds/generator_g6-v3/independent-audit-far.json"
+      ]
+    }
+  },
+  "independent_review": "docs/asset-workflow/reviews/generators-tl5-plus-2026-11-13/blender-v3-independent-review.md"
+}

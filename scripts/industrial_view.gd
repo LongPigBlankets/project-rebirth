@@ -3,7 +3,7 @@ extends RefCounted
 const Modules=preload("res://scripts/industrial_modules.gd")
 const PortPulse=preload("res://shaders/port_match.gdshader")
 const Tokens=preload("res://scripts/style_tokens.gd")
-static func build(view,visual,b) -> void:
+static func build(view,visual,b,hillside:bool=false) -> void:
 	if preload("res://scripts/module_routes.gd").factory(b.kind)=="workshop":
 		visual.add_child(preload("res://scripts/workshop_factory.gd").create(b.kind)); return
 	if b.kind in preload("res://scripts/retort_factory.gd").SUPPORTED or preload("res://scripts/module_routes.gd").factory(b.kind)=="retort":

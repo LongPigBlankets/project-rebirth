@@ -1,0 +1,272 @@
+{
+  "date": "2026-11-14",
+  "status": "paired-concepts-with-owner-horizontal-correction",
+  "owner_instructions": [
+    "ElectrolyserG1 TL2, G2 TL3, G3 TL5",
+    "G3 4m wider than G2"
+  ],
+  "dimensions": [
+    {
+      "id": "electrolyser_g1",
+      "tech_level": 2,
+      "footprint_m": [
+        8,
+        6
+      ],
+      "footprint_tiles": [
+        4,
+        3
+      ]
+    },
+    {
+      "id": "electrolyser_g2",
+      "tech_level": 3,
+      "footprint_m": [
+        8,
+        6
+      ],
+      "footprint_tiles": [
+        4,
+        3
+      ]
+    },
+    {
+      "id": "electrolyser_g3",
+      "tech_level": 5,
+      "footprint_m": [
+        12,
+        6
+      ],
+      "footprint_tiles": [
+        6,
+        3
+      ]
+    }
+  ],
+  "width_axis": "east-west X; G3 expands2m on each side around centred origin",
+  "mechanism_confirmation": "Owner requested one abstract electrochemical-processing family representing aqueous electrolysis and metal processing.",
+  "image_requests": {
+    "proposed_count": 3,
+    "quality": "medium",
+    "size": "1536x1024",
+    "approved_count": 3,
+    "executed_count": 3,
+    "automatic_retries": false,
+    "remaining_count": 0
+  },
+  "modelling_authorized": false,
+  "installation_authorized": false,
+  "design_scope": "Three concepts only. No recipes, simulation, catalogue goods, process variants or Blender models until separately approved.",
+  "engineering_abstraction": [
+    "No universal temperature/electrolyte or simultaneous gas/metal output claim.",
+    "G1/G2 aqueous cells; G3 can represent aqueous or molten-salt equipment behind replaceable enclosed cell housings.",
+    "Separate gas species and separate liquid/bulk/molten product paths; unused recipe services capped.",
+    "G1/G2 solid electrodes loaded and harvested at the service side, never passed through a liquid pipe."
+  ],
+  "brief_validation": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/brief-validation.json",
+  "requests": [
+    {
+      "id": "electrolyser_g1",
+      "brief": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/electrolyser_g1-concept.md",
+      "brief_sha256": "07cd3e2f0b5fc42eeb9d2dc52956fc6ecc4d601d53e3a621fce9728b67ac8d18",
+      "reference": null,
+      "reference_sha256": null,
+      "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g1-v1.png",
+      "quality": "medium",
+      "size": "1536x1024",
+      "paid_requests": 1,
+      "dry_run_passed": true
+    },
+    {
+      "id": "electrolyser_g2",
+      "brief": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/electrolyser_g2-concept.md",
+      "brief_sha256": "3123acf763c6945dc3d81aab63319baaffa3d64e592da98e95a5217df918d0e2",
+      "reference": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/renders/final-v3/heat_battery_g1/heat_battery_g1-front-iso.png",
+      "reference_sha256": "68f81b64b8de132eb2bcfd9dfbd377e7ac81af691c6bed0b297d87a764f79945",
+      "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g2-v1.png",
+      "quality": "medium",
+      "size": "1536x1024",
+      "paid_requests": 1,
+      "dry_run_passed": true
+    },
+    {
+      "id": "electrolyser_g3",
+      "brief": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/electrolyser_g3-concept.md",
+      "brief_sha256": "e36320f61b2ec75b61a2b166caa80ed6d952578e73703c2b687a693a94cb671b",
+      "reference": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/heat-batteries-2026-11-14/access-revision/renders/final-v3/heat_battery_g4/heat_battery_g4-front-iso.png",
+      "reference_sha256": "e5ce69365dbd61eb83a9a282dedf7f23a90445521589c557ef179fa0ce84955a",
+      "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g3-v1.png",
+      "quality": "medium",
+      "size": "1536x1024",
+      "paid_requests": 1,
+      "dry_run_passed": true
+    }
+  ],
+  "approval": {
+    "date": "2026-11-14",
+    "answer": "Approve 3 medium-quality concepts",
+    "scope": "Exactly three1536x1024mediumconceptrequests, upload existingHeatBatteryG1/G4referenceimages toOpenAIimageAPI; no retries or extra variants; show allbeforemodelling."
+  },
+  "results": [
+    {
+      "id": "electrolyser_g1",
+      "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g1-v1.png",
+      "image_sha256": "7ef2d62b95bee13b2f710f92796418404023d7cb1deb28a0b41d8936751793c5",
+      "record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g1-v1.png.json",
+      "status": "complete",
+      "requested_model": "gpt-image-2.5-sunburst-2026-09-08",
+      "parameters": {
+        "model": "gpt-image-2.5-sunburst-2026-09-08",
+        "prompt": "# Project Rebirth asset concept style\n\nRealistic, legible industrial/survival game assets. Material choices must follow the real mechanism, not a default preference for copper, brick or square primitives. Use physically credible joints, supports, curved pipes and grounded structures. Human-operated controls must be reachable and proportionate to an adult settler.\n\nDark weathered iron, medium-dark wood and soot where combustion plausibly deposits it. Avoid uniformly black materials: preserve readable roughness and surface variation. No gratuitous rust on fresh polished equipment. Lighting: soft daylight, readable shadows and ground contact, neutral background for concepts. Do not bake dramatic studio lighting into material colours.\n\nShow the complete object without cropping and leave room around it. Prefer a clear three-quarter view; add reverse or orthographic views when a port/connection cannot be understood from one angle. Keep the silhouette readable at strategy-game camera distances. No labels unless requested. Approved project images should be supplied explicitly as references when visual matching matters.\n\nRespect all specified module boundaries, footprint, entrances, port types/directions and worker clearances. Do not invent attached neighbouring buildings, a second fuel source, unsupported pipes or decorative equipment that contradicts the brief. Steam, smoke, exhaust and water must have separate plausible routes where required.\n\nASSET REQUEST:\n# Electrolyser G1 \u00b7 Early cell bank \u2014 concept brief\n\nCreate ONE finished three-quarter concept image of a Project Rebirth electrochemical-processing MODULE, a grounded and mechanically credible stylised industrial game asset. Opaque neutral background, soft daylight, complete object in frame, no labels, people or neighbouring buildings. Use a south-east three-quarter view showing the main cell array and south operator access. Keep the stated footprint/height and metre scale. 1536\u00d71024 landscape.\n\nOwner's abstraction: each grade is a general electrochemical-processing host. Different recipes use compatible replaceable liners, separators and electrodes within the cells. It can represent water electrolysis, aqueous chemical processing or electrode metal refining as appropriate to the grade; G3 additionally represents compatible hot/molten-salt equipment behind enclosed interchangeable cell housings. These are alternatives, not simultaneous manufacture. Show a neutral, closed normal rest state, no permanent molten glow, plume, bubbles, transparent cutaway or claim of a universal bath. Do not depict simultaneous hydrogen and molten-metal production. Cells/headers have actual physical separation; a decorative hood over mixed gas is not enough.\n\nThe chemistry industry colour is MUTED FOREST GREEN, not power-red, blue or yellow casing. Black stairs/ladders and charcoal grated decks. At TL3/5 use restrained yellow rails at half normal height (top0.525m andmid0.265m over the deck); ladder handholds extend1.05m over a clear landing. Straight through-exit ladders face the destination landing; no sideways top dismount. Practical0.9\u20131.0m clear routes and end-bay stairs. Controls at reachable hand height. No unsupported platforms, floor through a cabinet, arbitrary pipe angles, intersecting conduits, missing pipe destinations or blocking guardrails.\n\nSeparate cathode-gas and anode-gas collection, separators, condensate returns and north gas connectors; they never merge. Liquor pipes carry liquid only: electrode metal is lifted out on the service side. Visible sealed covers and isolation valves can indicate unused recipe services. All machinery remains inboard; electricity is implicit and has no external edge connector. No building roof, large screen, decorative neon, generic futuristic sphere, random tubes, fire props or combustion apparatus.\n\nGRADE G1, TL2; FOOTPRINT 8\u00d76m; MAXIMUM HEIGHT 7m. X east-west, Y vertical, northZ\u22123/southZ+3, eastX+4/westX\u22124; centre-ground origin. G3 must visibly occupy12m width versusG2's8m, not a stretched camera view.\n\nHero: Six removable rectangular cells in two rows of three; each1.35\u00d70.90m, depth0.70m, rimY0.90m, within central5.0\u00d73.2m bay. Early brick/slate supports and visible lift-out electrode bars.\n\nTall feature: Braced7.0m north-west service mast carrying two physically separate closed gas-conditioning risers and return legs; no chimney, flame or permanent vent plume.\n\nTL2 EARLY INDUSTRIAL: brick, slate, ceramic, timber cell surrounds, cast iron, small brass dials and guarded copper conductors. NO plastic cable looms, LEDs, stainless shells, modern rectifier cabinets or yellow access decks. Ground-level service, no gratuitous stairs. Manual electrode handling. Only a small muted-green iron cover if needed; bulk remains unpainted. No image reference for G1: the written early-industrial design governs.\n\nComponent assemblies:\n- Brick footing and catch floor: 7.8\u00d75.8m tiled masonry catch floor, low brick piers and separate catch channels; no raised worker platform. Position: whole8\u00d76m plot. Materials: brick, concrete, iron.\n- Removable cell bank: Six slate/ceramic-lined rectangular tank frames with timber outer support, cast corner straps and lift-out electrode frames. Divided porous inserts and fitted split collection covers for gas-producing recipes; one dry inactive tray may show plate spacing without liquid or bubbles. Metal-refining inserts use matching electrode materials. Position: central5.0\u00d73.2m bay, rimsY0.9. Materials: wood, iron, dark, refractory.\n- Bus conductors and isolator: Supported copper conductors on ceramic insulators, guarded iron troughs, cast knife-switch enclosure and short protected flexible links; no modern rectifier cabinet or plastic cable loom. Position: south-west, handlesY1.25. Materials: iron, copper, refractory.\n- Gravity feed and liquid draw: West inletY1.05 into low constant-head receiver; feed weirY1.0, cell inletsY0.88, liquid drawsY0.75 and east outletY0.65. Separate contained drain receiver; no solid product in this path. Position: west to cell bank to east. Materials: iron, refractory.\n- Split gas covers and conditioning: Two isolated hood halves per divided cell, each to its own header, closed separator and sloped condensate return to its own cell compartment. Separate north fittings; no joined vent or shared water seal. Blank off unused gas interfaces for refining duty. Position: north service strip. Materials: iron, dark, port_band.\n- Closed service risers: Two slim separate closed risers carried on grounded braced mast, with connected descending returns and closed top covers; no normal discharge to atmosphere. Position: north-west, maximum7m. Materials: iron, Lagging.\n- Manual electrode handling and instruments: Grounded hand-chain lift beam over cells, non-powered geared trolley with inboard travel, small spare frame rack and brass-cased volt/ammeter on a low board. Human routes remain clear. Position: south work aisle and central bank. Materials: iron, wood, brass.\n\nExact external interfaces (do not label image):\n- brine_in: west edge tile[0, 1], liquid in, centreheight1.05m; supports compatible recipe media only.\n- liquor_out: east edge tile[3, 1], liquid out, centreheight0.65m; supports compatible recipe media only.\n- North gas_area: two separate upper-row gas stubs at1.25m on one connector tile; one cathode/H2 and one anode-gas route, not one common pipe.\n\nNo new geometry/gameplay implementation is requested by this image. Request limit: one medium concept, no retries or additional variants. Concept approval precedes modelling.",
+        "n": 1,
+        "size": "1536x1024",
+        "quality": "medium",
+        "output_format": "png",
+        "background": "opaque"
+      }
+    },
+    {
+      "id": "electrolyser_g2",
+      "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g2-v1.png",
+      "image_sha256": "b7361243c82bb49ce2bcb1ccf01b8ee74dfd7ee5604ee7000d9d8fd7196290f8",
+      "record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g2-v1.png.json",
+      "status": "complete",
+      "requested_model": "gpt-image-2.5-sunburst-2026-09-08",
+      "parameters": {
+        "model": "gpt-image-2.5-sunburst-2026-09-08",
+        "prompt": "# Project Rebirth asset concept style\n\nRealistic, legible industrial/survival game assets. Material choices must follow the real mechanism, not a default preference for copper, brick or square primitives. Use physically credible joints, supports, curved pipes and grounded structures. Human-operated controls must be reachable and proportionate to an adult settler.\n\nDark weathered iron, medium-dark wood and soot where combustion plausibly deposits it. Avoid uniformly black materials: preserve readable roughness and surface variation. No gratuitous rust on fresh polished equipment. Lighting: soft daylight, readable shadows and ground contact, neutral background for concepts. Do not bake dramatic studio lighting into material colours.\n\nShow the complete object without cropping and leave room around it. Prefer a clear three-quarter view; add reverse or orthographic views when a port/connection cannot be understood from one angle. Keep the silhouette readable at strategy-game camera distances. No labels unless requested. Approved project images should be supplied explicitly as references when visual matching matters.\n\nRespect all specified module boundaries, footprint, entrances, port types/directions and worker clearances. Do not invent attached neighbouring buildings, a second fuel source, unsupported pipes or decorative equipment that contradicts the brief. Steam, smoke, exhaust and water must have separate plausible routes where required.\n\nASSET REQUEST:\n# Electrolyser G2 \u00b7 Industrial cell bank \u2014 concept brief\n\nCreate ONE finished three-quarter concept image of a Project Rebirth electrochemical-processing MODULE, a grounded and mechanically credible stylised industrial game asset. Opaque neutral background, soft daylight, complete object in frame, no labels, people or neighbouring buildings. Use a south-east three-quarter view showing the main cell array and south operator access. Keep the stated footprint/height and metre scale. 1536\u00d71024 landscape.\n\nOwner's abstraction: each grade is a general electrochemical-processing host. Different recipes use compatible replaceable liners, separators and electrodes within the cells. It can represent water electrolysis, aqueous chemical processing or electrode metal refining as appropriate to the grade; G3 additionally represents compatible hot/molten-salt equipment behind enclosed interchangeable cell housings. These are alternatives, not simultaneous manufacture. Show a neutral, closed normal rest state, no permanent molten glow, plume, bubbles, transparent cutaway or claim of a universal bath. Do not depict simultaneous hydrogen and molten-metal production. Cells/headers have actual physical separation; a decorative hood over mixed gas is not enough.\n\nThe chemistry industry colour is MUTED FOREST GREEN, not power-red, blue or yellow casing. Black stairs/ladders and charcoal grated decks. At TL3/5 use restrained yellow rails at half normal height (top0.525m andmid0.265m over the deck); ladder handholds extend1.05m over a clear landing. Straight through-exit ladders face the destination landing; no sideways top dismount. Practical0.9\u20131.0m clear routes and end-bay stairs. Controls at reachable hand height. No unsupported platforms, floor through a cabinet, arbitrary pipe angles, intersecting conduits, missing pipe destinations or blocking guardrails.\n\nSeparate cathode-gas and anode-gas collection, separators, condensate returns and north gas connectors; they never merge. Liquor pipes carry liquid only: electrode metal is lifted out on the service side. Visible sealed covers and isolation valves can indicate unused recipe services. All machinery remains inboard; electricity is implicit and has no external edge connector. No building roof, large screen, decorative neon, generic futuristic sphere, random tubes, fire props or combustion apparatus.\n\nGRADE G2, TL3; FOOTPRINT 8\u00d76m; MAXIMUM HEIGHT 8m. X east-west, Y vertical, northZ\u22123/southZ+3, eastX+4/westX\u22124; centre-ground origin. G3 must visibly occupy12m width versusG2's8m, not a stretched camera view.\n\nHero: One enclosed industrial bank4.8\u00d72.2\u00d72.4m, bottomY0.5, with repeated tall cast-iron cell covers and ceramic divider frames; long axis east-west. Not a modern titanium membrane filter press.\n\nTall feature: Braced8.0m service mast carrying separate sealed gas-conditioning risers; all top connections closed, no combined vent.\n\nTL3 ELECTRIFIED INDUSTRIAL: repeated tall bolted cell covers in iron/ceramic, restrained forest-green upper panels, organised black cable runs, analog brass instruments, hand-chain cover lift and accessible charcoal deck. Do not use the old post-1970 titanium membrane filter-press design. The supplied Heat BatteryG1 render is a MATERIAL/ACCESS style reference only; do not copy its tank, thermal ducts, red colour or footprint.\n\nComponent assemblies:\n- Bunded foundation: 7.8\u00d75.8m concrete foundation with tiled wet bay and independent dry service aisle. Position: whole8\u00d76m plot. Materials: concrete, brick, iron.\n- Hooded divided-cell bank: 4.8\u00d72.2\u00d72.4m cast-frame bank with ceramic dividers, gasketed removable hood panels, bolted ribs and dark chemistry-green upper covers. Actual diaphragm/divided-cell abstraction; no modern polymer membrane, titanium press or robotic fittings. Position: centre, bottomY0.5. Materials: iron, refractory, blue, MachinePaint.\n- Period electrical equipment and bus: Enclosed iron electrical cabinet, accessible mechanical isolator, analog brass meters and organised black cable runs to insulated bus conductors. No digital display or modern semiconductor cooling rack. Position: west end dry bay, controlsY1.3. Materials: iron, copper, brass, cable_black.\n- Feed and return skid: West inlet to closed feed receiver and a mechanically driven circulation pump on its grounded base; manifold divides into fitted compatible cells. This is not a membrane requiring invented clean-water feed through brine. Position: west wet bay. Materials: iron, MachinePaint, cable_black.\n- Separate gas separation trains: Two individually supported closed separators beside bank with separate inlet, dry gas outlet and liquid return to their own cell compartments. No common pot, vent or condensate receiver. Distinct pipes route to north gas_area. Position: north of bank. Materials: iron, Lagging, port_band.\n- Liquid cooler and draw: Closed liquid receiver and compact exposed coil cooler returning to process where needed, separate controlled low outlet to liquor_out. Electrode metal is lifted via service hatches. Position: east service end. Materials: iron, copper.\n- Service deck and lift beam: Charcoal open grating floorY1.2 on south flank; short straight stair in west end bay, half-height restrained yellow rails. Fixed grounded hand-chain beam lifts covers into a clear service position; deck does not pass over an occupied cabinet. Keep0.9 m clear working routes and reachable controls. Black ladder faces align with the climb toward a supported forward landing; no sideways dismount. Half-height walkway guardrails where present, as requested on the preceding family: top0.525 m, middle0.265 m; ladder handholds remain1.05 m above the landing. All pipes enter receiving faces normally through flanges, with supported elbows and separate fluids. Position: south dry aisle. Materials: iron, safety_yellow.\n- Service mast and analog controls: Two closed service risers at8.0m maximum on one braced mast with isolated pipe runs, analog local instruments and contained black leads. No coloured electronic beacon stack. Position: north-west mast and reachable south control board. Materials: iron, Lagging, brass, cable_black.\n\nExact external interfaces (do not label image):\n- brine_in: west edge tile[0, 1], liquid in, centreheight1.05m; supports compatible recipe media only.\n- liquor_out: east edge tile[3, 1], liquid out, centreheight0.65m; supports compatible recipe media only.\n- North gas_area: two separate upper-row gas stubs at1.25m on one connector tile; one cathode/H2 and one anode-gas route, not one common pipe.\n\nNo new geometry/gameplay implementation is requested by this image. Request limit: one medium concept, no retries or additional variants. Concept approval precedes modelling.\n\nFinal reviewed space reservations (supersede vague component position text above):\n- Period electrical equipment and bus: Compact cabinet including feet X[2.65,3.55],Z[-1.3,0.1], north-facing controls with ground stance near(3.1,0,-1.9).\n- Feed and return skid: Compact NW skid X[-3.6,-2.5],Z[-2.7,-1.4]; west liquid inlet(-4,1.05,0) turns north alongX-3.9 outside stair.\n- Separate gas separation trains: North separator strip X[-2,2],Z[-2.7,-1.4], respecting the gas dock and isolated returns.\n- Liquid cooler and draw: Compact east cooler X[2.65,3.6],Z[0.5,1.5]; pipe runs alongX3.8 east of cabinet before meeting outlet(4,.65,0).\n- Service deck and lift beam: Bank X[-2.4,2.4],Z[-1.1,1.1]. South deckY1.2,Z[1.3,2.4], nominal1.1m wide with\u2265.9m clear. Straight stair X[-3.65,-2.65],Z[-1.2,1.8], eight.15m risers/seven.27m goings plus landings. Upper landing connects directly east into deck through open rail bay. No other equipment in stair zone.",
+        "n": 1,
+        "size": "1536x1024",
+        "quality": "medium",
+        "output_format": "png",
+        "background": "opaque"
+      }
+    },
+    {
+      "id": "electrolyser_g3",
+      "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g3-v1.png",
+      "image_sha256": "3c99a9d183f5df8c367511b71a05f1428b73c4a9c17067bec655cfd7a73ae4b8",
+      "record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g3-v1.png.json",
+      "status": "complete",
+      "requested_model": "gpt-image-2.5-sunburst-2026-09-08",
+      "parameters": {
+        "model": "gpt-image-2.5-sunburst-2026-09-08",
+        "prompt": "# Project Rebirth asset concept style\n\nRealistic, legible industrial/survival game assets. Material choices must follow the real mechanism, not a default preference for copper, brick or square primitives. Use physically credible joints, supports, curved pipes and grounded structures. Human-operated controls must be reachable and proportionate to an adult settler.\n\nDark weathered iron, medium-dark wood and soot where combustion plausibly deposits it. Avoid uniformly black materials: preserve readable roughness and surface variation. No gratuitous rust on fresh polished equipment. Lighting: soft daylight, readable shadows and ground contact, neutral background for concepts. Do not bake dramatic studio lighting into material colours.\n\nShow the complete object without cropping and leave room around it. Prefer a clear three-quarter view; add reverse or orthographic views when a port/connection cannot be understood from one angle. Keep the silhouette readable at strategy-game camera distances. No labels unless requested. Approved project images should be supplied explicitly as references when visual matching matters.\n\nRespect all specified module boundaries, footprint, entrances, port types/directions and worker clearances. Do not invent attached neighbouring buildings, a second fuel source, unsupported pipes or decorative equipment that contradicts the brief. Steam, smoke, exhaust and water must have separate plausible routes where required.\n\nASSET REQUEST:\n# Electrolyser G3 \u00b7 Automated process-cell line \u2014 concept brief\n\nCreate ONE finished three-quarter concept image of a Project Rebirth electrochemical-processing MODULE, a grounded and mechanically credible stylised industrial game asset. Opaque neutral background, soft daylight, complete object in frame, no labels, people or neighbouring buildings. Use a south-east three-quarter view showing the main cell array and south operator access. Keep the stated footprint/height and metre scale. 1536\u00d71024 landscape.\n\nOwner's abstraction: each grade is a general electrochemical-processing host. Different recipes use compatible replaceable liners, separators and electrodes within the cells. It can represent water electrolysis, aqueous chemical processing or electrode metal refining as appropriate to the grade; G3 additionally represents compatible hot/molten-salt equipment behind enclosed interchangeable cell housings. These are alternatives, not simultaneous manufacture. Show a neutral, closed normal rest state, no permanent molten glow, plume, bubbles, transparent cutaway or claim of a universal bath. Do not depict simultaneous hydrogen and molten-metal production. Cells/headers have actual physical separation; a decorative hood over mixed gas is not enough.\n\nThe chemistry industry colour is MUTED FOREST GREEN, not power-red, blue or yellow casing. Black stairs/ladders and charcoal grated decks. At TL3/5 use restrained yellow rails at half normal height (top0.525m andmid0.265m over the deck); ladder handholds extend1.05m over a clear landing. Straight through-exit ladders face the destination landing; no sideways top dismount. Practical0.9\u20131.0m clear routes and end-bay stairs. Controls at reachable hand height. No unsupported platforms, floor through a cabinet, arbitrary pipe angles, intersecting conduits, missing pipe destinations or blocking guardrails.\n\nSeparate cathode-gas and anode-gas collection, separators, condensate returns and north gas connectors; they never merge. Liquor pipes carry liquid only: electrode metal is lifted out on the service side. Visible sealed covers and isolation valves can indicate unused recipe services. All machinery remains inboard; electricity is implicit and has no external edge connector. No building roof, large screen, decorative neon, generic futuristic sphere, random tubes, fire props or combustion apparatus.\n\nGRADE G3, TL5; FOOTPRINT 12\u00d76m; MAXIMUM HEIGHT 9.5m. X east-west, Y vertical, northZ\u22123/southZ+3, eastX+6/westX\u22126; centre-ground origin. G3 must visibly occupy12m width versusG2's8m, not a stretched camera view.\n\nHero: Long enclosed process-cell housing7.0\u00d72.3\u00d73.2m, bottomY0.7, with two removable cassette bays and deep structural ribs. Entire assembly within12\u00d76m footprint, 4m wider thanG2.\n\nTall feature: 9.5m closed service mast supporting separate process-gas lines and a fume collection riser terminating at offgas_out; no plume or open chimney.\n\nTL5 MODERN INDUSTRIAL: wide seven-metre enclosed central process-cell line in a twelve-metre plot, two replaceable cassette bays, silver/ceramic housings, muted-green upper panels, pale service cabinets, restrained teal indicators and orange actuator covers. Modern practical2025-era engineering, not extravagant science fiction. The supplied Heat BatteryG4 render is a MATERIAL/ACCESS quality reference only; do not copy its cube, thermal tiles, red crown, mast arrangement or power process.\n\nComponent assemblies:\n- Foundation and sliding supports: 11.8\u00d75.8m foundation, braced steel frame and deliberate equipment feet; central cell shell on sliding structural seats. Dry service routes separated from contained process zones. Position: 12\u00d76m plot. Materials: concrete, DurableAlloy_Base, iron.\n- Enclosed replaceable process cells: 7.0\u00d72.3\u00d73.2m housing with two removable cassette bays, heavy end frames and closed modular ceramic/metal panels. Fluid-compatible liners, electrodes, separators and hot-zone insulation belong to the selected hidden insert. No transparent universal bath, open glowing contents or chemistry claim from colour. Position: centre, bottomY0.7. Materials: DurableAlloy_Hot, refractory, CasingGrey, blue.\n- Isolated liquid and gas services: Closed liquid feed/return skid and two completely separate gas separators, each with its own return and north gas_area connection. Organised orthogonal manifolds with curved elbows and real supports. Inactive services have visible isolation hardware. Position: north and west service bays. Materials: stainless, Lagging, cable_black.\n- Contained dry-feed handling: West bulk receiver below1.3m connection feeds a sealed vertical screw lift to a horizontal enclosed dosing trough; real source-to-destination chain, no low hopper magically feeding high cells. Small orange actuator covers. Position: west end bay. Materials: stainless, CasingGrey, robot_orange.\n- Covered tapping receiver: East insulated process outlet into covered refractory receiving channel descending to molten_out at0.8m. Separate from liquid_out plumbing. Closed neutral rest state without molten metal glow. Position: east end bay. Materials: refractory, DurableAlloy_Hot, stainless.\n- Inert and fume services: South argon receiver/regulator with small orange isolator and supported pipe to sealed process interfaces. Separate fume collection manifold to north exhaust connection, with closed riser head. No process-gas mixing. Position: south-east and north-east. Materials: stainless, Lagging, robot_orange, port_band.\n- Electrical and coolant skid: Pale modern local power cabinet and guarded bus trunk; physically separate closed coolant supply/return to cell interfaces with compact radiator and pump. Small teal indicators, no large screen. Cabinet is beside the access route, never through the deck. Position: west/south-west end bay. Materials: CasingGrey, stainless, cable_black, led_teal, safety_yellow.\n- Access deck and cassette lift: Charcoal service deck atY1.8 along south cell flank, \u22651.0m clear width, end-bay switchback stair with intermediate landing, independent steel supports, half-height yellow rails and black stairs. Lift beam spans cell cassette bays; parked carriage and load path are grounded and inboard. Keep0.9 m clear working routes and reachable controls. Black ladder faces align with the climb toward a supported forward landing; no sideways dismount. Half-height walkway guardrails where present, as requested on the preceding family: top0.525 m, middle0.265 m; ladder handholds remain1.05 m above the landing. All pipes enter receiving faces normally through flanges, with supported elbows and separate fluids. Position: south and west end bay. Materials: iron, stainless, safety_yellow.\n- Local control and instrumentation: Reachable compact local control housing, restrained teal status strip, one three-lamp stack and contained cable tray. Small orange drive/isolator cues. No decorative glowing seams. Position: south-west at operator hand height. Materials: CasingGrey, led_teal, robot_orange, beacon_green, beacon_amber, beacon_red.\n\nExact external interfaces (do not label image):\n- brine_in: west edge tile[0, 1], liquid in, centreheight1.05m; supports compatible recipe media only.\n- liquor_out: east edge tile[5, 0], liquid out, centreheight0.65m; supports compatible recipe media only.\n- feed_in: west edge tile[0, 0], bulk in, centreheight1.3m; supports compatible recipe media only.\n- offgas_out: north edge tile[4, 0], exhaust out, centreheight3.2m; supports compatible recipe media only.\n- inert_gas_in: south edge tile[4, 2], air in, centreheight1.05m; supports compatible recipe media only.\n- molten_out: east edge tile[5, 1], molten_steel out, centreheight0.8m; supports compatible recipe media only.\n- North gas_area: two separate upper-row gas stubs at1.25m on one connector tile; one cathode/H2 and one anode-gas route, not one common pipe.\n\nNo new geometry/gameplay implementation is requested by this image. Request limit: one medium concept, no retries or additional variants. Concept approval precedes modelling.\n\nFinal reviewed space reservations (supersede vague component position text above):\n- Isolated liquid and gas services: Compact liquid receiver near(-4.15,-2.1) in NW bay; west liquid inlet(-6,1.05,0) turns north alongX-5.9 outside stair. North separators Z[-2.75,-1.4]. East liquid drain bypasses NE cabinet on its north sideZ-2.87,Y.65, thenX5.8 to outlet(6,.65,-2); pipe radius\u2264.05m/elbows\u2264.10m within edge corridor.\n- Contained dry-feed handling: NW feed/lift bay X[-5.7,-3.7],Z[-2.7,-.9], bulk inlet west tile[0,0] atZ-2; compact receiving hopper near(-5.25,-2.05), separated from liquid receiver.\n- Electrical and coolant skid: Compact NE equipment package including feet X[3.85,5.6],Z[-2.75,-1.65], facing south onto a1.0m clear ground-control aisleZ[-1.65,-.65]; no other equipment in that aisle. North exhaust connection atX3 remains west of cabinet.\n- Covered tapping receiver: East tapping corridor Z[-.65,.65], from shell toX6. Keep control aisle and liquid pipe separate.\n- Inert and fume services: Argon receiver near(4.5,2.3) with reachable valve stance; inlet(3,1.05,3) runs through south stripZ2.8 outside deck edgeZ2.55. Fume riser to north(3,3.2,-3), physically separate from gas product lines and liquid bypass.\n- Access deck and cassette lift: Housing X[-3.5,3.5],Z[-1.15,1.15]. DeckY1.8,Z[1.4,2.55],\u22651.0m clear. Reserve SW switchback stair X[-5.8,-3.6],Z[-.6,2.7]: two.9m rises using six.15m risers per flight,1.35m runs,\u2265.9m landings and\u2265.9m clear flight width. Upper landing bridges directly east into deck; rails leave that join open. Stair and headroom volume contains no feed equipment, cabinet or pipe.\nFluoride-bearing process offgas goes only to external treatment, never an elemental-fluorine or common hydrogen exhaust claim.",
+        "n": 1,
+        "size": "1536x1024",
+        "quality": "medium",
+        "output_format": "png",
+        "background": "opaque"
+      }
+    }
+  ],
+  "concept_review": "docs/asset-workflow/reviews/electrolysers-2026-11-14/concept-visual-review.md",
+  "owner_revision": {
+    "date": "2026-11-14",
+    "instruction": "G2 combines rectangular salt electrolysis with a cylindrical electrolyser wrapped in coil/wire; G3 makes both larger and more complex.",
+    "g1": "unchanged; appearance approval still pending",
+    "g2": {
+      "tech_level": 3,
+      "footprint_m": [
+        8,
+        6
+      ],
+      "rectangle_m": [
+        4.2,
+        1.8,
+        2.4
+      ],
+      "cylinder_diameter_m": 1.4,
+      "wrap": "4\u20135 spaced turns of heavy insulated cable harness on ceramic stand-offs, connected to insulated terminal enclosures; separate from gas/fluid pipework",
+      "cylinder_axial_length_m": 3.2,
+      "orientation": "horizontal",
+      "dimension_status": "Proposed axial envelope; detailed layout to resolve supports, end plates, terminals and access before modelling."
+    },
+    "g3": {
+      "tech_level": 5,
+      "footprint_m": [
+        12,
+        6
+      ],
+      "rectangle_m": [
+        6.0,
+        2.3,
+        3.4
+      ],
+      "cylinder_diameter_m": 2.0,
+      "wrap": "6\u20137 organised paired conductor loops, segmented guards, substantial terminal boxes and cable trays; no decorative glow",
+      "cylinder_axial_length_m": 4.8,
+      "orientation": "horizontal",
+      "dimension_status": "Proposed axial envelope; detailed layout to resolve supports, end plates, terminals and access before modelling."
+    },
+    "interpretation": "Rectangular salt-processing cell bank plus adjacent cylindrical electrochemical cell housing; process media remain separate and recipe-dependent."
+  },
+  "revision_requests": {
+    "proposed_count": 2,
+    "approved_count": 2,
+    "executed_count": 2,
+    "quality": "medium",
+    "size": "1536x1024",
+    "inputs": [
+      "electrolyser_g2-v1.png",
+      "electrolyser_g3-v1.png"
+    ],
+    "automatic_retries": false,
+    "approval": "Owner 2026-11-14: Approve 2 medium-quality edits; includes upload of existing G2/G3 concepts to OpenAI image API. One per grade, no retries or extra variants.",
+    "remaining_count": 0,
+    "results": [
+      {
+        "id": "electrolyser_g2",
+        "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g2-v2.png",
+        "image_sha256": "4a2a57823e884666ab1ca19d696665af0a8fa48ae7822ae2f77b0d4250e393b3",
+        "record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g2-v2.png.json",
+        "prompt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/electrolyser_g2-paired-edit.md",
+        "status": "complete"
+      },
+      {
+        "id": "electrolyser_g3",
+        "image": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g3-v2.png",
+        "image_sha256": "9d24b6633d529bb237f99ba2f1feacba1a638cf180c7cc07e528cb6ba518f277",
+        "record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/concepts/electrolyser_g3-v2.png.json",
+        "prompt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/electrolyser_g3-paired-edit.md",
+        "status": "complete"
+      }
+    ]
+  },
+  "owner_horizontal_correction": {
+    "date": "2026-11-14",
+    "owner_instruction": "cylinder should be on its side. like this",
+    "applies_to": [
+      "electrolyser_g2",
+      "electrolyser_g3"
+    ],
+    "reference": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/electrolysers-2026-11-14/references/owner-horizontal-electrolyser-reference.png",
+    "reference_sha256": "355388721647208cfd429d2f02cef24fb4730fab73f1b02f01508db9dde95881",
+    "orientation": "Horizontal cylinder, long axis parallel to the rectangular bank; supported from below on grounded cradle/feet.",
+    "reference_features": [
+      "Circular cell-stack end plates",
+      "Closely spaced cell plates around the barrel",
+      "Longitudinal tie rods with end nuts",
+      "Grounded base frame and supports"
+    ],
+    "retain": [
+      "G2TL3/G3TL5",
+      "G2 8\u00d76m/G3 12\u00d76m",
+      "G3 rectangle and cylinder larger and more detailed thanG2",
+      "Connected insulated conductor wrap from the paired concepts, distinct from structural tie rods",
+      "Separate recipe-dependent gas/liquid/tapping paths",
+      "Half-height walkway rails and clear access"
+    ],
+    "supersedes": "Vertical cylinder orientation and associated cylinder-centre/service-bay reservations in both v2 concept images and their prompts. These images remain material/style references only.",
+    "geometry_note": "Re-plan cylinder supports, axial end-terminal clearance, pipework and access before modelling; earlier vertical-cylinder footprint coordinates are not an approved horizontal layout.",
+    "new_paid_requests": 0,
+    "modelling_authorized": false,
+    "installation_authorized": false
+  },
+  "g1_detailed_build": {
+    "authorized": true,
+    "review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/electrolysers-2026-11-14/g1-detail/review.json",
+    "appearance_approval_pending": true,
+    "installation_authorized": false
+  }
+}

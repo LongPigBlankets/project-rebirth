@@ -1,0 +1,287 @@
+{
+  "status": "Owner-approved and installed 2026-11-09",
+  "assets": [
+    {
+      "id": "pump",
+      "stage": ".asset-image/water-pumps-2026-11-08/builds/pump-legibility-v5",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump-legibility-v5/pump.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump-legibility-v5/pump.glb",
+      "height_m": 10.5,
+      "lods": {
+        "near": {
+          "triangles": 10088,
+          "surfaces": 6
+        },
+        "medium": {
+          "triangles": 6632,
+          "surfaces": 6
+        },
+        "far": {
+          "triangles": 5100,
+          "surfaces": 6
+        }
+      },
+      "sha256": {
+        "blend": "aca7af0fdf7b6dd312fd03cbf9f43ad5f678a5968a24df92481bf36d1b6f7429",
+        "glb": "70453ab56aee5af4e2dec0bee62ccc08b5215bb3da58c947aedac0c46095b6ea",
+        "source": "ee1176014737399b9239d4b3038d05f936a1a26117fcbdc7005069e6981490ec"
+      },
+      "source_provenance_current": false,
+      "strict_build_passed": true,
+      "access_checks": 559,
+      "access_audit": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump-legibility-v5/access-audit.json",
+      "renders": {
+        "iso": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/legibility-v5/pump/pump-iso.png",
+          "sha256": "3bfbcb13227558d66f626efe88060cfb9887066bff757ab61ffa28007e118f12"
+        },
+        "reverse": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/legibility-v5/pump/pump-reverse-iso.png",
+          "sha256": "eaf44c8a26e08a47e2a6b19597ddadd9b171f0aed0238d529406eccbcc4762d4"
+        }
+      },
+      "render_scope": "Fresh Blender front/reverse views and passing isolated Godot full-family preview",
+      "approval_status": "owner-approved; installed 2026-11-09",
+      "installed": true,
+      "motion": "articulated rest-pose geometry; no working animation claim",
+      "godot_preview": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/preview-legibility-v5/preview-report.json",
+        "passed": true,
+        "runtime": {
+          "budget": {
+            "visible_draw_call_delta": 128.0
+          },
+          "budget_status": "passed",
+          "device": "Apple M5 Pro",
+          "draw_measurement": "viewport counters after explicit visible/hidden renders",
+          "frame_p50_ms": 6.901,
+          "frame_p95_ms": 7.294,
+          "hidden_draws": 916,
+          "passed": true,
+          "renderer": "gl_compatibility",
+          "samples": 60,
+          "scene_draw_calls_max": 946,
+          "scene_primitives_max": 8604194.0,
+          "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+          "texture_memory_bytes": 440715404.0,
+          "viewport": [
+            1600,
+            900
+          ],
+          "visible_draw_call_delta": 30,
+          "visible_draws": 946
+        }
+      },
+      "installation_receipt": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
+      "reviewed_stage": ".asset-image/water-pumps-2026-11-08/builds/pump-legibility-v5",
+      "installed_source_stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump-install-final-v1",
+      "source_provenance_note": "Historical review-stage sources; installation rebuilt with current loader and verified before promotion. See installed acceptance record."
+    },
+    {
+      "id": "pump_g2",
+      "stage": ".asset-image/water-pumps-2026-11-08/builds/pump_g2-legibility-v5",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g2-legibility-v5/pump_g2.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g2-legibility-v5/pump_g2.glb",
+      "height_m": 11.0,
+      "lods": {
+        "near": {
+          "triangles": 15940,
+          "surfaces": 13
+        },
+        "medium": {
+          "triangles": 9096,
+          "surfaces": 12
+        },
+        "far": {
+          "triangles": 6228,
+          "surfaces": 12
+        }
+      },
+      "sha256": {
+        "blend": "41387d11ccb381a4804c764fc77bc0bcdeba12a32d17ecea3c93234f948865cd",
+        "glb": "433a85d2f8c6ffbb6f3ae453021cce958dacaa2db6185a137c172db28ffe34a2",
+        "source": "2ec7d00f05af3d1167f92066e6faea81adef48e0db364a573c6875442048df23"
+      },
+      "source_provenance_current": false,
+      "strict_build_passed": true,
+      "access_checks": 604,
+      "access_audit": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g2-legibility-v5/access-audit.json",
+      "renders": {
+        "iso": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/legibility-v5/pump_g2/pump_g2-iso.png",
+          "sha256": "aeb9534030d2d71ad7ba36aaa0f599476b08e09dc40bdc8a784a1bd0ce88ceb7"
+        },
+        "reverse": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/legibility-v5/pump_g2/pump_g2-reverse-iso.png",
+          "sha256": "87d669d26e054fc88ac6ad1a0692b8e4c9cdaffba8e42157deb644436a58db8f"
+        }
+      },
+      "render_scope": "Fresh Blender front/reverse views and passing isolated Godot full-family preview",
+      "approval_status": "owner-approved; installed 2026-11-09",
+      "installed": true,
+      "motion": "articulated rest-pose geometry; no working animation claim",
+      "godot_preview": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/preview-legibility-v5/preview-report.json",
+        "passed": true,
+        "runtime": {
+          "budget": {
+            "visible_draw_call_delta": 128.0
+          },
+          "budget_status": "passed",
+          "device": "Apple M5 Pro",
+          "draw_measurement": "viewport counters after explicit visible/hidden renders",
+          "frame_p50_ms": 6.899,
+          "frame_p95_ms": 7.471,
+          "hidden_draws": 924,
+          "passed": true,
+          "renderer": "gl_compatibility",
+          "samples": 60,
+          "scene_draw_calls_max": 989,
+          "scene_primitives_max": 8733946.0,
+          "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+          "texture_memory_bytes": 464920014.0,
+          "viewport": [
+            1600,
+            900
+          ],
+          "visible_draw_call_delta": 65,
+          "visible_draws": 989
+        }
+      },
+      "installation_receipt": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
+      "reviewed_stage": ".asset-image/water-pumps-2026-11-08/builds/pump_g2-legibility-v5",
+      "installed_source_stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g2-install-final-v1",
+      "source_provenance_note": "Historical review-stage sources; installation rebuilt with current loader and verified before promotion. See installed acceptance record."
+    },
+    {
+      "id": "pump_g3",
+      "stage": ".asset-image/water-pumps-2026-11-08/builds/pump_g3-legibility-v5",
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g3-legibility-v5/pump_g3.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g3-legibility-v5/pump_g3.glb",
+      "height_m": 10.98,
+      "lods": {
+        "near": {
+          "triangles": 25690,
+          "surfaces": 17
+        },
+        "medium": {
+          "triangles": 12980,
+          "surfaces": 17
+        },
+        "far": {
+          "triangles": 8196,
+          "surfaces": 17
+        }
+      },
+      "sha256": {
+        "blend": "fb76740dc66ddfa6db15b4cfc2ffca840e161991de53e7be439a30687fca8d0c",
+        "glb": "8cba44674625fd25449e8fb0a97ec5988a5efe3c8a1632b88c633b5ca8a4347b",
+        "source": "041b68a379d08cb12c60610dec5a1aa56067a11c0e14eda9d26d39a433ccbc6a"
+      },
+      "source_provenance_current": false,
+      "strict_build_passed": true,
+      "access_checks": 647,
+      "access_audit": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g3-legibility-v5/access-audit.json",
+      "renders": {
+        "iso": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/legibility-v5/pump_g3/pump_g3-iso.png",
+          "sha256": "053b5d26fc07392b6ebcbfbc6f4b5a7b10236f1296d306964207497403d88d7a"
+        },
+        "reverse": {
+          "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/renders/legibility-v5/pump_g3/pump_g3-reverse-iso.png",
+          "sha256": "d1a432568e33e457260d4b1a217ed36e12044d09bda5f26a029824bbee11e497"
+        }
+      },
+      "render_scope": "Fresh Blender front/reverse views and passing isolated Godot full-family preview",
+      "approval_status": "owner-approved; installed 2026-11-09",
+      "installed": true,
+      "motion": "articulated rest-pose geometry; no working animation claim",
+      "godot_preview": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/preview-legibility-v5/preview-report.json",
+        "passed": true,
+        "runtime": {
+          "budget": {
+            "visible_draw_call_delta": 128.0
+          },
+          "budget_status": "passed",
+          "device": "Apple M5 Pro",
+          "draw_measurement": "viewport counters after explicit visible/hidden renders",
+          "frame_p50_ms": 6.9,
+          "frame_p95_ms": 6.93,
+          "hidden_draws": 924,
+          "passed": true,
+          "renderer": "gl_compatibility",
+          "samples": 60,
+          "scene_draw_calls_max": 1009,
+          "scene_primitives_max": 8786736.0,
+          "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+          "texture_memory_bytes": 478813632.0,
+          "viewport": [
+            1600,
+            900
+          ],
+          "visible_draw_call_delta": 85,
+          "visible_draws": 1009
+        }
+      },
+      "installation_receipt": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
+      "reviewed_stage": ".asset-image/water-pumps-2026-11-08/builds/pump_g3-legibility-v5",
+      "installed_source_stage": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/builds/pump_g3-install-final-v1",
+      "source_provenance_note": "Historical review-stage sources; installation rebuilt with current loader and verified before promotion. See installed acceptance record."
+    }
+  ],
+  "access_checks_total": 1810,
+  "runtime_unchanged": false,
+  "additional_paid_image_requests": 0,
+  "independent_review": "docs/asset-workflow/reviews/water-pumps-2026-11-08/legibility-independent-review.md",
+  "scope_limits": "G1 visual loader replaced; existing production behavior preserved. G2/G3 installed as placeable prototypes without recipes. Approved source geometry unchanged; editable sources retained in staging.",
+  "source_builder": {
+    "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/tools/blender/water_pump_builder.py",
+    "sha256": "d787eb8f293a1a2113b170b989151b64fd1b3b176756fa8f6c6f782102d7ab57"
+  },
+  "audit_script": "tools/blender/water_pump_access_audit.py",
+  "usage_ledger": ".asset-image/water-pumps-2026-11-08/usage.jsonl",
+  "agent_token_usage": null,
+  "agent_usage_complete": false,
+  "colour_revision": {
+    "date": "2026-11-09",
+    "owner_request": "G1 pipeworks colours; G2 wrought iron with water-blue rings to top; G3 yellow guardrails",
+    "review_type": "self-review of colour changes plus rerun of existing saved-source access audit; prior independent geometry review retained as history",
+    "previous_manifest": "build-manifest-before-colours.json",
+    "review": "colour-review-2026-11-09.md"
+  },
+  "independent_review_scope": "Final legibility-v5 geometry, source access, exported maps, Blender and Godot views; no unresolved major findings.",
+  "legibility_revision": {
+    "date": "2026-11-09",
+    "owner_decision": "Revise G1/G2 to meet the targets, then show new renders",
+    "preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/water-pumps-2026-11-08/preview-legibility-v5/preview-report.json",
+    "preview_sha256": "0985c73debdbc28e13d0a0e88a6ab5dd93902e7ff91644ffcaacd0ab88d3a4ce",
+    "passed": true,
+    "checks": {
+      "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "candidate_asset_test": "CANDIDATE_ASSET_TEST: 388 checks, 0 failures",
+      "legibility_test": "LEGIBILITY_TEST: 16 checks, 0 failures",
+      "ladder_test": "LADDER_TEST: 28 checks, 0 failures"
+    },
+    "changes": [
+      "G1 lighter weathered timber; original clay/blue pipeworks retained",
+      "G2 darker oiled iron and2.95m-deep high reservoir, new7.32m support crossheads,7.52m independent gravity outlet, outboard upper west brace and attachment seats",
+      "G3 byte-identical runtime GLB to approved install-v2"
+    ],
+    "strict_thresholds_unchanged": true,
+    "review": "legibility-review-2026-11-09.md"
+  },
+  "installation": "docs/asset-workflow/installations/water-pumps-2026-11-09/installed.json",
+  "runtime_preserved_sha256_before_install": {
+    "scripts/pump_factory.gd": "2947118128f84b41ace2107abf4d34d6821f61712046f5d44c8ede1a5c52a3f5",
+    "data/catalog/buildings.json": "63f8d02bd8b4f4043db47c2c06e61c63fb2377fb60675a2fb38640ce3155901a",
+    "data/catalog/recipes.json": "48927e6e649b7ac21e56f6c37756e67ba2095d7b603622646334f475c8e146f9",
+    "assets/buildings/pump/hand_water_pump.glb": "5569b05802a0e4895a538966ef7163f045c12e63ebb636dd5a56a5ac4cbe5eb0"
+  },
+  "runtime_sha256_after_install": {
+    "scripts/pump_factory.gd": "067c43c6e07f35bdd35dc7a499098759cd1732455c2cf2bfafd032f7dd087147",
+    "data/catalog/buildings.json": "921b01b69d36009a852f3601d6642da35024ee973ce8951c1f453d1642623082",
+    "data/catalog/recipes.json": "48927e6e649b7ac21e56f6c37756e67ba2095d7b603622646334f475c8e146f9",
+    "assets/buildings/pump/hand_water_pump.glb": "5569b05802a0e4895a538966ef7163f045c12e63ebb636dd5a56a5ac4cbe5eb0"
+  }
+}

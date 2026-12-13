@@ -10,10 +10,22 @@ static func beds_used(world,b,exclude_id: int=-1) -> int:
 	return total
 
 static func bed_available(world,b,s) -> bool:
-	return world.usable_building(b) and beds_used(world,b,s.id)<sleep_capacity(b)
+	if not world.usable_building(b): return false
+	var capacity := sleep_capacity(b)
+	return capacity>0 and beds_used(world,b,s.id)<capacity
 
 static func resource_tiles(cell: Vector2i) -> Array[Vector2i]:
 	return [cell+Vector2i(-1,-1),cell+Vector2i(0,-1),cell+Vector2i(1,-1),cell+Vector2i(-1,1),cell+Vector2i(0,1),cell+Vector2i(1,1)]
+
+static func sleep_entry(world,s: SettlerData,b) -> Vector2i:
+	var tiles: Array[Vector2i]=b.entry_tiles()
+	if b.kind.begins_with("dense_housing_"):
+		var queued: Dictionary={}
+		for resident in world.settlers:
+			if resident.inside_building<0 and resident.resting_building_id==b.id and resident.need_task=="sleep":
+				queued[resident.need_target]=int(queued.get(resident.need_target,0))+1
+		tiles.sort_custom(func(a,c): return int(queued.get(a,0))<int(queued.get(c,0)))
+	return available(world,s,tiles)
 
 static func available(world,s: SettlerData,tiles: Array[Vector2i]) -> Vector2i:
 	for tile in tiles:
@@ -27,6 +39,8 @@ static func available(world,s: SettlerData,tiles: Array[Vector2i]) -> Vector2i:
 
 static func exit_tent(world,s: SettlerData,spread: bool=false) -> bool:
 	var b=world.get_building(s.inside_building)
+	# A full apartment block can empty into the forecourt in the same tick.
+	if b!=null and b.kind.begins_with("dense_housing_"): spread=true
 	var tiles: Array[Vector2i]=b.entry_tiles() if b!=null else [world.depot]
 	if spread and not tiles.is_empty():
 		var entry:=tiles[0]
@@ -47,9 +61,9 @@ static func exit_tent(world,s: SettlerData,spread: bool=false) -> bool:
 	return false
 
 static func enforce_beds(world) -> void:
-	# Older saves allowed twenty sleepers. Keep six, move overflow outside safely.
+	# Older saves allowed twenty sleepers. Keep occupied and reserved beds up to the current capacity.
 	for b in world.buildings:
-		if b.kind!="tent": continue
+		if sleep_capacity(b)==0: continue
 		var guests: Array=world.settlers.filter(func(s): return s.inside_building==b.id or (s.need_task=="sleep" and s.resting_building_id==b.id))
 		guests.sort_custom(func(a,c): return a.inside_building==b.id and c.inside_building!=b.id)
 		for i in range(sleep_capacity(b),guests.size()):
@@ -57,7 +71,7 @@ static func enforce_beds(world) -> void:
 			if s.inside_building>=0 and not exit_tent(world,s,true): continue
 			s.resting_building_id=-1; s.need_task="sleep"; s.sleep_progress=0
 			s.need_target=Definitions.world_tile(s.position); s.path.clear()
-			s.activity="Needs a free tent bed (6 per tent)"
+			s.activity="Needs a free bed"
 
 static func hold(world,s: SettlerData) -> bool:
 	if s.hold_seconds<=0: return false

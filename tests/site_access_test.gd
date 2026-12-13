@@ -42,23 +42,29 @@ func _init() -> void:
 	for s in w.settlers.slice(0,6):
 		expect(s.working and s.work_tile not in slots,"Six gatherers occupy unique active slots")
 		slots.append(s.work_tile)
-	# Tent capacity is six; sleepers beyond the available beds remain outside.
-	w=WorldState.new()
-	w.needs_enabled=false
-	# Bypass construction costs for this fixture; the test exercises sleep
-	# occupancy and save/load rather than construction funding.
-	b=w.place_building("tent",Vector2i(20,20),0,true)
-	for i in range(6):
-		var s:=person(w,Vector2i(12+i%10,27+i/10))
-		w.Needs.interrupt(w,s,"sleep")
-	w.advance(1800)
-	for s in w.settlers: expect(s.inside_building==b.id,"All six sleepers enter without blocking the entrance")
-	w.save_to("/private/tmp/rebirth-sleep-site-save.json")
-	var sleeping_save:=WorldState.load_from("/private/tmp/rebirth-sleep-site-save.json")
-	expect(sleeping_save.settlers[0].inside_building==b.id and sleeping_save.settlers[0].path.is_empty(),"Sleep remains indoors across save/load")
-	expect(sleeping_save.settlers[0].sleep_progress==w.settlers[0].sleep_progress,"Sleep duration survives load")
-	w.advance(8*3600)
-	for s in w.settlers: expect(s.inside_building<0 and s.sleep_seconds==86400,"Sleepers leave after eight hours")
+	# Check reservations at each installed grade’s bed capacity.
+	for housing_kind in ["tent","housing_g2","housing_g3","housing_g4","housing_g5","dense_housing_g1","dense_housing_g2","dense_housing_g3"]:
+		var capacity := 150 if housing_kind=="dense_housing_g3" else 100 if housing_kind=="dense_housing_g2" else 50 if housing_kind=="dense_housing_g1" else 15 if housing_kind in ["housing_g3","housing_g4","housing_g5"] else 10
+		w=WorldState.new()
+		w.needs_enabled=false
+		# Bypass construction costs for this fixture; the test exercises sleep
+		# occupancy and save/load rather than construction funding.
+		b=w.place_building(housing_kind,Vector2i(20,20),0,true)
+		expect(w.Access.sleep_capacity(b)==capacity,"Correct bed capacity in "+housing_kind)
+		for i in range(capacity):
+			var s:=person(w,Vector2i(12+i%10,b.tile.y+b.footprint().y+1+i/10))
+			w.Needs.interrupt(w,s,"sleep")
+		w.advance(1800)
+		for s in w.settlers: expect(s.inside_building==b.id,"All sleepers enter without blocking the entrance")
+		var visitor:=SettlerData.new()
+		visitor.id=1001
+		expect(not w.Access.bed_available(w,b,visitor),"Full housing declines one more sleeper")
+		w.save_to("/private/tmp/rebirth-sleep-site-save.json")
+		var sleeping_save:=WorldState.load_from("/private/tmp/rebirth-sleep-site-save.json")
+		expect(sleeping_save.settlers[0].inside_building==b.id and sleeping_save.settlers[0].path.is_empty(),"Sleep remains indoors across save/load")
+		expect(sleeping_save.settlers[0].sleep_progress==w.settlers[0].sleep_progress,"Sleep duration survives load")
+		w.advance(8*3600)
+		for s in w.settlers: expect(s.inside_building<0 and s.sleep_seconds==86400,"Sleepers leave after eight hours")
 	# Explicit move holds begin at arrival; critical rest overrides them.
 	w=WorldState.new()
 	var s:=person(w,Vector2i(10,10))

@@ -1,0 +1,80 @@
+{
+  "asset": "tent",
+  "family": "housing",
+  "grade": 1,
+  "concept": ".asset-image/low-density-housing-2026-11-21/concepts/housing_g1-v1.png",
+  "plot_m": [
+    12,
+    8
+  ],
+  "status": "installed",
+  "installed": true,
+  "builder": "tools/blender/communal_tent_g1_candidate.py",
+  "build": ".asset-image/low-density-housing-2026-11-21/builds/g1-v4",
+  "materials_and_lods": {
+    "near": {
+      "triangles": 21684,
+      "bounds_blender": [
+        [
+          -4.86,
+          -3.935,
+          0.02415
+        ],
+        [
+          4.86,
+          3.935,
+          3.39239
+        ]
+      ],
+      "source_parts": 389
+    },
+    "medium": {
+      "triangles": 4772,
+      "bounds_blender": [
+        [
+          -4.86,
+          -3.935,
+          0.02415
+        ],
+        [
+          4.86,
+          3.935,
+          3.39239
+        ]
+      ],
+      "source_parts": 145
+    },
+    "far": {
+      "triangles": 2104,
+      "bounds_blender": [
+        [
+          -4.86,
+          -3.935,
+          0.02415
+        ],
+        [
+          4.86,
+          3.935,
+          3.39239
+        ]
+      ],
+      "source_parts": 75
+    }
+  },
+  "godot_test": "75 checks, 0 failures",
+  "files": {
+    "communal_tent.blend": "7b3b27c58980e2d7f429c2b4b0f40563055301e8c563c1280d138ecae43fd5cb",
+    "communal_tent.glb": "db9c8881e1fbd642de8e916a2db8cb83f6cb0baf8beb13551a51beb6708ffaa7",
+    "overview.png": "0b9864a1c5b948c1372fa82359a0d3b477a744448d715b332634784ff0014290",
+    "entrance.png": "287e739865adc96f993333e3b775750cdd343dd288c4f48c3e736ccbf11d0f13",
+    "reverse.png": "28102f237f9586c03861350245d22ebf3736b15ba48c54daef6ef884cd907fcc",
+    "sleeping-layout.png": "cafbf70c9a0a78b0a8a5670bd59a4bccbe212f47ea8bc64ec0a18a79114fc5f8"
+  },
+  "sleep_capacity": 10,
+  "installed_source": "art_source/tent/communal_tent.blend",
+  "installed_runtime": "assets/buildings/tent/communal_tent.glb",
+  "live_tests": {
+    "tent_asset_test": "75 checks, 0 failures",
+    "site_access_test": "65 checks, 0 failures"
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "kind": "heat_battery_g3",
+  "review_state": "ready_for_saved_source_audit",
+  "height_max": 10.2,
+  "routes": [
+    {
+      "label": "Middle rest traverse to upper flight",
+      "points": [
+        [
+          -2.45,
+          3.4,
+          3.3
+        ],
+        [
+          -1.15,
+          3.4,
+          3.3
+        ]
+      ]
+    },
+    {
+      "label": "Upper receiving to shared roof walk",
+      "points": [
+        [
+          -0.05,
+          6.8,
+          3.3
+        ],
+        [
+          0.8,
+          6.8,
+          3.3
+        ],
+        [
+          0.8,
+          6.8,
+          0.5
+        ]
+      ]
+    },
+    {
+      "label": "Shared walk to hot pump",
+      "points": [
+        [
+          0.8,
+          6.8,
+          0.5
+        ],
+        [
+          -1.7,
+          6.8,
+          0.5
+        ],
+        [
+          -1.7,
+          6.8,
+          -0.7
+        ]
+      ]
+    },
+    {
+      "label": "Shared walk to cold pump",
+      "points": [
+        [
+          0.8,
+          6.8,
+          0.5
+        ],
+        [
+          1,
+          6.8,
+          0.5
+        ],
+        [
+          1,
+          6.8,
+          -0.7
+        ]
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "label": "Hot roof pump",
+      "feet": [
+        -1.7,
+        6.8,
+        -0.7
+      ],
+      "facing": "north",
+      "prefix": "Hot_ServiceHandle"
+    },
+    {
+      "label": "Cold roof pump",
+      "feet": [
+        1,
+        6.8,
+        -0.7
+      ],
+      "facing": "north",
+      "prefix": "Cold_ServiceHandle"
+    },
+    {
+      "label": "Ground cabinet",
+      "feet": [
+        2.62,
+        0,
+        3.8
+      ],
+      "facing": "north",
+      "prefix": "Control_Handle"
+    }
+  ],
+  "aisles": [
+    {
+      "label": "Continuous transverse roof walk",
+      "min": [
+        -2.65,
+        6.88,
+        0.05
+      ],
+      "max": [
+        1.9,
+        8.64,
+        0.95
+      ],
+      "width_axis": 2,
+      "support_prefixes": [
+        "Tank_ServiceBridge"
+      ]
+    },
+    {
+      "label": "North bypass around upper forward ladder",
+      "min": [
+        -1.65,
+        3.48,
+        2.06
+      ],
+      "max": [
+        0.25,
+        5.24,
+        2.96
+      ],
+      "width_axis": 2,
+      "support_prefixes": [
+        "Access_0"
+      ]
+    }
+  ],
+  "ladders": [
+    {
+      "label": "Flight0",
+      "facing": "east",
+      "bottom": 0.12,
+      "top": 3.4,
+      "climb_position": [
+        -3.5500000000000003,
+        0.12,
+        3.3
+      ],
+      "rung_prefix": "Access_Flight0_rung",
+      "handhold_prefix": "Access_Flight0_handhold",
+      "exit_points": [
+        [
+          -3.5500000000000003,
+          3.4,
+          3.3
+        ],
+        [
+          -2.45,
+          3.4,
+          3.3
+        ]
+      ],
+      "receiving_floor_prefixes": [
+        "Access_Flight0_forward_step"
+      ]
+    },
+    {
+      "label": "Flight1",
+      "facing": "east",
+      "bottom": 3.4,
+      "top": 6.8,
+      "climb_position": [
+        -1.15,
+        3.4,
+        3.3
+      ],
+      "rung_prefix": "Access_Flight1_rung",
+      "handhold_prefix": "Access_Flight1_handhold",
+      "exit_points": [
+        [
+          -1.15,
+          6.8,
+          3.3
+        ],
+        [
+          -0.05,
+          6.8,
+          3.3
+        ]
+      ],
+      "receiving_floor_prefixes": [
+        "Access_Flight1_forward_step"
+      ]
+    }
+  ],
+  "circuit_chains": [
+    {
+      "label": "Salt charge circuit",
+      "members": [
+        "Cold_Discharge",
+        "Salt_ColdPumpToHeater",
+        "ChargeHeater_Casing",
+        "Salt_HeaterToHot",
+        "Hero_Store_Hot"
+      ]
+    },
+    {
+      "label": "Salt discharge circuit",
+      "members": [
+        "Hot_Discharge",
+        "Salt_HotPumpToExchanger",
+        "HeatExchanger_Case",
+        "Salt_ExchangerToCold",
+        "Hero_Store_Cold"
+      ]
+    },
+    {
+      "label": "Separate exchanger air",
+      "members": [
+        "ExchangerAir_Volute",
+        "ExchangerAir_Discharge",
+        "Air_IntoSeparateExchanger",
+        "HeatExchanger_Case",
+        "Air_ExchangerHotOutlet",
+        "Heat_ContinuousTransition"
+      ]
+    },
+    {
+      "label": "Hot ullage path",
+      "members": [
+        "Hot_UllageIndependent",
+        "Mast_ConnectedService",
+        "Mast_InnerPipe"
+      ]
+    }
+  ],
+  "joins": [
+    {
+      "label": "Exchanger feet contact casing",
+      "a": "=HeatExchanger_Feet",
+      "b": "=HeatExchanger_Case"
+    },
+    {
+      "label": "Heater saddle rests on foot",
+      "a": "=ChargeHeater_Saddle",
+      "b": "=ChargeHeater_Foot"
+    },
+    {
+      "label": "Salt guide rests on post",
+      "a": "=Salt_SlidingGuide",
+      "b": "=Salt_SlidingGuidePost"
+    },
+    {
+      "label": "Exchanger feet rest on pad",
+      "a": "=HeatExchanger_Feet",
+      "b": "=HeatExchanger_Pad"
+    }
+  ],
+  "part_bounds": [],
+  "lod_counts": [],
+  "revision": "Owner forward-facing ladders and half-height guardrails",
+  "poses": [
+    {
+      "label": "Flight0 receiving turn",
+      "feet": [
+        -2.45,
+        3.4,
+        3.3
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "Flight0 approach turn",
+      "feet": [
+        -3.5500000000000003,
+        0.12,
+        3.3
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "Flight1 receiving turn",
+      "feet": [
+        -0.05,
+        6.8,
+        3.3
+      ],
+      "facing": "turn"
+    },
+    {
+      "label": "Flight1 approach turn",
+      "feet": [
+        -1.15,
+        3.4,
+        3.3
+      ],
+      "facing": "turn"
+    }
+  ],
+  "guardrails": [
+    {
+      "label": "Platform0 half-height south guard",
+      "prefix": "Accent_Access_SouthGuard0_rail",
+      "floor": 3.4
+    },
+    {
+      "label": "Platform1 half-height south guard",
+      "prefix": "Accent_Access_SouthGuard1_rail",
+      "floor": 6.8
+    }
+  ]
+}

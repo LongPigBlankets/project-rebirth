@@ -1,0 +1,531 @@
+{
+  "date": "2026-11-17",
+  "status": "reviewed-installed",
+  "installed": true,
+  "owner_instruction": "looks good. Fix the contrast and silhouette issues for all four and show me the updated renders before installing",
+  "tests": {
+    "asset_contract_test": {
+      "passed": true,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures"
+    },
+    "candidate_asset_test": {
+      "passed": true,
+      "summary": "CANDIDATE_ASSET_TEST: 1146 checks, 0 failures"
+    },
+    "legibility_test": {
+      "passed": true,
+      "summary": "LEGIBILITY_TEST: 24 checks, 0 failures"
+    },
+    "ladder_test": {
+      "passed": true,
+      "summary": "LADDER_TEST: 43 checks, 0 failures"
+    }
+  },
+  "runtime_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/runtime-family-v30/preview-report.json",
+  "remaining_promotion_gates": [],
+  "motion_scope": "Posed editable mechanisms; no complete production-cycle animation or dynamic sweep certified.",
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/family-legibility/independent-review.md",
+  "assets": [
+    {
+      "id": "press_g1",
+      "status": "reviewed-installed",
+      "installed": true,
+      "footprint_m": [
+        12,
+        6
+      ],
+      "tech_level": 2,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v27/press_g1.blend",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v27/press_g1.glb",
+      "previous_appearance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v14/press_g1.blend",
+      "changes": [
+        "Lighter aggregate paving and concrete footings; raw iron roller tables, helve, timber and orange storage box preserved."
+      ],
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 1068,
+          "medium": 762,
+          "far": 687
+        },
+        "packed_images": 30
+      },
+      "metrics": {
+        "near": {
+          "triangles": 41962,
+          "fitting_triangles": 528,
+          "surfaces": 21,
+          "groups": {
+            "Static": 37118,
+            "Helve": 1656,
+            "CamWheel": 924,
+            "LineShaft": 2164,
+            "OliverPole": 100
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              6.0,
+              4.38,
+              3.0
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 23702,
+          "fitting_triangles": 464,
+          "surfaces": 21,
+          "groups": {
+            "Static": 21106,
+            "Helve": 624,
+            "CamWheel": 540,
+            "LineShaft": 1364,
+            "OliverPole": 68
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              6.0,
+              4.38,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 15978,
+          "fitting_triangles": 288,
+          "surfaces": 21,
+          "groups": {
+            "Static": 14286,
+            "Helve": 456,
+            "CamWheel": 316,
+            "LineShaft": 868,
+            "OliverPole": 52
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              6.0,
+              4.38,
+              3.0
+            ]
+          }
+        }
+      },
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v27/press_g1-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v27/press_g1-reverse.png",
+        "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v27/press_g1-mechanism.png"
+      },
+      "files_sha256": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v27/press_g1.blend": "79eee50f5fb5e9093d2ef7c533d80c0660f9d04399edea1a791566b13b75a5da",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v27/press_g1.glb": "09a704893971e52ac4d98fc49831a194b3ff1ea25ee2a827d062cdc15006c1d1",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v27/press_g1_metrics.json": "225685c11d0adf48e859cac23c1d26b2f3e5c60c983945bf175df0fb48c48a63",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v27/press_g1-front.png": "b1256a3530f8bad8a4e98581de37e90b9542000d3aa18124930358d0cecbbf3a",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v27/press_g1-reverse.png": "9b33dbe78f8f8f9745123937c219a29cafa2d5bafd879dcd3a7f2d7c5fa8696c",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v27/press_g1-mechanism.png": "c015af78028f7733aac13e3124fb4f458ac60536400c937e118fde1299c47057"
+      }
+    },
+    {
+      "id": "press_g2",
+      "status": "reviewed-installed",
+      "installed": true,
+      "footprint_m": [
+        12,
+        6
+      ],
+      "tech_level": 3,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v30/press_g2.blend",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v30/press_g2.glb",
+      "previous_appearance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v17/press_g2.blend",
+      "changes": [
+        "Lighter aggregate paving and footings, light coated cabinet panels and column recess webs within slightly lighter charcoal castings.",
+        "Extended upper hammer guides and lifting board by1.60m; friction rolls, connected drive, tup and working height unchanged. Actual module height stays below7.4m."
+      ],
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 1193,
+          "medium": 797,
+          "far": 714
+        },
+        "packed_images": 36
+      },
+      "metrics": {
+        "near": {
+          "triangles": 42574,
+          "fitting_triangles": 480,
+          "surfaces": 21,
+          "groups": {
+            "Static": 40846,
+            "Tup": 288,
+            "FrictionRolls": 1200,
+            "TrimSlide": 24,
+            "CoolingBelt": 216
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              5.991,
+              7.185,
+              3.0
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 22254,
+          "fitting_triangles": 408,
+          "surfaces": 20,
+          "groups": {
+            "Static": 21406,
+            "Tup": 96,
+            "FrictionRolls": 608,
+            "TrimSlide": 24,
+            "CoolingBelt": 120
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              5.991,
+              7.185,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 13678,
+          "fitting_triangles": 272,
+          "surfaces": 20,
+          "groups": {
+            "Static": 13194,
+            "Tup": 96,
+            "FrictionRolls": 304,
+            "TrimSlide": 24,
+            "CoolingBelt": 60
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              5.991,
+              7.185,
+              3.0
+            ]
+          }
+        }
+      },
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v29/press_g2-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v29/press_g2-reverse.png",
+        "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v29/press_g2-mechanism.png"
+      },
+      "files_sha256": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v30/press_g2.blend": "7ee3526fd72bd2bc0b5b79e25456b50d712bfbe5531d38e67cc73cd0ba149325",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v30/press_g2.glb": "899e3546e29502239eb6c0a82bccb2f7be04b63f554cd2f8235190de6366118b",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v30/press_g2_metrics.json": "1122899225299d5d272aafa80bcdb5a9ba9e4d589e32dd134af9fe038b356d5e",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v29/press_g2-front.png": "cccaf95f67fce6a01844890d09047b8f8331b8a9db70595aa68b2287da228fdf",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v29/press_g2-reverse.png": "5f317332e5226db178d5d4bcfcbf0fa25719d820619efa302d0c2f6692b4446f",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v29/press_g2-mechanism.png": "5773f8bbfefc5e2223acdd3b67831b9d29093d5e7fb59b4ea2c24fec9d46233d"
+      },
+      "render_equivalence": {
+        "status": "passed",
+        "comparison": "v29 vs v30 GLB primitive geometry/accessor bytes, material PBR parameters and texture bytes, and node transforms; only names/metadata ignored.",
+        "renders_reused_from": "renders/g2-v29"
+      }
+    },
+    {
+      "id": "press_g3",
+      "status": "reviewed-installed",
+      "installed": true,
+      "footprint_m": [
+        12,
+        6
+      ],
+      "tech_level": 4,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v27/press_g3.blend",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v27/press_g3.glb",
+      "previous_appearance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v20/press_g3.blend",
+      "changes": [
+        "Light rough steel anti-slip floor, retaining dark structural iron and chrome working surfaces.",
+        "Existing connected accumulator bank extended2.40m with intermediate restraints; service gallery at4.30m connects to existing crown platform/ladder."
+      ],
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 1710,
+          "medium": 1024,
+          "far": 930
+        },
+        "packed_images": 34
+      },
+      "metrics": {
+        "near": {
+          "triangles": 104718,
+          "fitting_triangles": 276,
+          "surfaces": 30,
+          "groups": {
+            "Static": 93078,
+            "FurnaceDoor": 196,
+            "Crosshead": 5236,
+            "DieCar": 2368,
+            "Manipulator": 3624,
+            "FlashConveyor": 216
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              5.989,
+              6.327,
+              3.0
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 51270,
+          "fitting_triangles": 268,
+          "surfaces": 28,
+          "groups": {
+            "Static": 45806,
+            "FurnaceDoor": 36,
+            "Crosshead": 2596,
+            "DieCar": 1248,
+            "Manipulator": 1464,
+            "FlashConveyor": 120
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              5.989,
+              6.327,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 28302,
+          "fitting_triangles": 196,
+          "surfaces": 28,
+          "groups": {
+            "Static": 25338,
+            "FurnaceDoor": 36,
+            "Crosshead": 1340,
+            "DieCar": 672,
+            "Manipulator": 856,
+            "FlashConveyor": 60
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              5.989,
+              6.327,
+              3.0
+            ]
+          }
+        }
+      },
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v27/press_g3-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v27/press_g3-reverse.png",
+        "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v27/press_g3-mechanism.png"
+      },
+      "files_sha256": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v27/press_g3.blend": "c3bc259efb44a828cf0af75473af74e406d9efa42d244a6f71aa709f289b2982",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v27/press_g3.glb": "b64d8fecdd3e1da73bdc006acd8780a47102f181fb5e52b4ea3f33d9186be901",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v27/press_g3_metrics.json": "d6623d367b7ea1f92c27ec1119cf158ce134f7bb775565b11f47e4131ed49bd3",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v27/press_g3-front.png": "505892aeb8df7e2f3302429a8018c834ad87fe6821f6807fd8a7cde8b9bbbb46",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v27/press_g3-reverse.png": "db33a00167ef9a0c35a9666d2ee86dc45756dac58397a9251c330e6eb744face",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v27/press_g3-mechanism.png": "3e5d5a018696f1850f63fe26030bf3d39fde1d2e5606587b770c9a2ff89f7f41"
+      }
+    },
+    {
+      "id": "press_g4",
+      "status": "reviewed-installed",
+      "installed": true,
+      "footprint_m": [
+        12,
+        6
+      ],
+      "tech_level": 5,
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v30/press_g4.blend",
+      "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v30/press_g4.glb",
+      "previous_appearance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v23/press_g4.blend",
+      "changes": [
+        "Light rough steel anti-slip floor and intermediate orange yoke plates.",
+        "Pressure chamber/yoke extended1.50m with regenerated winding at original pitch and supported service riser; height below8m roof limit.",
+        "Oven upper thermal plenum extended3.60m, with west-facing ladder and guarded roof landing; loading door and robot remain at existing working height."
+      ],
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 1644,
+          "medium": 937,
+          "far": 851
+        },
+        "packed_images": 36
+      },
+      "metrics": {
+        "near": {
+          "triangles": 146610,
+          "fitting_triangles": 276,
+          "surfaces": 32,
+          "groups": {
+            "Static": 122862,
+            "LoadCar": 4332,
+            "ClosureLift": 10324,
+            "RobotArm": 3124,
+            "CompressorHead": 5768,
+            "CoolingFan": 200
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              5.989,
+              7.95,
+              3.0
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 54196,
+          "fitting_triangles": 268,
+          "surfaces": 31,
+          "groups": {
+            "Static": 44480,
+            "LoadCar": 1788,
+            "ClosureLift": 3964,
+            "RobotArm": 1196,
+            "CompressorHead": 2640,
+            "CoolingFan": 128
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              5.989,
+              7.95,
+              3.0
+            ]
+          }
+        },
+        "far": {
+          "triangles": 24078,
+          "fitting_triangles": 196,
+          "surfaces": 31,
+          "groups": {
+            "Static": 19466,
+            "LoadCar": 1020,
+            "ClosureLift": 1500,
+            "RobotArm": 684,
+            "CompressorHead": 1320,
+            "CoolingFan": 88
+          },
+          "bounds": {
+            "min": [
+              -6.0,
+              0.0,
+              -3.0
+            ],
+            "max": [
+              5.989,
+              7.95,
+              3.0
+            ]
+          }
+        }
+      },
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v30/press_g4-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v30/press_g4-reverse.png",
+        "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v30/press_g4-mechanism.png"
+      },
+      "files_sha256": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v30/press_g4.blend": "d9db796e8576a6205b5d493ae58c3c9025657d6b9e4baabbc172bcad52b47465",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v30/press_g4.glb": "487d83b5fc3b4854cdb8f9301743b308a35b4b43654b1b6e16548d9728b2c1b1",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v30/press_g4_metrics.json": "9b3f74584f299f719ef3e7f734116b789b68811f778d068782debf201532b23a",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v30/press_g4-front.png": "eb2e29e04f3d025d59428331b8e5aa599b5288a08d38322e50510f363e2f2967",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v30/press_g4-reverse.png": "8a450b75ebfec3f39edd8f58e9fbbaecf6131e51981a93b2cb116fced8e12064",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v30/press_g4-mechanism.png": "b443a120a553fc4d27f32d2bf9ba8ad36cae0205fcf5b1112a4f03b9bdc963a4"
+      }
+    }
+  ],
+  "legibility_evidence": {
+    "strategy_measurements": [
+      "LEGIBILITY press_g4 strategy: 66792 px, mean #6f6e66, luminance 0.43, ground 0.32, manufacturing hue 12.9 %",
+      "LEGIBILITY press_g1 strategy: 49343 px, mean #706d67, luminance 0.43, ground 0.32, manufacturing hue 20.1 %",
+      "LEGIBILITY press_g2 strategy: 55720 px, mean #767671, luminance 0.46, ground 0.32, manufacturing hue 12.7 %",
+      "LEGIBILITY press_g3 strategy: 59929 px, mean #726e62, luminance 0.43, ground 0.32, manufacturing hue 17.5 %"
+    ],
+    "adjacent_silhouettes": [
+      "LADDER press press_g1 -> press_g2: silhouettes differ by 23 %",
+      "LADDER press press_g2 -> press_g3: silhouettes differ by 21 %",
+      "LADDER press press_g3 -> press_g4: silhouettes differ by 22 %"
+    ],
+    "thresholds_unchanged": {
+      "terrain_contrast_min": 0.1,
+      "adjacent_silhouette_xor_min": 0.2
+    }
+  },
+  "dimension_contract_changes": {
+    "press_g2_height_max_m": [
+      6.0,
+      7.4
+    ],
+    "press_g4_height_max_m": [
+      7.5,
+      8.0
+    ],
+    "footprints_m": "All four remain12\u00d76; existing8m high-roof limit retained."
+  },
+  "runtime_finish_fix": "G2 uses grade-scoped iron and coated-cabinet materials to prevent the factory cache reusing other grades' identically named finishes. No factory or test logic changed.",
+  "owner_approval": {
+    "date": "2026-11-18",
+    "instruction": "ok install them. Whats left"
+  },
+  "installation_receipt": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/presses-2026-11-18/installed.json"
+}

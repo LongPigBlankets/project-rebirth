@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-17",
+  "asset_id": "press_g1",
+  "status": "awaiting-owner-visual-review",
+  "installed": false,
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v13/press_g1.blend",
+  "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v13/press_g1.glb",
+  "footprint_m": [
+    12,
+    6
+  ],
+  "references": [
+    "tools/blender/forming_finishes.py: rolling_g1",
+    "tools/blender/forming_builder.py: fixed_table and G1 drawing cradle exposed roller tables",
+    ".asset-image/presses-2026-11-16/concepts/press_g1-concept-v1.png"
+  ],
+  "changes": [
+    "Exact unbrightened ForgedIron, WorkingSteel and FineConcrete from installed G1 manufacturing. Machined steel limited to working surfaces.",
+    "Exposed raw black iron rollers, plain pins/bearings, open iron girders, braced legs and soleplates on both transfers. No conveyor belt, slider bed, return run, timber drum or tensioner.",
+    "Thicker helve, heavier hammer head, bearing caps/studs, trunnion plates and spring pack.",
+    "Forge arch/hood seams, fitting bench and screw vice, toolboard, die bench, drawers, forging crate, quench fittings, water pail and iron hot-work rest."
+  ],
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 1068,
+      "medium": 762,
+      "far": 687
+    },
+    "packed_images": 29
+  },
+  "tests": {
+    "asset_contract_test": {
+      "passed": true,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures"
+    },
+    "candidate_asset_test": {
+      "passed": true,
+      "summary": "CANDIDATE_ASSET_TEST: 543 checks, 0 failures"
+    },
+    "legibility_test": {
+      "passed": false,
+      "summary": "LEGIBILITY_TEST: 12 checks, 1 failures"
+    },
+    "ladder_test": {
+      "passed": false,
+      "summary": "LADDER_TEST: 23 checks, 1 failures"
+    }
+  },
+  "runtime_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/runtime-v13/preview-report.json",
+  "remaining_promotion_gates": [
+    "Owner visual approval of G1 revision.",
+    "G1 strategy terrain contrast 0.06 is below 0.10.",
+    "G1/G2 strategy silhouette difference 19% is below 20%; later family pairs remain below target in prior family review."
+  ],
+  "motion_scope": "Posed editable source assemblies; production-cycle animation not authored.",
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/g1-revision/independent-review.md",
+  "renders": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v13/press_g1-front.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v13/press_g1-reverse.png",
+    "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v13/press_g1-mechanism.png"
+  },
+  "files_sha256": {
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v13/press_g1.blend": "0a308fc05924ce96bcafdf1d2c660be6c69a1850c500808db6410c23594c7ab0",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v13/press_g1.glb": "d6ff7ca76804ac856a0955ca4ce99266de7b5c763c1dc9886a384e0db537fda0",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v13/press_g1_metrics.json": "05f97d6dce2a4a09ccd3772e145b452faee0bbee9b9e353efc3735dbc0333723",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v13/press_g1-front.png": "a309cc0ba5c8e2a607d9836e723a489c9d205c691d22bedc7717a8b429b0969f",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v13/press_g1-reverse.png": "c572dfdb52f8b0bae958fafca18182060aa5c5c26f3399130797b4f2ab1f603b",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v13/press_g1-mechanism.png": "c7c113f189236b3672bd3f893d9eae5ada0e3fee1fa2b17807fe78e7ea223c75"
+  },
+  "correction": "Owner clarified manufacturing roller-table reference. Previous canvas-conveyor interpretation superseded. Mechanical line-shaft belts retain their separate drive function."
+}

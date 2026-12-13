@@ -1,0 +1,223 @@
+{
+  "family": "mechanical_transmission",
+  "builder": "transmission_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/transmission",
+  "source_dir": "art_source/transmission",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "style_enforcement": "strict",
+  "candidates": [
+    {
+      "id": "transmission_g2",
+      "name": "Mechanical transmission G2 \u00b7 Shaft drive",
+      "ladder": "mechanical_transmission",
+      "grade": 2,
+      "tech_level": 3,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 2.6,
+      "ports": [
+        {
+          "id": "shaft_west",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_east",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 26000,
+        "medium": 15000,
+        "far": 9000,
+        "surfaces": 14
+      },
+      "moving_groups": [
+        "ShaftLine",
+        "Flywheel",
+        "OilRings",
+        "BarringGear"
+      ],
+      "motion": "articulated",
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_Flywheel"
+        ],
+        "growth_axis": "y"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_"
+      ],
+      "components": [
+        "moving_parts",
+        "frame",
+        "motor",
+        "concrete",
+        "piping"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "concept_review": "docs/asset-workflow/reviews/transmission-2026-11-09/concept-review.md",
+      "notes": "Owner-approved2026-11-11 concepts with corrected guards, routes and reachable access. Rest-pose articulated asset only; not installed.",
+      "budget_rationale": "Pre-modelling budget for real perforated guards, four bearings, drivetrain groups and independently routed lubrication equipment; strict thresholds unchanged.",
+      "lineup": [
+        {
+          "kind": "piston_chamber",
+          "offset": [
+            0,
+            -5
+          ]
+        }
+      ],
+      "tall_elements": [
+        {
+          "name": "Lubrication reservoir",
+          "x": 2.0,
+          "z": -1.2,
+          "radius": 0.4,
+          "height": 2.6
+        }
+      ]
+    },
+    {
+      "id": "transmission_g3",
+      "name": "Mechanical transmission G3 \u00b7 Direct drive",
+      "ladder": "mechanical_transmission",
+      "grade": 3,
+      "tech_level": 4,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        3,
+        3
+      ],
+      "height_max": 3.2,
+      "ports": [
+        {
+          "id": "shaft_west",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        },
+        {
+          "id": "shaft_east",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "east",
+          "kind": "two_way",
+          "transport_class": "mechanical",
+          "height": 1.05,
+          "carries": [
+            "mechanical_power"
+          ]
+        }
+      ],
+      "slot_form": "",
+      "budget": {
+        "near": 34000,
+        "medium": 20000,
+        "far": 12000,
+        "surfaces": 18
+      },
+      "moving_groups": [
+        "Spindle",
+        "ResilientCoupling",
+        "OverspeedFlyweights",
+        "BrakeCaliper"
+      ],
+      "motion": "articulated",
+      "enclosable": true,
+      "hero": {
+        "objects": [
+          "Hero_Spindle"
+        ],
+        "growth_axis": "max"
+      },
+      "accent_objects": [
+        "Accent_01_",
+        "Accent_02_",
+        "Accent_03_",
+        "Accent_04_"
+      ],
+      "components": [
+        "moving_parts",
+        "frame",
+        "piping",
+        "electrical_components",
+        "durable_alloy",
+        "motor",
+        "compressor"
+      ],
+      "runtime_budget": {
+        "visible_draw_call_delta": 128
+      },
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/mechanical_power.json",
+      "concept_review": "docs/asset-workflow/reviews/transmission-2026-11-09/concept-review.md",
+      "notes": "Owner-approved2026-11-11 concepts with corrected guards, routes and reachable access. Rest-pose articulated asset only; not installed.",
+      "budget_rationale": "Pre-modelling budget for real perforated guards, four bearings, drivetrain groups and independently routed lubrication equipment; strict thresholds unchanged.",
+      "lineup": [
+        {
+          "kind": "piston_chamber",
+          "offset": [
+            0,
+            -5
+          ]
+        }
+      ],
+      "tall_elements": [
+        {
+          "name": "Instrument beacon",
+          "x": 2.0,
+          "z": 1.9,
+          "radius": 0.4,
+          "height": 3.2
+        }
+      ]
+    }
+  ]
+}

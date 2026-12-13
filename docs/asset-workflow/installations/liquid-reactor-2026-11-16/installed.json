@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-16",
+  "asset": "liquid_reactor_g1",
+  "passed": true,
+  "approval": "Owner approved final Liquid Reactor G1 v10 with dark metal anti-slip floor, 2026-11-16.",
+  "promotion_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/liquid_reactor_g1-20261116-224926/promotion.json",
+  "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/liquid_reactor_g1-20261116-224926/backup",
+  "results": {
+    "import": 0,
+    "schema_test": 0,
+    "catalog_validation_test": 0,
+    "port_heights_test": 0,
+    "generated_modules_test": 0,
+    "asset_contract_test": 0
+  },
+  "known_baseline_failure": "style_tokens_test: burner_g3 is painted as metallurgy",
+  "behavior": "Placeable asset prototype; processing recipes unconfigured. Blender source remains staged.",
+  "editable_source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/builds/v10/liquid_reactor_g1.blend",
+  "source_sha256": "9528ddb7a1d54e72fab1746632a83d3e3f32336323c18f6d3f076abdb0b5dd69",
+  "installed_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/liquid_reactor/liquid_reactor_g1.glb",
+  "installed_glb_sha256": "d79267d6e31b81d596d3b06a008571dcde00f80865f5d9607567196c15874c67",
+  "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/liquid_reactor/liquid_reactor_g1_acceptance.json",
+  "post_install_checks": {
+    "passed": true,
+    "tests": {
+      "candidate_asset_test": {
+        "exit": 0,
+        "passed": true,
+        "known_baseline_only": false,
+        "summary": "CANDIDATE_ASSET_TEST: 252 checks, 0 failures",
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/installation/candidate_asset_test.log"
+      },
+      "style_tokens_test": {
+        "exit": 1,
+        "passed": true,
+        "known_baseline_only": true,
+        "summary": "STYLE_TOKENS_TEST: 689 checks, 1 failures",
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-reactor-2026-11-16/installation/style_tokens_test.log"
+      }
+    }
+  },
+  "footprint_m": [
+    14,
+    20
+  ],
+  "visual_profile": "tl5_plus",
+  "runtime_capture": {
+    "liquid_reactor_g1": {
+      "budget": {},
+      "budget_status": "measured_only",
+      "device": "Apple M5 Pro",
+      "draw_measurement": "viewport counters after explicit visible/hidden renders",
+      "frame_p50_ms": 11.618,
+      "frame_p95_ms": 12.82,
+      "hidden_draws": 2653,
+      "passed": true,
+      "renderer": "gl_compatibility",
+      "samples": 60,
+      "scene_draw_calls_max": 2709,
+      "scene_primitives_max": 9489214.0,
+      "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+      "texture_memory_bytes": 447356373.0,
+      "viewport": [
+        1600,
+        900
+      ],
+      "visible_draw_call_delta": 56,
+      "visible_draws": 2709
+    }
+  },
+  "appearance_review": "Installed catalog-route SW/NE screenshots visually inspected; approved dark floor, four caps, stairs, equipment and finishes retained.",
+  "capture_directory": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/installations/liquid-reactor-2026-11-16/captures"
+}

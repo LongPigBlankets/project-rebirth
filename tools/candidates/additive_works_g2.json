@@ -1,0 +1,140 @@
+{
+  "family": "additive_works",
+  "builder": "additive_works_g2_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/additive_works",
+  "source_dir": "art_source/additive_works",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "candidates": [
+    {
+      "id": "additive_works_g2",
+      "name": "Additive Works G2 · Wire-arc deposition",
+      "ladder": "additive_works",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "manufacturing",
+      "kind": "module",
+      "footprint": [
+        4,
+        3
+      ],
+      "height_max": 7.0,
+      "ports": [
+        {
+          "id": "feedstock_in",
+          "offset": [
+            0,
+            1
+          ],
+          "direction": "west",
+          "kind": "in",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "wire",
+            "sheet"
+          ]
+        },
+        {
+          "id": "parts_out",
+          "offset": [
+            3,
+            1
+          ],
+          "direction": "east",
+          "kind": "out",
+          "transport_class": "palletized",
+          "height": 0.8,
+          "carries": [
+            "parts",
+            "moving_parts"
+          ]
+        }
+      ],
+      "budget": {
+        "near": 125000,
+        "medium": 70000,
+        "far": 38000,
+        "surfaces": 58
+      },
+      "body_size_m": [
+        8,
+        6
+      ],
+      "motion": "articulated",
+      "moving_groups": [
+        "ColumnCarriage",
+        "BoomLift",
+        "Positioner",
+        "WireDrums",
+        "ExtractArm"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "y"
+      },
+      "accent_objects": [
+        "Accent_Travel",
+        "Accent_Service",
+        "Accent_Festoon",
+        "Accent_Control"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/forming_b.json",
+      "enclosable": true,
+      "components": [
+        "frame",
+        "motor",
+        "moving_parts",
+        "piping",
+        "wire",
+        "electrical_components",
+        "filter_media"
+      ],
+      "tall_elements": [
+        {
+          "name": "Festoon track",
+          "x": -1.77,
+          "z": -0.61,
+          "height": 6.57,
+          "radius": 0.18
+        }
+      ],
+      "lineup": [],
+      "port_areas": [
+        {
+          "id": "gas_area",
+          "kind": "in",
+          "area": "pipe",
+          "offset": [
+            2,
+            0
+          ],
+          "direction": "north",
+          "connections": [
+            {
+              "id": "shield_argon",
+              "transport_class": "gas",
+              "carries": [
+                "new:argon"
+              ]
+            },
+            {
+              "id": "shield_carbon_dioxide",
+              "transport_class": "gas",
+              "carries": [
+                "carbon_dioxide"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

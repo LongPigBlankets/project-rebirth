@@ -1,0 +1,293 @@
+{
+  "kind": "transmission_g2_corner",
+  "height_max": 2.6,
+  "review_state": "V3 reviewed case sizes and vent structural/gland corrections; pending saved-source rerun.",
+  "routes": [
+    {
+      "label": "NE ground fill approach",
+      "points": [
+        [
+          1.8,
+          0,
+          -3.1
+        ],
+        [
+          1.8,
+          0,
+          -2.45
+        ]
+      ],
+      "facing": "south"
+    }
+  ],
+  "poses": [],
+  "aisles": [
+    {
+      "label": "NE ground approach clear width",
+      "min": [
+        1.4,
+        0.08,
+        -2.95
+      ],
+      "max": [
+        2.2,
+        1.84,
+        -2.35
+      ],
+      "width_axis": 0
+    }
+  ],
+  "stairs": [],
+  "controls": [
+    {
+      "label": "Fill_pump_handle",
+      "feet": [
+        1.8,
+        0,
+        -2.45
+      ],
+      "facing": "south",
+      "prefix": "Fill_pump_handle",
+      "allow_crouch": false
+    },
+    {
+      "label": "Fill_connection_cap",
+      "feet": [
+        1.8,
+        0,
+        -2.45
+      ],
+      "facing": "south",
+      "prefix": "Fill_connection_cap",
+      "allow_crouch": false
+    }
+  ],
+  "arms": [
+    {
+      "side": "west",
+      "core_prefix": "Arm_west_TorqueCore",
+      "coupling_prefix": "PortFitting_shaft_west_two_coupling",
+      "guard_prefix": "Arm_west_Guard_",
+      "hub_interface": 0.54,
+      "guard_start": 0.645,
+      "minimum_core_radius": 0.1,
+      "bores": [
+        {
+          "prefix": "Hub_west_bearing_bore",
+          "radial_position": 0.66,
+          "shaft_radius": 0.08
+        },
+        {
+          "prefix": "Arm_west_BearingBore",
+          "radial_position": 2.5,
+          "shaft_radius": 0.08
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "core_prefix": "Arm_south_TorqueCore",
+      "coupling_prefix": "PortFitting_shaft_south_two_coupling",
+      "guard_prefix": "Arm_south_Guard_",
+      "hub_interface": 0.54,
+      "guard_start": 0.645,
+      "minimum_core_radius": 0.1,
+      "bores": [
+        {
+          "prefix": "Hub_south_bearing_bore",
+          "radial_position": 0.66,
+          "shaft_radius": 0.08
+        },
+        {
+          "prefix": "Arm_south_BearingBore",
+          "radial_position": 2.5,
+          "shaft_radius": 0.08
+        }
+      ]
+    }
+  ],
+  "all_core_prefixes": {
+    "west": "Arm_west_TorqueCore",
+    "east": "Arm_east_TorqueCore",
+    "north": "Arm_north_TorqueCore",
+    "south": "Arm_south_TorqueCore"
+  },
+  "joins": [
+    {
+      "label": "west pedestal to sole",
+      "a": "Arm_west_BearingPedestal",
+      "b": "Arm_west_BearingSole",
+      "tolerance": 0.004
+    },
+    {
+      "label": "west bearing supported by pedestal",
+      "a": "Arm_west_BearingBore",
+      "b": "Arm_west_BearingPedestal",
+      "tolerance": 0.004
+    },
+    {
+      "label": "west sole to bed",
+      "a": "Arm_west_BearingSole",
+      "b": "Arm_west_ConcreteBed",
+      "tolerance": 0.004
+    },
+    {
+      "label": "west feed meets manifold",
+      "a": "Arm_west_Feed",
+      "b": "FeedManifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "west feed meets bearing",
+      "a": "Arm_west_Feed",
+      "b": "Arm_west_BearingBore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "west drain meets manifold",
+      "a": "Arm_west_Drain",
+      "b": "DrainManifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "west drain meets bearing",
+      "a": "Arm_west_Drain",
+      "b": "Arm_west_BearingBore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "west pipe supports grounded",
+      "a": "Arm_west_PipeSupport",
+      "b": "Arm_west_PipeSupportFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "south pedestal to sole",
+      "a": "Arm_south_BearingPedestal",
+      "b": "Arm_south_BearingSole",
+      "tolerance": 0.004
+    },
+    {
+      "label": "south bearing supported by pedestal",
+      "a": "Arm_south_BearingBore",
+      "b": "Arm_south_BearingPedestal",
+      "tolerance": 0.004
+    },
+    {
+      "label": "south sole to bed",
+      "a": "Arm_south_BearingSole",
+      "b": "Arm_south_ConcreteBed",
+      "tolerance": 0.004
+    },
+    {
+      "label": "south feed meets manifold",
+      "a": "Arm_south_Feed",
+      "b": "FeedManifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "south feed meets bearing",
+      "a": "Arm_south_Feed",
+      "b": "Arm_south_BearingBore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "south drain meets manifold",
+      "a": "Arm_south_Drain",
+      "b": "DrainManifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "south drain meets bearing",
+      "a": "Arm_south_Drain",
+      "b": "Arm_south_BearingBore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "south pipe supports grounded",
+      "a": "Arm_south_PipeSupport",
+      "b": "Arm_south_PipeSupportFoot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Collection pot on pad",
+      "a": "Scavenge_collection_pot",
+      "b": "Scavenge_pot_pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Scavenge pump on foot",
+      "a": "Scavenge_pump",
+      "b": "Scavenge_pump_foot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Scavenge motor on foot",
+      "a": "Scavenge_motor",
+      "b": "Scavenge_motor_foot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Reservoir stand on pad",
+      "a": "Reservoir_stand_leg",
+      "b": "Reservoir_station_pad",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Reservoir shelf to legs",
+      "a": "Reservoir_stand_shelf",
+      "b": "Reservoir_stand_leg",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Reservoir on shelf",
+      "a": "Elevated_oil_reservoir",
+      "b": "Reservoir_stand_shelf",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Fill pedestal on foot",
+      "a": "Fill_pump_pedestal",
+      "b": "Fill_pump_ground_foot",
+      "tolerance": 0.004
+    },
+    {
+      "label": "Fill pump on pedestal",
+      "a": "Fill_transfer_pump",
+      "b": "Fill_pump_pedestal",
+      "tolerance": 0.004
+    }
+  ],
+  "separations": [
+    {
+      "label": "west core clears guards",
+      "a": "Arm_west_TorqueCore",
+      "b": "Arm_west_Guard_"
+    },
+    {
+      "label": "west coupling clears guards",
+      "a": "Arm_west_Coupling",
+      "b": "Arm_west_Guard_"
+    },
+    {
+      "label": "south core clears guards",
+      "a": "Arm_south_TorqueCore",
+      "b": "Arm_south_Guard_"
+    },
+    {
+      "label": "south coupling clears guards",
+      "a": "Arm_south_Coupling",
+      "b": "Arm_south_Guard_"
+    },
+    {
+      "label": "west bearing housing clears guard panels",
+      "a": "Arm_west_BearingBore",
+      "b": "Arm_west_Guard_"
+    },
+    {
+      "label": "south bearing housing clears guard panels",
+      "a": "Arm_south_BearingBore",
+      "b": "Arm_south_Guard_"
+    }
+  ]
+}

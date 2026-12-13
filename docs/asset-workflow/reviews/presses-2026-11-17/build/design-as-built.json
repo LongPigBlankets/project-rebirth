@@ -1,0 +1,10 @@
+{
+  "source_of_truth": "Approved concepts plus staged builders and this record; old original-brief motion prose is not an implemented cycle.",
+  "mechanisms": {
+    "g1": "One pivot at(.1,1.8,.15); overhead cam depresses tail; parallel NS belt reductions. Manual shear has lever, supported shaft and rod.",
+    "g2": "2.6m board; opposed X-axis rolls pinch .12m Z thickness. Supported trim crank and motor belt.",
+    "g3": "Carriage travels through 1.2m bed channel; 1.45m removable bolster bridges cheeks. Three aligned motor/pump drives, pressure manifold, distinct crown pressure/return nozzles and filtered return.",
+    "g4": "Approved above-grade lower closure and load carriage supersede legacy top-swing-lid prose. Handling scissors separate from reaction ring and retracted wedges.3.6m robot reach; open transfer faces; gas lines outside yoke."
+  },
+  "motion_scope": "Separate editable assemblies; joint articulation and production-cycle validation remain future work."
+}

@@ -1,0 +1,11 @@
+{
+  "status": "dry_run",
+  "model": "gpt-image-2.5-sunburst-2026-09-08",
+  "endpoint": "/images/edits",
+  "output": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/boiler-g2/concept-v1.png",
+  "prompt_characters": 8688,
+  "reference_count": 1,
+  "size": "1536x1024",
+  "quality": "low",
+  "message": "No files written, no API call. Add --execute to make ONE paid request."
+}

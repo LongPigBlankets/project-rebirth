@@ -1,0 +1,329 @@
+{
+  "family": "liquid_storage",
+  "builder": "liquid_storage_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/liquid_storage",
+  "source_dir": "art_source/liquid_storage",
+  "style_enforcement": "strict",
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "candidates": [
+    {
+      "id": "liquid_storage_g1",
+      "name": "Liquid Storage G1 \u00b7 Riveted tank",
+      "kind": "building",
+      "grade": 1,
+      "tech_level": 2,
+      "industry": "chemistry",
+      "height_max": 7.2,
+      "footprint": [
+        3,
+        3
+      ],
+      "ports": [
+        {
+          "id": "liquid_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "tar",
+            "crude_oil",
+            "acid",
+            "diesel"
+          ]
+        },
+        {
+          "id": "liquid_out",
+          "offset": [
+            1,
+            2
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "tar",
+            "crude_oil",
+            "acid",
+            "diesel"
+          ]
+        }
+      ],
+      "ladder": "liquid_storage",
+      "enclosable": false,
+      "motion": "articulated",
+      "moving_groups": [
+        "FloatCounterweight",
+        "DrawCock",
+        "Manway"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Gauge",
+        "Accent_Valve"
+      ],
+      "components": [
+        "vessel",
+        "piping",
+        "brick",
+        "sawn_lumber",
+        "fastener"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "budget": {
+        "near": 63000,
+        "medium": 32000,
+        "far": 15000,
+        "surfaces": 28
+      },
+      "budget_rationale": "Detailed tank seams, transfer equipment and guarded access, simplified per distance.",
+      "slot_form": "",
+      "tall_elements": [
+        {
+          "name": "Gooseneck vent",
+          "x": 0.41,
+          "z": -0.47,
+          "height": 7.2,
+          "radius": 0.2
+        }
+      ]
+    },
+    {
+      "id": "liquid_storage_g2",
+      "name": "Liquid Storage G2 \u00b7 Industrial floating-roof tank",
+      "kind": "building",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "chemistry",
+      "height_max": 13.6,
+      "footprint": [
+        6,
+        6
+      ],
+      "ports": [
+        {
+          "id": "liquid_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "crude_oil",
+            "diesel",
+            "naphtha",
+            "water",
+            "acid"
+          ]
+        },
+        {
+          "id": "liquid_out",
+          "offset": [
+            1,
+            5
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "crude_oil",
+            "diesel",
+            "naphtha",
+            "water",
+            "acid"
+          ]
+        }
+      ],
+      "ladder": "liquid_storage",
+      "enclosable": false,
+      "motion": "articulated",
+      "moving_groups": [
+        "FloatingRoof",
+        "RollingLadder",
+        "MixerShaft",
+        "GaugeCounter"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Gauge",
+        "Accent_Valve",
+        "Accent_Cable",
+        "Accent_Starter",
+        "Accent_Guard",
+        "Accent_Mixer"
+      ],
+      "components": [
+        "vessel",
+        "piping",
+        "concrete",
+        "motor",
+        "moving_parts",
+        "frame",
+        "sheet"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "budget": {
+        "near": 105000,
+        "medium": 54000,
+        "far": 25000,
+        "surfaces": 28
+      },
+      "budget_rationale": "Detailed tank seams, transfer equipment and guarded access, simplified per distance.",
+      "slot_form": "",
+      "tall_elements": [
+        {
+          "name": "Gauge head",
+          "x": -0.99,
+          "z": -4.46,
+          "height": 13.6,
+          "radius": 0.2
+        }
+      ]
+    },
+    {
+      "id": "liquid_storage_g3",
+      "name": "Liquid Storage G3 \u00b7 Automated twin-tank farm",
+      "kind": "building",
+      "grade": 3,
+      "tech_level": 5,
+      "industry": "chemistry",
+      "height_max": 9.8,
+      "footprint": [
+        8,
+        6
+      ],
+      "ports": [
+        {
+          "id": "liquid_in",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "tar",
+            "crude_oil",
+            "acid",
+            "diesel",
+            "naphtha"
+          ]
+        },
+        {
+          "id": "liquid_out",
+          "offset": [
+            1,
+            5
+          ],
+          "direction": "south",
+          "kind": "out",
+          "transport_class": "liquid",
+          "height": 0.65,
+          "carries": [
+            "water",
+            "tar",
+            "crude_oil",
+            "acid",
+            "diesel",
+            "naphtha"
+          ]
+        }
+      ],
+      "ladder": "liquid_storage",
+      "enclosable": false,
+      "motion": "articulated",
+      "moving_groups": [
+        "PumpRotor",
+        "LevelTapes",
+        "ValveHandwheels",
+        "PVValves",
+        "ValvePositionIndicators"
+      ],
+      "hero": {
+        "objects": [
+          "Hero_"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Accent_Gauge",
+        "Accent_Valve",
+        "Accent_Cable",
+        "Accent_Starter",
+        "Accent_Radar",
+        "Accent_Control",
+        "Accent_Actuator"
+      ],
+      "components": [
+        "vessel",
+        "piping",
+        "concrete",
+        "motor",
+        "moving_parts",
+        "frame"
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/civic_storage.json",
+      "budget": {
+        "near": 105000,
+        "medium": 54000,
+        "far": 25000,
+        "surfaces": 28
+      },
+      "budget_rationale": "Paired welded tank shells, access stairs, valve drives, radar instruments and transfer controls, simplified by viewing distance.",
+      "below_ground": [
+        [
+          "Static",
+          -1.55,
+          [
+            -7.3,
+            7.3
+          ],
+          [
+            -5.75,
+            4.72
+          ]
+        ]
+      ],
+      "slot_form": "",
+      "tall_elements": [
+        {
+          "name": "Pressure vent",
+          "x": 3.3,
+          "z": -1.5,
+          "height": 9.8,
+          "radius": 0.2
+        }
+      ]
+    }
+  ]
+}

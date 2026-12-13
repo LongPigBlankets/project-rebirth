@@ -1,0 +1,15 @@
+{
+  "assets": [
+    "generator_g5",
+    "generator_g6"
+  ],
+  "captures": [
+    "res://docs/asset-workflow/installations/generators-g5-g6-2026-11-14/captures/generator_g5-front.png",
+    "res://docs/asset-workflow/installations/generators-g5-g6-2026-11-14/captures/generator_g5-reverse.png",
+    "res://docs/asset-workflow/installations/generators-g5-g6-2026-11-14/captures/generator_g6-front.png",
+    "res://docs/asset-workflow/installations/generators-g5-g6-2026-11-14/captures/generator_g6-reverse.png",
+    "res://docs/asset-workflow/installations/generators-g5-g6-2026-11-14/captures/lineup.png"
+  ],
+  "failures": [],
+  "source": "actual installed world-view routes"
+}

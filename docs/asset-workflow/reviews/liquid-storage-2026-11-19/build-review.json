@@ -1,0 +1,129 @@
+{
+  "status": "owner-approved-and-installed",
+  "version": "swap2",
+  "installed": true,
+  "grade_comparison": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/comparison-swap2.jpg",
+  "runtime_preview": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/runtime-swap2/preview-report.json",
+  "preview_passed": false,
+  "tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/runtime-swap2/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 533 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/runtime-swap2/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 18 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/runtime-swap2/legibility_test.log",
+      "passed": true
+    },
+    "ladder_test": {
+      "exit": 1,
+      "script_errors": 0,
+      "summary": "LADDER_TEST: 32 checks, 1 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/runtime-swap2/ladder_test.log",
+      "passed": false
+    }
+  },
+  "assets": [
+    {
+      "approval_status": "owner-approved-and-installed",
+      "id": "liquid_storage_g1",
+      "tech_level": 2,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g1-swap2/liquid_storage_g1.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g1-swap2/liquid_storage_g1.glb",
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g1-swap2/liquid_storage_g1-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g1-swap2/liquid_storage_g1-reverse.png",
+        "detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g1-swap2/liquid_storage_g1-detail.png"
+      },
+      "files_sha256": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g1-swap2/liquid_storage_g1.blend": "be35e5ce4bee07e3d2d7fe69967b222a0771b7ba9b5fb57ae7735308f1392dd0",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g1-swap2/liquid_storage_g1.glb": "cbf3b757bcfd32943b5cae5f3dc3b77b936826e563c2cd8c0b3245352e72b8cf",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g1-swap2/liquid_storage_g1_metrics.json": "b028b7f3ddc4e20a7b118c1fdaccf4922652ce60dd71abd0b3d47b255690fa3a",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g1-swap2/liquid_storage_g1-front.png": "d5d1d3a3bb48b798ebb668abe707e8eb34d65030cc7cff55f22e6c69d3c62611",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g1-swap2/liquid_storage_g1-reverse.png": "46bf0ec4cf0f5cd90757e7d6459337d4f7342f9ffb9b9188b6655edb521d4146",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g1-swap2/liquid_storage_g1-detail.png": "0d81890881d75351da64f1d559ac61640214635851a6183432f8bce71abe687b",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/runtime-swap2/preview-report.json": "f8b94df9ba2465a96a032e187fbd1dea04ab426ff2234f2f9506382f3f97f02d",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g1-swap2/build-report.json": "cfbafc6c05201d25d0657d8af04958e8a6961c13ad8c05754c4209f87db43121"
+      }
+    },
+    {
+      "approval_status": "owner-approved-and-installed",
+      "id": "liquid_storage_g2",
+      "tech_level": 4,
+      "footprint_m": [
+        12,
+        12
+      ],
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g2-swap2/liquid_storage_g2.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g2-swap2/liquid_storage_g2.glb",
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g2-swap2/liquid_storage_g2-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g2-swap2/liquid_storage_g2-reverse.png",
+        "detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g2-swap2/liquid_storage_g2-detail.png"
+      },
+      "files_sha256": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g2-swap2/liquid_storage_g2.blend": "4598b1928fa00781e0dc94502cbf395b0756e5b97bffb46e46e32753276d7fec",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g2-swap2/liquid_storage_g2.glb": "c1f5315b5f5a88a2740b4f97ba7869dae70cce925c1e06839845d25770532fc5",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g2-swap2/liquid_storage_g2_metrics.json": "9f80d2258463ec381a2422c0dcbc8a1f3572338586cc5acfb6a78a0e6485ce4a",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g2-swap2/liquid_storage_g2-front.png": "6ece1420cfb8b0f8ff5b7f8bf00f798dc9563289c917bd68e2ec8f375eb8f281",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g2-swap2/liquid_storage_g2-reverse.png": "a1116dc83e4e1a273d424a9b22d99d1c0275520dbee7ae2dc44acc620a5d38c8",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g2-swap2/liquid_storage_g2-detail.png": "80bb9dc3d38f58246e9bb797f89142490f133504ddb3f505a9c686421ddd9dfc",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/runtime-swap2/preview-report.json": "f8b94df9ba2465a96a032e187fbd1dea04ab426ff2234f2f9506382f3f97f02d",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g2-swap2/build-report.json": "c4c0266da10618a70a252b11d41cd6144d196241522e0a2bb12063d59a144f43"
+      }
+    },
+    {
+      "approval_status": "owner-approved-and-installed",
+      "id": "liquid_storage_g3",
+      "tech_level": 5,
+      "footprint_m": [
+        16,
+        12
+      ],
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g3-swap2/liquid_storage_g3.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g3-swap2/liquid_storage_g3.glb",
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g3-swap2/liquid_storage_g3-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g3-swap2/liquid_storage_g3-reverse.png",
+        "detail": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g3-swap2/liquid_storage_g3-detail.png"
+      },
+      "files_sha256": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g3-swap2/liquid_storage_g3.blend": "654963a7f4cc0945846ce2886f1ad419320385cd5d57cd121b80b3ab91da5c0e",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g3-swap2/liquid_storage_g3.glb": "5de71c96d5eece661b1151efd834afb4ed8ea314a51c400a3da81f918e2b2c1d",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g3-swap2/liquid_storage_g3_metrics.json": "4f39eddc22a4d57b7f4a1e04419afa2878cf014e319b66ff23a933545f551f6c",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g3-swap2/liquid_storage_g3-front.png": "7067e36d341aaa535efd33d81d15bf578e3b0f411fc1222fa35bc0bceebce82b",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g3-swap2/liquid_storage_g3-reverse.png": "cfe1e61dd861b752fd52cce97b7f2e032030041ff98e4686dfce318fa082ff60",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/renders/g3-swap2/liquid_storage_g3-detail.png": "61e207d27178f2699b195346d2037bd2d170b4b7026dbd9a99aee360048d1421",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/runtime-swap2/preview-report.json": "f8b94df9ba2465a96a032e187fbd1dea04ab426ff2234f2f9506382f3f97f02d",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/liquid-storage-2026-11-19/builds/g3-swap2/build-report.json": "fd2e03923e07dab2e97e60bc4d2ce736a33d37fc1c0a2a6afa7771afa93bbfd3"
+      }
+    }
+  ],
+  "installation_receipt": "docs/asset-workflow/installations/liquid-storage-2026-11-20/installed.json",
+  "approval_exception": {
+    "pair": [
+      "liquid_storage_g1",
+      "liquid_storage_g2"
+    ],
+    "test": "ladder_test",
+    "measured_percent": 15,
+    "target_percent": 20,
+    "approval": "Owner approved installation of Liquid Storage G1\u2013G3 swap2 on 2026-11-20, including the disclosed G1/G2 silhouette result (15% against 20%)."
+  }
+}

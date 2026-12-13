@@ -1,0 +1,535 @@
+{
+  "kind": "transmission_g3",
+  "height_max": 3.2,
+  "review_state": "V7 raised south deck: explicit supported tread poses plus level deck routes; north/control tests retained. Discrete step transfers checked by separate diagnostic.",
+  "routes": [
+    {
+      "label": "South ground stair approach",
+      "points": [
+        [
+          0,
+          0,
+          2.95
+        ],
+        [
+          0,
+          0,
+          2.81
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "South top tread to raised deck",
+      "points": [
+        [
+          0,
+          0.45,
+          1.9
+        ],
+        [
+          0,
+          0.45,
+          1.26
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "South raised deck east route",
+      "points": [
+        [
+          0,
+          0.45,
+          1.26
+        ],
+        [
+          1.4,
+          0.45,
+          1.26
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "South raised deck west route",
+      "points": [
+        [
+          0,
+          0.45,
+          1.26
+        ],
+        [
+          -1.4,
+          0.45,
+          1.26
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "North gate into aisle",
+      "points": [
+        [
+          0,
+          0,
+          -2.8
+        ],
+        [
+          0,
+          0,
+          -1.26
+        ],
+        [
+          -1.4,
+          0,
+          -1.26
+        ]
+      ],
+      "facing": "south"
+    },
+    {
+      "label": "Instrument approach",
+      "points": [
+        [
+          2,
+          0,
+          2.9
+        ],
+        [
+          2,
+          0,
+          2.55
+        ]
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "Air oil control approach",
+      "points": [
+        [
+          -0.6,
+          0,
+          -2.7
+        ],
+        [
+          -0.6,
+          0,
+          -2.2
+        ],
+        [
+          -1.05,
+          0,
+          -2.2
+        ]
+      ],
+      "facing": "west"
+    },
+    {
+      "label": "North east trip approach",
+      "points": [
+        [
+          2.08,
+          0,
+          -2.8
+        ],
+        [
+          2.08,
+          0,
+          -1.26
+        ]
+      ],
+      "facing": "south"
+    },
+    {
+      "label": "North aisle to west brake",
+      "points": [
+        [
+          -1.4,
+          0,
+          -1.26
+        ],
+        [
+          -1.85,
+          0,
+          -1.26
+        ]
+      ],
+      "facing": "south"
+    },
+    {
+      "label": "Regulator to reservoir fill",
+      "points": [
+        [
+          -1.05,
+          0,
+          -2.2
+        ],
+        [
+          -1.1,
+          0,
+          -2.36
+        ]
+      ],
+      "facing": "west"
+    }
+  ],
+  "poses": [
+    {
+      "label": "South stair tread 1 supported stance",
+      "feet": [
+        0,
+        0.15,
+        2.5
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "South stair tread 2 supported stance",
+      "feet": [
+        0,
+        0.3,
+        2.2
+      ],
+      "facing": "north"
+    },
+    {
+      "label": "South stair tread 3 supported stance",
+      "feet": [
+        0,
+        0.45,
+        1.9
+      ],
+      "facing": "north"
+    }
+  ],
+  "aisles": [
+    {
+      "label": "South raised maintenance aisle",
+      "min": [
+        -1.75,
+        0.53,
+        0.86
+      ],
+      "max": [
+        1.75,
+        2.29,
+        1.66
+      ],
+      "width_axis": 2
+    },
+    {
+      "label": "North maintenance aisle",
+      "min": [
+        -1.75,
+        0.08,
+        -1.66
+      ],
+      "max": [
+        1.75,
+        1.84,
+        -0.86
+      ],
+      "width_axis": 2
+    }
+  ],
+  "controls": [
+    {
+      "label": "Trip reset",
+      "feet": [
+        2.08,
+        0,
+        -1.26
+      ],
+      "facing": "south",
+      "prefix": "Trip_reset_knob"
+    },
+    {
+      "label": "Manual brake release",
+      "feet": [
+        -1.85,
+        0,
+        -1.26
+      ],
+      "facing": "south",
+      "prefix": "Brake_manual_release_handle"
+    },
+    {
+      "label": "Local mist regulator",
+      "feet": [
+        -1.05,
+        0,
+        -2.2
+      ],
+      "facing": "west",
+      "prefix": "Mist_regulator_handle"
+    },
+    {
+      "label": "Local mist reservoir fill",
+      "feet": [
+        -1.1,
+        0,
+        -2.36
+      ],
+      "facing": "west",
+      "prefix": "Mist_oil_fill_cap"
+    },
+    {
+      "label": "Instrument acknowledgment",
+      "feet": [
+        2,
+        0,
+        2.55
+      ],
+      "facing": "north",
+      "prefix": "Instrument_acknowledge_button"
+    },
+    {
+      "label": "Instrument service latch",
+      "feet": [
+        2,
+        0,
+        2.55
+      ],
+      "facing": "north",
+      "prefix": "Instrument_service_latch"
+    }
+  ],
+  "torque_parts": [
+    {
+      "prefix": "Torque_WestStub"
+    },
+    {
+      "prefix": "Torque_EastStub"
+    },
+    {
+      "prefix": "Hero_Spindle_main"
+    },
+    {
+      "prefix": "Torque_GearCoupling"
+    },
+    {
+      "prefix": "PortFitting_shaft_west_two_coupling"
+    },
+    {
+      "prefix": "PortFitting_shaft_east_two_coupling"
+    }
+  ],
+  "bearing_bores": [
+    {
+      "prefix": "Bearing_01_Bore",
+      "x": -2.3,
+      "shaft_radius": 0.08
+    },
+    {
+      "prefix": "Bearing_02_Bore",
+      "x": -1.4,
+      "shaft_radius": 0.08
+    },
+    {
+      "prefix": "Bearing_03_Bore",
+      "x": 1.4,
+      "shaft_radius": 0.08
+    },
+    {
+      "prefix": "Bearing_04_Bore",
+      "x": 2.3,
+      "shaft_radius": 0.08
+    }
+  ],
+  "guard_regions": [
+    {
+      "label": "Complete guarded shaft length up to standard docking fittings",
+      "prefixes": [
+        "Guard_G3_"
+      ],
+      "x": [
+        -2.84,
+        2.84
+      ]
+    }
+  ],
+  "joins": [
+    {
+      "label": "Bearing 1 oil supply endpoint",
+      "a": "Mist_bearing_feed_00",
+      "b": "Bearing_01_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 1 drain endpoint",
+      "a": "Mist_bearing_drain_00",
+      "b": "Bearing_01_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 1 supply manifold branch",
+      "a": "Mist_bearing_feed_00",
+      "b": "Mist_supply_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 1 vent endpoint",
+      "a": "Mist_bearing_vent_00",
+      "b": "Bearing_01_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 2 oil supply endpoint",
+      "a": "Mist_bearing_feed_01",
+      "b": "Bearing_02_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 2 drain endpoint",
+      "a": "Mist_bearing_drain_01",
+      "b": "Bearing_02_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 2 supply manifold branch",
+      "a": "Mist_bearing_feed_01",
+      "b": "Mist_supply_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 2 vent endpoint",
+      "a": "Mist_bearing_vent_01",
+      "b": "Bearing_02_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 3 oil supply endpoint",
+      "a": "Mist_bearing_feed_02",
+      "b": "Bearing_03_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 3 drain endpoint",
+      "a": "Mist_bearing_drain_02",
+      "b": "Bearing_03_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 3 supply manifold branch",
+      "a": "Mist_bearing_feed_02",
+      "b": "Mist_supply_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 3 vent endpoint",
+      "a": "Mist_bearing_vent_02",
+      "b": "Bearing_03_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 4 oil supply endpoint",
+      "a": "Mist_bearing_feed_03",
+      "b": "Bearing_04_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 4 drain endpoint",
+      "a": "Mist_bearing_drain_03",
+      "b": "Bearing_04_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 4 supply manifold branch",
+      "a": "Mist_bearing_feed_03",
+      "b": "Mist_supply_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Bearing 4 vent endpoint",
+      "a": "Mist_bearing_vent_03",
+      "b": "Bearing_04_Bore",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Trip pickup to east bellcrank",
+      "a": "Trip_pickup_lever",
+      "b": "Trip_east_bellcrank",
+      "tolerance": 0.025
+    },
+    {
+      "label": "East bellcrank to pull rod",
+      "a": "Trip_east_bellcrank",
+      "b": "Trip_pull_rod",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Pull rod to west bellcrank",
+      "a": "Trip_pull_rod",
+      "b": "Trip_west_bellcrank",
+      "tolerance": 0.025
+    },
+    {
+      "label": "West bellcrank to brake release",
+      "a": "Trip_west_bellcrank",
+      "b": "Brake_release_link",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Brake release to caliper",
+      "a": "Brake_release_link",
+      "b": "BrakeCaliper_bridge",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Mist regulator to manifold",
+      "a": "Mist_regulator_to_manifold",
+      "b": "Mist_metering_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Mist local feed to distribution",
+      "a": "Mist_feed_station_riser",
+      "b": "Mist_supply_manifold",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Collection return enters low pot",
+      "a": "Mist_collection_return",
+      "b": "Mist_scavenge_pot",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Scavenge pump suction joins pot",
+      "a": "Mist_scavenge_suction",
+      "b": "Mist_scavenge_pot",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Scavenge pump suction joins pump",
+      "a": "Mist_scavenge_suction",
+      "b": "Mist_scavenge_pump",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Scavenge discharge joins pump",
+      "a": "Mist_scavenge_discharge",
+      "b": "Mist_scavenge_pump",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Scavenge discharge enters collection vessel",
+      "a": "Mist_scavenge_discharge",
+      "b": "Mist_collection_vessel",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Vent header to separator route",
+      "a": "Mist_vent_header",
+      "b": "Mist_separator_inlet",
+      "tolerance": 0.025
+    },
+    {
+      "label": "Vent route enters separator",
+      "a": "Mist_separator_inlet",
+      "b": "Mist_separator",
+      "tolerance": 0.025
+    }
+  ],
+  "reliefs": []
+}

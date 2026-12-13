@@ -1,0 +1,36 @@
+{
+  "asset": "storage_g3",
+  "grade": 3,
+  "tech_level": 4,
+  "status": "awaiting-owner-render-approval",
+  "installed": false,
+  "footprint_m": [
+    8,
+    10
+  ],
+  "height_m": 10.441,
+  "reference": ".asset-image/dry-storage-2026-11-20/concepts/storage_g3-v1.png",
+  "layout": "Two working-width shutter bays fit the 8 m south face. Side palletized connections and lift tables meet the raised receiving floor.",
+  "motion": "Posed articulated assemblies",
+  "source": ".asset-image/dry-storage-2026-11-20/builds/g3-v8/storage_g3.blend",
+  "glb": ".asset-image/dry-storage-2026-11-20/builds/g3-v8/storage_g3.glb",
+  "renders": {
+    "overview": ".asset-image/dry-storage-2026-11-20/builds/g3-v8/overview.png",
+    "reverse": ".asset-image/dry-storage-2026-11-20/builds/g3-v8/reverse.png",
+    "loading": ".asset-image/dry-storage-2026-11-20/builds/g3-v8/loading.png",
+    "rack-layout": ".asset-image/dry-storage-2026-11-20/builds/g3-v8/rack-layout.png"
+  },
+  "working_views": ".asset-image/dry-storage-2026-11-20/builds/g3-v8/working-views.jpg",
+  "godot_preview": ".asset-image/dry-storage-2026-11-20/g3-preview-v8/preview-report.json",
+  "g2_to_g3_silhouette_difference_percent": 25,
+  "ladder_exceptions": [
+    "storage_g2 silhouette differs from storage by 14 % (minimum 20 %)"
+  ],
+  "g2_exception_record": "art_source/storage/storage_g2_acceptance.json",
+  "ladder_preview": ".asset-image/dry-storage-2026-11-20/g3-ladder-v8/preview-report.json",
+  "godot_checks": {
+    "asset_contract_test": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+    "candidate_asset_test": "CANDIDATE_ASSET_TEST: 273 checks, 0 failures",
+    "legibility_test": "LEGIBILITY_TEST: 7 checks, 0 failures"
+  }
+}

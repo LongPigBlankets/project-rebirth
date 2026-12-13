@@ -1,0 +1,16 @@
+{
+  "source": ".asset-image/transmission-2026-11-11/builds/transmission_g3-v2/transmission_g3.blend",
+  "source_sha256": "e0fea33ee5bd547bc2a04a3127ddd95695230836fcc5a12adda3f0308bf4cbe3",
+  "method": "Read-only background Blender reopen; world-space triangle BVH overlap of selected mechanism meshes against every Guard_G3_ mesh. No source edits or exports.",
+  "overlaps": {
+    "Trip_station_foot": [],
+    "Trip_latch_fork": [],
+    "Trip_pull_rod": [
+      "Guard_G3_01_end_mesh",
+      "Guard_G3_01_end_mesh.001",
+      "Guard_G3_03_end_mesh",
+      "Guard_G3_03_end_mesh.001"
+    ],
+    "Brake_caliper_support": []
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-17",
+  "status": "awaiting-owner-visual-review",
+  "installed": false,
+  "concepts_approved": true,
+  "footprint_m": [
+    12,
+    6
+  ],
+  "scope": "Editable Blender sources and GLB review exports. No installation, recipe or production-cycle animation changes.",
+  "motion_scope": "Separate editable assemblies; joint articulation and production-cycle validation remain future work.",
+  "tests": {
+    "asset_contract_test": {
+      "passed": true,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures"
+    },
+    "candidate_asset_test": {
+      "passed": true,
+      "summary": "CANDIDATE_ASSET_TEST: 1131 checks, 0 failures"
+    },
+    "legibility_test": {
+      "passed": true,
+      "summary": "LEGIBILITY_TEST: 24 checks, 0 failures"
+    },
+    "ladder_test": {
+      "passed": false,
+      "summary": "LADDER_TEST: 38 checks, 3 failures"
+    }
+  },
+  "remaining_promotion_gates": [
+    "Adjacent strategy silhouettes below20percent separation; preserve approved layouts for this visual review, revise before installation.",
+    "Owner appearance approval."
+  ],
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/build/independent-review.md",
+  "assets": [
+    {
+      "id": "press_g1",
+      "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v9",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v9/press_g1.blend",
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v9/press_g1-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v9/press_g1-reverse.png",
+        "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v9/press_g1-mechanism.png"
+      },
+      "files_sha256": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v9/press_g1.blend": "77317a5c1ea6da9cc9e179121cd07ea4ce53df1b066e1f09f59cf6907d1659c6",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v9/press_g1.glb": "83afbe79ffc4ae85a04bda9d2b93cec603be7af1bd9bbf076c3f99858f1584df",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v9/press_g1_metrics.json": "970f5e0a006360d9d9d738766226f3c39997817b02ae91237b6d447d091ef499",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v9/press_g1-front.png": "3a5000830ac0dd6ead07d9f81300eb7089b5011cace8346a09ee3c16042ffecc",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v9/press_g1-reverse.png": "c971d19001afcc924abab9084c8827da6358d35857ef5a0561b14750e0b2d3ed",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v9/press_g1-mechanism.png": "31e2c2c0ed1199c078b26aa8b4992affd750628f79a3575400684ed834d1c277"
+      },
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 619,
+          "medium": 436,
+          "far": 393
+        },
+        "packed_images": 25
+      },
+      "coverage_problems": []
+    },
+    {
+      "id": "press_g2",
+      "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v9",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v9/press_g2.blend",
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v9/press_g2-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v9/press_g2-reverse.png",
+        "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v9/press_g2-mechanism.png"
+      },
+      "files_sha256": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v9/press_g2.blend": "31ad83cfb2d353e0d4546154fc3b5f252d994884903b88af283832b44814a50b",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v9/press_g2.glb": "e6ce6ff412e13fc66689d4799016925fff6f4412eb7f41fdfcefbfd0aa95c15f",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g2-v9/press_g2_metrics.json": "0be31b4ca07c712f9fbd5c61cbd5b862834b0abb838cd5870e96fc2081c54d10",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v9/press_g2-front.png": "c25cbdbe28bea5adf4cd7c220b37a6e17f92fe05abc2951fd654904cd6f29816",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v9/press_g2-reverse.png": "b7609590337dcdea7f7644ce2bb4385f618b3a356179cb36de50bb58f8c47fd6",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g2-v9/press_g2-mechanism.png": "0114acf343b38c980b7bfaae9d73a868884f7cb061d30f0fc7c60a16430458e1"
+      },
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 768,
+          "medium": 522,
+          "far": 449
+        },
+        "packed_images": 25
+      },
+      "coverage_problems": []
+    },
+    {
+      "id": "press_g3",
+      "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v10",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v10/press_g3.blend",
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v10/press_g3-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v10/press_g3-reverse.png",
+        "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v10/press_g3-mechanism.png"
+      },
+      "files_sha256": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v10/press_g3.blend": "a7f728cacd60635719bc4d56d5e460258096f6df16d36ecd7d1449053de436de",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v10/press_g3.glb": "caee63e85b673ea596acff13fa0727805168e3eee701b931a610838274956175",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g3-v10/press_g3_metrics.json": "1ce4def62e63b7df54569631cc873d8cc80e48798effb5dd094ee40a0c6b4246",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v10/press_g3-front.png": "dc96f192cb362b8c5e7c4dd395d21c5784a80f8d60382e33429098eb5a7c682c",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v10/press_g3-reverse.png": "d586a1eadc2fb69f83a3a060de0e93ac113f959f69511436034adc93b0d5f9a4",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g3-v10/press_g3-mechanism.png": "1b5b7e9f49ac3f4679611678acc8a5fea4b434c120475e0ef44e84e83fa9cfa9"
+      },
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 949,
+          "medium": 605,
+          "far": 529
+        },
+        "packed_images": 28
+      },
+      "coverage_problems": []
+    },
+    {
+      "id": "press_g4",
+      "build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v9",
+      "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v9/press_g4.blend",
+      "renders": {
+        "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v9/press_g4-front.png",
+        "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v9/press_g4-reverse.png",
+        "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v9/press_g4-mechanism.png"
+      },
+      "files_sha256": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v9/press_g4.blend": "b08672fae0ed2c43f665076375230897b1c7b2f5ef9e060129ea268136c84198",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v9/press_g4.glb": "56a6433bf7df1412c3ca9fd00ac783231df39bf9060f99d6c3a5bfe6a281252f",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g4-v9/press_g4_metrics.json": "1cf20ebdae2b5f3a9b8e728bbe8f0a3a4143b2107fd2ee1f66114224bfdc33d9",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v9/press_g4-front.png": "a75034ec1483710af66286ee85488cd7435d5ccd7b11bb1f883c009f9c401097",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v9/press_g4-reverse.png": "b85030801dcb29e275d5b9be3d99508e1ef045ec25f527a72b8161ee57918339",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g4-v9/press_g4-mechanism.png": "0be841252d45621156e1669fe49a53a7a9c1d73db9961285f20f26b9136fa795"
+      },
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 795,
+          "medium": 498,
+          "far": 431
+        },
+        "packed_images": 28
+      },
+      "coverage_problems": []
+    }
+  ],
+  "superseded_assets": {
+    "press_g1": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/family-legibility/review.json",
+    "press_g2": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/family-legibility/review.json",
+    "press_g3": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/family-legibility/review.json",
+    "press_g4": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/family-legibility/review.json"
+  }
+}

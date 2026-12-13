@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-17",
+  "asset_id": "press_g1",
+  "status": "awaiting-owner-visual-review",
+  "installed": false,
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v12/press_g1.blend",
+  "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v12/press_g1.glb",
+  "footprint_m": [
+    12,
+    6
+  ],
+  "references": [
+    "tools/blender/forming_finishes.py: rolling_g1",
+    "tools/blender/flat_conveyor_builder.py: G1 timber/canvas transport",
+    ".asset-image/presses-2026-11-16/concepts/press_g1-concept-v1.png"
+  ],
+  "changes": [
+    "Exact unbrightened ForgedIron, WorkingSteel and FineConcrete from installed G1 manufacturing. Machined steel limited to working surfaces.",
+    "Timber-framed tan woven canvas transfers with plain bearings, iron slider bed, return run, take-up screws and hand crank; no powered roller conveyors.",
+    "Thicker helve, heavier hammer head, bearing caps/studs, trunnion plates and spring pack.",
+    "Forge arch/hood seams, fitting bench and screw vice, toolboard, die bench, drawers, forging crate, quench fittings, water pail and iron hot-work rest."
+  ],
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 971,
+      "medium": 729,
+      "far": 682
+    },
+    "packed_images": 29
+  },
+  "tests": {
+    "asset_contract_test": {
+      "passed": true,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures"
+    },
+    "candidate_asset_test": {
+      "passed": true,
+      "summary": "CANDIDATE_ASSET_TEST: 549 checks, 0 failures"
+    },
+    "legibility_test": {
+      "passed": false,
+      "summary": "LEGIBILITY_TEST: 12 checks, 1 failures"
+    },
+    "ladder_test": {
+      "passed": false,
+      "summary": "LADDER_TEST: 23 checks, 1 failures"
+    }
+  },
+  "runtime_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/runtime-v12/preview-report.json",
+  "remaining_promotion_gates": [
+    "Owner visual approval of G1 revision.",
+    "G1 strategy terrain contrast 0.06 is below 0.10. Exact G1 reference finishes retained; no threshold waiver.",
+    "G1/G2 strategy silhouette difference 19% is below 20%; later family pairs also remain below target in prior family review."
+  ],
+  "motion_scope": "Posed editable source assemblies; production-cycle animation not authored.",
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/g1-revision/independent-review.md",
+  "renders": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v12/press_g1-front.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v12/press_g1-reverse.png",
+    "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v12/press_g1-mechanism.png"
+  },
+  "files_sha256": {
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v12/press_g1.blend": "9d17968bd6a6a2bc292fb8fe13ff408c8abe5575cb8824a53cbba676d5501fef",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v12/press_g1.glb": "417540816780665b41e82e770e05114871edf84ae1d13e0c85463d290d80ccdb",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v12/press_g1_metrics.json": "9574881baf756ef21f71618fe8f6fb94948790b47b6b314c2fd364bd6a3a308e",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v12/press_g1-front.png": "ded837e43041f4d6aa62a986565df826046e46ae434fb524ae2bfcbd05e56d1a",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v12/press_g1-reverse.png": "fac30f5c1a6ac3eb3489d771462632cbc012735384d1be46a12d6bbefc4ba5e8",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v12/press_g1-mechanism.png": "30e56aa85261d7879d4d71a531175bfa2bc3cd4d382b4723dbe74b8b0a9070f8"
+  }
+}

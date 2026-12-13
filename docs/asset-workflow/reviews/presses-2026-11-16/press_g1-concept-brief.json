@@ -1,0 +1,292 @@
+{
+  "id": "press_g1",
+  "name": "Press G1 \u00b7 Hand hammer and helve",
+  "tech_level": 2,
+  "height_max_m": 5.0,
+  "role": "The settlement's first shaping module. Solid stock arrives on the west conveyor, is brought to a forging heat in a small reheating forge fed from a Burner, is drawn and upset under a cam-driven helve hammer, trimmed, quenched and leaves east on the conveyor. Makes Frame sections, Fastener blanks, Tool blanks, Sheet blanks and Vessel plate work, and is one of the three modules (with Machine Tool and Rolling Mill) that complete a Machine shop.",
+  "hero": "The helve hammer, filling the middle third of the pad: a 3.2 m strapped oak helve carrying a 120 kg cast head over a stump anvil just west of centre, trunnioned on two iron standards at 1.6 m with an ash spring beam above at 2.4 m, broadside to the south-west camera so the whole stroke reads from outside.",
+  "ports": [
+    {
+      "id": "stock_in",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "in",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "steel",
+        "iron",
+        "lightweight_alloy",
+        "durable_alloy",
+        "high_temperature_alloy"
+      ]
+    },
+    {
+      "id": "heat_in",
+      "offset": [
+        0,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "heat",
+      "height": 1.05,
+      "carries": []
+    },
+    {
+      "id": "mechanical_in",
+      "offset": [
+        4,
+        0
+      ],
+      "direction": "north",
+      "kind": "in",
+      "transport_class": "mechanical",
+      "height": 1.05,
+      "carries": [
+        "mechanical_power"
+      ]
+    },
+    {
+      "id": "product_out",
+      "offset": [
+        5,
+        1
+      ],
+      "direction": "east",
+      "kind": "out",
+      "transport_class": "palletized",
+      "height": 0.8,
+      "carries": [
+        "frame",
+        "sheet",
+        "vessel",
+        "fastener",
+        "moving_parts",
+        "tool",
+        "insulator"
+      ]
+    },
+    {
+      "id": "scrap_out",
+      "offset": [
+        4,
+        2
+      ],
+      "direction": "south",
+      "kind": "out",
+      "transport_class": "bulk",
+      "height": 0.8,
+      "carries": [
+        "waste_metal",
+        "scrap"
+      ]
+    }
+  ],
+  "moving_groups": [
+    {
+      "name": "Helve",
+      "pivot": "trunnion bearing at x +0.4 m, 1.60 m",
+      "motion": "tips about 19 degrees on a 1.4 m arm so the head rises 0.45 m off the work and falls back, about seventy times a minute while running"
+    },
+    {
+      "name": "CamWheel",
+      "pivot": "shaft axis at x +2.2 m, 1.05 m, running north-south",
+      "motion": "turns continuously at about 17.6 rpm; each of the four wipers catches the helve tail once per turn"
+    },
+    {
+      "name": "LineShaft",
+      "pivot": "shaft axis at 3.20 m running east-west",
+      "motion": "turns continuously whenever the module has drive, whether or not the belt is on the fast pulley"
+    },
+    {
+      "name": "OliverPole",
+      "pivot": "pole root socket on the south-west post at 2.60 m",
+      "motion": "bends and springs back through about 0.30 m at the head when the treadle is worked"
+    }
+  ],
+  "original_components": [
+    {
+      "name": "Pad, anvil pit and anvil block",
+      "function": "carries every machine, isolates the anvil so its blows do not shake the line-shaft posts, and takes the blow back into the work",
+      "form": "concrete raft 11.6 x 5.6 x 0.30 m with a stone-lined pit 1.6 x 1.6 x 1.2 m, a cast-iron anvil with a 1.10 x 0.40 m face and a bick on an oak stump 0.9 m across set 1.0 m into the pit, a drainage channel south of the work line",
+      "materials": [
+        "concrete",
+        "brick",
+        "iron",
+        "wood"
+      ],
+      "place": "whole footprint less a 0.20 m margin; anvil just west of centre at x -1.0 m, face at 0.75 m",
+      "connects_to": [
+        "Helve hammer"
+      ]
+    },
+    {
+      "name": "Reheating forge and heat throat",
+      "function": "brings billets and bar to forging heat, and takes that heat from a Burner standing north of the pad's north-west corner through a throttled throat",
+      "form": "refractory hearth 2.2 x 1.6 m with a 1.4 m arched roof in a brick surround 3.0 x 2.2 x 2.1 m, two counterweighted cast-iron doors 0.7 x 0.6 m on the south face, a sand bottom; a 0.60 m square refractory throat from the north port at 1.05 m into the north wall with a sliding damper on a rack-and-pinion lever at 1.20 m, a brass-cased draught gauge and a brass tuyere cock beside it at 1.40 m",
+      "materials": [
+        "brick",
+        "refractory",
+        "iron",
+        "brass"
+      ],
+      "place": "north-west quarter with its north wall standing on the north edge tile [0,0], base 0.0 m to top 2.1 m, doors facing south into the work line; throat entering that wall at 1.05 m",
+      "connects_to": [
+        "heat_in",
+        "Roller tables and stillage",
+        "Helve hammer"
+      ]
+    },
+    {
+      "name": "Forge hood and vent stack",
+      "function": "draws scale smoke and quenching steam off the hearth mouth and takes it clear of the working floor; carries the module's paint",
+      "form": "sheet-iron hood 3.0 x 2.2 m tapering from 2.1 m into a 0.7 m square brick stack capped with iron at 4.9 m, three iron stays back to the forge surround",
+      "materials": [
+        "blue",
+        "iron",
+        "brick"
+      ],
+      "place": "over the forge at the north-west, hood 2.1-3.4 m, stack 3.4-4.9 m",
+      "connects_to": [
+        "Reheating forge and heat throat"
+      ]
+    },
+    {
+      "name": "Roller tables and stillage",
+      "function": "brings stock off the west conveyor to the forge doors at working height, and carries finished work to the east conveyor",
+      "form": "two gravity roller tables of 0.12 m iron rollers on timber trestles with decks at 0.80 m - the charging table 3.0 x 0.80 m with a stop bar at the forge end, the delivery table 2.4 x 0.80 m - and a timber stillage 1.2 x 0.8 m beside the delivery table for a held batch",
+      "materials": [
+        "iron",
+        "wood"
+      ],
+      "place": "charging table from the west edge tile [0,1] east 3.0 m then a quarter turn north to the forge doors; delivery table from x +3.4 m east to the east edge tile [5,1]",
+      "connects_to": [
+        "stock_in",
+        "Reheating forge and heat throat",
+        "Trimming block, shears and quench trough",
+        "product_out"
+      ]
+    },
+    {
+      "name": "Helve hammer",
+      "function": "the hero; delivers the repeated blow that draws and upsets the hot stock",
+      "form": "oak helve 3.2 m long and 0.26 m square strapped with wrought iron, cast head 120 kg with a 0.30 m flat face, trunnion bearings on two iron standards 1.6 m tall, an ash spring beam 2.6 m long at 2.4 m and an iron prop to park the head",
+      "materials": [
+        "wood",
+        "iron"
+      ],
+      "place": "head over the anvil at x -1.0 m, trunnion at x +0.4 m, tail at x +2.2 m; head lifts from 0.75 m to 1.20 m",
+      "connects_to": [
+        "Pad, anvil pit and anvil block",
+        "Cam wheel, line shaft and belt drive"
+      ]
+    },
+    {
+      "name": "Cam wheel, line shaft and belt drive",
+      "function": "brings shaft power down from the north port, up to an overhead line shaft and back down through a countershaft reduction to the cam wheel that lifts the helve",
+      "form": "half coupling at the north port at 1.05 m into a cast bevel box, a 0.09 m vertical shaft in a pedestal to a second bevel at 3.20 m, a 3.6 m line shaft on two iron posts with drop hangers and brass oil cups, a fast-and-loose pulley pair 0.30 m across with a striking fork and handle at 1.30 m, a 0.20 m leather belt down to a 1.20 m pulley on a countershaft at 2.10 m in two pedestal bearings, a second 0.20 m belt from a 0.44 m pulley on that countershaft to the 0.75 m pulley on the cam shaft, and a cast-iron cam wheel 1.80 m across with four wrought-iron wipers on a 0.14 m shaft in two pedestal bearings. The line-shaft pulley is the small one of each pair: the two steps take the 120 rpm shaft down 4:1 and then about 1.7:1 to roughly 17.6 turns a minute at the cam, so four wipers give about seventy blows a minute",
+      "materials": [
+        "iron",
+        "Leather",
+        "brass"
+      ],
+      "place": "from the north edge tile [4,0] up to the line shaft at 3.20 m between posts at x +1.0 m and x +4.6 m, countershaft at 2.10 m beneath it; cam wheel under the helve tail at x +2.2 m, shaft axis north-south at 1.05 m",
+      "connects_to": [
+        "mechanical_in",
+        "Helve hammer"
+      ]
+    },
+    {
+      "name": "Oliver treadle hammer",
+      "function": "lets one worker repeat small shapes - nails, links, small fasteners - without a striker or the big hammer",
+      "form": "ash spring pole 2.8 m long over a 0.35 m anvil with a 12 kg head, an iron stirrup treadle at 0.15 m and a small swage block beside it",
+      "materials": [
+        "wood",
+        "iron"
+      ],
+      "place": "south-west, between the forge doors and the south edge, head at 0.85 m",
+      "connects_to": [
+        "Reheating forge and heat throat"
+      ]
+    },
+    {
+      "name": "Trimming block, shears and quench trough",
+      "function": "crops the ragged end, shears flash off the forging and takes the heat out of it - all off the hammer line, so the product and waste paths do not cross the forging path",
+      "form": "cast-iron block 0.90 x 0.90 x 0.85 m with a 1.8 m hand-lever cropping shear, a bolster and a scrap lip over the hopper grating; beside it a riveted iron trough 1.80 x 0.70 x 0.60 m holding water to 0.45 m with a timber duckboard and an eight-tong rack on its east face",
+      "materials": [
+        "iron",
+        "wood",
+        "Water"
+      ],
+      "place": "south of the work line at z +1.4 to +1.6 m, block at x +1.0 m and trough at x +2.6 m, tops at 0.85 and 0.60 m",
+      "connects_to": [
+        "Helve hammer",
+        "Scale hopper and chute",
+        "Roller tables and stillage"
+      ]
+    },
+    {
+      "name": "Scale hopper and chute",
+      "function": "collects the scale that flakes off under the hammer and the flash from the shears, and sends both out as waste metal",
+      "form": "sheet-iron hopper 1.4 x 1.0 m under a grating beside the anvil pit falling to a 0.35 m outlet, then a covered chute 0.50 m wide at 35 degrees to the south port mouth at 0.80 m with a hand slide gate",
+      "materials": [
+        "iron"
+      ],
+      "place": "from the anvil pit grating south-east to the south edge tile [4,2]",
+      "connects_to": [
+        "Trimming block, shears and quench trough",
+        "scrap_out"
+      ]
+    }
+  ],
+  "direction": {
+    "silhouette": "Broad low timber helve and large cam wheel beside a brick reheating forge; an exposed mechanical forge bay.",
+    "features": [
+      "Strapped oak helve with cast hammer head over isolated anvil",
+      "Two-stage countershaft reduction and realistic flat belts",
+      "Small Oliver treadle hammer, hand shear, water trough and tong rack",
+      "Gravity infeed/outfeed rollers and accessible manual scale collection"
+    ],
+    "material": "Dark oak and weathered iron with brick/refractory furnace; restrained orange hood and brass oil cups/gauge; no modern cabinets.",
+    "engineering_corrections": [
+      "Preserve reviewed roughly6.8:1 reduction and four-lobe cam, not a pulley step-up.",
+      "Do not route an impossible gravity chute uphill from a below-grade scale pit: show operator-accessible collection and a separate raised discharge hopper.",
+      "Keep foundation isolation visually expressed above ground; no terrain-intersecting open pit in the eventual asset."
+    ]
+  },
+  "shared": {
+    "use_case": "stylized-concept",
+    "purpose": "Detailed realistic industrial game asset concepts for owner review before Blender modelling. One standalone image per grade.",
+    "footprint_m": [
+      12,
+      6
+    ],
+    "footprint_tiles": [
+      6,
+      3
+    ],
+    "camera": "Landscape three-quarter view from the open working side, entire long rectangular module visible with generous border, neutral background and soft daylight.",
+    "palette": "Manufacturing orange (#b8611b) on restrained designated upper casings; era-appropriate iron, wood, brick, steel and alloy elsewhere. Avoid chemical green and power burgundy.",
+    "human_scale": "Adult controls around1.1\u20131.5m; clear operator stations, die access, maintenance space and unblocked entrances.",
+    "general_geometry": "Load paths and bearing seats visible; shafts seated in real bearings, gears/pulleys aligned, guarded drives where appropriate, pipes end in normal-axis nozzles with flanges and proper curved elbows.",
+    "avoid": [
+      "Roofs or enclosing shed hiding the machine",
+      "Floating machinery, unsupported pipes, free-ended belts",
+      "Glowing coils, holograms or gratuitous sci-fi effects",
+      "Tall process-tank cluster replacing the actual press mechanism",
+      "Mostly white floor",
+      "Any agricultural or military production props"
+    ],
+    "runtime_budget": "To be specified and validated at modelling stage; do not infer geometry correctness from generated concept.",
+    "references_upload": "None in initial request; use written project style and machine descriptions.",
+    "provider": "Built-in image generation, as previously directed by owner; no API key or paid CLI wrapper.",
+    "requested_count": 4,
+    "automatic_retries": 0,
+    "modelling_authorized": false
+  },
+  "state": "proposed-concept-not-modelled"
+}

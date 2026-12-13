@@ -1,0 +1,142 @@
+{
+  "asset": "dense_housing_g3",
+  "status": "approved-installed",
+  "installed": true,
+  "concept": ".asset-image/dense-housing/concepts/dense_housing_g3-v1.png",
+  "builder": "tools/blender/luxury_apartments_g3.py",
+  "source": ".asset-image/dense-housing/builds/g3-v2/dense_housing_g3.blend",
+  "runtime_candidate": ".asset-image/dense-housing/builds/g3-v2/dense_housing_g3.glb",
+  "source_sha256": "ae1882fee2cf030a6b489ebcf0de8c03e5d771fecbaa442b4f4bf97ee34f1c24",
+  "glb_sha256": "f2edb46606d63a2aa030808788649d9c10c20e24ae842086707294e0047eec30",
+  "source_check": ".asset-image/dense-housing/builds/g3-v2/source-check.log",
+  "godot_review": ".asset-image/dense-housing/builds/g3-v2/godot-check.log",
+  "renders": {
+    "overview": ".asset-image/dense-housing/builds/g3-v2/overview.png",
+    "terraces-and-crown": ".asset-image/dense-housing/builds/g3-v2/terraces-and-crown.png",
+    "roof-garden": ".asset-image/dense-housing/builds/g3-v2/roof-garden.png",
+    "entrance-and-loggias": ".asset-image/dense-housing/builds/g3-v2/entrance-and-loggias.png",
+    "reverse": ".asset-image/dense-housing/builds/g3-v2/reverse.png",
+    "typical-floor": ".asset-image/dense-housing/builds/g3-v2/typical-floor.png"
+  },
+  "plot_m": [
+    30,
+    20
+  ],
+  "tiles": [
+    15,
+    10
+  ],
+  "flats_per_floor": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "beds_per_flat": [
+    2,
+    2,
+    3,
+    4,
+    4
+  ],
+  "beds_per_floor": [
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15
+  ],
+  "sleep_capacity": 150,
+  "lods": {
+    "near": {
+      "triangles": 331804,
+      "bounds": [
+        [
+          -14.97,
+          -9.97,
+          0.0
+        ],
+        [
+          14.97,
+          9.97,
+          38.979
+        ]
+      ]
+    },
+    "medium": {
+      "triangles": 98386,
+      "bounds": [
+        [
+          -14.97,
+          -9.97,
+          0.0
+        ],
+        [
+          14.97,
+          9.97,
+          38.955
+        ]
+      ]
+    },
+    "far": {
+      "triangles": 69170,
+      "bounds": [
+        [
+          -14.97,
+          -9.97,
+          0.0
+        ],
+        [
+          14.97,
+          9.97,
+          38.978
+        ]
+      ]
+    }
+  },
+  "exterior_revision": {
+    "west_wing_residential_floors": 7,
+    "east_wing_residential_floors": 10,
+    "setback_m": 7.4,
+    "roof_level_difference_m": 9.24,
+    "gardens": [
+      "west terrace",
+      "main roof"
+    ],
+    "solar_balcony_storeys": 10
+  },
+  "owner_approval_date": "2026-11-23",
+  "installed_source": "art_source/dense_housing/dense_housing_g3.blend",
+  "installed_model": "assets/buildings/dense_housing/dense_housing_g3.glb",
+  "live_checks": {
+    "import": ".asset-image/dense-housing/builds/g3-v2/live-import.log",
+    "model_and_menu": ".asset-image/dense-housing/builds/g3-v2/live-model.log",
+    "sleep": ".asset-image/dense-housing/builds/g3-v2/live-sleep.log"
+  },
+  "provisional_construction": {
+    "cost": {
+      "concrete": 96,
+      "rebar": 42,
+      "concrete_block": 36,
+      "window_frame": 32,
+      "window_glazing": 48,
+      "piping": 24,
+      "motor": 4,
+      "hydraulic_equipment": 4,
+      "insulation": 24,
+      "wire": 20
+    },
+    "hours": 216
+  }
+}

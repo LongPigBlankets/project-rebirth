@@ -1,0 +1,592 @@
+{
+  "date": "2026-11-08",
+  "status": "G1-G3 installed with passing scoped validation; unrelated style baseline failure retained",
+  "approved_assets": [
+    "particulate_filter_g1",
+    "particulate_filter_g2",
+    "particulate_filter_g3"
+  ],
+  "excluded": [
+    "particulate_filter_g4",
+    "latrine"
+  ],
+  "assets": {
+    "particulate_filter_g1": {
+      "status": "owner-approved; installed",
+      "approved_date": "2026-11-08",
+      "approved_build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g1-v9",
+      "source_blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g1-v9/particulate_filter_g1.blend",
+      "approved_hashes": {
+        "particulate_filter_g1.blend": "65afa8b4a5147a13c4b65ff659c3936791127abc832806b1660b24614c04ee0d",
+        "particulate_filter_g1.glb": "ad7217ae2346df370887ea651e3c668f1624fcea40f26ef330ae8d5cde07d36a",
+        "particulate_filter_g1_metrics.json": "45d789ff3be006520bb7d7a7026478bb2eea81c9abe728599ee44909f5a72c8f"
+      },
+      "installed": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/particulate_filter/particulate_filter_g1.glb",
+        "sha256": "4538ce5b8094d3ec6fea106d52aa58e884b4978592748036c606f544c9e7c7f2",
+        "materials": [
+          "Retort_ReclaimedSheet",
+          "Retort_ForgedIron",
+          "Retort_FineConcrete",
+          "Retort_Stone",
+          "Retort_Brick",
+          "Retort_Timber",
+          "Retort_Brass",
+          "Retort_PortBand"
+        ],
+        "images": [
+          {
+            "name": "ReclaimedSheet_normal",
+            "uri": "../reviewed/workshop_room_electrical_ReclaimedSheet_normal.png"
+          },
+          {
+            "name": "ReclaimedSheet_color",
+            "uri": "../reviewed/workshop_room_electrical_ReclaimedSheet_color.png"
+          },
+          {
+            "name": "ReclaimedSheet_roughness",
+            "uri": "../reviewed/workshop_room_electrical_ReclaimedSheet_roughness.png"
+          },
+          {
+            "name": "ForgedIron_normal",
+            "uri": "../power/hydro_turbine_ForgedIron_normal.png"
+          },
+          {
+            "name": "ForgedIron_color",
+            "uri": "../power/hydro_turbine_ForgedIron_color.png"
+          },
+          {
+            "name": "ForgedIron_roughness",
+            "uri": "../power/water_wheel_ForgedIron_roughness.png"
+          },
+          {
+            "name": "FineConcrete_normal",
+            "uri": "../power/hydro_turbine_FineConcrete_normal.png"
+          },
+          {
+            "name": "FineConcrete_color",
+            "uri": "../power/hydro_turbine_FineConcrete_color.png"
+          },
+          {
+            "name": "FineConcrete_roughness",
+            "uri": "../power/water_wheel_FineConcrete_roughness.png"
+          },
+          {
+            "name": "process_chamber_industrial_Pilot_Chamber_Refractory_normal",
+            "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png"
+          },
+          {
+            "name": "process_chamber_industrial_Pilot_Chamber_Refractory_color",
+            "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png"
+          },
+          {
+            "name": "process_chamber_industrial_Pilot_Chamber_Refractory_roughness",
+            "uri": "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png"
+          },
+          {
+            "name": "heat_source_octagonal_Pilot_Kiln_Brick_normal",
+            "uri": "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_normal.png"
+          },
+          {
+            "name": "heat_source_octagonal_Pilot_Kiln_Brick_color",
+            "uri": "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_color.png"
+          },
+          {
+            "name": "heat_source_octagonal_Pilot_Kiln_Brick_roughness",
+            "uri": "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png"
+          },
+          {
+            "name": "timber_storage_Storage_Timber_Normal",
+            "uri": "../storage/timber_storage_Storage_Timber_Normal.png"
+          },
+          {
+            "name": "timber_storage_Storage_Timber_Color",
+            "uri": "../storage/timber_storage_Storage_Timber_Color.png"
+          },
+          {
+            "name": "timber_storage_Storage_Timber_Roughness",
+            "uri": "../storage/timber_storage_Storage_Timber_Roughness.png"
+          }
+        ],
+        "modern_finish_name_evidence": [
+          "Retort_ForgedIron",
+          "Retort_FineConcrete"
+        ]
+      },
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/particulate_filter/particulate_filter_g1_metrics.json",
+      "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/particulate_filter/particulate_filter_g1_acceptance.json",
+      "staged_bytes": 11150916,
+      "installed_bytes": 852536,
+      "external_image_count": 18,
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.511,
+        "frame_p95_ms": 8.814,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1034,
+        "scene_primitives_max": 9356366.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 449890427.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 55,
+        "visible_draws": 1034
+      },
+      "source_provenance_at_approval": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/source-snapshot.json",
+      "current_source_changes_after_install": [
+        "tools/candidates/particulate_filter.json",
+        "tools/blender/particulate_filter_builder.py",
+        "docs/asset-workflow/batches/modules-2/briefs/separation.json"
+      ]
+    },
+    "particulate_filter_g2": {
+      "status": "owner-approved; installed",
+      "approved_date": "2026-11-08",
+      "approved_build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g2-v9",
+      "source_blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g2-v9/particulate_filter_g2.blend",
+      "approved_hashes": {
+        "particulate_filter_g2.blend": "a4538e1b77fc63a7dc4b2ecccfb9a1fba7ccffb7ec92c518dc4a07beec90b9cd",
+        "particulate_filter_g2.glb": "1788bd681e2faa66fd3e2d0c128a5757388265d182f2f910be98e03b1caadeab",
+        "particulate_filter_g2_metrics.json": "be76b41547fd77021f5fe83c6baffe93e81b1f6ad3eff8291b5dae402bafbf24"
+      },
+      "installed": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/particulate_filter/particulate_filter_g2.glb",
+        "sha256": "1a7a66fffe22655c372a1b75e9f45d62b102e1d93f6fab622d5f784191e3a833",
+        "materials": [
+          "Retort_DarkAlloy",
+          "Retort_FineConcrete",
+          "Retort_SheetGrey",
+          "Retort_CleanEnamel",
+          "Retort_CableBlack",
+          "Retort_Brass",
+          "Retort_PortBand"
+        ],
+        "images": [
+          {
+            "name": "DarkAlloy_normal",
+            "uri": "../power/kaplan_turbine_DarkAlloy_normal.png"
+          },
+          {
+            "name": "DarkAlloy_color",
+            "uri": "../power/kaplan_turbine_DarkAlloy_color.png"
+          },
+          {
+            "name": "DarkAlloy_roughness",
+            "uri": "../power/kaplan_turbine_DarkAlloy_roughness.png"
+          },
+          {
+            "name": "FineConcrete_normal",
+            "uri": "../power/hydro_turbine_FineConcrete_normal.png"
+          },
+          {
+            "name": "FineConcrete_color",
+            "uri": "../power/hydro_turbine_FineConcrete_color.png"
+          },
+          {
+            "name": "FineConcrete_roughness",
+            "uri": "../power/water_wheel_FineConcrete_roughness.png"
+          },
+          {
+            "name": "SheetGrey_normal",
+            "uri": "../power/hydro_turbine_SatinSteel_normal.png"
+          },
+          {
+            "name": "SheetGrey_color",
+            "uri": "../power/kaplan_turbine_SheetGrey_color.png"
+          },
+          {
+            "name": "SheetGrey_roughness",
+            "uri": "../power/kaplan_turbine_SheetGrey_roughness.png"
+          },
+          {
+            "name": "CleanEnamel_normal",
+            "uri": "../power/hydro_turbine_SatinSteel_normal.png"
+          },
+          {
+            "name": "CleanEnamel_color",
+            "uri": "../power/hydro_turbine_CleanEnamel_color.png"
+          },
+          {
+            "name": "CleanEnamel_roughness",
+            "uri": "../power/hydro_turbine_CleanEnamel_roughness.png"
+          }
+        ],
+        "modern_finish_name_evidence": [
+          "Retort_DarkAlloy",
+          "Retort_FineConcrete",
+          "Retort_SheetGrey",
+          "Retort_CleanEnamel"
+        ]
+      },
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/particulate_filter/particulate_filter_g2_metrics.json",
+      "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/particulate_filter/particulate_filter_g2_acceptance.json",
+      "staged_bytes": 3418512,
+      "installed_bytes": 915532,
+      "external_image_count": 12,
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.442,
+        "frame_p95_ms": 8.737,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1024,
+        "scene_primitives_max": 9370486.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 449890427.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 45,
+        "visible_draws": 1024
+      },
+      "source_provenance_at_approval": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/source-snapshot.json",
+      "current_source_changes_after_install": [
+        "tools/candidates/particulate_filter.json",
+        "tools/blender/particulate_filter_builder.py",
+        "docs/asset-workflow/batches/modules-2/briefs/separation.json"
+      ]
+    },
+    "particulate_filter_g3": {
+      "status": "owner-approved; installed",
+      "approved_date": "2026-11-08",
+      "approved_build": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g3-v9",
+      "source_blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/g3-v9/particulate_filter_g3.blend",
+      "approved_hashes": {
+        "particulate_filter_g3.blend": "1c607367fb9ea933fc88eb7923f66ac51d685b3481f966be70a24f1d58d947b6",
+        "particulate_filter_g3.glb": "fcbba679c53d0bfc31728917157e699bc3f434d1c43e5de9289b9ed680c62038",
+        "particulate_filter_g3_metrics.json": "8be47c7549726e7681c6db94607070990c68725bec3d3c8211edc9fab945ab49"
+      },
+      "installed": {
+        "path": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/assets/buildings/particulate_filter/particulate_filter_g3.glb",
+        "sha256": "a5175ad278c998e21e11162c5bd83a518da8d4ea6b55430ea42d3226dcb09130",
+        "materials": [
+          "Retort_DarkAlloy",
+          "Retort_SafetyYellow",
+          "Retort_FineConcrete",
+          "Retort_SheetGrey",
+          "Retort_CleanEnamel",
+          "Retort_AirBand",
+          "Retort_CableBlack",
+          "Retort_CoatedCabinet",
+          "Retort_Stone",
+          "Retort_BeaconGreen",
+          "Retort_BeaconAmber",
+          "Retort_PortBand",
+          "Retort_Glass",
+          "Retort_Soot"
+        ],
+        "images": [
+          {
+            "name": "DarkAlloy_normal",
+            "uri": "../power/kaplan_turbine_DarkAlloy_normal.png"
+          },
+          {
+            "name": "DarkAlloy_color",
+            "uri": "../power/kaplan_turbine_DarkAlloy_color.png"
+          },
+          {
+            "name": "DarkAlloy_roughness",
+            "uri": "../power/kaplan_turbine_DarkAlloy_roughness.png"
+          },
+          {
+            "name": "FineConcrete_normal",
+            "uri": "../power/hydro_turbine_FineConcrete_normal.png"
+          },
+          {
+            "name": "FineConcrete_color",
+            "uri": "../power/hydro_turbine_FineConcrete_color.png"
+          },
+          {
+            "name": "FineConcrete_roughness",
+            "uri": "../power/water_wheel_FineConcrete_roughness.png"
+          },
+          {
+            "name": "SheetGrey_normal",
+            "uri": "../power/hydro_turbine_SatinSteel_normal.png"
+          },
+          {
+            "name": "SheetGrey_color",
+            "uri": "../power/kaplan_turbine_SheetGrey_color.png"
+          },
+          {
+            "name": "SheetGrey_roughness",
+            "uri": "../power/kaplan_turbine_SheetGrey_roughness.png"
+          },
+          {
+            "name": "CleanEnamel_normal",
+            "uri": "../power/hydro_turbine_SatinSteel_normal.png"
+          },
+          {
+            "name": "CleanEnamel_color",
+            "uri": "../power/hydro_turbine_CleanEnamel_color.png"
+          },
+          {
+            "name": "CleanEnamel_roughness",
+            "uri": "../power/hydro_turbine_CleanEnamel_roughness.png"
+          },
+          {
+            "name": "CoatedCabinet_normal",
+            "uri": "../power/hydro_turbine_SatinSteel_normal.png"
+          },
+          {
+            "name": "CoatedCabinet_color",
+            "uri": "../reviewed/compressor_g2_CoatedCabinet_color.png"
+          },
+          {
+            "name": "CoatedCabinet_roughness",
+            "uri": "../reviewed/compressor_g2_CoatedCabinet_roughness.png"
+          },
+          {
+            "name": "process_chamber_industrial_Pilot_Chamber_Refractory_normal",
+            "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png"
+          },
+          {
+            "name": "process_chamber_industrial_Pilot_Chamber_Refractory_color",
+            "uri": "../steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png"
+          },
+          {
+            "name": "process_chamber_industrial_Pilot_Chamber_Refractory_roughness",
+            "uri": "../steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png"
+          }
+        ],
+        "modern_finish_name_evidence": [
+          "Retort_DarkAlloy",
+          "Retort_FineConcrete",
+          "Retort_SheetGrey",
+          "Retort_CleanEnamel",
+          "Retort_CoatedCabinet"
+        ]
+      },
+      "metrics": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/particulate_filter/particulate_filter_g3_metrics.json",
+      "acceptance": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/art_source/particulate_filter/particulate_filter_g3_acceptance.json",
+      "staged_bytes": 5984320,
+      "installed_bytes": 1040008,
+      "external_image_count": 18,
+      "runtime": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.438,
+        "frame_p95_ms": 8.777,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1074,
+        "scene_primitives_max": 9365426.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 449890427.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 95,
+        "visible_draws": 1074
+      },
+      "source_provenance_at_approval": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/source-snapshot.json",
+      "current_source_changes_after_install": [
+        "tools/candidates/particulate_filter.json",
+        "tools/blender/particulate_filter_builder.py",
+        "docs/asset-workflow/batches/modules-2/briefs/separation.json"
+      ]
+    }
+  },
+  "promotion_record": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/particulate_filters_g1-g3-20261108-083612/promotion.json",
+  "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/promotions/particulate_filters_g1-g3-20261108-083612/backup",
+  "validation_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/installed-validation.json",
+  "validation": {
+    "date": "2026-11-08",
+    "approved_assets": [
+      "particulate_filter_g1",
+      "particulate_filter_g2",
+      "particulate_filter_g3"
+    ],
+    "scoped_validation_passed": true,
+    "full_suite_passed": false,
+    "preexisting_failure": "burner_g3 is painted as metallurgy",
+    "results": {
+      "import-after-mipmaps": {
+        "exit": 0,
+        "script_errors": 0,
+        "summary": null,
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/import-after-mipmaps.log"
+      },
+      "candidate_asset_test": {
+        "exit": 0,
+        "script_errors": 0,
+        "summary": "CANDIDATE_ASSET_TEST: 527 checks, 0 failures",
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/candidate_asset_test.log"
+      },
+      "capture": {
+        "exit": 0,
+        "script_errors": 0,
+        "summary": "ASSET_PREVIEW_CAPTURE: 6 captured, 0 failures",
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/capture.log"
+      },
+      "legibility_test": {
+        "exit": 0,
+        "script_errors": 0,
+        "summary": "LEGIBILITY_TEST: 17 checks, 0 failures",
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/legibility_test.log"
+      },
+      "ladder_test": {
+        "exit": 0,
+        "script_errors": 0,
+        "summary": "LADDER_TEST: 33 checks, 0 failures",
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/ladder_test.log"
+      },
+      "style_tokens_test": {
+        "exit": 1,
+        "script_errors": 0,
+        "summary": "STYLE_TOKENS_TEST: 563 checks, 1 failures",
+        "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/style_tokens_test.log",
+        "baseline_only_failure": true,
+        "passed": false
+      }
+    },
+    "runtime": {
+      "particulate_filter_g1": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.511,
+        "frame_p95_ms": 8.814,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1034,
+        "scene_primitives_max": 9356366.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 449890427.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 55,
+        "visible_draws": 1034
+      },
+      "particulate_filter_g2": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.442,
+        "frame_p95_ms": 8.737,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1024,
+        "scene_primitives_max": 9370486.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 449890427.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 45,
+        "visible_draws": 1024
+      },
+      "particulate_filter_g3": {
+        "budget": {
+          "visible_draw_call_delta": 128.0
+        },
+        "budget_status": "passed",
+        "device": "Apple M5 Pro",
+        "draw_measurement": "viewport counters after explicit visible/hidden renders",
+        "frame_p50_ms": 8.438,
+        "frame_p95_ms": 8.777,
+        "hidden_draws": 979,
+        "passed": true,
+        "renderer": "gl_compatibility",
+        "samples": 60,
+        "scene_draw_calls_max": 1074,
+        "scene_primitives_max": 9365426.0,
+        "scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+        "texture_memory_bytes": 449890427.0,
+        "viewport": [
+          1600,
+          900
+        ],
+        "visible_draw_call_delta": 95,
+        "visible_draws": 1074
+      }
+    },
+    "captures_sha256": {
+      "runtime.json": "ab77cbad037a2a8b07836827b107d226e1674ae1e44dd14d0fcc0f679bdea867",
+      "particulate_filter_g2-sw-mask.png": "4c7c8c8c1186eba026ce495c3a53c689a3c0c1898616f705ff3fa0c5e51ffb42",
+      "batch-lineup-sw.png": "b0bc764a74120a6df74ce056a3dede0f5584b1415c2d9c83400e356c4df2af97",
+      "particulate_filter_g2-lineup.png": "3eb391f4094536445d4422458ba11b0f730bc7651f7617f6fa0247a66a6e535e",
+      "particulate_filter_g2-ne.png": "0029a3dd535a67a65eb44565b2bcedbe3c9ddd6d64a342f2f75b09b87cbfa581",
+      "particulate_filter_g1-sw.png": "75f45af13e1ff3e811335b17bd81b38e850f6d3c128a0c29289ec8f5be257c98",
+      "particulate_filter_g1-sw-mask.png": "0a68db77648c8a1695a67c592128ff1d36d69126d395356ad07f14f2344c094b",
+      "particulate_filter_g3-sw.png": "3b6d3ca42aff7ebb443bd1f6725404179a54a472f790e1fb6347fd46b654ff31",
+      "particulate_filter_g1-strategy.png": "f148517fffa7ddb362d107bf183f7ba28dcb75a8352cc5ca28d5c245493d62e1",
+      "particulate_filter_g2-strategy-mask.png": "cfaa00386042a212c88fe8f6eb6a1972489b34e453a7e46ac3a41379d2eb0047",
+      "particulate_filter_g3-strategy.png": "6cbb4b370828486548ebfa8c5dbdf4fbba840b0a47d789da721636f3bc2b7f8e",
+      "particulate_filter_g3-lineup.png": "8a336e57458ed19d5e621e2e7c95c8a145d2597658fba107daff521ab85d4763",
+      "particulate_filter_g3-strategy-mask.png": "ba4d930010187f8edd5d63c3967e4ccb000b81e68edf4858940107bd48fdc811",
+      "particulate_filter_g3-sw-mask.png": "fde178681261d8ba983951390c215dea088dc43886283a34ed2adac66410d6c9",
+      "batch-lineup-strategy.png": "06d60062c26953d0328e2e1fd870a61003a8abe32d05cbf1cc1476ed610ecf73",
+      "particulate_filter_g2-strategy.png": "97c99dc74cdad729864280be8ea1ea7c4f34f4f671c310cc23cfdea643658315",
+      "particulate_filter_g1-lineup.png": "64a18fc594cb5207471654e7f887ddda6e08ed20ffca817142c41e6fe16c443a",
+      "particulate_filter_g3-ne.png": "acfc6130dccdbf78d5f3fbc4d8ccd34e48590278766ea081e6b7f0bc52cbc5bd",
+      "particulate_filter_g1-ne.png": "183b130bb65af39d3ad7ba62a5d43629f514df3109062add4199f801a6ce1a27",
+      "particulate_filter_g1-strategy-mask.png": "50ec47c8c256a79ae5541c8a7dcabd3365d93481a6ecb1f71e007c8da61f180a",
+      "particulate_filter_g2-sw.png": "1050a4b9d3b4c8e147e86c4aa80f890a9dfdaaaff116c29efc379e44e06b19cc"
+    },
+    "mipmap_corrections": [
+      {
+        "import": "assets/buildings/reviewed/workshop_room_electrical_ReclaimedSheet_color.png.import",
+        "pixel_sha256": "6a08b149e7bb1c4ad6ad20f4f8b9337717958108eddd5fd2015b21739ce9b62a",
+        "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/mipmap-backup/assets/buildings/reviewed/workshop_room_electrical_ReclaimedSheet_color.png.import"
+      },
+      {
+        "import": "assets/buildings/reviewed/workshop_room_electrical_ReclaimedSheet_normal.png.import",
+        "pixel_sha256": "b3f92e3d6f77380b59bd53c6bc559a53f722e575f2486381d118fe7007f7aaee",
+        "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/mipmap-backup/assets/buildings/reviewed/workshop_room_electrical_ReclaimedSheet_normal.png.import"
+      },
+      {
+        "import": "assets/buildings/reviewed/workshop_room_electrical_ReclaimedSheet_roughness.png.import",
+        "pixel_sha256": "2350e22409d22054491279b7a790d989ccb303b9eecd8360bfdf7382d3a8b7ab",
+        "backup": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/remaining-2026-11-07/filters/installation-2026-11-08/mipmap-backup/assets/buildings/reviewed/workshop_room_electrical_ReclaimedSheet_roughness.png.import"
+      }
+    ]
+  },
+  "installation_tests": {
+    "import": 0,
+    "schema_test": 0,
+    "catalog_validation_test": 0,
+    "port_heights_test": 0,
+    "generated_modules_test": 0,
+    "asset_contract_test": 0
+  },
+  "scope": "Exact approved v9 GLBs externalized through existing texture dedup; no geometry/pixel changes, no recipes or economy invented. New entries follow standard provisional prototype policy. G4 source revision is independent."
+}

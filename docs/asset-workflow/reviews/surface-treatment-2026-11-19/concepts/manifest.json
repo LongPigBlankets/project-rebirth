@@ -1,0 +1,85 @@
+{
+  "status": "G1 installed; G2 approved for modelling",
+  "generator": "Built-in image generation, default quality",
+  "requests": 4,
+  "concepts": [
+    {
+      "id": "surface_treatment_g1",
+      "name": "Pickling",
+      "tech_level": 2,
+      "footprint_m": [
+        10,
+        6
+      ],
+      "image": ".asset-image/surface-treatment-2026-11-19/concepts/surface_treatment_g1-v1.png",
+      "sha256": "ccc838c90e695b159e7464d632a1469699338ac1fb8c02bc3e8bf3f867ddb825",
+      "prompt": "docs/asset-workflow/reviews/surface-treatment-2026-11-19/concepts/surface_treatment_g1-prompt.txt",
+      "prompt_sha256": "fad325703368217cc504d33fb84c264c48c6c745a6af8b0e29ce241936e14fa6",
+      "approval_status": "owner-approved-for-modelling",
+      "model_status": "installed",
+      "model_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/surface-treatment-2026-11-19/g1-build/review.json",
+      "installation": "docs/asset-workflow/installations/surface-treatment-g1-2026-11-19/installed.json"
+    },
+    {
+      "id": "surface_treatment_g2",
+      "name": "Electroplating",
+      "tech_level": 3,
+      "footprint_m": [
+        10,
+        6
+      ],
+      "image": ".asset-image/surface-treatment-2026-11-19/concepts/surface_treatment_g2-v1.png",
+      "sha256": "d1e3c15726c860721ccc92d37c771b95c1a4d8ca25e7ed95aca2d39c5243fd6b",
+      "prompt": "docs/asset-workflow/reviews/surface-treatment-2026-11-19/concepts/surface_treatment_g2-prompt.txt",
+      "prompt_sha256": "1f359a4164543f33c473511cb25276df8b783ff7c079f0a469864d0e539a2322",
+      "approval_status": "owner-approved-for-modelling",
+      "model_status": "installed",
+      "model_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/surface-treatment-2026-11-19/g2-build/review.json",
+      "installation": "docs/asset-workflow/installations/surface-treatment-g2-2026-11-19/installed.json"
+    },
+    {
+      "id": "surface_treatment_g3",
+      "name": "Anodising",
+      "tech_level": 4,
+      "footprint_m": [
+        10,
+        6
+      ],
+      "image": ".asset-image/surface-treatment-2026-11-19/concepts/surface_treatment_g3-v1.png",
+      "sha256": "1bceadd42e484ead7b7cd6bc0301de3424da9803f86fef10cb2c1ff0efb18881",
+      "prompt": "docs/asset-workflow/reviews/surface-treatment-2026-11-19/concepts/surface_treatment_g3-prompt.txt",
+      "prompt_sha256": "09ec3bd57b763edb8a584b4f2efb0e19f78073186f36e6b1d9eff57c205149a2",
+      "approval_status": "owner-approved-for-modelling",
+      "model_status": "installed",
+      "model_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/surface-treatment-2026-11-19/g3-build/review.json",
+      "installation": "docs/asset-workflow/installations/surface-treatment-g3-2026-11-19/installed.json"
+    },
+    {
+      "id": "surface_treatment_g4",
+      "name": "Vacuum coating",
+      "tech_level": 5,
+      "footprint_m": [
+        10,
+        6
+      ],
+      "image": ".asset-image/surface-treatment-2026-11-19/concepts/surface_treatment_g4-v1.png",
+      "sha256": "07e801efbd2ee7004ca932f28c428a52bbf446e32fa43668eff5e29ebaca98df",
+      "prompt": "docs/asset-workflow/reviews/surface-treatment-2026-11-19/concepts/surface_treatment_g4-prompt.txt",
+      "prompt_sha256": "decce6179aa40c85d3d99addfd0d9e3f96129ff097242e65cc82981cb18fd43b",
+      "build_footprint_m": [
+        14,
+        8
+      ],
+      "approval_status": "owner-approved-for-modelling",
+      "model_status": "installed",
+      "model_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/surface-treatment-2026-11-19/g4-build/review.json",
+      "installation": "docs/asset-workflow/installations/surface-treatment-g4-2026-11-19/installed.json"
+    }
+  ],
+  "model_notes": [
+    "G1 use dark raw iron transfer bars.",
+    "G2 fit five tanks and bring the jig stand inside the pad.",
+    "G3 keep the chiller on the pad and leave an entrance to the guarded aisle. Differentiate the programmed carriage and scrubber from the G2 chain hoist.",
+    "G4 keep the robot, door sweep and loading path clear, and contain loose tooling racks within the pad."
+  ]
+}

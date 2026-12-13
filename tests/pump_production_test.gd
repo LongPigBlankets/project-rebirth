@@ -10,7 +10,9 @@ func _init() -> void:
 	var b:=w.place_building("pump",Vector2i(10,10),0,true)
 	expect(b!=null,"Completed pump near water")
 	if b==null: quit(1); return
-	expect(w.placement_error("pump",Vector2i(30,30),0,-1,true).contains("within 3 tiles"),"Remote pump remains forbidden")
+	expect(w.placement_error("pump",Vector2i(30,30),0,-1,true).is_empty(),"Remote pump retains groundwater placement")
+	var remote:=BuildingData.new(); remote.kind="pump"; remote.tile=Vector2i(30,30)
+	expect(preload("res://scripts/water/water_supply.gd").source(w,remote,.004).get("kind","")=="groundwater","Remote pump uses existing finite groundwater source")
 	var s:=SettlerData.new(); s.id=w.next_id; w.next_id+=1; s.health=6
 	s.position=Definitions.tile_center(b.work_tiles()[0]); w.settlers.append(s)
 	expect(w.assign(s,"Work",b.id),"Pump worker assigned")

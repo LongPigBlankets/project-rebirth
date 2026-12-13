@@ -2,10 +2,11 @@ extends RefCounted
 ## Continuous rates, not stockpiled mechanical energy. No scene-tree dependency.
 ## Every connected shaft network pools its running sources and shares that power
 ## between its consumers, so branches never duplicate power and order never matters.
-const SOURCES=["water_wheel"]
+const Hydro=preload("res://scripts/water/hydro_power.gd")
+const SOURCES=["water_wheel","hydro_turbine","kaplan_turbine"]
 const TRANSMISSIONS=["piston_chamber","shaft_corner","shaft_tee","shaft_cross"]
 const CONSUMERS=["electric_turbine"]
-const KINDS=["water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","electric_turbine"]
+const KINDS=["water_wheel","hydro_turbine","kaplan_turbine","piston_chamber","shaft_corner","shaft_tee","shaft_cross","electric_turbine"]
 static func flowing_cells(world) -> Dictionary:
 	# Rivers connect to the map boundary; closed pond components do not.
 	var bounds:=Definitions.map_region(); var found:Dictionary={}; var queue:Array=[]
@@ -18,6 +19,14 @@ static func flowing_cells(world) -> Dictionary:
 		for offset in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
 			var next:Vector2i=cell+offset
 			if world.water_tiles.has(next) and not found.has(next): found[next]=true; queue.append(next)
+	if world.surface_water!=null:
+		var sim=world.surface_water
+		for z in sim.height:
+			for x in sim.width:
+				var tile:Vector2i=world.GameWater.ORIGIN+Vector2i(x,z)
+				var i:int=sim.index(x,z)
+				if sim.depth[i]<0.1 or sim.velocity(i).length()<0.0001: found.erase(tile)
+				else: found[tile]=true
 	return found
 static func shore_error(world,b,flowing:Dictionary={}) -> String:
 	if flowing.is_empty(): flowing=flowing_cells(world)
@@ -50,8 +59,9 @@ static func networks(world,network) -> Array:
 				seen[other.id]=true; queue.append(other)
 		result.append(members)
 	return result
-static func produced_kw(b) -> float:
-	return Definitions.recipe_for(b.kind,b.current_recipe).produces[0].qty*1000*b.condition
+static func produced_kw(b,world=null) -> float:
+	if world==null or world.surface_water==null: return Definitions.recipe_for(b.kind,b.current_recipe).produces[0].qty*1000*b.condition
+	return Hydro.wheel_kw(world,b) if b.kind=="water_wheel" else float(b.stats.get("hydro_kw",0))
 static func intake_kw(b) -> float:
 	return Definitions.recipe_for(b.kind,b.current_recipe).consumes[0].qty*1000
 static func network_summary(world,network,b,used:float,consumers:int) -> String:
@@ -61,7 +71,8 @@ static func network_summary(world,network,b,used:float,consumers:int) -> String:
 	return text
 static func tick(world,network) -> void:
 	if not world.buildings.any(func(b): return b.kind in KINDS): return
-	var flowing:Dictionary=network.flowing_water
+	var flowing:Dictionary=flowing_cells(world)
+	network.flowing_water=flowing
 	for b in world.buildings:
 		if b.kind not in KINDS: continue
 		b.stats.mechanical_kw=0.0; b.stats.electrical_kw=0.0; b.stats.power_running=false
@@ -70,7 +81,7 @@ static func tick(world,network) -> void:
 		var supply:=0.0; var demand:=0.0; var efficiency:=1.0; var consumers:=0
 		for b in members:
 			if b.kind in SOURCES:
-				if shore_error(world,b,flowing).is_empty(): supply+=produced_kw(b)
+				if (shore_error(world,b,flowing) if b.kind=="water_wheel" else Hydro.connection_error(world,b)).is_empty(): supply+=produced_kw(b,world)
 			elif b.kind in CONSUMERS: demand+=intake_kw(b); consumers+=1
 			else: efficiency=minf(efficiency,b.condition)
 		# A worn connector slows the whole shaft line it belongs to.
@@ -79,22 +90,24 @@ static func tick(world,network) -> void:
 		for b in members:
 			var kw:=0.0
 			if b.kind in SOURCES:
-				var error:=shore_error(world,b,flowing)
+				var error:=shore_error(world,b,flowing) if b.kind=="water_wheel" else Hydro.connection_error(world,b)
 				if not error.is_empty(): b.status=error; continue
-				kw=produced_kw(b)
+				kw=produced_kw(b,world)
 			elif b.kind in CONSUMERS:
 				kw=used*intake_kw(b)/demand*b.condition if demand>0 else 0.0
 			else:
 				kw=available
 			b.stats.mechanical_kw=kw
 			if kw<=0:
+				if b.kind in SOURCES:
+					b.status="No hydraulic power · insufficient flow, head or submergence"; continue
 				b.status="No mechanical power · connect the west shaft input to a running Water Wheel or shaft network" if b.kind in CONSUMERS else "No mechanical power · connect a running Water Wheel to any shaft end"
 				continue
 			b.stats.power_running=true
 			# Visual phase is saved, snapshot-driven and naturally stops when paused.
 			b.stats.power_phase=fposmod(DataSchema.number(b.stats.get("power_phase"))+Definitions.TICK/7200.0*TAU*(kw/10.0),TAU)
 			b.progress=fposmod(b.progress+Definitions.TICK,3600.0)
-			var energy:float=kw/1000.0*Definitions.TICK/3600.0
+			var energy:float=kw/1000.0*(Definitions.TICK/Definitions.GAME_SECONDS_PER_REAL_SECOND)/3600.0
 			if b.kind in CONSUMERS:
 				var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 				var conversion:float=recipe.produces[0].qty/recipe.consumes[0].qty

@@ -210,14 +210,39 @@ func place_candidate(candidate:Dictionary,anchors:Array=[]) -> BuildingData:
 	var site:=find_site(proxy.kind,[proxy.turns],anchors)
 	if site.is_empty(): push_error("No valid site for candidate "+str(candidate.id)); return null
 	return w.place_building(proxy.kind,site.tile,site.turns,true)
+func model_bounds(node:Node) -> AABB:
+	var result:=AABB()
+	if node is MeshInstance3D and not str(node.name).ends_with("_medium") and not str(node.name).ends_with("_far"):
+		result=node.global_transform*node.get_aabb()
+	for child in node.get_children():
+		var box:=model_bounds(child)
+		if box.size!=Vector3.ZERO: result=box if result.size==Vector3.ZERO else result.merge(box)
+	return result
+func subject_bounds(b:BuildingData) -> AABB:
+	return model_bounds(app.view.building_nodes[b.id])
+func aim(b:BuildingData,yaw:float,tilt:float,distance:float) -> void:
+	var bounds:=subject_bounds(b)
+	# Tall candidates must be centred on their actual near geometry; low assets
+	# keep the established camera framing and strategy distance.
+	app.camera_target=b.world_position()+Vector3(0,1.0,0)
+	if bounds.size.y>6.0:
+		app.camera_target=bounds.get_center()
+		distance=maxf(distance,bounds.size.length()*.5/sin(deg_to_rad(21.0))*1.08)
+	app.yaw=yaw; app.tilt=tilt; app.distance=distance; app._update_camera()
 func frame(buildings:Array,yaw:float,tilt:float,margin:float) -> void:
-	var lo:=Vector2(1e9,1e9); var hi:=Vector2(-1e9,-1e9)
+	var lo:=Vector2(1e9,1e9); var hi:=Vector2(-1e9,-1e9); var bounds:=AABB()
 	for b in buildings:
 		var top_left:Vector2=Vector2(b.tile)*Definitions.TILE_SIZE
 		var bottom_right:Vector2=Vector2(b.tile+b.footprint())*Definitions.TILE_SIZE
 		lo=lo.min(top_left); hi=hi.max(bottom_right)
+		var box:=subject_bounds(b)
+		bounds=box if bounds.size==Vector3.ZERO else bounds.merge(box)
 	var centre:=(lo+hi)*.5; var extent:=(hi-lo).length()
-	app.camera_target=Vector3(centre.x,1.0,centre.y); app.yaw=yaw; app.tilt=tilt; app.distance=extent*.8+margin; app._update_camera()
+	app.camera_target=Vector3(centre.x,1.0,centre.y); app.distance=extent*.8+margin
+	if bounds.size.y>6.0:
+		app.camera_target=bounds.get_center()
+		app.distance=maxf(app.distance,bounds.size.length()*.5/sin(deg_to_rad(21.0))*1.08)
+	app.yaw=yaw; app.tilt=tilt; app._update_camera()
 func views(b:BuildingData) -> Array:
 	var reach:=float(maxi(b.footprint().x,b.footprint().y))*Definitions.TILE_SIZE
 	return [["sw",-.65,.50,reach*1.1+3.5],["ne",-.65+PI,.50,reach*1.1+3.5],["strategy",-.65,.60,reach*2.2+12.0]]
@@ -257,7 +282,7 @@ func run() -> void:
 		var b:BuildingData=w.place_building(kind,site.tile,site.turns,true)
 		publish()
 		for view in views(b):
-			app.camera_target=b.world_position()+Vector3(0,1.0,0); app.yaw=view[1]; app.tilt=view[2]; app.distance=view[3]; app._update_camera()
+			aim(b,view[1],view[2],view[3])
 			await capture("%s%s-%s.png"%[out,kind,view[0]])
 			if view[0]=="strategy": await capture_mask("%s%s-strategy-mask.png"%[out,kind],app.view.building_nodes[b.id])
 		if not await measure_runtime({"id":kind},app.view.building_nodes[b.id]): failures+=1
@@ -269,7 +294,7 @@ func run() -> void:
 		publish()
 		if not dress(proxy,candidate): failures+=1; w.buildings.erase(proxy); w.rebuild_navigation(); continue
 		for view in views(proxy):
-			app.camera_target=proxy.world_position()+Vector3(0,1.0,0); app.yaw=view[1]; app.tilt=view[2]; app.distance=view[3]; app._update_camera()
+			aim(proxy,view[1],view[2],view[3])
 			await capture("%s%s-%s.png"%[out,candidate.id,view[0]])
 			if view[0]!="ne":
 				var subject:Node3D=app.view.building_nodes[proxy.id].get_node("Candidate_"+str(candidate.id))

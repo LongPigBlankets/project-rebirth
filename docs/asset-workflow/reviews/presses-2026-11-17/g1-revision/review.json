@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-17",
+  "asset_id": "press_g1",
+  "status": "owner-approved-appearance",
+  "installed": false,
+  "source": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v14/press_g1.blend",
+  "staged_glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v14/press_g1.glb",
+  "footprint_m": [
+    12,
+    6
+  ],
+  "references": [
+    "tools/blender/forming_finishes.py: rolling_g1",
+    "tools/blender/forming_builder.py: fixed_table and G1 drawing cradle exposed roller tables",
+    ".asset-image/presses-2026-11-16/concepts/press_g1-concept-v1.png"
+  ],
+  "changes": [
+    "Exact unbrightened ForgedIron, WorkingSteel and FineConcrete from installed G1 manufacturing. Machined steel limited to working surfaces.",
+    "Exposed raw black iron rollers, plain pins/bearings, open iron girders, braced legs and soleplates on both transfers. No conveyor belt, slider bed, return run, timber drum or tensioner.",
+    "Thicker helve, heavier hammer head, bearing caps/studs, trunnion plates and spring pack.",
+    "Forge arch/hood seams, fitting bench and screw vice, toolboard, die bench, drawers, forging crate, quench fittings, water pail and iron hot-work rest.",
+    "Owner-requested orange right-hand storage box; geometry unchanged from v13."
+  ],
+  "source_check": {
+    "status": "passed",
+    "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+    "editable_objects": {
+      "near": 1068,
+      "medium": 762,
+      "far": 687
+    },
+    "packed_images": 29
+  },
+  "tests": {
+    "asset_contract_test": {
+      "passed": true,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures"
+    },
+    "candidate_asset_test": {
+      "passed": true,
+      "summary": "CANDIDATE_ASSET_TEST: 543 checks, 0 failures"
+    },
+    "legibility_test": {
+      "passed": false,
+      "summary": "LEGIBILITY_TEST: 12 checks, 1 failures"
+    },
+    "ladder_test": {
+      "passed": false,
+      "summary": "LADDER_TEST: 23 checks, 1 failures"
+    }
+  },
+  "runtime_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/runtime-v14/preview-report.json",
+  "remaining_promotion_gates": [
+    "G1 strategy terrain contrast 0.06 is below 0.10.",
+    "G1/G2 strategy silhouette difference 19% is below 20%; later family pairs remain below target in prior family review."
+  ],
+  "motion_scope": "Posed editable source assemblies; production-cycle animation not authored.",
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/presses-2026-11-17/g1-revision/independent-review.md",
+  "renders": {
+    "front": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v14/press_g1-front.png",
+    "reverse": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v14/press_g1-reverse.png",
+    "mechanism": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v14/press_g1-mechanism.png"
+  },
+  "files_sha256": {
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v14/press_g1.blend": "a37798bc27ed772f68f74a6c6325398c6432550ddd11fed24dcd1d772b24288f",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v14/press_g1.glb": "8899979124f45a8ac5a6d81ed08ce476ed1f2e4fbeefda80cf77d76350fa0099",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/builds/g1-v14/press_g1_metrics.json": "2029d98461a3cf5b7fb5d304093d928852a912b932e6449e6d8c38e656c17e92",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v14/press_g1-front.png": "3553b969ade32a98d88d3e637a0bb695abcde9ba0058629b8c3dbaa7e17340cf",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v14/press_g1-reverse.png": "df025f2f91c55b174b085c29261832f7b5a741eba8092c2e56ce7cdb6cdba1bb",
+    "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/presses-2026-11-17/renders/g1-v14/press_g1-mechanism.png": "8e631f78c06d57afbe860c1e746d366b16acaa0d6a37b85e966b1e602ad6a931"
+  },
+  "correction": "Owner clarified manufacturing roller-table reference. Previous canvas-conveyor interpretation superseded. Mechanical line-shaft belts retain their separate drive function.",
+  "owner_approval": {
+    "date": "2026-11-17",
+    "instruction": "Ok make one more box or element orange on the right hand side and then lets approve it",
+    "implemented": "Right-hand forging storage box finished in the existing manufacturing orange, matching the forge hood.",
+    "scope": "G1 appearance approved with this requested change; installation not performed."
+  },
+  "review_scope": "Independent geometry review covers v13. v14 only recolours the existing right-hand storage box; author checked final render and runtime tests."
+}

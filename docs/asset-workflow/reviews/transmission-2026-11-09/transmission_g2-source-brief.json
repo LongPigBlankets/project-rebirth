@@ -1,0 +1,209 @@
+{
+  "id": "transmission_g2",
+  "name": "Mechanical transmission G2 \u00b7 Shaft drive",
+  "family": "mechanical_power",
+  "ladder": "mechanical_transmission",
+  "grade": 2,
+  "tech_level": 3,
+  "industry": "power",
+  "kind": "module",
+  "role": "Carries shaft power across the site, the same job the four installed Shaft pieces do and on exactly their contract: a two-way coupling on the west edge and another on the east, both at the network's 1.05 m. What it changes is loss. The G1 shaft pieces are brick beds with plain bearings and a bevel box; G2 is a proper high-speed line on rolling bearings, so a long run from the wheels to the works keeps far more of what it was given.",
+  "real_world": "Factory line shafting of about 1910-1935, in the decade the mills changed over from babbitt to rolling bearings: a ground steel shaft in self-aligning ball-bearing pedestals, a flexible pin-and-bush coupling at each end, a ring-oiled lubrication set, and a sheet guard over the whole run. References: SKF's self-aligning ball bearing catalogues and their case for replacing mill babbitt; Dodge and Link-Belt shafting, coupling and hanger handbooks; the shafting, pulleys and belting practice recorded in the American Machinist handbooks of the period.",
+  "efficiency_story": "A plain bearing carries its shaft on a film of oil that has to be dragged into place, so it loses power the moment it is slightly out of line or slightly cold, and a brick bed with four of them in series loses a few per cent at every one. Self-aligning ball bearings take the misalignment out of the equation entirely: rolling friction is a fraction of sliding friction, the bearing tolerates the settlement that always happens under a heavy line, and the ring oiler keeps it fed without an oiler walking the run. The flexible coupling does the rest, absorbing the angular error between two beds that no longer have to be laid dead true. The run turns easier, runs cooler and holds its condition, which is what the network's worst-piece rule reads.",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 2.6,
+  "ports": [
+    {
+      "id": "shaft_west",
+      "offset": [
+        0,
+        1
+      ],
+      "direction": "west",
+      "kind": "two_way",
+      "transport_class": "mechanical",
+      "height": 1.05,
+      "carries": [
+        "mechanical_power"
+      ]
+    },
+    {
+      "id": "shaft_east",
+      "offset": [
+        2,
+        1
+      ],
+      "direction": "east",
+      "kind": "two_way",
+      "transport_class": "mechanical",
+      "height": 1.05,
+      "carries": [
+        "mechanical_power"
+      ]
+    }
+  ],
+  "hero": "The shaft line itself: a 0.11 m ground steel shaft running the full 6 m of the footprint east to west at 1.05 m, with a flexible pin coupling at each third and its bolted half couplings standing exactly on the two edge faces, the whole run under a continuous low hood whose three raised bays \u2014 one over each coupling and one over the flywheel \u2014 are the shape that says mechanical transmission.",
+  "tall_element": "The lubrication standpipe: a 0.45 m oil tank on a braced column at the north-east corner, filler cap and sight glass at the top at 2.6 m \u2014 the only thing on the module that stands above waist height.",
+  "components": [
+    {
+      "name": "Concrete bed and sole plates",
+      "function": "a bed that will not settle out of line under a running shaft",
+      "form": "a concrete bed 5.6 x 1.6 x 0.5 m along the centre line with brick haunching either side, four grouted iron sole plates with slotted holes and jacking screws, a shallow drip channel down its south face, and a 1.4 x 0.8 m relief pocket 0.15 m deep cast into the top under the flywheel, so a wheel whose bottom edge is at 0.45 m clears a 0.5 m bed; the installed G1 does the same thing, its 1.78 m wheel dropping well into a 0.32 m masonry bed",
+      "materials": [
+        "concrete",
+        "brick",
+        "iron"
+      ],
+      "place": "centre strip of the footprint, long axis east-west, 0.0-0.5 m; relief pocket at the centre of the run",
+      "connects_to": [
+        "Pedestal bearings and lubrication set",
+        "Flywheel and torsional damper"
+      ]
+    },
+    {
+      "name": "Shaft line and couplings",
+      "function": "the hero: one continuous 6 m shaft with the two port half couplings at its ends and flexible couplings breaking it into three lengths",
+      "form": "a 0.11 m ground steel shaft at 1.05 m with two pin-and-bush flexible couplings 0.3 m across, and a bolted half coupling at each end whose machined face sits exactly on the footprint edge; keyways, a shaft collar and a 0.2 m turning flat near the west coupling",
+      "materials": [
+        "iron"
+      ],
+      "place": "centre line, east-west at 1.05 m, running the full 6.0 m",
+      "connects_to": [
+        "shaft_west",
+        "shaft_east",
+        "Pedestal bearings and lubrication set",
+        "Flywheel and torsional damper"
+      ]
+    },
+    {
+      "name": "Pedestal bearings and lubrication set",
+      "function": "the rung's whole argument: four self-aligning ball bearings with ring oilers instead of plain brasses, and the small pump that keeps their tank fed",
+      "form": "four split cast pedestals on the sole plates, each 0.55 m from sole-plate face to shaft centre so that on a 0.5 m bed the line sits exactly on the port's 1.05 m, with a spherical outer race, a felt end seal, a glass oil-level bull's-eye and a loose oil ring visible through a hinged cap; a 0.45 m oil tank on a column at the north-east with a sight glass and filler at 2.6 m, copper drop lines to each pedestal and a drip tray under each; and at the foot of the column a 0.25 m ribbed motor driving a small gear pump off the sump, with a cast junction box at 1.2 m and black cable on porcelain cleats up the column and along the bed edge",
+      "materials": [
+        "iron",
+        "brass",
+        "copper",
+        "cable_black",
+        "cabinet_grey"
+      ],
+      "place": "pedestals at 0.5 m, 2.0 m, 4.0 m and 5.5 m along the bed; tank column at the north-east corner 0.9-2.6 m, pump and junction box at its foot 0.3-1.2 m, box facing south-west",
+      "connects_to": [
+        "Shaft line and couplings",
+        "Concrete bed and sole plates"
+      ]
+    },
+    {
+      "name": "Guard hood",
+      "function": "the class cue and a real guard. The cue is the shape, not the colour: a continuous low hood the length of the run with a raised bay over each flexible coupling and a third over the flywheel, a silhouette nothing else in the catalogue has. Colour cannot carry it, because the power industry paint is itself dark red and the generators, gas turbines and weir gate that stand beside a transmission run wear the same red",
+      "form": "a half-round sheet hood 5.6 m long and 0.5 m across the crown, top at 1.5 m, in three bolted bays with lift-off centre panels and louvred ends; a raised bay 0.7 m across over each flexible coupling, and a third raised bay over the flywheel with its crown at 1.8 m, clearing the wheel's 1.65 m top; painted in the power colour inside and out",
+      "materials": [
+        "blue",
+        "iron"
+      ],
+      "place": "over the shaft line from edge to edge, crown at 1.5 m, the flywheel bay's crown at 1.8 m",
+      "connects_to": [
+        "Shaft line and couplings",
+        "Flywheel and torsional damper"
+      ]
+    },
+    {
+      "name": "Flywheel and torsional damper",
+      "function": "smooths the beat the piston engines and wheels put into the network, which is what stops a long line whipping",
+      "form": "a 1.2 m cast flywheel with six curved spokes and a machined rim, and a rubber-bushed damper hub 0.4 m across beside it, both on the shaft under the guard's raised flywheel bay, its sides filled with a mesh screen so the spokes show",
+      "materials": [
+        "iron"
+      ],
+      "place": "centre of the run, wheel 0.45-1.65 m over the bed's relief pocket, turned so the spokes face the south-west camera",
+      "connects_to": [
+        "Shaft line and couplings",
+        "Concrete bed and sole plates",
+        "Guard hood"
+      ]
+    },
+    {
+      "name": "Barring gear and shaft brake",
+      "function": "lets a person turn the line by hand to set a coupling, and stop it when the network is live",
+      "form": "a worm-and-wheel barring gear 0.35 m across on a hinged bracket that swings into mesh with a toothed collar, its 0.5 m crank handle at 1.1 m, and a band brake round a 0.4 m drum with a foot lever and a ratchet pawl",
+      "materials": [
+        "iron"
+      ],
+      "place": "south side of the run near the east third, 0.7-1.3 m",
+      "connects_to": [
+        "Shaft line and couplings"
+      ]
+    },
+    {
+      "name": "Kerb, rail and warning board",
+      "function": "keeps a walker off the bed and says what a hooded run with raised bays is",
+      "form": "a 0.15 m concrete kerb round the bed, a plain post-and-rail 0.9 m high on the north side only, and an enamelled warning board 0.5 x 0.35 m at 1.3 m on the west rail post",
+      "materials": [
+        "concrete",
+        "iron",
+        "safety_yellow"
+      ],
+      "place": "north side of the bed, kerb round the whole bed"
+    }
+  ],
+  "circuits": [
+    "shaft_west (west, 1.05 m half coupling, two-way) -> Shaft line and couplings, through the four Pedestal bearings and lubrication set and past the Flywheel and torsional damper -> shaft_east (east, 1.05 m half coupling, two-way). Power runs either way, so the module docks a Water Wheel or Hydro Turbine mechanical_out on the west and a Generator, Compressor or Crusher mechanical_in on the east, or another Shaft piece or Transmission rung at either end.",
+    "Lubrication, closed inside the module: sump -> the gear pump and its motor at the foot of the tank column -> the standpipe tank at 2.6 m -> copper drop lines -> the four pedestals -> drip trays -> back to the sump. Nothing leaves the module and no line crosses the footprint edge."
+  ],
+  "paint": {
+    "painted": "the whole guard hood, inside and out, including the three raised bays \u2014 the module's top surface end to end. It is the power industry's dark red because power is this module's industry, not because red means transmission: the class cue is the hood's shape, and the same red stands on the generators and gas turbines next to it",
+    "plain": "bed, kerb, sole plates, pedestals, shaft, flywheel, barring gear, rail and tank column stay concrete, brick and dark steel"
+  },
+  "accents": [
+    "cable_black: the cleated run from the cast junction box up the tank column to the oil pump motor, the one electrical item on the module",
+    "brass: the four oil-level bull's-eyes and the ring-oiler cap catches on the pedestals",
+    "safety_yellow: the enamelled warning board on the west rail post, 1.9 m clear of the west port face"
+  ],
+  "moving_groups": [
+    {
+      "name": "ShaftLine",
+      "pivot": "shaft axis, east-west at 1.05 m",
+      "motion": "turns as one piece; the keyway and the shaft collar show the rotation through the guard's louvred ends"
+    },
+    {
+      "name": "Flywheel",
+      "pivot": "shaft axis at the centre of the run",
+      "motion": "spins with the line, the six spokes visible through the mesh screen of the open guard bay"
+    },
+    {
+      "name": "OilRings",
+      "pivot": "each pedestal's ring, hanging on the shaft",
+      "motion": "each loose ring rides round with the shaft and carries oil up out of the sump; visible through the hinged caps"
+    },
+    {
+      "name": "BarringGear",
+      "pivot": "hinged bracket pin on the south of the bed",
+      "motion": "swings into mesh with the toothed collar when the line is stopped and out again before it runs"
+    }
+  ],
+  "state_cues": {
+    "idle": "shaft still, oil rings hanging at rest, flywheel spokes stopped in view, brake band tight on its drum",
+    "running": "shaft and flywheel turning, oil rings riding round behind their caps, bull's-eyes showing a moving level, barring gear swung clear",
+    "blocked": "shaft stopped with the brake off and the barring gear clear \u2014 a line that should be turning and is not; the warning board and the empty guard bays are what the player sees"
+  },
+  "differs_from_previous": [
+    "hero scale: the running gear changes kind and drops a third in size. The built G1 (`tools/blender/power_builder.py`, `piston_chamber`) already has one continuous through-shaft at 1.05 m with couplings at 2.90 m either side, and it hangs a 1.78 m six-spoke flywheel, a crank disc, a crank pin and a crosshead on it. G2 takes the engine end off and leaves a plain line: four bearings, a 1.2 m wheel and a rubber-bushed damper beside it. The wheel cannot grow instead \u2014 the port fixes the shaft centre at 1.05 m, which caps any wheel on this line near 2.0 m before it cuts the ground",
+    "material era moves from TL2 brick bed and plain bearings to TL3 concrete bed with grouted sole plates, self-aligning ball-bearing pedestals, a motor-driven oil set and cleated black cable",
+    "accent count goes from none to three: black cable with a junction box, brass bull's-eyes at each bearing, and a yellow warning board \u2014 and the power paint grows from G1's 0.38 m oil reservoir to the whole hood",
+    "silhouette changes from an open slatted guard round a working engine to a long continuous hood with three raised bays and a 2.6 m oil standpipe at one corner"
+  ],
+  "capital_components": [
+    "moving_parts",
+    "frame",
+    "motor",
+    "concrete",
+    "piping"
+  ],
+  "slot_form": "",
+  "open_questions": [
+    "The four installed Shaft pieces come in straight, corner, tee and cross. Does Transmission G2 upgrade all four shapes, which means four models on this brief, or only the straight piece, leaving corners at G1 and making the worst-piece rule bite on every turn?",
+    "The 'red means mechanical transmission' cue is dead and this brief stops claiming it. `docs/design/buildings-and-modules.md:214` reserves red for transmission, but `context.json` now tints the power industry paint #731712 dark red and seven power briefs in this group alone wear it: both transmissions, both gas turbines, both generators and the weir gate. The brief therefore makes the cue the hood shape \u2014 a continuous low hood with raised bays, carried by G2 and G3 and nothing else in the catalogue. The owner has to confirm that, and then either rewrite the rule at :214 or move the power paint off red; the grade-language note that still calls power mustard needs the same answer.",
+    "The efficiency story is a network loss the simulation does not model yet: shaft pieces currently have no throughput cap and only condition matters. Should G2 raise the network's efficiency, its cap, or only its condition-wear rate?"
+  ]
+}

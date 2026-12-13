@@ -1,0 +1,18 @@
+{
+  "assets": [
+    "pump",
+    "pump_g2",
+    "pump_g3"
+  ],
+  "captures": [
+    "res://docs/asset-workflow/installations/water-pumps-2026-11-09/captures/pump-front.png",
+    "res://docs/asset-workflow/installations/water-pumps-2026-11-09/captures/pump-reverse.png",
+    "res://docs/asset-workflow/installations/water-pumps-2026-11-09/captures/pump_g2-front.png",
+    "res://docs/asset-workflow/installations/water-pumps-2026-11-09/captures/pump_g2-reverse.png",
+    "res://docs/asset-workflow/installations/water-pumps-2026-11-09/captures/pump_g3-front.png",
+    "res://docs/asset-workflow/installations/water-pumps-2026-11-09/captures/pump_g3-reverse.png",
+    "res://docs/asset-workflow/installations/water-pumps-2026-11-09/captures/lineup.png"
+  ],
+  "failures": [],
+  "source": "actual installed world-view routes"
+}

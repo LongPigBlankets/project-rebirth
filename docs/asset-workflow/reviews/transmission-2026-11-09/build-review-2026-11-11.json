@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-11",
+  "status": "owner-approved and installed",
+  "installed": true,
+  "owner_concepts_approved": true,
+  "build_version": "v9",
+  "assets": {
+    "transmission_g2": {
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/transmission_g2.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/transmission_g2.glb",
+      "renders": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-iso.png",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-reverse-iso.png"
+      ],
+      "hashes": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/transmission_g2.blend": "f3fd280bf1d632d565d5b53ffd64aef90e4b60012cf6fe5c285d554d0f7d8f99",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/transmission_g2.glb": "ee1e5ce8a26df7ae332a256f4cc37d17e5f628cf2b0944622f6434f8ca806bd4",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/transmission_g2_metrics.json": "cd760f5bb3a7db1ded51cd6777913db42f6d6c469dcd495401f296fe6c2d4ac1",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/access-audit.json": "56c27d9d0e6b2fb41d054668c9feede18dfbed918923485dcc242ab8023e02eb",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/guard-mechanism-probe.json": "38437f7442c28cecfde9202d3a395556257aad2f534cae6ac4bb0aee3efeb848",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/source-manifest.json": "9d546f8e57508c0fe39557159108a7d723d506cf82f1d063bb58fdfc80874dee",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/source-check.json": "0f546692d540ca72434c37f23720dfa4de60b5145bfba2086c65e933c8df629a",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g2-v9/build-report.json": "127cf11632419afed32afa88e61abfb7c4cdfcbd06e791edf6209852fa940fe7",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-iso.png": "fc3887b9a4957c551a9f8db217ab3f7b9d2480808b33ab0073c3d5e016c9d8b3",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v6/transmission_g2/transmission_g2-reverse-iso.png": "b4edca10bffda53b10d9d9c2ff5bcb9de3f75f990e1088c732d9eb591211751e"
+      },
+      "lods": {
+        "near": {
+          "triangles": 23608,
+          "fitting_triangles": 384,
+          "surfaces": 14,
+          "groups": {
+            "Static": 20872,
+            "ShaftLine": 1172,
+            "Flywheel": 348,
+            "OilRings": 448,
+            "BarringGear": 768
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -1.82
+            ],
+            "max": [
+              3.0,
+              2.6,
+              1.175
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 14848,
+          "fitting_triangles": 208,
+          "surfaces": 14,
+          "groups": {
+            "Static": 13032,
+            "ShaftLine": 812,
+            "Flywheel": 244,
+            "OilRings": 256,
+            "BarringGear": 504
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -1.82
+            ],
+            "max": [
+              3.0,
+              2.6,
+              1.175
+            ]
+          }
+        },
+        "far": {
+          "triangles": 8552,
+          "fitting_triangles": 160,
+          "surfaces": 14,
+          "groups": {
+            "Static": 7496,
+            "ShaftLine": 596,
+            "Flywheel": 172,
+            "OilRings": 192,
+            "BarringGear": 96
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -1.82
+            ],
+            "max": [
+              3.0,
+              2.6,
+              1.175
+            ]
+          }
+        }
+      },
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 386,
+          "medium": 372,
+          "far": 309
+        },
+        "packed_images": 22
+      },
+      "source_provenance_current": true,
+      "access_checks": 154,
+      "guard_mechanism_checks": 7,
+      "geometry_passed": true
+    },
+    "transmission_g3": {
+      "blend": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/transmission_g3.blend",
+      "glb": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/transmission_g3.glb",
+      "renders": [
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-iso.png",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-reverse-iso.png"
+      ],
+      "hashes": {
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/transmission_g3.blend": "84e0080bb846aca5d004a397d19579b1919b52b0e0fcc6c9d2a72ffc2cec02b9",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/transmission_g3.glb": "0c4fff0de9d85ab2632acc09d5b9bcc8744d817c1c71533f6b1c80cf38e79686",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/transmission_g3_metrics.json": "e6e33e827c7633457a72d4ce588d82b1c68eab47fabc744b8fdc0896df2e3789",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/access-audit.json": "fd99c4c94ee5f95254d35717ca3ca323fb3bb2ca5215192e7aa57af375c98b23",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/guard-mechanism-probe.json": "ec7f29359bf2d4d43796ccc57fff6e1f28623483286109cdca2e7dd310bfa1c2",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/source-manifest.json": "97f0059daa21a980504cf5a3a67fc37d9b974a57b7a697849e5d841fbcb1afd7",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/source-check.json": "c5732834db44e39321162dd17f2e9049487a179217034492dc707f93103699c0",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/build-report.json": "5caedce0d762c970579ed00b819a19a0f1e15f81b522fdf3d83f2dfcb03d4102",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-iso.png": "01a03e6541faa828933878a45dc34ff1ee520d050569f7486e308002f999ceb3",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/renders/v9/transmission_g3/transmission_g3-reverse-iso.png": "c83fc72a5192d357f37614c95ba233430724af4c64e293284e2d7668aede4473",
+        "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/builds/transmission_g3-v9/stair-deck-probe.json": "50fa7d29de282a2cd666b5c67c9dbc569e23742b2e1f7db8c1d3f0f9da770dff"
+      },
+      "lods": {
+        "near": {
+          "triangles": 28024,
+          "fitting_triangles": 384,
+          "surfaces": 18,
+          "groups": {
+            "Static": 25136,
+            "Spindle": 2156,
+            "ResilientCoupling": 536,
+            "OverspeedFlyweights": 160,
+            "BrakeCaliper": 36
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -2.71
+            ],
+            "max": [
+              3.0,
+              3.2,
+              2.71
+            ]
+          }
+        },
+        "medium": {
+          "triangles": 16676,
+          "fitting_triangles": 208,
+          "surfaces": 18,
+          "groups": {
+            "Static": 15612,
+            "Spindle": 620,
+            "ResilientCoupling": 296,
+            "OverspeedFlyweights": 112,
+            "BrakeCaliper": 36
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -2.71
+            ],
+            "max": [
+              3.0,
+              3.2,
+              2.71
+            ]
+          }
+        },
+        "far": {
+          "triangles": 11272,
+          "fitting_triangles": 160,
+          "surfaces": 18,
+          "groups": {
+            "Static": 10440,
+            "Spindle": 484,
+            "ResilientCoupling": 216,
+            "OverspeedFlyweights": 96,
+            "BrakeCaliper": 36
+          },
+          "bounds": {
+            "min": [
+              -3.0,
+              0.0,
+              -2.71
+            ],
+            "max": [
+              3.0,
+              3.2,
+              2.71
+            ]
+          }
+        }
+      },
+      "source_check": {
+        "status": "passed",
+        "scope": "fresh Blender reopen, source contract, editable LODs/assemblies and texture references",
+        "editable_objects": {
+          "near": 539,
+          "medium": 473,
+          "far": 446
+        },
+        "packed_images": 28
+      },
+      "source_provenance_current": true,
+      "access_checks": 424,
+      "guard_mechanism_checks": 8,
+      "geometry_passed": true,
+      "stair_deck_checks": 83
+    }
+  },
+  "runtime_baseline_unchanged": {
+    "data/catalog/buildings.json": "921b01b69d36009a852f3601d6642da35024ee973ce8951c1f453d1642623082",
+    "assets/buildings/reviewed/piston_chamber.glb": "c3655254f5fc0d609ca435758a013747456d04827cacfd4ef75ca4fd6e4f957a",
+    "scripts/power_network.gd": "7d37031948a7da98e677fa1a0a915fba3188e89a84e1c2b0ed9f2b1612ddd295",
+    "scripts/power_factory.gd": "1e108350214043e00ba895e946ccf9a9a8708389af19856b32e2394d11d115fd",
+    "data/catalog/recipes.json": "48927e6e649b7ac21e56f6c37756e67ba2095d7b603622646334f475c8e146f9"
+  },
+  "preview_report": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/preview-v9/preview-report.json",
+  "godot_tests": {
+    "asset_contract_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "ASSET_CONTRACT_TEST: 36 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/preview-v9/asset_contract_test.log",
+      "passed": true
+    },
+    "candidate_asset_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "CANDIDATE_ASSET_TEST: 363 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/preview-v9/candidate_asset_test.log",
+      "passed": true
+    },
+    "legibility_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LEGIBILITY_TEST: 13 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/preview-v9/legibility_test.log",
+      "passed": true
+    },
+    "ladder_test": {
+      "exit": 0,
+      "script_errors": 0,
+      "summary": "LADDER_TEST: 26 checks, 0 failures",
+      "log": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/.asset-image/transmission-2026-11-11/preview-v9/ladder_test.log",
+      "passed": true
+    }
+  },
+  "independent_review": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/transmission-2026-11-09/geometry-review-2026-11-11.md",
+  "limitations": [
+    "Rest-pose source geometry audit; no animated mechanism or engineering standards certification.",
+    "Mean-colour separation and shared industry-palette advisories remain; strict grade silhouette and readability checks pass."
+  ],
+  "additional_paid_image_requests": 0,
+  "agent_token_usage": null,
+  "revision": "G3 dark-red reinforcing rings over silver centre; raised supported south walkway, three steps, continuous handrails and closed deck edges. G2 model unchanged.",
+  "revision_brief": "/Users/crisu/Documents/ChatGPT/Project Rebirth/machine-tool-g4-direct/worktree/docs/asset-workflow/reviews/transmission-2026-11-09/walkway-revision-2026-11-11.md",
+  "installation_receipt": "docs/asset-workflow/installations/transmission-2026-11-11/installed.json"
+}

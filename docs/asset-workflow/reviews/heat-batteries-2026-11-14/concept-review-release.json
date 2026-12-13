@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-14",
+  "recorded_by": "coordinator from independent reviewer messages",
+  "reviewer": "batch_design_review",
+  "verdict": "Corrected four prompts ready for concept generation after owner budget/reference-upload approval",
+  "remaining_critical_or_major_concept_findings": [],
+  "last_repair": "G3 ullage mast weather-hooded and freely breathing, normally without a visible plume.",
+  "prompt_sha256": {
+    "heat_battery_g1": "b0b173bf30ccb9605bc8753fbef2fc834d0bf11a575712130e95ce9398ff7e2c",
+    "heat_battery_g2": "0529ec877a9a6575a12fa777e536c85f2c47a61c9198ab88589d8883fe7edf65",
+    "heat_battery_g3": "f24dffa88d8a727c44539d44fecec856ba6f3babdb8f291afcde768135ad93ef",
+    "heat_battery_g4": "5ae532062dc822f9c0df876fa4379398ddd7605c05f5ad67c2cb0435adecd082"
+  },
+  "model_geometry_validated": false,
+  "modelling_authorized": false,
+  "paid_requests_attempted": 0
+}

@@ -1,0 +1,137 @@
+{
+  "family": "boilers",
+  "builder": "electric_boiler_builder.py",
+  "factory": "power",
+  "static_group": "Static",
+  "install_dir": "assets/buildings/power",
+  "source_dir": "art_source/power",
+  "candidates": [
+    {
+      "id": "boiler_g2",
+      "name": "Boiler G2 \u00b7 Horizontal electric boiler",
+      "ladder": "boiler",
+      "grade": 2,
+      "tech_level": 4,
+      "industry": "power",
+      "kind": "module",
+      "footprint": [
+        3,
+        2
+      ],
+      "height_max": 4.2,
+      "budget": {
+        "near": 28000,
+        "medium": 14000,
+        "far": 8000,
+        "surfaces": 18
+      },
+      "ports": [
+        {
+          "id": "water_in",
+          "offset": [
+            2,
+            1
+          ],
+          "direction": "south",
+          "kind": "in",
+          "transport_class": "liquid",
+          "height": 1.05,
+          "carries": [
+            "water",
+            "ultrapure_water"
+          ]
+        },
+        {
+          "id": "steam_out",
+          "offset": [
+            0,
+            0
+          ],
+          "direction": "west",
+          "kind": "out",
+          "transport_class": "steam",
+          "height": 3.08,
+          "carries": [
+            "steam"
+          ],
+          "storage_capacity": 8
+        },
+        {
+          "id": "hot_water_out",
+          "offset": [
+            1,
+            0
+          ],
+          "direction": "north",
+          "kind": "out",
+          "transport_class": "hot_water",
+          "height": 1.05,
+          "carries": [
+            "hot_water"
+          ]
+        }
+      ],
+      "moving_groups": [
+        "FeedPump",
+        "SafetyValve"
+      ],
+      "motion": "articulated",
+      "enclosable": false,
+      "pressure_vessel": true,
+      "accent_waivers": [
+        {
+          "accent": "safety_yellow",
+          "reason": "Owner-approved horizontal ground-serviced design has enclosed heaters and guarded coupling, with no elevated access or exposed hazard requiring yellow railings."
+        }
+      ],
+      "hero": {
+        "objects": [
+          "Main_shell"
+        ],
+        "growth_axis": "x"
+      },
+      "accent_objects": [
+        "Heater_cable",
+        "Control_cabinet",
+        "Relief_lever"
+      ],
+      "lineup": [
+        {
+          "kind": "boiler",
+          "offset": [
+            4,
+            0
+          ],
+          "turns": 0
+        }
+      ],
+      "source_brief": "docs/asset-workflow/batches/modules-2/briefs/thermal_chemical.json",
+      "notes": "Horizontal concept-v2 approved for modelling. G1 exact fluid ports and buffer retained. Staged visual source only; no recipes or production changes. Owner revision: add a standing feedwater receiver behind the east end. Preserve main barrel and all G1 fluid docks.",
+      "tall_elements": [
+        {
+          "name": "Slim safety relief",
+          "x": 0.3,
+          "z": -1.65,
+          "radius": 0.065,
+          "height": 4.1
+        },
+        {
+          "name": "Standing feedwater tank",
+          "x": 1.35,
+          "z": -1.5,
+          "radius": 0.438,
+          "height": 4.11
+        }
+      ],
+      "budget_revision": {
+        "previous": {
+          "near": 24000,
+          "medium": 12000,
+          "far": 6000,
+          "surfaces": 18
+        },
+        "reason": "Owner requested a second standing vessel to distinguish G2. Additional shell, three supports, instruments and routed feed/vent/overflow geometry; surface cap and strict acceptance unchanged."
+      }
+    }
+  ]
+}
