@@ -16,7 +16,7 @@ func _init(world:WorldState=null,nav=null) -> void:
 	if world==null: return
 	_query=WorldState.new(false)
 	for name in Record.properties(world):
-		if name in ["combat","support","industry","navigation","movement_index","movement_index_active","settlers","buildings","frontier","research","goods_history","goods_totals","practice_jobs"]: continue
+		if name in ["combat","support","industry","navigation","movement_index","movement_index_active","settlers","buildings","frontier","research","goods_history","goods_totals","practice_jobs","surface_water"]: continue
 		_query.set(name,Record.copy_value(world.get(name)))
 	_query.navigation=nav
 	_query.frontier=Record.clone(world.frontier)
@@ -42,6 +42,7 @@ func _init(world:WorldState=null,nav=null) -> void:
 	_fields.refuge_seconds=world.combat.refuge_seconds
 	_fields.last_refugees=world.combat.last_refugees
 	_fields.research=Record.new(_query.research)
+	_fields.water_frame=Record.frozen(world.GameWater.frame(world))
 	_fields.terrain_heights=Record.frozen(_query.terrain_heights)
 	# Publish only the small summary, never duplicate a day's event log per frame.
 	_fields.goods_report=Record.frozen(world.GoodsAccounting.report(world))
@@ -56,9 +57,17 @@ func walkable(tile:Vector2i) -> bool: return _query.walkable(tile)
 func can_recover(good:String) -> bool: return _query.can_recover(good)
 func food_total() -> float: return _query.food_total()
 func recipe_unlocked(id:String) -> bool: return _query.recipe_unlocked(id)
-func placement_error(kind:String,tile:Vector2i,rotation:int) -> String: return _query.placement_error(kind,tile,rotation)
+func placement_error(kind:String,tile:Vector2i,rotation:int,wall_angle:int=0) -> String: return _query.placement_error(kind,tile,rotation,-1,false,wall_angle)
 func nearby_work_target(point:Vector3) -> Dictionary: return Record.frozen(_query.nearby_work_target(point))
-func walking_surface_height(point:Vector3) -> float: return _query.walking_surface_height(point)
+func walking_surface_height(point:Vector3) -> float:
+	var f: Dictionary=_fields.water_frame
+	var tile:=Definitions.world_tile(point)
+	if not f.is_empty() and _query.GameWater.REGION.has_point(tile):
+		for b in _query.buildings:
+			if b.kind=="bridge" and _query.usable_building(b) and Rect2i(b.tile,b.footprint()).has_point(tile): return 0.27
+		var local:=tile-_query.GameWater.ORIGIN
+		return f.bed[local.y*_query.GameWater.SIZE.x+local.x]
+	return _query.walking_surface_height(point)
 func carried_bottles() -> Vector2i: return _query.carried_bottles()
 func assigned_to(s,building_id:int) -> bool: return s.workplace_id==building_id or int(s.suspended_task.get("workplace",-1))==building_id
 func staff_counts(b) -> Vector2i: return _query.staff_counts(_query.get_building(b.id))

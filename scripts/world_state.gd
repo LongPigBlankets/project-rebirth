@@ -156,6 +156,14 @@ func rebuild_navigation() -> void:
 		if int(r.quantity) > 0:
 			navigation.set_point_solid(r.cell, true)
 	for building in buildings:
+		if building.kind in ["tunnel_support_g1","quarry_wall_support_g1"] and not building.under_construction:
+			if building.hp > 0:
+				for dx in building.footprint().x:
+					for dz in building.footprint().y:
+						var cell: Vector2i = building.tile + Vector2i(dx,dz)
+						if preload("res://scripts/mine_support.gd").blocks_cell(building,cell):
+							navigation.set_point_solid(cell,true)
+			continue
 		var open_bridge: bool = building.kind == "bridge" and usable_building(building)
 		navigation.fill_solid_region(Rect2i(building.tile, building.footprint()), not open_bridge and building.kind!="trap" and building.hp>0)
 		if building.kind == "bridge": building.stats.navigation_open = open_bridge
@@ -198,6 +206,8 @@ func carried_bottles() -> Vector2i:
 func walking_surface_height(position: Vector3) -> float:
 	var tile := Definitions.world_tile(position)
 	for building in buildings:
+		if building.kind=="quarry_development_g1" and building.stats.has("excavation_minutes") and not building.under_construction and Rect2i(building.tile,building.footprint()).has_point(tile):
+			return preload("res://scripts/quarry_excavation.gd").height_at(terrain_heights,building,position,Elevation.height_at(terrain_heights,position))
 		if building.kind == "bridge" and usable_building(building) and Rect2i(building.tile, building.footprint()).has_point(tile): return 0.27
 	var water_ground := GameWater.sample(surface_water,position)
 	if not water_ground.is_empty(): return water_ground.bed
@@ -222,7 +232,7 @@ func staff_counts(b: BuildingData) -> Vector2i:
 		if s.workplace_id==b.id and s.working: result.y+=1
 	return result
 
-func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int = -1, scenario: bool=false) -> String:
+func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int = -1, scenario: bool=false, wall_angle: int=0) -> String:
 	if not Definitions.BUILDING_TYPES.has(kind): return "Unknown building type."
 	if not Definitions.BUILDING_TYPES[kind].get("placeable",true): return "This part mounts on a compatible host."
 	if ignore_id<0 and not scenario:
@@ -236,14 +246,29 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	candidate.under_construction=ignore_id<0 and not scenario
 	candidate.tile = tile
 	candidate.quarter_turns = rotation
+	if kind == "quarry_wall_support_g1":
+		if wall_angle not in preload("res://scripts/mine_support.gd").ANGLES: return "Choose a straight, 45° or 90° wall."
+		candidate.stats.wall_angle = wall_angle
+	var frontier_error:=frontier.placement_error(self,kind,tile,rotation,ignore_id,wall_angle)
+	if not frontier_error.is_empty(): return frontier_error
 	var rect := Rect2i(tile, candidate.footprint())
 	if not navigation.region.encloses(rect):
 		return "Keep the footprint inside the map."
 	if rect.intersects(Rect2i(-50,-25,50,75)): return "Keep the footprint inside the western annex."
 	if rect.has_point(depot):
 		return "The communal stockpile must remain accessible."
-	if kind!="bridge":
-		var height: float=Elevation.level(terrain_heights,tile)
+	if kind in ["mine_control_g1","mine_control_g2","mine_control_g3","mine_control_g4"]:
+		var site:=preload("res://scripts/mine_control.gd").site(terrain_heights,candidate)
+		if not site.error.is_empty(): return site.error
+	elif kind=="quarry_development_g1":
+		var site_error: String=preload("res://scripts/quarry_excavation.gd").placement_error(terrain_heights,candidate)
+		if not site_error.is_empty(): return site_error
+	elif kind=="pit_development_g1":
+		var pit_site:=preload("res://scripts/pit_development.gd").site(terrain_heights,candidate)
+		if not pit_site.error.is_empty(): return pit_site.error
+	elif kind!="bridge":
+		var foundation_tile:Vector2i=tile+Industry.rotate(Vector2i(1,1),rotation,Vector2i(3,3)) if kind in ["water_wheel","hydro_turbine","kaplan_turbine"] else tile
+		var height: float=Elevation.level(terrain_heights,foundation_tile)
 		for z in range(rect.position.y-1,rect.end.y+1):
 			for x in range(rect.position.x-1,rect.end.x+1):
 				if kind in ["hydro_turbine","kaplan_turbine"] and not rect.has_point(Vector2i(x,z)): continue
@@ -303,8 +328,9 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 				if existing.kind!="bridge" and access in existing.entry_tiles()+existing.work_tiles(): return "Building access areas must not overlap."
 	return ""
 
-func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=false) -> BuildingData:
-	var error := placement_error(kind, tile, rotation,-1,scenario)
+func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=false, wall_tiers: int=1, wall_angle: int=0) -> BuildingData:
+	if kind == "quarry_wall_support_g1" and (wall_tiers < 1 or wall_tiers > 3): return null
+	var error := placement_error(kind, tile, rotation,-1,scenario,wall_angle)
 	if not error.is_empty():
 		DebugLog.write("WARN", "placement_rejected", {"kind": kind, "tile": str(tile), "reason": error}, elapsed)
 		return null
@@ -313,6 +339,10 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	b.id = next_id
 	next_id += 1
 	b.kind = kind
+	if kind in ["survey_and_assay_g2","survey_and_assay_g3"]: b.stats.survey_layout = 2
+	if kind == "quarry_wall_support_g1":
+		b.stats.wall_tiers = wall_tiers
+		b.stats.wall_angle = wall_angle
 	b.under_construction=not scenario
 	b.status="Construction needs 2 builders present · 0/2" if b.under_construction else "Unstaffed"
 	b.current_recipe = Definitions.recipe_for(kind).id
@@ -320,6 +350,7 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	b.display_name = Definitions.BUILDINGS[kind].name
 	b.tile = tile
 	b.quarter_turns = rotation
+	if kind=="quarry_development_g1": preload("res://scripts/quarry_excavation.gd").start(terrain_heights,b)
 	buildings.append(b)
 	if kind=="furnace" and scenario:
 		research.record("furnaces_built",1)
@@ -329,13 +360,14 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	return b
 
 func relocate_building(b: BuildingData, tile: Vector2i, rotation: int) -> String:
-	var error := placement_error(b.kind, tile, rotation, b.id)
+	var error := placement_error(b.kind, tile, rotation, b.id, false, int(b.stats.get("wall_angle",0)))
 	if not error.is_empty():
 		return error
 	var new_site := b.tile!=tile or b.quarter_turns!=rotation
 	if b.stats.get("survey_layout") == 1: b.stats.survey_layout = 2
 	b.tile = tile
 	b.quarter_turns = rotation
+	if new_site and b.kind=="quarry_development_g1": preload("res://scripts/quarry_excavation.gd").start(terrain_heights,b)
 	rebuild_navigation()
 	_replan_paths()
 	for s in settlers:
@@ -1217,6 +1249,26 @@ static func load_from(path: String) -> WorldState:
 		state.drop_goods("broken_tools",20,Vector2i(2,2))
 		state.caches.append(DataSchema.normalize("cache",{"id":"northwest_tools","location":[2,2],"discovered":true,"contents":[{"good":"broken_tools","qty":20}]}))
 	if int(d.version)<7: preload("res://scripts/map_expansion.gd").populate(state)
+	if d.has("groundwater_used"):
+		if not d.groundwater_used is Dictionary: return null
+		for key in d.groundwater_used:
+			var value:Variant=d.groundwater_used[key]
+			if not value is float and not value is int: return null
+			if not is_finite(value) or value<0 or value>WaterSupply.AQUIFER_M3: return null
+			var parts:=str(key).split(":")
+			if parts.size()!=2 or not parts[0].is_valid_int() or not parts[1].is_valid_int(): return null
+		state.groundwater_used=d.groundwater_used.duplicate()
+	var legacy:Variant=d.get("legacy_water_withdrawn",0)
+	if not (legacy is float or legacy is int) or not is_finite(legacy) or legacy<0: return null
+	state.legacy_water_withdrawn=legacy
+	if d.get("surface_water") != null:
+		if not d.surface_water is Dictionary: return null
+		state.surface_water = GameWater.Water.from_dict(d.surface_water)
+		if state.surface_water == null or state.surface_water.width != GameWater.SIZE.x or state.surface_water.height != GameWater.SIZE.y or state.surface_water.cell_size != 2: return null
+		state.water_revision += 1
+		GameWater.sync_bed(state)
+		GameWater.sync_wet(state)
+	preload("res://scripts/mine_survey.gd").upgrade_saved_stations(state)
 	state.rebuild_navigation()
 	var drivers: Dictionary={}
 	for cart in state.frontier.carts:

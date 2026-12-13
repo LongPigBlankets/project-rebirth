@@ -74,6 +74,8 @@ var selected_kind: String = ""
 var selected_id: int = -1
 var build_kind: String = ""
 var build_rotation: int = 0
+var wall_tiers := 1
+var wall_angle := 0
 var last_preview: String = ""
 var ui: Control
 var inspector: VBoxContainer
@@ -324,6 +326,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				elif not build_kind.is_empty(): _cancel_build()
 				else: _set_build_panel(false)
 			KEY_B: _set_build_panel(not build_panel.visible)
+			KEY_T:
+				if build_kind == "quarry_wall_support_g1": wall_tiers = wall_tiers % 3 + 1
+			KEY_C:
+				if build_kind == "quarry_wall_support_g1":
+					var angles = preload("res://scripts/mine_support.gd").ANGLES
+					wall_angle = angles[(angles.find(wall_angle)+1) % angles.size()]
 			KEY_R:
 				if not build_kind.is_empty(): build_rotation = (build_rotation + 1) % 4
 			KEY_SPACE: _toggle_pause()
@@ -456,7 +464,7 @@ func _select(kind: String, id: int) -> void:
 			roster.select_id(id)
 		"building":
 			var b = state.get_building(id)
-			view.select_at(b.world_position(), Vector2(b.footprint()) * 2)
+			view.select_at(b.world_position(), Vector2(b.footprint()) * 2, b.kind)
 			_show_building(b)
 		"resource":
 			var r: Dictionary = state.resources[id]
@@ -485,23 +493,25 @@ func _update_preview() -> void:
 	var point: Variant = _ground_point(get_viewport().get_mouse_position())
 	if point == null: return
 	var tile = Definitions.world_tile(point)
-	var error = state.placement_error(build_kind, tile, build_rotation)
-	var key: String = "%s:%s:%d:%s" % [build_kind, tile, build_rotation, error]
+	var error = state.placement_error(build_kind, tile, build_rotation, wall_angle)
+	var key: String = "%s:%s:%d:%s:%d:%d" % [build_kind, tile, build_rotation, error, wall_tiers, wall_angle]
 	if key != last_preview:
 		last_preview = key
-		view.show_preview(build_kind, tile, build_rotation, error.is_empty())
+		view.show_preview(build_kind, tile, build_rotation, error.is_empty(), wall_tiers, wall_angle)
 		build_hint.text = "%s · tile %d, %d · R rotate · right-click cancel" % [Definitions.BUILDINGS[build_kind].name, tile.x, tile.y] if error.is_empty() else error
+		if build_kind == "quarry_wall_support_g1":
+			build_hint.text += " · %s · T tiers · C corner" % preload("res://scripts/mine_support.gd").description(wall_tiers,wall_angle)
 
 func _place_at(screen: Vector2) -> void:
 	var point: Variant = _ground_point(screen)
 	if point == null: return
 	var tile = Definitions.world_tile(point)
-	var error = state.placement_error(build_kind, tile, build_rotation)
+	var error = state.placement_error(build_kind, tile, build_rotation, wall_angle)
 	if not error.is_empty():
 		DebugLog.write("WARN", "placement_rejected", {"kind": build_kind, "tile": str(tile), "reason": error}, state.elapsed)
 		message(error)
 		return
-	var placed=_command("place_building",{"kind":build_kind,"tile":tile,"rotation":build_rotation})
+	var placed=_command("place_building",{"kind":build_kind,"tile":tile,"rotation":build_rotation,"wall_tiers":wall_tiers,"wall_angle":wall_angle})
 	var b=state.get_building(placed.id)
 	view.refresh_buildings()
 	message("%s placed. Select it to inspect or edit." % b.display_name)
@@ -517,6 +527,8 @@ func _cancel_build() -> void:
 func _begin_build(kind: String) -> void:
 	view.show_access_markers()
 	build_kind = kind
+	wall_tiers = 1
+	wall_angle = 0
 	build_rotation = 0
 	last_preview = ""
 	message("Place %s on clear land. R rotates the entrance." % Definitions.BUILDINGS[kind].name)
@@ -1188,6 +1200,12 @@ func _refresh_live_details() -> void:
 		var count=state.staff_counts(b)
 		if is_instance_valid(building_progress_bar): building_progress_bar.value=state.recipe_progress(b)*100
 		live_details.text = "%s\nFootprint  %d × %d tiles\nStaff  %d / %d (%d working) · batches %d" % [b.status,b.footprint().x,b.footprint().y,count.x,b.worker_capacity(),count.y,b.batches]
+		if not b.under_construction and preload("res://scripts/mine_survey.gd").can_survey(b.kind):
+			if inspector.get_meta("survey_controls", []) != preload("res://scripts/industrial_view.gd").survey_controls_state(state, b):
+				_show_building.call_deferred(b)
+				return
+			var survey_text := preload("res://scripts/mine_survey.gd").live_text(state, b)
+			if not survey_text.is_empty(): live_details.text += "\n" + survey_text
 		if b.under_construction: live_details.text+="\nConstruction %.1f / %.0f hours · 2 builders must be present"%[b.construction_progress/3600.0,preload("res://scripts/construction.gd").duration(b.kind)/3600.0]
 		if state.Access.sleep_capacity(b)>0: live_details.text+="\nBeds reserved / occupied: %d / %d"%[state.Access.beds_used(state,b),state.Access.sleep_capacity(b)]
 		if b.kind in preload("res://scripts/power_network.gd").KINDS:
@@ -1206,7 +1224,8 @@ func _refresh_live_details() -> void:
 			for port in b.stats.get("connections",{}):
 				var other=state.get_building(int(b.stats.connections[port]))
 				if other!=null: connected.append(port.capitalize()+" → "+other.display_name)
-			live_details.text+="\nConnected:\n"+("\n".join(connected) if not connected.is_empty() else "None — align matching ports")
+			if b.kind not in preload("res://scripts/mine_survey.gd").STATIONS and b.kind not in ["quarry_wall_support_g1","tunnel_support_g1"]:
+				live_details.text+="\nConnected:\n"+("\n".join(connected) if not connected.is_empty() else "None — align matching ports")
 			var stored:=PackedStringArray()
 			for token in b.inventory_buffers:
 				if DataSchema.number(b.inventory_buffers[token])<=0: continue

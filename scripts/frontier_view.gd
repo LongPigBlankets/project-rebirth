@@ -5,11 +5,12 @@ var patch_root=Node3D.new()
 var cart_nodes: Dictionary={}
 var links=Node3D.new()
 var revision: int=-1
+var patch_label: Label3D
 var link_signature: String=""
 var soil_material: ShaderMaterial
 var focus_outline=MeshInstance3D.new()
 
-func label(parent: Node3D,text: String,point: Vector3) -> void:
+func label(parent: Node3D,text: String,point: Vector3) -> Label3D:
 	var node=Label3D.new()
 	node.text=text
 	node.position=point
@@ -17,6 +18,7 @@ func label(parent: Node3D,text: String,point: Vector3) -> void:
 	node.font_size=30
 	node.pixel_size=0.012
 	parent.add_child(node)
+	return node
 
 func build(owner_view: WorldView) -> void:
 	view=owner_view
@@ -34,7 +36,7 @@ func build(owner_view: WorldView) -> void:
 	var terrain=view.map_layer.get_node("Terrain")
 	soil_material.set_shader_parameter("soil_color",terrain.material_textures.soil_color)
 	soil_material.set_shader_parameter("rock_color",terrain.material_textures.rock_color)
-	label(self,"EXCAVATION · HEMATITE AT 2m",Vector3(143,2,105))
+	patch_label = label(self,"EXCAVATION",Vector3(143,2,105))
 	view._collider(self,Vector3(10,0.1,10),Vector3(143,0,105),"excavation",0)
 	var ruin=Node3D.new()
 	ruin.position=Definitions.tile_center(view.state.Frontier.RUIN)
@@ -53,6 +55,7 @@ func build(owner_view: WorldView) -> void:
 	update_live()
 
 func update_live() -> void:
+	patch_label.text = "EXCAVATION · HEMATITE" if view.state.frontier.iron_identified() else "EXCAVATION"
 	if revision!=view.state.frontier.revision:
 		revision=view.state.frontier.revision
 		# All selected outlines share one unshaded draw call; rebuild only on change.
