@@ -1,0 +1,21 @@
+{
+  "plot_m": [
+    15,
+    15
+  ],
+  "radio_storeys": 3,
+  "dispatch_storeys": 2,
+  "aerial_tip_m": 16.61,
+  "public_stair_width_m": 1.56,
+  "antenna_feeders": 3,
+  "seam_indicators": 6,
+  "tower_pitch_degrees": 16.7,
+  "dispatch_pitch_degrees": 13.5,
+  "window_to_pier_each_side_m": 1.07,
+  "flat_balcony_roof_depth_m": 2.02,
+  "tech_level": 3,
+  "placement_tiles": [
+    8,
+    8
+  ]
+}

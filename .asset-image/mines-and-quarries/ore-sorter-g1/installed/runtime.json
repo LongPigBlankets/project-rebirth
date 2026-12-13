@@ -1,0 +1,26 @@
+{
+	"ore_sorter_g1": {
+		"budget": {
+
+		},
+		"budget_status": "measured_only",
+		"device": "Apple M5 Pro",
+		"draw_measurement": "viewport counters after explicit visible/hidden renders",
+		"frame_p50_ms": 6.903,
+		"frame_p95_ms": 6.935,
+		"hidden_draws": 1074,
+		"passed": true,
+		"renderer": "gl_compatibility",
+		"samples": 60,
+		"scene_draw_calls_max": 1119,
+		"scene_primitives_max": 9548084.0,
+		"scope": "single asset (mounted parts include host) in real paused scene at strategy view; frame intervals include vsync; scene cost is not per-asset GPU time",
+		"texture_memory_bytes": 661462025.0,
+		"viewport": [
+			1600,
+			900
+		],
+		"visible_draw_call_delta": 45,
+		"visible_draws": 1119
+	}
+}

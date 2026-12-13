@@ -1,0 +1,19 @@
+{
+  "physical_plot_m": [
+    20,
+    30
+  ],
+  "placement_tiles": [
+    10,
+    15
+  ],
+  "tower_roof_m": 15.88,
+  "operations_roof_m": 9.1,
+  "glazed_width_at_sill_m": 16.02,
+  "highest_equipment_m": 17.47,
+  "drone_rotor_envelope_radius_m": 2.05,
+  "east_pedestrian_lane_width_m": 1.64,
+  "flat_and_slope_share_building": true,
+  "tech_level": 5,
+  "visual_tier": "TL5+"
+}

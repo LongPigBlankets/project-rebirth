@@ -1,0 +1,17 @@
+{
+  "plot_m": [
+    12,
+    12
+  ],
+  "storeys": 2,
+  "tech_level": 2,
+  "balcony_cases": 3,
+  "clear_balcony_width_west_of_cases_m": 2.3,
+  "balcony_door_clear_opening_m": 1.18,
+  "interior_stair_treads": 18,
+  "interior_stair_rise_m": 0.179,
+  "interior_stair_going_m": 0.28,
+  "building_shared_between_placements": true,
+  "bonded_load_bearing_piers": 8,
+  "slab_projection_past_side_brick_m": 0.34
+}

@@ -1,0 +1,66 @@
+{
+  "footprint_m": [
+    8,
+    12
+  ],
+  "storage_span_m": 4.03,
+  "storage_gain_m": 2.25,
+  "inlet_approach_gain_m": 1.0,
+  "elevator_angle_deg": 56.453891275957034,
+  "previous_elevator_angle_deg": 79.18777000569808,
+  "entry_ramp_angle_deg": 8.21920924889907,
+  "pickup": {
+    "external_clear_strip_m": 3.25,
+    "side_clearances_m": [
+      0.5548042058944702,
+      0.5048040151596069
+    ],
+    "cargo_floor_top_m": 0.8311947584152222,
+    "cargo_rim_top_m": 1.3192216157913208,
+    "bed_margin_to_centered_skip_each_side_min_m": 0.5070000171661377,
+    "whole_vehicle_top_to_raised_skip_m": 0.27200520038604736,
+    "vehicle_to_dock_z_m": 0.01880524158477781
+  },
+  "cart": {
+    "external_clear_strip_m": 3.25,
+    "side_clearances_m": [
+      0.9510000944137573,
+      0.900999903678894
+    ],
+    "cargo_floor_top_m": 0.6437829285860062,
+    "cargo_rim_top_m": 1.102782979607582,
+    "bed_margin_to_centered_skip_each_side_min_m": 0.23399994969367982,
+    "whole_vehicle_top_to_raised_skip_m": 1.0672170966863632,
+    "vehicle_to_dock_z_m": 0.2062170714139938
+  },
+  "feed_ports": [
+    {
+      "name": "Port_bulk_in_1",
+      "tile": [
+        0,
+        4
+      ],
+      "height_m": 0.8,
+      "gap_to_installed_sorter_m": 0.0
+    },
+    {
+      "name": "Port_bulk_in_2",
+      "tile": [
+        0,
+        2
+      ],
+      "height_m": 0.8,
+      "gap_to_installed_sorter_m": 0.0
+    },
+    {
+      "name": "Port_bulk_in_3",
+      "tile": [
+        0,
+        0
+      ],
+      "height_m": 0.8,
+      "gap_to_installed_sorter_m": 0.0
+    }
+  ],
+  "three_sorter_footprints_clear": true
+}
