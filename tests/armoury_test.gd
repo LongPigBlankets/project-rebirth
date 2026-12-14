@@ -75,7 +75,7 @@ func check_grade(kind: String, turn: int) -> void:
 	for mesh in meshes:
 		var level := str(mesh.name).get_slice("_",1)
 		var range_pair := Vector2(mesh.visibility_range_begin,mesh.visibility_range_end)
-		expect(range_pair==Defence.ARMOURY_RANGES[level],kind+" detail range")
+		expect(range_pair==Defence.DETAIL_RANGES[level],kind+" detail range")
 		var box: AABB = mesh.get_aabb()
 		expect(box.position.x>=-size.x and box.end.x<=size.x and box.position.z>=-size.y and box.end.z<=size.y,kind+" footprint")
 		expect(box.position.y>=-.01 and box.end.y<=Definitions.ARMOURY_HEIGHTS[kind],kind+" elevation")

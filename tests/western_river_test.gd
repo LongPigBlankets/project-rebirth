@@ -119,12 +119,18 @@ func _init() -> void:
 	var terrain=preload("res://scripts/terrain_layer.gd").new()
 	root.add_child(terrain)
 	terrain.build(w)
+	var garage: Rect2i = w.Frontier.ruin_area(0)
+	var slab_level := Elevation.level(w.terrain_heights, w.Frontier.RUIN)
 	for y in range(50,100):
 		for x in range(-50,0):
 			var tile:=Vector2i(x,y)
 			if w.water_tiles.has(tile): continue
 			var height:float=terrain.surface_height(x*2+1,y*2+1)
 			var expected:float=Elevation.level(w.terrain_heights,tile)
+			# The blocked garage footprint is graded to a single slab level.
+			if garage.has_point(tile):
+				expect(not w.walkable(tile), "No path through the garage pad: %s" % tile)
+				expected = slab_level
 			expect(height>=expected-0.08 and height<=expected+0.001,"Dry annex tile agrees with simulation elevation: %s %.2f vs %.2f" % [tile,height,expected])
 	var field=terrain.water_field
 	# Continuity sets the speed: slower through the deep pools, faster down the rapids.
