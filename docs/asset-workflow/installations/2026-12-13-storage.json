@@ -1,0 +1,75 @@
+{
+  "approved": "2026-12-13",
+  "scope": "Gas storage G1–G3 and dry storage G1–G4. Retain the timber store. New models use the placeable prototype route.",
+  "assets": {
+    "storage_g2": {
+      "reviewed": {
+        "storage_g2.glb": "7a2903c3822b644a5fda03a2a3a04b40f960bee2b428145b3c72992da37a625d",
+        "storage_g2.blend": "5435defb75e6515b50405942e5a7014cbc1dccd739024aea7222ce31d569a6c9",
+        "storage_g2_metrics.json": "7b01072ab7d302163d0a909f1594eda39f2f067b0189804639c5de56acdc9040"
+      },
+      "installed": {
+        "assets/buildings/storage/storage_g2.glb": "83e342100c38831ce41de96e90d965de154d0772e83f7f4c2b098e70a03b1f1b",
+        "art_source/storage/storage_g2.blend": "5435defb75e6515b50405942e5a7014cbc1dccd739024aea7222ce31d569a6c9",
+        "art_source/storage/storage_g2_metrics.json": "7b01072ab7d302163d0a909f1594eda39f2f067b0189804639c5de56acdc9040"
+      }
+    },
+    "storage_g3": {
+      "reviewed": {
+        "storage_g3.glb": "a35f807ec87c91a41786500375141e375eddec90ba1d5040b3c9d7765c130b14",
+        "storage_g3.blend": "1f7f3627675f8e1a991b92d09b15c0c02af7c37abd24eb782ead62cdd0fc364f",
+        "storage_g3_metrics.json": "7c866724811761ef60646163d9df95e975fe0bd2d68534e36256b89bff468afd"
+      },
+      "installed": {
+        "assets/buildings/storage/storage_g3.glb": "7494ffa31c5c4dc1165d57daa9bbb95806932c59aab44fb5dd43a8048e73fcd9",
+        "art_source/storage/storage_g3.blend": "1f7f3627675f8e1a991b92d09b15c0c02af7c37abd24eb782ead62cdd0fc364f",
+        "art_source/storage/storage_g3_metrics.json": "7c866724811761ef60646163d9df95e975fe0bd2d68534e36256b89bff468afd"
+      }
+    },
+    "storage_g4": {
+      "reviewed": {
+        "storage_g4.glb": "0e4cce977d8267f348603be4ae398fcf35516763378cb47418af50a27d73b371",
+        "storage_g4.blend": "3f13b4d989326f1c8191ac29ee16193c40a626e0117960f80d60059550e187ad",
+        "storage_g4_metrics.json": "8eb54747ca256daeb0e0db3166ad078aa16f528609a17181c43b3f34cf2cccc1"
+      },
+      "installed": {
+        "assets/buildings/storage/storage_g4.glb": "d9ff6ead4baf0ef7fe8ace4e38107daca8ad5dbcc7ed7c736cfe5aacd566b066",
+        "art_source/storage/storage_g4.blend": "3f13b4d989326f1c8191ac29ee16193c40a626e0117960f80d60059550e187ad",
+        "art_source/storage/storage_g4_metrics.json": "8eb54747ca256daeb0e0db3166ad078aa16f528609a17181c43b3f34cf2cccc1"
+      }
+    },
+    "gas_storage_g1": {
+      "reviewed": {
+        "gas_storage_g1.blend": "4d32632283ae56374e70f1ab8d83b9c358d2ffd270b8dd70ee9a2ff7001f7f83",
+        "gas_storage_g1.glb": "a58dce541530a17292bb44d7d4c134fafa3b70f2cb2fdf23e275bd619bf0eaef"
+      },
+      "installed": {
+        "assets/buildings/gas_storage/gas_storage_g1.glb": "c279b30bfc895830df4073c2c7eaf8af2893c92c5fde384211e21435fc89a988",
+        "art_source/gas_storage/gas_storage_g1.blend": "4d32632283ae56374e70f1ab8d83b9c358d2ffd270b8dd70ee9a2ff7001f7f83",
+        "art_source/gas_storage/gas_storage_g1_metrics.json": "a2f0860afff6e0558c43597e088ab0e3eabca8d64385d3fb274cf28ddf648fa6"
+      }
+    },
+    "gas_storage_g2": {
+      "reviewed": {
+        "gas_storage_g2.blend": "852dd64b33e15f8412c4161e19ef8f3a4a750983d3aa6fab1bccc1d03954c8bc",
+        "gas_storage_g2.glb": "61038c0721a4d06503e823ebacfa9bc0fc4bc2fb18b9a2b08f28b464787c17df"
+      },
+      "installed": {
+        "assets/buildings/gas_storage/gas_storage_g2.glb": "b5432e4f76401ca5bd209ef63a36294c6d7a47018bd8a3d173ec842b169bea6c",
+        "art_source/gas_storage/gas_storage_g2.blend": "852dd64b33e15f8412c4161e19ef8f3a4a750983d3aa6fab1bccc1d03954c8bc",
+        "art_source/gas_storage/gas_storage_g2_metrics.json": "dc8adb984fca0a5c09af5ccdc88e1d47edd4cfb56278fb1c38eb1fdcf892e042"
+      }
+    },
+    "gas_storage_g3": {
+      "reviewed": {
+        "gas_storage_g3.blend": "f5bee7ce42e277116562c362b55613980e8a19b883033e3fd14da9a737bb78e0",
+        "gas_storage_g3.glb": "2770a93a59b40afb473319e0bdc66880f3458cf4da3e6273a72a43320da6750b"
+      },
+      "installed": {
+        "assets/buildings/gas_storage/gas_storage_g3.glb": "43fe67da3931aaf09c1eb8a85b2b493310fe5f311de8878ce8fd5cbe9e49dede",
+        "art_source/gas_storage/gas_storage_g3.blend": "f5bee7ce42e277116562c362b55613980e8a19b883033e3fd14da9a737bb78e0",
+        "art_source/gas_storage/gas_storage_g3_metrics.json": "400c6a157d9640aa41510c90e926078fa55dc63c972566fb32c2c68b51115bd2"
+      }
+    }
+  }
+}

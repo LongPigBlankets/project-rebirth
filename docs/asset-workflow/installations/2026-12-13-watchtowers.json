@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-13",
+  "family": "surveillance",
+  "scope": "Four owner-approved static watchtower models with three mesh detail levels. Staffed through G3. G4 is autonomous. G1 keeps the watchtower save key.",
+  "concept_sha256": {
+    "Watchtower G1.png": "8d205e673c2efae8135b27b322248e4e86ec68ba000a77e8314bc452ccc28e1c",
+    "Watchtowers G2-G4 v2.png": "85fd205b06d5b2e03ef726a36c4ceb2cc9859be5d656850addb73da950690d0a"
+  },
+  "builder": "tools/blender/watchtowers.py",
+  "test": "tests/watchtower_test.gd",
+  "grades": [
+    {
+      "id": "watchtower",
+      "asset_build": "watchtower_g1",
+      "triangles": {
+        "far": 820,
+        "medium": 1412,
+        "near": 3708
+      },
+      "footprint": [
+        2,
+        2
+      ],
+      "tech_level": 1,
+      "height_limit": 8.4
+    },
+    {
+      "id": "watchtower_g2",
+      "asset_build": "watchtower_g2",
+      "triangles": {
+        "far": 1464,
+        "medium": 2634,
+        "near": 5946
+      },
+      "footprint": [
+        2,
+        2
+      ],
+      "tech_level": 3,
+      "height_limit": 12.6
+    },
+    {
+      "id": "watchtower_g3",
+      "asset_build": "watchtower_g3",
+      "triangles": {
+        "near": 3748,
+        "medium": 2244,
+        "far": 1312
+      },
+      "footprint": [
+        2,
+        2
+      ],
+      "tech_level": 4,
+      "height_limit": 16.5
+    },
+    {
+      "id": "watchtower_g4",
+      "asset_build": "watchtower_g4",
+      "triangles": {
+        "near": 7916,
+        "medium": 3300,
+        "far": 1440
+      },
+      "footprint": [
+        2,
+        2
+      ],
+      "tech_level": 5,
+      "height_limit": 20.0
+    }
+  ],
+  "sha256": {
+    "tools/blender/watchtowers.py": "ab15cbab06fb7878c8b96227479bd4ffa6fc6bfd8a7ad8338e278be6c0795d64",
+    "tools/blender/civic_mesh.py": "6404cec80c50a87dfa93945e7d63be4d557fea184138b02806209db4788597c0",
+    "assets/buildings/watchtower/watchtower_g1.glb": "bfe0f0eb5e5862872623494ac6d1ae8805bfd99d39e2dffb83fcbcb7087895c7",
+    "art_source/watchtower/watchtower_g1.blend": "222c3eb82db572b7ed4fcad57f8851c3c453c6d4e57b0fae0bac58d63f291874",
+    "assets/buildings/watchtower/watchtower_g2.glb": "bac9dce5d2cd45f8e42b48a6f491da48285d0d713a9c6c74e7890aed5a951fee",
+    "art_source/watchtower/watchtower_g2.blend": "922a782318a943212dd7c1fbacf2266dd65713a11fefe61cd075742066a5f666",
+    "assets/buildings/watchtower/watchtower_g3.glb": "e9ab7ac94d4d816bb9fcd413908848f745899f90c0cd2e4c3b523de9ecf7f73e",
+    "art_source/watchtower/watchtower_g3.blend": "7ba92ee58308e79da2f898fe5013558fdc1b0571273f096a1c6f404fa3c260b2",
+    "assets/buildings/watchtower/watchtower_g4.glb": "ef406ac72668f13321f44819ef35388ba9f14225488e14ab27bccb69ab17cf2a",
+    "art_source/watchtower/watchtower_g4.blend": "3340b2db69ee3af2bcdf9e9adbf63b1e8a3546a249b5e2f23814a8e065046210"
+  },
+  "turret_update": "G3 has one removable manned cosmetic pod, fitted by default. G4 has one permanent automated cosmetic pod. No changes to combat or staffing."
+}

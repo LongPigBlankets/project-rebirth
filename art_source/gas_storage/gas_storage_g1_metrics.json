@@ -1,0 +1,300 @@
+{
+  "id": "gas_storage_g1",
+  "family": "gas_storage",
+  "factory": "power",
+  "footprint": [
+    5,
+    5
+  ],
+  "height_max": 7.8,
+  "style": {
+    "tech_level": 2,
+    "industry": "chemistry",
+    "enforcement": "strict",
+    "materials": {
+      "Power_Blue": "Shared_BlueShell",
+      "Power_Brass": "Accent_Brass",
+      "Power_Brick": "Shared_Brick",
+      "Power_Concrete": "Shared_Concrete",
+      "Power_Iron": "Shared_Iron",
+      "Power_PortBand": "Port_Band",
+      "Power_Roof": "Shared_Roof",
+      "Power_Soot": "Shared_Soot",
+      "Power_Stone": "Shared_Refractory",
+      "Power_Timber": "Shared_Timber",
+      "Power_Water": "Local_Water"
+    },
+    "accents": [
+      "brass"
+    ],
+    "problems": []
+  },
+  "port_fittings": {
+    "gas_in": {
+      "node": "PortFitting_gas_in_in",
+      "class": "gas",
+      "kind": "in",
+      "fitting": "flange",
+      "own_body": false,
+      "own_body_width": null
+    },
+    "gas_out": {
+      "node": "PortFitting_gas_out_out",
+      "class": "gas",
+      "kind": "out",
+      "fitting": "flange",
+      "own_body": false,
+      "own_body_width": null
+    }
+  },
+  "design": {
+    "hero": {
+      "min": [
+        -3.880000114440918,
+        0.0,
+        -3.880000114440918
+      ],
+      "max": [
+        3.880000114440918,
+        5.4120001792907715,
+        3.880000114440918
+      ],
+      "size": [
+        7.760000228881836,
+        5.4120001792907715,
+        7.760000228881836
+      ],
+      "objects": [
+        "Hero_Bell_lower_courses",
+        "Hero_Bell_green_course",
+        "Hero_Bell_iron_crown",
+        "Hero_Bell_green_crown_panel",
+        "Hero_Bell_grip",
+        "Hero_Bell_weight_box",
+        "Hero_Bell_weight_box.001",
+        "Hero_Bell_weight_box.002",
+        "Hero_Bell_weight_box.003",
+        "Hero_Bell_weight_box.004",
+        "Hero_Bell_weight_box.005",
+        "Hero_Bell_weight_box.006",
+        "Hero_Bell_weight_box.007",
+        "Hero_Bell_plate_lap",
+        "Hero_Bell_plate_lap_rivet",
+        "Hero_Bell_plate_lap_rivet.001",
+        "Hero_Bell_plate_lap_rivet.002",
+        "Hero_Bell_plate_lap_rivet.003",
+        "Hero_Bell_plate_lap_rivet.004",
+        "Hero_Bell_plate_lap_rivet.005",
+        "Hero_Bell_plate_lap_rivet.006",
+        "Hero_Bell_plate_lap_rivet.007",
+        "Hero_Bell_plate_lap_rivet.008",
+        "Hero_Bell_plate_lap_rivet.009",
+        "Hero_Bell_plate_lap_rivet.010",
+        "Hero_Bell_plate_lap_rivet.011",
+        "Hero_Bell_plate_lap_rivet.012",
+        "Hero_Bell_plate_lap_rivet.013",
+        "Hero_Bell_plate_lap_rivet.014",
+        "Hero_Bell_plate_lap_rivet.015",
+        "Hero_Bell_plate_lap_rivet.016",
+        "Hero_Bell_plate_lap_rivet.017",
+        "Hero_Bell_plate_lap_rivet.018",
+        "Hero_Bell_plate_lap_rivet.019",
+        "Hero_Bell_plate_lap_rivet.020",
+        "Hero_Bell_plate_lap_rivet.021",
+        "Hero_Bell_plate_lap_rivet.022",
+        "Hero_Bell_plate_lap_rivet.023",
+        "Hero_Bell_plate_lap_rivet.024",
+        "Hero_Bell_plate_lap_rivet.025",
+        "Hero_Bell_plate_lap_rivet.026",
+        "Hero_Bell_plate_lap_rivet.027",
+        "Hero_Bell_plate_lap.001",
+        "Hero_Bell_plate_lap_rivet.028",
+        "Hero_Bell_plate_lap_rivet.029",
+        "Hero_Bell_plate_lap_rivet.030",
+        "Hero_Bell_plate_lap_rivet.031",
+        "Hero_Bell_plate_lap_rivet.032",
+        "Hero_Bell_plate_lap_rivet.033",
+        "Hero_Bell_plate_lap_rivet.034",
+        "Hero_Bell_plate_lap_rivet.035",
+        "Hero_Bell_plate_lap_rivet.036",
+        "Hero_Bell_plate_lap_rivet.037",
+        "Hero_Bell_plate_lap_rivet.038",
+        "Hero_Bell_plate_lap_rivet.039",
+        "Hero_Bell_plate_lap_rivet.040",
+        "Hero_Bell_plate_lap_rivet.041",
+        "Hero_Bell_plate_lap_rivet.042",
+        "Hero_Bell_plate_lap_rivet.043",
+        "Hero_Bell_plate_lap_rivet.044",
+        "Hero_Bell_plate_lap_rivet.045",
+        "Hero_Bell_plate_lap_rivet.046",
+        "Hero_Bell_plate_lap_rivet.047",
+        "Hero_Bell_plate_lap_rivet.048",
+        "Hero_Bell_plate_lap_rivet.049",
+        "Hero_Bell_plate_lap_rivet.050",
+        "Hero_Bell_plate_lap_rivet.051",
+        "Hero_Bell_plate_lap_rivet.052",
+        "Hero_Bell_plate_lap_rivet.053",
+        "Hero_Bell_plate_lap_rivet.054",
+        "Hero_Bell_plate_lap_rivet.055",
+        "Hero_Bell_plate_lap.002",
+        "Hero_Bell_plate_lap_rivet.056",
+        "Hero_Bell_plate_lap_rivet.057",
+        "Hero_Bell_plate_lap_rivet.058",
+        "Hero_Bell_plate_lap_rivet.059",
+        "Hero_Bell_plate_lap_rivet.060",
+        "Hero_Bell_plate_lap_rivet.061",
+        "Hero_Bell_plate_lap_rivet.062",
+        "Hero_Bell_plate_lap_rivet.063",
+        "Hero_Bell_plate_lap_rivet.064",
+        "Hero_Bell_plate_lap_rivet.065",
+        "Hero_Bell_plate_lap_rivet.066",
+        "Hero_Bell_plate_lap_rivet.067",
+        "Hero_Bell_plate_lap_rivet.068",
+        "Hero_Bell_plate_lap_rivet.069",
+        "Hero_Bell_plate_lap_rivet.070",
+        "Hero_Bell_plate_lap_rivet.071",
+        "Hero_Bell_plate_lap_rivet.072",
+        "Hero_Bell_plate_lap_rivet.073",
+        "Hero_Bell_plate_lap_rivet.074",
+        "Hero_Bell_plate_lap_rivet.075",
+        "Hero_Bell_plate_lap_rivet.076",
+        "Hero_Bell_plate_lap_rivet.077",
+        "Hero_Bell_plate_lap_rivet.078",
+        "Hero_Bell_plate_lap_rivet.079",
+        "Hero_Bell_plate_lap_rivet.080",
+        "Hero_Bell_plate_lap_rivet.081",
+        "Hero_Bell_plate_lap_rivet.082",
+        "Hero_Bell_plate_lap_rivet.083"
+      ],
+      "measure_m": 7.760000228881836
+    },
+    "accent_count": 1
+  },
+  "motion_check": {
+    "status": "not_animated",
+    "scope": "rest pose only"
+  },
+  "animation": {},
+  "mount": null,
+  "sockets": [],
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "kind": "building",
+  "motion": "articulated",
+  "port_areas": [],
+  "budget": {
+    "near": 24000,
+    "medium": 12000,
+    "far": 6000,
+    "surfaces": 24
+  },
+  "markers": {
+    "Port_gas_in": [
+      0.0,
+      0.45,
+      -5.0
+    ],
+    "Port_gas_out": [
+      0.0,
+      0.45,
+      5.0
+    ]
+  },
+  "pivots": {
+    "Bell": [
+      0,
+      0,
+      0
+    ],
+    "GuideRollers": [
+      0,
+      5.18,
+      0
+    ],
+    "GovernorLever": [
+      1.12,
+      1.18,
+      4.6
+    ],
+    "CrownLadder": [
+      -4.18,
+      0.92,
+      0
+    ]
+  },
+  "near": {
+    "triangles": 11314,
+    "fitting_triangles": 852,
+    "surfaces": 17,
+    "groups": {
+      "Static": 6536,
+      "Bell": 4102,
+      "GuideRollers": 384,
+      "GovernorLever": 56,
+      "CrownLadder": 236
+    },
+    "bounds": {
+      "min": [
+        -4.97,
+        -5.4,
+        -5.005
+      ],
+      "max": [
+        4.793,
+        7.8,
+        5.0
+      ]
+    }
+  },
+  "medium": {
+    "triangles": 4742,
+    "fitting_triangles": 556,
+    "surfaces": 17,
+    "groups": {
+      "Static": 3424,
+      "Bell": 770,
+      "GuideRollers": 288,
+      "GovernorLever": 40,
+      "CrownLadder": 220
+    },
+    "bounds": {
+      "min": [
+        -4.96,
+        -5.4,
+        -5.0
+      ],
+      "max": [
+        4.793,
+        7.8,
+        5.0
+      ]
+    }
+  },
+  "far": {
+    "triangles": 2454,
+    "fitting_triangles": 152,
+    "surfaces": 15,
+    "groups": {
+      "Static": 1888,
+      "Bell": 370,
+      "GuideRollers": 120,
+      "GovernorLever": 32,
+      "CrownLadder": 44
+    },
+    "bounds": {
+      "min": [
+        -4.96,
+        -5.4,
+        -5.0
+      ],
+      "max": [
+        4.793,
+        7.8,
+        5.0
+      ]
+    }
+  }
+}

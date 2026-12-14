@@ -1,0 +1,141 @@
+{
+  "near": {
+    "triangles": 31222,
+    "surfaces": 15,
+    "parts": 522,
+    "assemblies": {
+      "BackingRotor": {
+        "triangles": 152,
+        "surfaces": 1
+      },
+      "BoosterRotor": {
+        "triangles": 152,
+        "surfaces": 1
+      },
+      "CanopyDamper": {
+        "triangles": 120,
+        "surfaces": 2
+      },
+      "ExhaustRotor": {
+        "triangles": 272,
+        "surfaces": 1
+      },
+      "Steel": {
+        "triangles": 30450,
+        "surfaces": 9
+      },
+      "SupplyRotor": {
+        "triangles": 76,
+        "surfaces": 1
+      }
+    }
+  },
+  "medium": {
+    "triangles": 11746,
+    "surfaces": 14,
+    "parts": 345,
+    "assemblies": {
+      "BackingRotor": {
+        "triangles": 88,
+        "surfaces": 1
+      },
+      "BoosterRotor": {
+        "triangles": 88,
+        "surfaces": 1
+      },
+      "CanopyDamper": {
+        "triangles": 56,
+        "surfaces": 2
+      },
+      "ExhaustRotor": {
+        "triangles": 168,
+        "surfaces": 1
+      },
+      "Steel": {
+        "triangles": 11302,
+        "surfaces": 8
+      },
+      "SupplyRotor": {
+        "triangles": 44,
+        "surfaces": 1
+      }
+    }
+  },
+  "far": {
+    "triangles": 6528,
+    "surfaces": 14,
+    "parts": 282,
+    "assemblies": {
+      "BackingRotor": {
+        "triangles": 56,
+        "surfaces": 1
+      },
+      "BoosterRotor": {
+        "triangles": 56,
+        "surfaces": 1
+      },
+      "CanopyDamper": {
+        "triangles": 40,
+        "surfaces": 2
+      },
+      "ExhaustRotor": {
+        "triangles": 106,
+        "surfaces": 1
+      },
+      "Steel": {
+        "triangles": 6242,
+        "surfaces": 8
+      },
+      "SupplyRotor": {
+        "triangles": 28,
+        "surfaces": 1
+      }
+    }
+  },
+  "id": "ventilation_g3",
+  "footprint": [
+    3,
+    3
+  ],
+  "height_max": 7.9,
+  "markers": {
+    "Port_air": [
+      -3,
+      1.05,
+      0
+    ],
+    "Port_exhaust": [
+      0,
+      3.2,
+      -3
+    ]
+  },
+  "pivots": {
+    "BackingRotor": [
+      0.76,
+      1.08,
+      0.18
+    ],
+    "BoosterRotor": [
+      0.65,
+      2.18,
+      0.18
+    ],
+    "SupplyRotor": [
+      -1.22,
+      1.05,
+      1.72
+    ],
+    "ExhaustRotor": [
+      1.64,
+      2.95,
+      -0.95
+    ],
+    "CanopyDamper": [
+      1.95,
+      4.3,
+      0.45
+    ]
+  },
+  "tech_level": 5
+}

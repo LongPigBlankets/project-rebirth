@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-13",
+  "approval": "Approved the three medical station mockups for installation. Added a direct stretcher entrance and a covered bay for an adapted pickup at G3.",
+  "concept_sha256": "e04332b9be57830fe76c23380c8e18ee11c9bb61d68fc72964c883829bd0639b",
+  "builder": "tools/asset-build medical_stations",
+  "test": "tests/medical_station_test.gd",
+  "grades": [
+    {
+      "id": "medical_station",
+      "grade": 1,
+      "worker_slots": 2,
+      "footprint": [
+        3,
+        2
+      ],
+      "sha256": {
+        "assets/buildings/medical/medical_station_g1.glb": "7ca53d99bea68efcfc7116f0b2644c6cfe521abe2081c3d2774d38fd110ad9e3",
+        "art_source/medical/medical_station_g1.blend": "a1515344a057ee9a887e2198d4d2ce082e8e1b5f614cbe31f73efc31f238d943"
+      }
+    },
+    {
+      "id": "medical_station_g2",
+      "grade": 2,
+      "worker_slots": 2,
+      "footprint": [
+        5,
+        3
+      ],
+      "sha256": {
+        "assets/buildings/medical/medical_station_g2.glb": "8b241b9363069b42e0c6e301b889742137bcff88e6381c0b4f10c72c6c848ce3",
+        "art_source/medical/medical_station_g2.blend": "8c8bd4e03b8c8475a880455a4771c9b5e9ddc94c6f83b1aa3edcf4c4ebac64fc"
+      }
+    },
+    {
+      "id": "medical_station_g3",
+      "grade": 3,
+      "worker_slots": 2,
+      "footprint": [
+        8,
+        5
+      ],
+      "sha256": {
+        "assets/buildings/medical/medical_station_g3.glb": "705a6c01abf99be2d580696659424b4914dc2564beeb39913eb69298cac706df",
+        "assets/vehicles/pickups/ambulance.tscn": "743566ae939902b47b378f685fc54e12aa798ebb9c7ea92ed2f7f36175d58e1f",
+        "assets/vehicles/pickups/pickup_regular.glb": "5a0615043de2f155ef861c6d849c7382a73e4e1ac8ff08a14df9e0ded66bee8a",
+        "assets/buildings/medical/ambulance_kit.glb": "a9871b73a69191552f3a941d74b0145e9fbefc6e88140cbe0d102ba9175e5fe3",
+        "art_source/medical/medical_station_g3.blend": "0c9b70eda9171cdf8e35ade0c3a9a0fe33fce09fbb81d927bc227d9c0d5f29c0",
+        "art_source/medical/ambulance_kit.blend": "875c8df509544b84bb4b8f1603606dac7edbeef039608272d9cbcb77430e18cf"
+      }
+    }
+  ],
+  "revision": "G1 has a continuous brick wall base and exposed terrain. G3 has a deeper bay. The ambulance extends 30% behind the unchanged pickup chassis, with the same height, wheel sizes and axle locations."
+}

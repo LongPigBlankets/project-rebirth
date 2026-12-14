@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-13",
+  "id": "frozen_storage_g2",
+  "scope": "Owner-approved TL5 endgame design. Placeable prototype with three bays, four animated fans and two pallet connections. Inventory, heat and electricity simulation pending.",
+  "concept_sha256": "9ff09e6e7eb997a4a90f8badb972af1a159a31b5993bdd80b6def223944fe07b",
+  "builder": "tools/asset-build frozen_storage_g2",
+  "footprint": [
+    8,
+    7
+  ],
+  "test": "tests/frozen_storage_test.gd",
+  "triangles": {
+    "near": 8886,
+    "medium": 3652,
+    "far": 1532
+  },
+  "sha256": {
+    "assets/buildings/storage/frozen_storage_g2.glb": "95a0f4ccef9ff14d4497c33b95cb613bc9e06690f5d301811578e4565bf31968",
+    "art_source/storage/frozen_storage_g2.blend": "6829354365c6be890ad6044d3b5bc005c08c35ecfd826ea1d1be926118155615",
+    "tools/blender/frozen_storage_g2.py": "2766ff03e819e23a2642d9df441998bd5bd761b7d89226d1e05ce1380e88dfe9",
+    "tools/blender/frozen_storage.py": "6eb9a3faf834b694665619f97bdfd9d650474647ac4d41f8dd23ca3fc3ac20a2",
+    "tools/blender/civic_mesh.py": "6404cec80c50a87dfa93945e7d63be4d557fea184138b02806209db4788597c0"
+  }
+}

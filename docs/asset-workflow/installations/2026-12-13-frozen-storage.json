@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "id": "frozen_storage_g1",
+  "scope": "Approved G1 cold store. Placeable Storage prototype with two pallet ports, two fan rotors and duty and standby compressors. Cooling and stock simulation pending.",
+  "concept_sha256": "e7ea8c84634a41787dff5d78130e5516671977609ecc62f3e2db5f0ad5ebe0b3",
+  "builder": "tools/asset-build frozen_storage_g1",
+  "footprint": [
+    6,
+    5
+  ],
+  "test": "tests/frozen_storage_test.gd",
+  "triangles": {
+    "near": 11324,
+    "medium": 3188,
+    "far": 1404
+  },
+  "sha256": {
+    "assets/buildings/storage/frozen_storage_g1.glb": "435ad140f8902116b6b2d8de2bdc63d26d2336344c3c263b2827350ee6efb04c",
+    "art_source/storage/frozen_storage_g1.blend": "14972a6b4bc3a5f209a9eeb6dfb2277ac1b0b78d2d412dd8a49d38c0a1192513",
+    "tools/blender/frozen_storage.py": "6eb9a3faf834b694665619f97bdfd9d650474647ac4d41f8dd23ca3fc3ac20a2",
+    "tools/blender/civic_mesh.py": "7fd16bce735bbd941141b60be42c885880d7a535ee5d2020046cbf02b5f9dee8"
+  }
+}
