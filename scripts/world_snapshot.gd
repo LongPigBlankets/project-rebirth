@@ -12,11 +12,12 @@ var _query:WorldState
 var _fields:Dictionary={}
 var _people:Dictionary={}
 var _buildings:Dictionary={}
+var _graded_decks: Array[Rect2i] = []
 func _init(world:WorldState=null,nav=null) -> void:
 	if world==null: return
 	_query=WorldState.new(false)
 	for name in Record.properties(world):
-		if name in ["combat","support","industry","navigation","movement_index","movement_index_active","settlers","buildings","frontier","research","goods_history","goods_totals","practice_jobs"]: continue
+		if name in ["combat","support","industry","navigation","movement_index","movement_index_active","bridge_tiles","settlers","buildings","frontier","research","goods_history","goods_totals","practice_jobs"]: continue
 		_query.set(name,Record.copy_value(world.get(name)))
 	_query.navigation=nav
 	_query.frontier=Record.clone(world.frontier)
@@ -29,6 +30,8 @@ func _init(world:WorldState=null,nav=null) -> void:
 		var copy:BuildingData=Record.clone(b)
 		_query.buildings.append(copy)
 		_buildings[b.id]=Record.new(copy)
+		if b.kind in ["bridge_g2","bridge_g3","bridge_g4"] and world.usable_building(b):
+			_graded_decks.append(Rect2i(b.tile,b.footprint()))
 	for name in ["stock","resources","ground_goods","caches","events","cells","water_tiles","water_surface","fixed_bridges","terrain_revision","elapsed","depot","pending_seconds","tick_remainder","foot_traffic","foot_traffic_revision","enclosures","enclosure_revision"]:
 		_fields[name]=Record.frozen(_query.get(name))
 	_fields.settlers=Record.frozen(_people.values())
@@ -63,6 +66,12 @@ func food_total() -> float: return _query.food_total()
 func recipe_unlocked(id:String) -> bool: return _query.recipe_unlocked(id)
 func placement_error(kind:String,tile:Vector2i,rotation:int) -> String: return _query.placement_error(kind,tile,rotation)
 func nearby_work_target(point:Vector3) -> Dictionary: return Record.frozen(_query.nearby_work_target(point))
+func on_graded_deck(point: Vector3) -> bool:
+	var tile := Definitions.world_tile(point)
+	for deck in _graded_decks:
+		if deck.has_point(tile): return true
+	return false
+
 func walking_surface_height(point:Vector3) -> float: return _query.walking_surface_height(point)
 func carried_bottles() -> Vector2i: return _query.carried_bottles()
 func assigned_to(s,building_id:int) -> bool: return s.workplace_id==building_id or int(s.suspended_task.get("workplace",-1))==building_id

@@ -13,9 +13,11 @@ func run() -> void:
 	expect(groups.keys()==["housing","storage","amenities","extraction","production","structures","transport","defence"],"Eight sections including Structures and Defence")
 	expect(groups.structures.is_empty(),"Structures holds halls, not buildings")
 	expect(groups.housing==["tent"],"Housing contains only tent")
-	expect(groups.storage==["storage"],"Storage contains only storage")
-	expect(groups.amenities==["campfire","oven","medical_station","latrine"],"Amenities includes medical care and sanitation")
-	expect(groups.defence==["trap","palisade","fortification","watchtower","armoury"],"Defence contains five requested structures")
+	expect(groups.storage==["storage","storage_g2","storage_g3","storage_g4","gas_storage_g1","gas_storage_g2","gas_storage_g3","frozen_storage_g1","frozen_storage_g2"],"Storage lists dry, gas and frozen grades in order")
+	expect(groups.amenities==["campfire","oven","medical_station","medical_station_g2","medical_station_g3","latrine","public_toilets","public_toilets_g3"],"Amenities includes medical care and sanitation")
+	expect(groups.defence==["trap","trap_g2","fortification","fortification_g2","fortification_g2_long",
+		"fortification_g3","fortification_g3_tower","fortification_g4","fortification_g4_tower",
+		"watchtower","watchtower_g2","watchtower_g3","watchtower_g4","armoury","armoury_g2","armoury_g3","armoury_g4"],"Defence includes all fortification variants")
 	expect(groups.extraction==["pump","digsite"],"Extraction contains pump and digsite")
 	expect(groups.transport.is_empty(),"Transport is deliberately empty")
 	expect("bridge" in groups.production,"Everything else, including bridge, is in Production")
@@ -37,6 +39,11 @@ func run() -> void:
 	for section in menu.sections.values(): expect(menu.category_scroll.get_global_rect().encloses(section.header.get_global_rect()),"All category buttons fit: "+section.title)
 	RenderingServer.force_draw(false)
 	root.get_texture().get_image().save_png("/private/tmp/rebirth-build-menu-housing.png")
+	menu.sections.defence.header.pressed.emit(); await settle()
+	for kind in Definitions.WATCHTOWERS:
+		menu.place_buttons[kind].pressed.emit()
+		expect(app.build_kind==kind,kind+" button places matching grade")
+		app.build_kind=""
 	menu.sections.amenities.header.pressed.emit(); await settle()
 	expect(menu.sections.amenities.content.visible and not menu.sections.housing.content.visible,"Accordion switches sections")
 	menu.place_buttons.oven.pressed.emit()

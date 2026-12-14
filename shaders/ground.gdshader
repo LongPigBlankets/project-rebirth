@@ -1,4 +1,5 @@
 shader_type spatial;
+instance uniform bool earthen_rampart = false;
 // Global tint over the baked meadow (tools/bake_meadow_ground.gd); neutral by default.
 uniform vec3 meadow_tint=vec3(1.0,1.0,1.0);
 uniform float look_saturation : hint_range(0.0,1.0) = 1.0;
@@ -15,7 +16,8 @@ uniform sampler2D dirt_surface : filter_linear_mipmap_anisotropic, repeat_enable
 // each family grows (R dry, G sward, B flowers, A rank; grass_field.gd family_image).
 uniform sampler2DArray meadow_colors : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2DArray meadow_surfaces : filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D meadow_families : filter_linear, repeat_disable;
+uniform bool has_pits = false;
+uniform sampler2DArray meadow_families : filter_linear, repeat_disable;
 uniform vec4 families_rect = vec4(-160.0,-160.0,520.0,520.0);
 uniform float meadow_tile = 3.0;
 uniform sampler2D soil_color : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -67,13 +69,23 @@ vec4 untiled(sampler2D s, vec2 uv, float pick, vec2 ddx, vec2 ddy) {
 	return mix(a,b,smoothstep(0.2,0.8,k-i-0.1*dot(a-b,vec4(1.0))));
 }
 void vertex() {
+	if (earthen_rampart) COLOR = vec4(0.0); // No river, path or marsh vertex mask.
 	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	terrain_normal=normalize(MODEL_NORMAL_MATRIX*NORMAL);
 	sun_clouds=cloud_transmittance(world);
 }
 void fragment() {
 	// Real per-plot excavation geometry fills this reserved cut-out.
-	if(world.x>=138.0 && world.x<148.0 && world.z>=100.0 && world.z<110.0) { discard; }
+	if (has_pits && !earthen_rampart) {
+		vec2 grid=world.xz*0.5;
+		ivec2 tile=ivec2(floor(grid))+ivec2(130,75);
+		if(all(greaterThanEqual(tile,ivec2(0))) && all(lessThan(tile,textureSize(meadow_families,0).xy))) {
+			vec4 hole=texelFetch(meadow_families,ivec3(tile,1),0);
+			vec2 p=fract(grid);
+			if(all(greaterThanEqual(p,hole.xy)) && all(lessThan(p,hole.zw))) discard;
+		}
+	}
+	if(!earthen_rampart && world.x>=138.0 && world.x<148.0 && world.z>=100.0 && world.z<110.0) { discard; }
 	// Screen-space rate of change of the ground position, taken before any branch.
 	vec2 wdx=dFdx(world.xz);
 	vec2 wdy=dFdy(world.xz);
@@ -86,7 +98,7 @@ void fragment() {
 	// above the third, so the mix changes smoothly wherever the ranking changes (a
 	// family's share never jumps). Both are sampled the same way, without their repeat
 	// (see untiled()); the surface follows the colour's blend so relief matches.
-	vec4 family=texture(meadow_families,(world.xz-families_rect.xy)/families_rect.zw);
+	vec4 family=texture(meadow_families,vec3((world.xz-families_rect.xy)/families_rect.zw,0.0));
 	// Near the camera, where tufts show every petal and the ground between them is seen,
 	// they carry the flowers themselves: the flowers family (baked from a mix of every
 	// flower, so poppies under a drift of ragwort) gives way to plain meadow there, and
@@ -240,7 +252,7 @@ void fragment() {
 	float trampled=0.0;
 	float tread_core=0.0;
 #if CURRENT_RENDERER != RENDERER_COMPATIBILITY
-	vec2 wear_uv=(world.xz-vec2(-100.0,-50.0))/vec2(350.0,250.0);
+	vec2 wear_uv=(world.xz-vec2(-260.0,-150.0))/vec2(510.0,350.0);
 	float wear=mix(textureLod(ground_wear,wear_uv,0.0).r,textureLod(ground_wear,wear_uv,1.4).r,0.6);
 	float edge_noise=noise(world.xz*6.0)-0.5+(noise(world.xz*17.0)-0.5)*0.4;
 	// A fine grain frays the edge over a hand's breadth, where pixels are small enough.
@@ -253,6 +265,10 @@ void fragment() {
 	dirt_patch=max(dirt_patch,trodden);
 #endif
 	float gravel_patch=smoothstep(0.14,0.84,mosaic.g+ragged)*inland*mix(0.15,0.05,meadow_lod)*(1.0-trodden);
+	if (earthen_rampart) {
+		float shoulder = 1.0 - abs(normalize(terrain_normal).y);
+		dirt_patch = max(dirt_patch, smoothstep(0.08, 0.47, shoulder + (patch - 0.5) * 0.16) * 0.55);
+	}
 	if(dirt_patch>0.001) {
 		vec4 dirt=texture(dirt_color,uv*0.91);
 		vec4 ds=texture(dirt_surface,uv*0.91);
@@ -270,15 +286,15 @@ void fragment() {
 	// On the hills beyond the map, turf holds slopes a hill pasture holds (rock from about
 	// 37 degrees, bare by 57); in the valley, rock shows from 25 degrees, as on the gorge
 	// walls and cut banks. (meadow.gdshader's outside_map, the same shape.)
-	vec2 main_d=abs(world.xz-vec2(125.0,75.0))-vec2(125.0);
-	vec2 annex_d=abs(world.xz-vec2(-50.0,150.0))-vec2(50.0);
+	vec2 main_d=abs(world.xz-vec2(125.0,25.0))-vec2(125.0,175.0);
+	vec2 annex_d=abs(world.xz-vec2(-130.0,150.0))-vec2(130.0,50.0);
 	float outside=min(length(max(main_d,vec2(0.0)))+min(max(main_d.x,main_d.y),0.0),length(max(annex_d,vec2(0.0)))+min(max(annex_d.x,annex_d.y),0.0));
 	float hills=smoothstep(0.0,20.0,outside);
 	float rock=max(smoothstep(mix(0.09,0.2,hills),mix(0.38,0.45,hills),slope),meadow_high_rock(world.y,patch));
 	rock=max(rock,smoothstep(0.18,0.85,mosaic.b+ragged)*inland*mix(0.12,0.04,meadow_lod)*(1.0-trodden));
 	rock*=1.0-bank_soil; // Cut river banks expose earth, not grey cliff rock.
 	rock*=1.0-smoothstep(0.0,0.3,marsh); // The swamp's pools have soft peat banks.
-	if(rock>0.01) {
+	if(!earthen_rampart && rock>0.01) {
 		vec3 weights=pow(abs(terrain_normal),vec3(4.0)); weights/=max(dot(weights,vec3(1)),0.001);
 		vec3 stone=texture(rock_color,world.zy*0.22).rgb*weights.x+texture(rock_color,world.xz*0.22).rgb*weights.y+texture(rock_color,world.xy*0.22).rgb*weights.z;
 		float face=smoothstep(0.35,0.7,slope);

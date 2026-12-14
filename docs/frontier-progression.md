@@ -42,8 +42,195 @@ A 100×100m annex spans x=-100..0, z=100..200, adjoining the existing southwest
 side without relocating old buildings. The western river runs down its west side
 in a gorge ([western-river.md](western-river.md)). A ruined garage stands in the
 south of the annex, east of the river. Mira (third settler) starts with Survival. Select her and secondary-click
-the ruin to recover one Car Engine and ten Fuels. Salvage appears outside and
+the ruin to recover one Car Engine and ten Fuels. On recovery the engine and
+both fuel cans disappear, leaving an empty pallet. Salvage appears outside and
 must be hauled to Storage. Recovery is once-only and persists in saves.
+
+Five detached houses stand in the western annex. Select a house to inspect its contents.
+Each house starts overgrown, including in older saves. Use **Overgrown** under
+**Ruin condition** to switch to the original appearance. Each house saves its
+setting independently, and vegetation remains after the goods are collected.
+A settler with Survival can recover each house once by the same secondary-click order.
+The items disappear on arrival, and the goods are left outside the entrance for hauling.
+Only the garage unlocks engine inspection.
+
+| House | Footprint | Pickup tile (x, z) | Goods |
+| --- | --- | --- | --- |
+| Bungalow | 10 × 8 m | −10, 56 | 3 kg fabric, 3 bottles, 5 kg roof tiles |
+| Brick house | 8 × 8 m | −5, 67 | 9 bricks, 3 clothing |
+| L-shaped house | 12 × 8 m | −12, 97 | 8 kg sawn lumber, 3 kg preserved vegetables |
+| Solar house | 8 × 8 m | −4, 97 | 1 battery, 6 wire |
+| Concrete villa | 12 × 10 m | −7, 88 | 3 electrical components, 3 window hardware |
+
+Four ruined warehouses use the same Survival order and save their contents independently.
+The freight warehouse has two 8 m wide wings. Its yard is open to people and vehicles.
+Recover its hardware at the first shutter inside the yard.
+
+| Warehouse | Footprint | Pickup tile (x, z) | Goods |
+| --- | --- | --- | --- |
+| Brick depot | 12 × 12 m | 47, 89 | 8 kg preserved fruit, 6 kg preserved meat |
+| Storage hangar | 10 × 26 m | 105, 25 | 24 kg sawn lumber, 12 wire |
+| Freight warehouse | 26 × 22 m, L-shaped | 102, 41 | 16 fasteners, 6 piping, 4 steel parts |
+| Distribution centre | 32 × 22 m | 117, 75 | 8 cleaning products, 10 toiletries, 6 bandages |
+
+### Factory vegetation
+
+The machine shop, textile mill, bottling plant, foundry and assembly works
+start overgrown, including in older saves. Each factory saves its own
+**Overgrown** setting under **Ruin condition**. It applies to the original
+ruin, heavily damaged ruin and shelled foundation.
+
+Switching vegetation leaves access, survey progress and salvage unchanged.
+Recovered equipment disappears independently of the ivy and grass. Shelled
+foundations offer only bricks. The foundry yard and the courtyard between the
+assembly wings remain open for hauling.
+
+### Ruined machine shop
+
+The 10 × 10 m shop stands north of the settlement, centred on tile (42, −1).
+Select it and send Mira or another settler with Survival to **Survey section**.
+Secondary-clicking the shop with a Survival settler also surveys the next available
+section. Surveying reveals the stock and leaves it in the workshop.
+
+| Section | Pickup tile | Starting units | Examples |
+| --- | --- | ---: | --- |
+| Tool room | 41, 2 | 400 | Tools, fasteners and steel parts |
+| Machine beds | 42, 2 | 830 | Alloys, moving parts, six motors, two engines, two compressors and two hydraulic units |
+| Electrical bench | 43, 2 | 500 | Wire, conductive alloy, circuit boards and electrical components |
+| Offcut bin | 44, 2 | 270 | Steel |
+
+Send an empty-handed settler to the section to collect portable goods. For machinery
+or a full load, assign a driver, refuel and send the vehicle to the loading bay from
+the shop inspector. Select a good to prioritise it, or **Fill from surveyed sections**
+to start with the current section and continue through the others. A full vehicle
+automatically seeks Storage. **Unload at Storage** sends a partial load. The driver
+returns to the loading bay, ready for another order. This map uses 50 units per vehicle.
+
+The 2,000 units are finite. Stock is deducted only on transfer. The empty shell
+remains after all four sections are cleared. An industrial engine is distinct from
+the garage car engine used in the research chain.
+
+### Ruined textile mill
+
+The 30 × 18 m mill is northeast of the settlement at tile (91, −8). Its three
+glazed roof ridges run beside each other over the looms. The 4,000 units of
+salvage are independent of the machine shop. Survey each section with a Survival
+settler and choose a specific good, or fill a vehicle from surveyed sections.
+
+| Section | Pickup tile | Units | Contents |
+| --- | --- | ---: | --- |
+| Fabric stores | 86, −3 | 1,500 | 800 kg fabric, 300 kg wool, 300 kg thread, 100 clothing |
+| Loom drives | 90, −3 | 1,000 | 32 motors, 4 compressors, 264 moving parts, 400 kg flexible alloy, 300 steel parts |
+| Switch room | 94, −3 | 1,000 | 650 wire, 150 electrical components, 150 kg conductive alloy, 48 circuit boards, 2 transformers |
+| Maintenance bay | 97, −3 | 500 | 280 kg alloy scrap, 150 kg durable alloy, 68 fasteners, 2 engines |
+
+The loading lane runs south from tile (91, −3). Send a staffed vehicle via
+the mill inspector to collect motors, compressors, transformers and engines.
+At 50 units per vehicle, a full clear-out needs 80 loads.
+The cloth rolls, drive trays, looms and cable reels disappear in stages.
+Partial quantities, surveys and the cleared state persist when you save.
+
+### Ruined oil refinery
+
+Look north of the textile mill, on the south bank of the northern river.
+The 60 × 48 m refinery centres on tile (100, −25). Send a Survival settler
+to survey each area. A staffed vehicle can load liquids in the central lane.
+Use **Fill from surveyed sections** to combine goods in one load.
+
+| Section | Survey tile | Contents |
+| --- | --- | --- |
+| Tank enclosure | 97, −17 | 8,000 L stale diesel |
+| Process towers | 97, −28 | 2,000 L kerosene and 1,000 piping |
+| Blending hall | 102, −33 | 2,500 L solvent |
+| Maintenance bay | 97, −34 | 1,500 L lubricant, 950 moving parts, 40 motors and 10 compressors |
+| Electrical room | 102, −23 | 1,500 wire and 500 electrical components |
+| Dispatch dock | 102, −18 | 800 kg alkali, 900 kg industrial salt and 300 kg pigment |
+
+The 20,000 units take 400 loads with the 50-unit vehicle capacity. Stale diesel goes into
+Storage as grade 1 diesel. Vehicles still consume Fuels. The normal and
+heavily damaged ruins share their remaining stock. The shelled foundation
+yields only bricks, up to 36 per section. Emptying the last section clears
+the site across all three conditions.
+
+The refinery starts overgrown, including in older settlements. Toggle
+**Overgrown** under **Ruin condition** to see the bare plant. This choice
+persists for the refinery across all three damage levels. The six survey
+points, vehicle access and salvage quantities stay the same.
+
+On older maps the refinery keeps the surrounding woods' deposit IDs and
+quantities. It moves trees on the site eastward if there is space. It skips
+the site when a worker has a tree reserved there or development blocks it.
+
+### Chemical store, solvent blending plant and fuel tank farm
+
+Approach the store and blending plant from the south. At the tank farm,
+drive into the yard between the tanks and the pump island. Survey each
+section and load liquids directly into a staffed vehicle. Stale diesel
+enters storage as grade 1 diesel.
+
+| Site | Survey area | Tile | Contents |
+| --- | --- | --- | --- |
+| Chemical store | Dry sacks | 77, −15 | 800 kg industrial salt, 450 kg alkali and 250 kg pigment |
+| Chemical store | Sealed drums | 79, −15 | 300 cleaning products and 200 L solvent |
+| Solvent blending plant | Mixing vessels | 101, 61 | 2,500 L solvent |
+| Solvent blending plant | Pigment stores | 98, 61 | 500 kg pigment |
+| Solvent blending plant | Service bay | 105, 61 | 800 L lubricant and 200 L stale diesel |
+| Fuel tank farm | Tank enclosure | 57, 2 | 6,000 L stale diesel |
+| Fuel tank farm | Loading canopy | 62, 2 | 1,500 L kerosene |
+| Fuel tank farm | Pump shed | 68, 5 | 500 L lubricant |
+
+The three sites hold 2,000, 4,000 and 8,000 cargo units respectively.
+Clearing them takes 40, 80 and 160 trips at 50 units per vehicle.
+
+The original and heavily damaged versions share the remaining inventory.
+Visible stock shrinks as you load it. Shelled foundations yield only bricks,
+up to 56 at the store, 93 at the blending plant and 132 at the tank farm.
+
+### Ruined apartment block
+
+The apartment starts overgrown. Use **Overgrown** under **Ruin condition**
+to show or hide vegetation across all three damage levels. Your choice is
+saved with the settlement. It leaves survey progress, stock and access unchanged.
+
+The 22 × 12 m walk-up stands west of the brick depot. Approach from the
+south and send a settler with Survival to survey the three sections.
+
+| Section | Survey tile | Contents |
+| --- | --- | --- |
+| West flats | 33, 90 | 32 kg fabric, 18 clothing and 10 toiletries |
+| Building services | 36, 90 | 50 wire, 30 piping and 10 electrical components |
+| East kitchens | 39, 90 | 20 kg preserved vegetables, 12 bottles, 10 cleaning products and 8 window hardware |
+
+The original and heavily damaged versions share 200 cargo units. Collect
+goods by hand or park a staffed vehicle south of the steps and use
+**Fill from surveyed sections**. Salvage disappears in groups as each
+section empties. The shelled foundation offers only bricks, 23 per
+section for a total of 69. Clearing the site exhausts it for all conditions.
+
+### Ten-storey apartment ruins
+
+Each tower occupies 22 × 14 m. The full-height tower is north of the walk-up.
+The stepped tower west of the freight warehouse has a roof garden on the
+six-storey wing. Its original tree and planters remain when **Overgrown** is
+off. Each tower saves its own damage level, vegetation, surveys and stock.
+
+| Building | West survey | Services survey | East survey | Total cargo |
+| --- | --- | --- | --- | ---: |
+| Apartment tower | 28, 72 | 31, 72 | 34, 72 | 400 |
+| Roof garden apartments | 84, 41 | 87, 41 | 90, 41 | 320 |
+
+Survey the south frontage for clothing and fabric, wiring, piping, electrical
+components, kitchen supplies and window hardware. The garden wing also has
+sawn lumber. The original and heavily damaged conditions share stock.
+Each shelled foundation has only 72 bricks, 24 per section. Emptying a site
+clears it across all three conditions.
+
+### Earlier saves and garage research
+
+When loading an older save, the game skips new ruins that would cover buildings,
+settlers, vehicles, loose goods or undiscovered caches. Saved exclusions and
+recovery flags are independent. Ruin IDs are append-only. Keep the historical
+`recovered_houses` and `omitted_houses` keys for both houses and warehouses.
 
 At the Rudimentary Workshop, **Inspect Car Engine** requires Ada's stable
 identity, takes eight effective work-hours, and preserves the engine. This
@@ -71,7 +258,7 @@ and secondary-click it to refuel, including when its cargo is full.
 ## Furnace progression
 
 Five combined days of actual kiln operation unlock Basic Furnace; each costs
-25 bricks. Recipes take eight effective worker-hours:
+15 bricks. Recipes take eight effective worker-hours:
 
 | Recipe | Inputs | Outputs | Skill |
 |---|---|---|---|
@@ -80,11 +267,9 @@ Five combined days of actual kiln operation unlock Basic Furnace; each costs
 | Preheat Hematite | 3 Hematite | 3 Molten Hematite | Metallurgy |
 | Cast Hematite | 3 Molten Hematite | 1 Iron | Metallurgy |
 
-Molten output is local to its furnace, not global stock. Two constructed
-furnaces unlock Crucible. Place one and choose source/destination furnaces in its
-inspector. It transfers three molten units per game-hour, bounded by available
-material. A furnace has at most one outgoing/incoming connection; disabled or
-damaged endpoints stop flow. Visible troughs show the configured links.
+Molten output stays in the furnace that produced it. Switch that furnace
+to Cast Hematite to use the molten stock. Existing saves keep each furnace’s
+stored material when obsolete transfer links are removed.
 
 At the start of day 12, three refugees arrive at the annex's north edge, east of
 the western river, and

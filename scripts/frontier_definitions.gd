@@ -22,7 +22,7 @@ static func recipes(result: Dictionary) -> Dictionary:
 	return result
 static func buildings(result: Dictionary) -> Dictionary:
 	result.workshop.allowed_recipes.append_array(["inspect_engine","build_cart"])
-	for row in [["digsite","Digsite",[2,2],["dig","mine_hematite"]],["furnace","Basic Furnace",[3,3],["melt_scrap","melt_hematite","preheat_hematite","cast_hematite"]],["crucible","Crucible",[1,1],[]]]:
+	for row in [["digsite","Digsite",[2,2],["dig","mine_hematite"]],["furnace","Basic Furnace",[3,3],["melt_scrap","melt_hematite","preheat_hematite","cast_hematite"]]]:
 		result[row[0]]=DataSchema.normalize("building_type",{"id":row[0],"name":row[1],"footprint":row[2],"allowed_recipes":row[3]})
 	return result
 static func goods(result: Dictionary) -> Dictionary:

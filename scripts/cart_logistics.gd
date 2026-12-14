@@ -14,20 +14,30 @@ static func count(cart: Dictionary) -> int:
 	for amount in DataSchema.dictionary(cart.get("cargo")).values(): total+=int(DataSchema.number(amount))
 	return total
 
-static func create(world,tile: Vector2i) -> Dictionary:
+static func capacity(_cart: Dictionary) -> int:
+	return 50
+
+static func load_cargo(cart: Dictionary,token:String,available:int) -> int:
+	if cart.is_empty() or cart.get("broken",false):return 0
+	var amount:=mini(available,maxi(0,capacity(cart)-count(cart)))
+	if amount>0:cart.cargo[token]=int(cart.cargo.get(token,0))+amount
+	return amount
+
+static func create(world,tile: Vector2i,kind: String = "cart") -> Dictionary:
 	var p:=Definitions.tile_center(tile)
-	var cart: Dictionary={"id":world.next_id,"driver":-1,"position":[p.x,0,p.z],"site":[tile.x,tile.y],"mode":"manual","cargo":{},"fuel_metres":0.0,"distance_driven":0.0}
+	var cart: Dictionary={"id":world.next_id,"vehicle_kind":kind,"driver":-1,"position":[p.x,0,p.z],"site":[tile.x,tile.y],"mode":"manual","cargo":{},"fuel_metres":0.0,"distance_driven":0.0}
 	world.next_id+=1
 	world.frontier.carts.append(cart)
 	return cart
 
 static func display_name(cart: Dictionary) -> String:
+	if cart.get("vehicle_kind") == "lorry": return "Lorry"
 	return ("Broken Pickup Truck" if cart.get("broken",false) else "Pickup Truck") if cart.get("vehicle_kind")=="pickup" else "Motorised Cart"
 
 static func create_arrival_trucks(world) -> void:
 	for record in [[Vector2i(44,48),true],[Vector2i(44,51),false]]:
-		var cart:=create(world,record[0])
-		cart.vehicle_kind="pickup"; cart.broken=record[1]
+		var cart:=create(world,record[0],"pickup")
+		cart.broken=record[1]
 		# Both arrived here; usable pickup starts completely empty of fuel/cargo.
 
 static func assign_salvage(world,cart: Dictionary,s: SettlerData) -> bool:
@@ -73,7 +83,7 @@ static func delivery_target(world,s: SettlerData) -> Dictionary:
 	var nearest: Dictionary={}
 	var distance:=12.0
 	for cart in world.frontier.carts:
-		if int(cart.driver)<0 or cart.mode!="site" or count(cart)>=50: continue
+		if int(cart.driver)<0 or cart.mode!="site" or count(cart)>=capacity(cart): continue
 		var p:=position(cart)
 		if p.distance_to(Definitions.tile_center(DataSchema.vector2i_value(cart.site)))>1.5: continue
 		var gap:=s.position.distance_to(p)
@@ -87,9 +97,8 @@ static func deposit(world,s: SettlerData,target: Dictionary) -> void:
 	if not Definitions.can_transport(s.carried_good,"cart"): return
 	var cart:=get_cart(world,int(target.cart))
 	if cart.is_empty() or cart.get("broken",false): return
-	var amount:=mini(s.carried_amount,50-count(cart))
 	var token: String=world.Inventory.key(s.carried_good,s.carried_grade)
-	cart.cargo[token]=int(cart.cargo.get(token,0))+amount
+	var amount:=load_cargo(cart,token,s.carried_amount)
 	s.carried_amount-=amount
 	if s.carried_amount==0: world._empty_hands(s)
 
@@ -178,7 +187,7 @@ static func tick(world) -> void:
 			if not s.path.is_empty() and driving_budget(world,s,0)<=0 and DataSchema.number(cart.get("fuel_metres"))<=0.0001:
 				s.activity="Out of fuel — deliver Fuels to cart"
 				s.working=false
-			if count(cart)>=50: cart.mode="unload"
+			if count(cart)>=capacity(cart): cart.mode="unload"
 			if cart.mode=="unload":
 				var target: Dictionary=world._delivery_target(s)
 				if target.get("mode")!="storage":

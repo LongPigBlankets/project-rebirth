@@ -72,7 +72,7 @@ func _init() -> void:
 	w.Needs.advance(w,mechanic,86400)
 	report=Ledger.report(w)
 	expect(report.bottled_water.consumed==1 and report.bottles.quantity==1 and report.bottles.produced==2,"Drinking returns an empty bottle and records actual use")
-	# Extraction and eating are real flows; hauling/equipment/crucibles are not.
+	# Extraction and eating are real flows; hauling/equipment are not.
 	w=WorldState.new()
 	w.needs_enabled=false
 	w._add_resource("berries",Vector2i(10,10),6)
@@ -94,8 +94,10 @@ func _init() -> void:
 	w.research.cheat_unlock_all=true
 	w.stock.brick=50
 	var furnace:=w.place_building("furnace",Vector2i(20,20),0)
-	var destination:=w.place_building("furnace",Vector2i(30,20),0)
-	expect(Ledger.report(w).brick.consumed==50,"Furnace construction records brick use")
+	var second:=w.place_building("furnace",Vector2i(30,20),0)
+	expect(Ledger.report(w).brick.consumed==30,"Furnace construction records brick use")
+	furnace.under_construction=false
+	second.under_construction=false
 	var metallurgist:=worker(w,furnace)
 	metallurgist.skills.metallurgy=1
 	w.stock.hematite=3
@@ -104,11 +106,9 @@ func _init() -> void:
 	w._production_tick(furnace)
 	report=Ledger.report(w)
 	expect(report.hematite.consumed==3 and report.molten_hematite.quantity==3 and report.molten_hematite.produced==3,"Furnace-local molten outputs are included")
-	var crucible:=w.place_building("crucible",Vector2i(26,20),0)
-	w.frontier.connect_furnaces(w,crucible,furnace.id,destination.id)
 	for i in range(60): w.frontier.tick(w)
 	report=Ledger.report(w)
-	expect(is_equal_approx(report.molten_hematite.quantity,3) and report.molten_hematite.produced==3 and report.molten_hematite.consumed==0,"Crucible transfer never creates production or consumption")
+	expect(is_equal_approx(report.molten_hematite.quantity,3) and report.molten_hematite.produced==3 and report.molten_hematite.consumed==0,"Stored molten material does not add production or consumption")
 	var cart: Dictionary=w.Carts.create(w,w.depot)
 	metallurgist.position=Definitions.tile_center(w.depot)
 	metallurgist.cart_id=cart.id

@@ -59,12 +59,10 @@ func run() -> void:
 	w.research.record("kiln_seconds",432000)
 	var a:=w.place_building("furnace",Vector2i(61,53),0)
 	var b:=w.place_building("furnace",Vector2i(61,60),0)
-	var c:=w.place_building("crucible",Vector2i(66,57),0)
-	expect(a!=null and b!=null and c!=null and dig!=null,"Render fixture buildings place")
-	if a==null or b==null or c==null or dig==null:
+	expect(a!=null and b!=null and dig!=null,"Render fixture buildings place")
+	if a==null or b==null or dig==null:
 		quit(1)
 		return
-	w.frontier.connect_furnaces(w,c,a.id,b.id)
 	w.assign(w.settlers[0],"Work",a.id)
 	w.Needs.interrupt(w,w.settlers[0],"sleep")
 	var cart:=w.Carts.create(w,Vector2i(66,54))

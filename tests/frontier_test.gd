@@ -76,7 +76,7 @@ func _init() -> void:
 	dig.progress=28800-60
 	w._production_tick(dig)
 	expect(w.ground_goods.size()==1 and w.ground_goods[0].good=="hematite" and w.ground_goods[0].quantity==1,"8h mining produces one hematite, not a three-item gather batch")
-	# Furnace costs, skills, buffers and conserved crucible flow.
+	# Furnace costs, skills, local buffers and casting.
 	w=WorldState.new()
 	w.needs_enabled=false
 	w.research.record("kiln_seconds",432000-1)
@@ -85,7 +85,9 @@ func _init() -> void:
 	w.research.record("kiln_seconds",1)
 	var a:=w.place_building("furnace",Vector2i(20,20),0)
 	var b:=w.place_building("furnace",Vector2i(30,20),0)
-	expect(a!=null and b!=null and w.stock.brick==0 and w.research.unlocked("crucible"),"Two furnaces cost fifty bricks and unlock Crucible")
+	expect(a!=null and b!=null and w.stock.brick==20,"Two furnaces cost thirty bricks")
+	a.under_construction=false
+	b.under_construction=false
 	s=worker(w,a,1)
 	w.stock.hematite=20
 	w.set_recipe(a,"melt_hematite")
@@ -99,16 +101,13 @@ func _init() -> void:
 	s.skills.metallurgy=1
 	w._production_tick(a)
 	expect(w.stock.hematite==12 and a.inventory_buffers.molten_hematite==3 and w.stock.molten_hematite==0,"Preheat produces local, not global, molten buffer")
-	var crucible:=w.place_building("crucible",Vector2i(26,20),0)
-	expect(w.frontier.connect_furnaces(w,crucible,a.id,b.id),"Crucible connects two selected furnaces")
 	for i in range(60): w.frontier.tick(w)
-	expect(is_equal_approx(b.inventory_buffers.molten_hematite,3) and is_zero_approx(a.inventory_buffers.molten_hematite),"One hour transfers exactly three, conserving molten material")
-	var caster:=worker(w,b,2)
-	caster.skills.metallurgy=1
-	w.set_recipe(b,"cast_hematite")
-	b.progress=28800-60
-	w._production_tick(b)
-	expect(w.stock.iron==2 and is_zero_approx(b.inventory_buffers.molten_hematite),"Cast consumes three local molten to make one iron")
+	expect(a.inventory_buffers.molten_hematite==3 and b.inventory_buffers.get("molten_hematite",0)==0,"Each furnace keeps its molten stock")
+	worker(w,b,2)
+	w.set_recipe(a,"cast_hematite")
+	a.progress=28800-60
+	w._production_tick(a)
+	expect(w.stock.iron==2 and is_zero_approx(a.inventory_buffers.molten_hematite),"Cast consumes three local molten to make one iron")
 	s.skills.erase("metallurgy")
 	s.furnace_seconds=20*86400-60
 	s.skill_practice.metallurgy={"solo":480.0-1.0/60.0}

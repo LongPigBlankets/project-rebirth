@@ -24,7 +24,7 @@ static func rebuild_banks(world) -> void:
 				if not visited.has(next):
 					visited[next]=true
 					queue.append(next)
-			elif world.navigation.region.has_point(next) and Elevation.level(world.terrain_heights,next)-world.water_level(tile)<=DRINK_REACH: banks[next]=true
+			elif Definitions.on_map(next) and Elevation.level(world.terrain_heights,next)-world.water_level(tile)<=DRINK_REACH: banks[next]=true
 	for tile in banks: world.river_banks.append(tile)
 
 static func stored(building) -> float:

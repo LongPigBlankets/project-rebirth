@@ -21,8 +21,7 @@ bonuses apply only after completion. A third builder cannot be assigned.
 Unfinished sites show scaffolding and a progress bar. They cannot provide storage,
 shelter, production, heat, water, treatment, watchtower detection or traps. Materials
 are paid once at placement. Completed staffed workplaces retain their builders as
-workers; zero-worker facilities release the builders to idle. Furnaces count toward
-the Crucible unlock only when completed. Progress and assignments survive saves;
+workers; zero-worker facilities release the builders to idle. Progress and assignments survive saves;
 old buildings and the scenario bridge start completed, not as new sites.
 
 | Building | Cost |
@@ -35,20 +34,18 @@ old buildings and the scenario bridge start completed, not as new sites.
 | Water Pump | 10 Wood + 5 Bricks + 5 Scrap |
 | Digsite | 10 Wood |
 | Storage | 10 Wood |
-| Palisade | 5 Wood |
-| Trap | 5 Wood + 2 Scrap |
+| Spike Pit G1 | 5 Wood + 2 Scrap |
+| Minefield G2 | 10 Scrap + 5 Iron |
 | Armoury | 5 Bricks + 5 Iron + 5 Wood |
 | Watchtower | 10 Wood |
 | Campfire | 5 Wood |
 | Wooden Bridge | 20 Wood |
 | Boiler | 10 Bricks + 5 Wood |
 | Workshop (upgraded) | 15 Bricks + 15 Wood |
-| Crucible | 5 Bricks + 5 Iron |
 | Fortification | 10 Wood + 10 Bricks |
 | Improvised Medical Station | 10 Wood + 5 Bricks |
 
-Unspecified quantities are initial defaults: Digsite/Storage 10 Wood, Palisade
-5 Wood, plus the final seven rows above. The map's pre-existing bridge is scenario
+Unspecified quantities are initial defaults: Digsite and Storage cost 10 Wood each. The map's pre-existing bridge is scenario
 infrastructure, not charged to the founders. Only tents use Plastic/Leather as
 construction materials. A tent hosts six sleepers; approaching sleepers reserve
 beds, and the inspector reports reservations/occupancy. Old overcrowded saves move

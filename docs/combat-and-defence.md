@@ -66,13 +66,15 @@ the cheaper normal simulation cadence remains in use otherwise.
 
 ## Buildings
 
-The new **Defence** menu contains Trap, Palisade, Fortification, Watchtower and
+The new **Defence** menu contains Spike Pit G1, Minefield G2, Fortification, Watchtower and
 Armoury. Medical Station and Latrine are under **Amenities**. Buildings now use the
 [construction costs and starting supplies](construction-and-starting-supplies.md)
 system; their material costs are displayed in the build menu.
 
-- **Trap:** no workers; walkable; 10 damage once, then use Re-arm trap in its panel.
-- **Palisade / Fortification:** no workers; block passage, with 100 / 300 building HP.
+- **Spike Pit G1** occupies a 3 × 3 m square within four tiles. Old saves retain a single tile.
+- **Minefield G2** occupies 10 × 10 m. Five lights show when the field is active.
+- Settlers can cross either grade. Each applies 10 damage once per site and requires no staff. Use the inspector to reset the site.
+- **Fortification** blocks passage and requires no workers.
   Destroyed barriers disappear and stop blocking navigation.
 - **Watchtower:** up to two assigned workers, one physically present is sufficient.
   Reveals all hidden caches and attackers within 200m. Within 50m of a usable tent,

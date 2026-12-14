@@ -22,7 +22,7 @@ the current calendar day. Gathering and completed recipes count at the time
 they happen; meals, storage-water use, bottle conversion/emptying, construction
 and fuel loaded into engines count as use. A returned empty bottle is an output.
 Refilling converts a bottle plus water to bottled water. Picking up equipment,
-hauling, crucible transfers, initial stock and cache loot are not production.
+hauling, initial stock and cache loot are not production.
 River drinking uses the natural source, not inventoried water, so it has no
 inventory flow. Net is production minus consumption; it is not inventory change
 from loot, debugging or other external grants.

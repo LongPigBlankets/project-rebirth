@@ -6,7 +6,7 @@ steeper earth banks instead of broad gravel beaches. See [river banks](docs/rive
 and the archived [future sea-shore concept](docs/concepts/sea-shores/README.md).
 
 The latest progression adds east-side excavation, western ruins, fuelled motorised
-carts, furnaces, crucible transfer and day-12 refugees. See
+carts, furnaces, local casting and day-12 refugees. See
 [the frontier guide](docs/frontier-progression.md) for controls and recipe ratios.
 
 **Debug terminal:** press F12 or click Terminal in the bottom bar. Enter

@@ -1,7 +1,21 @@
 extends RefCounted
-## Physical visits: exclusive latrines, patient care, and equipment collection.
+## Physical visits: shared sanitation, patient care, and equipment collection.
 const TASKS=["latrine","medical","equip"]
+# Travellers already own a slot. Derive reservations from the saved task so removed
+# settlers and interrupted visits never leave stale IDs on a building.
+static func reserved(world,b) -> int:
+	var used := 0
+	for person in world.settlers:
+		if person.need_task=="latrine" and int(person.combat.service_building)==b.id:
+			used += 1
+	return used
+
+static func waste_space(b) -> int:
+	return int(Definitions.BUILDING_TYPES[b.kind].storage_capacity) - int(b.inventory_buffers.get("biowaste",0))
+
 func cancel(world,s) -> void:
+	if s.combat.in_latrine and s.inside_building>=0:
+		if not world.Access.exit_tent(world,s,true): s.inside_building=-1
 	var b=world.get_building(int(s.combat.service_building))
 	if b!=null and int(b.stats.get("visitor",-1))==s.id: b.stats.visitor=-1
 	s.combat.in_latrine=false; s.combat.visit_seconds=0; s.combat.service_building=-1
@@ -10,24 +24,35 @@ func finish(world,s) -> void:
 	world.Needs.resume(world,s)
 	world.Needs.leave_access(world,s)
 func available(world,b) -> bool:
+	var slots := Definitions.visitor_slots(b.kind)
+	if slots>0:
+		return reserved(world,b) < mini(slots,waste_space(b))
 	var id:=int(b.stats.get("visitor",-1))
 	return not world.settlers.any(func(s): return s.id==id and s.need_task in TASKS and int(s.combat.service_building)==b.id)
 func visit(world,s,b,task: String) -> bool:
 	if not world.usable_building(b) or not s.need_task.is_empty() or s.combat.engaged or s.inside_building>=0: return false
+	if task=="latrine" and (Definitions.visitor_slots(b.kind)==0 or int(s.combat.last_latrine_day)>=world.day_index()): return false
 	if task!="equip" and not available(world,b): return false
-	var target: Vector2i=world.Access.available(world,s,b.entry_tiles())
+	var entrances: Array[Vector2i] = b.entry_tiles()
+	if task=="latrine" and entrances.size()>1:
+		var queues := {}
+		for other in world.settlers:
+			if other.need_task=="latrine" and int(other.combat.service_building)==b.id and not other.combat.in_latrine:
+				queues[other.need_target]=int(queues.get(other.need_target,0))+1
+		entrances.sort_custom(func(a,c): return int(queues.get(a,0))<int(queues.get(c,0)))
+	var target: Vector2i=world.Access.available(world,s,entrances)
 	if target==Vector2i(-1,-1): return false
 	world.Needs.interrupt(world,s,task)
 	s.combat.service_building=b.id; s.combat.visit_seconds=0
 	s.need_target=target
-	if task!="equip": b.stats.visitor=s.id
+	if task=="medical": b.stats.visitor=s.id
 	world.command_move(s,target,false); s.activity="Going to "+b.display_name
 	return true
 func request_equipment(world,s,good: String,grade: int) -> bool:
 	if good not in ["blunt_weapons","ranged_weapons","weapons","armour",""] or grade<1 or grade>3: return false
 	if not good.is_empty() and world.Inventory.quantity(world.stock,good,grade,grade)<1: return false
 	for b in world.buildings:
-		if b.kind=="armoury" and visit(world,s,b,"equip"):
+		if Definitions.ARMOURY_HEIGHTS.has(b.kind) and visit(world,s,b,"equip"):
 			s.combat.equipment_request={"good":good,"grade":grade}
 			return true
 	return false
@@ -35,25 +60,31 @@ func auto_visit(world,s) -> void:
 	if not world.needs_enabled or not s.need_task.is_empty() or s.inside_building>=0 or s.combat.engaged or s.manual_wait or s.hold_seconds>0: return
 	if s.combat.hp<100:
 		for b in world.prioritized_buildings():
-			if b.kind=="medical_station" and b.mode=="production" and world.combat.staff(world,b).any(func(medic): return medic.id!=s.id) and visit(world,s,b,"medical"): return
+			if b.kind in Definitions.MEDICAL_STATIONS and b.mode=="production" and world.combat.staff(world,b).any(func(medic): return medic.id!=s.id) and visit(world,s,b,"medical"): return
 	if int(s.combat.last_latrine_day)>=world.day_index(): return
 	for b in world.buildings:
-		if b.kind=="latrine" and DataSchema.number(b.inventory_buffers.get("biowaste"))<1000 and visit(world,s,b,"latrine"): return
+		if Definitions.visitor_slots(b.kind)>0 and visit(world,s,b,"latrine"): return
 func service(world,s,delta: float) -> void:
 	if s.need_task not in TASKS: return
 	var b=world.get_building(int(s.combat.service_building))
 	if not world.usable_building(b): finish(world,s); return
-	if s.need_task=="latrine" and DataSchema.number(b.inventory_buffers.get("biowaste"))>=1000:
+	if s.need_task=="latrine" and (Definitions.visitor_slots(b.kind)==0 or waste_space(b)<=0):
 		finish(world,s); return
-	if s.position.distance_to(Definitions.tile_center(s.need_target))>=1.5:
+	if not s.combat.in_latrine and s.position.distance_to(Definitions.tile_center(s.need_target))>=1.5:
 		if s.path.is_empty(): world.command_move(s,s.need_target,false)
 		return
 	s.path.clear(); s.eating=true
 	match s.need_task:
 		"latrine":
-			s.combat.in_latrine=true; s.activity="Using latrine · 30 minutes"
+			# Once inside, the visitor no longer blocks the approach tile.
+			s.inside_building=b.id
+			s.combat.in_latrine=true
+			s.activity="Using "+b.display_name+" · 30 minutes"
 			s.combat.visit_seconds+=delta
 			if s.combat.visit_seconds<1800: return
+			if not world.Access.exit_tent(world,s,true):
+				s.activity="Waiting for a clear exit"
+				return
 			b.inventory_buffers.biowaste=DataSchema.number(b.inventory_buffers.get("biowaste"))+1
 			world.GoodsAccounting.record(world,"biowaste",1,0)
 			s.combat.last_latrine_day=world.day_index()
@@ -86,10 +117,10 @@ func service(world,s,delta: float) -> void:
 			else: DebugLog.write("WARN","equipment_unavailable",{"settler":s.id,"good":good},world.elapsed)
 			s.combat.equipment_request={}; finish(world,s)
 func building_tick(world,b) -> bool:
-	if b.kind not in ["medical_station","watchtower","latrine","armoury","trap","palisade","fortification"]: return false
+	if Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and not Definitions.is_field_defence(b.kind): return false
 	if not world.usable_building(b): b.status="Destroyed / unavailable"; return true
 	match b.kind:
-		"medical_station":
+		"medical_station", "medical_station_g2", "medical_station_g3":
 			var people: Array=world.combat.staff(world,b)
 			b.status="Needs 1 worker present" if people.is_empty() else "Ready for patients" if available(world,b) else "Healing patient"
 			var patient=null
@@ -97,9 +128,16 @@ func building_tick(world,b) -> bool:
 				if person.id==int(b.stats.get("visitor",-1)): patient=person; break
 			if b.mode=="production" and patient!=null and patient.need_task=="medical" and patient.position.distance_to(Definitions.tile_center(patient.need_target))<1.5:
 				for s in people: s.working=true; s.activity="Treating injured settler"; world.Skills.record(world,s,"medical",Definitions.TICK)
-		"watchtower": pass # Combat system updates staff and attraction timer once/tick.
-		"latrine": b.status="Full — cannot be used" if DataSchema.number(b.inventory_buffers.get("biowaste"))>=1000 else "Available · daily 30-minute visits" if available(world,b) else "Occupied · one visitor"
-		"armoury": b.status="Equipment collection · no workers needed"
-		"trap": b.status="Sprung — re-arm" if b.stats.get("sprung",false) else "Armed · 10 damage"
+		_ when b.kind in Definitions.WATCHTOWERS: pass # Combat system updates staff and attraction timer once/tick.
+		"latrine", "public_toilets", "public_toilets_g3":
+			var slots := Definitions.visitor_slots(b.kind)
+			var used := reserved(world,b)
+			var state := "Available"
+			if waste_space(b)<=0: state="Waste storage full"
+			elif used>=slots: state="All slots reserved"
+			elif used>=waste_space(b): state="Waste capacity reserved"
+			b.status="%s · %d/%d slots reserved" % [state,used,slots]
+		"armoury", "armoury_g2", "armoury_g3", "armoury_g4": b.status="Equipment collection · no workers needed"
+		"trap","trap_g2": b.status="Sprung — re-arm" if b.stats.get("sprung",false) else "Armed · 10 damage"
 		_: b.status="Defensive barrier · %.0f HP"%b.hp
 	return true

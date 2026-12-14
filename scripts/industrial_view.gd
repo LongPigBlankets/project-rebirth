@@ -120,7 +120,7 @@ static func controls(ui,b) -> void:
 		ui._paragraph(ui.inspector,"This building doesn't need workers. Gold ports carry shaft power, and shaft pieces work in either direction; yellow ports output electricity. Match opposite-facing ports; green flashes confirm alignment. Everything joined by shafts shares one pool of power: wheels add up and generators split it. Continuous recipe quantities are MWh per game-hour, not stored goods.")
 		return
 	if b.kind=="furnace":
-		ui._paragraph(ui.inspector,"One east air intake connects only to Ventilation. Green flashing ports confirm alignment. The charging hopper, fuel hearth and tap runner are integrated parts, not extra module sockets. Existing recipes and Crucible links are unchanged. Ventilation airflow is reported; this asset pass does not change recipe speed or require a blower.")
+		ui._paragraph(ui.inspector,"One east air intake connects only to Ventilation. Green flashing ports confirm alignment. The charging hopper, fuel hearth and tap runner are integrated parts, not extra module sockets. Ventilation airflow is reported; this asset pass does not change recipe speed or require a blower.")
 		return
 	if not Modules.is_connectable(b): return
 	ui._paragraph(ui.inspector,"This building doesn't need workers" if b.worker_capacity()==0 else "Requires 1 worker present. A second adds 25% throughput, adjusted for health and skills. Green flashing ports confirm a matching input/output connection.")

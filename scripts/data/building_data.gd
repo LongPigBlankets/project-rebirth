@@ -1,5 +1,6 @@
 class_name BuildingData
 extends Resource
+const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 ## Tile anchor is the only stored building position; world position is derived.
 
 @export var id: int = 0
@@ -26,29 +27,67 @@ var furnace_layout: int=2 # 1: saved compact 3x3; 2: new long 6x3 furnace.
 ## use (enclosures.gd sets them whenever navigation is rebuilt; not saved).
 var walled_out: Array = []
 
+# The batch marker is saved to avoid replaying a start when resuming a game.
+# The event serial and current tick's activity are presentation-only snapshot fields.
+var operation_batch := -1
+var operation_starts := 0
+var operation_working := false
+var operation_plot := 0
+var operation_floor := 0.0
+
+func note_recipe_work() -> void:
+	operation_working = true
+	if operation_batch != batches:
+		operation_batch = batches
+		operation_starts += 1
+
 func worker_capacity() -> int:
 	return 2 if under_construction else Definitions.worker_slots(kind,current_recipe)
+
+# Older wooden bridges stored no span and crossed four water tiles.
+func bridge_span() -> int:
+	return clampi(int(stats.get("span",4)),1,50)
 
 func footprint() -> Vector2i:
 	var type := DataSchema.normalize("building_type", Definitions.BUILDING_TYPES.get(kind))
 	var size := DataSchema.vector2i_value(type.footprint, Vector2i.ONE)
 	if kind=="furnace" and furnace_layout==1: size=Vector2i(3,3)
-	if kind=="bridge": size=Vector2i(bridge_span()+2,2)
+	if kind=="trap" and stats.get("compact_pit",false): size=Vector2i.ONE
+	if BridgeLayout.supports(kind): size.x = BridgeLayout.deck_tiles(self) + 2
 	return Vector2i(size.y, size.x) if quarter_turns % 2 != 0 else size
-
-## Water tiles a bridge spans (stats.span, 1-5); saves from before flexible spans had 4.
-func bridge_span() -> int:
-	return clampi(int(stats.get("span",4)),1,5)
 
 func world_position() -> Vector3:
 	var center: Vector2 = Vector2(tile) + Vector2(footprint()) * 0.5
 	return Vector3(center.x * Definitions.TILE_SIZE, 0, center.y * Definitions.TILE_SIZE)
 
+# Offsets on the public side of each sanitary block, including the central accessible bay.
+func sanitation_entries() -> Array[Vector2i]:
+	var columns := [1, 2] if kind=="public_toilets" else [3, 1, 6]
+	return front_tiles(columns)
+
+# Rotate doors and the staff positions with the model, keeping the ambulance lane clear.
+func front_tiles(columns: Array) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	var size: Vector2i = Definitions.BUILDINGS[kind].size
+	for column in columns:
+		result.append(tile + preload("res://scripts/industrial_modules.gd").rotate(Vector2i(column, size.y), quarter_turns, size))
+	return result
+
 func entrance_tile() -> Vector2i:
+	if kind in Definitions.WATCHTOWERS: return front_tiles([1])[0]
+	if kind in ["frozen_storage_g1","frozen_storage_g2"]: return entry_tiles()[0]
+	if kind in Definitions.MEDICAL_STATIONS: return entry_tiles()[0]
+	if kind in ["public_toilets", "public_toilets_g3"]: return sanitation_entries()[0]
+	if kind != "armoury" and Definitions.ARMOURY_HEIGHTS.has(kind):
+		# Offset the service approach with the pedestrian door, clear of the shutter.
+		var half_tile := Definitions.TILE_SIZE * 0.5
+		var depth: int = Definitions.BUILDINGS[kind].size.y
+		var approach := Vector3(-half_tile, 0, (depth + 1) * half_tile).rotated(Vector3.UP, -quarter_turns * PI / 2)
+		return Definitions.world_tile(world_position() + approach)
 	if Definitions.BUILDING_TYPES[kind].get("module",false):
 		return work_tiles()[0]
 	var size := footprint()
-	if kind == "bridge": return tile + (Vector2i(0, size.y / 2) if quarter_turns % 2 == 0 else Vector2i(size.x / 2, 0))
+	if BridgeLayout.supports(kind): return tile + (Vector2i(0, size.y / 2) if quarter_turns % 2 == 0 else Vector2i(size.x / 2, 0))
 	match quarter_turns % 4:
 		0: return tile + Vector2i(size.x / 2, size.y)
 		1: return tile + Vector2i(size.x, size.y / 2)
@@ -61,10 +100,23 @@ func to_dict() -> Dictionary:
 		"schema_version": DataSchema.VERSION, "building_type": kind, "position": [tile.x, tile.y],
 		"hp": hp, "current_recipe": current_recipe, "mode": mode,
 		"staff_assigned": staff_assigned, "inventory_buffers": inventory_buffers, "stats": stats,
-		"progress": progress, "batches": batches,"under_construction":under_construction,"construction_progress":construction_progress}
+		"operation_batch": operation_batch, "progress": progress, "batches": batches,"under_construction":under_construction,"construction_progress":construction_progress}
 
 func entry_tiles() -> Array[Vector2i]:
-	if kind in ["trap","palisade","fortification"]: return []
+	if BridgeLayout.supports(kind): return work_tiles()
+	if kind in Definitions.WATCHTOWERS: return front_tiles([1,0])
+	if kind=="frozen_storage_g2": return front_tiles([7,1,3,5]) # Stair and three sealed bays.
+	if kind=="frozen_storage_g1": return front_tiles([5,1,3]) # Personnel stair, then both loading doors.
+	if kind=="medical_station": return front_tiles([1,0,2])
+	if kind=="medical_station_g3":
+		var doors := front_tiles([4,5]) # Lobby and direct stretcher entrance.
+		# Side approach to the transfer doors behind the ambulance.
+		var plan: Vector2i = Definitions.BUILDINGS[kind].size
+		doors.append(tile + preload("res://scripts/industrial_modules.gd").rotate(Vector2i(plan.x,1), quarter_turns, plan))
+		return doors
+	if kind=="medical_station_g2": return front_tiles([2,4]) # Steps and ramp.
+	if kind in ["public_toilets", "public_toilets_g3"]: return sanitation_entries()
+	if Definitions.is_field_defence(kind): return []
 	if Definitions.BUILDING_TYPES[kind].get("module",false):
 		return [] # Operators approach any available perimeter stand directly.
 	var entry:=entrance_tile()
@@ -78,6 +130,11 @@ func entry_tiles() -> Array[Vector2i]:
 ## The stands the building's workers use: every stand round it less those a hall's wall
 ## cuts off (all of them if, wrongly, none were left).
 func work_tiles() -> Array[Vector2i]:
+	if BridgeLayout.supports(kind):
+		var along := Vector2i.RIGHT if quarter_turns % 2 == 0 else Vector2i.DOWN
+		var across := Vector2i.DOWN if quarter_turns % 2 == 0 else Vector2i.RIGHT
+		var stand := entrance_tile() + along * (BridgeLayout.deck_tiles(self)+2 if quarter_turns >= 2 else -1)
+		return [stand, stand-across]
 	var all:=stands()
 	if walled_out.is_empty(): return all
 	var open: Array[Vector2i]=[]
@@ -105,6 +162,8 @@ func stands() -> Array[Vector2i]:
 		return around
 	var result: Array[Vector2i]=[]
 	var size:=footprint()
+	if kind=="medical_station_g3": return front_tiles([3,2])
+	if kind=="medical_station_g2": return front_tiles([1,0])
 	# Work stands wrap around the work area; the entry apron remains clear.
 	for x in range(size.x):
 		for y in [-1,size.y]:
@@ -116,6 +175,12 @@ func stands() -> Array[Vector2i]:
 			if point not in entry_tiles(): result.append(point)
 	if kind=="boiler":
 		for p in preload("res://scripts/industrial_modules.gd").ports(self): result.erase(p.cell+p.direction)
+	if kind=="furnace":
+		# Keep the dock edge free for the three-tile blower and its exhaust stack.
+		var dock := preload("res://scripts/industrial_modules.gd").rotate(Vector2i.RIGHT, quarter_turns)
+		var footprint_rect := Rect2i(tile, size)
+		for i in range(result.size() - 1, -1, -1):
+			if footprint_rect.has_point(result[i] - dock): result.remove_at(i)
 	result.resize(mini(result.size(),worker_capacity()))
 	return result
 
@@ -135,6 +200,8 @@ static func from_dict(source: Variant) -> BuildingData:
 	b.furnace_layout=clampi(int(DataSchema.number(d.get("furnace_layout"),1)),1,2) if b.kind=="furnace" else 2
 	b.display_name = DataSchema.string_value(d.get("name"), Definitions.BUILDINGS[b.kind].name)
 	# Preserve the old type ID and custom names in existing saves.
+	if b.kind=="latrine" and b.display_name=="Latrine": b.display_name=Definitions.BUILDINGS[b.kind].name
+	if b.kind == "armoury" and b.display_name == "Armoury": b.display_name = Definitions.BUILDINGS[b.kind].name
 	if b.kind=="exhaust_tower" and b.display_name=="Exhaust Tower": b.display_name="Rudimentary Exhaust"
 	if b.kind=="piston_chamber" and b.display_name=="Piston Chamber": b.display_name="Shaft: Straight"
 	b.tile = DataSchema.vector2i_value(d.get("position", d.get("tile")))
@@ -151,8 +218,12 @@ static func from_dict(source: Variant) -> BuildingData:
 	b.staff_assigned = record.staff_assigned
 	b.inventory_buffers = record.inventory_buffers
 	b.stats = record.stats
+	if b.kind=="trap" and not b.stats.has("compact_pit"):
+		b.stats.compact_pit=true
+		if b.display_name=="Trap": b.display_name=Definitions.BUILDINGS.trap.name
 	b.progress = maxf(0, DataSchema.number(d.get("progress")))
 	b.batches = maxi(0, int(DataSchema.number(d.get("batches"))))
+	b.operation_batch = int(d.get("operation_batch", b.batches if b.progress > 0 else -1))
 	b.under_construction=d.get("under_construction")==true
 	b.construction_progress=clampf(DataSchema.number(d.get("construction_progress")),0,preload("res://scripts/construction.gd").duration(b.kind))
 	return b

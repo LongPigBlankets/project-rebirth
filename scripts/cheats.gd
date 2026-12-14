@@ -13,13 +13,14 @@ const MAX_QUANTITY:=1000000
 const MAX_SETTLERS:=100
 static func execute(world,command: String) -> String:
 	var normalized: String=" ".join(command.replace("\t"," ").replace("\n"," ").strip_edges().to_lower().split(" ",false))
-	if normalized=="help": return "unlock all — "+COMMANDS["unlock all"]+"\nadd <good ID or name> [quantity] — Spawn a pickup pile by the tent, or bridge. Quantity defaults to 1 (maximum 1,000,000). Building-only Heat and Carbon cannot be spawned as piles.\nspawn settler [count] — Spawn settlers near the tent or bridge. Default 1; maximum 100 per command.\nspawn enemies [count] — Unarmed attackers at the map edge; default 1, maximum 100.\nsteel mill — "+COMMANDS["steel mill"]+"\nExamples: add hematite · add wood 5 · spawn settler 10"
+	if normalized=="help": return "unlock all — "+COMMANDS["unlock all"]+"\nadd <good ID or name> [quantity] — Spawn a pickup pile by the tent, or bridge. Quantity defaults to 1 (maximum 1,000,000). Building-only Heat and Carbon cannot be spawned as piles.\nspawn settler [count] — Spawn settlers near the tent or bridge. Default 1; maximum 100 per command.\nspawn lorry — Place a driveable flatbed on clear ground near camp.\nspawn enemies [count] — Unarmed attackers at the map edge; default 1, maximum 100.\nsteel mill — "+COMMANDS["steel mill"]+"\nExamples: add hematite · add wood 5 · spawn settler 10"
 	if normalized=="spawn enemies" or normalized.begins_with("spawn enemies "):
 		var args:=normalized.trim_prefix("spawn enemies").strip_edges()
 		if not args.is_empty() and (not args.is_valid_int() or args.length()>3): return "Error: use spawn enemies [1–100]."
 		var count:=1 if args.is_empty() else int(args)
 		return "Spawned %d unarmed enemies at the map edge."%count if world.combat.spawn_enemies(world,count) else "Error: count must be 1–100 and enough reachable map-edge ground must be available."
 	if normalized=="spawn settler" or normalized.begins_with("spawn settler "): return _spawn_settlers(world,normalized.trim_prefix("spawn settler").strip_edges())
+	if normalized=="spawn lorry": return _spawn_lorry(world)
 	if normalized=="add" or normalized.begins_with("add "): return _add(world,normalized.trim_prefix("add").strip_edges())
 	if normalized=="steel mill": return _steel_mill(world)
 	if normalized!="unlock all": return "Unknown command. Type help for available cheats."
@@ -104,8 +105,46 @@ static func _spawn_settlers(world,args: String) -> String:
 	DebugLog.write("CHEAT","settlers_spawned",{"count":count,"ids":ids},world.elapsed)
 	return "Spawned %d settler%s %s."%[count,"" if count==1 else "s",location.description]
 
+static func _spawn_lorry(world) -> String:
+	var anchor: Vector2i = world.depot
+	if not world.walkable(anchor):
+		var location := spawn_location(world)
+		if location.is_empty(): return "Error: no reachable spawning area near the camp."
+		anchor = location.tile
+	# The flatbed is 16 metres long. Check the whole space around its parked pose.
+	for radius in range(17):
+		for y in range(-radius, radius + 1):
+			for x in range(-radius, radius + 1):
+				if maxi(absi(x), absi(y)) != radius: continue
+				var tile := anchor + Vector2i(x, y)
+				if not _lorry_space_clear(world, tile): continue
+				if world.navigation.get_id_path(anchor, tile).is_empty(): continue
+				var cart: Dictionary = world.Carts.create(world, tile, "lorry")
+				DebugLog.write("CHEAT", "lorry_spawned", {"cart": cart.id, "cell": [tile.x, tile.y]}, world.elapsed)
+				return "Spawned lorry at tile %d, %d." % [tile.x, tile.y]
+	return "Error: no clear, reachable ground for the lorry near the camp."
+
+static func _lorry_space_clear(world, tile: Vector2i) -> bool:
+	var area := Rect2i(tile - Vector2i(1, 4), Vector2i(3, 9))
+	if area.has_point(world.depot): return false
+	var level: float = world.Elevation.level(world.terrain_heights, tile)
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
+			var cell := Vector2i(x, y)
+			if not world.walkable(cell) or world.water_tiles.has(cell): return false
+			if not is_equal_approx(world.Elevation.level(world.terrain_heights, cell), level): return false
+	for s in world.settlers:
+		if s.inside_building < 0 and area.has_point(Definitions.world_tile(s.position)): return false
+	for b in world.buildings:
+		for entry in b.entry_tiles():
+			if area.has_point(entry): return false
+	for cart in world.frontier.carts:
+		var other := Definitions.world_tile(world.Carts.position(cart))
+		if area.grow(4).has_point(other): return false
+	return true
+
 static func spawn_location(world) -> Dictionary:
-	for kind in ["tent","bridge"]:
+	for kind in ["tent","bridge","bridge_g2","bridge_g3","bridge_g4"]:
 		for building in world.buildings:
 			if building.kind!=kind or not world.usable_building(building): continue
 			var anchors: Array[Vector2i]=[]
@@ -115,7 +154,7 @@ static func spawn_location(world) -> Dictionary:
 			else:
 				var horizontal: bool=building.quarter_turns%2==0
 				anchors.append(building.tile+(Vector2i(-1,0) if horizontal else Vector2i(0,-1)))
-				anchors.append(building.tile+(Vector2i(6,0) if horizontal else Vector2i(0,6)))
+				anchors.append(building.tile+(Vector2i(building.footprint().x,0) if horizontal else Vector2i(0,building.footprint().y)))
 				anchors.sort_custom(func(a,b): return a.distance_squared_to(world.depot)<b.distance_squared_to(world.depot))
 			for anchor in anchors:
 				for radius in range(4):
@@ -179,7 +218,7 @@ static func mill_site(world) -> Vector2i:
 
 static func _clear_site(world,area: Rect2i,blocked: Dictionary) -> bool:
 	if not world.navigation.region.encloses(area) or area.intersects(Enclosures.ANNEX) or area.has_point(world.depot): return false
-	if area.intersects(Enclosures.Frontier.PATCH_TILES) or area.intersects(Rect2i(Enclosures.Frontier.RUIN-Vector2i.ONE,Vector2i(3,3))): return false
+	if area.intersects(Enclosures.Frontier.PATCH_TILES) or Enclosures.Frontier.overlaps_ruin(area,world.frontier.omitted_houses): return false
 	for bridge in world.fixed_bridges:
 		if area.intersects(bridge.rect): return false
 	for hall in world.enclosures:

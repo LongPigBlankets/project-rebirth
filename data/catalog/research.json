@@ -22,18 +22,6 @@
     "unlocks": "furnace"
   },
   {
-    "dependencies": [
-      "basic_furnace"
-    ],
-    "effect": "Connect furnaces to transfer 3 molten hematite per hour.",
-    "good": "furnaces_built",
-    "id": "crucible",
-    "name": "Crucible",
-    "required": 2,
-    "task": "Build 2 furnaces",
-    "unlocks": "crucible"
-  },
-  {
     "dependencies": [],
     "good": "wood",
     "id": "coal_mining",

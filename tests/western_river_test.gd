@@ -58,12 +58,12 @@ func _init() -> void:
 	expect(west_banks>=8,"Settlers can drink at the western river's beaches: %d banks" % west_banks)
 	# Crossings and wheels.
 	var bridge:=BuildingData.new()
-	bridge.kind="bridge"
+	bridge.kind="bridge_g2"
 	bridge.quarter_turns=0
 	var span60:=RiverCourse.west_span(60)
 	bridge.tile=Vector2i(span60.x-1,60)
-	bridge.stats.span=Bridges.span_at(w,bridge.tile,0)
-	expect(bridge.stats.span>0 and Bridges.placement_error(w,bridge).contains("floodplain"),"Wooden bridges stay off the western gorge")
+	bridge.stats.span=Bridges.span_at(w,bridge.tile,0,bridge.kind)
+	expect(bridge.stats.span>0 and Bridges.placement_error(w,bridge).contains("floodplain"),"Player bridges stay off the western gorge")
 	# The concrete bridge: a fixed landmark joining the west strip to the east upland.
 	expect(w.fixed_bridges.size()==1,"The western gorge has its concrete bridge")
 	var concrete:Dictionary=w.fixed_bridges[0]

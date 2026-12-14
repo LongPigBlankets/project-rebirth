@@ -15,7 +15,7 @@ float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.545
 
 void vertex() {
 	vec3 origin = MODEL_MATRIX[3].xyz;
-	float keep = 1.0 - texture(building_clearings, (origin.xz + vec2(100.0, 50.0)) / vec2(350.0, 250.0)).r;
+	float keep = 1.0 - texture(building_clearings, (origin.xz + vec2(260.0, 150.0)) / vec2(510.0, 350.0)).r;
 	part = COLOR.rgb;
 	variety = hash(origin.xz);
 	if (COLOR.b < 0.25 || COLOR.b > 0.95) {

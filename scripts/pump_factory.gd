@@ -1,5 +1,5 @@
 extends RefCounted
-## Static opaque LODs. Trough water is visual only, never an inventory buffer.
+## Shared opaque body and moving-part LODs. Trough water is visual only, never an inventory buffer.
 const MODEL=preload("res://assets/buildings/pump/hand_water_pump.glb")
 const RANGES={"Pump_near":Vector2(0,35),"Pump_medium":Vector2(35,85),"Pump_far":Vector2(85,0)}
 const GRIP_HEIGHT=1.08
@@ -21,7 +21,7 @@ static func configure(node:Node) -> void:
 			match node.mesh.surface_get_material(i).resource_name:
 				"Pump_Timber": node.set_surface_override_material(i,preload("res://scripts/workshop_factory.gd").wood_material())
 				"Pump_Painted_Timber": node.set_surface_override_material(i,paint_material())
-		var limits:Vector2=RANGES[str(node.name)]
+		var limits:Vector2=RANGES["Pump_" + str(node.name).get_slice("_", 1)]
 		node.visibility_range_begin=limits.x; node.visibility_range_end=limits.y
 		node.visibility_range_begin_margin=2 if limits.x>0 else 0
 		node.visibility_range_end_margin=2 if limits.y>0 else 0

@@ -146,18 +146,102 @@
   },
   {
     "color": "8c6c49",
-    "description": "Cross 2 to 10 m of water. The deck spans the water where you place it and rests on dry bank at both ends; R rotates the bridge.",
+    "description": "Up to 5 m of water. 1 vehicle lane or 2 pedestrians. Allow up to 1 m on each bank. Start at the waterline. R rotates.",
     "footprint": [
-      6,
+      4,
       2
     ],
     "id": "bridge",
-    "name": "Wooden bridge",
+    "name": "Timber bridge G1",
     "worker_slots": 0,
     "construction_cost": {
       "wood": 20
     },
-    "construction_hours": 48
+    "construction_hours": 48,
+    "grade": 1,
+    "lanes": 1,
+    "pedestrian_capacity": 2,
+    "bank_reach_m": 1,
+    "reference_span_m": 4,
+    "max_span_m": 5,
+    "asset": "res://assets/buildings/bridges/bridge_g1.glb"
+  },
+  {
+    "color": "828b93",
+    "description": "Up to 20 m of water. 2 vehicle lanes or 4 pedestrians. Allow up to 3 m on each bank. Start at the waterline. R rotates.",
+    "footprint": [
+      13,
+      4
+    ],
+    "id": "bridge_g2",
+    "name": "Steel and concrete bridge G2",
+    "worker_slots": 0,
+    "construction_cost": {
+      "steel": 25,
+      "concrete": 40
+    },
+    "construction_hours": 120,
+    "grade": 2,
+    "lanes": 2,
+    "pedestrian_capacity": 4,
+    "ramp_run_m": 8,
+    "ramp_rise_m": 1,
+    "bank_reach_m": 3,
+    "reference_span_m": 18,
+    "max_span_m": 20,
+    "asset": "res://assets/buildings/bridges/bridge_g2.glb"
+  },
+  {
+    "color": "545d67",
+    "description": "Up to 50 m of water. 4 vehicle lanes or 8 pedestrians. Allow up to 10 m on each bank. Start at the waterline. R rotates.",
+    "footprint": [
+      25,
+      8
+    ],
+    "id": "bridge_g3",
+    "name": "Composite suspension bridge G3",
+    "worker_slots": 0,
+    "construction_cost": {
+      "steel": 70,
+      "concrete": 90,
+      "wire": 25
+    },
+    "construction_hours": 360,
+    "grade": 3,
+    "lanes": 4,
+    "pedestrian_capacity": 8,
+    "ramp_run_m": 16,
+    "ramp_rise_m": 2,
+    "bank_reach_m": 10,
+    "reference_span_m": 30,
+    "max_span_m": 50,
+    "asset": "res://assets/buildings/bridges/bridge_g3.glb"
+  },
+  {
+    "color": "b8cfcd",
+    "description": "Up to 100 m of water. 6 vehicle lanes or 12 pedestrians. Allow up to 20 m on each bank. Start at the waterline. R rotates.",
+    "footprint": [
+      60,
+      12
+    ],
+    "id": "bridge_g4",
+    "name": "Cable-stayed bridge G4",
+    "worker_slots": 0,
+    "construction_cost": {
+      "steel": 150,
+      "concrete": 200,
+      "wire": 60
+    },
+    "construction_hours": 720,
+    "grade": 4,
+    "lanes": 6,
+    "pedestrian_capacity": 12,
+    "ramp_run_m": 40,
+    "ramp_rise_m": 5,
+    "bank_reach_m": 20,
+    "reference_span_m": 80,
+    "max_span_m": 100,
+    "asset": "res://assets/buildings/bridges/bridge_g4.glb"
   },
   {
     "allowed_recipes": [
@@ -237,16 +321,136 @@
     "construction_hours": 48
   },
   {
-    "color": "55483b",
-    "description": "Unlock: build two furnaces. Connect two furnaces in its inspector; transfers 3 Molten Hematite per game-hour from source to destination.",
-    "id": "crucible",
-    "name": "Crucible",
+    "id": "furnace_g2",
+    "ladder": "furnace",
+    "grade": 2,
+    "tech_level": 3,
+    "industry": "metallurgy",
+    "name": "Furnace G2 · Hot-blast furnace",
+    "footprint": [
+      5,
+      5
+    ],
+    "asset": "res://assets/buildings/furnace/furnace_g2.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 9.1,
+    "color": "855447",
+    "module": false,
     "worker_slots": 0,
+    "allowed_recipes": [],
     "construction_cost": {
+      "concrete": 10,
+      "iron": 5,
       "brick": 5,
-      "iron": 5
+      "piping": 5,
+      "iron_parts": 5
     },
-    "construction_hours": 48
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "metallurgy_room",
+      "room_grade": 2,
+      "knowledge": {
+        "metallurgy": 60
+      },
+      "practice": {
+        "industry": "metallurgy",
+        "prefer_ladder": "furnace"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Furnace G2 · Hot-blast furnace. Placeable prototype: processing is not configured yet. Provisional cost: 10 Concrete, 5 Iron, 5 Brick, 5 Piping, 5 Iron Parts.",
+    "kind": "building",
+    "placeable": true,
+    "metrics": "res://art_source/furnace/furnace_g2_metrics.json",
+    "installed_review_sha256": "f40968132b88183f8660a317b1b36923847f064e455dd6b7ca3c169bfd5b2d73",
+    "review_source": "docs/asset-workflow/installations/2026-12-13-ventilation-furnaces.json",
+    "upgrade_connection_warning": "The hot-blast stoves need a square five-tile footprint. Realign the east air inlet.",
+    "ports": [
+      {"id": "air", "offset": [4, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05}
+    ]
+  },
+  {
+    "id": "furnace_g3",
+    "ladder": "furnace",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "metallurgy",
+    "name": "Furnace G3 · Twin electric arc furnace",
+    "footprint": [
+      6,
+      5
+    ],
+    "asset": "res://assets/buildings/furnace/furnace_g3.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 8.1,
+    "color": "855447",
+    "module": false,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "electrical_components": 10,
+      "concrete": 5,
+      "steel": 5,
+      "piping": 5,
+      "moving_parts": 5,
+      "steel_parts": 5
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "metallurgy_room",
+      "room_grade": 3,
+      "knowledge": {
+        "metallurgy": 120
+      },
+      "practice": {
+        "industry": "metallurgy",
+        "prefer_ladder": "furnace"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Furnace G3 · Twin electric arc furnace. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Concrete, 5 Steel, 5 Piping, 5 Moving Parts, 5 Steel Parts.",
+    "kind": "building",
+    "motion": "articulated",
+    "moving_groups": [
+      "A_FurnaceTilt",
+      "A_LidLiftSwing",
+      "A_ElectrodeArm0",
+      "A_Electrode0",
+      "A_ElectrodeArm1",
+      "A_Electrode1",
+      "A_ElectrodeArm2",
+      "A_Electrode2",
+      "A_ChargeSkip",
+      "B_FurnaceTilt",
+      "B_LidLiftSwing",
+      "B_ElectrodeArm0",
+      "B_Electrode0",
+      "B_ElectrodeArm1",
+      "B_Electrode1",
+      "B_ElectrodeArm2",
+      "B_Electrode2",
+      "B_ChargeSkip"
+    ],
+    "placeable": true,
+    "metrics": "res://art_source/furnace/furnace_g3_metrics.json",
+    "installed_review_sha256": "af5ec8334ae747291080992a289da643664d98bb168f03b01c2538168d20b7e7",
+    "review_source": "docs/asset-workflow/installations/2026-12-13-ventilation-furnaces.json",
+    "upgrade_connection_warning": "Allow one extra tile to the west for the second shell. Keep the east air inlet aligned.",
+    "ports": [
+      {"id": "air", "offset": [5, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05}
+    ]
   },
   {
     "id": "advanced_workshop",
@@ -749,6 +953,142 @@
     }
   },
   {
+    "id": "ventilation_g2",
+    "ladder": "ventilation",
+    "grade": 2,
+    "tech_level": 4,
+    "industry": "metallurgy",
+    "name": "Ventilation G2 · Electric fan set",
+    "footprint": [
+      3,
+      3
+    ],
+    "asset": "res://assets/buildings/ventilation/ventilation_g2.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 7.2,
+    "color": "786253",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "electrical_components": 10,
+      "concrete": 5,
+      "steel": 5,
+      "piping": 5,
+      "moving_parts": 5,
+      "steel_parts": 5,
+      "motor": 1
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "metallurgy_room",
+      "room_grade": 3,
+      "knowledge": {
+        "metallurgy": 80
+      },
+      "practice": {
+        "industry": "metallurgy",
+        "prefer_ladder": "ventilation"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Ventilation G2 · Electric fan set. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Concrete, 5 Steel, 5 Piping, 5 Moving Parts, 5 Steel Parts, 1 Motor.",
+    "kind": "module",
+    "motion": "articulated",
+    "moving_groups": [
+      "SupplyRotor",
+      "InletVane_0",
+      "InletVane_1",
+      "InletVane_2",
+      "InletVane_3",
+      "InletVane_4",
+      "InletVane_5",
+      "InletVane_6",
+      "InletVane_7",
+      "ExhaustRotor",
+      "CanopyDamper"
+    ],
+    "placeable": true,
+    "metrics": "res://art_source/ventilation/ventilation_g2_metrics.json",
+    "installed_review_sha256": "29f03e28bd53d6d2f52cc02f92c1f3b9c0050527d6db335374d3d8606ecad6f4",
+    "review_source": "docs/asset-workflow/installations/2026-12-13-ventilation-furnaces.json",
+    "ports": [
+      {"id": "air", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "air", "height": 1.05},
+      {"id": "exhaust", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
+    ]
+  },
+  {
+    "id": "ventilation_g3",
+    "ladder": "ventilation",
+    "grade": 3,
+    "tech_level": 5,
+    "industry": "metallurgy",
+    "name": "Ventilation G3 · Vacuum pump set",
+    "footprint": [
+      3,
+      3
+    ],
+    "asset": "res://assets/buildings/ventilation/ventilation_g3.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 8.0,
+    "color": "786253",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "electrical_components": 10,
+      "concrete": 5,
+      "steel": 5,
+      "piping": 5,
+      "moving_parts": 5,
+      "steel_parts": 5,
+      "motor": 1
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "metallurgy_room",
+      "room_grade": 4,
+      "knowledge": {
+        "metallurgy": 150
+      },
+      "practice": {
+        "industry": "metallurgy",
+        "prefer_ladder": "ventilation"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Ventilation G3 · Vacuum pump set. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Concrete, 5 Steel, 5 Piping, 5 Moving Parts, 5 Steel Parts, 1 Motor.",
+    "kind": "module",
+    "motion": "articulated",
+    "moving_groups": [
+      "BackingRotor",
+      "BoosterRotor",
+      "SupplyRotor",
+      "ExhaustRotor",
+      "CanopyDamper"
+    ],
+    "placeable": true,
+    "metrics": "res://art_source/ventilation/ventilation_g3_metrics.json",
+    "installed_review_sha256": "01fbf9566c0415e9e27ab990e34f7142df6113cb24ba8a90aa037d29f511c0ad",
+    "review_source": "docs/asset-workflow/installations/2026-12-13-ventilation-furnaces.json",
+    "ports": [
+      {"id": "air", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "air", "height": 1.05},
+      {"id": "exhaust", "offset": [1, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}
+    ]
+  },
+  {
     "id": "casting_mould",
     "name": "Casting Mould",
     "footprint": [
@@ -846,14 +1186,14 @@
   },
   {
     "id": "trap",
-    "name": "Trap",
+    "name": "Spike Pit G1",
     "footprint": [
-      1,
-      1
+      2,
+      2
     ],
     "worker_slots": 0,
     "color": "79634b",
-    "description": "Passable by settlers. Triggers once for 10 damage when an attacker steps on it; re-arm after combat.",
+    "description": "3 × 3 m. Passable by settlers. Triggers once for 10 damage when an attacker steps on it; re-arm after combat.",
     "max_hp": 100,
     "allowed_recipes": [],
     "storage_capacity": 0,
@@ -861,36 +1201,43 @@
       "wood": 5,
       "scrap": 2
     },
-    "construction_hours": 48
+    "construction_hours": 48,
+    "grade": 1,
+    "asset": "res://assets/buildings/traps/trap_g1.glb",
+    "hit_height": 0.25
   },
   {
-    "id": "palisade",
-    "name": "Palisade",
+    "id": "trap_g2",
+    "name": "Minefield G2",
     "footprint": [
-      1,
-      1
+      5,
+      5
     ],
     "worker_slots": 0,
-    "color": "69513b",
-    "description": "Wooden defensive barrier. Blocks passage and can be attacked. 100 HP.",
+    "color": "79634b",
+    "description": "10 × 10 m. Passable by settlers. Triggers once for 10 damage when an attacker steps on it; re-arm after combat.",
     "max_hp": 100,
     "allowed_recipes": [],
     "storage_capacity": 0,
     "construction_cost": {
-      "wood": 5
+      "scrap": 10,
+      "iron": 5
     },
-    "construction_hours": 48
+    "construction_hours": 48,
+    "grade": 2,
+    "asset": "res://assets/buildings/traps/trap_g2.glb",
+    "hit_height": 0.7
   },
   {
     "id": "fortification",
-    "name": "Fortification",
+    "name": "Earthen Rampart G1",
     "footprint": [
       1,
       1
     ],
     "worker_slots": 0,
-    "color": "737772",
-    "description": "Reinforced barrier. Blocks passage and can be attacked. 300 HP.",
+    "color": "797753",
+    "description": "A sod-capped bank with a timber retaining face. Blocks passage. 300 HP.",
     "max_hp": 300,
     "allowed_recipes": [],
     "storage_capacity": 0,
@@ -898,36 +1245,242 @@
       "wood": 10,
       "brick": 10
     },
-    "construction_hours": 48
+    "construction_hours": 48,
+    "asset": "res://assets/buildings/fortification/fortification_g1.glb"
+  },
+  {
+    "id": "fortification_g2",
+    "name": "Timber Stockade G2",
+    "footprint": [
+      3,
+      2
+    ],
+    "worker_slots": 0,
+    "color": "82664a",
+    "description": "A timber wall with a roofed lookout. Blocks passage. 300 HP.",
+    "max_hp": 300,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "wood": 10,
+      "brick": 10
+    },
+    "construction_hours": 48,
+    "asset": "res://assets/buildings/fortification/fortification_g2.glb"
+  },
+  {
+    "id": "fortification_g2_long",
+    "name": "Long Timber Stockade G2",
+    "footprint": [
+      8,
+      2
+    ],
+    "worker_slots": 0,
+    "color": "82664a",
+    "description": "A long timber wall with steps and a level walkway into a roofed lookout. Blocks passage. 300 HP.",
+    "max_hp": 300,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "wood": 10,
+      "brick": 10
+    },
+    "construction_hours": 48,
+    "asset": "res://assets/buildings/fortification/fortification_g2_long.glb"
+  },
+  {
+    "id": "fortification_g3",
+    "name": "Masonry Wall G3",
+    "footprint": [
+      8,
+      3
+    ],
+    "worker_slots": 0,
+    "color": "b39f82",
+    "description": "A masonry wall with a sloped parapet and stone steps. Blocks passage. 300 HP.",
+    "max_hp": 300,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "wood": 10,
+      "brick": 10
+    },
+    "construction_hours": 48,
+    "asset": "res://assets/buildings/fortification/fortification_g3.glb"
+  },
+  {
+    "id": "fortification_g3_tower",
+    "name": "Masonry Wall G3 + Tower",
+    "footprint": [
+      8,
+      3
+    ],
+    "worker_slots": 0,
+    "color": "b39f82",
+    "description": "A masonry wall with an unstaffed brick lookout. Blocks passage. 300 HP.",
+    "max_hp": 300,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "wood": 10,
+      "brick": 10
+    },
+    "construction_hours": 48,
+    "asset": "res://assets/buildings/fortification/fortification_g3_tower.glb"
+  },
+  {
+    "id": "fortification_g4",
+    "name": "Concrete Bunker G4",
+    "footprint": [
+      8,
+      3
+    ],
+    "worker_slots": 0,
+    "color": "929d92",
+    "description": "A concrete bunker with an open roof deck and steel stairs. One automated turret slot. Blocks passage. 300 HP.",
+    "max_hp": 300,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "wood": 10,
+      "brick": 10
+    },
+    "construction_hours": 48,
+    "asset": "res://assets/buildings/fortification/fortification_g4.glb"
+  },
+  {
+    "id": "fortification_g4_tower",
+    "name": "Concrete Bunker G4 + Tower",
+    "footprint": [
+      8,
+      3
+    ],
+    "worker_slots": 0,
+    "color": "929d92",
+    "description": "A concrete bunker with an unstaffed glazed lookout. One automated turret slot. Blocks passage. 300 HP.",
+    "max_hp": 300,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "wood": 10,
+      "brick": 10
+    },
+    "construction_hours": 48,
+    "asset": "res://assets/buildings/fortification/fortification_g4_tower.glb"
   },
   {
     "id": "watchtower",
-    "name": "Watchtower",
+    "name": "Timber Watchtower G1",
     "footprint": [
       2,
       2
     ],
     "worker_slots": 2,
     "color": "806647",
-    "description": "One present worker reveals caches and spots enemies within 200m. Near camp, attracts 3\u20135 refugees every three staffed days.",
+    "description": "One present worker reveals caches and spots enemies within 200m. Near camp, attracts 3–5 refugees every three staffed days.",
     "max_hp": 100,
     "allowed_recipes": [],
     "storage_capacity": 0,
     "construction_cost": {
       "wood": 10
     },
-    "construction_hours": 48
+    "construction_hours": 48,
+    "industry": "civic",
+    "ladder": "surveillance",
+    "grade": 1,
+    "tech_level": 1,
+    "hit_height": 8.4,
+    "asset": "res://assets/buildings/watchtower/watchtower_g1.glb"
+  },
+  {
+    "id": "watchtower_g2",
+    "name": "Metal Outpost G2",
+    "footprint": [
+      2,
+      2
+    ],
+    "worker_slots": 2,
+    "color": "8B8F90",
+    "description": "One present worker reveals caches and spots enemies within 200m. Near camp, attracts 3–5 refugees every three staffed days.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "iron": 10,
+      "sheet": 5,
+      "concrete": 5
+    },
+    "construction_hours": 48,
+    "industry": "civic",
+    "ladder": "surveillance",
+    "grade": 2,
+    "tech_level": 3,
+    "hit_height": 12.6,
+    "asset": "res://assets/buildings/watchtower/watchtower_g2.glb"
+  },
+  {
+    "id": "watchtower_g3",
+    "name": "Reinforced Tower G3",
+    "footprint": [
+      2,
+      2
+    ],
+    "worker_slots": 2,
+    "color": "BBB3A7",
+    "description": "One present worker reveals caches and spots enemies within 200m. Near camp, attracts 3–5 refugees every three staffed days.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "concrete": 20,
+      "steel": 5,
+      "glass": 5
+    },
+    "construction_hours": 48,
+    "industry": "civic",
+    "ladder": "surveillance",
+    "grade": 3,
+    "tech_level": 4,
+    "hit_height": 16.5,
+    "asset": "res://assets/buildings/watchtower/watchtower_g3.glb"
+  },
+  {
+    "id": "watchtower_g4",
+    "name": "Automated Surveillance Tower G4",
+    "footprint": [
+      2,
+      2
+    ],
+    "worker_slots": 0,
+    "color": "A9BCC1",
+    "description": "Automated lookout. No staff required. Does not attract refugees.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "concrete": 5,
+      "steel": 10,
+      "electrical_components": 10,
+      "glass": 5
+    },
+    "construction_hours": 48,
+    "industry": "civic",
+    "ladder": "surveillance",
+    "grade": 4,
+    "tech_level": 5,
+    "hit_height": 20.0,
+    "asset": "res://assets/buildings/watchtower/watchtower_g4.glb"
   },
   {
     "id": "armoury",
-    "name": "Armoury",
+    "name": "Armoury G1",
     "footprint": [
       3,
       2
     ],
     "worker_slots": 0,
     "color": "65736c",
-    "description": "No workers required. Settlers collect weapons and armour from communal stock here.",
+    "description": "An open-sided shed where settlers collect equipment from communal stock. No staff required.",
     "max_hp": 100,
     "allowed_recipes": [],
     "storage_capacity": 0,
@@ -936,7 +1489,73 @@
       "iron": 5,
       "wood": 5
     },
-    "construction_hours": 48
+    "construction_hours": 48,
+    "asset": "res://assets/buildings/armoury/armoury_g1.glb"
+  },
+  {
+    "id": "armoury_g2",
+    "name": "Armoury G2",
+    "footprint": [
+      6,
+      4
+    ],
+    "worker_slots": 0,
+    "color": "497477",
+    "description": "A depot built from reclaimed panels and concrete. Settlers collect equipment from communal stock. No staff required.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "concrete": 15,
+      "iron": 10,
+      "scrap": 10
+    },
+    "construction_hours": 48,
+    "asset": "res://assets/buildings/armoury/armoury_g2.glb"
+  },
+  {
+    "id": "armoury_g3",
+    "name": "Armoury G3",
+    "tech_level": 4,
+    "footprint": [
+      6,
+      4
+    ],
+    "worker_slots": 0,
+    "color": "255569",
+    "description": "A two-storey steel and concrete depot. Settlers collect equipment from communal stock at the ground-floor counter. No staff required.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "concrete": 20,
+      "steel": 20,
+      "glass": 5
+    },
+    "construction_hours": 48,
+    "asset": "res://assets/buildings/armoury/armoury_g3.glb"
+  },
+  {
+    "id": "armoury_g4",
+    "name": "Armoury G4",
+    "tech_level": 5,
+    "footprint": [
+      8,
+      5
+    ],
+    "worker_slots": 0,
+    "color": "215262",
+    "description": "A two-storey depot with a rooftop landing zone. Settlers collect equipment from communal stock at the ground-floor counter. No staff required.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "concrete": 35,
+      "steel": 35,
+      "glass": 10
+    },
+    "construction_hours": 48,
+    "asset": "res://assets/buildings/armoury/armoury_g4.glb"
   },
   {
     "id": "medical_station",
@@ -955,25 +1574,145 @@
       "wood": 10,
       "brick": 5
     },
-    "construction_hours": 48
+    "construction_hours": 48,
+    "grade": 1,
+    "industry": "civic",
+    "ladder": "medical_care",
+    "hit_height": 3.6,
+    "asset": "res://assets/buildings/medical/medical_station_g1.glb"
+  },
+  {
+    "id": "medical_station_g2",
+    "name": "Community Clinic G2",
+    "footprint": [
+      5,
+      3
+    ],
+    "worker_slots": 2,
+    "color": "AD6947",
+    "description": "Treats one patient at a time. Lead worker heals 10 HP/hour, or 30 with Medical; an assistant contributes 25% of their rate.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "brick": 15,
+      "concrete": 5,
+      "glass": 5,
+      "piping": 5
+    },
+    "construction_hours": 48,
+    "grade": 2,
+    "industry": "civic",
+    "ladder": "medical_care",
+    "hit_height": 5.0,
+    "asset": "res://assets/buildings/medical/medical_station_g2.glb"
+  },
+  {
+    "id": "medical_station_g3",
+    "name": "Medical Centre G3",
+    "footprint": [
+      8,
+      5
+    ],
+    "worker_slots": 2,
+    "color": "195B63",
+    "description": "Treats one patient at a time. Lead worker heals 10 HP/hour, or 30 with Medical; an assistant contributes 25% of their rate. Separate stretcher entrance and covered ambulance bay.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 0,
+    "construction_cost": {
+      "concrete": 25,
+      "steel": 10,
+      "glass": 10,
+      "piping": 10,
+      "electrical_components": 5
+    },
+    "construction_hours": 48,
+    "grade": 3,
+    "industry": "civic",
+    "ladder": "medical_care",
+    "hit_height": 9.0,
+    "asset": "res://assets/buildings/medical/medical_station_g3.glb"
   },
   {
     "id": "latrine",
-    "name": "Latrine",
+    "name": "Latrines G1",
     "footprint": [
       1,
       1
     ],
     "worker_slots": 0,
     "color": "796149",
-    "description": "One visitor at a time, 30 minutes per daily visit. Each visit produces 1 Biowaste stored here; capacity 1000. Full latrines cannot be used.",
+    "description": "Serves up to 2 visitors at once. Each daily visit takes 30 minutes and adds 1 Biowaste to local storage. Holds 1,000 Biowaste.",
     "max_hp": 100,
     "allowed_recipes": [],
     "storage_capacity": 1000,
     "construction_cost": {
       "wood": 5
     },
-    "construction_hours": 6
+    "construction_hours": 6,
+    "grade": 1,
+    "industry": "civic",
+    "tech_level": 1,
+    "ladder": "waste_sink",
+    "visitor_slots": 2,
+    "hit_height": 2.65,
+    "asset": "res://assets/buildings/sanitation/toilets_g1.glb"
+  },
+  {
+    "id": "public_toilets",
+    "name": "Public Toilets G2",
+    "footprint": [
+      4,
+      3
+    ],
+    "worker_slots": 0,
+    "color": "AD6947",
+    "description": "Serves up to 10 visitors at once. Each daily visit takes 30 minutes and adds 1 Biowaste to local storage. Holds 1,000 Biowaste.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 1000,
+    "construction_cost": {
+      "brick": 15,
+      "concrete": 5,
+      "piping": 5
+    },
+    "construction_hours": 48,
+    "grade": 2,
+    "industry": "civic",
+    "tech_level": 3,
+    "ladder": "waste_sink",
+    "visitor_slots": 10,
+    "hit_height": 8.4,
+    "asset": "res://assets/buildings/sanitation/toilets_g2.glb"
+  },
+  {
+    "id": "public_toilets_g3",
+    "name": "Modern Public Toilets G3",
+    "footprint": [
+      8,
+      5
+    ],
+    "worker_slots": 0,
+    "color": "196568",
+    "description": "Serves up to 30 visitors at once. Each daily visit takes 30 minutes and adds 1 Biowaste to local storage. Holds 1,000 Biowaste.",
+    "max_hp": 100,
+    "allowed_recipes": [],
+    "storage_capacity": 1000,
+    "construction_cost": {
+      "concrete": 25,
+      "steel": 10,
+      "piping": 10,
+      "glass": 5
+    },
+    "construction_hours": 48,
+    "grade": 3,
+    "industry": "civic",
+    "tech_level": 4,
+    "ladder": "waste_sink",
+    "visitor_slots": 30,
+    "hit_height": 5.2,
+    "asset": "res://assets/buildings/sanitation/toilets_g3.glb"
   },
   {
     "id": "exhaust_tower",
@@ -1548,5 +2287,635 @@
       {"id": "product_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "tool", "fastener", "steel_parts", "iron_parts"]},
       {"id": "swarf_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
     ]
+  },
+  {
+    "id": "storage_g2",
+    "ladder": "dry_storage",
+    "grade": 2,
+    "tech_level": 2,
+    "industry": "civic",
+    "name": "Dry Storage G2 · Hoist granary",
+    "footprint": [
+      3,
+      3
+    ],
+    "asset": "res://assets/buildings/storage/storage_g2.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 6.7,
+    "color": "7f8b8d",
+    "module": false,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "brick": 10,
+      "concrete": 5,
+      "iron": 5,
+      "wood": 5,
+      "moving_parts": 5,
+      "parts": 5,
+      "frame": 5
+    },
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "unlock": {
+      "room": "civic_room",
+      "room_grade": 1,
+      "knowledge": {
+        "civic": 40
+      },
+      "practice": {
+        "industry": "civic",
+        "prefer_ladder": "dry_storage"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Dry Storage G2 · Hoist granary. Placeable prototype: processing is not configured yet. Provisional cost: 10 Brick, 5 Concrete, 5 Iron, 5 Wood, 5 Moving Parts, 5 Parts, 5 Frame.",
+    "kind": "building",
+    "slot_form": "",
+    "motion": "articulated",
+    "moving_groups": [
+      "SackHoist",
+      "GroundDoor",
+      "UpperDoor"
+    ],
+    "metrics": "res://art_source/storage/storage_g2_metrics.json",
+    "placeable": true
+  },
+  {
+    "id": "storage_g3",
+    "ladder": "dry_storage",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "civic",
+    "name": "Dry Storage G3 · Industrial dry storage",
+    "footprint": [
+      4,
+      5
+    ],
+    "asset": "res://assets/buildings/storage/storage_g3.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 10.5,
+    "color": "7f8b8d",
+    "module": false,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "electrical_components": 5,
+      "steel": 10,
+      "wood": 5,
+      "moving_parts": 5,
+      "steel_parts": 5,
+      "motor": 1,
+      "frame": 5
+    },
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "unlock": {
+      "room": "civic_room",
+      "room_grade": 3,
+      "knowledge": {
+        "civic": 120
+      },
+      "practice": {
+        "industry": "civic",
+        "prefer_ladder": "dry_storage"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Dry Storage G3 · Industrial dry storage. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 10 Steel, 5 Wood, 5 Moving Parts, 5 Steel Parts, 1 Motor, 5 Frame.",
+    "kind": "building",
+    "slot_form": "",
+    "motion": "articulated",
+    "moving_groups": [
+      "Shutter",
+      "DockLeveller",
+      "InfeedRollers",
+      "OutfeedRollers",
+      "RoofExtract"
+    ],
+    "placeable": true,
+    "metrics": "res://art_source/storage/storage_g3_metrics.json",
+    "ports": [
+      {"id": "goods_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]},
+      {"id": "goods_out", "offset": [3, 2], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]}
+    ]
+  },
+  {
+    "id": "storage_g4",
+    "ladder": "dry_storage",
+    "grade": 4,
+    "tech_level": 5,
+    "industry": "civic",
+    "name": "Dry Storage G4 · Automated high-bay warehouse",
+    "footprint": [
+      6,
+      8
+    ],
+    "asset": "res://assets/buildings/storage/storage_g4.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 13.3,
+    "color": "7f8b8d",
+    "module": false,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "electrical_components": 5,
+      "steel": 10,
+      "glass": 5,
+      "wood": 5,
+      "moving_parts": 5,
+      "steel_parts": 5,
+      "motor": 1,
+      "frame": 5,
+      "wire": 5
+    },
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "unlock": {
+      "room": "civic_room",
+      "room_grade": 4,
+      "knowledge": {
+        "civic": 200
+      },
+      "practice": {
+        "industry": "civic",
+        "prefer_ladder": "dry_storage"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Dry Storage G4 · Automated high-bay warehouse. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 10 Steel, 5 Glass, 5 Wood, 5 Moving Parts, 5 Steel Parts, 1 Motor, 5 Frame, 5 Wire.",
+    "kind": "building",
+    "slot_form": "",
+    "motion": "articulated",
+    "moving_groups": [
+      "StackerTravel",
+      "LiftCarriage",
+      "TelescopicFork",
+      "DockShutter"
+    ],
+    "metrics": "res://art_source/storage/storage_g4_metrics.json",
+    "placeable": true,
+    "ports": [
+      {"id": "goods_in", "offset": [0, 5], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]},
+      {"id": "goods_out", "offset": [5, 5], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]}
+    ]
+  },
+  {
+    "id": "gas_storage_g1",
+    "ladder": "gas_storage",
+    "grade": 1,
+    "tech_level": 2,
+    "industry": "chemistry",
+    "name": "Gas storage G1 · Gasholder",
+    "footprint": [
+      5,
+      5
+    ],
+    "asset": "res://assets/buildings/gas_storage/gas_storage_g1.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 7.9,
+    "color": "7f8b8d",
+    "module": false,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "steel": 10,
+      "brick": 5,
+      "concrete": 5,
+      "iron": 5,
+      "wood": 5,
+      "piping": 5,
+      "moving_parts": 5,
+      "parts": 5
+    },
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 1,
+      "knowledge": {
+        "chemistry": 20
+      },
+      "practice": {
+        "industry": "chemistry",
+        "prefer_ladder": "gas_storage"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Gas Storage G1 · Gasholder. Placeable prototype: processing is not configured yet. Provisional cost: 10 Steel, 5 Brick, 5 Concrete, 5 Iron, 5 Wood, 5 Piping, 5 Moving Parts, 5 Parts.",
+    "kind": "building",
+    "slot_form": "",
+    "motion": "articulated",
+    "moving_groups": [
+      "Bell",
+      "GuideRollers",
+      "GovernorLever",
+      "CrownLadder"
+    ],
+    "placeable": true,
+    "metrics": "res://art_source/gas_storage/gas_storage_g1_metrics.json",
+    "ports": [
+      {"id": "gas_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas"]},
+      {"id": "gas_out", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas"]}
+    ]
+  },
+  {
+    "id": "gas_storage_g2",
+    "ladder": "gas_storage",
+    "grade": 2,
+    "tech_level": 3,
+    "industry": "chemistry",
+    "name": "Gas storage G2 · Large telescopic holder",
+    "footprint": [
+      6,
+      6
+    ],
+    "asset": "res://assets/buildings/gas_storage/gas_storage_g2.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 14.3,
+    "color": "7f8b8d",
+    "module": false,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "wire": 10,
+      "steel": 5,
+      "brick": 5,
+      "concrete": 5,
+      "iron": 5,
+      "wood": 5,
+      "piping": 5,
+      "moving_parts": 5,
+      "iron_parts": 5
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 2,
+      "knowledge": {
+        "chemistry": 60
+      },
+      "practice": {
+        "industry": "chemistry",
+        "prefer_ladder": "gas_storage"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Gas Storage G2 · Large telescopic holder. Placeable prototype: processing is not configured yet. Provisional cost: 10 Wire, 5 Steel, 5 Brick, 5 Concrete, 5 Iron, 5 Wood, 5 Piping, 5 Moving Parts, 5 Iron Parts.",
+    "kind": "building",
+    "slot_form": "",
+    "motion": "articulated",
+    "moving_groups": [
+      "InnerLift",
+      "OuterLift",
+      "MakeUpPump",
+      "BoardingLadder",
+      "RecorderChart"
+    ],
+    "placeable": true,
+    "metrics": "res://art_source/gas_storage/gas_storage_g2_metrics.json",
+    "ports": [
+      {"id": "gas_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas", "methane"]},
+      {"id": "gas_out", "offset": [2, 5], "direction": "south", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas", "methane"]}
+    ]
+  },
+  {
+    "id": "gas_storage_g3",
+    "ladder": "gas_storage",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "chemistry",
+    "name": "Gas storage G3 · Industrial pressure spheres",
+    "footprint": [
+      6,
+      6
+    ],
+    "asset": "res://assets/buildings/gas_storage/gas_storage_g3.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 14.9,
+    "color": "7f8b8d",
+    "module": false,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "electrical_components": 10,
+      "steel": 5,
+      "concrete": 5,
+      "brick": 5,
+      "durable_alloy": 5,
+      "piping": 5,
+      "moving_parts": 5,
+      "steel_parts": 5
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 3,
+      "knowledge": {
+        "chemistry": 120
+      },
+      "practice": {
+        "industry": "chemistry",
+        "prefer_ladder": "gas_storage"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Gas Storage G3 · Industrial pressure spheres. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Steel, 5 Concrete, 5 Brick, 5 Durable Alloy, 5 Piping, 5 Moving Parts, 5 Steel Parts.",
+    "kind": "building",
+    "slot_form": "",
+    "motion": "articulated",
+    "moving_groups": [
+      "CompressorFlywheel",
+      "ReliefValves",
+      "RegulatorDiaphragm",
+      "MOVActuator"
+    ],
+    "placeable": true,
+    "metrics": "res://art_source/gas_storage/gas_storage_g3_metrics.json",
+    "ports": [
+      {"id": "gas_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["fuel_gas", "methane", "hydrogen", "oxygen", "carbon_dioxide"]},
+      {"id": "gas_out", "offset": [2, 5], "direction": "south", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["fuel_gas", "methane", "hydrogen", "oxygen", "carbon_dioxide"]}
+    ]
+  },
+  {
+    "id": "frozen_storage_g1",
+    "ladder": "frozen_storage",
+    "grade": 1,
+    "tech_level": 4,
+    "industry": "civic",
+    "name": "Frozen Storage G1 · Cold store",
+    "footprint": [
+      6,
+      5
+    ],
+    "asset": "res://assets/buildings/storage/frozen_storage_g1.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 12.2,
+    "color": "95acb8",
+    "module": false,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "concrete": 10,
+      "insulation": 10,
+      "frame": 5,
+      "sheet": 10,
+      "compressor": 2,
+      "motor": 2,
+      "piping": 5,
+      "moving_parts": 5
+    },
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "provisional": [
+      "construction_cost",
+      "research"
+    ],
+    "description": "Insulated cold store with two loading doors and an external refrigeration plant. Placeable prototype. Temperature and inventory simulation pending.",
+    "kind": "building",
+    "motion": "animated",
+    "moving_groups": [
+      "Fan0",
+      "Fan1",
+      "Compressor0",
+      "Compressor1"
+    ],
+    "animation": {
+      "driver": "refrigeration",
+      "loops": [
+        {
+          "group": "Fan0",
+          "rotation_deg": [
+            0,
+            1440,
+            0
+          ]
+        },
+        {
+          "group": "Fan1",
+          "rotation_deg": [
+            0,
+            1440,
+            0
+          ]
+        },
+        {
+          "group": "Compressor0",
+          "rotation_deg": [
+            0,
+            0,
+            1080
+          ]
+        }
+      ]
+    },
+    "placeable": true,
+    "ports": [
+      {
+        "id": "goods_in",
+        "offset": [
+          0,
+          2
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8,
+        "carries": [
+          "frozen_raw_food",
+          "frozen_cooked_food",
+          "vaccines",
+          "medicine",
+          "preserved_fish"
+        ]
+      },
+      {
+        "id": "goods_out",
+        "offset": [
+          5,
+          2
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8,
+        "carries": [
+          "frozen_raw_food",
+          "frozen_cooked_food",
+          "vaccines",
+          "medicine",
+          "preserved_fish"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "frozen_storage_g2",
+    "ladder": "frozen_storage",
+    "grade": 2,
+    "tech_level": 5,
+    "industry": "civic",
+    "name": "Frozen Storage G2 · Automated high-bay cold store",
+    "footprint": [
+      8,
+      7
+    ],
+    "asset": "res://assets/buildings/storage/frozen_storage_g2.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 17,
+    "color": "799aa8",
+    "module": false,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "concrete": 20,
+      "insulation": 20,
+      "steel": 10,
+      "frame": 10,
+      "sheet": 15,
+      "compressor": 3,
+      "motor": 4,
+      "piping": 10,
+      "moving_parts": 10,
+      "glass": 5,
+      "electrical_components": 10
+    },
+    "construction_hours": 48,
+    "research": "basic_furnace",
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Automated high-bay cold store with three sealed docks, a control gallery and twin condenser units. Placeable prototype. Temperature and inventory simulation pending.",
+    "kind": "building",
+    "motion": "animated",
+    "moving_groups": [
+      "Fan0",
+      "Fan1",
+      "Fan2",
+      "Fan3"
+    ],
+    "animation": {
+      "driver": "refrigeration",
+      "loops": [
+        {
+          "group": "Fan0",
+          "rotation_deg": [
+            0,
+            1440,
+            0
+          ]
+        },
+        {
+          "group": "Fan1",
+          "rotation_deg": [
+            0,
+            -1440,
+            0
+          ]
+        },
+        {
+          "group": "Fan2",
+          "rotation_deg": [
+            0,
+            1440,
+            0
+          ]
+        },
+        {
+          "group": "Fan3",
+          "rotation_deg": [
+            0,
+            -1440,
+            0
+          ]
+        }
+      ]
+    },
+    "placeable": true,
+    "ports": [
+      {
+        "id": "goods_in",
+        "offset": [
+          0,
+          3
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8,
+        "carries": [
+          "frozen_raw_food",
+          "frozen_cooked_food",
+          "vaccines",
+          "medicine",
+          "preserved_fish"
+        ]
+      },
+      {
+        "id": "goods_out",
+        "offset": [
+          7,
+          3
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8,
+        "carries": [
+          "frozen_raw_food",
+          "frozen_cooked_food",
+          "vaccines",
+          "medicine",
+          "preserved_fish"
+        ]
+      }
+    ],
+    "unlock": {
+      "room": "civic_room",
+      "room_grade": 4,
+      "knowledge": {
+        "civic": 200
+      },
+      "practice": {
+        "industry": "civic",
+        "prefer_ladder": "frozen_storage"
+      }
+    }
   }
 ]

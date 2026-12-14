@@ -4,9 +4,9 @@ extends RefCounted
 ## can write the same arrays and call upload() instead. Contract: docs/water-field.md.
 ## Presentation only: gameplay reads world.water_tiles and world.water_surface.
 const CELL:=2.0
-const ORIGIN:=Vector2(-160.0,-160.0) # world metres at the corner of cell (0,0)
-const SIZE:=Vector2i(260,260) # cells; covers -160..360 m on both axes
-const TILE_OFFSET:=Vector2i(80,80) # map tile (0,0) is cell (80,80): cells and tiles align
+const ORIGIN:=Vector2(-300.0,-300.0) # world metres at the corner of cell (0,0)
+const SIZE:=Vector2i(330,330) # cells; covers -300..360 m on both axes
+const TILE_OFFSET:=Vector2i(150,150) # map tile (0,0) is cell (150,150): cells and tiles align
 const DRY:=-1000.0
 const FLAT_LEVEL:=-0.12 # the floodplain river and pond surface
 

@@ -49,7 +49,7 @@ func _test_bridge() -> void:
 	world.needs_enabled = false
 	var bridge: BuildingData
 	for building in world.buildings:
-		if building.kind == "bridge": bridge = building
+		if building.kind == "bridge_g2": bridge = building
 	expect(bridge != null, "Starting map contains a river bridge")
 	var person := world.settlers[0]
 	expect(world.command_move(person, Vector2i(17, 50)), "Settler can route from camp to the far bank")
@@ -61,10 +61,10 @@ func _test_bridge() -> void:
 	expect(not world.walkable(Vector2i(21, 50)), "Disabled bridge closes its water crossing")
 	expect(not world.placement_error("bridge", Vector2i(50, 50), 0).is_empty(), "Bridge cannot be placed entirely on land")
 	var rotated := WorldState.new()
-	for y in range(11, 15):
+	for y in range(11, 13):
 		for x in range(10, 12): rotated.water_tiles[Vector2i(x, y)] = true
 	rotated.rebuild_navigation()
-	expect(rotated.place_building("bridge", Vector2i(10, 10), 1) != null and rotated.walkable(Vector2i(10, 12)), "Rotated bridge connects north/south banks")
+	expect(rotated.place_building("bridge", Vector2i(10, 10), 1, true) != null and rotated.walkable(Vector2i(10, 12)), "Rotated bridge connects north/south banks")
 	DirAccess.make_dir_recursive_absolute("res://test-results")
 	bridge.enabled = true
 	world.save_to("res://test-results/bridge.json")

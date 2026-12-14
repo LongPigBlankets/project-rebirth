@@ -26,7 +26,7 @@ Existing milestones still unlock automatically. Explicit dependencies are:
 
 - Coal Mining → Clay Digging → Oven.
 - Digging and Mining → Basic Glass melting.
-- Basic scrap smelting → Basic Furnace → Crucible.
+- Basic scrap smelting → Basic Furnace.
 - Motorised Cart branches directly from settlement knowledge.
 
 The four branches share a settlement root. Existing `unlock all` bypasses all

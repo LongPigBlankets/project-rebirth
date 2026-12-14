@@ -114,7 +114,7 @@ func _fits(terrain,at:Vector2,trees:_Points,sites:_Points) -> bool:
 
 ## Hides the bushes where the ground is cleared for buildings, their doors and work
 ## spots, bridges and the like (terrain_layer.gd's clearing image: one texel per 2 m tile,
-## from tile (-50, -25)), and shows them again when the ground is free. Returns the cores
+## from the map origin), and shows them again when the ground is free. Returns the cores
 ## of the bushes left standing, as stone footprints (x, z, radius / 0.8): grass does not
 ## grow up through a bush (it grows to its rim, and leans over it).
 func update_clearings(clearings:Image) -> Array[Vector3]:
@@ -127,8 +127,8 @@ func update_clearings(clearings:Image) -> Array[Vector3]:
 		var cleared:=false
 		for offset in [Vector2.ZERO,Vector2(reach,0),Vector2(-reach,0),Vector2(0,reach),Vector2(0,-reach)]:
 			var p:Vector2=Vector2(t.origin.x,t.origin.z)+offset
-			var tx:=floori(p.x/2.0)+50
-			var tz:=floori(p.y/2.0)+25
+			var tx:=floori(p.x/2.0)+clearings.get_width()-125
+			var tz:=floori(p.y/2.0)+clearings.get_height()-100
 			if tx>=0 and tz>=0 and tx<clearings.get_width() and tz<clearings.get_height() and clearings.get_pixel(tx,tz).r>0.5:
 				cleared=true
 				break
